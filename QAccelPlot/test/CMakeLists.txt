@@ -48,6 +48,10 @@ add_qaccelplot_test(tst_gradient_alpha       core tst_gradient_alpha.cpp)
 # Renders a QML scene, so it needs the QML module plugin.
 target_link_libraries(tst_gradient_alpha PRIVATE QAccelPlot::QAccelPlot)
 qt_import_qml_plugins(tst_gradient_alpha)
+add_qaccelplot_test(tst_gradient_log_interpolation core tst_gradient_log_interpolation.cpp)
+# Renders a QML scene, so it needs the QML module plugin.
+target_link_libraries(tst_gradient_log_interpolation PRIVATE QAccelPlot::QAccelPlot)
+qt_import_qml_plugins(tst_gradient_log_interpolation)
 add_qaccelplot_test(tst_line_curve_data      core tst_line_curve_data.cpp)
 add_qaccelplot_test(tst_line_curve_gaps      core tst_line_curve_gaps.cpp)
 add_qaccelplot_test(tst_line_curve_rendering core tst_line_curve_rendering.cpp)
