@@ -6,6 +6,7 @@
 
 #include "QAccelPlot/MathUtils.hpp"
 
+#include <algorithm>
 #include <cmath>
 #include <limits>
 #include <utility>
@@ -46,23 +47,61 @@ qreal ColormappedSeries::dataValueMax() const
     return dataValueMax_;
 }
 
+ColormappedSeries::ColorValueRange::ColorValueRange(const bool logScale)
+    : lowest_{logScale ? static_cast<double>(std::numeric_limits<float>::min()) : std::numeric_limits<double>::lowest()}
+{
+}
+
+void ColormappedSeries::ColorValueRange::include(const double value)
+{
+    if (!std::isfinite(value) || value < lowest_) {
+        return;
+    }
+    min_ = std::min(min_, value);
+    max_ = std::max(max_, value);
+}
+
+void ColormappedSeries::ColorValueRange::include(const float* values, const std::size_t count, const std::size_t stride)
+{
+    for (auto index = std::size_t{0}; index < count; ++index) {
+        include(static_cast<double>(values[index * stride]));
+    }
+}
+
+bool ColormappedSeries::ColorValueRange::isEmpty() const
+{
+    return min_ > max_;
+}
+
+double ColormappedSeries::ColorValueRange::min() const
+{
+    return min_;
+}
+
+double ColormappedSeries::ColorValueRange::max() const
+{
+    return max_;
+}
+
 ColormappedSeries::ColormappedSeries(DataPointStore::Layout layout, DataPointWording wording, QQuickItem* parent)
     : PlotSeries(std::move(layout), std::move(wording), parent)
 {
 }
 
-std::optional<ColormappedSeries::ValueSpan> ColormappedSeries::scanValueRange() const
+void ColormappedSeries::collectColorValues([[maybe_unused]] ColorValueRange& range) const
 {
-    return std::nullopt;
 }
 
 void ColormappedSeries::updateValueRange()
 {
     const auto fixedMin = colormap_ ? colormap_->min() : kNaN;
     const auto fixedMax = colormap_ ? colormap_->max() : kNaN;
-    const auto span = std::isnan(fixedMin) || std::isnan(fixedMax) ? scanValueRange() : std::nullopt;
-    const auto resolvedMin = std::isnan(fixedMin) ? (span ? span->min : 0.0) : fixedMin;
-    const auto resolvedMax = std::isnan(fixedMax) ? (span ? span->max : 1.0) : fixedMax;
+    auto range = ColorValueRange{colormap_ && colormap_->logScale()};
+    if (std::isnan(fixedMin) || std::isnan(fixedMax)) {
+        collectColorValues(range);
+    }
+    const auto resolvedMin = std::isnan(fixedMin) ? (range.isEmpty() ? 0.0 : range.min()) : fixedMin;
+    const auto resolvedMax = std::isnan(fixedMax) ? (range.isEmpty() ? 1.0 : range.max()) : fixedMax;
     if (nearlyEqual(resolvedMin, dataValueMin_) && nearlyEqual(resolvedMax, dataValueMax_)) {
         return;
     }
