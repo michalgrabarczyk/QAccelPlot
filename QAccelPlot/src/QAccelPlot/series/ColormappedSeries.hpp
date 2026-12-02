@@ -12,7 +12,8 @@
 #include <QMetaObject>
 #include <QPointer>
 
-#include <optional>
+#include <cstddef>
+#include <limits>
 #include <vector>
 
 namespace QAccelPlot {
@@ -20,8 +21,8 @@ namespace QAccelPlot {
 /// \brief Base class for series that color their data points by value through a \c Colormap.
 ///
 /// Owns the \c colormap assignment and resolves the value range it maps: \c Colormap::min and
-/// \c Colormap::max where they are set, and the smallest and largest finite value of the series
-/// otherwise. \c ColorBar shows the colormap and the resolved range of any such series.
+/// \c Colormap::max where they are set, and otherwise the smallest and largest color value the
+/// colormap can map: finite, and under \c Colormap::logScale positive. \c ColorBar shows the colormap and the resolved range of any such series.
 ///
 /// \sa PointCloud, HeatmapSeries, BarSeries, ColorBar, Colormap
 class ColormappedSeries : public PlotSeries {
@@ -56,19 +57,44 @@ signals:
     void valueRangeChanged();
 
 protected:
-    /// \brief Smallest and largest finite value of a series.
-    struct ValueSpan {
-        qreal min; ///< \brief Smallest finite value.
-        qreal max; ///< \brief Largest finite value.
+    /// \brief Smallest and largest color value the colormap can map, which unset bounds resolve to.
+    ///
+    /// \c include() drops a value the colormap cannot map: a non-finite one, and under
+    /// \c Colormap::logScale one below the smallest positive normal float. The shaders take the
+    /// logarithm in single precision, and GPUs without subnormal support read subnormals as zero.
+    class ColorValueRange {
+    public:
+        /// \brief Creates an empty range for a colormap that is logarithmic when \a logScale is set.
+        explicit ColorValueRange(bool logScale);
+
+        /// \brief Widens the range to \a value when the colormap can map it.
+        void include(double value);
+        /// \brief Widens the range to each of \a count values, \a stride floats apart from \a values on.
+        ///
+        /// Use it for values stored in one array: it scans them without a call per value.
+        void include(const float* values, std::size_t count, std::size_t stride = 1);
+
+        /// \brief Returns whether no value was included that the colormap can map.
+        [[nodiscard]] bool isEmpty() const;
+        /// \brief Returns the smallest included value; only meaningful while not \c isEmpty().
+        [[nodiscard]] double min() const;
+        /// \brief Returns the largest included value; only meaningful while not \c isEmpty().
+        [[nodiscard]] double max() const;
+
+    private:
+        double lowest_;
+        double min_{std::numeric_limits<double>::max()};
+        double max_{std::numeric_limits<double>::lowest()};
     };
 
     /// \brief Creates a series whose data points have \a layout; \a wording names them in warnings.
     ColormappedSeries(DataPointStore::Layout layout, DataPointWording wording, QQuickItem* parent);
 
-    /// \brief Returns the span of the finite values, or \c std::nullopt when there is none. Default: none.
+    /// \brief Passes every color value of the series to \a range. Default: none.
     ///
-    /// Called by \c updateValueRange() only when the colormap leaves a bound unset.
-    virtual std::optional<ValueSpan> scanValueRange() const;
+    /// Called by \c updateValueRange() only when the colormap leaves a bound unset. A series
+    /// passes its values unfiltered; \a range keeps the ones the colormap can map.
+    virtual void collectColorValues(ColorValueRange& range) const;
     /// \brief Resolves the value range again. Call after every change of the values.
     ///
     /// Emits \c valueRangeChanged() and schedules a repaint when the range changed.
