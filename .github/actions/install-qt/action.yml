@@ -1,0 +1,42 @@
+#
+# SPDX-FileCopyrightText: 2026 Michal Grabarczyk
+# SPDX-License-Identifier: MIT
+#
+name: Install Qt
+description: Installs Qt with jurplel/install-qt-action, retrying after a transient download failure.
+
+inputs:
+  version:
+    description: Qt version to install.
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Install Qt
+      id: first
+      continue-on-error: true
+      uses: jurplel/install-qt-action@v4.3.1
+      with:
+        version: ${{ inputs.version }}
+        target: desktop
+        modules: qtshadertools
+        cache: true
+        setup-python: false
+
+    - name: Wait before retrying
+      if: steps.first.outcome == 'failure'
+      shell: bash
+      run: |
+        echo "::warning::Qt ${{ inputs.version }} installation failed; retrying in 30 seconds."
+        sleep 30
+
+    - name: Install Qt (retry)
+      if: steps.first.outcome == 'failure'
+      uses: jurplel/install-qt-action@v4.3.1
+      with:
+        version: ${{ inputs.version }}
+        target: desktop
+        modules: qtshadertools
+        cache: true
+        setup-python: false

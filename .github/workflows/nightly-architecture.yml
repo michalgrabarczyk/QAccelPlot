@@ -88,13 +88,9 @@ jobs:
           libgl1-mesa-dev libxcb-cursor0 libxkbcommon-x11-0 clang-format-19
 
       - name: Install Qt
-        uses: jurplel/install-qt-action@v4.3.1
+        uses: ./.github/actions/install-qt
         with:
           version: '6.7.3'
-          target: desktop
-          modules: qtshadertools
-          cache: true
-          setup-python: false
 
       # A warm build lets Claude spend its turns on the change rather than the first build.
       - name: Configure and build

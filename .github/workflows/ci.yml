@@ -35,13 +35,9 @@ jobs:
         run: bash .github/scripts/apt_install.sh build-essential cmake ninja-build libgl1-mesa-dev libxcb-cursor0 libxkbcommon-x11-0
 
       - name: Install Qt
-        uses: jurplel/install-qt-action@v4.3.1
+        uses: ./.github/actions/install-qt
         with:
           version: '6.7.3'
-          target: desktop
-          modules: qtshadertools
-          cache: true
-          setup-python: false
 
       - name: Configure CMake
         run: >-
@@ -79,13 +75,9 @@ jobs:
         run: bash .github/scripts/apt_install.sh build-essential cmake ninja-build xvfb libgl1-mesa-dev libxcb-cursor0 libxkbcommon-x11-0
 
       - name: Install Qt
-        uses: jurplel/install-qt-action@v4.3.1
+        uses: ./.github/actions/install-qt
         with:
           version: '6.7.3'
-          target: desktop
-          modules: qtshadertools
-          cache: true
-          setup-python: false
 
       - name: Configure CMake
         run: >-
@@ -156,13 +148,9 @@ jobs:
         run: bash .github/scripts/apt_install.sh build-essential cmake ninja-build xvfb libgl1-mesa-dev libxcb-cursor0 libxkbcommon-x11-0
 
       - name: Install Qt
-        uses: jurplel/install-qt-action@v4.3.1
+        uses: ./.github/actions/install-qt
         with:
           version: ${{ matrix.qt_version }}
-          target: desktop
-          modules: qtshadertools
-          cache: true
-          setup-python: false
 
       - name: Configure the library
         run: >-
@@ -224,13 +212,9 @@ jobs:
         run: bash .github/scripts/apt_install.sh build-essential cmake ninja-build xvfb libgl1-mesa-dev libxcb-cursor0 libxkbcommon-x11-0 llvm-18
 
       - name: Install Qt
-        uses: jurplel/install-qt-action@v4.3.1
+        uses: ./.github/actions/install-qt
         with:
           version: '6.7.3'
-          target: desktop
-          modules: qtshadertools
-          cache: true
-          setup-python: false
 
       # _GLIBCXX_ASSERTIONS adds bounds checks to std::vector, which ASan misses inside the capacity.
       - name: Configure sanitizer build
@@ -289,13 +273,9 @@ jobs:
         run: bash .github/scripts/apt_install.sh build-essential cmake ninja-build xvfb libgl1-mesa-dev libxcb-cursor0 libxkbcommon-x11-0
 
       - name: Install Qt
-        uses: jurplel/install-qt-action@v4.3.1
+        uses: ./.github/actions/install-qt
         with:
           version: '6.7.3'
-          target: desktop
-          modules: qtshadertools
-          cache: true
-          setup-python: false
 
       - uses: actions/setup-python@v6
         with:
