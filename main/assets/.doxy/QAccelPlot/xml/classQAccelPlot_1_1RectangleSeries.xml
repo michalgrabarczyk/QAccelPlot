@@ -1383,10 +1383,10 @@
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="223" column="10"/>
       </memberdef>
-      <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1a39dc428c0169d4ef65e58e922354cd4e" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1ae406a3ef7d78d7b48fff514b8ecc5bd9" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void QAccelPlot::RectangleSeries::applyData</definition>
-        <argsstring>(std::vector&lt; double &gt; &amp;&amp;data, std::vector&lt; int &gt; &amp;&amp;categories, int rectCount)</argsstring>
+        <argsstring>(std::vector&lt; double &gt; &amp;&amp;data, std::vector&lt; int &gt; &amp;&amp;categories, int rectCount, std::vector&lt; bool &gt; &amp;&amp;uncategorized={})</argsstring>
         <name>applyData</name>
         <qualifiedname>QAccelPlot::RectangleSeries::applyData</qualifiedname>
         <param>
@@ -1400,6 +1400,11 @@
         <param>
           <type>int</type>
           <declname>rectCount</declname>
+        </param>
+        <param>
+          <type>std::vector&lt; bool &gt; &amp;&amp;</type>
+          <declname>uncategorized</declname>
+          <defval>{}</defval>
         </param>
         <briefdescription>
         </briefdescription>
@@ -1683,7 +1688,7 @@
       <member refid="classQAccelPlot_1_1PlotSeries_1adf6bc86adf2a69a1402414efff23d2c0" prot="public" virt="non-virtual"><scope>QAccelPlot::RectangleSeries</scope><name>animating</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1ad1130239faf088345a601330019c6e25" prot="public" virt="non-virtual"><scope>QAccelPlot::RectangleSeries</scope><name>animatingChanged</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1afb31a972c88456df230348f4e3794ab5" prot="protected" virt="non-virtual"><scope>QAccelPlot::RectangleSeries</scope><name>appendDataPoint</name></member>
-      <member refid="classQAccelPlot_1_1RectangleSeries_1a39dc428c0169d4ef65e58e922354cd4e" prot="private" virt="non-virtual"><scope>QAccelPlot::RectangleSeries</scope><name>applyData</name></member>
+      <member refid="classQAccelPlot_1_1RectangleSeries_1ae406a3ef7d78d7b48fff514b8ecc5bd9" prot="private" virt="non-virtual"><scope>QAccelPlot::RectangleSeries</scope><name>applyData</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1ac760dabf61aac4bad4cc5e93ad4dae43" prot="protected" virt="virtual"><scope>QAccelPlot::RectangleSeries</scope><name>applyDataPoints</name></member>
       <member refid="classQAccelPlot_1_1RectangleSeries_1aa8c89087d5b2b1fbd47108ccc7d6ac13" prot="private" virt="non-virtual"><scope>QAccelPlot::RectangleSeries</scope><name>applyFloatData</name></member>
       <member refid="classQAccelPlot_1_1RectangleSeries_1a628e3158a675995a855c91b05f01a84d" prot="public" virt="non-virtual"><scope>QAccelPlot::RectangleSeries</scope><name>border</name></member>

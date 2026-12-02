@@ -47,6 +47,7 @@
 |  std::vector&lt; int &gt; | [**categories**](#variable-categories)  <br> |
 |  int | [**count**](#variable-count)   = `{0}`<br> |
 |  int | [**stride**](#variable-stride)   = `{2}`<br> |
+|  std::vector&lt; bool &gt; | [**uncategorized**](#variable-uncategorized)  <br> |
 |  std::vector&lt; double &gt; | [**values**](#variable-values)  <br> |
 
 
@@ -130,6 +131,20 @@ int QAccelPlot::BarSeries::Bars::count;
 
 ```C++
 int QAccelPlot::BarSeries::Bars::stride;
+```
+
+
+
+
+<hr>
+
+
+
+
+### variable uncategorized {#variable-uncategorized}
+
+```C++
+std::vector<bool> QAccelPlot::BarSeries::Bars::uncategorized;
 ```
 
 

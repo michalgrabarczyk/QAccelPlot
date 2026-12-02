@@ -84,8 +84,10 @@ _Holds the data points of one series and derives everything that depends only on
 |  void | [**assignPrecise**](#function-assignprecise) (const double \* coordinates, int count) <br>_Replaces the data points with_ _count_ _double data points copied from__coordinates_ _._ |
 |  float | [**attribute**](#function-attribute) (int index, int which=0) noexcept const<br>_Returns attribute_ _which_ _of data point__index_ _; NaN without attributes._ |
 |  [**AttributeView**](structQAccelPlot_1_1DataPointStore_1_1AttributeView.md) | [**attributes**](#function-attributes) () noexcept const<br>_Returns the stored float attributes._  |
-|  const std::vector&lt; int &gt; & | [**categories**](#function-categories) () noexcept const<br>_Returns the stored categories: empty, or one per data point._  |
+|  const std::vector&lt; int &gt; & | [**categories**](#function-categories) () noexcept const<br>_Returns the stored categories: empty, or one per data point, -1 for those without a category._  |
+|  std::optional&lt; int &gt; | [**category**](#function-category) (int index) noexcept const<br>_Returns the category of data point_ _index_ _, or_`std::nullopt` _when it has none._ |
 |  void | [**clear**](#function-clear) () <br>_Removes all data points, attributes, and categories._  |
+|  void | [**clearCategory**](#function-clearcategory) (int index) <br>_Leaves data point_ _index_ _without a category._ |
 |  void | [**clearDrawn**](#function-cleardrawn) () <br>_Draws the stored data points again._  |
 |  int | [**columnCount**](#function-columncount) () noexcept const<br>_Returns the number of coordinate columns per data point._  |
 |  int | [**count**](#function-count) () noexcept const<br>_Returns the number of data points._  |
@@ -110,8 +112,8 @@ _Holds the data points of one series and derives everything that depends only on
 |  [**View**](structQAccelPlot_1_1DataPointStore_1_1View.md) | [**renderedView**](#function-renderedview) () const<br>_Returns the data points the render data is built from:_ `drawnView()` _, without the invalid data points when_`skipInvalid()` _is set._ |
 |  void | [**replace**](#function-replace) (int index, const double \* coordinates) <br>_Replaces the coordinates of data point_ _index_ _with_`columnCount()` _doubles; promotes float data first._ |
 |  void | [**setAttributes**](#function-setattributes) (std::vector&lt; float &gt; && attributes) <br>_Replaces the float attributes: empty, or_ `attributeCount` _floats per data point._ |
-|  void | [**setCategories**](#function-setcategories) (std::vector&lt; int &gt; && categories) <br>_Replaces the categories: empty, or one per data point._  |
-|  void | [**setCategory**](#function-setcategory) (int index, int category) <br>_Sets the category of data point_ _index_ _to__category_ _; the others get -1 when there were no categories._ |
+|  void | [**setCategories**](#function-setcategories) (std::vector&lt; int &gt; && categories, std::vector&lt; bool &gt; && uncategorized={}) <br>_Replaces the categories: empty, or one per data point._  |
+|  void | [**setCategory**](#function-setcategory) (int index, int category) <br>_Sets the category of data point_ _index_ _to__category_ _; the others have none when there were no categories._ |
 |  void | [**setDimensionState**](#function-setdimensionstate) ([**Dimension**](classQAccelPlot_1_1DataPointStore.md#enum-dimension) dimension, const [**DimensionState**](structQAccelPlot_1_1DataPointStore_1_1DimensionState.md) & state) <br>_Updates the scale and viewport of_ _dimension_ _._ |
 |  std::vector&lt; double &gt; | [**setDrawn**](#function-setdrawn) (std::vector&lt; double &gt; && dataPoints, int count) <br>_Draws_ _count_ _data points moved from__dataPoints_ _instead of the stored ones._ |
 |  void | [**setFloat**](#function-setfloat) (std::vector&lt; float &gt; && coordinates, int count, std::vector&lt; float &gt; && attributes={}) <br>_Replaces the data points with_ _count_ _float data points moved from__coordinates_ _._ |
@@ -119,6 +121,7 @@ _Holds the data points of one series and derives everything that depends only on
 |  void | [**setPrecise**](#function-setprecise) (std::vector&lt; double &gt; && coordinates, int count, std::vector&lt; float &gt; && attributes={}) <br>_Replaces the data points with_ _count_ _double data points moved from__coordinates_ _._ |
 |  void | [**setSkipInvalid**](#function-setskipinvalid) (bool skip) <br>_Leaves invalid data points out of the render data and_ `renderedView()` _._ |
 |  bool | [**skipInvalid**](#function-skipinvalid) () noexcept const<br>_Returns whether invalid data points are left out of the render data._  |
+|  const std::vector&lt; bool &gt; & | [**uncategorized**](#function-uncategorized) () noexcept const<br>_Returns the flags of the data points without a category: empty, or one per data point._  |
 |  double | [**value**](#function-value) (int index, int column) noexcept const<br>_Returns coordinate_ _column_ _of stored data point__index_ _._ |
 |  [**View**](structQAccelPlot_1_1DataPointStore_1_1View.md) | [**view**](#function-view) () noexcept const<br>_Returns the stored data points._  |
 
@@ -324,9 +327,30 @@ AttributeView QAccelPlot::DataPointStore::attributes () noexcept const
 
 ### function categories {#function-categories}
 
-_Returns the stored categories: empty, or one per data point._ 
+_Returns the stored categories: empty, or one per data point, -1 for those without a category._ 
 ```C++
 const std::vector< int > & QAccelPlot::DataPointStore::categories () noexcept const
+```
+
+
+
+-1 can also be a real category; `category()` tells them apart. 
+
+
+        
+
+<hr>
+
+
+
+
+### function category {#function-category}
+
+_Returns the category of data point_ _index_ _, or_`std::nullopt` _when it has none._
+```C++
+std::optional< int > QAccelPlot::DataPointStore::category (
+    int index
+) noexcept const
 ```
 
 
@@ -342,6 +366,23 @@ const std::vector< int > & QAccelPlot::DataPointStore::categories () noexcept co
 _Removes all data points, attributes, and categories._ 
 ```C++
 void QAccelPlot::DataPointStore::clear () 
+```
+
+
+
+
+<hr>
+
+
+
+
+### function clearCategory {#function-clearcategory}
+
+_Leaves data point_ _index_ _without a category._
+```C++
+void QAccelPlot::DataPointStore::clearCategory (
+    int index
+) 
 ```
 
 
@@ -762,13 +803,14 @@ void QAccelPlot::DataPointStore::setAttributes (
 _Replaces the categories: empty, or one per data point._ 
 ```C++
 void QAccelPlot::DataPointStore::setCategories (
-    std::vector< int > && categories
+    std::vector< int > && categories,
+    std::vector< bool > && uncategorized={}
 ) 
 ```
 
 
 
-Replacing the data points drops the categories; appending gives the new data point -1. 
+_uncategorized_ is empty when every data point has its category, or holds one flag per data point, set for those without one. Replacing the data points drops the categories; an appended data point has no category. 
 
 
         
@@ -780,7 +822,7 @@ Replacing the data points drops the categories; appending gives the new data poi
 
 ### function setCategory {#function-setcategory}
 
-_Sets the category of data point_ _index_ _to__category_ _; the others get -1 when there were no categories._
+_Sets the category of data point_ _index_ _to__category_ _; the others have none when there were no categories._
 ```C++
 void QAccelPlot::DataPointStore::setCategory (
     int index,
@@ -929,6 +971,21 @@ A data point is invalid when any coordinate is invalid on the current scale.
 _Returns whether invalid data points are left out of the render data._ 
 ```C++
 bool QAccelPlot::DataPointStore::skipInvalid () noexcept const
+```
+
+
+
+
+<hr>
+
+
+
+
+### function uncategorized {#function-uncategorized}
+
+_Returns the flags of the data points without a category: empty, or one per data point._ 
+```C++
+const std::vector< bool > & QAccelPlot::DataPointStore::uncategorized () noexcept const
 ```
 
 

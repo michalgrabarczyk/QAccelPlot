@@ -457,6 +457,7 @@
   <compound refid="structQAccelPlot_1_1BarSeries_1_1Bars" kind="struct"><name>QAccelPlot::BarSeries::Bars</name>
     <member refid="structQAccelPlot_1_1BarSeries_1_1Bars_1a1a83ea2a45b7434311fd8e44b5d1b6df" kind="variable"><name>values</name></member>
     <member refid="structQAccelPlot_1_1BarSeries_1_1Bars_1aeb9e4988dd438fcb53227e5739c311a9" kind="variable"><name>categories</name></member>
+    <member refid="structQAccelPlot_1_1BarSeries_1_1Bars_1af59baa4079b892810b7d06b2264d5361" kind="variable"><name>uncategorized</name></member>
     <member refid="structQAccelPlot_1_1BarSeries_1_1Bars_1aa501719e0678218a3364a0a93a85719b" kind="variable"><name>count</name></member>
     <member refid="structQAccelPlot_1_1BarSeries_1_1Bars_1a6d71af9edc8992a5ce21e71738cfc2d0" kind="variable"><name>stride</name></member>
   </compound>
@@ -491,6 +492,7 @@
     <member refid="classQAccelPlot_1_1BarSeries_1a146e6150c522b94f1718b8cf18dd2cf2" kind="variable"><name>hoveredIndex_</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1ab4543c3cb209771760905822a3ef6136" kind="variable"><name>transition_</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a88858025dbc0b5bbf25161c35b093c36" kind="variable"><name>transitionCategories_</name></member>
+    <member refid="classQAccelPlot_1_1BarSeries_1adcf5fb5cd7c79b12ca43138e63c223f2" kind="variable"><name>transitionUncategorized_</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a790ba56862896119bc42502ed7eb2dfd" kind="variable"><name>frameBuffer_</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a28f7316a65638f3f1203e3f646a1f9be" kind="variable"><name>uploadedRevision_</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a30c15425f82ff326594d53725fd56ef7" kind="variable"><name>vertexCache_</name></member>
@@ -582,14 +584,15 @@
     <member refid="classQAccelPlot_1_1BarSeries_1a009a971558b9d8ef7b12b64a141c54c8" kind="function"><name>onDataPointsChanged</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a5e3a2d05c751f4ac3cd7ba34bdea8095" kind="function"><name>collectColorValues</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a65a8689b1b1e4a5ccf9d5e82595d7edd" kind="function"><name>validateReplacedBar</name></member>
-    <member refid="classQAccelPlot_1_1BarSeries_1a4def0313e73bb13277a10cd6ad1d2951" kind="function"><name>replaceBar</name></member>
+    <member refid="classQAccelPlot_1_1BarSeries_1a728916acf404b474323b164dacb881df" kind="function"><name>replaceBar</name></member>
+    <member refid="classQAccelPlot_1_1BarSeries_1a7f086ee94bd85f7719b96d974329ae10" kind="function"><name>setBarCategory</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a1b56dc06ba4b62a26f77efa99e459c51" kind="function"><name>onCategoriesChanged</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a7627491b0ee8668dc126d41553333831" kind="function"><name>validateDataArguments</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1ad2b1027f07f78b96a4025932759218f0" kind="function"><name>setRanged</name></member>
-    <member refid="classQAccelPlot_1_1BarSeries_1afd1452f6642a7e27df9257fdd9e9d4b1" kind="function"><name>applyData</name></member>
-    <member refid="classQAccelPlot_1_1BarSeries_1aae35132f25f37da22852a21ca35edb2d" kind="function"><name>applyRangedData</name></member>
+    <member refid="classQAccelPlot_1_1BarSeries_1a147437cf57f2cc2ed716a98be7912924" kind="function"><name>applyData</name></member>
+    <member refid="classQAccelPlot_1_1BarSeries_1aff372629f738b1134943cbeac5c5da0c" kind="function"><name>applyRangedData</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a758db22cca132b1201b9700419cb9471" kind="function"><name>animatesBars</name></member>
-    <member refid="classQAccelPlot_1_1BarSeries_1a8119a659b6ff2b6d1d04aae2a3cb40bc" kind="function"><name>applyBars</name></member>
+    <member refid="classQAccelPlot_1_1BarSeries_1ae8a39ae8c782dae9294fa7a7c379e4bb" kind="function"><name>applyBars</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1ab5861258587b1a16339cd6bef44082c5" kind="function"><name>applyFloatData</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a0e4f957e4342f31a3f3f630117dbfcbb" kind="function"><name>applyFloatBars</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a45031cdcc810457dfb92c6b18a9154ac" kind="function"><name>setDataFFromArray</name></member>
@@ -598,7 +601,10 @@
     <member refid="classQAccelPlot_1_1BarSeries_1ad949903a40da4a03fadc738884593324" kind="function"><name>drawnBars</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a28b35344c35273e490c01b033b1b9a77" kind="function"><name>drawnBarCount</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a2d0b7d92764f0a9d82efee4f92c252d7" kind="function"><name>drawnCategories</name></member>
+    <member refid="classQAccelPlot_1_1BarSeries_1a1b93cb56889272165df61f6ba7395d63" kind="function"><name>drawnCategory</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a2f29d8a6304f00341e3f651f44fede14" kind="function"><name>transitionCategories</name></member>
+    <member refid="classQAccelPlot_1_1BarSeries_1af298621a3790c5c03eb4e79c474a2b2d" kind="function"><name>transitionUncategorized</name></member>
+    <member refid="classQAccelPlot_1_1BarSeries_1a2a8dac36b746c4b94a60ce7cfce3c97f" kind="function"><name>updateTransitionCategories</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1aca9f00e39626a7b7b7c9594090141380" kind="function"><name>startTransition</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a777d153ca06a63642a6f94c4cd4c713d" kind="function"><name>advanceTransition</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a479ef603a480d40944555b88da780b98" kind="function"><name>showTransitionFrame</name></member>
@@ -1227,6 +1233,7 @@
     <member refid="classQAccelPlot_1_1DataPointStore_1ac37ca1a9dd056e064a15ac63e3b72d84" kind="variable"><name>floats_</name></member>
     <member refid="classQAccelPlot_1_1DataPointStore_1a234c5319ff62838bbf82f085296e175f" kind="variable"><name>attributes_</name></member>
     <member refid="classQAccelPlot_1_1DataPointStore_1a42cac259cf616c3530fa0476559f6cc5" kind="variable"><name>categories_</name></member>
+    <member refid="classQAccelPlot_1_1DataPointStore_1af3418c69dbcd647f5f71752d2386e0ef" kind="variable"><name>uncategorized_</name></member>
     <member refid="classQAccelPlot_1_1DataPointStore_1a695ba65aa820806154ad9ef3991bddb3" kind="variable"><name>drawn_</name></member>
     <member refid="classQAccelPlot_1_1DataPointStore_1a1dd1e6fff48701ffed0ec5f530b48db4" kind="variable"><name>drawnCount_</name></member>
     <member refid="classQAccelPlot_1_1DataPointStore_1a1f90f95594c88cd94afd471951eacdfe" kind="variable"><name>hasDrawn_</name></member>
@@ -1251,8 +1258,9 @@
     <member refid="classQAccelPlot_1_1DataPointStore_1aed97980eda5c3339ce71854d9ee408ec" kind="function"><name>setFloat</name></member>
     <member refid="classQAccelPlot_1_1DataPointStore_1a2a2799c3af64856e637cbd94de00ce26" kind="function"><name>assignFloat</name></member>
     <member refid="classQAccelPlot_1_1DataPointStore_1a6593300fcb61261ea68ea9777d9a71e7" kind="function"><name>setAttributes</name></member>
-    <member refid="classQAccelPlot_1_1DataPointStore_1a2c6a888f16061bb6d2a57746d231b417" kind="function"><name>setCategories</name></member>
+    <member refid="classQAccelPlot_1_1DataPointStore_1a0ce88b757a364c8ce39f302278016ce9" kind="function"><name>setCategories</name></member>
     <member refid="classQAccelPlot_1_1DataPointStore_1ac7a19a96f64cb04321793f2216d1b507" kind="function"><name>setCategory</name></member>
+    <member refid="classQAccelPlot_1_1DataPointStore_1aff5970ed24ef976c0b4602358d9aee78" kind="function"><name>clearCategory</name></member>
     <member refid="classQAccelPlot_1_1DataPointStore_1ae6b1d8bcacc4c331b943c90d9cec5d77" kind="function"><name>append</name></member>
     <member refid="classQAccelPlot_1_1DataPointStore_1a5f5680b06eff6dc073e6415df17fff36" kind="function"><name>replace</name></member>
     <member refid="classQAccelPlot_1_1DataPointStore_1aa4f3fe28dcc9874605ba25b70e7c86b6" kind="function"><name>promoteToPrecise</name></member>
@@ -1266,6 +1274,8 @@
     <member refid="classQAccelPlot_1_1DataPointStore_1a8b0ba169cf7fce012e47b484a0fb0c1b" kind="function"><name>attributes</name></member>
     <member refid="classQAccelPlot_1_1DataPointStore_1a41820af6ff5a706eee0d488baba70617" kind="function"><name>attribute</name></member>
     <member refid="classQAccelPlot_1_1DataPointStore_1a377d79443cd0fea8adb7ccccd4382bb8" kind="function"><name>categories</name></member>
+    <member refid="classQAccelPlot_1_1DataPointStore_1ac042e235d2e52913ecc21ac5da82f40f" kind="function"><name>uncategorized</name></member>
+    <member refid="classQAccelPlot_1_1DataPointStore_1a3dedfb06470379e8e5d818ab5816c423" kind="function"><name>category</name></member>
     <member refid="classQAccelPlot_1_1DataPointStore_1a1b469fed2e7dc915318fd18fe46239fe" kind="function"><name>extents</name></member>
     <member refid="classQAccelPlot_1_1DataPointStore_1a6f9a1dc2e60d97be6978ce3f133a7e7c" kind="function"><name>renderedExtents</name></member>
     <member refid="classQAccelPlot_1_1DataPointStore_1a38865209f3f1f0dde3d3f3beb56946e4" kind="function"><name>setDrawn</name></member>
@@ -3572,7 +3582,7 @@
     <member refid="classQAccelPlot_1_1RectangleSeries_1ac9201e393e27a1bab2137e9a215b6bf9" kind="function"><name>onDataPointsChanged</name></member>
     <member refid="classQAccelPlot_1_1RectangleSeries_1a8acf59efd1f01e26e9bfe60351bc67e6" kind="function"><name>onCategoriesChanged</name></member>
     <member refid="classQAccelPlot_1_1RectangleSeries_1ac480f0ea73396ff32faf7afb7f8e8f4c" kind="function"><name>validateCategories</name></member>
-    <member refid="classQAccelPlot_1_1RectangleSeries_1a39dc428c0169d4ef65e58e922354cd4e" kind="function"><name>applyData</name></member>
+    <member refid="classQAccelPlot_1_1RectangleSeries_1ae406a3ef7d78d7b48fff514b8ecc5bd9" kind="function"><name>applyData</name></member>
     <member refid="classQAccelPlot_1_1RectangleSeries_1aa8c89087d5b2b1fbd47108ccc7d6ac13" kind="function"><name>applyFloatData</name></member>
     <member refid="classQAccelPlot_1_1RectangleSeries_1a0dbf7052bfc63c018f626be84a77f5f3" kind="function"><name>coordinate</name></member>
     <member refid="classQAccelPlot_1_1RectangleSeries_1a506a462b18ba098653bf8522881683e6" kind="function"><name>hasCategories</name></member>

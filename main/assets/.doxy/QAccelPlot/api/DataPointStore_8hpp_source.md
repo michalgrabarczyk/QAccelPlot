@@ -84,8 +84,9 @@ public:
     void setFloat(std::vector<float>&& coordinates, int count, std::vector<float>&& attributes = {});
     void assignFloat(const float* coordinates, int count);
     void setAttributes(std::vector<float>&& attributes);
-    void setCategories(std::vector<int>&& categories);
+    void setCategories(std::vector<int>&& categories, std::vector<bool>&& uncategorized = {});
     void setCategory(int index, int category);
+    void clearCategory(int index);
     void append(const double* coordinates);
     void replace(int index, const double* coordinates);
     void promoteToPrecise();
@@ -100,6 +101,8 @@ public:
     [[nodiscard]] AttributeView attributes() const noexcept;
     [[nodiscard]] float attribute(int index, int which = 0) const noexcept;
     [[nodiscard]] const std::vector<int>& categories() const noexcept;
+    [[nodiscard]] const std::vector<bool>& uncategorized() const noexcept;
+    [[nodiscard]] std::optional<int> category(int index) const noexcept;
 
     [[nodiscard]] Extents extents(bool logScaleX, bool logScaleY, int first = 0, int last = -1) const;
     [[nodiscard]] Extents renderedExtents(bool logScaleX, bool logScaleY, int first = 0, int last = -1) const;
@@ -164,6 +167,8 @@ private:
     std::vector<float> floats_;     // renderStride() floats per data point; the render data of float input
     std::vector<float> attributes_; // attributeCount floats per data point of double input
     std::vector<int> categories_;
+    // Every int is a valid category, so data points without one are flagged here. Empty when none is.
+    std::vector<bool> uncategorized_;
 
     std::vector<double> drawn_; // renderStride() doubles per data point
     int drawnCount_{0};
