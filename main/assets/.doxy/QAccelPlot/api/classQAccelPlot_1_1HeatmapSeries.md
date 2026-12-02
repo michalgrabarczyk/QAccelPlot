@@ -378,6 +378,7 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 | Type | Name |
 | ---: | :--- |
 | virtual void | [**applyDataPoints**](#function-applydatapoints) ([**DataPointInput**](structQAccelPlot_1_1PlotSeries_1_1DataPointInput.md) && input) override<br>_Stores the cell values passed to the_ `PlotSeries` _setters, keeping_`columns` _._ |
+| virtual void | [**collectColorValues**](#function-collectcolorvalues) ([**ColorValueRange**](classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange.md) & range) override const<br>_Passes every cell value to_ _range_ _._ |
 | virtual [**DataRanges**](structQAccelPlot_1_1PlotSeries_1_1DataRanges.md) | [**computeDataRanges**](#function-computedataranges) () override const<br>_Returns the grid edges in each dimension; on a log axis from the first cell edge above zero._  |
 | virtual int | [**dataPointValueCount**](#function-datapointvaluecount) () override const<br>_Returns 1: the_ `PlotSeries` _setters take one value per cell._ |
 | virtual [**InspectionDataPoint**](structQAccelPlot_1_1InspectionDataPoint.md) | [**inspectionDataPointAt**](#function-inspectiondatapointat) (const QPointF & position) override const<br>_Returns the cell drawn at the series-local_ _position_ _as a data point at its center._ |
@@ -386,7 +387,6 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 | virtual void | [**onAxisScaleChanged**](#function-onaxisscalechanged) () override<br>_Repaints, because the mapping from pixels to cells depends on the axis scale._  |
 | virtual bool | [**positionInspectionSupported**](#function-positioninspectionsupported) () override const<br>_Returns true: cells are matched by position._  |
 | virtual bool | [**recordInspectionSupported**](#function-recordinspectionsupported) () override const<br>_Returns true: cells are inspected as records._  |
-| virtual std::optional&lt; [**ValueSpan**](structQAccelPlot_1_1ColormappedSeries_1_1ValueSpan.md) &gt; | [**scanValueRange**](#function-scanvaluerange) () override const<br>_Returns the span of the finite cell values._  |
 
 
 ## Protected Functions inherited from QAccelPlot::ColormappedSeries
@@ -396,8 +396,8 @@ See [QAccelPlot::ColormappedSeries](classQAccelPlot_1_1ColormappedSeries.md)
 | Type | Name |
 | ---: | :--- |
 |   | [**ColormappedSeries**](classQAccelPlot_1_1ColormappedSeries.md#function-colormappedseries) ([**DataPointStore::Layout**](structQAccelPlot_1_1DataPointStore_1_1Layout.md) layout, [**DataPointWording**](structQAccelPlot_1_1PlotSeries_1_1DataPointWording.md) wording, QQuickItem \* parent) <br>_Creates a series whose data points have_ _layout_ _;__wording_ _names them in warnings._ |
+| virtual void | [**collectColorValues**](classQAccelPlot_1_1ColormappedSeries.md#function-collectcolorvalues) ([**ColorValueRange**](classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange.md) & range) const<br>_Passes every color value of the series to_ _range_ _. Default: none._ |
 |  const std::vector&lt; [**GradientStopData**](structQAccelPlot_1_1GradientStopData.md) &gt; & | [**colorStops**](classQAccelPlot_1_1ColormappedSeries.md#function-colorstops) () const<br>_Returns the ramp stops of the colormap, empty without one._  |
-| virtual std::optional&lt; [**ValueSpan**](structQAccelPlot_1_1ColormappedSeries_1_1ValueSpan.md) &gt; | [**scanValueRange**](classQAccelPlot_1_1ColormappedSeries.md#function-scanvaluerange) () const<br>_Returns the span of the finite values, or_ `std::nullopt` _when there is none. Default: none._ |
 |  void | [**updateValueRange**](classQAccelPlot_1_1ColormappedSeries.md#function-updatevaluerange) () <br>_Resolves the value range again. Call after every change of the values._  |
 
 
@@ -1249,6 +1249,25 @@ Implements [*QAccelPlot::PlotSeries::applyDataPoints*](classQAccelPlot_1_1PlotSe
 
 
 
+### function collectColorValues {#function-collectcolorvalues}
+
+_Passes every cell value to_ _range_ _._
+```C++
+virtual void QAccelPlot::HeatmapSeries::collectColorValues (
+    ColorValueRange & range
+) override const
+```
+
+
+
+Implements [*QAccelPlot::ColormappedSeries::collectColorValues*](classQAccelPlot_1_1ColormappedSeries.md#function-collectcolorvalues)
+
+
+<hr>
+
+
+
+
 ### function computeDataRanges {#function-computedataranges}
 
 _Returns the grid edges in each dimension; on a log axis from the first cell edge above zero._ 
@@ -1384,23 +1403,6 @@ virtual bool QAccelPlot::HeatmapSeries::recordInspectionSupported () override co
 
 
 Implements [*QAccelPlot::PlotSeries::recordInspectionSupported*](classQAccelPlot_1_1PlotSeries.md#function-recordinspectionsupported)
-
-
-<hr>
-
-
-
-
-### function scanValueRange {#function-scanvaluerange}
-
-_Returns the span of the finite cell values._ 
-```C++
-virtual std::optional< ValueSpan > QAccelPlot::HeatmapSeries::scanValueRange () override const
-```
-
-
-
-Implements [*QAccelPlot::ColormappedSeries::scanValueRange*](classQAccelPlot_1_1ColormappedSeries.md#function-scanvaluerange)
 
 
 <hr>

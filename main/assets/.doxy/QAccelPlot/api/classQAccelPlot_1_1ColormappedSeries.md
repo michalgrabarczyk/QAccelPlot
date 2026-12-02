@@ -278,8 +278,8 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 | Type | Name |
 | ---: | :--- |
 |   | [**ColormappedSeries**](#function-colormappedseries) ([**DataPointStore::Layout**](structQAccelPlot_1_1DataPointStore_1_1Layout.md) layout, [**DataPointWording**](structQAccelPlot_1_1PlotSeries_1_1DataPointWording.md) wording, QQuickItem \* parent) <br>_Creates a series whose data points have_ _layout_ _;__wording_ _names them in warnings._ |
+| virtual void | [**collectColorValues**](#function-collectcolorvalues) ([**ColorValueRange**](classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange.md) & range) const<br>_Passes every color value of the series to_ _range_ _. Default: none._ |
 |  const std::vector&lt; [**GradientStopData**](structQAccelPlot_1_1GradientStopData.md) &gt; & | [**colorStops**](#function-colorstops) () const<br>_Returns the ramp stops of the colormap, empty without one._  |
-| virtual std::optional&lt; [**ValueSpan**](structQAccelPlot_1_1ColormappedSeries_1_1ValueSpan.md) &gt; | [**scanValueRange**](#function-scanvaluerange) () const<br>_Returns the span of the finite values, or_ `std::nullopt` _when there is none. Default: none._ |
 |  void | [**updateValueRange**](#function-updatevaluerange) () <br>_Resolves the value range again. Call after every change of the values._  |
 
 
@@ -341,7 +341,7 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 ## Detailed Description
 
 
-Owns the `colormap` assignment and resolves the value range it maps: `Colormap::min` and `Colormap::max` where they are set, and the smallest and largest finite value of the series otherwise. `ColorBar` shows the colormap and the resolved range of any such series.
+Owns the `colormap` assignment and resolves the value range it maps: `Colormap::min` and `Colormap::max` where they are set, and otherwise the smallest and largest color value the colormap can map: finite, and under `Colormap::logScale` positive. `ColorBar` shows the colormap and the resolved range of any such series.
 
 
 
@@ -519,6 +519,27 @@ QAccelPlot::ColormappedSeries::ColormappedSeries (
 
 
 
+### function collectColorValues {#function-collectcolorvalues}
+
+_Passes every color value of the series to_ _range_ _. Default: none._
+```C++
+virtual void QAccelPlot::ColormappedSeries::collectColorValues (
+    ColorValueRange & range
+) const
+```
+
+
+
+Called by `updateValueRange()` only when the colormap leaves a bound unset. A series passes its values unfiltered; _range_ keeps the ones the colormap can map. 
+
+
+        
+
+<hr>
+
+
+
+
 ### function colorStops {#function-colorstops}
 
 _Returns the ramp stops of the colormap, empty without one._ 
@@ -528,25 +549,6 @@ const std::vector< GradientStopData > & QAccelPlot::ColormappedSeries::colorStop
 
 
 
-
-<hr>
-
-
-
-
-### function scanValueRange {#function-scanvaluerange}
-
-_Returns the span of the finite values, or_ `std::nullopt` _when there is none. Default: none._
-```C++
-virtual std::optional< ValueSpan > QAccelPlot::ColormappedSeries::scanValueRange () const
-```
-
-
-
-Called by `updateValueRange()` only when the colormap leaves a bound unset. 
-
-
-        
 
 <hr>
 

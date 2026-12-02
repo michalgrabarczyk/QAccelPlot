@@ -173,7 +173,7 @@ protected:
     DataPointStore::Extents dataPointExtents(int index) const override;
     bool supportsEffect(const SeriesEffect& effect) const override;
     void onDataPointsChanged(const DataUpdate& dataUpdate) override;
-    std::optional<ValueSpan> scanValueRange() const override;
+    void collectColorValues(ColorValueRange& range) const override;
 
 private:
     // A set of bars: count bars of stride values each, with one category per bar or none.

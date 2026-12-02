@@ -1725,7 +1725,7 @@ data, so series sharing one colormap can resolve different ranges; it reads <cod
 and assigning <code>undefined</code> unsets it again.
 <code>setRange(min, max)</code> sets both with one update. Set <code>logScale: true</code>
 when the values span decades; values at or below zero are then drawn with
-<code>color</code>.</p>
+<code>color</code> and don't count toward an unset bound.</p>
 <p>From QML, call <code>setValues()</code> after <code>setData()</code> with one value per point. From
 C++, pass values together with the positions:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">cloud</span><span class="o">-&gt;</span><span class="n">setDataF</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">xyInterleaved</span><span class="p">),</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">values</span><span class="p">),</span><span class="w"> </span><span class="n">pointCount</span><span class="p">);</span>

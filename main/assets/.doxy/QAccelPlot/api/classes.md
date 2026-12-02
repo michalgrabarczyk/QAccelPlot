@@ -76,6 +76,8 @@
 ([**QAccelPlot**](namespaceQAccelPlot.md))
 * [**Colors**](classQAccelPlot_1_1Colors.md)
 ([**QAccelPlot**](namespaceQAccelPlot.md))
+* [**ColorValueRange**](classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange.md)
+([**QAccelPlot::ColormappedSeries**](classQAccelPlot_1_1ColormappedSeries.md))
 * [**Compacted**](structQAccelPlot_1_1DataPointStore_1_1Compacted.md)
 * [**CurveChunk**](structQAccelPlot_1_1CurveChunk.md)
 ([**QAccelPlot**](namespaceQAccelPlot.md))
@@ -473,8 +475,6 @@
 
 * [**ValueRange**](structQAccelPlot_1_1Internal_1_1ValueRange.md)
 ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
-* [**ValueSpan**](structQAccelPlot_1_1ColormappedSeries_1_1ValueSpan.md)
-([**QAccelPlot::ColormappedSeries**](classQAccelPlot_1_1ColormappedSeries.md))
 * [**Vertex**](structQAccelPlot_1_1BandMaterial_1_1Vertex.md)
 ([**QAccelPlot::BandMaterial**](classQAccelPlot_1_1BandMaterial.md))
 * [**Vertex**](structQAccelPlot_1_1Internal_1_1RectVertexCache_1_1Vertex.md)

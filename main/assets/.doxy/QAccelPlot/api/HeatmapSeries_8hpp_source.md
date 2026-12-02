@@ -113,7 +113,7 @@ protected:
     InspectionDataPoint inspectionDataPointAt(const QPointF& position) const override;
     DataRanges computeDataRanges() const override;
     void onAxisScaleChanged() override;
-    std::optional<ValueSpan> scanValueRange() const override;
+    void collectColorValues(ColorValueRange& range) const override;
 
 private:
     struct Extent {

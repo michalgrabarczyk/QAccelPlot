@@ -2618,6 +2618,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#function-collectcolorvalues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function collectColorValues
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#function-computedataranges" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2732,17 +2743,6 @@
     <span class="md-ellipsis">
       
         function recordInspectionSupported
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#function-scanvaluerange" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        function scanValueRange
       
     </span>
   </a>
@@ -3601,6 +3601,10 @@
 <td style="text-align: left;"><a href="#function-applydatapoints"><strong>applyDataPoints</strong></a> (<a href="../structQAccelPlot_1_1PlotSeries_1_1DataPointInput/"><strong>DataPointInput</strong></a> &amp;&amp; input) override<br><em>Applies new (position, value) bars, animating to them when a transition is enabled.</em></td>
 </tr>
 <tr>
+<td style="text-align: right;">virtual void</td>
+<td style="text-align: left;"><a href="#function-collectcolorvalues"><strong>collectColorValues</strong></a> (<a href="../classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange/"><strong>ColorValueRange</strong></a> &amp; range) override const<br><em>Passes the</em> <code>colorSource</code> <em>value of every bar to__range</em> <em>while a colormap is assigned.</em></td>
+</tr>
+<tr>
 <td style="text-align: right;">virtual <a href="../structQAccelPlot_1_1PlotSeries_1_1DataRanges/"><strong>DataRanges</strong></a></td>
 <td style="text-align: left;"><a href="#function-computedataranges"><strong>computeDataRanges</strong></a> () override const<br><em>Scans the records for their extents. The default implementation scans the data points.</em></td>
 </tr>
@@ -3645,10 +3649,6 @@
 <td style="text-align: left;"><a href="#function-recordinspectionsupported"><strong>recordInspectionSupported</strong></a> () override const<br><em>Returns true: bars are inspected as records.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual std::optional&lt; <a href="../structQAccelPlot_1_1ColormappedSeries_1_1ValueSpan/"><strong>ValueSpan</strong></a> &gt;</td>
-<td style="text-align: left;"><a href="#function-scanvaluerange"><strong>scanValueRange</strong></a> () override const<br><em>Returns the span of the finite</em> <code>colorSource</code> <em>values while a colormap is assigned.</em></td>
-</tr>
-<tr>
 <td style="text-align: right;">virtual bool</td>
 <td style="text-align: left;"><a href="#function-supportseffect"><strong>supportsEffect</strong></a> (const <a href="../classQAccelPlot_1_1SeriesEffect/"><strong>SeriesEffect</strong></a> &amp; effect) override const<br><em>Returns</em> <code>true</code> <em>for</em><code>Glow</code> <em>.</em></td>
 </tr>
@@ -3673,12 +3673,12 @@
 <td style="text-align: left;"><a href="../classQAccelPlot_1_1ColormappedSeries/#function-colormappedseries"><strong>ColormappedSeries</strong></a> (<a href="../structQAccelPlot_1_1DataPointStore_1_1Layout/"><strong>DataPointStore::Layout</strong></a> layout, <a href="../structQAccelPlot_1_1PlotSeries_1_1DataPointWording/"><strong>DataPointWording</strong></a> wording, QQuickItem * parent) <br><em>Creates a series whose data points have</em> <em>layout</em> _;_<em>wording</em> <em>names them in warnings.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">const std::vector&lt; <a href="../structQAccelPlot_1_1GradientStopData/"><strong>GradientStopData</strong></a> &gt; &amp;</td>
-<td style="text-align: left;"><a href="../classQAccelPlot_1_1ColormappedSeries/#function-colorstops"><strong>colorStops</strong></a> () const<br><em>Returns the ramp stops of the colormap, empty without one.</em></td>
+<td style="text-align: right;">virtual void</td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1ColormappedSeries/#function-collectcolorvalues"><strong>collectColorValues</strong></a> (<a href="../classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange/"><strong>ColorValueRange</strong></a> &amp; range) const<br><em>Passes every color value of the series to</em> <em>range</em> <em>. Default: none.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual std::optional&lt; <a href="../structQAccelPlot_1_1ColormappedSeries_1_1ValueSpan/"><strong>ValueSpan</strong></a> &gt;</td>
-<td style="text-align: left;"><a href="../classQAccelPlot_1_1ColormappedSeries/#function-scanvaluerange"><strong>scanValueRange</strong></a> () const<br><em>Returns the span of the finite values, or</em> <code>std::nullopt</code> <em>when there is none. Default: none.</em></td>
+<td style="text-align: right;">const std::vector&lt; <a href="../structQAccelPlot_1_1GradientStopData/"><strong>GradientStopData</strong></a> &gt; &amp;</td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1ColormappedSeries/#function-colorstops"><strong>colorStops</strong></a> () const<br><em>Returns the ramp stops of the colormap, empty without one.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
@@ -3878,7 +3878,7 @@
 <p>Set <code>antialiasing</code> to smooth edges that fall between pixels. It is off by default because bars that touch, such as histogram bins, then show faint seams.</p>
 <p>**
 **</p>
-<p>Assign a <code>colormap</code> to color each bar by <code>colorSource:</code> its <code>value</code>, or its <code>position</code>. The position of a ranged bar is the middle of its edges as the colormap places them, and <code>barOffset</code> does not apply. A colormap with at least two stops overrides <code>color</code> and the category colors, and <code>hoverColor</code> still marks the hovered bar. Values outside the value range take the color at its nearer end. A bar whose source the colormap cannot map, such as a non-positive one under <code>Colormap::logScale</code>, keeps <code>color</code> or its category color. Under <code>logScale</code>, an unset bound resolved from such a bar is not positive, so every bar keeps its color; set <code>Colormap::min</code> above zero. Bars can be histogram bins colored by their bin, with a <code>ColorBar</code> or the position axis as the key:</p>
+<p>Assign a <code>colormap</code> to color each bar by <code>colorSource:</code> its <code>value</code>, or its <code>position</code>. The position of a ranged bar is the middle of its edges as the colormap places them, and <code>barOffset</code> does not apply. A colormap with at least two stops overrides <code>color</code> and the category colors, and <code>hoverColor</code> still marks the hovered bar. Values outside the value range take the color at its nearer end. A bar whose source the colormap cannot map, such as a non-positive one under <code>Colormap::logScale</code>, keeps <code>color</code> or its category color, and does not count toward an unset bound of the value range. Bars can be histogram bins colored by their bin, with a <code>ColorBar</code> or the position axis as the key:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">QAccelPlot</span><span class="p">.</span><span class="n">BarSeries</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="nl">orientation</span><span class="p">:</span><span class="w"> </span><span class="n">Qt</span><span class="p">.</span><span class="n">Horizontal</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="nl">colorSource</span><span class="p">:</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="p">.</span><span class="n">BarSeries</span><span class="p">.</span><span class="n">Position</span>
@@ -4523,9 +4523,19 @@
 <p>Implements <a href="../classQAccelPlot_1_1PlotSeries/#function-applydatapoints"><em>QAccelPlot::PlotSeries::applyDataPoints</em></a></p>
 <hr>
 
+<h3 id="function-collectcolorvalues">function collectColorValues<a class="headerlink" href="#function-collectcolorvalues" title="Permanent link">&para;</a></h3>
+<p><em>Passes the</em> <code>colorSource</code> <em>value of every bar to__range</em> <em>while a colormap is assigned.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-85-1" name="__codelineno-85-1" href="#__codelineno-85-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">BarSeries</span><span class="o">::</span><span class="n">collectColorValues</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-85-2" name="__codelineno-85-2" href="#__codelineno-85-2"></a><span class="w">    </span><span class="n">ColorValueRange</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">range</span>
+<a id="__codelineno-85-3" name="__codelineno-85-3" href="#__codelineno-85-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
+</code></pre></div></p>
+<p>Ranged bars pass both edges for <code>Position</code>. Bars with a missing position or value pass nothing. </p>
+<p>Implements <a href="../classQAccelPlot_1_1ColormappedSeries/#function-collectcolorvalues"><em>QAccelPlot::ColormappedSeries::collectColorValues</em></a></p>
+<hr>
+
 <h3 id="function-computedataranges">function computeDataRanges<a class="headerlink" href="#function-computedataranges" title="Permanent link">&para;</a></h3>
 <p><em>Scans the records for their extents. The default implementation scans the data points.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-85-1" name="__codelineno-85-1" href="#__codelineno-85-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">DataRanges</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">BarSeries</span><span class="o">::</span><span class="n">computeDataRanges</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-86-1" name="__codelineno-86-1" href="#__codelineno-86-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">DataRanges</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">BarSeries</span><span class="o">::</span><span class="n">computeDataRanges</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <p>Called when a data range is read after <code>invalidateDataRanges()</code>, so a series that nothing asks for its range never scans. </p>
 <p>Implements <a href="../classQAccelPlot_1_1PlotSeries/#function-computedataranges"><em>QAccelPlot::PlotSeries::computeDataRanges</em></a></p>
@@ -4533,88 +4543,80 @@
 
 <h3 id="function-datapointextents">function dataPointExtents<a class="headerlink" href="#function-datapointextents" title="Permanent link">&para;</a></h3>
 <p><em>Returns the extents bar</em> <em>index</em> <em>adds to the data ranges, as</em><code>computeDataRanges()</code> <em>includes them.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-86-1" name="__codelineno-86-1" href="#__codelineno-86-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">Extents</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">BarSeries</span><span class="o">::</span><span class="n">dataPointExtents</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-86-2" name="__codelineno-86-2" href="#__codelineno-86-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">index</span>
-<a id="__codelineno-86-3" name="__codelineno-86-3" href="#__codelineno-86-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-87-1" name="__codelineno-87-1" href="#__codelineno-87-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">Extents</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">BarSeries</span><span class="o">::</span><span class="n">dataPointExtents</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-87-2" name="__codelineno-87-2" href="#__codelineno-87-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">index</span>
+<a id="__codelineno-87-3" name="__codelineno-87-3" href="#__codelineno-87-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <p>Implements <a href="../classQAccelPlot_1_1PlotSeries/#function-datapointextents"><em>QAccelPlot::PlotSeries::dataPointExtents</em></a></p>
 <hr>
 
 <h3 id="function-datapointvaluecount">function dataPointValueCount<a class="headerlink" href="#function-datapointvaluecount" title="Permanent link">&para;</a></h3>
 <p><em>Returns 2:</em> <code>setData()</code> <em>and</em><code>setDataF()</code> <em>take (position, value) bars, whatever the current layout.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-87-1" name="__codelineno-87-1" href="#__codelineno-87-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">BarSeries</span><span class="o">::</span><span class="n">dataPointValueCount</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-88-1" name="__codelineno-88-1" href="#__codelineno-88-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">BarSeries</span><span class="o">::</span><span class="n">dataPointValueCount</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <p>Implements <a href="../classQAccelPlot_1_1PlotSeries/#function-datapointvaluecount"><em>QAccelPlot::PlotSeries::dataPointValueCount</em></a></p>
 <hr>
 
 <h3 id="function-hoverenterevent">function hoverEnterEvent<a class="headerlink" href="#function-hoverenterevent" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-88-1" name="__codelineno-88-1" href="#__codelineno-88-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">BarSeries</span><span class="o">::</span><span class="n">hoverEnterEvent</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-88-2" name="__codelineno-88-2" href="#__codelineno-88-2"></a><span class="w">    </span><span class="n">QHoverEvent</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">event</span>
-<a id="__codelineno-88-3" name="__codelineno-88-3" href="#__codelineno-88-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
-</code></pre></div>
-<hr>
-
-<h3 id="function-hoverleaveevent">function hoverLeaveEvent<a class="headerlink" href="#function-hoverleaveevent" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-89-1" name="__codelineno-89-1" href="#__codelineno-89-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">BarSeries</span><span class="o">::</span><span class="n">hoverLeaveEvent</span><span class="w"> </span><span class="p">(</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-89-1" name="__codelineno-89-1" href="#__codelineno-89-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">BarSeries</span><span class="o">::</span><span class="n">hoverEnterEvent</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-89-2" name="__codelineno-89-2" href="#__codelineno-89-2"></a><span class="w">    </span><span class="n">QHoverEvent</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">event</span>
 <a id="__codelineno-89-3" name="__codelineno-89-3" href="#__codelineno-89-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <hr>
 
-<h3 id="function-hovermoveevent">function hoverMoveEvent<a class="headerlink" href="#function-hovermoveevent" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-90-1" name="__codelineno-90-1" href="#__codelineno-90-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">BarSeries</span><span class="o">::</span><span class="n">hoverMoveEvent</span><span class="w"> </span><span class="p">(</span>
+<h3 id="function-hoverleaveevent">function hoverLeaveEvent<a class="headerlink" href="#function-hoverleaveevent" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-90-1" name="__codelineno-90-1" href="#__codelineno-90-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">BarSeries</span><span class="o">::</span><span class="n">hoverLeaveEvent</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-90-2" name="__codelineno-90-2" href="#__codelineno-90-2"></a><span class="w">    </span><span class="n">QHoverEvent</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">event</span>
 <a id="__codelineno-90-3" name="__codelineno-90-3" href="#__codelineno-90-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <hr>
 
+<h3 id="function-hovermoveevent">function hoverMoveEvent<a class="headerlink" href="#function-hovermoveevent" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-91-1" name="__codelineno-91-1" href="#__codelineno-91-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">BarSeries</span><span class="o">::</span><span class="n">hoverMoveEvent</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-91-2" name="__codelineno-91-2" href="#__codelineno-91-2"></a><span class="w">    </span><span class="n">QHoverEvent</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">event</span>
+<a id="__codelineno-91-3" name="__codelineno-91-3" href="#__codelineno-91-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
+</code></pre></div>
+<hr>
+
 <h3 id="function-inspectionrecord">function inspectionRecord<a class="headerlink" href="#function-inspectionrecord" title="Permanent link">&para;</a></h3>
 <p><em>Returns the bar at</em> <em>index</em> <em>with its position, value, and category.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-91-1" name="__codelineno-91-1" href="#__codelineno-91-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">InspectionRecord</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">BarSeries</span><span class="o">::</span><span class="n">inspectionRecord</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-91-2" name="__codelineno-91-2" href="#__codelineno-91-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">index</span>
-<a id="__codelineno-91-3" name="__codelineno-91-3" href="#__codelineno-91-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-92-1" name="__codelineno-92-1" href="#__codelineno-92-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">InspectionRecord</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">BarSeries</span><span class="o">::</span><span class="n">inspectionRecord</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-92-2" name="__codelineno-92-2" href="#__codelineno-92-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">index</span>
+<a id="__codelineno-92-3" name="__codelineno-92-3" href="#__codelineno-92-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <p>Implements <a href="../classQAccelPlot_1_1PlotSeries/#function-inspectionrecord"><em>QAccelPlot::PlotSeries::inspectionRecord</em></a></p>
 <hr>
 
 <h3 id="function-inspectionrecordat">function inspectionRecordAt<a class="headerlink" href="#function-inspectionrecordat" title="Permanent link">&para;</a></h3>
 <p><em>Returns the bar drawn at the series-local</em> <em>position</em> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-92-1" name="__codelineno-92-1" href="#__codelineno-92-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">InspectionRecord</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">BarSeries</span><span class="o">::</span><span class="n">inspectionRecordAt</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-92-2" name="__codelineno-92-2" href="#__codelineno-92-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QPointF</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">position</span>
-<a id="__codelineno-92-3" name="__codelineno-92-3" href="#__codelineno-92-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-93-1" name="__codelineno-93-1" href="#__codelineno-93-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">InspectionRecord</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">BarSeries</span><span class="o">::</span><span class="n">inspectionRecordAt</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-93-2" name="__codelineno-93-2" href="#__codelineno-93-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QPointF</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">position</span>
+<a id="__codelineno-93-3" name="__codelineno-93-3" href="#__codelineno-93-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <p>Implements <a href="../classQAccelPlot_1_1PlotSeries/#function-inspectionrecordat"><em>QAccelPlot::PlotSeries::inspectionRecordAt</em></a></p>
 <hr>
 
 <h3 id="function-onaxisscalechanged">function onAxisScaleChanged<a class="headerlink" href="#function-onaxisscalechanged" title="Permanent link">&para;</a></h3>
 <p><em>Repaints with the coordinates mapped for the new scale.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-93-1" name="__codelineno-93-1" href="#__codelineno-93-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">BarSeries</span><span class="o">::</span><span class="n">onAxisScaleChanged</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-94-1" name="__codelineno-94-1" href="#__codelineno-94-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">BarSeries</span><span class="o">::</span><span class="n">onAxisScaleChanged</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div></p>
 <p>Implements <a href="../classQAccelPlot_1_1PlotSeries/#function-onaxisscalechanged"><em>QAccelPlot::PlotSeries::onAxisScaleChanged</em></a></p>
 <hr>
 
 <h3 id="function-ondatapointschanged">function onDataPointsChanged<a class="headerlink" href="#function-ondatapointschanged" title="Permanent link">&para;</a></h3>
 <p><em>Refreshes the vertices, the hover index, the count, and the value range after the bars changed.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-94-1" name="__codelineno-94-1" href="#__codelineno-94-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">BarSeries</span><span class="o">::</span><span class="n">onDataPointsChanged</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-94-2" name="__codelineno-94-2" href="#__codelineno-94-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">DataUpdate</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">dataUpdate</span>
-<a id="__codelineno-94-3" name="__codelineno-94-3" href="#__codelineno-94-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-95-1" name="__codelineno-95-1" href="#__codelineno-95-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">BarSeries</span><span class="o">::</span><span class="n">onDataPointsChanged</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-95-2" name="__codelineno-95-2" href="#__codelineno-95-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">DataUpdate</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">dataUpdate</span>
+<a id="__codelineno-95-3" name="__codelineno-95-3" href="#__codelineno-95-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div></p>
 <p>Implements <a href="../classQAccelPlot_1_1PlotSeries/#function-ondatapointschanged"><em>QAccelPlot::PlotSeries::onDataPointsChanged</em></a></p>
 <hr>
 
 <h3 id="function-recordinspectionsupported">function recordInspectionSupported<a class="headerlink" href="#function-recordinspectionsupported" title="Permanent link">&para;</a></h3>
 <p><em>Returns true: bars are inspected as records.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-95-1" name="__codelineno-95-1" href="#__codelineno-95-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">BarSeries</span><span class="o">::</span><span class="n">recordInspectionSupported</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-96-1" name="__codelineno-96-1" href="#__codelineno-96-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">BarSeries</span><span class="o">::</span><span class="n">recordInspectionSupported</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <p>Implements <a href="../classQAccelPlot_1_1PlotSeries/#function-recordinspectionsupported"><em>QAccelPlot::PlotSeries::recordInspectionSupported</em></a></p>
-<hr>
-
-<h3 id="function-scanvaluerange">function scanValueRange<a class="headerlink" href="#function-scanvaluerange" title="Permanent link">&para;</a></h3>
-<p><em>Returns the span of the finite</em> <code>colorSource</code> <em>values while a colormap is assigned.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-96-1" name="__codelineno-96-1" href="#__codelineno-96-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">ValueSpan</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">BarSeries</span><span class="o">::</span><span class="n">scanValueRange</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
-</code></pre></div></p>
-<p>Ranged bars contribute both edges for <code>Position</code>. </p>
-<p>Implements <a href="../classQAccelPlot_1_1ColormappedSeries/#function-scanvaluerange"><em>QAccelPlot::ColormappedSeries::scanValueRange</em></a></p>
 <hr>
 
 <h3 id="function-supportseffect">function supportsEffect<a class="headerlink" href="#function-supportseffect" title="Permanent link">&para;</a></h3>

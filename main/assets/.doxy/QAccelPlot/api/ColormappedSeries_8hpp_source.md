@@ -22,7 +22,8 @@
 #include <QMetaObject>
 #include <QPointer>
 
-#include <optional>
+#include <cstddef>
+#include <limits>
 #include <vector>
 
 namespace QAccelPlot {
@@ -49,14 +50,26 @@ signals:
     void valueRangeChanged();
 
 protected:
-    struct ValueSpan {
-        qreal min; 
-        qreal max; 
+    class ColorValueRange {
+    public:
+        explicit ColorValueRange(bool logScale);
+
+        void include(double value);
+        void include(const float* values, std::size_t count, std::size_t stride = 1);
+
+        [[nodiscard]] bool isEmpty() const;
+        [[nodiscard]] double min() const;
+        [[nodiscard]] double max() const;
+
+    private:
+        double lowest_;
+        double min_{std::numeric_limits<double>::max()};
+        double max_{std::numeric_limits<double>::lowest()};
     };
 
     ColormappedSeries(DataPointStore::Layout layout, DataPointWording wording, QQuickItem* parent);
 
-    virtual std::optional<ValueSpan> scanValueRange() const;
+    virtual void collectColorValues(ColorValueRange& range) const;
     void updateValueRange();
     const std::vector<GradientStopData>& colorStops() const;
 

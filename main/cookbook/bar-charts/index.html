@@ -1848,8 +1848,7 @@ are ranged. <a href="../histograms/">Histograms</a> are drawn this way.</p>
 <li>Values outside the range take the color at its nearer end.</li>
 <li><code>barOffset</code> does not move a bar's position on the colormap.</li>
 <li>Under <code>logScale: true</code>, a bar at or below zero keeps <code>color</code> or its
-  category color. If an unset bound resolves from such a bar, the range is not
-  positive and every bar keeps its color; set <code>min</code> above zero.</li>
+  category color and doesn't count toward an unset bound.</li>
 <li>A <a href="../point-clouds/#show-a-color-bar"><code>ColorBar</code></a> keys the series. To key a
   heatmap with a histogram of its values instead, see
   <a href="../histograms/#use-a-histogram-as-a-color-bar">Use a histogram as a color bar</a>.</li>

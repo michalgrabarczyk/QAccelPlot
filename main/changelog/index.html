@@ -2249,6 +2249,8 @@
   compared unequal both ways, breaking the batch renderer's ordering.</li>
 <li>A <code>HeatmapSeries</code> with a <code>logScale</code> colormap and an unset bound keeps drawing
   its positive cells when other cells are at or below zero.</li>
+<li>A <code>PointCloud</code> or <code>BarSeries</code> with a <code>logScale</code> colormap and an unset bound
+  keeps coloring its positive points or bars when others are at or below zero.</li>
 <li><code>BarSeries.setDataPointCategories()</code> no longer corrupts memory when called
   from a transition's <code>onRunningChanged</code> as new bars are set.</li>
 <li>Translucent <code>GradientFill</code>, <code>GradientStroke</code>, and colormap colors no longer

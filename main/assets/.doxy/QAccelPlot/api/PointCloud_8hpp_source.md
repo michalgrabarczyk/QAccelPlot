@@ -111,7 +111,7 @@ protected:
     bool supportsEffect(const SeriesEffect& effect) const override;
     void onAxisScaleChanged() override;
     void onDataPointsChanged(const DataUpdate& dataUpdate) override;
-    std::optional<ValueSpan> scanValueRange() const override;
+    void collectColorValues(ColorValueRange& range) const override;
 
 private:
     struct Points {

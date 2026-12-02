@@ -580,7 +580,7 @@
     <member refid="classQAccelPlot_1_1BarSeries_1a7ff0566eeeda686d7918f9a18ace0afa" kind="function"><name>dataPointExtents</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a5d395ec9c2c75674189e2a5b4c286e63" kind="function"><name>supportsEffect</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a009a971558b9d8ef7b12b64a141c54c8" kind="function"><name>onDataPointsChanged</name></member>
-    <member refid="classQAccelPlot_1_1BarSeries_1a1499c326d07508041640efc8f9db2b3b" kind="function"><name>scanValueRange</name></member>
+    <member refid="classQAccelPlot_1_1BarSeries_1a5e3a2d05c751f4ac3cd7ba34bdea8095" kind="function"><name>collectColorValues</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a65a8689b1b1e4a5ccf9d5e82595d7edd" kind="function"><name>validateReplacedBar</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a4def0313e73bb13277a10cd6ad1d2951" kind="function"><name>replaceBar</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a1b56dc06ba4b62a26f77efa99e459c51" kind="function"><name>onCategoriesChanged</name></member>
@@ -998,7 +998,7 @@
     <member refid="classQAccelPlot_1_1ColormappedSeries_1ad5bba208d43eda6cc52679e6950ef911" kind="signal"><name>colormapChanged</name></member>
     <member refid="classQAccelPlot_1_1ColormappedSeries_1a22543380a1617e9003d11bc860fa461e" kind="signal"><name>valueRangeChanged</name></member>
     <member refid="classQAccelPlot_1_1ColormappedSeries_1a3d2ebd74bfcb9bc7df347450b5f487e7" kind="function"><name>ColormappedSeries</name></member>
-    <member refid="classQAccelPlot_1_1ColormappedSeries_1a93c65bb18a806ef7a45bd6c078d3b36a" kind="function"><name>scanValueRange</name></member>
+    <member refid="classQAccelPlot_1_1ColormappedSeries_1ac276a86cd0c99d2cd9861ff854d8a561" kind="function"><name>collectColorValues</name></member>
     <member refid="classQAccelPlot_1_1ColormappedSeries_1af60a985b12edcd00f04554ab3124773b" kind="function"><name>updateValueRange</name></member>
     <member refid="classQAccelPlot_1_1ColormappedSeries_1a1b38f2b97e22924388e036b5fa0bb66c" kind="function"><name>colorStops</name></member>
     <member refid="classQAccelPlot_1_1ColormappedSeries_1acfa36c2c7ba47e80251cd042f71b7e11" kind="function"><name>onColormapUpdated</name></member>
@@ -1068,6 +1068,17 @@
     <member refid="classQAccelPlot_1_1Colors_1a25cce867ba698c74e9999e474c4a7caf" kind="function"><name>Colors</name></member>
     <member refid="classQAccelPlot_1_1Colors_1a959bfb29a6393e5253b6ffb025683cb9" kind="function"><name>dark</name></member>
     <member refid="classQAccelPlot_1_1Colors_1a1a13fcfe973997e4f76c28990cca20e0" kind="function"><name>light</name></member>
+  </compound>
+  <compound refid="classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange" kind="class"><name>QAccelPlot::ColormappedSeries::ColorValueRange</name>
+    <member refid="classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange_1acc25522ecb88b1ec58a77478c11bcc3f" kind="variable"><name>lowest_</name></member>
+    <member refid="classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange_1a6662c1377e75dceca6e61d8825f03428" kind="variable"><name>min_</name></member>
+    <member refid="classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange_1afeb53579764cedb487352f18c387d95a" kind="variable"><name>max_</name></member>
+    <member refid="classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange_1ae0198d9b71cfce7a384823cb4991ea8b" kind="function"><name>ColorValueRange</name></member>
+    <member refid="classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange_1a071ab6515e885745c6f066e8190e330b" kind="function"><name>include</name></member>
+    <member refid="classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange_1adb5e4af6a7c709ec84800f48a81e3586" kind="function"><name>include</name></member>
+    <member refid="classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange_1a12e7cddcc92730d7930e50eb015aa89c" kind="function"><name>isEmpty</name></member>
+    <member refid="classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange_1acd7bbec95ad63c9090f6977721ba19ac" kind="function"><name>min</name></member>
+    <member refid="classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange_1a86674d5a86a1a570fac03ae6402e6536" kind="function"><name>max</name></member>
   </compound>
   <compound refid="structQAccelPlot_1_1DataPointStore_1_1Compacted" kind="struct"><name>QAccelPlot::DataPointStore::Compacted</name>
     <member refid="structQAccelPlot_1_1DataPointStore_1_1Compacted_1a5c597ff15a01a664a7e0491358d7b091" kind="variable"><name>precise</name></member>
@@ -1949,7 +1960,7 @@
     <member refid="classQAccelPlot_1_1HeatmapSeries_1ab41d3c91d98485afbca3aea726a99553" kind="function"><name>inspectionDataPointAt</name></member>
     <member refid="classQAccelPlot_1_1HeatmapSeries_1ac08dc247e883c1439e2983f74461da56" kind="function"><name>computeDataRanges</name></member>
     <member refid="classQAccelPlot_1_1HeatmapSeries_1a31f7895f7ba1a6ee03d3e2c5a58820e0" kind="function"><name>onAxisScaleChanged</name></member>
-    <member refid="classQAccelPlot_1_1HeatmapSeries_1a2aba152846d3d341118262ebfc82d6ef" kind="function"><name>scanValueRange</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapSeries_1aeb46082cab360c7c7df266f4ab7a77c8" kind="function"><name>collectColorValues</name></member>
     <member refid="classQAccelPlot_1_1HeatmapSeries_1a605bd9dfc0546fed73a6efba9f763194" kind="function"><name>resolvedExtent</name></member>
     <member refid="classQAccelPlot_1_1HeatmapSeries_1a4f46fb2e4b3961ed187b6572ce80ed86" kind="function"><name>xDimension</name></member>
     <member refid="classQAccelPlot_1_1HeatmapSeries_1aa9d761ca26600160b460da7bd58c8987" kind="function"><name>yDimension</name></member>
@@ -3330,7 +3341,7 @@
     <member refid="classQAccelPlot_1_1PointCloud_1aed53c65312b4b7e09789ccb7ab354f1f" kind="function"><name>supportsEffect</name></member>
     <member refid="classQAccelPlot_1_1PointCloud_1a7c2ecabe80870f75863ba1705b4f82cb" kind="function"><name>onAxisScaleChanged</name></member>
     <member refid="classQAccelPlot_1_1PointCloud_1ac39e9a2754413eb78712a70dd6859eec" kind="function"><name>onDataPointsChanged</name></member>
-    <member refid="classQAccelPlot_1_1PointCloud_1a8d0f77d90255e670a1200969deeb6535" kind="function"><name>scanValueRange</name></member>
+    <member refid="classQAccelPlot_1_1PointCloud_1a0ca1d71c53ac9eff996625d4d073d64b" kind="function"><name>collectColorValues</name></member>
     <member refid="classQAccelPlot_1_1PointCloud_1a08ede2666d5ef51c06995bb9eadc20a5" kind="function"><name>hasValues</name></member>
     <member refid="classQAccelPlot_1_1PointCloud_1a8158b3b0c19709dc6dbb029bef8bf15b" kind="function"><name>validateValues</name></member>
     <member refid="classQAccelPlot_1_1PointCloud_1a2fe50df8d683c596c10fdf82caf35907" kind="function"><name>applyData</name></member>
@@ -4216,10 +4227,6 @@
   <compound refid="structQAccelPlot_1_1Internal_1_1ValueRange" kind="struct"><name>QAccelPlot::Internal::ValueRange</name>
     <member refid="structQAccelPlot_1_1Internal_1_1ValueRange_1a9f8e5b0289cb8f681b6cc22b7eae893d" kind="variable"><name>min</name></member>
     <member refid="structQAccelPlot_1_1Internal_1_1ValueRange_1a3eed5cece7c984ad289f63a1b74ecfc7" kind="variable"><name>max</name></member>
-  </compound>
-  <compound refid="structQAccelPlot_1_1ColormappedSeries_1_1ValueSpan" kind="struct"><name>QAccelPlot::ColormappedSeries::ValueSpan</name>
-    <member refid="structQAccelPlot_1_1ColormappedSeries_1_1ValueSpan_1a6a6d5d41faceedd98ffa162262d1d40d" kind="variable"><name>min</name></member>
-    <member refid="structQAccelPlot_1_1ColormappedSeries_1_1ValueSpan_1a3f942dae662ddcaf7d13a214e2af7b8c" kind="variable"><name>max</name></member>
   </compound>
   <compound refid="structQAccelPlot_1_1BandMaterial_1_1Vertex" kind="struct"><name>QAccelPlot::BandMaterial::Vertex</name>
     <member refid="structQAccelPlot_1_1BandMaterial_1_1Vertex_1a9ee095d7a6c9706758b1f3752d5d4e7f" kind="variable"><name>id</name></member>

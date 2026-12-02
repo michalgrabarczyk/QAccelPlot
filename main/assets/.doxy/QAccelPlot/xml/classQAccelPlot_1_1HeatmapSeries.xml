@@ -1075,21 +1075,25 @@
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="221" column="10"/>
       </memberdef>
-      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1a2aba152846d3d341118262ebfc82d6ef" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="virtual">
-        <type>std::optional&lt; <ref refid="structQAccelPlot_1_1ColormappedSeries_1_1ValueSpan" kindref="compound">ValueSpan</ref> &gt;</type>
-        <definition>std::optional&lt; ValueSpan &gt; QAccelPlot::HeatmapSeries::scanValueRange</definition>
-        <argsstring>() const override</argsstring>
-        <name>scanValueRange</name>
-        <qualifiedname>QAccelPlot::HeatmapSeries::scanValueRange</qualifiedname>
-        <reimplements refid="classQAccelPlot_1_1ColormappedSeries_1a93c65bb18a806ef7a45bd6c078d3b36a">scanValueRange</reimplements>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1aeb46082cab360c7c7df266f4ab7a77c8" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapSeries::collectColorValues</definition>
+        <argsstring>(ColorValueRange &amp;range) const override</argsstring>
+        <name>collectColorValues</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::collectColorValues</qualifiedname>
+        <reimplements refid="classQAccelPlot_1_1ColormappedSeries_1ac276a86cd0c99d2cd9861ff854d8a561">collectColorValues</reimplements>
+        <param>
+          <type><ref refid="classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange" kindref="compound">ColorValueRange</ref> &amp;</type>
+          <declname>range</declname>
+        </param>
         <briefdescription>
-<para>Returns the span of the finite cell values. </para>
+<para>Passes every cell value to <emphasis>range</emphasis>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="223" column="19"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="223" column="10"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -1448,6 +1452,7 @@
       <member refid="classQAccelPlot_1_1HeatmapSeries_1ad3f074956bc2221d402a56f92900b8e1" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>cellCount</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a2b7c72ad5f27d137041f32072744cb09" prot="protected" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>classBegin</name></member>
       <member refid="classQAccelPlot_1_1HeatmapSeries_1a1ee2abfc5e2f35f9bacde19e7952a7cd" prot="public" virt="virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>clearData</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1aeb46082cab360c7c7df266f4ab7a77c8" prot="protected" virt="virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>collectColorValues</name></member>
       <member refid="classQAccelPlot_1_1ColormappedSeries_1a6ef2f6fdd71790de760e68a0dde19725" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>colormap</name></member>
       <member refid="classQAccelPlot_1_1ColormappedSeries_1ac1cd2db41d45283715110df311c1b6b2" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>colormap</name></member>
       <member refid="classQAccelPlot_1_1ColormappedSeries_1ad5bba208d43eda6cc52679e6950ef911" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>colormapChanged</name></member>
@@ -1540,7 +1545,6 @@
       <member refid="classQAccelPlot_1_1HeatmapSeries_1a5ed95a47bfd0952bbf49444b75279f6c" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>rows</name></member>
       <member refid="classQAccelPlot_1_1HeatmapSeries_1abd31148506feeb574ed49ee6a4ba9d28" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>rows_</name></member>
       <member refid="classQAccelPlot_1_1HeatmapSeries_1aca4c110c68a8f64c63efc3577bec9a4e" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>rowsChanged</name></member>
-      <member refid="classQAccelPlot_1_1HeatmapSeries_1a2aba152846d3d341118262ebfc82d6ef" prot="protected" virt="virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>scanValueRange</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a25432e13204d35e8ab0d47e9b5bbc587" prot="protected" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>setAnimating</name></member>
       <member refid="classQAccelPlot_1_1HeatmapSeries_1a3f5b4773e1935b013e03a8c0fc8afe76" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>setBound</name></member>
       <member refid="classQAccelPlot_1_1ColormappedSeries_1af7024caaa6f96b3b9a00549b81b77b94" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>setColormap</name></member>

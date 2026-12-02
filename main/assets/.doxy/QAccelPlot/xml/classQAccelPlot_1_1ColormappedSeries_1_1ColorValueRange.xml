@@ -1,0 +1,185 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange" kind="class" language="C++" prot="protected">
+    <compoundname>QAccelPlot::ColormappedSeries::ColorValueRange</compoundname>
+    <includes local="no">ColormappedSeries.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange_1acc25522ecb88b1ec58a77478c11bcc3f" prot="private" static="no" mutable="no">
+        <type>double</type>
+        <definition>double QAccelPlot::ColormappedSeries::ColorValueRange::lowest_</definition>
+        <argsstring></argsstring>
+        <name>lowest_</name>
+        <qualifiedname>QAccelPlot::ColormappedSeries::ColorValueRange::lowest_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/ColormappedSeries.hpp" line="85" column="16" bodyfile="QAccelPlot/src/QAccelPlot/series/ColormappedSeries.hpp" bodystart="85" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange_1a6662c1377e75dceca6e61d8825f03428" prot="private" static="no" mutable="no">
+        <type>double</type>
+        <definition>double QAccelPlot::ColormappedSeries::ColorValueRange::min_</definition>
+        <argsstring></argsstring>
+        <name>min_</name>
+        <qualifiedname>QAccelPlot::ColormappedSeries::ColorValueRange::min_</qualifiedname>
+        <initializer>{std::numeric_limits&lt;double&gt;<ref refid="classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange_1a86674d5a86a1a570fac03ae6402e6536" kindref="member">::max</ref>()}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/ColormappedSeries.hpp" line="86" column="16" bodyfile="QAccelPlot/src/QAccelPlot/series/ColormappedSeries.hpp" bodystart="86" bodyend="86"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange_1afeb53579764cedb487352f18c387d95a" prot="private" static="no" mutable="no">
+        <type>double</type>
+        <definition>double QAccelPlot::ColormappedSeries::ColorValueRange::max_</definition>
+        <argsstring></argsstring>
+        <name>max_</name>
+        <qualifiedname>QAccelPlot::ColormappedSeries::ColorValueRange::max_</qualifiedname>
+        <initializer>{std::numeric_limits&lt;double&gt;::lowest()}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/ColormappedSeries.hpp" line="87" column="16" bodyfile="QAccelPlot/src/QAccelPlot/series/ColormappedSeries.hpp" bodystart="87" bodyend="87"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange_1ae0198d9b71cfce7a384823cb4991ea8b" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>QAccelPlot::ColormappedSeries::ColorValueRange::ColorValueRange</definition>
+        <argsstring>(bool logScale)</argsstring>
+        <name>ColorValueRange</name>
+        <qualifiedname>QAccelPlot::ColormappedSeries::ColorValueRange::ColorValueRange</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>logScale</declname>
+        </param>
+        <briefdescription>
+<para>Creates an empty range for a colormap that is logarithmic when <emphasis>logScale</emphasis> is set. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/ColormappedSeries.hpp" line="68" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange_1a071ab6515e885745c6f066e8190e330b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::ColormappedSeries::ColorValueRange::include</definition>
+        <argsstring>(double value)</argsstring>
+        <name>include</name>
+        <qualifiedname>QAccelPlot::ColormappedSeries::ColorValueRange::include</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Widens the range to <emphasis>value</emphasis> when the colormap can map it. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/ColormappedSeries.hpp" line="71" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange_1adb5e4af6a7c709ec84800f48a81e3586" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::ColormappedSeries::ColorValueRange::include</definition>
+        <argsstring>(const float *values, std::size_t count, std::size_t stride=1)</argsstring>
+        <name>include</name>
+        <qualifiedname>QAccelPlot::ColormappedSeries::ColorValueRange::include</qualifiedname>
+        <param>
+          <type>const float *</type>
+          <declname>values</declname>
+        </param>
+        <param>
+          <type>std::size_t</type>
+          <declname>count</declname>
+        </param>
+        <param>
+          <type>std::size_t</type>
+          <declname>stride</declname>
+          <defval>1</defval>
+        </param>
+        <briefdescription>
+<para>Widens the range to each of <emphasis>count</emphasis> values, <emphasis>stride</emphasis> floats apart from <emphasis>values</emphasis> on. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Use it for values stored in one array: it scans them without a call per value. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/ColormappedSeries.hpp" line="75" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange_1a12e7cddcc92730d7930e50eb015aa89c" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool QAccelPlot::ColormappedSeries::ColorValueRange::isEmpty</definition>
+        <argsstring>() const</argsstring>
+        <name>isEmpty</name>
+        <qualifiedname>QAccelPlot::ColormappedSeries::ColorValueRange::isEmpty</qualifiedname>
+        <briefdescription>
+<para>Returns whether no value was included that the colormap can map. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/ColormappedSeries.hpp" line="78" column="15"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange_1acd7bbec95ad63c9090f6977721ba19ac" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>double</type>
+        <definition>double QAccelPlot::ColormappedSeries::ColorValueRange::min</definition>
+        <argsstring>() const</argsstring>
+        <name>min</name>
+        <qualifiedname>QAccelPlot::ColormappedSeries::ColorValueRange::min</qualifiedname>
+        <briefdescription>
+<para>Returns the smallest included value; only meaningful while not <computeroutput><ref refid="classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange_1a12e7cddcc92730d7930e50eb015aa89c" kindref="member">isEmpty()</ref></computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/ColormappedSeries.hpp" line="80" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange_1a86674d5a86a1a570fac03ae6402e6536" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>double</type>
+        <definition>double QAccelPlot::ColormappedSeries::ColorValueRange::max</definition>
+        <argsstring>() const</argsstring>
+        <name>max</name>
+        <qualifiedname>QAccelPlot::ColormappedSeries::ColorValueRange::max</qualifiedname>
+        <briefdescription>
+<para>Returns the largest included value; only meaningful while not <computeroutput><ref refid="classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange_1a12e7cddcc92730d7930e50eb015aa89c" kindref="member">isEmpty()</ref></computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/ColormappedSeries.hpp" line="82" column="17"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Smallest and largest color value the colormap can map, which unset bounds resolve to. </para>
+    </briefdescription>
+    <detaileddescription>
+<para><computeroutput><ref refid="classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange_1a071ab6515e885745c6f066e8190e330b" kindref="member">include()</ref></computeroutput> drops a value the colormap cannot map: a non-finite one, and under <computeroutput><ref refid="classQAccelPlot_1_1Colormap_1a827094e553427880c4490e3ee7cd1687" kindref="member">Colormap::logScale</ref></computeroutput> one below the smallest positive normal float. The shaders take the logarithm in single precision, and GPUs without subnormal support read subnormals as zero. </para>
+    </detaileddescription>
+    <location file="QAccelPlot/src/QAccelPlot/series/ColormappedSeries.hpp" line="65" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/ColormappedSeries.hpp" bodystart="65" bodyend="88"/>
+    <listofallmembers>
+      <member refid="classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange_1ae0198d9b71cfce7a384823cb4991ea8b" prot="public" virt="non-virtual"><scope>QAccelPlot::ColormappedSeries::ColorValueRange</scope><name>ColorValueRange</name></member>
+      <member refid="classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange_1a071ab6515e885745c6f066e8190e330b" prot="public" virt="non-virtual"><scope>QAccelPlot::ColormappedSeries::ColorValueRange</scope><name>include</name></member>
+      <member refid="classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange_1adb5e4af6a7c709ec84800f48a81e3586" prot="public" virt="non-virtual"><scope>QAccelPlot::ColormappedSeries::ColorValueRange</scope><name>include</name></member>
+      <member refid="classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange_1a12e7cddcc92730d7930e50eb015aa89c" prot="public" virt="non-virtual"><scope>QAccelPlot::ColormappedSeries::ColorValueRange</scope><name>isEmpty</name></member>
+      <member refid="classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange_1acc25522ecb88b1ec58a77478c11bcc3f" prot="private" virt="non-virtual"><scope>QAccelPlot::ColormappedSeries::ColorValueRange</scope><name>lowest_</name></member>
+      <member refid="classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange_1a86674d5a86a1a570fac03ae6402e6536" prot="public" virt="non-virtual"><scope>QAccelPlot::ColormappedSeries::ColorValueRange</scope><name>max</name></member>
+      <member refid="classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange_1afeb53579764cedb487352f18c387d95a" prot="private" virt="non-virtual"><scope>QAccelPlot::ColormappedSeries::ColorValueRange</scope><name>max_</name></member>
+      <member refid="classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange_1acd7bbec95ad63c9090f6977721ba19ac" prot="public" virt="non-virtual"><scope>QAccelPlot::ColormappedSeries::ColorValueRange</scope><name>min</name></member>
+      <member refid="classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange_1a6662c1377e75dceca6e61d8825f03428" prot="private" virt="non-virtual"><scope>QAccelPlot::ColormappedSeries::ColorValueRange</scope><name>min_</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

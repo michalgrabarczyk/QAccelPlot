@@ -23,7 +23,8 @@
 * `#include <QList>`
 * `#include <QMetaObject>`
 * `#include <QPointer>`
-* `#include <optional>`
+* `#include <cstddef>`
+* `#include <limits>`
 * `#include <vector>`
 
 

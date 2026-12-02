@@ -2260,6 +2260,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#function-collectcolorvalues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function collectColorValues
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#function-onaxisscalechanged" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2275,17 +2286,6 @@
     <span class="md-ellipsis">
       
         function onDataPointsChanged
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#function-scanvaluerange" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        function scanValueRange
       
     </span>
   </a>
@@ -3003,15 +3003,15 @@
 </tr>
 <tr>
 <td style="text-align: right;">virtual void</td>
+<td style="text-align: left;"><a href="#function-collectcolorvalues"><strong>collectColorValues</strong></a> (<a href="../classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange/"><strong>ColorValueRange</strong></a> &amp; range) override const<br><em>Passes every point value to</em> <em>range</em> <em>.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual void</td>
 <td style="text-align: left;"><a href="#function-onaxisscalechanged"><strong>onAxisScaleChanged</strong></a> () override<br><em>Rebuilds the hover index, because log dimensions map points differently.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">virtual void</td>
 <td style="text-align: left;"><a href="#function-ondatapointschanged"><strong>onDataPointsChanged</strong></a> (const <a href="../structQAccelPlot_1_1PlotSeries_1_1DataUpdate/"><strong>DataUpdate</strong></a> &amp; dataUpdate) override<br><em>Refreshes the hover index, the value range, and the count after the points changed.</em></td>
-</tr>
-<tr>
-<td style="text-align: right;">virtual std::optional&lt; <a href="../structQAccelPlot_1_1ColormappedSeries_1_1ValueSpan/"><strong>ValueSpan</strong></a> &gt;</td>
-<td style="text-align: left;"><a href="#function-scanvaluerange"><strong>scanValueRange</strong></a> () override const<br><em>Returns the span of the finite point values.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">virtual bool</td>
@@ -3034,12 +3034,12 @@
 <td style="text-align: left;"><a href="../classQAccelPlot_1_1ColormappedSeries/#function-colormappedseries"><strong>ColormappedSeries</strong></a> (<a href="../structQAccelPlot_1_1DataPointStore_1_1Layout/"><strong>DataPointStore::Layout</strong></a> layout, <a href="../structQAccelPlot_1_1PlotSeries_1_1DataPointWording/"><strong>DataPointWording</strong></a> wording, QQuickItem * parent) <br><em>Creates a series whose data points have</em> <em>layout</em> _;_<em>wording</em> <em>names them in warnings.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">const std::vector&lt; <a href="../structQAccelPlot_1_1GradientStopData/"><strong>GradientStopData</strong></a> &gt; &amp;</td>
-<td style="text-align: left;"><a href="../classQAccelPlot_1_1ColormappedSeries/#function-colorstops"><strong>colorStops</strong></a> () const<br><em>Returns the ramp stops of the colormap, empty without one.</em></td>
+<td style="text-align: right;">virtual void</td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1ColormappedSeries/#function-collectcolorvalues"><strong>collectColorValues</strong></a> (<a href="../classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange/"><strong>ColorValueRange</strong></a> &amp; range) const<br><em>Passes every color value of the series to</em> <em>range</em> <em>. Default: none.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual std::optional&lt; <a href="../structQAccelPlot_1_1ColormappedSeries_1_1ValueSpan/"><strong>ValueSpan</strong></a> &gt;</td>
-<td style="text-align: left;"><a href="../classQAccelPlot_1_1ColormappedSeries/#function-scanvaluerange"><strong>scanValueRange</strong></a> () const<br><em>Returns the span of the finite values, or</em> <code>std::nullopt</code> <em>when there is none. Default: none.</em></td>
+<td style="text-align: right;">const std::vector&lt; <a href="../structQAccelPlot_1_1GradientStopData/"><strong>GradientStopData</strong></a> &gt; &amp;</td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1ColormappedSeries/#function-colorstops"><strong>colorStops</strong></a> () const<br><em>Returns the ramp stops of the colormap, empty without one.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
@@ -3236,7 +3236,7 @@
 <p>Positions and values are uploaded as a single data texture; the vertex buffer depends only on the point count, so updating a cloud of constant size is one texture upload per frame. Methods whose names end in <code>F</code> take interleaved float XY pairs <code>[x0, y0, x1, y1, …]</code> and an optional value vector with one float per point. <code>postData()</code> may be called from any thread.</p>
 <p>**
 **</p>
-<p>Non-finite coordinates, and non-positive coordinates on a logarithmic axis, are kept in storage so indices stay stable, but they are not drawn, not hit-tested, and do not contribute to data ranges. A point with a non-finite value is drawn with the uniform <code>color</code>.</p>
+<p>Non-finite coordinates, and non-positive coordinates on a logarithmic axis, are kept in storage so indices stay stable, but they are not drawn, not hit-tested, and do not contribute to data ranges. A point with a non-finite value, or a value at or below zero under <code>Colormap::logScale</code>, is drawn with the uniform <code>color</code> and does not count toward an unset bound of the value range.</p>
 <p>**
 **</p>
 <p><code>enterTransition</code> animates added points, <code>updateTransition</code> kept points, and <code>exitTransition</code> removed points, matched by index; a staggered transition follows the point order, so sort the points to sweep across the plot. With a <code>MorphTransition</code>, kept points move to their new position, and their values, when the old and the new points both have them, change with them. <code>count</code>, <code>pointAt()</code>, <code>valueAt()</code>, the data and value ranges, and inspection use the new data from the start of the animation, while hover picks the points as drawn. While a transition is enabled, <code>setValues()</code> animates as well and the <code>setDataF()</code> overloads store doubles. Replacing, clearing, or cancelling a transition skips to the new data; <code>clearData()</code> runs the exit transition.</p>
@@ -3652,27 +3652,29 @@
 <p>Implements <a href="../classQAccelPlot_1_1PlotSeries/#function-applydatapoints"><em>QAccelPlot::PlotSeries::applyDataPoints</em></a></p>
 <hr>
 
+<h3 id="function-collectcolorvalues">function collectColorValues<a class="headerlink" href="#function-collectcolorvalues" title="Permanent link">&para;</a></h3>
+<p><em>Passes every point value to</em> <em>range</em> <em>.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-54-1" name="__codelineno-54-1" href="#__codelineno-54-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloud</span><span class="o">::</span><span class="n">collectColorValues</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-54-2" name="__codelineno-54-2" href="#__codelineno-54-2"></a><span class="w">    </span><span class="n">ColorValueRange</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">range</span>
+<a id="__codelineno-54-3" name="__codelineno-54-3" href="#__codelineno-54-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
+</code></pre></div></p>
+<p>Implements <a href="../classQAccelPlot_1_1ColormappedSeries/#function-collectcolorvalues"><em>QAccelPlot::ColormappedSeries::collectColorValues</em></a></p>
+<hr>
+
 <h3 id="function-onaxisscalechanged">function onAxisScaleChanged<a class="headerlink" href="#function-onaxisscalechanged" title="Permanent link">&para;</a></h3>
 <p><em>Rebuilds the hover index, because log dimensions map points differently.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-54-1" name="__codelineno-54-1" href="#__codelineno-54-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloud</span><span class="o">::</span><span class="n">onAxisScaleChanged</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-55-1" name="__codelineno-55-1" href="#__codelineno-55-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloud</span><span class="o">::</span><span class="n">onAxisScaleChanged</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div></p>
 <p>Implements <a href="../classQAccelPlot_1_1PlotSeries/#function-onaxisscalechanged"><em>QAccelPlot::PlotSeries::onAxisScaleChanged</em></a></p>
 <hr>
 
 <h3 id="function-ondatapointschanged">function onDataPointsChanged<a class="headerlink" href="#function-ondatapointschanged" title="Permanent link">&para;</a></h3>
 <p><em>Refreshes the hover index, the value range, and the count after the points changed.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-55-1" name="__codelineno-55-1" href="#__codelineno-55-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloud</span><span class="o">::</span><span class="n">onDataPointsChanged</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-55-2" name="__codelineno-55-2" href="#__codelineno-55-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">DataUpdate</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">dataUpdate</span>
-<a id="__codelineno-55-3" name="__codelineno-55-3" href="#__codelineno-55-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-56-1" name="__codelineno-56-1" href="#__codelineno-56-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloud</span><span class="o">::</span><span class="n">onDataPointsChanged</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-56-2" name="__codelineno-56-2" href="#__codelineno-56-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">DataUpdate</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">dataUpdate</span>
+<a id="__codelineno-56-3" name="__codelineno-56-3" href="#__codelineno-56-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div></p>
 <p>Implements <a href="../classQAccelPlot_1_1PlotSeries/#function-ondatapointschanged"><em>QAccelPlot::PlotSeries::onDataPointsChanged</em></a></p>
-<hr>
-
-<h3 id="function-scanvaluerange">function scanValueRange<a class="headerlink" href="#function-scanvaluerange" title="Permanent link">&para;</a></h3>
-<p><em>Returns the span of the finite point values.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-56-1" name="__codelineno-56-1" href="#__codelineno-56-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">ValueSpan</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloud</span><span class="o">::</span><span class="n">scanValueRange</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
-</code></pre></div></p>
-<p>Implements <a href="../classQAccelPlot_1_1ColormappedSeries/#function-scanvaluerange"><em>QAccelPlot::ColormappedSeries::scanValueRange</em></a></p>
 <hr>
 
 <h3 id="function-supportseffect">function supportsEffect<a class="headerlink" href="#function-supportseffect" title="Permanent link">&para;</a></h3>
