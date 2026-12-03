@@ -117,6 +117,7 @@ private slots:
     void addedValuesApplyAtOnce();
     void removedValuesApplyAtOnce();
     void setValuesAnimates();
+    void valuesInterpolateInDoublePrecision();
     void valuesSetAfterTheDataKeepItsAnimation();
     void valuesSetWithoutATransitionEndTheAnimation();
     void newDataContinuesFromTheDrawnPoints();
@@ -186,10 +187,10 @@ void PointCloudTransitionsTest::morphBlendsValues()
 {
     auto morph = HeldHalfway<MorphTransition>{};
     scene_.cloud->setColormap(scene_.grayscale.get());
-    scene_.cloud->setData(std::vector<double>{5.0, 5.0}, std::vector<float>{0.0f}, 1);
+    scene_.cloud->setData(std::vector<double>{5.0, 5.0}, std::vector<double>{0.0}, 1);
     scene_.cloud->setUpdateTransition(&morph);
 
-    scene_.cloud->setData(std::vector<double>{5.0, 5.0}, std::vector<float>{1.0f}, 1);
+    scene_.cloud->setData(std::vector<double>{5.0, 5.0}, std::vector<double>{1.0}, 1);
 
     QCOMPARE(scene_.cloud->valueAt(0), 1.0);
     QTRY_VERIFY(shows({{5.0, 5.0, kGray}}));
@@ -295,7 +296,7 @@ void PointCloudTransitionsTest::addedValuesApplyAtOnce()
     scene_.cloud->setData(std::vector<double>{2.0, 2.0}, 1);
     scene_.cloud->setUpdateTransition(&morph);
 
-    scene_.cloud->setData(std::vector<double>{8.0, 8.0}, std::vector<float>{1.0f}, 1);
+    scene_.cloud->setData(std::vector<double>{8.0, 8.0}, std::vector<double>{1.0}, 1);
 
     // The point still moves, in the color of its new value.
     QTRY_VERIFY(shows({{5.0, 5.0, Qt::white}, {8.0, 8.0, Qt::black}}));
@@ -306,7 +307,7 @@ void PointCloudTransitionsTest::removedValuesApplyAtOnce()
 {
     auto morph = HeldHalfway<MorphTransition>{};
     scene_.cloud->setColormap(scene_.grayscale.get());
-    scene_.cloud->setData(std::vector<double>{2.0, 2.0}, std::vector<float>{1.0f}, 1);
+    scene_.cloud->setData(std::vector<double>{2.0, 2.0}, std::vector<double>{1.0}, 1);
     scene_.cloud->setUpdateTransition(&morph);
 
     scene_.cloud->setData(std::vector<double>{8.0, 8.0}, 1);
@@ -334,6 +335,30 @@ void PointCloudTransitionsTest::setValuesAnimates()
     QVERIFY(std::isnan(scene_.cloud->valueAt(0)));
     QTRY_VERIFY(shows({{5.0, 5.0, Qt::red}}));
     scene_.cloud->setUpdateTransition(nullptr);
+}
+
+void PointCloudTransitionsTest::valuesInterpolateInDoublePrecision()
+{
+    // Single precision resolves 2 units here: the start value rounds down to the offset and the end
+    // value up to offset + 4. Blending those gives offset + 2, half way up the colormap; blending the
+    // doubles gives offset + 3, which rounds to the top of the colormap on upload.
+    constexpr auto kOffset = 16'777'216.0;
+    auto colormap = Colormap{};
+    colormap.setPreset(Colormap::Preset::Grayscale);
+    colormap.setRange(kOffset, kOffset + 4.0);
+    auto morph = HeldHalfway<MorphTransition>{};
+    scene_.cloud->setColormap(&colormap);
+    scene_.cloud->setData(QList<QPointF>{{5.0, 5.0}});
+    scene_.cloud->setValues({kOffset + 1.0});
+    scene_.cloud->setUpdateTransition(&morph);
+
+    scene_.cloud->setValues({kOffset + 5.0});
+
+    QTRY_VERIFY(shows({{5.0, 5.0, Qt::white}}));
+    QCOMPARE(scene_.cloud->valueAt(0), kOffset + 5.0);
+    QCOMPARE(scene_.cloud->inspection()->dataPointAt(0).value, kOffset + 5.0);
+    scene_.cloud->setUpdateTransition(nullptr);
+    scene_.cloud->setColormap(nullptr);
 }
 
 void PointCloudTransitionsTest::valuesSetAfterTheDataKeepItsAnimation()
@@ -387,11 +412,11 @@ void PointCloudTransitionsTest::newDataContinuesFromTheDrawnPoints()
 void PointCloudTransitionsTest::dataIsTheNewOneFromTheStart()
 {
     auto morph = HeldHalfway<MorphTransition>{};
-    scene_.cloud->setData(std::vector<double>{2.0, 2.0}, std::vector<float>{0.0f}, 1);
+    scene_.cloud->setData(std::vector<double>{2.0, 2.0}, std::vector<double>{0.0}, 1);
     scene_.cloud->setUpdateTransition(&morph);
     auto counts = QSignalSpy{scene_.cloud.get(), &PointCloud::countChanged};
 
-    scene_.cloud->setData(std::vector<double>{8.0, 6.0, 4.0, 3.0}, std::vector<float>{5.0f, 7.0f}, 2);
+    scene_.cloud->setData(std::vector<double>{8.0, 6.0, 4.0, 3.0}, std::vector<double>{5.0, 7.0}, 2);
 
     QCOMPARE(counts.count(), 1);
     QCOMPARE(scene_.cloud->count(), 2);

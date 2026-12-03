@@ -218,8 +218,7 @@ void PointCloud::setValues(const QList<qreal>& values)
     if (!values.isEmpty() && !validateValues(static_cast<std::size_t>(values.size()), count())) {
         return;
     }
-    auto pointValues = std::vector<float>(static_cast<std::size_t>(values.size()));
-    std::transform(values.cbegin(), values.cend(), pointValues.begin(), [](const qreal value) { return static_cast<float>(value); });
+    auto pointValues = std::vector<double>(values.cbegin(), values.cend());
     if (transition_->animates(count(), count())) {
         animateValues(std::move(pointValues));
         return;
@@ -243,10 +242,10 @@ qreal PointCloud::valueAt(const int index) const
     if (!hasValues() || index < 0 || index >= count()) {
         return kNaN;
     }
-    return static_cast<qreal>(dataPoints().attribute(index));
+    return dataPoints().attribute(index);
 }
 
-void PointCloud::setData(std::vector<double>&& xyInterleaved, std::vector<float>&& values, const int pointCount)
+void PointCloud::setData(std::vector<double>&& xyInterleaved, std::vector<double>&& values, const int pointCount)
 {
     if (!validateDataSize(xyInterleaved.size(), pointCount, false) || !validateValues(values.size(), pointCount)) {
         return;
@@ -262,7 +261,7 @@ void PointCloud::setDataF(std::vector<float>&& xyInterleaved, std::vector<float>
     applyData(std::move(xyInterleaved), std::move(values), pointCount);
 }
 
-void PointCloud::postData(std::vector<double>&& xyInterleaved, std::vector<float>&& values, const int pointCount)
+void PointCloud::postData(std::vector<double>&& xyInterleaved, std::vector<double>&& values, const int pointCount)
 {
     QMetaObject::invokeMethod(
         this,
@@ -361,10 +360,9 @@ Internal::InspectionSource PointCloud::inspectionSource() const
     source.floats = points.floats;
     source.floatStride = points.stride;
     const auto values = dataPoints().attributes();
-    if (values.data) {
-        source.values = values.data;
-        source.valueStride = values.stride;
-    }
+    source.values = values.floats;
+    source.preciseValues = values.precise;
+    source.valueStride = values.stride;
     return source;
 }
 
@@ -479,7 +477,7 @@ void PointCloud::applyData(std::vector<float>&& xyInterleaved, std::vector<float
 {
     if (transition_->animates(count(), pointCount)) {
         // Transitions animate doubles.
-        applyDoubleData(std::vector<double>(xyInterleaved.cbegin(), xyInterleaved.cend()), std::move(values), pointCount);
+        applyDoubleData(std::vector<double>(xyInterleaved.cbegin(), xyInterleaved.cend()), std::vector<double>(values.cbegin(), values.cend()), pointCount);
         return;
     }
     applyFloatData(std::move(xyInterleaved), std::move(values), pointCount);
@@ -493,7 +491,7 @@ void PointCloud::applyFloatData(std::vector<float>&& xyInterleaved, std::vector<
     notifyDataPointsReplaced(previousCount);
 }
 
-void PointCloud::applyDoubleData(std::vector<double>&& xyInterleaved, std::vector<float>&& values, const int pointCount)
+void PointCloud::applyDoubleData(std::vector<double>&& xyInterleaved, std::vector<double>&& values, const int pointCount)
 {
     const auto previousCount = count();
     const auto animate = transition_->animates(count(), pointCount);
@@ -561,10 +559,16 @@ void PointCloud::onDataPointsChanged([[maybe_unused]] const DataUpdate& dataUpda
 void PointCloud::collectColorValues(ColorValueRange& range) const
 {
     const auto values = dataPoints().attributes();
-    if (!values.data) {
+    if (values.floats) {
+        range.include(values.floats, static_cast<std::size_t>(count()), static_cast<std::size_t>(values.stride));
         return;
     }
-    range.include(values.data, static_cast<std::size_t>(count()), static_cast<std::size_t>(values.stride));
+    if (!values.precise) {
+        return;
+    }
+    for (auto index = 0; index < count(); ++index) {
+        range.include(values.value(index));
+    }
 }
 
 void PointCloud::setHoveredIndex(const int index)
@@ -649,7 +653,7 @@ PointCloud::Points PointCloud::drawnPoints() const
     return {std::vector<double>(drawn.precise, drawn.precise + size), drawn.count, drawn.stride};
 }
 
-void PointCloud::animateValues(std::vector<float>&& values)
+void PointCloud::animateValues(std::vector<double>&& values)
 {
     const auto previousCount = count();
     auto drawn = drawnPoints();

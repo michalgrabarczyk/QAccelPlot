@@ -97,7 +97,7 @@ void invalidatePoints(GalaxyPart& part, const int firstPoint, const float invali
 
 std::size_t GalaxyPart::byteSize() const
 {
-    return SeriesPart::byteSize() + values.size() * sizeof(float);
+    return SeriesPart::byteSize() + values.size() * sizeof(float) + preciseValues.size() * sizeof(double);
 }
 
 std::size_t GalaxyBatch::byteSize() const
@@ -120,6 +120,7 @@ void GalaxyGenerator::generate(Batch& batch, const Parameters& parameters, const
     resizeParts(batch.parts, parameters.dataset, 2);
     for (auto& part : batch.parts) {
         part.values.resize(parameters.values ? static_cast<std::size_t>(part.count) : 0);
+        part.preciseValues.clear();
     }
     const auto rotations = bandRotationsAt(timeSeconds);
     parallelFor(pointCount, kParallelChunk, [this, &batch, &rotations](const int begin, const int end) {
@@ -134,6 +135,12 @@ void GalaxyGenerator::generate(Batch& batch, const Parameters& parameters, const
         firstPoint += part.count;
     }
     applyPrecision(batch.parts, parameters.dataset);
+    if (parameters.dataset.doublePrecision) {
+        for (auto& part : batch.parts) {
+            part.preciseValues.assign(part.values.cbegin(), part.values.cend());
+            part.values.clear();
+        }
+    }
 }
 
 double GalaxyGenerator::bandAngleAt(const int band, const double timeSeconds)

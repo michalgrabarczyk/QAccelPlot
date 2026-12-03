@@ -36,8 +36,11 @@ double InspectionSource::coordinate(const InspectionAxis axis, const int index) 
 
 double InspectionSource::value(const int index) const noexcept
 {
-    return values ? static_cast<double>(values[static_cast<std::size_t>(index) * static_cast<std::size_t>(valueStride)])
-                  : std::numeric_limits<double>::quiet_NaN();
+    const auto offset = static_cast<std::size_t>(index) * static_cast<std::size_t>(valueStride);
+    if (preciseValues) {
+        return preciseValues[offset];
+    }
+    return values ? static_cast<double>(values[offset]) : std::numeric_limits<double>::quiet_NaN();
 }
 
 bool InspectionSource::valid(const int index) const noexcept
