@@ -46,7 +46,7 @@ double HeatmapGridDimension::cellCenter(const int index) const
     return std::pow(10.0, logFrom + (index + 0.5) * ((std::log10(to) - logFrom) / count));
 }
 
-std::optional<std::pair<double, double>> HeatmapGridDimension::dataExtent(const bool logAxis) const
+std::optional<DataPointStore::Extent> HeatmapGridDimension::dataExtent(const bool logAxis) const
 {
     if (!isValid()) {
         return std::nullopt;
@@ -54,7 +54,7 @@ std::optional<std::pair<double, double>> HeatmapGridDimension::dataExtent(const 
     const auto low = std::min(from, to);
     const auto high = std::max(from, to);
     if (!logAxis || low > 0.0) {
-        return std::pair{low, high};
+        return DataPointStore::Extent{low, high};
     }
     if (high <= 0.0) {
         return std::nullopt;
@@ -65,7 +65,7 @@ std::optional<std::pair<double, double>> HeatmapGridDimension::dataExtent(const 
     if (edge <= kZeroEdgeTolerance * cellSize) {
         edge = low + (edgeIndex + 1.0) * cellSize;
     }
-    return std::pair{std::min(edge, high), high};
+    return DataPointStore::Extent{std::min(edge, high), high};
 }
 
 HeatmapShaderMapping HeatmapGridDimension::shaderMapping(const AxisMapping& axis, const double length) const

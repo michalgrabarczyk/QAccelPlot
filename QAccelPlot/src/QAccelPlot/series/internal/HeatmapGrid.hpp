@@ -4,8 +4,9 @@
 //
 #pragma once
 
+#include "QAccelPlot/series/DataPointStore.hpp"
+
 #include <optional>
-#include <utility>
 
 namespace QAccelPlot {
 struct AxisMapping;
@@ -46,7 +47,7 @@ struct HeatmapGridDimension {
     ///
     /// On a log axis the extent starts at the first cell edge above zero. Returns \c std::nullopt for an
     /// invalid dimension, and on a log axis for a grid entirely at or below zero.
-    std::optional<std::pair<double, double>> dataExtent(bool logAxis) const;
+    std::optional<DataPointStore::Extent> dataExtent(bool logAxis) const;
     /// \brief Returns the mapping from pixels along an axis of \a length pixels, mapped by \a axis, to cell coordinates.
     ///
     /// Computed in double precision relative to pixel 0, so that the single-precision shader only works

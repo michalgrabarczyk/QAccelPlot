@@ -19,29 +19,13 @@ namespace {
 
 constexpr auto kMaxColumns = 8;
 
-struct Bounds {
-    double min{std::numeric_limits<double>::max()};
-    double max{std::numeric_limits<double>::lowest()};
-
-    void include(const double value)
-    {
-        min = std::min(min, value);
-        max = std::max(max, value);
-    }
-
-    [[nodiscard]] std::optional<DataPointStore::Extent> extent() const
-    {
-        if (min > max) {
-            return std::nullopt;
-        }
-        return DataPointStore::Extent{min, max};
-    }
-};
+using ExtentAccumulator = DataPointStore::ExtentAccumulator;
 
 // True when an extent from the unchecked pass is empty, or its bounds are valid coordinates.
-bool fastBoundsUsable(const Bounds& bounds, const bool logScale)
+bool fastBoundsUsable(const ExtentAccumulator& bounds, const bool logScale)
 {
-    return bounds.min > bounds.max || (isValidCoordinate(bounds.min, logScale) && isValidCoordinate(bounds.max, logScale));
+    const auto extent = bounds.extent();
+    return !extent || (isValidCoordinate(extent->min, logScale) && isValidCoordinate(extent->max, logScale));
 }
 
 // The first pass is a branch-free min/max scan in the buffer's own type. It is exact whenever every
@@ -49,7 +33,7 @@ bool fastBoundsUsable(const Bounds& bounds, const bool logScale)
 // ignored as required. +/-Inf and non-positive log-scale values show up in the resulting bounds,
 // which sends the caller to the validity-checked scan.
 template <typename T>
-void scanUnchecked(const T* data, const int stride, const int first, const int last, const int columnCount, std::array<Bounds, kMaxColumns>& columns)
+void scanUnchecked(const T* data, const int stride, const int first, const int last, const int columnCount, std::array<ExtentAccumulator, kMaxColumns>& columns)
 {
     auto mins = std::array<T, kMaxColumns>{};
     auto maxs = std::array<T, kMaxColumns>{};
@@ -63,9 +47,11 @@ void scanUnchecked(const T* data, const int stride, const int first, const int l
             maxs[column] = value > maxs[column] ? value : maxs[column];
         }
     }
+    // Without data points, or with only NaN in a column, its minimum stays above its maximum.
     for (auto column = 0; column < columnCount; ++column) {
-        if (first < last) {
-            columns[column] = Bounds{static_cast<double>(mins[column]), static_cast<double>(maxs[column])};
+        if (mins[column] <= maxs[column]) {
+            columns[column].include(static_cast<double>(mins[column]));
+            columns[column].include(static_cast<double>(maxs[column]));
         }
     }
 }
@@ -81,7 +67,7 @@ DataPointStore::Extents scanExtents(
     const auto isX = [&](const int column) { return layout.columns[static_cast<std::size_t>(column)] == DataPointStore::Dimension::X; };
     const auto logScaleOf = [&](const int column) { return isX(column) ? logScaleX : logScaleY; };
 
-    auto columnBounds = std::array<Bounds, kMaxColumns>{};
+    auto columnBounds = std::array<ExtentAccumulator, kMaxColumns>{};
     auto checked = true;
     if (layout.rangeRule == RangeRule::EachCoordinate) {
         if (data.precise) {
@@ -99,7 +85,7 @@ DataPointStore::Extents scanExtents(
     }
 
     if (checked) {
-        columnBounds.fill(Bounds{});
+        columnBounds.fill(ExtentAccumulator{});
         for (auto i = begin; i < end; ++i) {
             auto hasNaN = false;
             auto allValid = true;
@@ -120,21 +106,43 @@ DataPointStore::Extents scanExtents(
         }
     }
 
-    auto x = Bounds{};
-    auto y = Bounds{};
+    auto x = ExtentAccumulator{};
+    auto y = ExtentAccumulator{};
     for (auto column = 0; column < columns; ++column) {
-        const auto& bounds = columnBounds[column];
-        if (bounds.min > bounds.max) {
-            continue;
-        }
-        auto& target = isX(column) ? x : y;
-        target.include(bounds.min);
-        target.include(bounds.max);
+        (isX(column) ? x : y).include(columnBounds[column].extent());
     }
     return DataPointStore::Extents{x.extent(), y.extent()};
 }
 
 } // namespace
+
+DataPointStore::ExtentAccumulator::ExtentAccumulator(const std::optional<Extent>& extent)
+{
+    include(extent);
+}
+
+void DataPointStore::ExtentAccumulator::include(const double coordinate)
+{
+    // NaN fails both comparisons, so it never replaces a bound.
+    min_ = coordinate < min_ ? coordinate : min_;
+    max_ = coordinate > max_ ? coordinate : max_;
+}
+
+void DataPointStore::ExtentAccumulator::include(const std::optional<Extent>& extent)
+{
+    if (extent) {
+        include(extent->min);
+        include(extent->max);
+    }
+}
+
+std::optional<DataPointStore::Extent> DataPointStore::ExtentAccumulator::extent() const
+{
+    if (min_ > max_) {
+        return std::nullopt;
+    }
+    return Extent{min_, max_};
+}
 
 double DataPointStore::View::value(const int index, const int column) const noexcept
 {

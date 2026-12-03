@@ -23,6 +23,10 @@ _Avoid_: scalar, intensity, z value
 One entry of a series' data in data coordinates: a point of a line curve or point cloud, a rectangle, a bar, a band slice (x, low, high), an error bar (x, y, low, high), or a candle (x, open, high, low, close), together with its per-data-point attributes such as a point value or a category.
 _Avoid_: datapoint, record, sample (for series data)
 
+**Data range**:
+The smallest and largest valid coordinate along one axis: a series' data range covers its data points, and an axis' data range covers those of every series bound to it. A coordinate is valid when it is finite and, on a log axis, positive. In code, the data range of one dimension is an extent.
+_Avoid_: bounds, span
+
 **Error bar**:
 The capped line an error bar series draws at one data point, from its low to its high bound along one axis. The data point's value is the coordinate on that axis that the bounds belong to.
 _Avoid_: whisker, error range

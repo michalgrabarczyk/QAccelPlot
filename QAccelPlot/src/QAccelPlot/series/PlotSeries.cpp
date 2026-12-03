@@ -26,14 +26,6 @@ namespace {
 // Qt Quick older than 6.3 also delivers an ignored hover event to the items beneath the hovered one.
 constexpr auto kHoverReachesSeriesBeneath = QT_VERSION < QT_VERSION_CHECK(6, 3, 0);
 
-std::optional<PlotSeries::DataExtent> toDataExtent(const std::optional<DataPointStore::Extent>& extent)
-{
-    if (!extent) {
-        return std::nullopt;
-    }
-    return PlotSeries::DataExtent{extent->min, extent->max};
-}
-
 // The name of the library class a series is, without the namespace, as the data argument warnings
 // name the series. QML types and C++ subclasses are named after the library class they derive from.
 const char* seriesName(const QObject& series)
@@ -72,6 +64,18 @@ std::optional<PlotSeries::DataExtent> validExtent(const std::optional<PlotSeries
         return extent;
     }
     return std::nullopt;
+}
+
+// Widens extent to include coordinate. Returns false when it already did, leaving extent unchanged.
+bool widen(std::optional<PlotSeries::DataExtent>& extent, const qreal coordinate)
+{
+    if (extent && coordinate >= extent->min && coordinate <= extent->max) {
+        return false;
+    }
+    auto widened = DataPointStore::ExtentAccumulator{extent};
+    widened.include(coordinate);
+    extent = widened.extent();
+    return true;
 }
 
 } // namespace
@@ -596,7 +600,7 @@ InspectionDataPoint PlotSeries::inspectionDataPointAt([[maybe_unused]] const QPo
 PlotSeries::DataRanges PlotSeries::computeDataRanges() const
 {
     const auto extents = dataPoints_.extents(logScaleX(), logScaleY());
-    return {toDataExtent(extents.x), toDataExtent(extents.y)};
+    return {extents.x, extents.y};
 }
 
 void PlotSeries::invalidateDataRanges()
@@ -617,11 +621,8 @@ void PlotSeries::extendXDataRange(const qreal x)
         return;
     }
     // Stale extents stay stale: the next reader scans the records, including this one.
-    if (!dataRangesStale_) {
-        if (xDataExtent_ && x >= xDataExtent_->min && x <= xDataExtent_->max) {
-            return;
-        }
-        xDataExtent_ = xDataExtent_ ? DataExtent{std::min(xDataExtent_->min, x), std::max(xDataExtent_->max, x)} : DataExtent{x, x};
+    if (!dataRangesStale_ && !widen(xDataExtent_, x)) {
+        return;
     }
     if (xAxis_) {
         xAxis_->invalidateDataRange();
@@ -633,11 +634,8 @@ void PlotSeries::extendYDataRange(const qreal y)
     if (!std::isfinite(y)) {
         return;
     }
-    if (!dataRangesStale_) {
-        if (yDataExtent_ && y >= yDataExtent_->min && y <= yDataExtent_->max) {
-            return;
-        }
-        yDataExtent_ = yDataExtent_ ? DataExtent{std::min(yDataExtent_->min, y), std::max(yDataExtent_->max, y)} : DataExtent{y, y};
+    if (!dataRangesStale_ && !widen(yDataExtent_, y)) {
+        return;
     }
     if (yAxis_) {
         yAxis_->invalidateDataRange();

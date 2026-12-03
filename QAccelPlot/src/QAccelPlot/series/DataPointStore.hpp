@@ -7,6 +7,7 @@
 #include <QtGlobal>
 
 #include <cstdint>
+#include <limits>
 #include <optional>
 #include <vector>
 
@@ -63,6 +64,29 @@ public:
     struct Extent {
         double min; ///< \brief Smallest valid coordinate.
         double max; ///< \brief Largest valid coordinate.
+    };
+
+    /// \brief Collects coordinates into the \c Extent that covers them.
+    ///
+    /// Starts empty, or from an existing extent. NaN is ignored; deciding which other coordinates
+    /// are valid, such as non-positive ones on a log axis, is left to the caller.
+    class ExtentAccumulator {
+    public:
+        /// \brief Creates an empty accumulator.
+        ExtentAccumulator() = default;
+        /// \brief Creates an accumulator holding \a extent; \c std::nullopt makes it empty.
+        explicit ExtentAccumulator(const std::optional<Extent>& extent);
+
+        /// \brief Widens the extent to include \a coordinate. NaN leaves it unchanged.
+        void include(double coordinate);
+        /// \brief Widens the extent to cover \a extent; \c std::nullopt leaves it unchanged.
+        void include(const std::optional<Extent>& extent);
+        /// \brief Returns the extent of the coordinates included so far, or \c std::nullopt when there are none.
+        [[nodiscard]] std::optional<Extent> extent() const;
+
+    private:
+        double min_{std::numeric_limits<double>::infinity()};
+        double max_{-std::numeric_limits<double>::infinity()};
     };
 
     /// \brief Extents in both dimensions; a dimension without a valid coordinate has none.

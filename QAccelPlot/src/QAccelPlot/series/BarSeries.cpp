@@ -54,28 +54,6 @@ bool isRangedBar(const QVariant& bar)
     return map.contains(QStringLiteral("from")) || map.contains(QStringLiteral("to"));
 }
 
-// A coordinate the axis can place: finite, and positive on a log axis.
-bool isPlaceable(const double coordinate, const bool logScale)
-{
-    return std::isfinite(coordinate) && (!logScale || coordinate > 0.0);
-}
-
-struct Extent {
-    qreal min{std::numeric_limits<qreal>::max()};
-    qreal max{std::numeric_limits<qreal>::lowest()};
-
-    void include(const qreal coordinate)
-    {
-        min = std::min(min, coordinate);
-        max = std::max(max, coordinate);
-    }
-
-    bool isEmpty() const
-    {
-        return min > max;
-    }
-};
-
 // The coordinate columns of a bar: the position ones on the position axis, then the value.
 std::vector<DataPointStore::Dimension> barColumns(const Qt::Orientation orientation, const bool ranged)
 {
@@ -1133,27 +1111,23 @@ BarSeries::BarExtents BarSeries::barExtents(const int index, const bool logPosit
     }
     // A bar starting below a log axis' domain is fitted from its center, if that is inside.
     const auto center = valuesPerBar() == 3 ? span[0] : component(index, 0) + barOffset_;
-    auto positions = Extent{};
+    auto positions = DataPointStore::ExtentAccumulator{};
     for (const auto edge : {span[0], center, span[1]}) {
-        if (isPlaceable(edge, logPosition)) {
+        if (isValidCoordinate(edge, logPosition)) {
             positions.include(edge);
         }
     }
-    if (positions.isEmpty()) {
+    const auto position = positions.extent();
+    if (!position) {
         return {};
     }
-    auto values = Extent{};
+    auto values = DataPointStore::ExtentAccumulator{};
     for (const auto bound : {barValue, baselineValue_}) {
-        if (isPlaceable(bound, logValue)) {
+        if (isValidCoordinate(bound, logValue)) {
             values.include(bound);
         }
     }
-
-    auto extents = BarExtents{DataPointStore::Extent{positions.min, positions.max}, std::nullopt};
-    if (!values.isEmpty()) {
-        extents.value = DataPointStore::Extent{values.min, values.max};
-    }
-    return extents;
+    return {position, values.extent()};
 }
 
 PlotSeries::DataRanges BarSeries::computeDataRanges() const
@@ -1161,24 +1135,15 @@ PlotSeries::DataRanges BarSeries::computeDataRanges() const
     const auto horizontal = isHorizontal();
     const auto logPosition = horizontal ? logScaleY() : logScaleX();
     const auto logValue = horizontal ? logScaleX() : logScaleY();
-    auto positions = Extent{};
-    auto values = Extent{};
+    auto positions = DataPointStore::ExtentAccumulator{};
+    auto values = DataPointStore::ExtentAccumulator{};
     for (auto i = 0; i < count(); ++i) {
         const auto extents = barExtents(i, logPosition, logValue);
-        if (extents.position) {
-            positions.include(extents.position->min);
-            positions.include(extents.position->max);
-        }
-        if (extents.value) {
-            values.include(extents.value->min);
-            values.include(extents.value->max);
-        }
+        positions.include(extents.position);
+        values.include(extents.value);
     }
-    if (positions.isEmpty()) {
-        return {};
-    }
-    const auto positionExtent = std::optional<DataExtent>{DataExtent{positions.min, positions.max}};
-    const auto valueExtent = values.isEmpty() ? std::optional<DataExtent>{} : DataExtent{values.min, values.max};
+    const auto positionExtent = positions.extent();
+    const auto valueExtent = values.extent();
     return horizontal ? DataRanges{valueExtent, positionExtent} : DataRanges{positionExtent, valueExtent};
 }
 

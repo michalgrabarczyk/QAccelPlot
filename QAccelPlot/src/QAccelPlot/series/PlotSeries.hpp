@@ -128,11 +128,8 @@ public:
     enum class LegendSymbol { Line, Fill, Marker, Candle };
     Q_ENUM(LegendSymbol)
 
-    /// \brief Extent of the valid coordinates in one dimension.
-    struct DataExtent {
-        qreal min; ///< \brief Smallest valid coordinate.
-        qreal max; ///< \brief Largest valid coordinate.
-    };
+    /// \brief Extent of the valid coordinates in one dimension: the same type as \c DataPointStore::Extent.
+    using DataExtent = DataPointStore::Extent;
 
     /// \brief Extents of a data update that the caller already knows.
     ///

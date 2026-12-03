@@ -53,11 +53,6 @@ bool candleDrawn(const DataPointStore::View& view, const int index, const bool l
     return isValidCoordinate(view.value(index, 0), logScaleX) && !std::isnan(view.value(index, kOpenColumn)) && !std::isnan(view.value(index, kCloseColumn));
 }
 
-void widen(std::optional<DataPointStore::Extent>& extent, const double min, const double max)
-{
-    extent = extent ? DataPointStore::Extent{std::min(extent->min, min), std::max(extent->max, max)} : DataPointStore::Extent{min, max};
-}
-
 // The x span of a candle at \a x, \a halfWidth to each side; a left edge outside a log axis'
 // domain moves to \a x. Matches candlestick.vert.
 std::pair<double, double> candleSpan(const double x, const double halfWidth, const bool logScaleX)
@@ -69,27 +64,21 @@ std::pair<double, double> candleSpan(const double x, const double halfWidth, con
 // The extents of the valid coordinates of candle \a index, with x widened to its candleSpan().
 DataPointStore::Extents candleExtents(const DataPointStore::View& view, const int index, const bool logScaleX, const bool logScaleY, const double halfWidth)
 {
-    auto extents = DataPointStore::Extents{};
+    auto xs = DataPointStore::ExtentAccumulator{};
     const auto x = view.value(index, 0);
     if (isValidCoordinate(x, logScaleX)) {
         const auto [left, right] = candleSpan(x, halfWidth, logScaleX);
-        widen(extents.x, left, right);
+        xs.include(left);
+        xs.include(right);
     }
+    auto ys = DataPointStore::ExtentAccumulator{};
     for (const auto column : {kOpenColumn, kHighColumn, kLowColumn, kCloseColumn}) {
         const auto value = view.value(index, column);
         if (isValidCoordinate(value, logScaleY)) {
-            widen(extents.y, value, value);
+            ys.include(value);
         }
     }
-    return extents;
-}
-
-std::optional<PlotSeries::DataExtent> toDataExtent(const std::optional<DataPointStore::Extent>& extent)
-{
-    if (!extent) {
-        return std::nullopt;
-    }
-    return PlotSeries::DataExtent{extent->min, extent->max};
+    return {xs.extent(), ys.extent()};
 }
 
 } // namespace
@@ -505,17 +494,14 @@ PlotSeries::DataRanges CandlestickSeries::computeDataRanges() const
     const auto logX = logScaleX();
     const auto logY = logScaleY();
     const auto halfWidth = halfCandleWidth();
-    auto extents = DataPointStore::Extents{};
+    auto xs = DataPointStore::ExtentAccumulator{};
+    auto ys = DataPointStore::ExtentAccumulator{};
     for (auto i = 0; i < view.count; ++i) {
         const auto candle = candleExtents(view, i, logX, logY, halfWidth);
-        if (candle.x) {
-            widen(extents.x, candle.x->min, candle.x->max);
-        }
-        if (candle.y) {
-            widen(extents.y, candle.y->min, candle.y->max);
-        }
+        xs.include(candle.x);
+        ys.include(candle.y);
     }
-    return {toDataExtent(extents.x), toDataExtent(extents.y)};
+    return {xs.extent(), ys.extent()};
 }
 
 DataPointStore::Extents CandlestickSeries::dataPointExtents(const int index) const

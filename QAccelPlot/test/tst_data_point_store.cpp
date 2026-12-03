@@ -61,6 +61,8 @@ private slots:
     void columnsShareTheirDimensionsExtent();
     void renderedExtentsCoverTheDrawnDataPoints();
     void renderedExtentsIndexTheRenderedDataPoints();
+    void columnOfOnlyNaNHasNoExtent();
+    void extentAccumulatorCoversWhatItIncludes();
     void appendPromotesFloatData();
     void appendExtendsTheRenderDataInPlace();
     void appendRebuildsWhenTheOriginIsUnsettled();
@@ -294,6 +296,43 @@ void DataPointStoreTest::renderedExtentsIndexTheRenderedDataPoints()
     QCOMPARE(head.y->max, 30.0);
 
     QVERIFY(!store.renderedExtents(false, false, 3).x);
+}
+
+void DataPointStoreTest::columnOfOnlyNaNHasNoExtent()
+{
+    const auto nan = std::numeric_limits<float>::quiet_NaN();
+    auto store = xyStore();
+    store.setFloat({nan, 1.0F, nan, 2.0F}, 2);
+
+    const auto extents = store.extents(false, false);
+
+    QVERIFY(!extents.x);
+    QCOMPARE(extents.y->min, 1.0);
+    QCOMPARE(extents.y->max, 2.0);
+}
+
+void DataPointStoreTest::extentAccumulatorCoversWhatItIncludes()
+{
+    auto accumulator = DataPointStore::ExtentAccumulator{};
+    QVERIFY(!accumulator.extent());
+
+    accumulator.include(kNaN);
+    QVERIFY(!accumulator.extent());
+
+    accumulator.include(3.0);
+    accumulator.include(-1.0);
+    accumulator.include(std::nullopt);
+    QCOMPARE(accumulator.extent()->min, -1.0);
+    QCOMPARE(accumulator.extent()->max, 3.0);
+
+    accumulator.include(DataPointStore::Extent{2.0, 7.0});
+    QCOMPARE(accumulator.extent()->min, -1.0);
+    QCOMPARE(accumulator.extent()->max, 7.0);
+
+    auto resumed = DataPointStore::ExtentAccumulator{DataPointStore::Extent{5.0, 6.0}};
+    resumed.include(kInf);
+    QCOMPARE(resumed.extent()->min, 5.0);
+    QCOMPARE(resumed.extent()->max, kInf);
 }
 
 void DataPointStoreTest::appendPromotesFloatData()

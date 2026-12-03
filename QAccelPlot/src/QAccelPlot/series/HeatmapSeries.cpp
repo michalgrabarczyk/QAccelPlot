@@ -61,15 +61,6 @@ bool setQuad(QSGGeometry* geometry, const QSizeF& size, const bool fresh)
     return true;
 }
 
-std::optional<PlotSeries::DataExtent> dataExtent(const Internal::HeatmapGridDimension& dimension, const bool logAxis)
-{
-    const auto extent = dimension.dataExtent(logAxis);
-    if (!extent) {
-        return std::nullopt;
-    }
-    return PlotSeries::DataExtent{extent->first, extent->second};
-}
-
 // Returns the pixel of the center of cell \a index. When a log axis cannot place that center, returns
 // the middle of the part of the cell above zero that the viewport shows. \a hoveredPixel lies in the cell.
 qreal cellCenterPixel(const Axis& axis, const Internal::HeatmapGridDimension& dimension, const int index, const qreal hoveredPixel, const qreal length)
@@ -373,8 +364,8 @@ PlotSeries::DataRanges HeatmapSeries::computeDataRanges() const
         return {};
     }
     auto ranges = DataRanges{};
-    ranges.x = dataExtent(xDimension(), logScaleX());
-    ranges.y = dataExtent(yDimension(), logScaleY());
+    ranges.x = xDimension().dataExtent(logScaleX());
+    ranges.y = yDimension().dataExtent(logScaleY());
     return ranges;
 }
 
