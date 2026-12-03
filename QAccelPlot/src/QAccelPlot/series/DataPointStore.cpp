@@ -124,6 +124,15 @@ double DataPointStore::View::value(const int index, const int column) const noex
     return floats ? static_cast<double>(floats[offset]) : std::numeric_limits<double>::quiet_NaN();
 }
 
+double DataPointStore::AttributeView::value(const int index, const int which) const noexcept
+{
+    const auto offset = static_cast<std::size_t>(index) * static_cast<std::size_t>(stride) + static_cast<std::size_t>(which);
+    if (precise) {
+        return precise[offset];
+    }
+    return floats ? static_cast<double>(floats[offset]) : std::numeric_limits<double>::quiet_NaN();
+}
+
 DataPointStore::DataPointStore(Layout layout)
     : layout_(std::move(layout))
 {
@@ -155,7 +164,7 @@ int DataPointStore::columnCount() const noexcept
     return static_cast<int>(layout_.columns.size());
 }
 
-void DataPointStore::setPrecise(std::vector<double>&& coordinates, const int count, std::vector<float>&& attributes)
+void DataPointStore::setPrecise(std::vector<double>&& coordinates, const int count, std::vector<double>&& attributes)
 {
     Q_ASSERT(coordinates.size() == static_cast<std::size_t>(count) * static_cast<std::size_t>(columnCount()));
     Q_ASSERT(attributes.empty() || attributes.size() == static_cast<std::size_t>(count) * static_cast<std::size_t>(layout_.attributeCount));
@@ -211,23 +220,24 @@ void DataPointStore::assignFloat(const float* coordinates, const int count)
     dataPointsChanged();
 }
 
-void DataPointStore::setAttributes(std::vector<float>&& attributes)
+void DataPointStore::setAttributes(std::vector<double>&& attributes)
 {
     Q_ASSERT(attributes.empty() || attributes.size() == static_cast<std::size_t>(count_) * static_cast<std::size_t>(layout_.attributeCount));
-    if (isPrecise_) {
-        attributes_ = std::move(attributes);
-        hasAttributes_ = !attributes_.empty() && layout_.attributeCount > 0;
+    if (!isPrecise_ && attributes.empty()) {
+        // Float data keeps its attributes interleaved, so the coordinates are moved out and back in.
+        const auto columns = static_cast<std::size_t>(columnCount());
+        const auto stride = static_cast<std::size_t>(renderStride());
+        auto coordinates = std::vector<float>(static_cast<std::size_t>(count_) * columns);
+        for (auto i = std::size_t{0}; i < static_cast<std::size_t>(count_); ++i) {
+            std::copy_n(floats_.data() + i * stride, columns, coordinates.data() + i * columns);
+        }
+        storeFloatCoordinates(std::move(coordinates), {});
         dataPointsChanged();
         return;
     }
-    // Float data keeps its attributes interleaved, so the coordinates are moved out and back in.
-    const auto columns = static_cast<std::size_t>(columnCount());
-    const auto stride = static_cast<std::size_t>(renderStride());
-    auto coordinates = std::vector<float>(static_cast<std::size_t>(count_) * columns);
-    for (auto i = std::size_t{0}; i < static_cast<std::size_t>(count_); ++i) {
-        std::copy_n(floats_.data() + i * stride, columns, coordinates.data() + i * columns);
-    }
-    storeFloatCoordinates(std::move(coordinates), std::move(attributes));
+    promoteToPrecise();
+    attributes_ = std::move(attributes);
+    hasAttributes_ = !attributes_.empty() && layout_.attributeCount > 0;
     dataPointsChanged();
 }
 
@@ -273,7 +283,7 @@ void DataPointStore::append(const double* coordinates)
 
     precise_.insert(precise_.end(), coordinates, coordinates + columns);
     if (hasAttributes_) {
-        attributes_.insert(attributes_.end(), static_cast<std::size_t>(layout_.attributeCount), std::numeric_limits<float>::quiet_NaN());
+        attributes_.insert(attributes_.end(), static_cast<std::size_t>(layout_.attributeCount), std::numeric_limits<double>::quiet_NaN());
     }
     if (!categories_.empty()) {
         if (uncategorized_.empty()) {
@@ -388,18 +398,17 @@ DataPointStore::AttributeView DataPointStore::attributes() const noexcept
         return {};
     }
     if (isPrecise_) {
-        return AttributeView{attributes_.data(), layout_.attributeCount};
+        return AttributeView{attributes_.data(), nullptr, layout_.attributeCount};
     }
-    return AttributeView{floats_.data() + columnCount(), renderStride()};
+    return AttributeView{nullptr, floats_.data() + columnCount(), renderStride()};
 }
 
-float DataPointStore::attribute(const int index, const int which) const noexcept
+double DataPointStore::attribute(const int index, const int which) const noexcept
 {
-    const auto view = attributes();
-    if (!view.data || index < 0 || index >= count_ || which < 0 || which >= layout_.attributeCount) {
-        return std::numeric_limits<float>::quiet_NaN();
+    if (!hasAttributes_ || index < 0 || index >= count_ || which < 0 || which >= layout_.attributeCount) {
+        return std::numeric_limits<double>::quiet_NaN();
     }
-    return view.data[static_cast<std::size_t>(index) * static_cast<std::size_t>(view.stride) + static_cast<std::size_t>(which)];
+    return attributes().value(index, which);
 }
 
 const std::vector<int>& DataPointStore::categories() const noexcept
@@ -772,7 +781,7 @@ void DataPointStore::chooseOrigins(const View& source) const
     }
 }
 
-void DataPointStore::writeRenderData(const View& source, const float* attributes, const int attributeStride) const
+void DataPointStore::writeRenderData(const View& source, const double* attributes, const int attributeStride) const
 {
     const auto columns = columnCount();
     const auto stride = renderStride();
@@ -788,7 +797,9 @@ void DataPointStore::writeRenderData(const View& source, const float* attributes
         }
         if (attributes) {
             const auto* first = attributes + static_cast<std::size_t>(i) * static_cast<std::size_t>(attributeStride);
-            out = std::copy_n(first, stride - columns, out);
+            for (auto which = 0; which < stride - columns; ++which) {
+                *out++ = static_cast<float>(first[which]);
+            }
         } else {
             // Drawn data points carry their attributes after the coordinates.
             for (auto extra = columns; extra < stride; ++extra) {

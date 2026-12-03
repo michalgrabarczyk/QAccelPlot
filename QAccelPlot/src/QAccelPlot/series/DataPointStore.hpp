@@ -17,8 +17,8 @@ namespace QAccelPlot {
 /// \brief Holds the data points of one series and derives everything that depends only on them.
 ///
 /// A data point is a fixed number of coordinate columns, each tied to the X or Y dimension, plus
-/// optional float attributes and an optional integer category. The store keeps the coordinates at
-/// the precision they were given in and derives:
+/// optional attributes and an optional integer category. The store keeps the coordinates and the
+/// attributes at the precision they were given in and derives:
 ///
 /// - the ranges of the valid coordinates under one of three range rules;
 /// - the float render data uploaded to the GPU. Float input is its own render data. Double input is
@@ -46,7 +46,7 @@ public:
     struct Layout {
         std::vector<Dimension> columns{Dimension::X, Dimension::Y}; ///< \brief Coordinate columns in data point order.
         RangeRule rangeRule{RangeRule::EachCoordinate};             ///< \brief Rule for the ranges.
-        int attributeCount{0}; ///< \brief Float attributes per data point; interleaved after the coordinates in render data.
+        int attributeCount{0};                                      ///< \brief Attributes per data point; interleaved after the coordinates in render data.
     };
 
     /// \brief Scale and viewport of one dimension, as its axis currently shows it.
@@ -74,10 +74,16 @@ public:
         [[nodiscard]] double value(int index, int column) const noexcept;
     };
 
-    /// \brief Read-only view over the float attributes of the stored data points.
+    /// \brief Read-only view over the attributes of the stored data points in float or double precision.
+    ///
+    /// Only valid until the next change of the store. Without attributes both pointers are \c nullptr.
     struct AttributeView {
-        const float* data{nullptr}; ///< \brief First attribute of the first data point, or \c nullptr without attributes.
-        int stride{0};              ///< \brief Floats between the attributes of consecutive data points.
+        const double* precise{nullptr}; ///< \brief First attribute of the first double data point, or \c nullptr.
+        const float* floats{nullptr};   ///< \brief First attribute of the first float data point, or \c nullptr.
+        int stride{0};                  ///< \brief Values between the attributes of consecutive data points.
+
+        /// \brief Returns attribute \a which of data point \a index without narrowing double attributes.
+        [[nodiscard]] double value(int index, int which = 0) const noexcept;
     };
 
     /// \brief Creates an empty store whose data points have \a layout.
@@ -94,8 +100,8 @@ public:
 
     /// \brief Replaces the data points with \a count double data points moved from \a coordinates.
     ///
-    /// \a attributes is empty, or holds \c attributeCount floats per data point. The sizes must match.
-    void setPrecise(std::vector<double>&& coordinates, int count, std::vector<float>&& attributes = {});
+    /// \a attributes is empty, or holds \c attributeCount doubles per data point. The sizes must match.
+    void setPrecise(std::vector<double>&& coordinates, int count, std::vector<double>&& attributes = {});
     /// \brief Replaces the data points with \a count double data points copied from \a coordinates.
     void assignPrecise(const double* coordinates, int count);
     /// \brief Replaces the data points with \a count float data points moved from \a coordinates.
@@ -105,8 +111,10 @@ public:
     void setFloat(std::vector<float>&& coordinates, int count, std::vector<float>&& attributes = {});
     /// \brief Replaces the data points with \a count float data points copied from \a coordinates, reusing the allocation.
     void assignFloat(const float* coordinates, int count);
-    /// \brief Replaces the float attributes: empty, or \c attributeCount floats per data point.
-    void setAttributes(std::vector<float>&& attributes);
+    /// \brief Replaces the attributes: empty, or \c attributeCount doubles per data point.
+    ///
+    /// Non-empty \a attributes promote float data points to double first, so they keep their precision.
+    void setAttributes(std::vector<double>&& attributes);
     /// \brief Replaces the categories: empty, or one per data point.
     ///
     /// \a uncategorized is empty when every data point has its category, or holds one flag per data
@@ -135,7 +143,7 @@ public:
     [[nodiscard]] int count() const noexcept;
     /// \brief Returns whether the data points are stored as doubles.
     [[nodiscard]] bool isPrecise() const noexcept;
-    /// \brief Returns whether the data points carry float attributes.
+    /// \brief Returns whether the data points carry attributes.
     [[nodiscard]] bool hasAttributes() const noexcept;
     /// \brief Returns whether the data points carry categories.
     [[nodiscard]] bool hasCategories() const noexcept;
@@ -143,10 +151,10 @@ public:
     [[nodiscard]] View view() const noexcept;
     /// \brief Returns coordinate \a column of stored data point \a index.
     [[nodiscard]] double value(int index, int column) const noexcept;
-    /// \brief Returns the stored float attributes.
+    /// \brief Returns the stored attributes: doubles for double data points, floats for float ones.
     [[nodiscard]] AttributeView attributes() const noexcept;
-    /// \brief Returns attribute \a which of data point \a index; NaN without attributes.
-    [[nodiscard]] float attribute(int index, int which = 0) const noexcept;
+    /// \brief Returns attribute \a which of data point \a index without narrowing it; NaN without attributes.
+    [[nodiscard]] double attribute(int index, int which = 0) const noexcept;
     /// \brief Returns the stored categories: empty, or one per data point, -1 for those without a category.
     ///
     /// -1 can also be a real category; \c category() tells them apart.
@@ -205,7 +213,7 @@ public:
 
     /// \brief Returns the float render data, rebuilding it first when stale.
     ///
-    /// Each data point is its coordinates relative to \c renderOrigin(), then its attributes.
+    /// Each data point is its coordinates relative to \c renderOrigin(), then its attributes narrowed to float.
     [[nodiscard]] const std::vector<float>& renderData() const;
     /// \brief Returns the floats per data point in the render data.
     [[nodiscard]] int renderStride() const noexcept;
@@ -228,7 +236,7 @@ private:
     struct Compacted {
         std::vector<double> precise;
         std::vector<float> floats;
-        std::vector<float> attributes;
+        std::vector<double> attributes;
         int count{0};
         bool active{false};
         bool valid{false};
@@ -248,15 +256,15 @@ private:
     void ensureCompacted() const;
     void ensureRenderData() const;
     void chooseOrigins(const View& source) const;
-    void writeRenderData(const View& source, const float* attributes, int attributeStride) const;
+    void writeRenderData(const View& source, const double* attributes, int attributeStride) const;
 
     Layout layout_;
     int count_{0};
     bool isPrecise_{false};
     bool hasAttributes_{false};
-    std::vector<double> precise_;   // columnCount() doubles per data point
-    std::vector<float> floats_;     // renderStride() floats per data point; the render data of float input
-    std::vector<float> attributes_; // attributeCount floats per data point of double input
+    std::vector<double> precise_;    // columnCount() doubles per data point
+    std::vector<float> floats_;      // renderStride() floats per data point; the render data of float input
+    std::vector<double> attributes_; // attributeCount doubles per data point of double input
     std::vector<int> categories_;
     // Every int is a valid category, so data points without one are flagged here. Empty when none is.
     std::vector<bool> uncategorized_;

@@ -33,7 +33,9 @@ class HoverIndexBudget;
 /// Positions and values are uploaded as a single data texture; the vertex buffer depends only on the
 /// point count, so updating a cloud of constant size is one texture upload per frame. Methods whose
 /// names end in \c F take interleaved float XY pairs <tt>[x0, y0, x1, y1, …]</tt> and an optional
-/// value vector with one float per point. \c postData() may be called from any thread.
+/// value vector with one float per point; the others take doubles for both, and keep them as
+/// doubles. \c valueAt(), the value range, and inspection return the values as stored.
+/// \c postData() may be called from any thread.
 ///
 /// \par Invalid points
 /// Non-finite coordinates, and non-positive coordinates on a logarithmic axis, are kept in storage
@@ -48,15 +50,16 @@ class HoverIndexBudget;
 /// position, and their values, when the old and the new points both have them, change with them.
 /// \c count, \c pointAt(), \c valueAt(), the data and value ranges, and inspection use the new data
 /// from the start of the animation, while hover picks the points as drawn. While a transition is
-/// enabled, \c setValues() animates as well and the \c setDataF() overloads store doubles.
+/// enabled, \c setValues() animates as well and the \c setDataF() overloads store doubles. Values
+/// are interpolated in double precision.
 /// Replacing, clearing, or cancelling a transition skips to the new data; \c clearData() runs the
 /// exit transition.
 ///
 /// \par Limits
-/// Coordinates are single precision. The number of renderable points is bounded by the GPU's maximum
-/// texture size: about 22 million points with values, or 33 million without, for an 8192-pixel
-/// limit, and twice that for 16384. Points beyond it are not drawn or hovered, and a warning is logged
-/// once.
+/// The GPU maps values onto the colormap in single precision. The number of renderable points is
+/// bounded by the GPU's maximum texture size: about 22 million points with values, or 33 million
+/// without, for an 8192-pixel limit, and twice that for 16384. Points beyond it are not drawn or
+/// hovered, and a warning is logged once.
 ///
 /// \sa LineCurve, Axis, ColormappedSeries, ColorBar, MorphTransition, DrawTransition
 class PointCloud : public ColormappedSeries {
@@ -124,22 +127,24 @@ public:
 
     /// \brief Replaces all points with \a points and clears per-point values.
     Q_INVOKABLE void setData(const QList<QPointF>& points);
-    /// \brief Sets one value per point. An empty list clears values; any other size must equal \c count.
+    /// \brief Sets one value per point, kept as a double. An empty list clears values; any other size must equal \c count.
+    ///
+    /// Points set as floats are converted to double first.
     Q_INVOKABLE void setValues(const QList<qreal>& values);
     /// \brief Returns point \a index, or a NaN point when \a index is out of range.
     Q_INVOKABLE QPointF pointAt(int index) const;
     /// \brief Returns the value of point \a index, or NaN when out of range or no values are stored.
     Q_INVOKABLE qreal valueAt(int index) const;
 
-    /// \brief Sets double-precision positions and per-point \a values (empty, or exactly \a pointCount floats).
-    void setData(std::vector<double>&& xyInterleaved, std::vector<float>&& values, int pointCount);
+    /// \brief Sets double-precision positions and per-point \a values (empty, or exactly \a pointCount doubles).
+    void setData(std::vector<double>&& xyInterleaved, std::vector<double>&& values, int pointCount);
     /// \brief Sets positions and per-point \a values (empty, or exactly \a pointCount floats).
     void setDataF(std::vector<float>&& xyInterleaved, std::vector<float>&& values, int pointCount);
     using PlotSeries::postData;
     using PlotSeries::setData;
     using PlotSeries::setDataF;
     /// \brief Thread-safe: queues \c setData(\a xyInterleaved, \a values, \a pointCount) to the item's thread.
-    void postData(std::vector<double>&& xyInterleaved, std::vector<float>&& values, int pointCount);
+    void postData(std::vector<double>&& xyInterleaved, std::vector<double>&& values, int pointCount);
     /// \brief Thread-safe: queues \c setDataF(\a xyInterleaved, \a values, \a pointCount) to the item's thread.
     void postData(std::vector<float>&& xyInterleaved, std::vector<float>&& values, int pointCount);
     /// \brief Removes all points and values.
@@ -205,7 +210,7 @@ private:
     void applyData(std::vector<float>&& xyInterleaved, std::vector<float>&& values, int pointCount);
     /// \brief Replaces the points with float data, without a transition.
     void applyFloatData(std::vector<float>&& xyInterleaved, std::vector<float>&& values, int pointCount);
-    void applyDoubleData(std::vector<double>&& xyInterleaved, std::vector<float>&& values, int pointCount);
+    void applyDoubleData(std::vector<double>&& xyInterleaved, std::vector<double>&& values, int pointCount);
     /// \brief Finishes a change of the values alone, which leaves the data ranges as they are.
     void finishValueChange(int previousCount);
     void setHoveredIndex(int index);
@@ -228,7 +233,7 @@ private:
 
     int nearestPoint(const HoverQuery& query) const;
     /// \brief Replaces the values, animating from the drawn points.
-    void animateValues(std::vector<float>&& values);
+    void animateValues(std::vector<double>&& values);
     /// \brief Returns the data as one point of doubles per stride: (x, y), or (x, y, value).
     std::vector<double> interleavedData() const;
     /// \brief Returns the points drawn now: the transition points, or the data.

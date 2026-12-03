@@ -34,7 +34,7 @@ void PointCloudFeed::apply(QAccelPlot::PointCloud& cloud, GalaxyPart& part, cons
         applyRecords(cloud, part, options.ingestion);
         break;
     case Ingestion::DoubleMove:
-        cloud.setData(std::move(part.doubles), std::move(part.values), part.count);
+        cloud.setData(std::move(part.doubles), std::move(part.preciseValues), part.count);
         break;
     case Ingestion::FloatPost:
         cloud.postData(std::move(part.floats), std::move(part.values), part.count);
