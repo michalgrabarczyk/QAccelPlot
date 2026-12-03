@@ -147,8 +147,8 @@ void GradientLogInterpolationTest::colorFollowsDataValueBetweenVertices_data()
 
 void GradientLogInterpolationTest::colorFollowsDataValueBetweenVertices()
 {
-    QFETCH(Scene, scene);
-    QFETCH(QList<QPoint>, probes);
+    QFETCH(const Scene, scene);
+    QFETCH(const QList<QPoint>, probes);
 
     auto window = QQuickWindow{};
     window.setColor(Qt::black);
