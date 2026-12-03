@@ -302,7 +302,7 @@
           <declname>logarithmic</declname>
         </param>
         <briefdescription>
-<para>Returns <emphasis>range</emphasis> shifted by <emphasis>fraction</emphasis> of its extent; a positive <emphasis>fraction</emphasis> raises both bounds. </para>
+<para>Returns <emphasis>range</emphasis> shifted by <emphasis>fraction</emphasis> of its span; a positive <emphasis>fraction</emphasis> raises both bounds. </para>
         </briefdescription>
         <detaileddescription>
 <para>With <emphasis>logarithmic</emphasis> set, the shift is applied in <computeroutput>log10</computeroutput> space, so both bounds are scaled by the same ratio. A range that is not positive is shifted linearly instead. Returns <emphasis>range</emphasis> unchanged when a bound would leave the range of a double or both bounds would round to the same value. </para>
@@ -334,10 +334,10 @@
           <declname>logarithmic</declname>
         </param>
         <briefdescription>
-<para>Returns <emphasis>range</emphasis> with its extent multiplied by <emphasis>factor</emphasis>, keeping the value at <emphasis>anchorRatio</emphasis> in place. </para>
+<para>Returns <emphasis>range</emphasis> with its span multiplied by <emphasis>factor</emphasis>, keeping the value at <emphasis>anchorRatio</emphasis> in place. </para>
         </briefdescription>
         <detaileddescription>
-<para><emphasis>anchorRatio</emphasis> is a position inside the range: 0 at <computeroutput>min</computeroutput> and 1 at <computeroutput>max</computeroutput>. With <emphasis>logarithmic</emphasis> set, the extent is measured in <computeroutput>log10</computeroutput> space. A range that is not positive is zoomed linearly instead. Returns <emphasis>range</emphasis> unchanged when a bound would leave the range of a double: it would not be finite, or in <computeroutput>log10</computeroutput> space it would reach zero. Also returns <emphasis>range</emphasis> unchanged when a zoom-in would shrink the extent below 1e-12 of the larger bound, where double precision would soon collapse the bounds and keep a zoom-out from moving them. </para>
+<para><emphasis>anchorRatio</emphasis> is a position inside the range: 0 at <computeroutput>min</computeroutput> and 1 at <computeroutput>max</computeroutput>. With <emphasis>logarithmic</emphasis> set, the span is measured in <computeroutput>log10</computeroutput> space. A range that is not positive is zoomed linearly instead. Returns <emphasis>range</emphasis> unchanged when a bound would leave the range of a double: it would not be finite, or in <computeroutput>log10</computeroutput> space it would reach zero. Also returns <emphasis>range</emphasis> unchanged when a zoom-in would shrink the span below 1e-12 of the larger bound, where double precision would soon collapse the bounds and keep a zoom-out from moving them. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
@@ -363,10 +363,10 @@
           <defval>1.0</defval>
         </param>
         <briefdescription>
-<para>Returns the extent multiplier for mouse-wheel zoom with a <emphasis>zoomScaleFactor</emphasis> in (0, 1). </para>
+<para>Returns the span multiplier for mouse-wheel zoom with a <emphasis>zoomScaleFactor</emphasis> in (0, 1). </para>
         </briefdescription>
         <detaileddescription>
-<para>Zooming in multiplies the extent by the factor and zooming out by its reciprocal. A factor of 0 or below counts as 0.01 and a factor of 1 or above as 0.99, so a step always zooms and never collapses the range. Fractional step counts scale partial wheel notches proportionally. </para>
+<para>Zooming in multiplies the span by the factor and zooming out by its reciprocal. A factor of 0 or below counts as 0.01 and a factor of 1 or above as 0.99, so a step always zooms and never collapses the range. Fractional step counts scale partial wheel notches proportionally. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>

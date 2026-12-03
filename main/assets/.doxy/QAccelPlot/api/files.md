@@ -168,4 +168,5 @@ Here is a list of all files with brief descriptions:
                     * **file** [**TransitionFrame.hpp**](TransitionFrame_8hpp.md)     
                 * **file** [**TransitionRunner.hpp**](TransitionRunner_8hpp.md)     
             * **file** [**QAccelPlotLogging.hpp**](QAccelPlotLogging_8hpp.md)     
+            * **file** [**Range.hpp**](Range_8hpp.md)     
 

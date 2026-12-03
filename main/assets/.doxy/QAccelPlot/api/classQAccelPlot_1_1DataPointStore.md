@@ -41,9 +41,8 @@ _Holds the data points of one series and derives everything that depends only on
 | ---: | :--- |
 | struct | [**AttributeView**](structQAccelPlot_1_1DataPointStore_1_1AttributeView.md) <br>_Read-only view over the float attributes of the stored data points._  |
 | struct | [**DimensionState**](structQAccelPlot_1_1DataPointStore_1_1DimensionState.md) <br>_Scale and viewport of one dimension, as its axis currently shows it._  |
-| struct | [**Extent**](structQAccelPlot_1_1DataPointStore_1_1Extent.md) <br>_Smallest and largest valid coordinate in one dimension._  |
-| struct | [**Extents**](structQAccelPlot_1_1DataPointStore_1_1Extents.md) <br>[_**Extents**_](structQAccelPlot_1_1DataPointStore_1_1Extents.md) _in both dimensions; a dimension without a valid coordinate has none._ |
 | struct | [**Layout**](structQAccelPlot_1_1DataPointStore_1_1Layout.md) <br>_Shape of a data point._  |
+| struct | [**Ranges**](structQAccelPlot_1_1DataPointStore_1_1Ranges.md) <br>[_**Ranges**_](structQAccelPlot_1_1DataPointStore_1_1Ranges.md) _in both dimensions; a dimension without a valid coordinate has none._ |
 | struct | [**View**](structQAccelPlot_1_1DataPointStore_1_1View.md) <br>_Read-only view over interleaved data points in float or double precision._  |
 | struct | [**Viewport**](structQAccelPlot_1_1DataPointStore_1_1Viewport.md) <br>_Visible range of one dimension._  |
 
@@ -53,7 +52,7 @@ _Holds the data points of one series and derives everything that depends only on
 | Type | Name |
 | ---: | :--- |
 | enum  | [**Dimension**](#enum-dimension)  <br>_Plot dimension a coordinate column belongs to._  |
-| enum  | [**RangeRule**](#enum-rangerule)  <br>_Which coordinates count toward the extents._  |
+| enum  | [**RangeRule**](#enum-rangerule)  <br>_Which coordinates count toward the ranges._  |
 
 
 
@@ -93,13 +92,13 @@ _Holds the data points of one series and derives everything that depends only on
 |  int | [**count**](#function-count) () noexcept const<br>_Returns the number of data points._  |
 |  const [**DimensionState**](structQAccelPlot_1_1DataPointStore_1_1DimensionState.md) & | [**dimensionState**](#function-dimensionstate) ([**Dimension**](classQAccelPlot_1_1DataPointStore.md#enum-dimension) dimension) noexcept const<br>_Returns the scale and viewport last given for_ _dimension_ _._ |
 |  [**View**](structQAccelPlot_1_1DataPointStore_1_1View.md) | [**drawnView**](#function-drawnview) () const<br>_Returns the data points that are drawn: the drawn ones, or the stored ones._  |
-|  [**Extents**](structQAccelPlot_1_1DataPointStore_1_1Extents.md) | [**extents**](#function-extents) (bool logScaleX, bool logScaleY, int first=0, int last=-1) const<br>_Returns the extents of data points [_ _first_ _,__last_ _) under the layout's range rule._ |
 |  bool | [**hasAttributes**](#function-hasattributes) () noexcept const<br>_Returns whether the data points carry float attributes._  |
 |  bool | [**hasCategories**](#function-hascategories) () noexcept const<br>_Returns whether the data points carry categories._  |
 |  bool | [**hasDrawn**](#function-hasdrawn) () noexcept const<br>_Returns whether drawn data points replace the stored ones._  |
 |  bool | [**isPrecise**](#function-isprecise) () noexcept const<br>_Returns whether the data points are stored as doubles._  |
 |  const [**Layout**](structQAccelPlot_1_1DataPointStore_1_1Layout.md) & | [**layout**](#function-layout) () noexcept const<br>_Returns the data point layout._  |
 |  void | [**promoteToPrecise**](#function-promotetoprecise) () <br>_Converts float data points to double, so later updates keep their precision. Does nothing for double data._  |
+|  [**Ranges**](structQAccelPlot_1_1DataPointStore_1_1Ranges.md) | [**ranges**](#function-ranges) (bool logScaleX, bool logScaleY, int first=0, int last=-1) const<br>_Returns the ranges of data points [_ _first_ _,__last_ _) under the layout's range rule._ |
 |  void | [**remapColumns**](#function-remapcolumns) (std::vector&lt; [**Dimension**](classQAccelPlot_1_1DataPointStore.md#enum-dimension) &gt; columns) <br>_Ties the coordinate columns to_ _columns_ _, one dimension per column, keeping the data points._ |
 |  int | [**renderCount**](#function-rendercount) () const<br>_Returns the number of data points in the render data._  |
 |  const std::vector&lt; float &gt; & | [**renderData**](#function-renderdata) () const<br>_Returns the float render data, rebuilding it first when stale._  |
@@ -108,7 +107,7 @@ _Holds the data points of one series and derives everything that depends only on
 |  int | [**renderStride**](#function-renderstride) () noexcept const<br>_Returns the floats per data point in the render data._  |
 |  bool | [**rendered**](#function-rendered) (int index) const<br>_Returns whether_ `renderedView()` _holds drawn data point__index_ _._ |
 |  int | [**renderedCount**](#function-renderedcount) (int count) const<br>_Returns how many of the first_ _count_ _drawn data points_`renderedView()` _holds._ |
-|  [**Extents**](structQAccelPlot_1_1DataPointStore_1_1Extents.md) | [**renderedExtents**](#function-renderedextents) (bool logScaleX, bool logScaleY, int first=0, int last=-1) const<br>_Returns the extents of data points [_ _first_ _,__last_ _) of_`renderedView()` _under the layout's range rule._ |
+|  [**Ranges**](structQAccelPlot_1_1DataPointStore_1_1Ranges.md) | [**renderedRanges**](#function-renderedranges) (bool logScaleX, bool logScaleY, int first=0, int last=-1) const<br>_Returns the ranges of data points [_ _first_ _,__last_ _) of_`renderedView()` _under the layout's range rule._ |
 |  [**View**](structQAccelPlot_1_1DataPointStore_1_1View.md) | [**renderedView**](#function-renderedview) () const<br>_Returns the data points the render data is built from:_ `drawnView()` _, without the invalid data points when_`skipInvalid()` _is set._ |
 |  void | [**replace**](#function-replace) (int index, const double \* coordinates) <br>_Replaces the coordinates of data point_ _index_ _with_`columnCount()` _doubles; promotes float data first._ |
 |  void | [**setAttributes**](#function-setattributes) (std::vector&lt; float &gt; && attributes) <br>_Replaces the float attributes: empty, or_ `attributeCount` _floats per data point._ |
@@ -159,7 +158,7 @@ A data point is a fixed number of coordinate columns, each tied to the X or Y di
 
 
 
-* the extents of the valid coordinates under one of three range rules;
+* the ranges of the valid coordinates under one of three range rules;
 * the float render data uploaded to the GPU. Float input is its own render data. Double input is uploaded relative to a render origin per dimension, which moves to the viewport center when the viewport gets too far from it. Logarithmic dimensions are never shifted.
 
 
@@ -195,7 +194,7 @@ enum QAccelPlot::DataPointStore::Dimension {
 
 ### enum RangeRule {#enum-rangerule}
 
-_Which coordinates count toward the extents._ 
+_Which coordinates count toward the ranges._ 
 ```C++
 enum QAccelPlot::DataPointStore::RangeRule {
     EachCoordinate,
@@ -470,30 +469,6 @@ View QAccelPlot::DataPointStore::drawnView () const
 
 
 
-### function extents {#function-extents}
-
-_Returns the extents of data points [_ _first_ _,__last_ _) under the layout's range rule._
-```C++
-Extents QAccelPlot::DataPointStore::extents (
-    bool logScaleX,
-    bool logScaleY,
-    int first=0,
-    int last=-1
-) const
-```
-
-
-
-_last_ of -1 means the end. _logScaleX_ and _logScaleY_ decide which coordinates are valid. 
-
-
-        
-
-<hr>
-
-
-
-
 ### function hasAttributes {#function-hasattributes}
 
 _Returns whether the data points carry float attributes._ 
@@ -578,6 +553,30 @@ void QAccelPlot::DataPointStore::promoteToPrecise ()
 
 
 
+
+<hr>
+
+
+
+
+### function ranges {#function-ranges}
+
+_Returns the ranges of data points [_ _first_ _,__last_ _) under the layout's range rule._
+```C++
+Ranges QAccelPlot::DataPointStore::ranges (
+    bool logScaleX,
+    bool logScaleY,
+    int first=0,
+    int last=-1
+) const
+```
+
+
+
+_last_ of -1 means the end. _logScaleX_ and _logScaleY_ decide which coordinates are valid. 
+
+
+        
 
 <hr>
 
@@ -720,11 +719,11 @@ int QAccelPlot::DataPointStore::renderedCount (
 
 
 
-### function renderedExtents {#function-renderedextents}
+### function renderedRanges {#function-renderedranges}
 
-_Returns the extents of data points [_ _first_ _,__last_ _) of_`renderedView()` _under the layout's range rule._
+_Returns the ranges of data points [_ _first_ _,__last_ _) of_`renderedView()` _under the layout's range rule._
 ```C++
-Extents QAccelPlot::DataPointStore::renderedExtents (
+Ranges QAccelPlot::DataPointStore::renderedRanges (
     bool logScaleX,
     bool logScaleY,
     int first=0,
@@ -734,7 +733,7 @@ Extents QAccelPlot::DataPointStore::renderedExtents (
 
 
 
-Like `extents()`, but over the data points that are drawn, such as a running transition's frame, with _first_ and _last_ indexing `renderedView()`. 
+Like `ranges()`, but over the data points that are drawn, such as a running transition's frame, with _first_ and _last_ indexing `renderedView()`. 
 
 
         
@@ -872,7 +871,7 @@ std::vector< double > QAccelPlot::DataPointStore::setDrawn (
 
 
 
-Used by a running transition for the frame it shows. _dataPoints_ holds `columnCount()` coordinates per data point, followed by `attributeCount` attributes when the stored data points have attributes. The stored data points, their extents, and `view()` are unchanged. Returns the previous drawn buffer, so a caller drawing frame after frame reuses its allocation. Replacing the stored data points with ones of another stride draws them again. 
+Used by a running transition for the frame it shows. _dataPoints_ holds `columnCount()` coordinates per data point, followed by `attributeCount` attributes when the stored data points have attributes. The stored data points, their ranges, and `view()` are unchanged. Returns the previous drawn buffer, so a caller drawing frame after frame reuses its allocation. Replacing the stored data points with ones of another stride draws them again. 
 
 
         

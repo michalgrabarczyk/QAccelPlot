@@ -172,7 +172,7 @@
 |  QString | [**logTickLabel**](#function-logticklabel) (qreal value) <br>_Returns a decade_ _value_ _as a superscript power of ten, such as "10²" or "10⁻³"._ |
 |  int | [**maxTextureSize**](#function-maxtexturesize) (QQuickWindow \* window) <br>_Returns the largest texture width and height, in pixels, that_ _window's_ _GPU supports._ |
 |  QString | [**numericLabel**](#function-numericlabel) (qreal value, qreal tickStep) <br>_Returns_ _value_ _with the decimal places needed to write__tickStep_ _exactly._ |
-|  [**ValueRange**](structQAccelPlot_1_1Internal_1_1ValueRange.md) | [**pannedRange**](#function-pannedrange) (const [**ValueRange**](structQAccelPlot_1_1Internal_1_1ValueRange.md) & range, qreal fraction, bool logarithmic) <br>_Returns_ _range_ _shifted by__fraction_ _of its extent; a positive__fraction_ _raises both bounds._ |
+|  [**ValueRange**](structQAccelPlot_1_1Internal_1_1ValueRange.md) | [**pannedRange**](#function-pannedrange) (const [**ValueRange**](structQAccelPlot_1_1Internal_1_1ValueRange.md) & range, qreal fraction, bool logarithmic) <br>_Returns_ _range_ _shifted by__fraction_ _of its span; a positive__fraction_ _raises both bounds._ |
 |  double | [**placeGrowBaseline**](#function-placegrowbaseline) (double baseline, const [**GrowViewport**](structQAccelPlot_1_1Internal_1_1GrowViewport.md) & viewport) <br>_Returns the value that items drawn from_ _baseline_ _grow from in__viewport_ _._ |
 |  [**TransitionSlots**](structQAccelPlot_1_1Internal_1_1TransitionSlots.md) | [**plannedSlots**](#function-plannedslots) (int fromCount, int toCount, bool keptChanged, std::optional&lt; TransitionKind &gt; enter, std::optional&lt; TransitionKind &gt; update, std::optional&lt; TransitionKind &gt; exit) <br>_Returns the slots that animate a change from_ _fromCount_ _to__toCount_ _items._ |
 |  [**UnitPrefix**](structQAccelPlot_1_1Internal_1_1UnitPrefix.md) | [**prefixWithExponent**](#function-prefixwithexponent) (int exponent, const QList&lt; [**UnitPrefix**](structQAccelPlot_1_1Internal_1_1UnitPrefix.md) &gt; & prefixes) <br>_Returns the prefix of_ _prefixes_ _whose power of ten is__exponent_ _, or the bare unit when none matches._ |
@@ -201,12 +201,12 @@
 |  void | [**uploadDataTexture**](#function-uploaddatatexture) (std::unique\_ptr&lt; QSGTexture &gt; & texture, QQuickWindow \* window, const QImage & image) <br>_Uploads an image to the live-data texture using the configured Qt API path._  |
 |  void | [**uploadRecordData**](#function-uploadrecorddata) ([**DataTextureMaterial**](classQAccelPlot_1_1DataTextureMaterial.md) & material, const [**RecordFrame**](structQAccelPlot_1_1Internal_1_1RecordFrame.md) & frame, const [**DataPointStore**](classQAccelPlot_1_1DataPointStore.md) & store, std::uint64\_t & uploadedRevision, bool newMaterial) <br>_Uploads the render data of_ _store_ _to__material_ _unless__uploadedRevision_ _is its render revision._ |
 |  std::optional&lt; qreal &gt; | [**valueIfSet**](#function-valueifset) (const qreal value) <br>_Returns_ _value_ _, or_`std::nullopt` _when it is NaN, the unset state of an effect property._ |
-|  qreal | [**wheelZoomFactor**](#function-wheelzoomfactor) (qreal zoomScaleFactor, bool zoomingIn, qreal steps=1.0) <br>_Returns the extent multiplier for mouse-wheel zoom with a_ _zoomScaleFactor_ _in (0, 1)._ |
+|  qreal | [**wheelZoomFactor**](#function-wheelzoomfactor) (qreal zoomScaleFactor, bool zoomingIn, qreal steps=1.0) <br>_Returns the span multiplier for mouse-wheel zoom with a_ _zoomScaleFactor_ _in (0, 1)._ |
 |  std::pair&lt; qreal, qreal &gt; | [**widenedSpan**](#function-widenedspan) (qreal a, qreal b, qreal minimumSize) <br>_Returns the pixel span between edges_ _a_ _and__b_ _, widened around its center to at least__minimumSize_ _._ |
 |  QString | [**writeImageFile**](#function-writeimagefile) (const QImage & image, const QString & path, const QByteArray & format, int quality) <br>_Writes_ _image_ _to__path_ _in__format_ _and returns an error message, or an empty string on success._ |
 |  void | [**writeRectUniforms**](#function-writerectuniforms) ([**RectUbo**](structQAccelPlot_1_1Internal_1_1RectUbo.md) & ubo, const QSGMaterialShader::RenderState & state, const [**RectMaterial**](classQAccelPlot_1_1RectMaterial.md) & material) <br>_Fills_ _ubo_ _from__material_ _and the matrix and opacity of the render__state_ _._ |
 |  int | [**writeTransitionFrame**](#function-writetransitionframe) (const [**TransitionFrameInput**](structQAccelPlot_1_1Internal_1_1TransitionFrameInput.md) & input, std::vector&lt; double &gt; & out, [**ItemFade**](structQAccelPlot_1_1Internal_1_1ItemFade.md) & fade) <br>_Writes the frame of_ _input_ _into__out_ _and the items it fades into__fade_ _._ |
-|  [**ValueRange**](structQAccelPlot_1_1Internal_1_1ValueRange.md) | [**zoomedRange**](#function-zoomedrange) (const [**ValueRange**](structQAccelPlot_1_1Internal_1_1ValueRange.md) & range, qreal factor, qreal anchorRatio, bool logarithmic) <br>_Returns_ _range_ _with its extent multiplied by__factor_ _, keeping the value at__anchorRatio_ _in place._ |
+|  [**ValueRange**](structQAccelPlot_1_1Internal_1_1ValueRange.md) | [**zoomedRange**](#function-zoomedrange) (const [**ValueRange**](structQAccelPlot_1_1Internal_1_1ValueRange.md) & range, qreal factor, qreal anchorRatio, bool logarithmic) <br>_Returns_ _range_ _with its span multiplied by__factor_ _, keeping the value at__anchorRatio_ _in place._ |
 
 
 
@@ -1074,7 +1074,7 @@ Steps 1, 2, 5, and 10 get no decimals, 0.5 and 0.1 get one, 0.25 and 0.05 get tw
 
 ### function pannedRange {#function-pannedrange}
 
-_Returns_ _range_ _shifted by__fraction_ _of its extent; a positive__fraction_ _raises both bounds._
+_Returns_ _range_ _shifted by__fraction_ _of its span; a positive__fraction_ _raises both bounds._
 ```C++
 ValueRange QAccelPlot::Internal::pannedRange (
     const ValueRange & range,
@@ -1687,7 +1687,7 @@ inline std::optional< qreal > QAccelPlot::Internal::valueIfSet (
 
 ### function wheelZoomFactor {#function-wheelzoomfactor}
 
-_Returns the extent multiplier for mouse-wheel zoom with a_ _zoomScaleFactor_ _in (0, 1)._
+_Returns the span multiplier for mouse-wheel zoom with a_ _zoomScaleFactor_ _in (0, 1)._
 ```C++
 qreal QAccelPlot::Internal::wheelZoomFactor (
     qreal zoomScaleFactor,
@@ -1698,7 +1698,7 @@ qreal QAccelPlot::Internal::wheelZoomFactor (
 
 
 
-Zooming in multiplies the extent by the factor and zooming out by its reciprocal. A factor of 0 or below counts as 0.01 and a factor of 1 or above as 0.99, so a step always zooms and never collapses the range. Fractional step counts scale partial wheel notches proportionally. 
+Zooming in multiplies the span by the factor and zooming out by its reciprocal. A factor of 0 or below counts as 0.01 and a factor of 1 or above as 0.99, so a step always zooms and never collapses the range. Fractional step counts scale partial wheel notches proportionally. 
 
 
         
@@ -1806,7 +1806,7 @@ The number of items in the frame.
 
 ### function zoomedRange {#function-zoomedrange}
 
-_Returns_ _range_ _with its extent multiplied by__factor_ _, keeping the value at__anchorRatio_ _in place._
+_Returns_ _range_ _with its span multiplied by__factor_ _, keeping the value at__anchorRatio_ _in place._
 ```C++
 ValueRange QAccelPlot::Internal::zoomedRange (
     const ValueRange & range,
@@ -1818,7 +1818,7 @@ ValueRange QAccelPlot::Internal::zoomedRange (
 
 
 
-_anchorRatio_ is a position inside the range: 0 at `min` and 1 at `max`. With _logarithmic_ set, the extent is measured in `log10` space. A range that is not positive is zoomed linearly instead. Returns _range_ unchanged when a bound would leave the range of a double: it would not be finite, or in `log10` space it would reach zero. Also returns _range_ unchanged when a zoom-in would shrink the extent below 1e-12 of the larger bound, where double precision would soon collapse the bounds and keep a zoom-out from moving them. 
+_anchorRatio_ is a position inside the range: 0 at `min` and 1 at `max`. With _logarithmic_ set, the span is measured in `log10` space. A range that is not positive is zoomed linearly instead. Returns _range_ unchanged when a bound would leave the range of a double: it would not be finite, or in `log10` space it would reach zero. Also returns _range_ unchanged when a zoom-in would shrink the span below 1e-12 of the larger bound, where double precision would soon collapse the bounds and keep a zoom-out from moving them. 
 
 
         

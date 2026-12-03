@@ -1490,9 +1490,8 @@
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1DataPointStore/"><strong>DataPointStore</strong></a> <em>Holds the data points of one series and derives everything that depends only on them.</em>     <ul>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1DataPointStore_1_1AttributeView/"><strong>AttributeView</strong></a> <em>Read-only view over the float attributes of the stored data points.</em>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1DataPointStore_1_1DimensionState/"><strong>DimensionState</strong></a> <em>Scale and viewport of one dimension, as its axis currently shows it.</em>     </li>
-<li><strong>struct</strong> <a href="../structQAccelPlot_1_1DataPointStore_1_1Extent/"><strong>Extent</strong></a> <em>Smallest and largest valid coordinate in one dimension.</em>     </li>
-<li><strong>struct</strong> <a href="../structQAccelPlot_1_1DataPointStore_1_1Extents/"><strong>Extents</strong></a> <a href="../structQAccelPlot_1_1DataPointStore_1_1Extents/"><em><strong>Extents</strong></em></a> <em>in both dimensions; a dimension without a valid coordinate has none.</em>    </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1DataPointStore_1_1Layout/"><strong>Layout</strong></a> <em>Shape of a data point.</em>     </li>
+<li><strong>struct</strong> <a href="../structQAccelPlot_1_1DataPointStore_1_1Ranges/"><strong>Ranges</strong></a> <a href="../structQAccelPlot_1_1DataPointStore_1_1Ranges/"><em><strong>Ranges</strong></em></a> <em>in both dimensions; a dimension without a valid coordinate has none.</em>    </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1DataPointStore_1_1View/"><strong>View</strong></a> <em>Read-only view over interleaved data points in float or double precision.</em>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1DataPointStore_1_1Viewport/"><strong>Viewport</strong></a> <em>Visible range of one dimension.</em>     </li>
 </ul>
@@ -1628,11 +1627,10 @@
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1PlotMouseEvent/"><strong>PlotMouseEvent</strong></a> <em>Carries mouse event data for the mouse signals.</em>     </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1PlotRectangleZoom/"><strong>PlotRectangleZoom</strong></a> <em>Rectangle zoom configuration and selection state exposed by</em> <a href="../classQAccelPlot_1_1PlotView/"><em><strong>PlotView</strong></em></a> <em>.</em>    </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1PlotSeries/"><strong>PlotSeries</strong></a> <em>Common QML item contract for data series hosted by</em> <code>PlotView</code> <em>.</em>    <ul>
-<li><strong>struct</strong> <a href="../structQAccelPlot_1_1PlotSeries_1_1DataBounds/"><strong>DataBounds</strong></a> <em>Extents of a data update that the caller already knows.</em>     </li>
-<li><strong>struct</strong> <a href="../structQAccelPlot_1_1PlotSeries_1_1DataExtent/"><strong>DataExtent</strong></a> <em>Extent of the valid coordinates in one dimension.</em>     </li>
+<li><strong>struct</strong> <a href="../structQAccelPlot_1_1PlotSeries_1_1DataBounds/"><strong>DataBounds</strong></a> <em>Ranges of a data update that the caller already knows.</em>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1PlotSeries_1_1DataPointInput/"><strong>DataPointInput</strong></a> <em>Data points passed to</em> <code>setData()</code> <em>or</em><code>setDataF()</code> <em>, already checked.</em>    </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1PlotSeries_1_1DataPointWording/"><strong>DataPointWording</strong></a> <em>Words used in the warnings about rejected data arguments.</em>     </li>
-<li><strong>struct</strong> <a href="../structQAccelPlot_1_1PlotSeries_1_1DataRanges/"><strong>DataRanges</strong></a> <em>Extents of a series in both dimensions.</em>     </li>
+<li><strong>struct</strong> <a href="../structQAccelPlot_1_1PlotSeries_1_1DataRanges/"><strong>DataRanges</strong></a> <em>Ranges of a series in both dimensions.</em>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1PlotSeries_1_1DataUpdate/"><strong>DataUpdate</strong></a> <em>A change of the data points, as passed to</em> <code>updateDataRangeInputs()</code> <em>and</em><code>onDataPointsChanged()</code> <em>.</em>    </li>
 </ul>
 </li>
@@ -1646,6 +1644,8 @@
 </ul>
 </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1PointVertex/"><strong>PointVertex</strong></a> <em>Placeholder vertex of a marker quad, shared with the main thread for vertex caches.</em>     </li>
+<li><strong>struct</strong> <a href="../structQAccelPlot_1_1Range/"><strong>Range</strong></a> <em>Interval of values along one dimension, from</em> <code>min</code> <em>to</em><code>max</code> <em>.</em>    </li>
+<li><strong>class</strong> <a href="../classQAccelPlot_1_1RangeAccumulator/"><strong>RangeAccumulator</strong></a> <em>Collects values into the</em> <code>Range</code> <em>that covers them.</em>    </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1RectMaterial/"><strong>RectMaterial</strong></a> <em>QSGMaterial for rectangle series rendering, extending</em> <a href="../classQAccelPlot_1_1DataTextureMaterial/"><em><strong>DataTextureMaterial</strong></em></a> <em>with a rect-count uniform.</em>    </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1RectangleSeries/"><strong>RectangleSeries</strong></a> <em>A hardware-accelerated QML item that renders a large list of axis-aligned rectangles.</em>     </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1SelectionTool/"><strong>SelectionTool</strong></a> <em>Selects a data-space region by dragging, without changing the plot viewport.</em>     </li>
@@ -1670,7 +1670,7 @@
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1BandEdgeRenderer_1_1ArcLengthScale/"><strong>ArcLengthScale</strong></a>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1BandSeries_1_1RenderView/"><strong>RenderView</strong></a>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1BandSeries_1_1Span/"><strong>Span</strong></a>     </li>
-<li><strong>struct</strong> <a href="../structQAccelPlot_1_1BarSeries_1_1BarExtents/"><strong>BarExtents</strong></a>     </li>
+<li><strong>struct</strong> <a href="../structQAccelPlot_1_1BarSeries_1_1BarRanges/"><strong>BarRanges</strong></a>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1BarSeries_1_1Bars/"><strong>Bars</strong></a>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1CandlestickSeries_1_1AutoSpacing/"><strong>AutoSpacing</strong></a>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1CandlestickSeries_1_1CandleBoxes/"><strong>CandleBoxes</strong></a>     </li>
@@ -1680,7 +1680,7 @@
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1DataPointStore_1_1Origin/"><strong>Origin</strong></a>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1ErrorBarSeries_1_1DataBar/"><strong>DataBar</strong></a>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1GridNode_1_1GridLineCollectionParams/"><strong>GridLineCollectionParams</strong></a>     </li>
-<li><strong>struct</strong> <a href="../structQAccelPlot_1_1HeatmapSeries_1_1Extent/"><strong>Extent</strong></a> <a href="../classQAccelPlot_1_1Grid/"><em><strong>Grid</strong></em></a> <em>edges. In</em><code>edges_</code> <em>an unset edge is NaN;</em><code>resolvedExtent()</code> <em>resolves it to index space.</em>    </li>
+<li><strong>struct</strong> <a href="../structQAccelPlot_1_1HeatmapSeries_1_1Edges/"><strong>Edges</strong></a> <a href="../classQAccelPlot_1_1Grid/"><em><strong>Grid</strong></em></a> <em>edges. In</em><code>edges_</code> <em>an unset edge is NaN;</em><code>resolvedEdges()</code> <em>resolves it to index space.</em>    </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1InspectionCache_1_1Job/"><strong>Job</strong></a>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1InspectionIndex_1_1Node/"><strong>Node</strong></a>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1OpacityTimeline_1_1Resolved/"><strong>Resolved</strong></a> <em>A segment with its start opacity resolved.</em>     </li>

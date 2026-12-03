@@ -1,0 +1,94 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structQAccelPlot_1_1HeatmapSeries_1_1Edges" kind="struct" language="C++" prot="private">
+    <compoundname>QAccelPlot::HeatmapSeries::Edges</compoundname>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structQAccelPlot_1_1HeatmapSeries_1_1Edges_1a017aac27f638ca31bb5b30d818e0534c" prot="public" static="no" mutable="no">
+        <type>qreal</type>
+        <definition>qreal QAccelPlot::HeatmapSeries::Edges::xMin</definition>
+        <argsstring></argsstring>
+        <name>xMin</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::Edges::xMin</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="228" column="15" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="228" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1HeatmapSeries_1_1Edges_1a835cb1b3a2fbcb161732c03ce0864903" prot="public" static="no" mutable="no">
+        <type>qreal</type>
+        <definition>qreal QAccelPlot::HeatmapSeries::Edges::xMax</definition>
+        <argsstring></argsstring>
+        <name>xMax</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::Edges::xMax</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="229" column="15" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="229" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1HeatmapSeries_1_1Edges_1ad75784853206dd8eca2da8dcc9bbe24f" prot="public" static="no" mutable="no">
+        <type>qreal</type>
+        <definition>qreal QAccelPlot::HeatmapSeries::Edges::yMin</definition>
+        <argsstring></argsstring>
+        <name>yMin</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::Edges::yMin</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="230" column="15" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="230" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1HeatmapSeries_1_1Edges_1a85ecb2014f0e1cce05db366f240521d6" prot="public" static="no" mutable="no">
+        <type>qreal</type>
+        <definition>qreal QAccelPlot::HeatmapSeries::Edges::yMax</definition>
+        <argsstring></argsstring>
+        <name>yMax</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::Edges::yMax</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="231" column="15" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="231" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structQAccelPlot_1_1HeatmapSeries_1_1Edges_1a27bd64d4b6800dafc33d7564bcc92c62" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool QAccelPlot::HeatmapSeries::Edges::isFinite</definition>
+        <argsstring>() const</argsstring>
+        <name>isFinite</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::Edges::isFinite</qualifiedname>
+        <briefdescription>
+<para>Returns whether all four edges are finite. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="234" column="14"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para><ref refid="classQAccelPlot_1_1Grid" kindref="compound">Grid</ref> edges. In <computeroutput>edges_</computeroutput> an unset edge is NaN; <computeroutput>resolvedEdges()</computeroutput> resolves it to index space. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="227" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="227" bodyend="235"/>
+    <listofallmembers>
+      <member refid="structQAccelPlot_1_1HeatmapSeries_1_1Edges_1a27bd64d4b6800dafc33d7564bcc92c62" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries::Edges</scope><name>isFinite</name></member>
+      <member refid="structQAccelPlot_1_1HeatmapSeries_1_1Edges_1a835cb1b3a2fbcb161732c03ce0864903" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries::Edges</scope><name>xMax</name></member>
+      <member refid="structQAccelPlot_1_1HeatmapSeries_1_1Edges_1a017aac27f638ca31bb5b30d818e0534c" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries::Edges</scope><name>xMin</name></member>
+      <member refid="structQAccelPlot_1_1HeatmapSeries_1_1Edges_1a85ecb2014f0e1cce05db366f240521d6" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries::Edges</scope><name>yMax</name></member>
+      <member refid="structQAccelPlot_1_1HeatmapSeries_1_1Edges_1ad75784853206dd8eca2da8dcc9bbe24f" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries::Edges</scope><name>yMin</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structQAccelPlot_1_1BarSeries_1_1BarRanges" kind="struct" language="C++" prot="private">
+    <compoundname>QAccelPlot::BarSeries::BarRanges</compoundname>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structQAccelPlot_1_1BarSeries_1_1BarRanges_1a5f18ba732ed3ab4224bbe2f510d6a794" prot="public" static="no" mutable="no">
+        <type>std::optional&lt; <ref refid="structQAccelPlot_1_1Range" kindref="compound">Range</ref> &gt;</type>
+        <definition>std::optional&lt;Range&gt; QAccelPlot::BarSeries::BarRanges::position</definition>
+        <argsstring></argsstring>
+        <name>position</name>
+        <qualifiedname>QAccelPlot::BarSeries::BarRanges::position</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="353" column="23" bodyfile="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" bodystart="353" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1BarSeries_1_1BarRanges_1a51645a2a63dc6fbcd20c15ee6014a0a3" prot="public" static="no" mutable="no">
+        <type>std::optional&lt; <ref refid="structQAccelPlot_1_1Range" kindref="compound">Range</ref> &gt;</type>
+        <definition>std::optional&lt;Range&gt; QAccelPlot::BarSeries::BarRanges::value</definition>
+        <argsstring></argsstring>
+        <name>value</name>
+        <qualifiedname>QAccelPlot::BarSeries::BarRanges::value</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="354" column="23" bodyfile="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" bodystart="354" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="352" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" bodystart="352" bodyend="355"/>
+    <listofallmembers>
+      <member refid="structQAccelPlot_1_1BarSeries_1_1BarRanges_1a5f18ba732ed3ab4224bbe2f510d6a794" prot="public" virt="non-virtual"><scope>QAccelPlot::BarSeries::BarRanges</scope><name>position</name></member>
+      <member refid="structQAccelPlot_1_1BarSeries_1_1BarRanges_1a51645a2a63dc6fbcd20c15ee6014a0a3" prot="public" virt="non-virtual"><scope>QAccelPlot::BarSeries::BarRanges</scope><name>value</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

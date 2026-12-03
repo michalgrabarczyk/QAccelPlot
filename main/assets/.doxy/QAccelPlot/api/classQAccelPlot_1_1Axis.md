@@ -274,7 +274,7 @@ bool QAccelPlot::Axis::autoRescale;
 
 
 
-While `true`, every data update of a bound series sets the viewport as `rescaleToData()` does, replacing a viewport set by panning, zooming, or `viewportMin` / `viewportMax`. Each update scans the series' records unless they were given data bounds. The viewport is kept when the last series on the axis clears its data. 
+While `true`, every data update of a bound series sets the viewport as `rescaleToData()` does, replacing a viewport set by panning, zooming, or `viewportMin` / `viewportMax`. Each update scans the series' records unless their data ranges were passed with the data. The viewport is kept when the last series on the axis clears its data. 
 
 
         
@@ -353,7 +353,7 @@ qreal QAccelPlot::Axis::dataMin;
 
 
 
-Computed from the series when read after a data update, which scans their records unless they were given data bounds. A value set here is used until a bound series with data changes its records. `dataMinChanged()` also announces a data update whose new minimum has not been computed yet. 
+Computed from the series when read after a data update, which scans their records unless their data ranges were passed with the data. A value set here is used until a bound series with data changes its records. `dataMinChanged()` also announces a data update whose new minimum has not been computed yet. 
 
 
         

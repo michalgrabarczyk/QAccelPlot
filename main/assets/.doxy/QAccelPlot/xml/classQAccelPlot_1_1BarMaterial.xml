@@ -77,7 +77,7 @@
         <qualifiedname>QAccelPlot::BarMaterial::ranged</qualifiedname>
         <initializer>{0.0f}</initializer>
         <briefdescription>
-<para>1.0 when each bar holds its own extent along the position axis. </para>
+<para>1.0 when each bar holds its own range along the position axis. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>

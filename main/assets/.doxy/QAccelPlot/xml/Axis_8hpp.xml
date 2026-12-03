@@ -258,7 +258,7 @@
 <codeline lineno="310"><highlight class="normal"></highlight></codeline>
 <codeline lineno="311"><highlight class="normal"><sp/><sp/><sp/><sp/>qreal<sp/>viewportMin_{0.0};</highlight></codeline>
 <codeline lineno="312"><highlight class="normal"><sp/><sp/><sp/><sp/>qreal<sp/>viewportMax_{1.0};</highlight></codeline>
-<codeline lineno="313"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>The<sp/>data<sp/>range<sp/>is<sp/>a<sp/>cache<sp/>of<sp/>the<sp/>series&apos;<sp/>extents,<sp/>refreshed<sp/>by<sp/>const<sp/>readers.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="313"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>The<sp/>data<sp/>range<sp/>is<sp/>a<sp/>cache<sp/>of<sp/>the<sp/>series&apos;<sp/>data<sp/>ranges,<sp/>refreshed<sp/>by<sp/>const<sp/>readers.</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="314"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">mutable</highlight><highlight class="normal"><sp/>qreal<sp/>dataMin_{0.0};</highlight></codeline>
 <codeline lineno="315"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">mutable</highlight><highlight class="normal"><sp/>qreal<sp/>dataMax_{1.0};</highlight></codeline>
 <codeline lineno="316"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>True<sp/>while<sp/>a<sp/>series<sp/>changed<sp/>its<sp/>records<sp/>since<sp/>the<sp/>data<sp/>range<sp/>was<sp/>last<sp/>computed.</highlight><highlight class="normal"></highlight></codeline>

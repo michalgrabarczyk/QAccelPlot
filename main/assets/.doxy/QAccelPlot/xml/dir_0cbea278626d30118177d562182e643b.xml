@@ -25,6 +25,7 @@
     <innerfile refid="PlotRectangleZoom_8hpp">PlotRectangleZoom.hpp</innerfile>
     <innerfile refid="PlotView_8hpp">PlotView.hpp</innerfile>
     <innerfile refid="QAccelPlotLogging_8hpp">QAccelPlotLogging.hpp</innerfile>
+    <innerfile refid="Range_8hpp">Range.hpp</innerfile>
     <briefdescription>
     </briefdescription>
     <detaileddescription>

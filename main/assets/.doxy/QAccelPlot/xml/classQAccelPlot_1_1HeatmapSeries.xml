@@ -4,7 +4,7 @@
     <compoundname>QAccelPlot::HeatmapSeries</compoundname>
     <basecompoundref refid="classQAccelPlot_1_1ColormappedSeries" prot="public" virt="non-virtual">QAccelPlot::ColormappedSeries</basecompoundref>
     <includes local="no">HeatmapSeries.hpp</includes>
-    <innerclass refid="structQAccelPlot_1_1HeatmapSeries_1_1Extent" prot="private">QAccelPlot::HeatmapSeries::Extent</innerclass>
+    <innerclass refid="structQAccelPlot_1_1HeatmapSeries_1_1Edges" prot="private">QAccelPlot::HeatmapSeries::Edges</innerclass>
     <sectiondef kind="public-type">
       <memberdef kind="enum" id="classQAccelPlot_1_1HeatmapSeries_1abc79609d71b96763b42727cb82524be8" prot="public" static="no" strong="yes">
         <type></type>
@@ -219,9 +219,9 @@
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="261" column="9" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="261" bodyend="261"/>
       </memberdef>
-      <memberdef kind="variable" id="classQAccelPlot_1_1HeatmapSeries_1aeb49666f1274faac995b0204c73e98f6" prot="private" static="no" mutable="no">
-        <type>Extent</type>
-        <definition>Extent QAccelPlot::HeatmapSeries::edges_</definition>
+      <memberdef kind="variable" id="classQAccelPlot_1_1HeatmapSeries_1ae0fe37e134e0940c13f66b1503005215" prot="private" static="no" mutable="no">
+        <type>Edges</type>
+        <definition>Edges QAccelPlot::HeatmapSeries::edges_</definition>
         <argsstring></argsstring>
         <name>edges_</name>
         <qualifiedname>QAccelPlot::HeatmapSeries::edges_</qualifiedname>
@@ -231,7 +231,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="262" column="12" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="262" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="262" column="11" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="262" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1HeatmapSeries_1a57b65fd25f1698b08a0925b3b6b54b8c" prot="private" static="no" mutable="no">
         <type><ref refid="classQAccelPlot_1_1HeatmapSeries_1abc79609d71b96763b42727cb82524be8" kindref="member">Spacing</ref></type>
@@ -1097,19 +1097,19 @@
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
-      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1a605bd9dfc0546fed73a6efba9f763194" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type>Extent</type>
-        <definition>Extent QAccelPlot::HeatmapSeries::resolvedExtent</definition>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1affc748e7115b57c0a334f5bd5a83daa7" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>Edges</type>
+        <definition>Edges QAccelPlot::HeatmapSeries::resolvedEdges</definition>
         <argsstring>() const</argsstring>
-        <name>resolvedExtent</name>
-        <qualifiedname>QAccelPlot::HeatmapSeries::resolvedExtent</qualifiedname>
+        <name>resolvedEdges</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::resolvedEdges</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="237" column="12"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="237" column="11"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1a4f46fb2e4b3961ed187b6572ce80ed86" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="structQAccelPlot_1_1Internal_1_1HeatmapGridDimension" kindref="compound">Internal::HeatmapGridDimension</ref></type>
@@ -1223,14 +1223,14 @@
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="247" column="10"/>
       </memberdef>
-      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1a3f5b4773e1935b013e03a8c0fc8afe76" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1a58e9f8ee5b3c0871feee365789932960" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void QAccelPlot::HeatmapSeries::setBound</definition>
-        <argsstring>(qreal Extent::*edge, qreal value, void(HeatmapSeries::*changed)())</argsstring>
+        <argsstring>(qreal Edges::*edge, qreal value, void(HeatmapSeries::*changed)())</argsstring>
         <name>setBound</name>
         <qualifiedname>QAccelPlot::HeatmapSeries::setBound</qualifiedname>
         <param>
-          <type>qreal Extent::*</type>
+          <type>qreal Edges::*</type>
           <declname>edge</declname>
         </param>
         <param>
@@ -1468,7 +1468,7 @@
       <member refid="classQAccelPlot_1_1PlotSeries_1a53e3980416791cdfa11e95ddf45f51a6" prot="public" virt="non-virtual" ambiguityscope="QAccelPlot::ColormappedSeries::"><scope>QAccelPlot::HeatmapSeries</scope><name>count</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a4ab130c4ee8aafee3cc274bee94b0633" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>countChanged</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a7f2b4290f315a7c3d22b7982763b8bc8" prot="protected" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>DataChange</name></member>
-      <member refid="classQAccelPlot_1_1PlotSeries_1a7305f9a835a1173b6e8c10d7e94003c2" prot="protected" virt="virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>dataPointExtents</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a617668aecf42d7edb03f62332b96e6e6" prot="protected" virt="virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>dataPointRanges</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a92ba17a411311bfe937b241a8b470bae" prot="protected" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>dataPoints</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a6d99b3e386cc6e8d703e590c83a3332b" prot="protected" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>dataPoints</name></member>
       <member refid="classQAccelPlot_1_1HeatmapSeries_1ae42a82d5f3ea0dc41ea488650c5c9b85" prot="protected" virt="virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>dataPointValueCount</name></member>
@@ -1479,7 +1479,7 @@
       <member refid="classQAccelPlot_1_1ColormappedSeries_1aa527a775ee075b0725bcd4636bb89794" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>dataValueMax</name></member>
       <member refid="classQAccelPlot_1_1ColormappedSeries_1a1c2f3d9df4ef38b33addd7344f26f5e3" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>dataValueMin</name></member>
       <member refid="classQAccelPlot_1_1ColormappedSeries_1a7129c36a6c500c84ae38b7ed1c9e9550" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>dataValueMin</name></member>
-      <member refid="classQAccelPlot_1_1HeatmapSeries_1aeb49666f1274faac995b0204c73e98f6" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>edges_</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1ae0fe37e134e0940c13f66b1503005215" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>edges_</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a8d3e43bc4df2443ec8b05248b7ef9f12" prot="protected" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>effectList</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a7c160bd8480b18303e574266397d66d3" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>effects</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a9602dec89c7f6ce6c485468effcf8d5b" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>effects</name></member>
@@ -1539,14 +1539,14 @@
       <member refid="classQAccelPlot_1_1HeatmapSeries_1afe9ae7e6aa6d5bb153d144ac31991b5d" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>resetXMin</name></member>
       <member refid="classQAccelPlot_1_1HeatmapSeries_1aa5a2e30dc2f29a4ed82b0b63b5b7fb35" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>resetYMax</name></member>
       <member refid="classQAccelPlot_1_1HeatmapSeries_1abb402d85a41c9bf0216608b913d0a5de" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>resetYMin</name></member>
-      <member refid="classQAccelPlot_1_1HeatmapSeries_1a605bd9dfc0546fed73a6efba9f763194" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>resolvedExtent</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1affc748e7115b57c0a334f5bd5a83daa7" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>resolvedEdges</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a956e8eb1ca7398b6b5f8022225d6edf7" prot="protected" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>resolvePlotRect</name></member>
       <member refid="classQAccelPlot_1_1HeatmapSeries_1aa81b1008b583a70b37651205e44d58a3" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>rows</name></member>
       <member refid="classQAccelPlot_1_1HeatmapSeries_1a5ed95a47bfd0952bbf49444b75279f6c" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>rows</name></member>
       <member refid="classQAccelPlot_1_1HeatmapSeries_1abd31148506feeb574ed49ee6a4ba9d28" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>rows_</name></member>
       <member refid="classQAccelPlot_1_1HeatmapSeries_1aca4c110c68a8f64c63efc3577bec9a4e" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>rowsChanged</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a25432e13204d35e8ab0d47e9b5bbc587" prot="protected" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>setAnimating</name></member>
-      <member refid="classQAccelPlot_1_1HeatmapSeries_1a3f5b4773e1935b013e03a8c0fc8afe76" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>setBound</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a58e9f8ee5b3c0871feee365789932960" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>setBound</name></member>
       <member refid="classQAccelPlot_1_1ColormappedSeries_1af7024caaa6f96b3b9a00549b81b77b94" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>setColormap</name></member>
       <member refid="classQAccelPlot_1_1HeatmapSeries_1a4928893ab6bacf06fced8472d1304ebe" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>setColumns</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a5615889cceabfee35f5e3e2dbd25f455" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>setData</name></member>
@@ -1594,7 +1594,7 @@
       <member refid="classQAccelPlot_1_1PlotSeries_1a250150d8eaea44c2608375839747b2b2" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>xAxis</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1afb85ad640494dbeaa616493a1bd4b966" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>xAxis</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1ad43d8ab3035bab188de0a76ec2920267" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>xAxisChanged</name></member>
-      <member refid="classQAccelPlot_1_1PlotSeries_1a07181531fadaf89fd7140283ac91a563" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>xDataRange</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1ab00872da7b6a8193663a22f0baaf7760" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>xDataRange</name></member>
       <member refid="classQAccelPlot_1_1HeatmapSeries_1a4f46fb2e4b3961ed187b6572ce80ed86" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>xDimension</name></member>
       <member refid="classQAccelPlot_1_1HeatmapSeries_1ab76526dfbe4c538fde56e4e27eb191e8" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>xMax</name></member>
       <member refid="classQAccelPlot_1_1HeatmapSeries_1aa7ff49e12346ead3fd45c5062371a003" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>xMax</name></member>
@@ -1609,7 +1609,7 @@
       <member refid="classQAccelPlot_1_1PlotSeries_1ae021f84424e1ea4ad44576961ac7d402" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>yAxis</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a63d01fc1b2581de3c4332aaf8fa90833" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>yAxis</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a860a8fdde757aaa1295cd2347f606685" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>yAxisChanged</name></member>
-      <member refid="classQAccelPlot_1_1PlotSeries_1a5d37db52b29132cab6e57ba335e30beb" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>yDataRange</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a0d800c59f93164321669d04baa3cc8e6" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>yDataRange</name></member>
       <member refid="classQAccelPlot_1_1HeatmapSeries_1aa9d761ca26600160b460da7bd58c8987" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>yDimension</name></member>
       <member refid="classQAccelPlot_1_1HeatmapSeries_1ae1070888c648f16ec93653089719509b" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>yMax</name></member>
       <member refid="classQAccelPlot_1_1HeatmapSeries_1acf66b0859aa645d48426789a70d2152a" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>yMax</name></member>

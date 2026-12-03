@@ -170,7 +170,7 @@ protected:
     int dataPointValueCount() const override;
     void onAxisScaleChanged() override;
     DataRanges computeDataRanges() const override;
-    DataPointStore::Extents dataPointExtents(int index) const override;
+    DataPointStore::Ranges dataPointRanges(int index) const override;
     bool supportsEffect(const SeriesEffect& effect) const override;
     void onDataPointsChanged(const DataUpdate& dataUpdate) override;
     void collectColorValues(ColorValueRange& range) const override;
@@ -186,10 +186,10 @@ private:
         int stride{2};
     };
 
-    // The extents one bar adds to the data ranges along the position and value axes.
-    struct BarExtents {
-        std::optional<DataPointStore::Extent> position;
-        std::optional<DataPointStore::Extent> value;
+    // The ranges one bar adds to the data ranges along the position and value axes.
+    struct BarRanges {
+        std::optional<Range> position;
+        std::optional<Range> value;
     };
 
     // Returns whether bar \a index can be replaced by replaceData(); warns otherwise.
@@ -244,7 +244,7 @@ private:
     // Returns value \a offset of bar \a index, counted within the bar.
     double component(int index, int offset) const;
     double value(int index) const;
-    // Returns the extent of bar \a index along the position axis, both NaN when the bar has none.
+    // Returns the range of bar \a index along the position axis, both NaN when the bar has none.
     std::array<double, 2> positionSpan(int index) const;
     // Returns bar \a index as data-space edges (x1, y1, x2, y2), all NaN when the bar is not drawn.
     std::array<double, 4> barRect(int index) const;
@@ -263,8 +263,8 @@ private:
     void ensureSpatialGrid() const;
     // Builds the vertices of the first \a barCount of the drawn bars.
     void buildVertexCache(int barCount);
-    // Returns the extents bar \a index adds to the data ranges; none for a bar that is not drawn.
-    BarExtents barExtents(int index, bool logPosition, bool logValue) const;
+    // Returns the ranges bar \a index adds to the data ranges; none for a bar that is not drawn.
+    BarRanges barRanges(int index, bool logPosition, bool logValue) const;
 
     Qt::Orientation orientation_{Qt::Vertical};
     qreal barWidth_{0.8};

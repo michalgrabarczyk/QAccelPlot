@@ -133,7 +133,7 @@
 <para>Minimum data value of the series bound to this axis. Default: 0. </para>
         </briefdescription>
         <detaileddescription>
-<para>Computed from the series when read after a data update, which scans their records unless they were given data bounds. A value set here is used until a bound series with data changes its records. <computeroutput><ref refid="classQAccelPlot_1_1Axis_1a299cb2f85ca1cc0a7f139796ca99d740" kindref="member">dataMinChanged()</ref></computeroutput> also announces a data update whose new minimum has not been computed yet. </para>
+<para>Computed from the series when read after a data update, which scans their records unless their data ranges were passed with the data. A value set here is used until a bound series with data changes its records. <computeroutput><ref refid="classQAccelPlot_1_1Axis_1a299cb2f85ca1cc0a7f139796ca99d740" kindref="member">dataMinChanged()</ref></computeroutput> also announces a data update whose new minimum has not been computed yet. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
@@ -370,7 +370,7 @@
 <para>Whether the viewport follows the data range. Default: <computeroutput>false</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
-<para>While <computeroutput>true</computeroutput>, every data update of a bound series sets the viewport as <computeroutput><ref refid="classQAccelPlot_1_1Axis_1a1a4057e12caae2776590a0ce4bc38a84" kindref="member">rescaleToData()</ref></computeroutput> does, replacing a viewport set by panning, zooming, or <computeroutput>viewportMin</computeroutput> / <computeroutput>viewportMax</computeroutput>. Each update scans the series&apos; records unless they were given data bounds. The viewport is kept when the last series on the axis clears its data. </para>
+<para>While <computeroutput>true</computeroutput>, every data update of a bound series sets the viewport as <computeroutput><ref refid="classQAccelPlot_1_1Axis_1a1a4057e12caae2776590a0ce4bc38a84" kindref="member">rescaleToData()</ref></computeroutput> does, replacing a viewport set by panning, zooming, or <computeroutput>viewportMin</computeroutput> / <computeroutput>viewportMax</computeroutput>. Each update scans the series&apos; records unless their data ranges were passed with the data. The viewport is kept when the last series on the axis clears its data. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>

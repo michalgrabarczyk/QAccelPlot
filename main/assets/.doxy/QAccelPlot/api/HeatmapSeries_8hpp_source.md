@@ -116,7 +116,7 @@ protected:
     void collectColorValues(ColorValueRange& range) const override;
 
 private:
-    struct Extent {
+    struct Edges {
         qreal xMin;
         qreal xMax;
         qreal yMin;
@@ -125,14 +125,14 @@ private:
         bool isFinite() const;
     };
 
-    Extent resolvedExtent() const;
+    Edges resolvedEdges() const;
     Internal::HeatmapGridDimension xDimension() const;
     Internal::HeatmapGridDimension yDimension() const;
     int cellCount() const;
     bool validateShape(std::size_t valueCount, int columns, int rows) const;
     void storeValues(std::vector<float>&& values, int columns);
     void applyShape(int columns);
-    void setBound(qreal Extent::* edge, qreal value, void (HeatmapSeries::*changed)());
+    void setBound(qreal Edges::* edge, qreal value, void (HeatmapSeries::*changed)());
     void setSpacing(Spacing& current, Spacing spacing, void (HeatmapSeries::*changed)());
     std::optional<std::pair<int, int>> cellAt(const QPointF& position) const;
     QPointF cellCenter(int row, int column) const;
@@ -142,7 +142,7 @@ private:
     std::vector<float> values_;
     int columns_{0};
     int rows_{0};
-    Extent edges_;
+    Edges edges_;
     Spacing xSpacing_{Spacing::Linear};
     Spacing ySpacing_{Spacing::Linear};
     // Incremented by every value change; the GPU texture holds the values of uploadedRevision_.

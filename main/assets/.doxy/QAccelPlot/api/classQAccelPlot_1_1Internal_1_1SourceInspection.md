@@ -106,7 +106,7 @@ _Inspection queries that read a series' own buffer whose records are ordered alo
 ## Detailed Description
 
 
-The `order` argument names the axis whose coordinates are finite and non-decreasing. Positions along it are found by binary search, so no index is built and appended records are visible immediately. Per-block extents and Y statistics are cached lazily to answer large region summaries and to prune nearest-point searches. 
+The `order` argument names the axis whose coordinates are finite and non-decreasing. Positions along it are found by binary search, so no index is built and appended records are visible immediately. Per-block ranges and Y statistics are cached lazily to answer large region summaries and to prune nearest-point searches. 
 
 
     

@@ -15,7 +15,7 @@
 
 
 
-_Extents of a series in both dimensions._ [More...](#detailed-description)
+_Ranges of a series in both dimensions._ [More...](#detailed-description)
 
 * `#include <PlotSeries.hpp>`
 
@@ -45,8 +45,8 @@ _Extents of a series in both dimensions._ [More...](#detailed-description)
 
 | Type | Name |
 | ---: | :--- |
-|  std::optional&lt; [**DataExtent**](structQAccelPlot_1_1PlotSeries_1_1DataExtent.md) &gt; | [**x**](#variable-x)  <br>_Extent reported to the horizontal axis._  |
-|  std::optional&lt; [**DataExtent**](structQAccelPlot_1_1PlotSeries_1_1DataExtent.md) &gt; | [**y**](#variable-y)  <br>_Extent reported to the vertical axis._  |
+|  std::optional&lt; [**Range**](structQAccelPlot_1_1Range.md) &gt; | [**x**](#variable-x)  <br>[_**Range**_](structQAccelPlot_1_1Range.md) _reported to the horizontal axis._ |
+|  std::optional&lt; [**Range**](structQAccelPlot_1_1Range.md) &gt; | [**y**](#variable-y)  <br>[_**Range**_](structQAccelPlot_1_1Range.md) _reported to the vertical axis._ |
 
 
 
@@ -94,7 +94,7 @@ _Extents of a series in both dimensions._ [More...](#detailed-description)
 ## Detailed Description
 
 
-A dimension without a valid coordinate is unset; an extent that is not finite or not ordered counts as unset. 
+A dimension without a valid coordinate is unset; a range that is not finite or not ordered counts as unset. 
 
 
     
@@ -106,9 +106,9 @@ A dimension without a valid coordinate is unset; an extent that is not finite or
 
 ### variable x {#variable-x}
 
-_Extent reported to the horizontal axis._ 
+[_**Range**_](structQAccelPlot_1_1Range.md) _reported to the horizontal axis._
 ```C++
-std::optional<DataExtent> QAccelPlot::PlotSeries::DataRanges::x;
+std::optional<Range> QAccelPlot::PlotSeries::DataRanges::x;
 ```
 
 
@@ -121,9 +121,9 @@ std::optional<DataExtent> QAccelPlot::PlotSeries::DataRanges::x;
 
 ### variable y {#variable-y}
 
-_Extent reported to the vertical axis._ 
+[_**Range**_](structQAccelPlot_1_1Range.md) _reported to the vertical axis._
 ```C++
-std::optional<DataExtent> QAccelPlot::PlotSeries::DataRanges::y;
+std::optional<Range> QAccelPlot::PlotSeries::DataRanges::y;
 ```
 
 

@@ -1533,10 +1533,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#function-dataextent" class="md-nav__link">
+  <a href="#function-datarange" class="md-nav__link">
     <span class="md-ellipsis">
       
-        function dataExtent
+        function dataRange
       
     </span>
   </a>
@@ -1638,8 +1638,8 @@
 <td style="text-align: left;"><a href="#function-cellcoordinate"><strong>cellCoordinate</strong></a> (double value) const<br><em>Returns the fractional cell coordinate of data</em> <em>value</em> <em>, or NaN when no cell can contain it.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">std::optional&lt; std::pair&lt; double, double &gt; &gt;</td>
-<td style="text-align: left;"><a href="#function-dataextent"><strong>dataExtent</strong></a> (bool logAxis) const<br><em>Returns the ordered extent of the grid on an axis that is logarithmic when</em> <em>logAxis</em> <em>is set.</em></td>
+<td style="text-align: right;">std::optional&lt; <a href="../structQAccelPlot_1_1Range/"><strong>Range</strong></a> &gt;</td>
+<td style="text-align: left;"><a href="#function-datarange"><strong>dataRange</strong></a> (bool logAxis) const<br><em>Returns the ordered range of the grid on an axis that is logarithmic when</em> <em>logAxis</em> <em>is set.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">bool</td>
@@ -1692,13 +1692,13 @@
 </code></pre></div></p>
 <hr>
 
-<h3 id="function-dataextent">function dataExtent<a class="headerlink" href="#function-dataextent" title="Permanent link">&para;</a></h3>
-<p><em>Returns the ordered extent of the grid on an axis that is logarithmic when</em> <em>logAxis</em> <em>is set.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">pair</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">double</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">HeatmapGridDimension</span><span class="o">::</span><span class="n">dataExtent</span><span class="w"> </span><span class="p">(</span>
+<h3 id="function-datarange">function dataRange<a class="headerlink" href="#function-datarange" title="Permanent link">&para;</a></h3>
+<p><em>Returns the ordered range of the grid on an axis that is logarithmic when</em> <em>logAxis</em> <em>is set.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Range</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">HeatmapGridDimension</span><span class="o">::</span><span class="n">dataRange</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">logAxis</span>
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
-<p>On a log axis the extent starts at the first cell edge above zero. Returns <code>std::nullopt</code> for an invalid dimension, and on a log axis for a grid entirely at or below zero. </p>
+<p>On a log axis the range starts at the first cell edge above zero. Returns <code>std::nullopt</code> for an invalid dimension, and on a log axis for a grid entirely at or below zero. </p>
 <hr>
 
 <h3 id="function-isvalid">function isValid<a class="headerlink" href="#function-isvalid" title="Permanent link">&para;</a></h3>

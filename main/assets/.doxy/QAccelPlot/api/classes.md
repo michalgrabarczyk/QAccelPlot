@@ -42,9 +42,9 @@
 ([**QAccelPlot**](namespaceQAccelPlot.md))
 * [**BandSeries**](classQAccelPlot_1_1BandSeries.md)
 ([**QAccelPlot**](namespaceQAccelPlot.md))
-* [**BarExtents**](structQAccelPlot_1_1BarSeries_1_1BarExtents.md)
 * [**BarMaterial**](classQAccelPlot_1_1BarMaterial.md)
 ([**QAccelPlot**](namespaceQAccelPlot.md))
+* [**BarRanges**](structQAccelPlot_1_1BarSeries_1_1BarRanges.md)
 * [**Bars**](structQAccelPlot_1_1BarSeries_1_1Bars.md)
 * [**BarSeries**](classQAccelPlot_1_1BarSeries.md)
 ([**QAccelPlot**](namespaceQAccelPlot.md))
@@ -100,8 +100,6 @@
 * [**DataBar**](structQAccelPlot_1_1ErrorBarSeries_1_1DataBar.md)
 * [**DataBounds**](structQAccelPlot_1_1PlotSeries_1_1DataBounds.md)
 ([**QAccelPlot::PlotSeries**](classQAccelPlot_1_1PlotSeries.md))
-* [**DataExtent**](structQAccelPlot_1_1PlotSeries_1_1DataExtent.md)
-([**QAccelPlot::PlotSeries**](classQAccelPlot_1_1PlotSeries.md))
 * [**DataPointInput**](structQAccelPlot_1_1PlotSeries_1_1DataPointInput.md)
 ([**QAccelPlot::PlotSeries**](classQAccelPlot_1_1PlotSeries.md))
 * [**DataPointRun**](structQAccelPlot_1_1DataPointRun.md)
@@ -134,6 +132,7 @@
 
 ## e
 
+* [**Edges**](structQAccelPlot_1_1HeatmapSeries_1_1Edges.md)
 * [**EnterExitTransition**](classQAccelPlot_1_1EnterExitTransition.md)
 ([**QAccelPlot**](namespaceQAccelPlot.md))
 * [**Entry**](structQAccelPlot_1_1Internal_1_1CategoryTable_1_1Entry.md)
@@ -142,11 +141,6 @@
 ([**QAccelPlot**](namespaceQAccelPlot.md))
 * [**ErrorBarSeries**](classQAccelPlot_1_1ErrorBarSeries.md)
 ([**QAccelPlot**](namespaceQAccelPlot.md))
-* [**Extent**](structQAccelPlot_1_1DataPointStore_1_1Extent.md)
-([**QAccelPlot::DataPointStore**](classQAccelPlot_1_1DataPointStore.md))
-* [**Extent**](structQAccelPlot_1_1HeatmapSeries_1_1Extent.md)
-* [**Extents**](structQAccelPlot_1_1DataPointStore_1_1Extents.md)
-([**QAccelPlot::DataPointStore**](classQAccelPlot_1_1DataPointStore.md))
 
 
 ## f
@@ -381,6 +375,12 @@
 
 ## r
 
+* [**Range**](structQAccelPlot_1_1Range.md)
+([**QAccelPlot**](namespaceQAccelPlot.md))
+* [**RangeAccumulator**](classQAccelPlot_1_1RangeAccumulator.md)
+([**QAccelPlot**](namespaceQAccelPlot.md))
+* [**Ranges**](structQAccelPlot_1_1DataPointStore_1_1Ranges.md)
+([**QAccelPlot::DataPointStore**](classQAccelPlot_1_1DataPointStore.md))
 * [**RecordFrame**](structQAccelPlot_1_1Internal_1_1RecordFrame.md)
 ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * [**RecordHitIndex**](classQAccelPlot_1_1Internal_1_1RecordHitIndex.md)

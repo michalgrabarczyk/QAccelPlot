@@ -31,6 +31,7 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
 * **class** [**QAccelPlot::LineCurveVertexCache**](classQAccelPlot_1_1LineCurveVertexCache.md) _Owns a_ [_**LineCurve**_](classQAccelPlot_1_1LineCurve.md) _'s pre-built vertex bytes and the metadata required to use them safely._
 * **class** [**QAccelPlot::PlotDragRect**](classQAccelPlot_1_1PlotDragRect.md) _Rectangle dragged out inside the plot area, shared by rectangle zoom and data selection._ 
 * **class** [**QAccelPlot::PointSpatialIndex**](classQAccelPlot_1_1PointSpatialIndex.md) _Uniform-grid spatial index for nearest-point queries over large point sets._ 
+* **class** [**QAccelPlot::RangeAccumulator**](classQAccelPlot_1_1RangeAccumulator.md) _Collects values into the_ `Range` _that covers them._
 * **class** [**QAccelPlot::SpatialGrid**](classQAccelPlot_1_1SpatialGrid.md) _Uniform-grid spatial index with bounded per-rectangle storage._ 
 * **struct** [**QAccelPlot::AxisMapping**](structQAccelPlot_1_1AxisMapping.md) _Snapshot of an axis viewport that maps between data values and pixel positions._ 
 * **struct** [**QAccelPlot::AxisTick**](structQAccelPlot_1_1AxisTick.md) _A single major tick: its data-space value and its formatted label._ 
@@ -48,9 +49,8 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
 * **struct** [**QAccelPlot::DataPointRun**](structQAccelPlot_1_1DataPointRun.md) _Contiguous range of valid curve data points, used to break fills and hit tests at gaps._ 
 * **struct** [**QAccelPlot::DataPointStore::AttributeView**](structQAccelPlot_1_1DataPointStore_1_1AttributeView.md) _Read-only view over the float attributes of the stored data points._ 
 * **struct** [**QAccelPlot::DataPointStore::DimensionState**](structQAccelPlot_1_1DataPointStore_1_1DimensionState.md) _Scale and viewport of one dimension, as its axis currently shows it._ 
-* **struct** [**QAccelPlot::DataPointStore::Extent**](structQAccelPlot_1_1DataPointStore_1_1Extent.md) _Smallest and largest valid coordinate in one dimension._ 
-* **struct** [**QAccelPlot::DataPointStore::Extents**](structQAccelPlot_1_1DataPointStore_1_1Extents.md) [_**Extents**_](structQAccelPlot_1_1DataPointStore_1_1Extents.md) _in both dimensions; a dimension without a valid coordinate has none._
 * **struct** [**QAccelPlot::DataPointStore::Layout**](structQAccelPlot_1_1DataPointStore_1_1Layout.md) _Shape of a data point._ 
+* **struct** [**QAccelPlot::DataPointStore::Ranges**](structQAccelPlot_1_1DataPointStore_1_1Ranges.md) [_**Ranges**_](structQAccelPlot_1_1DataPointStore_1_1Ranges.md) _in both dimensions; a dimension without a valid coordinate has none._
 * **struct** [**QAccelPlot::DataPointStore::View**](structQAccelPlot_1_1DataPointStore_1_1View.md) _Read-only view over interleaved data points in float or double precision._ 
 * **struct** [**QAccelPlot::DataPointStore::Viewport**](structQAccelPlot_1_1DataPointStore_1_1Viewport.md) _Visible range of one dimension._ 
 * **struct** [**QAccelPlot::FillSamples**](structQAccelPlot_1_1FillSamples.md) _Outline of a gradient fill in data space: one group of points per run of valid data points, broken at gaps._ 
@@ -101,15 +101,15 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
 * **struct** [**QAccelPlot::LineCurveRenderParams**](structQAccelPlot_1_1LineCurveRenderParams.md) _Input parameters for_ [_**LineCurveLineRenderer::paint()**_](classQAccelPlot_1_1LineCurveLineRenderer.md#function-paint) _, assembled on the main thread._
 * **struct** [**QAccelPlot::LineStroke::Uniforms**](structQAccelPlot_1_1LineStroke_1_1Uniforms.md) [_**Uniforms**_](structQAccelPlot_1_1LineStroke_1_1Uniforms.md) _of a line material that do not depend on its shader variant._
 * **struct** [**QAccelPlot::LineVertex**](structQAccelPlot_1_1LineVertex.md) _Vertex of a solid line ribbon, shared with the main thread for pre-built vertex caches._ 
-* **struct** [**QAccelPlot::PlotSeries::DataBounds**](structQAccelPlot_1_1PlotSeries_1_1DataBounds.md) _Extents of a data update that the caller already knows._ 
-* **struct** [**QAccelPlot::PlotSeries::DataExtent**](structQAccelPlot_1_1PlotSeries_1_1DataExtent.md) _Extent of the valid coordinates in one dimension._ 
+* **struct** [**QAccelPlot::PlotSeries::DataBounds**](structQAccelPlot_1_1PlotSeries_1_1DataBounds.md) _Ranges of a data update that the caller already knows._ 
 * **struct** [**QAccelPlot::PlotSeries::DataPointInput**](structQAccelPlot_1_1PlotSeries_1_1DataPointInput.md) _Data points passed to_ `setData()` _or_`setDataF()` _, already checked._
 * **struct** [**QAccelPlot::PlotSeries::DataPointWording**](structQAccelPlot_1_1PlotSeries_1_1DataPointWording.md) _Words used in the warnings about rejected data arguments._ 
-* **struct** [**QAccelPlot::PlotSeries::DataRanges**](structQAccelPlot_1_1PlotSeries_1_1DataRanges.md) _Extents of a series in both dimensions._ 
+* **struct** [**QAccelPlot::PlotSeries::DataRanges**](structQAccelPlot_1_1PlotSeries_1_1DataRanges.md) _Ranges of a series in both dimensions._ 
 * **struct** [**QAccelPlot::PlotSeries::DataUpdate**](structQAccelPlot_1_1PlotSeries_1_1DataUpdate.md) _A change of the data points, as passed to_ `updateDataRangeInputs()` _and_`onDataPointsChanged()` _._
 * **struct** [**QAccelPlot::PointCurveRenderParams**](structQAccelPlot_1_1PointCurveRenderParams.md) _Input parameters for_ [_**LineCurvePointRenderer::paint()**_](classQAccelPlot_1_1LineCurvePointRenderer.md#function-paint) _, assembled on the main thread._
 * **struct** [**QAccelPlot::PointSpatialIndex::Mapping**](structQAccelPlot_1_1PointSpatialIndex_1_1Mapping.md) _Coordinate mapping applied before indexing._ 
 * **struct** [**QAccelPlot::PointVertex**](structQAccelPlot_1_1PointVertex.md) _Placeholder vertex of a marker quad, shared with the main thread for vertex caches._ 
+* **struct** [**QAccelPlot::Range**](structQAccelPlot_1_1Range.md) _Interval of values along one dimension, from_ `min` _to_`max` _._
 * **struct** [**QAccelPlot::TickSet**](structQAccelPlot_1_1TickSet.md) _The visible major ticks of one axis viewport, passed to_ `TickLabelFormatter::formatTicks()` _._
 * **struct** [**QAccelPlot::TickSetFormat**](structQAccelPlot_1_1TickSetFormat.md) _What a formatter decided for a whole_ `TickSet` _that a single value formatted later must follow._
 * **struct** [**QAccelPlot::TickSetLabels**](structQAccelPlot_1_1TickSetLabels.md) _The text a formatter returns for a_ `TickSet` _._
@@ -118,7 +118,7 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
 * **struct** [**QAccelPlot::BandEdgeRenderer::ArcLengthScale**](structQAccelPlot_1_1BandEdgeRenderer_1_1ArcLengthScale.md) 
 * **struct** [**QAccelPlot::BandSeries::RenderView**](structQAccelPlot_1_1BandSeries_1_1RenderView.md) 
 * **struct** [**QAccelPlot::BandSeries::Span**](structQAccelPlot_1_1BandSeries_1_1Span.md) 
-* **struct** [**QAccelPlot::BarSeries::BarExtents**](structQAccelPlot_1_1BarSeries_1_1BarExtents.md) 
+* **struct** [**QAccelPlot::BarSeries::BarRanges**](structQAccelPlot_1_1BarSeries_1_1BarRanges.md) 
 * **struct** [**QAccelPlot::BarSeries::Bars**](structQAccelPlot_1_1BarSeries_1_1Bars.md) 
 * **struct** [**QAccelPlot::CandlestickSeries::AutoSpacing**](structQAccelPlot_1_1CandlestickSeries_1_1AutoSpacing.md) 
 * **struct** [**QAccelPlot::CandlestickSeries::CandleBoxes**](structQAccelPlot_1_1CandlestickSeries_1_1CandleBoxes.md) 
@@ -128,7 +128,7 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
 * **struct** [**QAccelPlot::DataPointStore::Origin**](structQAccelPlot_1_1DataPointStore_1_1Origin.md) 
 * **struct** [**QAccelPlot::ErrorBarSeries::DataBar**](structQAccelPlot_1_1ErrorBarSeries_1_1DataBar.md) 
 * **struct** [**QAccelPlot::GridNode::GridLineCollectionParams**](structQAccelPlot_1_1GridNode_1_1GridLineCollectionParams.md) 
-* **struct** [**QAccelPlot::HeatmapSeries::Extent**](structQAccelPlot_1_1HeatmapSeries_1_1Extent.md) [_**Grid**_](classQAccelPlot_1_1Grid.md) _edges. In_`edges_` _an unset edge is NaN;_`resolvedExtent()` _resolves it to index space._
+* **struct** [**QAccelPlot::HeatmapSeries::Edges**](structQAccelPlot_1_1HeatmapSeries_1_1Edges.md) [_**Grid**_](classQAccelPlot_1_1Grid.md) _edges. In_`edges_` _an unset edge is NaN;_`resolvedEdges()` _resolves it to index space._
 * **struct** [**QAccelPlot::Internal::InspectionCache::Job**](structQAccelPlot_1_1Internal_1_1InspectionCache_1_1Job.md) 
 * **struct** [**QAccelPlot::Internal::InspectionIndex::Node**](structQAccelPlot_1_1Internal_1_1InspectionIndex_1_1Node.md) 
 * **struct** [**QAccelPlot::Internal::OpacityTimeline::Resolved**](structQAccelPlot_1_1Internal_1_1OpacityTimeline_1_1Resolved.md) _A segment with its start opacity resolved._ 

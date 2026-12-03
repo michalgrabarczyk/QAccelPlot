@@ -2399,10 +2399,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#function-datapointextents" class="md-nav__link">
+  <a href="#function-datapointranges" class="md-nav__link">
     <span class="md-ellipsis">
       
-        function dataPointExtents
+        function dataPointRanges
       
     </span>
   </a>
@@ -2889,11 +2889,7 @@
 <tbody>
 <tr>
 <td style="text-align: right;">struct</td>
-<td style="text-align: left;"><a href="../structQAccelPlot_1_1PlotSeries_1_1DataBounds/"><strong>DataBounds</strong></a> <br><em>Extents of a data update that the caller already knows.</em></td>
-</tr>
-<tr>
-<td style="text-align: right;">struct</td>
-<td style="text-align: left;"><a href="../structQAccelPlot_1_1PlotSeries_1_1DataExtent/"><strong>DataExtent</strong></a> <br><em>Extent of the valid coordinates in one dimension.</em></td>
+<td style="text-align: left;"><a href="../structQAccelPlot_1_1PlotSeries_1_1DataBounds/"><strong>DataBounds</strong></a> <br><em>Ranges of a data update that the caller already knows.</em></td>
 </tr>
 </tbody>
 </table>
@@ -3109,11 +3105,11 @@
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-setdata-34"><strong>setData</strong></a> (const double * data, int count, const <a href="../structQAccelPlot_1_1PlotSeries_1_1DataBounds/"><strong>DataBounds</strong></a> &amp; bounds) <br><em>Like</em> <code>setData</code> _(_<em>data</em> _,_<em>count</em> <em>), with the data extents given as__bounds</em> <em>instead of scanned for.</em></td>
+<td style="text-align: left;"><a href="#function-setdata-34"><strong>setData</strong></a> (const double * data, int count, const <a href="../structQAccelPlot_1_1PlotSeries_1_1DataBounds/"><strong>DataBounds</strong></a> &amp; bounds) <br><em>Like</em> <code>setData</code> _(_<em>data</em> _,_<em>count</em> <em>), with the data ranges given as__bounds</em> <em>instead of scanned for.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-setdata-44"><strong>setData</strong></a> (std::vector&lt; double &gt; &amp;&amp; data, int count, const <a href="../structQAccelPlot_1_1PlotSeries_1_1DataBounds/"><strong>DataBounds</strong></a> &amp; bounds) <br><em>Like</em> <code>setData</code> _(_<em>data</em> _,_<em>count</em> <em>), with the data extents given as__bounds</em> <em>instead of scanned for.</em></td>
+<td style="text-align: left;"><a href="#function-setdata-44"><strong>setData</strong></a> (std::vector&lt; double &gt; &amp;&amp; data, int count, const <a href="../structQAccelPlot_1_1PlotSeries_1_1DataBounds/"><strong>DataBounds</strong></a> &amp; bounds) <br><em>Like</em> <code>setData</code> _(_<em>data</em> _,_<em>count</em> <em>), with the data ranges given as__bounds</em> <em>instead of scanned for.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
@@ -3125,11 +3121,11 @@
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-setdataf-34"><strong>setDataF</strong></a> (const float * data, int count, const <a href="../structQAccelPlot_1_1PlotSeries_1_1DataBounds/"><strong>DataBounds</strong></a> &amp; bounds) <br><em>Like</em> <code>setDataF</code> _(_<em>data</em> _,_<em>count</em> <em>), with the data extents given as__bounds</em> <em>instead of scanned for.</em></td>
+<td style="text-align: left;"><a href="#function-setdataf-34"><strong>setDataF</strong></a> (const float * data, int count, const <a href="../structQAccelPlot_1_1PlotSeries_1_1DataBounds/"><strong>DataBounds</strong></a> &amp; bounds) <br><em>Like</em> <code>setDataF</code> _(_<em>data</em> _,_<em>count</em> <em>), with the data ranges given as__bounds</em> <em>instead of scanned for.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-setdataf-44"><strong>setDataF</strong></a> (std::vector&lt; float &gt; &amp;&amp; data, int count, const <a href="../structQAccelPlot_1_1PlotSeries_1_1DataBounds/"><strong>DataBounds</strong></a> &amp; bounds) <br><em>Like</em> <code>setDataF</code> _(_<em>data</em> _,_<em>count</em> <em>), with the data extents given as__bounds</em> <em>instead of scanned for.</em></td>
+<td style="text-align: left;"><a href="#function-setdataf-44"><strong>setDataF</strong></a> (std::vector&lt; float &gt; &amp;&amp; data, int count, const <a href="../structQAccelPlot_1_1PlotSeries_1_1DataBounds/"><strong>DataBounds</strong></a> &amp; bounds) <br><em>Like</em> <code>setDataF</code> _(_<em>data</em> _,_<em>count</em> <em>), with the data ranges given as__bounds</em> <em>instead of scanned for.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
@@ -3160,16 +3156,16 @@
 <td style="text-align: left;"><a href="#function-xaxis-22"><strong>xAxis</strong></a> () const<br></td>
 </tr>
 <tr>
-<td style="text-align: right;">std::optional&lt; <a href="../structQAccelPlot_1_1PlotSeries_1_1DataExtent/"><strong>DataExtent</strong></a> &gt;</td>
-<td style="text-align: left;"><a href="#function-xdatarange"><strong>xDataRange</strong></a> () const<br><em>Returns the extent this series reports to its horizontal axis, or</em> <code>std::nullopt</code> <em>when it has none.</em></td>
+<td style="text-align: right;">std::optional&lt; <a href="../structQAccelPlot_1_1Range/"><strong>Range</strong></a> &gt;</td>
+<td style="text-align: left;"><a href="#function-xdatarange"><strong>xDataRange</strong></a> () const<br><em>Returns the range this series reports to its horizontal axis, or</em> <code>std::nullopt</code> <em>when it has none.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;"><a href="../classQAccelPlot_1_1Axis/"><strong>Axis</strong></a> *</td>
 <td style="text-align: left;"><a href="#function-yaxis-22"><strong>yAxis</strong></a> () const<br></td>
 </tr>
 <tr>
-<td style="text-align: right;">std::optional&lt; <a href="../structQAccelPlot_1_1PlotSeries_1_1DataExtent/"><strong>DataExtent</strong></a> &gt;</td>
-<td style="text-align: left;"><a href="#function-ydatarange"><strong>yDataRange</strong></a> () const<br><em>Returns the extent this series reports to its vertical axis, or</em> <code>std::nullopt</code> <em>when it has none.</em></td>
+<td style="text-align: right;">std::optional&lt; <a href="../structQAccelPlot_1_1Range/"><strong>Range</strong></a> &gt;</td>
+<td style="text-align: left;"><a href="#function-ydatarange"><strong>yDataRange</strong></a> () const<br><em>Returns the range this series reports to its vertical axis, or</em> <code>std::nullopt</code> <em>when it has none.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;"></td>
@@ -3230,7 +3226,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-appenddatapoint"><strong>appendDataPoint</strong></a> (const double * coordinates) <br><em>Appends one double data point and widens the data ranges by its</em> <code>dataPointExtents()</code> <em>.</em></td>
+<td style="text-align: left;"><a href="#function-appenddatapoint"><strong>appendDataPoint</strong></a> (const double * coordinates) <br><em>Appends one double data point and widens the data ranges by its</em> <code>dataPointRanges()</code> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">virtual void</td>
@@ -3246,11 +3242,11 @@
 </tr>
 <tr>
 <td style="text-align: right;">virtual <a href="../structQAccelPlot_1_1PlotSeries_1_1DataRanges/"><strong>DataRanges</strong></a></td>
-<td style="text-align: left;"><a href="#function-computedataranges"><strong>computeDataRanges</strong></a> () const<br><em>Scans the records for their extents. The default implementation scans the data points.</em></td>
+<td style="text-align: left;"><a href="#function-computedataranges"><strong>computeDataRanges</strong></a> () const<br><em>Scans the records for their ranges. The default implementation scans the data points.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual <a href="../structQAccelPlot_1_1DataPointStore_1_1Extents/"><strong>DataPointStore::Extents</strong></a></td>
-<td style="text-align: left;"><a href="#function-datapointextents"><strong>dataPointExtents</strong></a> (int index) const<br><em>Returns the extents stored data point</em> <em>index</em> <em>adds to the data ranges.</em></td>
+<td style="text-align: right;">virtual <a href="../structQAccelPlot_1_1DataPointStore_1_1Ranges/"><strong>DataPointStore::Ranges</strong></a></td>
+<td style="text-align: left;"><a href="#function-datapointranges"><strong>dataPointRanges</strong></a> (int index) const<br><em>Returns the ranges stored data point</em> <em>index</em> <em>adds to the data ranges.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">virtual int</td>
@@ -3274,11 +3270,11 @@
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-extendxdatarange"><strong>extendXDataRange</strong></a> (qreal x) <br><em>Widens the X extent to include</em> <em>x</em> <em>and notifies the bound axes.</em></td>
+<td style="text-align: left;"><a href="#function-extendxdatarange"><strong>extendXDataRange</strong></a> (qreal x) <br><em>Widens the X range to include</em> <em>x</em> <em>and notifies the bound axes.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-extendydatarange"><strong>extendYDataRange</strong></a> (qreal y) <br><em>Widens the Y extent to include</em> <em>y</em> <em>. A non-finite__y</em> <em>leaves the extent unchanged.</em></td>
+<td style="text-align: left;"><a href="#function-extendydatarange"><strong>extendYDataRange</strong></a> (qreal y) <br><em>Widens the Y range to include</em> <em>y</em> <em>. A non-finite__y</em> <em>leaves the range unchanged.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">virtual bool</td>
@@ -3306,7 +3302,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-invalidatedataranges"><strong>invalidateDataRanges</strong></a> () <br><em>Discards the cached extents and notifies the bound axes.</em></td>
+<td style="text-align: left;"><a href="#function-invalidatedataranges"><strong>invalidateDataRanges</strong></a> () <br><em>Discards the cached ranges and notifies the bound axes.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
@@ -3378,7 +3374,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">virtual bool</td>
-<td style="text-align: left;"><a href="#function-updatedatarangeinputs"><strong>updateDataRangeInputs</strong></a> (const <a href="../structQAccelPlot_1_1PlotSeries_1_1DataUpdate/"><strong>DataUpdate</strong></a> &amp; dataUpdate) <br><em>Updates what</em> <code>computeDataRanges()</code> <em>and</em><code>dataPointExtents()</code> <em>read after the data points changed.</em></td>
+<td style="text-align: left;"><a href="#function-updatedatarangeinputs"><strong>updateDataRangeInputs</strong></a> (const <a href="../structQAccelPlot_1_1PlotSeries_1_1DataUpdate/"><strong>DataUpdate</strong></a> &amp; dataUpdate) <br><em>Updates what</em> <code>computeDataRanges()</code> <em>and</em><code>dataPointRanges()</code> <em>read after the data points changed.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
@@ -3774,7 +3770,7 @@
 <hr>
 
 <h3 id="function-setdata-34">function setData<a class="headerlink" href="#function-setdata-34" title="Permanent link">&para;</a></h3>
-<p><em>Like</em> <code>setData</code> _(_<em>data</em> _,_<em>count</em> <em>), with the data extents given as__bounds</em> <em>instead of scanned for.</em>
+<p><em>Like</em> <code>setData</code> _(_<em>data</em> _,_<em>count</em> <em>), with the data ranges given as__bounds</em> <em>instead of scanned for.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PlotSeries</span><span class="o">::</span><span class="n">setData</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-42-2" name="__codelineno-42-2" href="#__codelineno-42-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">data</span><span class="p">,</span>
 <a id="__codelineno-42-3" name="__codelineno-42-3" href="#__codelineno-42-3"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">count</span><span class="p">,</span>
@@ -3784,7 +3780,7 @@
 <hr>
 
 <h3 id="function-setdata-44">function setData<a class="headerlink" href="#function-setdata-44" title="Permanent link">&para;</a></h3>
-<p><em>Like</em> <code>setData</code> _(_<em>data</em> _,_<em>count</em> <em>), with the data extents given as__bounds</em> <em>instead of scanned for.</em>
+<p><em>Like</em> <code>setData</code> _(_<em>data</em> _,_<em>count</em> <em>), with the data ranges given as__bounds</em> <em>instead of scanned for.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PlotSeries</span><span class="o">::</span><span class="n">setData</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-43-2" name="__codelineno-43-2" href="#__codelineno-43-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">data</span><span class="p">,</span>
 <a id="__codelineno-43-3" name="__codelineno-43-3" href="#__codelineno-43-3"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">count</span><span class="p">,</span>
@@ -3812,7 +3808,7 @@
 <hr>
 
 <h3 id="function-setdataf-34">function setDataF<a class="headerlink" href="#function-setdataf-34" title="Permanent link">&para;</a></h3>
-<p><em>Like</em> <code>setDataF</code> _(_<em>data</em> _,_<em>count</em> <em>), with the data extents given as__bounds</em> <em>instead of scanned for.</em>
+<p><em>Like</em> <code>setDataF</code> _(_<em>data</em> _,_<em>count</em> <em>), with the data ranges given as__bounds</em> <em>instead of scanned for.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-46-1" name="__codelineno-46-1" href="#__codelineno-46-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PlotSeries</span><span class="o">::</span><span class="n">setDataF</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-46-2" name="__codelineno-46-2" href="#__codelineno-46-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">data</span><span class="p">,</span>
 <a id="__codelineno-46-3" name="__codelineno-46-3" href="#__codelineno-46-3"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">count</span><span class="p">,</span>
@@ -3822,7 +3818,7 @@
 <hr>
 
 <h3 id="function-setdataf-44">function setDataF<a class="headerlink" href="#function-setdataf-44" title="Permanent link">&para;</a></h3>
-<p><em>Like</em> <code>setDataF</code> _(_<em>data</em> _,_<em>count</em> <em>), with the data extents given as__bounds</em> <em>instead of scanned for.</em>
+<p><em>Like</em> <code>setDataF</code> _(_<em>data</em> _,_<em>count</em> <em>), with the data ranges given as__bounds</em> <em>instead of scanned for.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-47-1" name="__codelineno-47-1" href="#__codelineno-47-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PlotSeries</span><span class="o">::</span><span class="n">setDataF</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-47-2" name="__codelineno-47-2" href="#__codelineno-47-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">data</span><span class="p">,</span>
 <a id="__codelineno-47-3" name="__codelineno-47-3" href="#__codelineno-47-3"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">count</span><span class="p">,</span>
@@ -3882,8 +3878,8 @@
 <hr>
 
 <h3 id="function-xdatarange">function xDataRange<a class="headerlink" href="#function-xdatarange" title="Permanent link">&para;</a></h3>
-<p><em>Returns the extent this series reports to its horizontal axis, or</em> <code>std::nullopt</code> <em>when it has none.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-55-1" name="__codelineno-55-1" href="#__codelineno-55-1"></a><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">DataExtent</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PlotSeries</span><span class="o">::</span><span class="n">xDataRange</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<p><em>Returns the range this series reports to its horizontal axis, or</em> <code>std::nullopt</code> <em>when it has none.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-55-1" name="__codelineno-55-1" href="#__codelineno-55-1"></a><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Range</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PlotSeries</span><span class="o">::</span><span class="n">xDataRange</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <p>The first read after a data update scans the records, unless the update came with <code>DataBounds</code>. </p>
 <hr>
@@ -3894,8 +3890,8 @@
 <hr>
 
 <h3 id="function-ydatarange">function yDataRange<a class="headerlink" href="#function-ydatarange" title="Permanent link">&para;</a></h3>
-<p><em>Returns the extent this series reports to its vertical axis, or</em> <code>std::nullopt</code> <em>when it has none.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-57-1" name="__codelineno-57-1" href="#__codelineno-57-1"></a><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">DataExtent</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PlotSeries</span><span class="o">::</span><span class="n">yDataRange</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<p><em>Returns the range this series reports to its vertical axis, or</em> <code>std::nullopt</code> <em>when it has none.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-57-1" name="__codelineno-57-1" href="#__codelineno-57-1"></a><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Range</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PlotSeries</span><span class="o">::</span><span class="n">yDataRange</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
@@ -3946,12 +3942,12 @@
 <hr>
 
 <h3 id="function-appenddatapoint">function appendDataPoint<a class="headerlink" href="#function-appenddatapoint" title="Permanent link">&para;</a></h3>
-<p><em>Appends one double data point and widens the data ranges by its</em> <code>dataPointExtents()</code> <em>.</em>
+<p><em>Appends one double data point and widens the data ranges by its</em> <code>dataPointRanges()</code> <em>.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-64-1" name="__codelineno-64-1" href="#__codelineno-64-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PlotSeries</span><span class="o">::</span><span class="n">appendDataPoint</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-64-2" name="__codelineno-64-2" href="#__codelineno-64-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">coordinates</span>
 <a id="__codelineno-64-3" name="__codelineno-64-3" href="#__codelineno-64-3"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
-<p>Assumes the data ranges are the union of <code>dataPointExtents()</code> over every data point. A series whose other data points' extents also change, such as with the data point count, returns <code>true</code> from <code>updateDataRangeInputs()</code>. </p>
+<p>Assumes the data ranges are the union of <code>dataPointRanges()</code> over every data point. A series whose other data points' ranges also change, such as with the data point count, returns <code>true</code> from <code>updateDataRangeInputs()</code>. </p>
 <hr>
 
 <h3 id="function-applydatapoints">function applyDataPoints<a class="headerlink" href="#function-applydatapoints" title="Permanent link">&para;</a></h3>
@@ -3976,15 +3972,15 @@
 <hr>
 
 <h3 id="function-computedataranges">function computeDataRanges<a class="headerlink" href="#function-computedataranges" title="Permanent link">&para;</a></h3>
-<p><em>Scans the records for their extents. The default implementation scans the data points.</em> 
+<p><em>Scans the records for their ranges. The default implementation scans the data points.</em> 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-68-1" name="__codelineno-68-1" href="#__codelineno-68-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">DataRanges</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PlotSeries</span><span class="o">::</span><span class="n">computeDataRanges</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <p>Called when a data range is read after <code>invalidateDataRanges()</code>, so a series that nothing asks for its range never scans. </p>
 <hr>
 
-<h3 id="function-datapointextents">function dataPointExtents<a class="headerlink" href="#function-datapointextents" title="Permanent link">&para;</a></h3>
-<p><em>Returns the extents stored data point</em> <em>index</em> <em>adds to the data ranges.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-69-1" name="__codelineno-69-1" href="#__codelineno-69-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">Extents</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PlotSeries</span><span class="o">::</span><span class="n">dataPointExtents</span><span class="w"> </span><span class="p">(</span>
+<h3 id="function-datapointranges">function dataPointRanges<a class="headerlink" href="#function-datapointranges" title="Permanent link">&para;</a></h3>
+<p><em>Returns the ranges stored data point</em> <em>index</em> <em>adds to the data ranges.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-69-1" name="__codelineno-69-1" href="#__codelineno-69-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">Ranges</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PlotSeries</span><span class="o">::</span><span class="n">dataPointRanges</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-69-2" name="__codelineno-69-2" href="#__codelineno-69-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">index</span>
 <a id="__codelineno-69-3" name="__codelineno-69-3" href="#__codelineno-69-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
@@ -4026,16 +4022,16 @@
 <hr>
 
 <h3 id="function-extendxdatarange">function extendXDataRange<a class="headerlink" href="#function-extendxdatarange" title="Permanent link">&para;</a></h3>
-<p><em>Widens the X extent to include</em> <em>x</em> <em>and notifies the bound axes.</em>
+<p><em>Widens the X range to include</em> <em>x</em> <em>and notifies the bound axes.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-75-1" name="__codelineno-75-1" href="#__codelineno-75-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PlotSeries</span><span class="o">::</span><span class="n">extendXDataRange</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-75-2" name="__codelineno-75-2" href="#__codelineno-75-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">x</span>
 <a id="__codelineno-75-3" name="__codelineno-75-3" href="#__codelineno-75-3"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
-<p>Lets an append-style ingestion path keep computed extents current in O(1) instead of rescanning the whole buffer. A non-finite <em>x</em> leaves the extent unchanged. </p>
+<p>Lets an append-style ingestion path keep computed ranges current in O(1) instead of rescanning the whole buffer. A non-finite <em>x</em> leaves the range unchanged. </p>
 <hr>
 
 <h3 id="function-extendydatarange">function extendYDataRange<a class="headerlink" href="#function-extendydatarange" title="Permanent link">&para;</a></h3>
-<p><em>Widens the Y extent to include</em> <em>y</em> <em>. A non-finite__y</em> <em>leaves the extent unchanged.</em>
+<p><em>Widens the Y range to include</em> <em>y</em> <em>. A non-finite__y</em> <em>leaves the range unchanged.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-76-1" name="__codelineno-76-1" href="#__codelineno-76-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PlotSeries</span><span class="o">::</span><span class="n">extendYDataRange</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-76-2" name="__codelineno-76-2" href="#__codelineno-76-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">y</span>
 <a id="__codelineno-76-3" name="__codelineno-76-3" href="#__codelineno-76-3"></a><span class="p">)</span><span class="w"> </span>
@@ -4089,7 +4085,7 @@
 <hr>
 
 <h3 id="function-invalidatedataranges">function invalidateDataRanges<a class="headerlink" href="#function-invalidatedataranges" title="Permanent link">&para;</a></h3>
-<p><em>Discards the cached extents and notifies the bound axes.</em> 
+<p><em>Discards the cached ranges and notifies the bound axes.</em> 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-83-1" name="__codelineno-83-1" href="#__codelineno-83-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PlotSeries</span><span class="o">::</span><span class="n">invalidateDataRanges</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
 </code></pre></div></p>
 <p>Call after every change of the records, or of anything else <code>computeDataRanges()</code> depends on. </p>
@@ -4171,7 +4167,7 @@
 <a id="__codelineno-94-3" name="__codelineno-94-3" href="#__codelineno-94-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">coordinates</span>
 <a id="__codelineno-94-4" name="__codelineno-94-4" href="#__codelineno-94-4"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
-<p>The data ranges widen in O(1) by the new data point's <code>dataPointExtents()</code>. They are marked for a rescan only when the replaced data point reached an edge of them that the new one no longer reaches. Assumes the data ranges are the union of <code>dataPointExtents()</code> over every data point, as <code>appendDataPoint()</code> does. </p>
+<p>The data ranges widen in O(1) by the new data point's <code>dataPointRanges()</code>. They are marked for a rescan only when the replaced data point reached an edge of them that the new one no longer reaches. Assumes the data ranges are the union of <code>dataPointRanges()</code> over every data point, as <code>appendDataPoint()</code> does. </p>
 <hr>
 
 <h3 id="function-resolveplotrect">function resolvePlotRect<a class="headerlink" href="#function-resolveplotrect" title="Permanent link">&para;</a></h3>
@@ -4221,12 +4217,12 @@
 <hr>
 
 <h3 id="function-updatedatarangeinputs">function updateDataRangeInputs<a class="headerlink" href="#function-updatedatarangeinputs" title="Permanent link">&para;</a></h3>
-<p><em>Updates what</em> <code>computeDataRanges()</code> <em>and</em><code>dataPointExtents()</code> <em>read after the data points changed.</em>
+<p><em>Updates what</em> <code>computeDataRanges()</code> <em>and</em><code>dataPointRanges()</code> <em>read after the data points changed.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-101-1" name="__codelineno-101-1" href="#__codelineno-101-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PlotSeries</span><span class="o">::</span><span class="n">updateDataRangeInputs</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-101-2" name="__codelineno-101-2" href="#__codelineno-101-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">DataUpdate</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">dataUpdate</span>
 <a id="__codelineno-101-3" name="__codelineno-101-3" href="#__codelineno-101-3"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
-<p>Runs before the data ranges are widened or rescanned; a bound axis with <code>autoRescale</code> reads them right after. Returns <code>true</code> when the change moved the extents of data points other than <code>DataUpdate::index</code>, so the data ranges are rescanned. The default does nothing and returns <code>false</code>. </p>
+<p>Runs before the data ranges are widened or rescanned; a bound axis with <code>autoRescale</code> reads them right after. Returns <code>true</code> when the change moved the ranges of data points other than <code>DataUpdate::index</code>, so the data ranges are rescanned. The default does nothing and returns <code>false</code>. </p>
 <hr>
 
 <h3 id="function-updaterendercapacity">function updateRenderCapacity<a class="headerlink" href="#function-updaterendercapacity" title="Permanent link">&para;</a></h3>

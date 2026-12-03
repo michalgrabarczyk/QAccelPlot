@@ -1691,14 +1691,14 @@ place clipped overlays and custom tools.</p>
 <p>An <code>Axis</code> has two related ranges:</p>
 <ul>
 <li>The <strong>viewport range</strong> (<a href="../api/classQAccelPlot_1_1Axis/#property-viewportmin-12"><code>viewportMin</code></a>, <a href="../api/classQAccelPlot_1_1Axis/#property-viewportmax-12"><code>viewportMax</code></a>) is visible.</li>
-<li>The <strong>data range</strong> (<a href="../api/classQAccelPlot_1_1Axis/#property-datamin-12"><code>dataMin</code></a>, <a href="../api/classQAccelPlot_1_1Axis/#property-datamax-12"><code>dataMax</code></a>) is the extent reported by
+<li>The <strong>data range</strong> (<a href="../api/classQAccelPlot_1_1Axis/#property-datamin-12"><code>dataMin</code></a>, <a href="../api/classQAccelPlot_1_1Axis/#property-datamax-12"><code>dataMax</code></a>) is the range reported by
   attached series.</li>
 </ul>
 <p>Panning and zooming change the viewport. <a href="../api/classQAccelPlot_1_1Axis/#function-rescaletodata"><code>rescaleToData()</code></a>
 sets the viewport to fit the data range, and <a href="../api/classQAccelPlot_1_1Axis/#property-autorescale-12"><code>autoRescale</code></a>
-does so on every data update. A series reports its extent to the
+does so on every data update. A series reports its data range to the
 axes set in its <a href="../api/classQAccelPlot_1_1PlotSeries/#property-xaxis-12"><code>xAxis</code></a> and <a href="../api/classQAccelPlot_1_1PlotSeries/#property-yaxis-12"><code>yAxis</code></a> properties.
-The extent is
+The data range is
 <a href="../performance/#data-ranges-are-computed-on-demand">computed on demand</a>.</p>
 <table>
 <thead>
@@ -1763,7 +1763,7 @@ per-rectangle category selects the fill color.</p>
 <p><code>BarSeries</code> renders bar charts from (position, value) pairs. <code>barWidth</code>,
 <code>barOffset</code>, and <code>baselineValue</code> shape the bars in the shader, and
 <code>orientation</code> selects vertical or horizontal bars. Ranged bars carry their
-own extent as (from, to, value), e.g. the bins of a histogram.</p>
+own range as (from, to, value), e.g. the bins of a histogram.</p>
 <h3 id="hover">Hover<a class="headerlink" href="#hover" title="Permanent link">&para;</a></h3>
 <p>Only the topmost series under the mouse pointer is hovered. Every series except
 <code>HeatmapSeries</code> reports <code>hovered</code>; <code>hoverEnabled: false</code> leaves hover to the

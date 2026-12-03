@@ -2848,7 +2848,7 @@
 </tr>
 <tr>
 <td style="text-align: right;"><a href="../structQAccelPlot_1_1Internal_1_1ValueRange/"><strong>ValueRange</strong></a></td>
-<td style="text-align: left;"><a href="#function-pannedrange"><strong>pannedRange</strong></a> (const <a href="../structQAccelPlot_1_1Internal_1_1ValueRange/"><strong>ValueRange</strong></a> &amp; range, qreal fraction, bool logarithmic) <br><em>Returns</em> <em>range</em> <em>shifted by__fraction</em> <em>of its extent; a positive__fraction</em> <em>raises both bounds.</em></td>
+<td style="text-align: left;"><a href="#function-pannedrange"><strong>pannedRange</strong></a> (const <a href="../structQAccelPlot_1_1Internal_1_1ValueRange/"><strong>ValueRange</strong></a> &amp; range, qreal fraction, bool logarithmic) <br><em>Returns</em> <em>range</em> <em>shifted by__fraction</em> <em>of its span; a positive__fraction</em> <em>raises both bounds.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">double</td>
@@ -2964,7 +2964,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">qreal</td>
-<td style="text-align: left;"><a href="#function-wheelzoomfactor"><strong>wheelZoomFactor</strong></a> (qreal zoomScaleFactor, bool zoomingIn, qreal steps=1.0) <br><em>Returns the extent multiplier for mouse-wheel zoom with a</em> <em>zoomScaleFactor</em> <em>in (0, 1).</em></td>
+<td style="text-align: left;"><a href="#function-wheelzoomfactor"><strong>wheelZoomFactor</strong></a> (qreal zoomScaleFactor, bool zoomingIn, qreal steps=1.0) <br><em>Returns the span multiplier for mouse-wheel zoom with a</em> <em>zoomScaleFactor</em> <em>in (0, 1).</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">std::pair&lt; qreal, qreal &gt;</td>
@@ -2984,7 +2984,7 @@
 </tr>
 <tr>
 <td style="text-align: right;"><a href="../structQAccelPlot_1_1Internal_1_1ValueRange/"><strong>ValueRange</strong></a></td>
-<td style="text-align: left;"><a href="#function-zoomedrange"><strong>zoomedRange</strong></a> (const <a href="../structQAccelPlot_1_1Internal_1_1ValueRange/"><strong>ValueRange</strong></a> &amp; range, qreal factor, qreal anchorRatio, bool logarithmic) <br><em>Returns</em> <em>range</em> <em>with its extent multiplied by__factor</em> <em>, keeping the value at__anchorRatio</em> <em>in place.</em></td>
+<td style="text-align: left;"><a href="#function-zoomedrange"><strong>zoomedRange</strong></a> (const <a href="../structQAccelPlot_1_1Internal_1_1ValueRange/"><strong>ValueRange</strong></a> &amp; range, qreal factor, qreal anchorRatio, bool logarithmic) <br><em>Returns</em> <em>range</em> <em>with its span multiplied by__factor</em> <em>, keeping the value at__anchorRatio</em> <em>in place.</em></td>
 </tr>
 </tbody>
 </table>
@@ -3379,7 +3379,7 @@
 <hr>
 
 <h3 id="function-pannedrange">function pannedRange<a class="headerlink" href="#function-pannedrange" title="Permanent link">&para;</a></h3>
-<p><em>Returns</em> <em>range</em> <em>shifted by__fraction</em> <em>of its extent; a positive__fraction</em> <em>raises both bounds.</em>
+<p><em>Returns</em> <em>range</em> <em>shifted by__fraction</em> <em>of its span; a positive__fraction</em> <em>raises both bounds.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-44-1" name="__codelineno-44-1" href="#__codelineno-44-1"></a><span class="n">ValueRange</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">pannedRange</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-44-2" name="__codelineno-44-2" href="#__codelineno-44-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ValueRange</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">range</span><span class="p">,</span>
 <a id="__codelineno-44-3" name="__codelineno-44-3" href="#__codelineno-44-3"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">fraction</span><span class="p">,</span>
@@ -3670,14 +3670,14 @@
 <hr>
 
 <h3 id="function-wheelzoomfactor">function wheelZoomFactor<a class="headerlink" href="#function-wheelzoomfactor" title="Permanent link">&para;</a></h3>
-<p><em>Returns the extent multiplier for mouse-wheel zoom with a</em> <em>zoomScaleFactor</em> <em>in (0, 1).</em>
+<p><em>Returns the span multiplier for mouse-wheel zoom with a</em> <em>zoomScaleFactor</em> <em>in (0, 1).</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-73-1" name="__codelineno-73-1" href="#__codelineno-73-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">wheelZoomFactor</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-73-2" name="__codelineno-73-2" href="#__codelineno-73-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">zoomScaleFactor</span><span class="p">,</span>
 <a id="__codelineno-73-3" name="__codelineno-73-3" href="#__codelineno-73-3"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">zoomingIn</span><span class="p">,</span>
 <a id="__codelineno-73-4" name="__codelineno-73-4" href="#__codelineno-73-4"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">steps</span><span class="o">=</span><span class="mf">1.0</span>
 <a id="__codelineno-73-5" name="__codelineno-73-5" href="#__codelineno-73-5"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
-<p>Zooming in multiplies the extent by the factor and zooming out by its reciprocal. A factor of 0 or below counts as 0.01 and a factor of 1 or above as 0.99, so a step always zooms and never collapses the range. Fractional step counts scale partial wheel notches proportionally. </p>
+<p>Zooming in multiplies the span by the factor and zooming out by its reciprocal. A factor of 0 or below counts as 0.01 and a factor of 1 or above as 0.99, so a step always zooms and never collapses the range. Fractional step counts scale partial wheel notches proportionally. </p>
 <hr>
 
 <h3 id="function-widenedspan">function widenedSpan<a class="headerlink" href="#function-widenedspan" title="Permanent link">&para;</a></h3>
@@ -3727,7 +3727,7 @@
 <hr>
 
 <h3 id="function-zoomedrange">function zoomedRange<a class="headerlink" href="#function-zoomedrange" title="Permanent link">&para;</a></h3>
-<p><em>Returns</em> <em>range</em> <em>with its extent multiplied by__factor</em> <em>, keeping the value at__anchorRatio</em> <em>in place.</em>
+<p><em>Returns</em> <em>range</em> <em>with its span multiplied by__factor</em> <em>, keeping the value at__anchorRatio</em> <em>in place.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-78-1" name="__codelineno-78-1" href="#__codelineno-78-1"></a><span class="n">ValueRange</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">zoomedRange</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-78-2" name="__codelineno-78-2" href="#__codelineno-78-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ValueRange</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">range</span><span class="p">,</span>
 <a id="__codelineno-78-3" name="__codelineno-78-3" href="#__codelineno-78-3"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">factor</span><span class="p">,</span>
@@ -3735,7 +3735,7 @@
 <a id="__codelineno-78-5" name="__codelineno-78-5" href="#__codelineno-78-5"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">logarithmic</span>
 <a id="__codelineno-78-6" name="__codelineno-78-6" href="#__codelineno-78-6"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
-<p><em>anchorRatio</em> is a position inside the range: 0 at <code>min</code> and 1 at <code>max</code>. With <em>logarithmic</em> set, the extent is measured in <code>log10</code> space. A range that is not positive is zoomed linearly instead. Returns <em>range</em> unchanged when a bound would leave the range of a double: it would not be finite, or in <code>log10</code> space it would reach zero. Also returns <em>range</em> unchanged when a zoom-in would shrink the extent below 1e-12 of the larger bound, where double precision would soon collapse the bounds and keep a zoom-out from moving them. </p>
+<p><em>anchorRatio</em> is a position inside the range: 0 at <code>min</code> and 1 at <code>max</code>. With <em>logarithmic</em> set, the span is measured in <code>log10</code> space. A range that is not positive is zoomed linearly instead. Returns <em>range</em> unchanged when a bound would leave the range of a double: it would not be finite, or in <code>log10</code> space it would reach zero. Also returns <em>range</em> unchanged when a zoom-in would shrink the span below 1e-12 of the larger bound, where double precision would soon collapse the bounds and keep a zoom-out from moving them. </p>
 <hr>
 
 <hr />

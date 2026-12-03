@@ -14,6 +14,8 @@
 //
 #pragma once
 
+#include "QAccelPlot/Range.hpp"
+
 #include <QtGlobal>
 
 #include <cstdint>
@@ -48,14 +50,9 @@ public:
         std::optional<Viewport> viewport; 
     };
 
-    struct Extent {
-        double min; 
-        double max; 
-    };
-
-    struct Extents {
-        std::optional<Extent> x; 
-        std::optional<Extent> y; 
+    struct Ranges {
+        std::optional<Range> x; 
+        std::optional<Range> y; 
     };
 
     struct View {
@@ -104,8 +101,8 @@ public:
     [[nodiscard]] const std::vector<bool>& uncategorized() const noexcept;
     [[nodiscard]] std::optional<int> category(int index) const noexcept;
 
-    [[nodiscard]] Extents extents(bool logScaleX, bool logScaleY, int first = 0, int last = -1) const;
-    [[nodiscard]] Extents renderedExtents(bool logScaleX, bool logScaleY, int first = 0, int last = -1) const;
+    [[nodiscard]] Ranges ranges(bool logScaleX, bool logScaleY, int first = 0, int last = -1) const;
+    [[nodiscard]] Ranges renderedRanges(bool logScaleX, bool logScaleY, int first = 0, int last = -1) const;
 
     std::vector<double> setDrawn(std::vector<double>&& dataPoints, int count);
     void clearDrawn();

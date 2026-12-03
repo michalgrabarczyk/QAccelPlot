@@ -201,7 +201,7 @@ private:
 
     qreal viewportMin_{0.0};
     qreal viewportMax_{1.0};
-    // The data range is a cache of the series' extents, refreshed by const readers.
+    // The data range is a cache of the series' data ranges, refreshed by const readers.
     mutable qreal dataMin_{0.0};
     mutable qreal dataMax_{1.0};
     // True while a series changed its records since the data range was last computed.

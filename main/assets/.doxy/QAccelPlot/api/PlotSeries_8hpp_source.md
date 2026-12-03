@@ -70,11 +70,6 @@ public:
     Q_ENUM(LegendSymbol)
 
     
-    struct DataExtent {
-        qreal min; 
-        qreal max; 
-    };
-
     struct DataBounds {
         qreal xMin; 
         qreal xMax; 
@@ -126,8 +121,8 @@ public:
     void postData(std::vector<float>&& data, int count);
     virtual void clearData();
 
-    std::optional<DataExtent> xDataRange() const;
-    std::optional<DataExtent> yDataRange() const;
+    std::optional<Range> xDataRange() const;
+    std::optional<Range> yDataRange() const;
 
 signals:
     void dataRevisionChanged();
@@ -190,7 +185,7 @@ protected:
     void appendDataPoint(const double* coordinates);
     bool validateDataPointIndex(int index) const;
     void replaceDataPoint(int index, const double* coordinates);
-    virtual DataPointStore::Extents dataPointExtents(int index) const;
+    virtual DataPointStore::Ranges dataPointRanges(int index) const;
     void notifyDataPointsReplaced(int previousCount);
     virtual bool updateDataRangeInputs(const DataUpdate& dataUpdate);
     virtual void onDataPointsChanged(const DataUpdate& dataUpdate);
@@ -206,8 +201,8 @@ protected:
     virtual InspectionDataPoint inspectionDataPointAt(const QPointF& position) const;
 
     struct DataRanges {
-        std::optional<DataExtent> x; 
-        std::optional<DataExtent> y; 
+        std::optional<Range> x; 
+        std::optional<Range> y; 
     };
 
     virtual DataRanges computeDataRanges() const;
@@ -244,12 +239,12 @@ private:
     // Returns whether the scale of a dimension changed.
     bool syncDataPointDimensions();
     void ensureDataRanges() const;
-    // Returns whether replacing a data point of extents \a previous with one of extents \a replaced could shrink the data ranges.
-    bool replacementMayShrinkDataRanges(const DataPointStore::Extents& previous, const DataPointStore::Extents& replaced) const;
+    // Returns whether replacing a data point of ranges \a previous with one of ranges \a replaced could shrink the data ranges.
+    bool replacementMayShrinkDataRanges(const DataPointStore::Ranges& previous, const DataPointStore::Ranges& replaced) const;
     // Brings everything that depends on the data points up to date after dataUpdate, in one fixed order.
-    // previousExtents are the dataPointExtents() a modified data point had.
-    void finishDataChange(const DataUpdate& dataUpdate, const DataPointStore::Extents& previousExtents = {});
-    void widenDataRanges(const DataPointStore::Extents& extents);
+    // previousRanges are the dataPointRanges() a modified data point had.
+    void finishDataChange(const DataUpdate& dataUpdate, const DataPointStore::Ranges& previousRanges = {});
+    void widenDataRanges(const DataPointStore::Ranges& ranges);
     void reportDataRangesChanged() const;
     void deliverTopmostHover(QHoverEvent* event);
     bool coveredBySeriesAbove(const QPointF& position) const;
@@ -270,9 +265,9 @@ private:
     QMetaObject::Connection yAxisDestroyed_;
     QRectF plotRect_;
     LegendSymbol legendSymbol_{LegendSymbol::Line};
-    // The extents are a cache of a scan over the records, refreshed by const readers.
-    mutable std::optional<DataExtent> xDataExtent_;
-    mutable std::optional<DataExtent> yDataExtent_;
+    // The ranges are a cache of a scan over the records, refreshed by const readers.
+    mutable std::optional<Range> xDataRange_;
+    mutable std::optional<Range> yDataRange_;
     mutable bool dataRangesStale_{false};
     // Bounds given with the data update in progress; they replace its scan.
     std::optional<DataBounds> updateBounds_;

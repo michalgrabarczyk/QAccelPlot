@@ -289,15 +289,11 @@
          <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/structQAccelPlot_1_1DataPointStore_1_1Extent/</loc>
-         <lastmod>2026-12-03</lastmod>
-    </url>
-    <url>
-         <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/structQAccelPlot_1_1DataPointStore_1_1Extents/</loc>
-         <lastmod>2026-12-03</lastmod>
-    </url>
-    <url>
          <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/structQAccelPlot_1_1DataPointStore_1_1Layout/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/structQAccelPlot_1_1DataPointStore_1_1Ranges/</loc>
          <lastmod>2026-12-03</lastmod>
     </url>
     <url>
@@ -781,10 +777,6 @@
          <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/structQAccelPlot_1_1PlotSeries_1_1DataExtent/</loc>
-         <lastmod>2026-12-03</lastmod>
-    </url>
-    <url>
          <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/structQAccelPlot_1_1PlotSeries_1_1DataPointInput/</loc>
          <lastmod>2026-12-03</lastmod>
     </url>
@@ -830,6 +822,14 @@
     </url>
     <url>
          <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/structQAccelPlot_1_1PointVertex/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/structQAccelPlot_1_1Range/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/classQAccelPlot_1_1RangeAccumulator/</loc>
          <lastmod>2026-12-03</lastmod>
     </url>
     <url>
@@ -921,7 +921,7 @@
          <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/structQAccelPlot_1_1BarSeries_1_1BarExtents/</loc>
+         <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/structQAccelPlot_1_1BarSeries_1_1BarRanges/</loc>
          <lastmod>2026-12-03</lastmod>
     </url>
     <url>
@@ -961,7 +961,7 @@
          <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/structQAccelPlot_1_1HeatmapSeries_1_1Extent/</loc>
+         <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/structQAccelPlot_1_1HeatmapSeries_1_1Edges/</loc>
          <lastmod>2026-12-03</lastmod>
     </url>
     <url>
@@ -2222,6 +2222,14 @@
     </url>
     <url>
          <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/QAccelPlotLogging_8hpp_source/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/Range_8hpp/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/Range_8hpp_source/</loc>
          <lastmod>2026-12-03</lastmod>
     </url>
     <url>

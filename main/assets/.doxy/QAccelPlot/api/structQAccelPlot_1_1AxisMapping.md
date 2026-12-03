@@ -48,7 +48,7 @@ _Snapshot of an axis viewport that maps between data values and pixel positions.
 |  bool | [**flipped**](#variable-flipped)   = `{false}`<br>_Whether pixel positions grow against data values, as on vertical axes._  |
 |  bool | [**logarithmic**](#variable-logarithmic)   = `{false}`<br>_Whether values are mapped through_ `log10` _._ |
 |  double | [**origin**](#variable-origin)   = `{0.0}`<br>_Viewport minimum in mapped space:_ `log10` _on logarithmic axes._ |
-|  double | [**span**](#variable-span)   = `{1.0}`<br>_Viewport extent in mapped space; negative for an inverted viewport._  |
+|  double | [**span**](#variable-span)   = `{1.0}`<br>_Viewport span in mapped space; negative for an inverted viewport._  |
 |  bool | [**valid**](#variable-valid)   = `{false}`<br>_False for a collapsed, nonfinite, or nonpositive logarithmic viewport._  |
 
 
@@ -161,7 +161,7 @@ double QAccelPlot::AxisMapping::origin;
 
 ### variable span {#variable-span}
 
-_Viewport extent in mapped space; negative for an inverted viewport._ 
+_Viewport span in mapped space; negative for an inverted viewport._ 
 ```C++
 double QAccelPlot::AxisMapping::span;
 ```

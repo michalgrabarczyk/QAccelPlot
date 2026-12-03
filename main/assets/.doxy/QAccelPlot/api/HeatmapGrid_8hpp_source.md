@@ -14,8 +14,9 @@
 //
 #pragma once
 
+#include "QAccelPlot/series/DataPointStore.hpp"
+
 #include <optional>
-#include <utility>
 
 namespace QAccelPlot {
 struct AxisMapping;
@@ -46,7 +47,7 @@ struct HeatmapGridDimension {
     bool isValid() const;
     double cellCoordinate(double value) const;
     double cellCenter(int index) const;
-    std::optional<std::pair<double, double>> dataExtent(bool logAxis) const;
+    std::optional<Range> dataRange(bool logAxis) const;
     HeatmapShaderMapping shaderMapping(const AxisMapping& axis, double length) const;
 };
 

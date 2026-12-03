@@ -1673,7 +1673,7 @@ its value through a <a href="../../api/classQAccelPlot_1_1Colormap/"><code>Color
 <li><code>xMin</code>, <code>xMax</code>, <code>yMin</code>, and <code>yMax</code> are the outer edges of the grid, so a
   cell is <code>(xMax - xMin) / columns</code> wide. They default to index space, 0 to
   <code>columns</code> and 0 to <code>rows</code>, so column <code>c</code> spans <code>[c, c + 1]</code>; assign
-  <code>undefined</code> to return an edge to it. A reversed extent flips the grid.</li>
+  <code>undefined</code> to return an edge to it. Reversed edges flip the grid.</li>
 <li>The grid edges are the series' data range, so <code>rescaleToData()</code> fits the
   whole grid.</li>
 <li><code>setValues()</code> sets <code>columns</code>. Do not bind <code>columns</code> while using it: when

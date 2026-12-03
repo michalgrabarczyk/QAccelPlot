@@ -45,9 +45,8 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
     * **class** [**DataPointStore**](classQAccelPlot_1_1DataPointStore.md) _Holds the data points of one series and derives everything that depends only on them._     
         * **struct** [**AttributeView**](structQAccelPlot_1_1DataPointStore_1_1AttributeView.md) _Read-only view over the float attributes of the stored data points._     
         * **struct** [**DimensionState**](structQAccelPlot_1_1DataPointStore_1_1DimensionState.md) _Scale and viewport of one dimension, as its axis currently shows it._     
-        * **struct** [**Extent**](structQAccelPlot_1_1DataPointStore_1_1Extent.md) _Smallest and largest valid coordinate in one dimension._     
-        * **struct** [**Extents**](structQAccelPlot_1_1DataPointStore_1_1Extents.md) [_**Extents**_](structQAccelPlot_1_1DataPointStore_1_1Extents.md) _in both dimensions; a dimension without a valid coordinate has none._    
         * **struct** [**Layout**](structQAccelPlot_1_1DataPointStore_1_1Layout.md) _Shape of a data point._     
+        * **struct** [**Ranges**](structQAccelPlot_1_1DataPointStore_1_1Ranges.md) [_**Ranges**_](structQAccelPlot_1_1DataPointStore_1_1Ranges.md) _in both dimensions; a dimension without a valid coordinate has none._    
         * **struct** [**View**](structQAccelPlot_1_1DataPointStore_1_1View.md) _Read-only view over interleaved data points in float or double precision._     
         * **struct** [**Viewport**](structQAccelPlot_1_1DataPointStore_1_1Viewport.md) _Visible range of one dimension._     
     * **class** [**DataTexture**](classQAccelPlot_1_1DataTexture.md) _Series data uploaded to the GPU as an RGBA8888 texture, one float per texel._     
@@ -167,11 +166,10 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
     * **class** [**PlotMouseEvent**](classQAccelPlot_1_1PlotMouseEvent.md) _Carries mouse event data for the mouse signals._     
     * **class** [**PlotRectangleZoom**](classQAccelPlot_1_1PlotRectangleZoom.md) _Rectangle zoom configuration and selection state exposed by_ [_**PlotView**_](classQAccelPlot_1_1PlotView.md) _._    
     * **class** [**PlotSeries**](classQAccelPlot_1_1PlotSeries.md) _Common QML item contract for data series hosted by_ `PlotView` _._    
-        * **struct** [**DataBounds**](structQAccelPlot_1_1PlotSeries_1_1DataBounds.md) _Extents of a data update that the caller already knows._     
-        * **struct** [**DataExtent**](structQAccelPlot_1_1PlotSeries_1_1DataExtent.md) _Extent of the valid coordinates in one dimension._     
+        * **struct** [**DataBounds**](structQAccelPlot_1_1PlotSeries_1_1DataBounds.md) _Ranges of a data update that the caller already knows._     
         * **struct** [**DataPointInput**](structQAccelPlot_1_1PlotSeries_1_1DataPointInput.md) _Data points passed to_ `setData()` _or_`setDataF()` _, already checked._    
         * **struct** [**DataPointWording**](structQAccelPlot_1_1PlotSeries_1_1DataPointWording.md) _Words used in the warnings about rejected data arguments._     
-        * **struct** [**DataRanges**](structQAccelPlot_1_1PlotSeries_1_1DataRanges.md) _Extents of a series in both dimensions._     
+        * **struct** [**DataRanges**](structQAccelPlot_1_1PlotSeries_1_1DataRanges.md) _Ranges of a series in both dimensions._     
         * **struct** [**DataUpdate**](structQAccelPlot_1_1PlotSeries_1_1DataUpdate.md) _A change of the data points, as passed to_ `updateDataRangeInputs()` _and_`onDataPointsChanged()` _._    
     * **class** [**PlotView**](classQAccelPlot_1_1PlotView.md) _The main plot canvas QML item — hosts axes, curves, and a grid._     
     * **class** [**PointCloud**](classQAccelPlot_1_1PointCloud.md) _A hardware-accelerated QML item that renders large sets of unconnected 2D points as markers._     
@@ -181,6 +179,8 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
     * **class** [**PointSpatialIndex**](classQAccelPlot_1_1PointSpatialIndex.md) _Uniform-grid spatial index for nearest-point queries over large point sets._     
         * **struct** [**Mapping**](structQAccelPlot_1_1PointSpatialIndex_1_1Mapping.md) _Coordinate mapping applied before indexing._     
     * **struct** [**PointVertex**](structQAccelPlot_1_1PointVertex.md) _Placeholder vertex of a marker quad, shared with the main thread for vertex caches._     
+    * **struct** [**Range**](structQAccelPlot_1_1Range.md) _Interval of values along one dimension, from_ `min` _to_`max` _._    
+    * **class** [**RangeAccumulator**](classQAccelPlot_1_1RangeAccumulator.md) _Collects values into the_ `Range` _that covers them._    
     * **class** [**RectMaterial**](classQAccelPlot_1_1RectMaterial.md) _QSGMaterial for rectangle series rendering, extending_ [_**DataTextureMaterial**_](classQAccelPlot_1_1DataTextureMaterial.md) _with a rect-count uniform._    
     * **class** [**RectangleSeries**](classQAccelPlot_1_1RectangleSeries.md) _A hardware-accelerated QML item that renders a large list of axis-aligned rectangles._     
     * **class** [**SelectionTool**](classQAccelPlot_1_1SelectionTool.md) _Selects a data-space region by dragging, without changing the plot viewport._     
@@ -203,7 +203,7 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
 * **struct** [**ArcLengthScale**](structQAccelPlot_1_1BandEdgeRenderer_1_1ArcLengthScale.md)     
 * **struct** [**RenderView**](structQAccelPlot_1_1BandSeries_1_1RenderView.md)     
 * **struct** [**Span**](structQAccelPlot_1_1BandSeries_1_1Span.md)     
-* **struct** [**BarExtents**](structQAccelPlot_1_1BarSeries_1_1BarExtents.md)     
+* **struct** [**BarRanges**](structQAccelPlot_1_1BarSeries_1_1BarRanges.md)     
 * **struct** [**Bars**](structQAccelPlot_1_1BarSeries_1_1Bars.md)     
 * **struct** [**AutoSpacing**](structQAccelPlot_1_1CandlestickSeries_1_1AutoSpacing.md)     
 * **struct** [**CandleBoxes**](structQAccelPlot_1_1CandlestickSeries_1_1CandleBoxes.md)     
@@ -213,7 +213,7 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
 * **struct** [**Origin**](structQAccelPlot_1_1DataPointStore_1_1Origin.md)     
 * **struct** [**DataBar**](structQAccelPlot_1_1ErrorBarSeries_1_1DataBar.md)     
 * **struct** [**GridLineCollectionParams**](structQAccelPlot_1_1GridNode_1_1GridLineCollectionParams.md)     
-* **struct** [**Extent**](structQAccelPlot_1_1HeatmapSeries_1_1Extent.md) [_**Grid**_](classQAccelPlot_1_1Grid.md) _edges. In_`edges_` _an unset edge is NaN;_`resolvedExtent()` _resolves it to index space._    
+* **struct** [**Edges**](structQAccelPlot_1_1HeatmapSeries_1_1Edges.md) [_**Grid**_](classQAccelPlot_1_1Grid.md) _edges. In_`edges_` _an unset edge is NaN;_`resolvedEdges()` _resolves it to index space._    
 * **struct** [**Job**](structQAccelPlot_1_1Internal_1_1InspectionCache_1_1Job.md)     
 * **struct** [**Node**](structQAccelPlot_1_1Internal_1_1InspectionIndex_1_1Node.md)     
 * **struct** [**Resolved**](structQAccelPlot_1_1Internal_1_1OpacityTimeline_1_1Resolved.md) _A segment with its start opacity resolved._     

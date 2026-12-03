@@ -87,8 +87,7 @@ flowchart TB
 
 | Type | Name |
 | ---: | :--- |
-| struct | [**DataBounds**](structQAccelPlot_1_1PlotSeries_1_1DataBounds.md) <br>_Extents of a data update that the caller already knows._  |
-| struct | [**DataExtent**](structQAccelPlot_1_1PlotSeries_1_1DataExtent.md) <br>_Extent of the valid coordinates in one dimension._  |
+| struct | [**DataBounds**](structQAccelPlot_1_1PlotSeries_1_1DataBounds.md) <br>_Ranges of a data update that the caller already knows._  |
 
 
 ## Public Types
@@ -169,12 +168,12 @@ flowchart TB
 |  void | [**postData**](#function-postdata-22) (std::vector&lt; float &gt; && data, int count) <br>_Queues a moved float buffer for assignment on the series' thread._  |
 |  void | [**setData**](#function-setdata-14) (const double \* data, int count) <br>_Replaces the series data with_ _count_ _data points copied from an interleaved double array._ |
 |  void | [**setData**](#function-setdata-24) (std::vector&lt; double &gt; && data, int count) <br>_Replaces the series data by moving an interleaved double buffer._  |
-|  void | [**setData**](#function-setdata-34) (const double \* data, int count, const [**DataBounds**](structQAccelPlot_1_1PlotSeries_1_1DataBounds.md) & bounds) <br>_Like_ `setData` _(__data_ _,__count_ _), with the data extents given as__bounds_ _instead of scanned for._ |
-|  void | [**setData**](#function-setdata-44) (std::vector&lt; double &gt; && data, int count, const [**DataBounds**](structQAccelPlot_1_1PlotSeries_1_1DataBounds.md) & bounds) <br>_Like_ `setData` _(__data_ _,__count_ _), with the data extents given as__bounds_ _instead of scanned for._ |
+|  void | [**setData**](#function-setdata-34) (const double \* data, int count, const [**DataBounds**](structQAccelPlot_1_1PlotSeries_1_1DataBounds.md) & bounds) <br>_Like_ `setData` _(__data_ _,__count_ _), with the data ranges given as__bounds_ _instead of scanned for._ |
+|  void | [**setData**](#function-setdata-44) (std::vector&lt; double &gt; && data, int count, const [**DataBounds**](structQAccelPlot_1_1PlotSeries_1_1DataBounds.md) & bounds) <br>_Like_ `setData` _(__data_ _,__count_ _), with the data ranges given as__bounds_ _instead of scanned for._ |
 |  void | [**setDataF**](#function-setdataf-14) (const float \* data, int count) <br>_Replaces the series data with_ _count_ _data points copied from an interleaved float array._ |
 |  void | [**setDataF**](#function-setdataf-24) (std::vector&lt; float &gt; && data, int count) <br>_Replaces the series data by moving an interleaved float buffer._  |
-|  void | [**setDataF**](#function-setdataf-34) (const float \* data, int count, const [**DataBounds**](structQAccelPlot_1_1PlotSeries_1_1DataBounds.md) & bounds) <br>_Like_ `setDataF` _(__data_ _,__count_ _), with the data extents given as__bounds_ _instead of scanned for._ |
-|  void | [**setDataF**](#function-setdataf-44) (std::vector&lt; float &gt; && data, int count, const [**DataBounds**](structQAccelPlot_1_1PlotSeries_1_1DataBounds.md) & bounds) <br>_Like_ `setDataF` _(__data_ _,__count_ _), with the data extents given as__bounds_ _instead of scanned for._ |
+|  void | [**setDataF**](#function-setdataf-34) (const float \* data, int count, const [**DataBounds**](structQAccelPlot_1_1PlotSeries_1_1DataBounds.md) & bounds) <br>_Like_ `setDataF` _(__data_ _,__count_ _), with the data ranges given as__bounds_ _instead of scanned for._ |
+|  void | [**setDataF**](#function-setdataf-44) (std::vector&lt; float &gt; && data, int count, const [**DataBounds**](structQAccelPlot_1_1PlotSeries_1_1DataBounds.md) & bounds) <br>_Like_ `setDataF` _(__data_ _,__count_ _), with the data ranges given as__bounds_ _instead of scanned for._ |
 |  void | [**setHoverEnabled**](#function-sethoverenabled) (bool enabled) <br>_Sets whether the series reacts to the mouse cursor to_ _enabled_ _._ |
 |  void | [**setLegendSymbol**](#function-setlegendsymbol) ([**LegendSymbol**](classQAccelPlot_1_1PlotSeries.md#enum-legendsymbol) symbol) <br> |
 |  void | [**setName**](#function-setname) (const QString & name) <br> |
@@ -182,9 +181,9 @@ flowchart TB
 |  void | [**setXAxis**](#function-setxaxis) ([**Axis**](classQAccelPlot_1_1Axis.md) \* axis) <br> |
 |  void | [**setYAxis**](#function-setyaxis) ([**Axis**](classQAccelPlot_1_1Axis.md) \* axis) <br> |
 |  [**Axis**](classQAccelPlot_1_1Axis.md) \* | [**xAxis**](#function-xaxis-22) () const<br> |
-|  std::optional&lt; [**DataExtent**](structQAccelPlot_1_1PlotSeries_1_1DataExtent.md) &gt; | [**xDataRange**](#function-xdatarange) () const<br>_Returns the extent this series reports to its horizontal axis, or_ `std::nullopt` _when it has none._ |
+|  std::optional&lt; [**Range**](structQAccelPlot_1_1Range.md) &gt; | [**xDataRange**](#function-xdatarange) () const<br>_Returns the range this series reports to its horizontal axis, or_ `std::nullopt` _when it has none._ |
 |  [**Axis**](classQAccelPlot_1_1Axis.md) \* | [**yAxis**](#function-yaxis-22) () const<br> |
-|  std::optional&lt; [**DataExtent**](structQAccelPlot_1_1PlotSeries_1_1DataExtent.md) &gt; | [**yDataRange**](#function-ydatarange) () const<br>_Returns the extent this series reports to its vertical axis, or_ `std::nullopt` _when it has none._ |
+|  std::optional&lt; [**Range**](structQAccelPlot_1_1Range.md) &gt; | [**yDataRange**](#function-ydatarange) () const<br>_Returns the range this series reports to its vertical axis, or_ `std::nullopt` _when it has none._ |
 |   | [**~PlotSeries**](#function-plotseries) () override<br> |
 
 
@@ -227,26 +226,26 @@ flowchart TB
 | Type | Name |
 | ---: | :--- |
 |   | [**PlotSeries**](#function-plotseries-22) ([**DataPointStore::Layout**](structQAccelPlot_1_1DataPointStore_1_1Layout.md) layout, [**DataPointWording**](structQAccelPlot_1_1PlotSeries_1_1DataPointWording.md) wording, QQuickItem \* parent) <br>_Creates a series whose data points have_ _layout_ _;__wording_ _names them in warnings._ |
-|  void | [**appendDataPoint**](#function-appenddatapoint) (const double \* coordinates) <br>_Appends one double data point and widens the data ranges by its_ `dataPointExtents()` _._ |
+|  void | [**appendDataPoint**](#function-appenddatapoint) (const double \* coordinates) <br>_Appends one double data point and widens the data ranges by its_ `dataPointRanges()` _._ |
 | virtual void | [**applyDataPoints**](#function-applydatapoints) ([**DataPointInput**](structQAccelPlot_1_1PlotSeries_1_1DataPointInput.md) && input) <br>_Applies data points passed to_ `setData()` _or_`setDataF()` _._ |
 |  void | [**classBegin**](#function-classbegin) () override<br>_Holds back the warnings about ignored effects while the component loads._  |
 |  void | [**componentComplete**](#function-componentcomplete) () override<br>_Reports ignored effects once the component is complete._  |
-| virtual [**DataRanges**](structQAccelPlot_1_1PlotSeries_1_1DataRanges.md) | [**computeDataRanges**](#function-computedataranges) () const<br>_Scans the records for their extents. The default implementation scans the data points._  |
-| virtual [**DataPointStore::Extents**](structQAccelPlot_1_1DataPointStore_1_1Extents.md) | [**dataPointExtents**](#function-datapointextents) (int index) const<br>_Returns the extents stored data point_ _index_ _adds to the data ranges._ |
+| virtual [**DataRanges**](structQAccelPlot_1_1PlotSeries_1_1DataRanges.md) | [**computeDataRanges**](#function-computedataranges) () const<br>_Scans the records for their ranges. The default implementation scans the data points._  |
+| virtual [**DataPointStore::Ranges**](structQAccelPlot_1_1DataPointStore_1_1Ranges.md) | [**dataPointRanges**](#function-datapointranges) (int index) const<br>_Returns the ranges stored data point_ _index_ _adds to the data ranges._ |
 | virtual int | [**dataPointValueCount**](#function-datapointvaluecount) () const<br>_Returns the number of values per data point that_ `setData()` _and_`setDataF()` _take._ |
 |  [**DataPointStore**](classQAccelPlot_1_1DataPointStore.md) & | [**dataPoints**](#function-datapoints-12) () <br>_Returns the data points of the series._  |
 |  const [**DataPointStore**](classQAccelPlot_1_1DataPointStore.md) & | [**dataPoints**](#function-datapoints-22) () const<br>_Returns the data points of the series._  |
 |  const [**Internal::SeriesEffectList**](classQAccelPlot_1_1Internal_1_1SeriesEffectList.md) & | [**effectList**](#function-effectlist) () const<br>_Returns the effects of the series._  |
 |  bool | [**event**](#function-event) (QEvent \* event) override<br>_Withholds hover events from a series beneath another series under the cursor._  |
-|  void | [**extendXDataRange**](#function-extendxdatarange) (qreal x) <br>_Widens the X extent to include_ _x_ _and notifies the bound axes._ |
-|  void | [**extendYDataRange**](#function-extendydatarange) (qreal y) <br>_Widens the Y extent to include_ _y_ _. A non-finite__y_ _leaves the extent unchanged._ |
+|  void | [**extendXDataRange**](#function-extendxdatarange) (qreal x) <br>_Widens the X range to include_ _x_ _and notifies the bound axes._ |
+|  void | [**extendYDataRange**](#function-extendydatarange) (qreal y) <br>_Widens the Y range to include_ _y_ _. A non-finite__y_ _leaves the range unchanged._ |
 | virtual bool | [**inspectionAvailable**](#function-inspectionavailable) () const<br>_Returns false while the records are ambiguous, such as during a data transition. Default: true._  |
 |  void | [**inspectionDataChanged**](#function-inspectiondatachanged) ([**DataChange**](classQAccelPlot_1_1PlotSeries.md#enum-datachange) change=DataChange::Replaced, int index=-1) <br>_Advances the data revision and refreshes the data queries. Call after every accepted record change._  |
 | virtual [**InspectionDataPoint**](structQAccelPlot_1_1InspectionDataPoint.md) | [**inspectionDataPointAt**](#function-inspectiondatapointat) (const QPointF & position) const<br>_Returns the record drawn at the series-local_ _position_ _as a data point. Default: unsupported._ |
 | virtual [**InspectionRecord**](structQAccelPlot_1_1InspectionRecord.md) | [**inspectionRecord**](#function-inspectionrecord) (int index) const<br>_Returns the native record at_ _index_ _for series that are not plain XY series. Default: unsupported._ |
 | virtual [**InspectionRecord**](structQAccelPlot_1_1InspectionRecord.md) | [**inspectionRecordAt**](#function-inspectionrecordat) (const QPointF & position) const<br>_Returns the native record drawn at the series-local_ _position_ _. Default: unsupported._ |
 | virtual [**Internal::InspectionSource**](structQAccelPlot_1_1Internal_1_1InspectionSource.md) | [**inspectionSource**](#function-inspectionsource) () const<br>_Returns a view of the XY records that data point queries search. The default has none._  |
-|  void | [**invalidateDataRanges**](#function-invalidatedataranges) () <br>_Discards the cached extents and notifies the bound axes._  |
+|  void | [**invalidateDataRanges**](#function-invalidatedataranges) () <br>_Discards the cached ranges and notifies the bound axes._  |
 |  void | [**invalidateInspection**](#function-invalidateinspection) () <br>_Refreshes the data queries after record validity changed without a data change, such as an axis scale switch._  |
 |  void | [**itemChange**](#function-itemchange) (ItemChange change, const ItemChangeData & value) override<br>_Follows the window, whose frames refresh the effects._  |
 |  bool | [**logScaleX**](#function-logscalex) () const<br>_Returns whether the horizontal axis is logarithmic; false without an axis._  |
@@ -264,7 +263,7 @@ flowchart TB
 |  void | [**storeDataPoints**](#function-storedatapoints) ([**DataPointInput**](structQAccelPlot_1_1PlotSeries_1_1DataPointInput.md) && input) <br>_Stores_ _input_ _as the data points and finishes the change._ |
 |  void | [**supportHover**](#function-supporthover) () <br>_Makes the series accept hover events while_ `hoverEnabled` _is_`true` _._ |
 | virtual bool | [**supportsEffect**](#function-supportseffect) (const [**SeriesEffect**](classQAccelPlot_1_1SeriesEffect.md) & effect) const<br>_Returns whether the series draws_ _effect_ _. The default draws none._ |
-| virtual bool | [**updateDataRangeInputs**](#function-updatedatarangeinputs) (const [**DataUpdate**](structQAccelPlot_1_1PlotSeries_1_1DataUpdate.md) & dataUpdate) <br>_Updates what_ `computeDataRanges()` _and_`dataPointExtents()` _read after the data points changed._ |
+| virtual bool | [**updateDataRangeInputs**](#function-updatedatarangeinputs) (const [**DataUpdate**](structQAccelPlot_1_1PlotSeries_1_1DataUpdate.md) & dataUpdate) <br>_Updates what_ `computeDataRanges()` _and_`dataPointRanges()` _read after the data points changed._ |
 |  void | [**updateRenderCapacity**](#function-updaterendercapacity) (int capacity, int recordCount, [**CapacityOverflow**](classQAccelPlot_1_1PlotSeries.md#enum-capacityoverflow) overflow=CapacityOverflow::DropsExcess) <br>_Stores_ _capacity_ _, the number of records the GPU buffers hold, and warns when__recordCount_ _newly exceeds it._ |
 |  bool | [**validateDataPointIndex**](#function-validatedatapointindex) (int index) const<br>_Returns whether_ _index_ _is the index of a stored data point; warns otherwise._ |
 |  bool | [**validateDataSize**](#function-validatedatasize) (std::size\_t valueCount, int count, bool floatData, int valuesPerDataPoint=0) const<br>_Returns whether_ _valueCount_ _values hold__count_ _data points; warns otherwise._ |
@@ -1018,7 +1017,7 @@ void QAccelPlot::PlotSeries::setData (
 
 ### function setData {#function-setdata-34}
 
-_Like_ `setData` _(__data_ _,__count_ _), with the data extents given as__bounds_ _instead of scanned for._
+_Like_ `setData` _(__data_ _,__count_ _), with the data ranges given as__bounds_ _instead of scanned for._
 ```C++
 void QAccelPlot::PlotSeries::setData (
     const double * data,
@@ -1037,7 +1036,7 @@ void QAccelPlot::PlotSeries::setData (
 
 ### function setData {#function-setdata-44}
 
-_Like_ `setData` _(__data_ _,__count_ _), with the data extents given as__bounds_ _instead of scanned for._
+_Like_ `setData` _(__data_ _,__count_ _), with the data ranges given as__bounds_ _instead of scanned for._
 ```C++
 void QAccelPlot::PlotSeries::setData (
     std::vector< double > && data,
@@ -1092,7 +1091,7 @@ void QAccelPlot::PlotSeries::setDataF (
 
 ### function setDataF {#function-setdataf-34}
 
-_Like_ `setDataF` _(__data_ _,__count_ _), with the data extents given as__bounds_ _instead of scanned for._
+_Like_ `setDataF` _(__data_ _,__count_ _), with the data ranges given as__bounds_ _instead of scanned for._
 ```C++
 void QAccelPlot::PlotSeries::setDataF (
     const float * data,
@@ -1111,7 +1110,7 @@ void QAccelPlot::PlotSeries::setDataF (
 
 ### function setDataF {#function-setdataf-44}
 
-_Like_ `setDataF` _(__data_ _,__count_ _), with the data extents given as__bounds_ _instead of scanned for._
+_Like_ `setDataF` _(__data_ _,__count_ _), with the data ranges given as__bounds_ _instead of scanned for._
 ```C++
 void QAccelPlot::PlotSeries::setDataF (
     std::vector< float > && data,
@@ -1246,9 +1245,9 @@ Axis * QAccelPlot::PlotSeries::xAxis () const
 
 ### function xDataRange {#function-xdatarange}
 
-_Returns the extent this series reports to its horizontal axis, or_ `std::nullopt` _when it has none._
+_Returns the range this series reports to its horizontal axis, or_ `std::nullopt` _when it has none._
 ```C++
-std::optional< DataExtent > QAccelPlot::PlotSeries::xDataRange () const
+std::optional< Range > QAccelPlot::PlotSeries::xDataRange () const
 ```
 
 
@@ -1279,9 +1278,9 @@ Axis * QAccelPlot::PlotSeries::yAxis () const
 
 ### function yDataRange {#function-ydatarange}
 
-_Returns the extent this series reports to its vertical axis, or_ `std::nullopt` _when it has none._
+_Returns the range this series reports to its vertical axis, or_ `std::nullopt` _when it has none._
 ```C++
-std::optional< DataExtent > QAccelPlot::PlotSeries::yDataRange () const
+std::optional< Range > QAccelPlot::PlotSeries::yDataRange () const
 ```
 
 
@@ -1400,7 +1399,7 @@ QAccelPlot::PlotSeries::PlotSeries (
 
 ### function appendDataPoint {#function-appenddatapoint}
 
-_Appends one double data point and widens the data ranges by its_ `dataPointExtents()` _._
+_Appends one double data point and widens the data ranges by its_ `dataPointRanges()` _._
 ```C++
 void QAccelPlot::PlotSeries::appendDataPoint (
     const double * coordinates
@@ -1409,7 +1408,7 @@ void QAccelPlot::PlotSeries::appendDataPoint (
 
 
 
-Assumes the data ranges are the union of `dataPointExtents()` over every data point. A series whose other data points' extents also change, such as with the data point count, returns `true` from `updateDataRangeInputs()`. 
+Assumes the data ranges are the union of `dataPointRanges()` over every data point. A series whose other data points' ranges also change, such as with the data point count, returns `true` from `updateDataRangeInputs()`. 
 
 
         
@@ -1472,7 +1471,7 @@ void QAccelPlot::PlotSeries::componentComplete () override
 
 ### function computeDataRanges {#function-computedataranges}
 
-_Scans the records for their extents. The default implementation scans the data points._ 
+_Scans the records for their ranges. The default implementation scans the data points._ 
 ```C++
 virtual DataRanges QAccelPlot::PlotSeries::computeDataRanges () const
 ```
@@ -1489,11 +1488,11 @@ Called when a data range is read after `invalidateDataRanges()`, so a series tha
 
 
 
-### function dataPointExtents {#function-datapointextents}
+### function dataPointRanges {#function-datapointranges}
 
-_Returns the extents stored data point_ _index_ _adds to the data ranges._
+_Returns the ranges stored data point_ _index_ _adds to the data ranges._
 ```C++
-virtual DataPointStore::Extents QAccelPlot::PlotSeries::dataPointExtents (
+virtual DataPointStore::Ranges QAccelPlot::PlotSeries::dataPointRanges (
     int index
 ) const
 ```
@@ -1597,7 +1596,7 @@ Series ignore hover events so that the plot receives them too. Qt Quick 6.3 and 
 
 ### function extendXDataRange {#function-extendxdatarange}
 
-_Widens the X extent to include_ _x_ _and notifies the bound axes._
+_Widens the X range to include_ _x_ _and notifies the bound axes._
 ```C++
 void QAccelPlot::PlotSeries::extendXDataRange (
     qreal x
@@ -1606,7 +1605,7 @@ void QAccelPlot::PlotSeries::extendXDataRange (
 
 
 
-Lets an append-style ingestion path keep computed extents current in O(1) instead of rescanning the whole buffer. A non-finite _x_ leaves the extent unchanged. 
+Lets an append-style ingestion path keep computed ranges current in O(1) instead of rescanning the whole buffer. A non-finite _x_ leaves the range unchanged. 
 
 
         
@@ -1618,7 +1617,7 @@ Lets an append-style ingestion path keep computed extents current in O(1) instea
 
 ### function extendYDataRange {#function-extendydatarange}
 
-_Widens the Y extent to include_ _y_ _. A non-finite__y_ _leaves the extent unchanged._
+_Widens the Y range to include_ _y_ _. A non-finite__y_ _leaves the range unchanged._
 ```C++
 void QAccelPlot::PlotSeries::extendYDataRange (
     qreal y
@@ -1738,7 +1737,7 @@ virtual Internal::InspectionSource QAccelPlot::PlotSeries::inspectionSource () c
 
 ### function invalidateDataRanges {#function-invalidatedataranges}
 
-_Discards the cached extents and notifies the bound axes._ 
+_Discards the cached ranges and notifies the bound axes._ 
 ```C++
 void QAccelPlot::PlotSeries::invalidateDataRanges () 
 ```
@@ -1932,7 +1931,7 @@ void QAccelPlot::PlotSeries::replaceDataPoint (
 
 
 
-The data ranges widen in O(1) by the new data point's `dataPointExtents()`. They are marked for a rescan only when the replaced data point reached an edge of them that the new one no longer reaches. Assumes the data ranges are the union of `dataPointExtents()` over every data point, as `appendDataPoint()` does. 
+The data ranges widen in O(1) by the new data point's `dataPointRanges()`. They are marked for a rescan only when the replaced data point reached an edge of them that the new one no longer reaches. Assumes the data ranges are the union of `dataPointRanges()` over every data point, as `appendDataPoint()` does. 
 
 
         
@@ -2050,7 +2049,7 @@ virtual bool QAccelPlot::PlotSeries::supportsEffect (
 
 ### function updateDataRangeInputs {#function-updatedatarangeinputs}
 
-_Updates what_ `computeDataRanges()` _and_`dataPointExtents()` _read after the data points changed._
+_Updates what_ `computeDataRanges()` _and_`dataPointRanges()` _read after the data points changed._
 ```C++
 virtual bool QAccelPlot::PlotSeries::updateDataRangeInputs (
     const DataUpdate & dataUpdate
@@ -2059,7 +2058,7 @@ virtual bool QAccelPlot::PlotSeries::updateDataRangeInputs (
 
 
 
-Runs before the data ranges are widened or rescanned; a bound axis with `autoRescale` reads them right after. Returns `true` when the change moved the extents of data points other than `DataUpdate::index`, so the data ranges are rescanned. The default does nothing and returns `false`. 
+Runs before the data ranges are widened or rescanned; a bound axis with `autoRescale` reads them right after. Returns `true` when the change moved the ranges of data points other than `DataUpdate::index`, so the data ranges are rescanned. The default does nothing and returns `false`. 
 
 
         

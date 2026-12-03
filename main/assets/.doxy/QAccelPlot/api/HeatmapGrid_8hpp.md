@@ -17,8 +17,8 @@
 
 
 
+* `#include "QAccelPlot/series/DataPointStore.hpp"`
 * `#include <optional>`
-* `#include <utility>`
 
 
 

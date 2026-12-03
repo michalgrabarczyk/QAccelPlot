@@ -3027,7 +3027,7 @@
 <p><em>Whether the viewport follows the data range. Default:</em> <code>false</code> <em>.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Axis</span><span class="o">::</span><span class="n">autoRescale</span><span class="p">;</span>
 </code></pre></div></p>
-<p>While <code>true</code>, every data update of a bound series sets the viewport as <code>rescaleToData()</code> does, replacing a viewport set by panning, zooming, or <code>viewportMin</code> / <code>viewportMax</code>. Each update scans the series' records unless they were given data bounds. The viewport is kept when the last series on the axis clears its data. </p>
+<p>While <code>true</code>, every data update of a bound series sets the viewport as <code>rescaleToData()</code> does, replacing a viewport set by panning, zooming, or <code>viewportMin</code> / <code>viewportMax</code>. Each update scans the series' records unless their data ranges were passed with the data. The viewport is kept when the last series on the axis clears its data. </p>
 <hr>
 
 <h3 id="property-baselinecolor-12">property baselineColor<a class="headerlink" href="#property-baselinecolor-12" title="Permanent link">&para;</a></h3>
@@ -3058,7 +3058,7 @@
 <p><em>Minimum data value of the series bound to this axis. Default: 0.</em> 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Axis</span><span class="o">::</span><span class="n">dataMin</span><span class="p">;</span>
 </code></pre></div></p>
-<p>Computed from the series when read after a data update, which scans their records unless they were given data bounds. A value set here is used until a bound series with data changes its records. <code>dataMinChanged()</code> also announces a data update whose new minimum has not been computed yet. </p>
+<p>Computed from the series when read after a data update, which scans their records unless their data ranges were passed with the data. A value set here is used until a bound series with data changes its records. <code>dataMinChanged()</code> also announces a data update whose new minimum has not been computed yet. </p>
 <hr>
 
 <h3 id="property-hovercolor-12">property hoverColor<a class="headerlink" href="#property-hovercolor-12" title="Permanent link">&para;</a></h3>

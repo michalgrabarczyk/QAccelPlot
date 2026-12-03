@@ -17,7 +17,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/internal/HeatmapGrid.hpp" line="34" column="12" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/HeatmapGrid.hpp" bodystart="34" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/HeatmapGrid.hpp" line="35" column="12" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/HeatmapGrid.hpp" bodystart="35" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1HeatmapGridDimension_1ace5b71ed8bd0fed108676a047717ccf2" prot="public" static="no" mutable="no">
         <type>double</type>
@@ -32,7 +32,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/internal/HeatmapGrid.hpp" line="35" column="12" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/HeatmapGrid.hpp" bodystart="35" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/HeatmapGrid.hpp" line="36" column="12" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/HeatmapGrid.hpp" bodystart="36" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1HeatmapGridDimension_1ac985b61d8b14ee61132637d53bb4f6ad" prot="public" static="no" mutable="no">
         <type>int</type>
@@ -47,7 +47,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/internal/HeatmapGrid.hpp" line="36" column="9" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/HeatmapGrid.hpp" bodystart="36" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/HeatmapGrid.hpp" line="37" column="9" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/HeatmapGrid.hpp" bodystart="37" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1HeatmapGridDimension_1ad715181cf1d92c415b8b058171f25e2e" prot="public" static="no" mutable="no">
         <type>bool</type>
@@ -62,7 +62,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/internal/HeatmapGrid.hpp" line="37" column="10" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/HeatmapGrid.hpp" bodystart="37" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/HeatmapGrid.hpp" line="38" column="10" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/HeatmapGrid.hpp" bodystart="38" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -79,7 +79,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/internal/HeatmapGrid.hpp" line="40" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/HeatmapGrid.hpp" line="41" column="10"/>
       </memberdef>
       <memberdef kind="function" id="structQAccelPlot_1_1Internal_1_1HeatmapGridDimension_1a82052e443b3b467b2e8ed267b0d6a119" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>double</type>
@@ -98,7 +98,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/internal/HeatmapGrid.hpp" line="42" column="12"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/HeatmapGrid.hpp" line="43" column="12"/>
       </memberdef>
       <memberdef kind="function" id="structQAccelPlot_1_1Internal_1_1HeatmapGridDimension_1aee62cb5c8ce17faff7f81a570cc70326" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>double</type>
@@ -117,27 +117,27 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/internal/HeatmapGrid.hpp" line="44" column="12"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/HeatmapGrid.hpp" line="45" column="12"/>
       </memberdef>
-      <memberdef kind="function" id="structQAccelPlot_1_1Internal_1_1HeatmapGridDimension_1ad89ad17c129114e7f4240d0d922d8f65" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type>std::optional&lt; std::pair&lt; double, double &gt; &gt;</type>
-        <definition>std::optional&lt; std::pair&lt; double, double &gt; &gt; QAccelPlot::Internal::HeatmapGridDimension::dataExtent</definition>
+      <memberdef kind="function" id="structQAccelPlot_1_1Internal_1_1HeatmapGridDimension_1a47cd6e6aa5b2aa1b3c53bf3603da8015" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>std::optional&lt; <ref refid="structQAccelPlot_1_1Range" kindref="compound">Range</ref> &gt;</type>
+        <definition>std::optional&lt; Range &gt; QAccelPlot::Internal::HeatmapGridDimension::dataRange</definition>
         <argsstring>(bool logAxis) const</argsstring>
-        <name>dataExtent</name>
-        <qualifiedname>QAccelPlot::Internal::HeatmapGridDimension::dataExtent</qualifiedname>
+        <name>dataRange</name>
+        <qualifiedname>QAccelPlot::Internal::HeatmapGridDimension::dataRange</qualifiedname>
         <param>
           <type>bool</type>
           <declname>logAxis</declname>
         </param>
         <briefdescription>
-<para>Returns the ordered extent of the grid on an axis that is logarithmic when <emphasis>logAxis</emphasis> is set. </para>
+<para>Returns the ordered range of the grid on an axis that is logarithmic when <emphasis>logAxis</emphasis> is set. </para>
         </briefdescription>
         <detaileddescription>
-<para>On a log axis the extent starts at the first cell edge above zero. Returns <computeroutput>std::nullopt</computeroutput> for an invalid dimension, and on a log axis for a grid entirely at or below zero. </para>
+<para>On a log axis the range starts at the first cell edge above zero. Returns <computeroutput>std::nullopt</computeroutput> for an invalid dimension, and on a log axis for a grid entirely at or below zero. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/internal/HeatmapGrid.hpp" line="49" column="19"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/HeatmapGrid.hpp" line="50" column="19"/>
       </memberdef>
       <memberdef kind="function" id="structQAccelPlot_1_1Internal_1_1HeatmapGridDimension_1af13aa209ff41fbda8a177466c37754a0" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="structQAccelPlot_1_1Internal_1_1HeatmapShaderMapping" kindref="compound">HeatmapShaderMapping</ref></type>
@@ -161,7 +161,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/internal/HeatmapGrid.hpp" line="54" column="26"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/HeatmapGrid.hpp" line="55" column="26"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -169,12 +169,12 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="QAccelPlot/src/QAccelPlot/series/internal/HeatmapGrid.hpp" line="33" column="1" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/HeatmapGrid.hpp" bodystart="33" bodyend="55"/>
+    <location file="QAccelPlot/src/QAccelPlot/series/internal/HeatmapGrid.hpp" line="34" column="1" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/HeatmapGrid.hpp" bodystart="34" bodyend="56"/>
     <listofallmembers>
       <member refid="structQAccelPlot_1_1Internal_1_1HeatmapGridDimension_1aee62cb5c8ce17faff7f81a570cc70326" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::HeatmapGridDimension</scope><name>cellCenter</name></member>
       <member refid="structQAccelPlot_1_1Internal_1_1HeatmapGridDimension_1a82052e443b3b467b2e8ed267b0d6a119" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::HeatmapGridDimension</scope><name>cellCoordinate</name></member>
       <member refid="structQAccelPlot_1_1Internal_1_1HeatmapGridDimension_1ac985b61d8b14ee61132637d53bb4f6ad" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::HeatmapGridDimension</scope><name>count</name></member>
-      <member refid="structQAccelPlot_1_1Internal_1_1HeatmapGridDimension_1ad89ad17c129114e7f4240d0d922d8f65" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::HeatmapGridDimension</scope><name>dataExtent</name></member>
+      <member refid="structQAccelPlot_1_1Internal_1_1HeatmapGridDimension_1a47cd6e6aa5b2aa1b3c53bf3603da8015" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::HeatmapGridDimension</scope><name>dataRange</name></member>
       <member refid="structQAccelPlot_1_1Internal_1_1HeatmapGridDimension_1a4b9c33c299e2c03bae44879eacef32a2" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::HeatmapGridDimension</scope><name>from</name></member>
       <member refid="structQAccelPlot_1_1Internal_1_1HeatmapGridDimension_1a0bcdfabd0d8753a92ca8361f8942583f" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::HeatmapGridDimension</scope><name>isValid</name></member>
       <member refid="structQAccelPlot_1_1Internal_1_1HeatmapGridDimension_1ad715181cf1d92c415b8b058171f25e2e" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::HeatmapGridDimension</scope><name>logSpacing</name></member>

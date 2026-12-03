@@ -15,7 +15,7 @@
 
 
 
-_Extents of a data update that the caller already knows._ [More...](#detailed-description)
+_Ranges of a data update that the caller already knows._ [More...](#detailed-description)
 
 * `#include <PlotSeries.hpp>`
 
@@ -96,7 +96,7 @@ _Extents of a data update that the caller already knows._ [More...](#detailed-de
 ## Detailed Description
 
 
-Passed with the data, they are reported to the axes in place of a scan over the records. A dimension whose bounds are not finite or not ordered reports no extent. 
+Passed with the data, they are reported to the axes in place of a scan over the records. A dimension whose min and max are not finite or not ordered reports no range. 
 
 
     

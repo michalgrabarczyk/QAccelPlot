@@ -157,7 +157,7 @@ protected:
     bool updateDataRangeInputs(const DataUpdate& dataUpdate) override;
     void onDataPointsChanged(const DataUpdate& dataUpdate) override;
     DataRanges computeDataRanges() const override;
-    DataPointStore::Extents dataPointExtents(int index) const override;
+    DataPointStore::Ranges dataPointRanges(int index) const override;
 
 private:
     // A pixel rectangle of a drawn candle: its wick or OHLC line, its body, or an OHLC tick.
