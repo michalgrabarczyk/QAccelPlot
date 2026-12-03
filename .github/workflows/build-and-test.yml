@@ -166,13 +166,9 @@ jobs:
 
       - name: Install Qt
         if: runner.os != 'Windows' || matrix.qt_version != '6.12.0'
-        uses: jurplel/install-qt-action@v4.3.1
+        uses: ./.github/actions/install-qt
         with:
           version: ${{ matrix.qt_version }}
-          target: desktop
-          modules: qtshadertools
-          cache: true
-          setup-python: false
 
       # aqtinstall 3.3 assumes qt6_6120/qt6_6120 on Windows, but Qt 6.11 and newer
       # moved each architecture into its own repository directory.
