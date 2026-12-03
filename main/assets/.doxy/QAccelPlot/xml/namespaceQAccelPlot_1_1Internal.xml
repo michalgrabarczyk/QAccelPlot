@@ -416,11 +416,11 @@
 <para>Returns an unbounded palette coordinate for a data-space <emphasis>value</emphasis>. </para>
         </briefdescription>
         <detaileddescription>
-<para>Coordinates outside [0, 1] are intentionally preserved for interpolation. Renderers must clamp only after interpolation, immediately before sampling the gradient, so values beyond the configured range retain endpoint colors. </para>
+<para>Coordinates outside [0, 1] are intentionally preserved for interpolation. Renderers must clamp only after interpolation, immediately before sampling the gradient, so values beyond the configured range retain endpoint colors. A <emphasis>minimum</emphasis> above <emphasis>maximum</emphasis> reverses the ramp; equal bounds make a step at that value. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/effects/internal/GradientCoordinates.hpp" line="26" column="14" bodyfile="QAccelPlot/src/QAccelPlot/effects/internal/GradientCoordinates.hpp" bodystart="26" bodyend="32"/>
+        <location file="QAccelPlot/src/QAccelPlot/effects/internal/GradientCoordinates.hpp" line="27" column="14" bodyfile="QAccelPlot/src/QAccelPlot/effects/internal/GradientCoordinates.hpp" bodystart="27" bodyend="34"/>
       </memberdef>
       <memberdef kind="function" id="GradientCoordinates_8hpp_1a6a40c20d9671161eb1b0636d4deafd3d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -449,11 +449,11 @@
 <para>Fills each unset gradient value bound of <emphasis>payload</emphasis> from [<emphasis>dataMin</emphasis>, <emphasis>dataMax</emphasis>]. </para>
         </briefdescription>
         <detaileddescription>
-<para>Bounds resolve independently, so a set bound is kept when the other bound is unset. </para>
+<para>A set bound is kept. An unset bound stops at the set one, so a bound beyond the data makes a step instead of reversing the ramp. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/effects/internal/GradientCoordinates.hpp" line="37" column="18" bodyfile="QAccelPlot/src/QAccelPlot/effects/internal/GradientCoordinates.hpp" bodystart="37" bodyend="45"/>
+        <location file="QAccelPlot/src/QAccelPlot/effects/internal/GradientCoordinates.hpp" line="40" column="18" bodyfile="QAccelPlot/src/QAccelPlot/effects/internal/GradientCoordinates.hpp" bodystart="40" bodyend="46"/>
       </memberdef>
       <memberdef kind="function" id="GradientStops_8hpp_1aadc01434de65429e54993a942b277f2e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; <ref refid="structQAccelPlot_1_1GradientStopData" kindref="compound">GradientStopData</ref> &gt;</type>

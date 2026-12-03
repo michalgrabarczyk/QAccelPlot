@@ -3456,7 +3456,7 @@
 <a id="__codelineno-54-5" name="__codelineno-54-5" href="#__codelineno-54-5"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">qreal</span><span class="w"> </span><span class="n">dataMax</span>
 <a id="__codelineno-54-6" name="__codelineno-54-6" href="#__codelineno-54-6"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
-<p>Bounds resolve independently, so a set bound is kept when the other bound is unset. </p>
+<p>A set bound is kept. An unset bound stops at the set one, so a bound beyond the data makes a step instead of reversing the ramp. </p>
 <hr>
 
 <h3 id="function-rotatedboundingsize">function rotatedBoundingSize<a class="headerlink" href="#function-rotatedboundingsize" title="Permanent link">&para;</a></h3>
@@ -3559,7 +3559,7 @@
 <a id="__codelineno-65-5" name="__codelineno-65-5" href="#__codelineno-65-5"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">qreal</span><span class="w"> </span><span class="n">maximum</span>
 <a id="__codelineno-65-6" name="__codelineno-65-6" href="#__codelineno-65-6"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
-<p>Coordinates outside [0, 1] are intentionally preserved for interpolation. Renderers must clamp only after interpolation, immediately before sampling the gradient, so values beyond the configured range retain endpoint colors. </p>
+<p>Coordinates outside [0, 1] are intentionally preserved for interpolation. Renderers must clamp only after interpolation, immediately before sampling the gradient, so values beyond the configured range retain endpoint colors. A <em>minimum</em> above <em>maximum</em> reverses the ramp; equal bounds make a step at that value. </p>
 <hr>
 
 <h3 id="function-unitprefixfromsymbol">function unitPrefixFromSymbol<a class="headerlink" href="#function-unitprefixfromsymbol" title="Permanent link">&para;</a></h3>

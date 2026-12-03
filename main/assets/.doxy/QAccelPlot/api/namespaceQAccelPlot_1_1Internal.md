@@ -1316,7 +1316,7 @@ void QAccelPlot::Internal::resolveGradientValueRange (
 
 
 
-Bounds resolve independently, so a set bound is kept when the other bound is unset. 
+A set bound is kept. An unset bound stops at the set one, so a bound beyond the data makes a step instead of reversing the ramp. 
 
 
         
@@ -1527,7 +1527,7 @@ inline float QAccelPlot::Internal::unboundedGradientCoordinate (
 
 
 
-Coordinates outside [0, 1] are intentionally preserved for interpolation. Renderers must clamp only after interpolation, immediately before sampling the gradient, so values beyond the configured range retain endpoint colors. 
+Coordinates outside [0, 1] are intentionally preserved for interpolation. Renderers must clamp only after interpolation, immediately before sampling the gradient, so values beyond the configured range retain endpoint colors. A _minimum_ above _maximum_ reverses the ramp; equal bounds make a step at that value. 
 
 
         
