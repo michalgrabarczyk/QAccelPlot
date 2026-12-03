@@ -30,6 +30,7 @@ struct Snapshot {
             floats.assign(source.floats, source.floats + count * static_cast<std::size_t>(source.floatStride));
         }
         view.values = nullptr;
+        view.preciseValues = nullptr;
     }
 
     // The buffers move with the snapshot, so the view is rebound where it is used.

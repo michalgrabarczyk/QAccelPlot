@@ -501,10 +501,16 @@ void DataPointStoreTest::attributesCanBeReplacedOnFloatData()
     QVERIFY(!store.hasAttributes());
     QVERIFY(std::isnan(store.attribute(0)));
 
-    store.setAttributes({7.0F, 8.0F});
-    QCOMPARE(renderValues(store), (std::vector<float>{1.0F, 2.0F, 7.0F, 3.0F, 4.0F, 8.0F}));
+    // Double attributes promote the data points, which then render relative to the first one.
+    store.setAttributes({7.0, 8.0 + 1.0e-9});
+    QVERIFY(store.isPrecise());
+    QCOMPARE(store.attribute(1), 8.0 + 1.0e-9);
+    QCOMPARE(store.value(1, 0), 3.0);
+    QCOMPARE(renderValues(store), (std::vector<float>{0.0F, 0.0F, 7.0F, 2.0F, 2.0F, 8.0F}));
 
+    store.setFloat({1.0F, 2.0F, 3.0F, 4.0F}, 2, {7.0F, 8.0F});
     store.setAttributes({});
+    QVERIFY(!store.isPrecise());
     QCOMPARE(renderValues(store), (std::vector<float>{1.0F, 2.0F, 3.0F, 4.0F}));
 }
 
