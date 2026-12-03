@@ -129,7 +129,7 @@ void writeGrow(const TransitionStep& step, const ItemClock& clock, const Transit
         const auto eased = easing(staggerOrder(group, item));
         const auto scale = group.exit ? 1.0 - eased : eased;
         auto* values = frameItem(out, group.first + item, layout.stride);
-        const auto baseline = ownBaseline ? placeGrowBaseline(values[layout.baselineColumn], layout.viewport) : sharedBaseline;
+        const auto baseline = ownBaseline ? placeGrowBaseline(values[layout.baselineColumn], layout.growRange) : sharedBaseline;
         for (const auto column : layout.valueColumns) {
             const auto value = values[column];
             if (std::isfinite(value) && std::isfinite(baseline)) {
@@ -245,14 +245,14 @@ const double* sourceItem(const TransitionItems& items, const int index, const in
 
 } // namespace
 
-double placeGrowBaseline(const double baseline, const GrowViewport& viewport)
+double placeGrowBaseline(const double baseline, const GrowRange& growRange)
 {
     if (std::isinf(baseline)) {
-        return baseline > 0.0 ? viewport.high : viewport.low;
+        return baseline > 0.0 ? growRange.range.max : growRange.range.min;
     }
-    // A log axis draws from below its viewport where the baseline is not positive.
-    if (viewport.logScale && baseline <= 0.0) {
-        return viewport.low;
+    // A log axis draws from below its visible range where the baseline is not positive.
+    if (growRange.logScale && baseline <= 0.0) {
+        return growRange.range.min;
     }
     return baseline;
 }

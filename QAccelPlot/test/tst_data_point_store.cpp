@@ -29,12 +29,12 @@ DataPointStore xyStore(const RangeRule rule = RangeRule::EachCoordinate)
 
 DataPointStore::DimensionState linear(const double min, const double max)
 {
-    return DataPointStore::DimensionState{false, DataPointStore::Viewport{min, max}};
+    return DataPointStore::DimensionState{false, Range{min, max}};
 }
 
 DataPointStore::DimensionState logarithmic(const double min, const double max)
 {
-    return DataPointStore::DimensionState{true, DataPointStore::Viewport{min, max}};
+    return DataPointStore::DimensionState{true, Range{min, max}};
 }
 
 std::vector<float> renderValues(DataPointStore& store)
@@ -52,6 +52,7 @@ private slots:
     void copiedFloatDataReusesItsAllocation();
     void doubleDataIsDrawnRelativeToTheFirstFiniteCoordinate();
     void renderOriginMovesToTheViewportWhenFarAway();
+    void renderOriginMovesToAReversedViewportWhenFarAway();
     void logarithmicDimensionsAreNotShifted();
     void scaleChangeRebuildsTheRenderData();
     void eachCoordinateRuleJudgesCoordinatesAlone();
@@ -145,6 +146,23 @@ void DataPointStoreTest::renderOriginMovesToTheViewportWhenFarAway()
     QCOMPARE(store.renderRevision(), revision);
 
     store.setDimensionState(Dimension::X, linear(kEpochMs - 5.0, kEpochMs + 5.0));
+    QVERIFY(store.renderRevision() != revision);
+    QCOMPARE(renderValues(store)[2], 0.0F);
+    QCOMPARE(store.renderOrigin(Dimension::X), kEpochMs);
+}
+
+void DataPointStoreTest::renderOriginMovesToAReversedViewportWhenFarAway()
+{
+    auto store = xyStore();
+    store.setDimensionState(Dimension::X, linear(10.0, 0.0));
+    store.setPrecise({0.0, 0.0, kEpochMs, 1.0}, 2);
+    QCOMPARE(store.renderOrigin(Dimension::X), 0.0);
+    const auto revision = store.renderRevision();
+
+    store.setDimensionState(Dimension::X, linear(15.0, 5.0));
+    QCOMPARE(store.renderRevision(), revision);
+
+    store.setDimensionState(Dimension::X, linear(kEpochMs + 5.0, kEpochMs - 5.0));
     QVERIFY(store.renderRevision() != revision);
     QCOMPARE(renderValues(store)[2], 0.0F);
     QCOMPARE(store.renderOrigin(Dimension::X), kEpochMs);

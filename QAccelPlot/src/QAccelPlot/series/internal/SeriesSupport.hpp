@@ -37,12 +37,12 @@ qreal clampAntialiasingFeather(qreal feather);
 /// A non-finite \a requested, or one nearly equal to \a member, leaves \a member unchanged.
 bool assignNonNegative(qreal& member, qreal requested);
 
-/// \brief Returns the viewport of \a valueAxis that places grow baselines; without an axis, both edges are 0.
-GrowViewport growViewport(const Axis* valueAxis);
+/// \brief Returns the visible range of \a valueAxis that places grow baselines; without an axis, both bounds are 0.
+GrowRange growRange(const Axis* valueAxis);
 
 /// \brief Returns the value that items drawn from \a baseline on \a valueAxis grow from.
 ///
-/// It is \a baseline, or the viewport edge the items are drawn from when \a valueAxis cannot place
+/// It is \a baseline, or the visible bound the items are drawn from when \a valueAxis cannot place
 /// it: an infinite baseline, or one at or below 0 on a log axis. Without an axis, an infinite
 /// baseline gives 0.
 double growBaseline(double baseline, const Axis* valueAxis);

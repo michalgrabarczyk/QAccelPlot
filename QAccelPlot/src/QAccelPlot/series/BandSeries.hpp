@@ -4,6 +4,7 @@
 //
 #pragma once
 
+#include "QAccelPlot/Range.hpp"
 #include "QAccelPlot/renderers/BandEdgeRenderer.hpp"
 #include "QAccelPlot/series/BandEdges.hpp"
 #include "QAccelPlot/series/PlotSeries.hpp"
@@ -125,12 +126,6 @@ protected:
     void onDataPointsChanged(const DataUpdate& dataUpdate) override;
 
 private:
-    // The drawn band at one X: the smaller and larger interpolated value.
-    struct Span {
-        qreal low;
-        qreal high;
-    };
-
     // What the fill and the edge lines draw this frame: viewport uniforms relative to the render
     // origin, and the number of data points within the GPU capacity.
     struct RenderView {
@@ -149,8 +144,8 @@ private:
     bool dataPointValid(int index) const;
     // Returns how many of data points index and index + 1 break the X order while data point index has X x.
     int xOrderBreaksAround(int index, double x) const;
-    // Returns the band at x as drawn from the first dataPointCount data points.
-    std::optional<Span> spanAt(qreal x, int dataPointCount) const;
+    // Returns the range the band covers at x, as drawn from the first dataPointCount data points.
+    std::optional<Range> rangeAt(qreal x, int dataPointCount) const;
     bool edgesVisible() const;
     // Re-tests the last hover position after the data or the axes moved under the cursor.
     void refreshHovered();

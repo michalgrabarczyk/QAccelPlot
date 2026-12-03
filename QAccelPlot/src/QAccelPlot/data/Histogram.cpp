@@ -5,6 +5,7 @@
 #include "QAccelPlot/data/Histogram.hpp"
 
 #include "QAccelPlot/QAccelPlotLogging.hpp"
+#include "QAccelPlot/Range.hpp"
 
 #include <QVariantMap>
 
@@ -97,31 +98,26 @@ bool areUniformEdges(const std::vector<double>& edges)
 }
 
 // Returns the range of the finite samples, or 0 to 1 without any.
-template <typename Sample> std::pair<double, double> finiteRange(const Sample* samples, const std::size_t sampleCount)
+template <typename Sample> Range finiteRange(const Sample* samples, const std::size_t sampleCount)
 {
-    auto min = std::numeric_limits<double>::infinity();
-    auto max = -std::numeric_limits<double>::infinity();
+    auto finite = RangeAccumulator{};
     for (auto i = std::size_t{0}; i < sampleCount; ++i) {
         const auto sample = static_cast<double>(samples[i]);
         if (std::isfinite(sample)) {
-            min = std::min(min, sample);
-            max = std::max(max, sample);
+            finite.include(sample);
         }
     }
-    if (min > max) {
-        return {0.0, 1.0};
-    }
-    return {min, max};
+    return finite.range().value_or(Range{0.0, 1.0});
 }
 
-// Returns a finite range around min and max with room for binCount + 1 strictly increasing edges.
-std::pair<double, double> widenedRange(const double min, const double max, const int binCount)
+// Returns range widened to a finite range with room for binCount + 1 strictly increasing edges.
+Range widenedRange(const Range& range, const int binCount)
 {
     constexpr auto kLargest = std::numeric_limits<double>::max();
     // Half a unit is below the precision of very large values.
     const auto relativeMargin = std::max(1e-9, 4.0 * static_cast<double>(binCount) * std::numeric_limits<double>::epsilon());
-    const auto margin = std::max(0.5, std::max(std::abs(min), std::abs(max)) * relativeMargin);
-    return {std::max(min - margin, -kLargest), std::min(max + margin, kLargest)};
+    const auto margin = std::max(0.5, std::max(std::abs(range.min), std::abs(range.max)) * relativeMargin);
+    return {std::max(range.min - margin, -kLargest), std::min(range.max + margin, kLargest)};
 }
 
 std::size_t uniformBin(const std::vector<double>& edges, const double sample, const double binsPerUnit)
@@ -340,11 +336,11 @@ template <typename Sample> Histogram Histogram::spanning(const Sample* samples, 
     if (!hasSamples(samples, sampleCount) || !isValidBinCount(binCount)) {
         return {};
     }
-    const auto [min, max] = finiteRange(samples, sampleCount);
-    auto edges = min < max ? linearEdges(min, max, binCount) : std::vector<double>{};
+    const auto range = finiteRange(samples, sampleCount);
+    auto edges = range.min < range.max ? linearEdges(range.min, range.max, binCount) : std::vector<double>{};
     if (!isStrictlyIncreasing(edges)) {
-        const auto [low, high] = widenedRange(min, max, binCount);
-        edges = linearEdges(low, high, binCount);
+        const auto widened = widenedRange(range, binCount);
+        edges = linearEdges(widened.min, widened.max, binCount);
     }
     return binned(samples, sampleCount, std::move(edges));
 }

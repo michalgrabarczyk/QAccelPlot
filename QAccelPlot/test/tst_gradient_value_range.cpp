@@ -14,6 +14,7 @@ namespace {
 
 constexpr auto kDataMin = qreal{-4.0};
 constexpr auto kDataMax = qreal{12.0};
+constexpr auto kDataRange = Range{kDataMin, kDataMax};
 constexpr auto kFixedValue = qreal{3.5};
 
 // Minimal stand-in for a QML GradientStop, read through its meta-object properties.
@@ -104,7 +105,7 @@ void TestGradientValueRange::strokeFixedMinDataRangeMax_keepsFixedMin()
 
     auto payload = stroke.payload();
     QVERIFY(payload.isValid());
-    Internal::resolveGradientValueRange(payload, kDataMin, kDataMax);
+    Internal::resolveGradientValueRange(payload, kDataRange);
 
     QCOMPARE(payload.gradientValueMin, std::optional<qreal>{kFixedValue});
     QCOMPARE(payload.gradientValueMax, std::optional<qreal>{kDataMax});
@@ -117,7 +118,7 @@ void TestGradientValueRange::strokeDataRangeMinFixedMax_keepsFixedMax()
 
     auto payload = stroke.payload();
     QVERIFY(payload.isValid());
-    Internal::resolveGradientValueRange(payload, kDataMin, kDataMax);
+    Internal::resolveGradientValueRange(payload, kDataRange);
 
     QCOMPARE(payload.gradientValueMin, std::optional<qreal>{kDataMin});
     QCOMPARE(payload.gradientValueMax, std::optional<qreal>{kFixedValue});
@@ -130,7 +131,7 @@ void TestGradientValueRange::fillFixedMinDataRangeMax_keepsFixedMin()
 
     auto payload = fill.payload();
     QVERIFY(payload.isValid());
-    Internal::resolveGradientValueRange(payload, kDataMin, kDataMax);
+    Internal::resolveGradientValueRange(payload, kDataRange);
 
     QCOMPARE(payload.gradientValueMin, std::optional<qreal>{kFixedValue});
     QCOMPARE(payload.gradientValueMax, std::optional<qreal>{kDataMax});
@@ -143,7 +144,7 @@ void TestGradientValueRange::fillDataRangeMinFixedMax_keepsFixedMax()
 
     auto payload = fill.payload();
     QVERIFY(payload.isValid());
-    Internal::resolveGradientValueRange(payload, kDataMin, kDataMax);
+    Internal::resolveGradientValueRange(payload, kDataRange);
 
     QCOMPARE(payload.gradientValueMin, std::optional<qreal>{kDataMin});
     QCOMPARE(payload.gradientValueMax, std::optional<qreal>{kFixedValue});
@@ -179,7 +180,7 @@ void TestGradientValueRange::fixedMinAboveData_doesNotReverseRange()
 {
     auto payload = GradientColorPayload{};
     payload.gradientValueMin = kDataMax + 1.0;
-    Internal::resolveGradientValueRange(payload, kDataMin, kDataMax);
+    Internal::resolveGradientValueRange(payload, kDataRange);
 
     QCOMPARE(payload.gradientValueMin, std::optional<qreal>{kDataMax + 1.0});
     QCOMPARE(payload.gradientValueMax, std::optional<qreal>{kDataMax + 1.0});
@@ -189,7 +190,7 @@ void TestGradientValueRange::fixedMaxBelowData_doesNotReverseRange()
 {
     auto payload = GradientColorPayload{};
     payload.gradientValueMax = kDataMin - 1.0;
-    Internal::resolveGradientValueRange(payload, kDataMin, kDataMax);
+    Internal::resolveGradientValueRange(payload, kDataRange);
 
     QCOMPARE(payload.gradientValueMin, std::optional<qreal>{kDataMin - 1.0});
     QCOMPARE(payload.gradientValueMax, std::optional<qreal>{kDataMin - 1.0});
@@ -200,7 +201,7 @@ void TestGradientValueRange::fixedReversedBounds_areKept()
     auto payload = GradientColorPayload{};
     payload.gradientValueMin = kDataMax;
     payload.gradientValueMax = kDataMin;
-    Internal::resolveGradientValueRange(payload, kDataMin, kDataMax);
+    Internal::resolveGradientValueRange(payload, kDataRange);
 
     QCOMPARE(payload.gradientValueMin, std::optional<qreal>{kDataMax});
     QCOMPARE(payload.gradientValueMax, std::optional<qreal>{kDataMin});

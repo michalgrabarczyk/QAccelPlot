@@ -4,6 +4,8 @@
 //
 #pragma once
 
+#include "QAccelPlot/Range.hpp"
+
 #include <algorithm>
 #include <cmath>
 #include <limits>
@@ -47,25 +49,25 @@ inline constexpr double kNearlyEqualEpsilon = QACCELPLOT_NEARLY_EQUAL_EPSILON;
     return nearlyEqual(a, b) || (std::isnan(a) && std::isnan(b));
 }
 
-// Returns true when float coordinates stored relative to origin lose precision in the
-// viewport [viewportMin, viewportMax]. Series upload double data to the GPU as floats
-// relative to a render origin; far from it, the float spacing becomes visible. At 64
-// viewport widths the rounding error stays below 1e-5 of the viewport.
-[[nodiscard]] inline bool renderOriginTooFar(double origin, double viewportMin, double viewportMax) noexcept
+// Returns true when float coordinates stored relative to origin lose precision in viewport,
+// which may be reversed. Series upload double data to the GPU as floats relative to a render
+// origin; far from it, the float spacing becomes visible. At 64 viewport widths the rounding
+// error stays below 1e-5 of the viewport.
+[[nodiscard]] inline bool renderOriginTooFar(double origin, const Range& viewport) noexcept
 {
     constexpr auto kMaxDistanceInViewports = 64.0;
-    const auto span = viewportMax - viewportMin;
-    if (!(span > 0.0) || !std::isfinite(span) || !std::isfinite(origin)) {
+    const auto width = std::abs(viewport.max - viewport.min);
+    if (!(width > 0.0) || !std::isfinite(width) || !std::isfinite(origin)) {
         return false;
     }
-    const auto center = viewportMin + span * 0.5;
-    return std::abs(center - origin) > kMaxDistanceInViewports * span;
+    const auto center = viewport.min + (viewport.max - viewport.min) * 0.5;
+    return std::abs(center - origin) > kMaxDistanceInViewports * width;
 }
 
-// Returns origin, or the viewport center when origin is too far from the viewport.
-[[nodiscard]] inline double renderOriginForViewport(double origin, double viewportMin, double viewportMax) noexcept
+// Returns origin, or the viewport center when origin is too far from viewport.
+[[nodiscard]] inline double renderOriginForViewport(double origin, const Range& viewport) noexcept
 {
-    return renderOriginTooFar(origin, viewportMin, viewportMax) ? viewportMin + (viewportMax - viewportMin) * 0.5 : origin;
+    return renderOriginTooFar(origin, viewport) ? viewport.min + (viewport.max - viewport.min) * 0.5 : origin;
 }
 
 // Returns true if a single coordinate of a data point can be plotted.

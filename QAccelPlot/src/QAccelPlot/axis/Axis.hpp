@@ -5,6 +5,7 @@
 #pragma once
 
 #include "QAccelPlot/PlotMouseEvent.hpp"
+#include "QAccelPlot/Range.hpp"
 #include "QAccelPlot/axis/AxisMapping.hpp"
 #include "QAccelPlot/axis/AxisTicker.hpp"
 #include "QAccelPlot/axis/AxisTicks.hpp"
@@ -283,11 +284,6 @@ protected:
 private:
     friend class PlotSeries;
 
-    struct DataRange {
-        qreal min;
-        qreal max;
-    };
-
     struct DataRangeSource {
         const PlotSeries* series;
         Qt::Orientation dimension;
@@ -298,7 +294,7 @@ private:
     void invalidateDataRange();
     void ensureDataRange() const;
     void setDataRangeValues(qreal min, qreal max);
-    DataRange dataFitRange() const;
+    Range dataFitRange() const;
     void autoRescaleToData();
     qreal valueResolution(qreal value, qreal length) const;
     TickSetFormat valueFormat() const;

@@ -5,6 +5,7 @@
 #include "QAccelPlot/axis/ColorBar.hpp"
 
 #include "QAccelPlot/MathUtils.hpp"
+#include "QAccelPlot/Range.hpp"
 #include "QAccelPlot/axis/Axis.hpp"
 #include "QAccelPlot/axis/AxisTickPainter.hpp"
 #include "QAccelPlot/axis/internal/RangeGesture.hpp"
@@ -54,18 +55,18 @@ qreal rampPosition(const qreal value, const qreal minimum, const qreal maximum, 
     return nearlyEqual(range, 0.0) ? 0.0 : (value - minimum) / range;
 }
 
-Internal::ValueRange resolvedRange(const ColormappedSeries& series)
+Range resolvedRange(const ColormappedSeries& series)
 {
     return {series.dataValueMin(), series.dataValueMax()};
 }
 
-bool mapsThroughLog(const Colormap& colormap, const Internal::ValueRange& range)
+bool mapsThroughLog(const Colormap& colormap, const Range& range)
 {
     return colormap.logScale() && range.min > 0.0 && range.max > 0.0;
 }
 
 // The series hands its range to the shader in single precision.
-bool isRepresentable(const Internal::ValueRange& range, const bool logSpace)
+bool isRepresentable(const Range& range, const bool logSpace)
 {
     // False for NaN and infinity as well.
     const auto fitsFloat = [](const qreal value) { return std::abs(value) <= kFloatMax; };
@@ -78,7 +79,7 @@ bool isRepresentable(const Internal::ValueRange& range, const bool logSpace)
     return range.max - range.min > kMinRelativeSpan * std::max(std::abs(range.min), std::abs(range.max));
 }
 
-void applyRange(Colormap& colormap, const Internal::ValueRange& range, const bool logSpace)
+void applyRange(Colormap& colormap, const Range& range, const bool logSpace)
 {
     if (isRepresentable(range, logSpace)) {
         colormap.setRange(range.min, range.max);

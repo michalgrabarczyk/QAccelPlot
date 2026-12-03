@@ -544,7 +544,7 @@ void TestTransitions::grow_itemBaselineOutsideTheAxis_growsFromTheViewportEdge()
     change.layout.stride = 3;
     change.layout.valueColumns = {1, 2};
     change.layout.baselineColumn = 1;
-    change.layout.viewport = {1.0, 10.0, logScale};
+    change.layout.growRange = {QAccelPlot::Range{1.0, 10.0}, logScale};
     change.enter = step(TransitionKind::Grow, 0.5);
 
     const auto frame = change.frame();

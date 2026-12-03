@@ -20,14 +20,14 @@ constexpr auto kMaxEffectiveZoomFactor = qreal{0.99};
 // zoom-out step still moves the bounds.
 constexpr auto kMinRelativeSpan = qreal{1e-12};
 
-bool usesLogSpace(const ValueRange& range, const bool logarithmic)
+bool usesLogSpace(const Range& range, const bool logarithmic)
 {
     return logarithmic && range.min > 0.0 && range.max > 0.0;
 }
 
 // Returns \a result, or \a range when a bound of \a result left the range of a double: it is not
 // finite, or in log space it reached zero. Also returns \a range when the bounds rounded together.
-ValueRange usableOr(const ValueRange& result, const ValueRange& range, const bool logSpace)
+Range usableOr(const Range& result, const Range& range, const bool logSpace)
 {
     const auto finite = std::isfinite(result.min) && std::isfinite(result.max);
     const auto positive = result.min > 0.0 && result.max > 0.0;
@@ -43,14 +43,14 @@ bool wideEnough(const qreal a, const qreal b)
 
 // True when a zoom-out step can move the bounds of \a range. In log space, this must hold for the
 // log10 bounds as well.
-bool zoomable(const ValueRange& range, const bool logSpace)
+bool zoomable(const Range& range, const bool logSpace)
 {
     return wideEnough(range.min, range.max) && (!logSpace || wideEnough(std::log10(range.min), std::log10(range.max)));
 }
 
 // Returns the zoom \a result, or \a range when \a result is unusable or a zoom-in made it too
 // narrow to zoom out of again.
-ValueRange zoomResultOr(const ValueRange& result, const ValueRange& range, const qreal factor, const bool logSpace)
+Range zoomResultOr(const Range& result, const Range& range, const qreal factor, const bool logSpace)
 {
     if (factor < 1.0 && !zoomable(result, logSpace)) {
         return range;
@@ -60,7 +60,7 @@ ValueRange zoomResultOr(const ValueRange& result, const ValueRange& range, const
 
 } // namespace
 
-ValueRange pannedRange(const ValueRange& range, const qreal fraction, const bool logarithmic)
+Range pannedRange(const Range& range, const qreal fraction, const bool logarithmic)
 {
     // A round trip through log10 may not return the same bounds.
     if (fraction == 0.0) {
@@ -76,7 +76,7 @@ ValueRange pannedRange(const ValueRange& range, const qreal fraction, const bool
     return usableOr({range.min + shift, range.max + shift}, range, false);
 }
 
-ValueRange zoomedRange(const ValueRange& range, const qreal factor, const qreal anchorRatio, const bool logarithmic)
+Range zoomedRange(const Range& range, const qreal factor, const qreal anchorRatio, const bool logarithmic)
 {
     if (usesLogSpace(range, logarithmic)) {
         const auto logMin = std::log10(range.min);

@@ -56,19 +56,19 @@ bool assignNonNegative(qreal& member, const qreal requested)
     return true;
 }
 
-GrowViewport growViewport(const Axis* valueAxis)
+GrowRange growRange(const Axis* valueAxis)
 {
     if (!valueAxis) {
         return {};
     }
-    const auto low = std::min(valueAxis->viewportMin(), valueAxis->viewportMax());
-    const auto high = std::max(valueAxis->viewportMin(), valueAxis->viewportMax());
-    return {low, high, valueAxis->logScale()};
+    const auto min = std::min(valueAxis->viewportMin(), valueAxis->viewportMax());
+    const auto max = std::max(valueAxis->viewportMin(), valueAxis->viewportMax());
+    return {Range{min, max}, valueAxis->logScale()};
 }
 
 double growBaseline(const double baseline, const Axis* valueAxis)
 {
-    return placeGrowBaseline(baseline, growViewport(valueAxis));
+    return placeGrowBaseline(baseline, growRange(valueAxis));
 }
 
 } // namespace QAccelPlot::Internal

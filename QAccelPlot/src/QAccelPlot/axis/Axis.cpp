@@ -610,7 +610,7 @@ void Axis::setDataRangeValues(const qreal min, const qreal max)
     }
 }
 
-Axis::DataRange Axis::dataFitRange() const
+Range Axis::dataFitRange() const
 {
     if (dataMin_ < dataMax_) {
         if (logScale_) {

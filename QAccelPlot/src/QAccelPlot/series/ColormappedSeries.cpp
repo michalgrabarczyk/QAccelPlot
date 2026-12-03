@@ -6,7 +6,6 @@
 
 #include "QAccelPlot/MathUtils.hpp"
 
-#include <algorithm>
 #include <cmath>
 #include <limits>
 #include <utility>
@@ -57,8 +56,7 @@ void ColormappedSeries::ColorValueRange::include(const double value)
     if (!std::isfinite(value) || value < lowest_) {
         return;
     }
-    min_ = std::min(min_, value);
-    max_ = std::max(max_, value);
+    values_.include(value);
 }
 
 void ColormappedSeries::ColorValueRange::include(const float* values, const std::size_t count, const std::size_t stride)
@@ -68,19 +66,9 @@ void ColormappedSeries::ColorValueRange::include(const float* values, const std:
     }
 }
 
-bool ColormappedSeries::ColorValueRange::isEmpty() const
+std::optional<Range> ColormappedSeries::ColorValueRange::range() const
 {
-    return min_ > max_;
-}
-
-double ColormappedSeries::ColorValueRange::min() const
-{
-    return min_;
-}
-
-double ColormappedSeries::ColorValueRange::max() const
-{
-    return max_;
+    return values_.range();
 }
 
 ColormappedSeries::ColormappedSeries(DataPointStore::Layout layout, DataPointWording wording, QQuickItem* parent)
@@ -96,12 +84,13 @@ void ColormappedSeries::updateValueRange()
 {
     const auto fixedMin = colormap_ ? colormap_->min() : kNaN;
     const auto fixedMax = colormap_ ? colormap_->max() : kNaN;
-    auto range = ColorValueRange{colormap_ && colormap_->logScale()};
+    auto colorValues = ColorValueRange{colormap_ && colormap_->logScale()};
     if (std::isnan(fixedMin) || std::isnan(fixedMax)) {
-        collectColorValues(range);
+        collectColorValues(colorValues);
     }
-    const auto resolvedMin = std::isnan(fixedMin) ? (range.isEmpty() ? 0.0 : range.min()) : fixedMin;
-    const auto resolvedMax = std::isnan(fixedMax) ? (range.isEmpty() ? 1.0 : range.max()) : fixedMax;
+    const auto range = colorValues.range();
+    const auto resolvedMin = std::isnan(fixedMin) ? (range ? range->min : 0.0) : fixedMin;
+    const auto resolvedMax = std::isnan(fixedMax) ? (range ? range->max : 1.0) : fixedMax;
     if (nearlyEqual(resolvedMin, dataValueMin_) && nearlyEqual(resolvedMax, dataValueMax_)) {
         return;
     }

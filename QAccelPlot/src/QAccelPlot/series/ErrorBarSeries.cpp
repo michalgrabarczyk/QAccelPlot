@@ -546,12 +546,12 @@ void ErrorBarSeries::ensureSpatialGrid() const
     }
     const auto horizontal = isHorizontal();
     const auto drawn = dataPoints().drawnView();
-    hitIndex_->build(drawn.count, horizontal ? Qt::Vertical : Qt::Horizontal, [&](const int index) -> std::optional<std::pair<double, double>> {
+    hitIndex_->build(drawn.count, horizontal ? Qt::Vertical : Qt::Horizontal, [&](const int index) -> std::optional<Range> {
         const auto bar = dataBar(drawn, index);
         if (!bar) {
             return std::nullopt;
         }
-        return std::pair{bar->position, bar->position};
+        return Range{bar->position, bar->position};
     });
 }
 

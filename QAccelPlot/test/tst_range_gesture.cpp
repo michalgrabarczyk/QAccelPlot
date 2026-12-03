@@ -12,7 +12,6 @@
 namespace QAccelPlot {
 
 using Internal::pannedRange;
-using Internal::ValueRange;
 using Internal::wheelZoomFactor;
 using Internal::zoomedRange;
 
@@ -36,6 +35,7 @@ class RangeGestureTest : public QObject {
 private slots:
     void panShiftsByFractionOfSpan();
     void panInLogSpaceKeepsRatio();
+    void panOfReversedRangeFollowsItsDirection();
     void panOfNonPositiveLogRangeIsLinear();
     void zeroPanReturnsRangeUnchanged();
     void zoomKeepsAnchorInPlace();
@@ -70,6 +70,14 @@ void RangeGestureTest::panInLogSpaceKeepsRatio()
     const auto range = pannedRange({1.0, 100.0}, 0.5, true);
     QCOMPARE_NEAR(range.min, 10.0);
     QCOMPARE_NEAR(range.max, 1000.0);
+}
+
+void RangeGestureTest::panOfReversedRangeFollowsItsDirection()
+{
+    // A positive fraction moves the range toward its max, which is below its min.
+    const auto range = pannedRange({30.0, 10.0}, 0.25, false);
+    QCOMPARE_NEAR(range.min, 25.0);
+    QCOMPARE_NEAR(range.max, 5.0);
 }
 
 void RangeGestureTest::panOfNonPositiveLogRangeIsLinear()
@@ -161,7 +169,7 @@ void RangeGestureTest::panPastTheRangeOfADoubleReturnsRangeUnchanged()
 
 void RangeGestureTest::repeatedLogZoomOutStaysUsable()
 {
-    auto range = ValueRange{1.0, 1000.0};
+    auto range = Range{1.0, 1000.0};
     for (auto step = 0; step < 200; ++step) {
         range = zoomedRange(range, wheelZoomFactor(0.9, false), 0.5, true);
     }
@@ -197,7 +205,7 @@ void RangeGestureTest::deepZoomInStaysZoomable()
     QFETCH(const qreal, anchorRatio);
     QFETCH(const bool, logarithmic);
 
-    auto range = ValueRange{min, max};
+    auto range = Range{min, max};
     for (auto step = 0; step < 3000; ++step) {
         range = zoomedRange(range, wheelZoomFactor(0.5, true), anchorRatio, logarithmic);
         QVERIFY2(range.min < range.max, qPrintable(QStringLiteral("step %1: [%2, %3]").arg(step).arg(range.min, 0, 'g', 17).arg(range.max, 0, 'g', 17)));
