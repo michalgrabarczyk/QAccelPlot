@@ -69,6 +69,7 @@
 | struct | [**ItemOpacityUniforms**](structQAccelPlot_1_1Internal_1_1ItemOpacityUniforms.md) <br>_The std140 uniform members that shaders/item\_opacity.glsl reads, at a 16-byte aligned offset._  |
 | struct | [**ItemTiming**](structQAccelPlot_1_1Internal_1_1ItemTiming.md) <br>_The timing of the items of one group, as shares of the transition duration._  |
 | struct | [**ItemTrail**](structQAccelPlot_1_1Internal_1_1ItemTrail.md) <br>_How the shaders fade the oldest items under a_ `FadeTrail` _effect._ |
+| struct | [**LogGradientMapping**](structQAccelPlot_1_1Internal_1_1LogGradientMapping.md) <br>_Converts an interpolated x = log10(value / reference) to the palette coordinate scale \* (10^x - 1) + offset._  |
 | struct | [**OpacitySegment**](structQAccelPlot_1_1Internal_1_1OpacitySegment.md) <br>_One animation of item opacity, on the timeline of an item._  |
 | class | [**OpacityTimeline**](classQAccelPlot_1_1Internal_1_1OpacityTimeline.md) <br>_The opacity of an item over the time since it started, built from opacity animations._  |
 | class | [**OutlinedRectangle**](classQAccelPlot_1_1Internal_1_1OutlinedRectangle.md) <br>_Item that fills its bounds and outlines them inside its edges._  |
@@ -166,6 +167,8 @@
 |  [**UnitPrefix**](structQAccelPlot_1_1Internal_1_1UnitPrefix.md) | [**largestMagnitudePrefix**](#function-largestmagnitudeprefix) (qreal magnitude, const QList&lt; [**UnitPrefix**](structQAccelPlot_1_1Internal_1_1UnitPrefix.md) &gt; & prefixes) <br>_Returns the prefix of_ _prefixes_ _with the largest exponent at which__magnitude_ _is still at least 1._ |
 |  std::optional&lt; QPointF &gt; | [**linePathPoint**](#function-linepathpoint) (const [**CurveDataView**](structQAccelPlot_1_1CurveDataView.md) & data, int pointCount, int index, int corner, [**StepMode**](namespaceQAccelPlot_1_1StepModeNS.md#enum-mode) mode, bool logScaleX, bool logScaleY) <br>_Returns path point_ _corner_ _of data point__index_ _on the drawn line of__pointCount_ _data points._ |
 |  QString | [**localFilePath**](#function-localfilepath) (const QString & pathOrUrl) <br>_Returns_ _pathOrUrl_ _as a local file path; a_`file:` _URL, as a QML file dialog returns, is converted._ |
+|  [**LogGradientMapping**](structQAccelPlot_1_1Internal_1_1LogGradientMapping.md) | [**logGradientMapping**](#function-loggradientmapping) (const Qt::Orientation direction, const qreal minimum, const qreal maximum) <br>_Returns the mapping of a gradient running from_ _minimum_ _to__maximum_ _along a log axis._ |
+|  float | [**logGradientValue**](#function-loggradientvalue) (const qreal value, const qreal reference) <br>_Returns log10(_ _value_ _/__reference_ _), the value to interpolate across a log axis._ |
 |  QString | [**logTickLabel**](#function-logticklabel) (qreal value) <br>_Returns a decade_ _value_ _as a superscript power of ten, such as "10²" or "10⁻³"._ |
 |  int | [**maxTextureSize**](#function-maxtexturesize) (QQuickWindow \* window) <br>_Returns the largest texture width and height, in pixels, that_ _window's_ _GPU supports._ |
 |  QString | [**numericLabel**](#function-numericlabel) (qreal value, qreal tickStep) <br>_Returns_ _value_ _with the decimal places needed to write__tickStep_ _exactly._ |
@@ -957,6 +960,43 @@ _Returns_ _pathOrUrl_ _as a local file path; a_`file:` _URL, as a QML file dialo
 ```C++
 QString QAccelPlot::Internal::localFilePath (
     const QString & pathOrUrl
+) 
+```
+
+
+
+
+<hr>
+
+
+
+
+### function logGradientMapping {#function-loggradientmapping}
+
+_Returns the mapping of a gradient running from_ _minimum_ _to__maximum_ _along a log axis._
+```C++
+inline LogGradientMapping QAccelPlot::Internal::logGradientMapping (
+    const Qt::Orientation direction,
+    const qreal minimum,
+    const qreal maximum
+) 
+```
+
+
+
+
+<hr>
+
+
+
+
+### function logGradientValue {#function-loggradientvalue}
+
+_Returns log10(_ _value_ _/__reference_ _), the value to interpolate across a log axis._
+```C++
+inline float QAccelPlot::Internal::logGradientValue (
+    const qreal value,
+    const qreal reference
 ) 
 ```
 

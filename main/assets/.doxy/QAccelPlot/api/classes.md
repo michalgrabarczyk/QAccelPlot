@@ -299,6 +299,8 @@
 ([**QAccelPlot**](namespaceQAccelPlot.md))
 * [**LineVertex**](structQAccelPlot_1_1LineVertex.md)
 ([**QAccelPlot**](namespaceQAccelPlot.md))
+* [**LogGradientMapping**](structQAccelPlot_1_1Internal_1_1LogGradientMapping.md)
+([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 
 
 ## m

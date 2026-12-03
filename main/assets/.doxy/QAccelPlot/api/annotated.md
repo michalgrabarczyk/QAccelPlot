@@ -116,6 +116,7 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
         * **struct** [**ItemOpacityUniforms**](structQAccelPlot_1_1Internal_1_1ItemOpacityUniforms.md) _The std140 uniform members that shaders/item\_opacity.glsl reads, at a 16-byte aligned offset._     
         * **struct** [**ItemTiming**](structQAccelPlot_1_1Internal_1_1ItemTiming.md) _The timing of the items of one group, as shares of the transition duration._     
         * **struct** [**ItemTrail**](structQAccelPlot_1_1Internal_1_1ItemTrail.md) _How the shaders fade the oldest items under a_ `FadeTrail` _effect._    
+        * **struct** [**LogGradientMapping**](structQAccelPlot_1_1Internal_1_1LogGradientMapping.md) _Converts an interpolated x = log10(value / reference) to the palette coordinate scale \* (10^x - 1) + offset._     
         * **struct** [**OpacitySegment**](structQAccelPlot_1_1Internal_1_1OpacitySegment.md) _One animation of item opacity, on the timeline of an item._     
         * **class** [**OpacityTimeline**](classQAccelPlot_1_1Internal_1_1OpacityTimeline.md) _The opacity of an item over the time since it started, built from opacity animations._     
         * **class** [**OutlinedRectangle**](classQAccelPlot_1_1Internal_1_1OutlinedRectangle.md) _Item that fills its bounds and outlines them inside its edges._     

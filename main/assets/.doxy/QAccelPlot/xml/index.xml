@@ -1705,6 +1705,9 @@
   </compound>
   <compound refid="classQAccelPlot_1_1GradientFillMaterial" kind="class"><name>QAccelPlot::GradientFillMaterial</name>
     <member refid="classQAccelPlot_1_1GradientFillMaterial_1a74bb9af6f4825bcb89b7157b883f4ffc" kind="variable"><name>opacity</name></member>
+    <member refid="classQAccelPlot_1_1GradientFillMaterial_1a19a34da3e486374c3911a08c3d48276a" kind="variable"><name>logGradient</name></member>
+    <member refid="classQAccelPlot_1_1GradientFillMaterial_1a4681d4f31bddd31680aa62fbce50d04d" kind="variable"><name>logGradientScale</name></member>
+    <member refid="classQAccelPlot_1_1GradientFillMaterial_1ac0667ebe0909033471ce1a07358b333b" kind="variable"><name>logGradientOffset</name></member>
     <member refid="classQAccelPlot_1_1GradientFillMaterial_1a3236f769c13657b9c56d3ab8df53eca2" kind="variable"><name>gradientTexture</name></member>
     <member refid="classQAccelPlot_1_1GradientFillMaterial_1a930bb9bd21f1a36b1053b3d2b5a4fa14" kind="function"><name>GradientFillMaterial</name></member>
     <member refid="classQAccelPlot_1_1GradientFillMaterial_1a0a3526ac30c2c7292fbb9efceeade2e6" kind="function"><name>type</name></member>
@@ -2635,6 +2638,11 @@
     <member refid="structQAccelPlot_1_1LineVertex_1a424b6f415542a41999438193bda621b3" kind="function"><name>corner</name></member>
     <member refid="structQAccelPlot_1_1LineVertex_1a5762c14e528d2e6de620d9d1967f1437" kind="function"><name>outgoing</name></member>
     <member refid="structQAccelPlot_1_1LineVertex_1a3f0940462d4a1beb65a26815775beb2e" kind="function"><name>negativeSide</name></member>
+  </compound>
+  <compound refid="structQAccelPlot_1_1Internal_1_1LogGradientMapping" kind="struct"><name>QAccelPlot::Internal::LogGradientMapping</name>
+    <member refid="structQAccelPlot_1_1Internal_1_1LogGradientMapping_1a34f1921ee94c074166a76c0cef0539b7" kind="variable"><name>reference</name></member>
+    <member refid="structQAccelPlot_1_1Internal_1_1LogGradientMapping_1a10402dc6b521fca5561d82da60117ecd" kind="variable"><name>scale</name></member>
+    <member refid="structQAccelPlot_1_1Internal_1_1LogGradientMapping_1af46c15293b69ee7912c03d65a33aae62" kind="variable"><name>offset</name></member>
   </compound>
   <compound refid="structQAccelPlot_1_1PointSpatialIndex_1_1Mapping" kind="struct"><name>QAccelPlot::PointSpatialIndex::Mapping</name>
     <member refid="structQAccelPlot_1_1PointSpatialIndex_1_1Mapping_1af4204dc8252100d7de1d95c001c88b7b" kind="variable"><name>logX</name></member>
@@ -4310,6 +4318,8 @@
     <member refid="RangeGesture_8hpp_1aa1295e38cb274d582f872c75a35b71ae" kind="function"><name>wheelZoomFactor</name></member>
     <member refid="GradientCoordinates_8hpp_1a907205ac8db2acffaec9c03653ef6528" kind="function"><name>valueIfSet</name></member>
     <member refid="GradientCoordinates_8hpp_1a3b3bc1ac97af93601982a97032c2e7c8" kind="function"><name>unboundedGradientCoordinate</name></member>
+    <member refid="GradientCoordinates_8hpp_1a32b04da6b71d3c08205356d87dacc1e4" kind="function"><name>logGradientMapping</name></member>
+    <member refid="GradientCoordinates_8hpp_1a60d4aa7c3c1383da7a96c3c036f70b6a" kind="function"><name>logGradientValue</name></member>
     <member refid="GradientCoordinates_8hpp_1a6a40c20d9671161eb1b0636d4deafd3d" kind="function"><name>resolveGradientValueRange</name></member>
     <member refid="GradientStops_8hpp_1aadc01434de65429e54993a942b277f2e" kind="function"><name>readGradientStopList</name></member>
     <member refid="GradientStops_8hpp_1abc5be5b78eb1208392b78a70f402e8a1" kind="function"><name>readEffectStops</name></member>

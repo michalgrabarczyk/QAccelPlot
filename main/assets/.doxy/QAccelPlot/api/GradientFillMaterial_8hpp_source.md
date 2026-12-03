@@ -29,6 +29,9 @@ public:
     int compare(const QSGMaterial* other) const override;
 
     float opacity{1.0f};
+    bool logGradient{false};       
+    float logGradientScale{0.0f};  
+    float logGradientOffset{0.0f}; 
     GradientTexture gradientTexture;
 };
 

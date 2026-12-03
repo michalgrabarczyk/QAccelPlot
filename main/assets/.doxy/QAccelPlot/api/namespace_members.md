@@ -90,6 +90,8 @@
 * **largestMagnitudePrefix** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **linePathPoint** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **localFilePath** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
+* **logGradientMapping** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
+* **logGradientValue** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **logTickLabel** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 
 

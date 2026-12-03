@@ -57,6 +57,9 @@ flowchart TB
 | Type | Name |
 | ---: | :--- |
 |  [**GradientTexture**](classQAccelPlot_1_1GradientTexture.md) | [**gradientTexture**](#variable-gradienttexture)  <br> |
+|  bool | [**logGradient**](#variable-loggradient)   = `{false}`<br>_The vertex coordinate is a log value, see_ [_**Internal::LogGradientMapping**_](structQAccelPlot_1_1Internal_1_1LogGradientMapping.md) _._ |
+|  float | [**logGradientOffset**](#variable-loggradientoffset)   = `{0.0f}`<br>[_**Internal::LogGradientMapping::offset**_](structQAccelPlot_1_1Internal_1_1LogGradientMapping.md#variable-offset) _._ |
+|  float | [**logGradientScale**](#variable-loggradientscale)   = `{0.0f}`<br>[_**Internal::LogGradientMapping::scale**_](structQAccelPlot_1_1Internal_1_1LogGradientMapping.md#variable-scale) _._ |
 |  float | [**opacity**](#variable-opacity)   = `{1.0f}`<br> |
 
 
@@ -120,6 +123,51 @@ flowchart TB
 
 ```C++
 GradientTexture QAccelPlot::GradientFillMaterial::gradientTexture;
+```
+
+
+
+
+<hr>
+
+
+
+
+### variable logGradient {#variable-loggradient}
+
+_The vertex coordinate is a log value, see_ [_**Internal::LogGradientMapping**_](structQAccelPlot_1_1Internal_1_1LogGradientMapping.md) _._
+```C++
+bool QAccelPlot::GradientFillMaterial::logGradient;
+```
+
+
+
+
+<hr>
+
+
+
+
+### variable logGradientOffset {#variable-loggradientoffset}
+
+[_**Internal::LogGradientMapping::offset**_](structQAccelPlot_1_1Internal_1_1LogGradientMapping.md#variable-offset) _._
+```C++
+float QAccelPlot::GradientFillMaterial::logGradientOffset;
+```
+
+
+
+
+<hr>
+
+
+
+
+### variable logGradientScale {#variable-loggradientscale}
+
+[_**Internal::LogGradientMapping::scale**_](structQAccelPlot_1_1Internal_1_1LogGradientMapping.md#variable-scale) _._
+```C++
+float QAccelPlot::GradientFillMaterial::logGradientScale;
 ```
 
 

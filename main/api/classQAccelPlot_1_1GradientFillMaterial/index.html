@@ -1472,6 +1472,39 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#variable-loggradient" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable logGradient
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#variable-loggradientoffset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable logGradientOffset
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#variable-loggradientscale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable logGradientScale
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#variable-opacity" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1593,6 +1626,18 @@
 <td style="text-align: left;"><a href="#variable-gradienttexture"><strong>gradientTexture</strong></a>  <br></td>
 </tr>
 <tr>
+<td style="text-align: right;">bool</td>
+<td style="text-align: left;"><a href="#variable-loggradient"><strong>logGradient</strong></a>   = <code>{false}</code><br><em>The vertex coordinate is a log value, see</em> <a href="../structQAccelPlot_1_1Internal_1_1LogGradientMapping/"><em><strong>Internal::LogGradientMapping</strong></em></a> <em>.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">float</td>
+<td style="text-align: left;"><a href="#variable-loggradientoffset"><strong>logGradientOffset</strong></a>   = <code>{0.0f}</code><br><a href="../structQAccelPlot_1_1Internal_1_1LogGradientMapping/#variable-offset"><em><strong>Internal::LogGradientMapping::offset</strong></em></a> <em>.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">float</td>
+<td style="text-align: left;"><a href="#variable-loggradientscale"><strong>logGradientScale</strong></a>   = <code>{0.0f}</code><br><a href="../structQAccelPlot_1_1Internal_1_1LogGradientMapping/#variable-scale"><em><strong>Internal::LogGradientMapping::scale</strong></em></a> <em>.</em></td>
+</tr>
+<tr>
 <td style="text-align: right;">float</td>
 <td style="text-align: left;"><a href="#variable-opacity"><strong>opacity</strong></a>   = <code>{1.0f}</code><br></td>
 </tr>
@@ -1631,32 +1676,50 @@
 </code></pre></div>
 <hr>
 
+<h3 id="variable-loggradient">variable logGradient<a class="headerlink" href="#variable-loggradient" title="Permanent link">&para;</a></h3>
+<p><em>The vertex coordinate is a log value, see</em> <a href="../structQAccelPlot_1_1Internal_1_1LogGradientMapping/"><em><strong>Internal::LogGradientMapping</strong></em></a> <em>.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">GradientFillMaterial</span><span class="o">::</span><span class="n">logGradient</span><span class="p">;</span>
+</code></pre></div></p>
+<hr>
+
+<h3 id="variable-loggradientoffset">variable logGradientOffset<a class="headerlink" href="#variable-loggradientoffset" title="Permanent link">&para;</a></h3>
+<p><a href="../structQAccelPlot_1_1Internal_1_1LogGradientMapping/#variable-offset"><em><strong>Internal::LogGradientMapping::offset</strong></em></a> <em>.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kt">float</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">GradientFillMaterial</span><span class="o">::</span><span class="n">logGradientOffset</span><span class="p">;</span>
+</code></pre></div></p>
+<hr>
+
+<h3 id="variable-loggradientscale">variable logGradientScale<a class="headerlink" href="#variable-loggradientscale" title="Permanent link">&para;</a></h3>
+<p><a href="../structQAccelPlot_1_1Internal_1_1LogGradientMapping/#variable-scale"><em><strong>Internal::LogGradientMapping::scale</strong></em></a> <em>.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kt">float</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">GradientFillMaterial</span><span class="o">::</span><span class="n">logGradientScale</span><span class="p">;</span>
+</code></pre></div></p>
+<hr>
+
 <h3 id="variable-opacity">variable opacity<a class="headerlink" href="#variable-opacity" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kt">float</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">GradientFillMaterial</span><span class="o">::</span><span class="n">opacity</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kt">float</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">GradientFillMaterial</span><span class="o">::</span><span class="n">opacity</span><span class="p">;</span>
 </code></pre></div>
 <hr>
 <h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-gradientfillmaterial">function GradientFillMaterial<a class="headerlink" href="#function-gradientfillmaterial" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">GradientFillMaterial</span><span class="o">::</span><span class="n">GradientFillMaterial</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">GradientFillMaterial</span><span class="o">::</span><span class="n">GradientFillMaterial</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
 </code></pre></div>
 <hr>
 
 <h3 id="function-compare">function compare<a class="headerlink" href="#function-compare" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">GradientFillMaterial</span><span class="o">::</span><span class="n">compare</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QSGMaterial</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">other</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">GradientFillMaterial</span><span class="o">::</span><span class="n">compare</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QSGMaterial</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">other</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div>
 <hr>
 
 <h3 id="function-createshader">function createShader<a class="headerlink" href="#function-createshader" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">QSGMaterialShader</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">GradientFillMaterial</span><span class="o">::</span><span class="n">createShader</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="n">QSGRendererInterface</span><span class="o">::</span><span class="n">RenderMode</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">QSGMaterialShader</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">GradientFillMaterial</span><span class="o">::</span><span class="n">createShader</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="n">QSGRendererInterface</span><span class="o">::</span><span class="n">RenderMode</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div>
 <hr>
 
 <h3 id="function-type">function type<a class="headerlink" href="#function-type" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">QSGMaterialType</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">GradientFillMaterial</span><span class="o">::</span><span class="n">type</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">QSGMaterialType</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">GradientFillMaterial</span><span class="o">::</span><span class="n">type</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div>
 <hr>
 

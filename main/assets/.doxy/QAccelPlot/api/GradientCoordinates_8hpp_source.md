@@ -18,6 +18,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <limits>
 #include <optional>
 
 namespace QAccelPlot::Internal {
@@ -34,6 +35,25 @@ inline float unboundedGradientCoordinate(const Qt::Orientation direction, const 
     const auto range = signedRange == 0.0 ? zeroRangeStep : signedRange;
     const auto normalized = (value - minimum) / range;
     return static_cast<float>(direction == Qt::Vertical ? 1.0 - normalized : normalized);
+}
+
+struct LogGradientMapping {
+    qreal reference{1.0}; 
+    float scale{0.0f};    
+    float offset{0.0f};   
+};
+
+inline LogGradientMapping logGradientMapping(const Qt::Orientation direction, const qreal minimum, const qreal maximum)
+{
+    const auto largest = std::max(std::abs(minimum), std::abs(maximum));
+    const auto reference = largest > 0.0 ? largest : 1.0;
+    const auto offset = unboundedGradientCoordinate(direction, reference, minimum, maximum);
+    return {reference, offset - unboundedGradientCoordinate(direction, 0.0, minimum, maximum), offset};
+}
+
+inline float logGradientValue(const qreal value, const qreal reference)
+{
+    return static_cast<float>(std::log10(std::max(value, std::numeric_limits<qreal>::min())) - std::log10(reference));
 }
 
 template <typename Payload> void resolveGradientValueRange(Payload& payload, const qreal dataMin, const qreal dataMax)

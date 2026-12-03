@@ -20,6 +20,7 @@
 * `#include "QAccelPlot/effects/GradientColorTypes.hpp"`
 * `#include <algorithm>`
 * `#include <cmath>`
+* `#include <limits>`
 * `#include <optional>`
 
 
@@ -44,6 +45,11 @@
 | namespace | [**Internal**](namespaceQAccelPlot_1_1Internal.md) <br> |
 
 
+## Classes
+
+| Type | Name |
+| ---: | :--- |
+| struct | [**LogGradientMapping**](structQAccelPlot_1_1Internal_1_1LogGradientMapping.md) <br>_Converts an interpolated x = log10(value / reference) to the palette coordinate scale \* (10^x - 1) + offset._  |
 
 
 
