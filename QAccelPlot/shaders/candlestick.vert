@@ -113,7 +113,7 @@ void main() {
 
     AxisMapping mapping = axisMapping(ubuf.domainMin, ubuf.domainMax, ubuf.viewportSize, bvec2(ubuf.logScaleX > 0.5, ubuf.logScaleY > 0.5));
     float center = axisPixel(mapping, xBits, 0);
-    // A left edge outside a log axis' domain moves to x, as in CandlestickSeries' candleSpan().
+    // A left edge outside a log axis' domain moves to x, as in CandlestickSeries' candleXRange().
     float left = x - ubuf.halfWidth;
     if (ubuf.logScaleX > 0.5 && left <= 0.0) {
         left = x;

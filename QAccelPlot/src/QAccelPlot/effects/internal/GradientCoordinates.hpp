@@ -4,6 +4,7 @@
 //
 #pragma once
 
+#include "QAccelPlot/Range.hpp"
 #include "QAccelPlot/effects/GradientColorTypes.hpp"
 
 #include <algorithm>
@@ -56,16 +57,16 @@ inline float logGradientValue(const qreal value, const qreal reference)
     return static_cast<float>(std::log10(std::max(value, std::numeric_limits<qreal>::min())) - std::log10(reference));
 }
 
-/// \brief Fills each unset gradient value bound of \a payload from [\a dataMin, \a dataMax].
+/// \brief Fills each unset gradient value bound of \a payload from \a dataRange.
 ///
 /// A set bound is kept. An unset bound stops at the set one, so a bound beyond the data
 /// makes a step instead of reversing the ramp.
-template <typename Payload> void resolveGradientValueRange(Payload& payload, const qreal dataMin, const qreal dataMax)
+template <typename Payload> void resolveGradientValueRange(Payload& payload, const Range& dataRange)
 {
     const auto fixedMin = payload.gradientValueMin;
     const auto fixedMax = payload.gradientValueMax;
-    payload.gradientValueMin = fixedMin.value_or(fixedMax ? std::min(dataMin, *fixedMax) : dataMin);
-    payload.gradientValueMax = fixedMax.value_or(fixedMin ? std::max(dataMax, *fixedMin) : dataMax);
+    payload.gradientValueMin = fixedMin.value_or(fixedMax ? std::min(dataRange.min, *fixedMax) : dataRange.min);
+    payload.gradientValueMax = fixedMax.value_or(fixedMin ? std::max(dataRange.max, *fixedMin) : dataRange.max);
 }
 
 } // namespace QAccelPlot::Internal

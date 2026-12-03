@@ -23,18 +23,18 @@ bool RecordHitIndex::valid() const
     return valid_;
 }
 
-void RecordHitIndex::build(const int count, const Qt::Orientation positionAxis, const SpanAt& spanAt)
+void RecordHitIndex::build(const int count, const Qt::Orientation positionAxis, const RangeAt& rangeAt)
 {
     constexpr auto kInf = std::numeric_limits<double>::infinity();
     constexpr auto kNaN = std::numeric_limits<double>::quiet_NaN();
     rects_.resize(static_cast<std::size_t>(count) * 4);
     for (auto i = 0; i < count; ++i) {
-        const auto span = spanAt(i);
+        const auto range = rangeAt(i);
         auto rect = std::array<double, 4>{kNaN, kNaN, kNaN, kNaN};
-        if (span && positionAxis == Qt::Horizontal) {
-            rect = {span->first, -kInf, span->second, kInf};
-        } else if (span) {
-            rect = {-kInf, span->first, kInf, span->second};
+        if (range && positionAxis == Qt::Horizontal) {
+            rect = {range->min, -kInf, range->max, kInf};
+        } else if (range) {
+            rect = {-kInf, range->min, kInf, range->max};
         }
         std::copy(rect.cbegin(), rect.cend(), rects_.begin() + static_cast<std::ptrdiff_t>(i) * 4);
     }

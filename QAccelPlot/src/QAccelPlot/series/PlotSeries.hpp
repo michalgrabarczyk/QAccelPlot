@@ -369,7 +369,7 @@ protected:
 
     /// \brief Ranges of a series in both dimensions.
     ///
-    /// A dimension without a valid coordinate is unset; a range that is not finite or not ordered counts as unset.
+    /// A dimension without a valid coordinate is unset; a range that is not finite or is reversed counts as unset.
     struct DataRanges {
         std::optional<Range> x; ///< \brief Range reported to the horizontal axis.
         std::optional<Range> y; ///< \brief Range reported to the vertical axis.

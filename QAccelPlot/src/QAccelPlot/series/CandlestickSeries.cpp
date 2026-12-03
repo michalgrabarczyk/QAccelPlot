@@ -53,23 +53,21 @@ bool candleDrawn(const DataPointStore::View& view, const int index, const bool l
     return isValidCoordinate(view.value(index, 0), logScaleX) && !std::isnan(view.value(index, kOpenColumn)) && !std::isnan(view.value(index, kCloseColumn));
 }
 
-// The x span of a candle at \a x, \a halfWidth to each side; a left edge outside a log axis'
+// The x range of a candle at \a x, \a halfWidth to each side; a left edge outside a log axis'
 // domain moves to \a x. Matches candlestick.vert.
-std::pair<double, double> candleSpan(const double x, const double halfWidth, const bool logScaleX)
+Range candleXRange(const double x, const double halfWidth, const bool logScaleX)
 {
     const auto left = x - halfWidth;
     return {isValidCoordinate(left, logScaleX) ? left : x, x + halfWidth};
 }
 
-// The ranges of the valid coordinates of candle \a index, with x widened to its candleSpan().
+// The ranges of the valid coordinates of candle \a index, with x widened to its candleXRange().
 DataPointStore::Ranges candleRanges(const DataPointStore::View& view, const int index, const bool logScaleX, const bool logScaleY, const double halfWidth)
 {
     auto xs = RangeAccumulator{};
     const auto x = view.value(index, 0);
     if (isValidCoordinate(x, logScaleX)) {
-        const auto [left, right] = candleSpan(x, halfWidth, logScaleX);
-        xs.include(left);
-        xs.include(right);
+        xs.include(candleXRange(x, halfWidth, logScaleX));
     }
     auto ys = RangeAccumulator{};
     for (const auto column : {kOpenColumn, kHighColumn, kLowColumn, kCloseColumn}) {
@@ -366,7 +364,7 @@ int CandlestickSeries::candleIndexAt(const QPointF& position) const
         return -1;
     }
     ensureSpatialGrid();
-    // The spans hold the candle width in data units, so only the pixel minimums reach past them.
+    // The ranges hold the candle width in data units, so only the pixel minimums reach past them.
     const auto overhang = 0.5 * std::max(lineWidth_, minimumWidth_);
     const auto drawnCount = std::min(dataPoints().drawnView().count, renderCapacity_);
     return hitIndex_->nearest({position, hoverRadius_, overhang, drawnCount}, *xAxis(), *yAxis(), size(),
@@ -588,10 +586,10 @@ std::optional<CandlestickSeries::CandleBoxes> CandlestickSeries::pixelBoxes(cons
     const auto close = view.value(index, kCloseColumn);
     const auto high = view.value(index, kHighColumn);
     const auto low = view.value(index, kLowColumn);
-    const auto [left, right] = candleSpan(x, halfCandleWidth(), logScaleX());
+    const auto xRange = candleXRange(x, halfCandleWidth(), logScaleX());
 
     const auto center = xAxis.coordToPixel(x, width());
-    const auto candle = Internal::widenedSpan(Internal::edgePixel(left, xAxis, width()), Internal::edgePixel(right, xAxis, width()), minimumWidth_);
+    const auto candle = Internal::widenedSpan(Internal::edgePixel(xRange.min, xAxis, width()), Internal::edgePixel(xRange.max, xAxis, width()), minimumWidth_);
     const auto openPixel = Internal::edgePixel(open, yAxis, height());
     const auto closePixel = Internal::edgePixel(close, yAxis, height());
     // A NaN high or low leaves out that half of the wick, which then ends at the body.
@@ -650,7 +648,7 @@ TransitionRunner::Layout CandlestickSeries::transitionLayout() const
     // The open, high, low, and close grow; without a GrowTransition baseline, from each candle's open.
     auto layout = TransitionRunner::Layout{kStride, {kOpenColumn, kHighColumn, kLowColumn, kCloseColumn}, Internal::growBaseline(0.0, yAxis()), false};
     layout.baselineColumn = kOpenColumn;
-    layout.viewport = Internal::growViewport(yAxis());
+    layout.growRange = Internal::growRange(yAxis());
     return layout;
 }
 
@@ -702,11 +700,11 @@ void CandlestickSeries::ensureSpatialGrid() const
     const auto drawn = dataPoints().drawnView();
     const auto logX = logScaleX();
     const auto halfWidth = halfCandleWidth();
-    hitIndex_->build(drawn.count, Qt::Horizontal, [&](const int index) -> std::optional<std::pair<double, double>> {
+    hitIndex_->build(drawn.count, Qt::Horizontal, [&](const int index) -> std::optional<Range> {
         if (!candleDrawn(drawn, index, logX)) {
             return std::nullopt;
         }
-        return candleSpan(drawn.value(index, 0), halfWidth, logX);
+        return candleXRange(drawn.value(index, 0), halfWidth, logX);
     });
 }
 

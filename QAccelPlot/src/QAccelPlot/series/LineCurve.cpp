@@ -79,8 +79,7 @@ template <typename Effect, typename Payload, typename RangeFn> Payload resolveGr
     auto payload = gradientEffect->payload();
     // Reading the data range can scan the records, so it is skipped when both bounds are fixed.
     if (!payload.gradientValueMin.has_value() || !payload.gradientValueMax.has_value()) {
-        const auto [min, max] = rangeFn(payload.direction);
-        Internal::resolveGradientValueRange(payload, min, max);
+        Internal::resolveGradientValueRange(payload, rangeFn(payload.direction));
     }
     return payload;
 }
@@ -657,14 +656,14 @@ GradientFillPayload LineCurve::resolveGradientFillPayload() const
         effectList().effects(), [this](const Qt::Orientation direction) { return gradientDataRange(direction); });
 }
 
-std::pair<qreal, qreal> LineCurve::gradientDataRange(const Qt::Orientation direction) const
+Range LineCurve::gradientDataRange(const Qt::Orientation direction) const
 {
     const auto horizontal = direction == Qt::Horizontal;
     if (const auto range = horizontal ? xDataRange() : yDataRange()) {
-        return {range->min, range->max};
+        return *range;
     }
     const auto* axis = horizontal ? xAxis() : yAxis();
-    return axis ? std::pair{axis->dataMin(), axis->dataMax()} : std::pair{kFallbackDataMin, kFallbackDataMax};
+    return axis ? Range{axis->dataMin(), axis->dataMax()} : Range{kFallbackDataMin, kFallbackDataMax};
 }
 
 Internal::ItemFade LineCurve::renderedFade() const

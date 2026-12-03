@@ -49,16 +49,10 @@ public:
         int attributeCount{0}; ///< \brief Float attributes per data point; interleaved after the coordinates in render data.
     };
 
-    /// \brief Visible range of one dimension.
-    struct Viewport {
-        double min; ///< \brief Lower viewport bound.
-        double max; ///< \brief Upper viewport bound.
-    };
-
     /// \brief Scale and viewport of one dimension, as its axis currently shows it.
     struct DimensionState {
-        bool logScale{false};             ///< \brief Whether the dimension is logarithmic.
-        std::optional<Viewport> viewport; ///< \brief The axis viewport, or \c std::nullopt without an axis.
+        bool logScale{false};          ///< \brief Whether the dimension is logarithmic.
+        std::optional<Range> viewport; ///< \brief The axis viewport, or \c std::nullopt without an axis.
     };
 
     /// \brief Ranges in both dimensions; a dimension without a valid coordinate has none.

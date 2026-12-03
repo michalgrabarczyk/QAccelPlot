@@ -73,6 +73,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `GradientStroke` and `GradientFill` honor a `valueMin` above `valueMax` as a
   reversed ramp, and gradient strokes and markers span the full ramp on very
   small data ranges.
+- Series on a reversed axis no longer lose precision when panned far from
+  their data.
 
 ## [0.6.0] — 2026-11-16
 

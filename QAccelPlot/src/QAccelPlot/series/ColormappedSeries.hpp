@@ -4,6 +4,7 @@
 //
 #pragma once
 
+#include "QAccelPlot/Range.hpp"
 #include "QAccelPlot/effects/Colormap.hpp"
 #include "QAccelPlot/effects/GradientColorTypes.hpp"
 #include "QAccelPlot/series/PlotSeries.hpp"
@@ -13,7 +14,7 @@
 #include <QPointer>
 
 #include <cstddef>
-#include <limits>
+#include <optional>
 #include <vector>
 
 namespace QAccelPlot {
@@ -74,17 +75,12 @@ protected:
         /// Use it for values stored in one array: it scans them without a call per value.
         void include(const float* values, std::size_t count, std::size_t stride = 1);
 
-        /// \brief Returns whether no value was included that the colormap can map.
-        [[nodiscard]] bool isEmpty() const;
-        /// \brief Returns the smallest included value; only meaningful while not \c isEmpty().
-        [[nodiscard]] double min() const;
-        /// \brief Returns the largest included value; only meaningful while not \c isEmpty().
-        [[nodiscard]] double max() const;
+        /// \brief Returns the range of the included values, or \c std::nullopt when the colormap could map none.
+        [[nodiscard]] std::optional<Range> range() const;
 
     private:
         double lowest_;
-        double min_{std::numeric_limits<double>::max()};
-        double max_{std::numeric_limits<double>::lowest()};
+        RangeAccumulator values_;
     };
 
     /// \brief Creates a series whose data points have \a layout; \a wording names them in warnings.

@@ -11,10 +11,11 @@ namespace QAccelPlot {
 
 /// \brief Interval of values along one dimension, from \c min to \c max.
 ///
-/// Ordered: \c min is never above \c max. A data range is one use of it.
+/// A range is reversed when \c min is above \c max, as the viewport range of a reversed axis. Where
+/// a range comes from decides whether it can be reversed: a data range never is.
 struct Range {
-    double min; ///< \brief Smallest value.
-    double max; ///< \brief Largest value.
+    double min; ///< \brief Value at the start of the range; the smallest unless the range is reversed.
+    double max; ///< \brief Value at the end of the range; the largest unless the range is reversed.
 };
 
 /// \brief Collects values into the \c Range that covers them.
@@ -32,7 +33,7 @@ public:
     void include(double value);
     /// \brief Widens the range to cover \a other; \c std::nullopt leaves it unchanged.
     void include(const std::optional<Range>& other);
-    /// \brief Returns the range of the values included so far, or \c std::nullopt when there are none.
+    /// \brief Returns the range of the values included so far, never reversed, or \c std::nullopt when there are none.
     [[nodiscard]] std::optional<Range> range() const;
 
 private:

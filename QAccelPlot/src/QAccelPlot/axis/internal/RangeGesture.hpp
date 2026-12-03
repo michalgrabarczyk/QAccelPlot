@@ -4,23 +4,19 @@
 //
 #pragma once
 
+#include "QAccelPlot/Range.hpp"
+
 #include <QtGlobal>
 
 namespace QAccelPlot::Internal {
 
-/// \brief Bounds of an axis viewport or a colormap value range.
-struct ValueRange {
-    qreal min{0.0}; ///< \brief Lower bound.
-    qreal max{1.0}; ///< \brief Upper bound.
-};
-
-/// \brief Returns \a range shifted by \a fraction of its span; a positive \a fraction raises both bounds.
+/// \brief Returns \a range shifted by \a fraction of its span; a positive \a fraction moves it toward \c max.
 ///
-/// With \a logarithmic set, the shift is applied in \c log10 space, so both bounds are scaled by
-/// the same ratio. A range that is not positive is shifted linearly instead. Returns \a range
-/// unchanged when a bound would leave the range of a double or both bounds would round to the same
-/// value.
-[[nodiscard]] ValueRange pannedRange(const ValueRange& range, qreal fraction, bool logarithmic);
+/// \a range may be reversed, as a viewport range on a reversed axis. With \a logarithmic set, the
+/// shift is applied in \c log10 space, so both bounds are scaled by the same ratio. A range that is
+/// not positive is shifted linearly instead. Returns \a range unchanged when a bound would leave
+/// the range of a double or both bounds would round to the same value.
+[[nodiscard]] Range pannedRange(const Range& range, qreal fraction, bool logarithmic);
 
 /// \brief Returns \a range with its span multiplied by \a factor, keeping the value at \a anchorRatio in place.
 ///
@@ -30,7 +26,7 @@ struct ValueRange {
 /// be finite, or in \c log10 space it would reach zero. Also returns \a range unchanged when a
 /// zoom-in would shrink the span below 1e-12 of the larger bound, where double precision would
 /// soon collapse the bounds and keep a zoom-out from moving them.
-[[nodiscard]] ValueRange zoomedRange(const ValueRange& range, qreal factor, qreal anchorRatio, bool logarithmic);
+[[nodiscard]] Range zoomedRange(const Range& range, qreal factor, qreal anchorRatio, bool logarithmic);
 
 /// \brief Returns the span multiplier for mouse-wheel zoom with a \a zoomScaleFactor in (0, 1).
 ///

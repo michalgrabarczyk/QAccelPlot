@@ -204,11 +204,11 @@ std::optional<LegendEntry> BandSeries::legendEntry() const
 
 QVariantMap BandSeries::valueAt(const qreal x) const
 {
-    const auto span = spanAt(x, dataPoints().count());
-    if (!span) {
+    const auto range = rangeAt(x, dataPoints().count());
+    if (!range) {
         return {};
     }
-    return {{QStringLiteral("x"), x}, {QStringLiteral("low"), span->low}, {QStringLiteral("high"), span->high}};
+    return {{QStringLiteral("x"), x}, {QStringLiteral("low"), range->min}, {QStringLiteral("high"), range->max}};
 }
 
 bool BandSeries::contains(const QPointF& point) const
@@ -216,13 +216,13 @@ bool BandSeries::contains(const QPointF& point) const
     if (!xAxis() || !yAxis() || !boundingRect().contains(point)) {
         return false;
     }
-    const auto span = spanAt(xAxis()->pixelToCoord(point.x(), width()), std::min(dataPoints().count(), renderCapacity_));
-    if (!span) {
+    const auto range = rangeAt(xAxis()->pixelToCoord(point.x(), width()), std::min(dataPoints().count(), renderCapacity_));
+    if (!range) {
         return false;
     }
     const auto tolerance = edgesVisible() ? edges_->width() * 0.5 : 0.0;
-    const auto lowPixel = yAxis()->coordToPixel(span->low, height());
-    const auto highPixel = yAxis()->coordToPixel(span->high, height());
+    const auto lowPixel = yAxis()->coordToPixel(range->min, height());
+    const auto highPixel = yAxis()->coordToPixel(range->max, height());
     return point.y() >= std::min(lowPixel, highPixel) - tolerance && point.y() <= std::max(lowPixel, highPixel) + tolerance;
 }
 
@@ -390,7 +390,7 @@ int BandSeries::xOrderBreaksAround(const int index, const double x) const
     return breaks;
 }
 
-std::optional<BandSeries::Span> BandSeries::spanAt(const qreal x, const int dataPointCount) const
+std::optional<Range> BandSeries::rangeAt(const qreal x, const int dataPointCount) const
 {
     const auto logX = logScaleX();
     const auto logY = logScaleY();
@@ -408,21 +408,20 @@ std::optional<BandSeries::Span> BandSeries::spanAt(const qreal x, const int data
             last = middle;
         }
     }
-    const auto bounds = [this](const int index) {
+    const auto pointRange = [this](const int index) {
         const auto low = value(index, kLowComponent);
         const auto high = value(index, kHighComponent);
-        return Span{std::min(low, high), std::max(low, high)};
+        return Range{std::min(low, high), std::max(low, high)};
     };
     if (first < dataPointCount && value(first, 0) == x) {
         // Data points sharing this X draw a vertical step; the band there covers all of them.
-        auto span = std::optional<Span>{};
+        auto ranges = RangeAccumulator{};
         for (auto index = first; index < dataPointCount && value(index, 0) == x; ++index) {
             if (dataPointValid(index)) {
-                const auto pointSpan = bounds(index);
-                span = span ? Span{std::min(span->low, pointSpan.low), std::max(span->high, pointSpan.high)} : pointSpan;
+                ranges.include(pointRange(index));
             }
         }
-        return span;
+        return ranges.range();
     }
     if (first == 0 || first == dataPointCount || !dataPointValid(first - 1) || !dataPointValid(first)) {
         return std::nullopt;
@@ -434,9 +433,9 @@ std::optional<BandSeries::Span> BandSeries::spanAt(const qreal x, const int data
         const auto start = toAxisSpace(from, logY);
         return fromAxisSpace(start + (toAxisSpace(to, logY) - start) * t, logY);
     };
-    const auto before = bounds(first - 1);
-    const auto after = bounds(first);
-    return Span{lerp(before.low, after.low), lerp(before.high, after.high)};
+    const auto before = pointRange(first - 1);
+    const auto after = pointRange(first);
+    return Range{lerp(before.min, after.min), lerp(before.max, after.max)};
 }
 
 bool BandSeries::edgesVisible() const

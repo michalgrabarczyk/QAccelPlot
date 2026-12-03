@@ -6,6 +6,7 @@
 #include "QAccelPlot/MathUtils.hpp"
 #include "QAccelPlot/PlotMouseEvent.hpp"
 #include "QAccelPlot/QAccelPlotLogging.hpp"
+#include "QAccelPlot/Range.hpp"
 #include "QAccelPlot/axis/Axis.hpp"
 #include "QAccelPlot/axis/internal/RangeGesture.hpp"
 #include "QAccelPlot/grid/Grid.hpp"
@@ -57,8 +58,7 @@ bool isFiniteRect(const QRectF& rect)
 
 struct RectangleAxisRange {
     QPointer<Axis> axis;
-    qreal min;
-    qreal max;
+    Range range;
 };
 
 std::optional<RectangleAxisRange> rectangleAxisRange(Axis* axis, const QRectF& selection, const QRectF& plotRect)
@@ -72,7 +72,7 @@ std::optional<RectangleAxisRange> rectangleAxisRange(Axis* axis, const QRectF& s
     if (!std::isfinite(min) || !std::isfinite(max) || nearlyEqual(min, max) || (axis->logScale() && (min <= 0.0 || max <= 0.0))) {
         return std::nullopt;
     }
-    return RectangleAxisRange{axis, min, max};
+    return RectangleAxisRange{axis, Range{min, max}};
 }
 
 }
@@ -186,9 +186,9 @@ bool PlotView::zoomToRect(const QRectF& rect)
         return false;
     }
     cancelRectangleSelection();
-    for (const auto& range : ranges) {
-        if (range.axis) {
-            range.axis->setViewportRange(range.min, range.max);
+    for (const auto& axisRange : ranges) {
+        if (axisRange.axis) {
+            axisRange.axis->setViewportRange(axisRange.range.min, axisRange.range.max);
         }
     }
     return true;

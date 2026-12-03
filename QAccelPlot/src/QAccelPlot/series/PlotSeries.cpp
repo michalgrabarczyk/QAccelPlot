@@ -45,7 +45,7 @@ DataPointStore::DimensionState dimensionState(const Axis* axis)
     if (!axis) {
         return {};
     }
-    return DataPointStore::DimensionState{axis->logScale(), DataPointStore::Viewport{axis->viewportMin(), axis->viewportMax()}};
+    return DataPointStore::DimensionState{axis->logScale(), Range{axis->viewportMin(), axis->viewportMax()}};
 }
 
 QHoverEvent hoverLeave()

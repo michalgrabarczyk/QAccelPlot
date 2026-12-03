@@ -528,7 +528,7 @@ void DataPointStore::setDimensionState(const Dimension dimension, const Dimensio
         return;
     }
     const auto& renderOrigin = dimension == Dimension::X ? originX_ : originY_;
-    if (renderValid_ && usesOrigin() && !state.logScale && state.viewport && renderOriginTooFar(renderOrigin.value, state.viewport->min, state.viewport->max)) {
+    if (renderValid_ && usesOrigin() && !state.logScale && state.viewport && renderOriginTooFar(renderOrigin.value, *state.viewport)) {
         invalidateRender();
     }
 }
@@ -765,10 +765,10 @@ void DataPointStore::chooseOrigins(const View& source) const
         }
     }
     if (!x_.logScale && x_.viewport) {
-        originX_.value = renderOriginForViewport(originX_.value, x_.viewport->min, x_.viewport->max);
+        originX_.value = renderOriginForViewport(originX_.value, *x_.viewport);
     }
     if (!y_.logScale && y_.viewport) {
-        originY_.value = renderOriginForViewport(originY_.value, y_.viewport->min, y_.viewport->max);
+        originY_.value = renderOriginForViewport(originY_.value, *y_.viewport);
     }
 }
 
