@@ -32,7 +32,7 @@ Item {
             label.text: "Frequency (Hz)"
         }
 
-        // Filled from C++ with setValues(): 60 rows per decade, each spanning the same frequency ratio.
+        // Filled from C++ with setValuesF(): 60 rows per decade, each spanning the same frequency ratio.
         QAccelPlot.HeatmapSeries {
             id: spectrum
             objectName: "logBinsHeatmap"
