@@ -268,7 +268,7 @@ void HeatmapSeriesRenderingTest::logNormResolvesUnsetBoundsFromPositiveCells()
     heatmap->colormap()->setRange(std::numeric_limits<qreal>::quiet_NaN(), std::numeric_limits<qreal>::quiet_NaN());
     heatmap->colormap()->setLogScale(true);
     // Row 0 (y 2..5) holds 0 and 1, row 1 (y 5..8) holds 10 and 100.
-    heatmap->setValues({0.0f, 1.0f, 10.0f, 100.0f}, 2, 2);
+    heatmap->setValuesF({0.0f, 1.0f, 10.0f, 100.0f}, 2, 2);
     const auto image = scene_->grab();
     QVERIFY(isColor(image.pixelColor(scene_->pixel(3.5, 3.5)), Qt::black));
     QVERIFY(isColor(image.pixelColor(scene_->pixel(6.5, 3.5)), Qt::red));
@@ -280,7 +280,7 @@ void HeatmapSeriesRenderingTest::newValuesAndEdgesRedrawTheGrid()
 {
     auto* heatmap = scene_->heatmap();
     // One row of three cells over x 1..4 and y 0..1.
-    heatmap->setValues({2.0f, 0.0f, 2.0f}, 3, 1);
+    heatmap->setValuesF({2.0f, 0.0f, 2.0f}, 3, 1);
     heatmap->setXMin(1.0);
     heatmap->setXMax(4.0);
     heatmap->setYMin(0.0);
@@ -382,7 +382,7 @@ void HeatmapSeriesRenderingTest::highCellIndicesStayExactInMixedMappings()
         values[static_cast<std::size_t>(i)] = i % 2 == 0 ? 0.0f : 2.0f;
     }
     auto* heatmap = scene_->heatmap();
-    heatmap->setValues(std::move(values), kPrecisionColumns, 1);
+    heatmap->setValuesF(std::move(values), kPrecisionColumns, 1);
     heatmap->setYMin(0.0);
     heatmap->setYMax(10.0);
     auto* axis = scene_->plot()->xAxis();
@@ -443,7 +443,7 @@ void HeatmapSeriesRenderingTest::tooManyColumnsDrawNothing()
     auto* heatmap = scene_->heatmap();
     const auto warnings = PrecisionWarningCounter{};
 
-    heatmap->setValues(std::vector<float>(kColumns, 2.0f), kColumns, 1);
+    heatmap->setValuesF(std::vector<float>(kColumns, 2.0f), kColumns, 1);
     auto image = scene_->grab();
     QVERIFY(isColor(image.pixelColor(scene_->pixel(6.5, 3.5)), Qt::black));
     QCOMPARE(warnings.count(), 1);
@@ -452,11 +452,11 @@ void HeatmapSeriesRenderingTest::tooManyColumnsDrawNothing()
     image = scene_->grab();
     QCOMPARE(warnings.count(), 1);
 
-    heatmap->setValues({0.0f, 2.0f}, 2, 1);
+    heatmap->setValuesF({0.0f, 2.0f}, 2, 1);
     image = scene_->grab();
     QVERIFY(isColor(image.pixelColor(scene_->pixel(3.5, 3.5)), Qt::red));
 
-    heatmap->setValues(std::vector<float>(kColumns, 2.0f), kColumns, 1);
+    heatmap->setValuesF(std::vector<float>(kColumns, 2.0f), kColumns, 1);
     image = scene_->grab();
     QVERIFY(isColor(image.pixelColor(scene_->pixel(3.5, 3.5)), Qt::black));
     QCOMPARE(warnings.count(), 2);
