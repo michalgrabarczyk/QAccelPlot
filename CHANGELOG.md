@@ -66,6 +66,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   axis places the marker in the visible part of the cell, not at the plot edge.
 - Bars and rectangles without a category no longer take the color and name of
   a `Category` with value `-1`.
+- `GradientStroke` and `GradientFill` honor a `valueMin` above `valueMax` as a
+  reversed ramp, and gradient strokes and markers span the full ramp on very
+  small data ranges.
 
 ## [0.6.0] — 2026-11-16
 

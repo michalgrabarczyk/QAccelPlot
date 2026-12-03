@@ -42,6 +42,7 @@ add_qaccelplot_standalone_test(tst_math_utils core tst_math_utils.cpp)
 target_include_directories(tst_math_utils PRIVATE "${CMAKE_SOURCE_DIR}/QAccelPlot/src")
 add_qaccelplot_test(tst_gradient_coordinates core tst_gradient_coordinates.cpp)
 add_qaccelplot_test(tst_gradient_value_range core tst_gradient_value_range.cpp)
+add_qaccelplot_test(tst_gradient_range_rendering core tst_gradient_range_rendering.cpp)
 add_qaccelplot_test(tst_gradient_effect_threads core tst_gradient_effect_threads.cpp)
 add_qaccelplot_test(tst_gradient_alpha       core tst_gradient_alpha.cpp)
 # Renders a QML scene, so it needs the QML module plugin.
