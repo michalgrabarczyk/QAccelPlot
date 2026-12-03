@@ -289,10 +289,10 @@ protected:
     bool updateDataRangeInputs(const DataUpdate& dataUpdate) override;
     /// \brief Refreshes the hover lookup, and announces the default spacing when the change moved it.
     void onDataPointsChanged(const DataUpdate& dataUpdate) override;
-    /// \brief Returns the extents of the valid coordinates, with x widened by half a candle on each side.
+    /// \brief Returns the ranges of the valid coordinates, with x widened by half a candle on each side.
     DataRanges computeDataRanges() const override;
-    /// \brief Returns the extents data point \a index adds to \c computeDataRanges().
-    DataPointStore::Extents dataPointExtents(int index) const override;
+    /// \brief Returns the ranges data point \a index adds to \c computeDataRanges().
+    DataPointStore::Ranges dataPointRanges(int index) const override;
 
 private:
     // A pixel rectangle of a drawn candle: its wick or OHLC line, its body, or an OHLC tick.

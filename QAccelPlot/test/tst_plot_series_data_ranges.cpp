@@ -162,7 +162,7 @@ void PlotSeriesDataRangesTest::nonFiniteXDoesNotBlockFiniteYRange()
 {
     auto series = TestPlotSeries{};
     const auto infinity = std::numeric_limits<qreal>::infinity();
-    series.ranges = {PlotSeries::DataExtent{infinity, infinity}, PlotSeries::DataExtent{1.0, 2.0}};
+    series.ranges = {Range{infinity, infinity}, Range{1.0, 2.0}};
     series.invalidateDataRanges();
 
     QVERIFY(!series.xDataRange());
@@ -174,7 +174,7 @@ void PlotSeriesDataRangesTest::nonFiniteYDoesNotBlockFiniteXRange()
 {
     auto series = TestPlotSeries{};
     const auto nan = std::numeric_limits<qreal>::quiet_NaN();
-    series.ranges = {PlotSeries::DataExtent{1.0, 2.0}, PlotSeries::DataExtent{nan, nan}};
+    series.ranges = {Range{1.0, 2.0}, Range{nan, nan}};
     series.invalidateDataRanges();
 
     QVERIFY(series.xDataRange());
@@ -189,7 +189,7 @@ void PlotSeriesDataRangesTest::dataRangesAreScannedOnlyWhenRead()
     auto series = TestPlotSeries{};
     series.setXAxis(&xAxis);
     series.setYAxis(&yAxis);
-    series.ranges = {PlotSeries::DataExtent{1.0, 2.0}, PlotSeries::DataExtent{3.0, 4.0}};
+    series.ranges = {Range{1.0, 2.0}, Range{3.0, 4.0}};
 
     series.setDataF(std::vector<float>{}, 0);
     series.setDataF(std::vector<float>{}, 0);
@@ -214,7 +214,7 @@ void PlotSeriesDataRangesTest::rescaleToDataScansOnce()
     auto series = TestPlotSeries{};
     series.setXAxis(&xAxis);
     series.setYAxis(&yAxis);
-    series.ranges = {PlotSeries::DataExtent{1.0, 2.0}, PlotSeries::DataExtent{3.0, 4.0}};
+    series.ranges = {Range{1.0, 2.0}, Range{3.0, 4.0}};
     series.setDataF(std::vector<float>{}, 0);
 
     xAxis.rescaleToData();
@@ -237,12 +237,12 @@ void PlotSeriesDataRangesTest::autoRescaleAxisScansOnEveryUpdate()
     series.setYAxis(&yAxis);
     const auto scansAfterBinding = series.scanCount;
 
-    series.ranges = {PlotSeries::DataExtent{1.0, 2.0}, PlotSeries::DataExtent{3.0, 4.0}};
+    series.ranges = {Range{1.0, 2.0}, Range{3.0, 4.0}};
     series.setDataF(std::vector<float>{}, 0);
     QCOMPARE(series.scanCount, scansAfterBinding + 1);
     QCOMPARE(yAxis.viewportMax(), 4.0);
 
-    series.ranges.y = PlotSeries::DataExtent{3.0, 9.0};
+    series.ranges.y = Range{3.0, 9.0};
     series.setDataF(std::vector<float>{}, 0);
     QCOMPARE(series.scanCount, scansAfterBinding + 2);
     QCOMPARE(yAxis.viewportMax(), 9.0);
@@ -259,7 +259,7 @@ void PlotSeriesDataRangesTest::dataBoundsSkipTheScan()
     series.setXAxis(&xAxis);
     series.setYAxis(&yAxis);
     const auto scansAfterBinding = series.scanCount;
-    series.ranges = {PlotSeries::DataExtent{1.0, 2.0}, PlotSeries::DataExtent{3.0, 4.0}};
+    series.ranges = {Range{1.0, 2.0}, Range{3.0, 4.0}};
 
     series.setDataF(std::vector<float>{}, 0, PlotSeries::DataBounds{-10.0, 10.0, -20.0, 20.0});
 
@@ -280,7 +280,7 @@ void PlotSeriesDataRangesTest::staleDataRangeIsAnnouncedOncePerRead()
     auto xAxis = Axis{};
     auto series = TestPlotSeries{};
     series.setXAxis(&xAxis);
-    series.ranges = {PlotSeries::DataExtent{1.0, 2.0}, PlotSeries::DataExtent{3.0, 4.0}};
+    series.ranges = {Range{1.0, 2.0}, Range{3.0, 4.0}};
     QCOMPARE(xAxis.dataMax(), 1.0);
     auto maxSpy = QSignalSpy{&xAxis, &Axis::dataMaxChanged};
 

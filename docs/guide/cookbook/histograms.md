@@ -42,7 +42,7 @@ setData(QAccelPlot.Histogram.fromSamples(samples, edges).bars());
 | `Histogram.logEdges(1, 10000, 40)` | 40 bins of equal width on a logarithmic axis |
 | `Histogram.decadeEdges(1, 10000)` | One bin between each pair of logarithmic axis ticks: 1, 2, …, 9, 10, 20, … |
 
-The bars are [ranged](bar-charts.md#give-bars-their-own-extent): each one spans
+The bars are [ranged](bar-charts.md#give-bars-their-own-range): each one spans
 its bin, whatever its width. `orientation: Qt.Horizontal` on the series puts
 the bins on the Y axis.
 

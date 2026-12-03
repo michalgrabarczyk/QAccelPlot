@@ -361,7 +361,7 @@ void HeatmapSeriesDataTest::boundsAreReportedAsDataRanges()
     heatmap.setXMin(10.0);
     QCOMPARE(xMinSpy.count(), 1);
 
-    // A reversed extent flips the grid; the range is ordered.
+    // Reversed edges flip the grid; the data range is ordered.
     QCOMPARE(heatmap.xDataRange()->min, -5.0);
     QCOMPARE(heatmap.xDataRange()->max, 10.0);
     QCOMPARE(heatmap.yDataRange()->min, 1.0);

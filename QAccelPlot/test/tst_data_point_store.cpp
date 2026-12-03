@@ -57,10 +57,11 @@ private slots:
     void eachCoordinateRuleJudgesCoordinatesAlone();
     void wholeDataPointRuleDropsInvalidDataPoints();
     void skipOnNaNRuleIgnoresInfiniteEdgesOnly();
-    void extentsCoverARangeOfDataPoints();
-    void columnsShareTheirDimensionsExtent();
-    void renderedExtentsCoverTheDrawnDataPoints();
-    void renderedExtentsIndexTheRenderedDataPoints();
+    void rangesCoverASliceOfDataPoints();
+    void columnsShareTheirDimensionsRange();
+    void renderedRangesCoverTheDrawnDataPoints();
+    void renderedRangesIndexTheRenderedDataPoints();
+    void columnOfOnlyNaNHasNoRange();
     void appendPromotesFloatData();
     void appendExtendsTheRenderDataInPlace();
     void appendRebuildsWhenTheOriginIsUnsettled();
@@ -181,19 +182,19 @@ void DataPointStoreTest::eachCoordinateRuleJudgesCoordinatesAlone()
     auto store = xyStore(RangeRule::EachCoordinate);
     store.setPrecise({1.0, kNaN, 2.0, -3.0, kInf, 4.0}, 3);
 
-    const auto linearExtents = store.extents(false, false);
-    QCOMPARE(linearExtents.x->min, 1.0);
-    QCOMPARE(linearExtents.x->max, 2.0);
-    QCOMPARE(linearExtents.y->min, -3.0);
-    QCOMPARE(linearExtents.y->max, 4.0);
+    const auto linearRanges = store.ranges(false, false);
+    QCOMPARE(linearRanges.x->min, 1.0);
+    QCOMPARE(linearRanges.x->max, 2.0);
+    QCOMPARE(linearRanges.y->min, -3.0);
+    QCOMPARE(linearRanges.y->max, 4.0);
 
-    const auto logExtents = store.extents(false, true);
-    QCOMPARE(logExtents.y->min, 4.0);
-    QCOMPARE(logExtents.y->max, 4.0);
+    const auto logRanges = store.ranges(false, true);
+    QCOMPARE(logRanges.y->min, 4.0);
+    QCOMPARE(logRanges.y->max, 4.0);
 
     auto floats = xyStore(RangeRule::EachCoordinate);
     floats.setFloat({1.0F, 2.0F, 3.0F, 4.0F}, 2);
-    QCOMPARE(floats.extents(false, false).y->max, 4.0);
+    QCOMPARE(floats.ranges(false, false).y->max, 4.0);
 }
 
 void DataPointStoreTest::wholeDataPointRuleDropsInvalidDataPoints()
@@ -201,16 +202,16 @@ void DataPointStoreTest::wholeDataPointRuleDropsInvalidDataPoints()
     auto store = xyStore(RangeRule::WholeDataPoint);
     store.setPrecise({1.0, kNaN, 2.0, -3.0, 5.0, 4.0}, 3);
 
-    const auto linearExtents = store.extents(false, false);
-    QCOMPARE(linearExtents.x->min, 2.0);
-    QCOMPARE(linearExtents.x->max, 5.0);
+    const auto linearRanges = store.ranges(false, false);
+    QCOMPARE(linearRanges.x->min, 2.0);
+    QCOMPARE(linearRanges.x->max, 5.0);
 
-    const auto logExtents = store.extents(false, true);
-    QCOMPARE(logExtents.x->min, 5.0);
-    QCOMPARE(logExtents.y->min, 4.0);
+    const auto logRanges = store.ranges(false, true);
+    QCOMPARE(logRanges.x->min, 5.0);
+    QCOMPARE(logRanges.y->min, 4.0);
 
     store.setPrecise({1.0, kNaN}, 1);
-    const auto none = store.extents(false, false);
+    const auto none = store.ranges(false, false);
     QVERIFY(!none.x);
     QVERIFY(!none.y);
 }
@@ -220,80 +221,93 @@ void DataPointStoreTest::skipOnNaNRuleIgnoresInfiniteEdgesOnly()
     auto store = DataPointStore{DataPointStore::Layout{{Dimension::X, Dimension::Y, Dimension::X, Dimension::Y}, RangeRule::SkipOnNaN, 0}};
     store.setPrecise({8.0, -kInf, 12.0, kInf, -50.0, -50.0, 50.0, kNaN, 0.0, 5.0, 1.0, 6.0}, 3);
 
-    const auto linearExtents = store.extents(false, false);
-    QCOMPARE(linearExtents.x->min, 0.0);
-    QCOMPARE(linearExtents.x->max, 12.0);
-    QCOMPARE(linearExtents.y->min, 5.0);
-    QCOMPARE(linearExtents.y->max, 6.0);
+    const auto linearRanges = store.ranges(false, false);
+    QCOMPARE(linearRanges.x->min, 0.0);
+    QCOMPARE(linearRanges.x->max, 12.0);
+    QCOMPARE(linearRanges.y->min, 5.0);
+    QCOMPARE(linearRanges.y->max, 6.0);
 
-    const auto logExtents = store.extents(true, false);
-    QCOMPARE(logExtents.x->min, 1.0);
+    const auto logRanges = store.ranges(true, false);
+    QCOMPARE(logRanges.x->min, 1.0);
 }
 
-void DataPointStoreTest::extentsCoverARangeOfDataPoints()
+void DataPointStoreTest::rangesCoverASliceOfDataPoints()
 {
     auto store = xyStore();
     store.setPrecise({1.0, 10.0, 2.0, 20.0, 3.0, 30.0, 4.0, kInf}, 4);
 
-    const auto middle = store.extents(false, false, 1, 3);
+    const auto middle = store.ranges(false, false, 1, 3);
     QCOMPARE(middle.x->min, 2.0);
     QCOMPARE(middle.x->max, 3.0);
     QCOMPARE(middle.y->max, 30.0);
 
-    const auto tail = store.extents(false, false, 3);
+    const auto tail = store.ranges(false, false, 3);
     QCOMPARE(tail.x->min, 4.0);
     QVERIFY(!tail.y);
 
-    QVERIFY(!store.extents(false, false, 2, 2).x);
+    QVERIFY(!store.ranges(false, false, 2, 2).x);
 }
 
-void DataPointStoreTest::columnsShareTheirDimensionsExtent()
+void DataPointStoreTest::columnsShareTheirDimensionsRange()
 {
     auto store = DataPointStore{DataPointStore::Layout{{Dimension::X, Dimension::Y, Dimension::Y}, RangeRule::EachCoordinate, 0}};
     store.setPrecise({1.0, -2.0, 3.0, 2.0, 0.5, 9.0}, 2);
 
-    const auto extents = store.extents(false, false);
+    const auto ranges = store.ranges(false, false);
 
-    QCOMPARE(extents.y->min, -2.0);
-    QCOMPARE(extents.y->max, 9.0);
+    QCOMPARE(ranges.y->min, -2.0);
+    QCOMPARE(ranges.y->max, 9.0);
 }
 
-void DataPointStoreTest::renderedExtentsCoverTheDrawnDataPoints()
+void DataPointStoreTest::renderedRangesCoverTheDrawnDataPoints()
 {
     auto store = xyStore();
     store.setFloat({1.0F, 2.0F, 3.0F, 4.0F}, 2);
     std::ignore = store.setDrawn({10.0, -kInf, 20.0, 0.5, 30.0, 40.0}, 3);
 
-    const auto stored = store.extents(false, false);
+    const auto stored = store.ranges(false, false);
     QCOMPARE(stored.x->max, 3.0);
 
-    const auto linear = store.renderedExtents(false, false);
+    const auto linear = store.renderedRanges(false, false);
     QCOMPARE(linear.x->min, 10.0);
     QCOMPARE(linear.x->max, 30.0);
     QCOMPARE(linear.y->min, 0.5);
     QCOMPARE(linear.y->max, 40.0);
 
-    const auto log = store.renderedExtents(false, true, 0, 2);
+    const auto log = store.renderedRanges(false, true, 0, 2);
     QCOMPARE(log.x->max, 20.0);
     QCOMPARE(log.y->min, 0.5);
     QCOMPARE(log.y->max, 0.5);
 
     store.clearDrawn();
-    QCOMPARE(store.renderedExtents(false, false).x->max, 3.0);
+    QCOMPARE(store.renderedRanges(false, false).x->max, 3.0);
 }
 
-void DataPointStoreTest::renderedExtentsIndexTheRenderedDataPoints()
+void DataPointStoreTest::renderedRangesIndexTheRenderedDataPoints()
 {
     auto store = xyStore();
     store.setPrecise({1.0, 10.0, 2.0, kNaN, 3.0, 30.0, 4.0, 40.0}, 4);
     store.setSkipInvalid(true);
 
-    const auto head = store.renderedExtents(false, false, 0, 2);
+    const auto head = store.renderedRanges(false, false, 0, 2);
     QCOMPARE(head.x->min, 1.0);
     QCOMPARE(head.x->max, 3.0);
     QCOMPARE(head.y->max, 30.0);
 
-    QVERIFY(!store.renderedExtents(false, false, 3).x);
+    QVERIFY(!store.renderedRanges(false, false, 3).x);
+}
+
+void DataPointStoreTest::columnOfOnlyNaNHasNoRange()
+{
+    const auto nan = std::numeric_limits<float>::quiet_NaN();
+    auto store = xyStore();
+    store.setFloat({nan, 1.0F, nan, 2.0F}, 2);
+
+    const auto ranges = store.ranges(false, false);
+
+    QVERIFY(!ranges.x);
+    QCOMPARE(ranges.y->min, 1.0);
+    QCOMPARE(ranges.y->max, 2.0);
 }
 
 void DataPointStoreTest::appendPromotesFloatData()
@@ -502,7 +516,7 @@ void DataPointStoreTest::drawnDataPointsReplaceTheRenderedOnes()
     QCOMPARE(store.renderCount(), 2);
     QCOMPARE(store.renderOrigin(Dimension::X), kEpochMs);
     QCOMPARE(renderValues(store), (std::vector<float>{0.0F, 0.0F, 1.0F, 1.0F}));
-    QCOMPARE(store.extents(false, false).x->max, 1.0);
+    QCOMPARE(store.ranges(false, false).x->max, 1.0);
 
     store.clearDrawn();
     QCOMPARE(renderValues(store), (std::vector<float>{1.0F, 2.0F}));

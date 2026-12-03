@@ -40,7 +40,7 @@ public:
     /// \brief Fills \a candles and \a volume with \a history candles and starts the live updates.
     Q_INVOKABLE void start(QAccelPlot::CandlestickSeries* candles, QAccelPlot::BarSeries* volume, int history);
     /// \brief Returns the lowest low, highest high, and largest volume of the candles from \a first to \a last as \c low, \c high, and \c volume.
-    Q_INVOKABLE QVariantMap extent(double first, double last) const;
+    Q_INVOKABLE QVariantMap range(double first, double last) const;
 
 signals:
     /// \brief Emitted when the live property changes.

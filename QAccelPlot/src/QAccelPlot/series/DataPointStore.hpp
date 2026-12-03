@@ -4,6 +4,8 @@
 //
 #pragma once
 
+#include "QAccelPlot/Range.hpp"
+
 #include <QtGlobal>
 
 #include <cstdint>
@@ -18,7 +20,7 @@ namespace QAccelPlot {
 /// optional float attributes and an optional integer category. The store keeps the coordinates at
 /// the precision they were given in and derives:
 ///
-/// - the extents of the valid coordinates under one of three range rules;
+/// - the ranges of the valid coordinates under one of three range rules;
 /// - the float render data uploaded to the GPU. Float input is its own render data. Double input is
 ///   uploaded relative to a render origin per dimension, which moves to the viewport center when the
 ///   viewport gets too far from it. Logarithmic dimensions are never shifted.
@@ -31,7 +33,7 @@ public:
     /// \brief Plot dimension a coordinate column belongs to.
     enum class Dimension { X, Y };
 
-    /// \brief Which coordinates count toward the extents.
+    /// \brief Which coordinates count toward the ranges.
     ///
     /// A coordinate is valid when it is finite and, on a logarithmic dimension, positive.
     enum class RangeRule {
@@ -43,7 +45,7 @@ public:
     /// \brief Shape of a data point.
     struct Layout {
         std::vector<Dimension> columns{Dimension::X, Dimension::Y}; ///< \brief Coordinate columns in data point order.
-        RangeRule rangeRule{RangeRule::EachCoordinate};             ///< \brief Rule for the extents.
+        RangeRule rangeRule{RangeRule::EachCoordinate};             ///< \brief Rule for the ranges.
         int attributeCount{0}; ///< \brief Float attributes per data point; interleaved after the coordinates in render data.
     };
 
@@ -59,16 +61,10 @@ public:
         std::optional<Viewport> viewport; ///< \brief The axis viewport, or \c std::nullopt without an axis.
     };
 
-    /// \brief Smallest and largest valid coordinate in one dimension.
-    struct Extent {
-        double min; ///< \brief Smallest valid coordinate.
-        double max; ///< \brief Largest valid coordinate.
-    };
-
-    /// \brief Extents in both dimensions; a dimension without a valid coordinate has none.
-    struct Extents {
-        std::optional<Extent> x; ///< \brief Extent of the X columns.
-        std::optional<Extent> y; ///< \brief Extent of the Y columns.
+    /// \brief Ranges in both dimensions; a dimension without a valid coordinate has none.
+    struct Ranges {
+        std::optional<Range> x; ///< \brief Range of the X columns.
+        std::optional<Range> y; ///< \brief Range of the Y columns.
     };
 
     /// \brief Read-only view over interleaved data points in float or double precision.
@@ -166,21 +162,21 @@ public:
     /// \brief Returns the category of data point \a index, or \c std::nullopt when it has none.
     [[nodiscard]] std::optional<int> category(int index) const noexcept;
 
-    /// \brief Returns the extents of data points [\a first, \a last) under the layout's range rule.
+    /// \brief Returns the ranges of data points [\a first, \a last) under the layout's range rule.
     ///
     /// \a last of -1 means the end. \a logScaleX and \a logScaleY decide which coordinates are valid.
-    [[nodiscard]] Extents extents(bool logScaleX, bool logScaleY, int first = 0, int last = -1) const;
-    /// \brief Returns the extents of data points [\a first, \a last) of \c renderedView() under the layout's range rule.
+    [[nodiscard]] Ranges ranges(bool logScaleX, bool logScaleY, int first = 0, int last = -1) const;
+    /// \brief Returns the ranges of data points [\a first, \a last) of \c renderedView() under the layout's range rule.
     ///
-    /// Like \c extents(), but over the data points that are drawn, such as a running transition's
+    /// Like \c ranges(), but over the data points that are drawn, such as a running transition's
     /// frame, with \a first and \a last indexing \c renderedView().
-    [[nodiscard]] Extents renderedExtents(bool logScaleX, bool logScaleY, int first = 0, int last = -1) const;
+    [[nodiscard]] Ranges renderedRanges(bool logScaleX, bool logScaleY, int first = 0, int last = -1) const;
 
     /// \brief Draws \a count data points moved from \a dataPoints instead of the stored ones.
     ///
     /// Used by a running transition for the frame it shows. \a dataPoints holds \c columnCount()
     /// coordinates per data point, followed by \c attributeCount attributes when the stored data
-    /// points have attributes. The stored data points, their extents, and \c view() are unchanged.
+    /// points have attributes. The stored data points, their ranges, and \c view() are unchanged.
     /// Returns the previous drawn buffer, so a caller drawing frame after frame reuses its allocation.
     /// Replacing the stored data points with ones of another stride draws them again.
     std::vector<double> setDrawn(std::vector<double>&& dataPoints, int count);

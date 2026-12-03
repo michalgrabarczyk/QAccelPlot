@@ -34,7 +34,7 @@ class LineCurveRenderingTest : public QObject {
 private slots:
     void markersSurviveSinglePointDatasets();
     void lineVerticesFollowPointCount();
-    void gradientDataRangeIsCurveExtent();
+    void gradientDataRangeIsCurveDataRange();
     void markerVerticesFollowPointCount();
     void fadingTransitionReachesTheMaterials();
 };
@@ -104,7 +104,7 @@ void LineCurveRenderingTest::lineVerticesFollowPointCount()
     }
 }
 
-void LineCurveRenderingTest::gradientDataRangeIsCurveExtent()
+void LineCurveRenderingTest::gradientDataRangeIsCurveDataRange()
 {
     auto window = QQuickWindow{};
     if (window.rendererInterface()->graphicsApi() == QSGRendererInterface::Software) {

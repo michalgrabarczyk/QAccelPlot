@@ -64,7 +64,7 @@ private slots:
     void unboundedBaselineAndInvalidBars();
     void tallBarsKeepLookupsLocal();
     void hoverEventsTrackBarUnderCursor();
-    void rangedBarsAreHitWithinTheirOwnExtent();
+    void rangedBarsAreHitWithinTheirOwnRange();
     void disablingHoverClearsHoveredBar();
 };
 
@@ -250,7 +250,7 @@ void BarHoverTest::disablingHoverClearsHoveredBar()
     QCOMPARE(spy.count(), 2);
 }
 
-void BarHoverTest::rangedBarsAreHitWithinTheirOwnExtent()
+void BarHoverTest::rangedBarsAreHitWithinTheirOwnRange()
 {
     auto axes = AxisPair{};
     auto bars = QAccelPlot::BarSeries{};

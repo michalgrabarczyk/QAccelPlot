@@ -57,14 +57,14 @@ records the first time something reads the range:
 `replaceData()` does too, unless the replaced data point moves away from an edge
 of the range.
 
-To skip the scan when the extents are already known, pass them with the data:
+To skip the scan when the data ranges are already known, pass them with the data:
 
 ```cpp
 const auto bounds = QAccelPlot::PlotSeries::DataBounds{xMin, xMax, yMin, yMax};
 curve->setDataF(std::move(points), pointCount, bounds);
 ```
 
-The bounds describe that update only. A change that affects which values are
+The given ranges describe that update only. A change that affects which values are
 valid, such as switching an axis to a logarithmic scale, discards them.
 
 ## Build buffers efficiently

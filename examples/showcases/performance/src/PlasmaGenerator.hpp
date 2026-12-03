@@ -52,9 +52,9 @@ public:
     using Batch = PlasmaBatch;
     using Parameters = PlasmaParameters;
 
-    /// \brief X extent of the tile grid, starting at 0.
+    /// \brief X span of the tile grid, starting at 0.
     static constexpr auto kDomainWidth = 160.0f;
-    /// \brief Y extent of the tile grid, starting at 0.
+    /// \brief Y span of the tile grid, starting at 0.
     static constexpr auto kDomainHeight = 100.0f;
 
     /// \brief Fills \a batch with the tiles described by \a parameters, sized for \a timeSeconds.

@@ -94,7 +94,7 @@ void MarketFeed::start(QAccelPlot::CandlestickSeries* candles, QAccelPlot::BarSe
     }
 }
 
-QVariantMap MarketFeed::extent(const double first, const double last) const
+QVariantMap MarketFeed::range(const double first, const double last) const
 {
     const auto count = static_cast<double>(candles_.size());
     const auto begin = static_cast<std::size_t>(std::clamp(std::floor(first), 0.0, count));

@@ -67,7 +67,7 @@ See [Data inspection](cookbook/data-inspection.md) for usage and readiness.
   curve's thread.
 - [`postData()`](api/classQAccelPlot_1_1LineCurve.md#function-postdata-22) —
   completed buffers from a worker thread.
-- `PlotSeries::DataBounds` — passed with the data when its extents are already known.
+- `PlotSeries::DataBounds` — passed with the data when its data ranges are already known.
 - `NaN` marks a missing data point; `gaps.nanMode` breaks or connects the curve.
   See [Invalid data points and gaps](concepts.md#invalid-data-points-and-gaps).
 

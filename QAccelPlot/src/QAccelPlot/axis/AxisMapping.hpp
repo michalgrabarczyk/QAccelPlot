@@ -12,7 +12,7 @@ namespace QAccelPlot {
 /// by \c Axis::coordToPixel(), \c Axis::pixelToCoord(), and the inspection queries.
 struct AxisMapping {
     double origin{0.0};      ///< \brief Viewport minimum in mapped space: \c log10 on logarithmic axes.
-    double span{1.0};        ///< \brief Viewport extent in mapped space; negative for an inverted viewport.
+    double span{1.0};        ///< \brief Viewport span in mapped space; negative for an inverted viewport.
     bool logarithmic{false}; ///< \brief Whether values are mapped through \c log10.
     bool flipped{false};     ///< \brief Whether pixel positions grow against data values, as on vertical axes.
     bool valid{false};       ///< \brief False for a collapsed, nonfinite, or nonpositive logarithmic viewport.

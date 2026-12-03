@@ -61,15 +61,6 @@ bool setQuad(QSGGeometry* geometry, const QSizeF& size, const bool fresh)
     return true;
 }
 
-std::optional<PlotSeries::DataExtent> dataExtent(const Internal::HeatmapGridDimension& dimension, const bool logAxis)
-{
-    const auto extent = dimension.dataExtent(logAxis);
-    if (!extent) {
-        return std::nullopt;
-    }
-    return PlotSeries::DataExtent{extent->first, extent->second};
-}
-
 // Returns the pixel of the center of cell \a index. When a log axis cannot place that center, returns
 // the middle of the part of the cell above zero that the viewport shows. \a hoveredPixel lies in the cell.
 qreal cellCenterPixel(const Axis& axis, const Internal::HeatmapGridDimension& dimension, const int index, const qreal hoveredPixel, const qreal length)
@@ -123,12 +114,12 @@ int HeatmapSeries::count() const
 
 qreal HeatmapSeries::xMin() const
 {
-    return resolvedExtent().xMin;
+    return resolvedEdges().xMin;
 }
 
 void HeatmapSeries::setXMin(const qreal value)
 {
-    setBound(&Extent::xMin, value, &HeatmapSeries::xMinChanged);
+    setBound(&Edges::xMin, value, &HeatmapSeries::xMinChanged);
 }
 
 void HeatmapSeries::resetXMin()
@@ -138,12 +129,12 @@ void HeatmapSeries::resetXMin()
 
 qreal HeatmapSeries::xMax() const
 {
-    return resolvedExtent().xMax;
+    return resolvedEdges().xMax;
 }
 
 void HeatmapSeries::setXMax(const qreal value)
 {
-    setBound(&Extent::xMax, value, &HeatmapSeries::xMaxChanged);
+    setBound(&Edges::xMax, value, &HeatmapSeries::xMaxChanged);
 }
 
 void HeatmapSeries::resetXMax()
@@ -153,12 +144,12 @@ void HeatmapSeries::resetXMax()
 
 qreal HeatmapSeries::yMin() const
 {
-    return resolvedExtent().yMin;
+    return resolvedEdges().yMin;
 }
 
 void HeatmapSeries::setYMin(const qreal value)
 {
-    setBound(&Extent::yMin, value, &HeatmapSeries::yMinChanged);
+    setBound(&Edges::yMin, value, &HeatmapSeries::yMinChanged);
 }
 
 void HeatmapSeries::resetYMin()
@@ -168,12 +159,12 @@ void HeatmapSeries::resetYMin()
 
 qreal HeatmapSeries::yMax() const
 {
-    return resolvedExtent().yMax;
+    return resolvedEdges().yMax;
 }
 
 void HeatmapSeries::setYMax(const qreal value)
 {
-    setBound(&Extent::yMax, value, &HeatmapSeries::yMaxChanged);
+    setBound(&Edges::yMax, value, &HeatmapSeries::yMaxChanged);
 }
 
 void HeatmapSeries::resetYMax()
@@ -262,9 +253,9 @@ QSGNode* HeatmapSeries::updatePaintNode(QSGNode* oldNode, [[maybe_unused]] Updat
         return nullptr;
     }
     const auto plotArea = resolvePlotRect();
-    const auto extent = resolvedExtent();
+    const auto edges = resolvedEdges();
     const auto drawable = cellCount() > 0 && xAxis() && yAxis() && xAxis()->mapping().valid && yAxis()->mapping().valid && plotArea.width() > 0.0
-        && plotArea.height() > 0.0 && colorStops().size() >= 2 && extent.isFinite() && extent.xMin != extent.xMax && extent.yMin != extent.yMax;
+        && plotArea.height() > 0.0 && colorStops().size() >= 2 && edges.isFinite() && edges.xMin != edges.xMax && edges.yMin != edges.yMax;
     if (!drawable || !canDraw(window)) {
         delete oldNode;
         return nullptr;
@@ -373,8 +364,8 @@ PlotSeries::DataRanges HeatmapSeries::computeDataRanges() const
         return {};
     }
     auto ranges = DataRanges{};
-    ranges.x = dataExtent(xDimension(), logScaleX());
-    ranges.y = dataExtent(yDimension(), logScaleY());
+    ranges.x = xDimension().dataRange(logScaleX());
+    ranges.y = yDimension().dataRange(logScaleY());
     return ranges;
 }
 
@@ -388,12 +379,12 @@ void HeatmapSeries::collectColorValues(ColorValueRange& range) const
     range.include(values_.data(), static_cast<std::size_t>(cellCount()));
 }
 
-bool HeatmapSeries::Extent::isFinite() const
+bool HeatmapSeries::Edges::isFinite() const
 {
     return std::isfinite(xMin) && std::isfinite(xMax) && std::isfinite(yMin) && std::isfinite(yMax);
 }
 
-HeatmapSeries::Extent HeatmapSeries::resolvedExtent() const
+HeatmapSeries::Edges HeatmapSeries::resolvedEdges() const
 {
     const auto resolve = [](const qreal edge, const qreal fallback) { return std::isnan(edge) ? fallback : edge; };
     return {resolve(edges_.xMin, 0.0), resolve(edges_.xMax, columns_), resolve(edges_.yMin, 0.0), resolve(edges_.yMax, rows_)};
@@ -401,14 +392,14 @@ HeatmapSeries::Extent HeatmapSeries::resolvedExtent() const
 
 Internal::HeatmapGridDimension HeatmapSeries::xDimension() const
 {
-    const auto extent = resolvedExtent();
-    return {extent.xMin, extent.xMax, columns_, xSpacing_ == Spacing::Log};
+    const auto edges = resolvedEdges();
+    return {edges.xMin, edges.xMax, columns_, xSpacing_ == Spacing::Log};
 }
 
 Internal::HeatmapGridDimension HeatmapSeries::yDimension() const
 {
-    const auto extent = resolvedExtent();
-    return {extent.yMin, extent.yMax, rows_, ySpacing_ == Spacing::Log};
+    const auto edges = resolvedEdges();
+    return {edges.yMin, edges.yMax, rows_, ySpacing_ == Spacing::Log};
 }
 
 int HeatmapSeries::cellCount() const
@@ -468,18 +459,18 @@ void HeatmapSeries::applyShape(const int columns)
     update();
 }
 
-void HeatmapSeries::setBound(qreal Extent::* edge, const qreal value, void (HeatmapSeries::*changed)())
+void HeatmapSeries::setBound(qreal Edges::* edge, const qreal value, void (HeatmapSeries::*changed)())
 {
     auto& bound = edges_.*edge;
     if ((std::isnan(bound) && std::isnan(value)) || bound == value) {
         return;
     }
-    const auto previous = resolvedExtent().*edge;
+    const auto previous = resolvedEdges().*edge;
     bound = value;
     invalidateDataRanges();
     // The cell centers the records report moved.
     inspectionDataChanged();
-    if (resolvedExtent().*edge != previous) {
+    if (resolvedEdges().*edge != previous) {
         emit(this->*changed)();
     }
     update();
@@ -509,7 +500,7 @@ std::optional<std::pair<int, int>> HeatmapSeries::cellAt(const QPointF& position
     }
     const auto column = std::floor(columns.cellCoordinate(xAxis()->pixelToCoord(position.x(), width())));
     const auto row = std::floor(rows.cellCoordinate(yAxis()->pixelToCoord(position.y(), height())));
-    // An empty extent gives NaN or infinity.
+    // Equal edges give NaN or infinity.
     if (!std::isfinite(column) || !std::isfinite(row) || column < 0.0 || column >= columns_ || row < 0.0 || row >= rows_) {
         return std::nullopt;
     }

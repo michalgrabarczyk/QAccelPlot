@@ -42,7 +42,7 @@ public:
     using Batch = SineWaveBatch;
     using Parameters = SineWaveParameters;
 
-    /// \brief X extent of the wave, starting at 0.
+    /// \brief X span of the wave, starting at 0.
     static constexpr auto kDomainWidth = 1000.0f;
     /// \brief Phase change per X unit, in radians.
     static constexpr auto kAngularFrequency = 0.1f;

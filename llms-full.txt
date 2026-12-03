@@ -333,14 +333,14 @@ place clipped overlays and custom tools.
 An `Axis` has two related ranges:
 
 - The **viewport range** ([`viewportMin`][viewport-min], [`viewportMax`][viewport-max]) is visible.
-- The **data range** ([`dataMin`][data-min], [`dataMax`][data-max]) is the extent reported by
+- The **data range** ([`dataMin`][data-min], [`dataMax`][data-max]) is the range reported by
   attached series.
 
 Panning and zooming change the viewport. [`rescaleToData()`][rescale-to-data]
 sets the viewport to fit the data range, and [`autoRescale`][auto-rescale]
-does so on every data update. A series reports its extent to the
+does so on every data update. A series reports its data range to the
 axes set in its [`xAxis`][series-x-axis] and [`yAxis`][series-y-axis] properties.
-The extent is
+The data range is
 [computed on demand](https://michalgrabarczyk.github.io/QAccelPlot/performance/#data-ranges-are-computed-on-demand).
 
 | Plot property | Side |
@@ -395,7 +395,7 @@ per-rectangle category selects the fill color.
 `BarSeries` renders bar charts from (position, value) pairs. `barWidth`,
 `barOffset`, and `baselineValue` shape the bars in the shader, and
 `orientation` selects vertical or horizontal bars. Ranged bars carry their
-own extent as (from, to, value), e.g. the bins of a histogram.
+own range as (from, to, value), e.g. the bins of a histogram.
 
 ### Hover
 
@@ -575,14 +575,14 @@ records the first time something reads the range:
 `replaceData()` does too, unless the replaced data point moves away from an edge
 of the range.
 
-To skip the scan when the extents are already known, pass them with the data:
+To skip the scan when the data ranges are already known, pass them with the data:
 
 ```cpp
 const auto bounds = QAccelPlot::PlotSeries::DataBounds{xMin, xMax, yMin, yMax};
 curve->setDataF(std::move(points), pointCount, bounds);
 ```
 
-The bounds describe that update only. A change that affects which values are
+The given ranges describe that update only. A change that affects which values are
 valid, such as switching an axis to a logarithmic scale, discards them.
 
 ## Build buffers efficiently
@@ -798,7 +798,7 @@ Check these conditions:
 
 ## Rescale does not fit the data
 
-Data passed with `DataBounds` is not scanned: a rescale fits the given bounds,
+Data passed with `DataBounds` is not scanned: a rescale fits the given ranges,
 so they must cover the data. Every series attached to an axis contributes to
 its data range.
 
@@ -2250,7 +2250,7 @@ QAccelPlot.Plot {
 - `xMin`, `xMax`, `yMin`, and `yMax` are the outer edges of the grid, so a
   cell is `(xMax - xMin) / columns` wide. They default to index space, 0 to
   `columns` and 0 to `rows`, so column `c` spans `[c, c + 1]`; assign
-  `undefined` to return an edge to it. A reversed extent flips the grid.
+  `undefined` to return an edge to it. Reversed edges flip the grid.
 - The grid edges are the series' data range, so `rescaleToData()` fits the
   whole grid.
 - `setValues()` sets `columns`. Do not bind `columns` while using it: when
@@ -2523,7 +2523,7 @@ Repeater {
 }
 ```
 
-## Give bars their own extent
+## Give bars their own range
 
 A ranged bar spans from `from` to `to` along the position axis instead of
 being centered on a position:
@@ -2693,7 +2693,7 @@ setData(QAccelPlot.Histogram.fromSamples(samples, edges).bars());
 | `Histogram.logEdges(1, 10000, 40)` | 40 bins of equal width on a logarithmic axis |
 | `Histogram.decadeEdges(1, 10000)` | One bin between each pair of logarithmic axis ticks: 1, 2, …, 9, 10, 20, … |
 
-The bars are [ranged](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/bar-charts/#give-bars-their-own-extent): each one spans
+The bars are [ranged](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/bar-charts/#give-bars-their-own-range): each one spans
 its bin, whatever its width. `orientation: Qt.Horizontal` on the series puts
 the bins on the Y axis.
 
@@ -2953,7 +2953,7 @@ if (worker.tryConsume(batch)) {
 }
 ```
 
-If the worker already knows the extents, add them to the batch and pass them
+If the worker already knows the data ranges, add them to the batch and pass them
 as `DataBounds` to skip the
 [range scan](https://michalgrabarczyk.github.io/QAccelPlot/performance/#data-ranges-are-computed-on-demand) on the UI
 thread.
@@ -3115,7 +3115,7 @@ See [Data inspection](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/dat
   curve's thread.
 - [`postData()`](https://michalgrabarczyk.github.io/QAccelPlot/api/classQAccelPlot_1_1LineCurve/#function-postdata-22) —
   completed buffers from a worker thread.
-- `PlotSeries::DataBounds` — passed with the data when its extents are already known.
+- `PlotSeries::DataBounds` — passed with the data when its data ranges are already known.
 - `NaN` marks a missing data point; `gaps.nanMode` breaks or connects the curve.
   See [Invalid data points and gaps](https://michalgrabarczyk.github.io/QAccelPlot/concepts/#invalid-data-points-and-gaps).
 

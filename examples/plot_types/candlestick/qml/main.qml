@@ -61,16 +61,16 @@ Window {
     // on, and the volume axis to their volume in the lower part while volumeAutoFit is on. Puts
     // the volume axis back at volumeMin and volumeMax otherwise.
     function fitValueAxes() {
-        const extent = feed.extent(plot.xAxis.viewportMin, plot.xAxis.viewportMax);
-        const hasCandles = extent.low !== undefined;
+        const range = feed.range(plot.xAxis.viewportMin, plot.xAxis.viewportMax);
+        const hasCandles = range.low !== undefined;
         movingAxes = true;
         if (autoFit && hasCandles) {
-            const span = Math.max(extent.high - extent.low, 1e-6);
-            plot.yAxis.setViewportRange(extent.low - 0.4 * span, extent.high + 0.05 * span);
+            const span = Math.max(range.high - range.low, 1e-6);
+            plot.yAxis.setViewportRange(range.low - 0.4 * span, range.high + 0.05 * span);
         }
         if (volumeAutoFit && hasCandles) {
             volumeMin = 0;
-            volumeMax = 4.5 * extent.volume;
+            volumeMax = 4.5 * range.volume;
         }
         plot.y2Axis.setViewportRange(volumeMin, volumeMax);
         movingAxes = false;

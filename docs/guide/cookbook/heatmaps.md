@@ -38,7 +38,7 @@ QAccelPlot.Plot {
 - `xMin`, `xMax`, `yMin`, and `yMax` are the outer edges of the grid, so a
   cell is `(xMax - xMin) / columns` wide. They default to index space, 0 to
   `columns` and 0 to `rows`, so column `c` spans `[c, c + 1]`; assign
-  `undefined` to return an edge to it. A reversed extent flips the grid.
+  `undefined` to return an edge to it. Reversed edges flip the grid.
 - The grid edges are the series' data range, so `rescaleToData()` fits the
   whole grid.
 - `setValues()` sets `columns`. Do not bind `columns` while using it: when

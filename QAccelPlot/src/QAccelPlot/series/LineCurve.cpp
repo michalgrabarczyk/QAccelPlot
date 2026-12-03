@@ -45,12 +45,12 @@ constexpr auto kFallbackDataMax = qreal{1.0};
 
 // Bounds of a chunk's culling box in one dimension; a dimension without a valid coordinate gets
 // min > max, which no hit test overlaps.
-std::pair<qreal, qreal> chunkBounds(const std::optional<DataPointStore::Extent>& extent)
+std::pair<qreal, qreal> chunkBounds(const std::optional<Range>& range)
 {
-    if (!extent) {
+    if (!range) {
         return {std::numeric_limits<qreal>::max(), std::numeric_limits<qreal>::lowest()};
     }
-    return {extent->min, extent->max};
+    return {range->min, range->max};
 }
 
 // Returns the first enabled Effect with a valid payload. Effects snapshot their payloads on the
@@ -823,9 +823,9 @@ void LineCurve::rebuildChunks() const
         // are excluded; a chunk without valid data points keeps min > max and is skipped.
         const auto aabbBegin = std::max(0, start - 1);
         const auto aabbEnd = std::min(start + count + 1, pointCount); // exclusive
-        const auto extents = dataPoints().renderedExtents(logX, logY, aabbBegin, aabbEnd);
-        const auto [minX, maxX] = chunkBounds(extents.x);
-        const auto [minY, maxY] = chunkBounds(extents.y);
+        const auto ranges = dataPoints().renderedRanges(logX, logY, aabbBegin, aabbEnd);
+        const auto [minX, maxX] = chunkBounds(ranges.x);
+        const auto [minY, maxY] = chunkBounds(ranges.y);
         chunks_.push_back(CurveChunk{start, count, minX, maxX, minY, maxY});
     }
     chunksValid_ = true;

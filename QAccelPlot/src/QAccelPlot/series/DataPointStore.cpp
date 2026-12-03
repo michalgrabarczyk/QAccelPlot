@@ -19,37 +19,19 @@ namespace {
 
 constexpr auto kMaxColumns = 8;
 
-struct Bounds {
-    double min{std::numeric_limits<double>::max()};
-    double max{std::numeric_limits<double>::lowest()};
-
-    void include(const double value)
-    {
-        min = std::min(min, value);
-        max = std::max(max, value);
-    }
-
-    [[nodiscard]] std::optional<DataPointStore::Extent> extent() const
-    {
-        if (min > max) {
-            return std::nullopt;
-        }
-        return DataPointStore::Extent{min, max};
-    }
-};
-
-// True when an extent from the unchecked pass is empty, or its bounds are valid coordinates.
-bool fastBoundsUsable(const Bounds& bounds, const bool logScale)
+// True when a range from the unchecked pass is empty, or its min and max are valid coordinates.
+bool fastRangeUsable(const RangeAccumulator& accumulator, const bool logScale)
 {
-    return bounds.min > bounds.max || (isValidCoordinate(bounds.min, logScale) && isValidCoordinate(bounds.max, logScale));
+    const auto range = accumulator.range();
+    return !range || (isValidCoordinate(range->min, logScale) && isValidCoordinate(range->max, logScale));
 }
 
 // The first pass is a branch-free min/max scan in the buffer's own type. It is exact whenever every
 // coordinate is valid, and NaN never wins a `value < min ? value : min` comparison, so NaN is
-// ignored as required. +/-Inf and non-positive log-scale values show up in the resulting bounds,
+// ignored as required. +/-Inf and non-positive log-scale values show up in the resulting range,
 // which sends the caller to the validity-checked scan.
 template <typename T>
-void scanUnchecked(const T* data, const int stride, const int first, const int last, const int columnCount, std::array<Bounds, kMaxColumns>& columns)
+void scanUnchecked(const T* data, const int stride, const int first, const int last, const int columnCount, std::array<RangeAccumulator, kMaxColumns>& columns)
 {
     auto mins = std::array<T, kMaxColumns>{};
     auto maxs = std::array<T, kMaxColumns>{};
@@ -63,15 +45,17 @@ void scanUnchecked(const T* data, const int stride, const int first, const int l
             maxs[column] = value > maxs[column] ? value : maxs[column];
         }
     }
+    // Without data points, or with only NaN in a column, its minimum stays above its maximum.
     for (auto column = 0; column < columnCount; ++column) {
-        if (first < last) {
-            columns[column] = Bounds{static_cast<double>(mins[column]), static_cast<double>(maxs[column])};
+        if (mins[column] <= maxs[column]) {
+            columns[column].include(static_cast<double>(mins[column]));
+            columns[column].include(static_cast<double>(maxs[column]));
         }
     }
 }
 
-// Extents of data points [first, last) of data, whose data points have layout; last of -1 means the end.
-DataPointStore::Extents scanExtents(
+// Ranges of data points [first, last) of data, whose data points have layout; last of -1 means the end.
+DataPointStore::Ranges scanRanges(
     const DataPointStore::View& data, const DataPointStore::Layout& layout, const bool logScaleX, const bool logScaleY, const int first, const int last)
 {
     using RangeRule = DataPointStore::RangeRule;
@@ -81,17 +65,17 @@ DataPointStore::Extents scanExtents(
     const auto isX = [&](const int column) { return layout.columns[static_cast<std::size_t>(column)] == DataPointStore::Dimension::X; };
     const auto logScaleOf = [&](const int column) { return isX(column) ? logScaleX : logScaleY; };
 
-    auto columnBounds = std::array<Bounds, kMaxColumns>{};
+    auto columnRanges = std::array<RangeAccumulator, kMaxColumns>{};
     auto checked = true;
     if (layout.rangeRule == RangeRule::EachCoordinate) {
         if (data.precise) {
-            scanUnchecked(data.precise, data.stride, begin, end, columns, columnBounds);
+            scanUnchecked(data.precise, data.stride, begin, end, columns, columnRanges);
         } else {
-            scanUnchecked(data.floats, data.stride, begin, end, columns, columnBounds);
+            scanUnchecked(data.floats, data.stride, begin, end, columns, columnRanges);
         }
         checked = false;
         for (auto column = 0; column < columns; ++column) {
-            if (!fastBoundsUsable(columnBounds[column], logScaleOf(column))) {
+            if (!fastRangeUsable(columnRanges[column], logScaleOf(column))) {
                 checked = true;
                 break;
             }
@@ -99,7 +83,7 @@ DataPointStore::Extents scanExtents(
     }
 
     if (checked) {
-        columnBounds.fill(Bounds{});
+        columnRanges.fill(RangeAccumulator{});
         for (auto i = begin; i < end; ++i) {
             auto hasNaN = false;
             auto allValid = true;
@@ -114,24 +98,18 @@ DataPointStore::Extents scanExtents(
             for (auto column = 0; column < columns; ++column) {
                 const auto value = data.value(i, column);
                 if (isValidCoordinate(value, logScaleOf(column))) {
-                    columnBounds[column].include(value);
+                    columnRanges[column].include(value);
                 }
             }
         }
     }
 
-    auto x = Bounds{};
-    auto y = Bounds{};
+    auto x = RangeAccumulator{};
+    auto y = RangeAccumulator{};
     for (auto column = 0; column < columns; ++column) {
-        const auto& bounds = columnBounds[column];
-        if (bounds.min > bounds.max) {
-            continue;
-        }
-        auto& target = isX(column) ? x : y;
-        target.include(bounds.min);
-        target.include(bounds.max);
+        (isX(column) ? x : y).include(columnRanges[column].range());
     }
-    return DataPointStore::Extents{x.extent(), y.extent()};
+    return DataPointStore::Ranges{x.range(), y.range()};
 }
 
 } // namespace
@@ -443,14 +421,14 @@ std::optional<int> DataPointStore::category(const int index) const noexcept
     return categories_[position];
 }
 
-DataPointStore::Extents DataPointStore::extents(const bool logScaleX, const bool logScaleY, const int first, const int last) const
+DataPointStore::Ranges DataPointStore::ranges(const bool logScaleX, const bool logScaleY, const int first, const int last) const
 {
-    return scanExtents(view(), layout_, logScaleX, logScaleY, first, last);
+    return scanRanges(view(), layout_, logScaleX, logScaleY, first, last);
 }
 
-DataPointStore::Extents DataPointStore::renderedExtents(const bool logScaleX, const bool logScaleY, const int first, const int last) const
+DataPointStore::Ranges DataPointStore::renderedRanges(const bool logScaleX, const bool logScaleY, const int first, const int last) const
 {
-    return scanExtents(renderedView(), layout_, logScaleX, logScaleY, first, last);
+    return scanRanges(renderedView(), layout_, logScaleX, logScaleY, first, last);
 }
 
 std::vector<double> DataPointStore::setDrawn(std::vector<double>&& dataPoints, const int count)
