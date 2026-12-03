@@ -14,18 +14,15 @@
 //
 #pragma once
 
+#include "QAccelPlot/Range.hpp"
+
 #include <QtGlobal>
 
 namespace QAccelPlot::Internal {
 
-struct ValueRange {
-    qreal min{0.0}; 
-    qreal max{1.0}; 
-};
+[[nodiscard]] Range pannedRange(const Range& range, qreal fraction, bool logarithmic);
 
-[[nodiscard]] ValueRange pannedRange(const ValueRange& range, qreal fraction, bool logarithmic);
-
-[[nodiscard]] ValueRange zoomedRange(const ValueRange& range, qreal factor, qreal anchorRatio, bool logarithmic);
+[[nodiscard]] Range zoomedRange(const Range& range, qreal factor, qreal anchorRatio, bool logarithmic);
 
 [[nodiscard]] qreal wheelZoomFactor(qreal zoomScaleFactor, bool zoomingIn, qreal steps = 1.0);
 

@@ -36,7 +36,7 @@ qreal clampAntialiasingFeather(qreal feather);
 
 bool assignNonNegative(qreal& member, qreal requested);
 
-GrowViewport growViewport(const Axis* valueAxis);
+GrowRange growRange(const Axis* valueAxis);
 
 double growBaseline(double baseline, const Axis* valueAxis);
 

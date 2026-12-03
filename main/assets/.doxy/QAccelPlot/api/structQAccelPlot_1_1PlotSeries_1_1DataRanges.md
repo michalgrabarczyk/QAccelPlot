@@ -94,7 +94,7 @@ _Ranges of a series in both dimensions._ [More...](#detailed-description)
 ## Detailed Description
 
 
-A dimension without a valid coordinate is unset; a range that is not finite or not ordered counts as unset. 
+A dimension without a valid coordinate is unset; a range that is not finite or is reversed counts as unset. 
 
 
     

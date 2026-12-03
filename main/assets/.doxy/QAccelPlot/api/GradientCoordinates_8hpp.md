@@ -17,6 +17,7 @@
 
 
 
+* `#include "QAccelPlot/Range.hpp"`
 * `#include "QAccelPlot/effects/GradientColorTypes.hpp"`
 * `#include <algorithm>`
 * `#include <cmath>`

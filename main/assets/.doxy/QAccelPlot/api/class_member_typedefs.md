@@ -24,9 +24,13 @@
 * **MapToPosition** ([**QAccelPlot::AxisTickPainter**](classQAccelPlot_1_1AxisTickPainter.md))
 
 
+## r
+
+* **RangeAt** ([**QAccelPlot::Internal::RecordHitIndex**](classQAccelPlot_1_1Internal_1_1RecordHitIndex.md))
+
+
 ## s
 
-* **SpanAt** ([**QAccelPlot::Internal::RecordHitIndex**](classQAccelPlot_1_1Internal_1_1RecordHitIndex.md))
 * **Supports** ([**QAccelPlot::Internal::SeriesEffectList**](classQAccelPlot_1_1Internal_1_1SeriesEffectList.md))
 
 

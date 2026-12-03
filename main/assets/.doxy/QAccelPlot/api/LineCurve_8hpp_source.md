@@ -14,6 +14,7 @@
 //
 #pragma once
 
+#include "QAccelPlot/Range.hpp"
 #include "QAccelPlot/effects/GradientColorTypes.hpp"
 #include "QAccelPlot/linestyles/SolidLine.hpp"
 #include "QAccelPlot/renderers/LineCurveLineRenderer.hpp"
@@ -33,7 +34,6 @@
 
 #include <memory>
 #include <optional>
-#include <utility>
 #include <vector>
 
 namespace QAccelPlot {
@@ -130,7 +130,7 @@ private:
     bool hasGradientEffect() const;
     GradientColorPayload resolveGradientColorPayload() const;
     GradientFillPayload resolveGradientFillPayload() const;
-    std::pair<qreal, qreal> gradientDataRange(Qt::Orientation direction) const;
+    Range gradientDataRange(Qt::Orientation direction) const;
     // The points the running transition fades, as indices into the render data, which leaves out
     // invalid points in NanGapMode::Connect.
     Internal::ItemFade renderedFade() const;

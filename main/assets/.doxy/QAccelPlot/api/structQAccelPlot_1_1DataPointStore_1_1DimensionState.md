@@ -46,7 +46,7 @@ _Scale and viewport of one dimension, as its axis currently shows it._
 | Type | Name |
 | ---: | :--- |
 |  bool | [**logScale**](#variable-logscale)   = `{false}`<br>_Whether the dimension is logarithmic._  |
-|  std::optional&lt; [**Viewport**](structQAccelPlot_1_1DataPointStore_1_1Viewport.md) &gt; | [**viewport**](#variable-viewport)  <br>_The axis viewport, or_ `std::nullopt` _without an axis._ |
+|  std::optional&lt; [**Range**](structQAccelPlot_1_1Range.md) &gt; | [**viewport**](#variable-viewport)  <br>_The axis viewport, or_ `std::nullopt` _without an axis._ |
 
 
 
@@ -116,7 +116,7 @@ bool QAccelPlot::DataPointStore::DimensionState::logScale;
 
 _The axis viewport, or_ `std::nullopt` _without an axis._
 ```C++
-std::optional<Viewport> QAccelPlot::DataPointStore::DimensionState::viewport;
+std::optional<Range> QAccelPlot::DataPointStore::DimensionState::viewport;
 ```
 
 

@@ -28,7 +28,7 @@
         <qualifiedname>QAccelPlot::AxisMapping::span</qualifiedname>
         <initializer>{1.0}</initializer>
         <briefdescription>
-<para>Viewport span in mapped space; negative for an inverted viewport. </para>
+<para>Viewport span in mapped space; negative for a reversed viewport range. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>

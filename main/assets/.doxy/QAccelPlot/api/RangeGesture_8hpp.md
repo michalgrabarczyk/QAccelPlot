@@ -17,6 +17,7 @@
 
 
 
+* `#include "QAccelPlot/Range.hpp"`
 * `#include <QtGlobal>`
 
 
@@ -41,11 +42,6 @@
 | namespace | [**Internal**](namespaceQAccelPlot_1_1Internal.md) <br> |
 
 
-## Classes
-
-| Type | Name |
-| ---: | :--- |
-| struct | [**ValueRange**](structQAccelPlot_1_1Internal_1_1ValueRange.md) <br>_Bounds of an axis viewport or a colormap value range._  |
 
 
 

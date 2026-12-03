@@ -17,12 +17,12 @@
 
 
 
+* `#include "QAccelPlot/Range.hpp"`
 * `#include "QAccelPlot/series/SpatialGrid.hpp"`
 * `#include <QPointF>`
 * `#include <QSizeF>`
 * `#include <functional>`
 * `#include <optional>`
-* `#include <utility>`
 * `#include <vector>`
 
 

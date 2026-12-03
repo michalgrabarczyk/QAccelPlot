@@ -205,8 +205,8 @@
 |  bool | [**isValidCoordinate**](#function-isvalidcoordinate) (double value, bool logScale) noexcept<br> |
 |  bool | [**nearlyEqual**](#function-nearlyequal) (double a, double b, double relativeEpsilon=kNearlyEqualEpsilon, double absoluteEpsilon=0.0) noexcept<br> |
 |  bool | [**nearlyEqualOrBothNaN**](#function-nearlyequalorbothnan) (double a, double b) noexcept<br> |
-|  double | [**renderOriginForViewport**](#function-renderoriginforviewport) (double origin, double viewportMin, double viewportMax) noexcept<br> |
-|  bool | [**renderOriginTooFar**](#function-renderorigintoofar) (double origin, double viewportMin, double viewportMax) noexcept<br> |
+|  double | [**renderOriginForViewport**](#function-renderoriginforviewport) (double origin, const [**Range**](structQAccelPlot_1_1Range.md) & viewport) noexcept<br> |
+|  bool | [**renderOriginTooFar**](#function-renderorigintoofar) (double origin, const [**Range**](structQAccelPlot_1_1Range.md) & viewport) noexcept<br> |
 
 
 
@@ -405,8 +405,7 @@ inline bool QAccelPlot::nearlyEqualOrBothNaN (
 ```C++
 inline double QAccelPlot::renderOriginForViewport (
     double origin,
-    double viewportMin,
-    double viewportMax
+    const Range & viewport
 ) noexcept
 ```
 
@@ -423,8 +422,7 @@ inline double QAccelPlot::renderOriginForViewport (
 ```C++
 inline bool QAccelPlot::renderOriginTooFar (
     double origin,
-    double viewportMin,
-    double viewportMax
+    const Range & viewport
 ) noexcept
 ```
 

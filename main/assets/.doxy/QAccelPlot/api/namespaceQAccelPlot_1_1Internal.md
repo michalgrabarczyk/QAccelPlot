@@ -51,7 +51,7 @@
 | struct | [**GlowStyle**](structQAccelPlot_1_1Internal_1_1GlowStyle.md) <br>_How the shaders draw a_ `Glow` _halo; see shaders/glow.glsl._ |
 | struct | [**GlowUniforms**](structQAccelPlot_1_1Internal_1_1GlowUniforms.md) <br>_The std140 uniform members of a_ `Glow` _halo,_`glowColor` _and_`glowParams` _, at a 16-byte aligned offset._ |
 | struct | [**GrabSize**](structQAccelPlot_1_1Internal_1_1GrabSize.md) <br>_Sizes of one item grab._  |
-| struct | [**GrowViewport**](structQAccelPlot_1_1Internal_1_1GrowViewport.md) <br>_The viewport of the axis items grow along, which places a baseline the axis cannot show._  |
+| struct | [**GrowRange**](structQAccelPlot_1_1Internal_1_1GrowRange.md) <br>_The visible range of the axis items grow along, which places a baseline the axis cannot show._  |
 | struct | [**HeatmapGridDimension**](structQAccelPlot_1_1Internal_1_1HeatmapGridDimension.md) <br>_One dimension of a heatmap grid:_ `count` _cells between the edges_`from` _and_`to` _._ |
 | struct | [**HeatmapShaderMapping**](structQAccelPlot_1_1Internal_1_1HeatmapShaderMapping.md) <br>_How heatmap.frag maps an item-local pixel position_ _p_ _to a fractional cell coordinate along one dimension._ |
 | class | [**HoverIndexBudget**](classQAccelPlot_1_1Internal_1_1HoverIndexBudget.md) <br>_Decides when queried data is worth a hover index._  |
@@ -93,7 +93,6 @@
 | struct | [**TransitionSlots**](structQAccelPlot_1_1Internal_1_1TransitionSlots.md) <br>_Slots a data change animates._  |
 | struct | [**TransitionStep**](structQAccelPlot_1_1Internal_1_1TransitionStep.md) <br>_The state of one slot's transition at the frame._  |
 | struct | [**UnitPrefix**](structQAccelPlot_1_1Internal_1_1UnitPrefix.md) <br>_An SI unit prefix: its output symbol and its power of ten._  |
-| struct | [**ValueRange**](structQAccelPlot_1_1Internal_1_1ValueRange.md) <br>_Bounds of an axis viewport or a colormap value range._  |
 
 
 ## Public Types
@@ -156,7 +155,7 @@
 |  [**GlowUniforms**](structQAccelPlot_1_1Internal_1_1GlowUniforms.md) | [**glowUniforms**](#function-glowuniforms) (const [**GlowStyle**](structQAccelPlot_1_1Internal_1_1GlowStyle.md) & style) <br>_Returns the uniforms that draw_ _style_ _._ |
 |  [**GrabSize**](structQAccelPlot_1_1Internal_1_1GrabSize.md) | [**grabSizeFor**](#function-grabsizefor) (const QSize & pixels, qreal devicePixelRatio) <br>_Returns the grab whose image is closest to_ _pixels_ _in a window at__devicePixelRatio_ _._ |
 |  double | [**growBaseline**](#function-growbaseline) (double baseline, const [**Axis**](classQAccelPlot_1_1Axis.md) \* valueAxis) <br>_Returns the value that items drawn from_ _baseline_ _on__valueAxis_ _grow from._ |
-|  [**GrowViewport**](structQAccelPlot_1_1Internal_1_1GrowViewport.md) | [**growViewport**](#function-growviewport) (const [**Axis**](classQAccelPlot_1_1Axis.md) \* valueAxis) <br>_Returns the viewport of_ _valueAxis_ _that places grow baselines; without an axis, both edges are 0._ |
+|  [**GrowRange**](structQAccelPlot_1_1Internal_1_1GrowRange.md) | [**growRange**](#function-growrange) (const [**Axis**](classQAccelPlot_1_1Axis.md) \* valueAxis) <br>_Returns the visible range of_ _valueAxis_ _that places grow baselines; without an axis, both bounds are 0._ |
 |  bool | [**hoverEnabled**](#function-hoverenabled) () <br>_Returns whether series accept hover events:_ `false` _only when_`QACCELPLOT_HOVER_ENABLED` _is 0._ |
 |  QByteArray | [**imageFormatForPath**](#function-imageformatforpath) (const QString & path) <br>_Returns the lowercase_ `QImageWriter` _format for__path's_ _suffix, or an empty array when none can write it._ |
 |  std::vector&lt; double &gt; | [**interleave**](#function-interleave) (std::initializer\_list&lt; std::reference\_wrapper&lt; const QList&lt; qreal &gt; &gt; &gt; columns) <br>_Interleaves the first values of_ _columns_ _, as many as the shortest column holds, into data points of one value per column._ |
@@ -172,8 +171,8 @@
 |  QString | [**logTickLabel**](#function-logticklabel) (qreal value) <br>_Returns a decade_ _value_ _as a superscript power of ten, such as "10²" or "10⁻³"._ |
 |  int | [**maxTextureSize**](#function-maxtexturesize) (QQuickWindow \* window) <br>_Returns the largest texture width and height, in pixels, that_ _window's_ _GPU supports._ |
 |  QString | [**numericLabel**](#function-numericlabel) (qreal value, qreal tickStep) <br>_Returns_ _value_ _with the decimal places needed to write__tickStep_ _exactly._ |
-|  [**ValueRange**](structQAccelPlot_1_1Internal_1_1ValueRange.md) | [**pannedRange**](#function-pannedrange) (const [**ValueRange**](structQAccelPlot_1_1Internal_1_1ValueRange.md) & range, qreal fraction, bool logarithmic) <br>_Returns_ _range_ _shifted by__fraction_ _of its span; a positive__fraction_ _raises both bounds._ |
-|  double | [**placeGrowBaseline**](#function-placegrowbaseline) (double baseline, const [**GrowViewport**](structQAccelPlot_1_1Internal_1_1GrowViewport.md) & viewport) <br>_Returns the value that items drawn from_ _baseline_ _grow from in__viewport_ _._ |
+|  [**Range**](structQAccelPlot_1_1Range.md) | [**pannedRange**](#function-pannedrange) (const [**Range**](structQAccelPlot_1_1Range.md) & range, qreal fraction, bool logarithmic) <br>_Returns_ _range_ _shifted by__fraction_ _of its span; a positive__fraction_ _moves it toward_`max` _._ |
+|  double | [**placeGrowBaseline**](#function-placegrowbaseline) (double baseline, const [**GrowRange**](structQAccelPlot_1_1Internal_1_1GrowRange.md) & growRange) <br>_Returns the value that items drawn from_ _baseline_ _grow from in__growRange_ _._ |
 |  [**TransitionSlots**](structQAccelPlot_1_1Internal_1_1TransitionSlots.md) | [**plannedSlots**](#function-plannedslots) (int fromCount, int toCount, bool keptChanged, std::optional&lt; TransitionKind &gt; enter, std::optional&lt; TransitionKind &gt; update, std::optional&lt; TransitionKind &gt; exit) <br>_Returns the slots that animate a change from_ _fromCount_ _to__toCount_ _items._ |
 |  [**UnitPrefix**](structQAccelPlot_1_1Internal_1_1UnitPrefix.md) | [**prefixWithExponent**](#function-prefixwithexponent) (int exponent, const QList&lt; [**UnitPrefix**](structQAccelPlot_1_1Internal_1_1UnitPrefix.md) &gt; & prefixes) <br>_Returns the prefix of_ _prefixes_ _whose power of ten is__exponent_ _, or the bare unit when none matches._ |
 |  std::vector&lt; [**GradientStopData**](structQAccelPlot_1_1GradientStopData.md) &gt; | [**readEffectStops**](#function-readeffectstops) (const [**Colormap**](classQAccelPlot_1_1Colormap.md) \* colormap, QObject \* gradient) <br>_Returns the color stops of a gradient effect: the_ _colormap_ _ramp when set, otherwise the stops of the QML_`Gradient` ___gradient_ _._ |
@@ -184,7 +183,7 @@
 |  bool | [**recordFrameDrawn**](#function-recordframedrawn) (const [**RecordFrame**](structQAccelPlot_1_1Internal_1_1RecordFrame.md) & frame, bool & softwareWarned) <br>_Returns whether_ _frame_ _is drawn; warns once through__softwareWarned_ _when the backend cannot run custom shaders._ |
 |  int | [**reservedRecordCount**](#function-reservedrecordcount) (int drawnCount) <br>_Returns how many data points the vertex buffer of a record node holds room for, given_ _drawnCount_ _drawn ones._ |
 |  void | [**resetDataTextureUploadTotals**](#function-resetdatatextureuploadtotals) () <br>_Sets the totals back to zero. Thread-safe._  |
-|  void | [**resolveGradientValueRange**](#function-resolvegradientvaluerange) (Payload & payload, const qreal dataMin, const qreal dataMax) <br>_Fills each unset gradient value bound of_ _payload_ _from [__dataMin_ _,__dataMax_ _]._ |
+|  void | [**resolveGradientValueRange**](#function-resolvegradientvaluerange) (Payload & payload, const [**Range**](structQAccelPlot_1_1Range.md) & dataRange) <br>_Fills each unset gradient value bound of_ _payload_ _from__dataRange_ _._ |
 |  QSizeF | [**rotatedBoundingSize**](#function-rotatedboundingsize) (const QSizeF & size, qreal degrees) <br>_Returns the size of the box that holds_ _size_ _rotated by__degrees_ _._ |
 |  void | [**setImageResolution**](#function-setimageresolution) (QImage & image, qreal dpi) <br>_Sets the resolution stored with_ _image_ _to__dpi_ _dots per inch._ |
 |  std::size\_t | [**shortestLength**](#function-shortestlength) (const Lists &... lists) <br>_Returns the size of the shortest of_ _lists_ _._ |
@@ -206,7 +205,7 @@
 |  QString | [**writeImageFile**](#function-writeimagefile) (const QImage & image, const QString & path, const QByteArray & format, int quality) <br>_Writes_ _image_ _to__path_ _in__format_ _and returns an error message, or an empty string on success._ |
 |  void | [**writeRectUniforms**](#function-writerectuniforms) ([**RectUbo**](structQAccelPlot_1_1Internal_1_1RectUbo.md) & ubo, const QSGMaterialShader::RenderState & state, const [**RectMaterial**](classQAccelPlot_1_1RectMaterial.md) & material) <br>_Fills_ _ubo_ _from__material_ _and the matrix and opacity of the render__state_ _._ |
 |  int | [**writeTransitionFrame**](#function-writetransitionframe) (const [**TransitionFrameInput**](structQAccelPlot_1_1Internal_1_1TransitionFrameInput.md) & input, std::vector&lt; double &gt; & out, [**ItemFade**](structQAccelPlot_1_1Internal_1_1ItemFade.md) & fade) <br>_Writes the frame of_ _input_ _into__out_ _and the items it fades into__fade_ _._ |
-|  [**ValueRange**](structQAccelPlot_1_1Internal_1_1ValueRange.md) | [**zoomedRange**](#function-zoomedrange) (const [**ValueRange**](structQAccelPlot_1_1Internal_1_1ValueRange.md) & range, qreal factor, qreal anchorRatio, bool logarithmic) <br>_Returns_ _range_ _with its span multiplied by__factor_ _, keeping the value at__anchorRatio_ _in place._ |
+|  [**Range**](structQAccelPlot_1_1Range.md) | [**zoomedRange**](#function-zoomedrange) (const [**Range**](structQAccelPlot_1_1Range.md) & range, qreal factor, qreal anchorRatio, bool logarithmic) <br>_Returns_ _range_ _with its span multiplied by__factor_ _, keeping the value at__anchorRatio_ _in place._ |
 
 
 
@@ -753,7 +752,7 @@ double QAccelPlot::Internal::growBaseline (
 
 
 
-It is _baseline_, or the viewport edge the items are drawn from when _valueAxis_ cannot place it: an infinite baseline, or one at or below 0 on a log axis. Without an axis, an infinite baseline gives 0. 
+It is _baseline_, or the visible bound the items are drawn from when _valueAxis_ cannot place it: an infinite baseline, or one at or below 0 on a log axis. Without an axis, an infinite baseline gives 0. 
 
 
         
@@ -763,11 +762,11 @@ It is _baseline_, or the viewport edge the items are drawn from when _valueAxis_
 
 
 
-### function growViewport {#function-growviewport}
+### function growRange {#function-growrange}
 
-_Returns the viewport of_ _valueAxis_ _that places grow baselines; without an axis, both edges are 0._
+_Returns the visible range of_ _valueAxis_ _that places grow baselines; without an axis, both bounds are 0._
 ```C++
-GrowViewport QAccelPlot::Internal::growViewport (
+GrowRange QAccelPlot::Internal::growRange (
     const Axis * valueAxis
 ) 
 ```
@@ -1074,10 +1073,10 @@ Steps 1, 2, 5, and 10 get no decimals, 0.5 and 0.1 get one, 0.25 and 0.05 get tw
 
 ### function pannedRange {#function-pannedrange}
 
-_Returns_ _range_ _shifted by__fraction_ _of its span; a positive__fraction_ _raises both bounds._
+_Returns_ _range_ _shifted by__fraction_ _of its span; a positive__fraction_ _moves it toward_`max` _._
 ```C++
-ValueRange QAccelPlot::Internal::pannedRange (
-    const ValueRange & range,
+Range QAccelPlot::Internal::pannedRange (
+    const Range & range,
     qreal fraction,
     bool logarithmic
 ) 
@@ -1085,7 +1084,7 @@ ValueRange QAccelPlot::Internal::pannedRange (
 
 
 
-With _logarithmic_ set, the shift is applied in `log10` space, so both bounds are scaled by the same ratio. A range that is not positive is shifted linearly instead. Returns _range_ unchanged when a bound would leave the range of a double or both bounds would round to the same value. 
+_range_ may be reversed, as a viewport range on a reversed axis. With _logarithmic_ set, the shift is applied in `log10` space, so both bounds are scaled by the same ratio. A range that is not positive is shifted linearly instead. Returns _range_ unchanged when a bound would leave the range of a double or both bounds would round to the same value. 
 
 
         
@@ -1097,17 +1096,17 @@ With _logarithmic_ set, the shift is applied in `log10` space, so both bounds ar
 
 ### function placeGrowBaseline {#function-placegrowbaseline}
 
-_Returns the value that items drawn from_ _baseline_ _grow from in__viewport_ _._
+_Returns the value that items drawn from_ _baseline_ _grow from in__growRange_ _._
 ```C++
 double QAccelPlot::Internal::placeGrowBaseline (
     double baseline,
-    const GrowViewport & viewport
+    const GrowRange & growRange
 ) 
 ```
 
 
 
-It is _baseline_, or the viewport edge the items are drawn from when the axis cannot place it: an infinite baseline, or one at or below 0 on a log axis. 
+It is _baseline_, or the bound of the visible range the items are drawn from when the axis cannot place it: an infinite baseline, or one at or below 0 on a log axis. 
 
 
         
@@ -1344,13 +1343,12 @@ void QAccelPlot::Internal::resetDataTextureUploadTotals ()
 
 ### function resolveGradientValueRange {#function-resolvegradientvaluerange}
 
-_Fills each unset gradient value bound of_ _payload_ _from [__dataMin_ _,__dataMax_ _]._
+_Fills each unset gradient value bound of_ _payload_ _from__dataRange_ _._
 ```C++
 template<typename Payload>
 void QAccelPlot::Internal::resolveGradientValueRange (
     Payload & payload,
-    const qreal dataMin,
-    const qreal dataMax
+    const Range & dataRange
 ) 
 ```
 
@@ -1808,8 +1806,8 @@ The number of items in the frame.
 
 _Returns_ _range_ _with its span multiplied by__factor_ _, keeping the value at__anchorRatio_ _in place._
 ```C++
-ValueRange QAccelPlot::Internal::zoomedRange (
-    const ValueRange & range,
+Range QAccelPlot::Internal::zoomedRange (
+    const Range & range,
     qreal factor,
     qreal anchorRatio,
     bool logarithmic

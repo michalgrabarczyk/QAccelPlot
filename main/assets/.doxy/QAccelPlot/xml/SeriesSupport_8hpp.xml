@@ -50,7 +50,7 @@
 <codeline lineno="34"><highlight class="normal"></highlight></codeline>
 <codeline lineno="38"><highlight class="normal"></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>assignNonNegative(qreal&amp;<sp/>member,<sp/>qreal<sp/>requested);</highlight></codeline>
 <codeline lineno="39"><highlight class="normal"></highlight></codeline>
-<codeline lineno="41"><highlight class="normal"><ref refid="structQAccelPlot_1_1Internal_1_1GrowViewport" kindref="compound">GrowViewport</ref><sp/>growViewport(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Axis*<sp/>valueAxis);</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"><ref refid="structQAccelPlot_1_1Internal_1_1GrowRange" kindref="compound">GrowRange</ref><sp/>growRange(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Axis*<sp/>valueAxis);</highlight></codeline>
 <codeline lineno="42"><highlight class="normal"></highlight></codeline>
 <codeline lineno="48"><highlight class="normal"></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/>growBaseline(</highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/>baseline,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Axis*<sp/>valueAxis);</highlight></codeline>
 <codeline lineno="49"><highlight class="normal"></highlight></codeline>

@@ -209,7 +209,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/MathUtils.hpp" line="17" column="25" bodyfile="QAccelPlot/src/QAccelPlot/MathUtils.hpp" bodystart="17" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/MathUtils.hpp" line="19" column="25" bodyfile="QAccelPlot/src/QAccelPlot/MathUtils.hpp" bodystart="19" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="func">
@@ -243,7 +243,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/MathUtils.hpp" line="29" column="14" bodyfile="QAccelPlot/src/QAccelPlot/MathUtils.hpp" bodystart="29" bodyend="42"/>
+        <location file="QAccelPlot/src/QAccelPlot/MathUtils.hpp" line="31" column="14" bodyfile="QAccelPlot/src/QAccelPlot/MathUtils.hpp" bodystart="31" bodyend="44"/>
       </memberdef>
       <memberdef kind="function" id="MathUtils_8hpp_1af94fa70ebb0261923f07fdee72216734" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -265,12 +265,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/MathUtils.hpp" line="45" column="14" bodyfile="QAccelPlot/src/QAccelPlot/MathUtils.hpp" bodystart="45" bodyend="48"/>
+        <location file="QAccelPlot/src/QAccelPlot/MathUtils.hpp" line="47" column="14" bodyfile="QAccelPlot/src/QAccelPlot/MathUtils.hpp" bodystart="47" bodyend="50"/>
       </memberdef>
-      <memberdef kind="function" id="MathUtils_8hpp_1ac7d165e0f8ddf211fb2c68747273729f" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="MathUtils_8hpp_1ace8e41c61983a1e2374864ad3e366d55" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
         <definition>bool QAccelPlot::renderOriginTooFar</definition>
-        <argsstring>(double origin, double viewportMin, double viewportMax) noexcept</argsstring>
+        <argsstring>(double origin, const Range &amp;viewport) noexcept</argsstring>
         <name>renderOriginTooFar</name>
         <qualifiedname>QAccelPlot::renderOriginTooFar</qualifiedname>
         <param>
@@ -278,12 +278,8 @@
           <declname>origin</declname>
         </param>
         <param>
-          <type>double</type>
-          <declname>viewportMin</declname>
-        </param>
-        <param>
-          <type>double</type>
-          <declname>viewportMax</declname>
+          <type>const <ref refid="structQAccelPlot_1_1Range" kindref="compound">Range</ref> &amp;</type>
+          <declname>viewport</declname>
         </param>
         <briefdescription>
         </briefdescription>
@@ -291,12 +287,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/MathUtils.hpp" line="54" column="14" bodyfile="QAccelPlot/src/QAccelPlot/MathUtils.hpp" bodystart="54" bodyend="63"/>
+        <location file="QAccelPlot/src/QAccelPlot/MathUtils.hpp" line="56" column="14" bodyfile="QAccelPlot/src/QAccelPlot/MathUtils.hpp" bodystart="56" bodyend="65"/>
       </memberdef>
-      <memberdef kind="function" id="MathUtils_8hpp_1a5904761cbbca38652885b7d0369c7285" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="MathUtils_8hpp_1a66536cd205927b27d1ff32a9b7d4ea96" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>double</type>
         <definition>double QAccelPlot::renderOriginForViewport</definition>
-        <argsstring>(double origin, double viewportMin, double viewportMax) noexcept</argsstring>
+        <argsstring>(double origin, const Range &amp;viewport) noexcept</argsstring>
         <name>renderOriginForViewport</name>
         <qualifiedname>QAccelPlot::renderOriginForViewport</qualifiedname>
         <param>
@@ -304,12 +300,8 @@
           <declname>origin</declname>
         </param>
         <param>
-          <type>double</type>
-          <declname>viewportMin</declname>
-        </param>
-        <param>
-          <type>double</type>
-          <declname>viewportMax</declname>
+          <type>const <ref refid="structQAccelPlot_1_1Range" kindref="compound">Range</ref> &amp;</type>
+          <declname>viewport</declname>
         </param>
         <briefdescription>
         </briefdescription>
@@ -317,7 +309,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/MathUtils.hpp" line="66" column="16" bodyfile="QAccelPlot/src/QAccelPlot/MathUtils.hpp" bodystart="66" bodyend="69"/>
+        <location file="QAccelPlot/src/QAccelPlot/MathUtils.hpp" line="68" column="16" bodyfile="QAccelPlot/src/QAccelPlot/MathUtils.hpp" bodystart="68" bodyend="71"/>
       </memberdef>
       <memberdef kind="function" id="MathUtils_8hpp_1a68c9b795539efc827a6a56ee9abc8045" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -339,7 +331,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/MathUtils.hpp" line="80" column="14" bodyfile="QAccelPlot/src/QAccelPlot/MathUtils.hpp" bodystart="80" bodyend="83"/>
+        <location file="QAccelPlot/src/QAccelPlot/MathUtils.hpp" line="82" column="14" bodyfile="QAccelPlot/src/QAccelPlot/MathUtils.hpp" bodystart="82" bodyend="85"/>
       </memberdef>
       <memberdef kind="function" id="CurveRendererParams_8hpp_1a3259b2558bbbb60bb5e2994cba4d0b12" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>bool</type>

@@ -43,7 +43,7 @@
         <qualifiedname>QAccelPlot::Internal::RecordHitIndex::Query::overhang</qualifiedname>
         <initializer>{0.0}</initializer>
         <briefdescription>
-<para>Pixels a drawn record reaches past its span, such as half its minimum width. </para>
+<para>Pixels a drawn record reaches past its range, such as half its minimum width. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>

@@ -1825,10 +1825,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#function-growviewport" class="md-nav__link">
+  <a href="#function-growrange" class="md-nav__link">
     <span class="md-ellipsis">
       
-        function growViewport
+        function growRange
       
     </span>
   </a>
@@ -2467,7 +2467,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">struct</td>
-<td style="text-align: left;"><a href="../structQAccelPlot_1_1Internal_1_1GrowViewport/"><strong>GrowViewport</strong></a> <br><em>The viewport of the axis items grow along, which places a baseline the axis cannot show.</em></td>
+<td style="text-align: left;"><a href="../structQAccelPlot_1_1Internal_1_1GrowRange/"><strong>GrowRange</strong></a> <br><em>The visible range of the axis items grow along, which places a baseline the axis cannot show.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">struct</td>
@@ -2633,10 +2633,6 @@
 <td style="text-align: right;">struct</td>
 <td style="text-align: left;"><a href="../structQAccelPlot_1_1Internal_1_1UnitPrefix/"><strong>UnitPrefix</strong></a> <br><em>An SI unit prefix: its output symbol and its power of ten.</em></td>
 </tr>
-<tr>
-<td style="text-align: right;">struct</td>
-<td style="text-align: left;"><a href="../structQAccelPlot_1_1Internal_1_1ValueRange/"><strong>ValueRange</strong></a> <br><em>Bounds of an axis viewport or a colormap value range.</em></td>
-</tr>
 </tbody>
 </table>
 <h2 id="public-types">Public Types<a class="headerlink" href="#public-types" title="Permanent link">&para;</a></h2>
@@ -2783,8 +2779,8 @@
 <td style="text-align: left;"><a href="#function-growbaseline"><strong>growBaseline</strong></a> (double baseline, const <a href="../classQAccelPlot_1_1Axis/"><strong>Axis</strong></a> * valueAxis) <br><em>Returns the value that items drawn from</em> <em>baseline</em> <em>on__valueAxis</em> <em>grow from.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="../structQAccelPlot_1_1Internal_1_1GrowViewport/"><strong>GrowViewport</strong></a></td>
-<td style="text-align: left;"><a href="#function-growviewport"><strong>growViewport</strong></a> (const <a href="../classQAccelPlot_1_1Axis/"><strong>Axis</strong></a> * valueAxis) <br><em>Returns the viewport of</em> <em>valueAxis</em> <em>that places grow baselines; without an axis, both edges are 0.</em></td>
+<td style="text-align: right;"><a href="../structQAccelPlot_1_1Internal_1_1GrowRange/"><strong>GrowRange</strong></a></td>
+<td style="text-align: left;"><a href="#function-growrange"><strong>growRange</strong></a> (const <a href="../classQAccelPlot_1_1Axis/"><strong>Axis</strong></a> * valueAxis) <br><em>Returns the visible range of</em> <em>valueAxis</em> <em>that places grow baselines; without an axis, both bounds are 0.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">bool</td>
@@ -2847,12 +2843,12 @@
 <td style="text-align: left;"><a href="#function-numericlabel"><strong>numericLabel</strong></a> (qreal value, qreal tickStep) <br><em>Returns</em> <em>value</em> <em>with the decimal places needed to write__tickStep</em> <em>exactly.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="../structQAccelPlot_1_1Internal_1_1ValueRange/"><strong>ValueRange</strong></a></td>
-<td style="text-align: left;"><a href="#function-pannedrange"><strong>pannedRange</strong></a> (const <a href="../structQAccelPlot_1_1Internal_1_1ValueRange/"><strong>ValueRange</strong></a> &amp; range, qreal fraction, bool logarithmic) <br><em>Returns</em> <em>range</em> <em>shifted by__fraction</em> <em>of its span; a positive__fraction</em> <em>raises both bounds.</em></td>
+<td style="text-align: right;"><a href="../structQAccelPlot_1_1Range/"><strong>Range</strong></a></td>
+<td style="text-align: left;"><a href="#function-pannedrange"><strong>pannedRange</strong></a> (const <a href="../structQAccelPlot_1_1Range/"><strong>Range</strong></a> &amp; range, qreal fraction, bool logarithmic) <br><em>Returns</em> <em>range</em> <em>shifted by__fraction</em> <em>of its span; a positive__fraction</em> <em>moves it toward</em><code>max</code> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">double</td>
-<td style="text-align: left;"><a href="#function-placegrowbaseline"><strong>placeGrowBaseline</strong></a> (double baseline, const <a href="../structQAccelPlot_1_1Internal_1_1GrowViewport/"><strong>GrowViewport</strong></a> &amp; viewport) <br><em>Returns the value that items drawn from</em> <em>baseline</em> <em>grow from in__viewport</em> <em>.</em></td>
+<td style="text-align: left;"><a href="#function-placegrowbaseline"><strong>placeGrowBaseline</strong></a> (double baseline, const <a href="../structQAccelPlot_1_1Internal_1_1GrowRange/"><strong>GrowRange</strong></a> &amp; growRange) <br><em>Returns the value that items drawn from</em> <em>baseline</em> <em>grow from in__growRange</em> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;"><a href="../structQAccelPlot_1_1Internal_1_1TransitionSlots/"><strong>TransitionSlots</strong></a></td>
@@ -2896,7 +2892,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-resolvegradientvaluerange"><strong>resolveGradientValueRange</strong></a> (Payload &amp; payload, const qreal dataMin, const qreal dataMax) <br><em>Fills each unset gradient value bound of</em> <em>payload</em> _from [_<em>dataMin</em> _,_<em>dataMax</em> <em>].</em></td>
+<td style="text-align: left;"><a href="#function-resolvegradientvaluerange"><strong>resolveGradientValueRange</strong></a> (Payload &amp; payload, const <a href="../structQAccelPlot_1_1Range/"><strong>Range</strong></a> &amp; dataRange) <br><em>Fills each unset gradient value bound of</em> <em>payload</em> <em>from__dataRange</em> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">QSizeF</td>
@@ -2983,8 +2979,8 @@
 <td style="text-align: left;"><a href="#function-writetransitionframe"><strong>writeTransitionFrame</strong></a> (const <a href="../structQAccelPlot_1_1Internal_1_1TransitionFrameInput/"><strong>TransitionFrameInput</strong></a> &amp; input, std::vector&lt; double &gt; &amp; out, <a href="../structQAccelPlot_1_1Internal_1_1ItemFade/"><strong>ItemFade</strong></a> &amp; fade) <br><em>Writes the frame of</em> <em>input</em> <em>into__out</em> <em>and the items it fades into__fade</em> <em>.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="../structQAccelPlot_1_1Internal_1_1ValueRange/"><strong>ValueRange</strong></a></td>
-<td style="text-align: left;"><a href="#function-zoomedrange"><strong>zoomedRange</strong></a> (const <a href="../structQAccelPlot_1_1Internal_1_1ValueRange/"><strong>ValueRange</strong></a> &amp; range, qreal factor, qreal anchorRatio, bool logarithmic) <br><em>Returns</em> <em>range</em> <em>with its span multiplied by__factor</em> <em>, keeping the value at__anchorRatio</em> <em>in place.</em></td>
+<td style="text-align: right;"><a href="../structQAccelPlot_1_1Range/"><strong>Range</strong></a></td>
+<td style="text-align: left;"><a href="#function-zoomedrange"><strong>zoomedRange</strong></a> (const <a href="../structQAccelPlot_1_1Range/"><strong>Range</strong></a> &amp; range, qreal factor, qreal anchorRatio, bool logarithmic) <br><em>Returns</em> <em>range</em> <em>with its span multiplied by__factor</em> <em>, keeping the value at__anchorRatio</em> <em>in place.</em></td>
 </tr>
 </tbody>
 </table>
@@ -3228,12 +3224,12 @@
 <a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Axis</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">valueAxis</span>
 <a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
-<p>It is <em>baseline</em>, or the viewport edge the items are drawn from when <em>valueAxis</em> cannot place it: an infinite baseline, or one at or below 0 on a log axis. Without an axis, an infinite baseline gives 0. </p>
+<p>It is <em>baseline</em>, or the visible bound the items are drawn from when <em>valueAxis</em> cannot place it: an infinite baseline, or one at or below 0 on a log axis. Without an axis, an infinite baseline gives 0. </p>
 <hr>
 
-<h3 id="function-growviewport">function growViewport<a class="headerlink" href="#function-growviewport" title="Permanent link">&para;</a></h3>
-<p><em>Returns the viewport of</em> <em>valueAxis</em> <em>that places grow baselines; without an axis, both edges are 0.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="n">GrowViewport</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">growViewport</span><span class="w"> </span><span class="p">(</span>
+<h3 id="function-growrange">function growRange<a class="headerlink" href="#function-growrange" title="Permanent link">&para;</a></h3>
+<p><em>Returns the visible range of</em> <em>valueAxis</em> <em>that places grow baselines; without an axis, both bounds are 0.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="n">GrowRange</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">growRange</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Axis</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">valueAxis</span>
 <a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
@@ -3379,24 +3375,24 @@
 <hr>
 
 <h3 id="function-pannedrange">function pannedRange<a class="headerlink" href="#function-pannedrange" title="Permanent link">&para;</a></h3>
-<p><em>Returns</em> <em>range</em> <em>shifted by__fraction</em> <em>of its span; a positive__fraction</em> <em>raises both bounds.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-44-1" name="__codelineno-44-1" href="#__codelineno-44-1"></a><span class="n">ValueRange</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">pannedRange</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-44-2" name="__codelineno-44-2" href="#__codelineno-44-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ValueRange</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">range</span><span class="p">,</span>
+<p><em>Returns</em> <em>range</em> <em>shifted by__fraction</em> <em>of its span; a positive__fraction</em> <em>moves it toward</em><code>max</code> <em>.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-44-1" name="__codelineno-44-1" href="#__codelineno-44-1"></a><span class="n">Range</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">pannedRange</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-44-2" name="__codelineno-44-2" href="#__codelineno-44-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Range</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">range</span><span class="p">,</span>
 <a id="__codelineno-44-3" name="__codelineno-44-3" href="#__codelineno-44-3"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">fraction</span><span class="p">,</span>
 <a id="__codelineno-44-4" name="__codelineno-44-4" href="#__codelineno-44-4"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">logarithmic</span>
 <a id="__codelineno-44-5" name="__codelineno-44-5" href="#__codelineno-44-5"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
-<p>With <em>logarithmic</em> set, the shift is applied in <code>log10</code> space, so both bounds are scaled by the same ratio. A range that is not positive is shifted linearly instead. Returns <em>range</em> unchanged when a bound would leave the range of a double or both bounds would round to the same value. </p>
+<p><em>range</em> may be reversed, as a viewport range on a reversed axis. With <em>logarithmic</em> set, the shift is applied in <code>log10</code> space, so both bounds are scaled by the same ratio. A range that is not positive is shifted linearly instead. Returns <em>range</em> unchanged when a bound would leave the range of a double or both bounds would round to the same value. </p>
 <hr>
 
 <h3 id="function-placegrowbaseline">function placeGrowBaseline<a class="headerlink" href="#function-placegrowbaseline" title="Permanent link">&para;</a></h3>
-<p><em>Returns the value that items drawn from</em> <em>baseline</em> <em>grow from in__viewport</em> <em>.</em>
+<p><em>Returns the value that items drawn from</em> <em>baseline</em> <em>grow from in__growRange</em> <em>.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a><span class="kt">double</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">placeGrowBaseline</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-45-2" name="__codelineno-45-2" href="#__codelineno-45-2"></a><span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">baseline</span><span class="p">,</span>
-<a id="__codelineno-45-3" name="__codelineno-45-3" href="#__codelineno-45-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">GrowViewport</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">viewport</span>
+<a id="__codelineno-45-3" name="__codelineno-45-3" href="#__codelineno-45-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">GrowRange</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">growRange</span>
 <a id="__codelineno-45-4" name="__codelineno-45-4" href="#__codelineno-45-4"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
-<p>It is <em>baseline</em>, or the viewport edge the items are drawn from when the axis cannot place it: an infinite baseline, or one at or below 0 on a log axis. </p>
+<p>It is <em>baseline</em>, or the bound of the visible range the items are drawn from when the axis cannot place it: an infinite baseline, or one at or below 0 on a log axis. </p>
 <hr>
 
 <h3 id="function-plannedslots">function plannedSlots<a class="headerlink" href="#function-plannedslots" title="Permanent link">&para;</a></h3>
@@ -3501,13 +3497,12 @@
 <hr>
 
 <h3 id="function-resolvegradientvaluerange">function resolveGradientValueRange<a class="headerlink" href="#function-resolvegradientvaluerange" title="Permanent link">&para;</a></h3>
-<p><em>Fills each unset gradient value bound of</em> <em>payload</em> _from [_<em>dataMin</em> _,_<em>dataMax</em> <em>].</em>
+<p><em>Fills each unset gradient value bound of</em> <em>payload</em> <em>from__dataRange</em> <em>.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-56-1" name="__codelineno-56-1" href="#__codelineno-56-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Payload</span><span class="o">&gt;</span>
 <a id="__codelineno-56-2" name="__codelineno-56-2" href="#__codelineno-56-2"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">resolveGradientValueRange</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-56-3" name="__codelineno-56-3" href="#__codelineno-56-3"></a><span class="w">    </span><span class="n">Payload</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">payload</span><span class="p">,</span>
-<a id="__codelineno-56-4" name="__codelineno-56-4" href="#__codelineno-56-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">qreal</span><span class="w"> </span><span class="n">dataMin</span><span class="p">,</span>
-<a id="__codelineno-56-5" name="__codelineno-56-5" href="#__codelineno-56-5"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">qreal</span><span class="w"> </span><span class="n">dataMax</span>
-<a id="__codelineno-56-6" name="__codelineno-56-6" href="#__codelineno-56-6"></a><span class="p">)</span><span class="w"> </span>
+<a id="__codelineno-56-4" name="__codelineno-56-4" href="#__codelineno-56-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Range</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">dataRange</span>
+<a id="__codelineno-56-5" name="__codelineno-56-5" href="#__codelineno-56-5"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
 <p>A set bound is kept. An unset bound stops at the set one, so a bound beyond the data makes a step instead of reversing the ramp. </p>
 <hr>
@@ -3728,8 +3723,8 @@
 
 <h3 id="function-zoomedrange">function zoomedRange<a class="headerlink" href="#function-zoomedrange" title="Permanent link">&para;</a></h3>
 <p><em>Returns</em> <em>range</em> <em>with its span multiplied by__factor</em> <em>, keeping the value at__anchorRatio</em> <em>in place.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-78-1" name="__codelineno-78-1" href="#__codelineno-78-1"></a><span class="n">ValueRange</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">zoomedRange</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-78-2" name="__codelineno-78-2" href="#__codelineno-78-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ValueRange</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">range</span><span class="p">,</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-78-1" name="__codelineno-78-1" href="#__codelineno-78-1"></a><span class="n">Range</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">zoomedRange</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-78-2" name="__codelineno-78-2" href="#__codelineno-78-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Range</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">range</span><span class="p">,</span>
 <a id="__codelineno-78-3" name="__codelineno-78-3" href="#__codelineno-78-3"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">factor</span><span class="p">,</span>
 <a id="__codelineno-78-4" name="__codelineno-78-4" href="#__codelineno-78-4"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">anchorRatio</span><span class="p">,</span>
 <a id="__codelineno-78-5" name="__codelineno-78-5" href="#__codelineno-78-5"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">logarithmic</span>

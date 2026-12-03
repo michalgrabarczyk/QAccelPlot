@@ -11,13 +11,13 @@
         <name>min</name>
         <qualifiedname>QAccelPlot::Range::min</qualifiedname>
         <briefdescription>
-<para>Smallest value. </para>
+<para>Value at the start of the range; the smallest unless the range is reversed. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/Range.hpp" line="16" column="12" bodyfile="QAccelPlot/src/QAccelPlot/Range.hpp" bodystart="16" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/Range.hpp" line="17" column="12" bodyfile="QAccelPlot/src/QAccelPlot/Range.hpp" bodystart="17" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structQAccelPlot_1_1Range_1ac1f669fb75ed38c1e9131809bd87b74e" prot="public" static="no" mutable="no">
         <type>double</type>
@@ -26,22 +26,22 @@
         <name>max</name>
         <qualifiedname>QAccelPlot::Range::max</qualifiedname>
         <briefdescription>
-<para>Largest value. </para>
+<para>Value at the end of the range; the largest unless the range is reversed. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/Range.hpp" line="17" column="12" bodyfile="QAccelPlot/src/QAccelPlot/Range.hpp" bodystart="17" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/Range.hpp" line="18" column="12" bodyfile="QAccelPlot/src/QAccelPlot/Range.hpp" bodystart="18" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
 <para>Interval of values along one dimension, from <computeroutput>min</computeroutput> to <computeroutput>max</computeroutput>. </para>
     </briefdescription>
     <detaileddescription>
-<para>Ordered: <computeroutput>min</computeroutput> is never above <computeroutput>max</computeroutput>. A data range is one use of it. </para>
+<para>A range is reversed when <computeroutput>min</computeroutput> is above <computeroutput>max</computeroutput>, as the viewport range of a reversed axis. Where a range comes from decides whether it can be reversed: a data range never is. </para>
     </detaileddescription>
-    <location file="QAccelPlot/src/QAccelPlot/Range.hpp" line="15" column="1" bodyfile="QAccelPlot/src/QAccelPlot/Range.hpp" bodystart="15" bodyend="18"/>
+    <location file="QAccelPlot/src/QAccelPlot/Range.hpp" line="16" column="1" bodyfile="QAccelPlot/src/QAccelPlot/Range.hpp" bodystart="16" bodyend="19"/>
     <listofallmembers>
       <member refid="structQAccelPlot_1_1Range_1ac1f669fb75ed38c1e9131809bd87b74e" prot="public" virt="non-virtual"><scope>QAccelPlot::Range</scope><name>max</name></member>
       <member refid="structQAccelPlot_1_1Range_1adc7d67ca08e9a32978318e490dc6465c" prot="public" virt="non-virtual"><scope>QAccelPlot::Range</scope><name>min</name></member>

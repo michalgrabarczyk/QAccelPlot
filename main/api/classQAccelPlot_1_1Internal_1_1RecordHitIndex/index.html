@@ -1483,10 +1483,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#typedef-spanat" class="md-nav__link">
+  <a href="#typedef-rangeat" class="md-nav__link">
     <span class="md-ellipsis">
       
-        typedef SpanAt
+        typedef RangeAt
       
     </span>
   </a>
@@ -1611,8 +1611,8 @@
 <td style="text-align: left;"><a href="#typedef-distance"><strong>Distance</strong></a>  <br><em>Returns the pixel distance from the query position to record</em> <em>index</em> <em>, or nullopt when it is not drawn.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">typedef std::function&lt; std::optional&lt; std::pair&lt; double, double &gt; &gt;(int index)&gt;</td>
-<td style="text-align: left;"><a href="#typedef-spanat"><strong>SpanAt</strong></a>  <br><em>Returns record</em> <em>index's</em> <em>(min, max) span along the position axis, or nullopt when it has none.</em></td>
+<td style="text-align: right;">typedef std::function&lt; std::optional&lt; <a href="../structQAccelPlot_1_1Range/"><strong>Range</strong></a> &gt;(int index)&gt;</td>
+<td style="text-align: left;"><a href="#typedef-rangeat"><strong>RangeAt</strong></a>  <br><em>Returns record</em> <em>index's</em> <em>range along the position axis, or nullopt when it has none.</em></td>
 </tr>
 </tbody>
 </table>
@@ -1627,11 +1627,11 @@
 <tbody>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-build"><strong>build</strong></a> (int count, Qt::Orientation positionAxis, const <a href="./#typedef-spanat"><strong>SpanAt</strong></a> &amp; spanAt) <br><em>Rebuilds the spans of</em> <em>count</em> <em>records along__positionAxis</em> <em>from__spanAt</em> <em>.</em></td>
+<td style="text-align: left;"><a href="#function-build"><strong>build</strong></a> (int count, Qt::Orientation positionAxis, const <a href="./#typedef-rangeat"><strong>RangeAt</strong></a> &amp; rangeAt) <br><em>Rebuilds the ranges of</em> <em>count</em> <em>records along__positionAxis</em> <em>from__rangeAt</em> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-invalidate"><strong>invalidate</strong></a> () <br><em>Marks the spans out of date.</em></td>
+<td style="text-align: left;"><a href="#function-invalidate"><strong>invalidate</strong></a> () <br><em>Marks the ranges out of date.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">int</td>
@@ -1639,12 +1639,12 @@
 </tr>
 <tr>
 <td style="text-align: right;">bool</td>
-<td style="text-align: left;"><a href="#function-valid"><strong>valid</strong></a> () const<br><em>Returns</em> <code>true</code> <em>while the spans are up to date.</em></td>
+<td style="text-align: left;"><a href="#function-valid"><strong>valid</strong></a> () const<br><em>Returns</em> <code>true</code> <em>while the ranges are up to date.</em></td>
 </tr>
 </tbody>
 </table>
 <h2 id="detailed-description">Detailed Description<a class="headerlink" href="#detailed-description" title="Permanent link">&para;</a></h2>
-<p>A spatial grid of the records' data spans along their position axis narrows the candidates, and a pixel distance test picks among them. The spans are rebuilt lazily after <code>invalidate()</code>. </p>
+<p>A spatial grid of the records' data ranges along their position axis narrows the candidates, and a pixel distance test picks among them. The ranges are rebuilt lazily after <code>invalidate()</code>. </p>
 <h2 id="public-types-documentation">Public Types Documentation<a class="headerlink" href="#public-types-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="typedef-distance">typedef Distance<a class="headerlink" href="#typedef-distance" title="Permanent link">&para;</a></h3>
 <p><em>Returns the pixel distance from the query position to record</em> <em>index</em> <em>, or nullopt when it is not drawn.</em>
@@ -1652,25 +1652,25 @@
 </code></pre></div></p>
 <hr>
 
-<h3 id="typedef-spanat">typedef SpanAt<a class="headerlink" href="#typedef-spanat" title="Permanent link">&para;</a></h3>
-<p><em>Returns record</em> <em>index's</em> <em>(min, max) span along the position axis, or nullopt when it has none.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">using</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">RecordHitIndex</span><span class="o">::</span><span class="n">SpanAt</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">pair</span><span class="o">&lt;</span><span class="kt">double</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="o">&gt;&gt;</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">index</span><span class="p">)</span><span class="o">&gt;</span><span class="p">;</span>
+<h3 id="typedef-rangeat">typedef RangeAt<a class="headerlink" href="#typedef-rangeat" title="Permanent link">&para;</a></h3>
+<p><em>Returns record</em> <em>index's</em> <em>range along the position axis, or nullopt when it has none.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">using</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">RecordHitIndex</span><span class="o">::</span><span class="n">RangeAt</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="n">Range</span><span class="o">&gt;</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">index</span><span class="p">)</span><span class="o">&gt;</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 <h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-build">function build<a class="headerlink" href="#function-build" title="Permanent link">&para;</a></h3>
-<p><em>Rebuilds the spans of</em> <em>count</em> <em>records along__positionAxis</em> <em>from__spanAt</em> <em>.</em>
+<p><em>Rebuilds the ranges of</em> <em>count</em> <em>records along__positionAxis</em> <em>from__rangeAt</em> <em>.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">RecordHitIndex</span><span class="o">::</span><span class="n">build</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">count</span><span class="p">,</span>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="n">Qt</span><span class="o">::</span><span class="n">Orientation</span><span class="w"> </span><span class="n">positionAxis</span><span class="p">,</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">SpanAt</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">spanAt</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">RangeAt</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">rangeAt</span>
 <a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
 <p>Only the position axis is indexed. Records such as candles often reach across much of the other axis, which would push them past the grid's per-rectangle cell limit into its linear scan; the pixel distance test covers that axis instead. </p>
 <hr>
 
 <h3 id="function-invalidate">function invalidate<a class="headerlink" href="#function-invalidate" title="Permanent link">&para;</a></h3>
-<p><em>Marks the spans out of date.</em> 
+<p><em>Marks the ranges out of date.</em> 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">RecordHitIndex</span><span class="o">::</span><span class="n">invalidate</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
 </code></pre></div></p>
 <hr>
@@ -1689,7 +1689,7 @@
 <hr>
 
 <h3 id="function-valid">function valid<a class="headerlink" href="#function-valid" title="Permanent link">&para;</a></h3>
-<p><em>Returns</em> <code>true</code> <em>while the spans are up to date.</em>
+<p><em>Returns</em> <code>true</code> <em>while the ranges are up to date.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">RecordHitIndex</span><span class="o">::</span><span class="n">valid</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>

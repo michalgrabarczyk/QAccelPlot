@@ -54,7 +54,6 @@
 | struct | [**Layout**](structQAccelPlot_1_1DataPointStore_1_1Layout.md) <br>_Shape of a data point._  |
 | struct | [**Ranges**](structQAccelPlot_1_1DataPointStore_1_1Ranges.md) <br>[_**Ranges**_](structQAccelPlot_1_1DataPointStore_1_1Ranges.md) _in both dimensions; a dimension without a valid coordinate has none._ |
 | struct | [**View**](structQAccelPlot_1_1DataPointStore_1_1View.md) <br>_Read-only view over interleaved data points in float or double precision._  |
-| struct | [**Viewport**](structQAccelPlot_1_1DataPointStore_1_1Viewport.md) <br>_Visible range of one dimension._  |
 
 
 

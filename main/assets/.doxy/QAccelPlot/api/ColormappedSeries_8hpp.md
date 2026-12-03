@@ -17,6 +17,7 @@
 
 
 
+* `#include "QAccelPlot/Range.hpp"`
 * `#include "QAccelPlot/effects/Colormap.hpp"`
 * `#include "QAccelPlot/effects/GradientColorTypes.hpp"`
 * `#include "QAccelPlot/series/PlotSeries.hpp"`
@@ -24,7 +25,7 @@
 * `#include <QMetaObject>`
 * `#include <QPointer>`
 * `#include <cstddef>`
-* `#include <limits>`
+* `#include <optional>`
 * `#include <vector>`
 
 

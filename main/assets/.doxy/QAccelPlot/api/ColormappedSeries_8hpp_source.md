@@ -14,6 +14,7 @@
 //
 #pragma once
 
+#include "QAccelPlot/Range.hpp"
 #include "QAccelPlot/effects/Colormap.hpp"
 #include "QAccelPlot/effects/GradientColorTypes.hpp"
 #include "QAccelPlot/series/PlotSeries.hpp"
@@ -23,7 +24,7 @@
 #include <QPointer>
 
 #include <cstddef>
-#include <limits>
+#include <optional>
 #include <vector>
 
 namespace QAccelPlot {
@@ -57,14 +58,11 @@ protected:
         void include(double value);
         void include(const float* values, std::size_t count, std::size_t stride = 1);
 
-        [[nodiscard]] bool isEmpty() const;
-        [[nodiscard]] double min() const;
-        [[nodiscard]] double max() const;
+        [[nodiscard]] std::optional<Range> range() const;
 
     private:
         double lowest_;
-        double min_{std::numeric_limits<double>::max()};
-        double max_{std::numeric_limits<double>::lowest()};
+        RangeAccumulator values_;
     };
 
     ColormappedSeries(DataPointStore::Layout layout, DataPointWording wording, QQuickItem* parent);

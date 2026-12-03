@@ -1550,9 +1550,9 @@
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="215" column="25"/>
       </memberdef>
-      <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1a58128cbaede9eae5e069f04373741063" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type>std::pair&lt; qreal, qreal &gt;</type>
-        <definition>std::pair&lt; qreal, qreal &gt; QAccelPlot::LineCurve::gradientDataRange</definition>
+      <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1a4c7f22a438b02f6918bb2634e1305abc" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structQAccelPlot_1_1Range" kindref="compound">Range</ref></type>
+        <definition>Range QAccelPlot::LineCurve::gradientDataRange</definition>
         <argsstring>(Qt::Orientation direction) const</argsstring>
         <name>gradientDataRange</name>
         <qualifiedname>QAccelPlot::LineCurve::gradientDataRange</qualifiedname>
@@ -1566,7 +1566,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="216" column="15"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="216" column="11"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1a2f31eaea1349c0b147c05c5e70146c30" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="structQAccelPlot_1_1Internal_1_1ItemFade" kindref="compound">Internal::ItemFade</ref></type>
@@ -1950,7 +1950,7 @@
       <member refid="classQAccelPlot_1_1LineCurve_1a304e3f9be82a9fea7cb84b0c55068d9c" prot="public" virt="non-virtual"><scope>QAccelPlot::LineCurve</scope><name>gaps</name></member>
       <member refid="classQAccelPlot_1_1LineCurve_1a7e81c6340766beef529e410f693f1337" prot="public" virt="non-virtual"><scope>QAccelPlot::LineCurve</scope><name>gaps</name></member>
       <member refid="classQAccelPlot_1_1LineCurve_1a0cea9b141c185d364d04d73e37aee689" prot="private" virt="non-virtual"><scope>QAccelPlot::LineCurve</scope><name>gaps_</name></member>
-      <member refid="classQAccelPlot_1_1LineCurve_1a58128cbaede9eae5e069f04373741063" prot="private" virt="non-virtual"><scope>QAccelPlot::LineCurve</scope><name>gradientDataRange</name></member>
+      <member refid="classQAccelPlot_1_1LineCurve_1a4c7f22a438b02f6918bb2634e1305abc" prot="private" virt="non-virtual"><scope>QAccelPlot::LineCurve</scope><name>gradientDataRange</name></member>
       <member refid="classQAccelPlot_1_1LineCurve_1aeb78384844d07268e0a6ef032f1f2071" prot="private" virt="non-virtual"><scope>QAccelPlot::LineCurve</scope><name>hasGradientEffect</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a2d17eca751f181d61dab1ad6ab95936c" prot="public" virt="non-virtual"><scope>QAccelPlot::LineCurve</scope><name>hovered</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a1edf0373b587b3f3373048e4d0b707ed" prot="public" virt="non-virtual"><scope>QAccelPlot::LineCurve</scope><name>hovered</name></member>

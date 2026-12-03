@@ -3,7 +3,6 @@
   <compounddef id="namespaceQAccelPlot_1_1Internal" kind="namespace" language="C++">
     <compoundname>QAccelPlot::Internal</compoundname>
     <innerclass refid="structQAccelPlot_1_1Internal_1_1AxisLabelLayoutParams" prot="public">QAccelPlot::Internal::AxisLabelLayoutParams</innerclass>
-    <innerclass refid="structQAccelPlot_1_1Internal_1_1ValueRange" prot="public">QAccelPlot::Internal::ValueRange</innerclass>
     <innerclass refid="structQAccelPlot_1_1Internal_1_1LogGradientMapping" prot="public">QAccelPlot::Internal::LogGradientMapping</innerclass>
     <innerclass refid="structQAccelPlot_1_1Internal_1_1GrabSize" prot="public">QAccelPlot::Internal::GrabSize</innerclass>
     <innerclass refid="classQAccelPlot_1_1Internal_1_1ScopedPaintedItemTextures" prot="public">QAccelPlot::Internal::ScopedPaintedItemTextures</innerclass>
@@ -44,7 +43,7 @@
     <innerclass refid="classQAccelPlot_1_1Internal_1_1StoreTransition" prot="public">QAccelPlot::Internal::StoreTransition</innerclass>
     <innerclass refid="structQAccelPlot_1_1Internal_1_1OpacitySegment" prot="public">QAccelPlot::Internal::OpacitySegment</innerclass>
     <innerclass refid="classQAccelPlot_1_1Internal_1_1OpacityTimeline" prot="public">QAccelPlot::Internal::OpacityTimeline</innerclass>
-    <innerclass refid="structQAccelPlot_1_1Internal_1_1GrowViewport" prot="public">QAccelPlot::Internal::GrowViewport</innerclass>
+    <innerclass refid="structQAccelPlot_1_1Internal_1_1GrowRange" prot="public">QAccelPlot::Internal::GrowRange</innerclass>
     <innerclass refid="structQAccelPlot_1_1Internal_1_1TransitionLayout" prot="public">QAccelPlot::Internal::TransitionLayout</innerclass>
     <innerclass refid="structQAccelPlot_1_1Internal_1_1TransitionStep" prot="public">QAccelPlot::Internal::TransitionStep</innerclass>
     <innerclass refid="structQAccelPlot_1_1Internal_1_1ItemTiming" prot="public">QAccelPlot::Internal::ItemTiming</innerclass>
@@ -154,7 +153,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/transitions/internal/TransitionFrame.hpp" line="20" column="1" bodyfile="QAccelPlot/src/QAccelPlot/transitions/internal/TransitionFrame.hpp" bodystart="20" bodyend="24"/>
+        <location file="QAccelPlot/src/QAccelPlot/transitions/internal/TransitionFrame.hpp" line="21" column="1" bodyfile="QAccelPlot/src/QAccelPlot/transitions/internal/TransitionFrame.hpp" bodystart="21" bodyend="25"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="var">
@@ -283,14 +282,14 @@
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/axis/internal/AxisLabelLayout.hpp" line="33" column="10" declfile="QAccelPlot/src/QAccelPlot/axis/internal/AxisLabelLayout.hpp" declline="33" declcolumn="10"/>
       </memberdef>
-      <memberdef kind="function" id="RangeGesture_8hpp_1a390751056142cf5002a19cd6b5dd9741" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="structQAccelPlot_1_1Internal_1_1ValueRange" kindref="compound">ValueRange</ref></type>
-        <definition>ValueRange QAccelPlot::Internal::pannedRange</definition>
-        <argsstring>(const ValueRange &amp;range, qreal fraction, bool logarithmic)</argsstring>
+      <memberdef kind="function" id="RangeGesture_8hpp_1a430aa1e21bf4a7d577b3669dd096e461" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structQAccelPlot_1_1Range" kindref="compound">Range</ref></type>
+        <definition>Range QAccelPlot::Internal::pannedRange</definition>
+        <argsstring>(const Range &amp;range, qreal fraction, bool logarithmic)</argsstring>
         <name>pannedRange</name>
         <qualifiedname>QAccelPlot::Internal::pannedRange</qualifiedname>
         <param>
-          <type>const <ref refid="structQAccelPlot_1_1Internal_1_1ValueRange" kindref="compound">ValueRange</ref> &amp;</type>
+          <type>const <ref refid="structQAccelPlot_1_1Range" kindref="compound">Range</ref> &amp;</type>
           <declname>range</declname>
         </param>
         <param>
@@ -302,23 +301,23 @@
           <declname>logarithmic</declname>
         </param>
         <briefdescription>
-<para>Returns <emphasis>range</emphasis> shifted by <emphasis>fraction</emphasis> of its span; a positive <emphasis>fraction</emphasis> raises both bounds. </para>
+<para>Returns <emphasis>range</emphasis> shifted by <emphasis>fraction</emphasis> of its span; a positive <emphasis>fraction</emphasis> moves it toward <computeroutput>max</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
-<para>With <emphasis>logarithmic</emphasis> set, the shift is applied in <computeroutput>log10</computeroutput> space, so both bounds are scaled by the same ratio. A range that is not positive is shifted linearly instead. Returns <emphasis>range</emphasis> unchanged when a bound would leave the range of a double or both bounds would round to the same value. </para>
+<para><emphasis>range</emphasis> may be reversed, as a viewport range on a reversed axis. With <emphasis>logarithmic</emphasis> set, the shift is applied in <computeroutput>log10</computeroutput> space, so both bounds are scaled by the same ratio. A range that is not positive is shifted linearly instead. Returns <emphasis>range</emphasis> unchanged when a bound would leave the range of a double or both bounds would round to the same value. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/internal/RangeGesture.hpp" line="23" column="13" declfile="QAccelPlot/src/QAccelPlot/axis/internal/RangeGesture.hpp" declline="23" declcolumn="13"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/internal/RangeGesture.hpp" line="19" column="8" declfile="QAccelPlot/src/QAccelPlot/axis/internal/RangeGesture.hpp" declline="19" declcolumn="8"/>
       </memberdef>
-      <memberdef kind="function" id="RangeGesture_8hpp_1a4a90cd70f2514e64a984dae98d06a599" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="structQAccelPlot_1_1Internal_1_1ValueRange" kindref="compound">ValueRange</ref></type>
-        <definition>ValueRange QAccelPlot::Internal::zoomedRange</definition>
-        <argsstring>(const ValueRange &amp;range, qreal factor, qreal anchorRatio, bool logarithmic)</argsstring>
+      <memberdef kind="function" id="RangeGesture_8hpp_1a1a0d4eb7e7d585143585b61c10f6cee2" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structQAccelPlot_1_1Range" kindref="compound">Range</ref></type>
+        <definition>Range QAccelPlot::Internal::zoomedRange</definition>
+        <argsstring>(const Range &amp;range, qreal factor, qreal anchorRatio, bool logarithmic)</argsstring>
         <name>zoomedRange</name>
         <qualifiedname>QAccelPlot::Internal::zoomedRange</qualifiedname>
         <param>
-          <type>const <ref refid="structQAccelPlot_1_1Internal_1_1ValueRange" kindref="compound">ValueRange</ref> &amp;</type>
+          <type>const <ref refid="structQAccelPlot_1_1Range" kindref="compound">Range</ref> &amp;</type>
           <declname>range</declname>
         </param>
         <param>
@@ -341,7 +340,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/internal/RangeGesture.hpp" line="33" column="13" declfile="QAccelPlot/src/QAccelPlot/axis/internal/RangeGesture.hpp" declline="33" declcolumn="13"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/internal/RangeGesture.hpp" line="29" column="8" declfile="QAccelPlot/src/QAccelPlot/axis/internal/RangeGesture.hpp" declline="29" declcolumn="8"/>
       </memberdef>
       <memberdef kind="function" id="RangeGesture_8hpp_1aa1295e38cb274d582f872c75a35b71ae" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>qreal</type>
@@ -370,7 +369,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/internal/RangeGesture.hpp" line="40" column="8" declfile="QAccelPlot/src/QAccelPlot/axis/internal/RangeGesture.hpp" declline="40" declcolumn="8"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/internal/RangeGesture.hpp" line="36" column="8" declfile="QAccelPlot/src/QAccelPlot/axis/internal/RangeGesture.hpp" declline="36" declcolumn="8"/>
       </memberdef>
       <memberdef kind="function" id="GradientCoordinates_8hpp_1a907205ac8db2acffaec9c03653ef6528" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>std::optional&lt; qreal &gt;</type>
@@ -389,7 +388,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/effects/internal/GradientCoordinates.hpp" line="17" column="22" bodyfile="QAccelPlot/src/QAccelPlot/effects/internal/GradientCoordinates.hpp" bodystart="17" bodyend="20"/>
+        <location file="QAccelPlot/src/QAccelPlot/effects/internal/GradientCoordinates.hpp" line="18" column="22" bodyfile="QAccelPlot/src/QAccelPlot/effects/internal/GradientCoordinates.hpp" bodystart="18" bodyend="21"/>
       </memberdef>
       <memberdef kind="function" id="GradientCoordinates_8hpp_1a3b3bc1ac97af93601982a97032c2e7c8" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>float</type>
@@ -421,7 +420,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/effects/internal/GradientCoordinates.hpp" line="28" column="14" bodyfile="QAccelPlot/src/QAccelPlot/effects/internal/GradientCoordinates.hpp" bodystart="28" bodyend="35"/>
+        <location file="QAccelPlot/src/QAccelPlot/effects/internal/GradientCoordinates.hpp" line="29" column="14" bodyfile="QAccelPlot/src/QAccelPlot/effects/internal/GradientCoordinates.hpp" bodystart="29" bodyend="36"/>
       </memberdef>
       <memberdef kind="function" id="GradientCoordinates_8hpp_1a32b04da6b71d3c08205356d87dacc1e4" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="structQAccelPlot_1_1Internal_1_1LogGradientMapping" kindref="compound">LogGradientMapping</ref></type>
@@ -448,7 +447,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/effects/internal/GradientCoordinates.hpp" line="45" column="27" bodyfile="QAccelPlot/src/QAccelPlot/effects/internal/GradientCoordinates.hpp" bodystart="45" bodyend="51"/>
+        <location file="QAccelPlot/src/QAccelPlot/effects/internal/GradientCoordinates.hpp" line="46" column="27" bodyfile="QAccelPlot/src/QAccelPlot/effects/internal/GradientCoordinates.hpp" bodystart="46" bodyend="52"/>
       </memberdef>
       <memberdef kind="function" id="GradientCoordinates_8hpp_1a60d4aa7c3c1383da7a96c3c036f70b6a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>float</type>
@@ -471,9 +470,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/effects/internal/GradientCoordinates.hpp" line="54" column="14" bodyfile="QAccelPlot/src/QAccelPlot/effects/internal/GradientCoordinates.hpp" bodystart="54" bodyend="57"/>
+        <location file="QAccelPlot/src/QAccelPlot/effects/internal/GradientCoordinates.hpp" line="55" column="14" bodyfile="QAccelPlot/src/QAccelPlot/effects/internal/GradientCoordinates.hpp" bodystart="55" bodyend="58"/>
       </memberdef>
-      <memberdef kind="function" id="GradientCoordinates_8hpp_1a6a40c20d9671161eb1b0636d4deafd3d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="GradientCoordinates_8hpp_1ab315c97ad38fcd0e00e4709be8f960f6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>typename Payload</type>
@@ -481,7 +480,7 @@
         </templateparamlist>
         <type>void</type>
         <definition>void QAccelPlot::Internal::resolveGradientValueRange</definition>
-        <argsstring>(Payload &amp;payload, const qreal dataMin, const qreal dataMax)</argsstring>
+        <argsstring>(Payload &amp;payload, const Range &amp;dataRange)</argsstring>
         <name>resolveGradientValueRange</name>
         <qualifiedname>QAccelPlot::Internal::resolveGradientValueRange</qualifiedname>
         <param>
@@ -489,22 +488,18 @@
           <declname>payload</declname>
         </param>
         <param>
-          <type>const qreal</type>
-          <declname>dataMin</declname>
-        </param>
-        <param>
-          <type>const qreal</type>
-          <declname>dataMax</declname>
+          <type>const <ref refid="structQAccelPlot_1_1Range" kindref="compound">Range</ref> &amp;</type>
+          <declname>dataRange</declname>
         </param>
         <briefdescription>
-<para>Fills each unset gradient value bound of <emphasis>payload</emphasis> from [<emphasis>dataMin</emphasis>, <emphasis>dataMax</emphasis>]. </para>
+<para>Fills each unset gradient value bound of <emphasis>payload</emphasis> from <emphasis>dataRange</emphasis>. </para>
         </briefdescription>
         <detaileddescription>
 <para>A set bound is kept. An unset bound stops at the set one, so a bound beyond the data makes a step instead of reversing the ramp. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/effects/internal/GradientCoordinates.hpp" line="63" column="18" bodyfile="QAccelPlot/src/QAccelPlot/effects/internal/GradientCoordinates.hpp" bodystart="63" bodyend="69"/>
+        <location file="QAccelPlot/src/QAccelPlot/effects/internal/GradientCoordinates.hpp" line="64" column="18" bodyfile="QAccelPlot/src/QAccelPlot/effects/internal/GradientCoordinates.hpp" bodystart="64" bodyend="70"/>
       </memberdef>
       <memberdef kind="function" id="GradientStops_8hpp_1aadc01434de65429e54993a942b277f2e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; <ref refid="structQAccelPlot_1_1GradientStopData" kindref="compound">GradientStopData</ref> &gt;</type>
@@ -1661,24 +1656,24 @@
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/series/internal/SeriesSupport.hpp" line="38" column="6" declfile="QAccelPlot/src/QAccelPlot/series/internal/SeriesSupport.hpp" declline="38" declcolumn="6"/>
       </memberdef>
-      <memberdef kind="function" id="SeriesSupport_8hpp_1ae0d3157a533e0d97e23a2829017f80c6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="structQAccelPlot_1_1Internal_1_1GrowViewport" kindref="compound">GrowViewport</ref></type>
-        <definition>GrowViewport QAccelPlot::Internal::growViewport</definition>
+      <memberdef kind="function" id="SeriesSupport_8hpp_1a92ef4b729e607389356b8505ee1e88b5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structQAccelPlot_1_1Internal_1_1GrowRange" kindref="compound">GrowRange</ref></type>
+        <definition>GrowRange QAccelPlot::Internal::growRange</definition>
         <argsstring>(const Axis *valueAxis)</argsstring>
-        <name>growViewport</name>
-        <qualifiedname>QAccelPlot::Internal::growViewport</qualifiedname>
+        <name>growRange</name>
+        <qualifiedname>QAccelPlot::Internal::growRange</qualifiedname>
         <param>
           <type>const <ref refid="classQAccelPlot_1_1Axis" kindref="compound">Axis</ref> *</type>
           <declname>valueAxis</declname>
         </param>
         <briefdescription>
-<para>Returns the viewport of <emphasis>valueAxis</emphasis> that places grow baselines; without an axis, both edges are 0. </para>
+<para>Returns the visible range of <emphasis>valueAxis</emphasis> that places grow baselines; without an axis, both bounds are 0. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/internal/SeriesSupport.hpp" line="41" column="14" declfile="QAccelPlot/src/QAccelPlot/series/internal/SeriesSupport.hpp" declline="41" declcolumn="14"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/SeriesSupport.hpp" line="41" column="11" declfile="QAccelPlot/src/QAccelPlot/series/internal/SeriesSupport.hpp" declline="41" declcolumn="11"/>
       </memberdef>
       <memberdef kind="function" id="SeriesSupport_8hpp_1a4415b1f9588a64676a5ce8c4726806d0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>double</type>
@@ -1698,7 +1693,7 @@
 <para>Returns the value that items drawn from <emphasis>baseline</emphasis> on <emphasis>valueAxis</emphasis> grow from. </para>
         </briefdescription>
         <detaileddescription>
-<para>It is <emphasis>baseline</emphasis>, or the viewport edge the items are drawn from when <emphasis>valueAxis</emphasis> cannot place it: an infinite baseline, or one at or below 0 on a log axis. Without an axis, an infinite baseline gives 0. </para>
+<para>It is <emphasis>baseline</emphasis>, or the visible bound the items are drawn from when <emphasis>valueAxis</emphasis> cannot place it: an infinite baseline, or one at or below 0 on a log axis. Without an axis, an infinite baseline gives 0. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
@@ -1846,10 +1841,10 @@
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/transitions/internal/OpacityAnimations.hpp" line="24" column="17" declfile="QAccelPlot/src/QAccelPlot/transitions/internal/OpacityAnimations.hpp" declline="24" declcolumn="17"/>
       </memberdef>
-      <memberdef kind="function" id="TransitionFrame_8hpp_1ab83af445244128d79d05b9802c67e6a0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="TransitionFrame_8hpp_1a5138a4e21e5c1f0946f400581bd70b56" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>double</type>
         <definition>double QAccelPlot::Internal::placeGrowBaseline</definition>
-        <argsstring>(double baseline, const GrowViewport &amp;viewport)</argsstring>
+        <argsstring>(double baseline, const GrowRange &amp;growRange)</argsstring>
         <name>placeGrowBaseline</name>
         <qualifiedname>QAccelPlot::Internal::placeGrowBaseline</qualifiedname>
         <param>
@@ -1857,14 +1852,14 @@
           <declname>baseline</declname>
         </param>
         <param>
-          <type>const <ref refid="structQAccelPlot_1_1Internal_1_1GrowViewport" kindref="compound">GrowViewport</ref> &amp;</type>
-          <declname>viewport</declname>
+          <type>const <ref refid="structQAccelPlot_1_1Internal_1_1GrowRange" kindref="compound">GrowRange</ref> &amp;</type>
+          <declname>growRange</declname>
         </param>
         <briefdescription>
-<para>Returns the value that items drawn from <emphasis>baseline</emphasis> grow from in <emphasis>viewport</emphasis>. </para>
+<para>Returns the value that items drawn from <emphasis>baseline</emphasis> grow from in <emphasis>growRange</emphasis>. </para>
         </briefdescription>
         <detaileddescription>
-<para>It is <emphasis>baseline</emphasis>, or the viewport edge the items are drawn from when the axis cannot place it: an infinite baseline, or one at or below 0 on a log axis. </para>
+<para>It is <emphasis>baseline</emphasis>, or the bound of the visible range the items are drawn from when the axis cannot place it: an infinite baseline, or one at or below 0 on a log axis. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>

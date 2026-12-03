@@ -108,7 +108,6 @@
 ([**QAccelPlot**](namespaceQAccelPlot.md))
 * [**DataPointWording**](structQAccelPlot_1_1PlotSeries_1_1DataPointWording.md)
 ([**QAccelPlot::PlotSeries**](classQAccelPlot_1_1PlotSeries.md))
-* [**DataRange**](structQAccelPlot_1_1Axis_1_1DataRange.md)
 * [**DataRanges**](structQAccelPlot_1_1PlotSeries_1_1DataRanges.md)
 ([**QAccelPlot::PlotSeries**](classQAccelPlot_1_1PlotSeries.md))
 * [**DataRangeSource**](structQAccelPlot_1_1Axis_1_1DataRangeSource.md)
@@ -185,10 +184,10 @@
 * [**GridLineCollectionParams**](structQAccelPlot_1_1GridNode_1_1GridLineCollectionParams.md)
 * [**GridNode**](classQAccelPlot_1_1GridNode.md)
 ([**QAccelPlot**](namespaceQAccelPlot.md))
+* [**GrowRange**](structQAccelPlot_1_1Internal_1_1GrowRange.md)
+([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * [**GrowTransition**](classQAccelPlot_1_1GrowTransition.md)
 ([**QAccelPlot**](namespaceQAccelPlot.md))
-* [**GrowViewport**](structQAccelPlot_1_1Internal_1_1GrowViewport.md)
-([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 
 
 ## h
@@ -426,7 +425,6 @@
 ([**QAccelPlot**](namespaceQAccelPlot.md))
 * [**SourceInspection**](classQAccelPlot_1_1Internal_1_1SourceInspection.md)
 ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
-* [**Span**](structQAccelPlot_1_1BandSeries_1_1Span.md)
 * [**SpatialGrid**](classQAccelPlot_1_1SpatialGrid.md)
 ([**QAccelPlot**](namespaceQAccelPlot.md))
 * [**StoreTransition**](classQAccelPlot_1_1Internal_1_1StoreTransition.md)
@@ -475,14 +473,10 @@
 
 ## v
 
-* [**ValueRange**](structQAccelPlot_1_1Internal_1_1ValueRange.md)
-([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * [**Vertex**](structQAccelPlot_1_1BandMaterial_1_1Vertex.md)
 ([**QAccelPlot::BandMaterial**](classQAccelPlot_1_1BandMaterial.md))
 * [**Vertex**](structQAccelPlot_1_1Internal_1_1RectVertexCache_1_1Vertex.md)
 * [**View**](structQAccelPlot_1_1DataPointStore_1_1View.md)
-([**QAccelPlot::DataPointStore**](classQAccelPlot_1_1DataPointStore.md))
-* [**Viewport**](structQAccelPlot_1_1DataPointStore_1_1Viewport.md)
 ([**QAccelPlot::DataPointStore**](classQAccelPlot_1_1DataPointStore.md))
 
 

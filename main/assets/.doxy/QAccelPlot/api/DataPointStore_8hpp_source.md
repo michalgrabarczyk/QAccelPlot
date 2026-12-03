@@ -40,14 +40,9 @@ public:
         int attributeCount{0}; 
     };
 
-    struct Viewport {
-        double min; 
-        double max; 
-    };
-
     struct DimensionState {
-        bool logScale{false};             
-        std::optional<Viewport> viewport; 
+        bool logScale{false};          
+        std::optional<Range> viewport; 
     };
 
     struct Ranges {

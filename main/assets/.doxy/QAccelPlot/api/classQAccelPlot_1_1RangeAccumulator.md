@@ -65,7 +65,7 @@ _Collects values into the_ `Range` _that covers them._[More...](#detailed-descri
 |   | [**RangeAccumulator**](#function-rangeaccumulator-22) (const std::optional&lt; [**Range**](structQAccelPlot_1_1Range.md) &gt; & initial) <br>_Creates an accumulator holding_ _initial_ _;_`std::nullopt` _makes it empty._ |
 |  void | [**include**](#function-include-12) (double value) <br>_Widens the range to include_ _value_ _; NaN leaves it unchanged._ |
 |  void | [**include**](#function-include-22) (const std::optional&lt; [**Range**](structQAccelPlot_1_1Range.md) &gt; & other) <br>_Widens the range to cover_ _other_ _;_`std::nullopt` _leaves it unchanged._ |
-|  std::optional&lt; [**Range**](structQAccelPlot_1_1Range.md) &gt; | [**range**](#function-range) () const<br>_Returns the range of the values included so far, or_ `std::nullopt` _when there are none._ |
+|  std::optional&lt; [**Range**](structQAccelPlot_1_1Range.md) &gt; | [**range**](#function-range) () const<br>_Returns the range of the values included so far, never reversed, or_ `std::nullopt` _when there are none._ |
 
 
 
@@ -175,7 +175,7 @@ inline void QAccelPlot::RangeAccumulator::include (
 
 ### function range {#function-range}
 
-_Returns the range of the values included so far, or_ `std::nullopt` _when there are none._
+_Returns the range of the values included so far, never reversed, or_ `std::nullopt` _when there are none._
 ```C++
 inline std::optional< Range > QAccelPlot::RangeAccumulator::range () const
 ```

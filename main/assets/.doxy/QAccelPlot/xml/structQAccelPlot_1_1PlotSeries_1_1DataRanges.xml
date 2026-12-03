@@ -39,7 +39,7 @@
 <para>Ranges of a series in both dimensions. </para>
     </briefdescription>
     <detaileddescription>
-<para>A dimension without a valid coordinate is unset; a range that is not finite or not ordered counts as unset. </para>
+<para>A dimension without a valid coordinate is unset; a range that is not finite or is reversed counts as unset. </para>
     </detaileddescription>
     <location file="QAccelPlot/src/QAccelPlot/series/PlotSeries.hpp" line="373" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/PlotSeries.hpp" bodystart="373" bodyend="376"/>
     <listofallmembers>

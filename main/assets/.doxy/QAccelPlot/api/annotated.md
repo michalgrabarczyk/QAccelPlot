@@ -48,7 +48,6 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
         * **struct** [**Layout**](structQAccelPlot_1_1DataPointStore_1_1Layout.md) _Shape of a data point._     
         * **struct** [**Ranges**](structQAccelPlot_1_1DataPointStore_1_1Ranges.md) [_**Ranges**_](structQAccelPlot_1_1DataPointStore_1_1Ranges.md) _in both dimensions; a dimension without a valid coordinate has none._    
         * **struct** [**View**](structQAccelPlot_1_1DataPointStore_1_1View.md) _Read-only view over interleaved data points in float or double precision._     
-        * **struct** [**Viewport**](structQAccelPlot_1_1DataPointStore_1_1Viewport.md) _Visible range of one dimension._     
     * **class** [**DataTexture**](classQAccelPlot_1_1DataTexture.md) _Series data uploaded to the GPU as an RGBA8888 texture, one float per texel._     
     * **class** [**DataTextureMaterial**](classQAccelPlot_1_1DataTextureMaterial.md) _Base QSGMaterial that samples series data from a_ `DataTexture` _and exposes shared shader uniforms._    
     * **class** [**DataTransition**](classQAccelPlot_1_1DataTransition.md) _Abstract base class for animated data transitions on plot series._     
@@ -94,7 +93,7 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
         * **struct** [**GlowStyle**](structQAccelPlot_1_1Internal_1_1GlowStyle.md) _How the shaders draw a_ `Glow` _halo; see shaders/glow.glsl._    
         * **struct** [**GlowUniforms**](structQAccelPlot_1_1Internal_1_1GlowUniforms.md) _The std140 uniform members of a_ `Glow` _halo,_`glowColor` _and_`glowParams` _, at a 16-byte aligned offset._    
         * **struct** [**GrabSize**](structQAccelPlot_1_1Internal_1_1GrabSize.md) _Sizes of one item grab._     
-        * **struct** [**GrowViewport**](structQAccelPlot_1_1Internal_1_1GrowViewport.md) _The viewport of the axis items grow along, which places a baseline the axis cannot show._     
+        * **struct** [**GrowRange**](structQAccelPlot_1_1Internal_1_1GrowRange.md) _The visible range of the axis items grow along, which places a baseline the axis cannot show._     
         * **struct** [**HeatmapGridDimension**](structQAccelPlot_1_1Internal_1_1HeatmapGridDimension.md) _One dimension of a heatmap grid:_ `count` _cells between the edges_`from` _and_`to` _._    
         * **struct** [**HeatmapShaderMapping**](structQAccelPlot_1_1Internal_1_1HeatmapShaderMapping.md) _How heatmap.frag maps an item-local pixel position_ _p_ _to a fractional cell coordinate along one dimension._    
         * **class** [**HoverIndexBudget**](classQAccelPlot_1_1Internal_1_1HoverIndexBudget.md) _Decides when queried data is worth a hover index._     
@@ -140,7 +139,6 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
         * **struct** [**TransitionSlots**](structQAccelPlot_1_1Internal_1_1TransitionSlots.md) _Slots a data change animates._     
         * **struct** [**TransitionStep**](structQAccelPlot_1_1Internal_1_1TransitionStep.md) _The state of one slot's transition at the frame._     
         * **struct** [**UnitPrefix**](structQAccelPlot_1_1Internal_1_1UnitPrefix.md) _An SI unit prefix: its output symbol and its power of ten._     
-        * **struct** [**ValueRange**](structQAccelPlot_1_1Internal_1_1ValueRange.md) _Bounds of an axis viewport or a colormap value range._     
     * **struct** [**LegendEntry**](structQAccelPlot_1_1LegendEntry.md) _How a legend draws one row of a series: its label, symbol, color, line, and marker._     
     * **class** [**LegendModel**](classQAccelPlot_1_1LegendModel.md) _List model of the legend entries of a list of series._     
     * **class** [**LineCurve**](classQAccelPlot_1_1LineCurve.md) _A hardware-accelerated QML item that renders a 2D line curve with optional markers, dashing, and gradient effects._     
@@ -198,11 +196,9 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
     * **struct** [**TickSetLabels**](structQAccelPlot_1_1TickSetLabels.md) _The text a formatter returns for a_ `TickSet` _._    
     * **class** [**TransitionRunner**](classQAccelPlot_1_1TransitionRunner.md) _Runs the enter, update, and exit transitions of one item, such as a custom series._     
     * **class** [**UnitTickLabelFormatter**](classQAccelPlot_1_1UnitTickLabelFormatter.md) _Numeric tick label formatter that writes the tick labels in a unit with an automatic SI unit prefix._     
-* **struct** [**DataRange**](structQAccelPlot_1_1Axis_1_1DataRange.md)     
 * **struct** [**DataRangeSource**](structQAccelPlot_1_1Axis_1_1DataRangeSource.md)     
 * **struct** [**ArcLengthScale**](structQAccelPlot_1_1BandEdgeRenderer_1_1ArcLengthScale.md)     
 * **struct** [**RenderView**](structQAccelPlot_1_1BandSeries_1_1RenderView.md)     
-* **struct** [**Span**](structQAccelPlot_1_1BandSeries_1_1Span.md)     
 * **struct** [**BarRanges**](structQAccelPlot_1_1BarSeries_1_1BarRanges.md)     
 * **struct** [**Bars**](structQAccelPlot_1_1BarSeries_1_1Bars.md)     
 * **struct** [**AutoSpacing**](structQAccelPlot_1_1CandlestickSeries_1_1AutoSpacing.md)     

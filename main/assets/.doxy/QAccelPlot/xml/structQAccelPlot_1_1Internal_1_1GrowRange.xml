@@ -1,0 +1,64 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structQAccelPlot_1_1Internal_1_1GrowRange" kind="struct" language="C++" prot="public">
+    <compoundname>QAccelPlot::Internal::GrowRange</compoundname>
+    <includes local="no">TransitionFrame.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1GrowRange_1a44980a4947b15693352cc4666de310a0" prot="public" static="no" mutable="no">
+        <type><ref refid="structQAccelPlot_1_1Range" kindref="compound">Range</ref></type>
+        <definition>Range QAccelPlot::Internal::GrowRange::range</definition>
+        <argsstring></argsstring>
+        <name>range</name>
+        <qualifiedname>QAccelPlot::Internal::GrowRange::range</qualifiedname>
+        <initializer>{0.0, 0.0}</initializer>
+        <briefdescription>
+<para>Visible range of the axis, whichever way the axis runs. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/transitions/internal/TransitionFrame.hpp" line="29" column="11" bodyfile="QAccelPlot/src/QAccelPlot/transitions/internal/TransitionFrame.hpp" bodystart="29" bodyend="29"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1GrowRange_1a61321c81fe49dd425b7cef9676a06b7a" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool QAccelPlot::Internal::GrowRange::logScale</definition>
+        <argsstring></argsstring>
+        <name>logScale</name>
+        <qualifiedname>QAccelPlot::Internal::GrowRange::logScale</qualifiedname>
+        <initializer>{false}</initializer>
+        <briefdescription>
+<para>The axis is logarithmic. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/transitions/internal/TransitionFrame.hpp" line="30" column="10" bodyfile="QAccelPlot/src/QAccelPlot/transitions/internal/TransitionFrame.hpp" bodystart="30" bodyend="30"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>The visible range of the axis items grow along, which places a baseline the axis cannot show. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>QAccelPlot::Internal::GrowRange</label>
+        <link refid="structQAccelPlot_1_1Internal_1_1GrowRange"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>range</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>QAccelPlot::Range</label>
+        <link refid="structQAccelPlot_1_1Range"/>
+      </node>
+    </collaborationgraph>
+    <location file="QAccelPlot/src/QAccelPlot/transitions/internal/TransitionFrame.hpp" line="28" column="1" bodyfile="QAccelPlot/src/QAccelPlot/transitions/internal/TransitionFrame.hpp" bodystart="28" bodyend="31"/>
+    <listofallmembers>
+      <member refid="structQAccelPlot_1_1Internal_1_1GrowRange_1a61321c81fe49dd425b7cef9676a06b7a" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::GrowRange</scope><name>logScale</name></member>
+      <member refid="structQAccelPlot_1_1Internal_1_1GrowRange_1a44980a4947b15693352cc4666de310a0" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::GrowRange</scope><name>range</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -64,9 +64,7 @@ _Smallest and largest color value the colormap can map, which unset bounds resol
 |   | [**ColorValueRange**](#function-colorvaluerange) (bool logScale) <br>_Creates an empty range for a colormap that is logarithmic when_ _logScale_ _is set._ |
 |  void | [**include**](#function-include-12) (double value) <br>_Widens the range to_ _value_ _when the colormap can map it._ |
 |  void | [**include**](#function-include-22) (const float \* values, std::size\_t count, std::size\_t stride=1) <br>_Widens the range to each of_ _count_ _values,__stride_ _floats apart from__values_ _on._ |
-|  bool | [**isEmpty**](#function-isempty) () const<br>_Returns whether no value was included that the colormap can map._  |
-|  double | [**max**](#function-max) () const<br>_Returns the largest included value; only meaningful while not_ `isEmpty()` _._ |
-|  double | [**min**](#function-min) () const<br>_Returns the smallest included value; only meaningful while not_ `isEmpty()` _._ |
+|  std::optional&lt; [**Range**](structQAccelPlot_1_1Range.md) &gt; | [**range**](#function-range) () const<br>_Returns the range of the included values, or_ `std::nullopt` _when the colormap could map none._ |
 
 
 
@@ -165,41 +163,11 @@ Use it for values stored in one array: it scans them without a call per value.
 
 
 
-### function isEmpty {#function-isempty}
+### function range {#function-range}
 
-_Returns whether no value was included that the colormap can map._ 
+_Returns the range of the included values, or_ `std::nullopt` _when the colormap could map none._
 ```C++
-bool QAccelPlot::ColormappedSeries::ColorValueRange::isEmpty () const
-```
-
-
-
-
-<hr>
-
-
-
-
-### function max {#function-max}
-
-_Returns the largest included value; only meaningful while not_ `isEmpty()` _._
-```C++
-double QAccelPlot::ColormappedSeries::ColorValueRange::max () const
-```
-
-
-
-
-<hr>
-
-
-
-
-### function min {#function-min}
-
-_Returns the smallest included value; only meaningful while not_ `isEmpty()` _._
-```C++
-double QAccelPlot::ColormappedSeries::ColorValueRange::min () const
+std::optional< Range > QAccelPlot::ColormappedSeries::ColorValueRange::range () const
 ```
 
 

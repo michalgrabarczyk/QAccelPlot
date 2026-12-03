@@ -1483,32 +1483,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#function-isempty" class="md-nav__link">
+  <a href="#function-range" class="md-nav__link">
     <span class="md-ellipsis">
       
-        function isEmpty
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#function-max" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        function max
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#function-min" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        function min
+        function range
       
     </span>
   </a>
@@ -1565,16 +1543,8 @@
 <td style="text-align: left;"><a href="#function-include-22"><strong>include</strong></a> (const float * values, std::size_t count, std::size_t stride=1) <br><em>Widens the range to each of</em> <em>count</em> _values,_<em>stride</em> <em>floats apart from__values</em> <em>on.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">bool</td>
-<td style="text-align: left;"><a href="#function-isempty"><strong>isEmpty</strong></a> () const<br><em>Returns whether no value was included that the colormap can map.</em></td>
-</tr>
-<tr>
-<td style="text-align: right;">double</td>
-<td style="text-align: left;"><a href="#function-max"><strong>max</strong></a> () const<br><em>Returns the largest included value; only meaningful while not</em> <code>isEmpty()</code> <em>.</em></td>
-</tr>
-<tr>
-<td style="text-align: right;">double</td>
-<td style="text-align: left;"><a href="#function-min"><strong>min</strong></a> () const<br><em>Returns the smallest included value; only meaningful while not</em> <code>isEmpty()</code> <em>.</em></td>
+<td style="text-align: right;">std::optional&lt; <a href="../structQAccelPlot_1_1Range/"><strong>Range</strong></a> &gt;</td>
+<td style="text-align: left;"><a href="#function-range"><strong>range</strong></a> () const<br><em>Returns the range of the included values, or</em> <code>std::nullopt</code> <em>when the colormap could map none.</em></td>
 </tr>
 </tbody>
 </table>
@@ -1608,21 +1578,9 @@
 <p>Use it for values stored in one array: it scans them without a call per value. </p>
 <hr>
 
-<h3 id="function-isempty">function isEmpty<a class="headerlink" href="#function-isempty" title="Permanent link">&para;</a></h3>
-<p><em>Returns whether no value was included that the colormap can map.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">ColormappedSeries</span><span class="o">::</span><span class="n">ColorValueRange</span><span class="o">::</span><span class="n">isEmpty</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
-</code></pre></div></p>
-<hr>
-
-<h3 id="function-max">function max<a class="headerlink" href="#function-max" title="Permanent link">&para;</a></h3>
-<p><em>Returns the largest included value; only meaningful while not</em> <code>isEmpty()</code> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kt">double</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">ColormappedSeries</span><span class="o">::</span><span class="n">ColorValueRange</span><span class="o">::</span><span class="n">max</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
-</code></pre></div></p>
-<hr>
-
-<h3 id="function-min">function min<a class="headerlink" href="#function-min" title="Permanent link">&para;</a></h3>
-<p><em>Returns the smallest included value; only meaningful while not</em> <code>isEmpty()</code> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kt">double</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">ColormappedSeries</span><span class="o">::</span><span class="n">ColorValueRange</span><span class="o">::</span><span class="n">min</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<h3 id="function-range">function range<a class="headerlink" href="#function-range" title="Permanent link">&para;</a></h3>
+<p><em>Returns the range of the included values, or</em> <code>std::nullopt</code> <em>when the colormap could map none.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Range</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">ColormappedSeries</span><span class="o">::</span><span class="n">ColorValueRange</span><span class="o">::</span><span class="n">range</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 

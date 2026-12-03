@@ -17,7 +17,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/Range.hpp" line="39" column="12" bodyfile="QAccelPlot/src/QAccelPlot/Range.hpp" bodystart="39" bodyend="39"/>
+        <location file="QAccelPlot/src/QAccelPlot/Range.hpp" line="40" column="12" bodyfile="QAccelPlot/src/QAccelPlot/Range.hpp" bodystart="40" bodyend="40"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1RangeAccumulator_1a0f622b05ae27c7f84bde729a90053f07" prot="private" static="no" mutable="no">
         <type>double</type>
@@ -32,7 +32,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/Range.hpp" line="40" column="12" bodyfile="QAccelPlot/src/QAccelPlot/Range.hpp" bodystart="40" bodyend="40"/>
+        <location file="QAccelPlot/src/QAccelPlot/Range.hpp" line="41" column="12" bodyfile="QAccelPlot/src/QAccelPlot/Range.hpp" bodystart="41" bodyend="41"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -49,7 +49,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/Range.hpp" line="27" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/Range.hpp" line="28" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RangeAccumulator_1a1bcbb2d1b6844b9faf60dd56c8d9159d" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
         <type></type>
@@ -68,7 +68,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/Range.hpp" line="29" column="14" bodyfile="QAccelPlot/src/QAccelPlot/Range.hpp" bodystart="45" bodyend="48"/>
+        <location file="QAccelPlot/src/QAccelPlot/Range.hpp" line="30" column="14" bodyfile="QAccelPlot/src/QAccelPlot/Range.hpp" bodystart="46" bodyend="49"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RangeAccumulator_1ab5ce3d76a7d804953227222062c4710b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -87,7 +87,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/Range.hpp" line="32" column="10" bodyfile="QAccelPlot/src/QAccelPlot/Range.hpp" bodystart="50" bodyend="55"/>
+        <location file="QAccelPlot/src/QAccelPlot/Range.hpp" line="33" column="10" bodyfile="QAccelPlot/src/QAccelPlot/Range.hpp" bodystart="51" bodyend="56"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RangeAccumulator_1a46e0c9ebefa5e42a4dcb4b7a7541aab2" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -106,7 +106,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/Range.hpp" line="34" column="10" bodyfile="QAccelPlot/src/QAccelPlot/Range.hpp" bodystart="57" bodyend="63"/>
+        <location file="QAccelPlot/src/QAccelPlot/Range.hpp" line="35" column="10" bodyfile="QAccelPlot/src/QAccelPlot/Range.hpp" bodystart="58" bodyend="64"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RangeAccumulator_1ae7cff36cf3be27fd2cfb82f3d6338607" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>std::optional&lt; <ref refid="structQAccelPlot_1_1Range" kindref="compound">Range</ref> &gt;</type>
@@ -115,13 +115,13 @@
         <name>range</name>
         <qualifiedname>QAccelPlot::RangeAccumulator::range</qualifiedname>
         <briefdescription>
-<para>Returns the range of the values included so far, or <computeroutput>std::nullopt</computeroutput> when there are none. </para>
+<para>Returns the range of the values included so far, never reversed, or <computeroutput>std::nullopt</computeroutput> when there are none. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/Range.hpp" line="36" column="20" bodyfile="QAccelPlot/src/QAccelPlot/Range.hpp" bodystart="65" bodyend="71"/>
+        <location file="QAccelPlot/src/QAccelPlot/Range.hpp" line="37" column="20" bodyfile="QAccelPlot/src/QAccelPlot/Range.hpp" bodystart="66" bodyend="72"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -130,7 +130,7 @@
     <detaileddescription>
 <para>Starts empty, or from an existing range. NaN is ignored; deciding which other values are valid, such as non-positive ones on a log axis, is left to the caller. </para>
     </detaileddescription>
-    <location file="QAccelPlot/src/QAccelPlot/Range.hpp" line="24" column="1" bodyfile="QAccelPlot/src/QAccelPlot/Range.hpp" bodystart="24" bodyend="41"/>
+    <location file="QAccelPlot/src/QAccelPlot/Range.hpp" line="25" column="1" bodyfile="QAccelPlot/src/QAccelPlot/Range.hpp" bodystart="25" bodyend="42"/>
     <listofallmembers>
       <member refid="classQAccelPlot_1_1RangeAccumulator_1ab5ce3d76a7d804953227222062c4710b" prot="public" virt="non-virtual"><scope>QAccelPlot::RangeAccumulator</scope><name>include</name></member>
       <member refid="classQAccelPlot_1_1RangeAccumulator_1a46e0c9ebefa5e42a4dcb4b7a7541aab2" prot="public" virt="non-virtual"><scope>QAccelPlot::RangeAccumulator</scope><name>include</name></member>

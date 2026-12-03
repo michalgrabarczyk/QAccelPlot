@@ -1510,25 +1510,25 @@
 <tbody>
 <tr>
 <td style="text-align: right;">double</td>
-<td style="text-align: left;"><a href="#variable-max"><strong>max</strong></a>  <br><em>Largest value.</em></td>
+<td style="text-align: left;"><a href="#variable-max"><strong>max</strong></a>  <br><em>Value at the end of the range; the largest unless the range is reversed.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">double</td>
-<td style="text-align: left;"><a href="#variable-min"><strong>min</strong></a>  <br><em>Smallest value.</em></td>
+<td style="text-align: left;"><a href="#variable-min"><strong>min</strong></a>  <br><em>Value at the start of the range; the smallest unless the range is reversed.</em></td>
 </tr>
 </tbody>
 </table>
 <h2 id="detailed-description">Detailed Description<a class="headerlink" href="#detailed-description" title="Permanent link">&para;</a></h2>
-<p>Ordered: <code>min</code> is never above <code>max</code>. A data range is one use of it. </p>
+<p>A range is reversed when <code>min</code> is above <code>max</code>, as the viewport range of a reversed axis. Where a range comes from decides whether it can be reversed: a data range never is. </p>
 <h2 id="public-attributes-documentation">Public Attributes Documentation<a class="headerlink" href="#public-attributes-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="variable-max">variable max<a class="headerlink" href="#variable-max" title="Permanent link">&para;</a></h3>
-<p><em>Largest value.</em> 
+<p><em>Value at the end of the range; the largest unless the range is reversed.</em> 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kt">double</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Range</span><span class="o">::</span><span class="n">max</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="variable-min">variable min<a class="headerlink" href="#variable-min" title="Permanent link">&para;</a></h3>
-<p><em>Smallest value.</em> 
+<p><em>Value at the start of the range; the smallest unless the range is reversed.</em> 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kt">double</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Range</span><span class="o">::</span><span class="n">min</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>

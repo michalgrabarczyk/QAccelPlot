@@ -102,8 +102,11 @@
     </detaileddescription>
     <collaborationgraph>
       <node id="4">
-        <label>QAccelPlot::Internal::GrowViewport</label>
-        <link refid="structQAccelPlot_1_1Internal_1_1GrowViewport"/>
+        <label>QAccelPlot::Internal::GrowRange</label>
+        <link refid="structQAccelPlot_1_1Internal_1_1GrowRange"/>
+        <childnode refid="5" relation="usage">
+          <edgelabel>range</edgelabel>
+        </childnode>
       </node>
       <node id="1">
         <label>QAccelPlot::Internal::TransitionFrameInput</label>
@@ -124,8 +127,12 @@
         <label>QAccelPlot::Internal::TransitionLayout</label>
         <link refid="structQAccelPlot_1_1Internal_1_1TransitionLayout"/>
         <childnode refid="4" relation="usage">
-          <edgelabel>viewport</edgelabel>
+          <edgelabel>growRange</edgelabel>
         </childnode>
+      </node>
+      <node id="5">
+        <label>QAccelPlot::Range</label>
+        <link refid="structQAccelPlot_1_1Range"/>
       </node>
     </collaborationgraph>
     <location file="QAccelPlot/src/QAccelPlot/transitions/internal/TransitionFrame.hpp" line="146" column="1" bodyfile="QAccelPlot/src/QAccelPlot/transitions/internal/TransitionFrame.hpp" bodystart="146" bodyend="153"/>

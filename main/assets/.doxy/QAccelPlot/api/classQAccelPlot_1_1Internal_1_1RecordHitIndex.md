@@ -47,7 +47,7 @@ _Finds the drawn record nearest to a pixel position, for series that draw one re
 | Type | Name |
 | ---: | :--- |
 | typedef std::function&lt; std::optional&lt; qreal &gt;(int index)&gt; | [**Distance**](#typedef-distance)  <br>_Returns the pixel distance from the query position to record_ _index_ _, or nullopt when it is not drawn._ |
-| typedef std::function&lt; std::optional&lt; std::pair&lt; double, double &gt; &gt;(int index)&gt; | [**SpanAt**](#typedef-spanat)  <br>_Returns record_ _index's_ _(min, max) span along the position axis, or nullopt when it has none._ |
+| typedef std::function&lt; std::optional&lt; [**Range**](structQAccelPlot_1_1Range.md) &gt;(int index)&gt; | [**RangeAt**](#typedef-rangeat)  <br>_Returns record_ _index's_ _range along the position axis, or nullopt when it has none._ |
 
 
 
@@ -72,10 +72,10 @@ _Finds the drawn record nearest to a pixel position, for series that draw one re
 
 | Type | Name |
 | ---: | :--- |
-|  void | [**build**](#function-build) (int count, Qt::Orientation positionAxis, const [**SpanAt**](classQAccelPlot_1_1Internal_1_1RecordHitIndex.md#typedef-spanat) & spanAt) <br>_Rebuilds the spans of_ _count_ _records along__positionAxis_ _from__spanAt_ _._ |
-|  void | [**invalidate**](#function-invalidate) () <br>_Marks the spans out of date._  |
+|  void | [**build**](#function-build) (int count, Qt::Orientation positionAxis, const [**RangeAt**](classQAccelPlot_1_1Internal_1_1RecordHitIndex.md#typedef-rangeat) & rangeAt) <br>_Rebuilds the ranges of_ _count_ _records along__positionAxis_ _from__rangeAt_ _._ |
+|  void | [**invalidate**](#function-invalidate) () <br>_Marks the ranges out of date._  |
 |  int | [**nearest**](#function-nearest) (const [**Query**](structQAccelPlot_1_1Internal_1_1RecordHitIndex_1_1Query.md) & query, const [**Axis**](classQAccelPlot_1_1Axis.md) & xAxis, const [**Axis**](classQAccelPlot_1_1Axis.md) & yAxis, const QSizeF & size, const [**Distance**](classQAccelPlot_1_1Internal_1_1RecordHitIndex.md#typedef-distance) & distance) const<br>_Returns the record of_ _query_ _nearest to its position, or -1; on a tie, the one with the highest index._ |
-|  bool | [**valid**](#function-valid) () const<br>_Returns_ `true` _while the spans are up to date._ |
+|  bool | [**valid**](#function-valid) () const<br>_Returns_ `true` _while the ranges are up to date._ |
 
 
 
@@ -107,7 +107,7 @@ _Finds the drawn record nearest to a pixel position, for series that draw one re
 ## Detailed Description
 
 
-A spatial grid of the records' data spans along their position axis narrows the candidates, and a pixel distance test picks among them. The spans are rebuilt lazily after `invalidate()`. 
+A spatial grid of the records' data ranges along their position axis narrows the candidates, and a pixel distance test picks among them. The ranges are rebuilt lazily after `invalidate()`. 
 
 
     
@@ -132,11 +132,11 @@ using QAccelPlot::Internal::RecordHitIndex::Distance =  std::function<std::optio
 
 
 
-### typedef SpanAt {#typedef-spanat}
+### typedef RangeAt {#typedef-rangeat}
 
-_Returns record_ _index's_ _(min, max) span along the position axis, or nullopt when it has none._
+_Returns record_ _index's_ _range along the position axis, or nullopt when it has none._
 ```C++
-using QAccelPlot::Internal::RecordHitIndex::SpanAt =  std::function<std::optional<std::pair<double, double>>(int index)>;
+using QAccelPlot::Internal::RecordHitIndex::RangeAt =  std::function<std::optional<Range>(int index)>;
 ```
 
 
@@ -151,12 +151,12 @@ using QAccelPlot::Internal::RecordHitIndex::SpanAt =  std::function<std::optiona
 
 ### function build {#function-build}
 
-_Rebuilds the spans of_ _count_ _records along__positionAxis_ _from__spanAt_ _._
+_Rebuilds the ranges of_ _count_ _records along__positionAxis_ _from__rangeAt_ _._
 ```C++
 void QAccelPlot::Internal::RecordHitIndex::build (
     int count,
     Qt::Orientation positionAxis,
-    const SpanAt & spanAt
+    const RangeAt & rangeAt
 ) 
 ```
 
@@ -174,7 +174,7 @@ Only the position axis is indexed. Records such as candles often reach across mu
 
 ### function invalidate {#function-invalidate}
 
-_Marks the spans out of date._ 
+_Marks the ranges out of date._ 
 ```C++
 void QAccelPlot::Internal::RecordHitIndex::invalidate () 
 ```
@@ -214,7 +214,7 @@ _xAxis_ and _yAxis_ map the position of an item of _size_ to data coordinates.
 
 ### function valid {#function-valid}
 
-_Returns_ `true` _while the spans are up to date._
+_Returns_ `true` _while the ranges are up to date._
 ```C++
 bool QAccelPlot::Internal::RecordHitIndex::valid () const
 ```

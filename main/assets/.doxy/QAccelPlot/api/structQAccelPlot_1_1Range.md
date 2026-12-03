@@ -45,8 +45,8 @@ _Interval of values along one dimension, from_ `min` _to_`max` _._[More...](#det
 
 | Type | Name |
 | ---: | :--- |
-|  double | [**max**](#variable-max)  <br>_Largest value._  |
-|  double | [**min**](#variable-min)  <br>_Smallest value._  |
+|  double | [**max**](#variable-max)  <br>_Value at the end of the range; the largest unless the range is reversed._  |
+|  double | [**min**](#variable-min)  <br>_Value at the start of the range; the smallest unless the range is reversed._  |
 
 
 
@@ -94,7 +94,7 @@ _Interval of values along one dimension, from_ `min` _to_`max` _._[More...](#det
 ## Detailed Description
 
 
-Ordered: `min` is never above `max`. A data range is one use of it. 
+A range is reversed when `min` is above `max`, as the viewport range of a reversed axis. Where a range comes from decides whether it can be reversed: a data range never is. 
 
 
     
@@ -106,7 +106,7 @@ Ordered: `min` is never above `max`. A data range is one use of it.
 
 ### variable max {#variable-max}
 
-_Largest value._ 
+_Value at the end of the range; the largest unless the range is reversed._ 
 ```C++
 double QAccelPlot::Range::max;
 ```
@@ -121,7 +121,7 @@ double QAccelPlot::Range::max;
 
 ### variable min {#variable-min}
 
-_Smallest value._ 
+_Value at the start of the range; the smallest unless the range is reversed._ 
 ```C++
 double QAccelPlot::Range::min;
 ```

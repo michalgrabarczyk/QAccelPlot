@@ -51,7 +51,7 @@
 * **glowUniforms** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **grabSizeFor** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **growBaseline** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
-* **growViewport** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
+* **growRange** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 
 
 ## h

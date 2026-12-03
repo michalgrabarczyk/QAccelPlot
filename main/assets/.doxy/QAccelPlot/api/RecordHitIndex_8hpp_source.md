@@ -14,6 +14,7 @@
 //
 #pragma once
 
+#include "QAccelPlot/Range.hpp"
 #include "QAccelPlot/series/SpatialGrid.hpp"
 
 #include <QPointF>
@@ -21,7 +22,6 @@
 
 #include <functional>
 #include <optional>
-#include <utility>
 #include <vector>
 
 namespace QAccelPlot {
@@ -40,12 +40,12 @@ public:
     };
 
     using Distance = std::function<std::optional<qreal>(int index)>;
-    using SpanAt = std::function<std::optional<std::pair<double, double>>(int index)>;
+    using RangeAt = std::function<std::optional<Range>(int index)>;
 
     void invalidate();
     bool valid() const;
 
-    void build(int count, Qt::Orientation positionAxis, const SpanAt& spanAt);
+    void build(int count, Qt::Orientation positionAxis, const RangeAt& rangeAt);
 
     int nearest(const Query& query, const Axis& xAxis, const Axis& yAxis, const QSizeF& size, const Distance& distance) const;
 

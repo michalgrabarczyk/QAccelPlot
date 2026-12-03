@@ -20,14 +20,14 @@
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/series/internal/RecordHitIndex.hpp" line="38" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/RecordHitIndex.hpp" bodystart="38" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="classQAccelPlot_1_1Internal_1_1RecordHitIndex_1a28628e61fe997d4745992eaccf3f140b" prot="public" static="no">
-        <type>std::function&lt; std::optional&lt; std::pair&lt; double, double &gt; &gt;(int index)&gt;</type>
-        <definition>using QAccelPlot::Internal::RecordHitIndex::SpanAt =  std::function&lt;std::optional&lt;std::pair&lt;double, double&gt;&gt;(int index)&gt;</definition>
+      <memberdef kind="typedef" id="classQAccelPlot_1_1Internal_1_1RecordHitIndex_1a85e74f5fc08c6231fa33f9ff627e4884" prot="public" static="no">
+        <type>std::function&lt; std::optional&lt; <ref refid="structQAccelPlot_1_1Range" kindref="compound">Range</ref> &gt;(int index)&gt;</type>
+        <definition>using QAccelPlot::Internal::RecordHitIndex::RangeAt =  std::function&lt;std::optional&lt;Range&gt;(int index)&gt;</definition>
         <argsstring></argsstring>
-        <name>SpanAt</name>
-        <qualifiedname>QAccelPlot::Internal::RecordHitIndex::SpanAt</qualifiedname>
+        <name>RangeAt</name>
+        <qualifiedname>QAccelPlot::Internal::RecordHitIndex::RangeAt</qualifiedname>
         <briefdescription>
-<para>Returns record <emphasis>index&apos;s</emphasis> (min, max) span along the position axis, or nullopt when it has none. </para>
+<para>Returns record <emphasis>index&apos;s</emphasis> range along the position axis, or nullopt when it has none. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -89,7 +89,7 @@
         <name>invalidate</name>
         <qualifiedname>QAccelPlot::Internal::RecordHitIndex::invalidate</qualifiedname>
         <briefdescription>
-<para>Marks the spans out of date. </para>
+<para>Marks the ranges out of date. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -104,7 +104,7 @@
         <name>valid</name>
         <qualifiedname>QAccelPlot::Internal::RecordHitIndex::valid</qualifiedname>
         <briefdescription>
-<para>Returns <computeroutput>true</computeroutput> while the spans are up to date. </para>
+<para>Returns <computeroutput>true</computeroutput> while the ranges are up to date. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -112,10 +112,10 @@
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/series/internal/RecordHitIndex.hpp" line="45" column="10"/>
       </memberdef>
-      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1RecordHitIndex_1aa50ecf56ef63cb481ebb0d24c1907108" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1RecordHitIndex_1a5c3f0e9eb6eb491be67fccd43b54e9f7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void QAccelPlot::Internal::RecordHitIndex::build</definition>
-        <argsstring>(int count, Qt::Orientation positionAxis, const SpanAt &amp;spanAt)</argsstring>
+        <argsstring>(int count, Qt::Orientation positionAxis, const RangeAt &amp;rangeAt)</argsstring>
         <name>build</name>
         <qualifiedname>QAccelPlot::Internal::RecordHitIndex::build</qualifiedname>
         <param>
@@ -127,11 +127,11 @@
           <declname>positionAxis</declname>
         </param>
         <param>
-          <type>const <ref refid="classQAccelPlot_1_1Internal_1_1RecordHitIndex_1a28628e61fe997d4745992eaccf3f140b" kindref="member">SpanAt</ref> &amp;</type>
-          <declname>spanAt</declname>
+          <type>const <ref refid="classQAccelPlot_1_1Internal_1_1RecordHitIndex_1a85e74f5fc08c6231fa33f9ff627e4884" kindref="member">RangeAt</ref> &amp;</type>
+          <declname>rangeAt</declname>
         </param>
         <briefdescription>
-<para>Rebuilds the spans of <emphasis>count</emphasis> records along <emphasis>positionAxis</emphasis> from <emphasis>spanAt</emphasis>. </para>
+<para>Rebuilds the ranges of <emphasis>count</emphasis> records along <emphasis>positionAxis</emphasis> from <emphasis>rangeAt</emphasis>. </para>
         </briefdescription>
         <detaileddescription>
 <para>Only the position axis is indexed. Records such as candles often reach across much of the other axis, which would push them past the grid&apos;s per-rectangle cell limit into its linear scan; the pixel distance test covers that axis instead. </para>
@@ -181,17 +181,17 @@
 <para>Finds the drawn record nearest to a pixel position, for series that draw one record per data point. </para>
     </briefdescription>
     <detaileddescription>
-<para>A spatial grid of the records&apos; data spans along their position axis narrows the candidates, and a pixel distance test picks among them. The spans are rebuilt lazily after <computeroutput><ref refid="classQAccelPlot_1_1Internal_1_1RecordHitIndex_1aff62b36c397fbfe6e10fb962eee64197" kindref="member">invalidate()</ref></computeroutput>. </para>
+<para>A spatial grid of the records&apos; data ranges along their position axis narrows the candidates, and a pixel distance test picks among them. The ranges are rebuilt lazily after <computeroutput><ref refid="classQAccelPlot_1_1Internal_1_1RecordHitIndex_1aff62b36c397fbfe6e10fb962eee64197" kindref="member">invalidate()</ref></computeroutput>. </para>
     </detaileddescription>
     <location file="QAccelPlot/src/QAccelPlot/series/internal/RecordHitIndex.hpp" line="27" column="1" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/RecordHitIndex.hpp" bodystart="27" bodyend="63"/>
     <listofallmembers>
-      <member refid="classQAccelPlot_1_1Internal_1_1RecordHitIndex_1aa50ecf56ef63cb481ebb0d24c1907108" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::RecordHitIndex</scope><name>build</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1RecordHitIndex_1a5c3f0e9eb6eb491be67fccd43b54e9f7" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::RecordHitIndex</scope><name>build</name></member>
       <member refid="classQAccelPlot_1_1Internal_1_1RecordHitIndex_1aced881f691a922a1ad6b281f8192b8d1" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::RecordHitIndex</scope><name>Distance</name></member>
       <member refid="classQAccelPlot_1_1Internal_1_1RecordHitIndex_1a4619696c2413f8c1bd194d977d6e920b" prot="private" virt="non-virtual"><scope>QAccelPlot::Internal::RecordHitIndex</scope><name>grid_</name></member>
       <member refid="classQAccelPlot_1_1Internal_1_1RecordHitIndex_1aff62b36c397fbfe6e10fb962eee64197" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::RecordHitIndex</scope><name>invalidate</name></member>
       <member refid="classQAccelPlot_1_1Internal_1_1RecordHitIndex_1ada12df67930c5980108f84216fec8a62" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::RecordHitIndex</scope><name>nearest</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1RecordHitIndex_1a85e74f5fc08c6231fa33f9ff627e4884" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::RecordHitIndex</scope><name>RangeAt</name></member>
       <member refid="classQAccelPlot_1_1Internal_1_1RecordHitIndex_1af1e1fdf5091263c5df71ff1488b5cf01" prot="private" virt="non-virtual"><scope>QAccelPlot::Internal::RecordHitIndex</scope><name>rects_</name></member>
-      <member refid="classQAccelPlot_1_1Internal_1_1RecordHitIndex_1a28628e61fe997d4745992eaccf3f140b" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::RecordHitIndex</scope><name>SpanAt</name></member>
       <member refid="classQAccelPlot_1_1Internal_1_1RecordHitIndex_1aab3ffd6f7dab33ac8de4f78046bb8660" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::RecordHitIndex</scope><name>valid</name></member>
       <member refid="classQAccelPlot_1_1Internal_1_1RecordHitIndex_1ae048d5469a80af55b460218dace15d27" prot="private" virt="non-virtual"><scope>QAccelPlot::Internal::RecordHitIndex</scope><name>valid_</name></member>
     </listofallmembers>

@@ -1493,7 +1493,6 @@
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1DataPointStore_1_1Layout/"><strong>Layout</strong></a> <em>Shape of a data point.</em>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1DataPointStore_1_1Ranges/"><strong>Ranges</strong></a> <a href="../structQAccelPlot_1_1DataPointStore_1_1Ranges/"><em><strong>Ranges</strong></em></a> <em>in both dimensions; a dimension without a valid coordinate has none.</em>    </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1DataPointStore_1_1View/"><strong>View</strong></a> <em>Read-only view over interleaved data points in float or double precision.</em>     </li>
-<li><strong>struct</strong> <a href="../structQAccelPlot_1_1DataPointStore_1_1Viewport/"><strong>Viewport</strong></a> <em>Visible range of one dimension.</em>     </li>
 </ul>
 </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1DataTexture/"><strong>DataTexture</strong></a> <em>Series data uploaded to the GPU as an RGBA8888 texture, one float per texel.</em>     </li>
@@ -1545,7 +1544,7 @@
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1GlowStyle/"><strong>GlowStyle</strong></a> <em>How the shaders draw a</em> <code>Glow</code> <em>halo; see shaders/glow.glsl.</em>    </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1GlowUniforms/"><strong>GlowUniforms</strong></a> <em>The std140 uniform members of a</em> <code>Glow</code> <em>halo,</em><code>glowColor</code> <em>and</em><code>glowParams</code> <em>, at a 16-byte aligned offset.</em>    </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1GrabSize/"><strong>GrabSize</strong></a> <em>Sizes of one item grab.</em>     </li>
-<li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1GrowViewport/"><strong>GrowViewport</strong></a> <em>The viewport of the axis items grow along, which places a baseline the axis cannot show.</em>     </li>
+<li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1GrowRange/"><strong>GrowRange</strong></a> <em>The visible range of the axis items grow along, which places a baseline the axis cannot show.</em>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1HeatmapGridDimension/"><strong>HeatmapGridDimension</strong></a> <em>One dimension of a heatmap grid:</em> <code>count</code> <em>cells between the edges</em><code>from</code> <em>and</em><code>to</code> <em>.</em>    </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1HeatmapShaderMapping/"><strong>HeatmapShaderMapping</strong></a> <em>How heatmap.frag maps an item-local pixel position</em> <em>p</em> <em>to a fractional cell coordinate along one dimension.</em>    </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1Internal_1_1HoverIndexBudget/"><strong>HoverIndexBudget</strong></a> <em>Decides when queried data is worth a hover index.</em>     </li>
@@ -1597,7 +1596,6 @@
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1TransitionSlots/"><strong>TransitionSlots</strong></a> <em>Slots a data change animates.</em>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1TransitionStep/"><strong>TransitionStep</strong></a> <em>The state of one slot's transition at the frame.</em>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1UnitPrefix/"><strong>UnitPrefix</strong></a> <em>An SI unit prefix: its output symbol and its power of ten.</em>     </li>
-<li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1ValueRange/"><strong>ValueRange</strong></a> <em>Bounds of an axis viewport or a colormap value range.</em>     </li>
 </ul>
 </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1LegendEntry/"><strong>LegendEntry</strong></a> <em>How a legend draws one row of a series: its label, symbol, color, line, and marker.</em>     </li>
@@ -1665,11 +1663,9 @@
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1UnitTickLabelFormatter/"><strong>UnitTickLabelFormatter</strong></a> <em>Numeric tick label formatter that writes the tick labels in a unit with an automatic SI unit prefix.</em>     </li>
 </ul>
 </li>
-<li><strong>struct</strong> <a href="../structQAccelPlot_1_1Axis_1_1DataRange/"><strong>DataRange</strong></a>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Axis_1_1DataRangeSource/"><strong>DataRangeSource</strong></a>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1BandEdgeRenderer_1_1ArcLengthScale/"><strong>ArcLengthScale</strong></a>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1BandSeries_1_1RenderView/"><strong>RenderView</strong></a>     </li>
-<li><strong>struct</strong> <a href="../structQAccelPlot_1_1BandSeries_1_1Span/"><strong>Span</strong></a>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1BarSeries_1_1BarRanges/"><strong>BarRanges</strong></a>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1BarSeries_1_1Bars/"><strong>Bars</strong></a>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1CandlestickSeries_1_1AutoSpacing/"><strong>AutoSpacing</strong></a>     </li>
