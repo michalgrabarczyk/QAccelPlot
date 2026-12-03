@@ -101,7 +101,7 @@ bool hasCandle(const QVariantMap& candle, const double x, const double open, con
     return !candle.isEmpty() && same("x", x) && same("open", open) && same("high", high) && same("low", low) && same("close", close);
 }
 
-void compareRange(const std::optional<PlotSeries::DataExtent>& range, const double min, const double max)
+void compareRange(const std::optional<Range>& range, const double min, const double max)
 {
     QVERIFY(range);
     QCOMPARE(range->min, min);
@@ -372,7 +372,7 @@ void CandlestickSeriesDataTest::replacingKeepsTheWidenedRanges()
     compareRange(candles.xDataRange(), 0.6, 3.4);
     compareRange(candles.yDataRange(), 0.0, 5.0);
 
-    // The candle at the x edge keeps its x: its widened extent still reaches the edge.
+    // The candle at the x edge keeps its x: its widened range still reaches the edge.
     candles.replaceData(2, 3, 2, 4, 0.5, 3);
     compareRange(candles.xDataRange(), 0.6, 3.4);
     compareRange(candles.yDataRange(), 0.5, 5.0);

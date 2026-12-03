@@ -24,8 +24,8 @@ One entry of a series' data in data coordinates: a point of a line curve or poin
 _Avoid_: datapoint, record, sample (for series data)
 
 **Data range**:
-The smallest and largest valid coordinate along one axis: a series' data range covers its data points, and an axis' data range covers those of every series bound to it. A coordinate is valid when it is finite and, on a log axis, positive. In code, the data range of one dimension is an extent.
-_Avoid_: bounds, span
+The smallest and largest valid coordinate along one axis: a series' data range covers its data points, and an axis' data range covers those of every series bound to it. A coordinate is valid when it is finite and, on a log axis, positive. In code, one dimension's data range is a `Range`.
+_Avoid_: extent, bounds, data limits
 
 **Error bar**:
 The capped line an error bar series draws at one data point, from its low to its high bound along one axis. The data point's value is the coordinate on that axis that the bounds belong to.
@@ -34,6 +34,10 @@ _Avoid_: whisker, error range
 **OHLC bar**:
 A candle in the OHLC style: a line from its low to its high, with the open as a tick to the left and the close as a tick to the right.
 _Avoid_: bar (alone)
+
+**Range**:
+An interval of values along one dimension, from its min to its max, such as a data range, a viewport range, or a colormap's value range. Call every such interval a range, and several of them ranges, in identifiers, comments, and docs. A range is ordered, its min never above its max; an interval whose direction matters runs from/to instead. One end of a range is a bound, and its length, max minus min, is its span.
+_Avoid_: extent, bounds, limits, interval (for a range); extent (for a span)
 
 **Sample**:
 A raw input value that a histogram counts into a bin.

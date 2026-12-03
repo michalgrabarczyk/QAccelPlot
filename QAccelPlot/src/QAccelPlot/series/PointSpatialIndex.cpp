@@ -15,8 +15,8 @@ namespace {
 constexpr auto kTargetPointsPerCell = 4.0;
 // Upper bound for grid columns and rows; keeps offset arrays small for degenerate inputs.
 constexpr auto kMaxGridDimension = 4096;
-// Extent used when all points share one coordinate, so the grid never has zero size.
-constexpr auto kMinimumExtent = 1e-6;
+// Span used when all points share one coordinate, so the grid never has zero size.
+constexpr auto kMinimumSpan = 1e-6;
 
 // Closed range of source values, used to reject most points of a scan with plain comparisons.
 struct SourceRange {
@@ -217,16 +217,16 @@ void PointSpatialIndex::computeGridDimensions()
         maxY = std::max(maxY, static_cast<double>(point.y));
     }
 
-    const auto extentX = std::max(maxX - minX_, kMinimumExtent);
-    const auto extentY = std::max(maxY - minY_, kMinimumExtent);
+    const auto spanX = std::max(maxX - minX_, kMinimumSpan);
+    const auto spanY = std::max(maxY - minY_, kMinimumSpan);
     const auto cellCount = std::max(1.0, static_cast<double>(points_.size()) / kTargetPointsPerCell);
-    // Square-ish cells in mapped space: columns / rows follows the aspect ratio of the extent.
-    const auto aspect = extentX / extentY;
+    // Square-ish cells in mapped space: columns / rows follows the aspect ratio of the two spans.
+    const auto aspect = spanX / spanY;
     // Clamped before the conversion: for points on a line the aspect, and with it the count, exceeds an int.
     columns_ = static_cast<int>(std::clamp(std::ceil(std::sqrt(cellCount * aspect)), 1.0, static_cast<double>(kMaxGridDimension)));
     rows_ = std::clamp(static_cast<int>(std::ceil(cellCount / columns_)), 1, kMaxGridDimension);
-    cellWidth_ = extentX / columns_;
-    cellHeight_ = extentY / rows_;
+    cellWidth_ = spanX / columns_;
+    cellHeight_ = spanY / rows_;
 }
 
 void PointSpatialIndex::fillCells()

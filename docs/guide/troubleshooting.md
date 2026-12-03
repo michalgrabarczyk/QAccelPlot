@@ -53,7 +53,7 @@ Check these conditions:
 
 ## Rescale does not fit the data
 
-Data passed with `DataBounds` is not scanned: a rescale fits the given bounds,
+Data passed with `DataBounds` is not scanned: a rescale fits the given ranges,
 so they must cover the data. Every series attached to an axis contributes to
 its data range.
 

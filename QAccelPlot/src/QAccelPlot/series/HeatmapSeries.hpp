@@ -223,8 +223,8 @@ protected:
     void collectColorValues(ColorValueRange& range) const override;
 
 private:
-    /// \brief Grid edges. In \c edges_ an unset edge is NaN; \c resolvedExtent() resolves it to index space.
-    struct Extent {
+    /// \brief Grid edges. In \c edges_ an unset edge is NaN; \c resolvedEdges() resolves it to index space.
+    struct Edges {
         qreal xMin;
         qreal xMax;
         qreal yMin;
@@ -234,7 +234,7 @@ private:
         bool isFinite() const;
     };
 
-    Extent resolvedExtent() const;
+    Edges resolvedEdges() const;
     /// \brief Returns the columns of the grid.
     Internal::HeatmapGridDimension xDimension() const;
     /// \brief Returns the rows of the grid.
@@ -245,7 +245,7 @@ private:
     void storeValues(std::vector<float>&& values, int columns);
     /// \brief Sets the shape to \a columns per row and finishes the change of the cells.
     void applyShape(int columns);
-    void setBound(qreal Extent::* edge, qreal value, void (HeatmapSeries::*changed)());
+    void setBound(qreal Edges::* edge, qreal value, void (HeatmapSeries::*changed)());
     void setSpacing(Spacing& current, Spacing spacing, void (HeatmapSeries::*changed)());
     /// \brief Returns the cell at series-local \a position as (row, column), or \c std::nullopt outside the grid.
     std::optional<std::pair<int, int>> cellAt(const QPointF& position) const;
@@ -259,7 +259,7 @@ private:
     std::vector<float> values_;
     int columns_{0};
     int rows_{0};
-    Extent edges_;
+    Edges edges_;
     Spacing xSpacing_{Spacing::Linear};
     Spacing ySpacing_{Spacing::Linear};
     // Incremented by every value change; the GPU texture holds the values of uploadedRevision_.

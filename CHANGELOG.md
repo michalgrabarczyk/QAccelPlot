@@ -24,6 +24,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- `PlotSeries::DataExtent` is replaced by `QAccelPlot::Range`, in
+  `<QAccelPlot/Range.hpp>`.
 - `Axis::doubleClicked` takes a `PlotMouseEvent*`. String-based
   `SIGNAL(doubleClicked())` connections must be updated.
 - `HeatmapSeries` edges, `ticker.tickLabelColor`, `Axis.label.color`, and

@@ -128,13 +128,10 @@ public:
     enum class LegendSymbol { Line, Fill, Marker, Candle };
     Q_ENUM(LegendSymbol)
 
-    /// \brief Extent of the valid coordinates in one dimension: the same type as \c DataPointStore::Extent.
-    using DataExtent = DataPointStore::Extent;
-
-    /// \brief Extents of a data update that the caller already knows.
+    /// \brief Ranges of a data update that the caller already knows.
     ///
     /// Passed with the data, they are reported to the axes in place of a scan over the records.
-    /// A dimension whose bounds are not finite or not ordered reports no extent.
+    /// A dimension whose min and max are not finite or not ordered reports no range.
     struct DataBounds {
         qreal xMin; ///< \brief Smallest value on the horizontal axis.
         qreal xMax; ///< \brief Largest value on the horizontal axis.
@@ -202,13 +199,13 @@ public:
     void setDataF(const float* data, int count);
     /// \brief Replaces the series data by moving an interleaved float buffer.
     void setDataF(std::vector<float>&& data, int count);
-    /// \brief Like \c setData(\a data, \a count), with the data extents given as \a bounds instead of scanned for.
+    /// \brief Like \c setData(\a data, \a count), with the data ranges given as \a bounds instead of scanned for.
     void setData(const double* data, int count, const DataBounds& bounds);
-    /// \brief Like \c setData(\a data, \a count), with the data extents given as \a bounds instead of scanned for.
+    /// \brief Like \c setData(\a data, \a count), with the data ranges given as \a bounds instead of scanned for.
     void setData(std::vector<double>&& data, int count, const DataBounds& bounds);
-    /// \brief Like \c setDataF(\a data, \a count), with the data extents given as \a bounds instead of scanned for.
+    /// \brief Like \c setDataF(\a data, \a count), with the data ranges given as \a bounds instead of scanned for.
     void setDataF(const float* data, int count, const DataBounds& bounds);
-    /// \brief Like \c setDataF(\a data, \a count), with the data extents given as \a bounds instead of scanned for.
+    /// \brief Like \c setDataF(\a data, \a count), with the data ranges given as \a bounds instead of scanned for.
     void setDataF(std::vector<float>&& data, int count, const DataBounds& bounds);
     /// \brief Queues a moved double buffer for assignment on the series' thread.
     void postData(std::vector<double>&& data, int count);
@@ -217,12 +214,12 @@ public:
     /// \brief Removes all data points from the series.
     virtual void clearData();
 
-    /// \brief Returns the extent this series reports to its horizontal axis, or \c std::nullopt when it has none.
+    /// \brief Returns the range this series reports to its horizontal axis, or \c std::nullopt when it has none.
     ///
     /// The first read after a data update scans the records, unless the update came with \c DataBounds.
-    std::optional<DataExtent> xDataRange() const;
-    /// \brief Returns the extent this series reports to its vertical axis, or \c std::nullopt when it has none.
-    std::optional<DataExtent> yDataRange() const;
+    std::optional<Range> xDataRange() const;
+    /// \brief Returns the range this series reports to its vertical axis, or \c std::nullopt when it has none.
+    std::optional<Range> yDataRange() const;
 
 signals:
     /// \brief Emitted when the dataRevision property changes.
@@ -314,36 +311,36 @@ protected:
     ///
     /// A data point has \a valuesPerDataPoint values, or one per coordinate column when it is 0.
     bool validateDataSize(std::size_t valueCount, int count, bool floatData, int valuesPerDataPoint = 0) const;
-    /// \brief Appends one double data point and widens the data ranges by its \c dataPointExtents().
+    /// \brief Appends one double data point and widens the data ranges by its \c dataPointRanges().
     ///
-    /// Assumes the data ranges are the union of \c dataPointExtents() over every data point. A series
-    /// whose other data points' extents also change, such as with the data point count, returns \c true
+    /// Assumes the data ranges are the union of \c dataPointRanges() over every data point. A series
+    /// whose other data points' ranges also change, such as with the data point count, returns \c true
     /// from \c updateDataRangeInputs().
     void appendDataPoint(const double* coordinates);
     /// \brief Returns whether \a index is the index of a stored data point; warns otherwise.
     bool validateDataPointIndex(int index) const;
     /// \brief Replaces stored data point \a index with the double \a coordinates.
     ///
-    /// The data ranges widen in O(1) by the new data point's \c dataPointExtents(). They are marked
+    /// The data ranges widen in O(1) by the new data point's \c dataPointRanges(). They are marked
     /// for a rescan only when the replaced data point reached an edge of them that the new one no
-    /// longer reaches. Assumes the data ranges are the union of \c dataPointExtents() over every data
+    /// longer reaches. Assumes the data ranges are the union of \c dataPointRanges() over every data
     /// point, as \c appendDataPoint() does.
     void replaceDataPoint(int index, const double* coordinates);
-    /// \brief Returns the extents stored data point \a index adds to the data ranges.
+    /// \brief Returns the ranges stored data point \a index adds to the data ranges.
     ///
     /// The default is its valid coordinates under the layout's range rule. A series that overrides
     /// \c computeDataRanges() and appends or replaces single data points overrides it to match.
-    virtual DataPointStore::Extents dataPointExtents(int index) const;
+    virtual DataPointStore::Ranges dataPointRanges(int index) const;
     /// \brief Finishes replacing all data points, after a series stored the new ones.
     ///
     /// Runs \c updateDataRangeInputs(), invalidates the data ranges, then runs \c onDataPointsChanged(),
     /// emits \c countChanged(), refreshes the data queries, and repaints, as \c appendDataPoint() and
     /// \c replaceDataPoint() do after their change.
     void notifyDataPointsReplaced(int previousCount);
-    /// \brief Updates what \c computeDataRanges() and \c dataPointExtents() read after the data points changed.
+    /// \brief Updates what \c computeDataRanges() and \c dataPointRanges() read after the data points changed.
     ///
     /// Runs before the data ranges are widened or rescanned; a bound axis with \c autoRescale reads them
-    /// right after. Returns \c true when the change moved the extents of data points other than
+    /// right after. Returns \c true when the change moved the ranges of data points other than
     /// \c DataUpdate::index, so the data ranges are rescanned. The default does nothing and returns \c false.
     virtual bool updateDataRangeInputs(const DataUpdate& dataUpdate);
     /// \brief Called after the data ranges reflect a change of the data points, before the data queries are refreshed. The default does nothing.
@@ -370,29 +367,29 @@ protected:
     /// \brief Returns the record drawn at the series-local \a position as a data point. Default: unsupported.
     virtual InspectionDataPoint inspectionDataPointAt(const QPointF& position) const;
 
-    /// \brief Extents of a series in both dimensions.
+    /// \brief Ranges of a series in both dimensions.
     ///
-    /// A dimension without a valid coordinate is unset; an extent that is not finite or not ordered counts as unset.
+    /// A dimension without a valid coordinate is unset; a range that is not finite or not ordered counts as unset.
     struct DataRanges {
-        std::optional<DataExtent> x; ///< \brief Extent reported to the horizontal axis.
-        std::optional<DataExtent> y; ///< \brief Extent reported to the vertical axis.
+        std::optional<Range> x; ///< \brief Range reported to the horizontal axis.
+        std::optional<Range> y; ///< \brief Range reported to the vertical axis.
     };
 
-    /// \brief Scans the records for their extents. The default implementation scans the data points.
+    /// \brief Scans the records for their ranges. The default implementation scans the data points.
     ///
     /// Called when a data range is read after \c invalidateDataRanges(), so a series that nothing asks
     /// for its range never scans.
     virtual DataRanges computeDataRanges() const;
-    /// \brief Discards the cached extents and notifies the bound axes.
+    /// \brief Discards the cached ranges and notifies the bound axes.
     ///
     /// Call after every change of the records, or of anything else \c computeDataRanges() depends on.
     void invalidateDataRanges();
-    /// \brief Widens the X extent to include \a x and notifies the bound axes.
+    /// \brief Widens the X range to include \a x and notifies the bound axes.
     ///
-    /// Lets an append-style ingestion path keep computed extents current in O(1) instead of
-    /// rescanning the whole buffer. A non-finite \a x leaves the extent unchanged.
+    /// Lets an append-style ingestion path keep computed ranges current in O(1) instead of
+    /// rescanning the whole buffer. A non-finite \a x leaves the range unchanged.
     void extendXDataRange(qreal x);
-    /// \brief Widens the Y extent to include \a y. A non-finite \a y leaves the extent unchanged.
+    /// \brief Widens the Y range to include \a y. A non-finite \a y leaves the range unchanged.
     void extendYDataRange(qreal y);
     /// \brief Called when a bound axis switches between linear and logarithmic scale, or a different axis is bound.
     ///
@@ -456,12 +453,12 @@ private:
     // Returns whether the scale of a dimension changed.
     bool syncDataPointDimensions();
     void ensureDataRanges() const;
-    // Returns whether replacing a data point of extents \a previous with one of extents \a replaced could shrink the data ranges.
-    bool replacementMayShrinkDataRanges(const DataPointStore::Extents& previous, const DataPointStore::Extents& replaced) const;
+    // Returns whether replacing a data point of ranges \a previous with one of ranges \a replaced could shrink the data ranges.
+    bool replacementMayShrinkDataRanges(const DataPointStore::Ranges& previous, const DataPointStore::Ranges& replaced) const;
     // Brings everything that depends on the data points up to date after dataUpdate, in one fixed order.
-    // previousExtents are the dataPointExtents() a modified data point had.
-    void finishDataChange(const DataUpdate& dataUpdate, const DataPointStore::Extents& previousExtents = {});
-    void widenDataRanges(const DataPointStore::Extents& extents);
+    // previousRanges are the dataPointRanges() a modified data point had.
+    void finishDataChange(const DataUpdate& dataUpdate, const DataPointStore::Ranges& previousRanges = {});
+    void widenDataRanges(const DataPointStore::Ranges& ranges);
     void reportDataRangesChanged() const;
     void deliverTopmostHover(QHoverEvent* event);
     bool coveredBySeriesAbove(const QPointF& position) const;
@@ -482,9 +479,9 @@ private:
     QMetaObject::Connection yAxisDestroyed_;
     QRectF plotRect_;
     LegendSymbol legendSymbol_{LegendSymbol::Line};
-    // The extents are a cache of a scan over the records, refreshed by const readers.
-    mutable std::optional<DataExtent> xDataExtent_;
-    mutable std::optional<DataExtent> yDataExtent_;
+    // The ranges are a cache of a scan over the records, refreshed by const readers.
+    mutable std::optional<Range> xDataRange_;
+    mutable std::optional<Range> yDataRange_;
     mutable bool dataRangesStale_{false};
     // Bounds given with the data update in progress; they replace its scan.
     std::optional<DataBounds> updateBounds_;

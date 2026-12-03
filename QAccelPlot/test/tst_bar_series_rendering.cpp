@@ -271,7 +271,7 @@ private slots:
     void narrowBarsKeepMinimumWidthAndCategoriesSelectColors();
     void replacedBarsTakeTheirNewCategoryColor();
     void borderAndHoverColorApplyToBars();
-    void rangedBarsSpanTheirOwnExtent();
+    void rangedBarsSpanTheirOwnRange();
     void colormapColorsBarsByValue();
     void colormapColorsBarsByPosition();
     void logColormapPlacesRangedBarsByTheirMiddle();
@@ -466,7 +466,7 @@ void BarSeriesRenderingTest::borderAndHoverColorApplyToBars()
     QVERIFY(isColor(image.pixelColor(second), Qt::yellow));
 }
 
-void BarSeriesRenderingTest::rangedBarsSpanTheirOwnExtent()
+void BarSeriesRenderingTest::rangedBarsSpanTheirOwnRange()
 {
     auto scene = SceneWindow{kRangedScene};
     if (scene.isSoftware()) {

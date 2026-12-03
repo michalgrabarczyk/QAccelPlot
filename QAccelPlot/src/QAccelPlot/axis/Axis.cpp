@@ -579,21 +579,21 @@ void Axis::ensureDataRange() const
         return;
     }
 
-    auto extents = DataPointStore::ExtentAccumulator{};
+    auto ranges = RangeAccumulator{};
     for (const auto& source : dataRangeSources_) {
-        extents.include(source.dimension == Qt::Horizontal ? source.series->xDataRange() : source.series->yDataRange());
+        ranges.include(source.dimension == Qt::Horizontal ? source.series->xDataRange() : source.series->yDataRange());
     }
 
-    const auto extent = extents.extent();
-    if (extent) {
-        dataMin_ = extent->min;
-        dataMax_ = extent->max;
+    const auto range = ranges.range();
+    if (range) {
+        dataMin_ = range->min;
+        dataMax_ = range->max;
     } else if (dataRangeFromSeries_) {
         // A series that never had data must not replace an application-set data range.
         dataMin_ = kFallbackDataMin;
         dataMax_ = kFallbackDataMax;
     }
-    dataRangeFromSeries_ = extent.has_value();
+    dataRangeFromSeries_ = range.has_value();
 }
 
 void Axis::setDataRangeValues(const qreal min, const qreal max)

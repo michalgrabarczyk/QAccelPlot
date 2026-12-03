@@ -112,7 +112,7 @@ private slots:
     void fadedEnterStartsTransparent();
     void fadeAtFullStaggerStartsTransparent();
     void addingBarsLeavesUnchangedBarsAlone();
-    void rangedBarsMorphTheirExtent();
+    void rangedBarsMorphTheirRange();
     void changedLayoutGrowsTheNewBarsIn();
     void floatDataAnimates();
     void newDataContinuesFromTheDrawnBars();
@@ -313,7 +313,7 @@ void BarSeriesTransitionsTest::drawShowsBarsInOrder()
     scene_.bars->setEnterTransition(nullptr);
 }
 
-void BarSeriesTransitionsTest::rangedBarsMorphTheirExtent()
+void BarSeriesTransitionsTest::rangedBarsMorphTheirRange()
 {
     auto morph = HeldHalfway<MorphTransition>{};
     scene_.bars->setRangedData(std::vector<double>{1.0, 2.0, 4.0}, 1);

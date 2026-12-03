@@ -643,7 +643,7 @@ void BarSeriesDataTest::variantListObjectsWithFromAndToAreRanged()
     QCOMPARE(ranged.value(QStringLiteral("value")).toDouble(), 5.0);
     QCOMPARE(ranged.value(QStringLiteral("category")).toInt(), 1);
     QVERIFY(!ranged.contains(QStringLiteral("position")));
-    // In a ranged list, a bar without from and to has no extent.
+    // In a ranged list, a bar without from and to has no range.
     QVERIFY(std::isnan(bars.barAt(2).value(QStringLiteral("from")).toDouble()));
     QCOMPARE(bars.barAt(2).value(QStringLiteral("value")).toDouble(), 2.0);
 

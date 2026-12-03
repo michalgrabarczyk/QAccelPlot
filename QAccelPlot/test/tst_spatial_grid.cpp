@@ -33,7 +33,7 @@ private slots:
     void build_invertedRect_isNormalized();
     void build_zeroAreaRect_isQueryable();
     void build_zeroWidthRectsFarFromZero_areQueryable();
-    void build_extentBeyondDoubleRange_isQueryable();
+    void build_spanBeyondDoubleRange_isQueryable();
     void query_overlappingRects_returnsLastInserted();
     void query_skipsTopCandidateThatDoesNotContainPoint();
     void build_nullData_returnsMinusOne();
@@ -480,7 +480,7 @@ void TestSpatialGrid::scanTopmost_matchesQueryTopmost()
 
 void TestSpatialGrid::build_zeroWidthRectsFarFromZero_areQueryable()
 {
-    // Far from zero, adding 1 to a coordinate leaves it unchanged, so the extent stays empty.
+    // Far from zero, adding 1 to a coordinate leaves it unchanged, so the range stays empty.
     constexpr auto kFar = 1.0e17;
     const auto single = std::array<double, 4>{kFar, 0.0, kFar, 1.0};
     auto grid = QAccelPlot::SpatialGrid{};
@@ -498,7 +498,7 @@ void TestSpatialGrid::build_zeroWidthRectsFarFromZero_areQueryable()
     QCOMPARE(grid.query(kFar, 100.75), -1);
 }
 
-void TestSpatialGrid::build_extentBeyondDoubleRange_isQueryable()
+void TestSpatialGrid::build_spanBeyondDoubleRange_isQueryable()
 {
     // The finite edges are farther apart than a double can express, next to an unbounded edge.
     constexpr auto kHuge = 1.5e308;

@@ -41,7 +41,7 @@ if (worker.tryConsume(batch)) {
 }
 ```
 
-If the worker already knows the extents, add them to the batch and pass them
+If the worker already knows the data ranges, add them to the batch and pass them
 as `DataBounds` to skip the
 [range scan](../performance.md#data-ranges-are-computed-on-demand) on the UI
 thread.

@@ -71,7 +71,7 @@ private:
     void computeGridDimensions(int itemCount);
     void fillSpatialGrid(int itemCount);
 
-    // The grid covers the finite extent of all edges. An axis without finite edges gets a single cell.
+    // The grid covers the finite range of all edges. An axis without finite edges gets a single cell.
     double minX_{0.0};
     double minY_{0.0};
     double maxX_{1.0};

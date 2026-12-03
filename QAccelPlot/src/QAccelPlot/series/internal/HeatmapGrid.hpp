@@ -43,11 +43,11 @@ struct HeatmapGridDimension {
     double cellCoordinate(double value) const;
     /// \brief Returns the center of cell \a index: arithmetic under linear spacing, geometric under log spacing.
     double cellCenter(int index) const;
-    /// \brief Returns the ordered extent of the grid on an axis that is logarithmic when \a logAxis is set.
+    /// \brief Returns the ordered range of the grid on an axis that is logarithmic when \a logAxis is set.
     ///
-    /// On a log axis the extent starts at the first cell edge above zero. Returns \c std::nullopt for an
+    /// On a log axis the range starts at the first cell edge above zero. Returns \c std::nullopt for an
     /// invalid dimension, and on a log axis for a grid entirely at or below zero.
-    std::optional<DataPointStore::Extent> dataExtent(bool logAxis) const;
+    std::optional<Range> dataRange(bool logAxis) const;
     /// \brief Returns the mapping from pixels along an axis of \a length pixels, mapped by \a axis, to cell coordinates.
     ///
     /// Computed in double precision relative to pixel 0, so that the single-precision shader only works

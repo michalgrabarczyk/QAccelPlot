@@ -183,7 +183,7 @@ private slots:
     void colormapChangesRecolorTheCells();
     void logNormLeavesNonPositiveCellsTransparent();
     void logNormResolvesUnsetBoundsFromPositiveCells();
-    void newValuesAndExtentRedrawTheGrid();
+    void newValuesAndEdgesRedrawTheGrid();
     void linearCellsOnLogAxes();
     void linearCellsClipAtZeroOnLogAxis();
     void logCellsOnLinearAndLogAxes();
@@ -220,7 +220,7 @@ void HeatmapSeriesRenderingTest::cellsTakeTheirColormapColor()
     QVERIFY(isColor(image.pixelColor(scene_->pixel(8.5, 6.5)), Qt::black));
     QVERIFY(isColor(image.pixelColor(scene_->pixel(3.5, 1.5)), Qt::black));
     QVERIFY(isColor(image.pixelColor(scene_->pixel(6.5, 8.5)), Qt::black));
-    // Cell edges fall where the extent puts them.
+    // Cell edges fall where the grid edges put them.
     QVERIFY(isColor(image.pixelColor(scene_->pixel(4.9, 2.1)), Qt::red));
     QVERIFY(isColor(image.pixelColor(scene_->pixel(5.1, 2.1)), Qt::blue));
 }
@@ -276,7 +276,7 @@ void HeatmapSeriesRenderingTest::logNormResolvesUnsetBoundsFromPositiveCells()
     QVERIFY(isColor(image.pixelColor(scene_->pixel(6.5, 6.5)), Qt::blue));
 }
 
-void HeatmapSeriesRenderingTest::newValuesAndExtentRedrawTheGrid()
+void HeatmapSeriesRenderingTest::newValuesAndEdgesRedrawTheGrid()
 {
     auto* heatmap = scene_->heatmap();
     // One row of three cells over x 1..4 and y 0..1.

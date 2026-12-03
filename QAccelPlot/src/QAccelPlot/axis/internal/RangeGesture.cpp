@@ -16,9 +16,9 @@ namespace {
 constexpr auto kMinEffectiveZoomFactor = qreal{0.01};
 // Effective zoom factor for a factor of 1 or above: prevents a no-op zoom.
 constexpr auto kMaxEffectiveZoomFactor = qreal{0.99};
-// Smallest extent a zoom-in keeps, relative to the larger bound. Far above double precision, so a
+// Smallest span a zoom-in keeps, relative to the larger bound. Far above double precision, so a
 // zoom-out step still moves the bounds.
-constexpr auto kMinRelativeExtent = qreal{1e-12};
+constexpr auto kMinRelativeSpan = qreal{1e-12};
 
 bool usesLogSpace(const ValueRange& range, const bool logarithmic)
 {
@@ -34,11 +34,11 @@ ValueRange usableOr(const ValueRange& result, const ValueRange& range, const boo
     return finite && (positive || !logSpace) && result.min != result.max ? result : range;
 }
 
-// True when the extent between \a a and \a b is wide enough for a zoom-out step to move them.
+// True when the span between \a a and \a b is wide enough for a zoom-out step to move them.
 bool wideEnough(const qreal a, const qreal b)
 {
-    const auto extent = std::abs(b - a);
-    return extent >= std::numeric_limits<qreal>::min() && extent >= kMinRelativeExtent * std::max(std::abs(a), std::abs(b));
+    const auto span = std::abs(b - a);
+    return span >= std::numeric_limits<qreal>::min() && span >= kMinRelativeSpan * std::max(std::abs(a), std::abs(b));
 }
 
 // True when a zoom-out step can move the bounds of \a range. In log space, this must hold for the
@@ -80,16 +80,16 @@ ValueRange zoomedRange(const ValueRange& range, const qreal factor, const qreal 
 {
     if (usesLogSpace(range, logarithmic)) {
         const auto logMin = std::log10(range.min);
-        const auto logExtent = std::log10(range.max) - logMin;
-        const auto logAnchor = logMin + logExtent * anchorRatio;
-        const auto newLogExtent = logExtent * factor;
+        const auto logSpan = std::log10(range.max) - logMin;
+        const auto logAnchor = logMin + logSpan * anchorRatio;
+        const auto newLogSpan = logSpan * factor;
         return zoomResultOr(
-            {std::pow(10.0, logAnchor - newLogExtent * anchorRatio), std::pow(10.0, logAnchor + newLogExtent * (1.0 - anchorRatio))}, range, factor, true);
+            {std::pow(10.0, logAnchor - newLogSpan * anchorRatio), std::pow(10.0, logAnchor + newLogSpan * (1.0 - anchorRatio))}, range, factor, true);
     }
-    const auto extent = range.max - range.min;
-    const auto anchor = range.min + extent * anchorRatio;
-    const auto newExtent = extent * factor;
-    return zoomResultOr({anchor - newExtent * anchorRatio, anchor + newExtent * (1.0 - anchorRatio)}, range, factor, false);
+    const auto span = range.max - range.min;
+    const auto anchor = range.min + span * anchorRatio;
+    const auto newSpan = span * factor;
+    return zoomResultOr({anchor - newSpan * anchorRatio, anchor + newSpan * (1.0 - anchorRatio)}, range, factor, false);
 }
 
 qreal wheelZoomFactor(const qreal zoomScaleFactor, const bool zoomingIn, const qreal steps)

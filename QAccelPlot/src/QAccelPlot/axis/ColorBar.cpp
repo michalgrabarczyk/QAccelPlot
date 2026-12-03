@@ -38,7 +38,7 @@ constexpr auto kFloatMax = static_cast<qreal>(std::numeric_limits<float>::max())
 constexpr auto kSmallestPositiveFloat = static_cast<qreal>(std::numeric_limits<float>::min());
 // Narrowest range a gesture may produce, relative to its larger bound. Below it, single-precision
 // values no longer resolve into distinct colors.
-constexpr auto kMinRelativeExtent = qreal{1e-6};
+constexpr auto kMinRelativeSpan = qreal{1e-6};
 
 qreal rampPosition(const qreal value, const qreal minimum, const qreal maximum, const bool logScale)
 {
@@ -75,7 +75,7 @@ bool isRepresentable(const Internal::ValueRange& range, const bool logSpace)
     if (logSpace && range.min < kSmallestPositiveFloat) {
         return false;
     }
-    return range.max - range.min > kMinRelativeExtent * std::max(std::abs(range.min), std::abs(range.max));
+    return range.max - range.min > kMinRelativeSpan * std::max(std::abs(range.min), std::abs(range.max));
 }
 
 void applyRange(Colormap& colormap, const Internal::ValueRange& range, const bool logSpace)
@@ -469,8 +469,8 @@ void ColorBar::captureColormap()
 
 void ColorBar::updateImplicitSize()
 {
-    const auto titleExtent = label_->paintedText().isEmpty() ? qreal{0.0} : titlePadding() + titleThickness();
-    const auto thickness = std::ceil(titleOffset() - titlePadding() + titleExtent);
+    const auto titleSpan = label_->paintedText().isEmpty() ? qreal{0.0} : titlePadding() + titleThickness();
+    const auto thickness = std::ceil(titleOffset() - titlePadding() + titleSpan);
     if (orientation_ == Qt::Vertical) {
         setImplicitSize(thickness, kDefaultLength);
     } else {

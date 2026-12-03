@@ -27,14 +27,14 @@ place clipped overlays and custom tools.
 An `Axis` has two related ranges:
 
 - The **viewport range** ([`viewportMin`][viewport-min], [`viewportMax`][viewport-max]) is visible.
-- The **data range** ([`dataMin`][data-min], [`dataMax`][data-max]) is the extent reported by
+- The **data range** ([`dataMin`][data-min], [`dataMax`][data-max]) is the range reported by
   attached series.
 
 Panning and zooming change the viewport. [`rescaleToData()`][rescale-to-data]
 sets the viewport to fit the data range, and [`autoRescale`][auto-rescale]
-does so on every data update. A series reports its extent to the
+does so on every data update. A series reports its data range to the
 axes set in its [`xAxis`][series-x-axis] and [`yAxis`][series-y-axis] properties.
-The extent is
+The data range is
 [computed on demand](performance.md#data-ranges-are-computed-on-demand).
 
 | Plot property | Side |
@@ -89,7 +89,7 @@ per-rectangle category selects the fill color.
 `BarSeries` renders bar charts from (position, value) pairs. `barWidth`,
 `barOffset`, and `baselineValue` shape the bars in the shader, and
 `orientation` selects vertical or horizontal bars. Ranged bars carry their
-own extent as (from, to, value), e.g. the bins of a histogram.
+own range as (from, to, value), e.g. the bins of a histogram.
 
 ### Hover
 

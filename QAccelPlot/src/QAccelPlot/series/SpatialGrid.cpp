@@ -240,7 +240,7 @@ template <typename T> void SpatialGrid::computeDataBounds(const T* data, const i
     maxX_ = boundedX_ ? maxX : 0.0;
     maxY_ = boundedY_ ? maxY : 0.0;
 
-    // Widen an extent of one value. Far from zero, adding 1 leaves a coordinate unchanged.
+    // Widen a range of one value. Far from zero, adding 1 leaves a coordinate unchanged.
     if (maxX_ <= minX_) {
         maxX_ = std::max(minX_ + 1.0, std::nextafter(minX_, kInf));
     }

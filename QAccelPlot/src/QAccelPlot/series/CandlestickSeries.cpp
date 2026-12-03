@@ -61,24 +61,24 @@ std::pair<double, double> candleSpan(const double x, const double halfWidth, con
     return {isValidCoordinate(left, logScaleX) ? left : x, x + halfWidth};
 }
 
-// The extents of the valid coordinates of candle \a index, with x widened to its candleSpan().
-DataPointStore::Extents candleExtents(const DataPointStore::View& view, const int index, const bool logScaleX, const bool logScaleY, const double halfWidth)
+// The ranges of the valid coordinates of candle \a index, with x widened to its candleSpan().
+DataPointStore::Ranges candleRanges(const DataPointStore::View& view, const int index, const bool logScaleX, const bool logScaleY, const double halfWidth)
 {
-    auto xs = DataPointStore::ExtentAccumulator{};
+    auto xs = RangeAccumulator{};
     const auto x = view.value(index, 0);
     if (isValidCoordinate(x, logScaleX)) {
         const auto [left, right] = candleSpan(x, halfWidth, logScaleX);
         xs.include(left);
         xs.include(right);
     }
-    auto ys = DataPointStore::ExtentAccumulator{};
+    auto ys = RangeAccumulator{};
     for (const auto column : {kOpenColumn, kHighColumn, kLowColumn, kCloseColumn}) {
         const auto value = view.value(index, column);
         if (isValidCoordinate(value, logScaleY)) {
             ys.include(value);
         }
     }
-    return {xs.extent(), ys.extent()};
+    return {xs.range(), ys.range()};
 }
 
 } // namespace
@@ -494,19 +494,19 @@ PlotSeries::DataRanges CandlestickSeries::computeDataRanges() const
     const auto logX = logScaleX();
     const auto logY = logScaleY();
     const auto halfWidth = halfCandleWidth();
-    auto xs = DataPointStore::ExtentAccumulator{};
-    auto ys = DataPointStore::ExtentAccumulator{};
+    auto xs = RangeAccumulator{};
+    auto ys = RangeAccumulator{};
     for (auto i = 0; i < view.count; ++i) {
-        const auto candle = candleExtents(view, i, logX, logY, halfWidth);
+        const auto candle = candleRanges(view, i, logX, logY, halfWidth);
         xs.include(candle.x);
         ys.include(candle.y);
     }
-    return {xs.extent(), ys.extent()};
+    return {xs.range(), ys.range()};
 }
 
-DataPointStore::Extents CandlestickSeries::dataPointExtents(const int index) const
+DataPointStore::Ranges CandlestickSeries::dataPointRanges(const int index) const
 {
-    return candleExtents(dataPoints().view(), index, logScaleX(), logScaleY(), halfCandleWidth());
+    return candleRanges(dataPoints().view(), index, logScaleX(), logScaleY(), halfCandleWidth());
 }
 
 void CandlestickSeries::AutoSpacing::include(const double x)

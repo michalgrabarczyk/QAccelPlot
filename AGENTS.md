@@ -176,8 +176,8 @@ Next to `src/` in `QAccelPlot/`: `qml/` (QML helper types such as `Plot` and
 - **Data ranges**: Data setters do not scan for the data range. A series
   computes it when something reads it (`rescaleToData()`, an axis with
   `autoRescale`, `dataMin`/`dataMax`, a gradient with an unset bound). A series must
-  call `invalidateDataRanges()` after every change that affects its extents.
-  Data passed with `PlotSeries::DataBounds` is never scanned, so the bounds
+  call `invalidateDataRanges()` after every change that affects its data ranges.
+  Data passed with `PlotSeries::DataBounds` is never scanned, so its ranges
   must cover the data.
 - **Static QML module**: Applications link the umbrella
   `QAccelPlot::QAccelPlot` target and call `qt_import_qml_plugins()` before

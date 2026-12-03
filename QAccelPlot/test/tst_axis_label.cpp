@@ -48,7 +48,7 @@ AxisLabelLayoutParams leftAxisParams()
     return params;
 }
 
-/// \brief Returns the vertical extent of the pixels in \a image that differ from \a background.
+/// \brief Returns the vertical range of the pixels in \a image that differ from \a background.
 std::optional<std::pair<int, int>> inkRows(const QImage& image, const QColor& background)
 {
     auto first = std::optional<int>{};

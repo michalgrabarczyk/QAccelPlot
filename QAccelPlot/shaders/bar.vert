@@ -64,7 +64,7 @@ layout(binding = 2) uniform sampler2D colorMapSampler;
 #include "item_opacity.glsl"
 #include "glow.glsl"
 
-// Reads the extent of bar `index` along the position axis and its value, as float bit patterns.
+// Reads the range of bar `index` along the position axis and its value, as float bit patterns.
 // Returns false when the bar is not drawn.
 bool readBar(int index, out uint startBits, out uint endBits, out uint valueBits) {
     if (ubuf.ranged > 0.5) {

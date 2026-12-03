@@ -16,7 +16,7 @@ namespace QAccelPlot::Internal {
 ///
 /// The \c order argument names the axis whose coordinates are finite and non-decreasing. Positions
 /// along it are found by binary search, so no index is built and appended records are visible
-/// immediately. Per-block extents and Y statistics are cached lazily to answer large region
+/// immediately. Per-block ranges and Y statistics are cached lazily to answer large region
 /// summaries and to prune nearest-point searches.
 class SourceInspection {
 public:

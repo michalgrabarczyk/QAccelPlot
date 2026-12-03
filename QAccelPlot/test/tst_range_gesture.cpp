@@ -34,7 +34,7 @@ class RangeGestureTest : public QObject {
     Q_OBJECT
 
 private slots:
-    void panShiftsByFractionOfExtent();
+    void panShiftsByFractionOfSpan();
     void panInLogSpaceKeepsRatio();
     void panOfNonPositiveLogRangeIsLinear();
     void zeroPanReturnsRangeUnchanged();
@@ -53,7 +53,7 @@ private slots:
     void wheelZoomFactorAlwaysZooms();
 };
 
-void RangeGestureTest::panShiftsByFractionOfExtent()
+void RangeGestureTest::panShiftsByFractionOfSpan()
 {
     const auto raised = pannedRange({10.0, 30.0}, 0.25, false);
     QCOMPARE_NEAR(raised.min, 15.0);

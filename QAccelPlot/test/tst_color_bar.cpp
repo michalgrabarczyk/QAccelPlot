@@ -974,9 +974,9 @@ void ColorBarTest::zoomStopsAtSinglePrecision()
         wheel(scene.bar, scene.center(), kWheelStep);
     }
     // Single precision resolves about seven digits, and the series draws with that.
-    const auto extent = scene.colormap.max() - scene.colormap.min();
-    QVERIFY2(extent > 1000.0 * 1e-6, qPrintable(QString::number(extent, 'g', 17)));
-    QVERIFY2(extent < 1000.0 * 1e-5, qPrintable(QString::number(extent, 'g', 17)));
+    const auto span = scene.colormap.max() - scene.colormap.min();
+    QVERIFY2(span > 1000.0 * 1e-6, qPrintable(QString::number(span, 'g', 17)));
+    QVERIFY2(span < 1000.0 * 1e-5, qPrintable(QString::number(span, 'g', 17)));
 }
 
 void ColorBarTest::doubleClickRescalesToData()

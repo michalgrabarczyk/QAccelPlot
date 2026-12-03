@@ -131,7 +131,7 @@ void PointSpatialIndexTest::pointsOnALineAreSplitAlongIt_data()
 
     QTest::newRow("horizontal") << true << 100.0f;
     QTest::newRow("vertical") << false << 100.0f;
-    // The extent along the line is 10^15 times the smallest extent the grid gives the other axis.
+    // The span along the line is 10^15 times the smallest span the grid gives the other axis.
     QTest::newRow("long horizontal") << true << 1.0e9f;
     QTest::newRow("long vertical") << false << 1.0e9f;
 }

@@ -80,7 +80,7 @@ Repeater {
 }
 ```
 
-## Give bars their own extent
+## Give bars their own range
 
 A ranged bar spans from `from` to `to` along the position axis instead of
 being centered on a position:

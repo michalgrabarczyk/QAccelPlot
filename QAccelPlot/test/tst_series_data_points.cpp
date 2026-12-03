@@ -252,7 +252,7 @@ void SeriesDataPointsTest::dataBoundsReplaceTheRangeScan()
     QCOMPARE(xAxis.dataMin(), -9.0);
     QCOMPARE(yAxis.dataMax(), 7.0);
 
-    // A dimension whose bounds are not finite or not ordered reports no extent.
+    // A dimension whose min and max are not finite or not ordered reports no range.
     plotSeries->setDataF(makeValues<float>(3, stride), 3, PlotSeries::DataBounds{std::numeric_limits<qreal>::quiet_NaN(), 9.0, 5.0, -5.0});
     QVERIFY(!plotSeries->xDataRange());
     QVERIFY(!plotSeries->yDataRange());

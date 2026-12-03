@@ -44,8 +44,8 @@ class Axis : public QQuickPaintedItem {
     Q_PROPERTY(qreal viewportMax READ viewportMax WRITE setViewportMax NOTIFY viewportMaxChanged)
     /// \brief Minimum data value of the series bound to this axis. Default: 0.
     ///
-    /// Computed from the series when read after a data update, which scans their records unless they were
-    /// given data bounds. A value set here is used until a bound series with data changes its records.
+    /// Computed from the series when read after a data update, which scans their records unless their data
+    /// ranges were passed with the data. A value set here is used until a bound series with data changes its records.
     /// \c dataMinChanged() also announces a data update whose new minimum has not been computed yet.
     Q_PROPERTY(qreal dataMin READ dataMin WRITE setDataMin NOTIFY dataMinChanged)
     /// \brief Maximum data value of the series bound to this axis. Default: 1. Computed like \c dataMin.
@@ -82,7 +82,7 @@ class Axis : public QQuickPaintedItem {
     ///
     /// While \c true, every data update of a bound series sets the viewport as \c rescaleToData() does, replacing
     /// a viewport set by panning, zooming, or \c viewportMin / \c viewportMax. Each update scans the series'
-    /// records unless they were given data bounds. The viewport is kept when the last series on the axis clears
+    /// records unless their data ranges were passed with the data. The viewport is kept when the last series on the axis clears
     /// its data.
     Q_PROPERTY(bool autoRescale READ autoRescale WRITE setAutoRescale NOTIFY autoRescaleChanged)
 
@@ -310,7 +310,7 @@ private:
 
     qreal viewportMin_{0.0};
     qreal viewportMax_{1.0};
-    // The data range is a cache of the series' extents, refreshed by const readers.
+    // The data range is a cache of the series' data ranges, refreshed by const readers.
     mutable qreal dataMin_{0.0};
     mutable qreal dataMax_{1.0};
     // True while a series changed its records since the data range was last computed.

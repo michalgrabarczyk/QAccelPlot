@@ -28,7 +28,7 @@ public:
     float barOffset{0.0f};  ///< \brief Shift of every bar along the position axis in data units.
     float baseline{0.0f};   ///< \brief Value the bars start from, relative to the value-axis render origin.
     float horizontal{0.0f}; ///< \brief 1.0 when positions lie on the Y axis (float for std140 UBO compatibility).
-    float ranged{0.0f};     ///< \brief 1.0 when each bar holds its own extent along the position axis.
+    float ranged{0.0f};     ///< \brief 1.0 when each bar holds its own range along the position axis.
     /// \brief What \c colorMap maps: 0 nothing (the rectangle colors apply), 1 the value, 2 the position.
     float colorSource{0.0f};
     float valueMin{0.0f};      ///< \brief Value at colormap position 0, shifted like the data unless \c valueLogScale is set.
