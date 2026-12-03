@@ -11,7 +11,7 @@ alarm envelope in the spectrum and stand out in the spectrogram.
 | Waveforms | Eight channels stacked in one plot, named on the Y axis | `LineCurve` ×8 fed by `postData()`, `TextTickLabelFormatter`, `PlotInspector` |
 | RMS | Level of each channel over the last second, beside its row | `BarSeries` colored by value through a `Colormap`, `MorphTransition` |
 | Spectrum | Averaged spectrum of the selected channel, its alarm envelope 6 dB above a healthy baseline, the fault's peak | `LineCurve` with `GradientFill`, log axis, `BandSeries`, `DataAnchor` |
-| Spectrogram | Short-time spectra of the selected channel over the same ten seconds, frequency aligned with the spectrum | `HeatmapSeries` fed by `postValues()`, keyed by a level histogram (`BarSeries` colored through the shared `Colormap`) |
+| Spectrogram | Short-time spectra of the selected channel over the same ten seconds, frequency aligned with the spectrum | `HeatmapSeries` fed by `postValuesF()`, keyed by a level histogram (`BarSeries` colored through the shared `Colormap`) |
 
 All data is synthetic and deterministic: shaft, gear-mesh, fan, and vane-pass tones, seeded
 noise, and bearing impacts at the ball pass frequency (BPFO, 106 Hz) that ring a housing
@@ -28,7 +28,7 @@ resonance. Every component repeats after eight seconds.
 
 `AcquisitionWorker` runs on a background thread. For each display frame it generates the new
 samples, posts every waveform with `LineCurve::postData()`, and ten times per second posts the
-spectrum, the spectrogram (`HeatmapSeries::postValues()`), and the RMS bars. It never touches
+spectrum, the spectrogram (`HeatmapSeries::postValuesF()`), and the RMS bars. It never touches
 an item: the posted buffers are moved into the series on the UI thread. It starts the next frame
 only after the UI thread applied the previous one, so slow frames never queue up.
 

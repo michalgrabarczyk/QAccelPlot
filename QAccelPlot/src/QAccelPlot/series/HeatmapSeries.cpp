@@ -206,12 +206,10 @@ void HeatmapSeries::setValues(const QList<qreal>& values, const int columns)
     if (!validateShape(static_cast<std::size_t>(values.size()), columns, rows)) {
         return;
     }
-    auto cellValues = std::vector<float>(static_cast<std::size_t>(values.size()));
-    std::transform(values.cbegin(), values.cend(), cellValues.begin(), [](const qreal value) { return static_cast<float>(value); });
-    storeValues(std::move(cellValues), columns);
+    storeValues(std::vector<double>(values.cbegin(), values.cend()), columns);
 }
 
-void HeatmapSeries::setValues(std::vector<float>&& values, const int columns, const int rows)
+void HeatmapSeries::setValues(std::vector<double>&& values, const int columns, const int rows)
 {
     if (!validateShape(values.size(), columns, rows)) {
         return;
@@ -219,11 +217,25 @@ void HeatmapSeries::setValues(std::vector<float>&& values, const int columns, co
     storeValues(std::move(values), columns);
 }
 
-void HeatmapSeries::postValues(std::vector<float>&& values, const int columns, const int rows)
+void HeatmapSeries::setValuesF(std::vector<float>&& values, const int columns, const int rows)
+{
+    if (!validateShape(values.size(), columns, rows)) {
+        return;
+    }
+    storeValues(std::move(values), columns);
+}
+
+void HeatmapSeries::postValues(std::vector<double>&& values, const int columns, const int rows)
 {
     // The series is the context object, so Qt drops the call if the series is destroyed first.
     QMetaObject::invokeMethod(
         this, [this, cellValues = std::move(values), columns, rows]() mutable { setValues(std::move(cellValues), columns, rows); }, Qt::QueuedConnection);
+}
+
+void HeatmapSeries::postValuesF(std::vector<float>&& values, const int columns, const int rows)
+{
+    QMetaObject::invokeMethod(
+        this, [this, cellValues = std::move(values), columns, rows]() mutable { setValuesF(std::move(cellValues), columns, rows); }, Qt::QueuedConnection);
 }
 
 qreal HeatmapSeries::valueAt(const int row, const int column) const
@@ -231,12 +243,13 @@ qreal HeatmapSeries::valueAt(const int row, const int column) const
     if (row < 0 || row >= rows_ || column < 0 || column >= columns_) {
         return kNaN;
     }
-    return static_cast<qreal>(values_[static_cast<std::size_t>(row) * static_cast<std::size_t>(columns_) + static_cast<std::size_t>(column)]);
+    const auto index = static_cast<std::size_t>(row) * static_cast<std::size_t>(columns_) + static_cast<std::size_t>(column);
+    return precise_ ? preciseValues_[index] : static_cast<qreal>(floatValues_[index]);
 }
 
 void HeatmapSeries::clearData()
 {
-    storeValues({}, columns_);
+    storeValues(std::vector<float>{}, columns_);
 }
 
 QSGNode* HeatmapSeries::updatePaintNode(QSGNode* oldNode, [[maybe_unused]] UpdatePaintNodeData* updatePaintNodeData)
@@ -277,18 +290,13 @@ void HeatmapSeries::applyDataPoints(DataPointInput&& input)
         qCWarning(lcQAccelPlot) << "HeatmapSeries received" << count << "values, which is not a whole number of rows of" << columns_ << "columns";
         return;
     }
-    const auto size = static_cast<std::size_t>(count);
-    auto cellValues = std::vector<float>{};
     if (input.floatArray) {
-        cellValues.assign(input.floatArray, input.floatArray + size);
-    } else if (input.doubleArray) {
-        cellValues.assign(input.doubleArray, input.doubleArray + size);
-    } else if (input.precise) {
-        cellValues.assign(input.doubles.cbegin(), input.doubles.cend());
+        storeValues(std::vector<float>(input.floatArray, input.floatArray + static_cast<std::size_t>(count)), columns_);
+    } else if (!input.precise) {
+        storeValues(std::move(input.floats), columns_);
     } else {
-        cellValues = std::move(input.floats);
+        storeValues(std::move(input).toDoubles(), columns_);
     }
-    storeValues(std::move(cellValues), columns_);
 }
 
 int HeatmapSeries::dataPointValueCount() const
@@ -376,7 +384,13 @@ void HeatmapSeries::onAxisScaleChanged()
 
 void HeatmapSeries::collectColorValues(ColorValueRange& range) const
 {
-    range.include(values_.data(), static_cast<std::size_t>(cellCount()));
+    const auto count = static_cast<std::size_t>(cellCount());
+    if (!precise_) {
+        range.include(floatValues_.data(), count);
+        return;
+    }
+    std::for_each(
+        preciseValues_.cbegin(), preciseValues_.cbegin() + static_cast<std::ptrdiff_t>(count), [&range](const double value) { range.include(value); });
 }
 
 bool HeatmapSeries::Edges::isFinite() const
@@ -425,9 +439,24 @@ bool HeatmapSeries::validateShape(const std::size_t valueCount, const int column
     return true;
 }
 
+std::size_t HeatmapSeries::storedValueCount() const
+{
+    return precise_ ? preciseValues_.size() : floatValues_.size();
+}
+
 void HeatmapSeries::storeValues(std::vector<float>&& values, const int columns)
 {
-    values_ = std::move(values);
+    floatValues_ = std::move(values);
+    preciseValues_ = {};
+    precise_ = false;
+    applyShape(columns);
+}
+
+void HeatmapSeries::storeValues(std::vector<double>&& values, const int columns)
+{
+    preciseValues_ = std::move(values);
+    floatValues_ = {};
+    precise_ = true;
     applyShape(columns);
 }
 
@@ -435,7 +464,7 @@ void HeatmapSeries::applyShape(const int columns)
 {
     const auto previousCount = cellCount();
     const auto previousColumns = std::exchange(columns_, columns);
-    const auto rows = columns_ > 0 ? static_cast<int>(values_.size() / static_cast<std::size_t>(columns_)) : 0;
+    const auto rows = columns_ > 0 ? static_cast<int>(storedValueCount() / static_cast<std::size_t>(columns_)) : 0;
     const auto previousRows = std::exchange(rows_, rows);
     ++valuesRevision_;
     updateValueRange();
@@ -541,7 +570,13 @@ bool HeatmapSeries::canDraw(QQuickWindow* window)
 void HeatmapSeries::updateMaterial(HeatmapMaterial& material, QQuickWindow* window, const bool newNode)
 {
     if (uploadedRevision_ != valuesRevision_ || newNode) {
-        material.values.upload(window, values_.data(), cellCount());
+        if (precise_) {
+            // Narrowed until split-precision upload is in place.
+            const auto narrowed = std::vector<float>(preciseValues_.cbegin(), preciseValues_.cbegin() + cellCount());
+            material.values.upload(window, narrowed.data(), cellCount());
+        } else {
+            material.values.upload(window, floatValues_.data(), cellCount());
+        }
         uploadedRevision_ = valuesRevision_;
     }
     material.colorMap.upload(window, colorStops());

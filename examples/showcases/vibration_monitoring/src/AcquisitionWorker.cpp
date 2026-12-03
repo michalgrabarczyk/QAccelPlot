@@ -283,7 +283,7 @@ void AcquisitionWorker::postAnalysis(const int channel, const std::int64_t tick)
     auto grid = std::vector<float>{};
     spectrogram_.copyGrid(grid);
     // Frequency runs along X and time along Y: one heatmap row per spectrum, oldest at the bottom.
-    targets_.spectrogram->postValues(std::move(grid), spectrogram_.binCount(), spectrogram_.spectrumCount());
+    targets_.spectrogram->postValuesF(std::move(grid), spectrogram_.binCount(), spectrogram_.spectrumCount());
 
     // RMS over the last second, as (position, value) bars at the channel offsets.
     auto bars = std::vector<float>(static_cast<std::size_t>(kChannelCount) * 2);

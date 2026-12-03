@@ -48,8 +48,11 @@ class HeatmapMaterial;
 /// \c setValues() replaces the values and the shape together. The \c PlotSeries setters take one
 /// value per cell and keep \c columns, so their count must be a multiple of it. \c DataBounds
 /// passed to them replace the grid edges as the data range until the values, the shape, or an edge
-/// next changes. Values are stored in single precision. \c postValues() and \c postData() may be
-/// called from any thread.
+/// next changes. Double input (\c setValues(), \c postValues(), \c setData(), and QML
+/// \c setValues()) is stored as doubles and read back exactly by \c valueAt(), \c dataValueMin,
+/// \c dataValueMax, and inspection. Float input (\c setValuesF(), \c postValuesF(), and
+/// \c setDataF()) is stored as floats. \c postValues(), \c postValuesF(), and \c postData() may
+/// be called from any thread.
 ///
 /// \par Invalid cells
 /// Cells with a non-finite value, and cells with a value at or below zero under a log-scale colormap,
@@ -167,12 +170,18 @@ public:
     ///
     /// The number of values must be a multiple of \a columns. An empty list clears the values and
     /// keeps \c columns. Sets \c columns without removing a binding on it, so do not bind
-    /// \c columns while using this function.
+    /// \c columns while using this function. The values are stored as doubles.
     Q_INVOKABLE void setValues(const QList<qreal>& values, int columns);
-    /// \brief Replaces the grid with \a columns by \a rows values moved from \a values, row by row.
-    void setValues(std::vector<float>&& values, int columns, int rows);
+    /// \brief Replaces the grid with \a columns by \a rows double values moved from \a values, row by row.
+    void setValues(std::vector<double>&& values, int columns, int rows);
+    /// \brief Replaces the grid with \a columns by \a rows float values moved from \a values, row by row.
+    ///
+    /// Uses half the memory of \c setValues(); \c valueAt() and inspection return the float values.
+    void setValuesF(std::vector<float>&& values, int columns, int rows);
     /// \brief Thread-safe: queues \c setValues(\a values, \a columns, \a rows) to the item's thread.
-    void postValues(std::vector<float>&& values, int columns, int rows);
+    void postValues(std::vector<double>&& values, int columns, int rows);
+    /// \brief Thread-safe: queues \c setValuesF(\a values, \a columns, \a rows) to the item's thread.
+    void postValuesF(std::vector<float>&& values, int columns, int rows);
     /// \brief Returns the value of the cell at \a row and \a column, or NaN when it is outside the grid.
     Q_INVOKABLE qreal valueAt(int row, int column) const;
     /// \brief Removes all values and keeps \c columns.
@@ -241,8 +250,12 @@ private:
     Internal::HeatmapGridDimension yDimension() const;
     int cellCount() const;
     bool validateShape(std::size_t valueCount, int columns, int rows) const;
-    /// \brief Replaces the values with \a values of \a columns per row and finishes the change.
+    /// \brief Returns the number of stored values, including those of an incomplete last row.
+    std::size_t storedValueCount() const;
+    /// \brief Replaces the values with float \a values of \a columns per row and finishes the change.
     void storeValues(std::vector<float>&& values, int columns);
+    /// \brief Replaces the values with double \a values of \a columns per row and finishes the change.
+    void storeValues(std::vector<double>&& values, int columns);
     /// \brief Sets the shape to \a columns per row and finishes the change of the cells.
     void applyShape(int columns);
     void setBound(qreal Edges::* edge, qreal value, void (HeatmapSeries::*changed)());
@@ -256,7 +269,10 @@ private:
     /// \brief Writes the cell mapping, value range, and textures for the next frame into \a material.
     void updateMaterial(HeatmapMaterial& material, QQuickWindow* window, bool newNode);
 
-    std::vector<float> values_;
+    // Exactly one of the two holds the values: preciseValues_ while precise_ is set, floatValues_ otherwise.
+    std::vector<float> floatValues_;
+    std::vector<double> preciseValues_;
+    bool precise_{false};
     int columns_{0};
     int rows_{0};
     Edges edges_;

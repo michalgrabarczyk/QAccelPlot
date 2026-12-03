@@ -46,7 +46,7 @@ Item {
                 label.text: "y (m)"
             }
 
-            // Filled from C++ with setValues(), 400 columns by 300 rows.
+            // Filled from C++ with setValuesF(), 400 columns by 300 rows.
             QAccelPlot.HeatmapSeries {
                 objectName: "interferenceHeatmap"
                 name: "Amplitude"
