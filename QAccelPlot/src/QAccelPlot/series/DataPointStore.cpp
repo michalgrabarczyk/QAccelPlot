@@ -789,7 +789,7 @@ void DataPointStore::writeRenderData(const View& source, const double* attribute
 {
     const auto columns = columnCount();
     const auto attributeCount = dataPointStride() - columns;
-    const auto split = splitsAttributes();
+    const auto attributesAreSplit = splitsAttributes();
     auto columnOrigins = std::array<double, kMaxColumns>{};
     for (auto column = 0; column < columns; ++column) {
         columnOrigins[column] = originValue(layout_.columns[static_cast<std::size_t>(column)]);
@@ -804,7 +804,7 @@ void DataPointStore::writeRenderData(const View& source, const double* attribute
         for (auto which = 0; which < attributeCount; ++which) {
             // Drawn data points carry their attributes after the coordinates.
             const auto attribute = first ? first[which] : source.value(i, columns + which);
-            if (split) {
+            if (attributesAreSplit) {
                 const auto value = Internal::splitPrecision(attribute);
                 *out++ = value.high;
                 *out++ = value.low;
