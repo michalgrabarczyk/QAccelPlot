@@ -24,6 +24,7 @@ private slots:
     void assigningDefaultFormatter_isNoOp();
     void defaultFormatterChanges_forwardOnlyWithoutCustomFormatter();
     void replacedFormatterChanges_areNotForwarded();
+    void tickPlacement_defaultsToRoundValuesAndNotifies();
 };
 
 void TestAxisTicker::defaults()
@@ -202,6 +203,20 @@ void TestAxisTicker::replacedFormatterChanges_areNotForwarded()
     }
     QCOMPARE(ticker.tickLabelFormatter(), &second);
     QCOMPARE(formatterSpy.count(), 2);
+}
+
+void TestAxisTicker::tickPlacement_defaultsToRoundValuesAndNotifies()
+{
+    auto ticker = QAccelPlot::AxisTicker{};
+    auto spy = QSignalSpy{&ticker, &QAccelPlot::AxisTicker::tickPlacementChanged};
+    QCOMPARE(ticker.tickPlacement(), QAccelPlot::TickPlacement::RoundValues);
+
+    ticker.setTickPlacement(QAccelPlot::TickPlacement::Bounds);
+    QCOMPARE(ticker.tickPlacement(), QAccelPlot::TickPlacement::Bounds);
+    QCOMPARE(spy.count(), 1);
+
+    ticker.setTickPlacement(QAccelPlot::TickPlacement::Bounds);
+    QCOMPARE(spy.count(), 1);
 }
 
 QTEST_GUILESS_MAIN(TestAxisTicker)

@@ -13,8 +13,9 @@ namespace QAccelPlot {
 
 /// \brief A single major tick: its data-space value and its formatted label.
 struct AxisTick {
-    qreal value{0.0}; ///< \brief Data-space tick value.
-    QString label;    ///< \brief Formatted tick label.
+    qreal value{0.0};  ///< \brief Data-space tick value.
+    QString label;     ///< \brief Formatted tick label.
+    bool bound{false}; ///< \brief Whether the tick is a bound tick, at a viewport bound, whose label is aligned inward.
 };
 
 /// \brief The visible tick and subtick values, with formatted labels, for one axis viewport.

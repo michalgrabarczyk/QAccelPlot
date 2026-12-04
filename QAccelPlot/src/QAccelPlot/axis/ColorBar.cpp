@@ -100,10 +100,10 @@ ColorBar::ColorBar(QQuickItem* parent)
     ticker_->setTickWidth(1.0);
 
     const auto tickerSignals = {&AxisTicker::tickColorChanged, &AxisTicker::tickLabelColorChanged, &AxisTicker::tickCountChanged,
-        &AxisTicker::subtickCountChanged, &AxisTicker::tickLengthChanged, &AxisTicker::subtickLengthChanged, &AxisTicker::tickLengthInChanged,
-        &AxisTicker::tickLengthOutChanged, &AxisTicker::subtickLengthInChanged, &AxisTicker::subtickLengthOutChanged, &AxisTicker::subtickColorChanged,
-        &AxisTicker::tickWidthChanged, &AxisTicker::subtickWidthChanged, &AxisTicker::tickLabelPaddingChanged, &AxisTicker::tickLabelRotationChanged,
-        &AxisTicker::tickLabelFontChanged, &AxisTicker::tickLabelFormatterChanged, &AxisTicker::tickLabelFormatChanged};
+        &AxisTicker::subtickCountChanged, &AxisTicker::tickPlacementChanged, &AxisTicker::tickLengthChanged, &AxisTicker::subtickLengthChanged,
+        &AxisTicker::tickLengthInChanged, &AxisTicker::tickLengthOutChanged, &AxisTicker::subtickLengthInChanged, &AxisTicker::subtickLengthOutChanged,
+        &AxisTicker::subtickColorChanged, &AxisTicker::tickWidthChanged, &AxisTicker::subtickWidthChanged, &AxisTicker::tickLabelPaddingChanged,
+        &AxisTicker::tickLabelRotationChanged, &AxisTicker::tickLabelFontChanged, &AxisTicker::tickLabelFormatterChanged, &AxisTicker::tickLabelFormatChanged};
     for (const auto signal : tickerSignals) {
         connect(ticker_, signal, this, &ColorBar::invalidate);
     }

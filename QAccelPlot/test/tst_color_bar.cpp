@@ -88,6 +88,24 @@ protected:
     }
 };
 
+// Records the values of the latest tick set it labels.
+class TickValueRecordingFormatter final : public TickLabelFormatter {
+public:
+    mutable QList<qreal> values;
+
+protected:
+    QString doFormat(const qreal value, [[maybe_unused]] qreal tickStep) const override
+    {
+        return QString::number(value);
+    }
+
+    TickSetLabels doFormatTicks(const TickSet& tickSet) const override
+    {
+        values = tickSet.values;
+        return TickLabelFormatter::doFormatTicks(tickSet);
+    }
+};
+
 QMouseEvent mouseEvent(const QEvent::Type type, const QPointF& pos, const Qt::MouseButton button, const Qt::MouseButtons buttons)
 {
     return QMouseEvent{type, pos, pos, pos, button, buttons, Qt::NoModifier};
@@ -239,6 +257,7 @@ private slots:
     void drawsNothingWithoutColormap();
     void drawsLinearTicks();
     void drawsLogTicks();
+    void boundPlacementLabelsTheValueRangeEnds();
     void followsColormapChanges();
     void followsReplacedColormap();
     void implicitSizeFitsContents();
@@ -402,6 +421,21 @@ void ColorBarTest::drawsLogTicks()
 
     // One major tick per decade: 1, 10, 100, 1000.
     QCOMPARE(runsInColumn(image, kMajorTickColumn, Qt::green), 4);
+}
+
+void ColorBarTest::boundPlacementLabelsTheValueRangeEnds()
+{
+    auto scene = Scene{Qt::Vertical, QSize{100, 200}};
+    auto formatter = TickValueRecordingFormatter{};
+    scene.bar.ticker()->setTickColor(Qt::green);
+    scene.bar.ticker()->setTickLabelFormatter(&formatter);
+    scene.bar.ticker()->setTickPlacement(TickPlacement::Bounds);
+    scene.colormap.setRange(0.13, 0.87);
+    const auto image = scene.render();
+    QVERIFY(!image.isNull());
+
+    QCOMPARE(formatter.values, (QList<qreal>{0.13, 0.87}));
+    QCOMPARE(runsInColumn(image, kMajorTickColumn, Qt::green), 2);
 }
 
 void ColorBarTest::followsColormapChanges()

@@ -16,6 +16,21 @@
 
 namespace QAccelPlot {
 
+/// \brief Namespace exposing the \c TickPlacement enum to QML.
+namespace TickPlacementNS {
+Q_NAMESPACE
+QML_NAMED_ELEMENT(TickPlacement)
+
+/// \brief Where an axis or color bar places its labeled major ticks.
+enum class Mode {
+    RoundValues, ///< \brief Major ticks at round values: 1, 2, 5 x 10^n steps, or decades on a logarithmic axis.
+    Bounds,      ///< \brief Two bound ticks, at the lower and upper viewport bound, and no subticks.
+};
+Q_ENUM_NS(Mode)
+} // namespace TickPlacementNS
+
+using TickPlacement = TickPlacementNS::Mode;
+
 /// \brief Controls the visual appearance of ticks, sub-ticks, and tick labels on an \c Axis.
 ///
 /// Accessible via the \c Axis::ticker CONSTANT property. Changes are applied on the next
@@ -33,6 +48,11 @@ class AxisTicker : public QObject {
     Q_PROPERTY(int tickCount READ tickCount WRITE setTickCount NOTIFY tickCountChanged)
     /// \brief Number of sub-tick intervals between adjacent major ticks, capped at 100. Default: 10.
     Q_PROPERTY(int subtickCount READ subtickCount WRITE setSubtickCount NOTIFY subtickCountChanged)
+    /// \brief Where the labeled major ticks go. Default: \c TickPlacement.RoundValues.
+    ///
+    /// \c TickPlacement.Bounds labels only the lower and upper viewport bound, ignores \c subtickCount, and applies to
+    /// linear axes; a logarithmic axis keeps round values. Grid lines stay at round values in every placement.
+    Q_PROPERTY(TickPlacement tickPlacement READ tickPlacement WRITE setTickPlacement NOTIFY tickPlacementChanged)
     /// \brief Convenience setter for both \c tickLengthIn and \c tickLengthOut simultaneously.
     Q_PROPERTY(qreal tickLength READ tickLength WRITE setTickLength NOTIFY tickLengthChanged)
     /// \brief Convenience setter for both \c subtickLengthIn and \c subtickLengthOut simultaneously.
@@ -90,6 +110,11 @@ public:
     int subtickCount() const;
     /// \brief Sets the sub-tick interval count to \a count.
     void setSubtickCount(int count);
+
+    /// \brief Returns where the labeled major ticks go.
+    TickPlacement tickPlacement() const;
+    /// \brief Sets where the labeled major ticks go to \a placement.
+    void setTickPlacement(TickPlacement placement);
 
     /// \brief Returns the shared inward+outward tick length (reads \c tickLengthIn).
     qreal tickLength() const;
@@ -167,6 +192,8 @@ signals:
     void tickCountChanged();
     /// \brief Emitted when the subtickCount property changes.
     void subtickCountChanged();
+    /// \brief Emitted when the tickPlacement property changes.
+    void tickPlacementChanged();
     /// \brief Emitted when the tickLength convenience property changes.
     void tickLengthChanged();
     /// \brief Emitted when the subtickLength convenience property changes.
@@ -201,6 +228,7 @@ private:
     Internal::ResettableValue<QColor> tickLabelColor_{tickColor_};
     int tickCount_{5};
     int subtickCount_{10};
+    TickPlacement tickPlacement_{TickPlacement::RoundValues};
     qreal tickLengthIn_{8.0};
     qreal tickLengthOut_{8.0};
     qreal subtickLengthIn_{4.0};

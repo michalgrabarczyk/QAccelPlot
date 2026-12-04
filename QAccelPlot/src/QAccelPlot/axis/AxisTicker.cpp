@@ -88,6 +88,20 @@ void AxisTicker::setSubtickCount(const int count)
     emit subtickCountChanged();
 }
 
+TickPlacement AxisTicker::tickPlacement() const
+{
+    return tickPlacement_;
+}
+
+void AxisTicker::setTickPlacement(const TickPlacement placement)
+{
+    if (tickPlacement_ == placement) {
+        return;
+    }
+    tickPlacement_ = placement;
+    emit tickPlacementChanged();
+}
+
 qreal AxisTicker::tickLength() const
 {
     return tickLengthIn_ + tickLengthOut_;
