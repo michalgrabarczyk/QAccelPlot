@@ -50,8 +50,7 @@ class HoverIndexBudget;
 /// position, and their values, when the old and the new points both have them, change with them.
 /// \c count, \c pointAt(), \c valueAt(), the data and value ranges, and inspection use the new data
 /// from the start of the animation, while hover picks the points as drawn. While a transition is
-/// enabled, \c setValues() animates as well and the \c setDataF() overloads store doubles. Values
-/// are interpolated in double precision.
+/// enabled, \c setValues() animates as well. Values are interpolated in double precision.
 /// Replacing, clearing, or cancelling a transition skips to the new data; \c clearData() runs the
 /// exit transition.
 ///
@@ -215,9 +214,9 @@ private:
 
     bool hasValues() const;
     bool validateValues(std::size_t valueCount, int pointCount) const;
+    /// \brief Replaces the points by calling \a replace, animating the change when a transition applies.
+    template <typename Replace> void replaceDataPoints(int pointCount, Replace&& replace);
     void applyData(std::vector<float>&& xyInterleaved, std::vector<float>&& values, int pointCount);
-    /// \brief Replaces the points with float data, without a transition.
-    void applyFloatData(std::vector<float>&& xyInterleaved, std::vector<float>&& values, int pointCount);
     void applyDoubleData(std::vector<double>&& xyInterleaved, std::vector<double>&& values, int pointCount);
     /// \brief Finishes a change of the values alone, which leaves the data ranges as they are.
     void finishValueChange(int previousCount);

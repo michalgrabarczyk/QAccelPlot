@@ -2219,7 +2219,6 @@ Set `enterTransition`, `updateTransition`, and `exitTransition`, as for a
 - `setValues()` animates too. Called after `setData()`, it keeps that
   animation, with the points in their new colors.
 - `clearData()` runs the exit transition.
-- While a transition is enabled, the float paths store doubles.
 
 ## Invalid points
 
