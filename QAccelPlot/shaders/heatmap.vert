@@ -16,14 +16,15 @@ layout(std140, binding = 0) uniform buf {
     vec2  cellOffset;
     vec2  cellRate;
     vec2  cellShift;
-    float valueMin;
-    float valueMax;
+    vec2  valueMin; // split-precision (high, low)
+    vec2  valueMax; // split-precision (high, low)
     float valueLogScale;
     float opacity;
     int   columns;
     int   rows;
     int   columnMapping;
     int   rowMapping;
+    int   valuePrecise;
 } ubuf;
 
 void main()
