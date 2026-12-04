@@ -15,6 +15,7 @@
 #include "QAccelPlot/materials/PointCloudMaterial.hpp"
 #include "QAccelPlot/materials/internal/DataTextureLayout.hpp"
 #include "QAccelPlot/series/LineCurve.hpp"
+#include "QAccelPlot/series/internal/DataPointHover.hpp"
 #include "QAccelPlot/series/internal/HoverIndexBudget.hpp"
 #include "QAccelPlot/series/internal/SeriesEffectList.hpp"
 #include "QAccelPlot/series/internal/SeriesSupport.hpp"
@@ -83,6 +84,7 @@ void clearPointVertices(QSGGeometry* geometry)
 PointCloud::PointCloud(QQuickItem* parent)
     : ColormappedSeries(DataPointStore::Layout{{DataPointStore::Dimension::X, DataPointStore::Dimension::Y}, DataPointStore::RangeRule::WholeDataPoint, 1},
           DataPointWording{"data point", "points", "coordinates", "coordinates"}, parent)
+    , hover_(std::make_unique<Internal::DataPointHover>(*this, [this] { emit hoveredIndexChanged(); }))
     , transition_(std::make_unique<TransitionRunner>(this))
     , spatialIndexBudget_(std::make_unique<Internal::HoverIndexBudget>(kAssumedIndexCostPerPoint))
 {
@@ -195,7 +197,7 @@ void PointCloud::setExitTransition(EnterExitTransition* transition)
 
 int PointCloud::hoveredIndex() const
 {
-    return hoveredIndex_;
+    return hover_->index();
 }
 
 void PointCloud::setData(const QList<QPointF>& points)
@@ -445,19 +447,19 @@ QSGNode* PointCloud::updatePaintNode(QSGNode* oldNode, [[maybe_unused]] UpdatePa
 
 void PointCloud::hoverEnterEvent(QHoverEvent* event)
 {
-    setHoveredIndex(pointIndexAt(event->position()));
+    hover_->setIndex(pointIndexAt(event->position()));
     QQuickItem::hoverEnterEvent(event);
 }
 
 void PointCloud::hoverMoveEvent(QHoverEvent* event)
 {
-    setHoveredIndex(pointIndexAt(event->position()));
+    hover_->setIndex(pointIndexAt(event->position()));
     QQuickItem::hoverMoveEvent(event);
 }
 
 void PointCloud::hoverLeaveEvent(QHoverEvent* event)
 {
-    setHoveredIndex(-1);
+    hover_->setIndex(-1);
     QQuickItem::hoverLeaveEvent(event);
 }
 
@@ -553,9 +555,7 @@ void PointCloud::onDataPointsChanged([[maybe_unused]] const DataUpdate& dataUpda
 {
     invalidateSpatialIndex();
     updateValueRange();
-    if (hoveredIndex_ >= count()) {
-        setHoveredIndex(-1);
-    }
+    hover_->keepWithin(count());
 }
 
 void PointCloud::collectColorValues(ColorValueRange& range) const
@@ -565,16 +565,6 @@ void PointCloud::collectColorValues(ColorValueRange& range) const
         return;
     }
     range.include(values.data, static_cast<std::size_t>(count()), static_cast<std::size_t>(values.stride));
-}
-
-void PointCloud::setHoveredIndex(const int index)
-{
-    if (hoveredIndex_ == index) {
-        return;
-    }
-    hoveredIndex_ = index;
-    setHovered(index >= 0);
-    emit hoveredIndexChanged();
 }
 
 int PointCloud::hoverPointCount() const

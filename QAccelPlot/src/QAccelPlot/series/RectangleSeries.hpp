@@ -29,6 +29,7 @@ namespace QAccelPlot {
 
 namespace Internal {
 class CategoryList;
+class DataPointHover;
 class HoverIndexBudget;
 class RectVertexCache;
 }
@@ -229,7 +230,6 @@ private:
     QColor rectangleColor(int index) const;
     // Tests rectangle \a index against item position \a position in pixels, widened like the shader draws it.
     bool containsInPixels(int index, const QPointF& position) const;
-    void setHoveredIndex(int index);
     // Sets the uniforms for drawing the first \a drawnCount rectangles.
     void updateMaterial(RectMaterial& material, int drawnCount) const;
     // Returns true when the spatial grid answers the next query, building it once scanning has cost as much.
@@ -259,10 +259,9 @@ private:
     QColor color_;
     std::unique_ptr<Internal::CategoryList> categories_;
     Border* border_{new Border{Qt::black, 0.0, this}};
-    QColor hoverColor_;
+    std::unique_ptr<Internal::DataPointHover> hover_;
     qreal minimumWidth_{1.0};
     qreal minimumHeight_{1.0};
-    int hoveredIndex_{-1};
     // Render revision of the rectangles last uploaded to the GPU.
     std::uint64_t uploadedRevision_{0};
     // Vertex colors are category colors when categories are set; otherwise \c color is a uniform.

@@ -8,6 +8,7 @@
 #include "QAccelPlot/axis/Axis.hpp"
 #include "QAccelPlot/effects/Glow.hpp"
 #include "QAccelPlot/materials/ErrorBarMaterial.hpp"
+#include "QAccelPlot/series/internal/DataPointHover.hpp"
 #include "QAccelPlot/series/internal/InterleavedData.hpp"
 #include "QAccelPlot/series/internal/RecordHitIndex.hpp"
 #include "QAccelPlot/series/internal/RecordNode.hpp"
@@ -71,7 +72,8 @@ ErrorBarSeries::ErrorBarSeries(QQuickItem* parent)
     : PlotSeries(DataPointStore::Layout{errorBarColumns(Qt::Vertical), DataPointStore::RangeRule::EachCoordinate, 0},
           DataPointWording{"data point", "data points", "values", "values"}, parent)
     , color_(ColorPalette::dark().seriesPrimary)
-    , hoverColor_(ColorPalette::dark().hover)
+    , hover_(std::make_unique<Internal::DataPointHover>(
+          *this, [this] { emit hoveredIndexChanged(); }, ColorPalette::dark().hover))
     , transition_(std::make_unique<TransitionRunner>(this))
     , storeTransition_(std::make_unique<Internal::StoreTransition>(*transition_, dataPoints()))
     , hitIndex_(std::make_unique<Internal::RecordHitIndex>())
@@ -172,17 +174,14 @@ void ErrorBarSeries::setOffset(const qreal offset)
 
 QColor ErrorBarSeries::hoverColor() const
 {
-    return hoverColor_;
+    return hover_->color();
 }
 
 void ErrorBarSeries::setHoverColor(const QColor& color)
 {
-    if (hoverColor_ == color) {
-        return;
+    if (hover_->setColor(color)) {
+        emit hoverColorChanged();
     }
-    hoverColor_ = color;
-    emit hoverColorChanged();
-    update();
 }
 
 qreal ErrorBarSeries::hoverRadius() const
@@ -232,7 +231,7 @@ void ErrorBarSeries::setExitTransition(EnterExitTransition* transition)
 
 int ErrorBarSeries::hoveredIndex() const
 {
-    return hoveredIndex_;
+    return hover_->index();
 }
 
 void ErrorBarSeries::appendData(const qreal x, const qreal y, const qreal low, const qreal high)
@@ -369,19 +368,19 @@ QSGNode* ErrorBarSeries::updatePaintNode(QSGNode* oldNode, [[maybe_unused]] Upda
 
 void ErrorBarSeries::hoverEnterEvent(QHoverEvent* event)
 {
-    setHoveredIndex(errorBarIndexAt(event->position()));
+    hover_->setIndex(errorBarIndexAt(event->position()));
     QQuickItem::hoverEnterEvent(event);
 }
 
 void ErrorBarSeries::hoverMoveEvent(QHoverEvent* event)
 {
-    setHoveredIndex(errorBarIndexAt(event->position()));
+    hover_->setIndex(errorBarIndexAt(event->position()));
     QQuickItem::hoverMoveEvent(event);
 }
 
 void ErrorBarSeries::hoverLeaveEvent(QHoverEvent* event)
 {
-    setHoveredIndex(-1);
+    hover_->setIndex(-1);
     QQuickItem::hoverLeaveEvent(event);
 }
 
@@ -412,9 +411,7 @@ void ErrorBarSeries::onAxisScaleChanged()
 void ErrorBarSeries::onDataPointsChanged([[maybe_unused]] const DataUpdate& dataUpdate)
 {
     hitIndex_->invalidate();
-    if (hoveredIndex_ >= count()) {
-        setHoveredIndex(-1);
-    }
+    hover_->keepWithin(count());
 }
 
 bool ErrorBarSeries::isHorizontal() const
@@ -521,17 +518,6 @@ void ErrorBarSeries::discardTransition()
     hitIndex_->invalidate();
 }
 
-void ErrorBarSeries::setHoveredIndex(const int index)
-{
-    if (hoveredIndex_ == index) {
-        return;
-    }
-    hoveredIndex_ = index;
-    setHovered(index >= 0);
-    emit hoveredIndexChanged();
-    update();
-}
-
 void ErrorBarSeries::onGeometryChanged()
 {
     hitIndex_->invalidate();
@@ -566,8 +552,8 @@ void ErrorBarSeries::updateMaterial(ErrorBarMaterial& material, const int drawnC
     material.viewportSize = QVector2D(static_cast<float>(rect.width()), static_cast<float>(rect.height()));
     material.logScaleX = logScaleX() ? 1.0f : 0.0f;
     material.logScaleY = logScaleY() ? 1.0f : 0.0f;
-    material.hoverColor = hoverColor_.isValid() ? hoverColor_ : color_;
-    material.hoveredIndex = static_cast<float>(hoveredIndex_);
+    material.hoverColor = hover_->shaderColor();
+    material.hoveredIndex = hover_->shaderIndex();
     material.lineWidth = static_cast<float>(lineWidth_);
     material.capLength = static_cast<float>(capLength_);
     material.offset = static_cast<float>(offset_);

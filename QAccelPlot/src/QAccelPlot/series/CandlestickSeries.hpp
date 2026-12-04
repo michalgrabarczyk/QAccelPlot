@@ -29,6 +29,7 @@ namespace QAccelPlot {
 class CandlestickMaterial;
 
 namespace Internal {
+class DataPointHover;
 class RecordHitIndex;
 class StoreTransition;
 } // namespace Internal
@@ -339,7 +340,6 @@ private:
     // Shows the stored data points at once, when a transition was drawing others.
     void endTransition();
     void discardTransition();
-    void setHoveredIndex(int index);
     void onGeometryChanged();
     void ensureSpatialGrid() const;
     void updateMaterial(CandlestickMaterial& material, int drawnCount) const;
@@ -355,9 +355,8 @@ private:
     bool spacingChangePending_{false};
     qreal lineWidth_{1.0};
     qreal minimumWidth_{1.0};
-    QColor hoverColor_;
+    std::unique_ptr<Internal::DataPointHover> hover_;
     qreal hoverRadius_{4.0};
-    int hoveredIndex_{-1};
     std::unique_ptr<TransitionRunner> transition_;
     // Shows the runs of transition_ as the drawn data points.
     std::unique_ptr<Internal::StoreTransition> storeTransition_;
