@@ -73,6 +73,15 @@ void ColormappedSeries::ColorValueRange::include(const double* values, const std
     }
 }
 
+void ColormappedSeries::ColorValueRange::include(const double* precise, const float* floats, const std::size_t count, const std::size_t stride)
+{
+    if (precise) {
+        include(precise, count, stride);
+    } else if (floats) {
+        include(floats, count, stride);
+    }
+}
+
 std::optional<Range> ColormappedSeries::ColorValueRange::range() const
 {
     return values_.range();
