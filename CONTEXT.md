@@ -12,7 +12,7 @@ _Avoid_: axis title, title
 The filled part of a candle in the candlestick style, spanning from its open to its close.
 
 **Bound tick**:
-A major tick at the lower or upper viewport bound of an axis or color bar, labeled with the bound's value, placed when the ticker's tick placement asks for bounds. Its label resolves the visible span to about three significant digits and is aligned inward.
+A major tick at the lower or upper viewport bound of an axis or color bar, labeled with the bound's value, placed when the ticker's tick placement asks for bounds. Its label resolves the visible span to about three significant digits, or its own value on a logarithmic axis, and is aligned inward.
 _Avoid_: edge tick, end tick, limit tick
 
 **Candle**:

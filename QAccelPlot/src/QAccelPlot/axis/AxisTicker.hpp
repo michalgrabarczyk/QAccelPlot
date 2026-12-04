@@ -50,8 +50,9 @@ class AxisTicker : public QObject {
     Q_PROPERTY(int subtickCount READ subtickCount WRITE setSubtickCount NOTIFY subtickCountChanged)
     /// \brief Where the labeled major ticks go. Default: \c TickPlacement.RoundValues.
     ///
-    /// \c TickPlacement.Bounds labels only the lower and upper viewport bound, ignores \c subtickCount, and applies to
-    /// linear axes; a logarithmic axis keeps round values. Grid lines stay at round values in every placement.
+    /// \c TickPlacement.Bounds labels only the lower and upper viewport bound and ignores \c subtickCount. On a
+    /// logarithmic axis each bound label is a plain number with three significant digits of its own value. Grid lines
+    /// stay at round values in every placement.
     Q_PROPERTY(TickPlacement tickPlacement READ tickPlacement WRITE setTickPlacement NOTIFY tickPlacementChanged)
     /// \brief Convenience setter for both \c tickLengthIn and \c tickLengthOut simultaneously.
     Q_PROPERTY(qreal tickLength READ tickLength WRITE setTickLength NOTIFY tickLengthChanged)

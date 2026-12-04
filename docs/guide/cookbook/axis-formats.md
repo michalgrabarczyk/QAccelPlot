@@ -143,8 +143,10 @@ xAxis: QAccelPlot.Axis {
 Bound labels show three significant digits of the visible span, so close
 bounds such as `1000.00100` and `1000.00200` still differ. They sit inside the
 axis ends; when the two overlap, the upper one is hidden. A unit formatter
-picks its prefix from the bounds. Grid lines stay at round values. `Bounds`
-applies to linear axes and color bars; a logarithmic axis keeps round values.
+picks its prefix from the bounds. Grid lines stay at round values. On a
+logarithmic axis each bound label is a plain number with three significant
+digits of its own value, such as `0.0132` and `45.7`, so a low bound several
+decades down is not rounded to zero.
 
 ## Application-specific labels
 

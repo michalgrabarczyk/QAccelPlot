@@ -214,16 +214,22 @@ qsizetype hiddenBoundLabel(const AxisTickPainter::PaintContext& ctx, const AxisT
     return first.value > second.value ? bounds.at(0) : bounds.at(1);
 }
 
-/// \brief Returns the label resolution of a bound tick in the \a viewportLow to \a viewportHigh range.
+/// \brief Returns a resolution that shows three significant digits of \a magnitude.
 ///
-/// Three significant digits of the span: a thousandth of the span, rounded up to a power of ten.
-qreal boundResolution(const qreal viewportLow, const qreal viewportHigh)
+/// A thousandth of \a magnitude, rounded up to a power of ten.
+qreal threeDigitResolution(const qreal magnitude)
 {
-    // Keeps a span that is an exact power of ten, whose log10 may land just below an integer, at three digits.
+    // Keeps an exact power of ten, whose log10 may land just below an integer, at three digits.
     constexpr static auto kLogTolerance = qreal{1e-9};
     constexpr static auto kSignificantDigits = 3;
-    const auto exponent = std::floor(std::log10(viewportHigh - viewportLow) + kLogTolerance) - (kSignificantDigits - 1);
+    const auto exponent = std::floor(std::log10(magnitude) + kLogTolerance) - (kSignificantDigits - 1);
     return std::pow(10.0, exponent);
+}
+
+/// \brief Returns whether \a ticker places ticks in the \a viewportLow to \a viewportHigh range.
+bool hasTicks(const qreal viewportLow, const qreal viewportHigh, const AxisTicker* ticker)
+{
+    return ticker != nullptr && ticker->tickCount() > 0 && std::isfinite(viewportLow) && std::isfinite(viewportHigh) && viewportLow < viewportHigh;
 }
 
 }
@@ -231,17 +237,23 @@ qreal boundResolution(const qreal viewportLow, const qreal viewportHigh)
 AxisTicks AxisTickPainter::computeTicks(const qreal viewportMin, const qreal viewportMax, const bool logScale, const AxisTicker* ticker)
 {
     auto values = computeTickValues(viewportMin, viewportMax, logScale, ticker);
-    if (values.majorValues.isEmpty()) {
-        return AxisTicks{values.subtickValues, {}, {}, {}};
-    }
     const auto viewportLow = std::min(viewportMin, viewportMax);
     const auto viewportHigh = std::max(viewportMin, viewportMax);
+    const auto bounds = hasTicks(viewportLow, viewportHigh, ticker) && ticker->tickPlacement() == TickPlacement::Bounds;
+    if (values.majorValues.isEmpty() && !bounds) {
+        return AxisTicks{values.subtickValues, {}, {}, {}};
+    }
     auto tickSet = TickSet{{}, viewportLow, viewportHigh, values.step, values.logScale, {}};
-    const auto bounds = ticker->tickPlacement() == TickPlacement::Bounds && !values.logScale;
     if (bounds) {
-        tickSet.step = boundResolution(viewportLow, viewportHigh);
         tickSet.values = {viewportLow, viewportHigh};
-        tickSet.resolutions = {tickSet.step, tickSet.step};
+        if (values.logScale) {
+            // Plain numbers, each resolved to its own value: a span-based resolution would round a low bound to zero.
+            tickSet.logScale = false;
+            tickSet.resolutions = {threeDigitResolution(viewportLow), threeDigitResolution(viewportHigh)};
+        } else {
+            tickSet.step = threeDigitResolution(viewportHigh - viewportLow);
+            tickSet.resolutions = {tickSet.step, tickSet.step};
+        }
         values.subtickValues.clear();
     } else {
         tickSet.values = values.majorValues;
@@ -263,12 +275,9 @@ AxisTicks AxisTickPainter::computeTicks(const qreal viewportMin, const qreal vie
 
 AxisTickValues AxisTickPainter::computeTickValues(const qreal viewportMin, const qreal viewportMax, const bool logScale, const AxisTicker* ticker)
 {
-    if (ticker == nullptr || ticker->tickCount() <= 0) {
-        return {};
-    }
     const auto viewportLow = std::min(viewportMin, viewportMax);
     const auto viewportHigh = std::max(viewportMin, viewportMax);
-    if (!std::isfinite(viewportLow) || !std::isfinite(viewportHigh) || viewportLow >= viewportHigh) {
+    if (!hasTicks(viewportLow, viewportHigh, ticker)) {
         return {};
     }
     if (logScale && viewportLow > 0) {

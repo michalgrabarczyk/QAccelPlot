@@ -346,6 +346,9 @@ private slots:
     void computeTicks_boundsLabelTheViewportBounds();
     void computeTicks_boundsResolveToThreeDigitsOfTheSpan();
     void computeTicks_boundLabelsFollowPinnedDecimals();
+    void computeTicks_logBoundsLabelThreeDigitsOfTheirOwnValue_data();
+    void computeTicks_logBoundsLabelThreeDigitsOfTheirOwnValue();
+    void computeTicks_logBoundLabelsFollowPinnedDecimals();
     void computeTickValues_ignoreTickPlacement();
     void computeTicks_existingFormattersHaveNoUnitText_data();
     void computeTicks_existingFormattersHaveNoUnitText();
@@ -1148,6 +1151,48 @@ void TestAxisTickPainter::computeTicks_boundLabelsFollowPinnedDecimals()
 
     QCOMPARE(ticks.majorTicks.size(), 2);
     QCOMPARE((QStringList{ticks.majorTicks.at(0).label, ticks.majorTicks.at(1).label}), (QStringList{QStringLiteral("-0.1"), QStringLiteral("0.7")}));
+}
+
+void TestAxisTickPainter::computeTicks_logBoundsLabelThreeDigitsOfTheirOwnValue_data()
+{
+    QTest::addColumn<qreal>("viewportMin");
+    QTest::addColumn<qreal>("viewportMax");
+    QTest::addColumn<QStringList>("labels");
+    QTest::newRow("several decades") << 0.013249 << 4573.2 << QStringList{QStringLiteral("0.0132"), QStringLiteral("4573")};
+    QTest::newRow("reversed") << 4573.2 << 0.013249 << QStringList{QStringLiteral("0.0132"), QStringLiteral("4573")};
+    QTest::newRow("no decade inside") << 20.0 << 80.0 << QStringList{QStringLiteral("20.0"), QStringLiteral("80.0")};
+    QTest::newRow("tiny lower bound") << 1.234e-6 << 1.0 << QStringList{QStringLiteral("0.00000123"), QStringLiteral("1.00")};
+}
+
+void TestAxisTickPainter::computeTicks_logBoundsLabelThreeDigitsOfTheirOwnValue()
+{
+    QFETCH(const qreal, viewportMin);
+    QFETCH(const qreal, viewportMax);
+    QFETCH(const QStringList, labels);
+    auto ticker = QAccelPlot::AxisTicker{};
+    ticker.setSubtickCount(4);
+    ticker.setTickPlacement(QAccelPlot::TickPlacement::Bounds);
+
+    const auto ticks = QAccelPlot::AxisTickPainter::computeTicks(viewportMin, viewportMax, true, &ticker);
+
+    QCOMPARE(ticks.majorTicks.size(), 2);
+    QCOMPARE(ticks.majorTicks.at(0).value, std::min(viewportMin, viewportMax));
+    QCOMPARE(ticks.majorTicks.at(1).value, std::max(viewportMin, viewportMax));
+    QCOMPARE((QStringList{ticks.majorTicks.at(0).label, ticks.majorTicks.at(1).label}), labels);
+    QVERIFY(ticks.majorTicks.at(0).bound);
+    QVERIFY(ticks.subtickValues.isEmpty());
+}
+
+void TestAxisTickPainter::computeTicks_logBoundLabelsFollowPinnedDecimals()
+{
+    auto ticker = QAccelPlot::AxisTicker{};
+    ticker.setTickPlacement(QAccelPlot::TickPlacement::Bounds);
+    ticker.tickLabelFormatter()->setDecimals(1);
+
+    const auto ticks = QAccelPlot::AxisTickPainter::computeTicks(0.013249, 4573.2, true, &ticker);
+
+    QCOMPARE(ticks.majorTicks.size(), 2);
+    QCOMPARE((QStringList{ticks.majorTicks.at(0).label, ticks.majorTicks.at(1).label}), (QStringList{QStringLiteral("0.0"), QStringLiteral("4573.2")}));
 }
 
 void TestAxisTickPainter::computeTickValues_ignoreTickPlacement()

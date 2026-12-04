@@ -17,8 +17,11 @@ struct TickSet {
     QList<qreal> values;    ///< \brief Data-space values of the visible major ticks, in ascending order.
     qreal viewportMin{0.0}; ///< \brief Lower bound of the visible range.
     qreal viewportMax{0.0}; ///< \brief Upper bound of the visible range.
-    qreal step{0.0};        ///< \brief Major tick step on a linear scale; 0 on a logarithmic scale.
-    bool logScale{false};   ///< \brief Whether the values were placed at powers of ten.
+    qreal step{0.0};        ///< \brief Major tick step on a linear scale; 0 on a logarithmic axis.
+    /// \brief Whether the values were placed at powers of ten.
+    ///
+    /// \c false for bound ticks on a logarithmic axis, which are labeled as plain numbers.
+    bool logScale{false};
     /// \brief Resolution of each value, in the same order as \c values: the smallest difference its label must show.
     ///
     /// Round-value ticks on a linear axis resolve to \c step; on a logarithmic axis, each tick resolves to its own value.

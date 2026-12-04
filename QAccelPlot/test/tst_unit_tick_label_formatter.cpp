@@ -39,6 +39,14 @@ AxisTicks computeBoundTicks(UnitTickLabelFormatter& formatter, const qreal viewp
     return AxisTickPainter::computeTicks(viewportMin, viewportMax, false, &ticker);
 }
 
+AxisTicks computeLogBoundTicks(UnitTickLabelFormatter& formatter, const qreal viewportMin, const qreal viewportMax)
+{
+    auto ticker = AxisTicker{};
+    ticker.setTickPlacement(TickPlacement::Bounds);
+    ticker.setTickLabelFormatter(&formatter);
+    return AxisTickPainter::computeTicks(viewportMin, viewportMax, true, &ticker);
+}
+
 AxisTicks computeLogTicks(UnitTickLabelFormatter& formatter, const qreal viewportMin, const qreal viewportMax)
 {
     auto ticker = AxisTicker{};
@@ -108,6 +116,8 @@ private slots:
     void perTickLabelsTakeDecimalsFromTheirOwnResolution();
     void boundTicksShareThePrefixOfTheLargerBound();
     void perTickPrefixGivesEachBoundItsOwnPrefix();
+    void logBoundTicksShareThePrefixOfTheLargerBound();
+    void perTickPrefixGivesEachLogBoundItsOwnPrefix();
     void perTickPrefixFollowsEachTickValue_data();
     void perTickPrefixFollowsEachTickValue();
     void perTickPrefixSnapsToTheAllowedPrefixes_data();
@@ -803,6 +813,29 @@ void UnitTickLabelFormatterTest::perTickPrefixGivesEachBoundItsOwnPrefix()
     const auto ticks = computeBoundTicks(formatter, 0.5, 1.52);
 
     QCOMPARE(tickLabels(ticks), (QStringList{"500 mm", "1.52 m"}));
+    QCOMPARE(ticks.unitText, QString{});
+}
+
+void UnitTickLabelFormatterTest::logBoundTicksShareThePrefixOfTheLargerBound()
+{
+    auto formatter = UnitTickLabelFormatter{};
+    formatter.setUnit(QStringLiteral("m"));
+
+    const auto ticks = computeLogBoundTicks(formatter, 0.013249, 4.5712);
+
+    QCOMPARE(tickLabels(ticks), (QStringList{"0.0132", "4.57"}));
+    QCOMPARE(ticks.unitText, QStringLiteral("m"));
+}
+
+void UnitTickLabelFormatterTest::perTickPrefixGivesEachLogBoundItsOwnPrefix()
+{
+    auto formatter = UnitTickLabelFormatter{};
+    formatter.setUnit(QStringLiteral("m"));
+    formatter.setPrefixMode(UnitTickLabelFormatter::PerTick);
+
+    const auto ticks = computeLogBoundTicks(formatter, 0.013249, 4.5712);
+
+    QCOMPARE(tickLabels(ticks), (QStringList{"13.2 mm", "4.57 m"}));
     QCOMPARE(ticks.unitText, QString{});
 }
 
