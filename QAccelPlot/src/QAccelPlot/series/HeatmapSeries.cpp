@@ -32,13 +32,6 @@ constexpr auto kQuadVertexCount = 4;
 // The fragment shader locates cells in single precision, which counts exactly up to 2^24.
 constexpr auto kMaxShaderCellsPerDimension = 1 << 24;
 
-// Returns value as the split-precision (high, low) pair of a shader uniform.
-QVector2D splitPrecisionUniform(const double value)
-{
-    const auto split = Internal::splitPrecision(value);
-    return {split.high, split.low};
-}
-
 QSGGeometryNode* createHeatmapNode()
 {
     auto* geometry = new QSGGeometry(QSGGeometry::defaultAttributes_Point2D(), kQuadVertexCount);
@@ -393,12 +386,11 @@ void HeatmapSeries::onAxisScaleChanged()
 void HeatmapSeries::collectColorValues(ColorValueRange& range) const
 {
     const auto count = static_cast<std::size_t>(cellCount());
-    if (!precise_) {
+    if (precise_) {
+        range.include(preciseValues_.data(), count);
+    } else {
         range.include(floatValues_.data(), count);
-        return;
     }
-    std::for_each(
-        preciseValues_.cbegin(), preciseValues_.cbegin() + static_cast<std::ptrdiff_t>(count), [&range](const double value) { range.include(value); });
 }
 
 bool HeatmapSeries::Edges::isFinite() const
@@ -605,8 +597,8 @@ void HeatmapSeries::updateMaterial(HeatmapMaterial& material, QQuickWindow* wind
     material.columnMapping = static_cast<int>(columns.mode);
     material.rowMapping = static_cast<int>(rows.mode);
     material.valuePrecise = precise_;
-    material.valueMin = splitPrecisionUniform(dataValueMin());
-    material.valueMax = splitPrecisionUniform(dataValueMax());
+    material.valueMin = Internal::splitPrecisionUniform(dataValueMin());
+    material.valueMax = Internal::splitPrecisionUniform(dataValueMax());
     material.valueLogScale = colormap()->logScale() ? 1.0f : 0.0f;
     material.columns = columns_;
     material.rows = rows_;

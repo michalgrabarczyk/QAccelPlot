@@ -5,6 +5,7 @@
 #include "QAccelPlot/series/DataPointStore.hpp"
 
 #include "QAccelPlot/MathUtils.hpp"
+#include "QAccelPlot/internal/PreciseOrFloat.hpp"
 #include "QAccelPlot/internal/SplitPrecision.hpp"
 
 #include <algorithm>
@@ -117,21 +118,13 @@ DataPointStore::Ranges scanRanges(
 
 double DataPointStore::View::value(const int index, const int column) const noexcept
 {
-    const auto offset = static_cast<std::size_t>(index) * static_cast<std::size_t>(stride) + static_cast<std::size_t>(column);
-    if (precise) {
-        return precise[offset];
-    }
     // An empty vector may have no buffer, so a view of no data points can have neither pointer.
-    return floats ? static_cast<double>(floats[offset]) : std::numeric_limits<double>::quiet_NaN();
+    return Internal::preciseOrFloat(precise, floats, static_cast<std::size_t>(index) * static_cast<std::size_t>(stride) + static_cast<std::size_t>(column));
 }
 
 double DataPointStore::AttributeView::value(const int index, const int which) const noexcept
 {
-    const auto offset = static_cast<std::size_t>(index) * static_cast<std::size_t>(stride) + static_cast<std::size_t>(which);
-    if (precise) {
-        return precise[offset];
-    }
-    return floats ? static_cast<double>(floats[offset]) : std::numeric_limits<double>::quiet_NaN();
+    return Internal::preciseOrFloat(precise, floats, static_cast<std::size_t>(index) * static_cast<std::size_t>(stride) + static_cast<std::size_t>(which));
 }
 
 DataPointStore::DataPointStore(Layout layout)

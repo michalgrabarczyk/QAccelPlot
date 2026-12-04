@@ -27,8 +27,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   viewport bound of an axis or color bar; `RoundValuesAndBounds` adds the bound
   ticks to the round-value ticks.
 - `HeatmapSeries` and `PointCloud` keep double values as doubles and map them
-  onto the colormap as split-precision values, so values such as
-  `1e6 + k * 1e-3` take different colors and read back exactly.
+  onto the colormap as split-precision values.
 
 ### Changed
 

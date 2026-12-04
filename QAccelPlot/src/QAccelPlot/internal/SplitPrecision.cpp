@@ -23,6 +23,12 @@ SplitPrecisionValue splitPrecision(const double value)
     return {high, static_cast<float>(value - static_cast<double>(high))};
 }
 
+QVector2D splitPrecisionUniform(const double value)
+{
+    const auto split = splitPrecision(value);
+    return {split.high, split.low};
+}
+
 std::vector<float> splitPrecisionValues(const double* values, const std::size_t count)
 {
     auto split = std::vector<float>(2 * count);
