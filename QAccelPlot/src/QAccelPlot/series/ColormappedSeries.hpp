@@ -76,6 +76,8 @@ protected:
         void include(const float* values, std::size_t count, std::size_t stride = 1);
         /// \brief Widens the range to each of \a count values, \a stride doubles apart from \a values on.
         void include(const double* values, std::size_t count, std::size_t stride = 1);
+        /// \brief Widens the range to the values in \a precise when set, else in \a floats; at most one is set.
+        void include(const double* precise, const float* floats, std::size_t count, std::size_t stride = 1);
 
         /// \brief Returns the range of the included values, or \c std::nullopt when the colormap could map none.
         [[nodiscard]] std::optional<Range> range() const;

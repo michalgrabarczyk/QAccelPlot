@@ -561,13 +561,7 @@ void PointCloud::onDataPointsChanged([[maybe_unused]] const DataUpdate& dataUpda
 void PointCloud::collectColorValues(ColorValueRange& range) const
 {
     const auto values = dataPoints().attributes();
-    const auto pointCount = static_cast<std::size_t>(count());
-    const auto stride = static_cast<std::size_t>(values.stride);
-    if (values.floats) {
-        range.include(values.floats, pointCount, stride);
-    } else if (values.precise) {
-        range.include(values.precise, pointCount, stride);
-    }
+    range.include(values.precise, values.floats, static_cast<std::size_t>(count()), static_cast<std::size_t>(values.stride));
 }
 
 void PointCloud::setHoveredIndex(const int index)

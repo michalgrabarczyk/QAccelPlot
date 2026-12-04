@@ -385,12 +385,7 @@ void HeatmapSeries::onAxisScaleChanged()
 
 void HeatmapSeries::collectColorValues(ColorValueRange& range) const
 {
-    const auto count = static_cast<std::size_t>(cellCount());
-    if (const auto* precise = values_.precise()) {
-        range.include(precise, count);
-    } else {
-        range.include(values_.floats(), count);
-    }
+    range.include(values_.precise(), values_.floats(), static_cast<std::size_t>(cellCount()));
 }
 
 bool HeatmapSeries::Edges::isFinite() const
