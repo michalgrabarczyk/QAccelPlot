@@ -417,7 +417,7 @@ void DataPointStoreTest::replaceKeepsAttributesAndCategories()
     store.replace(1, point.data());
 
     QCOMPARE(store.categories(), (std::vector<int>{0, 1}));
-    QCOMPARE(renderValues(store), (std::vector<float>{0.0F, 0.0F, 10.0F, 4.0F, 4.0F, 20.0F}));
+    QCOMPARE(renderValues(store), (std::vector<float>{0.0F, 0.0F, 10.0F, 0.0F, 4.0F, 4.0F, 20.0F, 0.0F}));
 }
 
 void DataPointStoreTest::replaceKeepsLogarithmicDimensionsUnshifted()
@@ -477,7 +477,7 @@ void DataPointStoreTest::replaceMovesInterleavedAttributesOutOfFloatData()
     QVERIFY(store.isPrecise());
     QCOMPARE(store.attribute(0), 10.0F);
     QCOMPARE(store.attribute(1), 20.0F);
-    QCOMPARE(renderValues(store), (std::vector<float>{0.0F, 0.0F, 10.0F, -2.0F, -2.0F, 20.0F}));
+    QCOMPARE(renderValues(store), (std::vector<float>{0.0F, 0.0F, 10.0F, 0.0F, -2.0F, -2.0F, 20.0F, 0.0F}));
 }
 
 void DataPointStoreTest::floatAttributesAreInterleaved()
@@ -487,6 +487,7 @@ void DataPointStoreTest::floatAttributesAreInterleaved()
     store.setFloat({1.0F, 2.0F, 3.0F, 4.0F}, 2, {10.0F, 20.0F});
 
     QVERIFY(store.hasAttributes());
+    QVERIFY(!store.splitsAttributes());
     QCOMPARE(store.renderStride(), 3);
     QCOMPARE(renderValues(store), (std::vector<float>{1.0F, 2.0F, 10.0F, 3.0F, 4.0F, 20.0F}));
     QCOMPARE(store.attribute(1), 20.0F);
@@ -506,7 +507,8 @@ void DataPointStoreTest::attributesCanBeReplacedOnFloatData()
     QVERIFY(store.isPrecise());
     QCOMPARE(store.attribute(1), 8.0 + 1.0e-9);
     QCOMPARE(store.value(1, 0), 3.0);
-    QCOMPARE(renderValues(store), (std::vector<float>{0.0F, 0.0F, 7.0F, 2.0F, 2.0F, 8.0F}));
+    // Each double attribute renders as its float high part and the float remainder.
+    QCOMPARE(renderValues(store), (std::vector<float>{0.0F, 0.0F, 7.0F, 0.0F, 2.0F, 2.0F, 8.0F, static_cast<float>((8.0 + 1.0e-9) - 8.0)}));
 
     store.setFloat({1.0F, 2.0F, 3.0F, 4.0F}, 2, {7.0F, 8.0F});
     store.setAttributes({});
@@ -519,7 +521,9 @@ void DataPointStoreTest::doubleAttributesFollowTheCoordinatesInRenderData()
     auto store = DataPointStore{DataPointStore::Layout{{Dimension::X, Dimension::Y}, RangeRule::WholeDataPoint, 1}};
     store.setPrecise({kEpochMs, 1.0, kEpochMs + 2.0, 3.0}, 2, {10.0F, 20.0F});
 
-    QCOMPARE(renderValues(store), (std::vector<float>{0.0F, 0.0F, 10.0F, 2.0F, 2.0F, 20.0F}));
+    QVERIFY(store.splitsAttributes());
+    QCOMPARE(store.renderStride(), 4);
+    QCOMPARE(renderValues(store), (std::vector<float>{0.0F, 0.0F, 10.0F, 0.0F, 2.0F, 2.0F, 20.0F, 0.0F}));
     QCOMPARE(store.attributes().stride, 1);
 
     store.promoteToPrecise();

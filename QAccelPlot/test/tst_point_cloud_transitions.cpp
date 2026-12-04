@@ -341,7 +341,7 @@ void PointCloudTransitionsTest::valuesInterpolateInDoublePrecision()
 {
     // Single precision resolves 2 units here: the start value rounds down to the offset and the end
     // value up to offset + 4. Blending those gives offset + 2, half way up the colormap; blending the
-    // doubles gives offset + 3, which rounds to the top of the colormap on upload.
+    // doubles gives offset + 3, three quarters up.
     constexpr auto kOffset = 16'777'216.0;
     auto colormap = Colormap{};
     colormap.setPreset(Colormap::Preset::Grayscale);
@@ -354,7 +354,7 @@ void PointCloudTransitionsTest::valuesInterpolateInDoublePrecision()
 
     scene_.cloud->setValues({kOffset + 5.0});
 
-    QTRY_VERIFY(shows({{5.0, 5.0, Qt::white}}));
+    QTRY_VERIFY(shows({{5.0, 5.0, QColor{191, 191, 191}}}));
     QCOMPARE(scene_.cloud->valueAt(0), kOffset + 5.0);
     QCOMPARE(scene_.cloud->inspection()->dataPointAt(0).value, kOffset + 5.0);
     scene_.cloud->setUpdateTransition(nullptr);

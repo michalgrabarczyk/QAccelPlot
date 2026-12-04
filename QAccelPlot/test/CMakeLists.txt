@@ -85,6 +85,7 @@ add_qaccelplot_test(tst_candlestick_series_transitions core tst_candlestick_seri
 add_qaccelplot_test(tst_point_spatial_index  core tst_point_spatial_index.cpp)
 add_qaccelplot_test(tst_point_cloud_data     core tst_point_cloud_data.cpp)
 add_qaccelplot_test(tst_point_cloud_capacity core tst_point_cloud_capacity.cpp)
+add_qaccelplot_test(tst_point_cloud_rendering core tst_point_cloud_rendering.cpp)
 add_qaccelplot_test(tst_series_capacity      core tst_series_capacity.cpp)
 add_qaccelplot_test(tst_data_texture_limit   core tst_data_texture_limit.cpp)
 add_qaccelplot_test(tst_point_cloud_transitions core tst_point_cloud_transitions.cpp)

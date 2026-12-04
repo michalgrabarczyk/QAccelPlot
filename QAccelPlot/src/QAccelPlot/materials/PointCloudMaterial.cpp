@@ -22,22 +22,24 @@ struct PointCloudUboTail {
     float markerSize;                          // 116–119
     float antialiasingEnabled;                 // 120–123
     float antialiasingFeather;                 // 124–127
-    float valueMin;                            // 128–131
-    float valueMax;                            // 132–135
-    float stride;                              // 136–139
-    int shapeType;                             // 140–143
-    float markerStrokeWidth;                   // 144–147
-    float markerFilled;                        // 148–151
-    float valueLogScale;                       // 152–155
-    float opacity;                             // 156–159
-    Internal::ItemOpacityUniforms itemOpacity; // 160–687
-    Internal::GlowUniforms glow;               // 688–719
+    float valueMin[2];                         // 128–135, split-precision (high, low)
+    float valueMax[2];                         // 136–143, split-precision (high, low)
+    float stride;                              // 144–147
+    int shapeType;                             // 148–151
+    float markerStrokeWidth;                   // 152–155
+    float markerFilled;                        // 156–159
+    float valueLogScale;                       // 160–163
+    float opacity;                             // 164–167
+    int valuePrecise;                          // 168–171
+    float padding[1];                          // 172–175, aligns the vec4 array
+    Internal::ItemOpacityUniforms itemOpacity; // 176–703
+    Internal::GlowUniforms glow;               // 704–735
 };
 
 constexpr auto kPointCloudUboSize = kCommonUniformSize + static_cast<int>(sizeof(PointCloudUboTail));
 
-static_assert(sizeof(PointCloudUboTail) == 604);
-static_assert(kPointCloudUboSize == 720);
+static_assert(sizeof(PointCloudUboTail) == 620);
+static_assert(kPointCloudUboSize == 736);
 
 int compareValues(const float left, const float right)
 {
@@ -71,14 +73,17 @@ public:
         tail.markerSize = material->markerSize;
         tail.antialiasingEnabled = material->antialiasingEnabled;
         tail.antialiasingFeather = material->antialiasingFeather;
-        tail.valueMin = material->valueMin;
-        tail.valueMax = material->valueMax;
+        tail.valueMin[0] = material->valueMin.x();
+        tail.valueMin[1] = material->valueMin.y();
+        tail.valueMax[0] = material->valueMax.x();
+        tail.valueMax[1] = material->valueMax.y();
         tail.stride = material->stride;
         tail.shapeType = material->shapeType;
         tail.markerStrokeWidth = material->markerStrokeWidth;
         tail.markerFilled = material->markerFilled;
         tail.valueLogScale = material->valueLogScale;
         tail.opacity = state.opacity();
+        tail.valuePrecise = material->valuePrecise ? 1 : 0;
         tail.itemOpacity = Internal::itemOpacityUniforms(material->itemFade, material->itemTrail);
         tail.glow = Internal::glowUniforms(material->glow);
         std::memcpy(buffer->data() + kCommonUniformSize, &tail, sizeof(tail));
@@ -119,8 +124,10 @@ int PointCloudMaterial::compareExtra(const QSGMaterial* other) const
         compareValues(markerSize, material->markerSize),
         compareValues(antialiasingEnabled, material->antialiasingEnabled),
         compareValues(antialiasingFeather, material->antialiasingFeather),
-        compareValues(valueMin, material->valueMin),
-        compareValues(valueMax, material->valueMax),
+        compareValues(valueMin.x(), material->valueMin.x()),
+        compareValues(valueMin.y(), material->valueMin.y()),
+        compareValues(valueMax.x(), material->valueMax.x()),
+        compareValues(valueMax.y(), material->valueMax.y()),
         compareValues(stride, material->stride),
         compareValues(markerStrokeWidth, material->markerStrokeWidth),
         compareValues(markerFilled, material->markerFilled),
@@ -130,6 +137,9 @@ int PointCloudMaterial::compareExtra(const QSGMaterial* other) const
         if (result != 0) {
             return result;
         }
+    }
+    if (valuePrecise != material->valuePrecise) {
+        return valuePrecise ? 1 : -1;
     }
     if (shapeType != material->shapeType) {
         return shapeType < material->shapeType ? -1 : 1;
