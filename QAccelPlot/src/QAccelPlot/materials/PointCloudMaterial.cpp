@@ -6,6 +6,7 @@
 
 #include "QAccelPlot/materials/internal/GlowUniforms.hpp"
 #include "QAccelPlot/materials/internal/ItemOpacityUniforms.hpp"
+#include "QAccelPlot/materials/internal/SplitValueRangeUniforms.hpp"
 
 #include <QByteArray>
 #include <QSGMaterialShader>
@@ -19,21 +20,19 @@ namespace {
 constexpr auto kCommonUniformSize = 116;
 
 struct PointCloudUboTail {
-    float markerSize;                          // 116–119
-    float antialiasingEnabled;                 // 120–123
-    float antialiasingFeather;                 // 124–127
-    float valueMin[2];                         // 128–135, split-precision (high, low)
-    float valueMax[2];                         // 136–143, split-precision (high, low)
-    float stride;                              // 144–147
-    int shapeType;                             // 148–151
-    float markerStrokeWidth;                   // 152–155
-    float markerFilled;                        // 156–159
-    float valueLogScale;                       // 160–163
-    float opacity;                             // 164–167
-    int valuePrecise;                          // 168–171
-    float splitPrecisionOne;                   // 172–175, always 1.0, see split_precision.glsl
-    Internal::ItemOpacityUniforms itemOpacity; // 176–703
-    Internal::GlowUniforms glow;               // 704–735
+    float markerSize;                                // 116–119
+    float antialiasingEnabled;                       // 120–123
+    float antialiasingFeather;                       // 124–127
+    Internal::SplitValueRangeUniforms valueRange;    // 128–143
+    float stride;                                    // 144–147
+    int shapeType;                                   // 148–151
+    float markerStrokeWidth;                         // 152–155
+    float markerFilled;                              // 156–159
+    float valueLogScale;                             // 160–163
+    float opacity;                                   // 164–167
+    Internal::SplitPrecisionUniforms splitPrecision; // 168–175
+    Internal::ItemOpacityUniforms itemOpacity;       // 176–703
+    Internal::GlowUniforms glow;                     // 704–735
 };
 
 constexpr auto kPointCloudUboSize = kCommonUniformSize + static_cast<int>(sizeof(PointCloudUboTail));
@@ -73,18 +72,14 @@ public:
         tail.markerSize = material->markerSize;
         tail.antialiasingEnabled = material->antialiasingEnabled;
         tail.antialiasingFeather = material->antialiasingFeather;
-        tail.valueMin[0] = material->valueMin.x();
-        tail.valueMin[1] = material->valueMin.y();
-        tail.valueMax[0] = material->valueMax.x();
-        tail.valueMax[1] = material->valueMax.y();
+        tail.valueRange = Internal::splitValueRangeUniforms(material->valueMin, material->valueMax);
         tail.stride = material->stride;
         tail.shapeType = material->shapeType;
         tail.markerStrokeWidth = material->markerStrokeWidth;
         tail.markerFilled = material->markerFilled;
         tail.valueLogScale = material->valueLogScale;
         tail.opacity = state.opacity();
-        tail.valuePrecise = material->valuePrecise ? 1 : 0;
-        tail.splitPrecisionOne = 1.0F;
+        tail.splitPrecision = Internal::splitPrecisionUniforms(material->valuePrecise);
         tail.itemOpacity = Internal::itemOpacityUniforms(material->itemFade, material->itemTrail);
         tail.glow = Internal::glowUniforms(material->glow);
         std::memcpy(buffer->data() + kCommonUniformSize, &tail, sizeof(tail));

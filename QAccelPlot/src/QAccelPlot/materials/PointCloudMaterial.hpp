@@ -19,16 +19,14 @@ namespace QAccelPlot {
 /// - 116–119 float markerSize
 /// - 120–123 float antialiasingEnabled
 /// - 124–127 float antialiasingFeather
-/// - 128–135 vec2  valueMin (split-precision high, low)
-/// - 136–143 vec2  valueMax (split-precision high, low)
+/// - 128–143 Internal::SplitValueRangeUniforms valueRange (valueMin, valueMax: split-precision high, low)
 /// - 144–147 float stride
 /// - 148–151 int   shapeType
 /// - 152–155 float markerStrokeWidth
 /// - 156–159 float markerFilled
 /// - 160–163 float valueLogScale
 /// - 164–167 float opacity (inherited item opacity from the render state)
-/// - 168–171 int   valuePrecise
-/// - 172–175 float splitPrecisionOne (always 1.0)
+/// - 168–175 Internal::SplitPrecisionUniforms splitPrecision (valuePrecise, splitPrecisionOne, see split_precision.glsl)
 /// - 176–703 Internal::ItemOpacityUniforms itemOpacity (item fade groups and trail, see item_opacity.glsl)
 /// - 704–735 Internal::GlowUniforms glow (glowColor, glowParams, see glow.glsl)
 class PointCloudMaterial : public DataTextureMaterial {
