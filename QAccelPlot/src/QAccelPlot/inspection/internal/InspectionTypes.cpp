@@ -5,6 +5,7 @@
 #include "QAccelPlot/inspection/internal/InspectionTypes.hpp"
 
 #include "QAccelPlot/MathUtils.hpp"
+#include "QAccelPlot/internal/PreciseOrFloat.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -36,11 +37,7 @@ double InspectionSource::coordinate(const InspectionAxis axis, const int index) 
 
 double InspectionSource::value(const int index) const noexcept
 {
-    const auto offset = static_cast<std::size_t>(index) * static_cast<std::size_t>(valueStride);
-    if (preciseValues) {
-        return preciseValues[offset];
-    }
-    return values ? static_cast<double>(values[offset]) : std::numeric_limits<double>::quiet_NaN();
+    return preciseOrFloat(preciseValues, values, static_cast<std::size_t>(index) * static_cast<std::size_t>(valueStride));
 }
 
 bool InspectionSource::valid(const int index) const noexcept

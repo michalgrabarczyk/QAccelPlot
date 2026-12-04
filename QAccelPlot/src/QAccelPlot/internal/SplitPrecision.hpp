@@ -4,6 +4,8 @@
 //
 #pragma once
 
+#include <QVector2D>
+
 #include <cstddef>
 #include <vector>
 
@@ -23,6 +25,9 @@ struct SplitPrecisionValue {
 /// A value that is not finite as a float (NaN, infinite, or beyond the float range) keeps that
 /// high part and a zero low part.
 SplitPrecisionValue splitPrecision(double value);
+
+/// \brief Returns \a value split by \c splitPrecision() as the (high, low) pair of a shader uniform.
+QVector2D splitPrecisionUniform(double value);
 
 /// \brief Returns \a count values from \a values split by \c splitPrecision(), interleaved as high, low.
 std::vector<float> splitPrecisionValues(const double* values, std::size_t count);
