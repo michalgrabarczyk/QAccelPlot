@@ -20,7 +20,7 @@ SplitPrecisionUniforms splitPrecisionUniforms(const bool valuePrecise)
 {
     auto uniforms = SplitPrecisionUniforms{};
     uniforms.valuePrecise = valuePrecise ? 1 : 0;
-    uniforms.splitPrecisionOne = 1.0F;
+    uniforms.splitPrecisionOne = 1.0f;
     return uniforms;
 }
 
