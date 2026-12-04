@@ -6,7 +6,7 @@
 
 #include "QAccelPlot/MathUtils.hpp"
 #include "QAccelPlot/internal/PreciseOrFloat.hpp"
-#include "QAccelPlot/internal/SplitPrecision.hpp"
+#include "QAccelPlot/series/internal/SplitPrecision.hpp"
 
 #include <algorithm>
 #include <array>
