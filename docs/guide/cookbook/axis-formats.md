@@ -1,5 +1,5 @@
 ---
-description: "Configure QAccelPlot axis tick labels — date/time formatting, categorical text labels, logarithmic scales, units with SI prefixes, and custom JavaScript formatters."
+description: "Configure QAccelPlot axis tick labels — date/time formatting, categorical text labels, logarithmic scales, units with SI prefixes, tick placement, and custom JavaScript formatters."
 ---
 
 <!--
@@ -124,6 +124,27 @@ meanwhile. The numeric and unit formatters honor it. Date/time and text
 labels, a `tickLabel` function, powers of ten on a logarithmic axis, and the
 `Axis.formatValue()` readouts of tooltips, the crosshair, and the inspector
 ignore it.
+
+## Tick placement
+
+`ticker.tickPlacement` decides where the labeled major ticks go:
+
+```qml
+xAxis: QAccelPlot.Axis {
+    ticker.tickPlacement: QAccelPlot.TickPlacement.Bounds
+}
+```
+
+| Value | Ticks |
+| --- | --- |
+| `RoundValues` (default) | Round values: 1, 2, 5 × 10ⁿ steps, or decades on a logarithmic axis. |
+| `Bounds` | Two bound ticks at the lower and upper viewport bound, which follow pan and zoom. No subticks. |
+
+Bound labels show three significant digits of the visible span, so close
+bounds such as `1000.00100` and `1000.00200` still differ. They sit inside the
+axis ends; when the two overlap, the upper one is hidden. A unit formatter
+picks its prefix from the bounds. Grid lines stay at round values. `Bounds`
+applies to linear axes and color bars; a logarithmic axis keeps round values.
 
 ## Application-specific labels
 

@@ -31,7 +31,7 @@ Window {
             title: "Tick formats"
             subtitle: "Numeric coordinates labeled as dates and times, powers of ten, or named categories."
             interactions: [
-                "Choose a <b>Label format</b> on <b>Date and time</b>",
+                "Choose a <b>Label format</b> or <b>Tick placement</b> on <b>Date and time</b>",
                 "Toggle <b>Logarithmic axis</b> on <b>Logarithmic</b> to compare it with a linear scale"
             ]
         }

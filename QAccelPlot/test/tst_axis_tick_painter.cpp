@@ -345,6 +345,7 @@ private slots:
     void computeTicks_boundsLabelTheViewportBounds_data();
     void computeTicks_boundsLabelTheViewportBounds();
     void computeTicks_boundsResolveToThreeDigitsOfTheSpan();
+    void computeTicks_boundLabelsFollowPinnedDecimals();
     void computeTickValues_ignoreTickPlacement();
     void computeTicks_existingFormattersHaveNoUnitText_data();
     void computeTicks_existingFormattersHaveNoUnitText();
@@ -1135,6 +1136,18 @@ void TestAxisTickPainter::computeTicks_boundsResolveToThreeDigitsOfTheSpan()
     const auto& tickSet = formatter.tickSets.first();
     QCOMPARE(tickSet.values, (QList<qreal>{-2.0, 7.5}));
     QCOMPARE(tickSet.resolutions, (QList<qreal>{0.01, 0.01}));
+}
+
+void TestAxisTickPainter::computeTicks_boundLabelsFollowPinnedDecimals()
+{
+    auto ticker = QAccelPlot::AxisTicker{};
+    ticker.setTickPlacement(QAccelPlot::TickPlacement::Bounds);
+    ticker.tickLabelFormatter()->setDecimals(1);
+
+    const auto ticks = QAccelPlot::AxisTickPainter::computeTicks(-0.137, 0.663, false, &ticker);
+
+    QCOMPARE(ticks.majorTicks.size(), 2);
+    QCOMPARE((QStringList{ticks.majorTicks.at(0).label, ticks.majorTicks.at(1).label}), (QStringList{QStringLiteral("-0.1"), QStringLiteral("0.7")}));
 }
 
 void TestAxisTickPainter::computeTickValues_ignoreTickPlacement()

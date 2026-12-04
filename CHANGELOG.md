@@ -23,6 +23,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   Includes a Unit Tick Labels example.
 - `TickLabelFormatter.decimals` pins the number of decimal places of tick
   labels, such as `ticker.tickLabelFormatter.decimals: 2`.
+- `ticker.tickPlacement: TickPlacement.Bounds` labels only the lower and upper
+  viewport bound of a linear axis or color bar.
 
 ### Changed
 
