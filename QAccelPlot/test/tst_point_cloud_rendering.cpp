@@ -1,0 +1,317 @@
+//
+// SPDX-FileCopyrightText: 2026 Michal Grabarczyk
+// SPDX-License-Identifier: MIT
+//
+#include "QAccelPlot/axis/Axis.hpp"
+#include "QAccelPlot/effects/Colormap.hpp"
+#include "QAccelPlot/series/PointCloud.hpp"
+#include "QAccelPlot/transitions/MorphTransition.hpp"
+
+#include <QGuiApplication>
+#include <QImage>
+#include <QQuickWindow>
+#include <QSGRendererInterface>
+#include <QtTest/QtTest>
+
+#include <atomic>
+#include <cmath>
+#include <cstdlib>
+#include <initializer_list>
+#include <memory>
+#include <vector>
+
+namespace QAccelPlot {
+
+namespace {
+
+// 200 x 200 px plot showing data in [0, 10] x [0, 10].
+constexpr auto kSize = 200;
+constexpr auto kDataSpan = 10.0;
+
+// Set as QACCELPLOT_MAX_TEXTURE_SIZE in main(): a 64 x 64 data texture holds 4096 floats, so
+// 1365 float points with values (3 floats each) or 1024 double points with values (4 floats each).
+constexpr auto kTextureLimit = 64;
+constexpr auto kDoubleCapacity = 1024;
+constexpr auto kOversizedPointCount = 1200;
+
+// Distinguishes a black point from the window behind it.
+const auto kBackground = QColor{0, 160, 0};
+
+// Long enough that the tests always check the animation part way.
+constexpr auto kLongDuration = 10'000;
+
+// Eases every progress after the start to halfway, so a run shows the frame between the two data sets.
+qreal halfway(const qreal progress)
+{
+    return progress > 0.0 ? 0.5 : 0.0;
+}
+
+bool isColor(const QColor& pixel, const QColor& expected, const int tolerance = 20)
+{
+    return std::abs(pixel.red() - expected.red()) < tolerance && std::abs(pixel.green() - expected.green()) < tolerance
+        && std::abs(pixel.blue() - expected.blue()) < tolerance;
+}
+
+// Returns the color of the grayscale colormap at position t.
+QColor grayAt(const double t)
+{
+    const auto level = static_cast<float>(t);
+    return QColor::fromRgbF(level, level, level);
+}
+
+std::unique_ptr<Axis> makeAxis(const Qt::Orientation orientation)
+{
+    auto axis = std::make_unique<Axis>();
+    axis->setOrientation(orientation);
+    axis->setViewportMin(0.0);
+    axis->setViewportMax(kDataSpan);
+    return axis;
+}
+
+// Returns the XY pairs of points at x = 1, 2, ..., count on y = 5.
+std::vector<double> pointRow(const int count)
+{
+    auto xy = std::vector<double>{};
+    for (auto k = 1; k <= count; ++k) {
+        xy.push_back(k);
+        xy.push_back(5.0);
+    }
+    return xy;
+}
+
+// Counts the warnings containing a fragment while it is alive and passes other messages on.
+class WarningCounter {
+public:
+    explicit WarningCounter(const QString& fragment)
+    {
+        count_ = 0;
+        fragment_ = fragment;
+        previousHandler_ = qInstallMessageHandler(handle);
+    }
+
+    ~WarningCounter()
+    {
+        qInstallMessageHandler(previousHandler_);
+    }
+
+    WarningCounter(const WarningCounter&) = delete;
+    WarningCounter& operator=(const WarningCounter&) = delete;
+
+    int count() const
+    {
+        return count_;
+    }
+
+private:
+    static void handle(const QtMsgType type, const QMessageLogContext& context, const QString& message)
+    {
+        if (type == QtWarningMsg && message.contains(fragment_)) {
+            ++count_;
+            return;
+        }
+        previousHandler_(type, context, message);
+    }
+
+    static inline std::atomic<int> count_{0};
+    static inline QString fragment_;
+    static inline QtMessageHandler previousHandler_{nullptr};
+};
+
+} // namespace
+
+class PointCloudRenderingTest : public QObject {
+    Q_OBJECT
+
+private slots:
+    void init();
+    void cleanup();
+    void floatValuesTakeTheirColormapColor();
+    void doubleValuesResolveSmallStepsOnALargeOffset();
+    void narrowColormapWindowInsideAWideDoubleSpread();
+    void logColormapMapsFloatAndDoubleValues();
+    void transitionFramesResolveSmallStepsOnALargeOffset();
+    void doubleValuesTakeTwiceTheTextureOfFloatValues();
+
+private:
+    // Returns a description of the first point at x = 1, 2, ... not showing its expected color, or an empty string.
+    QString rowMismatch(std::initializer_list<QColor> expected) const;
+    // Checks that the points at x = 1, 2, ... show the expected colors.
+    void verifyRow(std::initializer_list<QColor> expected) const;
+    // The item position of the data point (\a x, \a y).
+    QPoint pixelAt(qreal x, qreal y) const;
+
+    std::unique_ptr<QQuickWindow> window_;
+    std::unique_ptr<Axis> xAxis_;
+    std::unique_ptr<Axis> yAxis_;
+    std::unique_ptr<Colormap> grayscale_;
+    std::unique_ptr<PointCloud> cloud_;
+};
+
+void PointCloudRenderingTest::init()
+{
+    window_ = std::make_unique<QQuickWindow>();
+    if (window_->rendererInterface()->graphicsApi() == QSGRendererInterface::Software) {
+        QSKIP("Custom materials require a hardware scene graph backend");
+    }
+    window_->setColor(kBackground);
+    window_->resize(kSize, kSize);
+    xAxis_ = makeAxis(Qt::Horizontal);
+    yAxis_ = makeAxis(Qt::Vertical);
+    grayscale_ = std::make_unique<Colormap>();
+    grayscale_->setPreset(Colormap::Preset::Grayscale);
+    cloud_ = std::make_unique<PointCloud>();
+    cloud_->setParentItem(window_->contentItem());
+    cloud_->setSize({kSize, kSize});
+    cloud_->setXAxis(xAxis_.get());
+    cloud_->setYAxis(yAxis_.get());
+    cloud_->setPlotRect({0, 0, kSize, kSize});
+    cloud_->setColor(Qt::red);
+    cloud_->setColormap(grayscale_.get());
+    cloud_->marker()->setShape(MarkerShape::Square);
+    cloud_->marker()->setSize(6.0);
+    window_->show();
+    QVERIFY(QTest::qWaitForWindowExposed(window_.get()));
+}
+
+void PointCloudRenderingTest::cleanup()
+{
+    cloud_.reset();
+    window_.reset();
+    grayscale_.reset();
+    xAxis_.reset();
+    yAxis_.reset();
+}
+
+void PointCloudRenderingTest::floatValuesTakeTheirColormapColor()
+{
+    grayscale_->setRange(0.0, 1.0);
+    cloud_->setDataF({1.0f, 5.0f, 2.0f, 5.0f, 3.0f, 5.0f}, {0.0f, 0.5f, 1.0f}, 3);
+    verifyRow({Qt::black, grayAt(0.5), Qt::white});
+}
+
+void PointCloudRenderingTest::doubleValuesResolveSmallStepsOnALargeOffset()
+{
+    // Six points holding 1e6 + k * 1e-3, under a window from the first to the last value.
+    constexpr auto kPoints = 6;
+    auto values = std::vector<double>{};
+    for (auto k = 0; k < kPoints; ++k) {
+        values.push_back(1e6 + k * 1e-3);
+    }
+    grayscale_->setRange(1e6, 1e6 + (kPoints - 1) * 1e-3);
+    cloud_->setData(pointRow(kPoints), std::move(values), kPoints);
+    verifyRow({grayAt(0.0), grayAt(0.2), grayAt(0.4), grayAt(0.6), grayAt(0.8), grayAt(1.0)});
+}
+
+void PointCloudRenderingTest::narrowColormapWindowInsideAWideDoubleSpread()
+{
+    // Five points spread over 0..2e6, under a window of 4e-3 around 1e6.
+    grayscale_->setRange(1e6 + 0.001, 1e6 + 0.005);
+    cloud_->setData(pointRow(5), {0.0, 1e6 + 0.001, 1e6 + 0.003, 1e6 + 0.005, 2e6}, 5);
+    verifyRow({Qt::black, Qt::black, grayAt(0.5), Qt::white, Qt::white});
+}
+
+void PointCloudRenderingTest::logColormapMapsFloatAndDoubleValues()
+{
+    grayscale_->setRange(1.0, 100.0);
+    grayscale_->setLogScale(true);
+    // A value at or below zero keeps the uniform color.
+    cloud_->setDataF({1.0f, 5.0f, 2.0f, 5.0f, 3.0f, 5.0f, 4.0f, 5.0f}, {0.0f, 1.0f, 10.0f, 100.0f}, 4);
+    verifyRow({Qt::red, Qt::black, grayAt(0.5), Qt::white});
+    if (QTest::currentTestFailed()) {
+        return;
+    }
+
+    cloud_->setData(pointRow(4), {0.0, 1.0, 10.0, 100.0}, 4);
+    verifyRow({Qt::red, Qt::black, grayAt(0.5), Qt::white});
+}
+
+void PointCloudRenderingTest::transitionFramesResolveSmallStepsOnALargeOffset()
+{
+    // Halfway from 1e6 to 1e6 + 2k * 1e-3, point k shows 1e6 + k * 1e-3.
+    constexpr auto kPoints = 6;
+    auto morph = MorphTransition{};
+    morph.setDuration(kLongDuration);
+    auto easing = QEasingCurve{};
+    easing.setCustomType(halfway);
+    morph.setEasing(easing);
+    grayscale_->setRange(1e6, 1e6 + (kPoints - 1) * 1e-3);
+    cloud_->setData(pointRow(kPoints), std::vector<double>(kPoints, 1e6), kPoints);
+    cloud_->setUpdateTransition(&morph);
+
+    auto values = std::vector<double>{};
+    for (auto k = 0; k < kPoints; ++k) {
+        values.push_back(1e6 + 2 * k * 1e-3);
+    }
+    cloud_->setData(pointRow(kPoints), std::move(values), kPoints);
+
+    QVERIFY(morph.running());
+    // The first frame shows the start values.
+    QTRY_VERIFY(rowMismatch({grayAt(0.0), grayAt(0.2), grayAt(0.4), grayAt(0.6), grayAt(0.8), grayAt(1.0)}).isEmpty());
+    verifyRow({grayAt(0.0), grayAt(0.2), grayAt(0.4), grayAt(0.6), grayAt(0.8), grayAt(1.0)});
+    cloud_->setUpdateTransition(nullptr);
+}
+
+void PointCloudRenderingTest::doubleValuesTakeTwiceTheTextureOfFloatValues()
+{
+    // Points within the double capacity sit at the left, the ones beyond it at the right.
+    auto xy = std::vector<float>{};
+    for (auto index = 0; index < kOversizedPointCount; ++index) {
+        xy.push_back(index < kDoubleCapacity ? 2.5f : 7.5f);
+        xy.push_back(5.0f);
+    }
+    grayscale_->setRange(0.0, 1.0);
+    const auto warnings = WarningCounter{QStringLiteral("PointCloud has 1200 points but draws at most 1024")};
+
+    // As floats every point fits.
+    cloud_->setDataF(std::vector<float>(xy), std::vector<float>(kOversizedPointCount, 1.0f), kOversizedPointCount);
+    auto image = window_->grabWindow();
+    QVERIFY(isColor(image.pixelColor(pixelAt(2.5, 5.0)), Qt::white));
+    QVERIFY(isColor(image.pixelColor(pixelAt(7.5, 5.0)), Qt::white));
+    QCOMPARE(warnings.count(), 0);
+
+    // As doubles the points beyond the capacity are not drawn.
+    cloud_->setData(std::vector<double>(xy.cbegin(), xy.cend()), std::vector<double>(kOversizedPointCount, 1.0), kOversizedPointCount);
+    image = window_->grabWindow();
+    QVERIFY(isColor(image.pixelColor(pixelAt(2.5, 5.0)), Qt::white));
+    QVERIFY(isColor(image.pixelColor(pixelAt(7.5, 5.0)), kBackground));
+    QCOMPARE(warnings.count(), 1);
+}
+
+QString PointCloudRenderingTest::rowMismatch(const std::initializer_list<QColor> expected) const
+{
+    const auto image = window_->grabWindow();
+    auto x = 1;
+    for (const auto& color : expected) {
+        const auto pixel = image.pixelColor(pixelAt(x, 5.0));
+        if (!isColor(pixel, color)) {
+            return QStringLiteral("point at x = %1: %2, expected %3").arg(x).arg(pixel.name(), color.name());
+        }
+        ++x;
+    }
+    return {};
+}
+
+void PointCloudRenderingTest::verifyRow(const std::initializer_list<QColor> expected) const
+{
+    const auto mismatch = rowMismatch(expected);
+    QVERIFY2(mismatch.isEmpty(), qPrintable(mismatch));
+}
+
+QPoint PointCloudRenderingTest::pixelAt(const qreal x, const qreal y) const
+{
+    return QPointF{x / kDataSpan * kSize, (1.0 - y / kDataSpan) * kSize}.toPoint();
+}
+
+} // namespace QAccelPlot
+
+int main(int argc, char* argv[])
+{
+    // Pixel lookups use logical coordinates, so render one device pixel per logical pixel.
+    qputenv("QT_ENABLE_HIGHDPI_SCALING", "0");
+    qputenv("QACCELPLOT_MAX_TEXTURE_SIZE", QByteArray::number(QAccelPlot::kTextureLimit));
+    auto app = QGuiApplication{argc, argv};
+    auto test = QAccelPlot::PointCloudRenderingTest{};
+    return QTest::qExec(&test, argc, argv);
+}
+
+#include "tst_point_cloud_rendering.moc"

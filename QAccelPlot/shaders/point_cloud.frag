@@ -24,14 +24,15 @@ layout(std140, binding = 0) uniform buf {
     float markerSize;
     float antialiasingEnabled;
     float antialiasingFeather;
-    float valueMin;
-    float valueMax;
+    vec2  valueMin;
+    vec2  valueMax;
     float stride;
     int   shapeType;
     float markerStrokeWidth;
     float markerFilled;
     float valueLogScale;
     float opacity;
+    int   valuePrecise;
     vec4 itemFadeGroups[28]; // item opacity, see item_opacity.glsl
     vec4 itemFadeTrail;
     vec4 itemFadeTrailEasing[4];

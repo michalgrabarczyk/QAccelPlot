@@ -23,7 +23,8 @@ namespace QAccelPlot {
 /// - the ranges of the valid coordinates under one of three range rules;
 /// - the float render data uploaded to the GPU. Float input is its own render data. Double input is
 ///   uploaded relative to a render origin per dimension, which moves to the viewport center when the
-///   viewport gets too far from it. Logarithmic dimensions are never shifted.
+///   viewport gets too far from it. Logarithmic dimensions are never shifted. Double attributes are
+///   uploaded as split-precision values, a float high part and the float remainder.
 ///
 /// Render data is rebuilt lazily, the first time it is read after something it depends on changed,
 /// so even its const readers may rebuild it. The store is not thread-safe: use it from the series'
@@ -97,6 +98,8 @@ public:
     void remapColumns(std::vector<Dimension> columns);
     /// \brief Returns the number of coordinate columns per data point.
     [[nodiscard]] int columnCount() const noexcept;
+    /// \brief Returns the values per stored or drawn data point: its coordinates, then its attributes.
+    [[nodiscard]] int dataPointStride() const noexcept;
 
     /// \brief Replaces the data points with \a count double data points moved from \a coordinates.
     ///
@@ -176,9 +179,9 @@ public:
 
     /// \brief Draws \a count data points moved from \a dataPoints instead of the stored ones.
     ///
-    /// Used by a running transition for the frame it shows. \a dataPoints holds \c columnCount()
-    /// coordinates per data point, followed by \c attributeCount attributes when the stored data
-    /// points have attributes. The stored data points, their ranges, and \c view() are unchanged.
+    /// Used by a running transition for the frame it shows. \a dataPoints holds \c dataPointStride()
+    /// values per data point: \c columnCount() coordinates, followed by \c attributeCount attributes
+    /// when the stored data points have attributes. The stored data points, their ranges, and \c view() are unchanged.
     /// Returns the previous drawn buffer, so a caller drawing frame after frame reuses its allocation.
     /// Replacing the stored data points with ones of another stride draws them again.
     std::vector<double> setDrawn(std::vector<double>&& dataPoints, int count);
@@ -213,10 +216,15 @@ public:
 
     /// \brief Returns the float render data, rebuilding it first when stale.
     ///
-    /// Each data point is its coordinates relative to \c renderOrigin(), then its attributes narrowed to float.
+    /// Each data point is its coordinates relative to \c renderOrigin(), then its attributes: narrowed to
+    /// float, or as a high and a low float each when \c splitsAttributes().
     [[nodiscard]] const std::vector<float>& renderData() const;
     /// \brief Returns the floats per data point in the render data.
     [[nodiscard]] int renderStride() const noexcept;
+    /// \brief Returns whether the render data holds each attribute as a split-precision high and low float.
+    ///
+    /// True for double data points with attributes.
+    [[nodiscard]] bool splitsAttributes() const noexcept;
     /// \brief Returns the number of data points in the render data.
     [[nodiscard]] int renderCount() const;
     /// \brief Returns the render origin of \a dimension, rebuilding the render data first when stale.
@@ -263,13 +271,13 @@ private:
     bool isPrecise_{false};
     bool hasAttributes_{false};
     std::vector<double> precise_;    // columnCount() doubles per data point
-    std::vector<float> floats_;      // renderStride() floats per data point; the render data of float input
+    std::vector<float> floats_;      // dataPointStride() floats per data point; the render data of float input
     std::vector<double> attributes_; // attributeCount doubles per data point of double input
     std::vector<int> categories_;
     // Every int is a valid category, so data points without one are flagged here. Empty when none is.
     std::vector<bool> uncategorized_;
 
-    std::vector<double> drawn_; // renderStride() doubles per data point
+    std::vector<double> drawn_; // dataPointStride() doubles per data point
     int drawnCount_{0};
     bool hasDrawn_{false};
 

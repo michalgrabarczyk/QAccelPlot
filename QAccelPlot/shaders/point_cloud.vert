@@ -22,14 +22,15 @@ layout(std140, binding = 0) uniform buf {
     float markerSize;          // 116-119
     float antialiasingEnabled; // 120-123
     float antialiasingFeather; // 124-127
-    float valueMin;            // 128-131
-    float valueMax;            // 132-135
-    float stride;              // 136-139: floats per point in the data texture (2 or 3)
-    int   shapeType;           // 140-143
-    float markerStrokeWidth;   // 144-147
-    float markerFilled;        // 148-151
-    float valueLogScale;       // 152-155
-    float opacity;             // 156-159: inherited item opacity
+    vec2  valueMin;            // 128-135: split-precision (high, low)
+    vec2  valueMax;            // 136-143: split-precision (high, low)
+    float stride;              // 144-147: floats per point in the data texture (2, 3, or 4)
+    int   shapeType;           // 148-151
+    float markerStrokeWidth;   // 152-155
+    float markerFilled;        // 156-159
+    float valueLogScale;       // 160-163
+    float opacity;             // 164-167: inherited item opacity
+    int   valuePrecise;        // 168-171: 1 when each value takes two floats, its high and low parts
     vec4 itemFadeGroups[28]; // item opacity, see item_opacity.glsl
     vec4 itemFadeTrail;
     vec4 itemFadeTrailEasing[4];
@@ -41,6 +42,7 @@ layout(binding = 1) uniform sampler2D dataSampler;
 
 #include "data_texture.glsl"
 #include "math_utils.glsl"
+#include "split_precision.glsl"
 #include "point_shapes.glsl"
 #include "glow.glsl"
 #include "marker_vertex.glsl"
@@ -69,20 +71,20 @@ void main() {
     if (ubuf.useVertexColor > 0.5 && strideInt >= 3) {
         uint valueBits = fetchFloatBits(marker.base + 2);
         if (isFiniteBits(valueBits)) {
-            float value = uintBitsToFloat(valueBits);
-            float lo = ubuf.valueMin;
-            float hi = ubuf.valueMax;
-            bool mappable = true;
+            vec2 value = vec2(uintBitsToFloat(valueBits), ubuf.valuePrecise != 0 ? fetchFloat(marker.base + 3) : 0.0);
             if (ubuf.valueLogScale > 0.5) {
-                // Log normalization is undefined at or below zero; those points keep the uniform color.
-                mappable = value > 0.0 && lo > 0.0 && hi > 0.0;
-                value = safeLog10(value);
-                lo = safeLog10(lo);
-                hi = safeLog10(hi);
-            }
-            float valueRange = hi - lo;
-            if (mappable) {
-                v_colorT = abs(valueRange) > 0.0 ? clamp((value - lo) / valueRange, 0.0, 1.0) : 0.0;
+                // Log normalization uses the high parts only, and is undefined at or below zero; those points keep the uniform color.
+                float lo = ubuf.valueMin.x;
+                float hi = ubuf.valueMax.x;
+                if (value.x > 0.0 && lo > 0.0 && hi > 0.0) {
+                    lo = safeLog10(lo);
+                    hi = safeLog10(hi);
+                    float valueRange = hi - lo;
+                    v_colorT = abs(valueRange) > 0.0 ? clamp((safeLog10(value.x) - lo) / valueRange, 0.0, 1.0) : 0.0;
+                    v_useValue = 1.0;
+                }
+            } else {
+                v_colorT = splitPrecisionPosition(value, ubuf.valueMin, ubuf.valueMax);
                 v_useValue = 1.0;
             }
         }
