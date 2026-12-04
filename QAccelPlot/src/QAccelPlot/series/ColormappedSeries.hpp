@@ -74,6 +74,8 @@ protected:
         ///
         /// Use it for values stored in one array: it scans them without a call per value.
         void include(const float* values, std::size_t count, std::size_t stride = 1);
+        /// \brief Widens the range to each of \a count values, \a stride doubles apart from \a values on.
+        void include(const double* values, std::size_t count, std::size_t stride = 1);
 
         /// \brief Returns the range of the included values, or \c std::nullopt when the colormap could map none.
         [[nodiscard]] std::optional<Range> range() const;

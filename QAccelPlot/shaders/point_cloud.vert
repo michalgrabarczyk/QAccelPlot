@@ -73,16 +73,8 @@ void main() {
         if (isFiniteBits(valueBits)) {
             vec2 value = vec2(uintBitsToFloat(valueBits), ubuf.valuePrecise != 0 ? fetchFloat(marker.base + 3) : 0.0);
             if (ubuf.valueLogScale > 0.5) {
-                // Log normalization uses the high parts only, and is undefined at or below zero; those points keep the uniform color.
-                float lo = ubuf.valueMin.x;
-                float hi = ubuf.valueMax.x;
-                if (value.x > 0.0 && lo > 0.0 && hi > 0.0) {
-                    lo = safeLog10(lo);
-                    hi = safeLog10(hi);
-                    float valueRange = hi - lo;
-                    v_colorT = abs(valueRange) > 0.0 ? clamp((safeLog10(value.x) - lo) / valueRange, 0.0, 1.0) : 0.0;
-                    v_useValue = 1.0;
-                }
+                // Points the log scale cannot map keep the uniform color.
+                v_useValue = splitPrecisionLogPosition(value, ubuf.valueMin, ubuf.valueMax, v_colorT) ? 1.0 : 0.0;
             } else {
                 v_colorT = splitPrecisionPosition(value, ubuf.valueMin, ubuf.valueMax);
                 v_useValue = 1.0;

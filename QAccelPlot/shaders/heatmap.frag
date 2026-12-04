@@ -92,16 +92,10 @@ void main()
 
     float t;
     if (ubuf.valueLogScale > 0.5) {
-        // Log normalization uses the high parts only, and is undefined at or below zero; those cells stay transparent.
-        float lo = ubuf.valueMin.x;
-        float hi = ubuf.valueMax.x;
-        if (!(value.x > 0.0 && lo > 0.0 && hi > 0.0)) {
+        // Cells the log scale cannot map stay transparent.
+        if (!splitPrecisionLogPosition(value, ubuf.valueMin, ubuf.valueMax, t)) {
             discard;
         }
-        lo = safeLog10(lo);
-        hi = safeLog10(hi);
-        float valueRange = hi - lo;
-        t = abs(valueRange) > 0.0 ? clamp((safeLog10(value.x) - lo) / valueRange, 0.0, 1.0) : 0.0;
     } else {
         t = splitPrecisionPosition(value, ubuf.valueMin, ubuf.valueMax);
     }

@@ -54,13 +54,6 @@ int pointCapacity(QQuickWindow* window, const int stride)
     return static_cast<int>(std::min<qint64>(Internal::dataTextureItemCapacity(Internal::maxTextureSize(window), stride), maxGeometryPoints));
 }
 
-// Returns value as the split-precision (high, low) pair of a shader uniform.
-QVector2D splitPrecisionUniform(const double value)
-{
-    const auto split = Internal::splitPrecision(value);
-    return {split.high, split.low};
-}
-
 QSGGeometryNode* createPointCloudNode()
 {
     auto* geometry = new QSGGeometry(DataTextureMaterial::vertexIndexAttributeSet(), 0);
@@ -438,8 +431,8 @@ QSGNode* PointCloud::updatePaintNode(QSGNode* oldNode, [[maybe_unused]] UpdatePa
     material->antialiasingEnabled = antialiasing() ? 1.0f : 0.0f;
     material->antialiasingFeather = static_cast<float>(antialiasingFeather_);
     material->valuePrecise = points.splitsAttributes();
-    material->valueMin = splitPrecisionUniform(dataValueMin());
-    material->valueMax = splitPrecisionUniform(dataValueMax());
+    material->valueMin = Internal::splitPrecisionUniform(dataValueMin());
+    material->valueMax = Internal::splitPrecisionUniform(dataValueMax());
     material->stride = static_cast<float>(stride);
     material->itemFade = transition_->fade();
     material->glow = effectList().glowStyle(color_);
@@ -568,15 +561,12 @@ void PointCloud::onDataPointsChanged([[maybe_unused]] const DataUpdate& dataUpda
 void PointCloud::collectColorValues(ColorValueRange& range) const
 {
     const auto values = dataPoints().attributes();
+    const auto pointCount = static_cast<std::size_t>(count());
+    const auto stride = static_cast<std::size_t>(values.stride);
     if (values.floats) {
-        range.include(values.floats, static_cast<std::size_t>(count()), static_cast<std::size_t>(values.stride));
-        return;
-    }
-    if (!values.precise) {
-        return;
-    }
-    for (auto index = 0; index < count(); ++index) {
-        range.include(values.value(index));
+        range.include(values.floats, pointCount, stride);
+    } else if (values.precise) {
+        range.include(values.precise, pointCount, stride);
     }
 }
 

@@ -133,9 +133,9 @@ public:
 
     /// \brief Replaces all points with \a points and clears per-point values.
     Q_INVOKABLE void setData(const QList<QPointF>& points);
-    /// \brief Sets one value per point, kept as a double. An empty list clears values; any other size must equal \c count.
+    /// \brief Sets one value per point, kept as a double.
     ///
-    /// Points set as floats are converted to double first.
+    /// An empty list clears values; any other size must equal \c count. Points set as floats are converted to double first.
     Q_INVOKABLE void setValues(const QList<qreal>& values);
     /// \brief Returns point \a index, or a NaN point when \a index is out of range.
     Q_INVOKABLE QPointF pointAt(int index) const;
