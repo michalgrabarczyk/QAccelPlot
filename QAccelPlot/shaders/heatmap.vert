@@ -25,6 +25,7 @@ layout(std140, binding = 0) uniform buf {
     int   columnMapping;
     int   rowMapping;
     int   valuePrecise;
+    float splitPrecisionOne;
 } ubuf;
 
 void main()

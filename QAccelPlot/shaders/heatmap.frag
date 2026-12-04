@@ -25,6 +25,7 @@ layout(std140, binding = 0) uniform buf {
     int   columnMapping;
     int   rowMapping;
     int   valuePrecise; // 1 when each cell takes two texels: the high and low parts of its value
+    float splitPrecisionOne; // always 1.0, see splitPrecisionDifference()
 } ubuf;
 
 layout(binding = 1) uniform sampler2D dataSampler;
@@ -97,7 +98,7 @@ void main()
             discard;
         }
     } else {
-        t = splitPrecisionPosition(value, ubuf.valueMin, ubuf.valueMax);
+        t = splitPrecisionPosition(value, ubuf.valueMin, ubuf.valueMax, ubuf.splitPrecisionOne);
     }
     // An explicit level: implicit derivatives are undefined after the discards above.
     vec4 color = textureLod(colorMapSampler, vec2(t, 0.5), 0.0);

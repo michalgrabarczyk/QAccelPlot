@@ -31,6 +31,7 @@ layout(std140, binding = 0) uniform buf {
     float valueLogScale;       // 160-163
     float opacity;             // 164-167: inherited item opacity
     int   valuePrecise;        // 168-171: 1 when each value takes two floats, its high and low parts
+    float splitPrecisionOne;   // 172-175: always 1.0, see splitPrecisionDifference()
     vec4 itemFadeGroups[28]; // item opacity, see item_opacity.glsl
     vec4 itemFadeTrail;
     vec4 itemFadeTrailEasing[4];
@@ -76,7 +77,7 @@ void main() {
                 // Points the log scale cannot map keep the uniform color.
                 v_useValue = splitPrecisionLogPosition(value, ubuf.valueMin, ubuf.valueMax, v_colorT) ? 1.0 : 0.0;
             } else {
-                v_colorT = splitPrecisionPosition(value, ubuf.valueMin, ubuf.valueMax);
+                v_colorT = splitPrecisionPosition(value, ubuf.valueMin, ubuf.valueMax, ubuf.splitPrecisionOne);
                 v_useValue = 1.0;
             }
         }

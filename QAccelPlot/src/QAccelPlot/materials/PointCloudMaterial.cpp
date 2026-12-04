@@ -31,7 +31,7 @@ struct PointCloudUboTail {
     float valueLogScale;                       // 160–163
     float opacity;                             // 164–167
     int valuePrecise;                          // 168–171
-    float padding[1];                          // 172–175, aligns the vec4 array
+    float splitPrecisionOne;                   // 172–175, always 1.0, see split_precision.glsl
     Internal::ItemOpacityUniforms itemOpacity; // 176–703
     Internal::GlowUniforms glow;               // 704–735
 };
@@ -84,6 +84,7 @@ public:
         tail.valueLogScale = material->valueLogScale;
         tail.opacity = state.opacity();
         tail.valuePrecise = material->valuePrecise ? 1 : 0;
+        tail.splitPrecisionOne = 1.0F;
         tail.itemOpacity = Internal::itemOpacityUniforms(material->itemFade, material->itemTrail);
         tail.glow = Internal::glowUniforms(material->glow);
         std::memcpy(buffer->data() + kCommonUniformSize, &tail, sizeof(tail));

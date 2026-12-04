@@ -7,18 +7,19 @@
 // Include after math_utils.glsl.
 
 // Returns a - b with the high and low parts subtracted separately, so differences far
-// below the float spacing of the high parts survive. precise stops compilers from
-// reassociating the sum.
-float splitPrecisionDifference(vec2 a, vec2 b) {
-    precise float difference = (a.x - b.x) + (a.y - b.y);
+// below the float spacing of the high parts survive. one must be a uniform holding 1.0.
+// Multiplying the exact high-part difference by it keeps fast-math compilers from
+// reassociating the sum, such as Metal when the shader compiler drops precise (Qt 6.2).
+float splitPrecisionDifference(vec2 a, vec2 b, float one) {
+    precise float difference = (a.x - b.x) * one + (a.y - b.y);
     return difference;
 }
 
 // Returns the position of value between minimum and maximum, clamped to [0, 1], or 0
-// when the bounds are equal.
-float splitPrecisionPosition(vec2 value, vec2 minimum, vec2 maximum) {
-    float range = splitPrecisionDifference(maximum, minimum);
-    return abs(range) > 0.0 ? clamp(splitPrecisionDifference(value, minimum) / range, 0.0, 1.0) : 0.0;
+// when the bounds are equal. one is the uniform 1.0 of splitPrecisionDifference().
+float splitPrecisionPosition(vec2 value, vec2 minimum, vec2 maximum, float one) {
+    float range = splitPrecisionDifference(maximum, minimum, one);
+    return abs(range) > 0.0 ? clamp(splitPrecisionDifference(value, minimum, one) / range, 0.0, 1.0) : 0.0;
 }
 
 // Sets t to the logarithmic position of value between minimum and maximum, clamped to [0, 1],

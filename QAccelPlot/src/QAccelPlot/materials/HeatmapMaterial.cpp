@@ -17,23 +17,24 @@ namespace QAccelPlot {
 namespace {
 
 struct HeatmapUbo {
-    float matrix[16];    // 0–63
-    float cellScale[2];  // 64–71
-    float cellOffset[2]; // 72–79
-    float cellRate[2];   // 80–87
-    float cellShift[2];  // 88–95
-    float valueMin[2];   // 96–103, split-precision (high, low)
-    float valueMax[2];   // 104–111, split-precision (high, low)
-    float valueLogScale; // 112–115
-    float opacity;       // 116–119
-    int columns;         // 120–123
-    int rows;            // 124–127
-    int columnMapping;   // 128–131
-    int rowMapping;      // 132–135
-    int valuePrecise;    // 136–139
+    float matrix[16];        // 0–63
+    float cellScale[2];      // 64–71
+    float cellOffset[2];     // 72–79
+    float cellRate[2];       // 80–87
+    float cellShift[2];      // 88–95
+    float valueMin[2];       // 96–103, split-precision (high, low)
+    float valueMax[2];       // 104–111, split-precision (high, low)
+    float valueLogScale;     // 112–115
+    float opacity;           // 116–119
+    int columns;             // 120–123
+    int rows;                // 124–127
+    int columnMapping;       // 128–131
+    int rowMapping;          // 132–135
+    int valuePrecise;        // 136–139
+    float splitPrecisionOne; // 140–143, always 1.0, see split_precision.glsl
 };
 
-static_assert(sizeof(HeatmapUbo) == 140);
+static_assert(sizeof(HeatmapUbo) == 144);
 
 template <typename T> int compareValues(const T left, const T right)
 {
@@ -86,6 +87,7 @@ public:
         ubo.columnMapping = material->columnMapping;
         ubo.rowMapping = material->rowMapping;
         ubo.valuePrecise = material->valuePrecise ? 1 : 0;
+        ubo.splitPrecisionOne = 1.0F;
         std::memcpy(buffer->data(), &ubo, sizeof(ubo));
         return true;
     }
