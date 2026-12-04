@@ -10,6 +10,7 @@
 #include "QAccelPlot/internal/Hover.hpp"
 #include "QAccelPlot/legend/LegendEntry.hpp"
 #include "QAccelPlot/materials/CandlestickMaterial.hpp"
+#include "QAccelPlot/series/internal/DataPointHover.hpp"
 #include "QAccelPlot/series/internal/InterleavedData.hpp"
 #include "QAccelPlot/series/internal/RecordHitIndex.hpp"
 #include "QAccelPlot/series/internal/RecordNode.hpp"
@@ -86,6 +87,7 @@ CandlestickSeries::CandlestickSeries(QQuickItem* parent)
     : PlotSeries(candleLayout(), DataPointWording{"data point", "candles", "values", "values"}, parent)
     , upColor_(ColorPalette::dark().candleUp)
     , downColor_(ColorPalette::dark().candleDown)
+    , hover_(std::make_unique<Internal::DataPointHover>(*this, [this] { emit hoveredIndexChanged(); }))
     , hoverRadius_(Internal::kDefaultHoverRadius)
     , transition_(std::make_unique<TransitionRunner>(this))
     , storeTransition_(std::make_unique<Internal::StoreTransition>(*transition_, dataPoints()))
@@ -235,17 +237,14 @@ void CandlestickSeries::setMinimumWidth(const qreal width)
 
 QColor CandlestickSeries::hoverColor() const
 {
-    return hoverColor_;
+    return hover_->color();
 }
 
 void CandlestickSeries::setHoverColor(const QColor& color)
 {
-    if (hoverColor_ == color) {
-        return;
+    if (hover_->setColor(color)) {
+        emit hoverColorChanged();
     }
-    hoverColor_ = color;
-    emit hoverColorChanged();
-    update();
 }
 
 void CandlestickSeries::resetHoverColor()
@@ -300,7 +299,7 @@ void CandlestickSeries::setExitTransition(EnterExitTransition* transition)
 
 int CandlestickSeries::hoveredIndex() const
 {
-    return hoveredIndex_;
+    return hover_->index();
 }
 
 std::optional<LegendEntry> CandlestickSeries::legendEntry() const
@@ -421,19 +420,19 @@ QSGNode* CandlestickSeries::updatePaintNode(QSGNode* oldNode, [[maybe_unused]] U
 
 void CandlestickSeries::hoverEnterEvent(QHoverEvent* event)
 {
-    setHoveredIndex(candleIndexAt(event->position()));
+    hover_->setIndex(candleIndexAt(event->position()));
     QQuickItem::hoverEnterEvent(event);
 }
 
 void CandlestickSeries::hoverMoveEvent(QHoverEvent* event)
 {
-    setHoveredIndex(candleIndexAt(event->position()));
+    hover_->setIndex(candleIndexAt(event->position()));
     QQuickItem::hoverMoveEvent(event);
 }
 
 void CandlestickSeries::hoverLeaveEvent(QHoverEvent* event)
 {
-    setHoveredIndex(-1);
+    hover_->setIndex(-1);
     QQuickItem::hoverLeaveEvent(event);
 }
 
@@ -486,9 +485,7 @@ bool CandlestickSeries::updateDataRangeInputs(const DataUpdate& dataUpdate)
 void CandlestickSeries::onDataPointsChanged([[maybe_unused]] const DataUpdate& dataUpdate)
 {
     hitIndex_->invalidate();
-    if (hoveredIndex_ >= count()) {
-        setHoveredIndex(-1);
-    }
+    hover_->keepWithin(count());
     if (std::exchange(spacingChangePending_, false)) {
         emit spacingChanged();
     }
@@ -683,17 +680,6 @@ void CandlestickSeries::discardTransition()
     hitIndex_->invalidate();
 }
 
-void CandlestickSeries::setHoveredIndex(const int index)
-{
-    if (hoveredIndex_ == index) {
-        return;
-    }
-    hoveredIndex_ = index;
-    setHovered(index >= 0);
-    emit hoveredIndexChanged();
-    update();
-}
-
 void CandlestickSeries::onGeometryChanged()
 {
     hitIndex_->invalidate();
@@ -729,9 +715,8 @@ void CandlestickSeries::updateMaterial(CandlestickMaterial& material, const int 
     material.viewportSize = QVector2D(static_cast<float>(rect.width()), static_cast<float>(rect.height()));
     material.logScaleX = logScaleX() ? 1.0f : 0.0f;
     material.logScaleY = logScaleY() ? 1.0f : 0.0f;
-    material.hoverColor = hoverColor_;
-    // An invalid hover color highlights no candle.
-    material.hoveredIndex = hoverColor_.isValid() ? static_cast<float>(hoveredIndex_) : -1.0f;
+    material.hoverColor = hover_->shaderColor();
+    material.hoveredIndex = hover_->shaderIndex();
     material.lineWidth = static_cast<float>(lineWidth_);
     material.halfWidth = static_cast<float>(halfCandleWidth());
     material.minimumWidth = static_cast<float>(minimumWidth_);
