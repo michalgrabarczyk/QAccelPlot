@@ -55,11 +55,17 @@ class HoverIndexBudget;
 /// Replacing, clearing, or cancelling a transition skips to the new data; \c clearData() runs the
 /// exit transition.
 ///
+/// \par Precision
+/// Double values map onto the colormap as split-precision values, a float high part plus a float
+/// low part, so points that differ far below float resolution, such as <tt>1e6 + k * 1e-3</tt>,
+/// take different colors. A log-scale colormap maps the high parts only, at float precision. Float
+/// values map at float precision.
+///
 /// \par Limits
-/// The GPU maps values onto the colormap in single precision. The number of renderable points is
-/// bounded by the GPU's maximum texture size: about 22 million points with values, or 33 million
-/// without, for an 8192-pixel limit, and twice that for 16384. Points beyond it are not drawn or
-/// hovered, and a warning is logged once.
+/// The number of renderable points is bounded by the GPU's maximum texture size: for an 8192-pixel
+/// limit, about 33 million points without values, 22 million with float values, or 16 million with
+/// double values, and twice that for 16384. Points beyond it are not drawn or hovered, and a warning
+/// is logged once.
 ///
 /// \sa LineCurve, Axis, ColormappedSeries, ColorBar, MorphTransition, DrawTransition
 class PointCloud : public ColormappedSeries {
@@ -139,6 +145,8 @@ public:
     /// \brief Sets double-precision positions and per-point \a values (empty, or exactly \a pointCount doubles).
     void setData(std::vector<double>&& xyInterleaved, std::vector<double>&& values, int pointCount);
     /// \brief Sets positions and per-point \a values (empty, or exactly \a pointCount floats).
+    ///
+    /// Values take half the GPU texture of \c setData() and map onto the colormap at float precision.
     void setDataF(std::vector<float>&& xyInterleaved, std::vector<float>&& values, int pointCount);
     using PlotSeries::postData;
     using PlotSeries::setData;

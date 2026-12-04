@@ -5,6 +5,7 @@
 #include "QAccelPlot/series/DataPointStore.hpp"
 
 #include "QAccelPlot/MathUtils.hpp"
+#include "QAccelPlot/internal/SplitPrecision.hpp"
 
 #include <algorithm>
 #include <array>
@@ -164,6 +165,11 @@ int DataPointStore::columnCount() const noexcept
     return static_cast<int>(layout_.columns.size());
 }
 
+int DataPointStore::dataPointStride() const noexcept
+{
+    return columnCount() + (hasAttributes_ ? layout_.attributeCount : 0);
+}
+
 void DataPointStore::setPrecise(std::vector<double>&& coordinates, const int count, std::vector<double>&& attributes)
 {
     Q_ASSERT(coordinates.size() == static_cast<std::size_t>(count) * static_cast<std::size_t>(columnCount()));
@@ -226,7 +232,7 @@ void DataPointStore::setAttributes(std::vector<double>&& attributes)
     if (!isPrecise_ && attributes.empty()) {
         // Float data keeps its attributes interleaved, so the coordinates are moved out and back in.
         const auto columns = static_cast<std::size_t>(columnCount());
-        const auto stride = static_cast<std::size_t>(renderStride());
+        const auto stride = static_cast<std::size_t>(dataPointStride());
         auto coordinates = std::vector<float>(static_cast<std::size_t>(count_) * columns);
         for (auto i = std::size_t{0}; i < static_cast<std::size_t>(count_); ++i) {
             std::copy_n(floats_.data() + i * stride, columns, coordinates.data() + i * columns);
@@ -330,7 +336,7 @@ void DataPointStore::promoteToPrecise()
         return;
     }
     const auto columns = static_cast<std::size_t>(columnCount());
-    const auto stride = static_cast<std::size_t>(renderStride());
+    const auto stride = static_cast<std::size_t>(dataPointStride());
     precise_.resize(static_cast<std::size_t>(count_) * columns);
     if (hasAttributes_) {
         attributes_.resize(static_cast<std::size_t>(count_) * static_cast<std::size_t>(layout_.attributeCount));
@@ -384,7 +390,7 @@ DataPointStore::View DataPointStore::view() const noexcept
     if (isPrecise_) {
         return View{precise_.data(), nullptr, columnCount(), count_};
     }
-    return View{nullptr, floats_.data(), renderStride(), count_};
+    return View{nullptr, floats_.data(), dataPointStride(), count_};
 }
 
 double DataPointStore::value(const int index, const int column) const noexcept
@@ -400,7 +406,7 @@ DataPointStore::AttributeView DataPointStore::attributes() const noexcept
     if (isPrecise_) {
         return AttributeView{attributes_.data(), nullptr, layout_.attributeCount};
     }
-    return AttributeView{nullptr, floats_.data() + columnCount(), renderStride()};
+    return AttributeView{nullptr, floats_.data() + columnCount(), dataPointStride()};
 }
 
 double DataPointStore::attribute(const int index, const int which) const noexcept
@@ -442,7 +448,7 @@ DataPointStore::Ranges DataPointStore::renderedRanges(const bool logScaleX, cons
 
 std::vector<double> DataPointStore::setDrawn(std::vector<double>&& dataPoints, const int count)
 {
-    Q_ASSERT(dataPoints.size() == static_cast<std::size_t>(count) * static_cast<std::size_t>(renderStride()));
+    Q_ASSERT(dataPoints.size() == static_cast<std::size_t>(count) * static_cast<std::size_t>(dataPointStride()));
     auto previous = std::exchange(drawn_, std::move(dataPoints));
     drawnCount_ = count;
     hasDrawn_ = true;
@@ -559,7 +565,12 @@ const std::vector<float>& DataPointStore::renderData() const
 
 int DataPointStore::renderStride() const noexcept
 {
-    return columnCount() + (hasAttributes_ ? layout_.attributeCount : 0);
+    return dataPointStride() + (splitsAttributes() ? layout_.attributeCount : 0);
+}
+
+bool DataPointStore::splitsAttributes() const noexcept
+{
+    return isPrecise_ && hasAttributes_;
 }
 
 int DataPointStore::renderCount() const
@@ -589,7 +600,7 @@ std::uint64_t DataPointStore::renderRevision() const noexcept
 DataPointStore::View DataPointStore::sourceView() const noexcept
 {
     if (hasDrawn_) {
-        return View{drawn_.data(), nullptr, renderStride(), drawnCount_};
+        return View{drawn_.data(), nullptr, dataPointStride(), drawnCount_};
     }
     return view();
 }
@@ -676,7 +687,7 @@ void DataPointStore::dataPointsChanged()
     if (categories_.empty()) {
         uncategorized_.clear();
     }
-    if (hasDrawn_ && drawn_.size() != static_cast<std::size_t>(drawnCount_) * static_cast<std::size_t>(renderStride())) {
+    if (hasDrawn_ && drawn_.size() != static_cast<std::size_t>(drawnCount_) * static_cast<std::size_t>(dataPointStride())) {
         drawn_.clear();
         drawnCount_ = 0;
         hasDrawn_ = false;
@@ -784,26 +795,28 @@ void DataPointStore::chooseOrigins(const View& source) const
 void DataPointStore::writeRenderData(const View& source, const double* attributes, const int attributeStride) const
 {
     const auto columns = columnCount();
-    const auto stride = renderStride();
+    const auto attributeCount = dataPointStride() - columns;
+    const auto split = splitsAttributes();
     auto columnOrigins = std::array<double, kMaxColumns>{};
     for (auto column = 0; column < columns; ++column) {
         columnOrigins[column] = originValue(layout_.columns[static_cast<std::size_t>(column)]);
     }
-    renderData_.resize(static_cast<std::size_t>(source.count) * static_cast<std::size_t>(stride));
+    renderData_.resize(static_cast<std::size_t>(source.count) * static_cast<std::size_t>(renderStride()));
     auto* out = renderData_.data();
     for (auto i = 0; i < source.count; ++i) {
         for (auto column = 0; column < columns; ++column) {
             *out++ = static_cast<float>(source.value(i, column) - columnOrigins[column]);
         }
-        if (attributes) {
-            const auto* first = attributes + static_cast<std::size_t>(i) * static_cast<std::size_t>(attributeStride);
-            for (auto which = 0; which < stride - columns; ++which) {
-                *out++ = static_cast<float>(first[which]);
-            }
-        } else {
+        const auto* first = attributes ? attributes + static_cast<std::size_t>(i) * static_cast<std::size_t>(attributeStride) : nullptr;
+        for (auto which = 0; which < attributeCount; ++which) {
             // Drawn data points carry their attributes after the coordinates.
-            for (auto extra = columns; extra < stride; ++extra) {
-                *out++ = static_cast<float>(source.value(i, extra));
+            const auto attribute = first ? first[which] : source.value(i, columns + which);
+            if (split) {
+                const auto value = Internal::splitPrecision(attribute);
+                *out++ = value.high;
+                *out++ = value.low;
+            } else {
+                *out++ = static_cast<float>(attribute);
             }
         }
     }

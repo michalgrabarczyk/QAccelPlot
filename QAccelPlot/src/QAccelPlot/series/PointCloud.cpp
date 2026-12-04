@@ -12,6 +12,7 @@
 #include "QAccelPlot/effects/FadeTrail.hpp"
 #include "QAccelPlot/effects/Glow.hpp"
 #include "QAccelPlot/internal/MaxTextureSize.hpp"
+#include "QAccelPlot/internal/SplitPrecision.hpp"
 #include "QAccelPlot/materials/PointCloudMaterial.hpp"
 #include "QAccelPlot/materials/internal/DataTextureLayout.hpp"
 #include "QAccelPlot/series/LineCurve.hpp"
@@ -51,6 +52,13 @@ int pointCapacity(QQuickWindow* window, const int stride)
     // QSGGeometry sizes its vertex buffer in int bytes.
     const auto maxGeometryPoints = std::numeric_limits<int>::max() / (kVerticesPerPoint * DataTextureMaterial::vertexIndexAttributeSet().stride);
     return static_cast<int>(std::min<qint64>(Internal::dataTextureItemCapacity(Internal::maxTextureSize(window), stride), maxGeometryPoints));
+}
+
+// Returns value as the split-precision (high, low) pair of a shader uniform.
+QVector2D splitPrecisionUniform(const double value)
+{
+    const auto split = Internal::splitPrecision(value);
+    return {split.high, split.low};
 }
 
 QSGGeometryNode* createPointCloudNode()
@@ -429,8 +437,9 @@ QSGNode* PointCloud::updatePaintNode(QSGNode* oldNode, [[maybe_unused]] UpdatePa
     material->markerStrokeWidth = static_cast<float>(marker_->strokeWidth());
     material->antialiasingEnabled = antialiasing() ? 1.0f : 0.0f;
     material->antialiasingFeather = static_cast<float>(antialiasingFeather_);
-    material->valueMin = static_cast<float>(dataValueMin());
-    material->valueMax = static_cast<float>(dataValueMax());
+    material->valuePrecise = points.splitsAttributes();
+    material->valueMin = splitPrecisionUniform(dataValueMin());
+    material->valueMax = splitPrecisionUniform(dataValueMax());
     material->stride = static_cast<float>(stride);
     material->itemFade = transition_->fade();
     material->glow = effectList().glowStyle(color_);
@@ -629,7 +638,7 @@ std::vector<double> PointCloud::interleavedData() const
 {
     const auto& points = dataPoints();
     const auto view = points.view();
-    const auto stride = static_cast<std::size_t>(points.renderStride());
+    const auto stride = static_cast<std::size_t>(points.dataPointStride());
     auto data = std::vector<double>(static_cast<std::size_t>(view.count) * stride);
     for (auto index = 0; index < view.count; ++index) {
         auto* point = data.data() + static_cast<std::size_t>(index) * stride;
@@ -646,7 +655,7 @@ PointCloud::Points PointCloud::drawnPoints() const
 {
     const auto& points = dataPoints();
     if (!points.hasDrawn()) {
-        return {interleavedData(), count(), points.renderStride()};
+        return {interleavedData(), count(), points.dataPointStride()};
     }
     const auto drawn = points.drawnView();
     const auto size = static_cast<std::size_t>(drawn.count) * static_cast<std::size_t>(drawn.stride);
@@ -665,7 +674,7 @@ void PointCloud::animateValues(std::vector<double>&& values)
 
 void PointCloud::startTransition(Points&& drawn)
 {
-    const auto pointStride = dataPoints().renderStride();
+    const auto pointStride = dataPoints().dataPointStride();
     if (drawn.stride != pointStride) {
         // A value animates only when the drawn point and the new one both have one; NaN shows the new value at once.
         const auto sharedValues = static_cast<std::size_t>(std::min(pointStride, drawn.stride));
@@ -700,7 +709,7 @@ void PointCloud::showTransitionFrame()
     }
     // Points the frame does not show, before they enter or after they exit, are not drawn.
     const auto pointCount = transition_->frameCapacity();
-    frameBuffer_.resize(static_cast<std::size_t>(pointCount) * static_cast<std::size_t>(dataPoints().renderStride()), kNaN);
+    frameBuffer_.resize(static_cast<std::size_t>(pointCount) * static_cast<std::size_t>(dataPoints().dataPointStride()), kNaN);
     frameBuffer_ = dataPoints().setDrawn(std::move(frameBuffer_), pointCount);
     invalidateSpatialIndex();
     update();
