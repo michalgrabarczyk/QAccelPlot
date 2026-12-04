@@ -66,6 +66,7 @@ private slots:
     void tickLabel_changeEmitsFormatChanged();
 
     void formatTicks_defaultFormatsEachTick();
+    void formatTicks_defaultTakesDecimalsFromEachResolution();
     void formatTicks_defaultLogScaleFormatsEachDecade();
     void formatTicks_defaultUsesTickLabelCallback();
     void formatTicks_defaultHasNoUnitText();
@@ -369,6 +370,16 @@ void TestFormatters::formatTicks_defaultFormatsEachTick()
     const auto labels = formatter.formatTicks(tickSet).labels;
 
     QCOMPARE(labels, (QStringList{QStringLiteral("0.0"), QStringLiteral("0.5"), QStringLiteral("1.0")}));
+}
+
+void TestFormatters::formatTicks_defaultTakesDecimalsFromEachResolution()
+{
+    const auto formatter = QAccelPlot::NumericTickLabelFormatter{};
+    const auto tickSet = QAccelPlot::TickSet{{-0.137, 0.0, 0.5, 0.9871}, -0.137, 0.9871, 0.5, false, {0.001, 0.5, 0.5, 0.0001}};
+
+    const auto labels = formatter.formatTicks(tickSet).labels;
+
+    QCOMPARE(labels, (QStringList{QStringLiteral("-0.137"), QStringLiteral("0.0"), QStringLiteral("0.5"), QStringLiteral("0.9871")}));
 }
 
 void TestFormatters::formatTicks_defaultLogScaleFormatsEachDecade()

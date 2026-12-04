@@ -167,12 +167,11 @@ TickSetLabels UnitTickLabelFormatter::doFormatTicks(const TickSet& tickSet) cons
     }
     const auto prefix = sharedPrefix(tickSet);
     const auto prefixedUnit = prefix.symbol + unit_;
-    const auto step = Internal::toPrefix(tickSet.step, prefix);
     auto result = TickSetLabels{{}, onTickLabels ? QString{} : prefixedUnit, TickSetFormat{prefix.exponent}};
     result.labels.reserve(tickSet.values.size());
-    for (const auto value : tickSet.values) {
-        const auto prefixedValue = Internal::toPrefix(value, prefix);
-        const auto number = tickSet.logScale ? formatLogTick(prefixedValue) : format(prefixedValue, step);
+    for (auto i = qsizetype{0}; i < tickSet.values.size(); ++i) {
+        const auto prefixedValue = Internal::toPrefix(tickSet.values.at(i), prefix);
+        const auto number = tickSet.logScale ? formatLogTick(prefixedValue) : format(prefixedValue, Internal::toPrefix(tickSet.resolution(i), prefix));
         result.labels.append(onTickLabels ? withUnit(number, prefixedUnit) : number);
     }
     return result;
@@ -223,10 +222,12 @@ TickSetLabels UnitTickLabelFormatter::perTickLabels(const TickSet& tickSet) cons
 {
     auto result = TickSetLabels{};
     result.labels.reserve(tickSet.values.size());
-    for (const auto value : tickSet.values) {
-        const auto prefix = ownPrefix(value, tickSet.step);
+    for (auto i = qsizetype{0}; i < tickSet.values.size(); ++i) {
+        const auto value = tickSet.values.at(i);
+        const auto resolution = tickSet.resolution(i);
+        const auto prefix = ownPrefix(value, resolution);
         const auto prefixedValue = Internal::toPrefix(value, prefix);
-        const auto number = format(prefixedValue, tickSet.logScale ? prefixedValue : Internal::toPrefix(tickSet.step, prefix));
+        const auto number = format(prefixedValue, Internal::toPrefix(resolution, prefix));
         result.labels.append(withUnit(number, prefix.symbol + unit_));
     }
     return result;

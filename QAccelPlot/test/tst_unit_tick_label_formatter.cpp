@@ -57,6 +57,7 @@ private slots:
     void sharedPrefixFollowsVisibleRange();
     void labelsShareDecimalsOfPrefixedStep_data();
     void labelsShareDecimalsOfPrefixedStep();
+    void labelsTakeDecimalsFromTheirOwnResolution();
     void tickLabelCallbackReceivesPrefixedValues();
     void unitChangeEmitsFormatChanged();
     void prefixModeDefaultsToLargestMagnitude();
@@ -96,6 +97,7 @@ private slots:
     void unitPositionDefaultsToAxisLabel();
     void unitPositionChangeEmitsFormatChanged();
     void perTickPrefixPicksAPrefixForEachTick();
+    void perTickLabelsTakeDecimalsFromTheirOwnResolution();
     void perTickPrefixFollowsEachTickValue_data();
     void perTickPrefixFollowsEachTickValue();
     void perTickPrefixSnapsToTheAllowedPrefixes_data();
@@ -172,6 +174,18 @@ void UnitTickLabelFormatterTest::labelsShareDecimalsOfPrefixedStep()
 
     QCOMPARE(tickLabels(ticks), labels);
     QCOMPARE(ticks.unitText, unitText);
+}
+
+void UnitTickLabelFormatterTest::labelsTakeDecimalsFromTheirOwnResolution()
+{
+    auto formatter = UnitTickLabelFormatter{};
+    formatter.setUnit(QStringLiteral("m"));
+    const auto tickSet = TickSet{{0.0123, 0.02, 0.04, 0.0487}, 0.0123, 0.0487, 0.01, false, {0.0001, 0.01, 0.01, 0.0001}};
+
+    const auto labels = formatter.formatTicks(tickSet);
+
+    QCOMPARE(labels.labels, (QStringList{"12.3", "20", "40", "48.7"}));
+    QCOMPARE(labels.unitText, QStringLiteral("mm"));
 }
 
 void UnitTickLabelFormatterTest::tickLabelCallbackReceivesPrefixedValues()
@@ -739,6 +753,18 @@ void UnitTickLabelFormatterTest::perTickPrefixPicksAPrefixForEachTick()
 
     QCOMPARE(tickLabels(ticks), (QStringList{"500 mm", "1.0 m", "1.5 m"}));
     QCOMPARE(ticks.unitText, QString{});
+}
+
+void UnitTickLabelFormatterTest::perTickLabelsTakeDecimalsFromTheirOwnResolution()
+{
+    auto formatter = UnitTickLabelFormatter{};
+    formatter.setUnit(QStringLiteral("m"));
+    formatter.setPrefixMode(UnitTickLabelFormatter::PerTick);
+    const auto tickSet = TickSet{{0.4567, 0.5, 1.0, 1.2034}, 0.4567, 1.2034, 0.5, false, {0.001, 0.5, 0.5, 0.001}};
+
+    const auto labels = formatter.formatTicks(tickSet).labels;
+
+    QCOMPARE(labels, (QStringList{"457 mm", "500 mm", "1.0 m", "1.203 m"}));
 }
 
 void UnitTickLabelFormatterTest::perTickPrefixFollowsEachTickValue_data()

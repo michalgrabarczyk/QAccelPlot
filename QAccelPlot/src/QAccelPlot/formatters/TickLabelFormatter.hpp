@@ -19,6 +19,17 @@ struct TickSet {
     qreal viewportMax{0.0}; ///< \brief Upper bound of the visible range.
     qreal step{0.0};        ///< \brief Major tick step on a linear scale; 0 on a logarithmic scale.
     bool logScale{false};   ///< \brief Whether the values were placed at powers of ten.
+    /// \brief Resolution of each value, in the same order as \c values: the smallest difference its label must show.
+    ///
+    /// Round-value ticks on a linear axis resolve to \c step; on a logarithmic axis, each tick resolves to its own value.
+    /// May be empty in a tick set built by hand; \c resolution() then falls back to those defaults.
+    QList<qreal> resolutions;
+
+    /// \brief Returns the resolution of the value at \a index.
+    ///
+    /// Returns the entry of \c resolutions when there is one, otherwise \c step on a linear scale and the value itself
+    /// on a logarithmic scale.
+    qreal resolution(qsizetype index) const;
 };
 
 /// \brief What a formatter decided for a whole \c TickSet that a single value formatted later must follow.
@@ -107,8 +118,8 @@ protected:
     /// \brief Subclass entry point for a whole tick set — returns its tick labels and unit text.
     ///
     /// Override to decide something once for all visible major ticks, such as a shared unit prefix. The default
-    /// implementation labels each tick with \c format(), or \c formatLogTick() on a logarithmic scale, and returns
-    /// no unit text.
+    /// implementation labels each tick with \c format() at the tick's \c TickSet::resolution(), or \c formatLogTick()
+    /// on a logarithmic scale, and returns no unit text.
     virtual TickSetLabels doFormatTicks(const TickSet& tickSet) const;
 
     /// \brief Subclass entry point for readouts — returns the text for \a value at \a resolution.

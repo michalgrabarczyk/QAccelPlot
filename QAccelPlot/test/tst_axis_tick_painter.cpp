@@ -319,6 +319,8 @@ private slots:
     void computeTicks_degenerateViewportIsEmpty();
     void computeTicks_formatterSeesLinearTickSet();
     void computeTicks_formatterSeesLogTickSet();
+    void computeTicks_roundTicksResolveToTheStep();
+    void computeTicks_logRoundTicksResolveToTheirValue();
     void computeTicks_carriesFormatterLabelsAndUnitText();
     void computeTicks_existingFormattersHaveNoUnitText_data();
     void computeTicks_existingFormattersHaveNoUnitText();
@@ -949,6 +951,31 @@ void TestAxisTickPainter::computeTicks_formatterSeesLogTickSet()
     QCOMPARE(tickSet.viewportMax, 500.0);
     QCOMPARE(tickSet.step, 0.0);
     QCOMPARE(tickSet.logScale, true);
+}
+
+void TestAxisTickPainter::computeTicks_roundTicksResolveToTheStep()
+{
+    auto formatter = TickSetRecordingFormatter{};
+    auto ticker = QAccelPlot::AxisTicker{};
+    ticker.setTickCount(4);
+    ticker.setTickLabelFormatter(&formatter);
+
+    QAccelPlot::AxisTickPainter::computeTicks(-1.0, 7.0, false, &ticker);
+
+    QCOMPARE(formatter.tickSets.size(), 1);
+    QCOMPARE(formatter.tickSets.first().resolutions, (QList<qreal>{2.0, 2.0, 2.0, 2.0}));
+}
+
+void TestAxisTickPainter::computeTicks_logRoundTicksResolveToTheirValue()
+{
+    auto formatter = TickSetRecordingFormatter{};
+    auto ticker = QAccelPlot::AxisTicker{};
+    ticker.setTickLabelFormatter(&formatter);
+
+    QAccelPlot::AxisTickPainter::computeTicks(500.0, 0.5, true, &ticker);
+
+    QCOMPARE(formatter.tickSets.size(), 1);
+    QCOMPARE(formatter.tickSets.first().resolutions, (QList<qreal>{1.0, 10.0, 100.0}));
 }
 
 void TestAxisTickPainter::computeTicks_carriesFormatterLabelsAndUnitText()

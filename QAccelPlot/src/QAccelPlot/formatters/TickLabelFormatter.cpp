@@ -6,6 +6,14 @@
 
 namespace QAccelPlot {
 
+qreal TickSet::resolution(const qsizetype index) const
+{
+    if (index < resolutions.size()) {
+        return resolutions.at(index);
+    }
+    return logScale ? values.at(index) : step;
+}
+
 TickLabelFormatter::TickLabelFormatter(QObject* parent)
     : QObject(parent)
 {
@@ -55,8 +63,9 @@ TickSetLabels TickLabelFormatter::doFormatTicks(const TickSet& tickSet) const
 {
     auto result = TickSetLabels{};
     result.labels.reserve(tickSet.values.size());
-    for (const auto value : tickSet.values) {
-        result.labels.append(tickSet.logScale ? formatLogTick(value) : format(value, tickSet.step));
+    for (auto i = qsizetype{0}; i < tickSet.values.size(); ++i) {
+        const auto value = tickSet.values.at(i);
+        result.labels.append(tickSet.logScale ? formatLogTick(value) : format(value, tickSet.resolution(i)));
     }
     return result;
 }

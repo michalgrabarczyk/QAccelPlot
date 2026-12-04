@@ -140,7 +140,11 @@ AxisTicks AxisTickPainter::computeTicks(const qreal viewportMin, const qreal vie
     if (values.majorValues.isEmpty()) {
         return ticks;
     }
-    const auto tickSet = TickSet{values.majorValues, std::min(viewportMin, viewportMax), std::max(viewportMin, viewportMax), values.step, values.logScale};
+    auto tickSet = TickSet{values.majorValues, std::min(viewportMin, viewportMax), std::max(viewportMin, viewportMax), values.step, values.logScale, {}};
+    tickSet.resolutions.reserve(values.majorValues.size());
+    for (const auto value : values.majorValues) {
+        tickSet.resolutions.append(values.logScale ? value : values.step);
+    }
     const auto labels = ticker->tickLabelFormatter()->formatTicks(tickSet);
     ticks.majorTicks.reserve(values.majorValues.size());
     for (auto i = qsizetype{0}; i < values.majorValues.size(); ++i) {
