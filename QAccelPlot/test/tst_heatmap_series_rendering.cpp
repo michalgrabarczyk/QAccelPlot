@@ -128,29 +128,40 @@ private:
 constexpr auto kPrecisionColumns = 1 << 20;
 constexpr auto kPrecisionVisibleCells = 32;
 
-bool isColor(const QColor& pixel, const QColor& expected)
+// Set as QACCELPLOT_MAX_TEXTURE_SIZE in main(): a 2048 x 2048 data texture holds 2^22 floats.
+constexpr auto kTextureLimit = 2048;
+// Double values take two floats each, so these rows of kTextureLimit double cells do not fit.
+constexpr auto kOversizedDoubleRows = kTextureLimit / 2 + 1;
+
+bool isColor(const QColor& pixel, const QColor& expected, const int tolerance = 60)
 {
-    constexpr auto kTolerance = 60;
-    return std::abs(pixel.red() - expected.red()) < kTolerance && std::abs(pixel.green() - expected.green()) < kTolerance
-        && std::abs(pixel.blue() - expected.blue()) < kTolerance;
+    return std::abs(pixel.red() - expected.red()) < tolerance && std::abs(pixel.green() - expected.green()) < tolerance
+        && std::abs(pixel.blue() - expected.blue()) < tolerance;
 }
 
-// Counts the warnings about too many columns or rows while it is alive and passes other messages on.
-class PrecisionWarningCounter {
+// Returns the color of the red-to-blue colormap of kScene at position t.
+QColor rampColor(const double t)
+{
+    return QColor::fromRgbF(static_cast<float>(1.0 - t), 0.0f, static_cast<float>(t));
+}
+
+// Counts the warnings containing a fragment while it is alive and passes other messages on.
+class WarningCounter {
 public:
-    PrecisionWarningCounter()
+    explicit WarningCounter(const QString& fragment)
     {
         count_ = 0;
+        fragment_ = fragment;
         previousHandler_ = qInstallMessageHandler(handle);
     }
 
-    ~PrecisionWarningCounter()
+    ~WarningCounter()
     {
         qInstallMessageHandler(previousHandler_);
     }
 
-    PrecisionWarningCounter(const PrecisionWarningCounter&) = delete;
-    PrecisionWarningCounter& operator=(const PrecisionWarningCounter&) = delete;
+    WarningCounter(const WarningCounter&) = delete;
+    WarningCounter& operator=(const WarningCounter&) = delete;
 
     int count() const
     {
@@ -160,7 +171,7 @@ public:
 private:
     static void handle(const QtMsgType type, const QMessageLogContext& context, const QString& message)
     {
-        if (type == QtWarningMsg && message.contains(QStringLiteral("columns or rows are not drawn"))) {
+        if (type == QtWarningMsg && message.contains(fragment_)) {
             ++count_;
             return;
         }
@@ -168,6 +179,7 @@ private:
     }
 
     static inline std::atomic<int> count_{0};
+    static inline QString fragment_;
     static inline QtMessageHandler previousHandler_{nullptr};
 };
 
@@ -191,6 +203,10 @@ private slots:
     void highCellIndicesStayExactInMixedMappings();
     void infiniteEdgeDrawsNothing();
     void tooManyColumnsDrawNothing();
+    void doubleValuesResolveSmallStepsOnALargeOffset();
+    void narrowColormapWindowInsideAWideDoubleSpread();
+    void logNormMapsDoubleValues();
+    void oversizedDoubleGridDrawsNothing();
     void qmlReadsCellRecords();
 
 private:
@@ -441,7 +457,7 @@ void HeatmapSeriesRenderingTest::tooManyColumnsDrawNothing()
 {
     constexpr auto kColumns = (1 << 24) + 1;
     auto* heatmap = scene_->heatmap();
-    const auto warnings = PrecisionWarningCounter{};
+    const auto warnings = WarningCounter{QStringLiteral("columns or rows are not drawn")};
 
     heatmap->setValuesF(std::vector<float>(kColumns, 2.0f), kColumns, 1);
     auto image = scene_->grab();
@@ -462,6 +478,74 @@ void HeatmapSeriesRenderingTest::tooManyColumnsDrawNothing()
     QCOMPARE(warnings.count(), 2);
 }
 
+void HeatmapSeriesRenderingTest::doubleValuesResolveSmallStepsOnALargeOffset()
+{
+    // Six cells over x 2..8 holding 1e6 + k * 1e-3, under a window from the first to the last value.
+    constexpr auto kCells = 6;
+    auto values = std::vector<double>(kCells);
+    for (auto k = 0; k < kCells; ++k) {
+        values[static_cast<std::size_t>(k)] = 1e6 + k * 1e-3;
+    }
+    auto* heatmap = scene_->heatmap();
+    heatmap->setValues(std::move(values), kCells, 1);
+    heatmap->colormap()->setRange(1e6, 1e6 + (kCells - 1) * 1e-3);
+    const auto image = scene_->grab();
+    for (auto k = 0; k < kCells; ++k) {
+        const auto pixel = image.pixelColor(scene_->pixel(2.5 + k, 5.0));
+        const auto expected = rampColor(k / (kCells - 1.0));
+        QVERIFY2(isColor(pixel, expected, 20), qPrintable(QStringLiteral("cell %1: %2, expected %3").arg(k).arg(pixel.name(), expected.name())));
+    }
+}
+
+void HeatmapSeriesRenderingTest::narrowColormapWindowInsideAWideDoubleSpread()
+{
+    // Five cells over x 2..7 spread over 0..2e6, under a window of 4e-3 around 1e6.
+    auto* heatmap = scene_->heatmap();
+    heatmap->setXMax(7.0);
+    heatmap->setValues({0.0, 1e6 + 0.001, 1e6 + 0.003, 1e6 + 0.005, 2e6}, 5, 1);
+    heatmap->colormap()->setRange(1e6 + 0.001, 1e6 + 0.005);
+    const auto image = scene_->grab();
+    const auto expected = {QColor{Qt::red}, QColor{Qt::red}, rampColor(0.5), QColor{Qt::blue}, QColor{Qt::blue}};
+    auto cell = 0;
+    for (const auto& color : expected) {
+        const auto pixel = image.pixelColor(scene_->pixel(2.5 + cell, 5.0));
+        QVERIFY2(isColor(pixel, color, 20), qPrintable(QStringLiteral("cell %1: %2, expected %3").arg(cell).arg(pixel.name(), color.name())));
+        ++cell;
+    }
+}
+
+void HeatmapSeriesRenderingTest::logNormMapsDoubleValues()
+{
+    auto* heatmap = scene_->heatmap();
+    heatmap->colormap()->setRange(std::numeric_limits<qreal>::quiet_NaN(), std::numeric_limits<qreal>::quiet_NaN());
+    heatmap->colormap()->setLogScale(true);
+    // Row 0 (y 2..5) holds 0 and 1, row 1 (y 5..8) holds 10 and 100.
+    heatmap->setValues({0.0, 1.0, 10.0, 100.0}, 2, 2);
+    const auto image = scene_->grab();
+    QVERIFY(isColor(image.pixelColor(scene_->pixel(3.5, 3.5)), Qt::black));
+    QVERIFY(isColor(image.pixelColor(scene_->pixel(6.5, 3.5)), Qt::red));
+    QVERIFY(isColor(image.pixelColor(scene_->pixel(3.5, 6.5)), QColor{128, 0, 128}));
+    QVERIFY(isColor(image.pixelColor(scene_->pixel(6.5, 6.5)), Qt::blue));
+}
+
+void HeatmapSeriesRenderingTest::oversizedDoubleGridDrawsNothing()
+{
+    constexpr auto kCells = static_cast<std::size_t>(kTextureLimit) * kOversizedDoubleRows;
+    auto* heatmap = scene_->heatmap();
+    const auto warnings = WarningCounter{QStringLiteral("the series is not drawn")};
+
+    heatmap->setValues(std::vector<double>(kCells, 2.0), kTextureLimit, kOversizedDoubleRows);
+    auto image = scene_->grab();
+    QVERIFY(isColor(image.pixelColor(scene_->pixel(6.5, 3.5)), Qt::black));
+    QCOMPARE(warnings.count(), 1);
+
+    // The same grid fits as floats.
+    heatmap->setValuesF(std::vector<float>(kCells, 2.0f), kTextureLimit, kOversizedDoubleRows);
+    image = scene_->grab();
+    QVERIFY(isColor(image.pixelColor(scene_->pixel(6.5, 3.5)), Qt::blue));
+    QCOMPARE(warnings.count(), 1);
+}
+
 void HeatmapSeriesRenderingTest::qmlReadsCellRecords()
 {
     auto* heatmap = scene_->heatmap();
@@ -480,6 +564,7 @@ int main(int argc, char* argv[])
 {
     // Pixel lookups use logical coordinates, so render one device pixel per logical pixel.
     qputenv("QT_ENABLE_HIGHDPI_SCALING", "0");
+    qputenv("QACCELPLOT_MAX_TEXTURE_SIZE", QByteArray::number(QAccelPlot::kTextureLimit));
     auto app = QGuiApplication{argc, argv};
     auto test = QAccelPlot::HeatmapSeriesRenderingTest{};
     return QTest::qExec(&test, argc, argv);

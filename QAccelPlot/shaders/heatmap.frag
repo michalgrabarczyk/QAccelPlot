@@ -16,14 +16,15 @@ layout(std140, binding = 0) uniform buf {
     vec2  cellOffset;
     vec2  cellRate;
     vec2  cellShift;
-    float valueMin;
-    float valueMax;
+    vec2  valueMin; // split-precision (high, low)
+    vec2  valueMax; // split-precision (high, low)
     float valueLogScale;
     float opacity;
     int   columns;
     int   rows;
     int   columnMapping;
     int   rowMapping;
+    int   valuePrecise; // 1 when each cell takes two texels: the high and low parts of its value
 } ubuf;
 
 layout(binding = 1) uniform sampler2D dataSampler;
@@ -31,6 +32,7 @@ layout(binding = 2) uniform sampler2D colorMapSampler;
 
 #include "data_texture.glsl"
 #include "math_utils.glsl"
+#include "split_precision.glsl"
 
 // Cell mappings of Internal::HeatmapShaderMapping::Mode.
 const int kExponentialMapping = 1;
@@ -80,24 +82,29 @@ void main()
         discard;
     }
 
-    uint valueBits = fetchFloatBits(int(cell.y) * ubuf.columns + int(cell.x));
-    float value = uintBitsToFloat(valueBits);
-    float lo = ubuf.valueMin;
-    float hi = ubuf.valueMax;
-    bool mappable = isFiniteBits(valueBits);
-    if (ubuf.valueLogScale > 0.5) {
-        // Log normalization is undefined at or below zero; those cells stay transparent.
-        mappable = mappable && value > 0.0 && lo > 0.0 && hi > 0.0;
-        value = safeLog10(value);
-        lo = safeLog10(lo);
-        hi = safeLog10(hi);
-    }
-    if (!mappable) {
+    int cellIndex = int(cell.y) * ubuf.columns + int(cell.x);
+    bool valuePrecise = ubuf.valuePrecise != 0;
+    uint highBits = fetchFloatBits(valuePrecise ? 2 * cellIndex : cellIndex);
+    if (!isFiniteBits(highBits)) {
         discard;
     }
+    vec2 value = vec2(uintBitsToFloat(highBits), valuePrecise ? fetchFloat(2 * cellIndex + 1) : 0.0);
 
-    float valueRange = hi - lo;
-    float t = abs(valueRange) > 0.0 ? clamp((value - lo) / valueRange, 0.0, 1.0) : 0.0;
+    float t;
+    if (ubuf.valueLogScale > 0.5) {
+        // Log normalization uses the high parts only, and is undefined at or below zero; those cells stay transparent.
+        float lo = ubuf.valueMin.x;
+        float hi = ubuf.valueMax.x;
+        if (!(value.x > 0.0 && lo > 0.0 && hi > 0.0)) {
+            discard;
+        }
+        lo = safeLog10(lo);
+        hi = safeLog10(hi);
+        float valueRange = hi - lo;
+        t = abs(valueRange) > 0.0 ? clamp((safeLog10(value.x) - lo) / valueRange, 0.0, 1.0) : 0.0;
+    } else {
+        t = splitPrecisionPosition(value, ubuf.valueMin, ubuf.valueMax);
+    }
     // An explicit level: implicit derivatives are undefined after the discards above.
     vec4 color = textureLod(colorMapSampler, vec2(t, 0.5), 0.0);
     float alpha = color.a * ubuf.opacity;

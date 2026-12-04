@@ -9,6 +9,7 @@
 #include "QAccelPlot/axis/Axis.hpp"
 #include "QAccelPlot/axis/AxisMapping.hpp"
 #include "QAccelPlot/internal/MaxTextureSize.hpp"
+#include "QAccelPlot/internal/SplitPrecision.hpp"
 #include "QAccelPlot/materials/HeatmapMaterial.hpp"
 #include "QAccelPlot/materials/internal/DataTextureLayout.hpp"
 #include "QAccelPlot/series/internal/HeatmapGrid.hpp"
@@ -30,6 +31,13 @@ constexpr auto kNaN = std::numeric_limits<qreal>::quiet_NaN();
 constexpr auto kQuadVertexCount = 4;
 // The fragment shader locates cells in single precision, which counts exactly up to 2^24.
 constexpr auto kMaxShaderCellsPerDimension = 1 << 24;
+
+// Returns value as the split-precision (high, low) pair of a shader uniform.
+QVector2D splitPrecisionUniform(const double value)
+{
+    const auto split = Internal::splitPrecision(value);
+    return {split.high, split.low};
+}
 
 QSGGeometryNode* createHeatmapNode()
 {
@@ -562,7 +570,9 @@ bool HeatmapSeries::canDraw(QQuickWindow* window)
         return false;
     }
 
-    const auto capacity = std::min(Internal::dataTextureItemCapacity(Internal::maxTextureSize(window), 1), qint64{std::numeric_limits<int>::max()});
+    // Double values take a high and a low float each.
+    const auto floatsPerCell = precise_ ? 2 : 1;
+    const auto capacity = std::min(Internal::dataTextureItemCapacity(Internal::maxTextureSize(window), floatsPerCell), qint64{std::numeric_limits<int>::max()});
     updateRenderCapacity(static_cast<int>(capacity), cellCount(), CapacityOverflow::DropsAll);
     return !overRenderCapacity_;
 }
@@ -571,9 +581,8 @@ void HeatmapSeries::updateMaterial(HeatmapMaterial& material, QQuickWindow* wind
 {
     if (uploadedRevision_ != valuesRevision_ || newNode) {
         if (precise_) {
-            // Narrowed until split-precision upload is in place.
-            const auto narrowed = std::vector<float>(preciseValues_.cbegin(), preciseValues_.cbegin() + cellCount());
-            material.values.upload(window, narrowed.data(), cellCount());
+            const auto split = Internal::splitPrecisionValues(preciseValues_.data(), static_cast<std::size_t>(cellCount()));
+            material.values.upload(window, split.data(), static_cast<int>(split.size()));
         } else {
             material.values.upload(window, floatValues_.data(), cellCount());
         }
@@ -595,8 +604,9 @@ void HeatmapSeries::updateMaterial(HeatmapMaterial& material, QQuickWindow* wind
     material.cellShift = QVector2D(static_cast<float>(columns.shift), static_cast<float>(rows.shift));
     material.columnMapping = static_cast<int>(columns.mode);
     material.rowMapping = static_cast<int>(rows.mode);
-    material.valueMin = static_cast<float>(dataValueMin());
-    material.valueMax = static_cast<float>(dataValueMax());
+    material.valuePrecise = precise_;
+    material.valueMin = splitPrecisionUniform(dataValueMin());
+    material.valueMax = splitPrecisionUniform(dataValueMax());
     material.valueLogScale = colormap()->logScale() ? 1.0f : 0.0f;
     material.columns = columns_;
     material.rows = rows_;
