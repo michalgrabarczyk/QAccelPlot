@@ -66,7 +66,12 @@ int decimalsForStep(const qreal tickStep)
 
 QString numericLabel(const qreal value, const qreal tickStep)
 {
-    const auto precision = decimalsForStep(tickStep);
+    return numericLabel(value, tickStep, -1);
+}
+
+QString numericLabel(const qreal value, const qreal tickStep, const int decimals)
+{
+    const auto precision = decimals >= 0 ? decimals : decimalsForStep(tickStep);
     auto text = QString::number(value, 'f', precision);
     // A tiny negative value accumulated from floating-point tick-position arithmetic
     // (e.g. loopStart + i*step) can round to zero at the display precision while

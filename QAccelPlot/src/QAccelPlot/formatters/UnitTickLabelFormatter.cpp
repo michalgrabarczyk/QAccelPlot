@@ -156,6 +156,11 @@ QString UnitTickLabelFormatter::doFormatLogTick(const qreal value) const
     return Internal::logTickLabel(value);
 }
 
+QString UnitTickLabelFormatter::doFormatTick(const qreal value, const qreal tickStep) const
+{
+    return Internal::numericLabel(value, tickStep, decimals());
+}
+
 TickSetLabels UnitTickLabelFormatter::doFormatTicks(const TickSet& tickSet) const
 {
     if (prefixMode_ == PerTick) {
@@ -172,7 +177,7 @@ TickSetLabels UnitTickLabelFormatter::doFormatTicks(const TickSet& tickSet) cons
     result.labels.reserve(tickSet.values.size());
     for (const auto value : tickSet.values) {
         const auto prefixedValue = Internal::toPrefix(value, prefix);
-        const auto number = tickSet.logScale ? formatLogTick(prefixedValue) : format(prefixedValue, step);
+        const auto number = tickSet.logScale ? formatLogTick(prefixedValue) : formatTick(prefixedValue, step);
         result.labels.append(onTickLabels ? withUnit(number, prefixedUnit) : number);
     }
     return result;
@@ -226,7 +231,7 @@ TickSetLabels UnitTickLabelFormatter::perTickLabels(const TickSet& tickSet) cons
     for (const auto value : tickSet.values) {
         const auto prefix = ownPrefix(value, tickSet.step);
         const auto prefixedValue = Internal::toPrefix(value, prefix);
-        const auto number = format(prefixedValue, tickSet.logScale ? prefixedValue : Internal::toPrefix(tickSet.step, prefix));
+        const auto number = formatTick(prefixedValue, tickSet.logScale ? prefixedValue : Internal::toPrefix(tickSet.step, prefix));
         result.labels.append(withUnit(number, prefix.symbol + unit_));
     }
     return result;

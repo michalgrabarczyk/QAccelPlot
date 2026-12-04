@@ -4,6 +4,8 @@
 //
 #include "QAccelPlot/formatters/TickLabelFormatter.hpp"
 
+#include <algorithm>
+
 namespace QAccelPlot {
 
 TickLabelFormatter::TickLabelFormatter(QObject* parent)
@@ -46,6 +48,39 @@ qreal TickLabelFormatter::minimumTickStep() const
     return 0.0;
 }
 
+QJSValue TickLabelFormatter::tickLabel() const
+{
+    return tickLabel_;
+}
+
+void TickLabelFormatter::setTickLabel(const QJSValue& tickLabel)
+{
+    tickLabel_ = tickLabel;
+    emit tickLabelChanged();
+    emit formatChanged();
+}
+
+int TickLabelFormatter::decimals() const
+{
+    return decimals_;
+}
+
+void TickLabelFormatter::setDecimals(const int decimals)
+{
+    const auto newDecimals = std::max(decimals, -1);
+    if (decimals_ == newDecimals) {
+        return;
+    }
+    decimals_ = newDecimals;
+    emit decimalsChanged();
+    emit formatChanged();
+}
+
+void TickLabelFormatter::resetDecimals()
+{
+    setDecimals(-1);
+}
+
 QString TickLabelFormatter::doFormatLogTick(const qreal value) const
 {
     return doFormat(value, value);
@@ -56,7 +91,7 @@ TickSetLabels TickLabelFormatter::doFormatTicks(const TickSet& tickSet) const
     auto result = TickSetLabels{};
     result.labels.reserve(tickSet.values.size());
     for (const auto value : tickSet.values) {
-        result.labels.append(tickSet.logScale ? formatLogTick(value) : format(value, tickSet.step));
+        result.labels.append(tickSet.logScale ? formatLogTick(value) : formatTick(value, tickSet.step));
     }
     return result;
 }
@@ -64,6 +99,20 @@ TickSetLabels TickLabelFormatter::doFormatTicks(const TickSet& tickSet) const
 QString TickLabelFormatter::doFormatValue(const qreal value, const qreal resolution, [[maybe_unused]] const TickSetFormat& tickSetFormat) const
 {
     return format(value, resolution);
+}
+
+QString TickLabelFormatter::formatTick(const qreal value, const qreal tickStep) const
+{
+    auto label = QString{};
+    if (callTickLabel(value, tickStep, label)) {
+        return label;
+    }
+    return doFormatTick(value, tickStep);
+}
+
+QString TickLabelFormatter::doFormatTick(const qreal value, const qreal tickStep) const
+{
+    return doFormat(value, tickStep);
 }
 
 bool TickLabelFormatter::callTickLabel(const qreal value, const qreal tickStep, QString& label) const
@@ -78,18 +127,6 @@ bool TickLabelFormatter::callTickLabel(const qreal value, const qreal tickStep, 
     }
     label = result.toString();
     return true;
-}
-
-QJSValue TickLabelFormatter::tickLabel() const
-{
-    return tickLabel_;
-}
-
-void TickLabelFormatter::setTickLabel(const QJSValue& tickLabel)
-{
-    tickLabel_ = tickLabel;
-    emit tickLabelChanged();
-    emit formatChanged();
 }
 
 } // namespace QAccelPlot

@@ -21,6 +21,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Unit tick labels via `UnitTickLabelFormatter`: automatic SI unit prefixes
   that follow the visible range, shown in the axis label or on each tick label.
   Includes a Unit Tick Labels example.
+- `TickLabelFormatter.decimals` pins the number of decimal places of tick
+  labels, such as `ticker.tickLabelFormatter.decimals: 2`.
 
 ### Changed
 

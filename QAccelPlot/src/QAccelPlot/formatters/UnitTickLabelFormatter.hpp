@@ -22,7 +22,7 @@ namespace QAccelPlot {
 /// The data stays in the base \c unit. All tick labels share one unit prefix chosen from the visible major ticks,
 /// and the axis label shows the prefixed unit: \c unit "m" over 0–0.004 gives the tick labels 0, 1, 2, 3, 4 and
 /// the axis label "Distance (mm)". Decimals follow the tick step in the prefixed unit, as with
-/// \c NumericTickLabelFormatter. On a logarithmic axis the tick labels stay powers of ten in the prefixed unit:
+/// \c NumericTickLabelFormatter, unless \c decimals pins them. On a logarithmic axis the tick labels stay powers of ten in the prefixed unit:
 /// 0.000001–0.001 gives 10⁻³ to 10⁰ with "Distance (mm)". The prefix depends only on the visible range, so each
 /// axis sharing one formatter picks its own.
 ///
@@ -161,6 +161,9 @@ protected:
     QString doFormat(qreal value, qreal tickStep) const override;
     /// \brief Returns a decade tick as a superscript power of ten, for example "10²" for 100.
     QString doFormatLogTick(qreal value) const override;
+    /// \brief Returns a numeric string for \a value with \c decimals() places, or matched to \a tickStep while
+    /// automatic.
+    QString doFormatTick(qreal value, qreal tickStep) const override;
     /// \brief Returns the tick labels in the shared unit prefix of \a tickSet, with the prefixed unit as unit text or
     /// on each tick label, as \c unitPosition says, or each in its own prefix with \c prefixMode \c PerTick.
     TickSetLabels doFormatTicks(const TickSet& tickSet) const override;
