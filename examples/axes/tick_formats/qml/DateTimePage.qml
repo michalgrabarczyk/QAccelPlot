@@ -13,7 +13,8 @@ Item {
     property int formatIndex: 0
     readonly property var formats: ["hh:mm:ss", "mm:ss", "hh:mm:ss.zzz"]
     property int placementIndex: 0
-    readonly property var placements: [QAccelPlot.TickPlacement.RoundValues, QAccelPlot.TickPlacement.Bounds]
+    readonly property var placements: [QAccelPlot.TickPlacement.RoundValues, QAccelPlot.TickPlacement.Bounds,
+        QAccelPlot.TickPlacement.RoundValuesAndBounds]
     readonly property real traceStart: new Date(2026, 8, 10, 9, 30, 0, 0).getTime()
     readonly property real traceEnd: traceStart + 60000
 
@@ -56,9 +57,9 @@ Item {
                 color: root.colorPalette.text
             }
             ComboBox {
-                model: ["Round values", "Bounds"]
+                model: ["Round values", "Bounds", "Round values and bounds"]
                 currentIndex: root.placementIndex
-                Layout.preferredWidth: 150
+                Layout.preferredWidth: 200
                 Material.background: root.colorPalette.plotArea
                 onActivated: root.placementIndex = currentIndex
             }

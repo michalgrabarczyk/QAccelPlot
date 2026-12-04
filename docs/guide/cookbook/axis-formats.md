@@ -139,6 +139,7 @@ xAxis: QAccelPlot.Axis {
 | --- | --- |
 | `RoundValues` (default) | Round values: 1, 2, 5 × 10ⁿ steps, or decades on a logarithmic axis. |
 | `Bounds` | Two bound ticks at the lower and upper viewport bound, which follow pan and zoom. No subticks. |
+| `RoundValuesAndBounds` | The round-value ticks and subticks plus the two bound ticks. |
 
 Bound labels show three significant digits of the visible span, so close
 bounds such as `1000.00100` and `1000.00200` still differ. They sit inside the
@@ -147,6 +148,13 @@ picks its prefix from the bounds. Grid lines stay at round values. On a
 logarithmic axis each bound label is a plain number with three significant
 digits of its own value, such as `0.0132` and `45.7`, so a low bound several
 decades down is not rounded to zero.
+
+With `RoundValuesAndBounds`, round labels keep the decimals of the tick step
+while bound labels keep their finer resolution, as in
+`-0.137 | 0.0 0.2 0.4 0.6 | 0.663`; a pinned `decimals` applies to both. Decades
+on a logarithmic axis stay powers of ten. A round tick exactly at a bound
+merges into the bound tick, and a round label that would overlap a bound label
+is hidden while its mark stays.
 
 ## Application-specific labels
 

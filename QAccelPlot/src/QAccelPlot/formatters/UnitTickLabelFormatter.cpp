@@ -176,7 +176,8 @@ TickSetLabels UnitTickLabelFormatter::doFormatTicks(const TickSet& tickSet) cons
     result.labels.reserve(tickSet.values.size());
     for (auto i = qsizetype{0}; i < tickSet.values.size(); ++i) {
         const auto prefixedValue = Internal::toPrefix(tickSet.values.at(i), prefix);
-        const auto number = tickSet.logScale ? formatLogTick(prefixedValue) : formatTick(prefixedValue, Internal::toPrefix(tickSet.resolution(i), prefix));
+        const auto number
+            = tickSet.isPowerOfTen(i) ? formatLogTick(prefixedValue) : formatTick(prefixedValue, Internal::toPrefix(tickSet.resolution(i), prefix));
         result.labels.append(onTickLabels ? withUnit(number, prefixedUnit) : number);
     }
     return result;

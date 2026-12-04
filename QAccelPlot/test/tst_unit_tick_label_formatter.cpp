@@ -47,6 +47,16 @@ AxisTicks computeLogBoundTicks(UnitTickLabelFormatter& formatter, const qreal vi
     return AxisTickPainter::computeTicks(viewportMin, viewportMax, true, &ticker);
 }
 
+AxisTicks computeRoundAndBoundTicks(
+    UnitTickLabelFormatter& formatter, const qreal viewportMin, const qreal viewportMax, const bool logScale, const int tickCount = 5)
+{
+    auto ticker = AxisTicker{};
+    ticker.setTickCount(tickCount);
+    ticker.setTickPlacement(TickPlacement::RoundValuesAndBounds);
+    ticker.setTickLabelFormatter(&formatter);
+    return AxisTickPainter::computeTicks(viewportMin, viewportMax, logScale, &ticker);
+}
+
 AxisTicks computeLogTicks(UnitTickLabelFormatter& formatter, const qreal viewportMin, const qreal viewportMax)
 {
     auto ticker = AxisTicker{};
@@ -118,6 +128,8 @@ private slots:
     void perTickPrefixGivesEachBoundItsOwnPrefix();
     void logBoundTicksShareThePrefixOfTheLargerBound();
     void perTickPrefixGivesEachLogBoundItsOwnPrefix();
+    void roundAndBoundTicksShareThePrefixOfAllLabels();
+    void logRoundAndBoundTicksKeepDecadesAsPowersOfTen();
     void perTickPrefixFollowsEachTickValue_data();
     void perTickPrefixFollowsEachTickValue();
     void perTickPrefixSnapsToTheAllowedPrefixes_data();
@@ -206,7 +218,7 @@ void UnitTickLabelFormatterTest::labelsTakeDecimalsFromTheirOwnResolution()
 {
     auto formatter = UnitTickLabelFormatter{};
     formatter.setUnit(QStringLiteral("m"));
-    const auto tickSet = TickSet{{0.0123, 0.02, 0.04, 0.0487}, 0.0123, 0.0487, 0.01, false, {0.0001, 0.01, 0.01, 0.0001}};
+    const auto tickSet = TickSet{{0.0123, 0.02, 0.04, 0.0487}, 0.0123, 0.0487, 0.01, false, {0.0001, 0.01, 0.01, 0.0001}, {}};
 
     const auto labels = formatter.formatTicks(tickSet);
 
@@ -786,7 +798,7 @@ void UnitTickLabelFormatterTest::perTickLabelsTakeDecimalsFromTheirOwnResolution
     auto formatter = UnitTickLabelFormatter{};
     formatter.setUnit(QStringLiteral("m"));
     formatter.setPrefixMode(UnitTickLabelFormatter::PerTick);
-    const auto tickSet = TickSet{{0.4567, 0.5, 1.0, 1.2034}, 0.4567, 1.2034, 0.5, false, {0.001, 0.5, 0.5, 0.001}};
+    const auto tickSet = TickSet{{0.4567, 0.5, 1.0, 1.2034}, 0.4567, 1.2034, 0.5, false, {0.001, 0.5, 0.5, 0.001}, {}};
 
     const auto labels = formatter.formatTicks(tickSet).labels;
 
@@ -837,6 +849,29 @@ void UnitTickLabelFormatterTest::perTickPrefixGivesEachLogBoundItsOwnPrefix()
 
     QCOMPARE(tickLabels(ticks), (QStringList{"13.2 mm", "4.57 m"}));
     QCOMPARE(ticks.unitText, QString{});
+}
+
+void UnitTickLabelFormatterTest::roundAndBoundTicksShareThePrefixOfAllLabels()
+{
+    auto formatter = UnitTickLabelFormatter{};
+    formatter.setUnit(QStringLiteral("m"));
+
+    // The only round tick is 0, which alone would keep meters; the lower bound picks kilometers.
+    const auto ticks = computeRoundAndBoundTicks(formatter, -1900.0, 300.0, false, 1);
+
+    QCOMPARE(tickLabels(ticks), (QStringList{"-1.90", "0", "0.30"}));
+    QCOMPARE(ticks.unitText, QStringLiteral("km"));
+}
+
+void UnitTickLabelFormatterTest::logRoundAndBoundTicksKeepDecadesAsPowersOfTen()
+{
+    auto formatter = UnitTickLabelFormatter{};
+    formatter.setUnit(QStringLiteral("m"));
+
+    const auto ticks = computeRoundAndBoundTicks(formatter, 0.013249, 4.5712, true);
+
+    QCOMPARE(tickLabels(ticks), (QStringList{QStringLiteral("0.0132"), QStringLiteral("10\u207B\u00B9"), QStringLiteral("10\u2070"), QStringLiteral("4.57")}));
+    QCOMPARE(ticks.unitText, QStringLiteral("m"));
 }
 
 void UnitTickLabelFormatterTest::perTickPrefixFollowsEachTickValue_data()

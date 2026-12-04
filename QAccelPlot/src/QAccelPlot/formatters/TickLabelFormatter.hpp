@@ -18,21 +18,32 @@ struct TickSet {
     qreal viewportMin{0.0}; ///< \brief Lower bound of the visible range.
     qreal viewportMax{0.0}; ///< \brief Upper bound of the visible range.
     qreal step{0.0};        ///< \brief Major tick step on a linear scale; 0 on a logarithmic axis.
-    /// \brief Whether the values were placed at powers of ten.
+    /// \brief Whether the ticks are on a logarithmic axis, whose round-value ticks sit at powers of ten.
     ///
-    /// \c false for bound ticks on a logarithmic axis, which are labeled as plain numbers.
+    /// Bound ticks, marked in \c bounds, are plain numbers on either scale.
     bool logScale{false};
     /// \brief Resolution of each value, in the same order as \c values: the smallest difference its label must show.
     ///
     /// Round-value ticks on a linear axis resolve to \c step; on a logarithmic axis, each tick resolves to its own value.
     /// May be empty in a tick set built by hand; \c resolution() then falls back to those defaults.
     QList<qreal> resolutions;
+    /// \brief Whether each value is a bound tick, at a viewport bound, in the same order as \c values.
+    ///
+    /// May be empty or shorter than \c values; a missing entry is a round-value tick.
+    QList<bool> bounds;
 
     /// \brief Returns the resolution of the value at \a index.
     ///
     /// Returns the entry of \c resolutions when there is one, otherwise \c step on a linear scale and the value itself
     /// on a logarithmic scale.
     qreal resolution(qsizetype index) const;
+
+    /// \brief Returns whether the value at \a index is a bound tick.
+    bool isBound(qsizetype index) const;
+
+    /// \brief Returns whether the value at \a index is labeled as a power of ten: a round-value tick on a logarithmic
+    /// scale.
+    bool isPowerOfTen(qsizetype index) const;
 };
 
 /// \brief What a formatter decided for a whole \c TickSet that a single value formatted later must follow.
@@ -142,7 +153,7 @@ protected:
     ///
     /// Override to decide something once for all visible major ticks, such as a shared unit prefix. The default
     /// implementation labels each tick with \c format() at the tick's \c TickSet::resolution(), or \c formatLogTick()
-    /// on a logarithmic scale, and returns no unit text.
+    /// when \c TickSet::isPowerOfTen(), and returns no unit text.
     virtual TickSetLabels doFormatTicks(const TickSet& tickSet) const;
 
     /// \brief Subclass entry point for readouts — returns the text for \a value at \a resolution.

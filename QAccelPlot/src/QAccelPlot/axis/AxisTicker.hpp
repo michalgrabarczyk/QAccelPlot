@@ -23,8 +23,9 @@ QML_NAMED_ELEMENT(TickPlacement)
 
 /// \brief Where an axis or color bar places its labeled major ticks.
 enum class Mode {
-    RoundValues, ///< \brief Major ticks at round values: 1, 2, 5 x 10^n steps, or decades on a logarithmic axis.
-    Bounds,      ///< \brief Two bound ticks, at the lower and upper viewport bound, and no subticks.
+    RoundValues,          ///< \brief Major ticks at round values: 1, 2, 5 x 10^n steps, or decades on a logarithmic axis.
+    Bounds,               ///< \brief Two bound ticks, at the lower and upper viewport bound, and no subticks.
+    RoundValuesAndBounds, ///< \brief The round-value ticks and subticks plus the two bound ticks.
 };
 Q_ENUM_NS(Mode)
 } // namespace TickPlacementNS
@@ -51,8 +52,9 @@ class AxisTicker : public QObject {
     /// \brief Where the labeled major ticks go. Default: \c TickPlacement.RoundValues.
     ///
     /// \c TickPlacement.Bounds labels only the lower and upper viewport bound and ignores \c subtickCount. On a
-    /// logarithmic axis each bound label is a plain number with three significant digits of its own value. Grid lines
-    /// stay at round values in every placement.
+    /// logarithmic axis each bound label is a plain number with three significant digits of its own value.
+    /// \c TickPlacement.RoundValuesAndBounds adds the two bound ticks to the round-value ticks and subticks; a round
+    /// label that would overlap a bound label is hidden. Grid lines stay at round values in every placement.
     Q_PROPERTY(TickPlacement tickPlacement READ tickPlacement WRITE setTickPlacement NOTIFY tickPlacementChanged)
     /// \brief Convenience setter for both \c tickLengthIn and \c tickLengthOut simultaneously.
     Q_PROPERTY(qreal tickLength READ tickLength WRITE setTickLength NOTIFY tickLengthChanged)

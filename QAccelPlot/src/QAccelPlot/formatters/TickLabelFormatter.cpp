@@ -16,6 +16,16 @@ qreal TickSet::resolution(const qsizetype index) const
     return logScale ? values.at(index) : step;
 }
 
+bool TickSet::isBound(const qsizetype index) const
+{
+    return index < bounds.size() && bounds.at(index);
+}
+
+bool TickSet::isPowerOfTen(const qsizetype index) const
+{
+    return logScale && !isBound(index);
+}
+
 TickLabelFormatter::TickLabelFormatter(QObject* parent)
     : QObject(parent)
 {
@@ -100,7 +110,7 @@ TickSetLabels TickLabelFormatter::doFormatTicks(const TickSet& tickSet) const
     result.labels.reserve(tickSet.values.size());
     for (auto i = qsizetype{0}; i < tickSet.values.size(); ++i) {
         const auto value = tickSet.values.at(i);
-        result.labels.append(tickSet.logScale ? formatLogTick(value) : formatTick(value, tickSet.resolution(i)));
+        result.labels.append(tickSet.isPowerOfTen(i) ? formatLogTick(value) : formatTick(value, tickSet.resolution(i)));
     }
     return result;
 }

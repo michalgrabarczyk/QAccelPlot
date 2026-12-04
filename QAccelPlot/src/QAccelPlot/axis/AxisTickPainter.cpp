@@ -190,28 +190,39 @@ bool overlapAlongAxis(const QRectF& first, const QRectF& second, const Qt::Orien
     return first.top() < second.bottom() && second.top() < first.bottom();
 }
 
-/// \brief Returns the index in \a ticks of the upper bound tick when the two bound labels overlap, otherwise -1.
-qsizetype hiddenBoundLabel(const AxisTickPainter::PaintContext& ctx, const AxisTickPainter::Params& params, const QList<AxisTick>& ticks,
+/// \brief Returns which labels of \a ticks are shown, in the same order.
+///
+/// Hides the upper bound label when the two bound labels overlap, and every round-value label that overlaps a shown
+/// bound label.
+QList<bool> shownTickLabels(const AxisTickPainter::PaintContext& ctx, const AxisTickPainter::Params& params, const QList<AxisTick>& ticks,
     const AxisTickPainter::MapToPosition& mapToPosition)
 {
+    auto shown = QList<bool>(ticks.size(), true);
+    if (std::none_of(ticks.cbegin(), ticks.cend(), [](const AxisTick& tick) { return tick.bound; })) {
+        return shown;
+    }
+    const auto metrics = QFontMetricsF{ctx.painter->font(), ctx.painter->device()};
+    auto boxes = QList<QRectF>{};
+    boxes.reserve(ticks.size());
     auto bounds = QList<qsizetype>{};
     for (auto i = qsizetype{0}; i < ticks.size(); ++i) {
-        if (ticks.at(i).bound) {
+        const auto& tick = ticks.at(i);
+        boxes.append(tickLabelBox(metrics, ctx.rect, tickCenter(ctx, tick.value, params, mapToPosition), tick, params).bounds);
+        if (tick.bound) {
             bounds.append(i);
         }
     }
-    if (bounds.size() != 2) {
-        return -1;
+    if (bounds.size() == 2 && overlapAlongAxis(boxes.at(bounds.at(0)), boxes.at(bounds.at(1)), params.orientation)) {
+        shown[ticks.at(bounds.at(0)).value > ticks.at(bounds.at(1)).value ? bounds.at(0) : bounds.at(1)] = false;
     }
-    const auto metrics = QFontMetricsF{ctx.painter->font(), ctx.painter->device()};
-    const auto& first = ticks.at(bounds.at(0));
-    const auto& second = ticks.at(bounds.at(1));
-    const auto firstBox = tickLabelBox(metrics, ctx.rect, tickCenter(ctx, first.value, params, mapToPosition), first, params);
-    const auto secondBox = tickLabelBox(metrics, ctx.rect, tickCenter(ctx, second.value, params, mapToPosition), second, params);
-    if (!overlapAlongAxis(firstBox.bounds, secondBox.bounds, params.orientation)) {
-        return -1;
+    for (auto i = qsizetype{0}; i < ticks.size(); ++i) {
+        const auto overlapsBound = std::any_of(bounds.cbegin(), bounds.cend(),
+            [&](const qsizetype bound) { return shown.at(bound) && overlapAlongAxis(boxes.at(i), boxes.at(bound), params.orientation); });
+        if (!ticks.at(i).bound && overlapsBound) {
+            shown[i] = false;
+        }
     }
-    return first.value > second.value ? bounds.at(0) : bounds.at(1);
+    return shown;
 }
 
 /// \brief Returns a resolution that shows three significant digits of \a magnitude.
@@ -239,34 +250,50 @@ AxisTicks AxisTickPainter::computeTicks(const qreal viewportMin, const qreal vie
     auto values = computeTickValues(viewportMin, viewportMax, logScale, ticker);
     const auto viewportLow = std::min(viewportMin, viewportMax);
     const auto viewportHigh = std::max(viewportMin, viewportMax);
-    const auto bounds = hasTicks(viewportLow, viewportHigh, ticker) && ticker->tickPlacement() == TickPlacement::Bounds;
+    const auto placement = ticker != nullptr ? ticker->tickPlacement() : TickPlacement::RoundValues;
+    const auto bounds = placement != TickPlacement::RoundValues && hasTicks(viewportLow, viewportHigh, ticker);
+    if (placement == TickPlacement::Bounds) {
+        values.majorValues.clear();
+        values.subtickValues.clear();
+    }
     if (values.majorValues.isEmpty() && !bounds) {
         return AxisTicks{values.subtickValues, {}, {}, {}};
     }
-    auto tickSet = TickSet{{}, viewportLow, viewportHigh, values.step, values.logScale, {}};
+
+    auto tickSet = TickSet{{}, viewportLow, viewportHigh, values.step, values.logScale, {}, {}};
+    if (placement == TickPlacement::Bounds && !values.logScale) {
+        tickSet.step = threeDigitResolution(viewportHigh - viewportLow);
+    }
+    // On a logarithmic axis each bound resolves to its own value: a span-based resolution would round a low bound to zero.
+    const auto boundResolution = [&](const qreal bound) { return threeDigitResolution(values.logScale ? bound : viewportHigh - viewportLow); };
+    const auto append = [&tickSet](const qreal value, const qreal resolution, const bool bound) {
+        tickSet.values.append(value);
+        tickSet.resolutions.append(resolution);
+        tickSet.bounds.append(bound);
+    };
+    // Lets a round tick that tick-position arithmetic left just off a bound still merge into it.
+    constexpr static auto kRelativeTolerance = qreal{1e-9};
+    const auto atBound = [&](const qreal value, const qreal resolution) {
+        return std::abs(value - viewportLow) <= resolution * kRelativeTolerance || std::abs(value - viewportHigh) <= resolution * kRelativeTolerance;
+    };
     if (bounds) {
-        tickSet.values = {viewportLow, viewportHigh};
-        if (values.logScale) {
-            // Plain numbers, each resolved to its own value: a span-based resolution would round a low bound to zero.
-            tickSet.logScale = false;
-            tickSet.resolutions = {threeDigitResolution(viewportLow), threeDigitResolution(viewportHigh)};
-        } else {
-            tickSet.step = threeDigitResolution(viewportHigh - viewportLow);
-            tickSet.resolutions = {tickSet.step, tickSet.step};
-        }
-        values.subtickValues.clear();
-    } else {
-        tickSet.values = values.majorValues;
-        tickSet.resolutions.reserve(values.majorValues.size());
-        for (const auto value : values.majorValues) {
-            tickSet.resolutions.append(values.logScale ? value : values.step);
+        append(viewportLow, boundResolution(viewportLow), true);
+    }
+    for (const auto value : values.majorValues) {
+        const auto resolution = values.logScale ? value : values.step;
+        if (!bounds || !atBound(value, resolution)) {
+            append(value, resolution, false);
         }
     }
+    if (bounds) {
+        append(viewportHigh, boundResolution(viewportHigh), true);
+    }
+
     auto ticks = AxisTicks{values.subtickValues, {}, {}, {}};
     const auto labels = ticker->tickLabelFormatter()->formatTicks(tickSet);
     ticks.majorTicks.reserve(tickSet.values.size());
     for (auto i = qsizetype{0}; i < tickSet.values.size(); ++i) {
-        ticks.majorTicks.append(AxisTick{tickSet.values.at(i), labels.labels.at(i), bounds});
+        ticks.majorTicks.append(AxisTick{tickSet.values.at(i), labels.labels.at(i), tickSet.isBound(i)});
     }
     ticks.unitText = labels.unitText;
     ticks.format = labels.format;
@@ -311,9 +338,9 @@ void AxisTickPainter::paintTicks(QPainter* painter, const QRectF& rect, const qr
     }
 
     // Pass 2: major ticks (drawn on top of subticks)
-    const auto hiddenLabel = hiddenBoundLabel(ctx, params, ticks.majorTicks, mapToPosition);
+    const auto shownLabels = shownTickLabels(ctx, params, ticks.majorTicks, mapToPosition);
     for (auto i = qsizetype{0}; i < ticks.majorTicks.size(); ++i) {
-        paintTick(ctx, ticks.majorTicks.at(i), params, mapToPosition, i != hiddenLabel);
+        paintTick(ctx, ticks.majorTicks.at(i), params, mapToPosition, shownLabels.at(i));
     }
     painter->restore();
 }
