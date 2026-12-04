@@ -478,37 +478,29 @@ bool PointCloud::validateValues(const std::size_t valueCount, const int pointCou
     return true;
 }
 
-void PointCloud::applyData(std::vector<float>&& xyInterleaved, std::vector<float>&& values, const int pointCount)
-{
-    if (transition_->animates(count(), pointCount)) {
-        // Transitions animate doubles.
-        applyDoubleData(std::vector<double>(xyInterleaved.cbegin(), xyInterleaved.cend()), std::vector<double>(values.cbegin(), values.cend()), pointCount);
-        return;
-    }
-    applyFloatData(std::move(xyInterleaved), std::move(values), pointCount);
-}
-
-void PointCloud::applyFloatData(std::vector<float>&& xyInterleaved, std::vector<float>&& values, const int pointCount)
-{
-    const auto previousCount = count();
-    discardTransition();
-    dataPoints().setFloat(std::move(xyInterleaved), pointCount, std::move(values));
-    notifyDataPointsReplaced(previousCount);
-}
-
-void PointCloud::applyDoubleData(std::vector<double>&& xyInterleaved, std::vector<double>&& values, const int pointCount)
+template <typename Replace> void PointCloud::replaceDataPoints(const int pointCount, Replace&& replace)
 {
     const auto previousCount = count();
     const auto animate = transition_->animates(count(), pointCount);
     // Copied before the data changes: a transition starts from the points drawn now.
     auto drawn = animate ? drawnPoints() : Points{};
-    dataPoints().setPrecise(std::move(xyInterleaved), pointCount, std::move(values));
+    replace();
     if (animate) {
         startTransition(std::move(drawn));
     } else {
         discardTransition();
     }
     notifyDataPointsReplaced(previousCount);
+}
+
+void PointCloud::applyData(std::vector<float>&& xyInterleaved, std::vector<float>&& values, const int pointCount)
+{
+    replaceDataPoints(pointCount, [&] { dataPoints().setFloat(std::move(xyInterleaved), pointCount, std::move(values)); });
+}
+
+void PointCloud::applyDoubleData(std::vector<double>&& xyInterleaved, std::vector<double>&& values, const int pointCount)
+{
+    replaceDataPoints(pointCount, [&] { dataPoints().setPrecise(std::move(xyInterleaved), pointCount, std::move(values)); });
 }
 
 void PointCloud::finishValueChange(const int previousCount)
@@ -529,16 +521,8 @@ void PointCloud::applyDataPoints(DataPointInput&& input)
         applyData(std::move(input.floats), {}, pointCount);
         return;
     }
-    if (transition_->animates(count(), pointCount)) {
-        // Transitions animate doubles.
-        applyDoubleData(std::move(input).toDoubles(), {}, pointCount);
-        return;
-    }
-    const auto previousCount = count();
-    discardTransition();
     // Reuses the allocation of the stored points.
-    dataPoints().assignFloat(input.floatArray, pointCount);
-    notifyDataPointsReplaced(previousCount);
+    replaceDataPoints(pointCount, [&] { dataPoints().assignFloat(input.floatArray, pointCount); });
 }
 
 bool PointCloud::supportsEffect(const SeriesEffect& effect) const

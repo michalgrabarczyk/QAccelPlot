@@ -131,6 +131,7 @@ private slots:
     void logColormapMapsFloatAndDoubleValues();
     void transitionFramesResolveSmallStepsOnALargeOffset();
     void doubleValuesTakeTwiceTheTextureOfFloatValues();
+    void animatedFloatValuesKeepTheFloatTextureLimit();
 
 private:
     // Returns a description of the first point at x = 1, 2, ... not showing its expected color, or an empty string.
@@ -281,6 +282,48 @@ void PointCloudRenderingTest::doubleValuesTakeTwiceTheTextureOfFloatValues()
     cloud_->update();
     image = window_->grabWindow();
     QCOMPARE(warnings.count(), 1);
+}
+
+void PointCloudRenderingTest::animatedFloatValuesKeepTheFloatTextureLimit()
+{
+    // Points within the double capacity sit at the left, the ones beyond it at the right, all at y.
+    const auto row = [](const float y) {
+        auto xy = std::vector<float>{};
+        for (auto index = 0; index < kOversizedPointCount; ++index) {
+            xy.push_back(index < kDoubleCapacity ? 2.5f : 7.5f);
+            xy.push_back(y);
+        }
+        return xy;
+    };
+    grayscale_->setRange(0.0, 1.0);
+    const auto warnings = WarningCounter{QStringLiteral("PointCloud has 1200 points but draws at most")};
+    auto held = MorphTransition{};
+    held.setDuration(kLongDuration);
+    auto easing = QEasingCurve{};
+    easing.setCustomType(halfway);
+    held.setEasing(easing);
+    cloud_->setDataF(row(2.5f), std::vector<float>(kOversizedPointCount, 1.0f), kOversizedPointCount);
+    cloud_->setUpdateTransition(&held);
+
+    // Float data animated by a transition stays float, so every point fits while it moves.
+    cloud_->setDataF(row(7.5f), std::vector<float>(kOversizedPointCount, 1.0f), kOversizedPointCount);
+    QVERIFY(held.running());
+    QTRY_VERIFY(isColor(window_->grabWindow().pixelColor(pixelAt(2.5, 5.0)), Qt::white));
+    QVERIFY(isColor(window_->grabWindow().pixelColor(pixelAt(7.5, 5.0)), Qt::white));
+
+    // And after the animation ends.
+    auto quick = MorphTransition{};
+    quick.setDuration(50);
+    cloud_->setUpdateTransition(&quick);
+    cloud_->setDataF(row(2.5f), std::vector<float>(kOversizedPointCount, 0.5f), kOversizedPointCount);
+    QVERIFY(quick.running());
+    QTRY_VERIFY_WITH_TIMEOUT(!quick.running(), 2000);
+    QTRY_VERIFY(isColor(window_->grabWindow().pixelColor(pixelAt(2.5, 2.5)), grayAt(0.5)));
+    QVERIFY(isColor(window_->grabWindow().pixelColor(pixelAt(7.5, 2.5)), grayAt(0.5)));
+    QCOMPARE(cloud_->pointAt(kOversizedPointCount - 1), QPointF(7.5, 2.5));
+    QCOMPARE(cloud_->valueAt(kOversizedPointCount - 1), 0.5);
+    QCOMPARE(warnings.count(), 0);
+    cloud_->setUpdateTransition(nullptr);
 }
 
 QString PointCloudRenderingTest::rowMismatch(const std::initializer_list<QColor> expected) const
