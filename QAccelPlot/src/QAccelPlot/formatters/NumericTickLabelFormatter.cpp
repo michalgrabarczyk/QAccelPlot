@@ -22,4 +22,9 @@ QString NumericTickLabelFormatter::doFormatLogTick(const qreal value) const
     return Internal::logTickLabel(value);
 }
 
+QString NumericTickLabelFormatter::doFormatTick(const qreal value, const qreal tickStep) const
+{
+    return Internal::numericLabel(value, tickStep, decimals());
+}
+
 } // namespace QAccelPlot

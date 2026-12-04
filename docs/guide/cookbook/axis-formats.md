@@ -92,6 +92,7 @@ to 0–0.000004, they switch to µm.
 | `unitPosition` | `AxisLabel` (default): the axis label shows the prefixed unit. `TickLabels`: each tick label carries it, as in `2 mm`. |
 | `prefixMode` | `LargestMagnitude` (default): the largest prefix that keeps the largest visible tick at 1 or more, shared by all tick labels. `Fixed`: `fixedPrefix` at every zoom level. `Custom`: the symbol returned by `customPrefix(min, max, ticks)`. `PerTick`: each tick label picks its own prefix and carries the unit, as in `500 mm`, `1.0 m`. |
 | `allowedPrefixes` | Prefix symbols to choose from, with `""` for the bare unit. Default: every power-of-1000 prefix from `q` to `Q`, and `""`. `[]` turns prefixing off. Assign `undefined` to restore the default. |
+| `decimals` | Decimal places of every tick label, counted in the prefixed unit: `2` gives `12.35 mm`. Default: automatic, from the tick step. Assign `undefined` to restore it. |
 
 On a logarithmic axis, a shared prefix keeps the decade ticks as powers of ten
 in the prefixed unit; `PerTick` writes each decade as a plain number, such as
@@ -104,6 +105,25 @@ Color bars work the same way. `Axis.formatValue()`, used by tooltips, the
 crosshair, and the inspector, appends the prefixed unit: `12.3 mm`.
 
 Complete source: [`examples/axes/unit_tick_labels`](https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/axes/unit_tick_labels)
+
+## Decimal places
+
+Tick labels get as many decimals as the tick step needs. Set `decimals` on any
+formatter, including the default one, to pin them:
+
+```qml
+yAxis: QAccelPlot.Axis {
+    viewportMin: 0
+    viewportMax: 1
+    ticker.tickLabelFormatter.decimals: 2   // 0.00, 0.20, 0.40, ...
+}
+```
+
+Assign `undefined` to return to automatic decimals; `decimals` reads `-1`
+meanwhile. The numeric and unit formatters honor it. Date/time and text
+labels, a `tickLabel` function, powers of ten on a logarithmic axis, and the
+`Axis.formatValue()` readouts of tooltips, the crosshair, and the inspector
+ignore it.
 
 ## Application-specific labels
 

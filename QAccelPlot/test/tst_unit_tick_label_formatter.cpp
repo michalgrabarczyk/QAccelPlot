@@ -119,6 +119,12 @@ private slots:
     void perTickPrefixWritesTheUnitOnTickLabelsAtEitherUnitPosition();
     void perTickPrefixGivesEachFormattedValueItsOwnPrefix_data();
     void perTickPrefixGivesEachFormattedValueItsOwnPrefix();
+    void decimalsCountInThePrefixedUnit_data();
+    void decimalsCountInThePrefixedUnit();
+    void decimalsPinPerTickLabels();
+    void decimalsAreIgnoredByFormatValue_data();
+    void decimalsAreIgnoredByFormatValue();
+    void decimalsAreIgnoredByLogDecades();
 };
 
 void UnitTickLabelFormatterTest::sharedPrefixFollowsVisibleRange_data()
@@ -934,6 +940,74 @@ void UnitTickLabelFormatterTest::perTickPrefixGivesEachFormattedValueItsOwnPrefi
     formatter.setPrefixMode(UnitTickLabelFormatter::PerTick);
 
     QCOMPARE(formatter.formatValue(value, resolution, TickSetFormat{-3}), text);
+}
+
+void UnitTickLabelFormatterTest::decimalsCountInThePrefixedUnit_data()
+{
+    QTest::addColumn<UnitTickLabelFormatter::UnitPosition>("unitPosition");
+    QTest::addColumn<QStringList>("labels");
+    QTest::addColumn<QString>("unitText");
+    QTest::newRow("axis label") << UnitTickLabelFormatter::AxisLabel << QStringList{"10.00", "11.00", "12.00", "13.00", "14.00"} << QStringLiteral("mm");
+    QTest::newRow("tick labels") << UnitTickLabelFormatter::TickLabels << QStringList{"10.00 mm", "11.00 mm", "12.00 mm", "13.00 mm", "14.00 mm"} << QString{};
+}
+
+void UnitTickLabelFormatterTest::decimalsCountInThePrefixedUnit()
+{
+    QFETCH(const UnitTickLabelFormatter::UnitPosition, unitPosition);
+    QFETCH(const QStringList, labels);
+    QFETCH(const QString, unitText);
+    auto formatter = UnitTickLabelFormatter{};
+    formatter.setUnit(QStringLiteral("m"));
+    formatter.setUnitPosition(unitPosition);
+    formatter.setDecimals(2);
+
+    const auto ticks = computeTicks(formatter, 0.010, 0.014, 4);
+
+    QCOMPARE(tickLabels(ticks), labels);
+    QCOMPARE(ticks.unitText, unitText);
+}
+
+void UnitTickLabelFormatterTest::decimalsPinPerTickLabels()
+{
+    auto formatter = UnitTickLabelFormatter{};
+    formatter.setUnit(QStringLiteral("m"));
+    formatter.setPrefixMode(UnitTickLabelFormatter::PerTick);
+    formatter.setDecimals(2);
+
+    const auto ticks = computeTicks(formatter, -1500.0, -500.0, 2);
+
+    QCOMPARE(tickLabels(ticks), (QStringList{"-1.50 km", "-1.00 km", "-500.00 m"}));
+}
+
+void UnitTickLabelFormatterTest::decimalsAreIgnoredByFormatValue_data()
+{
+    QTest::addColumn<UnitTickLabelFormatter::PrefixMode>("prefixMode");
+    QTest::newRow("shared prefix") << UnitTickLabelFormatter::LargestMagnitude;
+    QTest::newRow("per tick") << UnitTickLabelFormatter::PerTick;
+}
+
+void UnitTickLabelFormatterTest::decimalsAreIgnoredByFormatValue()
+{
+    QFETCH(const UnitTickLabelFormatter::PrefixMode, prefixMode);
+    auto formatter = UnitTickLabelFormatter{};
+    formatter.setUnit(QStringLiteral("m"));
+    formatter.setPrefixMode(prefixMode);
+    formatter.setDecimals(4);
+
+    QCOMPARE(formatter.formatValue(0.0123, 1e-4, TickSetFormat{-3}), QStringLiteral("12.3 mm"));
+}
+
+void UnitTickLabelFormatterTest::decimalsAreIgnoredByLogDecades()
+{
+    auto formatter = UnitTickLabelFormatter{};
+    formatter.setUnit(QStringLiteral("m"));
+    formatter.setFixedPrefix(QStringLiteral("m"));
+    formatter.setPrefixMode(UnitTickLabelFormatter::Fixed);
+    formatter.setDecimals(2);
+
+    const auto ticks = computeLogTicks(formatter, 0.001, 0.1);
+
+    QCOMPARE(tickLabels(ticks), (QStringList{"10" + QString{QChar{0x2070}}, "10" + QString{QChar{0x00B9}}, "10" + QString{QChar{0x00B2}}}));
 }
 
 } // namespace QAccelPlot
