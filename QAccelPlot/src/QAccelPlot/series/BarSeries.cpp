@@ -11,6 +11,7 @@
 #include "QAccelPlot/materials/BarMaterial.hpp"
 #include "QAccelPlot/materials/DataTextureMaterial.hpp"
 #include "QAccelPlot/series/internal/CategoryList.hpp"
+#include "QAccelPlot/series/internal/DataPointHover.hpp"
 #include "QAccelPlot/series/internal/RectGeometry.hpp"
 #include "QAccelPlot/series/internal/RectVertexCache.hpp"
 #include "QAccelPlot/series/internal/SeriesEffectList.hpp"
@@ -75,6 +76,7 @@ BarSeries::BarSeries(QQuickItem* parent)
     : ColormappedSeries(barLayout(Qt::Vertical, false), DataPointWording{"data bar", "bars", "values", "values"}, parent)
     , color_(ColorPalette::dark().seriesPrimary)
     , categories_(std::make_unique<Internal::CategoryList>("BarSeries"))
+    , hover_(std::make_unique<Internal::DataPointHover>(*this, [this] { emit hoveredIndexChanged(); }))
     , transition_(std::make_unique<TransitionRunner>(this))
     , vertexCache_(std::make_unique<Internal::RectVertexCache>())
 {
@@ -229,17 +231,14 @@ Border* BarSeries::border() const
 
 QColor BarSeries::hoverColor() const
 {
-    return hoverColor_;
+    return hover_->color();
 }
 
 void BarSeries::setHoverColor(const QColor& color)
 {
-    if (hoverColor_ == color) {
-        return;
+    if (hover_->setColor(color)) {
+        emit hoverColorChanged();
     }
-    hoverColor_ = color;
-    emit hoverColorChanged();
-    update();
 }
 
 EnterExitTransition* BarSeries::enterTransition() const
@@ -274,7 +273,7 @@ void BarSeries::setExitTransition(EnterExitTransition* transition)
 
 int BarSeries::hoveredIndex() const
 {
-    return hoveredIndex_;
+    return hover_->index();
 }
 
 void BarSeries::setData(const QVariantList& bars)
@@ -559,19 +558,19 @@ QSGNode* BarSeries::updatePaintNode(QSGNode* oldNode, UpdatePaintNodeData*)
 
 void BarSeries::hoverEnterEvent(QHoverEvent* event)
 {
-    setHoveredIndex(barIndexAt(event->position()));
+    hover_->setIndex(barIndexAt(event->position()));
     QQuickItem::hoverEnterEvent(event);
 }
 
 void BarSeries::hoverMoveEvent(QHoverEvent* event)
 {
-    setHoveredIndex(barIndexAt(event->position()));
+    hover_->setIndex(barIndexAt(event->position()));
     QQuickItem::hoverMoveEvent(event);
 }
 
 void BarSeries::hoverLeaveEvent(QHoverEvent* event)
 {
-    setHoveredIndex(-1);
+    hover_->setIndex(-1);
     QQuickItem::hoverLeaveEvent(event);
 }
 
@@ -746,9 +745,7 @@ void BarSeries::onDataPointsChanged(const DataUpdate& dataUpdate)
         vertexCache_->invalidate();
     }
     spatialGridValid_ = false;
-    if (hoveredIndex_ >= count()) {
-        setHoveredIndex(-1);
-    }
+    hover_->keepWithin(count());
     updateValueRange();
 }
 
@@ -993,19 +990,6 @@ bool BarSeries::containsInPixels(const int index, const QPointF& position) const
     return position.x() >= left && position.x() <= right && position.y() >= top && position.y() <= bottom;
 }
 
-void BarSeries::setHoveredIndex(const int index)
-{
-    if (hoveredIndex_ == index) {
-        return;
-    }
-    hoveredIndex_ = index;
-    setHovered(index >= 0);
-    emit hoveredIndexChanged();
-    if (hoverColor_.isValid()) {
-        update();
-    }
-}
-
 QSGNode* BarSeries::releaseNode(QSGNode* oldNode) const
 {
     if (count() > 0) {
@@ -1034,8 +1018,8 @@ void BarSeries::updateMaterial(BarMaterial& material, const int renderCount) con
     material.minimumSize = horizontal ? QVector2D(0.0f, minimumSize) : QVector2D(minimumSize, 0.0f);
     material.borderWidth = static_cast<float>(border_->width());
     material.borderColor = border_->color();
-    material.hoverColor = hoverColor_.isValid() ? hoverColor_ : QColor{Qt::transparent};
-    material.hoveredIndex = hoverColor_.isValid() ? static_cast<float>(hoveredIndex_) : -1.0f;
+    material.hoverColor = hover_->shaderColor();
+    material.hoveredIndex = hover_->shaderIndex();
     material.antialiasing = antialiasing() ? 1.0f : 0.0f;
     material.barWidth = static_cast<float>(barWidth_);
     material.barOffset = static_cast<float>(barOffset_);

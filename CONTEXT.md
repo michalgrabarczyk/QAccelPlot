@@ -31,6 +31,10 @@ _Avoid_: extent, bounds, data limits
 The capped line an error bar series draws at one data point, from its low to its high bound along one axis. The data point's value is the coordinate on that axis that the bounds belong to.
 _Avoid_: whisker, error range
 
+**Hovered data point**:
+The data point under the cursor that a bar, rectangle, candlestick, error bar, or point cloud series reports as `hoveredIndex`. A series with a `hoverColor` draws it in that color; an invalid hover color highlights no data point. A data change that removes it, or the cursor leaving the series, clears it.
+_Avoid_: hovered record, hovered item, highlighted point
+
 **OHLC bar**:
 A candle in the OHLC style: a line from its low to its high, with the open as a tick to the left and the close as a tick to the right.
 _Avoid_: bar (alone)

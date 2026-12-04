@@ -10,6 +10,7 @@
 #include "QAccelPlot/materials/DataTextureMaterial.hpp"
 #include "QAccelPlot/materials/RectMaterial.hpp"
 #include "QAccelPlot/series/internal/CategoryList.hpp"
+#include "QAccelPlot/series/internal/DataPointHover.hpp"
 #include "QAccelPlot/series/internal/HoverIndexBudget.hpp"
 #include "QAccelPlot/series/internal/RectGeometry.hpp"
 #include "QAccelPlot/series/internal/RectVertexCache.hpp"
@@ -60,6 +61,7 @@ RectangleSeries::RectangleSeries(QQuickItem* parent)
     : PlotSeries(rectangleLayout(), DataPointWording{"data rectangle", "rectangles", "coordinates", "coordinates"}, parent)
     , color_(defaultRectangleColor())
     , categories_(std::make_unique<Internal::CategoryList>("RectangleSeries"))
+    , hover_(std::make_unique<Internal::DataPointHover>(*this, [this] { emit hoveredIndexChanged(); }))
     , vertexCache_(std::make_unique<Internal::RectVertexCache>())
     , spatialGridBudget_(std::make_unique<Internal::HoverIndexBudget>(kAssumedIndexCostPerRectangle))
 {
@@ -110,17 +112,14 @@ Border* RectangleSeries::border() const
 
 QColor RectangleSeries::hoverColor() const
 {
-    return hoverColor_;
+    return hover_->color();
 }
 
 void RectangleSeries::setHoverColor(const QColor& color)
 {
-    if (hoverColor_ == color) {
-        return;
+    if (hover_->setColor(color)) {
+        emit hoverColorChanged();
     }
-    hoverColor_ = color;
-    emit hoverColorChanged();
-    update();
 }
 
 qreal RectangleSeries::minimumWidth() const
@@ -157,7 +156,7 @@ void RectangleSeries::setMinimumHeight(const qreal height)
 
 int RectangleSeries::hoveredIndex() const
 {
-    return hoveredIndex_;
+    return hover_->index();
 }
 
 void RectangleSeries::setData(const QVariantList& rects)
@@ -377,9 +376,7 @@ void RectangleSeries::onDataPointsChanged(const DataUpdate& dataUpdate)
     spatialGridValid_ = false;
     spatialGridBudget_->reset();
     lastHitTest_.reset();
-    if (hoveredIndex_ >= count()) {
-        setHoveredIndex(-1);
-    }
+    hover_->keepWithin(count());
 }
 
 double RectangleSeries::coordinate(const int index, const int component) const
@@ -408,19 +405,6 @@ bool RectangleSeries::containsInPixels(const int index, const QPointF& position)
     const auto [top, bottom]
         = widenedSpan(edgePixel(coordinate(index, 1), *yAxis(), height()), edgePixel(coordinate(index, 3), *yAxis(), height()), minimumHeight_);
     return position.x() >= left && position.x() <= right && position.y() >= top && position.y() <= bottom;
-}
-
-void RectangleSeries::setHoveredIndex(const int index)
-{
-    if (hoveredIndex_ == index) {
-        return;
-    }
-    hoveredIndex_ = index;
-    setHovered(index >= 0);
-    emit hoveredIndexChanged();
-    if (hoverColor_.isValid()) {
-        update();
-    }
 }
 
 QSGNode* RectangleSeries::updatePaintNode(QSGNode* oldNode, UpdatePaintNodeData*)
@@ -505,19 +489,19 @@ QSGNode* RectangleSeries::updatePaintNode(QSGNode* oldNode, UpdatePaintNodeData*
 
 void RectangleSeries::hoverEnterEvent(QHoverEvent* event)
 {
-    setHoveredIndex(rectangleIndexAt(event->position()));
+    hover_->setIndex(rectangleIndexAt(event->position()));
     QQuickItem::hoverEnterEvent(event);
 }
 
 void RectangleSeries::hoverMoveEvent(QHoverEvent* event)
 {
-    setHoveredIndex(rectangleIndexAt(event->position()));
+    hover_->setIndex(rectangleIndexAt(event->position()));
     QQuickItem::hoverMoveEvent(event);
 }
 
 void RectangleSeries::hoverLeaveEvent(QHoverEvent* event)
 {
-    setHoveredIndex(-1);
+    hover_->setIndex(-1);
     QQuickItem::hoverLeaveEvent(event);
 }
 
@@ -541,8 +525,8 @@ void RectangleSeries::updateMaterial(RectMaterial& material, const int drawnCoun
     material.minimumSize = QVector2D(static_cast<float>(minimumWidth_), static_cast<float>(minimumHeight_));
     material.borderWidth = static_cast<float>(border_->width());
     material.borderColor = border_->color();
-    material.hoverColor = hoverColor_.isValid() ? hoverColor_ : QColor{Qt::transparent};
-    material.hoveredIndex = hoverColor_.isValid() ? static_cast<float>(hoveredIndex_) : -1.0f;
+    material.hoverColor = hover_->shaderColor();
+    material.hoveredIndex = hover_->shaderIndex();
     material.antialiasing = antialiasing() ? 1.0f : 0.0f;
 }
 

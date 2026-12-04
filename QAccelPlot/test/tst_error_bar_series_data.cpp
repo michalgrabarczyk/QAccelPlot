@@ -409,8 +409,8 @@ void ErrorBarSeriesDataTest::paintReservesVerticesAndSetsUniforms()
     QCOMPARE(material->capLength, 12.0f);
     QCOMPARE(material->offset, 0.5f);
     QCOMPARE(material->horizontal, 1.0f);
-    // An invalid hover color draws the hovered error bar in the line color.
-    QCOMPARE(material->hoverColor, QColor{Qt::red});
+    // An invalid hover color highlights no error bar, so the hovered one keeps the line color.
+    QCOMPARE(material->hoveredIndex, -1.0f);
     QVERIFY(material->dataTexture);
 
     for (auto i = 0; i < 300; ++i) {
