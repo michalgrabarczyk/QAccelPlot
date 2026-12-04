@@ -59,6 +59,16 @@ class TickLabelFormatter : public QObject {
 
     /// \brief Optional JavaScript callback \c function(value, tickStep) that overrides \c doFormat().
     Q_PROPERTY(QJSValue tickLabel READ tickLabel WRITE setTickLabel NOTIFY tickLabelChanged)
+    /// \brief Number of decimal places of the tick labels, counted in the displayed unit. Default: automatic,
+    /// matched to the tick step.
+    ///
+    /// With \c UnitTickLabelFormatter the decimals count in the prefixed unit: \c 2 gives "12.35 mm". Honored by
+    /// \c NumericTickLabelFormatter and \c UnitTickLabelFormatter. Ignored by \c DateTimeTickLabelFormatter,
+    /// \c TextTickLabelFormatter, a \c tickLabel callback, powers of ten on a logarithmic axis, and
+    /// \c Axis.formatValue() readouts such as the crosshair, tooltips, and the inspector.
+    ///
+    /// Reads \c -1 while automatic. Assign \c undefined to restore automatic decimals.
+    Q_PROPERTY(int decimals READ decimals WRITE setDecimals RESET resetDecimals NOTIFY decimalsChanged)
 
 public:
     /// \brief Constructs an TickLabelFormatter with the given \a parent.
@@ -99,9 +109,19 @@ public:
     /// \brief Sets the JavaScript override callback to \a tickLabel.
     void setTickLabel(const QJSValue& tickLabel);
 
+    /// \brief Returns the number of decimal places of the tick labels, or \c -1 while automatic.
+    int decimals() const;
+    /// \brief Sets the number of decimal places of the tick labels to \a decimals; a negative value restores
+    /// automatic decimals.
+    void setDecimals(int decimals);
+    /// \brief Restores automatic decimals, matched to the tick step.
+    void resetDecimals();
+
 signals:
     /// \brief Emitted when the tickLabel property changes.
     void tickLabelChanged();
+    /// \brief Emitted when the decimals property changes.
+    void decimalsChanged();
     /// \brief Emitted whenever a property that affects formatted output changes.
     void formatChanged();
 
@@ -127,11 +147,22 @@ protected:
     /// The default implementation returns \c format(value, resolution) and ignores \a tickSetFormat.
     virtual QString doFormatValue(qreal value, qreal resolution, const TickSetFormat& tickSetFormat) const;
 
+    /// \brief Returns the label for a major tick at \a value on a linear axis with \a tickStep.
+    ///
+    /// Calls the \c tickLabel JS callback if set; otherwise delegates to \c doFormatTick().
+    QString formatTick(qreal value, qreal tickStep) const;
+
+    /// \brief Subclass entry point for a major tick label — returns the label for \a value at \a tickStep.
+    ///
+    /// Override to honor \c decimals(). The default implementation returns \c doFormat(value, tickStep).
+    virtual QString doFormatTick(qreal value, qreal tickStep) const;
+
 private:
     /// \brief Calls the \c tickLabel JS callback; returns \c true and sets \a label on success.
     bool callTickLabel(qreal value, qreal tickStep, QString& label) const;
 
     QJSValue tickLabel_;
+    int decimals_{-1};
 };
 
 } // namespace QAccelPlot

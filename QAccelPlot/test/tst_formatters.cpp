@@ -2,6 +2,7 @@
 // SPDX-FileCopyrightText: 2026 Michal Grabarczyk
 // SPDX-License-Identifier: MIT
 //
+#include "QAccelPlot/axis/AxisTickPainter.hpp"
 #include "QAccelPlot/axis/AxisTicker.hpp"
 #include "QAccelPlot/formatters/DateTimeTickLabelFormatter.hpp"
 #include "QAccelPlot/formatters/NumericTickLabelFormatter.hpp"
@@ -31,6 +32,15 @@ protected:
         return {{QStringLiteral("only")}, QString{}, {}};
     }
 };
+
+QStringList tickLabels(const QAccelPlot::AxisTicks& ticks)
+{
+    auto labels = QStringList{};
+    for (const auto& tick : ticks.majorTicks) {
+        labels.append(tick.label);
+    }
+    return labels;
+}
 
 } // namespace
 
@@ -71,6 +81,17 @@ private slots:
     void formatTicks_defaultUsesTickLabelCallback();
     void formatTicks_defaultHasNoUnitText();
     void formatTicks_labelCountMatchesTickCount();
+
+    void decimals_defaultsToAutomatic();
+    void decimals_changeEmitsSignals();
+    void decimals_resetRestoresAutomatic();
+    void decimals_negativeValueResets();
+    void decimals_pinsLinearTickLabels_data();
+    void decimals_pinsLinearTickLabels();
+    void decimals_ignoredByLogDecades();
+    void decimals_ignoredByDateTimeAndTextFormatters();
+    void decimals_ignoredByTickLabelCallback();
+    void decimals_ignoredByFormatValue();
 };
 
 void TestFormatters::numericFormat_data()
@@ -423,6 +444,117 @@ void TestFormatters::formatTicks_labelCountMatchesTickCount()
     const auto labels = formatter.formatTicks(QAccelPlot::TickSet{{0.0, 1.0, 2.0}, 0.0, 2.0, 1.0, false, {}}).labels;
 
     QCOMPARE(labels, (QStringList{QStringLiteral("only"), QString{}, QString{}}));
+}
+
+void TestFormatters::decimals_defaultsToAutomatic()
+{
+    QCOMPARE(QAccelPlot::NumericTickLabelFormatter{}.decimals(), -1);
+    QCOMPARE(QAccelPlot::AxisTicker{}.tickLabelFormatter()->decimals(), -1);
+}
+
+void TestFormatters::decimals_changeEmitsSignals()
+{
+    auto formatter = QAccelPlot::NumericTickLabelFormatter{};
+    auto decimalsSpy = QSignalSpy{&formatter, &QAccelPlot::TickLabelFormatter::decimalsChanged};
+    auto formatSpy = QSignalSpy{&formatter, &QAccelPlot::TickLabelFormatter::formatChanged};
+
+    formatter.setDecimals(2);
+    formatter.setDecimals(2);
+
+    QCOMPARE(formatter.decimals(), 2);
+    QCOMPARE(decimalsSpy.count(), 1);
+    QCOMPARE(formatSpy.count(), 1);
+}
+
+void TestFormatters::decimals_resetRestoresAutomatic()
+{
+    auto formatter = QAccelPlot::NumericTickLabelFormatter{};
+    formatter.setDecimals(3);
+    auto decimalsSpy = QSignalSpy{&formatter, &QAccelPlot::TickLabelFormatter::decimalsChanged};
+    const auto property = formatter.metaObject()->property(formatter.metaObject()->indexOfProperty("decimals"));
+
+    QVERIFY(property.reset(&formatter));
+    QVERIFY(property.reset(&formatter));
+
+    QCOMPARE(formatter.decimals(), -1);
+    QCOMPARE(decimalsSpy.count(), 1);
+}
+
+void TestFormatters::decimals_negativeValueResets()
+{
+    auto formatter = QAccelPlot::NumericTickLabelFormatter{};
+    formatter.setDecimals(3);
+
+    formatter.setDecimals(-5);
+
+    QCOMPARE(formatter.decimals(), -1);
+}
+
+void TestFormatters::decimals_pinsLinearTickLabels_data()
+{
+    QTest::addColumn<int>("decimals");
+    QTest::addColumn<QStringList>("labels");
+    QTest::newRow("automatic") << -1 << QStringList{"0.0", "0.5", "1.0"};
+    QTest::newRow("two") << 2 << QStringList{"0.00", "0.50", "1.00"};
+    QTest::newRow("four") << 4 << QStringList{"0.0000", "0.5000", "1.0000"};
+}
+
+void TestFormatters::decimals_pinsLinearTickLabels()
+{
+    QFETCH(const int, decimals);
+    QFETCH(const QStringList, labels);
+    auto ticker = QAccelPlot::AxisTicker{};
+    ticker.setTickCount(2);
+    ticker.tickLabelFormatter()->setDecimals(decimals);
+
+    const auto ticks = QAccelPlot::AxisTickPainter::computeTicks(0.0, 1.0, false, &ticker);
+
+    QCOMPARE(tickLabels(ticks), labels);
+}
+
+void TestFormatters::decimals_ignoredByLogDecades()
+{
+    auto ticker = QAccelPlot::AxisTicker{};
+    ticker.tickLabelFormatter()->setDecimals(2);
+
+    const auto ticks = QAccelPlot::AxisTickPainter::computeTicks(1.0, 100.0, true, &ticker);
+
+    QCOMPARE(tickLabels(ticks), (QStringList{"10" + QString{QChar{0x2070}}, "10" + QString{QChar{0x00B9}}, "10" + QString{QChar{0x00B2}}}));
+}
+
+void TestFormatters::decimals_ignoredByDateTimeAndTextFormatters()
+{
+    auto dateTime = QAccelPlot::DateTimeTickLabelFormatter{};
+    dateTime.setDateTimeFormat(QStringLiteral("zzz"));
+    dateTime.setDecimals(2);
+    auto text = QAccelPlot::TextTickLabelFormatter{};
+    text.setLabels({QStringLiteral("a"), QStringLiteral("b")});
+    text.setDecimals(2);
+    const auto tickSet = QAccelPlot::TickSet{{0.0, 1.0}, 0.0, 1.0, 1.0, false, {}};
+
+    QCOMPARE(dateTime.formatTicks(tickSet).labels, (QStringList{QStringLiteral("000"), QStringLiteral("001")}));
+    QCOMPARE(text.formatTicks(tickSet).labels, (QStringList{QStringLiteral("a"), QStringLiteral("b")}));
+}
+
+void TestFormatters::decimals_ignoredByTickLabelCallback()
+{
+    auto engine = QJSEngine{};
+    auto ticker = QAccelPlot::AxisTicker{};
+    ticker.setTickCount(2);
+    ticker.tickLabelFormatter()->setDecimals(2);
+    ticker.tickLabelFormatter()->setTickLabel(engine.evaluate(QStringLiteral("(function(value, tickStep) { return 'v' + value; })")));
+
+    const auto ticks = QAccelPlot::AxisTickPainter::computeTicks(0.0, 1.0, false, &ticker);
+
+    QCOMPARE(tickLabels(ticks), (QStringList{"v0", "v0.5", "v1"}));
+}
+
+void TestFormatters::decimals_ignoredByFormatValue()
+{
+    auto formatter = QAccelPlot::NumericTickLabelFormatter{};
+    formatter.setDecimals(4);
+
+    QCOMPARE(formatter.formatValue(1.23456, 0.01, {}), QStringLiteral("1.23"));
 }
 
 QTEST_GUILESS_MAIN(TestFormatters)

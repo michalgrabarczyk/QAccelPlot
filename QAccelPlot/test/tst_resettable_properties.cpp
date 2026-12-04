@@ -315,6 +315,7 @@ void ResettablePropertiesTest::undefinedResetsFromQml()
                 label.color: root.automatic ? undefined : "red"
                 label.rotation: root.automatic ? undefined : 45
                 ticker.tickLabelColor: root.automatic ? undefined : "red"
+                ticker.tickLabelFormatter.decimals: root.automatic ? undefined : 2
             }
             QAccelPlot.HeatmapSeries { objectName: "heatmap"; xMax: root.automatic ? undefined : 7 }
             QAccelPlot.BandSeries { objectName: "band"; edges.color: root.automatic ? undefined : "red" }
@@ -349,11 +350,13 @@ void ResettablePropertiesTest::undefinedResetsFromQml()
     QVERIFY(axis && heatmap && band);
     QCOMPARE(axis->label()->color(), QColor{Qt::red});
     QCOMPARE(heatmap->xMax(), 7.0);
+    QCOMPARE(axis->ticker()->tickLabelFormatter()->decimals(), 2);
 
     root->setProperty("automatic", true);
     QCOMPARE(axis->label()->color(), axis->baselineColor());
     QCOMPARE(axis->label()->rotation(), 0.0);
     QCOMPARE(axis->ticker()->tickLabelColor(), axis->ticker()->tickColor());
+    QCOMPARE(axis->ticker()->tickLabelFormatter()->decimals(), -1);
     QCOMPARE(heatmap->xMax(), 0.0);
     auto bandEdgeColor = band->color();
     bandEdgeColor.setAlpha(255);

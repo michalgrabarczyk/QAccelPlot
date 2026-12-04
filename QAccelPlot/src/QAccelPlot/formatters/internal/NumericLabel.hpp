@@ -14,6 +14,10 @@ namespace QAccelPlot::Internal {
 /// non-positive step gets one. A value that rounds to zero is written without a minus sign.
 QString numericLabel(qreal value, qreal tickStep);
 
+/// \brief Returns \a value with \a decimals decimal places, or as \c numericLabel(value, tickStep) when \a decimals
+/// is negative.
+QString numericLabel(qreal value, qreal tickStep, int decimals);
+
 /// \brief Returns a decade \a value as a superscript power of ten, such as "10²" or "10⁻³".
 ///
 /// A value that is not a positive power of ten falls back to \c numericLabel(value, value).
