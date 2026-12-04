@@ -245,7 +245,7 @@ qreal HeatmapSeries::valueAt(const int row, const int column) const
         return kNaN;
     }
     const auto index = static_cast<std::size_t>(row) * static_cast<std::size_t>(columns_) + static_cast<std::size_t>(column);
-    return precise_ ? preciseValues_[index] : static_cast<qreal>(floatValues_[index]);
+    return values_.at(index);
 }
 
 void HeatmapSeries::clearData()
@@ -386,10 +386,10 @@ void HeatmapSeries::onAxisScaleChanged()
 void HeatmapSeries::collectColorValues(ColorValueRange& range) const
 {
     const auto count = static_cast<std::size_t>(cellCount());
-    if (precise_) {
-        range.include(preciseValues_.data(), count);
+    if (const auto* precise = values_.precise()) {
+        range.include(precise, count);
     } else {
-        range.include(floatValues_.data(), count);
+        range.include(values_.floats(), count);
     }
 }
 
@@ -439,24 +439,15 @@ bool HeatmapSeries::validateShape(const std::size_t valueCount, const int column
     return true;
 }
 
-std::size_t HeatmapSeries::storedValueCount() const
-{
-    return precise_ ? preciseValues_.size() : floatValues_.size();
-}
-
 void HeatmapSeries::storeValues(std::vector<float>&& values, const int columns)
 {
-    floatValues_ = std::move(values);
-    preciseValues_ = {};
-    precise_ = false;
+    values_.assign(std::move(values));
     applyShape(columns);
 }
 
 void HeatmapSeries::storeValues(std::vector<double>&& values, const int columns)
 {
-    preciseValues_ = std::move(values);
-    floatValues_ = {};
-    precise_ = true;
+    values_.assign(std::move(values));
     applyShape(columns);
 }
 
@@ -464,7 +455,7 @@ void HeatmapSeries::applyShape(const int columns)
 {
     const auto previousCount = cellCount();
     const auto previousColumns = std::exchange(columns_, columns);
-    const auto rows = columns_ > 0 ? static_cast<int>(storedValueCount() / static_cast<std::size_t>(columns_)) : 0;
+    const auto rows = columns_ > 0 ? static_cast<int>(values_.size() / static_cast<std::size_t>(columns_)) : 0;
     const auto previousRows = std::exchange(rows_, rows);
     ++valuesRevision_;
     updateValueRange();
@@ -562,8 +553,7 @@ bool HeatmapSeries::canDraw(QQuickWindow* window)
         return false;
     }
 
-    // Double values take a high and a low float each.
-    const auto floatsPerCell = precise_ ? 2 : 1;
+    const auto floatsPerCell = values_.floatsPerValue();
     const auto capacity = std::min(Internal::dataTextureItemCapacity(Internal::maxTextureSize(window), floatsPerCell), qint64{std::numeric_limits<int>::max()});
     updateRenderCapacity(static_cast<int>(capacity), cellCount(), CapacityOverflow::DropsAll);
     return !overRenderCapacity_;
@@ -572,11 +562,11 @@ bool HeatmapSeries::canDraw(QQuickWindow* window)
 void HeatmapSeries::updateMaterial(HeatmapMaterial& material, QQuickWindow* window, const bool newNode)
 {
     if (uploadedRevision_ != valuesRevision_ || newNode) {
-        if (precise_) {
-            const auto split = Internal::splitPrecisionValues(preciseValues_.data(), static_cast<std::size_t>(cellCount()));
+        if (const auto* precise = values_.precise()) {
+            const auto split = Internal::splitPrecisionValues(precise, static_cast<std::size_t>(cellCount()));
             material.values.upload(window, split.data(), static_cast<int>(split.size()));
         } else {
-            material.values.upload(window, floatValues_.data(), cellCount());
+            material.values.upload(window, values_.floats(), cellCount());
         }
         uploadedRevision_ = valuesRevision_;
     }
@@ -596,7 +586,7 @@ void HeatmapSeries::updateMaterial(HeatmapMaterial& material, QQuickWindow* wind
     material.cellShift = QVector2D(static_cast<float>(columns.shift), static_cast<float>(rows.shift));
     material.columnMapping = static_cast<int>(columns.mode);
     material.rowMapping = static_cast<int>(rows.mode);
-    material.valuePrecise = precise_;
+    material.valuePrecise = values_.isPrecise();
     material.valueMin = Internal::splitPrecisionUniform(dataValueMin());
     material.valueMax = Internal::splitPrecisionUniform(dataValueMax());
     material.valueLogScale = colormap()->logScale() ? 1.0f : 0.0f;
