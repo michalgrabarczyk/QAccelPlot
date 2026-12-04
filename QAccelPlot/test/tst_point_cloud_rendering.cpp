@@ -260,7 +260,7 @@ void PointCloudRenderingTest::doubleValuesTakeTwiceTheTextureOfFloatValues()
         xy.push_back(5.0f);
     }
     grayscale_->setRange(0.0, 1.0);
-    const auto warnings = WarningCounter{QStringLiteral("PointCloud has 1200 points but draws at most 1024")};
+    const auto warnings = WarningCounter{QStringLiteral("PointCloud has 1200 points but draws at most 1024 ; the series is not drawn")};
 
     // As floats every point fits.
     cloud_->setDataF(std::vector<float>(xy), std::vector<float>(kOversizedPointCount, 1.0f), kOversizedPointCount);
@@ -269,11 +269,17 @@ void PointCloudRenderingTest::doubleValuesTakeTwiceTheTextureOfFloatValues()
     QVERIFY(isColor(image.pixelColor(pixelAt(7.5, 5.0)), Qt::white));
     QCOMPARE(warnings.count(), 0);
 
-    // As doubles the points beyond the capacity are not drawn.
+    // As doubles the points do not fit, and the cloud is not drawn rather than drawn in part.
     cloud_->setData(std::vector<double>(xy.cbegin(), xy.cend()), std::vector<double>(kOversizedPointCount, 1.0), kOversizedPointCount);
     image = window_->grabWindow();
-    QVERIFY(isColor(image.pixelColor(pixelAt(2.5, 5.0)), Qt::white));
+    QVERIFY(isColor(image.pixelColor(pixelAt(2.5, 5.0)), kBackground));
     QVERIFY(isColor(image.pixelColor(pixelAt(7.5, 5.0)), kBackground));
+    QCOMPARE(warnings.count(), 1);
+    QCOMPARE(cloud_->pointIndexAt(pixelAt(2.5, 5.0)), -1);
+
+    // A second frame does not warn again.
+    cloud_->update();
+    image = window_->grabWindow();
     QCOMPARE(warnings.count(), 1);
 }
 

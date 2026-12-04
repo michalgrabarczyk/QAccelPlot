@@ -65,7 +65,7 @@ class HoverIndexBudget;
 /// The number of renderable points is bounded by the GPU's maximum texture size: for an 8192-pixel
 /// limit, about 33 million points without values, 22 million with float values, or 16 million with
 /// double values, and twice that for 16384. Points beyond it are not drawn or hovered, and a warning
-/// is logged once.
+/// is logged once. A cloud with double values beyond it draws nothing.
 ///
 /// \sa LineCurve, Axis, ColormappedSeries, ColorBar, MorphTransition, DrawTransition
 class PointCloud : public ColormappedSeries {
@@ -222,7 +222,7 @@ private:
     /// \brief Finishes a change of the values alone, which leaves the data ranges as they are.
     void finishValueChange(int previousCount);
     void setHoveredIndex(int index);
-    /// \brief Returns the number of points that take part in hover: those the data texture holds.
+    /// \brief Returns the number of points that take part in hover: those drawn.
     int hoverPointCount() const;
     void invalidateSpatialIndex();
     /// \brief Returns \c true when the spatial index answers the next query, building it once scanning has cost as much.

@@ -2262,7 +2262,8 @@ underneath still receive hover events elsewhere. For the lookup cost, see
   on a GPU with an 8192-pixel texture limit, about 33 million points without
   values, 22 million with float values, or 16 million with double values, and
   twice that with a 16384-pixel limit. Extra points are not drawn, and a
-  warning is logged once.
+  warning is logged once. A cloud with double values over the limit draws
+  nothing.
 
 Complete source: [`examples/plot_types/point_cloud`](https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/plot_types/point_cloud)
 
