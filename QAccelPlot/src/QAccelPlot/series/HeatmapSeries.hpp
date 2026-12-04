@@ -5,6 +5,7 @@
 #pragma once
 
 #include "QAccelPlot/series/ColormappedSeries.hpp"
+#include "QAccelPlot/series/internal/CellValues.hpp"
 
 #include <QList>
 #include <QPointF>
@@ -256,8 +257,6 @@ private:
     Internal::HeatmapGridDimension yDimension() const;
     int cellCount() const;
     bool validateShape(std::size_t valueCount, int columns, int rows) const;
-    /// \brief Returns the number of stored values, including those of an incomplete last row.
-    std::size_t storedValueCount() const;
     /// \brief Replaces the values with float \a values of \a columns per row and finishes the change.
     void storeValues(std::vector<float>&& values, int columns);
     /// \brief Replaces the values with double \a values of \a columns per row and finishes the change.
@@ -275,10 +274,7 @@ private:
     /// \brief Writes the cell mapping, value range, and textures for the next frame into \a material.
     void updateMaterial(HeatmapMaterial& material, QQuickWindow* window, bool newNode);
 
-    // Exactly one of the two holds the values: preciseValues_ while precise_ is set, floatValues_ otherwise.
-    std::vector<float> floatValues_;
-    std::vector<double> preciseValues_;
-    bool precise_{false};
+    Internal::CellValues values_;
     int columns_{0};
     int rows_{0};
     Edges edges_;
