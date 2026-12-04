@@ -28,6 +28,7 @@ namespace QAccelPlot {
 /// - 160–163 float valueLogScale
 /// - 164–167 float opacity (inherited item opacity from the render state)
 /// - 168–171 int   valuePrecise
+/// - 172–175 float splitPrecisionOne (always 1.0)
 class PointCloudMaterial : public DataTextureMaterial {
 public:
     /// \brief Constructs a PointCloudMaterial with default uniform values.
