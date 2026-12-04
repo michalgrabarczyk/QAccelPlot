@@ -46,12 +46,10 @@ constexpr auto kPositionStride = 2;
 constexpr auto kVerticesPerPoint = 6;
 constexpr auto kNaN = std::numeric_limits<qreal>::quiet_NaN();
 
-// Number of points of stride floats each that the GPU data texture holds.
-int pointCapacity(QQuickWindow* window, const int stride)
+// Number of points whose vertices fit in one geometry; QSGGeometry sizes its vertex buffer in int bytes.
+int geometryCapacity()
 {
-    // QSGGeometry sizes its vertex buffer in int bytes.
-    const auto maxGeometryPoints = std::numeric_limits<int>::max() / (kVerticesPerPoint * DataTextureMaterial::vertexIndexAttributeSet().stride);
-    return static_cast<int>(std::min<qint64>(Internal::dataTextureItemCapacity(Internal::maxTextureSize(window), stride), maxGeometryPoints));
+    return std::numeric_limits<int>::max() / (kVerticesPerPoint * DataTextureMaterial::vertexIndexAttributeSet().stride);
 }
 
 QSGGeometryNode* createPointCloudNode()
@@ -381,11 +379,16 @@ QSGNode* PointCloud::updatePaintNode(QSGNode* oldNode, [[maybe_unused]] UpdatePa
     }
     const auto& points = dataPoints();
     const auto stride = points.renderStride();
-    const auto capacity = pointCapacity(window, stride);
-    if (capacity != renderCapacity_) {
+    const auto textureCapacity = Internal::dataTextureItemCapacity(Internal::maxTextureSize(window), stride);
+    const auto capacity = static_cast<int>(std::min<qint64>(textureCapacity, geometryCapacity()));
+    // Split-precision data that overflows the data texture is not drawn, as in a heatmap; float data draws the points that fit.
+    const auto dropsAll = points.splitsAttributes() && count() > textureCapacity;
+    const auto drawnCapacity = dropsAll ? 0 : capacity;
+    if (drawnCapacity != renderCapacity_) {
         invalidateSpatialIndex();
     }
-    updateRenderCapacity(capacity, count());
+    updateRenderCapacity(capacity, count(), dropsAll ? CapacityOverflow::DropsAll : CapacityOverflow::DropsExcess);
+    renderCapacity_ = drawnCapacity;
     const auto plotArea = resolvePlotRect();
     const auto renderCount = std::min(points.renderCount(), renderCapacity_);
     if (renderCount <= 0 || !xAxis() || !yAxis() || plotArea.width() <= 0.0 || plotArea.height() <= 0.0) {
