@@ -12,13 +12,13 @@
 #include "QAccelPlot/effects/FadeTrail.hpp"
 #include "QAccelPlot/effects/Glow.hpp"
 #include "QAccelPlot/internal/MaxTextureSize.hpp"
-#include "QAccelPlot/internal/SplitPrecision.hpp"
 #include "QAccelPlot/materials/PointCloudMaterial.hpp"
 #include "QAccelPlot/materials/internal/DataTextureLayout.hpp"
 #include "QAccelPlot/series/LineCurve.hpp"
 #include "QAccelPlot/series/internal/HoverIndexBudget.hpp"
 #include "QAccelPlot/series/internal/SeriesEffectList.hpp"
 #include "QAccelPlot/series/internal/SeriesSupport.hpp"
+#include "QAccelPlot/series/internal/SplitPrecision.hpp"
 #include "QAccelPlot/transitions/TransitionRunner.hpp"
 
 #include <QHoverEvent>

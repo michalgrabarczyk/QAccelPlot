@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2026 Michal Grabarczyk
 // SPDX-License-Identifier: MIT
 //
-#include "QAccelPlot/internal/SplitPrecision.hpp"
+#include "QAccelPlot/series/internal/SplitPrecision.hpp"
 
 #include <cmath>
 #include <limits>
