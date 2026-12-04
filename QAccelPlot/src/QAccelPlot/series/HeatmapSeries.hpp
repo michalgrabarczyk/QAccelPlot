@@ -54,6 +54,11 @@ class HeatmapMaterial;
 /// \c setDataF()) is stored as floats. \c postValues(), \c postValuesF(), and \c postData() may
 /// be called from any thread.
 ///
+/// \par Precision
+/// Double values map onto the colormap as split-precision values, a float high part plus a float
+/// low part, so cells that differ far below float resolution, such as <tt>1e6 + k * 1e-3</tt>,
+/// take different colors. A log-scale colormap maps the high parts only, at float precision.
+///
 /// \par Invalid cells
 /// Cells with a non-finite value, and cells with a value at or below zero under a log-scale colormap,
 /// are transparent. Non-finite values do not count toward the value range. Under a log-scale
@@ -78,8 +83,8 @@ class HeatmapMaterial;
 /// \par Limits
 /// Each pixel takes the color of the cell under its center, without interpolation, and
 /// \c antialiasing has no effect. A grid with an infinite edge draws nothing. A grid of more
-/// than 16,777,216 (2^24) columns or rows, or of more cells than the GPU data texture holds, about 67 million for an
-/// 8192-pixel texture limit, draws nothing and logs a warning.
+/// than 16,777,216 (2^24) columns or rows, or of more cells than the GPU data texture holds, about 67 million float
+/// or 33 million double cells for an 8192-pixel texture limit, draws nothing and logs a warning.
 ///
 /// \sa ColormappedSeries, Colormap, ColorBar, PlotSeries
 class HeatmapSeries : public ColormappedSeries {
@@ -176,7 +181,8 @@ public:
     void setValues(std::vector<double>&& values, int columns, int rows);
     /// \brief Replaces the grid with \a columns by \a rows float values moved from \a values, row by row.
     ///
-    /// Uses half the memory of \c setValues(); \c valueAt() and inspection return the float values.
+    /// Uses half the memory and GPU texture of \c setValues(); \c valueAt() and inspection return the
+    /// float values, and the colormap maps them at float precision.
     void setValuesF(std::vector<float>&& values, int columns, int rows);
     /// \brief Thread-safe: queues \c setValues(\a values, \a columns, \a rows) to the item's thread.
     void postValues(std::vector<double>&& values, int columns, int rows);
