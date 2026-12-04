@@ -29,6 +29,8 @@ namespace QAccelPlot {
 /// - 164–167 float opacity (inherited item opacity from the render state)
 /// - 168–171 int   valuePrecise
 /// - 172–175 float splitPrecisionOne (always 1.0)
+/// - 176–703 Internal::ItemOpacityUniforms itemOpacity (item fade groups and trail, see item_opacity.glsl)
+/// - 704–735 Internal::GlowUniforms glow (glowColor, glowParams, see glow.glsl)
 class PointCloudMaterial : public DataTextureMaterial {
 public:
     /// \brief Constructs a PointCloudMaterial with default uniform values.
