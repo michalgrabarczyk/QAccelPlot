@@ -40,7 +40,7 @@ constexpr auto kPointCloudUboSize = kCommonUniformSize + static_cast<int>(sizeof
 static_assert(sizeof(PointCloudUboTail) == 620);
 static_assert(kPointCloudUboSize == 736);
 
-int compareValues(const float left, const float right)
+template <typename T> int compareValues(const T left, const T right)
 {
     if (left == right) {
         return 0;
@@ -128,14 +128,12 @@ int PointCloudMaterial::compareExtra(const QSGMaterial* other) const
         compareValues(markerStrokeWidth, material->markerStrokeWidth),
         compareValues(markerFilled, material->markerFilled),
         compareValues(valueLogScale, material->valueLogScale),
+        compareValues(valuePrecise, material->valuePrecise),
     };
     for (const auto result : fields) {
         if (result != 0) {
             return result;
         }
-    }
-    if (valuePrecise != material->valuePrecise) {
-        return valuePrecise ? 1 : -1;
     }
     if (shapeType != material->shapeType) {
         return shapeType < material->shapeType ? -1 : 1;
