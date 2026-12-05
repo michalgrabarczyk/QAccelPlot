@@ -296,10 +296,10 @@
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/axis/AxisTickPainter.hpp" line="91" column="27"/>
       </memberdef>
-      <memberdef kind="function" id="classQAccelPlot_1_1AxisTickPainter_1a8d6b6ad233c09a08397023116bbd1a1b" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classQAccelPlot_1_1AxisTickPainter_1ade3e9c24469e1dd881ac69fc0b94e0c8" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>static void QAccelPlot::AxisTickPainter::paintTick</definition>
-        <argsstring>(const PaintContext &amp;ctx, const AxisTick &amp;tick, const Params &amp;params, const MapToPosition &amp;mapToPosition)</argsstring>
+        <argsstring>(const PaintContext &amp;ctx, const AxisTick &amp;tick, const Params &amp;params, const MapToPosition &amp;mapToPosition, bool showLabel)</argsstring>
         <name>paintTick</name>
         <qualifiedname>QAccelPlot::AxisTickPainter::paintTick</qualifiedname>
         <param>
@@ -317,6 +317,10 @@
         <param>
           <type>const <ref refid="classQAccelPlot_1_1AxisTickPainter_1a59cd16c0e4339baa05c739211b3b0e02" kindref="member">MapToPosition</ref> &amp;</type>
           <declname>mapToPosition</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>showLabel</declname>
         </param>
         <briefdescription>
         </briefdescription>
@@ -440,7 +444,7 @@
       <member refid="classQAccelPlot_1_1AxisTickPainter_1a51e2992527694413c9a8fa20e8e89d3e" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisTickPainter</scope><name>kMaximumTickCount</name></member>
       <member refid="classQAccelPlot_1_1AxisTickPainter_1a59cd16c0e4339baa05c739211b3b0e02" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisTickPainter</scope><name>MapToPosition</name></member>
       <member refid="classQAccelPlot_1_1AxisTickPainter_1acd9fc3813a7ab9d4a2e391e523d27cec" prot="private" virt="non-virtual"><scope>QAccelPlot::AxisTickPainter</scope><name>paintSubtick</name></member>
-      <member refid="classQAccelPlot_1_1AxisTickPainter_1a8d6b6ad233c09a08397023116bbd1a1b" prot="private" virt="non-virtual"><scope>QAccelPlot::AxisTickPainter</scope><name>paintTick</name></member>
+      <member refid="classQAccelPlot_1_1AxisTickPainter_1ade3e9c24469e1dd881ac69fc0b94e0c8" prot="private" virt="non-virtual"><scope>QAccelPlot::AxisTickPainter</scope><name>paintTick</name></member>
       <member refid="classQAccelPlot_1_1AxisTickPainter_1ac1c0a474b369ec774d8e969ce16b91a0" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisTickPainter</scope><name>paintTicks</name></member>
       <member refid="classQAccelPlot_1_1AxisTickPainter_1a751fe3b2e15d07d65aee1d53cbe7e8f7" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisTickPainter</scope><name>rotatedTickLabelSize</name></member>
       <member refid="classQAccelPlot_1_1AxisTickPainter_1a51a073feeab54964b7384724777edfd4" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisTickPainter</scope><name>tickLabelSize</name></member>

@@ -43,6 +43,7 @@
 | namespace | [**MarkerShapeNS**](namespaceQAccelPlot_1_1MarkerShapeNS.md) <br>_Namespace exposing the_ `MarkerShape` _enum to QML._ |
 | namespace | [**NanGapModeNS**](namespaceQAccelPlot_1_1NanGapModeNS.md) <br>_Namespace exposing the_ `NanGapMode` _enum to QML._ |
 | namespace | [**StepModeNS**](namespaceQAccelPlot_1_1StepModeNS.md) <br>_Namespace exposing the_ `StepMode` _enum to QML._ |
+| namespace | [**TickPlacementNS**](namespaceQAccelPlot_1_1TickPlacementNS.md) <br>_Namespace exposing the_ `TickPlacement` _enum to QML._ |
 
 
 ## Classes
@@ -171,6 +172,7 @@
 | typedef [**MarkerShapeNS::Shape**](namespaceQAccelPlot_1_1MarkerShapeNS.md#enum-shape) | [**MarkerShape**](#typedef-markershape)  <br> |
 | typedef [**NanGapModeNS::Mode**](namespaceQAccelPlot_1_1NanGapModeNS.md#enum-mode) | [**NanGapMode**](#typedef-nangapmode)  <br> |
 | typedef [**StepModeNS::Mode**](namespaceQAccelPlot_1_1StepModeNS.md#enum-mode) | [**StepMode**](#typedef-stepmode)  <br> |
+| typedef [**TickPlacementNS::Mode**](namespaceQAccelPlot_1_1TickPlacementNS.md#enum-mode) | [**TickPlacement**](#typedef-tickplacement)  <br> |
 
 
 
@@ -287,6 +289,20 @@ using QAccelPlot::NanGapMode =  NanGapModeNS::Mode;
 
 ```C++
 using QAccelPlot::StepMode =  StepModeNS::Mode;
+```
+
+
+
+
+<hr>
+
+
+
+
+### typedef TickPlacement {#typedef-tickplacement}
+
+```C++
+using QAccelPlot::TickPlacement =  TickPlacementNS::Mode;
 ```
 
 

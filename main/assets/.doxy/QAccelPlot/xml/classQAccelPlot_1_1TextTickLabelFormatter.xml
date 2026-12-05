@@ -199,13 +199,18 @@
     </collaborationgraph>
     <location file="QAccelPlot/src/QAccelPlot/formatters/TextTickLabelFormatter.hpp" line="21" column="1" bodyfile="QAccelPlot/src/QAccelPlot/formatters/TextTickLabelFormatter.hpp" bodystart="21" bodyend="50"/>
     <listofallmembers>
+      <member refid="classQAccelPlot_1_1TickLabelFormatter_1a45b497ae4b2e837d71be754ddb1c4b48" prot="public" virt="non-virtual"><scope>QAccelPlot::TextTickLabelFormatter</scope><name>decimals</name></member>
+      <member refid="classQAccelPlot_1_1TickLabelFormatter_1abd2df6d27023f7848e0f2ce6e0a91c3d" prot="public" virt="non-virtual"><scope>QAccelPlot::TextTickLabelFormatter</scope><name>decimals</name></member>
+      <member refid="classQAccelPlot_1_1TickLabelFormatter_1ab84cb0e11e8688abb1b9ea0853329af3" prot="public" virt="non-virtual"><scope>QAccelPlot::TextTickLabelFormatter</scope><name>decimalsChanged</name></member>
       <member refid="classQAccelPlot_1_1TextTickLabelFormatter_1a383f71783d6e3052200b1f01087362a2" prot="protected" virt="virtual"><scope>QAccelPlot::TextTickLabelFormatter</scope><name>doFormat</name></member>
       <member refid="classQAccelPlot_1_1TickLabelFormatter_1a0d9e566d8c97dab3c8b506b45dea4597" prot="protected" virt="virtual"><scope>QAccelPlot::TextTickLabelFormatter</scope><name>doFormatLogTick</name></member>
+      <member refid="classQAccelPlot_1_1TickLabelFormatter_1a47065bd52aa920201f4f9fc6232c594d" prot="protected" virt="virtual"><scope>QAccelPlot::TextTickLabelFormatter</scope><name>doFormatTick</name></member>
       <member refid="classQAccelPlot_1_1TickLabelFormatter_1a3512cdcba04bad33cde1b19b39763836" prot="protected" virt="virtual"><scope>QAccelPlot::TextTickLabelFormatter</scope><name>doFormatTicks</name></member>
       <member refid="classQAccelPlot_1_1TickLabelFormatter_1a15931b05bfc44d8b9d5454666d22954e" prot="protected" virt="virtual"><scope>QAccelPlot::TextTickLabelFormatter</scope><name>doFormatValue</name></member>
       <member refid="classQAccelPlot_1_1TickLabelFormatter_1a917283d2336c53aefad3317824c48083" prot="public" virt="non-virtual"><scope>QAccelPlot::TextTickLabelFormatter</scope><name>format</name></member>
       <member refid="classQAccelPlot_1_1TickLabelFormatter_1a958ae780917a92606338ba702984b9cf" prot="public" virt="non-virtual"><scope>QAccelPlot::TextTickLabelFormatter</scope><name>formatChanged</name></member>
       <member refid="classQAccelPlot_1_1TickLabelFormatter_1a0831ef9f994c099050754469340637e9" prot="public" virt="non-virtual"><scope>QAccelPlot::TextTickLabelFormatter</scope><name>formatLogTick</name></member>
+      <member refid="classQAccelPlot_1_1TickLabelFormatter_1a7360092b7ea9c9a1740231a7930fd45c" prot="protected" virt="non-virtual"><scope>QAccelPlot::TextTickLabelFormatter</scope><name>formatTick</name></member>
       <member refid="classQAccelPlot_1_1TickLabelFormatter_1a5f11efa4dc85ff82cdcb1427fb195c11" prot="public" virt="non-virtual"><scope>QAccelPlot::TextTickLabelFormatter</scope><name>formatTicks</name></member>
       <member refid="classQAccelPlot_1_1TickLabelFormatter_1a6a25a95c04ad70d231dc405302988390" prot="public" virt="non-virtual"><scope>QAccelPlot::TextTickLabelFormatter</scope><name>formatValue</name></member>
       <member refid="classQAccelPlot_1_1TextTickLabelFormatter_1afbf71434f34d43e806188b5879a84e6f" prot="public" virt="non-virtual"><scope>QAccelPlot::TextTickLabelFormatter</scope><name>labels</name></member>
@@ -213,6 +218,8 @@
       <member refid="classQAccelPlot_1_1TextTickLabelFormatter_1a8d0fee90430c3dc86d161a4d88a6fd4d" prot="private" virt="non-virtual"><scope>QAccelPlot::TextTickLabelFormatter</scope><name>labels_</name></member>
       <member refid="classQAccelPlot_1_1TextTickLabelFormatter_1abba8b5071ec769f69a69d97aaf26d3b3" prot="public" virt="non-virtual"><scope>QAccelPlot::TextTickLabelFormatter</scope><name>labelsChanged</name></member>
       <member refid="classQAccelPlot_1_1TextTickLabelFormatter_1ab9573a84e54e9aff72972c7ce8901a61" prot="public" virt="virtual"><scope>QAccelPlot::TextTickLabelFormatter</scope><name>minimumTickStep</name></member>
+      <member refid="classQAccelPlot_1_1TickLabelFormatter_1ada9d65933313d2f896362f39c76c4c5f" prot="public" virt="non-virtual"><scope>QAccelPlot::TextTickLabelFormatter</scope><name>resetDecimals</name></member>
+      <member refid="classQAccelPlot_1_1TickLabelFormatter_1a7b0f21ceb5a86ca859f5a89a2949ac0d" prot="public" virt="non-virtual"><scope>QAccelPlot::TextTickLabelFormatter</scope><name>setDecimals</name></member>
       <member refid="classQAccelPlot_1_1TextTickLabelFormatter_1a96c422a8061ebfc9a0f9791efcc7d932" prot="public" virt="non-virtual"><scope>QAccelPlot::TextTickLabelFormatter</scope><name>setLabels</name></member>
       <member refid="classQAccelPlot_1_1TickLabelFormatter_1a1d838ad53d9751fc656b24b6c5e9df9a" prot="public" virt="non-virtual"><scope>QAccelPlot::TextTickLabelFormatter</scope><name>setTickLabel</name></member>
       <member refid="classQAccelPlot_1_1TextTickLabelFormatter_1ac97f454067d83fe6260130863f69e7f2" prot="public" virt="non-virtual"><scope>QAccelPlot::TextTickLabelFormatter</scope><name>TextTickLabelFormatter</name></member>

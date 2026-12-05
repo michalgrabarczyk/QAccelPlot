@@ -35,14 +35,31 @@
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicks.hpp" line="17" column="13" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicks.hpp" bodystart="17" bodyend="-1"/>
       </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1AxisTick_1aade3ab5dc24fac72f17c1dc8083c322f" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool QAccelPlot::AxisTick::bound</definition>
+        <argsstring></argsstring>
+        <name>bound</name>
+        <qualifiedname>QAccelPlot::AxisTick::bound</qualifiedname>
+        <initializer>{false}</initializer>
+        <briefdescription>
+<para>Whether the tick is a bound tick, at a viewport bound, whose label is aligned inward. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicks.hpp" line="18" column="10" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicks.hpp" bodystart="18" bodyend="18"/>
+      </memberdef>
     </sectiondef>
     <briefdescription>
 <para>A single major tick: its data-space value and its formatted label. </para>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicks.hpp" line="15" column="1" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicks.hpp" bodystart="15" bodyend="18"/>
+    <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicks.hpp" line="15" column="1" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicks.hpp" bodystart="15" bodyend="19"/>
     <listofallmembers>
+      <member refid="structQAccelPlot_1_1AxisTick_1aade3ab5dc24fac72f17c1dc8083c322f" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisTick</scope><name>bound</name></member>
       <member refid="structQAccelPlot_1_1AxisTick_1a9bfae2ed141def0ccaf6fa3363606335" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisTick</scope><name>label</name></member>
       <member refid="structQAccelPlot_1_1AxisTick_1a4e47202bf027684fe9f1b32598c7af2d" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisTick</scope><name>value</name></member>
     </listofallmembers>

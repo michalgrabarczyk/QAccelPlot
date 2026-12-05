@@ -1427,6 +1427,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#public-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Public Functions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#public-attributes-documentation" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1437,6 +1448,17 @@
   
     <nav class="md-nav" aria-label="Public Attributes Documentation">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#variable-bounds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable bounds
+      
+    </span>
+  </a>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#variable-logscale" class="md-nav__link">
@@ -1498,6 +1520,45 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#public-functions-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Public Functions Documentation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Public Functions Documentation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#function-isbound" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function isBound
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-ispoweroften" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function isPowerOfTen
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1531,12 +1592,16 @@
 </thead>
 <tbody>
 <tr>
+<td style="text-align: right;">QList&lt; bool &gt;</td>
+<td style="text-align: left;"><a href="#variable-bounds"><strong>bounds</strong></a>  <br><em>Whether each value is a bound tick, at a viewport bound, in the same order as</em> <code>values</code> <em>.</em></td>
+</tr>
+<tr>
 <td style="text-align: right;">bool</td>
-<td style="text-align: left;"><a href="#variable-logscale"><strong>logScale</strong></a>   = <code>{false}</code><br><em>Whether the values were placed at powers of ten.</em></td>
+<td style="text-align: left;"><a href="#variable-logscale"><strong>logScale</strong></a>   = <code>{false}</code><br><em>Whether the ticks are on a logarithmic axis, whose round-value ticks sit at powers of ten.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">qreal</td>
-<td style="text-align: left;"><a href="#variable-step"><strong>step</strong></a>   = <code>{0.0}</code><br><em>Major tick step on a linear scale; 0 on a logarithmic scale.</em></td>
+<td style="text-align: left;"><a href="#variable-step"><strong>step</strong></a>   = <code>{0.0}</code><br><em>Major tick step on a linear scale; 0 on a logarithmic axis.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">QList&lt; qreal &gt;</td>
@@ -1552,34 +1617,77 @@
 </tr>
 </tbody>
 </table>
+<h2 id="public-functions">Public Functions<a class="headerlink" href="#public-functions" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Type</th>
+<th style="text-align: left;">Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">bool</td>
+<td style="text-align: left;"><a href="#function-isbound"><strong>isBound</strong></a> (qsizetype index) const<br><em>Returns whether the value at</em> <em>index</em> <em>is a bound tick.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">bool</td>
+<td style="text-align: left;"><a href="#function-ispoweroften"><strong>isPowerOfTen</strong></a> (qsizetype index) const<br><em>Returns whether the value at</em> <em>index</em> <em>is labeled as a power of ten: a round-value tick on a logarithmic scale.</em></td>
+</tr>
+</tbody>
+</table>
 <h2 id="public-attributes-documentation">Public Attributes Documentation<a class="headerlink" href="#public-attributes-documentation" title="Permanent link">&para;</a></h2>
-<h3 id="variable-logscale">variable logScale<a class="headerlink" href="#variable-logscale" title="Permanent link">&para;</a></h3>
-<p><em>Whether the values were placed at powers of ten.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">TickSet</span><span class="o">::</span><span class="n">logScale</span><span class="p">;</span>
+<h3 id="variable-bounds">variable bounds<a class="headerlink" href="#variable-bounds" title="Permanent link">&para;</a></h3>
+<p><em>Whether each value is a bound tick, at a viewport bound, in the same order as</em> <code>values</code> <em>.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">QList</span><span class="o">&lt;</span><span class="kt">bool</span><span class="o">&gt;</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">TickSet</span><span class="o">::</span><span class="n">bounds</span><span class="p">;</span>
 </code></pre></div></p>
+<p>May be empty or shorter than <code>values</code>; a missing entry is a round-value tick. On a linear axis with bound ticks, all labels share one step, finer than <code>step:</code> a thousandth of the visible span, rounded up to a power of ten. On a logarithmic axis, each bound label shows at least three significant digits of its own value. </p>
+<hr>
+
+<h3 id="variable-logscale">variable logScale<a class="headerlink" href="#variable-logscale" title="Permanent link">&para;</a></h3>
+<p><em>Whether the ticks are on a logarithmic axis, whose round-value ticks sit at powers of ten.</em> 
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">TickSet</span><span class="o">::</span><span class="n">logScale</span><span class="p">;</span>
+</code></pre></div></p>
+<p>Bound ticks, marked in <code>bounds</code>, are plain numbers on either scale. </p>
 <hr>
 
 <h3 id="variable-step">variable step<a class="headerlink" href="#variable-step" title="Permanent link">&para;</a></h3>
-<p><em>Major tick step on a linear scale; 0 on a logarithmic scale.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">TickSet</span><span class="o">::</span><span class="n">step</span><span class="p">;</span>
+<p><em>Major tick step on a linear scale; 0 on a logarithmic axis.</em> 
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">TickSet</span><span class="o">::</span><span class="n">step</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="variable-values">variable values<a class="headerlink" href="#variable-values" title="Permanent link">&para;</a></h3>
 <p><em>Data-space values of the visible major ticks, in ascending order.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">QList</span><span class="o">&lt;</span><span class="n">qreal</span><span class="o">&gt;</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">TickSet</span><span class="o">::</span><span class="n">values</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">QList</span><span class="o">&lt;</span><span class="n">qreal</span><span class="o">&gt;</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">TickSet</span><span class="o">::</span><span class="n">values</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="variable-viewportmax">variable viewportMax<a class="headerlink" href="#variable-viewportmax" title="Permanent link">&para;</a></h3>
 <p><em>Upper bound of the visible range.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">TickSet</span><span class="o">::</span><span class="n">viewportMax</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">TickSet</span><span class="o">::</span><span class="n">viewportMax</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="variable-viewportmin">variable viewportMin<a class="headerlink" href="#variable-viewportmin" title="Permanent link">&para;</a></h3>
 <p><em>Lower bound of the visible range.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">TickSet</span><span class="o">::</span><span class="n">viewportMin</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">TickSet</span><span class="o">::</span><span class="n">viewportMin</span><span class="p">;</span>
+</code></pre></div></p>
+<hr>
+<h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
+<h3 id="function-isbound">function isBound<a class="headerlink" href="#function-isbound" title="Permanent link">&para;</a></h3>
+<p><em>Returns whether the value at</em> <em>index</em> <em>is a bound tick.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">TickSet</span><span class="o">::</span><span class="n">isBound</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="n">qsizetype</span><span class="w"> </span><span class="n">index</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+</code></pre></div></p>
+<hr>
+
+<h3 id="function-ispoweroften">function isPowerOfTen<a class="headerlink" href="#function-ispoweroften" title="Permanent link">&para;</a></h3>
+<p><em>Returns whether the value at</em> <em>index</em> <em>is labeled as a power of ten: a round-value tick on a logarithmic scale.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">TickSet</span><span class="o">::</span><span class="n">isPowerOfTen</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="n">qsizetype</span><span class="w"> </span><span class="n">index</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 

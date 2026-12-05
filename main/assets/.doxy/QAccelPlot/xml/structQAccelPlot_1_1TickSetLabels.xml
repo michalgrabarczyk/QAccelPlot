@@ -17,7 +17,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/TickLabelFormatter.hpp" line="33" column="17" bodyfile="QAccelPlot/src/QAccelPlot/formatters/TickLabelFormatter.hpp" bodystart="33" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/TickLabelFormatter.hpp" line="49" column="17" bodyfile="QAccelPlot/src/QAccelPlot/formatters/TickLabelFormatter.hpp" bodystart="49" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structQAccelPlot_1_1TickSetLabels_1ad6a10b9c5c8e0312490ac926e23cd530" prot="public" static="no" mutable="no">
         <type>QString</type>
@@ -32,7 +32,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/TickLabelFormatter.hpp" line="34" column="13" bodyfile="QAccelPlot/src/QAccelPlot/formatters/TickLabelFormatter.hpp" bodystart="34" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/TickLabelFormatter.hpp" line="50" column="13" bodyfile="QAccelPlot/src/QAccelPlot/formatters/TickLabelFormatter.hpp" bodystart="50" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structQAccelPlot_1_1TickSetLabels_1aaa515314ee59f15d06becb78244bc411" prot="public" static="no" mutable="no">
         <type><ref refid="structQAccelPlot_1_1TickSetFormat" kindref="compound">TickSetFormat</ref></type>
@@ -47,7 +47,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/TickLabelFormatter.hpp" line="35" column="19" bodyfile="QAccelPlot/src/QAccelPlot/formatters/TickLabelFormatter.hpp" bodystart="35" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/TickLabelFormatter.hpp" line="51" column="19" bodyfile="QAccelPlot/src/QAccelPlot/formatters/TickLabelFormatter.hpp" bodystart="51" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -68,7 +68,7 @@
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="QAccelPlot/src/QAccelPlot/formatters/TickLabelFormatter.hpp" line="32" column="1" bodyfile="QAccelPlot/src/QAccelPlot/formatters/TickLabelFormatter.hpp" bodystart="32" bodyend="36"/>
+    <location file="QAccelPlot/src/QAccelPlot/formatters/TickLabelFormatter.hpp" line="48" column="1" bodyfile="QAccelPlot/src/QAccelPlot/formatters/TickLabelFormatter.hpp" bodystart="48" bodyend="52"/>
     <listofallmembers>
       <member refid="structQAccelPlot_1_1TickSetLabels_1aaa515314ee59f15d06becb78244bc411" prot="public" virt="non-virtual"><scope>QAccelPlot::TickSetLabels</scope><name>format</name></member>
       <member refid="structQAccelPlot_1_1TickSetLabels_1a8b09ec4375ca40ae7367ed9cb590eab5" prot="public" virt="non-virtual"><scope>QAccelPlot::TickSetLabels</scope><name>labels</name></member>

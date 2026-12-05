@@ -26,6 +26,21 @@
 
 namespace QAccelPlot {
 
+namespace TickPlacementNS {
+Q_NAMESPACE
+QML_NAMED_ELEMENT(TickPlacement)
+
+
+enum class Mode {
+    RoundValues,          
+    Bounds,               
+    RoundValuesAndBounds, 
+};
+Q_ENUM_NS(Mode)
+} // namespace TickPlacementNS
+
+using TickPlacement = TickPlacementNS::Mode;
+
 class AxisTicker : public QObject {
     Q_OBJECT
     QML_ANONYMOUS
@@ -33,6 +48,7 @@ class AxisTicker : public QObject {
     Q_PROPERTY(QColor tickLabelColor READ tickLabelColor WRITE setTickLabelColor RESET resetTickLabelColor NOTIFY tickLabelColorChanged)
     Q_PROPERTY(int tickCount READ tickCount WRITE setTickCount NOTIFY tickCountChanged)
     Q_PROPERTY(int subtickCount READ subtickCount WRITE setSubtickCount NOTIFY subtickCountChanged)
+    Q_PROPERTY(TickPlacement tickPlacement READ tickPlacement WRITE setTickPlacement NOTIFY tickPlacementChanged)
     Q_PROPERTY(qreal tickLength READ tickLength WRITE setTickLength NOTIFY tickLengthChanged)
     Q_PROPERTY(qreal subtickLength READ subtickLength WRITE setSubtickLength NOTIFY subtickLengthChanged)
     Q_PROPERTY(qreal tickLengthIn READ tickLengthIn WRITE setTickLengthIn NOTIFY tickLengthInChanged)
@@ -63,6 +79,9 @@ public:
 
     int subtickCount() const;
     void setSubtickCount(int count);
+
+    TickPlacement tickPlacement() const;
+    void setTickPlacement(TickPlacement placement);
 
     qreal tickLength() const;
     void setTickLength(qreal length);
@@ -109,6 +128,7 @@ signals:
     void tickLabelColorChanged();
     void tickCountChanged();
     void subtickCountChanged();
+    void tickPlacementChanged();
     void tickLengthChanged();
     void subtickLengthChanged();
     void tickLengthInChanged();
@@ -129,6 +149,7 @@ private:
     Internal::ResettableValue<QColor> tickLabelColor_{tickColor_};
     int tickCount_{5};
     int subtickCount_{10};
+    TickPlacement tickPlacement_{TickPlacement::RoundValues};
     qreal tickLengthIn_{8.0};
     qreal tickLengthOut_{8.0};
     qreal subtickLengthIn_{4.0};

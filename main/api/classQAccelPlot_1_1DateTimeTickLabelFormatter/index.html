@@ -1720,6 +1720,10 @@
 </thead>
 <tbody>
 <tr>
+<td style="text-align: right;">property int</td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1TickLabelFormatter/#property-decimals-12"><strong>decimals</strong></a>  <br><em>Number of decimal places of the tick labels, counted in the displayed unit. Default: automatic, matched to the tick step.</em></td>
+</tr>
+<tr>
 <td style="text-align: right;">property QML_ANONYMOUSQJSValue</td>
 <td style="text-align: left;"><a href="../classQAccelPlot_1_1TickLabelFormatter/#property-ticklabel-12"><strong>tickLabel</strong></a>  <br><em>Optional JavaScript callback</em> <code>function(value, tickStep)</code> <em>that overrides</em><code>doFormat()</code> <em>.</em></td>
 </tr>
@@ -1750,6 +1754,10 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td style="text-align: right;">signal void</td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1TickLabelFormatter/#signal-decimalschanged"><strong>decimalsChanged</strong></a>  <br><em>Emitted when the decimals property changes.</em></td>
+</tr>
 <tr>
 <td style="text-align: right;">signal void</td>
 <td style="text-align: left;"><a href="../classQAccelPlot_1_1TickLabelFormatter/#signal-formatchanged"><strong>formatChanged</strong></a>  <br><em>Emitted whenever a property that affects formatted output changes.</em></td>
@@ -1798,6 +1806,10 @@
 <td style="text-align: left;"><a href="../classQAccelPlot_1_1TickLabelFormatter/#function-ticklabelformatter"><strong>TickLabelFormatter</strong></a> (QObject * parent=nullptr) <br><em>Constructs an</em> <a href="../classQAccelPlot_1_1TickLabelFormatter/"><em><strong>TickLabelFormatter</strong></em></a> <em>with the given__parent</em> <em>.</em></td>
 </tr>
 <tr>
+<td style="text-align: right;">int</td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1TickLabelFormatter/#function-decimals-22"><strong>decimals</strong></a> () const<br><em>Returns the number of decimal places of the tick labels, or</em> <code>-1</code> <em>while automatic.</em></td>
+</tr>
+<tr>
 <td style="text-align: right;">QString</td>
 <td style="text-align: left;"><a href="../classQAccelPlot_1_1TickLabelFormatter/#function-format"><strong>format</strong></a> (qreal value, qreal tickStep) const<br><em>Returns the display string for</em> <em>value</em> <em>at the given__tickStep</em> <em>.</em></td>
 </tr>
@@ -1816,6 +1828,14 @@
 <tr>
 <td style="text-align: right;">virtual qreal</td>
 <td style="text-align: left;"><a href="../classQAccelPlot_1_1TickLabelFormatter/#function-minimumtickstep"><strong>minimumTickStep</strong></a> () const<br><em>Returns the smallest major tick step a linear axis may use with this formatter.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1TickLabelFormatter/#function-resetdecimals"><strong>resetDecimals</strong></a> () <br><em>Restores automatic decimals, matched to the tick step.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1TickLabelFormatter/#function-setdecimals"><strong>setDecimals</strong></a> (int decimals) <br><em>Sets the number of decimal places of the tick labels to</em> <em>decimals</em> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
@@ -1861,12 +1881,20 @@
 <td style="text-align: left;"><a href="../classQAccelPlot_1_1TickLabelFormatter/#function-doformatlogtick"><strong>doFormatLogTick</strong></a> (qreal value) const<br><em>Subclass entry point for log-scale major ticks — returns the label for</em> <em>value</em> <em>.</em></td>
 </tr>
 <tr>
+<td style="text-align: right;">virtual QString</td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1TickLabelFormatter/#function-doformattick"><strong>doFormatTick</strong></a> (qreal value, qreal tickStep) const<br><em>Subclass entry point for a major tick label — returns the label for</em> <em>value</em> <em>at__tickStep</em> <em>.</em></td>
+</tr>
+<tr>
 <td style="text-align: right;">virtual <a href="../structQAccelPlot_1_1TickSetLabels/"><strong>TickSetLabels</strong></a></td>
 <td style="text-align: left;"><a href="../classQAccelPlot_1_1TickLabelFormatter/#function-doformatticks"><strong>doFormatTicks</strong></a> (const <a href="../structQAccelPlot_1_1TickSet/"><strong>TickSet</strong></a> &amp; tickSet) const<br><em>Subclass entry point for a whole tick set — returns its tick labels and unit text.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">virtual QString</td>
 <td style="text-align: left;"><a href="../classQAccelPlot_1_1TickLabelFormatter/#function-doformatvalue"><strong>doFormatValue</strong></a> (qreal value, qreal resolution, const <a href="../structQAccelPlot_1_1TickSetFormat/"><strong>TickSetFormat</strong></a> &amp; tickSetFormat) const<br><em>Subclass entry point for readouts — returns the text for</em> <em>value</em> <em>at__resolution</em> <em>.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">QString</td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1TickLabelFormatter/#function-formattick"><strong>formatTick</strong></a> (qreal value, qreal tickStep) const<br><em>Returns the label for a major tick at</em> <em>value</em> <em>with__tickStep</em> <em>, the step its label resolves to.</em></td>
 </tr>
 </tbody>
 </table>

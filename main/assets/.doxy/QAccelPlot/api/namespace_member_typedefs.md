@@ -23,5 +23,10 @@
 * **StepMode** ([**QAccelPlot**](namespaceQAccelPlot.md))
 
 
+## t
+
+* **TickPlacement** ([**QAccelPlot**](namespaceQAccelPlot.md))
+
+
 
 

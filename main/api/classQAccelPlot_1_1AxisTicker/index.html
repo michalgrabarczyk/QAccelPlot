@@ -1659,6 +1659,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#property-tickplacement-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        property tickPlacement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#property-tickwidth-12" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1867,6 +1878,17 @@
     <span class="md-ellipsis">
       
         signal tickLengthOutChanged
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#signal-tickplacementchanged" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        signal tickPlacementChanged
       
     </span>
   </a>
@@ -2111,6 +2133,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#function-settickplacement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function setTickPlacement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#function-settickwidth" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2298,6 +2331,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#function-tickplacement-22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function tickPlacement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#function-tickwidth-22" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2418,6 +2462,10 @@
 <td style="text-align: left;"><a href="./#property-ticklengthout-12"><strong>tickLengthOut</strong></a>  <br><em>Length in pixels of the portion of a major tick that extends outside the plot area. Default: 8.</em></td>
 </tr>
 <tr>
+<td style="text-align: right;">property <a href="../namespaceQAccelPlot_1_1TickPlacementNS/#enum-mode"><strong>TickPlacement</strong></a></td>
+<td style="text-align: left;"><a href="./#property-tickplacement-12"><strong>tickPlacement</strong></a>  <br><em>Where the labeled major ticks go. Default:</em> <code>TickPlacement.RoundValues</code> <em>.</em></td>
+</tr>
+<tr>
 <td style="text-align: right;">property qreal</td>
 <td style="text-align: left;"><a href="./#property-tickwidth-12"><strong>tickWidth</strong></a>  <br><em>Width in pixels of major tick mark lines. Default: 2.</em></td>
 </tr>
@@ -2499,6 +2547,10 @@
 <tr>
 <td style="text-align: right;">signal void</td>
 <td style="text-align: left;"><a href="./#signal-ticklengthoutchanged"><strong>tickLengthOutChanged</strong></a>  <br><em>Emitted when the tickLengthOut property changes.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">signal void</td>
+<td style="text-align: left;"><a href="./#signal-tickplacementchanged"><strong>tickPlacementChanged</strong></a>  <br><em>Emitted when the tickPlacement property changes.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">signal void</td>
@@ -2593,6 +2645,10 @@
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="#function-settickplacement"><strong>setTickPlacement</strong></a> (<a href="../namespaceQAccelPlot_1_1TickPlacementNS/#enum-mode"><strong>TickPlacement</strong></a> placement) <br><em>Sets where the labeled major ticks go to</em> <em>placement</em> <em>.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">void</td>
 <td style="text-align: left;"><a href="#function-settickwidth"><strong>setTickWidth</strong></a> (qreal width) <br><em>Sets the major tick line width to</em> <em>width</em> <em>.</em></td>
 </tr>
 <tr>
@@ -2658,6 +2714,10 @@
 <tr>
 <td style="text-align: right;">qreal</td>
 <td style="text-align: left;"><a href="#function-ticklengthout-22"><strong>tickLengthOut</strong></a> () const<br><em>Returns the outward major tick length.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="../namespaceQAccelPlot_1_1TickPlacementNS/#enum-mode"><strong>TickPlacement</strong></a></td>
+<td style="text-align: left;"><a href="#function-tickplacement-22"><strong>tickPlacement</strong></a> () const<br><em>Returns where the labeled major ticks go.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">qreal</td>
@@ -2766,375 +2826,402 @@
 </code></pre></div></p>
 <hr>
 
+<h3 id="property-tickplacement-12">property tickPlacement<a class="headerlink" href="#property-tickplacement-12" title="Permanent link">&para;</a></h3>
+<p><em>Where the labeled major ticks go. Default:</em> <code>TickPlacement.RoundValues</code> <em>.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">TickPlacement</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">tickPlacement</span><span class="p">;</span>
+</code></pre></div></p>
+<p><code>TickPlacement.Bounds</code> labels only the lower and upper viewport bound and ignores <code>subtickCount</code>. On a linear axis a bound label resolves to a thousandth of the visible span, rounded up to a power of ten. On a logarithmic axis each bound label is a plain number with at least three significant digits of its own value. <code>TickPlacement.RoundValuesAndBounds</code> adds the two bound ticks to the round-value ticks and subticks; on a linear axis the round labels take the decimals of the bound labels, and a round label that would overlap a bound label is hidden. <a href="../classQAccelPlot_1_1Grid/"><strong>Grid</strong></a> lines stay at round values in every placement. </p>
+<hr>
+
 <h3 id="property-tickwidth-12">property tickWidth<a class="headerlink" href="#property-tickwidth-12" title="Permanent link">&para;</a></h3>
 <p><em>Width in pixels of major tick mark lines. Default: 2.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">tickWidth</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">tickWidth</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 <h2 id="public-signals-documentation">Public Signals Documentation<a class="headerlink" href="#public-signals-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="signal-subtickcolorchanged">signal subtickColorChanged<a class="headerlink" href="#signal-subtickcolorchanged" title="Permanent link">&para;</a></h3>
 <p><em>Emitted when the subtickColor property changes.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">subtickColorChanged</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">subtickColorChanged</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="signal-subtickcountchanged">signal subtickCountChanged<a class="headerlink" href="#signal-subtickcountchanged" title="Permanent link">&para;</a></h3>
 <p><em>Emitted when the subtickCount property changes.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">subtickCountChanged</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">subtickCountChanged</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="signal-subticklengthchanged">signal subtickLengthChanged<a class="headerlink" href="#signal-subticklengthchanged" title="Permanent link">&para;</a></h3>
 <p><em>Emitted when the subtickLength convenience property changes.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">subtickLengthChanged</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">subtickLengthChanged</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="signal-subticklengthinchanged">signal subtickLengthInChanged<a class="headerlink" href="#signal-subticklengthinchanged" title="Permanent link">&para;</a></h3>
 <p><em>Emitted when the subtickLengthIn property changes.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">subtickLengthInChanged</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">subtickLengthInChanged</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="signal-subticklengthoutchanged">signal subtickLengthOutChanged<a class="headerlink" href="#signal-subticklengthoutchanged" title="Permanent link">&para;</a></h3>
 <p><em>Emitted when the subtickLengthOut property changes.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">subtickLengthOutChanged</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">subtickLengthOutChanged</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="signal-subtickwidthchanged">signal subtickWidthChanged<a class="headerlink" href="#signal-subtickwidthchanged" title="Permanent link">&para;</a></h3>
 <p><em>Emitted when the subtickWidth property changes.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">subtickWidthChanged</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">subtickWidthChanged</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="signal-tickcolorchanged">signal tickColorChanged<a class="headerlink" href="#signal-tickcolorchanged" title="Permanent link">&para;</a></h3>
 <p><em>Emitted when the tickColor property changes.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">tickColorChanged</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">tickColorChanged</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="signal-tickcountchanged">signal tickCountChanged<a class="headerlink" href="#signal-tickcountchanged" title="Permanent link">&para;</a></h3>
 <p><em>Emitted when the tickCount property changes.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">tickCountChanged</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">tickCountChanged</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="signal-ticklabelcolorchanged">signal tickLabelColorChanged<a class="headerlink" href="#signal-ticklabelcolorchanged" title="Permanent link">&para;</a></h3>
 <p><em>Emitted when the tickLabelColor property changes.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">tickLabelColorChanged</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">tickLabelColorChanged</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="signal-ticklabelfontchanged">signal tickLabelFontChanged<a class="headerlink" href="#signal-ticklabelfontchanged" title="Permanent link">&para;</a></h3>
 <p><em>Emitted when the tickLabelFont property changes.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">tickLabelFontChanged</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">tickLabelFontChanged</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="signal-ticklabelformatchanged">signal tickLabelFormatChanged<a class="headerlink" href="#signal-ticklabelformatchanged" title="Permanent link">&para;</a></h3>
 <p><em>Emitted when the current formatter's output configuration changes.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">tickLabelFormatChanged</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">tickLabelFormatChanged</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="signal-ticklabelformatterchanged">signal tickLabelFormatterChanged<a class="headerlink" href="#signal-ticklabelformatterchanged" title="Permanent link">&para;</a></h3>
 <p><em>Emitted when the tickLabelFormatter property changes.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">tickLabelFormatterChanged</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">tickLabelFormatterChanged</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="signal-ticklabelpaddingchanged">signal tickLabelPaddingChanged<a class="headerlink" href="#signal-ticklabelpaddingchanged" title="Permanent link">&para;</a></h3>
 <p><em>Emitted when the tickLabelPadding property changes.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">tickLabelPaddingChanged</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">tickLabelPaddingChanged</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="signal-ticklabelrotationchanged">signal tickLabelRotationChanged<a class="headerlink" href="#signal-ticklabelrotationchanged" title="Permanent link">&para;</a></h3>
 <p><em>Emitted when the tickLabelRotation property changes.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">tickLabelRotationChanged</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">tickLabelRotationChanged</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="signal-ticklengthchanged">signal tickLengthChanged<a class="headerlink" href="#signal-ticklengthchanged" title="Permanent link">&para;</a></h3>
 <p><em>Emitted when the tickLength convenience property changes.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">tickLengthChanged</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">tickLengthChanged</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="signal-ticklengthinchanged">signal tickLengthInChanged<a class="headerlink" href="#signal-ticklengthinchanged" title="Permanent link">&para;</a></h3>
 <p><em>Emitted when the tickLengthIn property changes.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">tickLengthInChanged</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">tickLengthInChanged</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="signal-ticklengthoutchanged">signal tickLengthOutChanged<a class="headerlink" href="#signal-ticklengthoutchanged" title="Permanent link">&para;</a></h3>
 <p><em>Emitted when the tickLengthOut property changes.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">tickLengthOutChanged</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">tickLengthOutChanged</span><span class="p">;</span>
+</code></pre></div></p>
+<hr>
+
+<h3 id="signal-tickplacementchanged">signal tickPlacementChanged<a class="headerlink" href="#signal-tickplacementchanged" title="Permanent link">&para;</a></h3>
+<p><em>Emitted when the tickPlacement property changes.</em> 
+<div class="highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">tickPlacementChanged</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="signal-tickwidthchanged">signal tickWidthChanged<a class="headerlink" href="#signal-tickwidthchanged" title="Permanent link">&para;</a></h3>
 <p><em>Emitted when the tickWidth property changes.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">tickWidthChanged</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">tickWidthChanged</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 <h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-axisticker">function AxisTicker<a class="headerlink" href="#function-axisticker" title="Permanent link">&para;</a></h3>
 <p><em>Constructs an</em> <a href="./"><em><strong>AxisTicker</strong></em></a> <em>with the given__parent</em> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="k">explicit</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">AxisTicker</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a><span class="w">    </span><span class="n">QObject</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">parent</span><span class="o">=</span><span class="nb">nullptr</span>
-<a id="__codelineno-35-3" name="__codelineno-35-3" href="#__codelineno-35-3"></a><span class="p">)</span><span class="w"> </span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a><span class="k">explicit</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">AxisTicker</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-37-2" name="__codelineno-37-2" href="#__codelineno-37-2"></a><span class="w">    </span><span class="n">QObject</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">parent</span><span class="o">=</span><span class="nb">nullptr</span>
+<a id="__codelineno-37-3" name="__codelineno-37-3" href="#__codelineno-37-3"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-resetticklabelcolor">function resetTickLabelColor<a class="headerlink" href="#function-resetticklabelcolor" title="Permanent link">&para;</a></h3>
 <p><em>Makes the tick-label color follow</em> <code>tickColor</code> <em>again.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">resetTickLabelColor</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">resetTickLabelColor</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-resetticklabelformatter">function resetTickLabelFormatter<a class="headerlink" href="#function-resetticklabelformatter" title="Permanent link">&para;</a></h3>
 <p><em>Restores the default tick label formatter.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">resetTickLabelFormatter</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">resetTickLabelFormatter</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-setsubtickcolor">function setSubtickColor<a class="headerlink" href="#function-setsubtickcolor" title="Permanent link">&para;</a></h3>
 <p><em>Sets the sub-tick color to</em> <em>c</em> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">setSubtickColor</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-38-2" name="__codelineno-38-2" href="#__codelineno-38-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QColor</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">c</span>
-<a id="__codelineno-38-3" name="__codelineno-38-3" href="#__codelineno-38-3"></a><span class="p">)</span><span class="w"> </span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">setSubtickColor</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-40-2" name="__codelineno-40-2" href="#__codelineno-40-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QColor</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">c</span>
+<a id="__codelineno-40-3" name="__codelineno-40-3" href="#__codelineno-40-3"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-setsubtickcount">function setSubtickCount<a class="headerlink" href="#function-setsubtickcount" title="Permanent link">&para;</a></h3>
 <p><em>Sets the sub-tick interval count to</em> <em>count</em> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">setSubtickCount</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-39-2" name="__codelineno-39-2" href="#__codelineno-39-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">count</span>
-<a id="__codelineno-39-3" name="__codelineno-39-3" href="#__codelineno-39-3"></a><span class="p">)</span><span class="w"> </span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">setSubtickCount</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-41-2" name="__codelineno-41-2" href="#__codelineno-41-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">count</span>
+<a id="__codelineno-41-3" name="__codelineno-41-3" href="#__codelineno-41-3"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-setsubticklength">function setSubtickLength<a class="headerlink" href="#function-setsubticklength" title="Permanent link">&para;</a></h3>
 <p><em>Sets both</em> <code>subtickLengthIn</code> <em>and</em><code>subtickLengthOut</code> <em>to__length</em> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">setSubtickLength</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-40-2" name="__codelineno-40-2" href="#__codelineno-40-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">length</span>
-<a id="__codelineno-40-3" name="__codelineno-40-3" href="#__codelineno-40-3"></a><span class="p">)</span><span class="w"> </span>
-</code></pre></div></p>
-<hr>
-
-<h3 id="function-setsubticklengthin">function setSubtickLengthIn<a class="headerlink" href="#function-setsubticklengthin" title="Permanent link">&para;</a></h3>
-<p><em>Sets the inward sub-tick length to</em> <em>length</em> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">setSubtickLengthIn</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-41-2" name="__codelineno-41-2" href="#__codelineno-41-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">length</span>
-<a id="__codelineno-41-3" name="__codelineno-41-3" href="#__codelineno-41-3"></a><span class="p">)</span><span class="w"> </span>
-</code></pre></div></p>
-<hr>
-
-<h3 id="function-setsubticklengthout">function setSubtickLengthOut<a class="headerlink" href="#function-setsubticklengthout" title="Permanent link">&para;</a></h3>
-<p><em>Sets the outward sub-tick length to</em> <em>length</em> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">setSubtickLengthOut</span><span class="w"> </span><span class="p">(</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">setSubtickLength</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-42-2" name="__codelineno-42-2" href="#__codelineno-42-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">length</span>
 <a id="__codelineno-42-3" name="__codelineno-42-3" href="#__codelineno-42-3"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
 <hr>
 
+<h3 id="function-setsubticklengthin">function setSubtickLengthIn<a class="headerlink" href="#function-setsubticklengthin" title="Permanent link">&para;</a></h3>
+<p><em>Sets the inward sub-tick length to</em> <em>length</em> <em>.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">setSubtickLengthIn</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-43-2" name="__codelineno-43-2" href="#__codelineno-43-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">length</span>
+<a id="__codelineno-43-3" name="__codelineno-43-3" href="#__codelineno-43-3"></a><span class="p">)</span><span class="w"> </span>
+</code></pre></div></p>
+<hr>
+
+<h3 id="function-setsubticklengthout">function setSubtickLengthOut<a class="headerlink" href="#function-setsubticklengthout" title="Permanent link">&para;</a></h3>
+<p><em>Sets the outward sub-tick length to</em> <em>length</em> <em>.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-44-1" name="__codelineno-44-1" href="#__codelineno-44-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">setSubtickLengthOut</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-44-2" name="__codelineno-44-2" href="#__codelineno-44-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">length</span>
+<a id="__codelineno-44-3" name="__codelineno-44-3" href="#__codelineno-44-3"></a><span class="p">)</span><span class="w"> </span>
+</code></pre></div></p>
+<hr>
+
 <h3 id="function-setsubtickwidth">function setSubtickWidth<a class="headerlink" href="#function-setsubtickwidth" title="Permanent link">&para;</a></h3>
 <p><em>Sets the sub-tick line width to</em> <em>width</em> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">setSubtickWidth</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-43-2" name="__codelineno-43-2" href="#__codelineno-43-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">width</span>
-<a id="__codelineno-43-3" name="__codelineno-43-3" href="#__codelineno-43-3"></a><span class="p">)</span><span class="w"> </span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">setSubtickWidth</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-45-2" name="__codelineno-45-2" href="#__codelineno-45-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">width</span>
+<a id="__codelineno-45-3" name="__codelineno-45-3" href="#__codelineno-45-3"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-settickcolor">function setTickColor<a class="headerlink" href="#function-settickcolor" title="Permanent link">&para;</a></h3>
 <p><em>Sets the major tick color to</em> <em>c</em> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-44-1" name="__codelineno-44-1" href="#__codelineno-44-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">setTickColor</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-44-2" name="__codelineno-44-2" href="#__codelineno-44-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QColor</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">c</span>
-<a id="__codelineno-44-3" name="__codelineno-44-3" href="#__codelineno-44-3"></a><span class="p">)</span><span class="w"> </span>
-</code></pre></div></p>
-<hr>
-
-<h3 id="function-settickcount">function setTickCount<a class="headerlink" href="#function-settickcount" title="Permanent link">&para;</a></h3>
-<p><em>Sets the target major tick count to</em> <em>count</em> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">setTickCount</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-45-2" name="__codelineno-45-2" href="#__codelineno-45-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">count</span>
-<a id="__codelineno-45-3" name="__codelineno-45-3" href="#__codelineno-45-3"></a><span class="p">)</span><span class="w"> </span>
-</code></pre></div></p>
-<hr>
-
-<h3 id="function-setticklabelcolor">function setTickLabelColor<a class="headerlink" href="#function-setticklabelcolor" title="Permanent link">&para;</a></h3>
-<p><em>Sets the tick-label color to</em> <em>c</em> <em>. An invalid color restores the</em><code>tickColor</code> <em>default.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-46-1" name="__codelineno-46-1" href="#__codelineno-46-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">setTickLabelColor</span><span class="w"> </span><span class="p">(</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-46-1" name="__codelineno-46-1" href="#__codelineno-46-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">setTickColor</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-46-2" name="__codelineno-46-2" href="#__codelineno-46-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QColor</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">c</span>
 <a id="__codelineno-46-3" name="__codelineno-46-3" href="#__codelineno-46-3"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
 <hr>
 
+<h3 id="function-settickcount">function setTickCount<a class="headerlink" href="#function-settickcount" title="Permanent link">&para;</a></h3>
+<p><em>Sets the target major tick count to</em> <em>count</em> <em>.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-47-1" name="__codelineno-47-1" href="#__codelineno-47-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">setTickCount</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-47-2" name="__codelineno-47-2" href="#__codelineno-47-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">count</span>
+<a id="__codelineno-47-3" name="__codelineno-47-3" href="#__codelineno-47-3"></a><span class="p">)</span><span class="w"> </span>
+</code></pre></div></p>
+<hr>
+
+<h3 id="function-setticklabelcolor">function setTickLabelColor<a class="headerlink" href="#function-setticklabelcolor" title="Permanent link">&para;</a></h3>
+<p><em>Sets the tick-label color to</em> <em>c</em> <em>. An invalid color restores the</em><code>tickColor</code> <em>default.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-48-1" name="__codelineno-48-1" href="#__codelineno-48-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">setTickLabelColor</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-48-2" name="__codelineno-48-2" href="#__codelineno-48-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QColor</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">c</span>
+<a id="__codelineno-48-3" name="__codelineno-48-3" href="#__codelineno-48-3"></a><span class="p">)</span><span class="w"> </span>
+</code></pre></div></p>
+<hr>
+
 <h3 id="function-setticklabelfont">function setTickLabelFont<a class="headerlink" href="#function-setticklabelfont" title="Permanent link">&para;</a></h3>
 <p><em>Sets the tick label font to</em> <em>f</em> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-47-1" name="__codelineno-47-1" href="#__codelineno-47-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">setTickLabelFont</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-47-2" name="__codelineno-47-2" href="#__codelineno-47-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QFont</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">f</span>
-<a id="__codelineno-47-3" name="__codelineno-47-3" href="#__codelineno-47-3"></a><span class="p">)</span><span class="w"> </span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-49-1" name="__codelineno-49-1" href="#__codelineno-49-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">setTickLabelFont</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-49-2" name="__codelineno-49-2" href="#__codelineno-49-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QFont</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">f</span>
+<a id="__codelineno-49-3" name="__codelineno-49-3" href="#__codelineno-49-3"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-setticklabelformatter">function setTickLabelFormatter<a class="headerlink" href="#function-setticklabelformatter" title="Permanent link">&para;</a></h3>
 <p><em>Sets the tick label formatter to</em> <em>formatter</em> <em>.</em><code>nullptr</code> <em>restores the default.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-48-1" name="__codelineno-48-1" href="#__codelineno-48-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">setTickLabelFormatter</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-48-2" name="__codelineno-48-2" href="#__codelineno-48-2"></a><span class="w">    </span><span class="n">TickLabelFormatter</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">formatter</span>
-<a id="__codelineno-48-3" name="__codelineno-48-3" href="#__codelineno-48-3"></a><span class="p">)</span><span class="w"> </span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-50-1" name="__codelineno-50-1" href="#__codelineno-50-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">setTickLabelFormatter</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-50-2" name="__codelineno-50-2" href="#__codelineno-50-2"></a><span class="w">    </span><span class="n">TickLabelFormatter</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">formatter</span>
+<a id="__codelineno-50-3" name="__codelineno-50-3" href="#__codelineno-50-3"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-setticklabelpadding">function setTickLabelPadding<a class="headerlink" href="#function-setticklabelpadding" title="Permanent link">&para;</a></h3>
 <p><em>Sets the tick label padding to</em> <em>padding</em> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-49-1" name="__codelineno-49-1" href="#__codelineno-49-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">setTickLabelPadding</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-49-2" name="__codelineno-49-2" href="#__codelineno-49-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">padding</span>
-<a id="__codelineno-49-3" name="__codelineno-49-3" href="#__codelineno-49-3"></a><span class="p">)</span><span class="w"> </span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-51-1" name="__codelineno-51-1" href="#__codelineno-51-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">setTickLabelPadding</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-51-2" name="__codelineno-51-2" href="#__codelineno-51-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">padding</span>
+<a id="__codelineno-51-3" name="__codelineno-51-3" href="#__codelineno-51-3"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-setticklabelrotation">function setTickLabelRotation<a class="headerlink" href="#function-setticklabelrotation" title="Permanent link">&para;</a></h3>
 <p><em>Sets the tick label rotation to</em> <em>rotation</em> <em>degrees.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-50-1" name="__codelineno-50-1" href="#__codelineno-50-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">setTickLabelRotation</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-50-2" name="__codelineno-50-2" href="#__codelineno-50-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">rotation</span>
-<a id="__codelineno-50-3" name="__codelineno-50-3" href="#__codelineno-50-3"></a><span class="p">)</span><span class="w"> </span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-52-1" name="__codelineno-52-1" href="#__codelineno-52-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">setTickLabelRotation</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-52-2" name="__codelineno-52-2" href="#__codelineno-52-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">rotation</span>
+<a id="__codelineno-52-3" name="__codelineno-52-3" href="#__codelineno-52-3"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-setticklength">function setTickLength<a class="headerlink" href="#function-setticklength" title="Permanent link">&para;</a></h3>
 <p><em>Sets both</em> <code>tickLengthIn</code> <em>and</em><code>tickLengthOut</code> <em>to__length</em> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-51-1" name="__codelineno-51-1" href="#__codelineno-51-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">setTickLength</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-51-2" name="__codelineno-51-2" href="#__codelineno-51-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">length</span>
-<a id="__codelineno-51-3" name="__codelineno-51-3" href="#__codelineno-51-3"></a><span class="p">)</span><span class="w"> </span>
-</code></pre></div></p>
-<hr>
-
-<h3 id="function-setticklengthin">function setTickLengthIn<a class="headerlink" href="#function-setticklengthin" title="Permanent link">&para;</a></h3>
-<p><em>Sets the inward major tick length to</em> <em>length</em> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-52-1" name="__codelineno-52-1" href="#__codelineno-52-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">setTickLengthIn</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-52-2" name="__codelineno-52-2" href="#__codelineno-52-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">length</span>
-<a id="__codelineno-52-3" name="__codelineno-52-3" href="#__codelineno-52-3"></a><span class="p">)</span><span class="w"> </span>
-</code></pre></div></p>
-<hr>
-
-<h3 id="function-setticklengthout">function setTickLengthOut<a class="headerlink" href="#function-setticklengthout" title="Permanent link">&para;</a></h3>
-<p><em>Sets the outward major tick length to</em> <em>length</em> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-53-1" name="__codelineno-53-1" href="#__codelineno-53-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">setTickLengthOut</span><span class="w"> </span><span class="p">(</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-53-1" name="__codelineno-53-1" href="#__codelineno-53-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">setTickLength</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-53-2" name="__codelineno-53-2" href="#__codelineno-53-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">length</span>
 <a id="__codelineno-53-3" name="__codelineno-53-3" href="#__codelineno-53-3"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
 <hr>
 
+<h3 id="function-setticklengthin">function setTickLengthIn<a class="headerlink" href="#function-setticklengthin" title="Permanent link">&para;</a></h3>
+<p><em>Sets the inward major tick length to</em> <em>length</em> <em>.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-54-1" name="__codelineno-54-1" href="#__codelineno-54-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">setTickLengthIn</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-54-2" name="__codelineno-54-2" href="#__codelineno-54-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">length</span>
+<a id="__codelineno-54-3" name="__codelineno-54-3" href="#__codelineno-54-3"></a><span class="p">)</span><span class="w"> </span>
+</code></pre></div></p>
+<hr>
+
+<h3 id="function-setticklengthout">function setTickLengthOut<a class="headerlink" href="#function-setticklengthout" title="Permanent link">&para;</a></h3>
+<p><em>Sets the outward major tick length to</em> <em>length</em> <em>.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-55-1" name="__codelineno-55-1" href="#__codelineno-55-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">setTickLengthOut</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-55-2" name="__codelineno-55-2" href="#__codelineno-55-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">length</span>
+<a id="__codelineno-55-3" name="__codelineno-55-3" href="#__codelineno-55-3"></a><span class="p">)</span><span class="w"> </span>
+</code></pre></div></p>
+<hr>
+
+<h3 id="function-settickplacement">function setTickPlacement<a class="headerlink" href="#function-settickplacement" title="Permanent link">&para;</a></h3>
+<p><em>Sets where the labeled major ticks go to</em> <em>placement</em> <em>.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-56-1" name="__codelineno-56-1" href="#__codelineno-56-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">setTickPlacement</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-56-2" name="__codelineno-56-2" href="#__codelineno-56-2"></a><span class="w">    </span><span class="n">TickPlacement</span><span class="w"> </span><span class="n">placement</span>
+<a id="__codelineno-56-3" name="__codelineno-56-3" href="#__codelineno-56-3"></a><span class="p">)</span><span class="w"> </span>
+</code></pre></div></p>
+<hr>
+
 <h3 id="function-settickwidth">function setTickWidth<a class="headerlink" href="#function-settickwidth" title="Permanent link">&para;</a></h3>
 <p><em>Sets the major tick line width to</em> <em>width</em> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-54-1" name="__codelineno-54-1" href="#__codelineno-54-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">setTickWidth</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-54-2" name="__codelineno-54-2" href="#__codelineno-54-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">width</span>
-<a id="__codelineno-54-3" name="__codelineno-54-3" href="#__codelineno-54-3"></a><span class="p">)</span><span class="w"> </span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-57-1" name="__codelineno-57-1" href="#__codelineno-57-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">setTickWidth</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-57-2" name="__codelineno-57-2" href="#__codelineno-57-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">width</span>
+<a id="__codelineno-57-3" name="__codelineno-57-3" href="#__codelineno-57-3"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-subtickcolor-22">function subtickColor<a class="headerlink" href="#function-subtickcolor-22" title="Permanent link">&para;</a></h3>
 <p><em>Returns the sub-tick color.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-55-1" name="__codelineno-55-1" href="#__codelineno-55-1"></a><span class="n">QColor</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">subtickColor</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-58-1" name="__codelineno-58-1" href="#__codelineno-58-1"></a><span class="n">QColor</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">subtickColor</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-subtickcount-22">function subtickCount<a class="headerlink" href="#function-subtickcount-22" title="Permanent link">&para;</a></h3>
 <p><em>Returns the sub-tick interval count.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-56-1" name="__codelineno-56-1" href="#__codelineno-56-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">subtickCount</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-59-1" name="__codelineno-59-1" href="#__codelineno-59-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">subtickCount</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-subticklength-22">function subtickLength<a class="headerlink" href="#function-subticklength-22" title="Permanent link">&para;</a></h3>
 <p><em>Returns the shared inward+outward sub-tick length (reads</em> <code>subtickLengthIn</code> <em>).</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-57-1" name="__codelineno-57-1" href="#__codelineno-57-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">subtickLength</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-60-1" name="__codelineno-60-1" href="#__codelineno-60-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">subtickLength</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-subticklengthin-22">function subtickLengthIn<a class="headerlink" href="#function-subticklengthin-22" title="Permanent link">&para;</a></h3>
 <p><em>Returns the inward sub-tick length.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-58-1" name="__codelineno-58-1" href="#__codelineno-58-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">subtickLengthIn</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-61-1" name="__codelineno-61-1" href="#__codelineno-61-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">subtickLengthIn</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-subticklengthout-22">function subtickLengthOut<a class="headerlink" href="#function-subticklengthout-22" title="Permanent link">&para;</a></h3>
 <p><em>Returns the outward sub-tick length.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-59-1" name="__codelineno-59-1" href="#__codelineno-59-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">subtickLengthOut</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-62-1" name="__codelineno-62-1" href="#__codelineno-62-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">subtickLengthOut</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-subtickwidth-22">function subtickWidth<a class="headerlink" href="#function-subtickwidth-22" title="Permanent link">&para;</a></h3>
 <p><em>Returns the sub-tick line width.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-60-1" name="__codelineno-60-1" href="#__codelineno-60-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">subtickWidth</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-63-1" name="__codelineno-63-1" href="#__codelineno-63-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">subtickWidth</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-tickcolor-22">function tickColor<a class="headerlink" href="#function-tickcolor-22" title="Permanent link">&para;</a></h3>
 <p><em>Returns the major tick color.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-61-1" name="__codelineno-61-1" href="#__codelineno-61-1"></a><span class="n">QColor</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">tickColor</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-64-1" name="__codelineno-64-1" href="#__codelineno-64-1"></a><span class="n">QColor</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">tickColor</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-tickcount-22">function tickCount<a class="headerlink" href="#function-tickcount-22" title="Permanent link">&para;</a></h3>
 <p><em>Returns the target number of major ticks.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-62-1" name="__codelineno-62-1" href="#__codelineno-62-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">tickCount</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-65-1" name="__codelineno-65-1" href="#__codelineno-65-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">tickCount</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-ticklabelcolor-22">function tickLabelColor<a class="headerlink" href="#function-ticklabelcolor-22" title="Permanent link">&para;</a></h3>
 <p><em>Returns the tick-label color in effect.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-63-1" name="__codelineno-63-1" href="#__codelineno-63-1"></a><span class="n">QColor</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">tickLabelColor</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-66-1" name="__codelineno-66-1" href="#__codelineno-66-1"></a><span class="n">QColor</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">tickLabelColor</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-ticklabelfont-22">function tickLabelFont<a class="headerlink" href="#function-ticklabelfont-22" title="Permanent link">&para;</a></h3>
 <p><em>Returns the tick label font.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-64-1" name="__codelineno-64-1" href="#__codelineno-64-1"></a><span class="n">QFont</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">tickLabelFont</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-67-1" name="__codelineno-67-1" href="#__codelineno-67-1"></a><span class="n">QFont</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">tickLabelFont</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-ticklabelformatter-22">function tickLabelFormatter<a class="headerlink" href="#function-ticklabelformatter-22" title="Permanent link">&para;</a></h3>
 <p><em>Returns the tick label formatter in effect: the custom one, or the default.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-65-1" name="__codelineno-65-1" href="#__codelineno-65-1"></a><span class="n">TickLabelFormatter</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">tickLabelFormatter</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-68-1" name="__codelineno-68-1" href="#__codelineno-68-1"></a><span class="n">TickLabelFormatter</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">tickLabelFormatter</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-ticklabelpadding-22">function tickLabelPadding<a class="headerlink" href="#function-ticklabelpadding-22" title="Permanent link">&para;</a></h3>
 <p><em>Returns the tick label padding.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-66-1" name="__codelineno-66-1" href="#__codelineno-66-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">tickLabelPadding</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-69-1" name="__codelineno-69-1" href="#__codelineno-69-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">tickLabelPadding</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-ticklabelrotation-22">function tickLabelRotation<a class="headerlink" href="#function-ticklabelrotation-22" title="Permanent link">&para;</a></h3>
 <p><em>Returns the tick label rotation in degrees.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-67-1" name="__codelineno-67-1" href="#__codelineno-67-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">tickLabelRotation</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-70-1" name="__codelineno-70-1" href="#__codelineno-70-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">tickLabelRotation</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-ticklength-22">function tickLength<a class="headerlink" href="#function-ticklength-22" title="Permanent link">&para;</a></h3>
 <p><em>Returns the shared inward+outward tick length (reads</em> <code>tickLengthIn</code> <em>).</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-68-1" name="__codelineno-68-1" href="#__codelineno-68-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">tickLength</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-71-1" name="__codelineno-71-1" href="#__codelineno-71-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">tickLength</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-ticklengthin-22">function tickLengthIn<a class="headerlink" href="#function-ticklengthin-22" title="Permanent link">&para;</a></h3>
 <p><em>Returns the inward major tick length.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-69-1" name="__codelineno-69-1" href="#__codelineno-69-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">tickLengthIn</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-72-1" name="__codelineno-72-1" href="#__codelineno-72-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">tickLengthIn</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-ticklengthout-22">function tickLengthOut<a class="headerlink" href="#function-ticklengthout-22" title="Permanent link">&para;</a></h3>
 <p><em>Returns the outward major tick length.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-70-1" name="__codelineno-70-1" href="#__codelineno-70-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">tickLengthOut</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-73-1" name="__codelineno-73-1" href="#__codelineno-73-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">tickLengthOut</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+</code></pre></div></p>
+<hr>
+
+<h3 id="function-tickplacement-22">function tickPlacement<a class="headerlink" href="#function-tickplacement-22" title="Permanent link">&para;</a></h3>
+<p><em>Returns where the labeled major ticks go.</em> 
+<div class="highlight"><pre><span></span><code><a id="__codelineno-74-1" name="__codelineno-74-1" href="#__codelineno-74-1"></a><span class="n">TickPlacement</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">tickPlacement</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-tickwidth-22">function tickWidth<a class="headerlink" href="#function-tickwidth-22" title="Permanent link">&para;</a></h3>
 <p><em>Returns the major tick line width.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-71-1" name="__codelineno-71-1" href="#__codelineno-71-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">tickWidth</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-75-1" name="__codelineno-75-1" href="#__codelineno-75-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">tickWidth</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 

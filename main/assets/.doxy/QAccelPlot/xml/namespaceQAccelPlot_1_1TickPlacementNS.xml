@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="namespaceQAccelPlot_1_1TickPlacementNS" kind="namespace" language="C++">
+    <compoundname>QAccelPlot::TickPlacementNS</compoundname>
+    <sectiondef kind="enum">
+      <memberdef kind="enum" id="namespaceQAccelPlot_1_1TickPlacementNS_1a270196fe6afbff93e6311d8d3a540463" prot="public" static="no" strong="yes">
+        <type></type>
+        <name>Mode</name>
+        <qualifiedname>QAccelPlot::TickPlacementNS::Mode</qualifiedname>
+        <enumvalue id="namespaceQAccelPlot_1_1TickPlacementNS_1a270196fe6afbff93e6311d8d3a540463aed6bbccf824c1584f1773aaf63ccac01" prot="public">
+          <name>RoundValues</name>
+          <briefdescription>
+<para>Major ticks at round values: 1, 2, 5 x 10^n steps, or decades on a logarithmic axis. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespaceQAccelPlot_1_1TickPlacementNS_1a270196fe6afbff93e6311d8d3a540463aac2e45cbad41f61cf0df36f61e367bfd" prot="public">
+          <name>Bounds</name>
+          <briefdescription>
+<para>Two bound ticks, at the lower and upper viewport bound, and no subticks. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespaceQAccelPlot_1_1TickPlacementNS_1a270196fe6afbff93e6311d8d3a540463a1ee4374e97e5c764b8856318e5cf4ae1" prot="public">
+          <name>RoundValuesAndBounds</name>
+          <briefdescription>
+<para>The round-value ticks and subticks plus the two bound ticks. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>Where an axis or color bar places its labeled major ticks. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="25" column="1" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="25" bodyend="29"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Namespace exposing the <computeroutput>TickPlacement</computeroutput> enum to QML. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="20" column="1"/>
+  </compounddef>
+</doxygen>

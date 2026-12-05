@@ -71,12 +71,36 @@
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/formatters/NumericTickLabelFormatter.hpp" line="34" column="13"/>
       </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1NumericTickLabelFormatter_1ac94607ffcfa416d5d86cd3a95707e7cb" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="virtual">
+        <type>QString</type>
+        <definition>QString QAccelPlot::NumericTickLabelFormatter::doFormatTick</definition>
+        <argsstring>(qreal value, qreal tickStep) const override</argsstring>
+        <name>doFormatTick</name>
+        <qualifiedname>QAccelPlot::NumericTickLabelFormatter::doFormatTick</qualifiedname>
+        <reimplements refid="classQAccelPlot_1_1TickLabelFormatter_1a47065bd52aa920201f4f9fc6232c594d">doFormatTick</reimplements>
+        <param>
+          <type>qreal</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>qreal</type>
+          <declname>tickStep</declname>
+        </param>
+        <briefdescription>
+<para>Returns a numeric string for <emphasis>value</emphasis> with <computeroutput><ref refid="classQAccelPlot_1_1TickLabelFormatter_1a45b497ae4b2e837d71be754ddb1c4b48" kindref="member">decimals()</ref></computeroutput> places, or matched to <emphasis>tickStep</emphasis> while automatic. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/NumericTickLabelFormatter.hpp" line="37" column="13"/>
+      </memberdef>
     </sectiondef>
     <briefdescription>
 <para>The default tick label formatter — produces numeric labels with automatic decimal precision. </para>
     </briefdescription>
     <detaileddescription>
-<para>The number of decimal places is derived from <emphasis>tickStep</emphasis> so that labels are neither truncated nor cluttered with unnecessary digits. Every label on a linear axis shares one tick step, so all of them show the same number of decimal places (for example 0.0, 0.5, 1.0, 1.5). Decade ticks on a logarithmic axis use superscript powers of ten (10⁻¹, 10⁰, 10¹, 10²).</para>
+<para>The number of decimal places is derived from <emphasis>tickStep</emphasis> so that labels are neither truncated nor cluttered with unnecessary digits. Every label on a linear axis shares one tick step, so all of them show the same number of decimal places (for example 0.0, 0.5, 1.0, 1.5). Set <computeroutput>decimals</computeroutput> to pin the number of decimal places instead. Decade ticks on a logarithmic axis use superscript powers of ten (10⁻¹, 10⁰, 10¹, 10²).</para>
 <para><simplesect kind="see"><para><ref refid="classQAccelPlot_1_1DateTimeTickLabelFormatter" kindref="compound">DateTimeTickLabelFormatter</ref>, <ref refid="classQAccelPlot_1_1TickLabelFormatter" kindref="compound">TickLabelFormatter</ref> </para>
 </simplesect>
 </para>
@@ -115,19 +139,26 @@
         <label>QObject</label>
       </node>
     </collaborationgraph>
-    <location file="QAccelPlot/src/QAccelPlot/formatters/NumericTickLabelFormatter.hpp" line="22" column="1" bodyfile="QAccelPlot/src/QAccelPlot/formatters/NumericTickLabelFormatter.hpp" bodystart="22" bodyend="35"/>
+    <location file="QAccelPlot/src/QAccelPlot/formatters/NumericTickLabelFormatter.hpp" line="22" column="1" bodyfile="QAccelPlot/src/QAccelPlot/formatters/NumericTickLabelFormatter.hpp" bodystart="22" bodyend="38"/>
     <listofallmembers>
+      <member refid="classQAccelPlot_1_1TickLabelFormatter_1a45b497ae4b2e837d71be754ddb1c4b48" prot="public" virt="non-virtual"><scope>QAccelPlot::NumericTickLabelFormatter</scope><name>decimals</name></member>
+      <member refid="classQAccelPlot_1_1TickLabelFormatter_1abd2df6d27023f7848e0f2ce6e0a91c3d" prot="public" virt="non-virtual"><scope>QAccelPlot::NumericTickLabelFormatter</scope><name>decimals</name></member>
+      <member refid="classQAccelPlot_1_1TickLabelFormatter_1ab84cb0e11e8688abb1b9ea0853329af3" prot="public" virt="non-virtual"><scope>QAccelPlot::NumericTickLabelFormatter</scope><name>decimalsChanged</name></member>
       <member refid="classQAccelPlot_1_1NumericTickLabelFormatter_1adf4fcaeb623da82077c1b56957fcc6fb" prot="protected" virt="virtual"><scope>QAccelPlot::NumericTickLabelFormatter</scope><name>doFormat</name></member>
       <member refid="classQAccelPlot_1_1NumericTickLabelFormatter_1abfa00afac2e6c89152be73a9e9543870" prot="protected" virt="virtual"><scope>QAccelPlot::NumericTickLabelFormatter</scope><name>doFormatLogTick</name></member>
+      <member refid="classQAccelPlot_1_1NumericTickLabelFormatter_1ac94607ffcfa416d5d86cd3a95707e7cb" prot="protected" virt="virtual"><scope>QAccelPlot::NumericTickLabelFormatter</scope><name>doFormatTick</name></member>
       <member refid="classQAccelPlot_1_1TickLabelFormatter_1a3512cdcba04bad33cde1b19b39763836" prot="protected" virt="virtual"><scope>QAccelPlot::NumericTickLabelFormatter</scope><name>doFormatTicks</name></member>
       <member refid="classQAccelPlot_1_1TickLabelFormatter_1a15931b05bfc44d8b9d5454666d22954e" prot="protected" virt="virtual"><scope>QAccelPlot::NumericTickLabelFormatter</scope><name>doFormatValue</name></member>
       <member refid="classQAccelPlot_1_1TickLabelFormatter_1a917283d2336c53aefad3317824c48083" prot="public" virt="non-virtual"><scope>QAccelPlot::NumericTickLabelFormatter</scope><name>format</name></member>
       <member refid="classQAccelPlot_1_1TickLabelFormatter_1a958ae780917a92606338ba702984b9cf" prot="public" virt="non-virtual"><scope>QAccelPlot::NumericTickLabelFormatter</scope><name>formatChanged</name></member>
       <member refid="classQAccelPlot_1_1TickLabelFormatter_1a0831ef9f994c099050754469340637e9" prot="public" virt="non-virtual"><scope>QAccelPlot::NumericTickLabelFormatter</scope><name>formatLogTick</name></member>
+      <member refid="classQAccelPlot_1_1TickLabelFormatter_1a7360092b7ea9c9a1740231a7930fd45c" prot="protected" virt="non-virtual"><scope>QAccelPlot::NumericTickLabelFormatter</scope><name>formatTick</name></member>
       <member refid="classQAccelPlot_1_1TickLabelFormatter_1a5f11efa4dc85ff82cdcb1427fb195c11" prot="public" virt="non-virtual"><scope>QAccelPlot::NumericTickLabelFormatter</scope><name>formatTicks</name></member>
       <member refid="classQAccelPlot_1_1TickLabelFormatter_1a6a25a95c04ad70d231dc405302988390" prot="public" virt="non-virtual"><scope>QAccelPlot::NumericTickLabelFormatter</scope><name>formatValue</name></member>
       <member refid="classQAccelPlot_1_1TickLabelFormatter_1aec4690678e7b36534945a3122de8322e" prot="public" virt="virtual"><scope>QAccelPlot::NumericTickLabelFormatter</scope><name>minimumTickStep</name></member>
       <member refid="classQAccelPlot_1_1NumericTickLabelFormatter_1a28ed47abe2071b22ece08395dc7b6e2a" prot="public" virt="non-virtual"><scope>QAccelPlot::NumericTickLabelFormatter</scope><name>NumericTickLabelFormatter</name></member>
+      <member refid="classQAccelPlot_1_1TickLabelFormatter_1ada9d65933313d2f896362f39c76c4c5f" prot="public" virt="non-virtual"><scope>QAccelPlot::NumericTickLabelFormatter</scope><name>resetDecimals</name></member>
+      <member refid="classQAccelPlot_1_1TickLabelFormatter_1a7b0f21ceb5a86ca859f5a89a2949ac0d" prot="public" virt="non-virtual"><scope>QAccelPlot::NumericTickLabelFormatter</scope><name>setDecimals</name></member>
       <member refid="classQAccelPlot_1_1TickLabelFormatter_1a1d838ad53d9751fc656b24b6c5e9df9a" prot="public" virt="non-virtual"><scope>QAccelPlot::NumericTickLabelFormatter</scope><name>setTickLabel</name></member>
       <member refid="classQAccelPlot_1_1TickLabelFormatter_1ac653e2484200ea89af8facc8cffab00b" prot="public" virt="non-virtual"><scope>QAccelPlot::NumericTickLabelFormatter</scope><name>tickLabel</name></member>
       <member refid="classQAccelPlot_1_1TickLabelFormatter_1a926532dedf9007b09c792cac8009d314" prot="public" virt="non-virtual"><scope>QAccelPlot::NumericTickLabelFormatter</scope><name>tickLabel</name></member>

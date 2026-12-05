@@ -11,7 +11,7 @@
 
 ## m
 
-* **Mode** ([**QAccelPlot::NanGapModeNS**](namespaceQAccelPlot_1_1NanGapModeNS.md), [**QAccelPlot::StepModeNS**](namespaceQAccelPlot_1_1StepModeNS.md))
+* **Mode** ([**QAccelPlot::NanGapModeNS**](namespaceQAccelPlot_1_1NanGapModeNS.md), [**QAccelPlot::StepModeNS**](namespaceQAccelPlot_1_1StepModeNS.md), [**QAccelPlot::TickPlacementNS**](namespaceQAccelPlot_1_1TickPlacementNS.md))
 
 
 ## s

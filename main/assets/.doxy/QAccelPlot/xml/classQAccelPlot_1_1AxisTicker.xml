@@ -20,7 +20,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="29" column="5" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="29" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="45" column="5" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="45" bodyend="-1"/>
       </memberdef>
       <memberdef kind="property" id="classQAccelPlot_1_1AxisTicker_1a956edfb1e700ab75991efb417723ad53" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type>QColor</type>
@@ -37,7 +37,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="31" column="5" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="31" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="47" column="5" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="47" bodyend="-1"/>
       </memberdef>
       <memberdef kind="property" id="classQAccelPlot_1_1AxisTicker_1a3d260ba48c6dc2df77270138e74129eb" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type>int</type>
@@ -54,7 +54,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="33" column="5" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="33" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="49" column="5" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="49" bodyend="-1"/>
       </memberdef>
       <memberdef kind="property" id="classQAccelPlot_1_1AxisTicker_1aa2d156b6495282908aacd12f65ae1b01" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type>int</type>
@@ -71,7 +71,25 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="35" column="5" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="35" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="51" column="5" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="51" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="classQAccelPlot_1_1AxisTicker_1ac56d4fa0651b9c91be0267409746c3d7" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type><ref refid="namespaceQAccelPlot_1_1TickPlacementNS_1a270196fe6afbff93e6311d8d3a540463" kindref="member">TickPlacement</ref></type>
+        <definition>TickPlacement QAccelPlot::AxisTicker::tickPlacement</definition>
+        <argsstring></argsstring>
+        <name>tickPlacement</name>
+        <qualifiedname>QAccelPlot::AxisTicker::tickPlacement</qualifiedname>
+        <read>tickPlacement</read>
+        <write>setTickPlacement</write>
+        <briefdescription>
+<para>Where the labeled major ticks go. Default: <computeroutput>TickPlacement.RoundValues</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><computeroutput>TickPlacement.Bounds</computeroutput> labels only the lower and upper viewport bound and ignores <computeroutput>subtickCount</computeroutput>. On a linear axis a bound label resolves to a thousandth of the visible span, rounded up to a power of ten. On a logarithmic axis each bound label is a plain number with at least three significant digits of its own value. <computeroutput>TickPlacement.RoundValuesAndBounds</computeroutput> adds the two bound ticks to the round-value ticks and subticks; on a linear axis the round labels take the decimals of the bound labels, and a round label that would overlap a bound label is hidden. <ref refid="classQAccelPlot_1_1Grid" kindref="compound">Grid</ref> lines stay at round values in every placement. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="60" column="5" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="60" bodyend="-1"/>
       </memberdef>
       <memberdef kind="property" id="classQAccelPlot_1_1AxisTicker_1af3e75927f1a912cfdcd634ba932e7869" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type>qreal</type>
@@ -88,7 +106,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="37" column="5" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="37" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="62" column="5" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="62" bodyend="-1"/>
       </memberdef>
       <memberdef kind="property" id="classQAccelPlot_1_1AxisTicker_1a94b0747bfdf0f525fd460f6c575dfeb5" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type>qreal</type>
@@ -105,7 +123,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="39" column="5" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="39" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="64" column="5" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="64" bodyend="-1"/>
       </memberdef>
       <memberdef kind="property" id="classQAccelPlot_1_1AxisTicker_1abba681a93a9ec75529f2c41408e54bbc" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type>qreal</type>
@@ -122,7 +140,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="41" column="5" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="41" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="66" column="5" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="66" bodyend="-1"/>
       </memberdef>
       <memberdef kind="property" id="classQAccelPlot_1_1AxisTicker_1ae7641c008837a855c96552b8596267b4" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type>qreal</type>
@@ -139,7 +157,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="43" column="5" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="43" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="68" column="5" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="68" bodyend="-1"/>
       </memberdef>
       <memberdef kind="property" id="classQAccelPlot_1_1AxisTicker_1ab38d9e5675669858acbadfd3d3caa837" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type>qreal</type>
@@ -156,7 +174,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="45" column="5" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="45" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="70" column="5" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="70" bodyend="-1"/>
       </memberdef>
       <memberdef kind="property" id="classQAccelPlot_1_1AxisTicker_1ac8c8df365aca9b2e8836f020c89fdc2f" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type>qreal</type>
@@ -173,7 +191,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="47" column="5" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="47" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="72" column="5" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="72" bodyend="-1"/>
       </memberdef>
       <memberdef kind="property" id="classQAccelPlot_1_1AxisTicker_1af336cfbd076b6b30238d923e8e1b5b1d" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type>QColor</type>
@@ -190,7 +208,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="49" column="5" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="49" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="74" column="5" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="74" bodyend="-1"/>
       </memberdef>
       <memberdef kind="property" id="classQAccelPlot_1_1AxisTicker_1ac1d90c377c10805ba99ea3a78a91aefa" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type>qreal</type>
@@ -207,7 +225,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="51" column="5" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="51" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="76" column="5" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="76" bodyend="-1"/>
       </memberdef>
       <memberdef kind="property" id="classQAccelPlot_1_1AxisTicker_1a76fda4d3989f3a183d98e55c18792b85" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type>qreal</type>
@@ -224,7 +242,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="53" column="5" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="53" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="78" column="5" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="78" bodyend="-1"/>
       </memberdef>
       <memberdef kind="property" id="classQAccelPlot_1_1AxisTicker_1ade42a60cedac3e1d67af6635846dbc4c" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type>qreal</type>
@@ -241,7 +259,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="55" column="5" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="55" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="80" column="5" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="80" bodyend="-1"/>
       </memberdef>
       <memberdef kind="property" id="classQAccelPlot_1_1AxisTicker_1a7bc6d4cb5cd023576723394227dc3fc4" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type>qreal</type>
@@ -259,7 +277,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="60" column="5" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="60" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="85" column="5" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="85" bodyend="-1"/>
       </memberdef>
       <memberdef kind="property" id="classQAccelPlot_1_1AxisTicker_1ab1495ebb808a3b5ebcb25d6b7da05f48" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type>QFont</type>
@@ -276,7 +294,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="62" column="5" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="62" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="87" column="5" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="87" bodyend="-1"/>
       </memberdef>
       <memberdef kind="property" id="classQAccelPlot_1_1AxisTicker_1afe2ff06fa990024b3b2626503a86dc71" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type><ref refid="classQAccelPlot_1_1TickLabelFormatter" kindref="compound">TickLabelFormatter</ref> *</type>
@@ -293,7 +311,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="65" column="5" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="65" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="90" column="5" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="90" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -310,7 +328,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="199" column="12" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="199" bodyend="199"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="231" column="12" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="231" bodyend="231"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1AxisTicker_1a4fcc18db7a370778b9b734dbcc6ebec1" prot="private" static="no" mutable="no">
         <type><ref refid="classQAccelPlot_1_1Internal_1_1ResettableValue" kindref="compound">Internal::ResettableValue</ref>&lt; QColor &gt;</type>
@@ -325,7 +343,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="200" column="31" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="200" bodyend="200"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="232" column="31" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="232" bodyend="232"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1AxisTicker_1add667820768eff824762f4e5458e07f6" prot="private" static="no" mutable="no">
         <type>int</type>
@@ -340,7 +358,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="201" column="9" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="201" bodyend="201"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="233" column="9" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="233" bodyend="233"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1AxisTicker_1a447eefef39e513c48db4181dd4ebed31" prot="private" static="no" mutable="no">
         <type>int</type>
@@ -355,7 +373,22 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="202" column="9" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="202" bodyend="202"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="234" column="9" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="234" bodyend="234"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1AxisTicker_1a2021d18f694d85c9e945e206326f0b98" prot="private" static="no" mutable="no">
+        <type><ref refid="namespaceQAccelPlot_1_1TickPlacementNS_1a270196fe6afbff93e6311d8d3a540463" kindref="member">TickPlacement</ref></type>
+        <definition>TickPlacement QAccelPlot::AxisTicker::tickPlacement_</definition>
+        <argsstring></argsstring>
+        <name>tickPlacement_</name>
+        <qualifiedname>QAccelPlot::AxisTicker::tickPlacement_</qualifiedname>
+        <initializer>{TickPlacement::RoundValues}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="235" column="19" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="235" bodyend="235"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1AxisTicker_1ab5bba2058e96a4c769947f7f9dc59a86" prot="private" static="no" mutable="no">
         <type>qreal</type>
@@ -370,7 +403,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="203" column="11" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="203" bodyend="203"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="236" column="11" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="236" bodyend="236"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1AxisTicker_1a560ba16d58f90fb7618c4f9d0fd7ea65" prot="private" static="no" mutable="no">
         <type>qreal</type>
@@ -385,7 +418,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="204" column="11" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="204" bodyend="204"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="237" column="11" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="237" bodyend="237"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1AxisTicker_1a75fdb43819aec72f72a08d286ad0d895" prot="private" static="no" mutable="no">
         <type>qreal</type>
@@ -400,7 +433,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="205" column="11" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="205" bodyend="205"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="238" column="11" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="238" bodyend="238"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1AxisTicker_1a28e18c9a696922bb73d5f2a83401ed31" prot="private" static="no" mutable="no">
         <type>qreal</type>
@@ -415,7 +448,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="206" column="11" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="206" bodyend="206"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="239" column="11" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="239" bodyend="239"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1AxisTicker_1ae737443acfa69edff096cd2a68e9b840" prot="private" static="no" mutable="no">
         <type>QColor</type>
@@ -430,7 +463,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="207" column="12" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="207" bodyend="207"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="240" column="12" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="240" bodyend="240"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1AxisTicker_1ac236c3322a9023ab38bc4b78639234d1" prot="private" static="no" mutable="no">
         <type>qreal</type>
@@ -445,7 +478,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="208" column="11" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="208" bodyend="208"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="241" column="11" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="241" bodyend="241"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1AxisTicker_1a9272f7ac317899f28f3f6606059f67ff" prot="private" static="no" mutable="no">
         <type>qreal</type>
@@ -460,7 +493,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="209" column="11" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="209" bodyend="209"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="242" column="11" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="242" bodyend="242"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1AxisTicker_1aa62171c20e000c5874ae604e3ce35250" prot="private" static="no" mutable="no">
         <type>qreal</type>
@@ -475,7 +508,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="210" column="11" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="210" bodyend="210"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="243" column="11" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="243" bodyend="243"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1AxisTicker_1a52542f09d003646aa7e6b32b1cd5c813" prot="private" static="no" mutable="no">
         <type>qreal</type>
@@ -490,7 +523,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="211" column="11" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="211" bodyend="211"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="244" column="11" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="244" bodyend="244"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1AxisTicker_1ada1bb65b4c7d780a2017a8daf34015bc" prot="private" static="no" mutable="no">
         <type>QFont</type>
@@ -504,7 +537,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="212" column="11" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="212" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="245" column="11" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="245" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1AxisTicker_1a5970b3ab3e2cf433c87831c1433799bd" prot="private" static="no" mutable="no">
         <type><ref refid="classQAccelPlot_1_1TickLabelFormatter" kindref="compound">TickLabelFormatter</ref> *</type>
@@ -519,7 +552,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="213" column="24" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="213" bodyend="213"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="246" column="24" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="246" bodyend="246"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1AxisTicker_1a417aa49e0f65fc3e0724e442b34c71e6" prot="private" static="no" mutable="no">
         <type>QPointer&lt; <ref refid="classQAccelPlot_1_1TickLabelFormatter" kindref="compound">TickLabelFormatter</ref> &gt;</type>
@@ -533,7 +566,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="214" column="14" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="214" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="247" column="14" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="247" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1AxisTicker_1a2c1ca4af2e0590ecd1d735f69befd2c9" prot="private" static="no" mutable="no">
         <type>QMetaObject::Connection</type>
@@ -547,7 +580,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="215" column="29" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="215" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="248" column="29" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="248" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -569,7 +602,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="69" column="14"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="94" column="14"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1AxisTicker_1ae440a48931c27071a6adb804de862213" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>QColor</type>
@@ -584,7 +617,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="72" column="12"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="97" column="12"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1AxisTicker_1a7af48aa1f6344dc29c1e5dd87112785a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -603,7 +636,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="74" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="99" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1AxisTicker_1aba0d424d2cfd795667fc842c0e0940b7" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>QColor</type>
@@ -618,7 +651,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="77" column="12"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="102" column="12"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1AxisTicker_1aa921421638a47e32779e080afbf379d5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -637,7 +670,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="79" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="104" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1AxisTicker_1acd1e69f4b4bc92f07425bb576cf34fc6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -652,7 +685,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="81" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="106" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1AxisTicker_1a90f43021503b5b9c33abfe3f576ad562" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>int</type>
@@ -667,7 +700,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="84" column="9"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="109" column="9"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1AxisTicker_1a5ff0bf6708efc812e931640990b9b84e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -686,7 +719,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="86" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="111" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1AxisTicker_1acedd5c50fa300f30509b93b79a44da04" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>int</type>
@@ -701,7 +734,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="89" column="9"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="114" column="9"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1AxisTicker_1ac196fe03046e3d1b7ba8dd296ea7c9da" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -720,7 +753,41 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="91" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="116" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1AxisTicker_1a57ff52bf3f028e5fb77802b7fdb96ff0" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="namespaceQAccelPlot_1_1TickPlacementNS_1a270196fe6afbff93e6311d8d3a540463" kindref="member">TickPlacement</ref></type>
+        <definition>TickPlacement QAccelPlot::AxisTicker::tickPlacement</definition>
+        <argsstring>() const</argsstring>
+        <name>tickPlacement</name>
+        <qualifiedname>QAccelPlot::AxisTicker::tickPlacement</qualifiedname>
+        <briefdescription>
+<para>Returns where the labeled major ticks go. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="119" column="19"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1AxisTicker_1aab491362b82db73b6517f1841d7e9c06" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::AxisTicker::setTickPlacement</definition>
+        <argsstring>(TickPlacement placement)</argsstring>
+        <name>setTickPlacement</name>
+        <qualifiedname>QAccelPlot::AxisTicker::setTickPlacement</qualifiedname>
+        <param>
+          <type><ref refid="namespaceQAccelPlot_1_1TickPlacementNS_1a270196fe6afbff93e6311d8d3a540463" kindref="member">TickPlacement</ref></type>
+          <declname>placement</declname>
+        </param>
+        <briefdescription>
+<para>Sets where the labeled major ticks go to <emphasis>placement</emphasis>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="121" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1AxisTicker_1a54a830b08e40f2b91728dd58c91e0e27" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>qreal</type>
@@ -735,7 +802,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="94" column="11"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="124" column="11"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1AxisTicker_1ac91251f29f6ebc8eb35f586294a99b60" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -754,7 +821,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="96" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="126" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1AxisTicker_1acae4876e145bc2bc830bbe88bc39128c" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>qreal</type>
@@ -769,7 +836,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="99" column="11"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="129" column="11"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1AxisTicker_1a415e530b3a7b3f7cb5dd0b60852dc68a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -788,7 +855,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="101" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="131" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1AxisTicker_1a6c07f1899fbcf3af75953f56fff05f3e" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>qreal</type>
@@ -803,7 +870,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="104" column="11"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="134" column="11"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1AxisTicker_1a4b34512b308aab49b7c267e47421086c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -822,7 +889,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="106" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="136" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1AxisTicker_1abc5becfa69bbedefab7a02f6e2630da0" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>qreal</type>
@@ -837,7 +904,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="109" column="11"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="139" column="11"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1AxisTicker_1a46b78840f0029de8dab6a970ac777c46" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -856,7 +923,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="111" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="141" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1AxisTicker_1ad83f646b4ad60e0293e3468475d76730" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>qreal</type>
@@ -871,7 +938,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="114" column="11"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="144" column="11"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1AxisTicker_1a391199bad1fcc2991b0200f52411c5a0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -890,7 +957,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="116" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="146" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1AxisTicker_1a886e7c46acaab775d33f4abd0dc83225" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>qreal</type>
@@ -905,7 +972,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="119" column="11"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="149" column="11"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1AxisTicker_1a53d5e312e09dd6501618860c49fa0a3a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -924,7 +991,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="121" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="151" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1AxisTicker_1a59904884257d698a53f645aab7159bce" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>QColor</type>
@@ -939,7 +1006,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="124" column="12"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="154" column="12"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1AxisTicker_1ae91de2edf9df1188e8d874ebd139b40e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -958,7 +1025,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="126" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="156" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1AxisTicker_1ad1e8e29cf20780c598aaafa263a728d1" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>qreal</type>
@@ -973,7 +1040,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="129" column="11"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="159" column="11"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1AxisTicker_1a9f669bc985fdae01532cb74c7a8bf4bc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -992,7 +1059,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="131" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="161" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1AxisTicker_1a8df3556123ca0f0be48b63e45b9cf451" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>qreal</type>
@@ -1007,7 +1074,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="134" column="11"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="164" column="11"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1AxisTicker_1a0c221904adeef506e7f833a90ef87c46" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1026,7 +1093,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="136" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="166" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1AxisTicker_1ac71939d660cb699f6947348c3311df78" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>qreal</type>
@@ -1041,7 +1108,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="139" column="11"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="169" column="11"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1AxisTicker_1a8f15cb5ced683d8675d2725660dbbc04" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1060,7 +1127,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="141" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="171" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1AxisTicker_1a5322d7bde46ba163a47329d442efaef6" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>qreal</type>
@@ -1075,7 +1142,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="144" column="11"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="174" column="11"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1AxisTicker_1a51586392cdc007680e18cc36a971bb77" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1094,7 +1161,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="146" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="176" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1AxisTicker_1ab8e00464c6042b4dcfe1928daf2044be" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>QFont</type>
@@ -1109,7 +1176,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="149" column="11"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="179" column="11"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1AxisTicker_1a0988479a747b416487d8a34ba6a1e0e9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1128,7 +1195,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="151" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="181" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1AxisTicker_1a5fa91bc9be6e08611528a77010fb7604" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classQAccelPlot_1_1TickLabelFormatter" kindref="compound">TickLabelFormatter</ref> *</type>
@@ -1143,7 +1210,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="154" column="24"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="184" column="24"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1AxisTicker_1aed9bf2c929734c9ba46d841849a89b49" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1162,7 +1229,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="156" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="186" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1AxisTicker_1a3c70c4499974f6e0c5070c2e5e124393" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1177,7 +1244,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="158" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="188" column="10"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="signal">
@@ -1194,7 +1261,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="162" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="192" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1AxisTicker_1afd5d3644310258b427f6b7202f9cfe08" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1209,7 +1276,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="164" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="194" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1AxisTicker_1ac97ee7144a72bc33259ea931e3ca5482" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1224,7 +1291,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="166" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="196" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1AxisTicker_1a26563476cb6b790954f1ce85ec9ad9e6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1239,7 +1306,22 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="168" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="198" column="10"/>
+      </memberdef>
+      <memberdef kind="signal" id="classQAccelPlot_1_1AxisTicker_1a572ab948b7bb02c8e7ec8b985cff36cf" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::AxisTicker::tickPlacementChanged</definition>
+        <argsstring>()</argsstring>
+        <name>tickPlacementChanged</name>
+        <qualifiedname>QAccelPlot::AxisTicker::tickPlacementChanged</qualifiedname>
+        <briefdescription>
+<para>Emitted when the tickPlacement property changes. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="200" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1AxisTicker_1a413f46a2f30c9928972cb4e6e5cc33af" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1254,7 +1336,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="170" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="202" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1AxisTicker_1a275e4bbd96af21461ce5dc12bbd58715" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1269,7 +1351,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="172" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="204" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1AxisTicker_1a84b50408664a0fddcef358ba35fb49b7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1284,7 +1366,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="174" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="206" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1AxisTicker_1a34506f6cca43eb7e4641b16500dfa1d9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1299,7 +1381,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="176" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="208" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1AxisTicker_1a998bdf62f8ae6c3287b0fb0471687521" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1314,7 +1396,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="178" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="210" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1AxisTicker_1adda94c7b77f21b1bf17808587f2205fd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1329,7 +1411,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="180" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="212" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1AxisTicker_1af1a8e50921a137e63590bdaee9af3c79" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1344,7 +1426,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="182" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="214" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1AxisTicker_1a69aefe8aaf03b44a67e03412135b0114" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1359,7 +1441,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="184" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="216" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1AxisTicker_1a7beca84ccfa58fffc27df9a19b3e7f2c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1374,7 +1456,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="186" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="218" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1AxisTicker_1a448f4bb956599d0f30bbf0a79c54da57" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1389,7 +1471,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="188" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="220" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1AxisTicker_1abc33d6794ef414dc51d41a6779307710" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1404,7 +1486,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="190" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="222" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1AxisTicker_1abe58adab2e89c4a660c4f8cfb84fc362" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1419,7 +1501,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="192" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="224" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1AxisTicker_1a069711931afd430f496e34109f62d936" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1434,7 +1516,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="194" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="226" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1AxisTicker_1a8243e3f90c0fd12627cb6e4970e8b73b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1449,7 +1531,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="196" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="228" column="10"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -1483,7 +1565,7 @@
         <label>QObject</label>
       </node>
     </collaborationgraph>
-    <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="25" column="1" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="25" bodyend="217"/>
+    <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="41" column="1" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="41" bodyend="250"/>
     <listofallmembers>
       <member refid="classQAccelPlot_1_1AxisTicker_1ac443b8813dba0bac046aa5b2b6267310" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisTicker</scope><name>AxisTicker</name></member>
       <member refid="classQAccelPlot_1_1AxisTicker_1a2c1ca4af2e0590ecd1d735f69befd2c9" prot="private" virt="non-virtual"><scope>QAccelPlot::AxisTicker</scope><name>customFormatterDestroyedConnection_</name></member>
@@ -1507,6 +1589,7 @@
       <member refid="classQAccelPlot_1_1AxisTicker_1ac91251f29f6ebc8eb35f586294a99b60" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisTicker</scope><name>setTickLength</name></member>
       <member refid="classQAccelPlot_1_1AxisTicker_1a4b34512b308aab49b7c267e47421086c" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisTicker</scope><name>setTickLengthIn</name></member>
       <member refid="classQAccelPlot_1_1AxisTicker_1a46b78840f0029de8dab6a970ac777c46" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisTicker</scope><name>setTickLengthOut</name></member>
+      <member refid="classQAccelPlot_1_1AxisTicker_1aab491362b82db73b6517f1841d7e9c06" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisTicker</scope><name>setTickPlacement</name></member>
       <member refid="classQAccelPlot_1_1AxisTicker_1a9f669bc985fdae01532cb74c7a8bf4bc" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisTicker</scope><name>setTickWidth</name></member>
       <member refid="classQAccelPlot_1_1AxisTicker_1af336cfbd076b6b30238d923e8e1b5b1d" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisTicker</scope><name>subtickColor</name></member>
       <member refid="classQAccelPlot_1_1AxisTicker_1a59904884257d698a53f645aab7159bce" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisTicker</scope><name>subtickColor</name></member>
@@ -1570,6 +1653,10 @@
       <member refid="classQAccelPlot_1_1AxisTicker_1abc5becfa69bbedefab7a02f6e2630da0" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisTicker</scope><name>tickLengthOut</name></member>
       <member refid="classQAccelPlot_1_1AxisTicker_1a560ba16d58f90fb7618c4f9d0fd7ea65" prot="private" virt="non-virtual"><scope>QAccelPlot::AxisTicker</scope><name>tickLengthOut_</name></member>
       <member refid="classQAccelPlot_1_1AxisTicker_1a34506f6cca43eb7e4641b16500dfa1d9" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisTicker</scope><name>tickLengthOutChanged</name></member>
+      <member refid="classQAccelPlot_1_1AxisTicker_1ac56d4fa0651b9c91be0267409746c3d7" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisTicker</scope><name>tickPlacement</name></member>
+      <member refid="classQAccelPlot_1_1AxisTicker_1a57ff52bf3f028e5fb77802b7fdb96ff0" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisTicker</scope><name>tickPlacement</name></member>
+      <member refid="classQAccelPlot_1_1AxisTicker_1a2021d18f694d85c9e945e206326f0b98" prot="private" virt="non-virtual"><scope>QAccelPlot::AxisTicker</scope><name>tickPlacement_</name></member>
+      <member refid="classQAccelPlot_1_1AxisTicker_1a572ab948b7bb02c8e7ec8b985cff36cf" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisTicker</scope><name>tickPlacementChanged</name></member>
       <member refid="classQAccelPlot_1_1AxisTicker_1ac1d90c377c10805ba99ea3a78a91aefa" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisTicker</scope><name>tickWidth</name></member>
       <member refid="classQAccelPlot_1_1AxisTicker_1ad1e8e29cf20780c598aaafa263a728d1" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisTicker</scope><name>tickWidth</name></member>
       <member refid="classQAccelPlot_1_1AxisTicker_1ac236c3322a9023ab38bc4b78639234d1" prot="private" virt="non-virtual"><scope>QAccelPlot::AxisTicker</scope><name>tickWidth_</name></member>

@@ -22,8 +22,9 @@
 namespace QAccelPlot {
 
 struct AxisTick {
-    qreal value{0.0}; 
-    QString label;    
+    qreal value{0.0};  
+    QString label;     
+    bool bound{false}; 
 };
 
 struct AxisTicks {

@@ -17,7 +17,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/TickLabelFormatter.hpp" line="17" column="11" bodyfile="QAccelPlot/src/QAccelPlot/formatters/TickLabelFormatter.hpp" bodystart="17" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/TickLabelFormatter.hpp" line="24" column="11" bodyfile="QAccelPlot/src/QAccelPlot/formatters/TickLabelFormatter.hpp" bodystart="24" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structQAccelPlot_1_1TickSet_1a10f4f92afa3b8e6f06a1b02e4209c22d" prot="public" static="no" mutable="no">
         <type>qreal</type>
@@ -33,7 +33,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/TickLabelFormatter.hpp" line="18" column="11" bodyfile="QAccelPlot/src/QAccelPlot/formatters/TickLabelFormatter.hpp" bodystart="18" bodyend="18"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/TickLabelFormatter.hpp" line="25" column="11" bodyfile="QAccelPlot/src/QAccelPlot/formatters/TickLabelFormatter.hpp" bodystart="25" bodyend="25"/>
       </memberdef>
       <memberdef kind="variable" id="structQAccelPlot_1_1TickSet_1a800a9d9777093a481bec58c553bbc12b" prot="public" static="no" mutable="no">
         <type>qreal</type>
@@ -49,7 +49,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/TickLabelFormatter.hpp" line="19" column="11" bodyfile="QAccelPlot/src/QAccelPlot/formatters/TickLabelFormatter.hpp" bodystart="19" bodyend="19"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/TickLabelFormatter.hpp" line="26" column="11" bodyfile="QAccelPlot/src/QAccelPlot/formatters/TickLabelFormatter.hpp" bodystart="26" bodyend="26"/>
       </memberdef>
       <memberdef kind="variable" id="structQAccelPlot_1_1TickSet_1a2b9e8bc04d7f00f816fb13503c7edf23" prot="public" static="no" mutable="no">
         <type>qreal</type>
@@ -59,13 +59,13 @@
         <qualifiedname>QAccelPlot::TickSet::step</qualifiedname>
         <initializer>{0.0}</initializer>
         <briefdescription>
-<para>Major tick step on a linear scale; 0 on a logarithmic scale. </para>
+<para>Major tick step on a linear scale; 0 on a logarithmic axis. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/TickLabelFormatter.hpp" line="20" column="11" bodyfile="QAccelPlot/src/QAccelPlot/formatters/TickLabelFormatter.hpp" bodystart="20" bodyend="20"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/TickLabelFormatter.hpp" line="27" column="11" bodyfile="QAccelPlot/src/QAccelPlot/formatters/TickLabelFormatter.hpp" bodystart="27" bodyend="27"/>
       </memberdef>
       <memberdef kind="variable" id="structQAccelPlot_1_1TickSet_1ada26c63fb405c2604ff6ccf6ca16b638" prot="public" static="no" mutable="no">
         <type>bool</type>
@@ -75,13 +75,70 @@
         <qualifiedname>QAccelPlot::TickSet::logScale</qualifiedname>
         <initializer>{false}</initializer>
         <briefdescription>
-<para>Whether the values were placed at powers of ten. </para>
+<para>Whether the ticks are on a logarithmic axis, whose round-value ticks sit at powers of ten. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Bound ticks, marked in <computeroutput>bounds</computeroutput>, are plain numbers on either scale. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/TickLabelFormatter.hpp" line="31" column="10" bodyfile="QAccelPlot/src/QAccelPlot/formatters/TickLabelFormatter.hpp" bodystart="31" bodyend="31"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1TickSet_1af043c2afbd23745aa4c368ffefee3272" prot="public" static="no" mutable="no">
+        <type>QList&lt; bool &gt;</type>
+        <definition>QList&lt;bool&gt; QAccelPlot::TickSet::bounds</definition>
+        <argsstring></argsstring>
+        <name>bounds</name>
+        <qualifiedname>QAccelPlot::TickSet::bounds</qualifiedname>
+        <briefdescription>
+<para>Whether each value is a bound tick, at a viewport bound, in the same order as <computeroutput>values</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>May be empty or shorter than <computeroutput>values</computeroutput>; a missing entry is a round-value tick. On a linear axis with bound ticks, all labels share one step, finer than <computeroutput>step:</computeroutput> a thousandth of the visible span, rounded up to a power of ten. On a logarithmic axis, each bound label shows at least three significant digits of its own value. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/TickLabelFormatter.hpp" line="37" column="11" bodyfile="QAccelPlot/src/QAccelPlot/formatters/TickLabelFormatter.hpp" bodystart="37" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structQAccelPlot_1_1TickSet_1ac1cfbc816f5defc1ba1dcdef62612a0c" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool QAccelPlot::TickSet::isBound</definition>
+        <argsstring>(qsizetype index) const</argsstring>
+        <name>isBound</name>
+        <qualifiedname>QAccelPlot::TickSet::isBound</qualifiedname>
+        <param>
+          <type>qsizetype</type>
+          <declname>index</declname>
+        </param>
+        <briefdescription>
+<para>Returns whether the value at <emphasis>index</emphasis> is a bound tick. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/TickLabelFormatter.hpp" line="21" column="10" bodyfile="QAccelPlot/src/QAccelPlot/formatters/TickLabelFormatter.hpp" bodystart="21" bodyend="21"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/TickLabelFormatter.hpp" line="18" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="structQAccelPlot_1_1TickSet_1ab429e3d9a4d38e05b17e3a1912cbc332" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool QAccelPlot::TickSet::isPowerOfTen</definition>
+        <argsstring>(qsizetype index) const</argsstring>
+        <name>isPowerOfTen</name>
+        <qualifiedname>QAccelPlot::TickSet::isPowerOfTen</qualifiedname>
+        <param>
+          <type>qsizetype</type>
+          <declname>index</declname>
+        </param>
+        <briefdescription>
+<para>Returns whether the value at <emphasis>index</emphasis> is labeled as a power of ten: a round-value tick on a logarithmic scale. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/TickLabelFormatter.hpp" line="22" column="10"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -89,8 +146,11 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="QAccelPlot/src/QAccelPlot/formatters/TickLabelFormatter.hpp" line="16" column="1" bodyfile="QAccelPlot/src/QAccelPlot/formatters/TickLabelFormatter.hpp" bodystart="16" bodyend="22"/>
+    <location file="QAccelPlot/src/QAccelPlot/formatters/TickLabelFormatter.hpp" line="16" column="1" bodyfile="QAccelPlot/src/QAccelPlot/formatters/TickLabelFormatter.hpp" bodystart="16" bodyend="38"/>
     <listofallmembers>
+      <member refid="structQAccelPlot_1_1TickSet_1af043c2afbd23745aa4c368ffefee3272" prot="public" virt="non-virtual"><scope>QAccelPlot::TickSet</scope><name>bounds</name></member>
+      <member refid="structQAccelPlot_1_1TickSet_1ac1cfbc816f5defc1ba1dcdef62612a0c" prot="public" virt="non-virtual"><scope>QAccelPlot::TickSet</scope><name>isBound</name></member>
+      <member refid="structQAccelPlot_1_1TickSet_1ab429e3d9a4d38e05b17e3a1912cbc332" prot="public" virt="non-virtual"><scope>QAccelPlot::TickSet</scope><name>isPowerOfTen</name></member>
       <member refid="structQAccelPlot_1_1TickSet_1ada26c63fb405c2604ff6ccf6ca16b638" prot="public" virt="non-virtual"><scope>QAccelPlot::TickSet</scope><name>logScale</name></member>
       <member refid="structQAccelPlot_1_1TickSet_1a2b9e8bc04d7f00f816fb13503c7edf23" prot="public" virt="non-virtual"><scope>QAccelPlot::TickSet</scope><name>step</name></member>
       <member refid="structQAccelPlot_1_1TickSet_1adffb112ce8befffff2927384540a4ad7" prot="public" virt="non-virtual"><scope>QAccelPlot::TickSet</scope><name>values</name></member>

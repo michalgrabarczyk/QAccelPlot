@@ -52,6 +52,7 @@ Here is a list of all files with brief descriptions:
                 * **file** [**NumericTickLabelFormatter.hpp**](NumericTickLabelFormatter_8hpp.md)     
                 * **dir** [**internal**](dir_5d21a914f9fc6a0914b7bb5bdcf315a8.md)     
                     * **file** [**NumericLabel.hpp**](NumericLabel_8hpp.md)     
+                    * **file** [**TickLabelStep.hpp**](TickLabelStep_8hpp.md)     
                     * **file** [**UnitPrefix.hpp**](UnitPrefix_8hpp.md)     
                 * **file** [**TextTickLabelFormatter.hpp**](TextTickLabelFormatter_8hpp.md)     
                 * **file** [**TickLabelFormatter.hpp**](TickLabelFormatter_8hpp.md)     

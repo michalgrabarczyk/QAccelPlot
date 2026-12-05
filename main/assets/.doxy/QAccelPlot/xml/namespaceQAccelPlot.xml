@@ -114,6 +114,7 @@
     <innerclass refid="classQAccelPlot_1_1GrowTransition" prot="public">QAccelPlot::GrowTransition</innerclass>
     <innerclass refid="classQAccelPlot_1_1MorphTransition" prot="public">QAccelPlot::MorphTransition</innerclass>
     <innerclass refid="classQAccelPlot_1_1TransitionRunner" prot="public">QAccelPlot::TransitionRunner</innerclass>
+    <innernamespace refid="namespaceQAccelPlot_1_1TickPlacementNS">QAccelPlot::TickPlacementNS</innernamespace>
     <innernamespace refid="namespaceQAccelPlot_1_1Internal">QAccelPlot::Internal</innernamespace>
     <innernamespace refid="namespaceQAccelPlot_1_1InspectionNS">QAccelPlot::InspectionNS</innernamespace>
     <innernamespace refid="namespaceQAccelPlot_1_1LineStroke">QAccelPlot::LineStroke</innernamespace>
@@ -122,6 +123,20 @@
     <innernamespace refid="namespaceQAccelPlot_1_1MarkerShapeNS">QAccelPlot::MarkerShapeNS</innernamespace>
     <innernamespace refid="namespaceQAccelPlot_1_1StepModeNS">QAccelPlot::StepModeNS</innernamespace>
     <sectiondef kind="typedef">
+      <memberdef kind="typedef" id="AxisTicker_8hpp_1a3d7a45fc8629651f962c9339645b1a26" prot="public" static="no">
+        <type><ref refid="namespaceQAccelPlot_1_1TickPlacementNS_1a270196fe6afbff93e6311d8d3a540463" kindref="member">TickPlacementNS::Mode</ref></type>
+        <definition>using QAccelPlot::TickPlacement =  TickPlacementNS::Mode</definition>
+        <argsstring></argsstring>
+        <name>TickPlacement</name>
+        <qualifiedname>QAccelPlot::TickPlacement</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="33" column="1" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="33" bodyend="-1"/>
+      </memberdef>
       <memberdef kind="typedef" id="InspectionResult_8hpp_1a6488b8f3f1c05e199ceea1adf4967b66" prot="public" static="no">
         <type><ref refid="namespaceQAccelPlot_1_1InspectionNS_1af88a65809f202f2780f8465c0eb7c2d1" kindref="member">InspectionNS::Status</ref></type>
         <definition>using QAccelPlot::InspectionStatus =  InspectionNS::Status</definition>

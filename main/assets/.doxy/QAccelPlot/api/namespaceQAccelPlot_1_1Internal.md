@@ -170,7 +170,7 @@
 |  float | [**logGradientValue**](#function-loggradientvalue) (const qreal value, const qreal reference) <br>_Returns log10(_ _value_ _/__reference_ _), the value to interpolate across a log axis._ |
 |  QString | [**logTickLabel**](#function-logticklabel) (qreal value) <br>_Returns a decade_ _value_ _as a superscript power of ten, such as "10²" or "10⁻³"._ |
 |  int | [**maxTextureSize**](#function-maxtexturesize) (QQuickWindow \* window) <br>_Returns the largest texture width and height, in pixels, that_ _window's_ _GPU supports._ |
-|  QString | [**numericLabel**](#function-numericlabel) (qreal value, qreal tickStep) <br>_Returns_ _value_ _with the decimal places needed to write__tickStep_ _exactly._ |
+|  QString | [**numericLabel**](#function-numericlabel) (qreal value, qreal tickStep, int decimals=-1) <br>_Returns_ _value_ _with__decimals_ _decimal places, or, while__decimals_ _is negative, with the decimal places needed to write__tickStep_ _exactly._ |
 |  [**Range**](structQAccelPlot_1_1Range.md) | [**pannedRange**](#function-pannedrange) (const [**Range**](structQAccelPlot_1_1Range.md) & range, qreal fraction, bool logarithmic) <br>_Returns_ _range_ _shifted by__fraction_ _of its span; a positive__fraction_ _moves it toward_`max` _._ |
 |  double | [**placeGrowBaseline**](#function-placegrowbaseline) (double baseline, const [**GrowRange**](structQAccelPlot_1_1Internal_1_1GrowRange.md) & growRange) <br>_Returns the value that items drawn from_ _baseline_ _grow from in__growRange_ _._ |
 |  [**TransitionSlots**](structQAccelPlot_1_1Internal_1_1TransitionSlots.md) | [**plannedSlots**](#function-plannedslots) (int fromCount, int toCount, bool keptChanged, std::optional&lt; TransitionKind &gt; enter, std::optional&lt; TransitionKind &gt; update, std::optional&lt; TransitionKind &gt; exit) <br>_Returns the slots that animate a change from_ _fromCount_ _to__toCount_ _items._ |
@@ -193,6 +193,7 @@
 |  std::optional&lt; QPointF &gt; | [**stepCorner**](#function-stepcorner) (const [**CurveDataView**](structQAccelPlot_1_1CurveDataView.md) & data, int from, int to, int corner, [**StepMode**](namespaceQAccelPlot_1_1StepModeNS.md#enum-mode) mode, bool logScaleX, bool logScaleY) <br>_Returns corner_ _corner_ _of the step from data point__from_ _to data point__to_ _, in data space._ |
 |  int | [**stepCornerCount**](#function-stepcornercount) ([**StepMode**](namespaceQAccelPlot_1_1StepModeNS.md#enum-mode) mode) noexcept<br>_Returns the number of line path points per data point for_ _mode:_ _the data point and the step corners after it._ |
 |  bool | [**supportsCustomShaderRendering**](#function-supportscustomshaderrendering) (const QQuickWindow \* window) <br>_Returns_ `true` _when__window_ _renders through a hardware scene graph backend that runs custom shaders._ |
+|  qreal | [**tickLabelStep**](#function-ticklabelstep) (const [**TickSet**](structQAccelPlot_1_1TickSet.md) & tickSet, qsizetype index) <br>_Returns the step that the label of the tick at_ _index_ _in__tickSet_ _resolves to._ |
 |  qreal | [**toPrefix**](#function-toprefix) (qreal value, const [**UnitPrefix**](structQAccelPlot_1_1Internal_1_1UnitPrefix.md) & prefix) <br>_Returns_ _value_ _, given in the base unit, expressed in__prefix_ _._ |
 |  float | [**unboundedGradientCoordinate**](#function-unboundedgradientcoordinate) (const Qt::Orientation direction, const qreal value, const qreal minimum, const qreal maximum) <br>_Returns an unbounded palette coordinate for a data-space_ _value_ _._ |
 |  std::optional&lt; [**UnitPrefix**](structQAccelPlot_1_1Internal_1_1UnitPrefix.md) &gt; | [**unitPrefixFromSymbol**](#function-unitprefixfromsymbol) (const QString & symbol) <br>_Returns the SI prefix written as_ _symbol_ _, or_`std::nullopt` _when__symbol_ _is not an SI prefix._ |
@@ -1051,11 +1052,12 @@ Falls back to 8192 when the RHI cannot be queried (Qt older than 6.6, or a build
 
 ### function numericLabel {#function-numericlabel}
 
-_Returns_ _value_ _with the decimal places needed to write__tickStep_ _exactly._
+_Returns_ _value_ _with__decimals_ _decimal places, or, while__decimals_ _is negative, with the decimal places needed to write__tickStep_ _exactly._
 ```C++
 QString QAccelPlot::Internal::numericLabel (
     qreal value,
-    qreal tickStep
+    qreal tickStep,
+    int decimals=-1
 ) 
 ```
 
@@ -1527,6 +1529,28 @@ bool QAccelPlot::Internal::supportsCustomShaderRendering (
 
 
 
+
+<hr>
+
+
+
+
+### function tickLabelStep {#function-ticklabelstep}
+
+_Returns the step that the label of the tick at_ _index_ _in__tickSet_ _resolves to._
+```C++
+qreal QAccelPlot::Internal::tickLabelStep (
+    const TickSet & tickSet,
+    qsizetype index
+) 
+```
+
+
+
+On a linear axis all labels share `TickSet::step`, or, when the tick set has bound ticks, the finer of it and a thousandth of the visible span, rounded up to a power of ten. On a logarithmic axis a round-value tick resolves to its own value and a bound tick to a thousandth of its own value, rounded up to a power of ten. 
+
+
+        
 
 <hr>
 

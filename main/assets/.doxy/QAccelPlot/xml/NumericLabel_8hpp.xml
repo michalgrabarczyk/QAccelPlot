@@ -31,11 +31,11 @@
 <codeline lineno="8"><highlight class="normal"></highlight></codeline>
 <codeline lineno="9"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">QAccelPlot::Internal<sp/>{</highlight></codeline>
 <codeline lineno="10"><highlight class="normal"></highlight></codeline>
-<codeline lineno="15"><highlight class="normal">QString<sp/>numericLabel(qreal<sp/>value,<sp/>qreal<sp/>tickStep);</highlight></codeline>
-<codeline lineno="16"><highlight class="normal"></highlight></codeline>
-<codeline lineno="20"><highlight class="normal">QString<sp/>logTickLabel(qreal<sp/>value);</highlight></codeline>
-<codeline lineno="21"><highlight class="normal"></highlight></codeline>
-<codeline lineno="22"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>QAccelPlot::Internal</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal">QString<sp/>numericLabel(qreal<sp/>value,<sp/>qreal<sp/>tickStep,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>decimals<sp/>=<sp/>-1);</highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight></codeline>
+<codeline lineno="21"><highlight class="normal">QString<sp/>logTickLabel(qreal<sp/>value);</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight></codeline>
+<codeline lineno="23"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>QAccelPlot::Internal</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
     <location file="QAccelPlot/src/QAccelPlot/formatters/internal/NumericLabel.hpp"/>
   </compounddef>

@@ -100,6 +100,7 @@ See [QAccelPlot::TickLabelFormatter](classQAccelPlot_1_1TickLabelFormatter.md)
 
 | Type | Name |
 | ---: | :--- |
+| property int | [**decimals**](classQAccelPlot_1_1TickLabelFormatter.md#property-decimals-12)  <br>_Number of decimal places of the tick labels, counted in the displayed unit. Default: automatic, matched to the tick step._  |
 | property QML\_ANONYMOUSQJSValue | [**tickLabel**](classQAccelPlot_1_1TickLabelFormatter.md#property-ticklabel-12)  <br>_Optional JavaScript callback_ `function(value, tickStep)` _that overrides_`doFormat()` _._ |
 
 
@@ -125,6 +126,7 @@ See [QAccelPlot::TickLabelFormatter](classQAccelPlot_1_1TickLabelFormatter.md)
 
 | Type | Name |
 | ---: | :--- |
+| signal void | [**decimalsChanged**](classQAccelPlot_1_1TickLabelFormatter.md#signal-decimalschanged)  <br>_Emitted when the decimals property changes._  |
 | signal void | [**formatChanged**](classQAccelPlot_1_1TickLabelFormatter.md#signal-formatchanged)  <br>_Emitted whenever a property that affects formatted output changes._  |
 | signal void | [**tickLabelChanged**](classQAccelPlot_1_1TickLabelFormatter.md#signal-ticklabelchanged)  <br>_Emitted when the tickLabel property changes._  |
 
@@ -160,11 +162,14 @@ See [QAccelPlot::TickLabelFormatter](classQAccelPlot_1_1TickLabelFormatter.md)
 | Type | Name |
 | ---: | :--- |
 |   | [**TickLabelFormatter**](classQAccelPlot_1_1TickLabelFormatter.md#function-ticklabelformatter) (QObject \* parent=nullptr) <br>_Constructs an_ [_**TickLabelFormatter**_](classQAccelPlot_1_1TickLabelFormatter.md) _with the given__parent_ _._ |
+|  int | [**decimals**](classQAccelPlot_1_1TickLabelFormatter.md#function-decimals-22) () const<br>_Returns the number of decimal places of the tick labels, or_ `-1` _while automatic._ |
 |  QString | [**format**](classQAccelPlot_1_1TickLabelFormatter.md#function-format) (qreal value, qreal tickStep) const<br>_Returns the display string for_ _value_ _at the given__tickStep_ _._ |
 |  QString | [**formatLogTick**](classQAccelPlot_1_1TickLabelFormatter.md#function-formatlogtick) (qreal value) const<br>_Returns the display string for a major tick at_ _value_ _on a logarithmic axis._ |
 |  [**TickSetLabels**](structQAccelPlot_1_1TickSetLabels.md) | [**formatTicks**](classQAccelPlot_1_1TickLabelFormatter.md#function-formatticks) (const [**TickSet**](structQAccelPlot_1_1TickSet.md) & tickSet) const<br>_Returns the tick labels and unit text for the visible major ticks in_ _tickSet_ _._ |
 |  QString | [**formatValue**](classQAccelPlot_1_1TickLabelFormatter.md#function-formatvalue) (qreal value, qreal resolution, const [**TickSetFormat**](structQAccelPlot_1_1TickSetFormat.md) & tickSetFormat) const<br>_Returns the readout text for_ _value_ _, resolved to__resolution_ _, following__tickSetFormat_ _._ |
 | virtual qreal | [**minimumTickStep**](classQAccelPlot_1_1TickLabelFormatter.md#function-minimumtickstep) () const<br>_Returns the smallest major tick step a linear axis may use with this formatter._  |
+|  void | [**resetDecimals**](classQAccelPlot_1_1TickLabelFormatter.md#function-resetdecimals) () <br>_Restores automatic decimals, matched to the tick step._  |
+|  void | [**setDecimals**](classQAccelPlot_1_1TickLabelFormatter.md#function-setdecimals) (int decimals) <br>_Sets the number of decimal places of the tick labels to_ _decimals_ _._ |
 |  void | [**setTickLabel**](classQAccelPlot_1_1TickLabelFormatter.md#function-setticklabel) (const QJSValue & tickLabel) <br>_Sets the JavaScript override callback to_ _tickLabel_ _._ |
 |  QJSValue | [**tickLabel**](classQAccelPlot_1_1TickLabelFormatter.md#function-ticklabel-22) () const<br>_Returns the optional JavaScript override callback._  |
 
@@ -219,6 +224,7 @@ See [QAccelPlot::TickLabelFormatter](classQAccelPlot_1_1TickLabelFormatter.md)
 | ---: | :--- |
 | virtual QString | [**doFormat**](#function-doformat) (qreal value, qreal tickStep) override const<br>_Returns a numeric string for_ _value_ _, precision matched to__tickStep_ _._ |
 | virtual QString | [**doFormatLogTick**](#function-doformatlogtick) (qreal value) override const<br>_Returns a decade tick as a superscript power of ten, for example "10²" for 100._  |
+| virtual QString | [**doFormatTick**](#function-doformattick) (qreal value, qreal tickStep) override const<br>_Returns a numeric string for_ _value_ _with_`decimals()` _places, or matched to__tickStep_ _while automatic._ |
 | virtual [**TickSetLabels**](structQAccelPlot_1_1TickSetLabels.md) | [**doFormatTicks**](#function-doformatticks) (const [**TickSet**](structQAccelPlot_1_1TickSet.md) & tickSet) override const<br>_Returns the tick labels in the shared unit prefix of_ _tickSet_ _, with the prefixed unit as unit text or on each tick label, as_`unitPosition` _says, or each in its own prefix with_`prefixMode` __`PerTick` _._ |
 | virtual QString | [**doFormatValue**](#function-doformatvalue) (qreal value, qreal resolution, const [**TickSetFormat**](structQAccelPlot_1_1TickSetFormat.md) & tickSetFormat) override const<br>_Returns_ _value_ _in the unit prefix of__tickSetFormat_ _, or in its own prefix with_`prefixMode` __`PerTick` _, followed by a space and the prefixed unit, such as "12.3 mm"._ |
 
@@ -231,8 +237,10 @@ See [QAccelPlot::TickLabelFormatter](classQAccelPlot_1_1TickLabelFormatter.md)
 | ---: | :--- |
 | virtual QString | [**doFormat**](classQAccelPlot_1_1TickLabelFormatter.md#function-doformat) (qreal value, qreal tickStep) const = 0<br>_Subclass entry point — returns the formatted label for_ _value_ _._ |
 | virtual QString | [**doFormatLogTick**](classQAccelPlot_1_1TickLabelFormatter.md#function-doformatlogtick) (qreal value) const<br>_Subclass entry point for log-scale major ticks — returns the label for_ _value_ _._ |
+| virtual QString | [**doFormatTick**](classQAccelPlot_1_1TickLabelFormatter.md#function-doformattick) (qreal value, qreal tickStep) const<br>_Subclass entry point for a major tick label — returns the label for_ _value_ _at__tickStep_ _._ |
 | virtual [**TickSetLabels**](structQAccelPlot_1_1TickSetLabels.md) | [**doFormatTicks**](classQAccelPlot_1_1TickLabelFormatter.md#function-doformatticks) (const [**TickSet**](structQAccelPlot_1_1TickSet.md) & tickSet) const<br>_Subclass entry point for a whole tick set — returns its tick labels and unit text._  |
 | virtual QString | [**doFormatValue**](classQAccelPlot_1_1TickLabelFormatter.md#function-doformatvalue) (qreal value, qreal resolution, const [**TickSetFormat**](structQAccelPlot_1_1TickSetFormat.md) & tickSetFormat) const<br>_Subclass entry point for readouts — returns the text for_ _value_ _at__resolution_ _._ |
+|  QString | [**formatTick**](classQAccelPlot_1_1TickLabelFormatter.md#function-formattick) (qreal value, qreal tickStep) const<br>_Returns the label for a major tick at_ _value_ _with__tickStep_ _, the step its label resolves to._ |
 
 
 
@@ -242,7 +250,7 @@ See [QAccelPlot::TickLabelFormatter](classQAccelPlot_1_1TickLabelFormatter.md)
 ## Detailed Description
 
 
-The data stays in the base `unit`. All tick labels share one unit prefix chosen from the visible major ticks, and the axis label shows the prefixed unit: `unit` "m" over 0–0.004 gives the tick labels 0, 1, 2, 3, 4 and the axis label "Distance (mm)". Decimals follow the tick step in the prefixed unit, as with `NumericTickLabelFormatter`. On a logarithmic axis the tick labels stay powers of ten in the prefixed unit: 0.000001–0.001 gives 10⁻³ to 10⁰ with "Distance (mm)". The prefix depends only on the visible range, so each axis sharing one formatter picks its own.
+The data stays in the base `unit`. All tick labels share one unit prefix chosen from the visible major ticks, and the axis label shows the prefixed unit: `unit` "m" over 0–0.004 gives the tick labels 0, 1, 2, 3, 4 and the axis label "Distance (mm)". Decimals follow the tick step in the prefixed unit, as with `NumericTickLabelFormatter`, unless `decimals` pins them. On a logarithmic axis the tick labels stay powers of ten in the prefixed unit: 0.000001–0.001 gives 10⁻³ to 10⁰ with "Distance (mm)". The prefix depends only on the visible range, so each axis sharing one formatter picks its own.
 
 
 With `unitPosition` `TickLabels`, each tick label carries the prefixed unit instead ("0 mm", "1 mm") and the axis label shows only its text. With `prefixMode` `PerTick`, each tick label picks its own prefix and carries it: "500 mm, 1.0 m, 1.5 m".
@@ -765,6 +773,26 @@ virtual QString QAccelPlot::UnitTickLabelFormatter::doFormatLogTick (
 
 
 Implements [*QAccelPlot::TickLabelFormatter::doFormatLogTick*](classQAccelPlot_1_1TickLabelFormatter.md#function-doformatlogtick)
+
+
+<hr>
+
+
+
+
+### function doFormatTick {#function-doformattick}
+
+_Returns a numeric string for_ _value_ _with_`decimals()` _places, or matched to__tickStep_ _while automatic._
+```C++
+virtual QString QAccelPlot::UnitTickLabelFormatter::doFormatTick (
+    qreal value,
+    qreal tickStep
+) override const
+```
+
+
+
+Implements [*QAccelPlot::TickLabelFormatter::doFormatTick*](classQAccelPlot_1_1TickLabelFormatter.md#function-doformattick)
 
 
 <hr>

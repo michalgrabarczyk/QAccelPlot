@@ -13,4 +13,5 @@ Here is a list of all namespaces with brief descriptions:
     * **namespace** [**MarkerShapeNS**](namespaceQAccelPlot_1_1MarkerShapeNS.md) _Namespace exposing the_ `MarkerShape` _enum to QML._    
     * **namespace** [**NanGapModeNS**](namespaceQAccelPlot_1_1NanGapModeNS.md) _Namespace exposing the_ `NanGapMode` _enum to QML._    
     * **namespace** [**StepModeNS**](namespaceQAccelPlot_1_1StepModeNS.md) _Namespace exposing the_ `StepMode` _enum to QML._    
+    * **namespace** [**TickPlacementNS**](namespaceQAccelPlot_1_1TickPlacementNS.md) _Namespace exposing the_ `TickPlacement` _enum to QML._    
 

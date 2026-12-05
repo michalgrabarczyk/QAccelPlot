@@ -668,10 +668,10 @@
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/export/internal/ImageFile.hpp" line="27" column="9" declfile="QAccelPlot/src/QAccelPlot/export/internal/ImageFile.hpp" declline="27" declcolumn="9"/>
       </memberdef>
-      <memberdef kind="function" id="NumericLabel_8hpp_1ae23b7ce137e7fe79e5564adc55c28444" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="NumericLabel_8hpp_1a2ad4b1631c8b609b307e45fc0c9130b4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>QString</type>
         <definition>QString QAccelPlot::Internal::numericLabel</definition>
-        <argsstring>(qreal value, qreal tickStep)</argsstring>
+        <argsstring>(qreal value, qreal tickStep, int decimals=-1)</argsstring>
         <name>numericLabel</name>
         <qualifiedname>QAccelPlot::Internal::numericLabel</qualifiedname>
         <param>
@@ -682,15 +682,20 @@
           <type>qreal</type>
           <declname>tickStep</declname>
         </param>
+        <param>
+          <type>int</type>
+          <declname>decimals</declname>
+          <defval>-1</defval>
+        </param>
         <briefdescription>
-<para>Returns <emphasis>value</emphasis> with the decimal places needed to write <emphasis>tickStep</emphasis> exactly. </para>
+<para>Returns <emphasis>value</emphasis> with <emphasis>decimals</emphasis> decimal places, or, while <emphasis>decimals</emphasis> is negative, with the decimal places needed to write <emphasis>tickStep</emphasis> exactly. </para>
         </briefdescription>
         <detaileddescription>
 <para>Steps 1, 2, 5, and 10 get no decimals, 0.5 and 0.1 get one, 0.25 and 0.05 get two. A non-finite or non-positive step gets one. A value that rounds to zero is written without a minus sign. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/internal/NumericLabel.hpp" line="15" column="9" declfile="QAccelPlot/src/QAccelPlot/formatters/internal/NumericLabel.hpp" declline="15" declcolumn="9"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/internal/NumericLabel.hpp" line="16" column="9" declfile="QAccelPlot/src/QAccelPlot/formatters/internal/NumericLabel.hpp" declline="16" declcolumn="9"/>
       </memberdef>
       <memberdef kind="function" id="NumericLabel_8hpp_1a4e6a15804867e134b078cf897dc33a26" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>QString</type>
@@ -710,7 +715,31 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/internal/NumericLabel.hpp" line="20" column="9" declfile="QAccelPlot/src/QAccelPlot/formatters/internal/NumericLabel.hpp" declline="20" declcolumn="9"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/internal/NumericLabel.hpp" line="21" column="9" declfile="QAccelPlot/src/QAccelPlot/formatters/internal/NumericLabel.hpp" declline="21" declcolumn="9"/>
+      </memberdef>
+      <memberdef kind="function" id="TickLabelStep_8hpp_1a295c1bbe97a8daecbcca1d98f3fc48a0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>qreal</type>
+        <definition>qreal QAccelPlot::Internal::tickLabelStep</definition>
+        <argsstring>(const TickSet &amp;tickSet, qsizetype index)</argsstring>
+        <name>tickLabelStep</name>
+        <qualifiedname>QAccelPlot::Internal::tickLabelStep</qualifiedname>
+        <param>
+          <type>const <ref refid="structQAccelPlot_1_1TickSet" kindref="compound">TickSet</ref> &amp;</type>
+          <declname>tickSet</declname>
+        </param>
+        <param>
+          <type>qsizetype</type>
+          <declname>index</declname>
+        </param>
+        <briefdescription>
+<para>Returns the step that the label of the tick at <emphasis>index</emphasis> in <emphasis>tickSet</emphasis> resolves to. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>On a linear axis all labels share <computeroutput><ref refid="structQAccelPlot_1_1TickSet_1a2b9e8bc04d7f00f816fb13503c7edf23" kindref="member">TickSet::step</ref></computeroutput>, or, when the tick set has bound ticks, the finer of it and a thousandth of the visible span, rounded up to a power of ten. On a logarithmic axis a round-value tick resolves to its own value and a bound tick to a thousandth of its own value, rounded up to a power of ten. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/internal/TickLabelStep.hpp" line="20" column="7" declfile="QAccelPlot/src/QAccelPlot/formatters/internal/TickLabelStep.hpp" declline="20" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="UnitPrefix_8hpp_1a928e6c2b17d61cb2842a8db42adc3f86" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>const QList&lt; <ref refid="structQAccelPlot_1_1Internal_1_1UnitPrefix" kindref="compound">UnitPrefix</ref> &gt; &amp;</type>

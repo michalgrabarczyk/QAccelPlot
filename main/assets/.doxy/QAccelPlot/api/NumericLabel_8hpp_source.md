@@ -18,7 +18,7 @@
 
 namespace QAccelPlot::Internal {
 
-QString numericLabel(qreal value, qreal tickStep);
+QString numericLabel(qreal value, qreal tickStep, int decimals = -1);
 
 QString logTickLabel(qreal value);
 

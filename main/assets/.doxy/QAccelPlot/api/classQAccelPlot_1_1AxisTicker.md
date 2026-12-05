@@ -80,6 +80,7 @@ flowchart TB
 | property qreal | [**tickLength**](classQAccelPlot_1_1AxisTicker.md#property-ticklength-12)  <br>_Convenience setter for both_ `tickLengthIn` _and_`tickLengthOut` _simultaneously._ |
 | property qreal | [**tickLengthIn**](classQAccelPlot_1_1AxisTicker.md#property-ticklengthin-12)  <br>_Length in pixels of the portion of a major tick that extends into the plot area. Default: 8._  |
 | property qreal | [**tickLengthOut**](classQAccelPlot_1_1AxisTicker.md#property-ticklengthout-12)  <br>_Length in pixels of the portion of a major tick that extends outside the plot area. Default: 8._  |
+| property [**TickPlacement**](namespaceQAccelPlot_1_1TickPlacementNS.md#enum-mode) | [**tickPlacement**](classQAccelPlot_1_1AxisTicker.md#property-tickplacement-12)  <br>_Where the labeled major ticks go. Default:_ `TickPlacement.RoundValues` _._ |
 | property qreal | [**tickWidth**](classQAccelPlot_1_1AxisTicker.md#property-tickwidth-12)  <br>_Width in pixels of major tick mark lines. Default: 2._  |
 
 
@@ -106,6 +107,7 @@ flowchart TB
 | signal void | [**tickLengthChanged**](classQAccelPlot_1_1AxisTicker.md#signal-ticklengthchanged)  <br>_Emitted when the tickLength convenience property changes._  |
 | signal void | [**tickLengthInChanged**](classQAccelPlot_1_1AxisTicker.md#signal-ticklengthinchanged)  <br>_Emitted when the tickLengthIn property changes._  |
 | signal void | [**tickLengthOutChanged**](classQAccelPlot_1_1AxisTicker.md#signal-ticklengthoutchanged)  <br>_Emitted when the tickLengthOut property changes._  |
+| signal void | [**tickPlacementChanged**](classQAccelPlot_1_1AxisTicker.md#signal-tickplacementchanged)  <br>_Emitted when the tickPlacement property changes._  |
 | signal void | [**tickWidthChanged**](classQAccelPlot_1_1AxisTicker.md#signal-tickwidthchanged)  <br>_Emitted when the tickWidth property changes._  |
 
 
@@ -134,6 +136,7 @@ flowchart TB
 |  void | [**setTickLength**](#function-setticklength) (qreal length) <br>_Sets both_ `tickLengthIn` _and_`tickLengthOut` _to__length_ _._ |
 |  void | [**setTickLengthIn**](#function-setticklengthin) (qreal length) <br>_Sets the inward major tick length to_ _length_ _._ |
 |  void | [**setTickLengthOut**](#function-setticklengthout) (qreal length) <br>_Sets the outward major tick length to_ _length_ _._ |
+|  void | [**setTickPlacement**](#function-settickplacement) ([**TickPlacement**](namespaceQAccelPlot_1_1TickPlacementNS.md#enum-mode) placement) <br>_Sets where the labeled major ticks go to_ _placement_ _._ |
 |  void | [**setTickWidth**](#function-settickwidth) (qreal width) <br>_Sets the major tick line width to_ _width_ _._ |
 |  QColor | [**subtickColor**](#function-subtickcolor-22) () const<br>_Returns the sub-tick color._  |
 |  int | [**subtickCount**](#function-subtickcount-22) () const<br>_Returns the sub-tick interval count._  |
@@ -151,6 +154,7 @@ flowchart TB
 |  qreal | [**tickLength**](#function-ticklength-22) () const<br>_Returns the shared inward+outward tick length (reads_ `tickLengthIn` _)._ |
 |  qreal | [**tickLengthIn**](#function-ticklengthin-22) () const<br>_Returns the inward major tick length._  |
 |  qreal | [**tickLengthOut**](#function-ticklengthout-22) () const<br>_Returns the outward major tick length._  |
+|  [**TickPlacement**](namespaceQAccelPlot_1_1TickPlacementNS.md#enum-mode) | [**tickPlacement**](#function-tickplacement-22) () const<br>_Returns where the labeled major ticks go._  |
 |  qreal | [**tickWidth**](#function-tickwidth-22) () const<br>_Returns the major tick line width._  |
 
 
@@ -443,6 +447,25 @@ qreal QAccelPlot::AxisTicker::tickLengthOut;
 
 
 
+### property tickPlacement {#property-tickplacement-12}
+
+_Where the labeled major ticks go. Default:_ `TickPlacement.RoundValues` _._
+```C++
+TickPlacement QAccelPlot::AxisTicker::tickPlacement;
+```
+
+
+
+`TickPlacement.Bounds` labels only the lower and upper viewport bound and ignores `subtickCount`. On a linear axis a bound label resolves to a thousandth of the visible span, rounded up to a power of ten. On a logarithmic axis each bound label is a plain number with at least three significant digits of its own value. `TickPlacement.RoundValuesAndBounds` adds the two bound ticks to the round-value ticks and subticks; on a linear axis the round labels take the decimals of the bound labels, and a round label that would overlap a bound label is hidden. [**Grid**](classQAccelPlot_1_1Grid.md) lines stay at round values in every placement. 
+
+
+        
+
+<hr>
+
+
+
+
 ### property tickWidth {#property-tickwidth-12}
 
 _Width in pixels of major tick mark lines. Default: 2._ 
@@ -705,6 +728,21 @@ void QAccelPlot::AxisTicker::tickLengthInChanged;
 _Emitted when the tickLengthOut property changes._ 
 ```C++
 void QAccelPlot::AxisTicker::tickLengthOutChanged;
+```
+
+
+
+
+<hr>
+
+
+
+
+### signal tickPlacementChanged {#signal-tickplacementchanged}
+
+_Emitted when the tickPlacement property changes._ 
+```C++
+void QAccelPlot::AxisTicker::tickPlacementChanged;
 ```
 
 
@@ -1051,6 +1089,23 @@ void QAccelPlot::AxisTicker::setTickLengthOut (
 
 
 
+### function setTickPlacement {#function-settickplacement}
+
+_Sets where the labeled major ticks go to_ _placement_ _._
+```C++
+void QAccelPlot::AxisTicker::setTickPlacement (
+    TickPlacement placement
+) 
+```
+
+
+
+
+<hr>
+
+
+
+
 ### function setTickWidth {#function-settickwidth}
 
 _Sets the major tick line width to_ _width_ _._
@@ -1298,6 +1353,21 @@ qreal QAccelPlot::AxisTicker::tickLengthIn () const
 _Returns the outward major tick length._ 
 ```C++
 qreal QAccelPlot::AxisTicker::tickLengthOut () const
+```
+
+
+
+
+<hr>
+
+
+
+
+### function tickPlacement {#function-tickplacement-22}
+
+_Returns where the labeled major ticks go._ 
+```C++
+TickPlacement QAccelPlot::AxisTicker::tickPlacement () const
 ```
 
 
