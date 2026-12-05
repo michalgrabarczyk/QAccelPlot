@@ -5,6 +5,7 @@
 #include "QAccelPlot/formatters/UnitTickLabelFormatter.hpp"
 #include "QAccelPlot/QAccelPlotLogging.hpp"
 #include "QAccelPlot/formatters/internal/NumericLabel.hpp"
+#include "QAccelPlot/formatters/internal/TickLabelStep.hpp"
 #include "QAccelPlot/formatters/internal/UnitPrefix.hpp"
 
 #include <QJSEngine>
@@ -156,6 +157,11 @@ QString UnitTickLabelFormatter::doFormatLogTick(const qreal value) const
     return Internal::logTickLabel(value);
 }
 
+QString UnitTickLabelFormatter::doFormatTick(const qreal value, const qreal tickStep) const
+{
+    return Internal::numericLabel(value, tickStep, decimals());
+}
+
 TickSetLabels UnitTickLabelFormatter::doFormatTicks(const TickSet& tickSet) const
 {
     if (prefixMode_ == PerTick) {
@@ -167,12 +173,12 @@ TickSetLabels UnitTickLabelFormatter::doFormatTicks(const TickSet& tickSet) cons
     }
     const auto prefix = sharedPrefix(tickSet);
     const auto prefixedUnit = prefix.symbol + unit_;
-    const auto step = Internal::toPrefix(tickSet.step, prefix);
     auto result = TickSetLabels{{}, onTickLabels ? QString{} : prefixedUnit, TickSetFormat{prefix.exponent}};
     result.labels.reserve(tickSet.values.size());
-    for (const auto value : tickSet.values) {
-        const auto prefixedValue = Internal::toPrefix(value, prefix);
-        const auto number = tickSet.logScale ? formatLogTick(prefixedValue) : format(prefixedValue, step);
+    for (auto i = qsizetype{0}; i < tickSet.values.size(); ++i) {
+        const auto prefixedValue = Internal::toPrefix(tickSet.values.at(i), prefix);
+        const auto number = tickSet.isPowerOfTen(i) ? formatLogTick(prefixedValue)
+                                                    : formatTick(prefixedValue, Internal::toPrefix(Internal::tickLabelStep(tickSet, i), prefix));
         result.labels.append(onTickLabels ? withUnit(number, prefixedUnit) : number);
     }
     return result;
@@ -223,10 +229,12 @@ TickSetLabels UnitTickLabelFormatter::perTickLabels(const TickSet& tickSet) cons
 {
     auto result = TickSetLabels{};
     result.labels.reserve(tickSet.values.size());
-    for (const auto value : tickSet.values) {
-        const auto prefix = ownPrefix(value, tickSet.step);
+    for (auto i = qsizetype{0}; i < tickSet.values.size(); ++i) {
+        const auto value = tickSet.values.at(i);
+        const auto step = Internal::tickLabelStep(tickSet, i);
+        const auto prefix = ownPrefix(value, step);
         const auto prefixedValue = Internal::toPrefix(value, prefix);
-        const auto number = format(prefixedValue, tickSet.logScale ? prefixedValue : Internal::toPrefix(tickSet.step, prefix));
+        const auto number = formatTick(prefixedValue, Internal::toPrefix(step, prefix));
         result.labels.append(withUnit(number, prefix.symbol + unit_));
     }
     return result;

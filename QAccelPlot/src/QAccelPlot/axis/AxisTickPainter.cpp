@@ -131,20 +131,161 @@ QRectF clampTickLabelRect(const QRectF& bounds, const QRectF& axisRect, const Ax
     return clamped;
 }
 
+/// \brief Returns the pixel position of the tick at \a value, on the axis line in \a ctx.
+QPointF tickCenter(
+    const AxisTickPainter::PaintContext& ctx, const qreal value, const AxisTickPainter::Params& params, const AxisTickPainter::MapToPosition& mapToPosition)
+{
+    if (params.orientation == Qt::Horizontal) {
+        return {ctx.rect.x() + mapToPosition(value, ctx.rect.width()), ctx.axisY};
+    }
+    return {ctx.axisX, ctx.rect.y() + mapToPosition(value, ctx.rect.height())};
+}
+
+/// \brief Moves label \a bounds along the axis to end at the tick at \a center, on the side facing the middle of \a axisRect.
+QRectF alignInward(const QRectF& bounds, const QPointF& center, const QRectF& axisRect, const Qt::Orientation orientation)
+{
+    auto aligned = bounds;
+    if (orientation == Qt::Horizontal) {
+        aligned.moveLeft(center.x() < axisRect.center().x() ? center.x() : center.x() - bounds.width());
+    } else {
+        aligned.moveTop(center.y() < axisRect.center().y() ? center.y() : center.y() - bounds.height());
+    }
+    return aligned;
+}
+
+/// \brief Where a tick label is drawn.
+struct TickLabelBox {
+    QRectF bounds;   ///< \brief Text rectangle of an unrotated label, or the bounding box of a rotated one.
+    QSizeF textSize; ///< \brief Unrotated text size of a rotated label; empty for an unrotated one.
+};
+
+/// \brief Returns where the label of \a tick at \a center is drawn, measured with \a metrics.
+TickLabelBox tickLabelBox(
+    const QFontMetricsF& metrics, const QRectF& axisRect, const QPointF& center, const AxisTick& tick, const AxisTickPainter::Params& params)
+{
+    const auto& ticker = *params.ticker;
+    const auto rotation = ticker.tickLabelRotation();
+    auto box = TickLabelBox{};
+    if (nearlyEqual(rotation, 0.0)) {
+        box.bounds = unrotatedTickLabelRect(axisRect, center, params, AxisTickPainter::tickLabelSize(metrics, tick.label));
+    } else {
+        // Placed by the rotated bounding box: the unrotated space beside the tick would clip a vertical axis label.
+        box.textSize = measuredTickLabelSize(metrics, tick.label);
+        const auto anchor = center + outwardDirection(params.side) * (ticker.tickLengthOut() + ticker.tickLabelPadding());
+        box.bounds = rotatedTickLabelBounds(anchor, params.side, Internal::rotatedBoundingSize(box.textSize, rotation));
+    }
+    if (tick.bound) {
+        box.bounds = alignInward(box.bounds, center, axisRect, params.orientation);
+    }
+    box.bounds = clampTickLabelRect(box.bounds, axisRect, params);
+    return box;
+}
+
+/// \brief Returns whether \a first and \a second overlap along an axis of \a orientation.
+bool overlapAlongAxis(const QRectF& first, const QRectF& second, const Qt::Orientation orientation)
+{
+    if (orientation == Qt::Horizontal) {
+        return first.left() < second.right() && second.left() < first.right();
+    }
+    return first.top() < second.bottom() && second.top() < first.bottom();
+}
+
+/// \brief Returns which labels of \a ticks are shown, in the same order.
+///
+/// Hides the upper bound label when the two bound labels overlap, and every round-value label that overlaps a shown
+/// bound label.
+QList<bool> shownTickLabels(const AxisTickPainter::PaintContext& ctx, const AxisTickPainter::Params& params, const QList<AxisTick>& ticks,
+    const AxisTickPainter::MapToPosition& mapToPosition)
+{
+    auto shown = QList<bool>(ticks.size(), true);
+    if (std::none_of(ticks.cbegin(), ticks.cend(), [](const AxisTick& tick) { return tick.bound; })) {
+        return shown;
+    }
+    const auto metrics = QFontMetricsF{ctx.painter->font(), ctx.painter->device()};
+    auto boxes = QList<QRectF>{};
+    boxes.reserve(ticks.size());
+    auto boundIndices = QList<qsizetype>{};
+    for (auto i = qsizetype{0}; i < ticks.size(); ++i) {
+        const auto& tick = ticks.at(i);
+        boxes.append(tickLabelBox(metrics, ctx.rect, tickCenter(ctx, tick.value, params, mapToPosition), tick, params).bounds);
+        if (tick.bound) {
+            boundIndices.append(i);
+        }
+    }
+    if (boundIndices.size() == 2 && overlapAlongAxis(boxes.at(boundIndices.at(0)), boxes.at(boundIndices.at(1)), params.orientation)) {
+        shown[ticks.at(boundIndices.at(0)).value > ticks.at(boundIndices.at(1)).value ? boundIndices.at(0) : boundIndices.at(1)] = false;
+    }
+    for (auto i = qsizetype{0}; i < ticks.size(); ++i) {
+        const auto overlapsBound = std::any_of(boundIndices.cbegin(), boundIndices.cend(),
+            [&](const qsizetype bound) { return shown.at(bound) && overlapAlongAxis(boxes.at(i), boxes.at(bound), params.orientation); });
+        if (!ticks.at(i).bound && overlapsBound) {
+            shown[i] = false;
+        }
+    }
+    return shown;
+}
+
+/// \brief Returns whether \a ticker places ticks in the \a viewportLow to \a viewportHigh range.
+bool hasTicks(const qreal viewportLow, const qreal viewportHigh, const AxisTicker* ticker)
+{
+    return ticker != nullptr && ticker->tickCount() > 0 && std::isfinite(viewportLow) && std::isfinite(viewportHigh) && viewportLow < viewportHigh;
+}
+
+/// \brief Returns the tick set that labels the round ticks of \a values in the \a viewportLow to \a viewportHigh range.
+///
+/// With \a withBoundTicks, adds a bound tick at each end of the range and merges a round tick at a bound into it.
+TickSet tickSetFor(const AxisTickValues& values, const qreal viewportLow, const qreal viewportHigh, const bool withBoundTicks)
+{
+    auto tickSet = TickSet{{}, viewportLow, viewportHigh, values.step, values.logScale, {}};
+    const auto append = [&tickSet](const qreal value, const bool bound) {
+        tickSet.values.append(value);
+        tickSet.bounds.append(bound);
+    };
+    // Lets a round tick that tick-position arithmetic left just off a bound still merge into it.
+    constexpr static auto kRelativeTolerance = qreal{1e-9};
+    const auto atBound = [&](const qreal value) {
+        const auto tolerance = (values.logScale ? value : values.step) * kRelativeTolerance;
+        return std::abs(value - viewportLow) <= tolerance || std::abs(value - viewportHigh) <= tolerance;
+    };
+    if (withBoundTicks) {
+        append(viewportLow, true);
+    }
+    for (const auto value : values.majorValues) {
+        if (!withBoundTicks || !atBound(value)) {
+            append(value, false);
+        }
+    }
+    if (withBoundTicks) {
+        append(viewportHigh, true);
+    }
+
+    return tickSet;
+}
+
 }
 
 AxisTicks AxisTickPainter::computeTicks(const qreal viewportMin, const qreal viewportMax, const bool logScale, const AxisTicker* ticker)
 {
-    const auto values = computeTickValues(viewportMin, viewportMax, logScale, ticker);
-    auto ticks = AxisTicks{values.subtickValues, {}, {}, {}};
-    if (values.majorValues.isEmpty()) {
-        return ticks;
+    auto values = computeTickValues(viewportMin, viewportMax, logScale, ticker);
+    const auto viewportLow = std::min(viewportMin, viewportMax);
+    const auto viewportHigh = std::max(viewportMin, viewportMax);
+    const auto placement = ticker != nullptr ? ticker->tickPlacement() : TickPlacement::RoundValues;
+    const auto withBoundTicks = placement != TickPlacement::RoundValues && hasTicks(viewportLow, viewportHigh, ticker);
+    if (placement == TickPlacement::Bounds) {
+        values.majorValues.clear();
+        values.subtickValues.clear();
     }
-    const auto tickSet = TickSet{values.majorValues, std::min(viewportMin, viewportMax), std::max(viewportMin, viewportMax), values.step, values.logScale};
+    if (values.majorValues.isEmpty() && !withBoundTicks) {
+        return AxisTicks{values.subtickValues, {}, {}, {}};
+    }
+
+    const auto tickSet = tickSetFor(values, viewportLow, viewportHigh, withBoundTicks);
+
+    auto ticks = AxisTicks{values.subtickValues, {}, {}, {}};
     const auto labels = ticker->tickLabelFormatter()->formatTicks(tickSet);
-    ticks.majorTicks.reserve(values.majorValues.size());
-    for (auto i = qsizetype{0}; i < values.majorValues.size(); ++i) {
-        ticks.majorTicks.append(AxisTick{values.majorValues.at(i), labels.labels.at(i)});
+    ticks.majorTicks.reserve(tickSet.values.size());
+    for (auto i = qsizetype{0}; i < tickSet.values.size(); ++i) {
+        ticks.majorTicks.append(AxisTick{tickSet.values.at(i), labels.labels.at(i), tickSet.isBound(i)});
     }
     ticks.unitText = labels.unitText;
     ticks.format = labels.format;
@@ -153,12 +294,9 @@ AxisTicks AxisTickPainter::computeTicks(const qreal viewportMin, const qreal vie
 
 AxisTickValues AxisTickPainter::computeTickValues(const qreal viewportMin, const qreal viewportMax, const bool logScale, const AxisTicker* ticker)
 {
-    if (ticker == nullptr || ticker->tickCount() <= 0) {
-        return {};
-    }
     const auto viewportLow = std::min(viewportMin, viewportMax);
     const auto viewportHigh = std::max(viewportMin, viewportMax);
-    if (!std::isfinite(viewportLow) || !std::isfinite(viewportHigh) || viewportLow >= viewportHigh) {
+    if (!hasTicks(viewportLow, viewportHigh, ticker)) {
         return {};
     }
     if (logScale && viewportLow > 0) {
@@ -192,8 +330,9 @@ void AxisTickPainter::paintTicks(QPainter* painter, const QRectF& rect, const qr
     }
 
     // Pass 2: major ticks (drawn on top of subticks)
-    for (const auto& tick : ticks.majorTicks) {
-        paintTick(ctx, tick, params, mapToPosition);
+    const auto shownLabels = shownTickLabels(ctx, params, ticks.majorTicks, mapToPosition);
+    for (auto i = qsizetype{0}; i < ticks.majorTicks.size(); ++i) {
+        paintTick(ctx, ticks.majorTicks.at(i), params, mapToPosition, shownLabels.at(i));
     }
     painter->restore();
 }
@@ -304,14 +443,15 @@ AxisTickValues AxisTickPainter::computeLinearTickValues(const qreal viewportLow,
     return values;
 }
 
-void AxisTickPainter::paintTick(const PaintContext& ctx, const AxisTick& tick, const Params& params, const MapToPosition& mapToPosition)
+void AxisTickPainter::paintTick(const PaintContext& ctx, const AxisTick& tick, const Params& params, const MapToPosition& mapToPosition, const bool showLabel)
 {
     const auto& ticker = *params.ticker;
-    const auto horizontal = params.orientation == Qt::Horizontal;
-    const auto position = horizontal ? ctx.rect.x() + mapToPosition(tick.value, ctx.rect.width()) : ctx.rect.y() + mapToPosition(tick.value, ctx.rect.height());
-    const auto center = horizontal ? QPointF{position, ctx.axisY} : QPointF{ctx.axisX, position};
+    const auto center = tickCenter(ctx, tick.value, params, mapToPosition);
     const auto outward = outwardDirection(params.side);
     ctx.painter->drawLine(center + outward * ticker.tickLengthOut(), center - outward * ticker.tickLengthIn());
+    if (!showLabel) {
+        return;
+    }
 
     const auto linePen = ctx.painter->pen();
     auto labelPen = linePen;
@@ -319,16 +459,11 @@ void AxisTickPainter::paintTick(const PaintContext& ctx, const AxisTick& tick, c
     ctx.painter->setPen(labelPen);
 
     const auto metrics = QFontMetricsF{ctx.painter->font(), ctx.painter->device()};
-    const auto rotation = ticker.tickLabelRotation();
-    if (nearlyEqual(rotation, 0.0)) {
-        const auto labelRect = unrotatedTickLabelRect(ctx.rect, center, params, tickLabelSize(metrics, tick.label));
-        drawTickLabel(ctx.painter, clampTickLabelRect(labelRect, ctx.rect, params), unrotatedTickLabelAlignment(params.side), tick.label);
+    const auto box = tickLabelBox(metrics, ctx.rect, center, tick, params);
+    if (box.textSize.isEmpty()) {
+        drawTickLabel(ctx.painter, box.bounds, unrotatedTickLabelAlignment(params.side), tick.label);
     } else {
-        // Placed by the rotated bounding box: the unrotated space beside the tick would clip a vertical axis label.
-        const auto textSize = measuredTickLabelSize(metrics, tick.label);
-        const auto anchor = center + outward * (ticker.tickLengthOut() + ticker.tickLabelPadding());
-        const auto bounds = rotatedTickLabelBounds(anchor, params.side, Internal::rotatedBoundingSize(textSize, rotation));
-        drawRotatedTickLabel(ctx.painter, clampTickLabelRect(bounds, ctx.rect, params), textSize, tick.label, rotation);
+        drawRotatedTickLabel(ctx.painter, box.bounds, box.textSize, tick.label, ticker.tickLabelRotation());
     }
     ctx.painter->setPen(linePen);
 }

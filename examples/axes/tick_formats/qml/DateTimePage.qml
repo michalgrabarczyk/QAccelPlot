@@ -12,6 +12,9 @@ Item {
     required property var colorPalette
     property int formatIndex: 0
     readonly property var formats: ["hh:mm:ss", "mm:ss", "hh:mm:ss.zzz"]
+    property int placementIndex: 0
+    readonly property var placements: [QAccelPlot.TickPlacement.RoundValues, QAccelPlot.TickPlacement.Bounds,
+        QAccelPlot.TickPlacement.RoundValuesAndBounds]
     readonly property real traceStart: new Date(2026, 8, 10, 9, 30, 0, 0).getTime()
     readonly property real traceEnd: traceStart + 60000
 
@@ -48,6 +51,18 @@ Item {
                 Material.background: root.colorPalette.plotArea
                 onActivated: root.formatIndex = currentIndex
             }
+
+            Label {
+                text: "Tick placement"
+                color: root.colorPalette.text
+            }
+            ComboBox {
+                model: ["Round values", "Bounds", "Round values and bounds"]
+                currentIndex: root.placementIndex
+                Layout.preferredWidth: 200
+                Material.background: root.colorPalette.plotArea
+                onActivated: root.placementIndex = currentIndex
+            }
         }
 
         QAccelPlot.Plot {
@@ -62,6 +77,7 @@ Item {
                 viewportMax: root.traceEnd
                 label.text: "Trace time"
                 ticker.tickCount: 6
+                ticker.tickPlacement: root.placements[root.placementIndex]
                 ticker.tickLabelFormatter: QAccelPlot.DateTimeTickLabelFormatter {
                     dateTimeFormat: root.formats[root.formatIndex]
                 }
@@ -71,6 +87,7 @@ Item {
                 viewportMin: 20
                 viewportMax: 95
                 label.text: "Response time (ms)"
+                ticker.tickPlacement: root.placements[root.placementIndex]
                 label.padding: 40
                 layoutSize: 60
             }

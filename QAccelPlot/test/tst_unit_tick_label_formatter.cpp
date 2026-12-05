@@ -31,6 +31,32 @@ AxisTicks computeTicks(UnitTickLabelFormatter& formatter, const qreal viewportMi
     return AxisTickPainter::computeTicks(viewportMin, viewportMax, false, &ticker);
 }
 
+AxisTicks computeBoundTicks(UnitTickLabelFormatter& formatter, const qreal viewportMin, const qreal viewportMax)
+{
+    auto ticker = AxisTicker{};
+    ticker.setTickPlacement(TickPlacement::Bounds);
+    ticker.setTickLabelFormatter(&formatter);
+    return AxisTickPainter::computeTicks(viewportMin, viewportMax, false, &ticker);
+}
+
+AxisTicks computeLogBoundTicks(UnitTickLabelFormatter& formatter, const qreal viewportMin, const qreal viewportMax)
+{
+    auto ticker = AxisTicker{};
+    ticker.setTickPlacement(TickPlacement::Bounds);
+    ticker.setTickLabelFormatter(&formatter);
+    return AxisTickPainter::computeTicks(viewportMin, viewportMax, true, &ticker);
+}
+
+AxisTicks computeRoundAndBoundTicks(
+    UnitTickLabelFormatter& formatter, const qreal viewportMin, const qreal viewportMax, const bool logScale, const int tickCount = 5)
+{
+    auto ticker = AxisTicker{};
+    ticker.setTickCount(tickCount);
+    ticker.setTickPlacement(TickPlacement::RoundValuesAndBounds);
+    ticker.setTickLabelFormatter(&formatter);
+    return AxisTickPainter::computeTicks(viewportMin, viewportMax, logScale, &ticker);
+}
+
 AxisTicks computeLogTicks(UnitTickLabelFormatter& formatter, const qreal viewportMin, const qreal viewportMax)
 {
     auto ticker = AxisTicker{};
@@ -57,6 +83,7 @@ private slots:
     void sharedPrefixFollowsVisibleRange();
     void labelsShareDecimalsOfPrefixedStep_data();
     void labelsShareDecimalsOfPrefixedStep();
+    void boundAndRoundLabelsShareOneStep();
     void tickLabelCallbackReceivesPrefixedValues();
     void unitChangeEmitsFormatChanged();
     void prefixModeDefaultsToLargestMagnitude();
@@ -96,6 +123,13 @@ private slots:
     void unitPositionDefaultsToAxisLabel();
     void unitPositionChangeEmitsFormatChanged();
     void perTickPrefixPicksAPrefixForEachTick();
+    void perTickBoundAndRoundLabelsShareOneStep();
+    void boundTicksShareThePrefixOfTheLargerBound();
+    void perTickPrefixGivesEachBoundItsOwnPrefix();
+    void logBoundTicksShareThePrefixOfTheLargerBound();
+    void perTickPrefixGivesEachLogBoundItsOwnPrefix();
+    void roundAndBoundTicksShareThePrefixOfAllLabels();
+    void logRoundAndBoundTicksKeepDecadesAsPowersOfTen();
     void perTickPrefixFollowsEachTickValue_data();
     void perTickPrefixFollowsEachTickValue();
     void perTickPrefixSnapsToTheAllowedPrefixes_data();
@@ -107,6 +141,12 @@ private slots:
     void perTickPrefixWritesTheUnitOnTickLabelsAtEitherUnitPosition();
     void perTickPrefixGivesEachFormattedValueItsOwnPrefix_data();
     void perTickPrefixGivesEachFormattedValueItsOwnPrefix();
+    void decimalsCountInThePrefixedUnit_data();
+    void decimalsCountInThePrefixedUnit();
+    void decimalsPinPerTickLabels();
+    void decimalsAreIgnoredByFormatValue_data();
+    void decimalsAreIgnoredByFormatValue();
+    void decimalsAreIgnoredByLogDecades();
 };
 
 void UnitTickLabelFormatterTest::sharedPrefixFollowsVisibleRange_data()
@@ -172,6 +212,18 @@ void UnitTickLabelFormatterTest::labelsShareDecimalsOfPrefixedStep()
 
     QCOMPARE(tickLabels(ticks), labels);
     QCOMPARE(ticks.unitText, unitText);
+}
+
+void UnitTickLabelFormatterTest::boundAndRoundLabelsShareOneStep()
+{
+    auto formatter = UnitTickLabelFormatter{};
+    formatter.setUnit(QStringLiteral("m"));
+    const auto tickSet = TickSet{{0.0123, 0.02, 0.04, 0.0487}, 0.0123, 0.0487, 0.01, false, {true, false, false, true}};
+
+    const auto labels = formatter.formatTicks(tickSet);
+
+    QCOMPARE(labels.labels, (QStringList{"12.3", "20.0", "40.0", "48.7"}));
+    QCOMPARE(labels.unitText, QStringLiteral("mm"));
 }
 
 void UnitTickLabelFormatterTest::tickLabelCallbackReceivesPrefixedValues()
@@ -741,6 +793,87 @@ void UnitTickLabelFormatterTest::perTickPrefixPicksAPrefixForEachTick()
     QCOMPARE(ticks.unitText, QString{});
 }
 
+void UnitTickLabelFormatterTest::perTickBoundAndRoundLabelsShareOneStep()
+{
+    auto formatter = UnitTickLabelFormatter{};
+    formatter.setUnit(QStringLiteral("m"));
+    formatter.setPrefixMode(UnitTickLabelFormatter::PerTick);
+    const auto tickSet = TickSet{{0.4567, 0.5, 1.0, 1.2034}, 0.4567, 1.2034, 0.5, false, {true, false, false, true}};
+
+    const auto labels = formatter.formatTicks(tickSet).labels;
+
+    QCOMPARE(labels, (QStringList{"457 mm", "500 mm", "1.000 m", "1.203 m"}));
+}
+
+void UnitTickLabelFormatterTest::boundTicksShareThePrefixOfTheLargerBound()
+{
+    auto formatter = UnitTickLabelFormatter{};
+    formatter.setUnit(QStringLiteral("m"));
+
+    const auto ticks = computeBoundTicks(formatter, 0.0123, 0.0487);
+
+    QCOMPARE(tickLabels(ticks), (QStringList{"12.3", "48.7"}));
+    QCOMPARE(ticks.unitText, QStringLiteral("mm"));
+}
+
+void UnitTickLabelFormatterTest::perTickPrefixGivesEachBoundItsOwnPrefix()
+{
+    auto formatter = UnitTickLabelFormatter{};
+    formatter.setUnit(QStringLiteral("m"));
+    formatter.setPrefixMode(UnitTickLabelFormatter::PerTick);
+
+    const auto ticks = computeBoundTicks(formatter, 0.5, 1.52);
+
+    QCOMPARE(tickLabels(ticks), (QStringList{"500 mm", "1.52 m"}));
+    QCOMPARE(ticks.unitText, QString{});
+}
+
+void UnitTickLabelFormatterTest::logBoundTicksShareThePrefixOfTheLargerBound()
+{
+    auto formatter = UnitTickLabelFormatter{};
+    formatter.setUnit(QStringLiteral("m"));
+
+    const auto ticks = computeLogBoundTicks(formatter, 0.013249, 4.5712);
+
+    QCOMPARE(tickLabels(ticks), (QStringList{"0.0132", "4.57"}));
+    QCOMPARE(ticks.unitText, QStringLiteral("m"));
+}
+
+void UnitTickLabelFormatterTest::perTickPrefixGivesEachLogBoundItsOwnPrefix()
+{
+    auto formatter = UnitTickLabelFormatter{};
+    formatter.setUnit(QStringLiteral("m"));
+    formatter.setPrefixMode(UnitTickLabelFormatter::PerTick);
+
+    const auto ticks = computeLogBoundTicks(formatter, 0.013249, 4.5712);
+
+    QCOMPARE(tickLabels(ticks), (QStringList{"13.2 mm", "4.57 m"}));
+    QCOMPARE(ticks.unitText, QString{});
+}
+
+void UnitTickLabelFormatterTest::roundAndBoundTicksShareThePrefixOfAllLabels()
+{
+    auto formatter = UnitTickLabelFormatter{};
+    formatter.setUnit(QStringLiteral("m"));
+
+    // The only round tick is 0, which alone would keep meters; the lower bound picks kilometers.
+    const auto ticks = computeRoundAndBoundTicks(formatter, -1900.0, 300.0, false, 1);
+
+    QCOMPARE(tickLabels(ticks), (QStringList{"-1.90", "0.00", "0.30"}));
+    QCOMPARE(ticks.unitText, QStringLiteral("km"));
+}
+
+void UnitTickLabelFormatterTest::logRoundAndBoundTicksKeepDecadesAsPowersOfTen()
+{
+    auto formatter = UnitTickLabelFormatter{};
+    formatter.setUnit(QStringLiteral("m"));
+
+    const auto ticks = computeRoundAndBoundTicks(formatter, 0.013249, 4.5712, true);
+
+    QCOMPARE(tickLabels(ticks), (QStringList{QStringLiteral("0.0132"), QStringLiteral("10\u207B\u00B9"), QStringLiteral("10\u2070"), QStringLiteral("4.57")}));
+    QCOMPARE(ticks.unitText, QStringLiteral("m"));
+}
+
 void UnitTickLabelFormatterTest::perTickPrefixFollowsEachTickValue_data()
 {
     QTest::addColumn<qreal>("viewportMin");
@@ -875,6 +1008,74 @@ void UnitTickLabelFormatterTest::perTickPrefixGivesEachFormattedValueItsOwnPrefi
     formatter.setPrefixMode(UnitTickLabelFormatter::PerTick);
 
     QCOMPARE(formatter.formatValue(value, resolution, TickSetFormat{-3}), text);
+}
+
+void UnitTickLabelFormatterTest::decimalsCountInThePrefixedUnit_data()
+{
+    QTest::addColumn<UnitTickLabelFormatter::UnitPosition>("unitPosition");
+    QTest::addColumn<QStringList>("labels");
+    QTest::addColumn<QString>("unitText");
+    QTest::newRow("axis label") << UnitTickLabelFormatter::AxisLabel << QStringList{"10.00", "11.00", "12.00", "13.00", "14.00"} << QStringLiteral("mm");
+    QTest::newRow("tick labels") << UnitTickLabelFormatter::TickLabels << QStringList{"10.00 mm", "11.00 mm", "12.00 mm", "13.00 mm", "14.00 mm"} << QString{};
+}
+
+void UnitTickLabelFormatterTest::decimalsCountInThePrefixedUnit()
+{
+    QFETCH(const UnitTickLabelFormatter::UnitPosition, unitPosition);
+    QFETCH(const QStringList, labels);
+    QFETCH(const QString, unitText);
+    auto formatter = UnitTickLabelFormatter{};
+    formatter.setUnit(QStringLiteral("m"));
+    formatter.setUnitPosition(unitPosition);
+    formatter.setDecimals(2);
+
+    const auto ticks = computeTicks(formatter, 0.010, 0.014, 4);
+
+    QCOMPARE(tickLabels(ticks), labels);
+    QCOMPARE(ticks.unitText, unitText);
+}
+
+void UnitTickLabelFormatterTest::decimalsPinPerTickLabels()
+{
+    auto formatter = UnitTickLabelFormatter{};
+    formatter.setUnit(QStringLiteral("m"));
+    formatter.setPrefixMode(UnitTickLabelFormatter::PerTick);
+    formatter.setDecimals(2);
+
+    const auto ticks = computeTicks(formatter, -1500.0, -500.0, 2);
+
+    QCOMPARE(tickLabels(ticks), (QStringList{"-1.50 km", "-1.00 km", "-500.00 m"}));
+}
+
+void UnitTickLabelFormatterTest::decimalsAreIgnoredByFormatValue_data()
+{
+    QTest::addColumn<UnitTickLabelFormatter::PrefixMode>("prefixMode");
+    QTest::newRow("shared prefix") << UnitTickLabelFormatter::LargestMagnitude;
+    QTest::newRow("per tick") << UnitTickLabelFormatter::PerTick;
+}
+
+void UnitTickLabelFormatterTest::decimalsAreIgnoredByFormatValue()
+{
+    QFETCH(const UnitTickLabelFormatter::PrefixMode, prefixMode);
+    auto formatter = UnitTickLabelFormatter{};
+    formatter.setUnit(QStringLiteral("m"));
+    formatter.setPrefixMode(prefixMode);
+    formatter.setDecimals(4);
+
+    QCOMPARE(formatter.formatValue(0.0123, 1e-4, TickSetFormat{-3}), QStringLiteral("12.3 mm"));
+}
+
+void UnitTickLabelFormatterTest::decimalsAreIgnoredByLogDecades()
+{
+    auto formatter = UnitTickLabelFormatter{};
+    formatter.setUnit(QStringLiteral("m"));
+    formatter.setFixedPrefix(QStringLiteral("m"));
+    formatter.setPrefixMode(UnitTickLabelFormatter::Fixed);
+    formatter.setDecimals(2);
+
+    const auto ticks = computeLogTicks(formatter, 0.001, 0.1);
+
+    QCOMPARE(tickLabels(ticks), (QStringList{"10" + QString{QChar{0x2070}}, "10" + QString{QChar{0x00B9}}, "10" + QString{QChar{0x00B2}}}));
 }
 
 } // namespace QAccelPlot

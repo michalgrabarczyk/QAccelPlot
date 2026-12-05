@@ -11,6 +11,9 @@ Item {
     id: root
     required property var colorPalette
     property bool logarithmic: true
+    property int placementIndex: 0
+    readonly property var placements: [QAccelPlot.TickPlacement.RoundValues, QAccelPlot.TickPlacement.Bounds,
+        QAccelPlot.TickPlacement.RoundValuesAndBounds]
 
     function responseAt(frequency) {
         const logFrequency = Math.log(frequency) / Math.LN10;
@@ -40,6 +43,18 @@ Item {
                 checked: root.logarithmic
                 onToggled: root.logarithmic = checked
             }
+
+            Label {
+                text: "Tick placement"
+                color: root.colorPalette.text
+            }
+            ComboBox {
+                model: ["Round values", "Bounds", "Round values and bounds"]
+                currentIndex: root.placementIndex
+                Layout.preferredWidth: 200
+                Material.background: root.colorPalette.plotArea
+                onActivated: root.placementIndex = currentIndex
+            }
         }
 
         QAccelPlot.Plot {
@@ -54,6 +69,7 @@ Item {
                 viewportMax: 20000
                 logScale: root.logarithmic
                 label.text: "Frequency (Hz)"
+                ticker.tickPlacement: root.placements[root.placementIndex]
             }
 
             yAxis: ExampleAxis {

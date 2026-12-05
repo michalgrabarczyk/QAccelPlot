@@ -1,5 +1,5 @@
 ---
-description: "Configure QAccelPlot axis tick labels — date/time formatting, categorical text labels, logarithmic scales, units with SI prefixes, and custom JavaScript formatters."
+description: "Configure QAccelPlot axis tick labels — date/time formatting, categorical text labels, logarithmic scales, units with SI prefixes, tick placement, and custom JavaScript formatters."
 ---
 
 <!--
@@ -92,6 +92,7 @@ to 0–0.000004, they switch to µm.
 | `unitPosition` | `AxisLabel` (default): the axis label shows the prefixed unit. `TickLabels`: each tick label carries it, as in `2 mm`. |
 | `prefixMode` | `LargestMagnitude` (default): the largest prefix that keeps the largest visible tick at 1 or more, shared by all tick labels. `Fixed`: `fixedPrefix` at every zoom level. `Custom`: the symbol returned by `customPrefix(min, max, ticks)`. `PerTick`: each tick label picks its own prefix and carries the unit, as in `500 mm`, `1.0 m`. |
 | `allowedPrefixes` | Prefix symbols to choose from, with `""` for the bare unit. Default: every power-of-1000 prefix from `q` to `Q`, and `""`. `[]` turns prefixing off. Assign `undefined` to restore the default. |
+| `decimals` | Decimal places of every tick label, counted in the prefixed unit: `2` gives `12.35 mm`. See [Decimal places](#decimal-places). |
 
 On a logarithmic axis, a shared prefix keeps the decade ticks as powers of ten
 in the prefixed unit; `PerTick` writes each decade as a plain number, such as
@@ -104,6 +105,56 @@ Color bars work the same way. `Axis.formatValue()`, used by tooltips, the
 crosshair, and the inspector, appends the prefixed unit: `12.3 mm`.
 
 Complete source: [`examples/axes/unit_tick_labels`](https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/axes/unit_tick_labels)
+
+## Decimal places
+
+Tick labels get as many decimals as the tick step needs. Set `decimals` on any
+formatter, including the default one, to pin them:
+
+```qml
+yAxis: QAccelPlot.Axis {
+    viewportMin: 0
+    viewportMax: 1
+    ticker.tickLabelFormatter.decimals: 2   // 0.00, 0.20, 0.40, ...
+}
+```
+
+Assign `undefined` to return to automatic decimals; `decimals` reads `-1`
+meanwhile. The numeric and unit formatters honor it. Date/time and text
+labels, a `tickLabel` function, powers of ten on a logarithmic axis, and the
+`Axis.formatValue()` readouts of tooltips, the crosshair, and the inspector
+ignore it.
+
+## Tick placement
+
+`ticker.tickPlacement` decides where the labeled major ticks go:
+
+```qml
+xAxis: QAccelPlot.Axis {
+    ticker.tickPlacement: QAccelPlot.TickPlacement.Bounds
+}
+```
+
+| Value | Ticks |
+| --- | --- |
+| `RoundValues` (default) | Round values: 1, 2, 5 × 10ⁿ steps, or decades on a logarithmic axis. |
+| `Bounds` | Two bound ticks at the lower and upper viewport bound, which follow pan and zoom. No subticks. |
+| `RoundValuesAndBounds` | The round-value ticks and subticks plus the two bound ticks. |
+
+Bound labels resolve to a thousandth of the visible span, rounded up to a
+power of ten, so close bounds such as `1000.00100` and `1000.00200` still
+differ. They sit inside the axis ends; when the two overlap, the upper one is
+hidden. A unit formatter picks its prefix from the bounds. Grid lines stay at
+round values. On a logarithmic axis each bound label is a plain number with at
+least three significant digits of its own value, such as `0.0132`, `45.7`, and
+`4573`, so a low bound several decades down is not rounded to zero.
+
+With `RoundValuesAndBounds` on a linear axis, round labels take the decimals
+of the bound labels, as in `-0.137 | 0.000 0.200 0.400 0.600 | 0.663`; a pinned
+`decimals` applies to all labels. Decades on a logarithmic axis stay powers of
+ten. A round tick exactly at a bound
+merges into the bound tick, and a round label that would overlap a bound label
+is hidden while its mark stays.
 
 ## Application-specific labels
 

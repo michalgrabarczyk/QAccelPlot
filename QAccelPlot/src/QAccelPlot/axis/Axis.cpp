@@ -80,6 +80,7 @@ Axis::Axis(QQuickItem* parent, Side side)
     connect(ticker_, &AxisTicker::tickLabelColorChanged, this, [this]() { update(); });
     connect(ticker_, &AxisTicker::tickCountChanged, this, &Axis::invalidateTicks);
     connect(ticker_, &AxisTicker::subtickCountChanged, this, &Axis::invalidateTicks);
+    connect(ticker_, &AxisTicker::tickPlacementChanged, this, &Axis::invalidateTicks);
     connect(ticker_, &AxisTicker::tickLengthChanged, this, [this]() { update(); });
     connect(ticker_, &AxisTicker::subtickLengthChanged, this, [this]() { update(); });
     connect(ticker_, &AxisTicker::tickLengthInChanged, this, [this]() { update(); });

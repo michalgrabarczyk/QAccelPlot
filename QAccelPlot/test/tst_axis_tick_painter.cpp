@@ -272,6 +272,50 @@ bool inkMatches(const QRect& actual, const QRect& expected)
         && std::abs(actual.top() - expected.top()) <= kTolerance && std::abs(actual.bottom() - expected.bottom()) <= kTolerance;
 }
 
+// Compares only the extent along the axis, within the antialiasing tolerance of inkMatches().
+bool inkMatchesAlongAxis(const QRect& actual, const QRect& expected, const Qt::Orientation orientation)
+{
+    constexpr auto kTolerance = 1;
+    if (orientation == Qt::Horizontal) {
+        return std::abs(actual.left() - expected.left()) <= kTolerance && std::abs(actual.right() - expected.right()) <= kTolerance;
+    }
+    return std::abs(actual.top() - expected.top()) <= kTolerance && std::abs(actual.bottom() - expected.bottom()) <= kTolerance;
+}
+
+// Returns the ink bounds of \a image within \a area, in image coordinates.
+QRect inkBoundsIn(const QImage& image, const QRect& area)
+{
+    const auto bounds = inkBounds(image.copy(area));
+    return bounds.isNull() ? bounds : bounds.translated(area.topLeft());
+}
+
+QStringList tickLabels(const QAccelPlot::AxisTicks& ticks)
+{
+    auto labels = QStringList{};
+    for (const auto& tick : ticks.majorTicks) {
+        labels.append(tick.label);
+    }
+    return labels;
+}
+
+QList<qreal> tickValues(const QAccelPlot::AxisTicks& ticks)
+{
+    auto values = QList<qreal>{};
+    for (const auto& tick : ticks.majorTicks) {
+        values.append(tick.value);
+    }
+    return values;
+}
+
+QList<bool> boundFlags(const QAccelPlot::AxisTicks& ticks)
+{
+    auto flags = QList<bool>{};
+    for (const auto& tick : ticks.majorTicks) {
+        flags.append(tick.bound);
+    }
+    return flags;
+}
+
 } // namespace
 
 class TestAxisTickPainter : public QObject {
@@ -300,6 +344,11 @@ private slots:
     void axis_rotatedTickLabelsSitBesideTheirTick_data();
     void axis_rotatedTickLabelsSitBesideTheirTick();
     void axis_rotatedEdgeTickLabelsStayInsideAxis();
+    void axis_boundLabelsAlignInward_data();
+    void axis_boundLabelsAlignInward();
+    void axis_overlappingBoundLabelsHideTheUpperOne();
+    void axis_rotatedBoundLabelsThatNoLongerOverlapAreBothShown();
+    void axis_roundLabelOverlappingABoundLabelIsHidden();
 
     void computeTicks_linearTicksAndLabels();
     void computeTicks_passesTickStepToFormatter();
@@ -320,6 +369,18 @@ private slots:
     void computeTicks_formatterSeesLinearTickSet();
     void computeTicks_formatterSeesLogTickSet();
     void computeTicks_carriesFormatterLabelsAndUnitText();
+    void computeTicks_boundsLabelTheViewportBounds_data();
+    void computeTicks_boundsLabelTheViewportBounds();
+    void computeTicks_boundsAreMarkedInTheTickSet();
+    void computeTicks_boundLabelsFollowPinnedDecimals();
+    void computeTicks_logBoundsLabelThreeDigitsOfTheirOwnValue_data();
+    void computeTicks_logBoundsLabelThreeDigitsOfTheirOwnValue();
+    void computeTicks_logBoundLabelsFollowPinnedDecimals();
+    void computeTicks_roundValuesAndBoundsAddTheBoundsToTheRoundTicks();
+    void computeTicks_roundTickAtABoundMergesIntoTheBound();
+    void computeTicks_roundValuesAndBoundsFollowPinnedDecimals();
+    void computeTicks_logRoundValuesAndBoundsKeepDecadesAsPowersOfTen();
+    void computeTickValues_ignoreTickPlacement();
     void computeTicks_existingFormattersHaveNoUnitText_data();
     void computeTicks_existingFormattersHaveNoUnitText();
     void axis_keepsUnitTextOfLatestTicks();
@@ -662,6 +723,141 @@ void TestAxisTickPainter::axis_rotatedEdgeTickLabelsStayInsideAxis()
         qPrintable(QStringLiteral("Bottom label ink %1, expected %2").arg(describe(bottomActual), describe(bottomExpected))));
 }
 
+void TestAxisTickPainter::axis_boundLabelsAlignInward_data()
+{
+    QTest::addColumn<QAccelPlot::Axis::Side>("side");
+    QTest::addColumn<QSize>("size");
+    QTest::newRow("bottom") << QAccelPlot::Axis::Bottom << QSize{200, 80};
+    QTest::newRow("top") << QAccelPlot::Axis::Top << QSize{200, 80};
+    QTest::newRow("left") << QAccelPlot::Axis::Left << QSize{80, 200};
+    QTest::newRow("right") << QAccelPlot::Axis::Right << QSize{80, 200};
+}
+
+void TestAxisTickPainter::axis_boundLabelsAlignInward()
+{
+    QFETCH(const QAccelPlot::Axis::Side, side);
+    QFETCH(const QSize, size);
+    auto font = QFont{};
+    font.setPixelSize(11);
+    auto axis = PolishableAxis{nullptr, side};
+    axis.setSize(size);
+    showOnlyTickLabels(axis, font, 0.0);
+    axis.ticker()->setTickPlacement(QAccelPlot::TickPlacement::Bounds);
+    axis.updatePolish();
+
+    const auto image = paintAxis(axis);
+    const auto lower = QStringLiteral("0.00");
+    const auto upper = QStringLiteral("1.00");
+    const auto horizontal = axis.orientation() == Qt::Horizontal;
+    const auto metrics = QFontMetricsF{font, &image};
+    const auto lowerSize = QAccelPlot::AxisTickPainter::tickLabelSize(metrics, lower);
+    const auto upperSize = QAccelPlot::AxisTickPainter::tickLabelSize(metrics, upper);
+    const auto dataStart = axis.labelOverflow();
+    const auto dataEnd = (horizontal ? size.width() : size.height()) - axis.labelOverflow();
+    // The lower bound is at the left end of a horizontal axis and at the bottom end of a vertical one.
+    const auto center = QPointF{size.width() / 2.0, size.height() / 2.0};
+    const auto lowerCenter = horizontal ? QPointF{dataStart + lowerSize.width() / 2.0, center.y()} : QPointF{center.x(), dataEnd - lowerSize.height() / 2.0};
+    const auto upperCenter = horizontal ? QPointF{dataEnd - upperSize.width() / 2.0, center.y()} : QPointF{center.x(), dataStart + upperSize.height() / 2.0};
+    const auto lowerExpected = referenceLabelInk(size, font, lower, 0.0, lowerCenter);
+    const auto upperExpected = referenceLabelInk(size, font, upper, 0.0, upperCenter);
+
+    const auto first = horizontal ? QRect{0, 0, size.width() / 2, size.height()} : QRect{0, 0, size.width(), size.height() / 2};
+    const auto second = horizontal ? QRect{size.width() / 2, 0, size.width() / 2, size.height()} : QRect{0, size.height() / 2, size.width(), size.height() / 2};
+    const auto lowerActual = inkBoundsIn(image, horizontal ? first : second);
+    const auto upperActual = inkBoundsIn(image, horizontal ? second : first);
+    QVERIFY2(inkMatchesAlongAxis(lowerActual, lowerExpected, axis.orientation()),
+        qPrintable(QStringLiteral("Lower bound label ink %1, expected %2").arg(describe(lowerActual), describe(lowerExpected))));
+    QVERIFY2(inkMatchesAlongAxis(upperActual, upperExpected, axis.orientation()),
+        qPrintable(QStringLiteral("Upper bound label ink %1, expected %2").arg(describe(upperActual), describe(upperExpected))));
+}
+
+void TestAxisTickPainter::axis_overlappingBoundLabelsHideTheUpperOne()
+{
+    const auto size = QSize{120, 80};
+    const auto label = QStringLiteral("123456789.123");
+    auto font = QFont{};
+    font.setPixelSize(11);
+    auto formatter = FixedTickLabelFormatter{label};
+    auto axis = PolishableAxis{nullptr, QAccelPlot::Axis::Bottom};
+    axis.setSize(size);
+    showOnlyTickLabels(axis, font, 0.0);
+    axis.ticker()->setTickPlacement(QAccelPlot::TickPlacement::Bounds);
+    axis.ticker()->setTickLabelFormatter(&formatter);
+    axis.updatePolish();
+
+    const auto image = paintAxis(axis);
+    const auto labelSize = QAccelPlot::AxisTickPainter::tickLabelSize(QFontMetricsF{font, &image}, label);
+    const auto dataStart = axis.labelOverflow();
+    QVERIFY2(2.0 * labelSize.width() > size.width() - 2.0 * dataStart, "The two bound labels must not fit side by side");
+    const auto expected = referenceLabelInk(size, font, label, 0.0, {dataStart + labelSize.width() / 2.0, size.height() / 2.0});
+
+    const auto actual = inkBounds(image);
+    QVERIFY2(inkMatchesAlongAxis(actual, expected, Qt::Horizontal),
+        qPrintable(QStringLiteral("Tick label ink %1, expected only the lower bound label at %2").arg(describe(actual), describe(expected))));
+}
+
+void TestAxisTickPainter::axis_rotatedBoundLabelsThatNoLongerOverlapAreBothShown()
+{
+    const auto size = QSize{160, 120};
+    const auto label = QStringLiteral("123456789.123");
+    auto font = QFont{};
+    font.setPixelSize(11);
+    auto formatter = FixedTickLabelFormatter{label};
+    auto axis = PolishableAxis{nullptr, QAccelPlot::Axis::Bottom};
+    axis.setSize(size);
+    axis.ticker()->setTickPlacement(QAccelPlot::TickPlacement::Bounds);
+    axis.ticker()->setTickLabelFormatter(&formatter);
+    showOnlyTickLabels(axis, font, 0.0);
+    axis.updatePolish();
+    const auto unrotated = paintAxis(axis);
+    showOnlyTickLabels(axis, font, 90.0);
+    axis.updatePolish();
+    const auto rotated = paintAxis(axis);
+
+    const auto labelWidth = QAccelPlot::AxisTickPainter::tickLabelSize(QFontMetricsF{font, &unrotated}, label).width();
+    const auto dataStart = axis.labelOverflow();
+    const auto dataEnd = size.width() - dataStart;
+    // The upper bound label ends at the upper bound tick, so its ink lies just inside the upper end of the axis.
+    const auto upperEnd = QRect{static_cast<int>(dataEnd) - 15, 0, 15, size.height()};
+    QVERIFY2(2.0 * labelWidth > dataEnd - dataStart, "Unrotated, the two bound labels must not fit side by side");
+    QVERIFY2(dataStart + labelWidth < upperEnd.left(), "The lower bound label must end before the upper end of the axis");
+    QVERIFY2(inkBoundsIn(unrotated, upperEnd).isNull(), "Unrotated, the overlapping upper bound label is hidden");
+    QVERIFY2(!inkBoundsIn(rotated, upperEnd).isNull(), "Rotated by 90 degrees, the bound labels no longer overlap and the upper one is drawn");
+}
+
+void TestAxisTickPainter::axis_roundLabelOverlappingABoundLabelIsHidden()
+{
+    const auto size = QSize{200, 80};
+    auto font = QFont{};
+    font.setPixelSize(11);
+    auto axis = PolishableAxis{nullptr, QAccelPlot::Axis::Bottom};
+    axis.setSize(size);
+    showOnlyTickLabels(axis, font, 0.0);
+    axis.ticker()->setTickCount(4);
+    // Round ticks at 0 and 0.5; the one at 0 sits a few pixels right of the lower bound, under the "-0.06" label.
+    axis.setViewportMin(-0.06);
+    axis.setViewportMax(1.0);
+    axis.ticker()->setTickPlacement(QAccelPlot::TickPlacement::Bounds);
+    axis.updatePolish();
+    const auto boundsOnly = paintAxis(axis);
+    axis.ticker()->setTickPlacement(QAccelPlot::TickPlacement::RoundValuesAndBounds);
+    axis.updatePolish();
+
+    const auto labels = paintAxis(axis);
+    axis.ticker()->setTickColor(Qt::white);
+    axis.ticker()->setTickLabelColor(Qt::transparent);
+    const auto marks = paintAxis(axis);
+
+    const auto lowerThird = QRect{0, 0, size.width() / 3, size.height()};
+    QVERIFY2(labels.copy(lowerThird) == boundsOnly.copy(lowerThird), "Only the lower bound label is drawn near the lower bound");
+    const auto middle = QRect{size.width() / 3, 0, size.width() / 3, size.height()};
+    QVERIFY2(!inkBoundsIn(labels, middle).isNull(), "The round label at 0.5 is drawn");
+    const auto dataStart = axis.labelOverflow();
+    const auto zeroX = dataStart + (size.width() - 2.0 * dataStart) * 0.06 / 1.06;
+    const auto markArea = QRect{static_cast<int>(zeroX) - 2, 0, 5, size.height()};
+    QVERIFY2(!inkBoundsIn(marks, markArea).isNull(), qPrintable(QStringLiteral("No tick mark at 0 near x = %1").arg(zeroX)));
+}
+
 void TestAxisTickPainter::computeTicks_linearTicksAndLabels()
 {
     auto ticker = QAccelPlot::AxisTicker{};
@@ -891,16 +1087,23 @@ void TestAxisTickPainter::computeTicks_nullTickerIsEmpty()
 
 void TestAxisTickPainter::computeTicks_degenerateViewportIsEmpty_data()
 {
+    QTest::addColumn<QAccelPlot::TickPlacement>("placement");
     QTest::addColumn<bool>("logScale");
     QTest::addColumn<qreal>("viewportMin");
     QTest::addColumn<qreal>("viewportMax");
     const auto infinity = std::numeric_limits<qreal>::infinity();
     const auto nan = std::numeric_limits<qreal>::quiet_NaN();
-    QTest::newRow("linear-collapsed") << false << 10.0 << 10.0;
-    QTest::newRow("linear-infinite") << false << 0.0 << infinity;
-    QTest::newRow("linear-nan") << false << nan << 1.0;
-    QTest::newRow("log-collapsed") << true << 10.0 << 10.0;
-    QTest::newRow("log-infinite") << true << 1.0 << infinity;
+    const auto placements = QList<std::pair<QAccelPlot::TickPlacement, const char*>>{{QAccelPlot::TickPlacement::RoundValues, "round"},
+        {QAccelPlot::TickPlacement::Bounds, "bounds"}, {QAccelPlot::TickPlacement::RoundValuesAndBounds, "round-and-bounds"}};
+    for (const auto& [placement, name] : placements) {
+        const auto row = [name = name](const char* viewport) { return QByteArray{name} + "-" + viewport; };
+        QTest::newRow(row("linear-collapsed").constData()) << placement << false << 10.0 << 10.0;
+        QTest::newRow(row("linear-infinite").constData()) << placement << false << 0.0 << infinity;
+        QTest::newRow(row("linear-nan").constData()) << placement << false << nan << 1.0;
+        QTest::newRow(row("log-collapsed").constData()) << placement << true << 10.0 << 10.0;
+        QTest::newRow(row("log-infinite").constData()) << placement << true << 1.0 << infinity;
+        QTest::newRow(row("log-nan").constData()) << placement << true << 1.0 << nan;
+    }
 }
 
 void TestAxisTickPainter::computeTicks_degenerateViewportIsEmpty()
@@ -908,7 +1111,9 @@ void TestAxisTickPainter::computeTicks_degenerateViewportIsEmpty()
     QFETCH(const bool, logScale);
     QFETCH(const qreal, viewportMin);
     QFETCH(const qreal, viewportMax);
+    QFETCH(const QAccelPlot::TickPlacement, placement);
     auto ticker = QAccelPlot::AxisTicker{};
+    ticker.setTickPlacement(placement);
 
     const auto ticks = QAccelPlot::AxisTickPainter::computeTicks(viewportMin, viewportMax, logScale, &ticker);
 
@@ -967,6 +1172,176 @@ void TestAxisTickPainter::computeTicks_carriesFormatterLabelsAndUnitText()
     QCOMPARE(labels, (QStringList{QStringLiteral("t0"), QStringLiteral("t1"), QStringLiteral("t2"), QStringLiteral("t3")}));
     QCOMPARE(ticks.majorTicks.at(1).value, 2.0);
     QCOMPARE(ticks.unitText, QStringLiteral("u"));
+}
+
+void TestAxisTickPainter::computeTicks_boundsLabelTheViewportBounds_data()
+{
+    QTest::addColumn<qreal>("viewportMin");
+    QTest::addColumn<qreal>("viewportMax");
+    QTest::addColumn<QStringList>("labels");
+    QTest::newRow("span below one") << -0.137 << 0.663 << QStringList{QStringLiteral("-0.137"), QStringLiteral("0.663")};
+    QTest::newRow("reversed") << 0.663 << -0.137 << QStringList{QStringLiteral("-0.137"), QStringLiteral("0.663")};
+    QTest::newRow("span of hundreds") << 12.3456 << 480.0 << QStringList{QStringLiteral("12"), QStringLiteral("480")};
+    QTest::newRow("close bounds") << 1000.001 << 1000.002 << QStringList{QStringLiteral("1000.00100"), QStringLiteral("1000.00200")};
+}
+
+void TestAxisTickPainter::computeTicks_boundsLabelTheViewportBounds()
+{
+    QFETCH(const qreal, viewportMin);
+    QFETCH(const qreal, viewportMax);
+    QFETCH(const QStringList, labels);
+    auto ticker = QAccelPlot::AxisTicker{};
+    ticker.setSubtickCount(4);
+    ticker.setTickPlacement(QAccelPlot::TickPlacement::Bounds);
+
+    const auto ticks = QAccelPlot::AxisTickPainter::computeTicks(viewportMin, viewportMax, false, &ticker);
+
+    QCOMPARE(ticks.majorTicks.size(), 2);
+    QCOMPARE(ticks.majorTicks.at(0).value, std::min(viewportMin, viewportMax));
+    QCOMPARE(ticks.majorTicks.at(1).value, std::max(viewportMin, viewportMax));
+    QCOMPARE((QStringList{ticks.majorTicks.at(0).label, ticks.majorTicks.at(1).label}), labels);
+    QVERIFY(ticks.subtickValues.isEmpty());
+}
+
+void TestAxisTickPainter::computeTicks_boundsAreMarkedInTheTickSet()
+{
+    auto formatter = TickSetRecordingFormatter{};
+    auto ticker = QAccelPlot::AxisTicker{};
+    ticker.setTickPlacement(QAccelPlot::TickPlacement::Bounds);
+    ticker.setTickLabelFormatter(&formatter);
+
+    QAccelPlot::AxisTickPainter::computeTicks(-2.0, 7.5, false, &ticker);
+
+    QCOMPARE(formatter.tickSets.size(), 1);
+    const auto& tickSet = formatter.tickSets.first();
+    QCOMPARE(tickSet.values, (QList<qreal>{-2.0, 7.5}));
+    QCOMPARE(tickSet.bounds, (QList<bool>{true, true}));
+}
+
+void TestAxisTickPainter::computeTicks_boundLabelsFollowPinnedDecimals()
+{
+    auto ticker = QAccelPlot::AxisTicker{};
+    ticker.setTickPlacement(QAccelPlot::TickPlacement::Bounds);
+    ticker.tickLabelFormatter()->setDecimals(1);
+
+    const auto ticks = QAccelPlot::AxisTickPainter::computeTicks(-0.137, 0.663, false, &ticker);
+
+    QCOMPARE(ticks.majorTicks.size(), 2);
+    QCOMPARE((QStringList{ticks.majorTicks.at(0).label, ticks.majorTicks.at(1).label}), (QStringList{QStringLiteral("-0.1"), QStringLiteral("0.7")}));
+}
+
+void TestAxisTickPainter::computeTicks_logBoundsLabelThreeDigitsOfTheirOwnValue_data()
+{
+    QTest::addColumn<qreal>("viewportMin");
+    QTest::addColumn<qreal>("viewportMax");
+    QTest::addColumn<QStringList>("labels");
+    QTest::newRow("several decades") << 0.013249 << 4573.2 << QStringList{QStringLiteral("0.0132"), QStringLiteral("4573")};
+    QTest::newRow("reversed") << 4573.2 << 0.013249 << QStringList{QStringLiteral("0.0132"), QStringLiteral("4573")};
+    QTest::newRow("no decade inside") << 20.0 << 80.0 << QStringList{QStringLiteral("20.0"), QStringLiteral("80.0")};
+    QTest::newRow("tiny lower bound") << 1.234e-6 << 1.0 << QStringList{QStringLiteral("0.00000123"), QStringLiteral("1.00")};
+}
+
+void TestAxisTickPainter::computeTicks_logBoundsLabelThreeDigitsOfTheirOwnValue()
+{
+    QFETCH(const qreal, viewportMin);
+    QFETCH(const qreal, viewportMax);
+    QFETCH(const QStringList, labels);
+    auto ticker = QAccelPlot::AxisTicker{};
+    ticker.setSubtickCount(4);
+    ticker.setTickPlacement(QAccelPlot::TickPlacement::Bounds);
+
+    const auto ticks = QAccelPlot::AxisTickPainter::computeTicks(viewportMin, viewportMax, true, &ticker);
+
+    QCOMPARE(ticks.majorTicks.size(), 2);
+    QCOMPARE(ticks.majorTicks.at(0).value, std::min(viewportMin, viewportMax));
+    QCOMPARE(ticks.majorTicks.at(1).value, std::max(viewportMin, viewportMax));
+    QCOMPARE((QStringList{ticks.majorTicks.at(0).label, ticks.majorTicks.at(1).label}), labels);
+    QVERIFY(ticks.majorTicks.at(0).bound);
+    QVERIFY(ticks.subtickValues.isEmpty());
+}
+
+void TestAxisTickPainter::computeTicks_logBoundLabelsFollowPinnedDecimals()
+{
+    auto ticker = QAccelPlot::AxisTicker{};
+    ticker.setTickPlacement(QAccelPlot::TickPlacement::Bounds);
+    ticker.tickLabelFormatter()->setDecimals(1);
+
+    const auto ticks = QAccelPlot::AxisTickPainter::computeTicks(0.013249, 4573.2, true, &ticker);
+
+    QCOMPARE(ticks.majorTicks.size(), 2);
+    QCOMPARE((QStringList{ticks.majorTicks.at(0).label, ticks.majorTicks.at(1).label}), (QStringList{QStringLiteral("0.0"), QStringLiteral("4573.2")}));
+}
+
+void TestAxisTickPainter::computeTicks_roundValuesAndBoundsAddTheBoundsToTheRoundTicks()
+{
+    auto ticker = QAccelPlot::AxisTicker{};
+    ticker.setTickCount(4);
+    ticker.setSubtickCount(1);
+    const auto round = QAccelPlot::AxisTickPainter::computeTicks(-0.137, 0.663, false, &ticker);
+    ticker.setTickPlacement(QAccelPlot::TickPlacement::RoundValuesAndBounds);
+
+    const auto ticks = QAccelPlot::AxisTickPainter::computeTicks(-0.137, 0.663, false, &ticker);
+
+    QCOMPARE(tickValues(round).size(), 4);
+    QCOMPARE(tickValues(ticks), QList<qreal>{-0.137} + tickValues(round) + QList<qreal>{0.663});
+    QCOMPARE(tickLabels(ticks), (QStringList{"-0.137", "0.000", "0.200", "0.400", "0.600", "0.663"}));
+    QCOMPARE(boundFlags(ticks), (QList<bool>{true, false, false, false, false, true}));
+    QCOMPARE(ticks.subtickValues, round.subtickValues);
+    QVERIFY(!ticks.subtickValues.isEmpty());
+}
+
+void TestAxisTickPainter::computeTicks_roundTickAtABoundMergesIntoTheBound()
+{
+    auto ticker = QAccelPlot::AxisTicker{};
+    ticker.setTickCount(4);
+    ticker.setTickPlacement(QAccelPlot::TickPlacement::RoundValuesAndBounds);
+
+    const auto ticks = QAccelPlot::AxisTickPainter::computeTicks(0.0, 1.0, false, &ticker);
+
+    QCOMPARE(tickValues(ticks), (QList<qreal>{0.0, 0.5, 1.0}));
+    QCOMPARE(tickLabels(ticks), (QStringList{"0.00", "0.50", "1.00"}));
+    QCOMPARE(boundFlags(ticks), (QList<bool>{true, false, true}));
+}
+
+void TestAxisTickPainter::computeTicks_roundValuesAndBoundsFollowPinnedDecimals()
+{
+    auto ticker = QAccelPlot::AxisTicker{};
+    ticker.setTickCount(4);
+    ticker.setTickPlacement(QAccelPlot::TickPlacement::RoundValuesAndBounds);
+    ticker.tickLabelFormatter()->setDecimals(2);
+
+    const auto ticks = QAccelPlot::AxisTickPainter::computeTicks(-0.137, 0.663, false, &ticker);
+
+    QCOMPARE(tickLabels(ticks), (QStringList{"-0.14", "0.00", "0.20", "0.40", "0.60", "0.66"}));
+}
+
+void TestAxisTickPainter::computeTicks_logRoundValuesAndBoundsKeepDecadesAsPowersOfTen()
+{
+    auto ticker = QAccelPlot::AxisTicker{};
+    ticker.setTickPlacement(QAccelPlot::TickPlacement::RoundValuesAndBounds);
+
+    const auto ticks = QAccelPlot::AxisTickPainter::computeTicks(0.013249, 4573.2, true, &ticker);
+
+    QCOMPARE(tickValues(ticks), (QList<qreal>{0.013249, 0.1, 1.0, 10.0, 100.0, 1000.0, 4573.2}));
+    const auto expected = QStringList{QStringLiteral("0.0132"), QStringLiteral("10\u207B\u00B9"), QStringLiteral("10\u2070"), QStringLiteral("10\u00B9"),
+        QStringLiteral("10\u00B2"), QStringLiteral("10\u00B3"), QStringLiteral("4573")};
+    QCOMPARE(tickLabels(ticks), expected);
+    QCOMPARE(boundFlags(ticks), (QList<bool>{true, false, false, false, false, false, true}));
+}
+
+void TestAxisTickPainter::computeTickValues_ignoreTickPlacement()
+{
+    auto ticker = QAccelPlot::AxisTicker{};
+    ticker.setTickCount(4);
+    ticker.setSubtickCount(1);
+    const auto round = QAccelPlot::AxisTickPainter::computeTickValues(-1.0, 7.0, false, &ticker);
+    ticker.setTickPlacement(QAccelPlot::TickPlacement::Bounds);
+
+    const auto values = QAccelPlot::AxisTickPainter::computeTickValues(-1.0, 7.0, false, &ticker);
+
+    QCOMPARE(values.majorValues, (QList<qreal>{0.0, 2.0, 4.0, 6.0}));
+    QCOMPARE(values.subtickValues, round.subtickValues);
+    QVERIFY(!values.subtickValues.isEmpty());
 }
 
 void TestAxisTickPainter::computeTicks_existingFormattersHaveNoUnitText_data()
