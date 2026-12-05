@@ -52,7 +52,8 @@ class AxisTicker : public QObject {
     /// \brief Where the labeled major ticks go. Default: \c TickPlacement.RoundValues.
     ///
     /// \c TickPlacement.Bounds labels only the lower and upper viewport bound and ignores \c subtickCount. On a
-    /// logarithmic axis each bound label is a plain number with three significant digits of its own value.
+    /// linear axis a bound label resolves to a thousandth of the visible span, rounded up to a power of ten. On a
+    /// logarithmic axis each bound label is a plain number with at least three significant digits of its own value.
     /// \c TickPlacement.RoundValuesAndBounds adds the two bound ticks to the round-value ticks and subticks; a round
     /// label that would overlap a bound label is hidden. Grid lines stay at round values in every placement.
     Q_PROPERTY(TickPlacement tickPlacement READ tickPlacement WRITE setTickPlacement NOTIFY tickPlacementChanged)

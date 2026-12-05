@@ -92,7 +92,7 @@ to 0–0.000004, they switch to µm.
 | `unitPosition` | `AxisLabel` (default): the axis label shows the prefixed unit. `TickLabels`: each tick label carries it, as in `2 mm`. |
 | `prefixMode` | `LargestMagnitude` (default): the largest prefix that keeps the largest visible tick at 1 or more, shared by all tick labels. `Fixed`: `fixedPrefix` at every zoom level. `Custom`: the symbol returned by `customPrefix(min, max, ticks)`. `PerTick`: each tick label picks its own prefix and carries the unit, as in `500 mm`, `1.0 m`. |
 | `allowedPrefixes` | Prefix symbols to choose from, with `""` for the bare unit. Default: every power-of-1000 prefix from `q` to `Q`, and `""`. `[]` turns prefixing off. Assign `undefined` to restore the default. |
-| `decimals` | Decimal places of every tick label, counted in the prefixed unit: `2` gives `12.35 mm`. Default: automatic, from the tick step. Assign `undefined` to restore it. |
+| `decimals` | Decimal places of every tick label, counted in the prefixed unit: `2` gives `12.35 mm`. See [Decimal places](#decimal-places). |
 
 On a logarithmic axis, a shared prefix keeps the decade ticks as powers of ten
 in the prefixed unit; `PerTick` writes each decade as a plain number, such as
@@ -141,13 +141,13 @@ xAxis: QAccelPlot.Axis {
 | `Bounds` | Two bound ticks at the lower and upper viewport bound, which follow pan and zoom. No subticks. |
 | `RoundValuesAndBounds` | The round-value ticks and subticks plus the two bound ticks. |
 
-Bound labels show three significant digits of the visible span, so close
-bounds such as `1000.00100` and `1000.00200` still differ. They sit inside the
-axis ends; when the two overlap, the upper one is hidden. A unit formatter
-picks its prefix from the bounds. Grid lines stay at round values. On a
-logarithmic axis each bound label is a plain number with three significant
-digits of its own value, such as `0.0132` and `45.7`, so a low bound several
-decades down is not rounded to zero.
+Bound labels resolve to a thousandth of the visible span, rounded up to a
+power of ten, so close bounds such as `1000.00100` and `1000.00200` still
+differ. They sit inside the axis ends; when the two overlap, the upper one is
+hidden. A unit formatter picks its prefix from the bounds. Grid lines stay at
+round values. On a logarithmic axis each bound label is a plain number with at
+least three significant digits of its own value, such as `0.0132`, `45.7`, and
+`4573`, so a low bound several decades down is not rounded to zero.
 
 With `RoundValuesAndBounds`, round labels keep the decimals of the tick step
 while bound labels keep their finer resolution, as in
