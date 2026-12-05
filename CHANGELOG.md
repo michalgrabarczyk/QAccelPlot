@@ -21,9 +21,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Unit tick labels via `UnitTickLabelFormatter`: automatic SI unit prefixes
   that follow the visible range, shown in the axis label or on each tick label.
   Includes a Unit Tick Labels example.
+- `HeatmapSeries` and `PointCloud` keep double values as doubles and map them
+  onto the colormap as split-precision values.
 
 ### Changed
 
+- `HeatmapSeries::setValues()` and `postValues()` take
+  `std::vector<double>`; the float overloads are renamed `setValuesF()` and
+  `postValuesF()`. Rename calls that pass `std::vector<float>`. Double
+  values, including from QML `setValues()` and `setData()`, use twice the GPU
+  texture, so the largest drawable grid halves (about 33 million cells with an
+  8192-pixel texture limit). Pass float values to keep the old limit.
+- The `PointCloud` `setData()` and `postData()` overloads with double
+  positions take `std::vector<double>` values. Pass double values, or use
+  `setDataF()` or `postData()` with float positions and values. Double values,
+  including from QML `setValues()`, take four texture floats per point instead
+  of three (about 16 instead of 22 million drawable points with an 8192-pixel
+  texture limit), and a cloud over the limit draws nothing instead of the
+  points that fit. Pass float values to keep the old limit.
 - `PlotSeries::DataExtent` is replaced by `QAccelPlot::Range`, in
   `<QAccelPlot/Range.hpp>`.
 - `Axis::doubleClicked` takes a `PlotMouseEvent*`. String-based

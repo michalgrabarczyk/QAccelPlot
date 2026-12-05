@@ -20,13 +20,13 @@ bool InspectionSource::supported() const noexcept
 double InspectionSource::x(const int index) const noexcept
 {
     const auto i = static_cast<std::size_t>(index);
-    return doubles ? doubles[i * 2] : static_cast<double>(floats[i * static_cast<std::size_t>(floatStride)]);
+    return doubleCoordinates ? doubleCoordinates[i * 2] : static_cast<double>(floatCoordinates[i * static_cast<std::size_t>(floatCoordinateStride)]);
 }
 
 double InspectionSource::y(const int index) const noexcept
 {
     const auto i = static_cast<std::size_t>(index);
-    return doubles ? doubles[i * 2 + 1] : static_cast<double>(floats[i * static_cast<std::size_t>(floatStride) + 1]);
+    return doubleCoordinates ? doubleCoordinates[i * 2 + 1] : static_cast<double>(floatCoordinates[i * static_cast<std::size_t>(floatCoordinateStride) + 1]);
 }
 
 double InspectionSource::coordinate(const InspectionAxis axis, const int index) const noexcept
@@ -36,8 +36,7 @@ double InspectionSource::coordinate(const InspectionAxis axis, const int index) 
 
 double InspectionSource::value(const int index) const noexcept
 {
-    return values ? static_cast<double>(values[static_cast<std::size_t>(index) * static_cast<std::size_t>(valueStride)])
-                  : std::numeric_limits<double>::quiet_NaN();
+    return values.at(index);
 }
 
 bool InspectionSource::valid(const int index) const noexcept

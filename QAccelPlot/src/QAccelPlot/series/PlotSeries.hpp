@@ -256,13 +256,13 @@ protected:
     ///
     /// Holds either a moved buffer or an array to copy, of double or float values.
     struct DataPointInput {
-        std::vector<double> doubles;        ///< \brief Moved double values, when \c precise is set and \c doubleArray is null.
-        std::vector<float> floats;          ///< \brief Moved float values, when \c precise is not set and \c floatArray is null.
+        std::vector<double> doubles;        ///< \brief Moved double values, when \c isDouble is set and \c doubleArray is null.
+        std::vector<float> floats;          ///< \brief Moved float values, when \c isDouble is not set and \c floatArray is null.
         const double* doubleArray{nullptr}; ///< \brief Double values to copy.
         const float* floatArray{nullptr};   ///< \brief Float values to copy.
         int count{0};                       ///< \brief Number of data points.
         int stride{0};                      ///< \brief Values per data point.
-        bool precise{true};                 ///< \brief Whether the values are doubles.
+        bool isDouble{true};                ///< \brief Whether the values are doubles.
 
         /// \brief Returns the values as doubles, moved, copied, or converted.
         std::vector<double> toDoubles() &&;

@@ -13,6 +13,7 @@
 #include "QAccelPlot/materials/internal/DataTextureLayout.hpp"
 #include "QAccelPlot/series/internal/HeatmapGrid.hpp"
 #include "QAccelPlot/series/internal/SeriesSupport.hpp"
+#include "QAccelPlot/series/internal/SplitPrecision.hpp"
 
 #include <QLineF>
 #include <QQuickWindow>
@@ -206,12 +207,10 @@ void HeatmapSeries::setValues(const QList<qreal>& values, const int columns)
     if (!validateShape(static_cast<std::size_t>(values.size()), columns, rows)) {
         return;
     }
-    auto cellValues = std::vector<float>(static_cast<std::size_t>(values.size()));
-    std::transform(values.cbegin(), values.cend(), cellValues.begin(), [](const qreal value) { return static_cast<float>(value); });
-    storeValues(std::move(cellValues), columns);
+    storeValues(std::vector<double>(values.cbegin(), values.cend()), columns);
 }
 
-void HeatmapSeries::setValues(std::vector<float>&& values, const int columns, const int rows)
+void HeatmapSeries::setValues(std::vector<double>&& values, const int columns, const int rows)
 {
     if (!validateShape(values.size(), columns, rows)) {
         return;
@@ -219,11 +218,25 @@ void HeatmapSeries::setValues(std::vector<float>&& values, const int columns, co
     storeValues(std::move(values), columns);
 }
 
-void HeatmapSeries::postValues(std::vector<float>&& values, const int columns, const int rows)
+void HeatmapSeries::setValuesF(std::vector<float>&& values, const int columns, const int rows)
+{
+    if (!validateShape(values.size(), columns, rows)) {
+        return;
+    }
+    storeValues(std::move(values), columns);
+}
+
+void HeatmapSeries::postValues(std::vector<double>&& values, const int columns, const int rows)
 {
     // The series is the context object, so Qt drops the call if the series is destroyed first.
     QMetaObject::invokeMethod(
         this, [this, cellValues = std::move(values), columns, rows]() mutable { setValues(std::move(cellValues), columns, rows); }, Qt::QueuedConnection);
+}
+
+void HeatmapSeries::postValuesF(std::vector<float>&& values, const int columns, const int rows)
+{
+    QMetaObject::invokeMethod(
+        this, [this, cellValues = std::move(values), columns, rows]() mutable { setValuesF(std::move(cellValues), columns, rows); }, Qt::QueuedConnection);
 }
 
 qreal HeatmapSeries::valueAt(const int row, const int column) const
@@ -231,12 +244,13 @@ qreal HeatmapSeries::valueAt(const int row, const int column) const
     if (row < 0 || row >= rows_ || column < 0 || column >= columns_) {
         return kNaN;
     }
-    return static_cast<qreal>(values_[static_cast<std::size_t>(row) * static_cast<std::size_t>(columns_) + static_cast<std::size_t>(column)]);
+    const auto index = static_cast<std::size_t>(row) * static_cast<std::size_t>(columns_) + static_cast<std::size_t>(column);
+    return values_.at(index);
 }
 
 void HeatmapSeries::clearData()
 {
-    storeValues({}, columns_);
+    storeValues(std::vector<float>{}, columns_);
 }
 
 QSGNode* HeatmapSeries::updatePaintNode(QSGNode* oldNode, [[maybe_unused]] UpdatePaintNodeData* updatePaintNodeData)
@@ -277,18 +291,13 @@ void HeatmapSeries::applyDataPoints(DataPointInput&& input)
         qCWarning(lcQAccelPlot) << "HeatmapSeries received" << count << "values, which is not a whole number of rows of" << columns_ << "columns";
         return;
     }
-    const auto size = static_cast<std::size_t>(count);
-    auto cellValues = std::vector<float>{};
     if (input.floatArray) {
-        cellValues.assign(input.floatArray, input.floatArray + size);
-    } else if (input.doubleArray) {
-        cellValues.assign(input.doubleArray, input.doubleArray + size);
-    } else if (input.precise) {
-        cellValues.assign(input.doubles.cbegin(), input.doubles.cend());
+        storeValues(std::vector<float>(input.floatArray, input.floatArray + static_cast<std::size_t>(count)), columns_);
+    } else if (!input.isDouble) {
+        storeValues(std::move(input.floats), columns_);
     } else {
-        cellValues = std::move(input.floats);
+        storeValues(std::move(input).toDoubles(), columns_);
     }
-    storeValues(std::move(cellValues), columns_);
 }
 
 int HeatmapSeries::dataPointValueCount() const
@@ -376,7 +385,7 @@ void HeatmapSeries::onAxisScaleChanged()
 
 void HeatmapSeries::collectColorValues(ColorValueRange& range) const
 {
-    range.include(values_.data(), static_cast<std::size_t>(cellCount()));
+    range.include(values_.view(), static_cast<std::size_t>(cellCount()));
 }
 
 bool HeatmapSeries::Edges::isFinite() const
@@ -427,7 +436,13 @@ bool HeatmapSeries::validateShape(const std::size_t valueCount, const int column
 
 void HeatmapSeries::storeValues(std::vector<float>&& values, const int columns)
 {
-    values_ = std::move(values);
+    values_.assign(std::move(values));
+    applyShape(columns);
+}
+
+void HeatmapSeries::storeValues(std::vector<double>&& values, const int columns)
+{
+    values_.assign(std::move(values));
     applyShape(columns);
 }
 
@@ -533,7 +548,8 @@ bool HeatmapSeries::canDraw(QQuickWindow* window)
         return false;
     }
 
-    const auto capacity = std::min(Internal::dataTextureItemCapacity(Internal::maxTextureSize(window), 1), qint64{std::numeric_limits<int>::max()});
+    const auto floatsPerCell = values_.floatsPerValue();
+    const auto capacity = std::min(Internal::dataTextureItemCapacity(Internal::maxTextureSize(window), floatsPerCell), qint64{std::numeric_limits<int>::max()});
     updateRenderCapacity(static_cast<int>(capacity), cellCount(), CapacityOverflow::DropsAll);
     return !overRenderCapacity_;
 }
@@ -541,7 +557,12 @@ bool HeatmapSeries::canDraw(QQuickWindow* window)
 void HeatmapSeries::updateMaterial(HeatmapMaterial& material, QQuickWindow* window, const bool newNode)
 {
     if (uploadedRevision_ != valuesRevision_ || newNode) {
-        material.values.upload(window, values_.data(), cellCount());
+        if (const auto* doubles = values_.doubles()) {
+            const auto split = Internal::splitPrecisionValues(doubles, static_cast<std::size_t>(cellCount()));
+            material.values.upload(window, split.data(), static_cast<int>(split.size()));
+        } else {
+            material.values.upload(window, values_.floats(), cellCount());
+        }
         uploadedRevision_ = valuesRevision_;
     }
     material.colorMap.upload(window, colorStops());
@@ -560,8 +581,9 @@ void HeatmapSeries::updateMaterial(HeatmapMaterial& material, QQuickWindow* wind
     material.cellShift = QVector2D(static_cast<float>(columns.shift), static_cast<float>(rows.shift));
     material.columnMapping = static_cast<int>(columns.mode);
     material.rowMapping = static_cast<int>(rows.mode);
-    material.valueMin = static_cast<float>(dataValueMin());
-    material.valueMax = static_cast<float>(dataValueMax());
+    material.splitValues = values_.isDouble();
+    material.valueMin = Internal::splitPrecisionUniform(dataValueMin());
+    material.valueMax = Internal::splitPrecisionUniform(dataValueMax());
     material.valueLogScale = colormap()->logScale() ? 1.0f : 0.0f;
     material.columns = columns_;
     material.rows = rows_;

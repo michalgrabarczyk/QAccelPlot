@@ -40,7 +40,7 @@ struct AcquisitionTargets {
 /// For every requested frame the worker reads the clock, generates the samples acquired since the
 /// previous frame, and posts the last \c kWindowSeconds of every channel to its waveform. At each
 /// analysis tick, ten per second, it also posts the spectrum and spectrogram of the selected channel
-/// and the RMS levels of all channels. The data goes through \c postData() and \c postValues(), so
+/// and the RMS levels of all channels. The data goes through \c postData() and \c postValuesF(), so
 /// the worker never touches an item; \a frameDelivered then runs on the worker thread with the time
 /// the posted data shows. A new frame starts only after \c acknowledgeFrame(), so at most one frame
 /// of data waits in the UI thread's event queue.

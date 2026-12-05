@@ -8,6 +8,7 @@
 #include "QAccelPlot/legend/LegendEntry.hpp"
 #include "QAccelPlot/series/HeatmapSeries.hpp"
 
+#include <QJSEngine>
 #include <QSignalSpy>
 #include <QtTest/QtTest>
 
@@ -28,6 +29,15 @@ std::vector<float> sixValues()
     return {1.0f, 2.0f, 3.0f, 4.0f, 5.0f, 6.0f};
 }
 
+// Two values that differ below single precision: as floats both round to 1e6.
+constexpr auto kSameFloatLow = 1e6 + 1e-3;
+constexpr auto kSameFloatHigh = 1e6 + 2e-3;
+
+std::vector<double> doubleValues()
+{
+    return {kSameFloatLow, kSameFloatHigh};
+}
+
 // Binds \a heatmap to axes that show x 0..10 and y 0..10 in a 100 × 100 plot area.
 struct InspectableHeatmap {
     Axis xAxis;
@@ -46,6 +56,26 @@ struct InspectableHeatmap {
         heatmap.setPlotRect({0, 0, 100, 100});
     }
 };
+
+// Checks that every readback of a heatmap holding doubleValues() in one row returns the exact doubles.
+void verifyDoubleReadback(InspectableHeatmap& rig)
+{
+    auto& heatmap = rig.heatmap;
+    QCOMPARE(heatmap.columns(), 2);
+    QCOMPARE(heatmap.rows(), 1);
+    QCOMPARE(heatmap.valueAt(0, 0), kSameFloatLow);
+    QCOMPARE(heatmap.valueAt(0, 1), kSameFloatHigh);
+    QCOMPARE(heatmap.dataValueMin(), kSameFloatLow);
+    QCOMPARE(heatmap.dataValueMax(), kSameFloatHigh);
+
+    // Columns span x 0..5 and 5..10; the row spans y 0..10.
+    heatmap.setXMax(10.0);
+    heatmap.setYMax(10.0);
+    auto* inspection = heatmap.inspection();
+    QCOMPARE(inspection->recordAt(1).fields.value(QStringLiteral("value")).toDouble(), kSameFloatHigh);
+    QCOMPARE(inspection->recordAtPosition({25.0, 50.0}).fields.value(QStringLiteral("value")).toDouble(), kSameFloatLow);
+    QCOMPARE(inspection->dataPointAtPosition({75.0, 50.0}).value, kSameFloatHigh);
+}
 
 } // namespace
 
@@ -85,6 +115,11 @@ private slots:
     void infiniteEdgesHaveNoCells();
     void dataPointAtPositionReportsTheCellCenter();
     void dataPointWithNonPositiveCenterOnLogAxis();
+    void doubleValuesReadBackExactly();
+    void postedDoubleValuesReadBackExactly();
+    void plotSeriesDoubleSettersReadBackExactly();
+    void qmlValuesReadBackExactly();
+    void floatValuesReadBackAsFloats();
 };
 
 void HeatmapSeriesDataTest::defaultsRenderWithOwnColormap()
@@ -111,7 +146,7 @@ void HeatmapSeriesDataTest::setValuesStoresShapeAndValues()
     auto rowsSpy = QSignalSpy{&heatmap, &HeatmapSeries::rowsChanged};
     const auto revision = heatmap.dataRevision();
 
-    heatmap.setValues(sixValues(), 3, 2);
+    heatmap.setValuesF(sixValues(), 3, 2);
     QCOMPARE(heatmap.columns(), 3);
     QCOMPARE(heatmap.rows(), 2);
     QCOMPARE(columnsSpy.count(), 1);
@@ -124,7 +159,7 @@ void HeatmapSeriesDataTest::setValuesStoresShapeAndValues()
     QVERIFY(std::isnan(heatmap.valueAt(0, 3)));
     QVERIFY(std::isnan(heatmap.valueAt(-1, 0)));
 
-    heatmap.setValues(sixValues(), 3, 2);
+    heatmap.setValuesF(sixValues(), 3, 2);
     QCOMPARE(columnsSpy.count(), 1);
     QCOMPARE(rowsSpy.count(), 1);
 }
@@ -145,10 +180,10 @@ void HeatmapSeriesDataTest::listValuesDeriveRows()
 void HeatmapSeriesDataTest::mismatchedShapesAreRejected()
 {
     auto heatmap = HeatmapSeries{};
-    heatmap.setValues(sixValues(), 3, 2);
+    heatmap.setValuesF(sixValues(), 3, 2);
 
     QTest::ignoreMessage(QtWarningMsg, "HeatmapSeries received 6 values for 4 x 2 cells");
-    heatmap.setValues(sixValues(), 4, 2);
+    heatmap.setValuesF(sixValues(), 4, 2);
     QTest::ignoreMessage(QtWarningMsg, "HeatmapSeries columns and rows cannot be negative: -3 x -2");
     heatmap.setValues({}, -3, -2);
     QTest::ignoreMessage(QtWarningMsg, QRegularExpression("HeatmapSeries grid of 65536 x 65536 cells exceeds"));
@@ -230,7 +265,7 @@ void HeatmapSeriesDataTest::dataBoundsReplaceTheEdgesUntilTheNextChange()
 void HeatmapSeriesDataTest::changingColumnsReshapesTheValues()
 {
     auto heatmap = HeatmapSeries{};
-    heatmap.setValues(sixValues(), 3, 2);
+    heatmap.setValuesF(sixValues(), 3, 2);
     auto rowsSpy = QSignalSpy{&heatmap, &HeatmapSeries::rowsChanged};
 
     heatmap.setColumns(2);
@@ -259,7 +294,7 @@ void HeatmapSeriesDataTest::countIsTheCellCount()
     auto heatmap = HeatmapSeries{};
     auto countSpy = QSignalSpy{&heatmap, &PlotSeries::countChanged};
 
-    heatmap.setValues(sixValues(), 3, 2);
+    heatmap.setValuesF(sixValues(), 3, 2);
     QCOMPARE(heatmap.count(), 6);
     QCOMPARE(heatmap.property("count").toInt(), 6);
     QCOMPARE(countSpy.count(), 1);
@@ -281,7 +316,7 @@ void HeatmapSeriesDataTest::countIsTheCellCount()
 void HeatmapSeriesDataTest::shapeSignalsSeeTheNewState()
 {
     auto heatmap = HeatmapSeries{};
-    heatmap.setValues(sixValues(), 3, 2);
+    heatmap.setValuesF(sixValues(), 3, 2);
     const auto revision = heatmap.dataRevision();
     auto handled = false;
     QObject::connect(&heatmap, &HeatmapSeries::rowsChanged, &heatmap, [&] {
@@ -292,14 +327,14 @@ void HeatmapSeriesDataTest::shapeSignalsSeeTheNewState()
         QVERIFY(heatmap.dataRevision() > revision);
     });
 
-    heatmap.setValues({10.0f, 11.0f, 12.0f, 13.0f, 14.0f, 15.0f, 16.0f, 17.0f, 18.0f}, 3, 3);
+    heatmap.setValuesF({10.0f, 11.0f, 12.0f, 13.0f, 14.0f, 15.0f, 16.0f, 17.0f, 18.0f}, 3, 3);
     QVERIFY(handled);
 }
 
 void HeatmapSeriesDataTest::boundSignalsSeeTheNewState()
 {
     auto heatmap = HeatmapSeries{};
-    heatmap.setValues(sixValues(), 3, 2);
+    heatmap.setValuesF(sixValues(), 3, 2);
     QCOMPARE(heatmap.xDataRange()->min, 0.0);
     const auto revision = heatmap.dataRevision();
     auto handled = false;
@@ -316,7 +351,7 @@ void HeatmapSeriesDataTest::boundSignalsSeeTheNewState()
 void HeatmapSeriesDataTest::postedValuesAreAppliedFromWorkerThread()
 {
     auto heatmap = HeatmapSeries{};
-    auto worker = std::thread{[&heatmap] { heatmap.postValues(sixValues(), 2, 3); }};
+    auto worker = std::thread{[&heatmap] { heatmap.postValuesF(sixValues(), 2, 3); }};
     worker.join();
     QCOMPARE(heatmap.rows(), 0);
     QTRY_COMPARE(heatmap.rows(), 3);
@@ -327,7 +362,7 @@ void HeatmapSeriesDataTest::postedValuesAreAppliedFromWorkerThread()
 void HeatmapSeriesDataTest::clearDataKeepsColumns()
 {
     auto heatmap = HeatmapSeries{};
-    heatmap.setValues(sixValues(), 3, 2);
+    heatmap.setValuesF(sixValues(), 3, 2);
     heatmap.clearData();
     QCOMPARE(heatmap.columns(), 3);
     QCOMPARE(heatmap.rows(), 0);
@@ -337,7 +372,7 @@ void HeatmapSeriesDataTest::clearDataKeepsColumns()
 void HeatmapSeriesDataTest::unsetBoundsUseIndexSpace()
 {
     auto heatmap = HeatmapSeries{};
-    heatmap.setValues(sixValues(), 3, 2);
+    heatmap.setValuesF(sixValues(), 3, 2);
     QCOMPARE(heatmap.xDataRange()->min, 0.0);
     QCOMPARE(heatmap.xDataRange()->max, 3.0);
     QCOMPARE(heatmap.yDataRange()->min, 0.0);
@@ -352,7 +387,7 @@ void HeatmapSeriesDataTest::boundsAreReportedAsDataRanges()
 {
     auto heatmap = HeatmapSeries{};
     auto xMinSpy = QSignalSpy{&heatmap, &HeatmapSeries::xMinChanged};
-    heatmap.setValues(sixValues(), 3, 2);
+    heatmap.setValuesF(sixValues(), 3, 2);
     heatmap.setXMin(10.0);
     heatmap.setXMax(-5.0);
     heatmap.setYMin(1.0);
@@ -376,7 +411,7 @@ void HeatmapSeriesDataTest::boundsAreReportedAsDataRanges()
 void HeatmapSeriesDataTest::logAxisRangeStartsAboveZero()
 {
     auto rig = InspectableHeatmap{};
-    rig.heatmap.setValues(sixValues(), 3, 2);
+    rig.heatmap.setValuesF(sixValues(), 3, 2);
     rig.xAxis.setViewportMin(1.0);
     rig.xAxis.setLogScale(true);
     // Index space: column edges 0, 1, 2, 3.
@@ -407,7 +442,7 @@ void HeatmapSeriesDataTest::logAxisRangeStartsAboveZero()
 void HeatmapSeriesDataTest::logAxisRangeSkipsEdgeRoundedFromZero()
 {
     auto rig = InspectableHeatmap{};
-    rig.heatmap.setValues(std::vector<float>(100, 1.0f), 10, 10);
+    rig.heatmap.setValuesF(std::vector<float>(100, 1.0f), 10, 10);
     rig.heatmap.setXMin(-0.3);
     rig.heatmap.setXMax(0.7);
     rig.heatmap.setYMin(-0.3);
@@ -434,7 +469,7 @@ void HeatmapSeriesDataTest::logSpacingNeedsPositiveEdges()
 {
     auto heatmap = HeatmapSeries{};
     auto spacingSpy = QSignalSpy{&heatmap, &HeatmapSeries::xSpacingChanged};
-    heatmap.setValues(sixValues(), 3, 2);
+    heatmap.setValuesF(sixValues(), 3, 2);
     heatmap.setXSpacing(HeatmapSeries::Spacing::Log);
     heatmap.setXSpacing(HeatmapSeries::Spacing::Log);
     QCOMPARE(spacingSpy.count(), 1);
@@ -459,7 +494,7 @@ void HeatmapSeriesDataTest::logSpacingNeedsPositiveEdges()
 void HeatmapSeriesDataTest::logSpacingRecordsUseGeometricCenters()
 {
     auto heatmap = HeatmapSeries{};
-    heatmap.setValues(sixValues(), 3, 2);
+    heatmap.setValuesF(sixValues(), 3, 2);
     heatmap.setXMin(1.0);
     heatmap.setXMax(1000.0);
     heatmap.setXSpacing(HeatmapSeries::Spacing::Log);
@@ -475,7 +510,7 @@ void HeatmapSeriesDataTest::logSpacingRecordsUseGeometricCenters()
 void HeatmapSeriesDataTest::recordAtPositionOnLogAxes()
 {
     auto rig = InspectableHeatmap{};
-    rig.heatmap.setValues(sixValues(), 3, 2);
+    rig.heatmap.setValuesF(sixValues(), 3, 2);
     rig.heatmap.setYMax(10.0);
     rig.xAxis.setViewportMin(1.0);
     rig.xAxis.setViewportMax(1000.0);
@@ -521,12 +556,12 @@ void HeatmapSeriesDataTest::valueRangeSkipsNonFiniteValues()
 {
     auto heatmap = HeatmapSeries{};
     auto rangeSpy = QSignalSpy{&heatmap, &ColormappedSeries::valueRangeChanged};
-    heatmap.setValues({kNaN, -2.0f, std::numeric_limits<float>::infinity(), 7.0f}, 2, 2);
+    heatmap.setValuesF({kNaN, -2.0f, std::numeric_limits<float>::infinity(), 7.0f}, 2, 2);
     QCOMPARE(heatmap.dataValueMin(), -2.0);
     QCOMPARE(heatmap.dataValueMax(), 7.0);
     QCOMPARE(rangeSpy.count(), 1);
 
-    heatmap.setValues({kNaN, kNaN}, 2, 1);
+    heatmap.setValuesF({kNaN, kNaN}, 2, 1);
     QCOMPARE(heatmap.dataValueMin(), 0.0);
     QCOMPARE(heatmap.dataValueMax(), 1.0);
 }
@@ -534,7 +569,7 @@ void HeatmapSeriesDataTest::valueRangeSkipsNonFiniteValues()
 void HeatmapSeriesDataTest::valueRangeFollowsColormapBounds()
 {
     auto heatmap = HeatmapSeries{};
-    heatmap.setValues(sixValues(), 3, 2);
+    heatmap.setValuesF(sixValues(), 3, 2);
     heatmap.colormap()->setMin(-10.0);
     QCOMPARE(heatmap.dataValueMin(), -10.0);
     QCOMPARE(heatmap.dataValueMax(), 6.0);
@@ -549,7 +584,7 @@ void HeatmapSeriesDataTest::valueRangeFollowsColormapBounds()
 void HeatmapSeriesDataTest::logValueRangeSkipsNonPositiveValues()
 {
     auto heatmap = HeatmapSeries{};
-    heatmap.setValues({0.0f, 1.0f, 10.0f, 100.0f}, 2, 2);
+    heatmap.setValuesF({0.0f, 1.0f, 10.0f, 100.0f}, 2, 2);
     QCOMPARE(heatmap.dataValueMin(), 0.0);
     QCOMPARE(heatmap.dataValueMax(), 100.0);
 
@@ -568,7 +603,7 @@ void HeatmapSeriesDataTest::logValueRangeWithoutPositiveValuesIsTheDefault()
 {
     auto heatmap = HeatmapSeries{};
     heatmap.colormap()->setLogScale(true);
-    heatmap.setValues({-5.0f, 0.0f, kNaN, -1.0f}, 2, 2);
+    heatmap.setValuesF({-5.0f, 0.0f, kNaN, -1.0f}, 2, 2);
     QCOMPARE(heatmap.dataValueMin(), 0.0);
     QCOMPARE(heatmap.dataValueMax(), 1.0);
 }
@@ -577,7 +612,7 @@ void HeatmapSeriesDataTest::logValueRangeSkipsSubnormalValues()
 {
     auto heatmap = HeatmapSeries{};
     heatmap.colormap()->setLogScale(true);
-    heatmap.setValues({std::numeric_limits<float>::denorm_min(), 2.0f, 4.0f, 8.0f}, 2, 2);
+    heatmap.setValuesF({std::numeric_limits<float>::denorm_min(), 2.0f, 4.0f, 8.0f}, 2, 2);
     QCOMPARE(heatmap.dataValueMin(), 2.0);
     QCOMPARE(heatmap.dataValueMax(), 8.0);
 }
@@ -590,8 +625,8 @@ void HeatmapSeriesDataTest::sharedLogColormapResolvesPerSeries()
     auto second = HeatmapSeries{};
     first.setColormap(&shared);
     second.setColormap(&shared);
-    first.setValues({0.0f, 1.0f, 10.0f, 100.0f}, 2, 2);
-    second.setValues({-3.0f, 5.0f, 50.0f, 500.0f}, 2, 2);
+    first.setValuesF({0.0f, 1.0f, 10.0f, 100.0f}, 2, 2);
+    second.setValuesF({-3.0f, 5.0f, 50.0f, 500.0f}, 2, 2);
     QCOMPARE(first.dataValueMin(), 1.0);
     QCOMPARE(first.dataValueMax(), 100.0);
     QCOMPARE(second.dataValueMin(), 5.0);
@@ -601,7 +636,7 @@ void HeatmapSeriesDataTest::sharedLogColormapResolvesPerSeries()
 void HeatmapSeriesDataTest::recordsDescribeCells()
 {
     auto heatmap = HeatmapSeries{};
-    heatmap.setValues(sixValues(), 3, 2);
+    heatmap.setValuesF(sixValues(), 3, 2);
     heatmap.setXMin(0.0);
     heatmap.setXMax(6.0);
     heatmap.setYMin(10.0);
@@ -625,7 +660,7 @@ void HeatmapSeriesDataTest::recordAtPositionFindsTheCell()
 {
     auto rig = InspectableHeatmap{};
     // Cells of 2 × 5 data units starting at x = 2: columns span 2..4, 4..6, 6..8.
-    rig.heatmap.setValues(sixValues(), 3, 2);
+    rig.heatmap.setValuesF(sixValues(), 3, 2);
     rig.heatmap.setXMin(2.0);
     rig.heatmap.setXMax(8.0);
     rig.heatmap.setYMin(0.0);
@@ -647,7 +682,7 @@ void HeatmapSeriesDataTest::recordAtPositionFindsTheCell()
 void HeatmapSeriesDataTest::nonFiniteCellsAreStillRecords()
 {
     auto rig = InspectableHeatmap{};
-    rig.heatmap.setValues({kNaN, 1.0f}, 2, 1);
+    rig.heatmap.setValuesF({kNaN, 1.0f}, 2, 1);
     rig.heatmap.setXMax(10.0);
     rig.heatmap.setYMax(10.0);
 
@@ -661,7 +696,7 @@ void HeatmapSeriesDataTest::infiniteEdgesHaveNoCells()
 {
     constexpr auto kInfinity = std::numeric_limits<qreal>::infinity();
     auto rig = InspectableHeatmap{};
-    rig.heatmap.setValues(sixValues(), 3, 2);
+    rig.heatmap.setValuesF(sixValues(), 3, 2);
     rig.heatmap.setXMax(6.0);
     rig.heatmap.setYMax(10.0);
     QCOMPARE(rig.heatmap.inspection()->recordAtPosition({5.0, 95.0}).status, InspectionStatus::Ready);
@@ -686,7 +721,7 @@ void HeatmapSeriesDataTest::dataPointAtPositionReportsTheCellCenter()
 {
     auto rig = InspectableHeatmap{};
     // Columns span 2..4, 4..6, 6..8; rows span 0..5, 5..10.
-    rig.heatmap.setValues(sixValues(), 3, 2);
+    rig.heatmap.setValuesF(sixValues(), 3, 2);
     rig.heatmap.setXMin(2.0);
     rig.heatmap.setXMax(8.0);
     rig.heatmap.setYMin(0.0);
@@ -713,7 +748,7 @@ void HeatmapSeriesDataTest::dataPointAtPositionReportsTheCellCenter()
     QCOMPARE(inspection->dataPointAtPosition({std::numeric_limits<qreal>::quiet_NaN(), 50.0}).status, InspectionStatus::InvalidArgument);
 
     // A cell with a non-finite value still matches.
-    rig.heatmap.setValues({kNaN, 1.0f}, 2, 1);
+    rig.heatmap.setValuesF({kNaN, 1.0f}, 2, 1);
     const auto invalidCell = inspection->dataPointAtPosition({25.0, 50.0});
     QCOMPARE(invalidCell.status, InspectionStatus::Ready);
     QVERIFY(std::isnan(invalidCell.value));
@@ -723,7 +758,7 @@ void HeatmapSeriesDataTest::dataPointWithNonPositiveCenterOnLogAxis()
 {
     auto rig = InspectableHeatmap{};
     // Cells span -4..2 and 2..8 in both dimensions, on log axes showing 1..10.
-    rig.heatmap.setValues({1.0f, 2.0f, 3.0f, 4.0f}, 2, 2);
+    rig.heatmap.setValuesF({1.0f, 2.0f, 3.0f, 4.0f}, 2, 2);
     rig.heatmap.setXMin(-4.0);
     rig.heatmap.setXMax(8.0);
     rig.heatmap.setYMin(-4.0);
@@ -772,7 +807,7 @@ void HeatmapSeriesDataTest::dataPointWithNonPositiveCenterOnLogAxis()
     QCOMPARE(offscreen.pixelY, 200.0 - edgePixels);
 
     // Rounding puts data just above zero in column 0, whose computed upper edge is exactly 0.
-    rig.heatmap.setValues({1.0f, 2.0f, 3.0f, 4.0f, 5.0f}, 5, 1);
+    rig.heatmap.setValuesF({1.0f, 2.0f, 3.0f, 4.0f, 5.0f}, 5, 1);
     rig.heatmap.setXMin(-0.3);
     rig.heatmap.setXMax(1.2);
     rig.xAxis.setViewportRange(1e-30, 1e-20);
@@ -780,6 +815,62 @@ void HeatmapSeriesDataTest::dataPointWithNonPositiveCenterOnLogAxis()
     const auto rounded = inspection->dataPointAtPosition({50.0, 50.0});
     QCOMPARE(rounded.index, 0);
     QCOMPARE(rounded.pixelX, 25.0);
+}
+
+void HeatmapSeriesDataTest::doubleValuesReadBackExactly()
+{
+    auto rig = InspectableHeatmap{};
+    rig.heatmap.setValues(doubleValues(), 2, 1);
+    verifyDoubleReadback(rig);
+}
+
+void HeatmapSeriesDataTest::postedDoubleValuesReadBackExactly()
+{
+    auto rig = InspectableHeatmap{};
+    auto worker = std::thread{[&rig] { rig.heatmap.postValues(doubleValues(), 2, 1); }};
+    worker.join();
+    QTRY_COMPARE(rig.heatmap.rows(), 1);
+    verifyDoubleReadback(rig);
+}
+
+void HeatmapSeriesDataTest::plotSeriesDoubleSettersReadBackExactly()
+{
+    auto copied = InspectableHeatmap{};
+    copied.heatmap.setColumns(2);
+    const auto values = doubleValues();
+    copied.heatmap.setData(values.data(), 2);
+    verifyDoubleReadback(copied);
+
+    auto moved = InspectableHeatmap{};
+    moved.heatmap.setColumns(2);
+    moved.heatmap.setData(doubleValues(), 2);
+    verifyDoubleReadback(moved);
+}
+
+void HeatmapSeriesDataTest::qmlValuesReadBackExactly()
+{
+    auto rig = InspectableHeatmap{};
+    auto engine = QJSEngine{};
+    QJSEngine::setObjectOwnership(&rig.heatmap, QJSEngine::CppOwnership);
+    engine.globalObject().setProperty(QStringLiteral("heatmap"), engine.newQObject(&rig.heatmap));
+    const auto result = engine.evaluate(QStringLiteral("heatmap.setValues([1e6 + 1e-3, 1e6 + 2e-3], 2)"));
+    QVERIFY2(!result.isError(), qPrintable(result.toString()));
+    verifyDoubleReadback(rig);
+}
+
+void HeatmapSeriesDataTest::floatValuesReadBackAsFloats()
+{
+    auto heatmap = HeatmapSeries{};
+    heatmap.setValues(doubleValues(), 2, 1);
+    heatmap.setValuesF({static_cast<float>(kSameFloatLow), static_cast<float>(kSameFloatHigh)}, 2, 1);
+    QCOMPARE(heatmap.valueAt(0, 0), 1e6);
+    QCOMPARE(heatmap.valueAt(0, 1), 1e6);
+    QCOMPARE(heatmap.dataValueMin(), 1e6);
+    QCOMPARE(heatmap.dataValueMax(), 1e6);
+
+    heatmap.setDataF(std::vector<float>{static_cast<float>(kSameFloatHigh), 2.5f}, 2);
+    QCOMPARE(heatmap.valueAt(0, 0), 1e6);
+    QCOMPARE(heatmap.valueAt(0, 1), 2.5);
 }
 
 } // namespace QAccelPlot

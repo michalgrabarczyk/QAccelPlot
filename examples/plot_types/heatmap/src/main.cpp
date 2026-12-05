@@ -117,8 +117,8 @@ int main(int argc, char* argv[])
         return EXIT_FAILURE;
     }
     auto pattern = interferencePattern();
-    interference->setValues(std::vector<float>(pattern), kColumns, kRows);
-    logBins->setValues(frequencySweep(), kSweepColumns, kSweepRows);
+    interference->setValuesF(std::vector<float>(pattern), kColumns, kRows);
+    logBins->setValuesF(frequencySweep(), kSweepColumns, kSweepRows);
     auto histogram = QAccelPlotExample::VisibleHistogram{interference, amplitudeHistogram, std::move(pattern), kHistogramBins};
 
     QAccelPlotExample::setupScreenshotHandler(app, engine);

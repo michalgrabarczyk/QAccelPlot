@@ -5,6 +5,7 @@
 #pragma once
 
 #include "QAccelPlot/series/ColormappedSeries.hpp"
+#include "QAccelPlot/series/internal/CellValues.hpp"
 
 #include <QList>
 #include <QPointF>
@@ -48,8 +49,16 @@ class HeatmapMaterial;
 /// \c setValues() replaces the values and the shape together. The \c PlotSeries setters take one
 /// value per cell and keep \c columns, so their count must be a multiple of it. \c DataBounds
 /// passed to them replace the grid edges as the data range until the values, the shape, or an edge
-/// next changes. Values are stored in single precision. \c postValues() and \c postData() may be
-/// called from any thread.
+/// next changes. Double input (\c setValues(), \c postValues(), \c setData(), and QML
+/// \c setValues()) is stored as doubles and read back exactly by \c valueAt(), \c dataValueMin,
+/// \c dataValueMax, and inspection. Float input (\c setValuesF(), \c postValuesF(), and
+/// \c setDataF()) is stored as floats. \c postValues(), \c postValuesF(), and \c postData() may
+/// be called from any thread.
+///
+/// \par Precision
+/// Double values map onto the colormap as split-precision values, a float high part plus a float
+/// low part, so cells that differ far below float resolution, such as <tt>1e6 + k * 1e-3</tt>,
+/// take different colors. A log-scale colormap maps the high parts only, at float precision.
 ///
 /// \par Invalid cells
 /// Cells with a non-finite value, and cells with a value at or below zero under a log-scale colormap,
@@ -75,8 +84,8 @@ class HeatmapMaterial;
 /// \par Limits
 /// Each pixel takes the color of the cell under its center, without interpolation, and
 /// \c antialiasing has no effect. A grid with an infinite edge draws nothing. A grid of more
-/// than 16,777,216 (2^24) columns or rows, or of more cells than the GPU data texture holds, about 67 million for an
-/// 8192-pixel texture limit, draws nothing and logs a warning.
+/// than 16,777,216 (2^24) columns or rows, or of more cells than the GPU data texture holds, about 67 million float
+/// or 33 million double cells for an 8192-pixel texture limit, draws nothing and logs a warning.
 ///
 /// \sa ColormappedSeries, Colormap, ColorBar, PlotSeries
 class HeatmapSeries : public ColormappedSeries {
@@ -167,12 +176,19 @@ public:
     ///
     /// The number of values must be a multiple of \a columns. An empty list clears the values and
     /// keeps \c columns. Sets \c columns without removing a binding on it, so do not bind
-    /// \c columns while using this function.
+    /// \c columns while using this function. The values are stored as doubles.
     Q_INVOKABLE void setValues(const QList<qreal>& values, int columns);
-    /// \brief Replaces the grid with \a columns by \a rows values moved from \a values, row by row.
-    void setValues(std::vector<float>&& values, int columns, int rows);
+    /// \brief Replaces the grid with \a columns by \a rows double values moved from \a values, row by row.
+    void setValues(std::vector<double>&& values, int columns, int rows);
+    /// \brief Replaces the grid with \a columns by \a rows float values moved from \a values, row by row.
+    ///
+    /// Uses half the memory and GPU texture of \c setValues(); \c valueAt() and inspection return the
+    /// float values, and the colormap maps them at float precision.
+    void setValuesF(std::vector<float>&& values, int columns, int rows);
     /// \brief Thread-safe: queues \c setValues(\a values, \a columns, \a rows) to the item's thread.
-    void postValues(std::vector<float>&& values, int columns, int rows);
+    void postValues(std::vector<double>&& values, int columns, int rows);
+    /// \brief Thread-safe: queues \c setValuesF(\a values, \a columns, \a rows) to the item's thread.
+    void postValuesF(std::vector<float>&& values, int columns, int rows);
     /// \brief Returns the value of the cell at \a row and \a column, or NaN when it is outside the grid.
     Q_INVOKABLE qreal valueAt(int row, int column) const;
     /// \brief Removes all values and keeps \c columns.
@@ -241,8 +257,10 @@ private:
     Internal::HeatmapGridDimension yDimension() const;
     int cellCount() const;
     bool validateShape(std::size_t valueCount, int columns, int rows) const;
-    /// \brief Replaces the values with \a values of \a columns per row and finishes the change.
+    /// \brief Replaces the values with float \a values of \a columns per row and finishes the change.
     void storeValues(std::vector<float>&& values, int columns);
+    /// \brief Replaces the values with double \a values of \a columns per row and finishes the change.
+    void storeValues(std::vector<double>&& values, int columns);
     /// \brief Sets the shape to \a columns per row and finishes the change of the cells.
     void applyShape(int columns);
     void setBound(qreal Edges::* edge, qreal value, void (HeatmapSeries::*changed)());
@@ -256,7 +274,7 @@ private:
     /// \brief Writes the cell mapping, value range, and textures for the next frame into \a material.
     void updateMaterial(HeatmapMaterial& material, QQuickWindow* window, bool newNode);
 
-    std::vector<float> values_;
+    Internal::CellValues values_;
     int columns_{0};
     int rows_{0};
     Edges edges_;

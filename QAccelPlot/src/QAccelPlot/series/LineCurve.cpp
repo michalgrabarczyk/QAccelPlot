@@ -364,8 +364,8 @@ Internal::InspectionSource LineCurve::inspectionSource() const
     source.count = points.count;
     source.logX = logScaleX();
     source.logY = logScaleY();
-    source.doubles = points.precise;
-    source.floats = points.floats;
+    source.doubleCoordinates = points.doubles;
+    source.floatCoordinates = points.floats;
     source.stepMode = stepMode_;
     return source;
 }
@@ -581,7 +581,7 @@ void LineCurve::applyDataPoints(DataPointInput&& input)
 {
     if (input.floatArray) {
         applyFloatArray(input.floatArray, input.count);
-    } else if (!input.precise) {
+    } else if (!input.isDouble) {
         applyNewData(std::move(input.floats), input.count);
     } else {
         const auto count = input.count;
@@ -712,7 +712,7 @@ void LineCurve::applyNewData(std::vector<double>&& newData, const int newPointCo
     const auto previousCount = dataPoints().count();
     if (!transition_->animates(dataPoints().count(), newPointCount)) {
         cancelRunningTransition();
-        dataPoints().setPrecise(std::move(newData), newPointCount);
+        dataPoints().setDouble(std::move(newData), newPointCount);
         notifyDataPointsReplaced(previousCount);
         return;
     }
@@ -723,7 +723,7 @@ void LineCurve::applyNewData(std::vector<double>&& newData, const int newPointCo
         from[static_cast<std::size_t>(index) * 2] = drawn.value(index, 0);
         from[static_cast<std::size_t>(index) * 2 + 1] = drawn.value(index, 1);
     }
-    dataPoints().setPrecise(std::move(newData), newPointCount);
+    dataPoints().setDouble(std::move(newData), newPointCount);
     startTransition(std::move(from), drawn.count);
     notifyDataPointsReplaced(previousCount);
 }
@@ -750,7 +750,7 @@ const std::vector<float>& LineCurve::renderData() const
 CurveDataView LineCurve::sourceDataView() const
 {
     const auto points = dataPoints().renderedView();
-    return CurveDataView{points.floats, points.precise};
+    return CurveDataView{points.floats, points.doubles};
 }
 
 int LineCurve::renderPointCount() const
@@ -865,7 +865,7 @@ void LineCurve::finishTransition()
 void LineCurve::startTransition(std::vector<double>&& from, const int fromCount)
 {
     const auto target = dataPoints().view();
-    auto targetPoints = std::vector<double>(target.precise, target.precise + static_cast<std::size_t>(target.count) * 2);
+    auto targetPoints = std::vector<double>(target.doubles, target.doubles + static_cast<std::size_t>(target.count) * 2);
     if (!transition_->start(
             from, fromCount, std::move(targetPoints), target.count, TransitionRunner::Layout{2, {1}, Internal::growBaseline(0.0, yAxis()), true})) {
         dataPoints().clearDrawn();

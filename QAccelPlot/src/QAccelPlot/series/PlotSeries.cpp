@@ -322,7 +322,7 @@ void PlotSeries::setDataF(const float* data, const int count)
     input.floatArray = data;
     input.count = count;
     input.stride = dataPointValueCount();
-    input.precise = false;
+    input.isDouble = false;
     applyDataPoints(std::move(input));
 }
 
@@ -335,7 +335,7 @@ void PlotSeries::setDataF(std::vector<float>&& data, const int count)
     input.floats = std::move(data);
     input.count = count;
     input.stride = dataPointValueCount();
-    input.precise = false;
+    input.isDouble = false;
     applyDataPoints(std::move(input));
 }
 
@@ -406,7 +406,7 @@ std::vector<double> PlotSeries::DataPointInput::toDoubles() &&
     if (floatArray) {
         return std::vector<double>(floatArray, floatArray + size);
     }
-    if (precise) {
+    if (isDouble) {
         return std::move(doubles);
     }
     return std::vector<double>(floats.cbegin(), floats.cend());
@@ -421,12 +421,12 @@ void PlotSeries::storeDataPoints(DataPointInput&& input)
 {
     const auto previousCount = dataPoints_.count();
     if (input.doubleArray) {
-        dataPoints_.assignPrecise(input.doubleArray, input.count);
+        dataPoints_.assignDouble(input.doubleArray, input.count);
     } else if (input.floatArray) {
         // Reuses the allocation of the stored data points.
         dataPoints_.assignFloat(input.floatArray, input.count);
-    } else if (input.precise) {
-        dataPoints_.setPrecise(std::move(input.doubles), input.count);
+    } else if (input.isDouble) {
+        dataPoints_.setDouble(std::move(input.doubles), input.count);
     } else {
         dataPoints_.setFloat(std::move(input.floats), input.count);
     }

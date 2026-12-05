@@ -5,6 +5,7 @@
 #include "QAccelPlot/materials/HeatmapMaterial.hpp"
 
 #include "QAccelPlot/materials/DataTextureMaterial.hpp"
+#include "QAccelPlot/materials/internal/SplitValueRangeUniforms.hpp"
 
 #include <QByteArray>
 #include <QSGMaterialShader>
@@ -17,22 +18,22 @@ namespace QAccelPlot {
 namespace {
 
 struct HeatmapUbo {
-    float matrix[16];    // 0–63
-    float cellScale[2];  // 64–71
-    float cellOffset[2]; // 72–79
-    float cellRate[2];   // 80–87
-    float cellShift[2];  // 88–95
-    float valueMin;      // 96–99
-    float valueMax;      // 100–103
-    float valueLogScale; // 104–107
-    float opacity;       // 108–111
-    int columns;         // 112–115
-    int rows;            // 116–119
-    int columnMapping;   // 120–123
-    int rowMapping;      // 124–127
+    float matrix[16];                                // 0–63
+    float cellScale[2];                              // 64–71
+    float cellOffset[2];                             // 72–79
+    float cellRate[2];                               // 80–87
+    float cellShift[2];                              // 88–95
+    Internal::SplitValueRangeUniforms valueRange;    // 96–111
+    float valueLogScale;                             // 112–115
+    float opacity;                                   // 116–119
+    int columns;                                     // 120–123
+    int rows;                                        // 124–127
+    int columnMapping;                               // 128–131
+    int rowMapping;                                  // 132–135
+    Internal::SplitPrecisionUniforms splitPrecision; // 136–143
 };
 
-static_assert(sizeof(HeatmapUbo) == 128);
+static_assert(sizeof(HeatmapUbo) == 144);
 
 template <typename T> int compareValues(const T left, const T right)
 {
@@ -74,14 +75,14 @@ public:
         ubo.cellRate[1] = material->cellRate.y();
         ubo.cellShift[0] = material->cellShift.x();
         ubo.cellShift[1] = material->cellShift.y();
-        ubo.valueMin = material->valueMin;
-        ubo.valueMax = material->valueMax;
+        ubo.valueRange = Internal::splitValueRangeUniforms(material->valueMin, material->valueMax);
         ubo.valueLogScale = material->valueLogScale;
         ubo.opacity = state.opacity();
         ubo.columns = material->columns;
         ubo.rows = material->rows;
         ubo.columnMapping = material->columnMapping;
         ubo.rowMapping = material->rowMapping;
+        ubo.splitPrecision = Internal::splitPrecisionUniforms(material->splitValues);
         std::memcpy(buffer->data(), &ubo, sizeof(ubo));
         return true;
     }
@@ -129,13 +130,16 @@ int HeatmapMaterial::compare(const QSGMaterial* other) const
         compareValues(cellRate.y(), material->cellRate.y()),
         compareValues(cellShift.x(), material->cellShift.x()),
         compareValues(cellShift.y(), material->cellShift.y()),
-        compareValues(valueMin, material->valueMin),
-        compareValues(valueMax, material->valueMax),
+        compareValues(valueMin.x(), material->valueMin.x()),
+        compareValues(valueMin.y(), material->valueMin.y()),
+        compareValues(valueMax.x(), material->valueMax.x()),
+        compareValues(valueMax.y(), material->valueMax.y()),
         compareValues(valueLogScale, material->valueLogScale),
         compareValues(columns, material->columns),
         compareValues(rows, material->rows),
         compareValues(columnMapping, material->columnMapping),
         compareValues(rowMapping, material->rowMapping),
+        compareValues(splitValues, material->splitValues),
         compareValues(textureKey(values), textureKey(material->values)),
         compareValues(colorMap.comparisonKey(), material->colorMap.comparisonKey()),
     };

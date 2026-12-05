@@ -24,20 +24,20 @@ struct Snapshot {
         : view(source)
     {
         const auto count = static_cast<std::size_t>(std::max(0, source.count));
-        if (source.doubles) {
-            doubles.assign(source.doubles, source.doubles + count * 2);
-        } else if (source.floats) {
-            floats.assign(source.floats, source.floats + count * static_cast<std::size_t>(source.floatStride));
+        if (source.doubleCoordinates) {
+            doubles.assign(source.doubleCoordinates, source.doubleCoordinates + count * 2);
+        } else if (source.floatCoordinates) {
+            floats.assign(source.floatCoordinates, source.floatCoordinates + count * static_cast<std::size_t>(source.floatCoordinateStride));
         }
-        view.values = nullptr;
+        view.values = {};
     }
 
     // The buffers move with the snapshot, so the view is rebound where it is used.
     InspectionSource source() const
     {
         auto result = view;
-        result.doubles = doubles.empty() ? nullptr : doubles.data();
-        result.floats = floats.empty() ? nullptr : floats.data();
+        result.doubleCoordinates = doubles.empty() ? nullptr : doubles.data();
+        result.floatCoordinates = floats.empty() ? nullptr : floats.data();
         return result;
     }
 };

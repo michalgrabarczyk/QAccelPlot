@@ -157,11 +157,12 @@ matches a cell.
 `setValues()` replaces the values and the shape together:
 
 ```cpp
-// columns * rows floats, row by row.
+// columns * rows doubles, row by row.
 heatmap->setValues(std::move(values), columns, rows);
 ```
 
-From a worker thread, `postValues()` takes the same arguments and queues the
+`setValuesF()` takes a `std::vector<float>` instead. From a worker thread,
+`postValues()` and `postValuesF()` take the same arguments and queue the
 handoff; see [Background data production](background-data.md).
 
 The `PlotSeries` setters, such as `setDataF(std::move(values), count)` and
@@ -172,11 +173,16 @@ a multiple of it. Setting `columns` keeps the values and recomputes `rows`.
 
 - Each pixel takes the color of the cell under its center. Cells are not
   interpolated.
-- Values are single precision.
+- Double values, from `setValues()`, `setData()`, or QML, are stored as
+  doubles and read back exactly. They map onto the colormap as
+  split-precision values (a float high part and a float low part), so cells
+  such as `1e6 + k * 1e-3` take different colors. They use twice the memory
+  and GPU texture of float values from `setValuesF()` or `setDataF()`.
+- A `logScale` colormap maps values at float precision.
 - A grid with an infinite edge, such as `xMin: -Infinity`, draws nothing.
 - A grid can have as many cells as the GPU data texture holds: about 67
-  million on a GPU with an 8192-pixel texture limit. A larger grid is not
-  drawn, and a warning is logged.
+  million float or 33 million double cells on a GPU with an 8192-pixel
+  texture limit. A larger grid is not drawn, and a warning is logged.
 - A grid of more than 16,777,216 (2^24) columns or rows is not drawn, and a
   warning is logged: the GPU locates cells in single precision.
 

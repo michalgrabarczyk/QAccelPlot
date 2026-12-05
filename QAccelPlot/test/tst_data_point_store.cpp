@@ -92,7 +92,7 @@ void DataPointStoreTest::movedFloatDataIsTheRenderData()
     store.setFloat(std::move(data), 2);
 
     QCOMPARE(store.count(), 2);
-    QVERIFY(!store.isPrecise());
+    QVERIFY(!store.isDouble());
     QCOMPARE(store.renderData().data(), buffer);
     QCOMPARE(store.renderStride(), 2);
     QCOMPARE(store.renderCount(), 2);
@@ -122,9 +122,9 @@ void DataPointStoreTest::doubleDataIsDrawnRelativeToTheFirstFiniteCoordinate()
     store.setDimensionState(Dimension::X, linear(kEpochMs, kEpochMs + 10.0));
     store.setDimensionState(Dimension::Y, linear(0.0, 10.0));
 
-    store.setPrecise({kNaN, kInf, kEpochMs + 1.0, 5.0, kEpochMs + 2.0, 6.0}, 3);
+    store.setDouble({kNaN, kInf, kEpochMs + 1.0, 5.0, kEpochMs + 2.0, 6.0}, 3);
 
-    QVERIFY(store.isPrecise());
+    QVERIFY(store.isDouble());
     QCOMPARE(store.renderOrigin(Dimension::X), kEpochMs + 1.0);
     QCOMPARE(store.renderOrigin(Dimension::Y), 5.0);
     const auto render = renderValues(store);
@@ -138,7 +138,7 @@ void DataPointStoreTest::renderOriginMovesToTheViewportWhenFarAway()
 {
     auto store = xyStore();
     store.setDimensionState(Dimension::X, linear(0.0, 10.0));
-    store.setPrecise({0.0, 0.0, kEpochMs, 1.0}, 2);
+    store.setDouble({0.0, 0.0, kEpochMs, 1.0}, 2);
     QCOMPARE(store.renderOrigin(Dimension::X), 0.0);
     const auto revision = store.renderRevision();
 
@@ -155,7 +155,7 @@ void DataPointStoreTest::renderOriginMovesToAReversedViewportWhenFarAway()
 {
     auto store = xyStore();
     store.setDimensionState(Dimension::X, linear(10.0, 0.0));
-    store.setPrecise({0.0, 0.0, kEpochMs, 1.0}, 2);
+    store.setDouble({0.0, 0.0, kEpochMs, 1.0}, 2);
     QCOMPARE(store.renderOrigin(Dimension::X), 0.0);
     const auto revision = store.renderRevision();
 
@@ -172,7 +172,7 @@ void DataPointStoreTest::logarithmicDimensionsAreNotShifted()
 {
     auto store = xyStore();
     store.setDimensionState(Dimension::Y, logarithmic(1.0, 1000.0));
-    store.setPrecise({100.0, 10.0, 200.0, 100.0}, 2);
+    store.setDouble({100.0, 10.0, 200.0, 100.0}, 2);
 
     const auto render = renderValues(store);
 
@@ -185,7 +185,7 @@ void DataPointStoreTest::logarithmicDimensionsAreNotShifted()
 void DataPointStoreTest::scaleChangeRebuildsTheRenderData()
 {
     auto store = xyStore();
-    store.setPrecise({100.0, 10.0}, 1);
+    store.setDouble({100.0, 10.0}, 1);
     QCOMPARE(renderValues(store)[1], 0.0F);
     const auto revision = store.renderRevision();
 
@@ -198,7 +198,7 @@ void DataPointStoreTest::scaleChangeRebuildsTheRenderData()
 void DataPointStoreTest::eachCoordinateRuleJudgesCoordinatesAlone()
 {
     auto store = xyStore(RangeRule::EachCoordinate);
-    store.setPrecise({1.0, kNaN, 2.0, -3.0, kInf, 4.0}, 3);
+    store.setDouble({1.0, kNaN, 2.0, -3.0, kInf, 4.0}, 3);
 
     const auto linearRanges = store.ranges(false, false);
     QCOMPARE(linearRanges.x->min, 1.0);
@@ -218,7 +218,7 @@ void DataPointStoreTest::eachCoordinateRuleJudgesCoordinatesAlone()
 void DataPointStoreTest::wholeDataPointRuleDropsInvalidDataPoints()
 {
     auto store = xyStore(RangeRule::WholeDataPoint);
-    store.setPrecise({1.0, kNaN, 2.0, -3.0, 5.0, 4.0}, 3);
+    store.setDouble({1.0, kNaN, 2.0, -3.0, 5.0, 4.0}, 3);
 
     const auto linearRanges = store.ranges(false, false);
     QCOMPARE(linearRanges.x->min, 2.0);
@@ -228,7 +228,7 @@ void DataPointStoreTest::wholeDataPointRuleDropsInvalidDataPoints()
     QCOMPARE(logRanges.x->min, 5.0);
     QCOMPARE(logRanges.y->min, 4.0);
 
-    store.setPrecise({1.0, kNaN}, 1);
+    store.setDouble({1.0, kNaN}, 1);
     const auto none = store.ranges(false, false);
     QVERIFY(!none.x);
     QVERIFY(!none.y);
@@ -237,7 +237,7 @@ void DataPointStoreTest::wholeDataPointRuleDropsInvalidDataPoints()
 void DataPointStoreTest::skipOnNaNRuleIgnoresInfiniteEdgesOnly()
 {
     auto store = DataPointStore{DataPointStore::Layout{{Dimension::X, Dimension::Y, Dimension::X, Dimension::Y}, RangeRule::SkipOnNaN, 0}};
-    store.setPrecise({8.0, -kInf, 12.0, kInf, -50.0, -50.0, 50.0, kNaN, 0.0, 5.0, 1.0, 6.0}, 3);
+    store.setDouble({8.0, -kInf, 12.0, kInf, -50.0, -50.0, 50.0, kNaN, 0.0, 5.0, 1.0, 6.0}, 3);
 
     const auto linearRanges = store.ranges(false, false);
     QCOMPARE(linearRanges.x->min, 0.0);
@@ -252,7 +252,7 @@ void DataPointStoreTest::skipOnNaNRuleIgnoresInfiniteEdgesOnly()
 void DataPointStoreTest::rangesCoverASliceOfDataPoints()
 {
     auto store = xyStore();
-    store.setPrecise({1.0, 10.0, 2.0, 20.0, 3.0, 30.0, 4.0, kInf}, 4);
+    store.setDouble({1.0, 10.0, 2.0, 20.0, 3.0, 30.0, 4.0, kInf}, 4);
 
     const auto middle = store.ranges(false, false, 1, 3);
     QCOMPARE(middle.x->min, 2.0);
@@ -269,7 +269,7 @@ void DataPointStoreTest::rangesCoverASliceOfDataPoints()
 void DataPointStoreTest::columnsShareTheirDimensionsRange()
 {
     auto store = DataPointStore{DataPointStore::Layout{{Dimension::X, Dimension::Y, Dimension::Y}, RangeRule::EachCoordinate, 0}};
-    store.setPrecise({1.0, -2.0, 3.0, 2.0, 0.5, 9.0}, 2);
+    store.setDouble({1.0, -2.0, 3.0, 2.0, 0.5, 9.0}, 2);
 
     const auto ranges = store.ranges(false, false);
 
@@ -304,7 +304,7 @@ void DataPointStoreTest::renderedRangesCoverTheDrawnDataPoints()
 void DataPointStoreTest::renderedRangesIndexTheRenderedDataPoints()
 {
     auto store = xyStore();
-    store.setPrecise({1.0, 10.0, 2.0, kNaN, 3.0, 30.0, 4.0, 40.0}, 4);
+    store.setDouble({1.0, 10.0, 2.0, kNaN, 3.0, 30.0, 4.0, 40.0}, 4);
     store.setSkipInvalid(true);
 
     const auto head = store.renderedRanges(false, false, 0, 2);
@@ -336,7 +336,7 @@ void DataPointStoreTest::appendPromotesFloatData()
 
     store.append(point.data());
 
-    QVERIFY(store.isPrecise());
+    QVERIFY(store.isDouble());
     QCOMPARE(store.count(), 2);
     QCOMPARE(store.value(0, 0), 1.0);
     QCOMPARE(store.value(1, 0), kEpochMs);
@@ -346,7 +346,7 @@ void DataPointStoreTest::appendExtendsTheRenderDataInPlace()
 {
     auto store = xyStore();
     store.setDimensionState(Dimension::X, linear(kEpochMs, kEpochMs + 10.0));
-    store.setPrecise({kEpochMs, 1.0}, 1);
+    store.setDouble({kEpochMs, 1.0}, 1);
     std::ignore = store.renderData();
     const auto revision = store.renderRevision();
 
@@ -364,7 +364,7 @@ void DataPointStoreTest::appendExtendsTheRenderDataInPlace()
 void DataPointStoreTest::appendRebuildsWhenTheOriginIsUnsettled()
 {
     auto store = xyStore();
-    store.setPrecise({kNaN, kNaN}, 1);
+    store.setDouble({kNaN, kNaN}, 1);
     std::ignore = store.renderData();
 
     const auto point = std::array<double, 2>{kEpochMs, 2.0};
@@ -379,7 +379,7 @@ void DataPointStoreTest::replaceUpdatesTheRenderDataInPlace()
 {
     auto store = xyStore();
     store.setDimensionState(Dimension::X, linear(kEpochMs, kEpochMs + 10.0));
-    store.setPrecise({kEpochMs, 1.0, kEpochMs + 1.0, 2.0}, 2);
+    store.setDouble({kEpochMs, 1.0, kEpochMs + 1.0, 2.0}, 2);
     const auto* renderBuffer = store.renderData().data();
     const auto revision = store.renderRevision();
 
@@ -401,7 +401,7 @@ void DataPointStoreTest::replacePromotesFloatData()
 
     store.replace(0, point.data());
 
-    QVERIFY(store.isPrecise());
+    QVERIFY(store.isDouble());
     QCOMPARE(store.value(0, 0), kEpochMs);
     QCOMPARE(store.value(1, 1), 4.0);
 }
@@ -409,7 +409,7 @@ void DataPointStoreTest::replacePromotesFloatData()
 void DataPointStoreTest::replaceKeepsAttributesAndCategories()
 {
     auto store = DataPointStore{DataPointStore::Layout{{Dimension::X, Dimension::Y}, RangeRule::WholeDataPoint, 1}};
-    store.setPrecise({1.0, 2.0, 3.0, 4.0}, 2, {10.0F, 20.0F});
+    store.setDouble({1.0, 2.0, 3.0, 4.0}, 2, {10.0F, 20.0F});
     store.setCategories({0, 1});
     std::ignore = store.renderData();
 
@@ -417,14 +417,14 @@ void DataPointStoreTest::replaceKeepsAttributesAndCategories()
     store.replace(1, point.data());
 
     QCOMPARE(store.categories(), (std::vector<int>{0, 1}));
-    QCOMPARE(renderValues(store), (std::vector<float>{0.0F, 0.0F, 10.0F, 4.0F, 4.0F, 20.0F}));
+    QCOMPARE(renderValues(store), (std::vector<float>{0.0F, 0.0F, 10.0F, 0.0F, 4.0F, 4.0F, 20.0F, 0.0F}));
 }
 
 void DataPointStoreTest::replaceKeepsLogarithmicDimensionsUnshifted()
 {
     auto store = xyStore();
     store.setDimensionState(Dimension::Y, logarithmic(1.0, 1000.0));
-    store.setPrecise({100.0, 10.0, 200.0, 100.0}, 2);
+    store.setDouble({100.0, 10.0, 200.0, 100.0}, 2);
     std::ignore = store.renderData();
 
     // Written in place, the X origin stays at the replaced coordinate; a rebuild would move it.
@@ -439,7 +439,7 @@ void DataPointStoreTest::replaceKeepsLogarithmicDimensionsUnshifted()
 void DataPointStoreTest::replaceLeavesAnInvalidDataPointOut()
 {
     auto store = xyStore();
-    store.setPrecise({1.0, 2.0, 3.0, 4.0, 5.0, 6.0}, 3);
+    store.setDouble({1.0, 2.0, 3.0, 4.0, 5.0, 6.0}, 3);
     store.setSkipInvalid(true);
     QCOMPARE(store.renderCount(), 3);
 
@@ -453,7 +453,7 @@ void DataPointStoreTest::replaceLeavesAnInvalidDataPointOut()
 void DataPointStoreTest::replaceKeepsTheDrawnDataPoints()
 {
     auto store = xyStore();
-    store.setPrecise({1.0, 2.0, 3.0, 4.0}, 2);
+    store.setDouble({1.0, 2.0, 3.0, 4.0}, 2);
     std::ignore = store.setDrawn({1.0, 2.0, 3.0, 4.0}, 2);
     std::ignore = store.renderData();
 
@@ -474,10 +474,10 @@ void DataPointStoreTest::replaceMovesInterleavedAttributesOutOfFloatData()
     const auto point = std::array<double, 2>{5.0, 6.0};
     store.replace(0, point.data());
 
-    QVERIFY(store.isPrecise());
+    QVERIFY(store.isDouble());
     QCOMPARE(store.attribute(0), 10.0F);
     QCOMPARE(store.attribute(1), 20.0F);
-    QCOMPARE(renderValues(store), (std::vector<float>{0.0F, 0.0F, 10.0F, -2.0F, -2.0F, 20.0F}));
+    QCOMPARE(renderValues(store), (std::vector<float>{0.0F, 0.0F, 10.0F, 0.0F, -2.0F, -2.0F, 20.0F, 0.0F}));
 }
 
 void DataPointStoreTest::floatAttributesAreInterleaved()
@@ -487,6 +487,7 @@ void DataPointStoreTest::floatAttributesAreInterleaved()
     store.setFloat({1.0F, 2.0F, 3.0F, 4.0F}, 2, {10.0F, 20.0F});
 
     QVERIFY(store.hasAttributes());
+    QVERIFY(!store.splitsAttributes());
     QCOMPARE(store.renderStride(), 3);
     QCOMPARE(renderValues(store), (std::vector<float>{1.0F, 2.0F, 10.0F, 3.0F, 4.0F, 20.0F}));
     QCOMPARE(store.attribute(1), 20.0F);
@@ -501,22 +502,31 @@ void DataPointStoreTest::attributesCanBeReplacedOnFloatData()
     QVERIFY(!store.hasAttributes());
     QVERIFY(std::isnan(store.attribute(0)));
 
-    store.setAttributes({7.0F, 8.0F});
-    QCOMPARE(renderValues(store), (std::vector<float>{1.0F, 2.0F, 7.0F, 3.0F, 4.0F, 8.0F}));
+    // Double attributes promote the data points, which then render relative to the first one.
+    store.setAttributes({7.0, 8.0 + 1.0e-9});
+    QVERIFY(store.isDouble());
+    QCOMPARE(store.attribute(1), 8.0 + 1.0e-9);
+    QCOMPARE(store.value(1, 0), 3.0);
+    // Each double attribute renders as its float high part and the float remainder.
+    QCOMPARE(renderValues(store), (std::vector<float>{0.0F, 0.0F, 7.0F, 0.0F, 2.0F, 2.0F, 8.0F, static_cast<float>((8.0 + 1.0e-9) - 8.0)}));
 
+    store.setFloat({1.0F, 2.0F, 3.0F, 4.0F}, 2, {7.0F, 8.0F});
     store.setAttributes({});
+    QVERIFY(!store.isDouble());
     QCOMPARE(renderValues(store), (std::vector<float>{1.0F, 2.0F, 3.0F, 4.0F}));
 }
 
 void DataPointStoreTest::doubleAttributesFollowTheCoordinatesInRenderData()
 {
     auto store = DataPointStore{DataPointStore::Layout{{Dimension::X, Dimension::Y}, RangeRule::WholeDataPoint, 1}};
-    store.setPrecise({kEpochMs, 1.0, kEpochMs + 2.0, 3.0}, 2, {10.0F, 20.0F});
+    store.setDouble({kEpochMs, 1.0, kEpochMs + 2.0, 3.0}, 2, {10.0F, 20.0F});
 
-    QCOMPARE(renderValues(store), (std::vector<float>{0.0F, 0.0F, 10.0F, 2.0F, 2.0F, 20.0F}));
+    QVERIFY(store.splitsAttributes());
+    QCOMPARE(store.renderStride(), 4);
+    QCOMPARE(renderValues(store), (std::vector<float>{0.0F, 0.0F, 10.0F, 0.0F, 2.0F, 2.0F, 20.0F, 0.0F}));
     QCOMPARE(store.attributes().stride, 1);
 
-    store.promoteToPrecise();
+    store.promoteToDouble();
     QCOMPARE(store.attribute(1), 20.0F);
 }
 
@@ -553,7 +563,7 @@ void DataPointStoreTest::skipInvalidLeavesInvalidDataPointsOut()
     QCOMPARE(floats.view().count, 3);
 
     auto doubles = xyStore();
-    doubles.setPrecise({kEpochMs, 1.0, kEpochMs + 1.0, kInf, kEpochMs + 2.0, 3.0}, 3);
+    doubles.setDouble({kEpochMs, 1.0, kEpochMs + 1.0, kInf, kEpochMs + 2.0, 3.0}, 3);
     doubles.setSkipInvalid(true);
     QCOMPARE(renderValues(doubles), (std::vector<float>{0.0F, 0.0F, 2.0F, 2.0F}));
     QCOMPARE(doubles.renderedView().value(1, 0), kEpochMs + 2.0);
@@ -583,7 +593,7 @@ void DataPointStoreTest::skipInvalidFollowsTheScale()
 void DataPointStoreTest::categoriesFollowTheDataPoints()
 {
     auto store = xyStore();
-    store.setPrecise({1.0, 2.0, 3.0, 4.0}, 2);
+    store.setDouble({1.0, 2.0, 3.0, 4.0}, 2);
     store.setCategories({0, 1});
     QVERIFY(store.hasCategories());
 
@@ -591,20 +601,20 @@ void DataPointStoreTest::categoriesFollowTheDataPoints()
     store.append(point.data());
     QCOMPARE(store.categories(), (std::vector<int>{0, 1, -1}));
 
-    store.setPrecise({5.0, 6.0, 7.0, 8.0}, 2);
+    store.setDouble({5.0, 6.0, 7.0, 8.0}, 2);
     QVERIFY(!store.hasCategories());
 }
 
 void DataPointStoreTest::clearEmptiesTheStore()
 {
     auto store = DataPointStore{DataPointStore::Layout{{Dimension::X, Dimension::Y}, RangeRule::WholeDataPoint, 1}};
-    store.setPrecise({1.0, 2.0}, 1, {3.0F});
+    store.setDouble({1.0, 2.0}, 1, {3.0F});
     const auto revision = store.renderRevision();
 
     store.clear();
 
     QCOMPARE(store.count(), 0);
-    QVERIFY(!store.isPrecise());
+    QVERIFY(!store.isDouble());
     QVERIFY(!store.hasAttributes());
     QCOMPARE(store.renderCount(), 0);
     QVERIFY(store.renderData().empty());

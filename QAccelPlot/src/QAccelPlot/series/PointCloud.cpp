@@ -18,6 +18,7 @@
 #include "QAccelPlot/series/internal/HoverIndexBudget.hpp"
 #include "QAccelPlot/series/internal/SeriesEffectList.hpp"
 #include "QAccelPlot/series/internal/SeriesSupport.hpp"
+#include "QAccelPlot/series/internal/SplitPrecision.hpp"
 #include "QAccelPlot/transitions/TransitionRunner.hpp"
 
 #include <QHoverEvent>
@@ -45,12 +46,10 @@ constexpr auto kPositionStride = 2;
 constexpr auto kVerticesPerPoint = 6;
 constexpr auto kNaN = std::numeric_limits<qreal>::quiet_NaN();
 
-// Number of points of stride floats each that the GPU data texture holds.
-int pointCapacity(QQuickWindow* window, const int stride)
+// Number of points whose vertices fit in one geometry; QSGGeometry sizes its vertex buffer in int bytes.
+int geometryCapacity()
 {
-    // QSGGeometry sizes its vertex buffer in int bytes.
-    const auto maxGeometryPoints = std::numeric_limits<int>::max() / (kVerticesPerPoint * DataTextureMaterial::vertexIndexAttributeSet().stride);
-    return static_cast<int>(std::min<qint64>(Internal::dataTextureItemCapacity(Internal::maxTextureSize(window), stride), maxGeometryPoints));
+    return std::numeric_limits<int>::max() / (kVerticesPerPoint * DataTextureMaterial::vertexIndexAttributeSet().stride);
 }
 
 QSGGeometryNode* createPointCloudNode()
@@ -218,8 +217,7 @@ void PointCloud::setValues(const QList<qreal>& values)
     if (!values.isEmpty() && !validateValues(static_cast<std::size_t>(values.size()), count())) {
         return;
     }
-    auto pointValues = std::vector<float>(static_cast<std::size_t>(values.size()));
-    std::transform(values.cbegin(), values.cend(), pointValues.begin(), [](const qreal value) { return static_cast<float>(value); });
+    auto pointValues = std::vector<double>(values.cbegin(), values.cend());
     if (transition_->animates(count(), count())) {
         animateValues(std::move(pointValues));
         return;
@@ -243,10 +241,10 @@ qreal PointCloud::valueAt(const int index) const
     if (!hasValues() || index < 0 || index >= count()) {
         return kNaN;
     }
-    return static_cast<qreal>(dataPoints().attribute(index));
+    return dataPoints().attribute(index);
 }
 
-void PointCloud::setData(std::vector<double>&& xyInterleaved, std::vector<float>&& values, const int pointCount)
+void PointCloud::setData(std::vector<double>&& xyInterleaved, std::vector<double>&& values, const int pointCount)
 {
     if (!validateDataSize(xyInterleaved.size(), pointCount, false) || !validateValues(values.size(), pointCount)) {
         return;
@@ -262,7 +260,7 @@ void PointCloud::setDataF(std::vector<float>&& xyInterleaved, std::vector<float>
     applyData(std::move(xyInterleaved), std::move(values), pointCount);
 }
 
-void PointCloud::postData(std::vector<double>&& xyInterleaved, std::vector<float>&& values, const int pointCount)
+void PointCloud::postData(std::vector<double>&& xyInterleaved, std::vector<double>&& values, const int pointCount)
 {
     QMetaObject::invokeMethod(
         this,
@@ -357,14 +355,10 @@ Internal::InspectionSource PointCloud::inspectionSource() const
     source.count = points.count;
     source.logX = logScaleX();
     source.logY = logScaleY();
-    source.doubles = points.precise;
-    source.floats = points.floats;
-    source.floatStride = points.stride;
-    const auto values = dataPoints().attributes();
-    if (values.data) {
-        source.values = values.data;
-        source.valueStride = values.stride;
-    }
+    source.doubleCoordinates = points.doubles;
+    source.floatCoordinates = points.floats;
+    source.floatCoordinateStride = points.stride;
+    source.values = dataPoints().attributes();
     return source;
 }
 
@@ -382,11 +376,16 @@ QSGNode* PointCloud::updatePaintNode(QSGNode* oldNode, [[maybe_unused]] UpdatePa
     }
     const auto& points = dataPoints();
     const auto stride = points.renderStride();
-    const auto capacity = pointCapacity(window, stride);
-    if (capacity != renderCapacity_) {
+    const auto textureCapacity = Internal::dataTextureItemCapacity(Internal::maxTextureSize(window), stride);
+    const auto capacity = static_cast<int>(std::min<qint64>(textureCapacity, geometryCapacity()));
+    // Split-precision data that overflows the data texture is not drawn, as in a heatmap; float data draws the points that fit.
+    const auto dropsAll = points.splitsAttributes() && count() > textureCapacity;
+    const auto drawnCapacity = dropsAll ? 0 : capacity;
+    if (drawnCapacity != renderCapacity_) {
         invalidateSpatialIndex();
     }
-    updateRenderCapacity(capacity, count());
+    updateRenderCapacity(capacity, count(), dropsAll ? CapacityOverflow::DropsAll : CapacityOverflow::DropsExcess);
+    renderCapacity_ = drawnCapacity;
     const auto plotArea = resolvePlotRect();
     const auto renderCount = std::min(points.renderCount(), renderCapacity_);
     if (renderCount <= 0 || !xAxis() || !yAxis() || plotArea.width() <= 0.0 || plotArea.height() <= 0.0) {
@@ -431,8 +430,9 @@ QSGNode* PointCloud::updatePaintNode(QSGNode* oldNode, [[maybe_unused]] UpdatePa
     material->markerStrokeWidth = static_cast<float>(marker_->strokeWidth());
     material->antialiasingEnabled = antialiasing() ? 1.0f : 0.0f;
     material->antialiasingFeather = static_cast<float>(antialiasingFeather_);
-    material->valueMin = static_cast<float>(dataValueMin());
-    material->valueMax = static_cast<float>(dataValueMax());
+    material->splitValues = points.splitsAttributes();
+    material->valueMin = Internal::splitPrecisionUniform(dataValueMin());
+    material->valueMax = Internal::splitPrecisionUniform(dataValueMax());
     material->stride = static_cast<float>(stride);
     material->itemFade = transition_->fade();
     material->glow = effectList().glowStyle(color_);
@@ -475,37 +475,29 @@ bool PointCloud::validateValues(const std::size_t valueCount, const int pointCou
     return true;
 }
 
-void PointCloud::applyData(std::vector<float>&& xyInterleaved, std::vector<float>&& values, const int pointCount)
-{
-    if (transition_->animates(count(), pointCount)) {
-        // Transitions animate doubles.
-        applyDoubleData(std::vector<double>(xyInterleaved.cbegin(), xyInterleaved.cend()), std::move(values), pointCount);
-        return;
-    }
-    applyFloatData(std::move(xyInterleaved), std::move(values), pointCount);
-}
-
-void PointCloud::applyFloatData(std::vector<float>&& xyInterleaved, std::vector<float>&& values, const int pointCount)
-{
-    const auto previousCount = count();
-    discardTransition();
-    dataPoints().setFloat(std::move(xyInterleaved), pointCount, std::move(values));
-    notifyDataPointsReplaced(previousCount);
-}
-
-void PointCloud::applyDoubleData(std::vector<double>&& xyInterleaved, std::vector<float>&& values, const int pointCount)
+template <typename Replace> void PointCloud::replaceDataPoints(const int pointCount, Replace&& replace)
 {
     const auto previousCount = count();
     const auto animate = transition_->animates(count(), pointCount);
     // Copied before the data changes: a transition starts from the points drawn now.
     auto drawn = animate ? drawnPoints() : Points{};
-    dataPoints().setPrecise(std::move(xyInterleaved), pointCount, std::move(values));
+    replace();
     if (animate) {
         startTransition(std::move(drawn));
     } else {
         discardTransition();
     }
     notifyDataPointsReplaced(previousCount);
+}
+
+void PointCloud::applyData(std::vector<float>&& xyInterleaved, std::vector<float>&& values, const int pointCount)
+{
+    replaceDataPoints(pointCount, [&] { dataPoints().setFloat(std::move(xyInterleaved), pointCount, std::move(values)); });
+}
+
+void PointCloud::applyDoubleData(std::vector<double>&& xyInterleaved, std::vector<double>&& values, const int pointCount)
+{
+    replaceDataPoints(pointCount, [&] { dataPoints().setDouble(std::move(xyInterleaved), pointCount, std::move(values)); });
 }
 
 void PointCloud::finishValueChange(const int previousCount)
@@ -518,7 +510,7 @@ void PointCloud::finishValueChange(const int previousCount)
 void PointCloud::applyDataPoints(DataPointInput&& input)
 {
     const auto pointCount = input.count;
-    if (input.precise) {
+    if (input.isDouble) {
         applyDoubleData(std::move(input).toDoubles(), {}, pointCount);
         return;
     }
@@ -526,16 +518,8 @@ void PointCloud::applyDataPoints(DataPointInput&& input)
         applyData(std::move(input.floats), {}, pointCount);
         return;
     }
-    if (transition_->animates(count(), pointCount)) {
-        // Transitions animate doubles.
-        applyDoubleData(std::move(input).toDoubles(), {}, pointCount);
-        return;
-    }
-    const auto previousCount = count();
-    discardTransition();
     // Reuses the allocation of the stored points.
-    dataPoints().assignFloat(input.floatArray, pointCount);
-    notifyDataPointsReplaced(previousCount);
+    replaceDataPoints(pointCount, [&] { dataPoints().assignFloat(input.floatArray, pointCount); });
 }
 
 bool PointCloud::supportsEffect(const SeriesEffect& effect) const
@@ -560,11 +544,7 @@ void PointCloud::onDataPointsChanged([[maybe_unused]] const DataUpdate& dataUpda
 
 void PointCloud::collectColorValues(ColorValueRange& range) const
 {
-    const auto values = dataPoints().attributes();
-    if (!values.data) {
-        return;
-    }
-    range.include(values.data, static_cast<std::size_t>(count()), static_cast<std::size_t>(values.stride));
+    range.include(dataPoints().attributes(), static_cast<std::size_t>(count()));
 }
 
 void PointCloud::setHoveredIndex(const int index)
@@ -625,7 +605,7 @@ std::vector<double> PointCloud::interleavedData() const
 {
     const auto& points = dataPoints();
     const auto view = points.view();
-    const auto stride = static_cast<std::size_t>(points.renderStride());
+    const auto stride = static_cast<std::size_t>(points.dataPointStride());
     auto data = std::vector<double>(static_cast<std::size_t>(view.count) * stride);
     for (auto index = 0; index < view.count; ++index) {
         auto* point = data.data() + static_cast<std::size_t>(index) * stride;
@@ -642,18 +622,18 @@ PointCloud::Points PointCloud::drawnPoints() const
 {
     const auto& points = dataPoints();
     if (!points.hasDrawn()) {
-        return {interleavedData(), count(), points.renderStride()};
+        return {interleavedData(), count(), points.dataPointStride()};
     }
     const auto drawn = points.drawnView();
     const auto size = static_cast<std::size_t>(drawn.count) * static_cast<std::size_t>(drawn.stride);
-    return {std::vector<double>(drawn.precise, drawn.precise + size), drawn.count, drawn.stride};
+    return {std::vector<double>(drawn.doubles, drawn.doubles + size), drawn.count, drawn.stride};
 }
 
-void PointCloud::animateValues(std::vector<float>&& values)
+void PointCloud::animateValues(std::vector<double>&& values)
 {
     const auto previousCount = count();
     auto drawn = drawnPoints();
-    dataPoints().promoteToPrecise();
+    dataPoints().promoteToDouble();
     dataPoints().setAttributes(std::move(values));
     startTransition(std::move(drawn));
     finishValueChange(previousCount);
@@ -661,7 +641,7 @@ void PointCloud::animateValues(std::vector<float>&& values)
 
 void PointCloud::startTransition(Points&& drawn)
 {
-    const auto pointStride = dataPoints().renderStride();
+    const auto pointStride = dataPoints().dataPointStride();
     if (drawn.stride != pointStride) {
         // A value animates only when the drawn point and the new one both have one; NaN shows the new value at once.
         const auto sharedValues = static_cast<std::size_t>(std::min(pointStride, drawn.stride));
@@ -696,7 +676,7 @@ void PointCloud::showTransitionFrame()
     }
     // Points the frame does not show, before they enter or after they exit, are not drawn.
     const auto pointCount = transition_->frameCapacity();
-    frameBuffer_.resize(static_cast<std::size_t>(pointCount) * static_cast<std::size_t>(dataPoints().renderStride()), kNaN);
+    frameBuffer_.resize(static_cast<std::size_t>(pointCount) * static_cast<std::size_t>(dataPoints().dataPointStride()), kNaN);
     frameBuffer_ = dataPoints().setDrawn(std::move(frameBuffer_), pointCount);
     invalidateSpatialIndex();
     update();
