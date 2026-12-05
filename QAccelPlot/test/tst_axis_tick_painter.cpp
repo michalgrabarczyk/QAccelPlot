@@ -347,6 +347,7 @@ private slots:
     void axis_boundLabelsAlignInward_data();
     void axis_boundLabelsAlignInward();
     void axis_overlappingBoundLabelsHideTheUpperOne();
+    void axis_rotatedBoundLabelsThatNoLongerOverlapAreBothShown();
     void axis_roundLabelOverlappingABoundLabelIsHidden();
 
     void computeTicks_linearTicksAndLabels();
@@ -797,6 +798,35 @@ void TestAxisTickPainter::axis_overlappingBoundLabelsHideTheUpperOne()
         qPrintable(QStringLiteral("Tick label ink %1, expected only the lower bound label at %2").arg(describe(actual), describe(expected))));
 }
 
+void TestAxisTickPainter::axis_rotatedBoundLabelsThatNoLongerOverlapAreBothShown()
+{
+    const auto size = QSize{160, 120};
+    const auto label = QStringLiteral("123456789.123");
+    auto font = QFont{};
+    font.setPixelSize(11);
+    auto formatter = FixedTickLabelFormatter{label};
+    auto axis = PolishableAxis{nullptr, QAccelPlot::Axis::Bottom};
+    axis.setSize(size);
+    axis.ticker()->setTickPlacement(QAccelPlot::TickPlacement::Bounds);
+    axis.ticker()->setTickLabelFormatter(&formatter);
+    showOnlyTickLabels(axis, font, 0.0);
+    axis.updatePolish();
+    const auto unrotated = paintAxis(axis);
+    showOnlyTickLabels(axis, font, 90.0);
+    axis.updatePolish();
+    const auto rotated = paintAxis(axis);
+
+    const auto labelWidth = QAccelPlot::AxisTickPainter::tickLabelSize(QFontMetricsF{font, &unrotated}, label).width();
+    const auto dataStart = axis.labelOverflow();
+    const auto dataEnd = size.width() - dataStart;
+    // The upper bound label ends at the upper bound tick, so its ink lies just inside the upper end of the axis.
+    const auto upperEnd = QRect{static_cast<int>(dataEnd) - 15, 0, 15, size.height()};
+    QVERIFY2(2.0 * labelWidth > dataEnd - dataStart, "Unrotated, the two bound labels must not fit side by side");
+    QVERIFY2(dataStart + labelWidth < upperEnd.left(), "The lower bound label must end before the upper end of the axis");
+    QVERIFY2(inkBoundsIn(unrotated, upperEnd).isNull(), "Unrotated, the overlapping upper bound label is hidden");
+    QVERIFY2(!inkBoundsIn(rotated, upperEnd).isNull(), "Rotated by 90 degrees, the bound labels no longer overlap and the upper one is drawn");
+}
+
 void TestAxisTickPainter::axis_roundLabelOverlappingABoundLabelIsHidden()
 {
     const auto size = QSize{200, 80};
@@ -1059,16 +1089,23 @@ void TestAxisTickPainter::computeTicks_nullTickerIsEmpty()
 
 void TestAxisTickPainter::computeTicks_degenerateViewportIsEmpty_data()
 {
+    QTest::addColumn<QAccelPlot::TickPlacement>("placement");
     QTest::addColumn<bool>("logScale");
     QTest::addColumn<qreal>("viewportMin");
     QTest::addColumn<qreal>("viewportMax");
     const auto infinity = std::numeric_limits<qreal>::infinity();
     const auto nan = std::numeric_limits<qreal>::quiet_NaN();
-    QTest::newRow("linear-collapsed") << false << 10.0 << 10.0;
-    QTest::newRow("linear-infinite") << false << 0.0 << infinity;
-    QTest::newRow("linear-nan") << false << nan << 1.0;
-    QTest::newRow("log-collapsed") << true << 10.0 << 10.0;
-    QTest::newRow("log-infinite") << true << 1.0 << infinity;
+    const auto placements = QList<std::pair<QAccelPlot::TickPlacement, const char*>>{{QAccelPlot::TickPlacement::RoundValues, "round"},
+        {QAccelPlot::TickPlacement::Bounds, "bounds"}, {QAccelPlot::TickPlacement::RoundValuesAndBounds, "round-and-bounds"}};
+    for (const auto& [placement, name] : placements) {
+        const auto row = [name = name](const char* viewport) { return QByteArray{name} + "-" + viewport; };
+        QTest::newRow(row("linear-collapsed").constData()) << placement << false << 10.0 << 10.0;
+        QTest::newRow(row("linear-infinite").constData()) << placement << false << 0.0 << infinity;
+        QTest::newRow(row("linear-nan").constData()) << placement << false << nan << 1.0;
+        QTest::newRow(row("log-collapsed").constData()) << placement << true << 10.0 << 10.0;
+        QTest::newRow(row("log-infinite").constData()) << placement << true << 1.0 << infinity;
+        QTest::newRow(row("log-nan").constData()) << placement << true << 1.0 << nan;
+    }
 }
 
 void TestAxisTickPainter::computeTicks_degenerateViewportIsEmpty()
@@ -1076,7 +1113,9 @@ void TestAxisTickPainter::computeTicks_degenerateViewportIsEmpty()
     QFETCH(const bool, logScale);
     QFETCH(const qreal, viewportMin);
     QFETCH(const qreal, viewportMax);
+    QFETCH(const QAccelPlot::TickPlacement, placement);
     auto ticker = QAccelPlot::AxisTicker{};
+    ticker.setTickPlacement(placement);
 
     const auto ticks = QAccelPlot::AxisTickPainter::computeTicks(viewportMin, viewportMax, logScale, &ticker);
 
