@@ -5,6 +5,7 @@
 #pragma once
 
 #include "QAccelPlot/Range.hpp"
+#include "QAccelPlot/internal/NumberView.hpp"
 
 #include <QtGlobal>
 
@@ -62,29 +63,17 @@ public:
         std::optional<Range> y; ///< \brief Range of the Y columns.
     };
 
-    /// \brief Read-only view over interleaved data points in float or double precision.
+    /// \brief Read-only view over interleaved data points stored as doubles or as floats.
     ///
     /// Only valid until the next change of the store.
     struct View {
-        const double* precise{nullptr}; ///< \brief Double data points, or \c nullptr when \c floats is set.
-        const float* floats{nullptr};   ///< \brief Float data points, or \c nullptr when \c precise is set.
+        const double* doubles{nullptr}; ///< \brief Double data points, or \c nullptr when \c floats is set.
+        const float* floats{nullptr};   ///< \brief Float data points, or \c nullptr when \c doubles is set.
         int stride{0};                  ///< \brief Values per data point in the set buffer.
         int count{0};                   ///< \brief Number of data points.
 
         /// \brief Returns value \a column of data point \a index without narrowing double data.
         [[nodiscard]] double value(int index, int column) const noexcept;
-    };
-
-    /// \brief Read-only view over the attributes of the stored data points in float or double precision.
-    ///
-    /// Only valid until the next change of the store. Without attributes both pointers are \c nullptr.
-    struct AttributeView {
-        const double* precise{nullptr}; ///< \brief First attribute of the first double data point, or \c nullptr.
-        const float* floats{nullptr};   ///< \brief First attribute of the first float data point, or \c nullptr.
-        int stride{0};                  ///< \brief Values between the attributes of consecutive data points.
-
-        /// \brief Returns attribute \a which of data point \a index without narrowing double attributes.
-        [[nodiscard]] double value(int index, int which = 0) const noexcept;
     };
 
     /// \brief Creates an empty store whose data points have \a layout.
@@ -104,9 +93,9 @@ public:
     /// \brief Replaces the data points with \a count double data points moved from \a coordinates.
     ///
     /// \a attributes is empty, or holds \c attributeCount doubles per data point. The sizes must match.
-    void setPrecise(std::vector<double>&& coordinates, int count, std::vector<double>&& attributes = {});
+    void setDouble(std::vector<double>&& coordinates, int count, std::vector<double>&& attributes = {});
     /// \brief Replaces the data points with \a count double data points copied from \a coordinates.
-    void assignPrecise(const double* coordinates, int count);
+    void assignDouble(const double* coordinates, int count);
     /// \brief Replaces the data points with \a count float data points moved from \a coordinates.
     ///
     /// Without attributes the moved buffer becomes the render data as is. With attributes, it is
@@ -138,14 +127,14 @@ public:
     /// depends on has changed.
     void replace(int index, const double* coordinates);
     /// \brief Converts float data points to double, so later updates keep their precision. Does nothing for double data.
-    void promoteToPrecise();
+    void promoteToDouble();
     /// \brief Removes all data points, attributes, and categories.
     void clear();
 
     /// \brief Returns the number of data points.
     [[nodiscard]] int count() const noexcept;
     /// \brief Returns whether the data points are stored as doubles.
-    [[nodiscard]] bool isPrecise() const noexcept;
+    [[nodiscard]] bool isDouble() const noexcept;
     /// \brief Returns whether the data points carry attributes.
     [[nodiscard]] bool hasAttributes() const noexcept;
     /// \brief Returns whether the data points carry categories.
@@ -154,8 +143,10 @@ public:
     [[nodiscard]] View view() const noexcept;
     /// \brief Returns coordinate \a column of stored data point \a index.
     [[nodiscard]] double value(int index, int column) const noexcept;
-    /// \brief Returns the stored attributes: doubles for double data points, floats for float ones.
-    [[nodiscard]] AttributeView attributes() const noexcept;
+    /// \brief Returns the stored attributes: doubles for double data points, floats for float ones; empty without attributes.
+    ///
+    /// Only valid until the next change of the store.
+    [[nodiscard]] Internal::NumberView attributes() const noexcept;
     /// \brief Returns attribute \a which of data point \a index without narrowing it; NaN without attributes.
     [[nodiscard]] double attribute(int index, int which = 0) const noexcept;
     /// \brief Returns the stored categories: empty, or one per data point, -1 for those without a category.
@@ -242,7 +233,7 @@ private:
 
     // Valid data points of the drawn or stored ones, kept only while some are invalid.
     struct Compacted {
-        std::vector<double> precise;
+        std::vector<double> doubles;
         std::vector<float> floats;
         std::vector<double> attributes;
         int count{0};
@@ -268,9 +259,9 @@ private:
 
     Layout layout_;
     int count_{0};
-    bool isPrecise_{false};
+    bool isDouble_{false};
     bool hasAttributes_{false};
-    std::vector<double> precise_;    // columnCount() doubles per data point
+    std::vector<double> doubles_;    // columnCount() doubles per data point
     std::vector<float> floats_;      // dataPointStride() floats per data point; the render data of float input
     std::vector<double> attributes_; // attributeCount doubles per data point of double input
     std::vector<int> categories_;

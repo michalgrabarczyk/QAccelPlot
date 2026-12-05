@@ -30,7 +30,7 @@ layout(std140, binding = 0) uniform buf {
     float markerFilled;        // 156-159
     float valueLogScale;       // 160-163
     float opacity;             // 164-167: inherited item opacity
-    int   valuePrecise;        // 168-171: 1 when each value takes two floats, its high and low parts
+    int   splitValues;         // 168-171: 1 when each value takes two floats, its high and low parts
     float splitPrecisionOne;   // 172-175: always 1.0, see splitPrecisionDifference()
     vec4 itemFadeGroups[28]; // item opacity, see item_opacity.glsl
     vec4 itemFadeTrail;
@@ -72,7 +72,7 @@ void main() {
     if (ubuf.useVertexColor > 0.5 && strideInt >= 3) {
         uint valueBits = fetchFloatBits(marker.base + 2);
         if (isFiniteBits(valueBits)) {
-            vec2 value = vec2(uintBitsToFloat(valueBits), ubuf.valuePrecise != 0 ? fetchFloat(marker.base + 3) : 0.0);
+            vec2 value = vec2(uintBitsToFloat(valueBits), ubuf.splitValues != 0 ? fetchFloat(marker.base + 3) : 0.0);
             if (ubuf.valueLogScale > 0.5) {
                 // Points the log scale cannot map keep the uniform color.
                 v_useValue = splitPrecisionLogPosition(value, ubuf.valueMin, ubuf.valueMax, v_colorT) ? 1.0 : 0.0;

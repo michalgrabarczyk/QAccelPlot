@@ -349,7 +349,7 @@ void BandSeries::onDataPointsChanged(const DataUpdate& dataUpdate)
     switch (dataUpdate.change) {
     case DataChange::Replaced: {
         const auto points = dataPoints().view();
-        xOrderBreaks_ = points.precise ? countXOrderBreaks(points.precise, points.count) : countXOrderBreaks(points.floats, points.count);
+        xOrderBreaks_ = points.doubles ? countXOrderBreaks(points.doubles, points.count) : countXOrderBreaks(points.floats, points.count);
         break;
     }
     case DataChange::Appended:

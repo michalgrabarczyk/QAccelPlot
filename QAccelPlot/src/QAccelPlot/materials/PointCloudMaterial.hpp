@@ -13,7 +13,7 @@ namespace QAccelPlot {
 ///
 /// Point positions (and optional per-point values) are read from the inherited data texture
 /// with \c stride floats per point. In value-color mode (\c useVertexColor == 1) the vertex
-/// shader places each value on \c colorMap, at split precision when \c valuePrecise.
+/// shader places each value on \c colorMap, at split precision when \c splitValues.
 ///
 /// \par UBO layout (std140), after the shared 116-byte prefix
 /// - 116–119 float markerSize
@@ -26,7 +26,7 @@ namespace QAccelPlot {
 /// - 156–159 float markerFilled
 /// - 160–163 float valueLogScale
 /// - 164–167 float opacity (inherited item opacity from the render state)
-/// - 168–175 Internal::SplitPrecisionUniforms splitPrecision (valuePrecise, splitPrecisionOne, see split_precision.glsl)
+/// - 168–175 Internal::SplitPrecisionUniforms splitPrecision (splitValues, splitPrecisionOne, see split_precision.glsl)
 /// - 176–703 Internal::ItemOpacityUniforms itemOpacity (item fade groups and trail, see item_opacity.glsl)
 /// - 704–735 Internal::GlowUniforms glow (glowColor, glowParams, see glow.glsl)
 class PointCloudMaterial : public DataTextureMaterial {
@@ -49,7 +49,7 @@ public:
     float markerStrokeWidth{1.0f};   ///< \brief Outline width in pixels for hollow markers.
     float markerFilled{1.0f};        ///< \brief 1.0 for filled markers, 0.0 for hollow outlines.
     float valueLogScale{0.0f};       ///< \brief 1.0 to place values on the ramp in log10 of their high parts instead of linearly.
-    bool valuePrecise{false};        ///< \brief True when each value takes a high and a low float in the data texture.
+    bool splitValues{false};         ///< \brief True when each value takes a high and a low float in the data texture.
     GradientTexture colorMap;        ///< \brief Colormap lookup texture sampled at binding 2.
 
 protected:

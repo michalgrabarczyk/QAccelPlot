@@ -293,7 +293,7 @@ void HeatmapSeries::applyDataPoints(DataPointInput&& input)
     }
     if (input.floatArray) {
         storeValues(std::vector<float>(input.floatArray, input.floatArray + static_cast<std::size_t>(count)), columns_);
-    } else if (!input.precise) {
+    } else if (!input.isDouble) {
         storeValues(std::move(input.floats), columns_);
     } else {
         storeValues(std::move(input).toDoubles(), columns_);
@@ -385,7 +385,7 @@ void HeatmapSeries::onAxisScaleChanged()
 
 void HeatmapSeries::collectColorValues(ColorValueRange& range) const
 {
-    range.include(values_.precise(), values_.floats(), static_cast<std::size_t>(cellCount()));
+    range.include(values_.view(), static_cast<std::size_t>(cellCount()));
 }
 
 bool HeatmapSeries::Edges::isFinite() const
@@ -557,8 +557,8 @@ bool HeatmapSeries::canDraw(QQuickWindow* window)
 void HeatmapSeries::updateMaterial(HeatmapMaterial& material, QQuickWindow* window, const bool newNode)
 {
     if (uploadedRevision_ != valuesRevision_ || newNode) {
-        if (const auto* precise = values_.precise()) {
-            const auto split = Internal::splitPrecisionValues(precise, static_cast<std::size_t>(cellCount()));
+        if (const auto* doubles = values_.doubles()) {
+            const auto split = Internal::splitPrecisionValues(doubles, static_cast<std::size_t>(cellCount()));
             material.values.upload(window, split.data(), static_cast<int>(split.size()));
         } else {
             material.values.upload(window, values_.floats(), cellCount());
@@ -581,7 +581,7 @@ void HeatmapSeries::updateMaterial(HeatmapMaterial& material, QQuickWindow* wind
     material.cellShift = QVector2D(static_cast<float>(columns.shift), static_cast<float>(rows.shift));
     material.columnMapping = static_cast<int>(columns.mode);
     material.rowMapping = static_cast<int>(rows.mode);
-    material.valuePrecise = values_.isPrecise();
+    material.splitValues = values_.isDouble();
     material.valueMin = Internal::splitPrecisionUniform(dataValueMin());
     material.valueMax = Internal::splitPrecisionUniform(dataValueMax());
     material.valueLogScale = colormap()->logScale() ? 1.0f : 0.0f;

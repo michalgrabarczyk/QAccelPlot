@@ -30,12 +30,12 @@ std::vector<float> sixValues()
 }
 
 // Two values that differ below single precision: as floats both round to 1e6.
-constexpr auto kPreciseLow = 1e6 + 1e-3;
-constexpr auto kPreciseHigh = 1e6 + 2e-3;
+constexpr auto kSameFloatLow = 1e6 + 1e-3;
+constexpr auto kSameFloatHigh = 1e6 + 2e-3;
 
-std::vector<double> preciseValues()
+std::vector<double> doubleValues()
 {
-    return {kPreciseLow, kPreciseHigh};
+    return {kSameFloatLow, kSameFloatHigh};
 }
 
 // Binds \a heatmap to axes that show x 0..10 and y 0..10 in a 100 × 100 plot area.
@@ -57,24 +57,24 @@ struct InspectableHeatmap {
     }
 };
 
-// Checks that every readback of a heatmap holding preciseValues() in one row returns the exact doubles.
-void verifyPreciseReadback(InspectableHeatmap& rig)
+// Checks that every readback of a heatmap holding doubleValues() in one row returns the exact doubles.
+void verifyDoubleReadback(InspectableHeatmap& rig)
 {
     auto& heatmap = rig.heatmap;
     QCOMPARE(heatmap.columns(), 2);
     QCOMPARE(heatmap.rows(), 1);
-    QCOMPARE(heatmap.valueAt(0, 0), kPreciseLow);
-    QCOMPARE(heatmap.valueAt(0, 1), kPreciseHigh);
-    QCOMPARE(heatmap.dataValueMin(), kPreciseLow);
-    QCOMPARE(heatmap.dataValueMax(), kPreciseHigh);
+    QCOMPARE(heatmap.valueAt(0, 0), kSameFloatLow);
+    QCOMPARE(heatmap.valueAt(0, 1), kSameFloatHigh);
+    QCOMPARE(heatmap.dataValueMin(), kSameFloatLow);
+    QCOMPARE(heatmap.dataValueMax(), kSameFloatHigh);
 
     // Columns span x 0..5 and 5..10; the row spans y 0..10.
     heatmap.setXMax(10.0);
     heatmap.setYMax(10.0);
     auto* inspection = heatmap.inspection();
-    QCOMPARE(inspection->recordAt(1).fields.value(QStringLiteral("value")).toDouble(), kPreciseHigh);
-    QCOMPARE(inspection->recordAtPosition({25.0, 50.0}).fields.value(QStringLiteral("value")).toDouble(), kPreciseLow);
-    QCOMPARE(inspection->dataPointAtPosition({75.0, 50.0}).value, kPreciseHigh);
+    QCOMPARE(inspection->recordAt(1).fields.value(QStringLiteral("value")).toDouble(), kSameFloatHigh);
+    QCOMPARE(inspection->recordAtPosition({25.0, 50.0}).fields.value(QStringLiteral("value")).toDouble(), kSameFloatLow);
+    QCOMPARE(inspection->dataPointAtPosition({75.0, 50.0}).value, kSameFloatHigh);
 }
 
 } // namespace
@@ -820,31 +820,31 @@ void HeatmapSeriesDataTest::dataPointWithNonPositiveCenterOnLogAxis()
 void HeatmapSeriesDataTest::doubleValuesReadBackExactly()
 {
     auto rig = InspectableHeatmap{};
-    rig.heatmap.setValues(preciseValues(), 2, 1);
-    verifyPreciseReadback(rig);
+    rig.heatmap.setValues(doubleValues(), 2, 1);
+    verifyDoubleReadback(rig);
 }
 
 void HeatmapSeriesDataTest::postedDoubleValuesReadBackExactly()
 {
     auto rig = InspectableHeatmap{};
-    auto worker = std::thread{[&rig] { rig.heatmap.postValues(preciseValues(), 2, 1); }};
+    auto worker = std::thread{[&rig] { rig.heatmap.postValues(doubleValues(), 2, 1); }};
     worker.join();
     QTRY_COMPARE(rig.heatmap.rows(), 1);
-    verifyPreciseReadback(rig);
+    verifyDoubleReadback(rig);
 }
 
 void HeatmapSeriesDataTest::plotSeriesDoubleSettersReadBackExactly()
 {
     auto copied = InspectableHeatmap{};
     copied.heatmap.setColumns(2);
-    const auto values = preciseValues();
+    const auto values = doubleValues();
     copied.heatmap.setData(values.data(), 2);
-    verifyPreciseReadback(copied);
+    verifyDoubleReadback(copied);
 
     auto moved = InspectableHeatmap{};
     moved.heatmap.setColumns(2);
-    moved.heatmap.setData(preciseValues(), 2);
-    verifyPreciseReadback(moved);
+    moved.heatmap.setData(doubleValues(), 2);
+    verifyDoubleReadback(moved);
 }
 
 void HeatmapSeriesDataTest::qmlValuesReadBackExactly()
@@ -855,20 +855,20 @@ void HeatmapSeriesDataTest::qmlValuesReadBackExactly()
     engine.globalObject().setProperty(QStringLiteral("heatmap"), engine.newQObject(&rig.heatmap));
     const auto result = engine.evaluate(QStringLiteral("heatmap.setValues([1e6 + 1e-3, 1e6 + 2e-3], 2)"));
     QVERIFY2(!result.isError(), qPrintable(result.toString()));
-    verifyPreciseReadback(rig);
+    verifyDoubleReadback(rig);
 }
 
 void HeatmapSeriesDataTest::floatValuesReadBackAsFloats()
 {
     auto heatmap = HeatmapSeries{};
-    heatmap.setValues(preciseValues(), 2, 1);
-    heatmap.setValuesF({static_cast<float>(kPreciseLow), static_cast<float>(kPreciseHigh)}, 2, 1);
+    heatmap.setValues(doubleValues(), 2, 1);
+    heatmap.setValuesF({static_cast<float>(kSameFloatLow), static_cast<float>(kSameFloatHigh)}, 2, 1);
     QCOMPARE(heatmap.valueAt(0, 0), 1e6);
     QCOMPARE(heatmap.valueAt(0, 1), 1e6);
     QCOMPARE(heatmap.dataValueMin(), 1e6);
     QCOMPARE(heatmap.dataValueMax(), 1e6);
 
-    heatmap.setDataF(std::vector<float>{static_cast<float>(kPreciseHigh), 2.5f}, 2);
+    heatmap.setDataF(std::vector<float>{static_cast<float>(kSameFloatHigh), 2.5f}, 2);
     QCOMPARE(heatmap.valueAt(0, 0), 1e6);
     QCOMPARE(heatmap.valueAt(0, 1), 2.5);
 }

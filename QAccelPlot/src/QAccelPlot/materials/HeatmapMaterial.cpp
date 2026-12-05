@@ -82,7 +82,7 @@ public:
         ubo.rows = material->rows;
         ubo.columnMapping = material->columnMapping;
         ubo.rowMapping = material->rowMapping;
-        ubo.splitPrecision = Internal::splitPrecisionUniforms(material->valuePrecise);
+        ubo.splitPrecision = Internal::splitPrecisionUniforms(material->splitValues);
         std::memcpy(buffer->data(), &ubo, sizeof(ubo));
         return true;
     }
@@ -139,7 +139,7 @@ int HeatmapMaterial::compare(const QSGMaterial* other) const
         compareValues(rows, material->rows),
         compareValues(columnMapping, material->columnMapping),
         compareValues(rowMapping, material->rowMapping),
-        compareValues(valuePrecise, material->valuePrecise),
+        compareValues(splitValues, material->splitValues),
         compareValues(textureKey(values), textureKey(material->values)),
         compareValues(colorMap.comparisonKey(), material->colorMap.comparisonKey()),
     };

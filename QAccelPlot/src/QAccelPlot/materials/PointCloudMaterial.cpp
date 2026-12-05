@@ -79,7 +79,7 @@ public:
         tail.markerFilled = material->markerFilled;
         tail.valueLogScale = material->valueLogScale;
         tail.opacity = state.opacity();
-        tail.splitPrecision = Internal::splitPrecisionUniforms(material->valuePrecise);
+        tail.splitPrecision = Internal::splitPrecisionUniforms(material->splitValues);
         tail.itemOpacity = Internal::itemOpacityUniforms(material->itemFade, material->itemTrail);
         tail.glow = Internal::glowUniforms(material->glow);
         std::memcpy(buffer->data() + kCommonUniformSize, &tail, sizeof(tail));
@@ -128,7 +128,7 @@ int PointCloudMaterial::compareExtra(const QSGMaterial* other) const
         compareValues(markerStrokeWidth, material->markerStrokeWidth),
         compareValues(markerFilled, material->markerFilled),
         compareValues(valueLogScale, material->valueLogScale),
-        compareValues(valuePrecise, material->valuePrecise),
+        compareValues(splitValues, material->splitValues),
     };
     for (const auto result : fields) {
         if (result != 0) {
