@@ -12,6 +12,7 @@ source text, qmllint) are not repeated here.
   performance-critical internal buffers.
 - Comment only what the code can't say: an unintuitive change or the reason
   behind it. The `///` API documentation comments are always required.
+- In a class or struct, declare member functions before data members.
 
 ## QML
 
