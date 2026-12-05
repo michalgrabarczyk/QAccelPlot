@@ -40,7 +40,7 @@ bool StoreTransition::start(std::vector<double>&& data, const int count, const T
     const auto stride = store_.columnCount();
     const auto drawnView = store_.drawnView();
     const auto drawn = doubleData(drawnView, stride);
-    store_.setPrecise(std::move(data), count);
+    store_.setDouble(std::move(data), count);
     const auto stored = store_.view();
     return runner_.start(drawn, drawnView.count, doubleData(stored, stride), stored.count, layout);
 }

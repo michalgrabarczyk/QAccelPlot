@@ -40,8 +40,8 @@ public:
     int rows{0};                      ///< \brief Number of rows.
     int columnMapping{0};             ///< \brief \c Internal::HeatmapShaderMapping::Mode along X.
     int rowMapping{0};                ///< \brief \c Internal::HeatmapShaderMapping::Mode along Y.
-    bool valuePrecise{false};         ///< \brief True when \c values holds split-precision pairs, false for one float per cell.
-    DataTexture values;               ///< \brief Cell values, row by row, sampled at binding 1; a high and a low texel per cell when \c valuePrecise.
+    bool splitValues{false};          ///< \brief True when \c values holds split-precision pairs, false for one float per cell.
+    DataTexture values;               ///< \brief Cell values, row by row, sampled at binding 1; a high and a low texel per cell when \c splitValues.
     GradientTexture colorMap;         ///< \brief Colormap lookup texture sampled at binding 2.
 };
 

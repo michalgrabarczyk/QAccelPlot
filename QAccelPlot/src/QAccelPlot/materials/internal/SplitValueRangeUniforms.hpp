@@ -16,9 +16,9 @@ struct SplitValueRangeUniforms {
 
 static_assert(sizeof(SplitValueRangeUniforms) == 16);
 
-/// \brief The std140 uniform members \c valuePrecise and \c splitPrecisionOne, at a 4-byte aligned offset.
+/// \brief The std140 uniform members \c splitValues and \c splitPrecisionOne, at a 4-byte aligned offset.
 struct SplitPrecisionUniforms {
-    int valuePrecise;        ///< \brief 1 when each value takes a high and a low float, 0 for one float.
+    int splitValues;         ///< \brief 1 when each value takes a high and a low float, 0 for one float.
     float splitPrecisionOne; ///< \brief Always 1.0, see split_precision.glsl.
 };
 
@@ -27,7 +27,7 @@ static_assert(sizeof(SplitPrecisionUniforms) == 8);
 /// \brief Returns the uniforms that map the split-precision (high, low) values \a min and \a max to the colormap ends.
 SplitValueRangeUniforms splitValueRangeUniforms(const QVector2D& min, const QVector2D& max);
 
-/// \brief Returns the uniforms that read each value as a high and a low float when \a valuePrecise.
-SplitPrecisionUniforms splitPrecisionUniforms(bool valuePrecise);
+/// \brief Returns the uniforms that read each value as a high and a low float when \a splitValues.
+SplitPrecisionUniforms splitPrecisionUniforms(bool splitValues);
 
 } // namespace QAccelPlot::Internal

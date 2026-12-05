@@ -24,7 +24,7 @@ layout(std140, binding = 0) uniform buf {
     int   rows;
     int   columnMapping;
     int   rowMapping;
-    int   valuePrecise; // 1 when each cell takes two texels: the high and low parts of its value
+    int   splitValues; // 1 when each cell takes two texels: the high and low parts of its value
     float splitPrecisionOne; // always 1.0, see splitPrecisionDifference()
 } ubuf;
 
@@ -84,12 +84,12 @@ void main()
     }
 
     int cellIndex = int(cell.y) * ubuf.columns + int(cell.x);
-    bool valuePrecise = ubuf.valuePrecise != 0;
-    uint highBits = fetchFloatBits(valuePrecise ? 2 * cellIndex : cellIndex);
+    bool splitValues = ubuf.splitValues != 0;
+    uint highBits = fetchFloatBits(splitValues ? 2 * cellIndex : cellIndex);
     if (!isFiniteBits(highBits)) {
         discard;
     }
-    vec2 value = vec2(uintBitsToFloat(highBits), valuePrecise ? fetchFloat(2 * cellIndex + 1) : 0.0);
+    vec2 value = vec2(uintBitsToFloat(highBits), splitValues ? fetchFloat(2 * cellIndex + 1) : 0.0);
 
     float t;
     if (ubuf.valueLogScale > 0.5) {

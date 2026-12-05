@@ -32,7 +32,7 @@ layout(std140, binding = 0) uniform buf {
     float markerFilled;
     float valueLogScale;
     float opacity;
-    int   valuePrecise;
+    int   splitValues;
     float splitPrecisionOne;
     vec4 itemFadeGroups[28]; // item opacity, see item_opacity.glsl
     vec4 itemFadeTrail;

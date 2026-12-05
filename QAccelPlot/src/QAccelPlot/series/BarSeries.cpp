@@ -580,7 +580,7 @@ void BarSeries::applyDataPoints(DataPointInput&& input)
     const auto barCount = input.count;
     if (input.floatArray) {
         setDataFFromArray(input.floatArray, barCount);
-    } else if (!input.precise) {
+    } else if (!input.isDouble) {
         applyFloatData(std::move(input.floats), {}, barCount);
     } else {
         applyData(std::move(input).toDoubles(), {}, barCount);
@@ -689,7 +689,7 @@ void BarSeries::applyBars(
         endTransition();
     }
     setRanged(ranged);
-    dataPoints().setPrecise(std::move(data), barCount);
+    dataPoints().setDouble(std::move(data), barCount);
     dataPoints().setCategories(std::move(categories), std::move(uncategorized));
     if (animate) {
         startTransition(std::move(drawn));
@@ -783,8 +783,8 @@ std::vector<double> BarSeries::storedBars() const
 {
     const auto bars = dataPoints().view();
     const auto size = static_cast<size_t>(bars.count) * static_cast<size_t>(bars.stride);
-    if (bars.precise) {
-        return std::vector<double>(bars.precise, bars.precise + size);
+    if (bars.doubles) {
+        return std::vector<double>(bars.doubles, bars.doubles + size);
     }
     return std::vector<double>(bars.floats, bars.floats + size);
 }
@@ -796,7 +796,7 @@ BarSeries::Bars BarSeries::drawnBars() const
     }
     const auto drawn = dataPoints().drawnView();
     const auto size = static_cast<size_t>(drawn.count) * static_cast<size_t>(drawn.stride);
-    return Bars{std::vector<double>(drawn.precise, drawn.precise + size), transitionCategories_, transitionUncategorized_, drawn.count, drawn.stride};
+    return Bars{std::vector<double>(drawn.doubles, drawn.doubles + size), transitionCategories_, transitionUncategorized_, drawn.count, drawn.stride};
 }
 
 int BarSeries::drawnBarCount() const

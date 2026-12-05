@@ -26,14 +26,15 @@ constexpr auto kNaN = std::numeric_limits<float>::quiet_NaN();
 constexpr auto kInf = std::numeric_limits<float>::infinity();
 
 // Values a float can't tell apart: single precision resolves 0.0625 around 1e6.
-constexpr auto kPreciseLow = 1.0e6 + 1.0e-3;
-constexpr auto kPreciseHigh = 1.0e6 + 2.0e-3;
+constexpr auto kSameFloatLow = 1.0e6 + 1.0e-3;
+constexpr auto kSameFloatHigh = 1.0e6 + 2.0e-3;
 
-// True when valueAt(), the value range, and inspection return the precise values exactly.
-bool readsBackPreciseValues(const PointCloud& cloud)
+// True when valueAt(), the value range, and inspection return the double values exactly.
+bool readsBackDoubleValues(const PointCloud& cloud)
 {
-    return cloud.valueAt(0) == kPreciseLow && cloud.valueAt(1) == kPreciseHigh && cloud.dataValueMin() == kPreciseLow && cloud.dataValueMax() == kPreciseHigh
-        && cloud.inspection()->dataPointAt(0).value == kPreciseLow && cloud.inspection()->dataPointAt(1).value == kPreciseHigh;
+    return cloud.valueAt(0) == kSameFloatLow && cloud.valueAt(1) == kSameFloatHigh && cloud.dataValueMin() == kSameFloatLow
+        && cloud.dataValueMax() == kSameFloatHigh && cloud.inspection()->dataPointAt(0).value == kSameFloatLow
+        && cloud.inspection()->dataPointAt(1).value == kSameFloatHigh;
 }
 
 struct AxisPair {
@@ -336,9 +337,9 @@ void PointCloudDataTest::setValuesKeepsDoublePrecision()
     auto cloud = PointCloud{};
     cloud.setData({QPointF(1.0, 2.0), QPointF(3.0, 4.0)});
 
-    cloud.setValues({kPreciseLow, kPreciseHigh});
+    cloud.setValues({kSameFloatLow, kSameFloatHigh});
 
-    QVERIFY(readsBackPreciseValues(cloud));
+    QVERIFY(readsBackDoubleValues(cloud));
 }
 
 void PointCloudDataTest::setValuesOnFloatPointsKeepsDoublePrecision()
@@ -346,23 +347,23 @@ void PointCloudDataTest::setValuesOnFloatPointsKeepsDoublePrecision()
     auto cloud = PointCloud{};
     cloud.setDataF(std::vector<float>{1.0f, 2.0f, 3.0f, 4.0f}, std::vector<float>{0.5f, 1.5f}, 2);
 
-    cloud.setValues({kPreciseLow, kPreciseHigh});
+    cloud.setValues({kSameFloatLow, kSameFloatHigh});
 
-    QVERIFY(readsBackPreciseValues(cloud));
+    QVERIFY(readsBackDoubleValues(cloud));
     QCOMPARE(cloud.pointAt(1), QPointF(3.0, 4.0));
 }
 
 void PointCloudDataTest::doubleValuesReadBackExactly()
 {
     auto cloud = PointCloud{};
-    cloud.setData(std::vector<double>{1.0, 2.0, 3.0, 4.0}, std::vector<double>{kPreciseLow, kPreciseHigh}, 2);
-    QVERIFY(readsBackPreciseValues(cloud));
+    cloud.setData(std::vector<double>{1.0, 2.0, 3.0, 4.0}, std::vector<double>{kSameFloatLow, kSameFloatHigh}, 2);
+    QVERIFY(readsBackDoubleValues(cloud));
 
     auto posted = PointCloud{};
-    auto worker = std::thread{[&posted]() { posted.postData(std::vector<double>{1.0, 2.0, 3.0, 4.0}, std::vector<double>{kPreciseLow, kPreciseHigh}, 2); }};
+    auto worker = std::thread{[&posted]() { posted.postData(std::vector<double>{1.0, 2.0, 3.0, 4.0}, std::vector<double>{kSameFloatLow, kSameFloatHigh}, 2); }};
     worker.join();
     QTRY_COMPARE(posted.count(), 2);
-    QVERIFY(readsBackPreciseValues(posted));
+    QVERIFY(readsBackDoubleValues(posted));
 }
 
 void PointCloudDataTest::accessorsReturnNaNOutOfRange()
@@ -442,13 +443,13 @@ void PointCloudDataTest::overloadsAcceptPositionsWithoutValues()
     auto xAxis = Axis{};
     auto cloud = PointCloud{};
     cloud.setXAxis(&xAxis);
-    const auto precise = std::vector<double>{epoch, 1.0, epoch + 0.5, 2.0};
-    cloud.setData(precise.data(), 2);
+    const auto doubles = std::vector<double>{epoch, 1.0, epoch + 0.5, 2.0};
+    cloud.setData(doubles.data(), 2);
     QCOMPARE(xAxis.dataMax(), epoch + 0.5);
 
     cloud.setData(std::vector<double>{epoch + 1.0, 3.0}, 1);
     QCOMPARE(cloud.pointAt(0).x(), epoch + 1.0);
-    cloud.setData(precise.data(), 2);
+    cloud.setData(doubles.data(), 2);
     QCOMPARE(cloud.pointAt(1).x(), epoch + 0.5);
 
     cloud.setDataF(std::vector<float>{3.0f, 4.0f}, 1);

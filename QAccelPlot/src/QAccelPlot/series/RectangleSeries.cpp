@@ -355,7 +355,7 @@ bool RectangleSeries::validateCategories(const std::size_t categoryCount, const 
 void RectangleSeries::applyData(std::vector<double>&& data, std::vector<int>&& categories, const int rectCount, std::vector<bool>&& uncategorized)
 {
     const auto previousCount = count();
-    dataPoints().setPrecise(std::move(data), rectCount);
+    dataPoints().setDouble(std::move(data), rectCount);
     dataPoints().setCategories(std::move(categories), std::move(uncategorized));
     notifyDataPointsReplaced(previousCount);
 }
@@ -556,8 +556,8 @@ bool RectangleSeries::spatialGridReady() const
         return false;
     }
     spatialGridBudget_->timeBuild(rectangles.count, [&] {
-        if (rectangles.precise) {
-            spatialGrid_.build(rectangles.precise, rectangles.count);
+        if (rectangles.doubles) {
+            spatialGrid_.build(rectangles.doubles, rectangles.count);
         } else {
             spatialGrid_.buildF(rectangles.floats, rectangles.count);
         }
@@ -597,7 +597,7 @@ int RectangleSeries::topmostRectangleAt(const QPointF& position) const
     }
     const auto rectangles = dataPoints().view();
     return spatialGridBudget_->timeScan([&] {
-        return rectangles.precise ? SpatialGrid::scanTopmost(rectangles.precise, rectangles.count, minX, minY, maxX, maxY, accept)
+        return rectangles.doubles ? SpatialGrid::scanTopmost(rectangles.doubles, rectangles.count, minX, minY, maxX, maxY, accept)
                                   : SpatialGrid::scanTopmostF(rectangles.floats, rectangles.count, minX, minY, maxX, maxY, accept);
     });
 }

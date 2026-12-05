@@ -16,10 +16,10 @@ SplitValueRangeUniforms splitValueRangeUniforms(const QVector2D& min, const QVec
     return uniforms;
 }
 
-SplitPrecisionUniforms splitPrecisionUniforms(const bool valuePrecise)
+SplitPrecisionUniforms splitPrecisionUniforms(const bool splitValues)
 {
     auto uniforms = SplitPrecisionUniforms{};
-    uniforms.valuePrecise = valuePrecise ? 1 : 0;
+    uniforms.splitValues = splitValues ? 1 : 0;
     uniforms.splitPrecisionOne = 1.0f;
     return uniforms;
 }

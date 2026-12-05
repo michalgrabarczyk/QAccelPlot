@@ -4,8 +4,6 @@
 //
 #include "QAccelPlot/series/internal/CellValues.hpp"
 
-#include "QAccelPlot/internal/PreciseOrFloat.hpp"
-
 #include <utility>
 
 namespace QAccelPlot::Internal {
@@ -13,20 +11,20 @@ namespace QAccelPlot::Internal {
 void CellValues::assign(std::vector<float>&& values)
 {
     floats_ = std::move(values);
-    precise_ = {};
-    isPrecise_ = false;
+    doubles_ = {};
+    isDouble_ = false;
 }
 
 void CellValues::assign(std::vector<double>&& values)
 {
-    precise_ = std::move(values);
+    doubles_ = std::move(values);
     floats_ = {};
-    isPrecise_ = true;
+    isDouble_ = true;
 }
 
 std::size_t CellValues::size() const noexcept
 {
-    return isPrecise_ ? precise_.size() : floats_.size();
+    return isDouble_ ? doubles_.size() : floats_.size();
 }
 
 bool CellValues::empty() const noexcept
@@ -34,29 +32,34 @@ bool CellValues::empty() const noexcept
     return size() == 0;
 }
 
-bool CellValues::isPrecise() const noexcept
+bool CellValues::isDouble() const noexcept
 {
-    return isPrecise_;
+    return isDouble_;
 }
 
 const float* CellValues::floats() const noexcept
 {
-    return isPrecise_ ? nullptr : floats_.data();
+    return isDouble_ ? nullptr : floats_.data();
 }
 
-const double* CellValues::precise() const noexcept
+const double* CellValues::doubles() const noexcept
 {
-    return isPrecise_ ? precise_.data() : nullptr;
+    return isDouble_ ? doubles_.data() : nullptr;
+}
+
+NumberView CellValues::view() const noexcept
+{
+    return NumberView{doubles(), floats(), 1};
 }
 
 double CellValues::at(const std::size_t index) const noexcept
 {
-    return preciseOrFloat(precise(), floats(), index);
+    return isDouble_ ? doubles_[index] : static_cast<double>(floats_[index]);
 }
 
 int CellValues::floatsPerValue() const noexcept
 {
-    return isPrecise_ ? 2 : 1;
+    return isDouble_ ? 2 : 1;
 }
 
 } // namespace QAccelPlot::Internal

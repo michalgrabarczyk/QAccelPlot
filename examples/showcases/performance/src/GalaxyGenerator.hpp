@@ -17,7 +17,7 @@ struct GalaxyPart : SeriesPart {
     /// \brief One colormap value per point; empty when values are off.
     std::vector<float> values;
     /// \brief The same values as doubles; set instead of \c values when double precision was requested.
-    std::vector<double> preciseValues;
+    std::vector<double> doubleValues;
 
     /// \brief Returns the bytes held by the points and values.
     std::size_t byteSize() const;

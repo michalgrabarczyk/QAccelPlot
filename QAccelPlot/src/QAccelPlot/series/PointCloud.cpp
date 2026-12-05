@@ -355,13 +355,10 @@ Internal::InspectionSource PointCloud::inspectionSource() const
     source.count = points.count;
     source.logX = logScaleX();
     source.logY = logScaleY();
-    source.doubles = points.precise;
-    source.floats = points.floats;
-    source.floatStride = points.stride;
-    const auto values = dataPoints().attributes();
-    source.values = values.floats;
-    source.preciseValues = values.precise;
-    source.valueStride = values.stride;
+    source.doubleCoordinates = points.doubles;
+    source.floatCoordinates = points.floats;
+    source.floatCoordinateStride = points.stride;
+    source.values = dataPoints().attributes();
     return source;
 }
 
@@ -433,7 +430,7 @@ QSGNode* PointCloud::updatePaintNode(QSGNode* oldNode, [[maybe_unused]] UpdatePa
     material->markerStrokeWidth = static_cast<float>(marker_->strokeWidth());
     material->antialiasingEnabled = antialiasing() ? 1.0f : 0.0f;
     material->antialiasingFeather = static_cast<float>(antialiasingFeather_);
-    material->valuePrecise = points.splitsAttributes();
+    material->splitValues = points.splitsAttributes();
     material->valueMin = Internal::splitPrecisionUniform(dataValueMin());
     material->valueMax = Internal::splitPrecisionUniform(dataValueMax());
     material->stride = static_cast<float>(stride);
@@ -500,7 +497,7 @@ void PointCloud::applyData(std::vector<float>&& xyInterleaved, std::vector<float
 
 void PointCloud::applyDoubleData(std::vector<double>&& xyInterleaved, std::vector<double>&& values, const int pointCount)
 {
-    replaceDataPoints(pointCount, [&] { dataPoints().setPrecise(std::move(xyInterleaved), pointCount, std::move(values)); });
+    replaceDataPoints(pointCount, [&] { dataPoints().setDouble(std::move(xyInterleaved), pointCount, std::move(values)); });
 }
 
 void PointCloud::finishValueChange(const int previousCount)
@@ -513,7 +510,7 @@ void PointCloud::finishValueChange(const int previousCount)
 void PointCloud::applyDataPoints(DataPointInput&& input)
 {
     const auto pointCount = input.count;
-    if (input.precise) {
+    if (input.isDouble) {
         applyDoubleData(std::move(input).toDoubles(), {}, pointCount);
         return;
     }
@@ -547,8 +544,7 @@ void PointCloud::onDataPointsChanged([[maybe_unused]] const DataUpdate& dataUpda
 
 void PointCloud::collectColorValues(ColorValueRange& range) const
 {
-    const auto values = dataPoints().attributes();
-    range.include(values.precise, values.floats, static_cast<std::size_t>(count()), static_cast<std::size_t>(values.stride));
+    range.include(dataPoints().attributes(), static_cast<std::size_t>(count()));
 }
 
 void PointCloud::setHoveredIndex(const int index)
@@ -630,14 +626,14 @@ PointCloud::Points PointCloud::drawnPoints() const
     }
     const auto drawn = points.drawnView();
     const auto size = static_cast<std::size_t>(drawn.count) * static_cast<std::size_t>(drawn.stride);
-    return {std::vector<double>(drawn.precise, drawn.precise + size), drawn.count, drawn.stride};
+    return {std::vector<double>(drawn.doubles, drawn.doubles + size), drawn.count, drawn.stride};
 }
 
 void PointCloud::animateValues(std::vector<double>&& values)
 {
     const auto previousCount = count();
     auto drawn = drawnPoints();
-    dataPoints().promoteToPrecise();
+    dataPoints().promoteToDouble();
     dataPoints().setAttributes(std::move(values));
     startTransition(std::move(drawn));
     finishValueChange(previousCount);

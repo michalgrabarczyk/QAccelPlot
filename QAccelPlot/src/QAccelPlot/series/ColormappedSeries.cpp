@@ -73,12 +73,13 @@ void ColormappedSeries::ColorValueRange::include(const double* values, const std
     }
 }
 
-void ColormappedSeries::ColorValueRange::include(const double* precise, const float* floats, const std::size_t count, const std::size_t stride)
+void ColormappedSeries::ColorValueRange::include(const Internal::NumberView& values, const std::size_t count)
 {
-    if (precise) {
-        include(precise, count, stride);
-    } else if (floats) {
-        include(floats, count, stride);
+    const auto stride = static_cast<std::size_t>(values.stride);
+    if (values.doubles) {
+        include(values.doubles, count, stride);
+    } else if (values.floats) {
+        include(values.floats, count, stride);
     }
 }
 
