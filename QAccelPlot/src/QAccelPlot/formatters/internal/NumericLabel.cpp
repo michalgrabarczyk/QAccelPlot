@@ -64,11 +64,6 @@ int decimalsForStep(const qreal tickStep)
 
 } // namespace
 
-QString numericLabel(const qreal value, const qreal tickStep)
-{
-    return numericLabel(value, tickStep, -1);
-}
-
 QString numericLabel(const qreal value, const qreal tickStep, const int decimals)
 {
     const auto precision = decimals >= 0 ? decimals : decimalsForStep(tickStep);

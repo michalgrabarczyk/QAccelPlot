@@ -72,6 +72,8 @@ class TickLabelFormatter : public QObject {
     QML_ANONYMOUS
 
     /// \brief Optional JavaScript callback \c function(value, tickStep) that overrides \c doFormat().
+    ///
+    /// For a bound tick, \c tickStep is the bound's own resolution, finer than the round-tick step.
     Q_PROPERTY(QJSValue tickLabel READ tickLabel WRITE setTickLabel NOTIFY tickLabelChanged)
     /// \brief Number of decimal places of the tick labels, counted in the displayed unit. Default: automatic,
     /// matched to the tick step.
@@ -125,8 +127,7 @@ public:
 
     /// \brief Returns the number of decimal places of the tick labels, or \c -1 while automatic.
     int decimals() const;
-    /// \brief Sets the number of decimal places of the tick labels to \a decimals; a negative value restores
-    /// automatic decimals.
+    /// \brief Sets the number of decimal places of the tick labels to \a decimals.
     void setDecimals(int decimals);
     /// \brief Restores automatic decimals, matched to the tick step.
     void resetDecimals();
@@ -152,8 +153,8 @@ protected:
     /// \brief Subclass entry point for a whole tick set — returns its tick labels and unit text.
     ///
     /// Override to decide something once for all visible major ticks, such as a shared unit prefix. The default
-    /// implementation labels each tick with \c format() at the tick's \c TickSet::resolution(), or \c formatLogTick()
-    /// when \c TickSet::isPowerOfTen(), and returns no unit text.
+    /// implementation labels each tick with \c formatTick() at the tick's \c TickSet::resolution(), or
+    /// \c formatLogTick() when \c TickSet::isPowerOfTen(), and returns no unit text.
     virtual TickSetLabels doFormatTicks(const TickSet& tickSet) const;
 
     /// \brief Subclass entry point for readouts — returns the text for \a value at \a resolution.
@@ -161,7 +162,10 @@ protected:
     /// The default implementation returns \c format(value, resolution) and ignores \a tickSetFormat.
     virtual QString doFormatValue(qreal value, qreal resolution, const TickSetFormat& tickSetFormat) const;
 
-    /// \brief Returns the label for a major tick at \a value on a linear axis with \a tickStep.
+    /// \brief Returns the label for a major tick at \a value with \a tickStep, the tick's resolution.
+    ///
+    /// Labels every major tick except a power of ten on a logarithmic axis: linear round ticks and bound ticks
+    /// on either scale.
     ///
     /// Calls the \c tickLabel JS callback if set; otherwise delegates to \c doFormatTick().
     QString formatTick(qreal value, qreal tickStep) const;
