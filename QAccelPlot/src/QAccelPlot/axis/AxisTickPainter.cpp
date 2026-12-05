@@ -225,18 +225,6 @@ QList<bool> shownTickLabels(const AxisTickPainter::PaintContext& ctx, const Axis
     return shown;
 }
 
-/// \brief Returns a resolution that shows three significant digits of \a magnitude.
-///
-/// A thousandth of \a magnitude, rounded up to a power of ten.
-qreal threeDigitResolution(const qreal magnitude)
-{
-    // Keeps an exact power of ten, whose log10 may land just below an integer, at three digits.
-    constexpr static auto kLogTolerance = qreal{1e-9};
-    constexpr static auto kSignificantDigits = 3;
-    const auto exponent = std::floor(std::log10(magnitude) + kLogTolerance) - (kSignificantDigits - 1);
-    return std::pow(10.0, exponent);
-}
-
 /// \brief Returns whether \a ticker places ticks in the \a viewportLow to \a viewportHigh range.
 bool hasTicks(const qreal viewportLow, const qreal viewportHigh, const AxisTicker* ticker)
 {
@@ -246,35 +234,29 @@ bool hasTicks(const qreal viewportLow, const qreal viewportHigh, const AxisTicke
 /// \brief Returns the tick set that labels the round ticks of \a values in the \a viewportLow to \a viewportHigh range.
 ///
 /// With \a withBoundTicks, adds a bound tick at each end of the range and merges a round tick at a bound into it.
-TickSet tickSetFor(const AxisTickValues& values, const qreal viewportLow, const qreal viewportHigh, const TickPlacement placement, const bool withBoundTicks)
+TickSet tickSetFor(const AxisTickValues& values, const qreal viewportLow, const qreal viewportHigh, const bool withBoundTicks)
 {
-    auto tickSet = TickSet{{}, viewportLow, viewportHigh, values.step, values.logScale, {}, {}};
-    if (placement == TickPlacement::Bounds && !values.logScale) {
-        tickSet.step = threeDigitResolution(viewportHigh - viewportLow);
-    }
-    // On a logarithmic axis each bound resolves to its own value: a span-based resolution would round a low bound to zero.
-    const auto boundResolution = [&](const qreal bound) { return threeDigitResolution(values.logScale ? bound : viewportHigh - viewportLow); };
-    const auto append = [&tickSet](const qreal value, const qreal resolution, const bool bound) {
+    auto tickSet = TickSet{{}, viewportLow, viewportHigh, values.step, values.logScale, {}};
+    const auto append = [&tickSet](const qreal value, const bool bound) {
         tickSet.values.append(value);
-        tickSet.resolutions.append(resolution);
         tickSet.bounds.append(bound);
     };
     // Lets a round tick that tick-position arithmetic left just off a bound still merge into it.
     constexpr static auto kRelativeTolerance = qreal{1e-9};
-    const auto atBound = [&](const qreal value, const qreal resolution) {
-        return std::abs(value - viewportLow) <= resolution * kRelativeTolerance || std::abs(value - viewportHigh) <= resolution * kRelativeTolerance;
+    const auto atBound = [&](const qreal value) {
+        const auto tolerance = (values.logScale ? value : values.step) * kRelativeTolerance;
+        return std::abs(value - viewportLow) <= tolerance || std::abs(value - viewportHigh) <= tolerance;
     };
     if (withBoundTicks) {
-        append(viewportLow, boundResolution(viewportLow), true);
+        append(viewportLow, true);
     }
     for (const auto value : values.majorValues) {
-        const auto resolution = values.logScale ? value : values.step;
-        if (!withBoundTicks || !atBound(value, resolution)) {
-            append(value, resolution, false);
+        if (!withBoundTicks || !atBound(value)) {
+            append(value, false);
         }
     }
     if (withBoundTicks) {
-        append(viewportHigh, boundResolution(viewportHigh), true);
+        append(viewportHigh, true);
     }
 
     return tickSet;
@@ -297,7 +279,7 @@ AxisTicks AxisTickPainter::computeTicks(const qreal viewportMin, const qreal vie
         return AxisTicks{values.subtickValues, {}, {}, {}};
     }
 
-    const auto tickSet = tickSetFor(values, viewportLow, viewportHigh, placement, withBoundTicks);
+    const auto tickSet = tickSetFor(values, viewportLow, viewportHigh, withBoundTicks);
 
     auto ticks = AxisTicks{values.subtickValues, {}, {}, {}};
     const auto labels = ticker->tickLabelFormatter()->formatTicks(tickSet);

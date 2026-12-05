@@ -54,8 +54,9 @@ class AxisTicker : public QObject {
     /// \c TickPlacement.Bounds labels only the lower and upper viewport bound and ignores \c subtickCount. On a
     /// linear axis a bound label resolves to a thousandth of the visible span, rounded up to a power of ten. On a
     /// logarithmic axis each bound label is a plain number with at least three significant digits of its own value.
-    /// \c TickPlacement.RoundValuesAndBounds adds the two bound ticks to the round-value ticks and subticks; a round
-    /// label that would overlap a bound label is hidden. Grid lines stay at round values in every placement.
+    /// \c TickPlacement.RoundValuesAndBounds adds the two bound ticks to the round-value ticks and subticks; on a linear
+    /// axis the round labels take the decimals of the bound labels, and a round label that would overlap a bound label
+    /// is hidden. Grid lines stay at round values in every placement.
     Q_PROPERTY(TickPlacement tickPlacement READ tickPlacement WRITE setTickPlacement NOTIFY tickPlacementChanged)
     /// \brief Convenience setter for both \c tickLengthIn and \c tickLengthOut simultaneously.
     Q_PROPERTY(qreal tickLength READ tickLength WRITE setTickLength NOTIFY tickLengthChanged)

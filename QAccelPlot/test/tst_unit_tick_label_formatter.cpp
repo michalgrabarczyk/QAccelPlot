@@ -83,7 +83,7 @@ private slots:
     void sharedPrefixFollowsVisibleRange();
     void labelsShareDecimalsOfPrefixedStep_data();
     void labelsShareDecimalsOfPrefixedStep();
-    void labelsTakeDecimalsFromTheirOwnResolution();
+    void boundAndRoundLabelsShareOneStep();
     void tickLabelCallbackReceivesPrefixedValues();
     void unitChangeEmitsFormatChanged();
     void prefixModeDefaultsToLargestMagnitude();
@@ -123,7 +123,7 @@ private slots:
     void unitPositionDefaultsToAxisLabel();
     void unitPositionChangeEmitsFormatChanged();
     void perTickPrefixPicksAPrefixForEachTick();
-    void perTickLabelsTakeDecimalsFromTheirOwnResolution();
+    void perTickBoundAndRoundLabelsShareOneStep();
     void boundTicksShareThePrefixOfTheLargerBound();
     void perTickPrefixGivesEachBoundItsOwnPrefix();
     void logBoundTicksShareThePrefixOfTheLargerBound();
@@ -214,15 +214,15 @@ void UnitTickLabelFormatterTest::labelsShareDecimalsOfPrefixedStep()
     QCOMPARE(ticks.unitText, unitText);
 }
 
-void UnitTickLabelFormatterTest::labelsTakeDecimalsFromTheirOwnResolution()
+void UnitTickLabelFormatterTest::boundAndRoundLabelsShareOneStep()
 {
     auto formatter = UnitTickLabelFormatter{};
     formatter.setUnit(QStringLiteral("m"));
-    const auto tickSet = TickSet{{0.0123, 0.02, 0.04, 0.0487}, 0.0123, 0.0487, 0.01, false, {0.0001, 0.01, 0.01, 0.0001}, {}};
+    const auto tickSet = TickSet{{0.0123, 0.02, 0.04, 0.0487}, 0.0123, 0.0487, 0.01, false, {true, false, false, true}};
 
     const auto labels = formatter.formatTicks(tickSet);
 
-    QCOMPARE(labels.labels, (QStringList{"12.3", "20", "40", "48.7"}));
+    QCOMPARE(labels.labels, (QStringList{"12.3", "20.0", "40.0", "48.7"}));
     QCOMPARE(labels.unitText, QStringLiteral("mm"));
 }
 
@@ -793,16 +793,16 @@ void UnitTickLabelFormatterTest::perTickPrefixPicksAPrefixForEachTick()
     QCOMPARE(ticks.unitText, QString{});
 }
 
-void UnitTickLabelFormatterTest::perTickLabelsTakeDecimalsFromTheirOwnResolution()
+void UnitTickLabelFormatterTest::perTickBoundAndRoundLabelsShareOneStep()
 {
     auto formatter = UnitTickLabelFormatter{};
     formatter.setUnit(QStringLiteral("m"));
     formatter.setPrefixMode(UnitTickLabelFormatter::PerTick);
-    const auto tickSet = TickSet{{0.4567, 0.5, 1.0, 1.2034}, 0.4567, 1.2034, 0.5, false, {0.001, 0.5, 0.5, 0.001}, {}};
+    const auto tickSet = TickSet{{0.4567, 0.5, 1.0, 1.2034}, 0.4567, 1.2034, 0.5, false, {true, false, false, true}};
 
     const auto labels = formatter.formatTicks(tickSet).labels;
 
-    QCOMPARE(labels, (QStringList{"457 mm", "500 mm", "1.0 m", "1.203 m"}));
+    QCOMPARE(labels, (QStringList{"457 mm", "500 mm", "1.000 m", "1.203 m"}));
 }
 
 void UnitTickLabelFormatterTest::boundTicksShareThePrefixOfTheLargerBound()
@@ -859,7 +859,7 @@ void UnitTickLabelFormatterTest::roundAndBoundTicksShareThePrefixOfAllLabels()
     // The only round tick is 0, which alone would keep meters; the lower bound picks kilometers.
     const auto ticks = computeRoundAndBoundTicks(formatter, -1900.0, 300.0, false, 1);
 
-    QCOMPARE(tickLabels(ticks), (QStringList{"-1.90", "0", "0.30"}));
+    QCOMPARE(tickLabels(ticks), (QStringList{"-1.90", "0.00", "0.30"}));
     QCOMPARE(ticks.unitText, QStringLiteral("km"));
 }
 

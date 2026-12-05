@@ -4,17 +4,11 @@
 //
 #include "QAccelPlot/formatters/TickLabelFormatter.hpp"
 
+#include "QAccelPlot/formatters/internal/TickLabelStep.hpp"
+
 #include <algorithm>
 
 namespace QAccelPlot {
-
-qreal TickSet::resolution(const qsizetype index) const
-{
-    if (index < resolutions.size()) {
-        return resolutions.at(index);
-    }
-    return logScale ? values.at(index) : step;
-}
 
 bool TickSet::isBound(const qsizetype index) const
 {
@@ -110,7 +104,7 @@ TickSetLabels TickLabelFormatter::doFormatTicks(const TickSet& tickSet) const
     result.labels.reserve(tickSet.values.size());
     for (auto i = qsizetype{0}; i < tickSet.values.size(); ++i) {
         const auto value = tickSet.values.at(i);
-        result.labels.append(tickSet.isPowerOfTen(i) ? formatLogTick(value) : formatTick(value, tickSet.resolution(i)));
+        result.labels.append(tickSet.isPowerOfTen(i) ? formatLogTick(value) : formatTick(value, Internal::tickLabelStep(tickSet, i)));
     }
     return result;
 }

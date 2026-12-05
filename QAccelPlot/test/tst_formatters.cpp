@@ -76,7 +76,7 @@ private slots:
     void tickLabel_changeEmitsFormatChanged();
 
     void formatTicks_defaultFormatsEachTick();
-    void formatTicks_defaultTakesDecimalsFromEachResolution();
+    void formatTicks_defaultGivesBoundAndRoundLabelsOneStep();
     void formatTicks_defaultLogScaleFormatsEachDecade();
     void formatTicks_defaultUsesTickLabelCallback();
     void formatTicks_defaultHasNoUnitText();
@@ -386,27 +386,27 @@ void TestFormatters::tickLabel_changeEmitsFormatChanged()
 void TestFormatters::formatTicks_defaultFormatsEachTick()
 {
     const auto formatter = QAccelPlot::NumericTickLabelFormatter{};
-    const auto tickSet = QAccelPlot::TickSet{{0.0, 0.5, 1.0}, 0.0, 1.0, 0.5, false, {}, {}};
+    const auto tickSet = QAccelPlot::TickSet{{0.0, 0.5, 1.0}, 0.0, 1.0, 0.5, false, {}};
 
     const auto labels = formatter.formatTicks(tickSet).labels;
 
     QCOMPARE(labels, (QStringList{QStringLiteral("0.0"), QStringLiteral("0.5"), QStringLiteral("1.0")}));
 }
 
-void TestFormatters::formatTicks_defaultTakesDecimalsFromEachResolution()
+void TestFormatters::formatTicks_defaultGivesBoundAndRoundLabelsOneStep()
 {
     const auto formatter = QAccelPlot::NumericTickLabelFormatter{};
-    const auto tickSet = QAccelPlot::TickSet{{-0.137, 0.0, 0.5, 0.9871}, -0.137, 0.9871, 0.5, false, {0.001, 0.5, 0.5, 0.0001}, {}};
+    const auto tickSet = QAccelPlot::TickSet{{-0.137, 0.0, 0.5, 0.9871}, -0.137, 0.9871, 0.5, false, {true, false, false, true}};
 
     const auto labels = formatter.formatTicks(tickSet).labels;
 
-    QCOMPARE(labels, (QStringList{QStringLiteral("-0.137"), QStringLiteral("0.0"), QStringLiteral("0.5"), QStringLiteral("0.9871")}));
+    QCOMPARE(labels, (QStringList{QStringLiteral("-0.14"), QStringLiteral("0.00"), QStringLiteral("0.50"), QStringLiteral("0.99")}));
 }
 
 void TestFormatters::formatTicks_defaultLogScaleFormatsEachDecade()
 {
     const auto formatter = QAccelPlot::NumericTickLabelFormatter{};
-    const auto tickSet = QAccelPlot::TickSet{{0.01, 1.0, 100.0}, 0.01, 100.0, 0.0, true, {}, {}};
+    const auto tickSet = QAccelPlot::TickSet{{0.01, 1.0, 100.0}, 0.01, 100.0, 0.0, true, {}};
 
     const auto labels = formatter.formatTicks(tickSet).labels;
 
@@ -419,8 +419,8 @@ void TestFormatters::formatTicks_defaultUsesTickLabelCallback()
     auto formatter = QAccelPlot::TextTickLabelFormatter{};
     formatter.setTickLabel(engine.evaluate(QStringLiteral("(function(value, tickStep) { return value + '/' + tickStep; })")));
 
-    const auto linear = formatter.formatTicks(QAccelPlot::TickSet{{1.0, 2.0}, 0.5, 2.5, 1.0, false, {}, {}}).labels;
-    const auto log = formatter.formatTicks(QAccelPlot::TickSet{{10.0, 100.0}, 5.0, 200.0, 0.0, true, {}, {}}).labels;
+    const auto linear = formatter.formatTicks(QAccelPlot::TickSet{{1.0, 2.0}, 0.5, 2.5, 1.0, false, {}}).labels;
+    const auto log = formatter.formatTicks(QAccelPlot::TickSet{{10.0, 100.0}, 5.0, 200.0, 0.0, true, {}}).labels;
 
     QCOMPARE(linear, (QStringList{QStringLiteral("1/1"), QStringLiteral("2/1")}));
     QCOMPARE(log, (QStringList{QStringLiteral("10/10"), QStringLiteral("100/100")}));
@@ -430,7 +430,7 @@ void TestFormatters::formatTicks_defaultHasNoUnitText()
 {
     auto text = QAccelPlot::TextTickLabelFormatter{};
     text.setLabels({QStringLiteral("a"), QStringLiteral("b")});
-    const auto tickSet = QAccelPlot::TickSet{{0.0, 1.0}, 0.0, 1.0, 1.0, false, {}, {}};
+    const auto tickSet = QAccelPlot::TickSet{{0.0, 1.0}, 0.0, 1.0, 1.0, false, {}};
 
     QVERIFY(QAccelPlot::NumericTickLabelFormatter{}.formatTicks(tickSet).unitText.isEmpty());
     QVERIFY(QAccelPlot::DateTimeTickLabelFormatter{}.formatTicks(tickSet).unitText.isEmpty());
@@ -441,7 +441,7 @@ void TestFormatters::formatTicks_labelCountMatchesTickCount()
 {
     const auto formatter = WrongCountTickLabelFormatter{};
 
-    const auto labels = formatter.formatTicks(QAccelPlot::TickSet{{0.0, 1.0, 2.0}, 0.0, 2.0, 1.0, false, {}, {}}).labels;
+    const auto labels = formatter.formatTicks(QAccelPlot::TickSet{{0.0, 1.0, 2.0}, 0.0, 2.0, 1.0, false, {}}).labels;
 
     QCOMPARE(labels, (QStringList{QStringLiteral("only"), QString{}, QString{}}));
 }
@@ -530,7 +530,7 @@ void TestFormatters::decimals_ignoredByDateTimeAndTextFormatters()
     auto text = QAccelPlot::TextTickLabelFormatter{};
     text.setLabels({QStringLiteral("a"), QStringLiteral("b")});
     text.setDecimals(2);
-    const auto tickSet = QAccelPlot::TickSet{{0.0, 1.0}, 0.0, 1.0, 1.0, false, {}, {}};
+    const auto tickSet = QAccelPlot::TickSet{{0.0, 1.0}, 0.0, 1.0, 1.0, false, {}};
 
     QCOMPARE(dateTime.formatTicks(tickSet).labels, (QStringList{QStringLiteral("000"), QStringLiteral("001")}));
     QCOMPARE(text.formatTicks(tickSet).labels, (QStringList{QStringLiteral("a"), QStringLiteral("b")}));

@@ -5,6 +5,7 @@
 #include "QAccelPlot/formatters/UnitTickLabelFormatter.hpp"
 #include "QAccelPlot/QAccelPlotLogging.hpp"
 #include "QAccelPlot/formatters/internal/NumericLabel.hpp"
+#include "QAccelPlot/formatters/internal/TickLabelStep.hpp"
 #include "QAccelPlot/formatters/internal/UnitPrefix.hpp"
 
 #include <QJSEngine>
@@ -176,8 +177,8 @@ TickSetLabels UnitTickLabelFormatter::doFormatTicks(const TickSet& tickSet) cons
     result.labels.reserve(tickSet.values.size());
     for (auto i = qsizetype{0}; i < tickSet.values.size(); ++i) {
         const auto prefixedValue = Internal::toPrefix(tickSet.values.at(i), prefix);
-        const auto number
-            = tickSet.isPowerOfTen(i) ? formatLogTick(prefixedValue) : formatTick(prefixedValue, Internal::toPrefix(tickSet.resolution(i), prefix));
+        const auto number = tickSet.isPowerOfTen(i) ? formatLogTick(prefixedValue)
+                                                    : formatTick(prefixedValue, Internal::toPrefix(Internal::tickLabelStep(tickSet, i), prefix));
         result.labels.append(onTickLabels ? withUnit(number, prefixedUnit) : number);
     }
     return result;
@@ -230,10 +231,10 @@ TickSetLabels UnitTickLabelFormatter::perTickLabels(const TickSet& tickSet) cons
     result.labels.reserve(tickSet.values.size());
     for (auto i = qsizetype{0}; i < tickSet.values.size(); ++i) {
         const auto value = tickSet.values.at(i);
-        const auto resolution = tickSet.resolution(i);
-        const auto prefix = ownPrefix(value, resolution);
+        const auto step = Internal::tickLabelStep(tickSet, i);
+        const auto prefix = ownPrefix(value, step);
         const auto prefixedValue = Internal::toPrefix(value, prefix);
-        const auto number = formatTick(prefixedValue, Internal::toPrefix(resolution, prefix));
+        const auto number = formatTick(prefixedValue, Internal::toPrefix(step, prefix));
         result.labels.append(withUnit(number, prefix.symbol + unit_));
     }
     return result;

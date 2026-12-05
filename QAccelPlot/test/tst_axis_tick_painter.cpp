@@ -368,12 +368,10 @@ private slots:
     void computeTicks_degenerateViewportIsEmpty();
     void computeTicks_formatterSeesLinearTickSet();
     void computeTicks_formatterSeesLogTickSet();
-    void computeTicks_roundTicksResolveToTheStep();
-    void computeTicks_logRoundTicksResolveToTheirValue();
     void computeTicks_carriesFormatterLabelsAndUnitText();
     void computeTicks_boundsLabelTheViewportBounds_data();
     void computeTicks_boundsLabelTheViewportBounds();
-    void computeTicks_boundsResolveToThreeDigitsOfTheSpan();
+    void computeTicks_boundsAreMarkedInTheTickSet();
     void computeTicks_boundLabelsFollowPinnedDecimals();
     void computeTicks_logBoundsLabelThreeDigitsOfTheirOwnValue_data();
     void computeTicks_logBoundsLabelThreeDigitsOfTheirOwnValue();
@@ -1158,31 +1156,6 @@ void TestAxisTickPainter::computeTicks_formatterSeesLogTickSet()
     QCOMPARE(tickSet.logScale, true);
 }
 
-void TestAxisTickPainter::computeTicks_roundTicksResolveToTheStep()
-{
-    auto formatter = TickSetRecordingFormatter{};
-    auto ticker = QAccelPlot::AxisTicker{};
-    ticker.setTickCount(4);
-    ticker.setTickLabelFormatter(&formatter);
-
-    QAccelPlot::AxisTickPainter::computeTicks(-1.0, 7.0, false, &ticker);
-
-    QCOMPARE(formatter.tickSets.size(), 1);
-    QCOMPARE(formatter.tickSets.first().resolutions, (QList<qreal>{2.0, 2.0, 2.0, 2.0}));
-}
-
-void TestAxisTickPainter::computeTicks_logRoundTicksResolveToTheirValue()
-{
-    auto formatter = TickSetRecordingFormatter{};
-    auto ticker = QAccelPlot::AxisTicker{};
-    ticker.setTickLabelFormatter(&formatter);
-
-    QAccelPlot::AxisTickPainter::computeTicks(500.0, 0.5, true, &ticker);
-
-    QCOMPARE(formatter.tickSets.size(), 1);
-    QCOMPARE(formatter.tickSets.first().resolutions, (QList<qreal>{1.0, 10.0, 100.0}));
-}
-
 void TestAxisTickPainter::computeTicks_carriesFormatterLabelsAndUnitText()
 {
     auto formatter = TickSetRecordingFormatter{};
@@ -1230,7 +1203,7 @@ void TestAxisTickPainter::computeTicks_boundsLabelTheViewportBounds()
     QVERIFY(ticks.subtickValues.isEmpty());
 }
 
-void TestAxisTickPainter::computeTicks_boundsResolveToThreeDigitsOfTheSpan()
+void TestAxisTickPainter::computeTicks_boundsAreMarkedInTheTickSet()
 {
     auto formatter = TickSetRecordingFormatter{};
     auto ticker = QAccelPlot::AxisTicker{};
@@ -1242,7 +1215,7 @@ void TestAxisTickPainter::computeTicks_boundsResolveToThreeDigitsOfTheSpan()
     QCOMPARE(formatter.tickSets.size(), 1);
     const auto& tickSet = formatter.tickSets.first();
     QCOMPARE(tickSet.values, (QList<qreal>{-2.0, 7.5}));
-    QCOMPARE(tickSet.resolutions, (QList<qreal>{0.01, 0.01}));
+    QCOMPARE(tickSet.bounds, (QList<bool>{true, true}));
 }
 
 void TestAxisTickPainter::computeTicks_boundLabelsFollowPinnedDecimals()
@@ -1311,7 +1284,7 @@ void TestAxisTickPainter::computeTicks_roundValuesAndBoundsAddTheBoundsToTheRoun
 
     QCOMPARE(tickValues(round).size(), 4);
     QCOMPARE(tickValues(ticks), QList<qreal>{-0.137} + tickValues(round) + QList<qreal>{0.663});
-    QCOMPARE(tickLabels(ticks), (QStringList{"-0.137", "0.0", "0.2", "0.4", "0.6", "0.663"}));
+    QCOMPARE(tickLabels(ticks), (QStringList{"-0.137", "0.000", "0.200", "0.400", "0.600", "0.663"}));
     QCOMPARE(boundFlags(ticks), (QList<bool>{true, false, false, false, false, true}));
     QCOMPARE(ticks.subtickValues, round.subtickValues);
     QVERIFY(!ticks.subtickValues.isEmpty());
@@ -1326,7 +1299,7 @@ void TestAxisTickPainter::computeTicks_roundTickAtABoundMergesIntoTheBound()
     const auto ticks = QAccelPlot::AxisTickPainter::computeTicks(0.0, 1.0, false, &ticker);
 
     QCOMPARE(tickValues(ticks), (QList<qreal>{0.0, 0.5, 1.0}));
-    QCOMPARE(tickLabels(ticks), (QStringList{"0.00", "0.5", "1.00"}));
+    QCOMPARE(tickLabels(ticks), (QStringList{"0.00", "0.50", "1.00"}));
     QCOMPARE(boundFlags(ticks), (QList<bool>{true, false, true}));
 }
 

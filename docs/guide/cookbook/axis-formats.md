@@ -149,10 +149,10 @@ round values. On a logarithmic axis each bound label is a plain number with at
 least three significant digits of its own value, such as `0.0132`, `45.7`, and
 `4573`, so a low bound several decades down is not rounded to zero.
 
-With `RoundValuesAndBounds`, round labels keep the decimals of the tick step
-while bound labels keep their finer resolution, as in
-`-0.137 | 0.0 0.2 0.4 0.6 | 0.663`; a pinned `decimals` applies to both. Decades
-on a logarithmic axis stay powers of ten. A round tick exactly at a bound
+With `RoundValuesAndBounds` on a linear axis, round labels take the decimals
+of the bound labels, as in `-0.137 | 0.000 0.200 0.400 0.600 | 0.663`; a pinned
+`decimals` applies to all labels. Decades on a logarithmic axis stay powers of
+ten. A round tick exactly at a bound
 merges into the bound tick, and a round label that would overlap a bound label
 is hidden while its mark stays.
 

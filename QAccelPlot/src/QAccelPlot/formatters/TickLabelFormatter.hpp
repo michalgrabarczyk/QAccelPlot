@@ -14,6 +14,13 @@ namespace QAccelPlot {
 
 /// \brief The visible major ticks of one axis viewport, passed to \c TickLabelFormatter::formatTicks().
 struct TickSet {
+    /// \brief Returns whether the value at \a index is a bound tick.
+    bool isBound(qsizetype index) const;
+
+    /// \brief Returns whether the value at \a index is labeled as a power of ten: a round-value tick on a logarithmic
+    /// scale.
+    bool isPowerOfTen(qsizetype index) const;
+
     QList<qreal> values;    ///< \brief Data-space values of the visible major ticks, in ascending order.
     qreal viewportMin{0.0}; ///< \brief Lower bound of the visible range.
     qreal viewportMax{0.0}; ///< \brief Upper bound of the visible range.
@@ -22,28 +29,12 @@ struct TickSet {
     ///
     /// Bound ticks, marked in \c bounds, are plain numbers on either scale.
     bool logScale{false};
-    /// \brief Resolution of each value, in the same order as \c values: the smallest difference its label must show.
-    ///
-    /// Round-value ticks on a linear axis resolve to \c step; on a logarithmic axis, each tick resolves to its own value.
-    /// May be empty in a tick set built by hand; \c resolution() then falls back to those defaults.
-    QList<qreal> resolutions;
     /// \brief Whether each value is a bound tick, at a viewport bound, in the same order as \c values.
     ///
-    /// May be empty or shorter than \c values; a missing entry is a round-value tick.
+    /// May be empty or shorter than \c values; a missing entry is a round-value tick. On a linear axis with bound ticks,
+    /// all labels share one step, finer than \c step: a thousandth of the visible span, rounded up to a power of ten.
+    /// On a logarithmic axis, each bound label shows at least three significant digits of its own value.
     QList<bool> bounds;
-
-    /// \brief Returns the resolution of the value at \a index.
-    ///
-    /// Returns the entry of \c resolutions when there is one, otherwise \c step on a linear scale and the value itself
-    /// on a logarithmic scale.
-    qreal resolution(qsizetype index) const;
-
-    /// \brief Returns whether the value at \a index is a bound tick.
-    bool isBound(qsizetype index) const;
-
-    /// \brief Returns whether the value at \a index is labeled as a power of ten: a round-value tick on a logarithmic
-    /// scale.
-    bool isPowerOfTen(qsizetype index) const;
 };
 
 /// \brief What a formatter decided for a whole \c TickSet that a single value formatted later must follow.
@@ -73,7 +64,7 @@ class TickLabelFormatter : public QObject {
 
     /// \brief Optional JavaScript callback \c function(value, tickStep) that overrides \c doFormat().
     ///
-    /// For a bound tick, \c tickStep is the bound's own resolution, finer than the round-tick step.
+    /// With bound ticks, \c tickStep is finer than the round-tick step; see \c TickSet::bounds.
     Q_PROPERTY(QJSValue tickLabel READ tickLabel WRITE setTickLabel NOTIFY tickLabelChanged)
     /// \brief Number of decimal places of the tick labels, counted in the displayed unit. Default: automatic,
     /// matched to the tick step.
@@ -153,7 +144,7 @@ protected:
     /// \brief Subclass entry point for a whole tick set — returns its tick labels and unit text.
     ///
     /// Override to decide something once for all visible major ticks, such as a shared unit prefix. The default
-    /// implementation labels each tick with \c formatTick() at the tick's \c TickSet::resolution(), or
+    /// implementation labels each tick with \c formatTick() at the step described in \c TickSet::bounds, or
     /// \c formatLogTick() when \c TickSet::isPowerOfTen(), and returns no unit text.
     virtual TickSetLabels doFormatTicks(const TickSet& tickSet) const;
 
@@ -162,7 +153,7 @@ protected:
     /// The default implementation returns \c format(value, resolution) and ignores \a tickSetFormat.
     virtual QString doFormatValue(qreal value, qreal resolution, const TickSetFormat& tickSetFormat) const;
 
-    /// \brief Returns the label for a major tick at \a value with \a tickStep, the tick's resolution.
+    /// \brief Returns the label for a major tick at \a value with \a tickStep, the step its label resolves to.
     ///
     /// Labels every major tick except a power of ten on a logarithmic axis: linear round ticks and bound ticks
     /// on either scale.
