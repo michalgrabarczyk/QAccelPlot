@@ -26,7 +26,7 @@
     </tr>
     <tr>
       <th scope="row">Date:</th>
-      <td>2026-12-05 21:40:05</td>
+      <td>2026-12-06 13:15:25</td>
     </tr>
   </table>
 </div>
@@ -5593,7 +5593,7 @@
         </details>
       </td>
       <td class="linecount coveredLine">108</td>
-      <td class="src coveredLine"><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">input</span><span class="p">.</span><span class="n">precise</span><span class="p">)</span><span class="w"> </span><span class="p">{</span></td>
+      <td class="src coveredLine"><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">input</span><span class="p">.</span><span class="n">isDouble</span><span class="p">)</span><span class="w"> </span><span class="p">{</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l584" href="#l584">584</a></td>
@@ -6561,7 +6561,7 @@
         </details>
       </td>
       <td class="linecount partialCoveredLine">161</td>
-      <td class="src partialCoveredLine"><span class="w">    </span><span class="n">dataPoints</span><span class="p">().</span><span class="n">setPrecise</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">data</span><span class="p">),</span><span class="w"> </span><span class="n">barCount</span><span class="p">);</span></td>
+      <td class="src partialCoveredLine"><span class="w">    </span><span class="n">dataPoints</span><span class="p">().</span><span class="n">setDouble</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">data</span><span class="p">),</span><span class="w"> </span><span class="n">barCount</span><span class="p">);</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l693" href="#l693">693</a></td>
@@ -7372,7 +7372,7 @@
         </details>
       </td>
       <td class="linecount coveredLine">57</td>
-      <td class="src coveredLine"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">bars</span><span class="p">.</span><span class="n">precise</span><span class="p">)</span><span class="w"> </span><span class="p">{</span></td>
+      <td class="src coveredLine"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">bars</span><span class="p">.</span><span class="n">doubles</span><span class="p">)</span><span class="w"> </span><span class="p">{</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l787" href="#l787">787</a></td>
@@ -7386,7 +7386,7 @@
         </details>
       </td>
       <td class="linecount partialCoveredLine">94</td>
-      <td class="src partialCoveredLine"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="p">(</span><span class="n">bars</span><span class="p">.</span><span class="n">precise</span><span class="p">,</span><span class="w"> </span><span class="n">bars</span><span class="p">.</span><span class="n">precise</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">size</span><span class="p">);</span></td>
+      <td class="src partialCoveredLine"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="p">(</span><span class="n">bars</span><span class="p">.</span><span class="n">doubles</span><span class="p">,</span><span class="w"> </span><span class="n">bars</span><span class="p">.</span><span class="n">doubles</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">size</span><span class="p">);</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l788" href="#l788">788</a></td>
@@ -7535,7 +7535,7 @@
         </details>
       </td>
       <td class="linecount partialCoveredLine">9</td>
-      <td class="src partialCoveredLine"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">Bars</span><span class="p">{</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="p">(</span><span class="n">drawn</span><span class="p">.</span><span class="n">precise</span><span class="p">,</span><span class="w"> </span><span class="n">drawn</span><span class="p">.</span><span class="n">precise</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">size</span><span class="p">),</span><span class="w"> </span><span class="n">transitionCategories_</span><span class="p">,</span><span class="w"> </span><span class="n">transitionUncategorized_</span><span class="p">,</span><span class="w"> </span><span class="n">drawn</span><span class="p">.</span><span class="n">count</span><span class="p">,</span><span class="w"> </span><span class="n">drawn</span><span class="p">.</span><span class="n">stride</span><span class="p">};</span></td>
+      <td class="src partialCoveredLine"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">Bars</span><span class="p">{</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="p">(</span><span class="n">drawn</span><span class="p">.</span><span class="n">doubles</span><span class="p">,</span><span class="w"> </span><span class="n">drawn</span><span class="p">.</span><span class="n">doubles</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">size</span><span class="p">),</span><span class="w"> </span><span class="n">transitionCategories_</span><span class="p">,</span><span class="w"> </span><span class="n">transitionUncategorized_</span><span class="p">,</span><span class="w"> </span><span class="n">drawn</span><span class="p">.</span><span class="n">count</span><span class="p">,</span><span class="w"> </span><span class="n">drawn</span><span class="p">.</span><span class="n">stride</span><span class="p">};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l800" href="#l800">800</a></td>
