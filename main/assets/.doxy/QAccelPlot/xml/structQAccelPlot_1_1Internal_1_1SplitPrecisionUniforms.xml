@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structQAccelPlot_1_1Internal_1_1SplitPrecisionUniforms" kind="struct" language="C++" prot="public">
+    <compoundname>QAccelPlot::Internal::SplitPrecisionUniforms</compoundname>
+    <includes local="no">SplitValueRangeUniforms.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1SplitPrecisionUniforms_1aa51239ddafe5281af32b2c0e0129154c" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int QAccelPlot::Internal::SplitPrecisionUniforms::splitValues</definition>
+        <argsstring></argsstring>
+        <name>splitValues</name>
+        <qualifiedname>QAccelPlot::Internal::SplitPrecisionUniforms::splitValues</qualifiedname>
+        <briefdescription>
+<para>1 when each value takes a high and a low float, 0 for one float. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/materials/internal/SplitValueRangeUniforms.hpp" line="21" column="9" bodyfile="QAccelPlot/src/QAccelPlot/materials/internal/SplitValueRangeUniforms.hpp" bodystart="21" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1SplitPrecisionUniforms_1a20340cb6831301c43b3dfe810d61632f" prot="public" static="no" mutable="no">
+        <type>float</type>
+        <definition>float QAccelPlot::Internal::SplitPrecisionUniforms::splitPrecisionOne</definition>
+        <argsstring></argsstring>
+        <name>splitPrecisionOne</name>
+        <qualifiedname>QAccelPlot::Internal::SplitPrecisionUniforms::splitPrecisionOne</qualifiedname>
+        <briefdescription>
+<para>Always 1.0, see split_precision.glsl. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/materials/internal/SplitValueRangeUniforms.hpp" line="22" column="11" bodyfile="QAccelPlot/src/QAccelPlot/materials/internal/SplitValueRangeUniforms.hpp" bodystart="22" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>The std140 uniform members <computeroutput>splitValues</computeroutput> and <computeroutput>splitPrecisionOne</computeroutput>, at a 4-byte aligned offset. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="QAccelPlot/src/QAccelPlot/materials/internal/SplitValueRangeUniforms.hpp" line="20" column="1" bodyfile="QAccelPlot/src/QAccelPlot/materials/internal/SplitValueRangeUniforms.hpp" bodystart="20" bodyend="23"/>
+    <listofallmembers>
+      <member refid="structQAccelPlot_1_1Internal_1_1SplitPrecisionUniforms_1a20340cb6831301c43b3dfe810d61632f" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::SplitPrecisionUniforms</scope><name>splitPrecisionOne</name></member>
+      <member refid="structQAccelPlot_1_1Internal_1_1SplitPrecisionUniforms_1aa51239ddafe5281af32b2c0e0129154c" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::SplitPrecisionUniforms</scope><name>splitValues</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

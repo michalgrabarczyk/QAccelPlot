@@ -1516,10 +1516,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#variable-precise" class="md-nav__link">
+  <a href="#variable-isdouble" class="md-nav__link">
     <span class="md-ellipsis">
       
-        variable precise
+        variable isDouble
       
     </span>
   </a>
@@ -1612,7 +1612,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">std::vector&lt; double &gt;</td>
-<td style="text-align: left;"><a href="#variable-doubles"><strong>doubles</strong></a>  <br><em>Moved double values, when</em> <code>precise</code> <em>is set and</em><code>doubleArray</code> <em>is null.</em></td>
+<td style="text-align: left;"><a href="#variable-doubles"><strong>doubles</strong></a>  <br><em>Moved double values, when</em> <code>isDouble</code> <em>is set and</em><code>doubleArray</code> <em>is null.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">const float *</td>
@@ -1620,11 +1620,11 @@
 </tr>
 <tr>
 <td style="text-align: right;">std::vector&lt; float &gt;</td>
-<td style="text-align: left;"><a href="#variable-floats"><strong>floats</strong></a>  <br><em>Moved float values, when</em> <code>precise</code> <em>is not set and</em><code>floatArray</code> <em>is null.</em></td>
+<td style="text-align: left;"><a href="#variable-floats"><strong>floats</strong></a>  <br><em>Moved float values, when</em> <code>isDouble</code> <em>is not set and</em><code>floatArray</code> <em>is null.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">bool</td>
-<td style="text-align: left;"><a href="#variable-precise"><strong>precise</strong></a>   = <code>{true}</code><br><em>Whether the values are doubles.</em></td>
+<td style="text-align: left;"><a href="#variable-isdouble"><strong>isDouble</strong></a>   = <code>{true}</code><br><em>Whether the values are doubles.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">int</td>
@@ -1663,7 +1663,7 @@
 <hr>
 
 <h3 id="variable-doubles">variable doubles<a class="headerlink" href="#variable-doubles" title="Permanent link">&para;</a></h3>
-<p><em>Moved double values, when</em> <code>precise</code> <em>is set and</em><code>doubleArray</code> <em>is null.</em>
+<p><em>Moved double values, when</em> <code>isDouble</code> <em>is set and</em><code>doubleArray</code> <em>is null.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PlotSeries</span><span class="o">::</span><span class="n">DataPointInput</span><span class="o">::</span><span class="n">doubles</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
@@ -1675,14 +1675,14 @@
 <hr>
 
 <h3 id="variable-floats">variable floats<a class="headerlink" href="#variable-floats" title="Permanent link">&para;</a></h3>
-<p><em>Moved float values, when</em> <code>precise</code> <em>is not set and</em><code>floatArray</code> <em>is null.</em>
+<p><em>Moved float values, when</em> <code>isDouble</code> <em>is not set and</em><code>floatArray</code> <em>is null.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PlotSeries</span><span class="o">::</span><span class="n">DataPointInput</span><span class="o">::</span><span class="n">floats</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
-<h3 id="variable-precise">variable precise<a class="headerlink" href="#variable-precise" title="Permanent link">&para;</a></h3>
+<h3 id="variable-isdouble">variable isDouble<a class="headerlink" href="#variable-isdouble" title="Permanent link">&para;</a></h3>
 <p><em>Whether the values are doubles.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PlotSeries</span><span class="o">::</span><span class="n">DataPointInput</span><span class="o">::</span><span class="n">precise</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PlotSeries</span><span class="o">::</span><span class="n">DataPointInput</span><span class="o">::</span><span class="n">isDouble</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 

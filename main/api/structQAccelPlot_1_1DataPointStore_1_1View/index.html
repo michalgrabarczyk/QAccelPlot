@@ -1472,10 +1472,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#variable-floats" class="md-nav__link">
+  <a href="#variable-doubles" class="md-nav__link">
     <span class="md-ellipsis">
       
-        variable floats
+        variable doubles
       
     </span>
   </a>
@@ -1483,10 +1483,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#variable-precise" class="md-nav__link">
+  <a href="#variable-floats" class="md-nav__link">
     <span class="md-ellipsis">
       
-        variable precise
+        variable floats
       
     </span>
   </a>
@@ -1556,7 +1556,7 @@
 
 <h1 id="struct-qaccelplotdatapointstoreview">Struct QAccelPlot::DataPointStore::View<a class="headerlink" href="#struct-qaccelplotdatapointstoreview" title="Permanent link">&para;</a></h1>
 <p><a href="../annotated/"><strong>ClassList</strong></a> <strong>&gt;</strong> <a href="../namespaceQAccelPlot/"><strong>QAccelPlot</strong></a> <strong>&gt;</strong> <a href="../classQAccelPlot_1_1DataPointStore/"><strong>DataPointStore</strong></a> <strong>&gt;</strong> <a href="./"><strong>View</strong></a></p>
-<p><em>Read-only view over interleaved data points in float or double precision.</em> <a href="#detailed-description">More...</a></p>
+<p><em>Read-only view over interleaved data points stored as doubles or as floats.</em> <a href="#detailed-description">More...</a></p>
 <ul>
 <li><code>#include &lt;DataPointStore.hpp&gt;</code></li>
 </ul>
@@ -1574,12 +1574,12 @@
 <td style="text-align: left;"><a href="#variable-count"><strong>count</strong></a>   = <code>{0}</code><br><em>Number of data points.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">const float *</td>
-<td style="text-align: left;"><a href="#variable-floats"><strong>floats</strong></a>   = <code>{nullptr}</code><br><em>Float data points, or</em> <code>nullptr</code> <em>when</em><code>precise</code> <em>is set.</em></td>
+<td style="text-align: right;">const double *</td>
+<td style="text-align: left;"><a href="#variable-doubles"><strong>doubles</strong></a>   = <code>{nullptr}</code><br><em>Double data points, or</em> <code>nullptr</code> <em>when</em><code>floats</code> <em>is set.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">const double *</td>
-<td style="text-align: left;"><a href="#variable-precise"><strong>precise</strong></a>   = <code>{nullptr}</code><br><em>Double data points, or</em> <code>nullptr</code> <em>when</em><code>floats</code> <em>is set.</em></td>
+<td style="text-align: right;">const float *</td>
+<td style="text-align: left;"><a href="#variable-floats"><strong>floats</strong></a>   = <code>{nullptr}</code><br><em>Float data points, or</em> <code>nullptr</code> <em>when</em><code>doubles</code> <em>is set.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">int</td>
@@ -1611,15 +1611,15 @@
 </code></pre></div></p>
 <hr>
 
-<h3 id="variable-floats">variable floats<a class="headerlink" href="#variable-floats" title="Permanent link">&para;</a></h3>
-<p><em>Float data points, or</em> <code>nullptr</code> <em>when</em><code>precise</code> <em>is set.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="o">*</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">View</span><span class="o">::</span><span class="n">floats</span><span class="p">;</span>
+<h3 id="variable-doubles">variable doubles<a class="headerlink" href="#variable-doubles" title="Permanent link">&para;</a></h3>
+<p><em>Double data points, or</em> <code>nullptr</code> <em>when</em><code>floats</code> <em>is set.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="o">*</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">View</span><span class="o">::</span><span class="n">doubles</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
-<h3 id="variable-precise">variable precise<a class="headerlink" href="#variable-precise" title="Permanent link">&para;</a></h3>
-<p><em>Double data points, or</em> <code>nullptr</code> <em>when</em><code>floats</code> <em>is set.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="o">*</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">View</span><span class="o">::</span><span class="n">precise</span><span class="p">;</span>
+<h3 id="variable-floats">variable floats<a class="headerlink" href="#variable-floats" title="Permanent link">&para;</a></h3>
+<p><em>Float data points, or</em> <code>nullptr</code> <em>when</em><code>doubles</code> <em>is set.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="o">*</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">View</span><span class="o">::</span><span class="n">floats</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 

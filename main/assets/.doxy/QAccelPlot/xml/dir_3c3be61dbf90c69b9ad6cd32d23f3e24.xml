@@ -8,6 +8,7 @@
     <innerfile refid="GlowUniforms_8hpp">GlowUniforms.hpp</innerfile>
     <innerfile refid="ItemOpacityUniforms_8hpp">ItemOpacityUniforms.hpp</innerfile>
     <innerfile refid="RectUniforms_8hpp">RectUniforms.hpp</innerfile>
+    <innerfile refid="SplitValueRangeUniforms_8hpp">SplitValueRangeUniforms.hpp</innerfile>
     <briefdescription>
     </briefdescription>
     <detaileddescription>

@@ -39,11 +39,10 @@ _Holds the data points of one series and derives everything that depends only on
 
 | Type | Name |
 | ---: | :--- |
-| struct | [**AttributeView**](structQAccelPlot_1_1DataPointStore_1_1AttributeView.md) <br>_Read-only view over the float attributes of the stored data points._  |
 | struct | [**DimensionState**](structQAccelPlot_1_1DataPointStore_1_1DimensionState.md) <br>_Scale and viewport of one dimension, as its axis currently shows it._  |
 | struct | [**Layout**](structQAccelPlot_1_1DataPointStore_1_1Layout.md) <br>_Shape of a data point._  |
 | struct | [**Ranges**](structQAccelPlot_1_1DataPointStore_1_1Ranges.md) <br>[_**Ranges**_](structQAccelPlot_1_1DataPointStore_1_1Ranges.md) _in both dimensions; a dimension without a valid coordinate has none._ |
-| struct | [**View**](structQAccelPlot_1_1DataPointStore_1_1View.md) <br>_Read-only view over interleaved data points in float or double precision._  |
+| struct | [**View**](structQAccelPlot_1_1DataPointStore_1_1View.md) <br>_Read-only view over interleaved data points stored as doubles or as floats._  |
 
 
 ## Public Types
@@ -78,10 +77,10 @@ _Holds the data points of one series and derives everything that depends only on
 | ---: | :--- |
 |   | [**DataPointStore**](#function-datapointstore) ([**Layout**](structQAccelPlot_1_1DataPointStore_1_1Layout.md) layout) <br>_Creates an empty store whose data points have_ _layout_ _._ |
 |  void | [**append**](#function-append) (const double \* coordinates) <br>_Appends one double data point of_ `columnCount()` _coordinates; promotes float data first._ |
+|  void | [**assignDouble**](#function-assigndouble) (const double \* coordinates, int count) <br>_Replaces the data points with_ _count_ _double data points copied from__coordinates_ _._ |
 |  void | [**assignFloat**](#function-assignfloat) (const float \* coordinates, int count) <br>_Replaces the data points with_ _count_ _float data points copied from__coordinates_ _, reusing the allocation._ |
-|  void | [**assignPrecise**](#function-assignprecise) (const double \* coordinates, int count) <br>_Replaces the data points with_ _count_ _double data points copied from__coordinates_ _._ |
-|  float | [**attribute**](#function-attribute) (int index, int which=0) noexcept const<br>_Returns attribute_ _which_ _of data point__index_ _; NaN without attributes._ |
-|  [**AttributeView**](structQAccelPlot_1_1DataPointStore_1_1AttributeView.md) | [**attributes**](#function-attributes) () noexcept const<br>_Returns the stored float attributes._  |
+|  double | [**attribute**](#function-attribute) (int index, int which=0) noexcept const<br>_Returns attribute_ _which_ _of data point__index_ _without narrowing it; NaN without attributes._ |
+|  [**Internal::NumberView**](structQAccelPlot_1_1Internal_1_1NumberView.md) | [**attributes**](#function-attributes) () noexcept const<br>_Returns the stored attributes: doubles for double data points, floats for float ones; empty without attributes._  |
 |  const std::vector&lt; int &gt; & | [**categories**](#function-categories) () noexcept const<br>_Returns the stored categories: empty, or one per data point, -1 for those without a category._  |
 |  std::optional&lt; int &gt; | [**category**](#function-category) (int index) noexcept const<br>_Returns the category of data point_ _index_ _, or_`std::nullopt` _when it has none._ |
 |  void | [**clear**](#function-clear) () <br>_Removes all data points, attributes, and categories._  |
@@ -89,14 +88,15 @@ _Holds the data points of one series and derives everything that depends only on
 |  void | [**clearDrawn**](#function-cleardrawn) () <br>_Draws the stored data points again._  |
 |  int | [**columnCount**](#function-columncount) () noexcept const<br>_Returns the number of coordinate columns per data point._  |
 |  int | [**count**](#function-count) () noexcept const<br>_Returns the number of data points._  |
+|  int | [**dataPointStride**](#function-datapointstride) () noexcept const<br>_Returns the values per stored or drawn data point: its coordinates, then its attributes._  |
 |  const [**DimensionState**](structQAccelPlot_1_1DataPointStore_1_1DimensionState.md) & | [**dimensionState**](#function-dimensionstate) ([**Dimension**](classQAccelPlot_1_1DataPointStore.md#enum-dimension) dimension) noexcept const<br>_Returns the scale and viewport last given for_ _dimension_ _._ |
 |  [**View**](structQAccelPlot_1_1DataPointStore_1_1View.md) | [**drawnView**](#function-drawnview) () const<br>_Returns the data points that are drawn: the drawn ones, or the stored ones._  |
-|  bool | [**hasAttributes**](#function-hasattributes) () noexcept const<br>_Returns whether the data points carry float attributes._  |
+|  bool | [**hasAttributes**](#function-hasattributes) () noexcept const<br>_Returns whether the data points carry attributes._  |
 |  bool | [**hasCategories**](#function-hascategories) () noexcept const<br>_Returns whether the data points carry categories._  |
 |  bool | [**hasDrawn**](#function-hasdrawn) () noexcept const<br>_Returns whether drawn data points replace the stored ones._  |
-|  bool | [**isPrecise**](#function-isprecise) () noexcept const<br>_Returns whether the data points are stored as doubles._  |
+|  bool | [**isDouble**](#function-isdouble) () noexcept const<br>_Returns whether the data points are stored as doubles._  |
 |  const [**Layout**](structQAccelPlot_1_1DataPointStore_1_1Layout.md) & | [**layout**](#function-layout) () noexcept const<br>_Returns the data point layout._  |
-|  void | [**promoteToPrecise**](#function-promotetoprecise) () <br>_Converts float data points to double, so later updates keep their precision. Does nothing for double data._  |
+|  void | [**promoteToDouble**](#function-promotetodouble) () <br>_Converts float data points to double, so later updates keep their precision. Does nothing for double data._  |
 |  [**Ranges**](structQAccelPlot_1_1DataPointStore_1_1Ranges.md) | [**ranges**](#function-ranges) (bool logScaleX, bool logScaleY, int first=0, int last=-1) const<br>_Returns the ranges of data points [_ _first_ _,__last_ _) under the layout's range rule._ |
 |  void | [**remapColumns**](#function-remapcolumns) (std::vector&lt; [**Dimension**](classQAccelPlot_1_1DataPointStore.md#enum-dimension) &gt; columns) <br>_Ties the coordinate columns to_ _columns_ _, one dimension per column, keeping the data points._ |
 |  int | [**renderCount**](#function-rendercount) () const<br>_Returns the number of data points in the render data._  |
@@ -109,16 +109,17 @@ _Holds the data points of one series and derives everything that depends only on
 |  [**Ranges**](structQAccelPlot_1_1DataPointStore_1_1Ranges.md) | [**renderedRanges**](#function-renderedranges) (bool logScaleX, bool logScaleY, int first=0, int last=-1) const<br>_Returns the ranges of data points [_ _first_ _,__last_ _) of_`renderedView()` _under the layout's range rule._ |
 |  [**View**](structQAccelPlot_1_1DataPointStore_1_1View.md) | [**renderedView**](#function-renderedview) () const<br>_Returns the data points the render data is built from:_ `drawnView()` _, without the invalid data points when_`skipInvalid()` _is set._ |
 |  void | [**replace**](#function-replace) (int index, const double \* coordinates) <br>_Replaces the coordinates of data point_ _index_ _with_`columnCount()` _doubles; promotes float data first._ |
-|  void | [**setAttributes**](#function-setattributes) (std::vector&lt; float &gt; && attributes) <br>_Replaces the float attributes: empty, or_ `attributeCount` _floats per data point._ |
+|  void | [**setAttributes**](#function-setattributes) (std::vector&lt; double &gt; && attributes) <br>_Replaces the attributes: empty, or_ `attributeCount` _doubles per data point._ |
 |  void | [**setCategories**](#function-setcategories) (std::vector&lt; int &gt; && categories, std::vector&lt; bool &gt; && uncategorized={}) <br>_Replaces the categories: empty, or one per data point._  |
 |  void | [**setCategory**](#function-setcategory) (int index, int category) <br>_Sets the category of data point_ _index_ _to__category_ _; the others have none when there were no categories._ |
 |  void | [**setDimensionState**](#function-setdimensionstate) ([**Dimension**](classQAccelPlot_1_1DataPointStore.md#enum-dimension) dimension, const [**DimensionState**](structQAccelPlot_1_1DataPointStore_1_1DimensionState.md) & state) <br>_Updates the scale and viewport of_ _dimension_ _._ |
+|  void | [**setDouble**](#function-setdouble) (std::vector&lt; double &gt; && coordinates, int count, std::vector&lt; double &gt; && attributes={}) <br>_Replaces the data points with_ _count_ _double data points moved from__coordinates_ _._ |
 |  std::vector&lt; double &gt; | [**setDrawn**](#function-setdrawn) (std::vector&lt; double &gt; && dataPoints, int count) <br>_Draws_ _count_ _data points moved from__dataPoints_ _instead of the stored ones._ |
 |  void | [**setFloat**](#function-setfloat) (std::vector&lt; float &gt; && coordinates, int count, std::vector&lt; float &gt; && attributes={}) <br>_Replaces the data points with_ _count_ _float data points moved from__coordinates_ _._ |
 |  void | [**setLayout**](#function-setlayout) ([**Layout**](structQAccelPlot_1_1DataPointStore_1_1Layout.md) layout) <br>_Clears the store and switches to_ _layout_ _._ |
-|  void | [**setPrecise**](#function-setprecise) (std::vector&lt; double &gt; && coordinates, int count, std::vector&lt; float &gt; && attributes={}) <br>_Replaces the data points with_ _count_ _double data points moved from__coordinates_ _._ |
 |  void | [**setSkipInvalid**](#function-setskipinvalid) (bool skip) <br>_Leaves invalid data points out of the render data and_ `renderedView()` _._ |
 |  bool | [**skipInvalid**](#function-skipinvalid) () noexcept const<br>_Returns whether invalid data points are left out of the render data._  |
+|  bool | [**splitsAttributes**](#function-splitsattributes) () noexcept const<br>_Returns whether the render data holds each attribute as a split-precision high and low float._  |
 |  const std::vector&lt; bool &gt; & | [**uncategorized**](#function-uncategorized) () noexcept const<br>_Returns the flags of the data points without a category: empty, or one per data point._  |
 |  double | [**value**](#function-value) (int index, int column) noexcept const<br>_Returns coordinate_ _column_ _of stored data point__index_ _._ |
 |  [**View**](structQAccelPlot_1_1DataPointStore_1_1View.md) | [**view**](#function-view) () noexcept const<br>_Returns the stored data points._  |
@@ -153,12 +154,12 @@ _Holds the data points of one series and derives everything that depends only on
 ## Detailed Description
 
 
-A data point is a fixed number of coordinate columns, each tied to the X or Y dimension, plus optional float attributes and an optional integer category. The store keeps the coordinates at the precision they were given in and derives:
+A data point is a fixed number of coordinate columns, each tied to the X or Y dimension, plus optional attributes and an optional integer category. The store keeps the coordinates and the attributes at the precision they were given in and derives:
 
 
 
 * the ranges of the valid coordinates under one of three range rules;
-* the float render data uploaded to the GPU. Float input is its own render data. Double input is uploaded relative to a render origin per dimension, which moves to the viewport center when the viewport gets too far from it. Logarithmic dimensions are never shifted.
+* the float render data uploaded to the GPU. Float input is its own render data. Double input is uploaded relative to a render origin per dimension, which moves to the viewport center when the viewport gets too far from it. Logarithmic dimensions are never shifted. Double attributes are uploaded as split-precision values, a float high part and the float remainder.
 
 
 
@@ -254,6 +255,24 @@ The render data grows in place when nothing else it depends on has changed.
 
 
 
+### function assignDouble {#function-assigndouble}
+
+_Replaces the data points with_ _count_ _double data points copied from__coordinates_ _._
+```C++
+void QAccelPlot::DataPointStore::assignDouble (
+    const double * coordinates,
+    int count
+) 
+```
+
+
+
+
+<hr>
+
+
+
+
 ### function assignFloat {#function-assignfloat}
 
 _Replaces the data points with_ _count_ _float data points copied from__coordinates_ _, reusing the allocation._
@@ -272,29 +291,11 @@ void QAccelPlot::DataPointStore::assignFloat (
 
 
 
-### function assignPrecise {#function-assignprecise}
-
-_Replaces the data points with_ _count_ _double data points copied from__coordinates_ _._
-```C++
-void QAccelPlot::DataPointStore::assignPrecise (
-    const double * coordinates,
-    int count
-) 
-```
-
-
-
-
-<hr>
-
-
-
-
 ### function attribute {#function-attribute}
 
-_Returns attribute_ _which_ _of data point__index_ _; NaN without attributes._
+_Returns attribute_ _which_ _of data point__index_ _without narrowing it; NaN without attributes._
 ```C++
-float QAccelPlot::DataPointStore::attribute (
+double QAccelPlot::DataPointStore::attribute (
     int index,
     int which=0
 ) noexcept const
@@ -310,13 +311,17 @@ float QAccelPlot::DataPointStore::attribute (
 
 ### function attributes {#function-attributes}
 
-_Returns the stored float attributes._ 
+_Returns the stored attributes: doubles for double data points, floats for float ones; empty without attributes._ 
 ```C++
-AttributeView QAccelPlot::DataPointStore::attributes () noexcept const
+Internal::NumberView QAccelPlot::DataPointStore::attributes () noexcept const
 ```
 
 
 
+Only valid until the next change of the store. 
+
+
+        
 
 <hr>
 
@@ -436,6 +441,21 @@ int QAccelPlot::DataPointStore::count () noexcept const
 
 
 
+### function dataPointStride {#function-datapointstride}
+
+_Returns the values per stored or drawn data point: its coordinates, then its attributes._ 
+```C++
+int QAccelPlot::DataPointStore::dataPointStride () noexcept const
+```
+
+
+
+
+<hr>
+
+
+
+
 ### function dimensionState {#function-dimensionstate}
 
 _Returns the scale and viewport last given for_ _dimension_ _._
@@ -470,7 +490,7 @@ View QAccelPlot::DataPointStore::drawnView () const
 
 ### function hasAttributes {#function-hasattributes}
 
-_Returns whether the data points carry float attributes._ 
+_Returns whether the data points carry attributes._ 
 ```C++
 bool QAccelPlot::DataPointStore::hasAttributes () noexcept const
 ```
@@ -513,11 +533,11 @@ bool QAccelPlot::DataPointStore::hasDrawn () noexcept const
 
 
 
-### function isPrecise {#function-isprecise}
+### function isDouble {#function-isdouble}
 
 _Returns whether the data points are stored as doubles._ 
 ```C++
-bool QAccelPlot::DataPointStore::isPrecise () noexcept const
+bool QAccelPlot::DataPointStore::isDouble () noexcept const
 ```
 
 
@@ -543,11 +563,11 @@ const Layout & QAccelPlot::DataPointStore::layout () noexcept const
 
 
 
-### function promoteToPrecise {#function-promotetoprecise}
+### function promoteToDouble {#function-promotetodouble}
 
 _Converts float data points to double, so later updates keep their precision. Does nothing for double data._ 
 ```C++
-void QAccelPlot::DataPointStore::promoteToPrecise () 
+void QAccelPlot::DataPointStore::promoteToDouble () 
 ```
 
 
@@ -623,7 +643,7 @@ const std::vector< float > & QAccelPlot::DataPointStore::renderData () const
 
 
 
-Each data point is its coordinates relative to `renderOrigin()`, then its attributes. 
+Each data point is its coordinates relative to `renderOrigin()`, then its attributes: narrowed to float, or as a high and a low float each when `splitsAttributes()`. 
 
 
         
@@ -781,15 +801,19 @@ Attributes and categories are kept. The render data is updated in place when not
 
 ### function setAttributes {#function-setattributes}
 
-_Replaces the float attributes: empty, or_ `attributeCount` _floats per data point._
+_Replaces the attributes: empty, or_ `attributeCount` _doubles per data point._
 ```C++
 void QAccelPlot::DataPointStore::setAttributes (
-    std::vector< float > && attributes
+    std::vector< double > && attributes
 ) 
 ```
 
 
 
+Non-empty _attributes_ promote float data points to double first, so they keep their precision. 
+
+
+        
 
 <hr>
 
@@ -858,6 +882,29 @@ Marks the render data stale when the scale changes, or when the viewport moves t
 
 
 
+### function setDouble {#function-setdouble}
+
+_Replaces the data points with_ _count_ _double data points moved from__coordinates_ _._
+```C++
+void QAccelPlot::DataPointStore::setDouble (
+    std::vector< double > && coordinates,
+    int count,
+    std::vector< double > && attributes={}
+) 
+```
+
+
+
+_attributes_ is empty, or holds `attributeCount` doubles per data point. The sizes must match. 
+
+
+        
+
+<hr>
+
+
+
+
 ### function setDrawn {#function-setdrawn}
 
 _Draws_ _count_ _data points moved from__dataPoints_ _instead of the stored ones._
@@ -870,7 +917,7 @@ std::vector< double > QAccelPlot::DataPointStore::setDrawn (
 
 
 
-Used by a running transition for the frame it shows. _dataPoints_ holds `columnCount()` coordinates per data point, followed by `attributeCount` attributes when the stored data points have attributes. The stored data points, their ranges, and `view()` are unchanged. Returns the previous drawn buffer, so a caller drawing frame after frame reuses its allocation. Replacing the stored data points with ones of another stride draws them again. 
+Used by a running transition for the frame it shows. _dataPoints_ holds `dataPointStride()` values per data point: `columnCount()` coordinates, followed by `attributeCount` attributes when the stored data points have attributes. The stored data points, their ranges, and `view()` are unchanged. Returns the previous drawn buffer, so a caller drawing frame after frame reuses its allocation. Replacing the stored data points with ones of another stride draws them again. 
 
 
         
@@ -920,29 +967,6 @@ void QAccelPlot::DataPointStore::setLayout (
 
 
 
-### function setPrecise {#function-setprecise}
-
-_Replaces the data points with_ _count_ _double data points moved from__coordinates_ _._
-```C++
-void QAccelPlot::DataPointStore::setPrecise (
-    std::vector< double > && coordinates,
-    int count,
-    std::vector< float > && attributes={}
-) 
-```
-
-
-
-_attributes_ is empty, or holds `attributeCount` floats per data point. The sizes must match. 
-
-
-        
-
-<hr>
-
-
-
-
 ### function setSkipInvalid {#function-setskipinvalid}
 
 _Leaves invalid data points out of the render data and_ `renderedView()` _._
@@ -973,6 +997,25 @@ bool QAccelPlot::DataPointStore::skipInvalid () noexcept const
 
 
 
+
+<hr>
+
+
+
+
+### function splitsAttributes {#function-splitsattributes}
+
+_Returns whether the render data holds each attribute as a split-precision high and low float._ 
+```C++
+bool QAccelPlot::DataPointStore::splitsAttributes () noexcept const
+```
+
+
+
+True for double data points with attributes. 
+
+
+        
 
 <hr>
 

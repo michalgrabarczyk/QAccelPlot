@@ -69,37 +69,37 @@
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/materials/HeatmapMaterial.hpp" line="35" column="15" bodyfile="QAccelPlot/src/QAccelPlot/materials/HeatmapMaterial.hpp" bodystart="35" bodyend="35"/>
       </memberdef>
-      <memberdef kind="variable" id="classQAccelPlot_1_1HeatmapMaterial_1a412d1056e720a999b976344234901e5d" prot="public" static="no" mutable="no">
-        <type>float</type>
-        <definition>float QAccelPlot::HeatmapMaterial::valueMin</definition>
+      <memberdef kind="variable" id="classQAccelPlot_1_1HeatmapMaterial_1ab725396cbd97be11ea93ec91226a66ce" prot="public" static="no" mutable="no">
+        <type>QVector2D</type>
+        <definition>QVector2D QAccelPlot::HeatmapMaterial::valueMin</definition>
         <argsstring></argsstring>
         <name>valueMin</name>
         <qualifiedname>QAccelPlot::HeatmapMaterial::valueMin</qualifiedname>
-        <initializer>{0.0f}</initializer>
+        <initializer>{0.0f, 0.0f}</initializer>
         <briefdescription>
-<para>Value mapped to colormap position 0. </para>
+<para>Split-precision (high, low) value mapped to colormap position 0. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/materials/HeatmapMaterial.hpp" line="36" column="11" bodyfile="QAccelPlot/src/QAccelPlot/materials/HeatmapMaterial.hpp" bodystart="36" bodyend="36"/>
+        <location file="QAccelPlot/src/QAccelPlot/materials/HeatmapMaterial.hpp" line="36" column="15" bodyfile="QAccelPlot/src/QAccelPlot/materials/HeatmapMaterial.hpp" bodystart="36" bodyend="36"/>
       </memberdef>
-      <memberdef kind="variable" id="classQAccelPlot_1_1HeatmapMaterial_1a0d1a34a1d4522cc76e78cbe63ac89b8e" prot="public" static="no" mutable="no">
-        <type>float</type>
-        <definition>float QAccelPlot::HeatmapMaterial::valueMax</definition>
+      <memberdef kind="variable" id="classQAccelPlot_1_1HeatmapMaterial_1a77b3b011abc0bf97921a3a93379a8523" prot="public" static="no" mutable="no">
+        <type>QVector2D</type>
+        <definition>QVector2D QAccelPlot::HeatmapMaterial::valueMax</definition>
         <argsstring></argsstring>
         <name>valueMax</name>
         <qualifiedname>QAccelPlot::HeatmapMaterial::valueMax</qualifiedname>
-        <initializer>{1.0f}</initializer>
+        <initializer>{1.0f, 0.0f}</initializer>
         <briefdescription>
-<para>Value mapped to colormap position 1. </para>
+<para>Split-precision (high, low) value mapped to colormap position 1. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/materials/HeatmapMaterial.hpp" line="37" column="11" bodyfile="QAccelPlot/src/QAccelPlot/materials/HeatmapMaterial.hpp" bodystart="37" bodyend="37"/>
+        <location file="QAccelPlot/src/QAccelPlot/materials/HeatmapMaterial.hpp" line="37" column="15" bodyfile="QAccelPlot/src/QAccelPlot/materials/HeatmapMaterial.hpp" bodystart="37" bodyend="37"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1HeatmapMaterial_1a81c68712f02fae0571ae0a1ff2a869a8" prot="public" static="no" mutable="no">
         <type>float</type>
@@ -109,7 +109,7 @@
         <qualifiedname>QAccelPlot::HeatmapMaterial::valueLogScale</qualifiedname>
         <initializer>{0.0f}</initializer>
         <briefdescription>
-<para>1.0 to place values on the ramp in log10 instead of linearly. </para>
+<para>1.0 to place values on the ramp in log10 of their high parts instead of linearly. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -181,6 +181,22 @@
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/materials/HeatmapMaterial.hpp" line="42" column="9" bodyfile="QAccelPlot/src/QAccelPlot/materials/HeatmapMaterial.hpp" bodystart="42" bodyend="42"/>
       </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1HeatmapMaterial_1a01d1dd23560a328e7743b30d93bc1687" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool QAccelPlot::HeatmapMaterial::splitValues</definition>
+        <argsstring></argsstring>
+        <name>splitValues</name>
+        <qualifiedname>QAccelPlot::HeatmapMaterial::splitValues</qualifiedname>
+        <initializer>{false}</initializer>
+        <briefdescription>
+<para>True when <computeroutput>values</computeroutput> holds split-precision pairs, false for one float per cell. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/materials/HeatmapMaterial.hpp" line="43" column="10" bodyfile="QAccelPlot/src/QAccelPlot/materials/HeatmapMaterial.hpp" bodystart="43" bodyend="43"/>
+      </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1HeatmapMaterial_1a4c5955547d7fb2648e2d8a00765fbcff" prot="public" static="no" mutable="no">
         <type><ref refid="classQAccelPlot_1_1DataTexture" kindref="compound">DataTexture</ref></type>
         <definition>DataTexture QAccelPlot::HeatmapMaterial::values</definition>
@@ -188,13 +204,13 @@
         <name>values</name>
         <qualifiedname>QAccelPlot::HeatmapMaterial::values</qualifiedname>
         <briefdescription>
-<para>Cell values, row by row, sampled at binding 1. </para>
+<para>Cell values, row by row, sampled at binding 1; a high and a low texel per cell when <computeroutput>splitValues</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/materials/HeatmapMaterial.hpp" line="43" column="17" bodyfile="QAccelPlot/src/QAccelPlot/materials/HeatmapMaterial.hpp" bodystart="43" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/materials/HeatmapMaterial.hpp" line="44" column="17" bodyfile="QAccelPlot/src/QAccelPlot/materials/HeatmapMaterial.hpp" bodystart="44" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1HeatmapMaterial_1aca7bfc7c938b89cb9fff5e91276ff05e" prot="public" static="no" mutable="no">
         <type><ref refid="classQAccelPlot_1_1GradientTexture" kindref="compound">GradientTexture</ref></type>
@@ -209,7 +225,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/materials/HeatmapMaterial.hpp" line="44" column="21" bodyfile="QAccelPlot/src/QAccelPlot/materials/HeatmapMaterial.hpp" bodystart="44" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/materials/HeatmapMaterial.hpp" line="45" column="21" bodyfile="QAccelPlot/src/QAccelPlot/materials/HeatmapMaterial.hpp" bodystart="45" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -323,7 +339,7 @@
         <label>QSGMaterial</label>
       </node>
     </collaborationgraph>
-    <location file="QAccelPlot/src/QAccelPlot/materials/HeatmapMaterial.hpp" line="20" column="1" bodyfile="QAccelPlot/src/QAccelPlot/materials/HeatmapMaterial.hpp" bodystart="20" bodyend="45"/>
+    <location file="QAccelPlot/src/QAccelPlot/materials/HeatmapMaterial.hpp" line="20" column="1" bodyfile="QAccelPlot/src/QAccelPlot/materials/HeatmapMaterial.hpp" bodystart="20" bodyend="46"/>
     <listofallmembers>
       <member refid="classQAccelPlot_1_1HeatmapMaterial_1a50ceac5be0f0015a53a92a84574db7a8" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapMaterial</scope><name>cellOffset</name></member>
       <member refid="classQAccelPlot_1_1HeatmapMaterial_1ae8303f51061a1a5c04bd335f88fb8e2e" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapMaterial</scope><name>cellRate</name></member>
@@ -337,10 +353,11 @@
       <member refid="classQAccelPlot_1_1HeatmapMaterial_1ad8456b96f6c0b847c73c480be569572c" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapMaterial</scope><name>HeatmapMaterial</name></member>
       <member refid="classQAccelPlot_1_1HeatmapMaterial_1aab910227c65ac68b5abb996e07481df7" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapMaterial</scope><name>rowMapping</name></member>
       <member refid="classQAccelPlot_1_1HeatmapMaterial_1ab336ea0202ee46c66957ec761680e1af" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapMaterial</scope><name>rows</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapMaterial_1a01d1dd23560a328e7743b30d93bc1687" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapMaterial</scope><name>splitValues</name></member>
       <member refid="classQAccelPlot_1_1HeatmapMaterial_1a0567dfc2a667672588c25bf10362a8a7" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapMaterial</scope><name>type</name></member>
       <member refid="classQAccelPlot_1_1HeatmapMaterial_1a81c68712f02fae0571ae0a1ff2a869a8" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapMaterial</scope><name>valueLogScale</name></member>
-      <member refid="classQAccelPlot_1_1HeatmapMaterial_1a0d1a34a1d4522cc76e78cbe63ac89b8e" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapMaterial</scope><name>valueMax</name></member>
-      <member refid="classQAccelPlot_1_1HeatmapMaterial_1a412d1056e720a999b976344234901e5d" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapMaterial</scope><name>valueMin</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapMaterial_1a77b3b011abc0bf97921a3a93379a8523" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapMaterial</scope><name>valueMax</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapMaterial_1ab725396cbd97be11ea93ec91226a66ce" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapMaterial</scope><name>valueMin</name></member>
       <member refid="classQAccelPlot_1_1HeatmapMaterial_1a4c5955547d7fb2648e2d8a00765fbcff" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapMaterial</scope><name>values</name></member>
     </listofallmembers>
   </compounddef>

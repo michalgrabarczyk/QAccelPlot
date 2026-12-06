@@ -4,85 +4,68 @@
     <compoundname>QAccelPlot::Internal::InspectionSource</compoundname>
     <includes local="no">InspectionTypes.hpp</includes>
     <sectiondef kind="public-attrib">
-      <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1InspectionSource_1a3d2ae8fe931f8dbe9aff49d310c0c955" prot="public" static="no" mutable="no">
+      <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1InspectionSource_1a2c2fd06fa87209b67a581ab1ace47748" prot="public" static="no" mutable="no">
         <type>const float *</type>
-        <definition>const float* QAccelPlot::Internal::InspectionSource::floats</definition>
+        <definition>const float* QAccelPlot::Internal::InspectionSource::floatCoordinates</definition>
         <argsstring></argsstring>
-        <name>floats</name>
-        <qualifiedname>QAccelPlot::Internal::InspectionSource::floats</qualifiedname>
+        <name>floatCoordinates</name>
+        <qualifiedname>QAccelPlot::Internal::InspectionSource::floatCoordinates</qualifiedname>
         <initializer>{nullptr}</initializer>
         <briefdescription>
-<para>Interleaved single-precision records; X and Y lead each record. </para>
+<para>Interleaved float records; X and Y lead each record. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/internal/InspectionTypes.hpp" line="30" column="17" bodyfile="QAccelPlot/src/QAccelPlot/inspection/internal/InspectionTypes.hpp" bodystart="30" bodyend="30"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/internal/InspectionTypes.hpp" line="31" column="17" bodyfile="QAccelPlot/src/QAccelPlot/inspection/internal/InspectionTypes.hpp" bodystart="31" bodyend="31"/>
       </memberdef>
-      <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1InspectionSource_1a4330d63650dcd5059eb978bd53af35e9" prot="public" static="no" mutable="no">
+      <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1InspectionSource_1a571f32d4e3720d05ce996a3622a9979a" prot="public" static="no" mutable="no">
         <type>int</type>
-        <definition>int QAccelPlot::Internal::InspectionSource::floatStride</definition>
+        <definition>int QAccelPlot::Internal::InspectionSource::floatCoordinateStride</definition>
         <argsstring></argsstring>
-        <name>floatStride</name>
-        <qualifiedname>QAccelPlot::Internal::InspectionSource::floatStride</qualifiedname>
+        <name>floatCoordinateStride</name>
+        <qualifiedname>QAccelPlot::Internal::InspectionSource::floatCoordinateStride</qualifiedname>
         <initializer>{2}</initializer>
         <briefdescription>
-<para>Floats per record in <computeroutput>floats</computeroutput>. </para>
+<para>Floats per record in <computeroutput>floatCoordinates</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/internal/InspectionTypes.hpp" line="31" column="9" bodyfile="QAccelPlot/src/QAccelPlot/inspection/internal/InspectionTypes.hpp" bodystart="31" bodyend="31"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/internal/InspectionTypes.hpp" line="32" column="9" bodyfile="QAccelPlot/src/QAccelPlot/inspection/internal/InspectionTypes.hpp" bodystart="32" bodyend="32"/>
       </memberdef>
-      <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1InspectionSource_1aa540a513794bd729afda70f185ddeed7" prot="public" static="no" mutable="no">
+      <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1InspectionSource_1af9c299083e5bf0d9533906cebc70c39c" prot="public" static="no" mutable="no">
         <type>const double *</type>
-        <definition>const double* QAccelPlot::Internal::InspectionSource::doubles</definition>
+        <definition>const double* QAccelPlot::Internal::InspectionSource::doubleCoordinates</definition>
         <argsstring></argsstring>
-        <name>doubles</name>
-        <qualifiedname>QAccelPlot::Internal::InspectionSource::doubles</qualifiedname>
+        <name>doubleCoordinates</name>
+        <qualifiedname>QAccelPlot::Internal::InspectionSource::doubleCoordinates</qualifiedname>
         <initializer>{nullptr}</initializer>
         <briefdescription>
-<para>Interleaved double-precision XY pairs; takes precedence over <computeroutput>floats</computeroutput>. </para>
+<para>Interleaved double XY pairs; takes precedence over <computeroutput>floatCoordinates</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/internal/InspectionTypes.hpp" line="32" column="18" bodyfile="QAccelPlot/src/QAccelPlot/inspection/internal/InspectionTypes.hpp" bodystart="32" bodyend="32"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/internal/InspectionTypes.hpp" line="33" column="18" bodyfile="QAccelPlot/src/QAccelPlot/inspection/internal/InspectionTypes.hpp" bodystart="33" bodyend="33"/>
       </memberdef>
-      <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1InspectionSource_1ac86f66953cb4f794fa5def216f35555b" prot="public" static="no" mutable="no">
-        <type>const float *</type>
-        <definition>const float* QAccelPlot::Internal::InspectionSource::values</definition>
+      <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1InspectionSource_1a62991fa37d81a0b791ecb70fbec72d1a" prot="public" static="no" mutable="no">
+        <type><ref refid="structQAccelPlot_1_1Internal_1_1NumberView" kindref="compound">NumberView</ref></type>
+        <definition>NumberView QAccelPlot::Internal::InspectionSource::values</definition>
         <argsstring></argsstring>
         <name>values</name>
         <qualifiedname>QAccelPlot::Internal::InspectionSource::values</qualifiedname>
-        <initializer>{nullptr}</initializer>
         <briefdescription>
-<para>Optional per-record scalar. </para>
+<para>Optional per-record scalar; empty when the records have none. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/internal/InspectionTypes.hpp" line="33" column="17" bodyfile="QAccelPlot/src/QAccelPlot/inspection/internal/InspectionTypes.hpp" bodystart="33" bodyend="33"/>
-      </memberdef>
-      <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1InspectionSource_1a010ac32b92530ec0a05a7319d494e209" prot="public" static="no" mutable="no">
-        <type>int</type>
-        <definition>int QAccelPlot::Internal::InspectionSource::valueStride</definition>
-        <argsstring></argsstring>
-        <name>valueStride</name>
-        <qualifiedname>QAccelPlot::Internal::InspectionSource::valueStride</qualifiedname>
-        <initializer>{1}</initializer>
-        <briefdescription>
-<para>Floats between consecutive scalars in <computeroutput>values</computeroutput>. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/internal/InspectionTypes.hpp" line="34" column="9" bodyfile="QAccelPlot/src/QAccelPlot/inspection/internal/InspectionTypes.hpp" bodystart="34" bodyend="34"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/internal/InspectionTypes.hpp" line="34" column="16" bodyfile="QAccelPlot/src/QAccelPlot/inspection/internal/InspectionTypes.hpp" bodystart="34" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1InspectionSource_1a89006697600ce8203320db1e86b3f309" prot="public" static="no" mutable="no">
         <type>int</type>
@@ -267,21 +250,33 @@
     <detaileddescription>
 <para>The pointers refer to the series&apos; own buffers and are only valid until its next data change. </para>
     </detaileddescription>
-    <location file="QAccelPlot/src/QAccelPlot/inspection/internal/InspectionTypes.hpp" line="29" column="1" bodyfile="QAccelPlot/src/QAccelPlot/inspection/internal/InspectionTypes.hpp" bodystart="29" bodyend="48"/>
+    <collaborationgraph>
+      <node id="1">
+        <label>QAccelPlot::Internal::InspectionSource</label>
+        <link refid="structQAccelPlot_1_1Internal_1_1InspectionSource"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>values</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>QAccelPlot::Internal::NumberView</label>
+        <link refid="structQAccelPlot_1_1Internal_1_1NumberView"/>
+      </node>
+    </collaborationgraph>
+    <location file="QAccelPlot/src/QAccelPlot/inspection/internal/InspectionTypes.hpp" line="30" column="1" bodyfile="QAccelPlot/src/QAccelPlot/inspection/internal/InspectionTypes.hpp" bodystart="30" bodyend="48"/>
     <listofallmembers>
       <member refid="structQAccelPlot_1_1Internal_1_1InspectionSource_1a48ed79728b2fb53360c1109eabbb5cf0" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::InspectionSource</scope><name>coordinate</name></member>
       <member refid="structQAccelPlot_1_1Internal_1_1InspectionSource_1a89006697600ce8203320db1e86b3f309" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::InspectionSource</scope><name>count</name></member>
-      <member refid="structQAccelPlot_1_1Internal_1_1InspectionSource_1aa540a513794bd729afda70f185ddeed7" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::InspectionSource</scope><name>doubles</name></member>
-      <member refid="structQAccelPlot_1_1Internal_1_1InspectionSource_1a3d2ae8fe931f8dbe9aff49d310c0c955" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::InspectionSource</scope><name>floats</name></member>
-      <member refid="structQAccelPlot_1_1Internal_1_1InspectionSource_1a4330d63650dcd5059eb978bd53af35e9" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::InspectionSource</scope><name>floatStride</name></member>
+      <member refid="structQAccelPlot_1_1Internal_1_1InspectionSource_1af9c299083e5bf0d9533906cebc70c39c" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::InspectionSource</scope><name>doubleCoordinates</name></member>
+      <member refid="structQAccelPlot_1_1Internal_1_1InspectionSource_1a2c2fd06fa87209b67a581ab1ace47748" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::InspectionSource</scope><name>floatCoordinates</name></member>
+      <member refid="structQAccelPlot_1_1Internal_1_1InspectionSource_1a571f32d4e3720d05ce996a3622a9979a" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::InspectionSource</scope><name>floatCoordinateStride</name></member>
       <member refid="structQAccelPlot_1_1Internal_1_1InspectionSource_1aee56a27634f432a33913b2c6a804032f" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::InspectionSource</scope><name>logX</name></member>
       <member refid="structQAccelPlot_1_1Internal_1_1InspectionSource_1adde4e38e3240b8e3fdfec6b08d8f0851" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::InspectionSource</scope><name>logY</name></member>
       <member refid="structQAccelPlot_1_1Internal_1_1InspectionSource_1a40768d79d5e405d7fd041cbbacc97e3c" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::InspectionSource</scope><name>stepMode</name></member>
       <member refid="structQAccelPlot_1_1Internal_1_1InspectionSource_1ae2929565b740de54315e9356fa31a6aa" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::InspectionSource</scope><name>supported</name></member>
       <member refid="structQAccelPlot_1_1Internal_1_1InspectionSource_1a4e6b9a0082215712837df183a147a599" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::InspectionSource</scope><name>valid</name></member>
       <member refid="structQAccelPlot_1_1Internal_1_1InspectionSource_1abf8958ae05516e69fea3db7b01d6de75" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::InspectionSource</scope><name>value</name></member>
-      <member refid="structQAccelPlot_1_1Internal_1_1InspectionSource_1ac86f66953cb4f794fa5def216f35555b" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::InspectionSource</scope><name>values</name></member>
-      <member refid="structQAccelPlot_1_1Internal_1_1InspectionSource_1a010ac32b92530ec0a05a7319d494e209" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::InspectionSource</scope><name>valueStride</name></member>
+      <member refid="structQAccelPlot_1_1Internal_1_1InspectionSource_1a62991fa37d81a0b791ecb70fbec72d1a" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::InspectionSource</scope><name>values</name></member>
       <member refid="structQAccelPlot_1_1Internal_1_1InspectionSource_1a6631635e32f522e446029bbe40cbd167" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::InspectionSource</scope><name>x</name></member>
       <member refid="structQAccelPlot_1_1Internal_1_1InspectionSource_1aa7062f2b0d5621840f86052776a7cb39" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::InspectionSource</scope><name>y</name></member>
     </listofallmembers>

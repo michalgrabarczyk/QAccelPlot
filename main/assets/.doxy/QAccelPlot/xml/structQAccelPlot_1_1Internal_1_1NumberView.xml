@@ -1,0 +1,112 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structQAccelPlot_1_1Internal_1_1NumberView" kind="struct" language="C++" prot="public">
+    <compoundname>QAccelPlot::Internal::NumberView</compoundname>
+    <includes local="no">NumberView.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1NumberView_1a11ad9785f9ce44331ca2363099486a24" prot="public" static="no" mutable="no">
+        <type>const double *</type>
+        <definition>const double* QAccelPlot::Internal::NumberView::doubles</definition>
+        <argsstring></argsstring>
+        <name>doubles</name>
+        <qualifiedname>QAccelPlot::Internal::NumberView::doubles</qualifiedname>
+        <initializer>{nullptr}</initializer>
+        <briefdescription>
+<para>Numbers stored as doubles, or <computeroutput>nullptr</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/internal/NumberView.hpp" line="13" column="18" bodyfile="QAccelPlot/src/QAccelPlot/internal/NumberView.hpp" bodystart="13" bodyend="13"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1NumberView_1acf9b280d5d239fb31184449f92195c6d" prot="public" static="no" mutable="no">
+        <type>const float *</type>
+        <definition>const float* QAccelPlot::Internal::NumberView::floats</definition>
+        <argsstring></argsstring>
+        <name>floats</name>
+        <qualifiedname>QAccelPlot::Internal::NumberView::floats</qualifiedname>
+        <initializer>{nullptr}</initializer>
+        <briefdescription>
+<para>Numbers stored as floats, or <computeroutput>nullptr</computeroutput> when <computeroutput>doubles</computeroutput> is set. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/internal/NumberView.hpp" line="14" column="17" bodyfile="QAccelPlot/src/QAccelPlot/internal/NumberView.hpp" bodystart="14" bodyend="14"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1NumberView_1aaa3cea0e997e0b5a313d747416f5e2ba" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int QAccelPlot::Internal::NumberView::stride</definition>
+        <argsstring></argsstring>
+        <name>stride</name>
+        <qualifiedname>QAccelPlot::Internal::NumberView::stride</qualifiedname>
+        <initializer>{1}</initializer>
+        <briefdescription>
+<para>Elements between consecutive numbers in the set buffer. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/internal/NumberView.hpp" line="15" column="9" bodyfile="QAccelPlot/src/QAccelPlot/internal/NumberView.hpp" bodystart="15" bodyend="15"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structQAccelPlot_1_1Internal_1_1NumberView_1a7b8cfffe95a0f28cac1ba83c862c3029" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool QAccelPlot::Internal::NumberView::empty</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>empty</name>
+        <qualifiedname>QAccelPlot::Internal::NumberView::empty</qualifiedname>
+        <briefdescription>
+<para>Returns whether neither pointer is set. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/internal/NumberView.hpp" line="18" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="structQAccelPlot_1_1Internal_1_1NumberView_1ac6bf572f3087e7f7f256733f83dfdc25" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>double QAccelPlot::Internal::NumberView::at</definition>
+        <argsstring>(int index, int offset=0) const noexcept</argsstring>
+        <name>at</name>
+        <qualifiedname>QAccelPlot::Internal::NumberView::at</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>index</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>offset</declname>
+          <defval>0</defval>
+        </param>
+        <briefdescription>
+<para>Returns element <emphasis>offset</emphasis> of number <emphasis>index</emphasis> widened to double, or NaN when empty; no bounds check. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/internal/NumberView.hpp" line="20" column="13"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Read-only strided view over numbers stored as doubles or as floats; at most one pointer is set. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>The pointers refer to buffers the view does not own. </para>
+    </detaileddescription>
+    <location file="QAccelPlot/src/QAccelPlot/internal/NumberView.hpp" line="12" column="1" bodyfile="QAccelPlot/src/QAccelPlot/internal/NumberView.hpp" bodystart="12" bodyend="21"/>
+    <listofallmembers>
+      <member refid="structQAccelPlot_1_1Internal_1_1NumberView_1ac6bf572f3087e7f7f256733f83dfdc25" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::NumberView</scope><name>at</name></member>
+      <member refid="structQAccelPlot_1_1Internal_1_1NumberView_1a11ad9785f9ce44331ca2363099486a24" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::NumberView</scope><name>doubles</name></member>
+      <member refid="structQAccelPlot_1_1Internal_1_1NumberView_1a7b8cfffe95a0f28cac1ba83c862c3029" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::NumberView</scope><name>empty</name></member>
+      <member refid="structQAccelPlot_1_1Internal_1_1NumberView_1acf9b280d5d239fb31184449f92195c6d" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::NumberView</scope><name>floats</name></member>
+      <member refid="structQAccelPlot_1_1Internal_1_1NumberView_1aaa3cea0e997e0b5a313d747416f5e2ba" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::NumberView</scope><name>stride</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

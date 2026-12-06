@@ -1730,8 +1730,11 @@ when the values span decades; values at or below zero are then drawn with
 C++, pass values together with the positions:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">cloud</span><span class="o">-&gt;</span><span class="n">setDataF</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">xyInterleaved</span><span class="p">),</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">values</span><span class="p">),</span><span class="w"> </span><span class="n">pointCount</span><span class="p">);</span>
 </code></pre></div>
-<p><code>setData()</code> takes the same arguments with a <code>std::vector&lt;double&gt;</code> of positions.
-Values are single precision either way.</p>
+<p><code>setData()</code> takes <code>std::vector&lt;double&gt;</code> positions and values. Double values,
+from <code>setData()</code> or QML <code>setValues()</code>, are read back exactly and map onto the
+colormap as split-precision values (a float high part and a float low part),
+so points such as <code>1e6 + k * 1e-3</code> take different colors. A <code>logScale</code>
+colormap maps them at float precision.</p>
 <p><code>dataValueMin</code> and <code>dataValueMax</code> expose the resolved bounds. Points with a
 non-finite value use <code>color</code>.</p>
 <h2 id="show-a-color-bar">Show a color bar<a class="headerlink" href="#show-a-color-bar" title="Permanent link">&para;</a></h2>
@@ -1794,7 +1797,6 @@ moves the buffers:</p>
 <li><code>setValues()</code> animates too. Called after <code>setData()</code>, it keeps that
   animation, with the points in their new colors.</li>
 <li><code>clearData()</code> runs the exit transition.</li>
-<li>While a transition is enabled, the float paths store doubles.</li>
 </ul>
 <h2 id="invalid-points">Invalid points<a class="headerlink" href="#invalid-points" title="Permanent link">&para;</a></h2>
 <p>Non-finite coordinates, and non-positive ones on a logarithmic axis, are not
@@ -1827,9 +1829,11 @@ underneath still receive hover events elsewhere. For the lookup cost, see
   the data, so values far from zero such as epoch timestamps stay precise.
   <code>setDataF()</code> stores floats.</li>
 <li>The number of drawable points is bounded by the GPU's maximum texture size:
-  about 22 million points with values, or 33 million without, on a GPU with
-  an 8192-pixel texture limit, and twice that with a 16384-pixel limit. Extra
-  points are not drawn, and a warning is logged once.</li>
+  on a GPU with an 8192-pixel texture limit, about 33 million points without
+  values, 22 million with float values, or 16 million with double values, and
+  twice that with a 16384-pixel limit. Extra points are not drawn, and a
+  warning is logged once. A cloud with double values over the limit draws
+  nothing.</li>
 </ul>
 <p>Complete source: <a href="https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/plot_types/point_cloud"><code>examples/plot_types/point_cloud</code></a></p>
 

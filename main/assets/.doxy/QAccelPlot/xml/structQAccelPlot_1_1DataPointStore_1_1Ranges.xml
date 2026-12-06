@@ -17,7 +17,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="60" column="23" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="60" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="62" column="23" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="62" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structQAccelPlot_1_1DataPointStore_1_1Ranges_1a6d3e4311649d5fd2932c306cd30f65c2" prot="public" static="no" mutable="no">
         <type>std::optional&lt; <ref refid="structQAccelPlot_1_1Range" kindref="compound">Range</ref> &gt;</type>
@@ -32,7 +32,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="61" column="23" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="61" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="63" column="23" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="63" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -40,7 +40,7 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="59" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="59" bodyend="62"/>
+    <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="61" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="61" bodyend="64"/>
     <listofallmembers>
       <member refid="structQAccelPlot_1_1DataPointStore_1_1Ranges_1a00e442f95371125ac770b38e7ddceb25" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore::Ranges</scope><name>x</name></member>
       <member refid="structQAccelPlot_1_1DataPointStore_1_1Ranges_1a6d3e4311649d5fd2932c306cd30f65c2" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore::Ranges</scope><name>y</name></member>

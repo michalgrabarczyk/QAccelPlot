@@ -4,6 +4,7 @@
     <compoundname>QAccelPlot/src/QAccelPlot/series/internal</compoundname>
     <innerfile refid="CategoryList_8hpp">CategoryList.hpp</innerfile>
     <innerfile refid="CategoryTable_8hpp">CategoryTable.hpp</innerfile>
+    <innerfile refid="CellValues_8hpp">CellValues.hpp</innerfile>
     <innerfile refid="HeatmapGrid_8hpp">HeatmapGrid.hpp</innerfile>
     <innerfile refid="HoverIndexBudget_8hpp">HoverIndexBudget.hpp</innerfile>
     <innerfile refid="InterleavedData_8hpp">InterleavedData.hpp</innerfile>
@@ -13,6 +14,7 @@
     <innerfile refid="RectVertexCache_8hpp">RectVertexCache.hpp</innerfile>
     <innerfile refid="SeriesEffectList_8hpp">SeriesEffectList.hpp</innerfile>
     <innerfile refid="SeriesSupport_8hpp">SeriesSupport.hpp</innerfile>
+    <innerfile refid="SplitPrecision_8hpp">SplitPrecision.hpp</innerfile>
     <innerfile refid="StepPath_8hpp">StepPath.hpp</innerfile>
     <innerfile refid="StoreTransition_8hpp">StoreTransition.hpp</innerfile>
     <briefdescription>

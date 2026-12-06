@@ -18,6 +18,7 @@
 
 
 * `#include "QAccelPlot/series/ColormappedSeries.hpp"`
+* `#include "QAccelPlot/series/internal/CellValues.hpp"`
 * `#include <QList>`
 * `#include <QPointF>`
 * `#include <cstdint>`

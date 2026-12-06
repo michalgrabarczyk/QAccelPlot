@@ -3,19 +3,19 @@
   <compounddef id="structQAccelPlot_1_1DataPointStore_1_1Compacted" kind="struct" language="C++" prot="private">
     <compoundname>QAccelPlot::DataPointStore::Compacted</compoundname>
     <sectiondef kind="public-attrib">
-      <memberdef kind="variable" id="structQAccelPlot_1_1DataPointStore_1_1Compacted_1a5c597ff15a01a664a7e0491358d7b091" prot="public" static="no" mutable="no">
+      <memberdef kind="variable" id="structQAccelPlot_1_1DataPointStore_1_1Compacted_1a3304c0828e855f747cb443bd2c055633" prot="public" static="no" mutable="no">
         <type>std::vector&lt; double &gt;</type>
-        <definition>std::vector&lt;double&gt; QAccelPlot::DataPointStore::Compacted::precise</definition>
+        <definition>std::vector&lt;double&gt; QAccelPlot::DataPointStore::Compacted::doubles</definition>
         <argsstring></argsstring>
-        <name>precise</name>
-        <qualifiedname>QAccelPlot::DataPointStore::Compacted::precise</qualifiedname>
+        <name>doubles</name>
+        <qualifiedname>QAccelPlot::DataPointStore::Compacted::doubles</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="229" column="21" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="229" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="236" column="21" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="236" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structQAccelPlot_1_1DataPointStore_1_1Compacted_1a46ef8741a7be3da3d663000e56f7dc04" prot="public" static="no" mutable="no">
         <type>std::vector&lt; float &gt;</type>
@@ -29,11 +29,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="230" column="21" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="230" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="237" column="21" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="237" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="structQAccelPlot_1_1DataPointStore_1_1Compacted_1acdc62fd0e4e942ac01b578f052e6a903" prot="public" static="no" mutable="no">
-        <type>std::vector&lt; float &gt;</type>
-        <definition>std::vector&lt;float&gt; QAccelPlot::DataPointStore::Compacted::attributes</definition>
+      <memberdef kind="variable" id="structQAccelPlot_1_1DataPointStore_1_1Compacted_1a0f149b9c6c0555075c5e490ad51dff64" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; double &gt;</type>
+        <definition>std::vector&lt;double&gt; QAccelPlot::DataPointStore::Compacted::attributes</definition>
         <argsstring></argsstring>
         <name>attributes</name>
         <qualifiedname>QAccelPlot::DataPointStore::Compacted::attributes</qualifiedname>
@@ -43,7 +43,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="231" column="21" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="231" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="238" column="21" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="238" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structQAccelPlot_1_1DataPointStore_1_1Compacted_1ab4587b1334de48ffb3ef9002e484537e" prot="public" static="no" mutable="no">
         <type>int</type>
@@ -58,7 +58,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="232" column="13" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="232" bodyend="232"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="239" column="13" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="239" bodyend="239"/>
       </memberdef>
       <memberdef kind="variable" id="structQAccelPlot_1_1DataPointStore_1_1Compacted_1af2b0da3ad7ed01542a8798a0072a002b" prot="public" static="no" mutable="no">
         <type>bool</type>
@@ -73,7 +73,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="233" column="14" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="233" bodyend="233"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="240" column="14" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="240" bodyend="240"/>
       </memberdef>
       <memberdef kind="variable" id="structQAccelPlot_1_1DataPointStore_1_1Compacted_1a3da1bd6430d152a5ac58195d0abef0c5" prot="public" static="no" mutable="no">
         <type>bool</type>
@@ -88,20 +88,20 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="234" column="14" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="234" bodyend="234"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="241" column="14" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="241" bodyend="241"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="228" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="228" bodyend="235"/>
+    <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="235" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="235" bodyend="242"/>
     <listofallmembers>
       <member refid="structQAccelPlot_1_1DataPointStore_1_1Compacted_1af2b0da3ad7ed01542a8798a0072a002b" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore::Compacted</scope><name>active</name></member>
-      <member refid="structQAccelPlot_1_1DataPointStore_1_1Compacted_1acdc62fd0e4e942ac01b578f052e6a903" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore::Compacted</scope><name>attributes</name></member>
+      <member refid="structQAccelPlot_1_1DataPointStore_1_1Compacted_1a0f149b9c6c0555075c5e490ad51dff64" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore::Compacted</scope><name>attributes</name></member>
       <member refid="structQAccelPlot_1_1DataPointStore_1_1Compacted_1ab4587b1334de48ffb3ef9002e484537e" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore::Compacted</scope><name>count</name></member>
+      <member refid="structQAccelPlot_1_1DataPointStore_1_1Compacted_1a3304c0828e855f747cb443bd2c055633" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore::Compacted</scope><name>doubles</name></member>
       <member refid="structQAccelPlot_1_1DataPointStore_1_1Compacted_1a46ef8741a7be3da3d663000e56f7dc04" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore::Compacted</scope><name>floats</name></member>
-      <member refid="structQAccelPlot_1_1DataPointStore_1_1Compacted_1a5c597ff15a01a664a7e0491358d7b091" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore::Compacted</scope><name>precise</name></member>
       <member refid="structQAccelPlot_1_1DataPointStore_1_1Compacted_1a3da1bd6430d152a5ac58195d0abef0c5" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore::Compacted</scope><name>valid</name></member>
     </listofallmembers>
   </compounddef>

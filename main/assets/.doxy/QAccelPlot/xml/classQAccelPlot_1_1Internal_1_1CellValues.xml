@@ -1,0 +1,238 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classQAccelPlot_1_1Internal_1_1CellValues" kind="class" language="C++" prot="public">
+    <compoundname>QAccelPlot::Internal::CellValues</compoundname>
+    <includes local="no">CellValues.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classQAccelPlot_1_1Internal_1_1CellValues_1aaa63e15859a2f56c4e415e025b3fd8dd" prot="private" static="no" mutable="no">
+        <type>std::vector&lt; float &gt;</type>
+        <definition>std::vector&lt;float&gt; QAccelPlot::Internal::CellValues::floats_</definition>
+        <argsstring></argsstring>
+        <name>floats_</name>
+        <qualifiedname>QAccelPlot::Internal::CellValues::floats_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/CellValues.hpp" line="42" column="17" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/CellValues.hpp" bodystart="42" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1Internal_1_1CellValues_1abb876158e925d9320899e5dca420c7b1" prot="private" static="no" mutable="no">
+        <type>std::vector&lt; double &gt;</type>
+        <definition>std::vector&lt;double&gt; QAccelPlot::Internal::CellValues::doubles_</definition>
+        <argsstring></argsstring>
+        <name>doubles_</name>
+        <qualifiedname>QAccelPlot::Internal::CellValues::doubles_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/CellValues.hpp" line="43" column="17" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/CellValues.hpp" bodystart="43" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1Internal_1_1CellValues_1ae646cdc647a1c1ba39d065c5daa5f7e0" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool QAccelPlot::Internal::CellValues::isDouble_</definition>
+        <argsstring></argsstring>
+        <name>isDouble_</name>
+        <qualifiedname>QAccelPlot::Internal::CellValues::isDouble_</qualifiedname>
+        <initializer>{false}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/CellValues.hpp" line="44" column="10" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/CellValues.hpp" bodystart="44" bodyend="44"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1CellValues_1ac14e27f24b3619ba5cf8dedc0327acf7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::Internal::CellValues::assign</definition>
+        <argsstring>(std::vector&lt; float &gt; &amp;&amp;values)</argsstring>
+        <name>assign</name>
+        <qualifiedname>QAccelPlot::Internal::CellValues::assign</qualifiedname>
+        <param>
+          <type>std::vector&lt; float &gt; &amp;&amp;</type>
+          <declname>values</declname>
+        </param>
+        <briefdescription>
+<para>Replaces the values with float <emphasis>values</emphasis>, moved without copying. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/CellValues.hpp" line="20" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1CellValues_1a3f7c835d707eab322886f59bc8508f60" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::Internal::CellValues::assign</definition>
+        <argsstring>(std::vector&lt; double &gt; &amp;&amp;values)</argsstring>
+        <name>assign</name>
+        <qualifiedname>QAccelPlot::Internal::CellValues::assign</qualifiedname>
+        <param>
+          <type>std::vector&lt; double &gt; &amp;&amp;</type>
+          <declname>values</declname>
+        </param>
+        <briefdescription>
+<para>Replaces the values with double <emphasis>values</emphasis>, moved without copying. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/CellValues.hpp" line="22" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1CellValues_1adbc6a0c1d93b989590d876775976f334" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>std::size_t</type>
+        <definition>std::size_t QAccelPlot::Internal::CellValues::size</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>size</name>
+        <qualifiedname>QAccelPlot::Internal::CellValues::size</qualifiedname>
+        <briefdescription>
+<para>Returns the number of stored values. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/CellValues.hpp" line="25" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1CellValues_1a478a7678aa1751132d6a9a511d7d6b08" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool QAccelPlot::Internal::CellValues::empty</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>empty</name>
+        <qualifiedname>QAccelPlot::Internal::CellValues::empty</qualifiedname>
+        <briefdescription>
+<para>Returns whether no values are stored. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/CellValues.hpp" line="27" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1CellValues_1aee545b37bcb0603747d1a1f6b7458682" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool QAccelPlot::Internal::CellValues::isDouble</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>isDouble</name>
+        <qualifiedname>QAccelPlot::Internal::CellValues::isDouble</qualifiedname>
+        <briefdescription>
+<para>Returns whether the values are doubles. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/CellValues.hpp" line="29" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1CellValues_1a525e0692f1601b0b824877335ada8d9c" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>const float *</type>
+        <definition>const float * QAccelPlot::Internal::CellValues::floats</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>floats</name>
+        <qualifiedname>QAccelPlot::Internal::CellValues::floats</qualifiedname>
+        <briefdescription>
+<para>Returns the float values, or <computeroutput>nullptr</computeroutput> while the values are doubles. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/CellValues.hpp" line="31" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1CellValues_1a64c9886a09be5e7fa640da84de01ad44" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>const double *</type>
+        <definition>const double * QAccelPlot::Internal::CellValues::doubles</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>doubles</name>
+        <qualifiedname>QAccelPlot::Internal::CellValues::doubles</qualifiedname>
+        <briefdescription>
+<para>Returns the double values, or <computeroutput>nullptr</computeroutput> while the values are floats. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/CellValues.hpp" line="33" column="19"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1CellValues_1a270bccdd890c44a906d602c35b7ebbc2" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="structQAccelPlot_1_1Internal_1_1NumberView" kindref="compound">NumberView</ref></type>
+        <definition>NumberView QAccelPlot::Internal::CellValues::view</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>view</name>
+        <qualifiedname>QAccelPlot::Internal::CellValues::view</qualifiedname>
+        <briefdescription>
+<para>Returns a view over the values; only valid until the next <computeroutput><ref refid="classQAccelPlot_1_1Internal_1_1CellValues_1ac14e27f24b3619ba5cf8dedc0327acf7" kindref="member">assign()</ref></computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/CellValues.hpp" line="35" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1CellValues_1aaaaeaf7c95c6bb2680287fbb84b2a471" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>double QAccelPlot::Internal::CellValues::at</definition>
+        <argsstring>(std::size_t index) const noexcept</argsstring>
+        <name>at</name>
+        <qualifiedname>QAccelPlot::Internal::CellValues::at</qualifiedname>
+        <param>
+          <type>std::size_t</type>
+          <declname>index</declname>
+        </param>
+        <briefdescription>
+<para>Returns the value at <emphasis>index</emphasis>, which must be below <computeroutput><ref refid="classQAccelPlot_1_1Internal_1_1CellValues_1adbc6a0c1d93b989590d876775976f334" kindref="member">size()</ref></computeroutput>, widened to double. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/CellValues.hpp" line="37" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1CellValues_1abd26a08d3bd90e37c11bf6f817bdd052" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>int QAccelPlot::Internal::CellValues::floatsPerValue</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>floatsPerValue</name>
+        <qualifiedname>QAccelPlot::Internal::CellValues::floatsPerValue</qualifiedname>
+        <briefdescription>
+<para>Returns the floats each value takes in a GPU texture: 2 for split-precision doubles, else 1. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/CellValues.hpp" line="39" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Cell values stored as floats or as doubles. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Holds exactly one of the two buffers; assigning one releases the other. </para>
+    </detaileddescription>
+    <location file="QAccelPlot/src/QAccelPlot/series/internal/CellValues.hpp" line="17" column="1" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/CellValues.hpp" bodystart="17" bodyend="45"/>
+    <listofallmembers>
+      <member refid="classQAccelPlot_1_1Internal_1_1CellValues_1ac14e27f24b3619ba5cf8dedc0327acf7" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::CellValues</scope><name>assign</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1CellValues_1a3f7c835d707eab322886f59bc8508f60" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::CellValues</scope><name>assign</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1CellValues_1aaaaeaf7c95c6bb2680287fbb84b2a471" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::CellValues</scope><name>at</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1CellValues_1a64c9886a09be5e7fa640da84de01ad44" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::CellValues</scope><name>doubles</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1CellValues_1abb876158e925d9320899e5dca420c7b1" prot="private" virt="non-virtual"><scope>QAccelPlot::Internal::CellValues</scope><name>doubles_</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1CellValues_1a478a7678aa1751132d6a9a511d7d6b08" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::CellValues</scope><name>empty</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1CellValues_1a525e0692f1601b0b824877335ada8d9c" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::CellValues</scope><name>floats</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1CellValues_1aaa63e15859a2f56c4e415e025b3fd8dd" prot="private" virt="non-virtual"><scope>QAccelPlot::Internal::CellValues</scope><name>floats_</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1CellValues_1abd26a08d3bd90e37c11bf6f817bdd052" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::CellValues</scope><name>floatsPerValue</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1CellValues_1aee545b37bcb0603747d1a1f6b7458682" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::CellValues</scope><name>isDouble</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1CellValues_1ae646cdc647a1c1ba39d065c5daa5f7e0" prot="private" virt="non-virtual"><scope>QAccelPlot::Internal::CellValues</scope><name>isDouble_</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1CellValues_1adbc6a0c1d93b989590d876775976f334" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::CellValues</scope><name>size</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1CellValues_1a270bccdd890c44a906d602c35b7ebbc2" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::CellValues</scope><name>view</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1604,6 +1604,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#variable-splitvalues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable splitValues
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#variable-stride" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1803,20 +1814,24 @@
 <td style="text-align: left;"><a href="#variable-shapetype"><strong>shapeType</strong></a>   = <code>{0}</code><br><em>Marker shape:</em> <code>MarkerShape</code> <em>value minus one (0 = Circle).</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">float</td>
-<td style="text-align: left;"><a href="#variable-stride"><strong>stride</strong></a>   = <code>{2.0f}</code><br><em>Floats per point in the data texture: 2 (x, y) or 3 (x, y, value).</em></td>
+<td style="text-align: right;">bool</td>
+<td style="text-align: left;"><a href="#variable-splitvalues"><strong>splitValues</strong></a>   = <code>{false}</code><br><em>True when each value takes a high and a low float in the data texture.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">float</td>
-<td style="text-align: left;"><a href="#variable-valuelogscale"><strong>valueLogScale</strong></a>   = <code>{0.0f}</code><br><em>1.0 to place values on the ramp in log10 instead of linearly.</em></td>
+<td style="text-align: left;"><a href="#variable-stride"><strong>stride</strong></a>   = <code>{2.0f}</code><br><em>Floats per point in the data texture: 2 (x, y), 3 (x, y, value), or 4 (x, y, high, low).</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">float</td>
-<td style="text-align: left;"><a href="#variable-valuemax"><strong>valueMax</strong></a>   = <code>{1.0f}</code><br><em>Value mapped to colormap position 1.</em></td>
+<td style="text-align: left;"><a href="#variable-valuelogscale"><strong>valueLogScale</strong></a>   = <code>{0.0f}</code><br><em>1.0 to place values on the ramp in log10 of their high parts instead of linearly.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">float</td>
-<td style="text-align: left;"><a href="#variable-valuemin"><strong>valueMin</strong></a>   = <code>{0.0f}</code><br><em>Value mapped to colormap position 0.</em></td>
+<td style="text-align: right;">QVector2D</td>
+<td style="text-align: left;"><a href="#variable-valuemax"><strong>valueMax</strong></a>   = <code>{1.0f, 0.0f}</code><br><em>Split-precision (high, low) value mapped to colormap position 1.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">QVector2D</td>
+<td style="text-align: left;"><a href="#variable-valuemin"><strong>valueMin</strong></a>   = <code>{0.0f, 0.0f}</code><br><em>Split-precision (high, low) value mapped to colormap position 0.</em></td>
 </tr>
 </tbody>
 </table>
@@ -1991,21 +2006,23 @@
 </tbody>
 </table>
 <h2 id="detailed-description">Detailed Description<a class="headerlink" href="#detailed-description" title="Permanent link">&para;</a></h2>
-<p>Point positions (and optional per-point values) are read from the inherited data texture with <code>stride</code> floats per point. In value-color mode (<code>useVertexColor</code> == 1) the fragment shader maps each value through <code>colorMap</code>.</p>
+<p>Point positions (and optional per-point values) are read from the inherited data texture with <code>stride</code> floats per point. In value-color mode (<code>useVertexColor</code> == 1) the vertex shader places each value on <code>colorMap</code>, at split precision when <code>splitValues</code>.</p>
 <p>**
 **</p>
 <ul>
 <li>116–119 float markerSize</li>
 <li>120–123 float antialiasingEnabled</li>
 <li>124–127 float antialiasingFeather</li>
-<li>128–131 float valueMin</li>
-<li>132–135 float valueMax</li>
-<li>136–139 float stride</li>
-<li>140–143 int shapeType</li>
-<li>144–147 float markerStrokeWidth</li>
-<li>148–151 float markerFilled</li>
-<li>152–155 float valueLogScale</li>
-<li>156–159 float opacity (inherited item opacity from the render state) </li>
+<li>128–143 <a href="../structQAccelPlot_1_1Internal_1_1SplitValueRangeUniforms/"><strong>Internal::SplitValueRangeUniforms</strong></a> valueRange (valueMin, valueMax: split-precision high, low)</li>
+<li>144–147 float stride</li>
+<li>148–151 int shapeType</li>
+<li>152–155 float markerStrokeWidth</li>
+<li>156–159 float markerFilled</li>
+<li>160–163 float valueLogScale</li>
+<li>164–167 float opacity (inherited item opacity from the render state)</li>
+<li>168–175 <a href="../structQAccelPlot_1_1Internal_1_1SplitPrecisionUniforms/"><strong>Internal::SplitPrecisionUniforms</strong></a> splitPrecision (splitValues, splitPrecisionOne, see split_precision.glsl)</li>
+<li>176–703 <a href="../structQAccelPlot_1_1Internal_1_1ItemOpacityUniforms/"><strong>Internal::ItemOpacityUniforms</strong></a> itemOpacity (item fade groups and trail, see item_opacity.glsl)</li>
+<li>704–735 <a href="../structQAccelPlot_1_1Internal_1_1GlowUniforms/"><strong>Internal::GlowUniforms</strong></a> glow (glowColor, glowParams, see glow.glsl) </li>
 </ul>
 <h2 id="public-attributes-documentation">Public Attributes Documentation<a class="headerlink" href="#public-attributes-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="variable-antialiasingenabled">variable antialiasingEnabled<a class="headerlink" href="#variable-antialiasingenabled" title="Permanent link">&para;</a></h3>
@@ -2050,55 +2067,61 @@
 </code></pre></div></p>
 <hr>
 
+<h3 id="variable-splitvalues">variable splitValues<a class="headerlink" href="#variable-splitvalues" title="Permanent link">&para;</a></h3>
+<p><em>True when each value takes a high and a low float in the data texture.</em> 
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloudMaterial</span><span class="o">::</span><span class="n">splitValues</span><span class="p">;</span>
+</code></pre></div></p>
+<hr>
+
 <h3 id="variable-stride">variable stride<a class="headerlink" href="#variable-stride" title="Permanent link">&para;</a></h3>
-<p><em>Floats per point in the data texture: 2 (x, y) or 3 (x, y, value).</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kt">float</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloudMaterial</span><span class="o">::</span><span class="n">stride</span><span class="p">;</span>
+<p><em>Floats per point in the data texture: 2 (x, y), 3 (x, y, value), or 4 (x, y, high, low).</em> 
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kt">float</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloudMaterial</span><span class="o">::</span><span class="n">stride</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="variable-valuelogscale">variable valueLogScale<a class="headerlink" href="#variable-valuelogscale" title="Permanent link">&para;</a></h3>
-<p><em>1.0 to place values on the ramp in log10 instead of linearly.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kt">float</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloudMaterial</span><span class="o">::</span><span class="n">valueLogScale</span><span class="p">;</span>
+<p><em>1.0 to place values on the ramp in log10 of their high parts instead of linearly.</em> 
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kt">float</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloudMaterial</span><span class="o">::</span><span class="n">valueLogScale</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="variable-valuemax">variable valueMax<a class="headerlink" href="#variable-valuemax" title="Permanent link">&para;</a></h3>
-<p><em>Value mapped to colormap position 1.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kt">float</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloudMaterial</span><span class="o">::</span><span class="n">valueMax</span><span class="p">;</span>
+<p><em>Split-precision (high, low) value mapped to colormap position 1.</em> 
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">QVector2D</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloudMaterial</span><span class="o">::</span><span class="n">valueMax</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="variable-valuemin">variable valueMin<a class="headerlink" href="#variable-valuemin" title="Permanent link">&para;</a></h3>
-<p><em>Value mapped to colormap position 0.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kt">float</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloudMaterial</span><span class="o">::</span><span class="n">valueMin</span><span class="p">;</span>
+<p><em>Split-precision (high, low) value mapped to colormap position 0.</em> 
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">QVector2D</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloudMaterial</span><span class="o">::</span><span class="n">valueMin</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 <h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-pointcloudmaterial">function PointCloudMaterial<a class="headerlink" href="#function-pointcloudmaterial" title="Permanent link">&para;</a></h3>
 <p><em>Constructs a</em> <a href="./"><em><strong>PointCloudMaterial</strong></em></a> <em>with default uniform values.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloudMaterial</span><span class="o">::</span><span class="n">PointCloudMaterial</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloudMaterial</span><span class="o">::</span><span class="n">PointCloudMaterial</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-createshader">function createShader<a class="headerlink" href="#function-createshader" title="Permanent link">&para;</a></h3>
 <p><em>Creates and returns the point cloud shader program.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">QSGMaterialShader</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloudMaterial</span><span class="o">::</span><span class="n">createShader</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span><span class="n">QSGRendererInterface</span><span class="o">::</span><span class="n">RenderMode</span>
-<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">QSGMaterialShader</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloudMaterial</span><span class="o">::</span><span class="n">createShader</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">    </span><span class="n">QSGRendererInterface</span><span class="o">::</span><span class="n">RenderMode</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-type">function type<a class="headerlink" href="#function-type" title="Permanent link">&para;</a></h3>
 <p><em>Returns the unique material type identifier for this class.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">QSGMaterialType</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloudMaterial</span><span class="o">::</span><span class="n">type</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">QSGMaterialType</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloudMaterial</span><span class="o">::</span><span class="n">type</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 <h2 id="protected-functions-documentation">Protected Functions Documentation<a class="headerlink" href="#protected-functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-compareextra">function compareExtra<a class="headerlink" href="#function-compareextra" title="Permanent link">&para;</a></h3>
 <p><em>Compares point-cloud-specific uniforms and the colormap texture identity.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloudMaterial</span><span class="o">::</span><span class="n">compareExtra</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QSGMaterial</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">other</span>
-<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloudMaterial</span><span class="o">::</span><span class="n">compareExtra</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QSGMaterial</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">other</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <p>Implements <a href="../classQAccelPlot_1_1DataTextureMaterial/#function-compareextra"><em>QAccelPlot::DataTextureMaterial::compareExtra</em></a></p>
 <hr>

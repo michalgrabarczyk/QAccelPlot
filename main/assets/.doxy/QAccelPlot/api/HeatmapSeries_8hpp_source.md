@@ -15,6 +15,7 @@
 #pragma once
 
 #include "QAccelPlot/series/ColormappedSeries.hpp"
+#include "QAccelPlot/series/internal/CellValues.hpp"
 
 #include <QList>
 #include <QPointF>
@@ -86,8 +87,10 @@ public:
     void setYSpacing(Spacing spacing);
 
     Q_INVOKABLE void setValues(const QList<qreal>& values, int columns);
-    void setValues(std::vector<float>&& values, int columns, int rows);
-    void postValues(std::vector<float>&& values, int columns, int rows);
+    void setValues(std::vector<double>&& values, int columns, int rows);
+    void setValuesF(std::vector<float>&& values, int columns, int rows);
+    void postValues(std::vector<double>&& values, int columns, int rows);
+    void postValuesF(std::vector<float>&& values, int columns, int rows);
     Q_INVOKABLE qreal valueAt(int row, int column) const;
     Q_INVOKABLE void clearData() override;
 
@@ -131,6 +134,7 @@ private:
     int cellCount() const;
     bool validateShape(std::size_t valueCount, int columns, int rows) const;
     void storeValues(std::vector<float>&& values, int columns);
+    void storeValues(std::vector<double>&& values, int columns);
     void applyShape(int columns);
     void setBound(qreal Edges::* edge, qreal value, void (HeatmapSeries::*changed)());
     void setSpacing(Spacing& current, Spacing spacing, void (HeatmapSeries::*changed)());
@@ -139,7 +143,7 @@ private:
     bool canDraw(QQuickWindow* window);
     void updateMaterial(HeatmapMaterial& material, QQuickWindow* window, bool newNode);
 
-    std::vector<float> values_;
+    Internal::CellValues values_;
     int columns_{0};
     int rows_{0};
     Edges edges_;

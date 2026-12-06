@@ -45,10 +45,10 @@
 | Type | Name |
 | ---: | :--- |
 |  bool | [**active**](#variable-active)   = `{false}`<br> |
-|  std::vector&lt; float &gt; | [**attributes**](#variable-attributes)  <br> |
+|  std::vector&lt; double &gt; | [**attributes**](#variable-attributes)  <br> |
 |  int | [**count**](#variable-count)   = `{0}`<br> |
+|  std::vector&lt; double &gt; | [**doubles**](#variable-doubles)  <br> |
 |  std::vector&lt; float &gt; | [**floats**](#variable-floats)  <br> |
-|  std::vector&lt; double &gt; | [**precise**](#variable-precise)  <br> |
 |  bool | [**valid**](#variable-valid)   = `{false}`<br> |
 
 
@@ -117,7 +117,7 @@ bool QAccelPlot::DataPointStore::Compacted::active;
 ### variable attributes {#variable-attributes}
 
 ```C++
-std::vector<float> QAccelPlot::DataPointStore::Compacted::attributes;
+std::vector<double> QAccelPlot::DataPointStore::Compacted::attributes;
 ```
 
 
@@ -142,10 +142,10 @@ int QAccelPlot::DataPointStore::Compacted::count;
 
 
 
-### variable floats {#variable-floats}
+### variable doubles {#variable-doubles}
 
 ```C++
-std::vector<float> QAccelPlot::DataPointStore::Compacted::floats;
+std::vector<double> QAccelPlot::DataPointStore::Compacted::doubles;
 ```
 
 
@@ -156,10 +156,10 @@ std::vector<float> QAccelPlot::DataPointStore::Compacted::floats;
 
 
 
-### variable precise {#variable-precise}
+### variable floats {#variable-floats}
 
 ```C++
-std::vector<double> QAccelPlot::DataPointStore::Compacted::precise;
+std::vector<float> QAccelPlot::DataPointStore::Compacted::floats;
 ```
 
 

@@ -1488,11 +1488,10 @@
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1DataAnchor/"><strong>DataAnchor</strong></a> <em>A QQuickItem that tracks a data-coordinate rectangle in pixel space.</em>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1DataPointRun/"><strong>DataPointRun</strong></a> <em>Contiguous range of valid curve data points, used to break fills and hit tests at gaps.</em>     </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1DataPointStore/"><strong>DataPointStore</strong></a> <em>Holds the data points of one series and derives everything that depends only on them.</em>     <ul>
-<li><strong>struct</strong> <a href="../structQAccelPlot_1_1DataPointStore_1_1AttributeView/"><strong>AttributeView</strong></a> <em>Read-only view over the float attributes of the stored data points.</em>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1DataPointStore_1_1DimensionState/"><strong>DimensionState</strong></a> <em>Scale and viewport of one dimension, as its axis currently shows it.</em>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1DataPointStore_1_1Layout/"><strong>Layout</strong></a> <em>Shape of a data point.</em>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1DataPointStore_1_1Ranges/"><strong>Ranges</strong></a> <a href="../structQAccelPlot_1_1DataPointStore_1_1Ranges/"><em><strong>Ranges</strong></em></a> <em>in both dimensions; a dimension without a valid coordinate has none.</em>    </li>
-<li><strong>struct</strong> <a href="../structQAccelPlot_1_1DataPointStore_1_1View/"><strong>View</strong></a> <em>Read-only view over interleaved data points in float or double precision.</em>     </li>
+<li><strong>struct</strong> <a href="../structQAccelPlot_1_1DataPointStore_1_1View/"><strong>View</strong></a> <em>Read-only view over interleaved data points stored as doubles or as floats.</em>     </li>
 </ul>
 </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1DataTexture/"><strong>DataTexture</strong></a> <em>Series data uploaded to the GPU as an RGBA8888 texture, one float per texel.</em>     </li>
@@ -1539,6 +1538,7 @@
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1CategoryTable_1_1Entry/"><strong>Entry</strong></a> <em>One category: the value data points carry, an optional name, and an optional color.</em>     </li>
 </ul>
 </li>
+<li><strong>class</strong> <a href="../classQAccelPlot_1_1Internal_1_1CellValues/"><strong>CellValues</strong></a> <em>Cell values stored as floats or as doubles.</em>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1DataTextureUploadTotals/"><strong>DataTextureUploadTotals</strong></a> <em>How many data textures were uploaded since the last reset, and how many bytes they held.</em>     </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1Internal_1_1FrontStarts/"><strong>FrontStarts</strong></a> <em>When an eased reveal front reaches each share of the items.</em>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1GlowStyle/"><strong>GlowStyle</strong></a> <em>How the shaders draw a</em> <code>Glow</code> <em>halo; see shaders/glow.glsl.</em>    </li>
@@ -1570,6 +1570,7 @@
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1ItemTiming/"><strong>ItemTiming</strong></a> <em>The timing of the items of one group, as shares of the transition duration.</em>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1ItemTrail/"><strong>ItemTrail</strong></a> <em>How the shaders fade the oldest items under a</em> <code>FadeTrail</code> <em>effect.</em>    </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1LogGradientMapping/"><strong>LogGradientMapping</strong></a> <em>Converts an interpolated x = log10(value / reference) to the palette coordinate scale * (10^x - 1) + offset.</em>     </li>
+<li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1NumberView/"><strong>NumberView</strong></a> <em>Read-only strided view over numbers stored as doubles or as floats; at most one pointer is set.</em>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1OpacitySegment/"><strong>OpacitySegment</strong></a> <em>One animation of item opacity, on the timeline of an item.</em>     </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1Internal_1_1OpacityTimeline/"><strong>OpacityTimeline</strong></a> <em>The opacity of an item over the time since it started, built from opacity animations.</em>     </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1Internal_1_1OutlinedRectangle/"><strong>OutlinedRectangle</strong></a> <em>Item that fills its bounds and outlines them inside its edges.</em>     </li>
@@ -1588,6 +1589,9 @@
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1Internal_1_1SelectionRectangle/"><strong>SelectionRectangle</strong></a> <em>Draws the gesture or the selected region of a</em> <a href="../classQAccelPlot_1_1SelectionTool/"><em><strong>SelectionTool</strong></em></a> <em>, clipped to the plot area.</em>    </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1Internal_1_1SeriesEffectList/"><strong>SeriesEffectList</strong></a> <em>The</em> <code>effects</code> <em>list of one series.</em>    </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1Internal_1_1SourceInspection/"><strong>SourceInspection</strong></a> <em>Inspection queries that read a series' own buffer whose records are ordered along one axis.</em>     </li>
+<li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1SplitPrecisionUniforms/"><strong>SplitPrecisionUniforms</strong></a> <em>The std140 uniform members</em> <code>splitValues</code> <em>and</em><code>splitPrecisionOne</code> <em>, at a 4-byte aligned offset.</em>    </li>
+<li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1SplitPrecisionValue/"><strong>SplitPrecisionValue</strong></a> <em>A double carried to the GPU as two floats,</em> <code>high</code> <em>+</em><code>low</code> <em>.</em>    </li>
+<li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1SplitValueRangeUniforms/"><strong>SplitValueRangeUniforms</strong></a> <em>The std140 uniform members</em> <code>valueMin</code> <em>and</em><code>valueMax</code> <em>that split_precision.glsl reads, at an 8-byte aligned offset.</em>    </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1Internal_1_1StoreTransition/"><strong>StoreTransition</strong></a> <em>Shows the runs of a</em> <code>TransitionRunner</code> <em>as the drawn data points of a</em><code>DataPointStore</code> <em>.</em>    </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1SummaryAccumulator/"><strong>SummaryAccumulator</strong></a> <em>Running data-point-weighted Y statistics that can be merged across disjoint data point sets.</em>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1TransitionFrameInput/"><strong>TransitionFrameInput</strong></a> <em>The two sides of a transition and the steps of its slots at one frame.</em>     </li>

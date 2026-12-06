@@ -215,14 +215,14 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 |  [**SeriesMarker**](classQAccelPlot_1_1SeriesMarker.md) \* | [**marker**](#function-marker-22) () const<br>_Returns the grouped marker settings. The object is owned by the cloud._  |
 |  Q\_INVOKABLE QPointF | [**pointAt**](#function-pointat) (int index) const<br>_Returns point_ _index_ _, or a NaN point when__index_ _is out of range._ |
 |  int | [**pointIndexAt**](#function-pointindexat) (const QPointF & position) const<br>_Returns the index of the valid point within_ `hoverRadius` _of item position__position_ _, or -1._ |
-|  void | [**postData**](#function-postdata-14) (std::vector&lt; double &gt; && xyInterleaved, std::vector&lt; float &gt; && values, int pointCount) <br>_Thread-safe: queues_ `setData` _(__xyInterleaved_ _,__values_ _,__pointCount_ _) to the item's thread._ |
+|  void | [**postData**](#function-postdata-14) (std::vector&lt; double &gt; && xyInterleaved, std::vector&lt; double &gt; && values, int pointCount) <br>_Thread-safe: queues_ `setData` _(__xyInterleaved_ _,__values_ _,__pointCount_ _) to the item's thread._ |
 |  void | [**postData**](#function-postdata-24) (std::vector&lt; float &gt; && xyInterleaved, std::vector&lt; float &gt; && values, int pointCount) <br>_Thread-safe: queues_ `setDataF` _(__xyInterleaved_ _,__values_ _,__pointCount_ _) to the item's thread._ |
 |  void | [**postData**](#function-postdata-34) (std::vector&lt; double &gt; && data, int count) <br>_Queues a moved double buffer for assignment on the series' thread._  |
 |  void | [**postData**](#function-postdata-44) (std::vector&lt; float &gt; && data, int count) <br>_Queues a moved float buffer for assignment on the series' thread._  |
 |  void | [**setAntialiasingFeather**](#function-setantialiasingfeather) (qreal feather) <br>_Sets the antialiasing feather width to_ _feather_ _pixels, clamped to [0, 10]._ |
 |  void | [**setColor**](#function-setcolor) (const QColor & color) <br>_Sets the uniform marker color to_ _color_ _._ |
 |  Q\_INVOKABLE void | [**setData**](#function-setdata-16) (const QList&lt; QPointF &gt; & points) <br>_Replaces all points with_ _points_ _and clears per-point values._ |
-|  void | [**setData**](#function-setdata-26) (std::vector&lt; double &gt; && xyInterleaved, std::vector&lt; float &gt; && values, int pointCount) <br>_Sets double-precision positions and per-point_ _values_ _(empty, or exactly__pointCount_ _floats)._ |
+|  void | [**setData**](#function-setdata-26) (std::vector&lt; double &gt; && xyInterleaved, std::vector&lt; double &gt; && values, int pointCount) <br>_Sets double-precision positions and per-point_ _values_ _(empty, or exactly__pointCount_ _doubles)._ |
 |  void | [**setData**](#function-setdata-36) (const double \* data, int count) <br>_Replaces the series data with_ _count_ _data points copied from an interleaved double array._ |
 |  void | [**setData**](#function-setdata-46) (std::vector&lt; double &gt; && data, int count) <br>_Replaces the series data by moving an interleaved double buffer._  |
 |  void | [**setData**](#function-setdata-56) (const double \* data, int count, const [**DataBounds**](structQAccelPlot_1_1PlotSeries_1_1DataBounds.md) & bounds) <br>_Like_ `setData` _(__data_ _,__count_ _), with the data ranges given as__bounds_ _instead of scanned for._ |
@@ -236,7 +236,7 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 |  void | [**setExitTransition**](#function-setexittransition) ([**EnterExitTransition**](classQAccelPlot_1_1EnterExitTransition.md) \* transition) <br>_Sets the transition of removed points to_ _transition_ _._ |
 |  void | [**setHoverRadius**](#function-sethoverradius) (qreal radius) <br>_Sets the hover pick distance to_ _radius_ _pixels. Negative values are clamped to 0._ |
 |  void | [**setUpdateTransition**](#function-setupdatetransition) ([**DataTransition**](classQAccelPlot_1_1DataTransition.md) \* transition) <br>_Sets the transition of kept points to_ _transition_ _._ |
-|  Q\_INVOKABLE void | [**setValues**](#function-setvalues) (const QList&lt; qreal &gt; & values) <br>_Sets one value per point. An empty list clears values; any other size must equal_ `count` _._ |
+|  Q\_INVOKABLE void | [**setValues**](#function-setvalues) (const QList&lt; qreal &gt; & values) <br>_Sets one value per point, kept as a double._  |
 |  [**DataTransition**](classQAccelPlot_1_1DataTransition.md) \* | [**updateTransition**](#function-updatetransition-22) () const<br>_Returns the transition of kept points, or_ `nullptr` _._ |
 |  Q\_INVOKABLE qreal | [**valueAt**](#function-valueat) (int index) const<br>_Returns the value of point_ _index_ _, or NaN when out of range or no values are stored._ |
 |   | [**~PointCloud**](#function-pointcloud) () override<br>_Destroys the point cloud, ending its animation on the assigned transition._  |
@@ -465,7 +465,7 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 Every point is drawn as a GPU billboard with one of the marker shapes shared with `LineCurve`. Points are colored uniformly with `color`, or by a per-point scalar value mapped through `colormap`. Points are colored uniformly while `colormap` is null or no values are stored.
 
 
-Positions and values are uploaded as a single data texture; the vertex buffer depends only on the point count, so updating a cloud of constant size is one texture upload per frame. Methods whose names end in `F` take interleaved float XY pairs `[x0, y0, x1, y1, …]` and an optional value vector with one float per point. `postData()` may be called from any thread.
+Positions and values are uploaded as a single data texture; the vertex buffer depends only on the point count, so updating a cloud of constant size is one texture upload per frame. Methods whose names end in `F` take interleaved float XY pairs `[x0, y0, x1, y1, …]` and an optional value vector with one float per point; the others take doubles for both, and keep them as doubles. `valueAt()`, the value range, and inspection return the values as stored. `postData()` may be called from any thread.
 
 
 
@@ -481,7 +481,7 @@ Non-finite coordinates, and non-positive coordinates on a logarithmic axis, are 
 **
 **
 
-`enterTransition` animates added points, `updateTransition` kept points, and `exitTransition` removed points, matched by index; a staggered transition follows the point order, so sort the points to sweep across the plot. With a `MorphTransition`, kept points move to their new position, and their values, when the old and the new points both have them, change with them. `count`, `pointAt()`, `valueAt()`, the data and value ranges, and inspection use the new data from the start of the animation, while hover picks the points as drawn. While a transition is enabled, `setValues()` animates as well and the `setDataF()` overloads store doubles. Replacing, clearing, or cancelling a transition skips to the new data; `clearData()` runs the exit transition.
+`enterTransition` animates added points, `updateTransition` kept points, and `exitTransition` removed points, matched by index; a staggered transition follows the point order, so sort the points to sweep across the plot. With a `MorphTransition`, kept points move to their new position, and their values, when the old and the new points both have them, change with them. `count`, `pointAt()`, `valueAt()`, the data and value ranges, and inspection use the new data from the start of the animation, while hover picks the points as drawn. While a transition is enabled, `setValues()` animates as well. Values are interpolated in double precision. Replacing, clearing, or cancelling a transition skips to the new data; `clearData()` runs the exit transition.
 
 
 
@@ -489,7 +489,15 @@ Non-finite coordinates, and non-positive coordinates on a logarithmic axis, are 
 **
 **
 
-Coordinates are single precision. The number of renderable points is bounded by the GPU's maximum texture size: about 22 million points with values, or 33 million without, for an 8192-pixel limit, and twice that for 16384. Points beyond it are not drawn or hovered, and a warning is logged once.
+Double values map onto the colormap as split-precision values, a float high part plus a float low part, so points that differ far below float resolution, such as `1e6 + k * 1e-3`, take different colors. A log-scale colormap maps the high parts only, at float precision. Float values map at float precision.
+
+
+
+
+**
+**
+
+The number of renderable points is bounded by the GPU's maximum texture size: for an 8192-pixel limit, about 33 million points without values, 22 million with float values, or 16 million with double values, and twice that for 16384. Points beyond it are not drawn or hovered, and a warning is logged once. A cloud with double values beyond it draws nothing.
 
 
 
@@ -951,7 +959,7 @@ _Thread-safe: queues_ `setData` _(__xyInterleaved_ _,__values_ _,__pointCount_ _
 ```C++
 void QAccelPlot::PointCloud::postData (
     std::vector< double > && xyInterleaved,
-    std::vector< float > && values,
+    std::vector< double > && values,
     int pointCount
 ) 
 ```
@@ -1072,11 +1080,11 @@ Q_INVOKABLE void QAccelPlot::PointCloud::setData (
 
 ### function setData {#function-setdata-26}
 
-_Sets double-precision positions and per-point_ _values_ _(empty, or exactly__pointCount_ _floats)._
+_Sets double-precision positions and per-point_ _values_ _(empty, or exactly__pointCount_ _doubles)._
 ```C++
 void QAccelPlot::PointCloud::setData (
     std::vector< double > && xyInterleaved,
-    std::vector< float > && values,
+    std::vector< double > && values,
     int pointCount
 ) 
 ```
@@ -1180,6 +1188,10 @@ void QAccelPlot::PointCloud::setDataF (
 
 
 
+Values take half the GPU texture of `setData()` and map onto the colormap at float precision. 
+
+
+        
 
 <hr>
 
@@ -1330,7 +1342,7 @@ void QAccelPlot::PointCloud::setUpdateTransition (
 
 ### function setValues {#function-setvalues}
 
-_Sets one value per point. An empty list clears values; any other size must equal_ `count` _._
+_Sets one value per point, kept as a double._ 
 ```C++
 Q_INVOKABLE void QAccelPlot::PointCloud::setValues (
     const QList< qreal > & values
@@ -1339,6 +1351,10 @@ Q_INVOKABLE void QAccelPlot::PointCloud::setValues (
 
 
 
+An empty list clears values; any other size must equal `count`. Points set as floats are converted to double first. 
+
+
+        
 
 <hr>
 

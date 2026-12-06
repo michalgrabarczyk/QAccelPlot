@@ -65,10 +65,11 @@ flowchart TB
 |  int | [**columns**](#variable-columns)   = `{0}`<br>_Cells per row._  |
 |  int | [**rowMapping**](#variable-rowmapping)   = `{0}`<br>`Internal::HeatmapShaderMapping::Mode` _along Y._ |
 |  int | [**rows**](#variable-rows)   = `{0}`<br>_Number of rows._  |
-|  float | [**valueLogScale**](#variable-valuelogscale)   = `{0.0f}`<br>_1.0 to place values on the ramp in log10 instead of linearly._  |
-|  float | [**valueMax**](#variable-valuemax)   = `{1.0f}`<br>_Value mapped to colormap position 1._  |
-|  float | [**valueMin**](#variable-valuemin)   = `{0.0f}`<br>_Value mapped to colormap position 0._  |
-|  [**DataTexture**](classQAccelPlot_1_1DataTexture.md) | [**values**](#variable-values)  <br>_Cell values, row by row, sampled at binding 1._  |
+|  bool | [**splitValues**](#variable-splitvalues)   = `{false}`<br>_True when_ `values` _holds split-precision pairs, false for one float per cell._ |
+|  float | [**valueLogScale**](#variable-valuelogscale)   = `{0.0f}`<br>_1.0 to place values on the ramp in log10 of their high parts instead of linearly._  |
+|  QVector2D | [**valueMax**](#variable-valuemax)   = `{1.0f, 0.0f}`<br>_Split-precision (high, low) value mapped to colormap position 1._  |
+|  QVector2D | [**valueMin**](#variable-valuemin)   = `{0.0f, 0.0f}`<br>_Split-precision (high, low) value mapped to colormap position 0._  |
+|  [**DataTexture**](classQAccelPlot_1_1DataTexture.md) | [**values**](#variable-values)  <br>_Cell values, row by row, sampled at binding 1; a high and a low texel per cell when_ `splitValues` _._ |
 
 
 
@@ -269,9 +270,24 @@ int QAccelPlot::HeatmapMaterial::rows;
 
 
 
+### variable splitValues {#variable-splitvalues}
+
+_True when_ `values` _holds split-precision pairs, false for one float per cell._
+```C++
+bool QAccelPlot::HeatmapMaterial::splitValues;
+```
+
+
+
+
+<hr>
+
+
+
+
 ### variable valueLogScale {#variable-valuelogscale}
 
-_1.0 to place values on the ramp in log10 instead of linearly._ 
+_1.0 to place values on the ramp in log10 of their high parts instead of linearly._ 
 ```C++
 float QAccelPlot::HeatmapMaterial::valueLogScale;
 ```
@@ -286,9 +302,9 @@ float QAccelPlot::HeatmapMaterial::valueLogScale;
 
 ### variable valueMax {#variable-valuemax}
 
-_Value mapped to colormap position 1._ 
+_Split-precision (high, low) value mapped to colormap position 1._ 
 ```C++
-float QAccelPlot::HeatmapMaterial::valueMax;
+QVector2D QAccelPlot::HeatmapMaterial::valueMax;
 ```
 
 
@@ -301,9 +317,9 @@ float QAccelPlot::HeatmapMaterial::valueMax;
 
 ### variable valueMin {#variable-valuemin}
 
-_Value mapped to colormap position 0._ 
+_Split-precision (high, low) value mapped to colormap position 0._ 
 ```C++
-float QAccelPlot::HeatmapMaterial::valueMin;
+QVector2D QAccelPlot::HeatmapMaterial::valueMin;
 ```
 
 
@@ -316,7 +332,7 @@ float QAccelPlot::HeatmapMaterial::valueMin;
 
 ### variable values {#variable-values}
 
-_Cell values, row by row, sampled at binding 1._ 
+_Cell values, row by row, sampled at binding 1; a high and a low texel per cell when_ `splitValues` _._
 ```C++
 DataTexture QAccelPlot::HeatmapMaterial::values;
 ```

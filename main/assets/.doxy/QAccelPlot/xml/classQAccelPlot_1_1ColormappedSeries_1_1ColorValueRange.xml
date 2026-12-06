@@ -16,7 +16,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/ColormappedSeries.hpp" line="82" column="16" bodyfile="QAccelPlot/src/QAccelPlot/series/ColormappedSeries.hpp" bodystart="82" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/ColormappedSeries.hpp" line="87" column="16" bodyfile="QAccelPlot/src/QAccelPlot/series/ColormappedSeries.hpp" bodystart="87" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange_1adc7ee0772a4a892dcb31beaa6fb5b911" prot="private" static="no" mutable="no">
         <type><ref refid="classQAccelPlot_1_1RangeAccumulator" kindref="compound">RangeAccumulator</ref></type>
@@ -30,7 +30,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/ColormappedSeries.hpp" line="83" column="26" bodyfile="QAccelPlot/src/QAccelPlot/series/ColormappedSeries.hpp" bodystart="83" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/ColormappedSeries.hpp" line="88" column="26" bodyfile="QAccelPlot/src/QAccelPlot/series/ColormappedSeries.hpp" bodystart="88" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -51,7 +51,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/ColormappedSeries.hpp" line="69" column="18"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/ColormappedSeries.hpp" line="70" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange_1a071ab6515e885745c6f066e8190e330b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -70,7 +70,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/ColormappedSeries.hpp" line="72" column="14"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/ColormappedSeries.hpp" line="73" column="14"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange_1adb5e4af6a7c709ec84800f48a81e3586" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -99,7 +99,58 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/ColormappedSeries.hpp" line="76" column="14"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/ColormappedSeries.hpp" line="77" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange_1a0789fc789e74adeaf738e32cdee11f82" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::ColormappedSeries::ColorValueRange::include</definition>
+        <argsstring>(const double *values, std::size_t count, std::size_t stride=1)</argsstring>
+        <name>include</name>
+        <qualifiedname>QAccelPlot::ColormappedSeries::ColorValueRange::include</qualifiedname>
+        <param>
+          <type>const double *</type>
+          <declname>values</declname>
+        </param>
+        <param>
+          <type>std::size_t</type>
+          <declname>count</declname>
+        </param>
+        <param>
+          <type>std::size_t</type>
+          <declname>stride</declname>
+          <defval>1</defval>
+        </param>
+        <briefdescription>
+<para>Widens the range to each of <emphasis>count</emphasis> values, <emphasis>stride</emphasis> doubles apart from <emphasis>values</emphasis> on. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/ColormappedSeries.hpp" line="79" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange_1a96baf00056766f504739613766120ea1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::ColormappedSeries::ColorValueRange::include</definition>
+        <argsstring>(const Internal::NumberView &amp;values, std::size_t count)</argsstring>
+        <name>include</name>
+        <qualifiedname>QAccelPlot::ColormappedSeries::ColorValueRange::include</qualifiedname>
+        <param>
+          <type>const <ref refid="structQAccelPlot_1_1Internal_1_1NumberView" kindref="compound">Internal::NumberView</ref> &amp;</type>
+          <declname>values</declname>
+        </param>
+        <param>
+          <type>std::size_t</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+<para>Widens the range to the first <emphasis>count</emphasis> values of <emphasis>values</emphasis>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/ColormappedSeries.hpp" line="81" column="14"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange_1a1c2c94b277d6b8d4e3d55acb49887ab7" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::optional&lt; <ref refid="structQAccelPlot_1_1Range" kindref="compound">Range</ref> &gt;</type>
@@ -114,7 +165,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/ColormappedSeries.hpp" line="79" column="24"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/ColormappedSeries.hpp" line="84" column="24"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -123,11 +174,13 @@
     <detaileddescription>
 <para><computeroutput><ref refid="classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange_1a071ab6515e885745c6f066e8190e330b" kindref="member">include()</ref></computeroutput> drops a value the colormap cannot map: a non-finite one, and under <computeroutput><ref refid="classQAccelPlot_1_1Colormap_1a827094e553427880c4490e3ee7cd1687" kindref="member">Colormap::logScale</ref></computeroutput> one below the smallest positive normal float. The shaders take the logarithm in single precision, and GPUs without subnormal support read subnormals as zero. </para>
     </detaileddescription>
-    <location file="QAccelPlot/src/QAccelPlot/series/ColormappedSeries.hpp" line="66" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/ColormappedSeries.hpp" bodystart="66" bodyend="84"/>
+    <location file="QAccelPlot/src/QAccelPlot/series/ColormappedSeries.hpp" line="67" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/ColormappedSeries.hpp" bodystart="67" bodyend="89"/>
     <listofallmembers>
       <member refid="classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange_1ae0198d9b71cfce7a384823cb4991ea8b" prot="public" virt="non-virtual"><scope>QAccelPlot::ColormappedSeries::ColorValueRange</scope><name>ColorValueRange</name></member>
       <member refid="classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange_1a071ab6515e885745c6f066e8190e330b" prot="public" virt="non-virtual"><scope>QAccelPlot::ColormappedSeries::ColorValueRange</scope><name>include</name></member>
       <member refid="classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange_1adb5e4af6a7c709ec84800f48a81e3586" prot="public" virt="non-virtual"><scope>QAccelPlot::ColormappedSeries::ColorValueRange</scope><name>include</name></member>
+      <member refid="classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange_1a0789fc789e74adeaf738e32cdee11f82" prot="public" virt="non-virtual"><scope>QAccelPlot::ColormappedSeries::ColorValueRange</scope><name>include</name></member>
+      <member refid="classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange_1a96baf00056766f504739613766120ea1" prot="public" virt="non-virtual"><scope>QAccelPlot::ColormappedSeries::ColorValueRange</scope><name>include</name></member>
       <member refid="classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange_1acc25522ecb88b1ec58a77478c11bcc3f" prot="private" virt="non-virtual"><scope>QAccelPlot::ColormappedSeries::ColorValueRange</scope><name>lowest_</name></member>
       <member refid="classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange_1a1c2c94b277d6b8d4e3d55acb49887ab7" prot="public" virt="non-virtual"><scope>QAccelPlot::ColormappedSeries::ColorValueRange</scope><name>range</name></member>
       <member refid="classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange_1adc7ee0772a4a892dcb31beaa6fb5b911" prot="private" virt="non-virtual"><scope>QAccelPlot::ColormappedSeries::ColorValueRange</scope><name>values_</name></member>

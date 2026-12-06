@@ -36,6 +36,7 @@
 | file | [**GlowUniforms.hpp**](GlowUniforms_8hpp.md) <br> |
 | file | [**ItemOpacityUniforms.hpp**](ItemOpacityUniforms_8hpp.md) <br> |
 | file | [**RectUniforms.hpp**](RectUniforms_8hpp.md) <br> |
+| file | [**SplitValueRangeUniforms.hpp**](SplitValueRangeUniforms_8hpp.md) <br> |
 
 
 

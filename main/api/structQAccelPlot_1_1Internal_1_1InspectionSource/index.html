@@ -1472,10 +1472,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#variable-doubles" class="md-nav__link">
+  <a href="#variable-doublecoordinates" class="md-nav__link">
     <span class="md-ellipsis">
       
-        variable doubles
+        variable doubleCoordinates
       
     </span>
   </a>
@@ -1483,10 +1483,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#variable-floatstride" class="md-nav__link">
+  <a href="#variable-floatcoordinatestride" class="md-nav__link">
     <span class="md-ellipsis">
       
-        variable floatStride
+        variable floatCoordinateStride
       
     </span>
   </a>
@@ -1494,10 +1494,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#variable-floats" class="md-nav__link">
+  <a href="#variable-floatcoordinates" class="md-nav__link">
     <span class="md-ellipsis">
       
-        variable floats
+        variable floatCoordinates
       
     </span>
   </a>
@@ -1531,17 +1531,6 @@
     <span class="md-ellipsis">
       
         variable stepMode
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#variable-valuestride" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        variable valueStride
       
     </span>
   </a>
@@ -1685,15 +1674,15 @@
 </tr>
 <tr>
 <td style="text-align: right;">const double *</td>
-<td style="text-align: left;"><a href="#variable-doubles"><strong>doubles</strong></a>   = <code>{nullptr}</code><br><em>Interleaved double-precision XY pairs; takes precedence over</em> <code>floats</code> <em>.</em></td>
+<td style="text-align: left;"><a href="#variable-doublecoordinates"><strong>doubleCoordinates</strong></a>   = <code>{nullptr}</code><br><em>Interleaved double XY pairs; takes precedence over</em> <code>floatCoordinates</code> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">int</td>
-<td style="text-align: left;"><a href="#variable-floatstride"><strong>floatStride</strong></a>   = <code>{2}</code><br><em>Floats per record in</em> <code>floats</code> <em>.</em></td>
+<td style="text-align: left;"><a href="#variable-floatcoordinatestride"><strong>floatCoordinateStride</strong></a>   = <code>{2}</code><br><em>Floats per record in</em> <code>floatCoordinates</code> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">const float *</td>
-<td style="text-align: left;"><a href="#variable-floats"><strong>floats</strong></a>   = <code>{nullptr}</code><br><em>Interleaved single-precision records; X and Y lead each record.</em></td>
+<td style="text-align: left;"><a href="#variable-floatcoordinates"><strong>floatCoordinates</strong></a>   = <code>{nullptr}</code><br><em>Interleaved float records; X and Y lead each record.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">bool</td>
@@ -1708,12 +1697,8 @@
 <td style="text-align: left;"><a href="#variable-stepmode"><strong>stepMode</strong></a>   = <code>{StepMode::None}</code><br><em>How the series' line joins consecutive records; interpolation follows it.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">int</td>
-<td style="text-align: left;"><a href="#variable-valuestride"><strong>valueStride</strong></a>   = <code>{1}</code><br><em>Floats between consecutive scalars in</em> <code>values</code> <em>.</em></td>
-</tr>
-<tr>
-<td style="text-align: right;">const float *</td>
-<td style="text-align: left;"><a href="#variable-values"><strong>values</strong></a>   = <code>{nullptr}</code><br><em>Optional per-record scalar.</em></td>
+<td style="text-align: right;"><a href="../structQAccelPlot_1_1Internal_1_1NumberView/"><strong>NumberView</strong></a></td>
+<td style="text-align: left;"><a href="#variable-values"><strong>values</strong></a>  <br><em>Optional per-record scalar; empty when the records have none.</em></td>
 </tr>
 </tbody>
 </table>
@@ -1761,21 +1746,21 @@
 </code></pre></div></p>
 <hr>
 
-<h3 id="variable-doubles">variable doubles<a class="headerlink" href="#variable-doubles" title="Permanent link">&para;</a></h3>
-<p><em>Interleaved double-precision XY pairs; takes precedence over</em> <code>floats</code> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="o">*</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">InspectionSource</span><span class="o">::</span><span class="n">doubles</span><span class="p">;</span>
+<h3 id="variable-doublecoordinates">variable doubleCoordinates<a class="headerlink" href="#variable-doublecoordinates" title="Permanent link">&para;</a></h3>
+<p><em>Interleaved double XY pairs; takes precedence over</em> <code>floatCoordinates</code> <em>.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="o">*</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">InspectionSource</span><span class="o">::</span><span class="n">doubleCoordinates</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
-<h3 id="variable-floatstride">variable floatStride<a class="headerlink" href="#variable-floatstride" title="Permanent link">&para;</a></h3>
-<p><em>Floats per record in</em> <code>floats</code> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">InspectionSource</span><span class="o">::</span><span class="n">floatStride</span><span class="p">;</span>
+<h3 id="variable-floatcoordinatestride">variable floatCoordinateStride<a class="headerlink" href="#variable-floatcoordinatestride" title="Permanent link">&para;</a></h3>
+<p><em>Floats per record in</em> <code>floatCoordinates</code> <em>.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">InspectionSource</span><span class="o">::</span><span class="n">floatCoordinateStride</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
-<h3 id="variable-floats">variable floats<a class="headerlink" href="#variable-floats" title="Permanent link">&para;</a></h3>
-<p><em>Interleaved single-precision records; X and Y lead each record.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="o">*</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">InspectionSource</span><span class="o">::</span><span class="n">floats</span><span class="p">;</span>
+<h3 id="variable-floatcoordinates">variable floatCoordinates<a class="headerlink" href="#variable-floatcoordinates" title="Permanent link">&para;</a></h3>
+<p><em>Interleaved float records; X and Y lead each record.</em> 
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="o">*</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">InspectionSource</span><span class="o">::</span><span class="n">floatCoordinates</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
@@ -1797,58 +1782,52 @@
 </code></pre></div></p>
 <hr>
 
-<h3 id="variable-valuestride">variable valueStride<a class="headerlink" href="#variable-valuestride" title="Permanent link">&para;</a></h3>
-<p><em>Floats between consecutive scalars in</em> <code>values</code> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">InspectionSource</span><span class="o">::</span><span class="n">valueStride</span><span class="p">;</span>
-</code></pre></div></p>
-<hr>
-
 <h3 id="variable-values">variable values<a class="headerlink" href="#variable-values" title="Permanent link">&para;</a></h3>
-<p><em>Optional per-record scalar.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="o">*</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">InspectionSource</span><span class="o">::</span><span class="n">values</span><span class="p">;</span>
+<p><em>Optional per-record scalar; empty when the records have none.</em> 
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">NumberView</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">InspectionSource</span><span class="o">::</span><span class="n">values</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 <h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-coordinate">function coordinate<a class="headerlink" href="#function-coordinate" title="Permanent link">&para;</a></h3>
 <p><em>Returns the coordinate of record</em> <em>index</em> <em>along__axis</em> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kt">double</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">InspectionSource</span><span class="o">::</span><span class="n">coordinate</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">    </span><span class="n">InspectionAxis</span><span class="w"> </span><span class="n">axis</span><span class="p">,</span>
-<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">index</span>
-<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kt">double</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">InspectionSource</span><span class="o">::</span><span class="n">coordinate</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span><span class="n">InspectionAxis</span><span class="w"> </span><span class="n">axis</span><span class="p">,</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">index</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-supported">function supported<a class="headerlink" href="#function-supported" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">InspectionSource</span><span class="o">::</span><span class="n">supported</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">InspectionSource</span><span class="o">::</span><span class="n">supported</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div>
 <hr>
 
 <h3 id="function-valid">function valid<a class="headerlink" href="#function-valid" title="Permanent link">&para;</a></h3>
 <p><em>Applies the invalid-data-point contract shared with rendering.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">InspectionSource</span><span class="o">::</span><span class="n">valid</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">index</span>
-<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">InspectionSource</span><span class="o">::</span><span class="n">valid</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">index</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-value">function value<a class="headerlink" href="#function-value" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kt">double</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">InspectionSource</span><span class="o">::</span><span class="n">value</span><span class="w"> </span><span class="p">(</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kt">double</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">InspectionSource</span><span class="o">::</span><span class="n">value</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">index</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
+</code></pre></div>
+<hr>
+
+<h3 id="function-x">function x<a class="headerlink" href="#function-x" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kt">double</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">InspectionSource</span><span class="o">::</span><span class="n">x</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">index</span>
 <a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div>
 <hr>
 
-<h3 id="function-x">function x<a class="headerlink" href="#function-x" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kt">double</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">InspectionSource</span><span class="o">::</span><span class="n">x</span><span class="w"> </span><span class="p">(</span>
+<h3 id="function-y">function y<a class="headerlink" href="#function-y" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kt">double</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">InspectionSource</span><span class="o">::</span><span class="n">y</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">index</span>
 <a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
-</code></pre></div>
-<hr>
-
-<h3 id="function-y">function y<a class="headerlink" href="#function-y" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kt">double</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">InspectionSource</span><span class="o">::</span><span class="n">y</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">index</span>
-<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div>
 <hr>
 

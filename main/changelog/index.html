@@ -2229,9 +2229,24 @@
 <li><code>ticker.tickPlacement: TickPlacement.Bounds</code> labels only the lower and upper
   viewport bound of an axis or color bar; <code>RoundValuesAndBounds</code> adds the bound
   ticks to the round-value ticks.</li>
+<li><code>HeatmapSeries</code> and <code>PointCloud</code> keep double values as doubles and map them
+  onto the colormap as split-precision values.</li>
 </ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
+<li><code>HeatmapSeries::setValues()</code> and <code>postValues()</code> take
+  <code>std::vector&lt;double&gt;</code>; the float overloads are renamed <code>setValuesF()</code> and
+  <code>postValuesF()</code>. Rename calls that pass <code>std::vector&lt;float&gt;</code>. Double
+  values, including from QML <code>setValues()</code> and <code>setData()</code>, use twice the GPU
+  texture, so the largest drawable grid halves (about 33 million cells with an
+  8192-pixel texture limit). Pass float values to keep the old limit.</li>
+<li>The <code>PointCloud</code> <code>setData()</code> and <code>postData()</code> overloads with double
+  positions take <code>std::vector&lt;double&gt;</code> values. Pass double values, or use
+  <code>setDataF()</code> or <code>postData()</code> with float positions and values. Double values,
+  including from QML <code>setValues()</code>, take four texture floats per point instead
+  of three (about 16 instead of 22 million drawable points with an 8192-pixel
+  texture limit), and a cloud over the limit draws nothing instead of the
+  points that fit. Pass float values to keep the old limit.</li>
 <li><code>PlotSeries::DataExtent</code> is replaced by <code>QAccelPlot::Range</code>, in
   <code>&lt;QAccelPlot/Range.hpp&gt;</code>.</li>
 <li><code>Axis::doubleClicked</code> takes a <code>PlotMouseEvent*</code>. String-based

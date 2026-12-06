@@ -18,7 +18,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="54" column="14" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="54" bodyend="54"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="56" column="14" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="56" bodyend="56"/>
       </memberdef>
       <memberdef kind="variable" id="structQAccelPlot_1_1DataPointStore_1_1DimensionState_1a1cfc2f61a306fee7220df128dd5f0106" prot="public" static="no" mutable="no">
         <type>std::optional&lt; <ref refid="structQAccelPlot_1_1Range" kindref="compound">Range</ref> &gt;</type>
@@ -33,7 +33,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="55" column="23" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="55" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="57" column="23" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="57" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -41,7 +41,7 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="53" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="53" bodyend="56"/>
+    <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="55" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="55" bodyend="58"/>
     <listofallmembers>
       <member refid="structQAccelPlot_1_1DataPointStore_1_1DimensionState_1a4778517c6e1cf5b440fde2f40a669289" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore::DimensionState</scope><name>logScale</name></member>
       <member refid="structQAccelPlot_1_1DataPointStore_1_1DimensionState_1a1cfc2f61a306fee7220df128dd5f0106" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore::DimensionState</scope><name>viewport</name></member>

@@ -2668,7 +2668,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-postdata-14"><strong>postData</strong></a> (std::vector&lt; double &gt; &amp;&amp; xyInterleaved, std::vector&lt; float &gt; &amp;&amp; values, int pointCount) <br><em>Thread-safe: queues</em> <code>setData</code> _(_<em>xyInterleaved</em> _,_<em>values</em> _,_<em>pointCount</em> <em>) to the item's thread.</em></td>
+<td style="text-align: left;"><a href="#function-postdata-14"><strong>postData</strong></a> (std::vector&lt; double &gt; &amp;&amp; xyInterleaved, std::vector&lt; double &gt; &amp;&amp; values, int pointCount) <br><em>Thread-safe: queues</em> <code>setData</code> _(_<em>xyInterleaved</em> _,_<em>values</em> _,_<em>pointCount</em> <em>) to the item's thread.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
@@ -2696,7 +2696,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-setdata-26"><strong>setData</strong></a> (std::vector&lt; double &gt; &amp;&amp; xyInterleaved, std::vector&lt; float &gt; &amp;&amp; values, int pointCount) <br><em>Sets double-precision positions and per-point</em> <em>values</em> <em>(empty, or exactly__pointCount</em> <em>floats).</em></td>
+<td style="text-align: left;"><a href="#function-setdata-26"><strong>setData</strong></a> (std::vector&lt; double &gt; &amp;&amp; xyInterleaved, std::vector&lt; double &gt; &amp;&amp; values, int pointCount) <br><em>Sets double-precision positions and per-point</em> <em>values</em> <em>(empty, or exactly__pointCount</em> <em>doubles).</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
@@ -2752,7 +2752,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">Q_INVOKABLE void</td>
-<td style="text-align: left;"><a href="#function-setvalues"><strong>setValues</strong></a> (const QList&lt; qreal &gt; &amp; values) <br><em>Sets one value per point. An empty list clears values; any other size must equal</em> <code>count</code> <em>.</em></td>
+<td style="text-align: left;"><a href="#function-setvalues"><strong>setValues</strong></a> (const QList&lt; qreal &gt; &amp; values) <br><em>Sets one value per point, kept as a double.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;"><a href="../classQAccelPlot_1_1DataTransition/"><strong>DataTransition</strong></a> *</td>
@@ -3233,16 +3233,19 @@
 </table>
 <h2 id="detailed-description">Detailed Description<a class="headerlink" href="#detailed-description" title="Permanent link">&para;</a></h2>
 <p>Every point is drawn as a GPU billboard with one of the marker shapes shared with <code>LineCurve</code>. Points are colored uniformly with <code>color</code>, or by a per-point scalar value mapped through <code>colormap</code>. Points are colored uniformly while <code>colormap</code> is null or no values are stored.</p>
-<p>Positions and values are uploaded as a single data texture; the vertex buffer depends only on the point count, so updating a cloud of constant size is one texture upload per frame. Methods whose names end in <code>F</code> take interleaved float XY pairs <code>[x0, y0, x1, y1, …]</code> and an optional value vector with one float per point. <code>postData()</code> may be called from any thread.</p>
+<p>Positions and values are uploaded as a single data texture; the vertex buffer depends only on the point count, so updating a cloud of constant size is one texture upload per frame. Methods whose names end in <code>F</code> take interleaved float XY pairs <code>[x0, y0, x1, y1, …]</code> and an optional value vector with one float per point; the others take doubles for both, and keep them as doubles. <code>valueAt()</code>, the value range, and inspection return the values as stored. <code>postData()</code> may be called from any thread.</p>
 <p>**
 **</p>
 <p>Non-finite coordinates, and non-positive coordinates on a logarithmic axis, are kept in storage so indices stay stable, but they are not drawn, not hit-tested, and do not contribute to data ranges. A point with a non-finite value, or a value at or below zero under <code>Colormap::logScale</code>, is drawn with the uniform <code>color</code> and does not count toward an unset bound of the value range.</p>
 <p>**
 **</p>
-<p><code>enterTransition</code> animates added points, <code>updateTransition</code> kept points, and <code>exitTransition</code> removed points, matched by index; a staggered transition follows the point order, so sort the points to sweep across the plot. With a <code>MorphTransition</code>, kept points move to their new position, and their values, when the old and the new points both have them, change with them. <code>count</code>, <code>pointAt()</code>, <code>valueAt()</code>, the data and value ranges, and inspection use the new data from the start of the animation, while hover picks the points as drawn. While a transition is enabled, <code>setValues()</code> animates as well and the <code>setDataF()</code> overloads store doubles. Replacing, clearing, or cancelling a transition skips to the new data; <code>clearData()</code> runs the exit transition.</p>
+<p><code>enterTransition</code> animates added points, <code>updateTransition</code> kept points, and <code>exitTransition</code> removed points, matched by index; a staggered transition follows the point order, so sort the points to sweep across the plot. With a <code>MorphTransition</code>, kept points move to their new position, and their values, when the old and the new points both have them, change with them. <code>count</code>, <code>pointAt()</code>, <code>valueAt()</code>, the data and value ranges, and inspection use the new data from the start of the animation, while hover picks the points as drawn. While a transition is enabled, <code>setValues()</code> animates as well. Values are interpolated in double precision. Replacing, clearing, or cancelling a transition skips to the new data; <code>clearData()</code> runs the exit transition.</p>
 <p>**
 **</p>
-<p>Coordinates are single precision. The number of renderable points is bounded by the GPU's maximum texture size: about 22 million points with values, or 33 million without, for an 8192-pixel limit, and twice that for 16384. Points beyond it are not drawn or hovered, and a warning is logged once.</p>
+<p>Double values map onto the colormap as split-precision values, a float high part plus a float low part, so points that differ far below float resolution, such as <code>1e6 + k * 1e-3</code>, take different colors. A log-scale colormap maps the high parts only, at float precision. Float values map at float precision.</p>
+<p>**
+**</p>
+<p>The number of renderable points is bounded by the GPU's maximum texture size: for an 8192-pixel limit, about 33 million points without values, 22 million with float values, or 16 million with double values, and twice that for 16384. Points beyond it are not drawn or hovered, and a warning is logged once. A cloud with double values beyond it draws nothing.</p>
 <p><strong>See also:</strong> <a href="../classQAccelPlot_1_1LineCurve/"><strong>LineCurve</strong></a>, <a href="../classQAccelPlot_1_1Axis/"><strong>Axis</strong></a>, <a href="../classQAccelPlot_1_1ColormappedSeries/"><strong>ColormappedSeries</strong></a>, <a href="../classQAccelPlot_1_1ColorBar/"><strong>ColorBar</strong></a>, <a href="../classQAccelPlot_1_1MorphTransition/"><strong>MorphTransition</strong></a>, <a href="../classQAccelPlot_1_1DrawTransition/"><strong>DrawTransition</strong></a> </p>
 <h2 id="public-properties-documentation">Public Properties Documentation<a class="headerlink" href="#public-properties-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="property-antialiasingfeather-12">property antialiasingFeather<a class="headerlink" href="#property-antialiasingfeather-12" title="Permanent link">&para;</a></h3>
@@ -3428,7 +3431,7 @@
 <p><em>Thread-safe: queues</em> <code>setData</code> _(_<em>xyInterleaved</em> _,_<em>values</em> _,_<em>pointCount</em> <em>) to the item's thread.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloud</span><span class="o">::</span><span class="n">postData</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">xyInterleaved</span><span class="p">,</span>
-<a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">values</span><span class="p">,</span>
+<a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">values</span><span class="p">,</span>
 <a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">pointCount</span>
 <a id="__codelineno-28-5" name="__codelineno-28-5" href="#__codelineno-28-5"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
@@ -3487,10 +3490,10 @@
 <hr>
 
 <h3 id="function-setdata-26">function setData<a class="headerlink" href="#function-setdata-26" title="Permanent link">&para;</a></h3>
-<p><em>Sets double-precision positions and per-point</em> <em>values</em> <em>(empty, or exactly__pointCount</em> <em>floats).</em>
+<p><em>Sets double-precision positions and per-point</em> <em>values</em> <em>(empty, or exactly__pointCount</em> <em>doubles).</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloud</span><span class="o">::</span><span class="n">setData</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">xyInterleaved</span><span class="p">,</span>
-<a id="__codelineno-35-3" name="__codelineno-35-3" href="#__codelineno-35-3"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">values</span><span class="p">,</span>
+<a id="__codelineno-35-3" name="__codelineno-35-3" href="#__codelineno-35-3"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">values</span><span class="p">,</span>
 <a id="__codelineno-35-4" name="__codelineno-35-4" href="#__codelineno-35-4"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">pointCount</span>
 <a id="__codelineno-35-5" name="__codelineno-35-5" href="#__codelineno-35-5"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
@@ -3543,6 +3546,7 @@
 <a id="__codelineno-40-4" name="__codelineno-40-4" href="#__codelineno-40-4"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">pointCount</span>
 <a id="__codelineno-40-5" name="__codelineno-40-5" href="#__codelineno-40-5"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
+<p>Values take half the GPU texture of <code>setData()</code> and map onto the colormap at float precision. </p>
 <hr>
 
 <h3 id="function-setdataf-25">function setDataF<a class="headerlink" href="#function-setdataf-25" title="Permanent link">&para;</a></h3>
@@ -3616,11 +3620,12 @@
 <hr>
 
 <h3 id="function-setvalues">function setValues<a class="headerlink" href="#function-setvalues" title="Permanent link">&para;</a></h3>
-<p><em>Sets one value per point. An empty list clears values; any other size must equal</em> <code>count</code> <em>.</em>
+<p><em>Sets one value per point, kept as a double.</em> 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-49-1" name="__codelineno-49-1" href="#__codelineno-49-1"></a><span class="n">Q_INVOKABLE</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloud</span><span class="o">::</span><span class="n">setValues</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-49-2" name="__codelineno-49-2" href="#__codelineno-49-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QList</span><span class="o">&lt;</span><span class="w"> </span><span class="n">qreal</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">values</span>
 <a id="__codelineno-49-3" name="__codelineno-49-3" href="#__codelineno-49-3"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
+<p>An empty list clears values; any other size must equal <code>count</code>. Points set as floats are converted to double first. </p>
 <hr>
 
 <h3 id="function-updatetransition-22">function updateTransition<a class="headerlink" href="#function-updatetransition-22" title="Permanent link">&para;</a></h3>

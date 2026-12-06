@@ -11,7 +11,7 @@
         <name>doubles</name>
         <qualifiedname>QAccelPlot::PlotSeries::DataPointInput::doubles</qualifiedname>
         <briefdescription>
-<para>Moved double values, when <computeroutput>precise</computeroutput> is set and <computeroutput>doubleArray</computeroutput> is null. </para>
+<para>Moved double values, when <computeroutput>isDouble</computeroutput> is set and <computeroutput>doubleArray</computeroutput> is null. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -26,7 +26,7 @@
         <name>floats</name>
         <qualifiedname>QAccelPlot::PlotSeries::DataPointInput::floats</qualifiedname>
         <briefdescription>
-<para>Moved float values, when <computeroutput>precise</computeroutput> is not set and <computeroutput>floatArray</computeroutput> is null. </para>
+<para>Moved float values, when <computeroutput>isDouble</computeroutput> is not set and <computeroutput>floatArray</computeroutput> is null. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -98,12 +98,12 @@
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/series/PlotSeries.hpp" line="264" column="13" bodyfile="QAccelPlot/src/QAccelPlot/series/PlotSeries.hpp" bodystart="264" bodyend="264"/>
       </memberdef>
-      <memberdef kind="variable" id="structQAccelPlot_1_1PlotSeries_1_1DataPointInput_1a6238f826c7d977fa83ebd764240696c9" prot="public" static="no" mutable="no">
+      <memberdef kind="variable" id="structQAccelPlot_1_1PlotSeries_1_1DataPointInput_1a0d63fb3d78bb913f408397ec8e9070b1" prot="public" static="no" mutable="no">
         <type>bool</type>
-        <definition>bool QAccelPlot::PlotSeries::DataPointInput::precise</definition>
+        <definition>bool QAccelPlot::PlotSeries::DataPointInput::isDouble</definition>
         <argsstring></argsstring>
-        <name>precise</name>
-        <qualifiedname>QAccelPlot::PlotSeries::DataPointInput::precise</qualifiedname>
+        <name>isDouble</name>
+        <qualifiedname>QAccelPlot::PlotSeries::DataPointInput::isDouble</qualifiedname>
         <initializer>{true}</initializer>
         <briefdescription>
 <para>Whether the values are doubles. </para>
@@ -145,7 +145,7 @@
       <member refid="structQAccelPlot_1_1PlotSeries_1_1DataPointInput_1a3f18cb0815ff9fbef5a96725ad3f8386" prot="public" virt="non-virtual"><scope>QAccelPlot::PlotSeries::DataPointInput</scope><name>doubles</name></member>
       <member refid="structQAccelPlot_1_1PlotSeries_1_1DataPointInput_1a9c9c70e3bf786c9dc0b4728ec9e7a841" prot="public" virt="non-virtual"><scope>QAccelPlot::PlotSeries::DataPointInput</scope><name>floatArray</name></member>
       <member refid="structQAccelPlot_1_1PlotSeries_1_1DataPointInput_1adc763cc40d212fbf623e040bfdebce9d" prot="public" virt="non-virtual"><scope>QAccelPlot::PlotSeries::DataPointInput</scope><name>floats</name></member>
-      <member refid="structQAccelPlot_1_1PlotSeries_1_1DataPointInput_1a6238f826c7d977fa83ebd764240696c9" prot="public" virt="non-virtual"><scope>QAccelPlot::PlotSeries::DataPointInput</scope><name>precise</name></member>
+      <member refid="structQAccelPlot_1_1PlotSeries_1_1DataPointInput_1a0d63fb3d78bb913f408397ec8e9070b1" prot="public" virt="non-virtual"><scope>QAccelPlot::PlotSeries::DataPointInput</scope><name>isDouble</name></member>
       <member refid="structQAccelPlot_1_1PlotSeries_1_1DataPointInput_1ab87bd5bf39fb66bc3dfdcd41d636376b" prot="public" virt="non-virtual"><scope>QAccelPlot::PlotSeries::DataPointInput</scope><name>stride</name></member>
       <member refid="structQAccelPlot_1_1PlotSeries_1_1DataPointInput_1af6717590bbe898659a00b04394c619ef" prot="public" virt="non-virtual"><scope>QAccelPlot::PlotSeries::DataPointInput</scope><name>toDoubles</name></member>
     </listofallmembers>

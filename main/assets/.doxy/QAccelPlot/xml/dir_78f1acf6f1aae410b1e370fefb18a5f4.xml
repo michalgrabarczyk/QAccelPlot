@@ -5,6 +5,7 @@
     <innerfile refid="GlowStyle_8hpp">GlowStyle.hpp</innerfile>
     <innerfile refid="ItemFade_8hpp">ItemFade.hpp</innerfile>
     <innerfile refid="MaxTextureSize_8hpp">MaxTextureSize.hpp</innerfile>
+    <innerfile refid="NumberView_8hpp">NumberView.hpp</innerfile>
     <innerfile refid="OutlinedRectangle_8hpp">OutlinedRectangle.hpp</innerfile>
     <innerfile refid="PointerTracker_8hpp">PointerTracker.hpp</innerfile>
     <innerfile refid="RectangleZoomOverlay_8hpp">RectangleZoomOverlay.hpp</innerfile>

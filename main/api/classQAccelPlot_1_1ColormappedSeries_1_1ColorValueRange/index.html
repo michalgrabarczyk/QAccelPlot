@@ -1461,7 +1461,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#function-include-12" class="md-nav__link">
+  <a href="#function-include-14" class="md-nav__link">
     <span class="md-ellipsis">
       
         function include
@@ -1472,7 +1472,29 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#function-include-22" class="md-nav__link">
+  <a href="#function-include-24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function include
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-include-34" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function include
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-include-44" class="md-nav__link">
     <span class="md-ellipsis">
       
         function include
@@ -1536,11 +1558,19 @@
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-include-12"><strong>include</strong></a> (double value) <br><em>Widens the range to</em> <em>value</em> <em>when the colormap can map it.</em></td>
+<td style="text-align: left;"><a href="#function-include-14"><strong>include</strong></a> (double value) <br><em>Widens the range to</em> <em>value</em> <em>when the colormap can map it.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-include-22"><strong>include</strong></a> (const float * values, std::size_t count, std::size_t stride=1) <br><em>Widens the range to each of</em> <em>count</em> _values,_<em>stride</em> <em>floats apart from__values</em> <em>on.</em></td>
+<td style="text-align: left;"><a href="#function-include-24"><strong>include</strong></a> (const float * values, std::size_t count, std::size_t stride=1) <br><em>Widens the range to each of</em> <em>count</em> _values,_<em>stride</em> <em>floats apart from__values</em> <em>on.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="#function-include-34"><strong>include</strong></a> (const double * values, std::size_t count, std::size_t stride=1) <br><em>Widens the range to each of</em> <em>count</em> _values,_<em>stride</em> <em>doubles apart from__values</em> <em>on.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="#function-include-44"><strong>include</strong></a> (const <a href="../structQAccelPlot_1_1Internal_1_1NumberView/"><strong>Internal::NumberView</strong></a> &amp; values, std::size_t count) <br><em>Widens the range to the first</em> <em>count</em> <em>values of__values</em> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">std::optional&lt; <a href="../structQAccelPlot_1_1Range/"><strong>Range</strong></a> &gt;</td>
@@ -1559,7 +1589,7 @@
 </code></pre></div></p>
 <hr>
 
-<h3 id="function-include-12">function include<a class="headerlink" href="#function-include-12" title="Permanent link">&para;</a></h3>
+<h3 id="function-include-14">function include<a class="headerlink" href="#function-include-14" title="Permanent link">&para;</a></h3>
 <p><em>Widens the range to</em> <em>value</em> <em>when the colormap can map it.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">ColormappedSeries</span><span class="o">::</span><span class="n">ColorValueRange</span><span class="o">::</span><span class="n">include</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">value</span>
@@ -1567,7 +1597,7 @@
 </code></pre></div></p>
 <hr>
 
-<h3 id="function-include-22">function include<a class="headerlink" href="#function-include-22" title="Permanent link">&para;</a></h3>
+<h3 id="function-include-24">function include<a class="headerlink" href="#function-include-24" title="Permanent link">&para;</a></h3>
 <p><em>Widens the range to each of</em> <em>count</em> _values,_<em>stride</em> <em>floats apart from__values</em> <em>on.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">ColormappedSeries</span><span class="o">::</span><span class="n">ColorValueRange</span><span class="o">::</span><span class="n">include</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">values</span><span class="p">,</span>
@@ -1578,9 +1608,28 @@
 <p>Use it for values stored in one array: it scans them without a call per value. </p>
 <hr>
 
+<h3 id="function-include-34">function include<a class="headerlink" href="#function-include-34" title="Permanent link">&para;</a></h3>
+<p><em>Widens the range to each of</em> <em>count</em> _values,_<em>stride</em> <em>doubles apart from__values</em> <em>on.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">ColormappedSeries</span><span class="o">::</span><span class="n">ColorValueRange</span><span class="o">::</span><span class="n">include</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">values</span><span class="p">,</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">count</span><span class="p">,</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">stride</span><span class="o">=</span><span class="mi">1</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="p">)</span><span class="w"> </span>
+</code></pre></div></p>
+<hr>
+
+<h3 id="function-include-44">function include<a class="headerlink" href="#function-include-44" title="Permanent link">&para;</a></h3>
+<p><em>Widens the range to the first</em> <em>count</em> <em>values of__values</em> <em>.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">ColormappedSeries</span><span class="o">::</span><span class="n">ColorValueRange</span><span class="o">::</span><span class="n">include</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Internal</span><span class="o">::</span><span class="n">NumberView</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">values</span><span class="p">,</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">count</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="p">)</span><span class="w"> </span>
+</code></pre></div></p>
+<hr>
+
 <h3 id="function-range">function range<a class="headerlink" href="#function-range" title="Permanent link">&para;</a></h3>
 <p><em>Returns the range of the included values, or</em> <code>std::nullopt</code> <em>when the colormap could map none.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Range</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">ColormappedSeries</span><span class="o">::</span><span class="n">ColorValueRange</span><span class="o">::</span><span class="n">range</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Range</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">ColormappedSeries</span><span class="o">::</span><span class="n">ColorValueRange</span><span class="o">::</span><span class="n">range</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 

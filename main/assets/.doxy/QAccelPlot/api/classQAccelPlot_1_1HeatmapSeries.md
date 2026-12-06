@@ -212,7 +212,8 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 | virtual Q\_INVOKABLE void | [**clearData**](#function-cleardata) () override<br>_Removes all values and keeps_ `columns` _._ |
 |  int | [**columns**](#function-columns-22) () const<br>_Returns the number of cells per row._  |
 | virtual int | [**count**](#function-count) () override const<br>_Returns the number of cells,_ `columns` _×_`rows` _._ |
-|  void | [**postValues**](#function-postvalues) (std::vector&lt; float &gt; && values, int columns, int rows) <br>_Thread-safe: queues_ `setValues` _(__values_ _,__columns_ _,__rows_ _) to the item's thread._ |
+|  void | [**postValues**](#function-postvalues) (std::vector&lt; double &gt; && values, int columns, int rows) <br>_Thread-safe: queues_ `setValues` _(__values_ _,__columns_ _,__rows_ _) to the item's thread._ |
+|  void | [**postValuesF**](#function-postvaluesf) (std::vector&lt; float &gt; && values, int columns, int rows) <br>_Thread-safe: queues_ `setValuesF` _(__values_ _,__columns_ _,__rows_ _) to the item's thread._ |
 |  void | [**resetXMax**](#function-resetxmax) () <br>_Restores the default right grid edge,_ `columns` _._ |
 |  void | [**resetXMin**](#function-resetxmin) () <br>_Restores the default left grid edge, 0._  |
 |  void | [**resetYMax**](#function-resetymax) () <br>_Restores the default top grid edge,_ `rows` _._ |
@@ -220,7 +221,8 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 |  int | [**rows**](#function-rows-22) () const<br>_Returns the number of complete rows._  |
 |  void | [**setColumns**](#function-setcolumns) (int columns) <br>_Sets the number of cells per row to_ _columns_ _. Negative values are clamped to 0._ |
 |  Q\_INVOKABLE void | [**setValues**](#function-setvalues-12) (const QList&lt; qreal &gt; & values, int columns) <br>_Replaces the grid with_ _values_ _, row by row,__columns_ _per row._ |
-|  void | [**setValues**](#function-setvalues-22) (std::vector&lt; float &gt; && values, int columns, int rows) <br>_Replaces the grid with_ _columns_ _by__rows_ _values moved from__values_ _, row by row._ |
+|  void | [**setValues**](#function-setvalues-22) (std::vector&lt; double &gt; && values, int columns, int rows) <br>_Replaces the grid with_ _columns_ _by__rows_ _double values moved from__values_ _, row by row._ |
+|  void | [**setValuesF**](#function-setvaluesf) (std::vector&lt; float &gt; && values, int columns, int rows) <br>_Replaces the grid with_ _columns_ _by__rows_ _float values moved from__values_ _, row by row._ |
 |  void | [**setXMax**](#function-setxmax) (qreal value) <br>_Sets the right grid edge to_ _value_ _. NaN restores the default._ |
 |  void | [**setXMin**](#function-setxmin) (qreal value) <br>_Sets the left grid edge to_ _value_ _. NaN restores the default._ |
 |  void | [**setXSpacing**](#function-setxspacing) ([**Spacing**](classQAccelPlot_1_1HeatmapSeries.md#enum-spacing) spacing) <br>_Sets how the columns are spaced to_ _spacing_ _._ |
@@ -484,7 +486,15 @@ QAccelPlot.HeatmapSeries {
 **
 **
 
-`setValues()` replaces the values and the shape together. The `PlotSeries` setters take one value per cell and keep `columns`, so their count must be a multiple of it. `DataBounds` passed to them replace the grid edges as the data range until the values, the shape, or an edge next changes. Values are stored in single precision. `postValues()` and `postData()` may be called from any thread.
+`setValues()` replaces the values and the shape together. The `PlotSeries` setters take one value per cell and keep `columns`, so their count must be a multiple of it. `DataBounds` passed to them replace the grid edges as the data range until the values, the shape, or an edge next changes. Double input (`setValues()`, `postValues()`, `setData()`, and QML `setValues()`) is stored as doubles and read back exactly by `valueAt()`, `dataValueMin`, `dataValueMax`, and inspection. Float input (`setValuesF()`, `postValuesF()`, and `setDataF()`) is stored as floats. `postValues()`, `postValuesF()`, and `postData()` may be called from any thread.
+
+
+
+
+**
+**
+
+Double values map onto the colormap as split-precision values, a float high part plus a float low part, so cells that differ far below float resolution, such as `1e6 + k * 1e-3`, take different colors. A log-scale colormap maps the high parts only, at float precision.
 
 
 
@@ -516,7 +526,7 @@ Cells with a non-finite value, and cells with a value at or below zero under a l
 **
 **
 
-Each pixel takes the color of the cell under its center, without interpolation, and `antialiasing` has no effect. A grid with an infinite edge draws nothing. A grid of more than 16,777,216 (2^24) columns or rows, or of more cells than the GPU data texture holds, about 67 million for an 8192-pixel texture limit, draws nothing and logs a warning.
+Each pixel takes the color of the cell under its center, without interpolation, and `antialiasing` has no effect. A grid with an infinite edge draws nothing. A grid of more than 16,777,216 (2^24) columns or rows, or of more cells than the GPU data texture holds, about 67 million float or 33 million double cells for an 8192-pixel texture limit, draws nothing and logs a warning.
 
 
 
@@ -871,6 +881,25 @@ Implements [*QAccelPlot::PlotSeries::count*](classQAccelPlot_1_1PlotSeries.md#fu
 _Thread-safe: queues_ `setValues` _(__values_ _,__columns_ _,__rows_ _) to the item's thread._
 ```C++
 void QAccelPlot::HeatmapSeries::postValues (
+    std::vector< double > && values,
+    int columns,
+    int rows
+) 
+```
+
+
+
+
+<hr>
+
+
+
+
+### function postValuesF {#function-postvaluesf}
+
+_Thread-safe: queues_ `setValuesF` _(__values_ _,__columns_ _,__rows_ _) to the item's thread._
+```C++
+void QAccelPlot::HeatmapSeries::postValuesF (
     std::vector< float > && values,
     int columns,
     int rows
@@ -989,7 +1018,7 @@ Q_INVOKABLE void QAccelPlot::HeatmapSeries::setValues (
 
 
 
-The number of values must be a multiple of _columns_. An empty list clears the values and keeps `columns`. Sets `columns` without removing a binding on it, so do not bind `columns` while using this function. 
+The number of values must be a multiple of _columns_. An empty list clears the values and keeps `columns`. Sets `columns` without removing a binding on it, so do not bind `columns` while using this function. The values are stored as doubles. 
 
 
         
@@ -1001,9 +1030,28 @@ The number of values must be a multiple of _columns_. An empty list clears the v
 
 ### function setValues {#function-setvalues-22}
 
-_Replaces the grid with_ _columns_ _by__rows_ _values moved from__values_ _, row by row._
+_Replaces the grid with_ _columns_ _by__rows_ _double values moved from__values_ _, row by row._
 ```C++
 void QAccelPlot::HeatmapSeries::setValues (
+    std::vector< double > && values,
+    int columns,
+    int rows
+) 
+```
+
+
+
+
+<hr>
+
+
+
+
+### function setValuesF {#function-setvaluesf}
+
+_Replaces the grid with_ _columns_ _by__rows_ _float values moved from__values_ _, row by row._
+```C++
+void QAccelPlot::HeatmapSeries::setValuesF (
     std::vector< float > && values,
     int columns,
     int rows
@@ -1012,6 +1060,10 @@ void QAccelPlot::HeatmapSeries::setValues (
 
 
 
+Uses half the memory and GPU texture of `setValues()`; `valueAt()` and inspection return the float values, and the colormap maps them at float precision. 
+
+
+        
 
 <hr>
 

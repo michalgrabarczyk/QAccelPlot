@@ -45,7 +45,7 @@ _Shape of a data point._
 
 | Type | Name |
 | ---: | :--- |
-|  int | [**attributeCount**](#variable-attributecount)   = `{0}`<br>_Float attributes per data point; interleaved after the coordinates in render data._  |
+|  int | [**attributeCount**](#variable-attributecount)   = `{0}`<br>_Attributes per data point; interleaved after the coordinates in render data._  |
 |  std::vector&lt; [**Dimension**](classQAccelPlot_1_1DataPointStore.md#enum-dimension) &gt; | [**columns**](#variable-columns)   = `{Dimension::X, Dimension::Y}`<br>_Coordinate columns in data point order._  |
 |  [**RangeRule**](classQAccelPlot_1_1DataPointStore.md#enum-rangerule) | [**rangeRule**](#variable-rangerule)   = `{RangeRule::EachCoordinate}`<br>_Rule for the ranges._  |
 
@@ -100,7 +100,7 @@ _Shape of a data point._
 
 ### variable attributeCount {#variable-attributecount}
 
-_Float attributes per data point; interleaved after the coordinates in render data._ 
+_Attributes per data point; interleaved after the coordinates in render data._ 
 ```C++
 int QAccelPlot::DataPointStore::Layout::attributeCount;
 ```

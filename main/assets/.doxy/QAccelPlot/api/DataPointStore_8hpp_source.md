@@ -15,6 +15,7 @@
 #pragma once
 
 #include "QAccelPlot/Range.hpp"
+#include "QAccelPlot/internal/NumberView.hpp"
 
 #include <QtGlobal>
 
@@ -37,7 +38,7 @@ public:
     struct Layout {
         std::vector<Dimension> columns{Dimension::X, Dimension::Y}; 
         RangeRule rangeRule{RangeRule::EachCoordinate};             
-        int attributeCount{0}; 
+        int attributeCount{0};                                      
     };
 
     struct DimensionState {
@@ -51,17 +52,12 @@ public:
     };
 
     struct View {
-        const double* precise{nullptr}; 
+        const double* doubles{nullptr}; 
         const float* floats{nullptr};   
         int stride{0};                  
         int count{0};                   
 
         [[nodiscard]] double value(int index, int column) const noexcept;
-    };
-
-    struct AttributeView {
-        const float* data{nullptr}; 
-        int stride{0};              
     };
 
     explicit DataPointStore(Layout layout);
@@ -70,28 +66,29 @@ public:
     void setLayout(Layout layout);
     void remapColumns(std::vector<Dimension> columns);
     [[nodiscard]] int columnCount() const noexcept;
+    [[nodiscard]] int dataPointStride() const noexcept;
 
-    void setPrecise(std::vector<double>&& coordinates, int count, std::vector<float>&& attributes = {});
-    void assignPrecise(const double* coordinates, int count);
+    void setDouble(std::vector<double>&& coordinates, int count, std::vector<double>&& attributes = {});
+    void assignDouble(const double* coordinates, int count);
     void setFloat(std::vector<float>&& coordinates, int count, std::vector<float>&& attributes = {});
     void assignFloat(const float* coordinates, int count);
-    void setAttributes(std::vector<float>&& attributes);
+    void setAttributes(std::vector<double>&& attributes);
     void setCategories(std::vector<int>&& categories, std::vector<bool>&& uncategorized = {});
     void setCategory(int index, int category);
     void clearCategory(int index);
     void append(const double* coordinates);
     void replace(int index, const double* coordinates);
-    void promoteToPrecise();
+    void promoteToDouble();
     void clear();
 
     [[nodiscard]] int count() const noexcept;
-    [[nodiscard]] bool isPrecise() const noexcept;
+    [[nodiscard]] bool isDouble() const noexcept;
     [[nodiscard]] bool hasAttributes() const noexcept;
     [[nodiscard]] bool hasCategories() const noexcept;
     [[nodiscard]] View view() const noexcept;
     [[nodiscard]] double value(int index, int column) const noexcept;
-    [[nodiscard]] AttributeView attributes() const noexcept;
-    [[nodiscard]] float attribute(int index, int which = 0) const noexcept;
+    [[nodiscard]] Internal::NumberView attributes() const noexcept;
+    [[nodiscard]] double attribute(int index, int which = 0) const noexcept;
     [[nodiscard]] const std::vector<int>& categories() const noexcept;
     [[nodiscard]] const std::vector<bool>& uncategorized() const noexcept;
     [[nodiscard]] std::optional<int> category(int index) const noexcept;
@@ -115,6 +112,7 @@ public:
 
     [[nodiscard]] const std::vector<float>& renderData() const;
     [[nodiscard]] int renderStride() const noexcept;
+    [[nodiscard]] bool splitsAttributes() const noexcept;
     [[nodiscard]] int renderCount() const;
     [[nodiscard]] double renderOrigin(Dimension dimension) const;
     [[nodiscard]] std::uint64_t renderRevision() const noexcept;
@@ -127,9 +125,9 @@ private:
 
     // Valid data points of the drawn or stored ones, kept only while some are invalid.
     struct Compacted {
-        std::vector<double> precise;
+        std::vector<double> doubles;
         std::vector<float> floats;
-        std::vector<float> attributes;
+        std::vector<double> attributes;
         int count{0};
         bool active{false};
         bool valid{false};
@@ -149,20 +147,20 @@ private:
     void ensureCompacted() const;
     void ensureRenderData() const;
     void chooseOrigins(const View& source) const;
-    void writeRenderData(const View& source, const float* attributes, int attributeStride) const;
+    void writeRenderData(const View& source, const double* attributes, int attributeStride) const;
 
     Layout layout_;
     int count_{0};
-    bool isPrecise_{false};
+    bool isDouble_{false};
     bool hasAttributes_{false};
-    std::vector<double> precise_;   // columnCount() doubles per data point
-    std::vector<float> floats_;     // renderStride() floats per data point; the render data of float input
-    std::vector<float> attributes_; // attributeCount floats per data point of double input
+    std::vector<double> doubles_;    // columnCount() doubles per data point
+    std::vector<float> floats_;      // dataPointStride() floats per data point; the render data of float input
+    std::vector<double> attributes_; // attributeCount doubles per data point of double input
     std::vector<int> categories_;
     // Every int is a valid category, so data points without one are flagged here. Empty when none is.
     std::vector<bool> uncategorized_;
 
-    std::vector<double> drawn_; // renderStride() doubles per data point
+    std::vector<double> drawn_; // dataPointStride() doubles per data point
     int drawnCount_{0};
     bool hasDrawn_{false};
 

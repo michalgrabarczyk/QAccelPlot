@@ -8,10 +8,6 @@
     <member refid="structQAccelPlot_1_1BandEdgeRenderer_1_1ArcLengthScale_1a5efd5bb5cb90e03e04ab524afec6f4f7" kind="variable"><name>logScaleY</name></member>
     <member refid="structQAccelPlot_1_1BandEdgeRenderer_1_1ArcLengthScale_1a58f4f5861381bd73ba7d51bba61e7396" kind="function"><name>matches</name></member>
   </compound>
-  <compound refid="structQAccelPlot_1_1DataPointStore_1_1AttributeView" kind="struct"><name>QAccelPlot::DataPointStore::AttributeView</name>
-    <member refid="structQAccelPlot_1_1DataPointStore_1_1AttributeView_1a4bbf3216c87e0a8d048498a6add224ac" kind="variable"><name>data</name></member>
-    <member refid="structQAccelPlot_1_1DataPointStore_1_1AttributeView_1a02190ed09f04f69863c69ec627e36ca5" kind="variable"><name>stride</name></member>
-  </compound>
   <compound refid="structQAccelPlot_1_1CandlestickSeries_1_1AutoSpacing" kind="struct"><name>QAccelPlot::CandlestickSeries::AutoSpacing</name>
     <member refid="structQAccelPlot_1_1CandlestickSeries_1_1AutoSpacing_1ad1956bc2dfb76f4f523b508461bc5750" kind="variable"><name>minimumGap</name></member>
     <member refid="structQAccelPlot_1_1CandlestickSeries_1_1AutoSpacing_1adcbb61e5d9d00deee70978545c3d0f0d" kind="variable"><name>lastX</name></member>
@@ -850,6 +846,21 @@
     <member refid="classQAccelPlot_1_1Internal_1_1CategoryTable_1a07d95585188fa85fa233eb286b00726b" kind="function"><name>find</name></member>
     <member refid="classQAccelPlot_1_1Internal_1_1CategoryTable_1a22d58e1fe6105b638f3a47e4a3b111a0" kind="function"><name>buildValueIndex</name></member>
   </compound>
+  <compound refid="classQAccelPlot_1_1Internal_1_1CellValues" kind="class"><name>QAccelPlot::Internal::CellValues</name>
+    <member refid="classQAccelPlot_1_1Internal_1_1CellValues_1aaa63e15859a2f56c4e415e025b3fd8dd" kind="variable"><name>floats_</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1CellValues_1abb876158e925d9320899e5dca420c7b1" kind="variable"><name>doubles_</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1CellValues_1ae646cdc647a1c1ba39d065c5daa5f7e0" kind="variable"><name>isDouble_</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1CellValues_1ac14e27f24b3619ba5cf8dedc0327acf7" kind="function"><name>assign</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1CellValues_1a3f7c835d707eab322886f59bc8508f60" kind="function"><name>assign</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1CellValues_1adbc6a0c1d93b989590d876775976f334" kind="function"><name>size</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1CellValues_1a478a7678aa1751132d6a9a511d7d6b08" kind="function"><name>empty</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1CellValues_1aee545b37bcb0603747d1a1f6b7458682" kind="function"><name>isDouble</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1CellValues_1a525e0692f1601b0b824877335ada8d9c" kind="function"><name>floats</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1CellValues_1a64c9886a09be5e7fa640da84de01ad44" kind="function"><name>doubles</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1CellValues_1a270bccdd890c44a906d602c35b7ebbc2" kind="function"><name>view</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1CellValues_1aaaaeaf7c95c6bb2680287fbb84b2a471" kind="function"><name>at</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1CellValues_1abd26a08d3bd90e37c11bf6f817bdd052" kind="function"><name>floatsPerValue</name></member>
+  </compound>
   <compound refid="classQAccelPlot_1_1ColorBar" kind="class"><name>QAccelPlot::ColorBar</name>
     <member refid="classQAccelPlot_1_1ColorBar_1abeecf557895378319ac465dabd4a5776" kind="property"><name>series</name></member>
     <member refid="classQAccelPlot_1_1ColorBar_1a90834e8602c8225b5ba5384dfafc05ee" kind="property"><name>orientation</name></member>
@@ -1087,12 +1098,14 @@
     <member refid="classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange_1ae0198d9b71cfce7a384823cb4991ea8b" kind="function"><name>ColorValueRange</name></member>
     <member refid="classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange_1a071ab6515e885745c6f066e8190e330b" kind="function"><name>include</name></member>
     <member refid="classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange_1adb5e4af6a7c709ec84800f48a81e3586" kind="function"><name>include</name></member>
+    <member refid="classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange_1a0789fc789e74adeaf738e32cdee11f82" kind="function"><name>include</name></member>
+    <member refid="classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange_1a96baf00056766f504739613766120ea1" kind="function"><name>include</name></member>
     <member refid="classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange_1a1c2c94b277d6b8d4e3d55acb49887ab7" kind="function"><name>range</name></member>
   </compound>
   <compound refid="structQAccelPlot_1_1DataPointStore_1_1Compacted" kind="struct"><name>QAccelPlot::DataPointStore::Compacted</name>
-    <member refid="structQAccelPlot_1_1DataPointStore_1_1Compacted_1a5c597ff15a01a664a7e0491358d7b091" kind="variable"><name>precise</name></member>
+    <member refid="structQAccelPlot_1_1DataPointStore_1_1Compacted_1a3304c0828e855f747cb443bd2c055633" kind="variable"><name>doubles</name></member>
     <member refid="structQAccelPlot_1_1DataPointStore_1_1Compacted_1a46ef8741a7be3da3d663000e56f7dc04" kind="variable"><name>floats</name></member>
-    <member refid="structQAccelPlot_1_1DataPointStore_1_1Compacted_1acdc62fd0e4e942ac01b578f052e6a903" kind="variable"><name>attributes</name></member>
+    <member refid="structQAccelPlot_1_1DataPointStore_1_1Compacted_1a0f149b9c6c0555075c5e490ad51dff64" kind="variable"><name>attributes</name></member>
     <member refid="structQAccelPlot_1_1DataPointStore_1_1Compacted_1ab4587b1334de48ffb3ef9002e484537e" kind="variable"><name>count</name></member>
     <member refid="structQAccelPlot_1_1DataPointStore_1_1Compacted_1af2b0da3ad7ed01542a8798a0072a002b" kind="variable"><name>active</name></member>
     <member refid="structQAccelPlot_1_1DataPointStore_1_1Compacted_1a3da1bd6430d152a5ac58195d0abef0c5" kind="variable"><name>valid</name></member>
@@ -1209,7 +1222,7 @@
     <member refid="structQAccelPlot_1_1PlotSeries_1_1DataPointInput_1a9c9c70e3bf786c9dc0b4728ec9e7a841" kind="variable"><name>floatArray</name></member>
     <member refid="structQAccelPlot_1_1PlotSeries_1_1DataPointInput_1a67a8e66505ba821c8f56d6f1cebce9f6" kind="variable"><name>count</name></member>
     <member refid="structQAccelPlot_1_1PlotSeries_1_1DataPointInput_1ab87bd5bf39fb66bc3dfdcd41d636376b" kind="variable"><name>stride</name></member>
-    <member refid="structQAccelPlot_1_1PlotSeries_1_1DataPointInput_1a6238f826c7d977fa83ebd764240696c9" kind="variable"><name>precise</name></member>
+    <member refid="structQAccelPlot_1_1PlotSeries_1_1DataPointInput_1a0d63fb3d78bb913f408397ec8e9070b1" kind="variable"><name>isDouble</name></member>
     <member refid="structQAccelPlot_1_1PlotSeries_1_1DataPointInput_1af6717590bbe898659a00b04394c619ef" kind="function"><name>toDoubles</name></member>
   </compound>
   <compound refid="structQAccelPlot_1_1DataPointRun" kind="struct"><name>QAccelPlot::DataPointRun</name>
@@ -1226,11 +1239,11 @@
     <member refid="classQAccelPlot_1_1DataPointStore_1afe83393ab8a4e242aa3c5d0e45555122a7142fec38e3a9c98dbdcee30fcc091e7" kind="enumvalue"><name>SkipOnNaN</name></member>
     <member refid="classQAccelPlot_1_1DataPointStore_1a9f34bc081f817a494eda3b70c32c292f" kind="variable"><name>layout_</name></member>
     <member refid="classQAccelPlot_1_1DataPointStore_1ab3511d34ac053a04d0f5678d31869e67" kind="variable"><name>count_</name></member>
-    <member refid="classQAccelPlot_1_1DataPointStore_1a5ee86adf64495b2dd75310ec3ec51829" kind="variable"><name>isPrecise_</name></member>
+    <member refid="classQAccelPlot_1_1DataPointStore_1a6be88d0961d859567947d1ca279e591b" kind="variable"><name>isDouble_</name></member>
     <member refid="classQAccelPlot_1_1DataPointStore_1a1e34131ec7bb4d00f41a7c20129674f9" kind="variable"><name>hasAttributes_</name></member>
-    <member refid="classQAccelPlot_1_1DataPointStore_1aea15ab7f2cae06a28ba67551d4e85a7b" kind="variable"><name>precise_</name></member>
+    <member refid="classQAccelPlot_1_1DataPointStore_1afd7e956cb3700fb108d51667d5328580" kind="variable"><name>doubles_</name></member>
     <member refid="classQAccelPlot_1_1DataPointStore_1ac37ca1a9dd056e064a15ac63e3b72d84" kind="variable"><name>floats_</name></member>
-    <member refid="classQAccelPlot_1_1DataPointStore_1a234c5319ff62838bbf82f085296e175f" kind="variable"><name>attributes_</name></member>
+    <member refid="classQAccelPlot_1_1DataPointStore_1a630a236ca74b3f720bad930f94f296e9" kind="variable"><name>attributes_</name></member>
     <member refid="classQAccelPlot_1_1DataPointStore_1a42cac259cf616c3530fa0476559f6cc5" kind="variable"><name>categories_</name></member>
     <member refid="classQAccelPlot_1_1DataPointStore_1af3418c69dbcd647f5f71752d2386e0ef" kind="variable"><name>uncategorized_</name></member>
     <member refid="classQAccelPlot_1_1DataPointStore_1a695ba65aa820806154ad9ef3991bddb3" kind="variable"><name>drawn_</name></member>
@@ -1252,26 +1265,27 @@
     <member refid="classQAccelPlot_1_1DataPointStore_1a9d15cf9a687c49f423f89a4dcc3e9f10" kind="function"><name>setLayout</name></member>
     <member refid="classQAccelPlot_1_1DataPointStore_1adfa547ef9fdd544c089b5d2400844745" kind="function"><name>remapColumns</name></member>
     <member refid="classQAccelPlot_1_1DataPointStore_1a45e355925aad4e1a1e9b5e6526ec3d57" kind="function"><name>columnCount</name></member>
-    <member refid="classQAccelPlot_1_1DataPointStore_1a80117ed104d97cea5d14777719652d07" kind="function"><name>setPrecise</name></member>
-    <member refid="classQAccelPlot_1_1DataPointStore_1a1974b3efbf520b548c1bdbecc80b5c38" kind="function"><name>assignPrecise</name></member>
+    <member refid="classQAccelPlot_1_1DataPointStore_1ad66b196bdb4ebeedb79d4ed9f7291559" kind="function"><name>dataPointStride</name></member>
+    <member refid="classQAccelPlot_1_1DataPointStore_1a10bb139df03315a8ef67e09b33bd274a" kind="function"><name>setDouble</name></member>
+    <member refid="classQAccelPlot_1_1DataPointStore_1a29cb0952fbf8c65d51d976cbdeef5946" kind="function"><name>assignDouble</name></member>
     <member refid="classQAccelPlot_1_1DataPointStore_1aed97980eda5c3339ce71854d9ee408ec" kind="function"><name>setFloat</name></member>
     <member refid="classQAccelPlot_1_1DataPointStore_1a2a2799c3af64856e637cbd94de00ce26" kind="function"><name>assignFloat</name></member>
-    <member refid="classQAccelPlot_1_1DataPointStore_1a6593300fcb61261ea68ea9777d9a71e7" kind="function"><name>setAttributes</name></member>
+    <member refid="classQAccelPlot_1_1DataPointStore_1a19c51cd85ee4fe71a2c4bc5b18b046c1" kind="function"><name>setAttributes</name></member>
     <member refid="classQAccelPlot_1_1DataPointStore_1a0ce88b757a364c8ce39f302278016ce9" kind="function"><name>setCategories</name></member>
     <member refid="classQAccelPlot_1_1DataPointStore_1ac7a19a96f64cb04321793f2216d1b507" kind="function"><name>setCategory</name></member>
     <member refid="classQAccelPlot_1_1DataPointStore_1aff5970ed24ef976c0b4602358d9aee78" kind="function"><name>clearCategory</name></member>
     <member refid="classQAccelPlot_1_1DataPointStore_1ae6b1d8bcacc4c331b943c90d9cec5d77" kind="function"><name>append</name></member>
     <member refid="classQAccelPlot_1_1DataPointStore_1a5f5680b06eff6dc073e6415df17fff36" kind="function"><name>replace</name></member>
-    <member refid="classQAccelPlot_1_1DataPointStore_1aa4f3fe28dcc9874605ba25b70e7c86b6" kind="function"><name>promoteToPrecise</name></member>
+    <member refid="classQAccelPlot_1_1DataPointStore_1ada7f313c55c525c5239eb8219c51cfba" kind="function"><name>promoteToDouble</name></member>
     <member refid="classQAccelPlot_1_1DataPointStore_1a73611a3409783b2b7f5c169fc0128097" kind="function"><name>clear</name></member>
     <member refid="classQAccelPlot_1_1DataPointStore_1a0d8fa0b92f01aed9c5d59d71a2a92ec3" kind="function"><name>count</name></member>
-    <member refid="classQAccelPlot_1_1DataPointStore_1a7ccf36a9748a4261dcdb913593f95a2c" kind="function"><name>isPrecise</name></member>
+    <member refid="classQAccelPlot_1_1DataPointStore_1acf2bf01b022b2a737725ba9be1823278" kind="function"><name>isDouble</name></member>
     <member refid="classQAccelPlot_1_1DataPointStore_1aa0dd46425346d2ecb2d7f39b012fe4e4" kind="function"><name>hasAttributes</name></member>
     <member refid="classQAccelPlot_1_1DataPointStore_1ad168da450a38e75dc6f82516450d3466" kind="function"><name>hasCategories</name></member>
     <member refid="classQAccelPlot_1_1DataPointStore_1aaf6159f19fe1381fe2fb256e3513d81d" kind="function"><name>view</name></member>
     <member refid="classQAccelPlot_1_1DataPointStore_1acd968d3d0452066398fe1bd6740caff9" kind="function"><name>value</name></member>
-    <member refid="classQAccelPlot_1_1DataPointStore_1a8b0ba169cf7fce012e47b484a0fb0c1b" kind="function"><name>attributes</name></member>
-    <member refid="classQAccelPlot_1_1DataPointStore_1a41820af6ff5a706eee0d488baba70617" kind="function"><name>attribute</name></member>
+    <member refid="classQAccelPlot_1_1DataPointStore_1a11ec851c716d4cb5796b9084726030d2" kind="function"><name>attributes</name></member>
+    <member refid="classQAccelPlot_1_1DataPointStore_1a61f8f17cedc5b3cf8445abc8af08431a" kind="function"><name>attribute</name></member>
     <member refid="classQAccelPlot_1_1DataPointStore_1a377d79443cd0fea8adb7ccccd4382bb8" kind="function"><name>categories</name></member>
     <member refid="classQAccelPlot_1_1DataPointStore_1ac042e235d2e52913ecc21ac5da82f40f" kind="function"><name>uncategorized</name></member>
     <member refid="classQAccelPlot_1_1DataPointStore_1a3dedfb06470379e8e5d818ab5816c423" kind="function"><name>category</name></member>
@@ -1290,6 +1304,7 @@
     <member refid="classQAccelPlot_1_1DataPointStore_1aba3d7d0b5dc7690c590d5d5ee26ed9cb" kind="function"><name>dimensionState</name></member>
     <member refid="classQAccelPlot_1_1DataPointStore_1ab63a5a2b62d46162d79a90f86441a3a7" kind="function"><name>renderData</name></member>
     <member refid="classQAccelPlot_1_1DataPointStore_1a53600d90f7c1908cbc30463ac6d9e920" kind="function"><name>renderStride</name></member>
+    <member refid="classQAccelPlot_1_1DataPointStore_1a3ea38229f30a316770c4e5a13752cf30" kind="function"><name>splitsAttributes</name></member>
     <member refid="classQAccelPlot_1_1DataPointStore_1a73d7472497daf9e3342dc02f96eb7dbd" kind="function"><name>renderCount</name></member>
     <member refid="classQAccelPlot_1_1DataPointStore_1ac698cf52e7b989925917252fc6bcff2d" kind="function"><name>renderOrigin</name></member>
     <member refid="classQAccelPlot_1_1DataPointStore_1a5dcfb841854998a3cb931ad42fbde46d" kind="function"><name>renderRevision</name></member>
@@ -1306,7 +1321,7 @@
     <member refid="classQAccelPlot_1_1DataPointStore_1a920472c10d679edfc6b558438d0db4db" kind="function"><name>ensureCompacted</name></member>
     <member refid="classQAccelPlot_1_1DataPointStore_1ae44370063f32344335ec2ee7f68a14ca" kind="function"><name>ensureRenderData</name></member>
     <member refid="classQAccelPlot_1_1DataPointStore_1a599807e22435d7e957104473fccb77eb" kind="function"><name>chooseOrigins</name></member>
-    <member refid="classQAccelPlot_1_1DataPointStore_1a873572b2eae1d7dd4403266886fb349c" kind="function"><name>writeRenderData</name></member>
+    <member refid="classQAccelPlot_1_1DataPointStore_1ab14485147840fbb89c11d48fdfab17ff" kind="function"><name>writeRenderData</name></member>
   </compound>
   <compound refid="structQAccelPlot_1_1PlotSeries_1_1DataPointWording" kind="struct"><name>QAccelPlot::PlotSeries::DataPointWording</name>
     <member refid="structQAccelPlot_1_1PlotSeries_1_1DataPointWording_1a4fe1b7f265a0905eade73da021a19920" kind="variable"><name>countName</name></member>
@@ -1880,13 +1895,14 @@
     <member refid="classQAccelPlot_1_1HeatmapMaterial_1a50ceac5be0f0015a53a92a84574db7a8" kind="variable"><name>cellOffset</name></member>
     <member refid="classQAccelPlot_1_1HeatmapMaterial_1ae8303f51061a1a5c04bd335f88fb8e2e" kind="variable"><name>cellRate</name></member>
     <member refid="classQAccelPlot_1_1HeatmapMaterial_1a7d00a817df0d4921e99d3f2a2ba78fef" kind="variable"><name>cellShift</name></member>
-    <member refid="classQAccelPlot_1_1HeatmapMaterial_1a412d1056e720a999b976344234901e5d" kind="variable"><name>valueMin</name></member>
-    <member refid="classQAccelPlot_1_1HeatmapMaterial_1a0d1a34a1d4522cc76e78cbe63ac89b8e" kind="variable"><name>valueMax</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapMaterial_1ab725396cbd97be11ea93ec91226a66ce" kind="variable"><name>valueMin</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapMaterial_1a77b3b011abc0bf97921a3a93379a8523" kind="variable"><name>valueMax</name></member>
     <member refid="classQAccelPlot_1_1HeatmapMaterial_1a81c68712f02fae0571ae0a1ff2a869a8" kind="variable"><name>valueLogScale</name></member>
     <member refid="classQAccelPlot_1_1HeatmapMaterial_1a8422a6e1bd643a69f90d346739d64bd9" kind="variable"><name>columns</name></member>
     <member refid="classQAccelPlot_1_1HeatmapMaterial_1ab336ea0202ee46c66957ec761680e1af" kind="variable"><name>rows</name></member>
     <member refid="classQAccelPlot_1_1HeatmapMaterial_1aebbf5453f9e5de5d8be6514cab88e5d7" kind="variable"><name>columnMapping</name></member>
     <member refid="classQAccelPlot_1_1HeatmapMaterial_1aab910227c65ac68b5abb996e07481df7" kind="variable"><name>rowMapping</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapMaterial_1a01d1dd23560a328e7743b30d93bc1687" kind="variable"><name>splitValues</name></member>
     <member refid="classQAccelPlot_1_1HeatmapMaterial_1a4c5955547d7fb2648e2d8a00765fbcff" kind="variable"><name>values</name></member>
     <member refid="classQAccelPlot_1_1HeatmapMaterial_1aca7bfc7c938b89cb9fff5e91276ff05e" kind="variable"><name>colorMap</name></member>
     <member refid="classQAccelPlot_1_1HeatmapMaterial_1ad8456b96f6c0b847c73c480be569572c" kind="function"><name>HeatmapMaterial</name></member>
@@ -1906,7 +1922,7 @@
     <member refid="classQAccelPlot_1_1HeatmapSeries_1ae1070888c648f16ec93653089719509b" kind="property"><name>yMax</name></member>
     <member refid="classQAccelPlot_1_1HeatmapSeries_1afbfcd7450ee10bb1b717959d269511d9" kind="property"><name>xSpacing</name></member>
     <member refid="classQAccelPlot_1_1HeatmapSeries_1a9d66a82df9631ef3718f537161d4909c" kind="property"><name>ySpacing</name></member>
-    <member refid="classQAccelPlot_1_1HeatmapSeries_1a3b52fec564f128a52a206082ad2288ce" kind="variable"><name>values_</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapSeries_1a9173b569b7ce45a4cc2e60319c531e8e" kind="variable"><name>values_</name></member>
     <member refid="classQAccelPlot_1_1HeatmapSeries_1af17462fe21889e0d5ea09a34df1757e3" kind="variable"><name>columns_</name></member>
     <member refid="classQAccelPlot_1_1HeatmapSeries_1abd31148506feeb574ed49ee6a4ba9d28" kind="variable"><name>rows_</name></member>
     <member refid="classQAccelPlot_1_1HeatmapSeries_1ae0fe37e134e0940c13f66b1503005215" kind="variable"><name>edges_</name></member>
@@ -1938,8 +1954,10 @@
     <member refid="classQAccelPlot_1_1HeatmapSeries_1abe22f67a8215a1ec3801e9a15d013a70" kind="function"><name>ySpacing</name></member>
     <member refid="classQAccelPlot_1_1HeatmapSeries_1a8e214d5482c6079369a9814f71242fc1" kind="function"><name>setYSpacing</name></member>
     <member refid="classQAccelPlot_1_1HeatmapSeries_1a0039354570d995f0ab0adfbc9ab1a03a" kind="function"><name>setValues</name></member>
-    <member refid="classQAccelPlot_1_1HeatmapSeries_1ab43b2e3bf9e9cd18fd9e3faa9c5b46e0" kind="function"><name>setValues</name></member>
-    <member refid="classQAccelPlot_1_1HeatmapSeries_1a2f740517e1369822ddd73d25b15c8443" kind="function"><name>postValues</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapSeries_1ac6e9dd3d358df8387561b09ec09a7b4a" kind="function"><name>setValues</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapSeries_1a462a402d3d9f35c647c5f9010e5330bc" kind="function"><name>setValuesF</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapSeries_1a004d6d8b467b7e08be046204eaf18f44" kind="function"><name>postValues</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapSeries_1af5e03bb223ff3e9373b2ea9d59cd6df8" kind="function"><name>postValuesF</name></member>
     <member refid="classQAccelPlot_1_1HeatmapSeries_1a946684fd146943b6916bb2280d92b475" kind="function"><name>valueAt</name></member>
     <member refid="classQAccelPlot_1_1HeatmapSeries_1a1ee2abfc5e2f35f9bacde19e7952a7cd" kind="function"><name>clearData</name></member>
     <member refid="classQAccelPlot_1_1HeatmapSeries_1afbdaaa841a3366d6198efc3c5d188ee3" kind="signal"><name>columnsChanged</name></member>
@@ -1966,6 +1984,7 @@
     <member refid="classQAccelPlot_1_1HeatmapSeries_1ad3f074956bc2221d402a56f92900b8e1" kind="function"><name>cellCount</name></member>
     <member refid="classQAccelPlot_1_1HeatmapSeries_1a1a5c5273cd3bd8e0bf2e6ea53d7676d8" kind="function"><name>validateShape</name></member>
     <member refid="classQAccelPlot_1_1HeatmapSeries_1abb0a99f31ec4c0c716cd22bd6b3b63f2" kind="function"><name>storeValues</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapSeries_1a34d213be144550f03fbc4fecc93d4bba" kind="function"><name>storeValues</name></member>
     <member refid="classQAccelPlot_1_1HeatmapSeries_1ab723973d62db058b184666120e15fa5d" kind="function"><name>applyShape</name></member>
     <member refid="classQAccelPlot_1_1HeatmapSeries_1a58e9f8ee5b3c0871feee365789932960" kind="function"><name>setBound</name></member>
     <member refid="classQAccelPlot_1_1HeatmapSeries_1adfa6d81fe85e847c91f3f6016a64a2a7" kind="function"><name>setSpacing</name></member>
@@ -2254,11 +2273,10 @@
     <member refid="classQAccelPlot_1_1InspectionRowModel_1a9864c1c284b34ff7b475c162ba9e8ce3" kind="function"><name>sameSeries</name></member>
   </compound>
   <compound refid="structQAccelPlot_1_1Internal_1_1InspectionSource" kind="struct"><name>QAccelPlot::Internal::InspectionSource</name>
-    <member refid="structQAccelPlot_1_1Internal_1_1InspectionSource_1a3d2ae8fe931f8dbe9aff49d310c0c955" kind="variable"><name>floats</name></member>
-    <member refid="structQAccelPlot_1_1Internal_1_1InspectionSource_1a4330d63650dcd5059eb978bd53af35e9" kind="variable"><name>floatStride</name></member>
-    <member refid="structQAccelPlot_1_1Internal_1_1InspectionSource_1aa540a513794bd729afda70f185ddeed7" kind="variable"><name>doubles</name></member>
-    <member refid="structQAccelPlot_1_1Internal_1_1InspectionSource_1ac86f66953cb4f794fa5def216f35555b" kind="variable"><name>values</name></member>
-    <member refid="structQAccelPlot_1_1Internal_1_1InspectionSource_1a010ac32b92530ec0a05a7319d494e209" kind="variable"><name>valueStride</name></member>
+    <member refid="structQAccelPlot_1_1Internal_1_1InspectionSource_1a2c2fd06fa87209b67a581ab1ace47748" kind="variable"><name>floatCoordinates</name></member>
+    <member refid="structQAccelPlot_1_1Internal_1_1InspectionSource_1a571f32d4e3720d05ce996a3622a9979a" kind="variable"><name>floatCoordinateStride</name></member>
+    <member refid="structQAccelPlot_1_1Internal_1_1InspectionSource_1af9c299083e5bf0d9533906cebc70c39c" kind="variable"><name>doubleCoordinates</name></member>
+    <member refid="structQAccelPlot_1_1Internal_1_1InspectionSource_1a62991fa37d81a0b791ecb70fbec72d1a" kind="variable"><name>values</name></member>
     <member refid="structQAccelPlot_1_1Internal_1_1InspectionSource_1a89006697600ce8203320db1e86b3f309" kind="variable"><name>count</name></member>
     <member refid="structQAccelPlot_1_1Internal_1_1InspectionSource_1aee56a27634f432a33913b2c6a804032f" kind="variable"><name>logX</name></member>
     <member refid="structQAccelPlot_1_1Internal_1_1InspectionSource_1adde4e38e3240b8e3fdfec6b08d8f0851" kind="variable"><name>logY</name></member>
@@ -2651,6 +2669,13 @@
   <compound refid="classQAccelPlot_1_1NoLine" kind="class"><name>QAccelPlot::NoLine</name>
     <member refid="classQAccelPlot_1_1NoLine_1ab466bd3547e18a64abd55a8c62ef68c3" kind="function"><name>NoLine</name></member>
     <member refid="classQAccelPlot_1_1NoLine_1a24d0be58709fc5175082802242ffef5c" kind="function"><name>showLine</name></member>
+  </compound>
+  <compound refid="structQAccelPlot_1_1Internal_1_1NumberView" kind="struct"><name>QAccelPlot::Internal::NumberView</name>
+    <member refid="structQAccelPlot_1_1Internal_1_1NumberView_1a11ad9785f9ce44331ca2363099486a24" kind="variable"><name>doubles</name></member>
+    <member refid="structQAccelPlot_1_1Internal_1_1NumberView_1acf9b280d5d239fb31184449f92195c6d" kind="variable"><name>floats</name></member>
+    <member refid="structQAccelPlot_1_1Internal_1_1NumberView_1aaa3cea0e997e0b5a313d747416f5e2ba" kind="variable"><name>stride</name></member>
+    <member refid="structQAccelPlot_1_1Internal_1_1NumberView_1a7b8cfffe95a0f28cac1ba83c862c3029" kind="function"><name>empty</name></member>
+    <member refid="structQAccelPlot_1_1Internal_1_1NumberView_1ac6bf572f3087e7f7f256733f83dfdc25" kind="function"><name>at</name></member>
   </compound>
   <compound refid="classQAccelPlot_1_1NumericTickLabelFormatter" kind="class"><name>QAccelPlot::NumericTickLabelFormatter</name>
     <member refid="classQAccelPlot_1_1NumericTickLabelFormatter_1a28ed47abe2071b22ece08395dc7b6e2a" kind="function"><name>NumericTickLabelFormatter</name></member>
@@ -3317,9 +3342,9 @@
     <member refid="classQAccelPlot_1_1PointCloud_1ae3454b004bfd167b804a2b25ed64ba12" kind="function"><name>setValues</name></member>
     <member refid="classQAccelPlot_1_1PointCloud_1a10f02cf4c7a9680f49605850ba2c4d29" kind="function"><name>pointAt</name></member>
     <member refid="classQAccelPlot_1_1PointCloud_1ac923485b66aa207b95ab790209f9fdc4" kind="function"><name>valueAt</name></member>
-    <member refid="classQAccelPlot_1_1PointCloud_1a6b832a941a050ecd402d7ae70e00d8af" kind="function"><name>setData</name></member>
+    <member refid="classQAccelPlot_1_1PointCloud_1a92e97d9774b81feb98d0a10dcab0471f" kind="function"><name>setData</name></member>
     <member refid="classQAccelPlot_1_1PointCloud_1a7a518695b76d7dcf5bccae0efa4fc50b" kind="function"><name>setDataF</name></member>
-    <member refid="classQAccelPlot_1_1PointCloud_1ae4c10b12baaef1662956fa918b390128" kind="function"><name>postData</name></member>
+    <member refid="classQAccelPlot_1_1PointCloud_1adef0521baf7a11b419480d2de39a576c" kind="function"><name>postData</name></member>
     <member refid="classQAccelPlot_1_1PointCloud_1a7edd7b0179cbbaa27c9ecadaa5d87390" kind="function"><name>postData</name></member>
     <member refid="classQAccelPlot_1_1PointCloud_1aa5205181b8e2333a3ca4e633adb1c160" kind="function"><name>clearData</name></member>
     <member refid="classQAccelPlot_1_1PointCloud_1a5aa655aa86c9f0b1059a677985bdbe75" kind="function"><name>legendEntry</name></member>
@@ -3349,16 +3374,16 @@
     <member refid="classQAccelPlot_1_1PointCloud_1a0ca1d71c53ac9eff996625d4d073d64b" kind="function"><name>collectColorValues</name></member>
     <member refid="classQAccelPlot_1_1PointCloud_1a08ede2666d5ef51c06995bb9eadc20a5" kind="function"><name>hasValues</name></member>
     <member refid="classQAccelPlot_1_1PointCloud_1a8158b3b0c19709dc6dbb029bef8bf15b" kind="function"><name>validateValues</name></member>
+    <member refid="classQAccelPlot_1_1PointCloud_1a7af7df3a7980fbc41c6eb28f6d47cd9c" kind="function"><name>replaceDataPoints</name></member>
     <member refid="classQAccelPlot_1_1PointCloud_1a2fe50df8d683c596c10fdf82caf35907" kind="function"><name>applyData</name></member>
-    <member refid="classQAccelPlot_1_1PointCloud_1a9955c16e68d4e4dce85063404d6008b3" kind="function"><name>applyFloatData</name></member>
-    <member refid="classQAccelPlot_1_1PointCloud_1af0757e9834af259d929231d6d7495a2d" kind="function"><name>applyDoubleData</name></member>
+    <member refid="classQAccelPlot_1_1PointCloud_1a0a47c01e38cc60394c1657320fa8edf6" kind="function"><name>applyDoubleData</name></member>
     <member refid="classQAccelPlot_1_1PointCloud_1ae69297fbaf3cb71d681241abf377de1c" kind="function"><name>finishValueChange</name></member>
     <member refid="classQAccelPlot_1_1PointCloud_1a92742d9da9e925e2dc7394dc39356db9" kind="function"><name>setHoveredIndex</name></member>
     <member refid="classQAccelPlot_1_1PointCloud_1ad1aed60e9356e823c4dc5b4626c1b3db" kind="function"><name>hoverPointCount</name></member>
     <member refid="classQAccelPlot_1_1PointCloud_1aa597feebf4c17132f12964685f18d025" kind="function"><name>invalidateSpatialIndex</name></member>
     <member refid="classQAccelPlot_1_1PointCloud_1a7c8e358f879c91160d85c3a4e065262f" kind="function"><name>spatialIndexReady</name></member>
     <member refid="classQAccelPlot_1_1PointCloud_1a4c23e0924b73e64c794dafdd40424a95" kind="function"><name>nearestPoint</name></member>
-    <member refid="classQAccelPlot_1_1PointCloud_1abebd6016af661da2b17af8d18e8e3724" kind="function"><name>animateValues</name></member>
+    <member refid="classQAccelPlot_1_1PointCloud_1a47fd360744f455eac9a9ad749171094c" kind="function"><name>animateValues</name></member>
     <member refid="classQAccelPlot_1_1PointCloud_1a249341c8502c6b43e6dfa1f1b0dc5f10" kind="function"><name>interleavedData</name></member>
     <member refid="classQAccelPlot_1_1PointCloud_1a1ea83c3d9a4c723074c88acba0ca9d49" kind="function"><name>drawnPoints</name></member>
     <member refid="classQAccelPlot_1_1PointCloud_1a60b2601d43310b5f7308afff0b72ed8b" kind="function"><name>startTransition</name></member>
@@ -3371,13 +3396,14 @@
     <member refid="classQAccelPlot_1_1PointCloudMaterial_1a624a5f681a3d101f9e77abd15ca00d31" kind="variable"><name>markerSize</name></member>
     <member refid="classQAccelPlot_1_1PointCloudMaterial_1a6ef92452410570cdcb7dfcdfb25ccc34" kind="variable"><name>antialiasingEnabled</name></member>
     <member refid="classQAccelPlot_1_1PointCloudMaterial_1a664f8c63a2491241e09ecc07c8661e64" kind="variable"><name>antialiasingFeather</name></member>
-    <member refid="classQAccelPlot_1_1PointCloudMaterial_1ad25e06e43d86b888cd56c90b8b612611" kind="variable"><name>valueMin</name></member>
-    <member refid="classQAccelPlot_1_1PointCloudMaterial_1ab3fb6b10d083793cbdcf65f23f97c776" kind="variable"><name>valueMax</name></member>
+    <member refid="classQAccelPlot_1_1PointCloudMaterial_1a9cb3710a558312945e3d0b8c5c954b1c" kind="variable"><name>valueMin</name></member>
+    <member refid="classQAccelPlot_1_1PointCloudMaterial_1a1c4802ccd03f0160ec5ab141277e2bfa" kind="variable"><name>valueMax</name></member>
     <member refid="classQAccelPlot_1_1PointCloudMaterial_1a6b37a1935d826205a1f5e0752416d4b5" kind="variable"><name>stride</name></member>
     <member refid="classQAccelPlot_1_1PointCloudMaterial_1a7d339722b3b7ea670fa86ffda29a6109" kind="variable"><name>shapeType</name></member>
     <member refid="classQAccelPlot_1_1PointCloudMaterial_1a916797e981511cf4725a6a3bb2ee0f45" kind="variable"><name>markerStrokeWidth</name></member>
     <member refid="classQAccelPlot_1_1PointCloudMaterial_1aa866b8ebf8f2cb06fe696e7c6de46707" kind="variable"><name>markerFilled</name></member>
     <member refid="classQAccelPlot_1_1PointCloudMaterial_1a2c9598be1ee977f055183e700ed1aa48" kind="variable"><name>valueLogScale</name></member>
+    <member refid="classQAccelPlot_1_1PointCloudMaterial_1a3ad2b9ff40792637a183ad4a5d3f75f3" kind="variable"><name>splitValues</name></member>
     <member refid="classQAccelPlot_1_1PointCloudMaterial_1a056cfad85f4560b7323f0cc1d0649379" kind="variable"><name>colorMap</name></member>
     <member refid="classQAccelPlot_1_1PointCloudMaterial_1a38d6f5a149938f173b26694846c7fc7b" kind="function"><name>PointCloudMaterial</name></member>
     <member refid="classQAccelPlot_1_1PointCloudMaterial_1a419c94113a89e5d6dfa7d90f5f24320a" kind="function"><name>type</name></member>
@@ -3979,6 +4005,18 @@
     <member refid="classQAccelPlot_1_1SpatialGrid_1aeef90a6cd0b480e9e6e74e99f486b5d8" kind="function"><name>computeGridDimensions</name></member>
     <member refid="classQAccelPlot_1_1SpatialGrid_1a8eac80f44444015e46af281c378e7139" kind="function"><name>fillSpatialGrid</name></member>
   </compound>
+  <compound refid="structQAccelPlot_1_1Internal_1_1SplitPrecisionUniforms" kind="struct"><name>QAccelPlot::Internal::SplitPrecisionUniforms</name>
+    <member refid="structQAccelPlot_1_1Internal_1_1SplitPrecisionUniforms_1aa51239ddafe5281af32b2c0e0129154c" kind="variable"><name>splitValues</name></member>
+    <member refid="structQAccelPlot_1_1Internal_1_1SplitPrecisionUniforms_1a20340cb6831301c43b3dfe810d61632f" kind="variable"><name>splitPrecisionOne</name></member>
+  </compound>
+  <compound refid="structQAccelPlot_1_1Internal_1_1SplitPrecisionValue" kind="struct"><name>QAccelPlot::Internal::SplitPrecisionValue</name>
+    <member refid="structQAccelPlot_1_1Internal_1_1SplitPrecisionValue_1a1c4a1d75f9c211c518e0f2e77e7ee33d" kind="variable"><name>high</name></member>
+    <member refid="structQAccelPlot_1_1Internal_1_1SplitPrecisionValue_1ae000e907a9b8073d9b48580c044260d4" kind="variable"><name>low</name></member>
+  </compound>
+  <compound refid="structQAccelPlot_1_1Internal_1_1SplitValueRangeUniforms" kind="struct"><name>QAccelPlot::Internal::SplitValueRangeUniforms</name>
+    <member refid="structQAccelPlot_1_1Internal_1_1SplitValueRangeUniforms_1ad7cd24396e0d011627cfe814f5271b96" kind="variable"><name>valueMin</name></member>
+    <member refid="structQAccelPlot_1_1Internal_1_1SplitValueRangeUniforms_1a098b092dbd8dd9493de06a0bae5a87dc" kind="variable"><name>valueMax</name></member>
+  </compound>
   <compound refid="classQAccelPlot_1_1Internal_1_1StoreTransition" kind="class"><name>QAccelPlot::Internal::StoreTransition</name>
     <member refid="classQAccelPlot_1_1Internal_1_1StoreTransition_1a6eac90b68e6091b4f5e21e67d9a48d13" kind="variable"><name>runner_</name></member>
     <member refid="classQAccelPlot_1_1Internal_1_1StoreTransition_1a1c7e3cd219a510c0c6f16583cc7a578c" kind="variable"><name>store_</name></member>
@@ -4267,7 +4305,7 @@
     <member refid="structQAccelPlot_1_1Internal_1_1RectVertexCache_1_1Vertex_1ae08a8b06213678f73eb83ea297f035c4" kind="variable"><name>a</name></member>
   </compound>
   <compound refid="structQAccelPlot_1_1DataPointStore_1_1View" kind="struct"><name>QAccelPlot::DataPointStore::View</name>
-    <member refid="structQAccelPlot_1_1DataPointStore_1_1View_1a5b60d3eac02c57fe20c27571e33ca165" kind="variable"><name>precise</name></member>
+    <member refid="structQAccelPlot_1_1DataPointStore_1_1View_1aaeefb0887418f66183da313b21e7f665" kind="variable"><name>doubles</name></member>
     <member refid="structQAccelPlot_1_1DataPointStore_1_1View_1aa7d47d0ee631603689bf7ca6a760246f" kind="variable"><name>floats</name></member>
     <member refid="structQAccelPlot_1_1DataPointStore_1_1View_1aef59dc2815524656e67e57f886d4a1aa" kind="variable"><name>stride</name></member>
     <member refid="structQAccelPlot_1_1DataPointStore_1_1View_1a878fcb15de52406766344008341f6143" kind="variable"><name>count</name></member>
@@ -4360,6 +4398,8 @@
     <member refid="GlowUniforms_8hpp_1a7f99f436015b83951ead134f67431f10" kind="function"><name>glowUniforms</name></member>
     <member refid="ItemOpacityUniforms_8hpp_1a1252412b424c7d939ff78fb90ddfa76d" kind="function"><name>itemOpacityUniforms</name></member>
     <member refid="RectUniforms_8hpp_1a6a5cabe3df31d51d17aa599d49ccfbcc" kind="function"><name>writeRectUniforms</name></member>
+    <member refid="SplitValueRangeUniforms_8hpp_1afd248d5fad2a14ee0626edee9dcde5d3" kind="function"><name>splitValueRangeUniforms</name></member>
+    <member refid="SplitValueRangeUniforms_8hpp_1a4b71d7dcff3f20c1227255c7c38121f5" kind="function"><name>splitPrecisionUniforms</name></member>
     <member refid="InterleavedData_8hpp_1a04c1dac0fd859aafe9db4a196742abcd" kind="function"><name>shortestLength</name></member>
     <member refid="InterleavedData_8hpp_1a5c00e6e305b51d11c3862015b756b88d" kind="function"><name>interleave</name></member>
     <member refid="InterleavedData_8hpp_1a09814d5d0de96347aac212f77ba878a7" kind="function"><name>interleave</name></member>
@@ -4379,6 +4419,9 @@
     <member refid="SeriesSupport_8hpp_1a0dc34270b91cbc5c5a63d964fcd721dc" kind="function"><name>assignNonNegative</name></member>
     <member refid="SeriesSupport_8hpp_1a92ef4b729e607389356b8505ee1e88b5" kind="function"><name>growRange</name></member>
     <member refid="SeriesSupport_8hpp_1a4415b1f9588a64676a5ce8c4726806d0" kind="function"><name>growBaseline</name></member>
+    <member refid="SplitPrecision_8hpp_1ab408b21f8093ac124e75ece5487282fa" kind="function"><name>splitPrecision</name></member>
+    <member refid="SplitPrecision_8hpp_1a2423d0e2c2ca0f98e94aef13a6f3b255" kind="function"><name>splitPrecisionUniform</name></member>
+    <member refid="SplitPrecision_8hpp_1aee9441c5c094e3b1469e0ad44d4b1b68" kind="function"><name>splitPrecisionValues</name></member>
     <member refid="StepPath_8hpp_1a6f2f7ff4a80785b5d31e9313e7434119" kind="function"><name>stepCornerCount</name></member>
     <member refid="StepPath_8hpp_1ac74d04114ac7b3ee265f24b21ffc3e94" kind="function"><name>stepCorner</name></member>
     <member refid="StepPath_8hpp_1ac63eb0e7a6e4ca78c809a994ee3a8b92" kind="function"><name>linePathPoint</name></member>
@@ -4552,6 +4595,8 @@
   </compound>
   <compound refid="MaxTextureSize_8hpp" kind="file"><name>MaxTextureSize.hpp</name>
   </compound>
+  <compound refid="NumberView_8hpp" kind="file"><name>NumberView.hpp</name>
+  </compound>
   <compound refid="OutlinedRectangle_8hpp" kind="file"><name>OutlinedRectangle.hpp</name>
   </compound>
   <compound refid="PointerTracker_8hpp" kind="file"><name>PointerTracker.hpp</name>
@@ -4605,6 +4650,8 @@
   <compound refid="ItemOpacityUniforms_8hpp" kind="file"><name>ItemOpacityUniforms.hpp</name>
   </compound>
   <compound refid="RectUniforms_8hpp" kind="file"><name>RectUniforms.hpp</name>
+  </compound>
+  <compound refid="SplitValueRangeUniforms_8hpp" kind="file"><name>SplitValueRangeUniforms.hpp</name>
   </compound>
   <compound refid="LineMaterial_8hpp" kind="file"><name>LineMaterial.hpp</name>
   </compound>
@@ -4660,6 +4707,8 @@
   </compound>
   <compound refid="CategoryTable_8hpp" kind="file"><name>CategoryTable.hpp</name>
   </compound>
+  <compound refid="CellValues_8hpp" kind="file"><name>CellValues.hpp</name>
+  </compound>
   <compound refid="HeatmapGrid_8hpp" kind="file"><name>HeatmapGrid.hpp</name>
   </compound>
   <compound refid="HoverIndexBudget_8hpp" kind="file"><name>HoverIndexBudget.hpp</name>
@@ -4677,6 +4726,8 @@
   <compound refid="SeriesEffectList_8hpp" kind="file"><name>SeriesEffectList.hpp</name>
   </compound>
   <compound refid="SeriesSupport_8hpp" kind="file"><name>SeriesSupport.hpp</name>
+  </compound>
+  <compound refid="SplitPrecision_8hpp" kind="file"><name>SplitPrecision.hpp</name>
   </compound>
   <compound refid="StepPath_8hpp" kind="file"><name>StepPath.hpp</name>
   </compound>

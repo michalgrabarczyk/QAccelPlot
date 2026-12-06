@@ -71,10 +71,11 @@ flowchart TB
 |  float | [**markerSize**](#variable-markersize)   = `{3.0f}`<br>_Marker radius in pixels._  |
 |  float | [**markerStrokeWidth**](#variable-markerstrokewidth)   = `{1.0f}`<br>_Outline width in pixels for hollow markers._  |
 |  int | [**shapeType**](#variable-shapetype)   = `{0}`<br>_Marker shape:_ `MarkerShape` _value minus one (0 = Circle)._ |
-|  float | [**stride**](#variable-stride)   = `{2.0f}`<br>_Floats per point in the data texture: 2 (x, y) or 3 (x, y, value)._  |
-|  float | [**valueLogScale**](#variable-valuelogscale)   = `{0.0f}`<br>_1.0 to place values on the ramp in log10 instead of linearly._  |
-|  float | [**valueMax**](#variable-valuemax)   = `{1.0f}`<br>_Value mapped to colormap position 1._  |
-|  float | [**valueMin**](#variable-valuemin)   = `{0.0f}`<br>_Value mapped to colormap position 0._  |
+|  bool | [**splitValues**](#variable-splitvalues)   = `{false}`<br>_True when each value takes a high and a low float in the data texture._  |
+|  float | [**stride**](#variable-stride)   = `{2.0f}`<br>_Floats per point in the data texture: 2 (x, y), 3 (x, y, value), or 4 (x, y, high, low)._  |
+|  float | [**valueLogScale**](#variable-valuelogscale)   = `{0.0f}`<br>_1.0 to place values on the ramp in log10 of their high parts instead of linearly._  |
+|  QVector2D | [**valueMax**](#variable-valuemax)   = `{1.0f, 0.0f}`<br>_Split-precision (high, low) value mapped to colormap position 1._  |
+|  QVector2D | [**valueMin**](#variable-valuemin)   = `{0.0f, 0.0f}`<br>_Split-precision (high, low) value mapped to colormap position 0._  |
 
 
 ## Public Attributes inherited from QAccelPlot::DataTextureMaterial
@@ -223,7 +224,7 @@ See [QAccelPlot::DataTextureMaterial](classQAccelPlot_1_1DataTextureMaterial.md)
 ## Detailed Description
 
 
-Point positions (and optional per-point values) are read from the inherited data texture with `stride` floats per point. In value-color mode (`useVertexColor` == 1) the fragment shader maps each value through `colorMap`.
+Point positions (and optional per-point values) are read from the inherited data texture with `stride` floats per point. In value-color mode (`useVertexColor` == 1) the vertex shader places each value on `colorMap`, at split precision when `splitValues`.
 
 
 
@@ -235,14 +236,16 @@ Point positions (and optional per-point values) are read from the inherited data
 * 116–119 float markerSize
 * 120–123 float antialiasingEnabled
 * 124–127 float antialiasingFeather
-* 128–131 float valueMin
-* 132–135 float valueMax
-* 136–139 float stride
-* 140–143 int shapeType
-* 144–147 float markerStrokeWidth
-* 148–151 float markerFilled
-* 152–155 float valueLogScale
-* 156–159 float opacity (inherited item opacity from the render state) 
+* 128–143 [**Internal::SplitValueRangeUniforms**](structQAccelPlot_1_1Internal_1_1SplitValueRangeUniforms.md) valueRange (valueMin, valueMax: split-precision high, low)
+* 144–147 float stride
+* 148–151 int shapeType
+* 152–155 float markerStrokeWidth
+* 156–159 float markerFilled
+* 160–163 float valueLogScale
+* 164–167 float opacity (inherited item opacity from the render state)
+* 168–175 [**Internal::SplitPrecisionUniforms**](structQAccelPlot_1_1Internal_1_1SplitPrecisionUniforms.md) splitPrecision (splitValues, splitPrecisionOne, see split\_precision.glsl)
+* 176–703 [**Internal::ItemOpacityUniforms**](structQAccelPlot_1_1Internal_1_1ItemOpacityUniforms.md) itemOpacity (item fade groups and trail, see item\_opacity.glsl)
+* 704–735 [**Internal::GlowUniforms**](structQAccelPlot_1_1Internal_1_1GlowUniforms.md) glow (glowColor, glowParams, see glow.glsl) 
 
 
 
@@ -362,9 +365,24 @@ int QAccelPlot::PointCloudMaterial::shapeType;
 
 
 
+### variable splitValues {#variable-splitvalues}
+
+_True when each value takes a high and a low float in the data texture._ 
+```C++
+bool QAccelPlot::PointCloudMaterial::splitValues;
+```
+
+
+
+
+<hr>
+
+
+
+
 ### variable stride {#variable-stride}
 
-_Floats per point in the data texture: 2 (x, y) or 3 (x, y, value)._ 
+_Floats per point in the data texture: 2 (x, y), 3 (x, y, value), or 4 (x, y, high, low)._ 
 ```C++
 float QAccelPlot::PointCloudMaterial::stride;
 ```
@@ -379,7 +397,7 @@ float QAccelPlot::PointCloudMaterial::stride;
 
 ### variable valueLogScale {#variable-valuelogscale}
 
-_1.0 to place values on the ramp in log10 instead of linearly._ 
+_1.0 to place values on the ramp in log10 of their high parts instead of linearly._ 
 ```C++
 float QAccelPlot::PointCloudMaterial::valueLogScale;
 ```
@@ -394,9 +412,9 @@ float QAccelPlot::PointCloudMaterial::valueLogScale;
 
 ### variable valueMax {#variable-valuemax}
 
-_Value mapped to colormap position 1._ 
+_Split-precision (high, low) value mapped to colormap position 1._ 
 ```C++
-float QAccelPlot::PointCloudMaterial::valueMax;
+QVector2D QAccelPlot::PointCloudMaterial::valueMax;
 ```
 
 
@@ -409,9 +427,9 @@ float QAccelPlot::PointCloudMaterial::valueMax;
 
 ### variable valueMin {#variable-valuemin}
 
-_Value mapped to colormap position 0._ 
+_Split-precision (high, low) value mapped to colormap position 0._ 
 ```C++
-float QAccelPlot::PointCloudMaterial::valueMin;
+QVector2D QAccelPlot::PointCloudMaterial::valueMin;
 ```
 
 

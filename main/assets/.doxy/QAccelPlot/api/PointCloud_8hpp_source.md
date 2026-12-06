@@ -77,12 +77,12 @@ public:
     Q_INVOKABLE QPointF pointAt(int index) const;
     Q_INVOKABLE qreal valueAt(int index) const;
 
-    void setData(std::vector<double>&& xyInterleaved, std::vector<float>&& values, int pointCount);
+    void setData(std::vector<double>&& xyInterleaved, std::vector<double>&& values, int pointCount);
     void setDataF(std::vector<float>&& xyInterleaved, std::vector<float>&& values, int pointCount);
     using PlotSeries::postData;
     using PlotSeries::setData;
     using PlotSeries::setDataF;
-    void postData(std::vector<double>&& xyInterleaved, std::vector<float>&& values, int pointCount);
+    void postData(std::vector<double>&& xyInterleaved, std::vector<double>&& values, int pointCount);
     void postData(std::vector<float>&& xyInterleaved, std::vector<float>&& values, int pointCount);
     Q_INVOKABLE void clearData() override;
     std::optional<LegendEntry> legendEntry() const override;
@@ -122,9 +122,9 @@ private:
 
     bool hasValues() const;
     bool validateValues(std::size_t valueCount, int pointCount) const;
+    template <typename Replace> void replaceDataPoints(int pointCount, Replace&& replace);
     void applyData(std::vector<float>&& xyInterleaved, std::vector<float>&& values, int pointCount);
-    void applyFloatData(std::vector<float>&& xyInterleaved, std::vector<float>&& values, int pointCount);
-    void applyDoubleData(std::vector<double>&& xyInterleaved, std::vector<float>&& values, int pointCount);
+    void applyDoubleData(std::vector<double>&& xyInterleaved, std::vector<double>&& values, int pointCount);
     void finishValueChange(int previousCount);
     void setHoveredIndex(int index);
     int hoverPointCount() const;
@@ -142,7 +142,7 @@ private:
     };
 
     int nearestPoint(const HoverQuery& query) const;
-    void animateValues(std::vector<float>&& values);
+    void animateValues(std::vector<double>&& values);
     std::vector<double> interleavedData() const;
     Points drawnPoints() const;
     void startTransition(Points&& drawn);

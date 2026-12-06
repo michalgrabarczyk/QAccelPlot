@@ -13,6 +13,7 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
 * **class** [**QAccelPlot::GradientTexture**](classQAccelPlot_1_1GradientTexture.md) _Cached one-dimensional texture used by gradient materials._ 
 * **class** [**QAccelPlot::Histogram**](classQAccelPlot_1_1Histogram.md) _Samples counted into bins, convertible to_ `BarSeries` _data._
 * **class** [**QAccelPlot::Internal::CategoryTable**](classQAccelPlot_1_1Internal_1_1CategoryTable.md) _A snapshot of the categories of a series, looked up by value or name._ 
+* **class** [**QAccelPlot::Internal::CellValues**](classQAccelPlot_1_1Internal_1_1CellValues.md) _Cell values stored as floats or as doubles._ 
 * **class** [**QAccelPlot::Internal::FrontStarts**](classQAccelPlot_1_1Internal_1_1FrontStarts.md) _When an eased reveal front reaches each share of the items._ 
 * **class** [**QAccelPlot::Internal::HoverIndexBudget**](classQAccelPlot_1_1Internal_1_1HoverIndexBudget.md) _Decides when queried data is worth a hover index._ 
 * **class** [**QAccelPlot::Internal::InspectionCache::Host**](classQAccelPlot_1_1Internal_1_1InspectionCache_1_1Host.md) _Series-side callbacks; all are invoked on the series' thread._ 
@@ -47,11 +48,10 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
 * **struct** [**QAccelPlot::DashParameters**](structQAccelPlot_1_1DashParameters.md) _Plain-data snapshot of dash rendering parameters._ 
 * **struct** [**QAccelPlot::DashedLineVertex**](structQAccelPlot_1_1DashedLineVertex.md) _Vertex of a dashed line ribbon: a_ `LineVertex` _and the screen-space arc length the dash pattern follows._
 * **struct** [**QAccelPlot::DataPointRun**](structQAccelPlot_1_1DataPointRun.md) _Contiguous range of valid curve data points, used to break fills and hit tests at gaps._ 
-* **struct** [**QAccelPlot::DataPointStore::AttributeView**](structQAccelPlot_1_1DataPointStore_1_1AttributeView.md) _Read-only view over the float attributes of the stored data points._ 
 * **struct** [**QAccelPlot::DataPointStore::DimensionState**](structQAccelPlot_1_1DataPointStore_1_1DimensionState.md) _Scale and viewport of one dimension, as its axis currently shows it._ 
 * **struct** [**QAccelPlot::DataPointStore::Layout**](structQAccelPlot_1_1DataPointStore_1_1Layout.md) _Shape of a data point._ 
 * **struct** [**QAccelPlot::DataPointStore::Ranges**](structQAccelPlot_1_1DataPointStore_1_1Ranges.md) [_**Ranges**_](structQAccelPlot_1_1DataPointStore_1_1Ranges.md) _in both dimensions; a dimension without a valid coordinate has none._
-* **struct** [**QAccelPlot::DataPointStore::View**](structQAccelPlot_1_1DataPointStore_1_1View.md) _Read-only view over interleaved data points in float or double precision._ 
+* **struct** [**QAccelPlot::DataPointStore::View**](structQAccelPlot_1_1DataPointStore_1_1View.md) _Read-only view over interleaved data points stored as doubles or as floats._ 
 * **struct** [**QAccelPlot::FillSamples**](structQAccelPlot_1_1FillSamples.md) _Outline of a gradient fill in data space: one group of points per run of valid data points, broken at gaps._ 
 * **struct** [**QAccelPlot::GradientColorPayload**](structQAccelPlot_1_1GradientColorPayload.md) _Render-thread snapshot of gradient stroke (line-color) parameters._ 
 * **struct** [**QAccelPlot::GradientFillPayload**](structQAccelPlot_1_1GradientFillPayload.md) _Render-thread snapshot of gradient fill (area-under-curve) parameters._ 
@@ -84,10 +84,14 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
 * **struct** [**QAccelPlot::Internal::ItemTiming**](structQAccelPlot_1_1Internal_1_1ItemTiming.md) _The timing of the items of one group, as shares of the transition duration._ 
 * **struct** [**QAccelPlot::Internal::ItemTrail**](structQAccelPlot_1_1Internal_1_1ItemTrail.md) _How the shaders fade the oldest items under a_ `FadeTrail` _effect._
 * **struct** [**QAccelPlot::Internal::LogGradientMapping**](structQAccelPlot_1_1Internal_1_1LogGradientMapping.md) _Converts an interpolated x = log10(value / reference) to the palette coordinate scale \* (10^x - 1) + offset._ 
+* **struct** [**QAccelPlot::Internal::NumberView**](structQAccelPlot_1_1Internal_1_1NumberView.md) _Read-only strided view over numbers stored as doubles or as floats; at most one pointer is set._ 
 * **struct** [**QAccelPlot::Internal::OpacitySegment**](structQAccelPlot_1_1Internal_1_1OpacitySegment.md) _One animation of item opacity, on the timeline of an item._ 
 * **struct** [**QAccelPlot::Internal::RecordFrame**](structQAccelPlot_1_1Internal_1_1RecordFrame.md) _What a series that draws one record per data point draws in a frame._ 
 * **struct** [**QAccelPlot::Internal::RecordHitIndex::Query**](structQAccelPlot_1_1Internal_1_1RecordHitIndex_1_1Query.md) _A record lookup around a pixel position._ 
 * **struct** [**QAccelPlot::Internal::RectUbo**](structQAccelPlot_1_1Internal_1_1RectUbo.md) _Mirrors the std140 uniform block of rect.vert._ 
+* **struct** [**QAccelPlot::Internal::SplitPrecisionUniforms**](structQAccelPlot_1_1Internal_1_1SplitPrecisionUniforms.md) _The std140 uniform members_ `splitValues` _and_`splitPrecisionOne` _, at a 4-byte aligned offset._
+* **struct** [**QAccelPlot::Internal::SplitPrecisionValue**](structQAccelPlot_1_1Internal_1_1SplitPrecisionValue.md) _A double carried to the GPU as two floats,_ `high` _+_`low` _._
+* **struct** [**QAccelPlot::Internal::SplitValueRangeUniforms**](structQAccelPlot_1_1Internal_1_1SplitValueRangeUniforms.md) _The std140 uniform members_ `valueMin` _and_`valueMax` _that split\_precision.glsl reads, at an 8-byte aligned offset._
 * **struct** [**QAccelPlot::Internal::SummaryAccumulator**](structQAccelPlot_1_1Internal_1_1SummaryAccumulator.md) _Running data-point-weighted Y statistics that can be merged across disjoint data point sets._ 
 * **struct** [**QAccelPlot::Internal::TransitionFrameInput**](structQAccelPlot_1_1Internal_1_1TransitionFrameInput.md) _The two sides of a transition and the steps of its slots at one frame._ 
 * **struct** [**QAccelPlot::Internal::TransitionItems**](structQAccelPlot_1_1Internal_1_1TransitionItems.md) _Items on one side of a transition,_ `TransitionLayout::stride` _values each._

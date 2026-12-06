@@ -1787,10 +1787,11 @@ cell's record, whose <code>fields</code> are <code>x</code> and <code>y</code> (
 matches a cell.</p>
 <h2 id="set-data-from-c">Set data from C++<a class="headerlink" href="#set-data-from-c" title="Permanent link">&para;</a></h2>
 <p><code>setValues()</code> replaces the values and the shape together:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1">// columns * rows floats, row by row.</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1">// columns * rows doubles, row by row.</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">heatmap</span><span class="o">-&gt;</span><span class="n">setValues</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">values</span><span class="p">),</span><span class="w"> </span><span class="n">columns</span><span class="p">,</span><span class="w"> </span><span class="n">rows</span><span class="p">);</span>
 </code></pre></div>
-<p>From a worker thread, <code>postValues()</code> takes the same arguments and queues the
+<p><code>setValuesF()</code> takes a <code>std::vector&lt;float&gt;</code> instead. From a worker thread,
+<code>postValues()</code> and <code>postValuesF()</code> take the same arguments and queue the
 handoff; see <a href="../background-data/">Background data production</a>.</p>
 <p>The <code>PlotSeries</code> setters, such as <code>setDataF(std::move(values), count)</code> and
 <code>postData()</code>, take one value per cell and keep <code>columns</code>, so <code>count</code> must be
@@ -1799,11 +1800,16 @@ a multiple of it. Setting <code>columns</code> keeps the values and recomputes <
 <ul>
 <li>Each pixel takes the color of the cell under its center. Cells are not
   interpolated.</li>
-<li>Values are single precision.</li>
+<li>Double values, from <code>setValues()</code>, <code>setData()</code>, or QML, are stored as
+  doubles and read back exactly. They map onto the colormap as
+  split-precision values (a float high part and a float low part), so cells
+  such as <code>1e6 + k * 1e-3</code> take different colors. They use twice the memory
+  and GPU texture of float values from <code>setValuesF()</code> or <code>setDataF()</code>.</li>
+<li>A <code>logScale</code> colormap maps values at float precision.</li>
 <li>A grid with an infinite edge, such as <code>xMin: -Infinity</code>, draws nothing.</li>
 <li>A grid can have as many cells as the GPU data texture holds: about 67
-  million on a GPU with an 8192-pixel texture limit. A larger grid is not
-  drawn, and a warning is logged.</li>
+  million float or 33 million double cells on a GPU with an 8192-pixel
+  texture limit. A larger grid is not drawn, and a warning is logged.</li>
 <li>A grid of more than 16,777,216 (2^24) columns or rows is not drawn, and a
   warning is logged: the GPU locates cells in single precision.</li>
 </ul>

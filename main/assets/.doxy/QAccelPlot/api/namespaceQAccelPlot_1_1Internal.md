@@ -46,6 +46,7 @@
 | struct | [**AxisLabelLayoutParams**](structQAccelPlot_1_1Internal_1_1AxisLabelLayoutParams.md) <br>_Inputs that place an axis label relative to the axis baseline._  |
 | class | [**CategoryList**](classQAccelPlot_1_1Internal_1_1CategoryList.md) <br>_The_ `categories` _list of a series: the_`Category` _objects and a lookup table that follows their edits._ |
 | class | [**CategoryTable**](classQAccelPlot_1_1Internal_1_1CategoryTable.md) <br>_A snapshot of the categories of a series, looked up by value or name._  |
+| class | [**CellValues**](classQAccelPlot_1_1Internal_1_1CellValues.md) <br>_Cell values stored as floats or as doubles._  |
 | struct | [**DataTextureUploadTotals**](structQAccelPlot_1_1Internal_1_1DataTextureUploadTotals.md) <br>_How many data textures were uploaded since the last reset, and how many bytes they held._  |
 | class | [**FrontStarts**](classQAccelPlot_1_1Internal_1_1FrontStarts.md) <br>_When an eased reveal front reaches each share of the items._  |
 | struct | [**GlowStyle**](structQAccelPlot_1_1Internal_1_1GlowStyle.md) <br>_How the shaders draw a_ `Glow` _halo; see shaders/glow.glsl._ |
@@ -70,6 +71,7 @@
 | struct | [**ItemTiming**](structQAccelPlot_1_1Internal_1_1ItemTiming.md) <br>_The timing of the items of one group, as shares of the transition duration._  |
 | struct | [**ItemTrail**](structQAccelPlot_1_1Internal_1_1ItemTrail.md) <br>_How the shaders fade the oldest items under a_ `FadeTrail` _effect._ |
 | struct | [**LogGradientMapping**](structQAccelPlot_1_1Internal_1_1LogGradientMapping.md) <br>_Converts an interpolated x = log10(value / reference) to the palette coordinate scale \* (10^x - 1) + offset._  |
+| struct | [**NumberView**](structQAccelPlot_1_1Internal_1_1NumberView.md) <br>_Read-only strided view over numbers stored as doubles or as floats; at most one pointer is set._  |
 | struct | [**OpacitySegment**](structQAccelPlot_1_1Internal_1_1OpacitySegment.md) <br>_One animation of item opacity, on the timeline of an item._  |
 | class | [**OpacityTimeline**](classQAccelPlot_1_1Internal_1_1OpacityTimeline.md) <br>_The opacity of an item over the time since it started, built from opacity animations._  |
 | class | [**OutlinedRectangle**](classQAccelPlot_1_1Internal_1_1OutlinedRectangle.md) <br>_Item that fills its bounds and outlines them inside its edges._  |
@@ -85,6 +87,9 @@
 | class | [**SelectionRectangle**](classQAccelPlot_1_1Internal_1_1SelectionRectangle.md) <br>_Draws the gesture or the selected region of a_ [_**SelectionTool**_](classQAccelPlot_1_1SelectionTool.md) _, clipped to the plot area._ |
 | class | [**SeriesEffectList**](classQAccelPlot_1_1Internal_1_1SeriesEffectList.md) <br>_The_ `effects` _list of one series._ |
 | class | [**SourceInspection**](classQAccelPlot_1_1Internal_1_1SourceInspection.md) <br>_Inspection queries that read a series' own buffer whose records are ordered along one axis._  |
+| struct | [**SplitPrecisionUniforms**](structQAccelPlot_1_1Internal_1_1SplitPrecisionUniforms.md) <br>_The std140 uniform members_ `splitValues` _and_`splitPrecisionOne` _, at a 4-byte aligned offset._ |
+| struct | [**SplitPrecisionValue**](structQAccelPlot_1_1Internal_1_1SplitPrecisionValue.md) <br>_A double carried to the GPU as two floats,_ `high` _+_`low` _._ |
+| struct | [**SplitValueRangeUniforms**](structQAccelPlot_1_1Internal_1_1SplitValueRangeUniforms.md) <br>_The std140 uniform members_ `valueMin` _and_`valueMax` _that split\_precision.glsl reads, at an 8-byte aligned offset._ |
 | class | [**StoreTransition**](classQAccelPlot_1_1Internal_1_1StoreTransition.md) <br>_Shows the runs of a_ `TransitionRunner` _as the drawn data points of a_`DataPointStore` _._ |
 | struct | [**SummaryAccumulator**](structQAccelPlot_1_1Internal_1_1SummaryAccumulator.md) <br>_Running data-point-weighted Y statistics that can be merged across disjoint data point sets._  |
 | struct | [**TransitionFrameInput**](structQAccelPlot_1_1Internal_1_1TransitionFrameInput.md) <br>_The two sides of a transition and the steps of its slots at one frame._  |
@@ -190,6 +195,11 @@
 |  const QList&lt; [**UnitPrefix**](structQAccelPlot_1_1Internal_1_1UnitPrefix.md) &gt; & | [**siUnitPrefixes**](#function-siunitprefixes) () <br>_Returns every SI prefix from quecto to quetta, including the bare unit, by ascending exponent._  |
 |  [**UnitPrefix**](structQAccelPlot_1_1Internal_1_1UnitPrefix.md) | [**snappedUnitPrefix**](#function-snappedunitprefix) (int exponent, const QList&lt; [**UnitPrefix**](structQAccelPlot_1_1Internal_1_1UnitPrefix.md) &gt; & prefixes) <br>_Returns the prefix of_ _prefixes_ _with the largest exponent not above__exponent_ _._ |
 |  QList&lt; [**UnitPrefix**](structQAccelPlot_1_1Internal_1_1UnitPrefix.md) &gt; | [**sortedUnitPrefixes**](#function-sortedunitprefixes) (QList&lt; [**UnitPrefix**](structQAccelPlot_1_1Internal_1_1UnitPrefix.md) &gt; prefixes) <br>_Returns_ _prefixes_ _sorted by ascending exponent, without duplicates._ |
+|  [**SplitPrecisionValue**](structQAccelPlot_1_1Internal_1_1SplitPrecisionValue.md) | [**splitPrecision**](#function-splitprecision) (double value) <br>_Returns_ _value_ _split into a float high part and the float remainder._ |
+|  QVector2D | [**splitPrecisionUniform**](#function-splitprecisionuniform) (double value) <br>_Returns_ _value_ _split by_`splitPrecision()` _as the (high, low) pair of a shader uniform._ |
+|  [**SplitPrecisionUniforms**](structQAccelPlot_1_1Internal_1_1SplitPrecisionUniforms.md) | [**splitPrecisionUniforms**](#function-splitprecisionuniforms) (bool splitValues) <br>_Returns the uniforms that read each value as a high and a low float when_ _splitValues_ _._ |
+|  std::vector&lt; float &gt; | [**splitPrecisionValues**](#function-splitprecisionvalues) (const double \* values, std::size\_t count) <br>_Returns_ _count_ _values from__values_ _split by_`splitPrecision()` _, interleaved as high, low._ |
+|  [**SplitValueRangeUniforms**](structQAccelPlot_1_1Internal_1_1SplitValueRangeUniforms.md) | [**splitValueRangeUniforms**](#function-splitvaluerangeuniforms) (const QVector2D & min, const QVector2D & max) <br>_Returns the uniforms that map the split-precision (high, low) values_ _min_ _and__max_ _to the colormap ends._ |
 |  std::optional&lt; QPointF &gt; | [**stepCorner**](#function-stepcorner) (const [**CurveDataView**](structQAccelPlot_1_1CurveDataView.md) & data, int from, int to, int corner, [**StepMode**](namespaceQAccelPlot_1_1StepModeNS.md#enum-mode) mode, bool logScaleX, bool logScaleY) <br>_Returns corner_ _corner_ _of the step from data point__from_ _to data point__to_ _, in data space._ |
 |  int | [**stepCornerCount**](#function-stepcornercount) ([**StepMode**](namespaceQAccelPlot_1_1StepModeNS.md#enum-mode) mode) noexcept<br>_Returns the number of line path points per data point for_ _mode:_ _the data point and the step corners after it._ |
 |  bool | [**supportsCustomShaderRendering**](#function-supportscustomshaderrendering) (const QQuickWindow \* window) <br>_Returns_ `true` _when__window_ _renders through a hardware scene graph backend that runs custom shaders._ |
@@ -1463,6 +1473,97 @@ _Returns_ _prefixes_ _sorted by ascending exponent, without duplicates._
 ```C++
 QList< UnitPrefix > QAccelPlot::Internal::sortedUnitPrefixes (
     QList< UnitPrefix > prefixes
+) 
+```
+
+
+
+
+<hr>
+
+
+
+
+### function splitPrecision {#function-splitprecision}
+
+_Returns_ _value_ _split into a float high part and the float remainder._
+```C++
+SplitPrecisionValue QAccelPlot::Internal::splitPrecision (
+    double value
+) 
+```
+
+
+
+A value that is not finite as a float (NaN, infinite, or beyond the float range) keeps that high part and a zero low part. 
+
+
+        
+
+<hr>
+
+
+
+
+### function splitPrecisionUniform {#function-splitprecisionuniform}
+
+_Returns_ _value_ _split by_`splitPrecision()` _as the (high, low) pair of a shader uniform._
+```C++
+QVector2D QAccelPlot::Internal::splitPrecisionUniform (
+    double value
+) 
+```
+
+
+
+
+<hr>
+
+
+
+
+### function splitPrecisionUniforms {#function-splitprecisionuniforms}
+
+_Returns the uniforms that read each value as a high and a low float when_ _splitValues_ _._
+```C++
+SplitPrecisionUniforms QAccelPlot::Internal::splitPrecisionUniforms (
+    bool splitValues
+) 
+```
+
+
+
+
+<hr>
+
+
+
+
+### function splitPrecisionValues {#function-splitprecisionvalues}
+
+_Returns_ _count_ _values from__values_ _split by_`splitPrecision()` _, interleaved as high, low._
+```C++
+std::vector< float > QAccelPlot::Internal::splitPrecisionValues (
+    const double * values,
+    std::size_t count
+) 
+```
+
+
+
+
+<hr>
+
+
+
+
+### function splitValueRangeUniforms {#function-splitvaluerangeuniforms}
+
+_Returns the uniforms that map the split-precision (high, low) values_ _min_ _and__max_ _to the colormap ends._
+```C++
+SplitValueRangeUniforms QAccelPlot::Internal::splitValueRangeUniforms (
+    const QVector2D & min,
+    const QVector2D & max
 ) 
 ```
 

@@ -15,7 +15,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="228" column="15" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="228" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="244" column="15" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="244" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structQAccelPlot_1_1HeatmapSeries_1_1Edges_1a835cb1b3a2fbcb161732c03ce0864903" prot="public" static="no" mutable="no">
         <type>qreal</type>
@@ -29,7 +29,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="229" column="15" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="229" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="245" column="15" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="245" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structQAccelPlot_1_1HeatmapSeries_1_1Edges_1ad75784853206dd8eca2da8dcc9bbe24f" prot="public" static="no" mutable="no">
         <type>qreal</type>
@@ -43,7 +43,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="230" column="15" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="230" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="246" column="15" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="246" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structQAccelPlot_1_1HeatmapSeries_1_1Edges_1a85ecb2014f0e1cce05db366f240521d6" prot="public" static="no" mutable="no">
         <type>qreal</type>
@@ -57,7 +57,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="231" column="15" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="231" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="247" column="15" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="247" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -74,7 +74,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="234" column="14"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="250" column="14"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -82,7 +82,7 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="227" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="227" bodyend="235"/>
+    <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="243" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="243" bodyend="251"/>
     <listofallmembers>
       <member refid="structQAccelPlot_1_1HeatmapSeries_1_1Edges_1a27bd64d4b6800dafc33d7564bcc92c62" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries::Edges</scope><name>isFinite</name></member>
       <member refid="structQAccelPlot_1_1HeatmapSeries_1_1Edges_1a835cb1b3a2fbcb161732c03ce0864903" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries::Edges</scope><name>xMax</name></member>

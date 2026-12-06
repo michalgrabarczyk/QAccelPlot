@@ -1571,6 +1571,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#variable-splitvalues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable splitValues
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#variable-valuelogscale" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1757,20 +1768,24 @@
 <td style="text-align: left;"><a href="#variable-rows"><strong>rows</strong></a>   = <code>{0}</code><br><em>Number of rows.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">float</td>
-<td style="text-align: left;"><a href="#variable-valuelogscale"><strong>valueLogScale</strong></a>   = <code>{0.0f}</code><br><em>1.0 to place values on the ramp in log10 instead of linearly.</em></td>
+<td style="text-align: right;">bool</td>
+<td style="text-align: left;"><a href="#variable-splitvalues"><strong>splitValues</strong></a>   = <code>{false}</code><br><em>True when</em> <code>values</code> <em>holds split-precision pairs, false for one float per cell.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">float</td>
-<td style="text-align: left;"><a href="#variable-valuemax"><strong>valueMax</strong></a>   = <code>{1.0f}</code><br><em>Value mapped to colormap position 1.</em></td>
+<td style="text-align: left;"><a href="#variable-valuelogscale"><strong>valueLogScale</strong></a>   = <code>{0.0f}</code><br><em>1.0 to place values on the ramp in log10 of their high parts instead of linearly.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">float</td>
-<td style="text-align: left;"><a href="#variable-valuemin"><strong>valueMin</strong></a>   = <code>{0.0f}</code><br><em>Value mapped to colormap position 0.</em></td>
+<td style="text-align: right;">QVector2D</td>
+<td style="text-align: left;"><a href="#variable-valuemax"><strong>valueMax</strong></a>   = <code>{1.0f, 0.0f}</code><br><em>Split-precision (high, low) value mapped to colormap position 1.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">QVector2D</td>
+<td style="text-align: left;"><a href="#variable-valuemin"><strong>valueMin</strong></a>   = <code>{0.0f, 0.0f}</code><br><em>Split-precision (high, low) value mapped to colormap position 0.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;"><a href="../classQAccelPlot_1_1DataTexture/"><strong>DataTexture</strong></a></td>
-<td style="text-align: left;"><a href="#variable-values"><strong>values</strong></a>  <br><em>Cell values, row by row, sampled at binding 1.</em></td>
+<td style="text-align: left;"><a href="#variable-values"><strong>values</strong></a>  <br><em>Cell values, row by row, sampled at binding 1; a high and a low texel per cell when</em> <code>splitValues</code> <em>.</em></td>
 </tr>
 </tbody>
 </table>
@@ -1858,55 +1873,61 @@
 </code></pre></div></p>
 <hr>
 
+<h3 id="variable-splitvalues">variable splitValues<a class="headerlink" href="#variable-splitvalues" title="Permanent link">&para;</a></h3>
+<p><em>True when</em> <code>values</code> <em>holds split-precision pairs, false for one float per cell.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">HeatmapMaterial</span><span class="o">::</span><span class="n">splitValues</span><span class="p">;</span>
+</code></pre></div></p>
+<hr>
+
 <h3 id="variable-valuelogscale">variable valueLogScale<a class="headerlink" href="#variable-valuelogscale" title="Permanent link">&para;</a></h3>
-<p><em>1.0 to place values on the ramp in log10 instead of linearly.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kt">float</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">HeatmapMaterial</span><span class="o">::</span><span class="n">valueLogScale</span><span class="p">;</span>
+<p><em>1.0 to place values on the ramp in log10 of their high parts instead of linearly.</em> 
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kt">float</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">HeatmapMaterial</span><span class="o">::</span><span class="n">valueLogScale</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="variable-valuemax">variable valueMax<a class="headerlink" href="#variable-valuemax" title="Permanent link">&para;</a></h3>
-<p><em>Value mapped to colormap position 1.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kt">float</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">HeatmapMaterial</span><span class="o">::</span><span class="n">valueMax</span><span class="p">;</span>
+<p><em>Split-precision (high, low) value mapped to colormap position 1.</em> 
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">QVector2D</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">HeatmapMaterial</span><span class="o">::</span><span class="n">valueMax</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="variable-valuemin">variable valueMin<a class="headerlink" href="#variable-valuemin" title="Permanent link">&para;</a></h3>
-<p><em>Value mapped to colormap position 0.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kt">float</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">HeatmapMaterial</span><span class="o">::</span><span class="n">valueMin</span><span class="p">;</span>
+<p><em>Split-precision (high, low) value mapped to colormap position 0.</em> 
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">QVector2D</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">HeatmapMaterial</span><span class="o">::</span><span class="n">valueMin</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="variable-values">variable values<a class="headerlink" href="#variable-values" title="Permanent link">&para;</a></h3>
-<p><em>Cell values, row by row, sampled at binding 1.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">DataTexture</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">HeatmapMaterial</span><span class="o">::</span><span class="n">values</span><span class="p">;</span>
+<p><em>Cell values, row by row, sampled at binding 1; a high and a low texel per cell when</em> <code>splitValues</code> <em>.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">DataTexture</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">HeatmapMaterial</span><span class="o">::</span><span class="n">values</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 <h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-heatmapmaterial">function HeatmapMaterial<a class="headerlink" href="#function-heatmapmaterial" title="Permanent link">&para;</a></h3>
 <p><em>Constructs a</em> <a href="./"><em><strong>HeatmapMaterial</strong></em></a> <em>with blending enabled and batching disabled.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">HeatmapMaterial</span><span class="o">::</span><span class="n">HeatmapMaterial</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">HeatmapMaterial</span><span class="o">::</span><span class="n">HeatmapMaterial</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-compare">function compare<a class="headerlink" href="#function-compare" title="Permanent link">&para;</a></h3>
 <p><em>Compares the uniforms and the texture identities.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">HeatmapMaterial</span><span class="o">::</span><span class="n">compare</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QSGMaterial</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">other</span>
-<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">HeatmapMaterial</span><span class="o">::</span><span class="n">compare</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QSGMaterial</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">other</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-createshader">function createShader<a class="headerlink" href="#function-createshader" title="Permanent link">&para;</a></h3>
 <p><em>Creates and returns the heatmap shader program.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">QSGMaterialShader</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">HeatmapMaterial</span><span class="o">::</span><span class="n">createShader</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">    </span><span class="n">QSGRendererInterface</span><span class="o">::</span><span class="n">RenderMode</span>
-<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">QSGMaterialShader</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">HeatmapMaterial</span><span class="o">::</span><span class="n">createShader</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">    </span><span class="n">QSGRendererInterface</span><span class="o">::</span><span class="n">RenderMode</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-type">function type<a class="headerlink" href="#function-type" title="Permanent link">&para;</a></h3>
 <p><em>Returns the unique material type identifier for this class.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">QSGMaterialType</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">HeatmapMaterial</span><span class="o">::</span><span class="n">type</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="n">QSGMaterialType</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">HeatmapMaterial</span><span class="o">::</span><span class="n">type</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 

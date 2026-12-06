@@ -17,6 +17,7 @@
 #include "QAccelPlot/Range.hpp"
 #include "QAccelPlot/effects/Colormap.hpp"
 #include "QAccelPlot/effects/GradientColorTypes.hpp"
+#include "QAccelPlot/internal/NumberView.hpp"
 #include "QAccelPlot/series/PlotSeries.hpp"
 
 #include <QList>
@@ -57,6 +58,8 @@ protected:
 
         void include(double value);
         void include(const float* values, std::size_t count, std::size_t stride = 1);
+        void include(const double* values, std::size_t count, std::size_t stride = 1);
+        void include(const Internal::NumberView& values, std::size_t count);
 
         [[nodiscard]] std::optional<Range> range() const;
 

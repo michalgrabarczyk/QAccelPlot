@@ -154,7 +154,7 @@ protected:
         const float* floatArray{nullptr};   
         int count{0};                       
         int stride{0};                      
-        bool precise{true};                 
+        bool isDouble{true};                
 
         std::vector<double> toDoubles() &&;
     };

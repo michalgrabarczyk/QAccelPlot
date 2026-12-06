@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structQAccelPlot_1_1Internal_1_1SplitPrecisionValue" kind="struct" language="C++" prot="public">
+    <compoundname>QAccelPlot::Internal::SplitPrecisionValue</compoundname>
+    <includes local="no">SplitPrecision.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1SplitPrecisionValue_1a1c4a1d75f9c211c518e0f2e77e7ee33d" prot="public" static="no" mutable="no">
+        <type>float</type>
+        <definition>float QAccelPlot::Internal::SplitPrecisionValue::high</definition>
+        <argsstring></argsstring>
+        <name>high</name>
+        <qualifiedname>QAccelPlot::Internal::SplitPrecisionValue::high</qualifiedname>
+        <initializer>{0.0f}</initializer>
+        <briefdescription>
+<para>The value rounded to float. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/SplitPrecision.hpp" line="19" column="11" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/SplitPrecision.hpp" bodystart="19" bodyend="19"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1SplitPrecisionValue_1ae000e907a9b8073d9b48580c044260d4" prot="public" static="no" mutable="no">
+        <type>float</type>
+        <definition>float QAccelPlot::Internal::SplitPrecisionValue::low</definition>
+        <argsstring></argsstring>
+        <name>low</name>
+        <qualifiedname>QAccelPlot::Internal::SplitPrecisionValue::low</qualifiedname>
+        <initializer>{0.0f}</initializer>
+        <briefdescription>
+<para>The remainder of the value minus <computeroutput>high</computeroutput>, rounded to float. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/SplitPrecision.hpp" line="20" column="11" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/SplitPrecision.hpp" bodystart="20" bodyend="20"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>A double carried to the GPU as two floats, <computeroutput>high</computeroutput> + <computeroutput>low</computeroutput>. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>shaders/split_precision.glsl subtracts two of them part by part, which resolves differences far below the float spacing of <computeroutput>high</computeroutput>. </para>
+    </detaileddescription>
+    <location file="QAccelPlot/src/QAccelPlot/series/internal/SplitPrecision.hpp" line="18" column="1" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/SplitPrecision.hpp" bodystart="18" bodyend="21"/>
+    <listofallmembers>
+      <member refid="structQAccelPlot_1_1Internal_1_1SplitPrecisionValue_1a1c4a1d75f9c211c518e0f2e77e7ee33d" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::SplitPrecisionValue</scope><name>high</name></member>
+      <member refid="structQAccelPlot_1_1Internal_1_1SplitPrecisionValue_1ae000e907a9b8073d9b48580c044260d4" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::SplitPrecisionValue</scope><name>low</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>
