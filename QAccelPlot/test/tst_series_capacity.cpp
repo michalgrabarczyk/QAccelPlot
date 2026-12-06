@@ -261,10 +261,10 @@ void SeriesCapacityTest::heatmapBeyondCapacityIsNotDrawn()
     QVERIFY(QTest::qWaitForWindowExposed(&scene.window));
 
     QTest::ignoreMessage(QtWarningMsg, "HeatmapSeries has 10000 cells but draws at most 4096 ; the series is not drawn.");
-    heatmap.setValues(std::vector<float>(kOverSide * kOverSide, 1.0f), kOverSide, kOverSide);
+    heatmap.setValuesF(std::vector<float>(kOverSide * kOverSide, 1.0f), kOverSide, kOverSide);
     QCOMPARE(scene.window.grabWindow().pixel(50, 50), qRgb(0, 0, 0));
 
-    heatmap.setValues(std::vector<float>(kUnderSide * kUnderSide, 1.0f), kUnderSide, kUnderSide);
+    heatmap.setValuesF(std::vector<float>(kUnderSide * kUnderSide, 1.0f), kUnderSide, kUnderSide);
     QVERIFY(scene.window.grabWindow().pixel(50, 50) != qRgb(0, 0, 0));
 }
 

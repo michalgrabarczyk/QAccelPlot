@@ -197,8 +197,13 @@ if(QACCELPLOT_INSTALL)
     install(FILES
         "${CMAKE_CURRENT_SOURCE_DIR}/src/QAccelPlot/internal/GlowStyle.hpp"
         "${CMAKE_CURRENT_SOURCE_DIR}/src/QAccelPlot/internal/ItemFade.hpp"
+        "${CMAKE_CURRENT_SOURCE_DIR}/src/QAccelPlot/internal/NumberView.hpp"
         "${CMAKE_CURRENT_SOURCE_DIR}/src/QAccelPlot/internal/ResettableValue.hpp"
         DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/QAccelPlot/internal"
+    )
+    install(FILES
+        "${CMAKE_CURRENT_SOURCE_DIR}/src/QAccelPlot/series/internal/CellValues.hpp"
+        DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/QAccelPlot/series/internal"
     )
     install(FILES
         "${CMAKE_CURRENT_SOURCE_DIR}/src/QAccelPlot/transitions/internal/OpacityTimeline.hpp"

@@ -89,8 +89,11 @@ C++, pass values together with the positions:
 cloud->setDataF(std::move(xyInterleaved), std::move(values), pointCount);
 ```
 
-`setData()` takes the same arguments with a `std::vector<double>` of positions.
-Values are single precision either way.
+`setData()` takes `std::vector<double>` positions and values. Double values,
+from `setData()` or QML `setValues()`, are read back exactly and map onto the
+colormap as split-precision values (a float high part and a float low part),
+so points such as `1e6 + k * 1e-3` take different colors. A `logScale`
+colormap maps them at float precision.
 
 `dataValueMin` and `dataValueMax` expose the resolved bounds. Points with a
 non-finite value use `color`.
@@ -164,7 +167,6 @@ Set `enterTransition`, `updateTransition`, and `exitTransition`, as for a
 - `setValues()` animates too. Called after `setData()`, it keeps that
   animation, with the points in their new colors.
 - `clearData()` runs the exit transition.
-- While a transition is enabled, the float paths store doubles.
 
 ## Invalid points
 
@@ -204,9 +206,11 @@ underneath still receive hover events elsewhere. For the lookup cost, see
   the data, so values far from zero such as epoch timestamps stay precise.
   `setDataF()` stores floats.
 - The number of drawable points is bounded by the GPU's maximum texture size:
-  about 22 million points with values, or 33 million without, on a GPU with
-  an 8192-pixel texture limit, and twice that with a 16384-pixel limit. Extra
-  points are not drawn, and a warning is logged once.
+  on a GPU with an 8192-pixel texture limit, about 33 million points without
+  values, 22 million with float values, or 16 million with double values, and
+  twice that with a 16384-pixel limit. Extra points are not drawn, and a
+  warning is logged once. A cloud with double values over the limit draws
+  nothing.
 
 Complete source: [`examples/plot_types/point_cloud`](https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/plot_types/point_cloud)
 

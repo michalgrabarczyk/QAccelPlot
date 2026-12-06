@@ -258,8 +258,11 @@ void MaterialComparisonTest::pointCloudMaterialsCompareMarkerAndColorUniforms()
     QVERIFY(differsFrom([](PointCloudMaterial& m) { m.markerSize = 7.0f; }));
     QVERIFY(differsFrom([](PointCloudMaterial& m) { m.antialiasingEnabled = 0.0f; }));
     QVERIFY(differsFrom([](PointCloudMaterial& m) { m.antialiasingFeather = 2.0f; }));
-    QVERIFY(differsFrom([](PointCloudMaterial& m) { m.valueMin = -1.0f; }));
-    QVERIFY(differsFrom([](PointCloudMaterial& m) { m.valueMax = 5.0f; }));
+    QVERIFY(differsFrom([](PointCloudMaterial& m) { m.valueMin.setX(-1.0f); }));
+    QVERIFY(differsFrom([](PointCloudMaterial& m) { m.valueMin.setY(1e-3f); }));
+    QVERIFY(differsFrom([](PointCloudMaterial& m) { m.valueMax.setX(5.0f); }));
+    QVERIFY(differsFrom([](PointCloudMaterial& m) { m.valueMax.setY(1e-3f); }));
+    QVERIFY(differsFrom([](PointCloudMaterial& m) { m.splitValues = true; }));
     QVERIFY(differsFrom([](PointCloudMaterial& m) { m.stride = 3.0f; }));
     QVERIFY(differsFrom([](PointCloudMaterial& m) { m.shapeType = 4; }));
     QVERIFY(differsFrom([](PointCloudMaterial& m) { m.markerFilled = 0.0f; }));

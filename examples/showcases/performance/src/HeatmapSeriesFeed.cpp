@@ -29,10 +29,10 @@ void HeatmapSeriesFeed::apply(QAccelPlot::HeatmapSeries& series, SpectrogramPart
     }
     switch (options.ingestion) {
     case Ingestion::FloatMove:
-        series.setValues(std::move(part.floats), part.columns, part.rows);
+        series.setValuesF(std::move(part.floats), part.columns, part.rows);
         break;
     case Ingestion::FloatPost:
-        series.postValues(std::move(part.floats), part.columns, part.rows);
+        series.postValuesF(std::move(part.floats), part.columns, part.rows);
         break;
     case Ingestion::FloatCopy:
     case Ingestion::DoubleMove:

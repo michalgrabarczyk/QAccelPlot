@@ -33,14 +33,15 @@ public:
     QVector2D cellOffset{0.0f, 0.0f}; ///< \brief Offset of the cell mapping along X and Y.
     QVector2D cellRate{0.0f, 0.0f};   ///< \brief Per-pixel rate of the non-affine cell mappings along X and Y.
     QVector2D cellShift{0.0f, 0.0f};  ///< \brief \c log1p argument at pixel 0 of the logarithmic cell mappings along X and Y.
-    float valueMin{0.0f};             ///< \brief Value mapped to colormap position 0.
-    float valueMax{1.0f};             ///< \brief Value mapped to colormap position 1.
-    float valueLogScale{0.0f};        ///< \brief 1.0 to place values on the ramp in log10 instead of linearly.
+    QVector2D valueMin{0.0f, 0.0f};   ///< \brief Split-precision (high, low) value mapped to colormap position 0.
+    QVector2D valueMax{1.0f, 0.0f};   ///< \brief Split-precision (high, low) value mapped to colormap position 1.
+    float valueLogScale{0.0f};        ///< \brief 1.0 to place values on the ramp in log10 of their high parts instead of linearly.
     int columns{0};                   ///< \brief Cells per row.
     int rows{0};                      ///< \brief Number of rows.
     int columnMapping{0};             ///< \brief \c Internal::HeatmapShaderMapping::Mode along X.
     int rowMapping{0};                ///< \brief \c Internal::HeatmapShaderMapping::Mode along Y.
-    DataTexture values;               ///< \brief Cell values, row by row, sampled at binding 1.
+    bool splitValues{false};          ///< \brief True when \c values holds split-precision pairs, false for one float per cell.
+    DataTexture values;               ///< \brief Cell values, row by row, sampled at binding 1; a high and a low texel per cell when \c splitValues.
     GradientTexture colorMap;         ///< \brief Colormap lookup texture sampled at binding 2.
 };
 

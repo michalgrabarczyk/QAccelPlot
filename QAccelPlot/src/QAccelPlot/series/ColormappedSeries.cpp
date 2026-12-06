@@ -66,6 +66,23 @@ void ColormappedSeries::ColorValueRange::include(const float* values, const std:
     }
 }
 
+void ColormappedSeries::ColorValueRange::include(const double* values, const std::size_t count, const std::size_t stride)
+{
+    for (auto index = std::size_t{0}; index < count; ++index) {
+        include(values[index * stride]);
+    }
+}
+
+void ColormappedSeries::ColorValueRange::include(const Internal::NumberView& values, const std::size_t count)
+{
+    const auto stride = static_cast<std::size_t>(values.stride);
+    if (values.doubles) {
+        include(values.doubles, count, stride);
+    } else if (values.floats) {
+        include(values.floats, count, stride);
+    }
+}
+
 std::optional<Range> ColormappedSeries::ColorValueRange::range() const
 {
     return values_.range();

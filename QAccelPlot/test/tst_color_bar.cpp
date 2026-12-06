@@ -1058,7 +1058,7 @@ void ColorBarTest::sharedColormapMovesEverySeries()
 void ColorBarTest::keysHeatmapSeries()
 {
     auto heatmap = HeatmapSeries{};
-    heatmap.setValues(std::vector<float>{2.0f, 6.0f}, 2, 1);
+    heatmap.setValuesF(std::vector<float>{2.0f, 6.0f}, 2, 1);
     auto bar = ColorBar{};
     bar.setSeries(&heatmap);
     QCOMPARE(bar.series(), &heatmap);
@@ -1077,7 +1077,7 @@ void ColorBarTest::keysLogHeatmapWithZeroCell()
     auto scene = Scene{Qt::Vertical, QSize{100, 200}};
     auto heatmap = HeatmapSeries{};
     heatmap.colormap()->setLogScale(true);
-    heatmap.setValues(std::vector<float>{0.0f, 1.0f, 10.0f, 100.0f}, 2, 2);
+    heatmap.setValuesF(std::vector<float>{0.0f, 1.0f, 10.0f, 100.0f}, 2, 2);
     scene.bar.setSeries(&heatmap);
     QVERIFY(!scene.render().isNull());
 
