@@ -413,6 +413,20 @@ void Axis::setAspectRatio(const qreal ratio)
     emit aspectRatioChanged();
 }
 
+InteractionNS::Interactions Axis::interactions() const
+{
+    return interactions_;
+}
+
+void Axis::setInteractions(const InteractionNS::Interactions interactions)
+{
+    if (interactions_ == interactions) {
+        return;
+    }
+    interactions_ = interactions;
+    emit interactionsChanged();
+}
+
 void Axis::toggleLogScale()
 {
     setLogScale(!logScale_);
@@ -699,6 +713,10 @@ void Axis::mouseMoveEvent(QMouseEvent* event)
     if (isDragging_) {
         const auto delta = event->position() - lastMousePos_;
         lastMousePos_ = event->position();
+        if (!interactions_.testFlag(Interaction::Pan)) {
+            event->accept();
+            return;
+        }
 
         const auto dataLength = (orientation_ == Qt::Horizontal) ? width() - 2.0 * labelOverflow() : height() - 2.0 * labelOverflow();
         if (nearlyEqual(dataLength, 0.0)) {
@@ -735,10 +753,10 @@ void Axis::mouseDoubleClickEvent(QMouseEvent* event)
     doubleClickEvent_.reset(*event);
     emit doubleClicked(&doubleClickEvent_);
     const auto* plot = qobject_cast<PlotView*>(parentItem());
-    if (!doubleClickEvent_.isAccepted() && plot && plot->isAxisRegistered(this)) {
+    if (!doubleClickEvent_.isAccepted() && interactions_.testFlag(Interaction::Rescale) && plot && plot->isAxisRegistered(this)) {
         rescaleToData();
     }
-    // Consumed even when a handler accepted it, so the plot does not rescale all axes.
+    // Consumed even when a handler accepted it or Rescale is off, so the plot does not rescale all axes.
     event->accept();
 }
 

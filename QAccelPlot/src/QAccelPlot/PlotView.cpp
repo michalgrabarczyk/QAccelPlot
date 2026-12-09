@@ -817,6 +817,10 @@ bool PlotView::tryZoomAxisAtPosition(Axis* axis, const QPointF& pos, const qreal
     if (!rect.contains(pos)) {
         return false;
     }
+    // An axis without Zoom still consumes the wheel, so it does not fall through to the plot-area zoom.
+    if (!axis->interactions().testFlag(Interaction::Zoom)) {
+        return true;
+    }
     const auto ratio = (axis->orientation() == Qt::Horizontal) ? horizontalRatio(pos, rect) : verticalRatio(pos, rect);
     // The rest of the axis' locked group zooms by the same factor around its centers.
     const auto factor = wheelFactor(axis, wheelSteps);

@@ -12,6 +12,8 @@
 #include <QKeyEvent>
 #include <QMouseEvent>
 #include <QPointer>
+#include <QQmlComponent>
+#include <QQmlEngine>
 #include <QQuickWindow>
 #include <QSignalSpy>
 #include <QWheelEvent>
@@ -164,6 +166,12 @@ private slots:
     void axisDoubleClick_outsidePlotKeepsViewport();
     void acceptedAxisDoubleClickDoesNotRescale();
     void axisDoubleClick_eachEventStartsUnaccepted();
+    void axisInteractions_defaultToAll();
+    void axisInteractions_acceptFlagExpressionsFromQml();
+    void axisDragWithoutPan_keepsViewport();
+    void wheelOverAxisWithoutZoom_isConsumedAndKeepsEveryViewport();
+    void wheelOverAxisWithoutPan_stillZoomsAroundCursor();
+    void axisDoubleClickWithoutRescale_emitsSignalAndKeepsEveryViewport();
     void keyPress_isForwardedToAxisUnderPointer();
     void keyPress_followsWindowHoverOverAxes();
 
@@ -789,6 +797,150 @@ void TestPlotInteraction::axisDoubleClick_eachEventStartsUnaccepted()
     QCOMPARE(acceptedOnEntry, (QList<bool>{false, false}));
     QCOMPARE(xAxis->viewportMin(), 5.0);
     QCOMPARE(xAxis->viewportMax(), 25.0);
+}
+
+void TestPlotInteraction::axisInteractions_defaultToAll()
+{
+    const auto axis = QAccelPlot::Axis{};
+
+    QCOMPARE(axis.interactions(), QAccelPlot::Interactions{QAccelPlot::Interaction::All});
+    QVERIFY(axis.interactions().testFlag(QAccelPlot::Interaction::Pan));
+    QVERIFY(axis.interactions().testFlag(QAccelPlot::Interaction::Zoom));
+    QVERIFY(axis.interactions().testFlag(QAccelPlot::Interaction::Rescale));
+}
+
+void TestPlotInteraction::axisInteractions_acceptFlagExpressionsFromQml()
+{
+    auto engine = QQmlEngine{};
+    auto component = QQmlComponent{&engine};
+    component.setData(R"(
+        import QtQuick
+        import QAccelPlot as QAccelPlot
+        Item {
+            property QAccelPlot.Axis panAndZoom: QAccelPlot.Axis {
+                interactions: QAccelPlot.Interaction.Pan | QAccelPlot.Interaction.Zoom
+            }
+            property QAccelPlot.Axis allButRescale: QAccelPlot.Axis {
+                interactions: QAccelPlot.Interaction.All & ~QAccelPlot.Interaction.Rescale
+            }
+            property QAccelPlot.Axis none: QAccelPlot.Axis {
+                interactions: QAccelPlot.Interaction.None
+            }
+        }
+    )",
+        QUrl{});
+    const auto root = std::unique_ptr<QObject>{component.create()};
+    QVERIFY2(root, qPrintable(component.errorString()));
+
+    const auto interactionsOf = [&root](const char* name) { return root->property(name).value<QAccelPlot::Axis*>()->interactions(); };
+    const auto panAndZoom = QAccelPlot::Interactions{QAccelPlot::Interaction::Pan | QAccelPlot::Interaction::Zoom};
+    QCOMPARE(interactionsOf("panAndZoom"), panAndZoom);
+    QCOMPARE(interactionsOf("allButRescale"), panAndZoom);
+    QCOMPARE(interactionsOf("none"), QAccelPlot::Interactions{QAccelPlot::Interaction::None});
+}
+
+void TestPlotInteraction::axisDragWithoutPan_keepsViewport()
+{
+    auto axis = TestableAxis{};
+    axis.setSize({250.0, 50.0});
+    setViewport(&axis, 0.0, 100.0);
+    axis.setInteractions(QAccelPlot::Interaction::All & ~QAccelPlot::Interactions{QAccelPlot::Interaction::Pan});
+
+    auto press = mouseEvent(QEvent::MouseButtonPress, {100.0, 10.0}, Qt::LeftButton, Qt::LeftButton);
+    press.ignore();
+    axis.mousePressEvent(&press);
+    auto move = mouseEvent(QEvent::MouseMove, {150.0, 10.0}, Qt::NoButton, Qt::LeftButton);
+    axis.mouseMoveEvent(&move);
+    auto release = mouseEvent(QEvent::MouseButtonRelease, {150.0, 10.0}, Qt::LeftButton, Qt::NoButton);
+    axis.mouseReleaseEvent(&release);
+
+    // The press is consumed, so the drag does not reach the plot area behind the axis.
+    QVERIFY(press.isAccepted());
+    QCOMPARE(axis.viewportMin(), 0.0);
+    QCOMPARE(axis.viewportMax(), 100.0);
+}
+
+void TestPlotInteraction::wheelOverAxisWithoutZoom_isConsumedAndKeepsEveryViewport()
+{
+    auto plot = TestablePlot{};
+    plot.setSize({300.0, 200.0});
+    auto* xAxis = new QAccelPlot::Axis{&plot};
+    auto* yAxis = new QAccelPlot::Axis{&plot};
+    plot.setXAxis(xAxis);
+    plot.setYAxis(yAxis);
+    setViewport(xAxis, 0.0, 100.0);
+    setViewport(yAxis, 0.0, 10.0);
+    yAxis->setInteractions(QAccelPlot::Interaction::Pan | QAccelPlot::Interaction::Rescale);
+
+    const auto overYAxis = QPointF{yAxis->x() + yAxis->width() / 4.0, yAxis->y() + yAxis->height() / 2.0};
+    QVERIFY(!plot.plotRect().contains(overYAxis));
+    auto event = QWheelEvent{overYAxis, overYAxis, QPoint{}, QPoint{0, kWheelStep}, Qt::NoButton, Qt::NoModifier, Qt::NoScrollPhase, false};
+    event.ignore();
+    plot.wheelEvent(&event);
+
+    QVERIFY(event.isAccepted());
+    QCOMPARE(xAxis->viewportMin(), 0.0);
+    QCOMPARE(xAxis->viewportMax(), 100.0);
+    QCOMPARE(yAxis->viewportMin(), 0.0);
+    QCOMPARE(yAxis->viewportMax(), 10.0);
+}
+
+void TestPlotInteraction::wheelOverAxisWithoutPan_stillZoomsAroundCursor()
+{
+    auto plot = TestablePlot{};
+    plot.setSize({300.0, 200.0});
+    auto* xAxis = new QAccelPlot::Axis{&plot};
+    auto* yAxis = new QAccelPlot::Axis{&plot};
+    plot.setXAxis(xAxis);
+    plot.setYAxis(yAxis);
+    setViewport(xAxis, 0.0, 100.0);
+    setViewport(yAxis, 0.0, 10.0);
+    yAxis->setInteractions(QAccelPlot::Interaction::Zoom);
+
+    // A quarter of the way down the axis is 7.5. Zooming in by 0.9 keeps 7.5 a quarter of the way down a span of 9.
+    const auto overYAxis = QPointF{yAxis->x() + yAxis->width() / 4.0, yAxis->y() + yAxis->height() / 4.0};
+    wheel(plot, overYAxis, kWheelStep);
+
+    QCOMPARE_NEAR(yAxis->viewportMin(), 0.75);
+    QCOMPARE_NEAR(yAxis->viewportMax(), 9.75);
+    QCOMPARE(xAxis->viewportMin(), 0.0);
+    QCOMPARE(xAxis->viewportMax(), 100.0);
+}
+
+void TestPlotInteraction::axisDoubleClickWithoutRescale_emitsSignalAndKeepsEveryViewport()
+{
+    // The window stays hidden: synthetic events are still delivered, and the real mouse cannot interfere.
+    auto window = QQuickWindow{};
+    window.resize(400, 300);
+    auto plot = TestablePlot{};
+    plot.setParentItem(window.contentItem());
+    plot.setSize({400.0, 300.0});
+    auto* xAxis = new QAccelPlot::Axis{&plot};
+    auto* yAxis = new QAccelPlot::Axis{&plot};
+    plot.setXAxis(xAxis);
+    plot.setYAxis(yAxis);
+    setViewport(xAxis, 0.0, 100.0);
+    setViewport(yAxis, 0.0, 10.0);
+    xAxis->setDataRange(5.0, 25.0);
+    yAxis->setDataRange(-3.0, 3.0);
+    yAxis->setInteractions(QAccelPlot::Interaction::Pan | QAccelPlot::Interaction::Zoom);
+    auto spy = QSignalSpy{yAxis, &QAccelPlot::Axis::doubleClicked};
+
+    QTest::mouseDClick(&window, Qt::LeftButton, Qt::NoModifier, QRectF{yAxis->position(), yAxis->size()}.center().toPoint());
+
+    QCOMPARE(spy.count(), 1);
+    QCOMPARE(yAxis->viewportMin(), 0.0);
+    QCOMPARE(yAxis->viewportMax(), 10.0);
+    QCOMPARE(xAxis->viewportMin(), 0.0);
+    QCOMPARE(xAxis->viewportMax(), 100.0);
+
+    // The same gesture on the x axis, which allows Rescale, fits only that axis.
+    QTest::mouseDClick(&window, Qt::LeftButton, Qt::NoModifier, QRectF{xAxis->position(), xAxis->size()}.center().toPoint());
+
+    QCOMPARE(xAxis->viewportMin(), 5.0);
+    QCOMPARE(xAxis->viewportMax(), 25.0);
+    QCOMPARE(yAxis->viewportMin(), 0.0);
+    QCOMPARE(yAxis->viewportMax(), 10.0);
 }
 
 void TestPlotInteraction::keyPress_isForwardedToAxisUnderPointer()
