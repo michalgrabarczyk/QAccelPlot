@@ -30,8 +30,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   onto the colormap as split-precision values.
 - `Axis.aspectAxis` and `Axis.aspectRatio` lock an axis to a perpendicular
   axis at a fixed ratio of pixels per data unit, such as square pixels for a
-  microscope image. After a resize or a viewport range set from code, the plot
-  widens whichever range is too short.
+  microscope image. After a resize, a viewport range set from code, a
+  rectangle zoom, or a rescale, the plot widens whichever range is too short.
 
 ### Changed
 

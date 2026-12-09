@@ -90,7 +90,8 @@ class Axis : public QQuickPaintedItem {
     ///
     /// Several axes may lock to the same axis. Whenever the plot area's shape and the viewport ranges stop matching
     /// the ratio, the plot widens whichever viewport range is too short around its center, and never shrinks one: after a
-    /// resize, a viewport range set from code, and a change of \c aspectAxis or \c aspectRatio. Chains, cycles, and
+    /// resize, a viewport range set from code, a rectangle zoom, a rescale to the data (also through \c autoRescale),
+    /// and a change of \c aspectAxis or \c aspectRatio. Chains, cycles, and
     /// links to an axis of the same orientation or of another \c PlotView are ignored with a warning. Clearing the
     /// property leaves the viewport ranges as they are.
     Q_PROPERTY(Axis* aspectAxis READ aspectAxis WRITE setAspectAxis NOTIFY aspectAxisChanged)
@@ -225,7 +226,8 @@ public:
 
     /// \brief Sets \c viewportMin and \c viewportMax to the current \c dataMin / \c dataMax range.
     ///
-    /// Emits \c rangeChanged() once.
+    /// With an aspect lock, the range of this axis or of the other locked axes may be widened to keep the ratio
+    /// (see \c aspectAxis). Emits \c rangeChanged() at most once on each axis.
     Q_INVOKABLE void rescaleToData();
 
     /// \brief Paints the axis widget (tick marks, labels, label text, background).
@@ -309,6 +311,7 @@ protected:
 
 private:
     friend class PlotSeries;
+    friend class PlotView;
 
     struct DataRangeSource {
         const PlotSeries* series;
@@ -321,6 +324,8 @@ private:
     void ensureDataRange() const;
     void setDataRangeValues(qreal min, qreal max);
     Range dataFitRange() const;
+    // Returns the viewport range rescaleToData() requests: the data range, brought up to date, fitted to the scale.
+    Range rescaledRange() const;
     void autoRescaleToData();
     qreal valueResolution(qreal value, qreal length) const;
     TickSetFormat valueFormat() const;

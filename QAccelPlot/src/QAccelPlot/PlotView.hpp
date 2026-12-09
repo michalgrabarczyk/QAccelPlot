@@ -107,8 +107,13 @@ public:
     /// \brief Zooms all attached axes to an item-local pixel rectangle and returns whether it was applied.
     /// Normalizes and clips the rectangle to plotRect; rejects selections smaller than rectangleZoom.minimumSize
     /// or ranges that are nonfinite, collapsed, or nonpositive on logarithmic axes. Does not require enabled.
+    /// Axes with an aspect lock are widened around the center of the rectangle until the ratio holds, so the whole
+    /// rectangle stays visible. Updates each viewport range once.
     Q_INVOKABLE bool zoomToRect(const QRectF& rect);
-    /// \brief Calls \c Axis::rescaleToData() on all attached axes.
+    /// \brief Rescales all attached axes to their data, as \c Axis::rescaleToData() does.
+    ///
+    /// Fits every axis first, then widens the ranges of aspect-locked axes until the ratio holds, so each viewport
+    /// range is updated once.
     Q_INVOKABLE void rescaleAllAxes();
 
     /// \brief Returns the primary horizontal axis.

@@ -53,6 +53,11 @@ bool covers(const QAccelPlot::Axis* axis, const qreal min, const qreal max)
     return low <= std::min(min, max) + slack && high >= std::max(min, max) - slack;
 }
 
+class TestablePlot final : public QAccelPlot::PlotView {
+public:
+    using QAccelPlot::PlotView::mouseDoubleClickEvent;
+};
+
 // A plot with a plot area of 400 x 200 pixels, x horizontal and y vertical.
 struct LockRig {
     LockRig()
@@ -73,7 +78,7 @@ struct LockRig {
         return axis;
     }
 
-    QAccelPlot::PlotView plot;
+    TestablePlot plot;
     QAccelPlot::Axis* xAxis{new QAccelPlot::Axis{&plot}};
     QAccelPlot::Axis* yAxis{new QAccelPlot::Axis{&plot}};
 };
@@ -108,6 +113,12 @@ private slots:
     void emptyPlotArea_leavesRangesAlone();
     void clearingAspectAxis_leavesRangesAsTheyAre();
     void contain_updatesEachViewportOnce();
+    void zoomToRect_containsTheMismatchedRectangle();
+    void rescaleAllAxes_fitsTheDataAndKeepsTheRatio();
+    void doubleClick_fitsTheDataAndKeepsTheRatio();
+    void rescaleToData_ofOneLockedAxis_updatesEachViewportOnce();
+    void autoRescale_onOneLockedAxis_zoomsTheOtherAsDataGrows();
+    void autoRescale_withNarrowerData_keepsTheView();
 };
 
 void TestAspectLock::defaults_noLock()
@@ -506,6 +517,138 @@ void TestAspectLock::contain_updatesEachViewportOnce()
     QCOMPARE(ySpy.count(), 1);
     QCOMPARE_NEAR(rig.yAxis->viewportMin(), -5.0);
     QCOMPARE_NEAR(rig.yAxis->viewportMax(), 15.0);
+}
+
+void TestAspectLock::zoomToRect_containsTheMismatchedRectangle()
+{
+    auto rig = LockRig{};
+    rig.xAxis->setViewportRange(0.0, 20.0);
+    rig.yAxis->setViewportRange(0.0, 10.0);
+    rig.yAxis->setAspectAxis(rig.xAxis);
+    const QSignalSpy xSpy{rig.xAxis, &QAccelPlot::Axis::rangeChanged};
+    const QSignalSpy ySpy{rig.yAxis, &QAccelPlot::Axis::rangeChanged};
+
+    // The top-left 100 x 100 px square selects x 0..5 and y 5..10; at 400 x 200 px the x range has to double.
+    QVERIFY(rig.plot.zoomToRect(QRectF{0.0, 0.0, 100.0, 100.0}));
+
+    QCOMPARE(xSpy.count(), 1);
+    QCOMPARE(ySpy.count(), 1);
+    QCOMPARE_NEAR(rig.xAxis->viewportMin(), -2.5);
+    QCOMPARE_NEAR(rig.xAxis->viewportMax(), 7.5);
+    QCOMPARE_NEAR(rig.yAxis->viewportMin(), 5.0);
+    QCOMPARE_NEAR(rig.yAxis->viewportMax(), 10.0);
+    QCOMPARE_NEAR(lockRatio(rig.plot, rig.yAxis, rig.xAxis), 1.0);
+}
+
+void TestAspectLock::rescaleAllAxes_fitsTheDataAndKeepsTheRatio()
+{
+    auto rig = LockRig{};
+    rig.xAxis->setViewportRange(100.0, 140.0);
+    rig.yAxis->setViewportRange(100.0, 120.0);
+    rig.yAxis->setAspectAxis(rig.xAxis);
+    rig.xAxis->setDataRange(0.0, 10.0);
+    rig.yAxis->setDataRange(0.0, 10.0);
+    const QSignalSpy xSpy{rig.xAxis, &QAccelPlot::Axis::rangeChanged};
+    const QSignalSpy ySpy{rig.yAxis, &QAccelPlot::Axis::rangeChanged};
+
+    rig.plot.rescaleAllAxes();
+
+    QCOMPARE(xSpy.count(), 1);
+    QCOMPARE(ySpy.count(), 1);
+    QCOMPARE_NEAR(rig.xAxis->viewportMin(), -5.0);
+    QCOMPARE_NEAR(rig.xAxis->viewportMax(), 15.0);
+    QCOMPARE_NEAR(rig.yAxis->viewportMin(), 0.0);
+    QCOMPARE_NEAR(rig.yAxis->viewportMax(), 10.0);
+}
+
+void TestAspectLock::doubleClick_fitsTheDataAndKeepsTheRatio()
+{
+    auto rig = LockRig{};
+    rig.xAxis->setViewportRange(100.0, 140.0);
+    rig.yAxis->setViewportRange(100.0, 120.0);
+    rig.yAxis->setAspectAxis(rig.xAxis);
+    rig.xAxis->setDataRange(0.0, 10.0);
+    rig.yAxis->setDataRange(0.0, 10.0);
+
+    const auto pos = rig.plot.plotRect().center();
+    auto doubleClick = QMouseEvent{QEvent::MouseButtonDblClick, pos, pos, pos, Qt::LeftButton, Qt::LeftButton, Qt::NoModifier};
+    rig.plot.mouseDoubleClickEvent(&doubleClick);
+
+    QCOMPARE_NEAR(rig.xAxis->viewportMin(), -5.0);
+    QCOMPARE_NEAR(rig.xAxis->viewportMax(), 15.0);
+    QCOMPARE_NEAR(rig.yAxis->viewportMin(), 0.0);
+    QCOMPARE_NEAR(rig.yAxis->viewportMax(), 10.0);
+}
+
+void TestAspectLock::rescaleToData_ofOneLockedAxis_updatesEachViewportOnce()
+{
+    auto rig = LockRig{};
+    rig.xAxis->setViewportRange(0.0, 20.0);
+    rig.yAxis->setViewportRange(0.0, 10.0);
+    rig.yAxis->setAspectAxis(rig.xAxis);
+    rig.yAxis->setDataRange(4.0, 6.0);
+    const QSignalSpy xSpy{rig.xAxis, &QAccelPlot::Axis::rangeChanged};
+    const QSignalSpy ySpy{rig.yAxis, &QAccelPlot::Axis::rangeChanged};
+
+    // The data fits in y 4..6, but x keeps 20 units, so contain widens y back to 10 units around 5.
+    rig.yAxis->rescaleToData();
+
+    QCOMPARE(xSpy.count(), 0);
+    QCOMPARE(ySpy.count(), 0);
+    QCOMPARE_NEAR(rig.yAxis->viewportMin(), 0.0);
+    QCOMPARE_NEAR(rig.yAxis->viewportMax(), 10.0);
+
+    rig.yAxis->setDataRange(-10.0, 30.0);
+    rig.yAxis->rescaleToData();
+
+    QCOMPARE(xSpy.count(), 1);
+    QCOMPARE(ySpy.count(), 1);
+    QCOMPARE_NEAR(rig.yAxis->viewportMin(), -10.0);
+    QCOMPARE_NEAR(rig.yAxis->viewportMax(), 30.0);
+    QCOMPARE_NEAR(rig.xAxis->viewportMin(), -30.0);
+    QCOMPARE_NEAR(rig.xAxis->viewportMax(), 50.0);
+}
+
+void TestAspectLock::autoRescale_onOneLockedAxis_zoomsTheOtherAsDataGrows()
+{
+    auto rig = LockRig{};
+    rig.xAxis->setViewportRange(0.0, 20.0);
+    rig.yAxis->setViewportRange(0.0, 10.0);
+    rig.yAxis->setAspectAxis(rig.xAxis);
+    rig.yAxis->setDataRange(0.0, 10.0);
+    rig.yAxis->setAutoRescale(true);
+    const QSignalSpy xSpy{rig.xAxis, &QAccelPlot::Axis::rangeChanged};
+    const QSignalSpy ySpy{rig.yAxis, &QAccelPlot::Axis::rangeChanged};
+
+    rig.yAxis->setDataRange(0.0, 40.0);
+
+    QCOMPARE(xSpy.count(), 1);
+    QCOMPARE(ySpy.count(), 1);
+    QCOMPARE_NEAR(rig.yAxis->viewportMin(), 0.0);
+    QCOMPARE_NEAR(rig.yAxis->viewportMax(), 40.0);
+    QCOMPARE_NEAR(rig.xAxis->viewportMin(), -30.0);
+    QCOMPARE_NEAR(rig.xAxis->viewportMax(), 50.0);
+    QCOMPARE_NEAR(lockRatio(rig.plot, rig.yAxis, rig.xAxis), 1.0);
+}
+
+void TestAspectLock::autoRescale_withNarrowerData_keepsTheView()
+{
+    auto rig = LockRig{};
+    rig.xAxis->setViewportRange(0.0, 20.0);
+    rig.yAxis->setViewportRange(0.0, 10.0);
+    rig.yAxis->setAspectAxis(rig.xAxis);
+    rig.yAxis->setDataRange(0.0, 10.0);
+    rig.yAxis->setAutoRescale(true);
+    const QSignalSpy xSpy{rig.xAxis, &QAccelPlot::Axis::rangeChanged};
+    const QSignalSpy ySpy{rig.yAxis, &QAccelPlot::Axis::rangeChanged};
+
+    // The data fits in y 4..6, but contain widens it to the 10 units x needs, around 5: the view does not change.
+    rig.yAxis->setDataRange(4.0, 6.0);
+
+    QCOMPARE(xSpy.count(), 0);
+    QCOMPARE(ySpy.count(), 0);
+    QCOMPARE_NEAR(rig.yAxis->viewportMin(), 0.0);
+    QCOMPARE_NEAR(rig.yAxis->viewportMax(), 10.0);
 }
 
 QTEST_MAIN(TestAspectLock)
