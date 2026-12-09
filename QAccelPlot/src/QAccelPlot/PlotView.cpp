@@ -11,6 +11,7 @@
 #include "QAccelPlot/axis/internal/RangeGesture.hpp"
 #include "QAccelPlot/grid/Grid.hpp"
 #include "QAccelPlot/grid/GridNode.hpp"
+#include "QAccelPlot/internal/AspectLock.hpp"
 #include "QAccelPlot/internal/PointerTracker.hpp"
 #include "QAccelPlot/internal/RectangleZoomOverlay.hpp"
 
@@ -22,6 +23,7 @@
 #include <QPointer>
 #include <QQuickWindow>
 #include <QSGRectangleNode>
+#include <QScopedValueRollback>
 #include <QWheelEvent>
 
 #include <algorithm>
@@ -34,6 +36,8 @@ namespace {
 
 // Above the series (0), the zoom rectangle (0.5), and the legend of Plot (1).
 constexpr auto kOverlayZ = qreal{2};
+// layoutAxes() keeps an empty plot area one pixel long; aspect locks wait for a longer one.
+constexpr auto kMinLockedPlotLength = qreal{1};
 
 qreal horizontalRatio(const QPointF& pos, const QRectF& rect)
 {
@@ -808,6 +812,9 @@ void PlotView::connectAxisSignals(Axis* axis)
     connect(axis, &Axis::dataMaxChanged, this, &PlotView::update, Qt::UniqueConnection);
     connect(axis, &Axis::rangeChanged, this, &PlotView::update, Qt::UniqueConnection);
     connect(axis, &Axis::rangeChanged, this, &PlotView::cancelRectangleSelection, Qt::UniqueConnection);
+    connect(axis, &Axis::rangeChanged, this, &PlotView::axisRangeChanged, Qt::UniqueConnection);
+    connect(axis, &Axis::aspectAxisChanged, this, &PlotView::refreshAspectLocks, Qt::UniqueConnection);
+    connect(axis, &Axis::aspectRatioChanged, this, &PlotView::refreshAspectLocks, Qt::UniqueConnection);
     connect(axis, &Axis::logScaleChanged, this, &PlotView::cancelRectangleSelection, Qt::UniqueConnection);
     connect(axis, &Axis::orientationChanged, this, &PlotView::cancelRectangleSelection, Qt::UniqueConnection);
     connect(axis, &QQuickItem::visibleChanged, this, &PlotView::layoutAxes, Qt::UniqueConnection);
@@ -830,6 +837,9 @@ void PlotView::disconnectAxisSignals(Axis* axis)
     disconnect(axis, &Axis::dataMaxChanged, this, &PlotView::update);
     disconnect(axis, &Axis::rangeChanged, this, &PlotView::update);
     disconnect(axis, &Axis::rangeChanged, this, &PlotView::cancelRectangleSelection);
+    disconnect(axis, &Axis::rangeChanged, this, &PlotView::axisRangeChanged);
+    disconnect(axis, &Axis::aspectAxisChanged, this, &PlotView::refreshAspectLocks);
+    disconnect(axis, &Axis::aspectRatioChanged, this, &PlotView::refreshAspectLocks);
     disconnect(axis, &Axis::logScaleChanged, this, &PlotView::cancelRectangleSelection);
     disconnect(axis, &Axis::orientationChanged, this, &PlotView::cancelRectangleSelection);
     disconnect(axis, &QQuickItem::visibleChanged, this, &PlotView::layoutAxes);
@@ -1059,6 +1069,78 @@ void PlotView::layoutAxes()
             }
         }
     }
+
+    // Attaching and detaching axes and resizing the plot area all end here.
+    refreshAspectLocks();
+}
+
+void PlotView::refreshAspectLocks()
+{
+    const auto attached = attachedAxes();
+    auto statuses = QHash<const Axis*, Internal::AspectLinkStatus>{};
+    for (const auto* axis : attached) {
+        const auto status = Internal::aspectLinkStatus(axis, attached);
+        const auto* warning = Internal::aspectLinkWarning(status);
+        if (warning && aspectLinkStatus_.value(axis, Internal::AspectLinkStatus::Unlocked) != status) {
+            qCWarning(lcQAccelPlot) << warning;
+        }
+        statuses.insert(axis, status);
+    }
+    aspectLinkStatus_ = statuses;
+    containLockedGroups();
+}
+
+void PlotView::setViewportRanges(const QList<Internal::ViewportRequest>& requests)
+{
+    auto ranges = requests;
+    const auto rangeIndex = [&ranges](Axis* axis) -> qsizetype {
+        const auto found = std::find_if(ranges.cbegin(), ranges.cend(), [axis](const Internal::ViewportRequest& r) { return r.axis == axis; });
+        if (found != ranges.cend()) {
+            return std::distance(ranges.cbegin(), found);
+        }
+        ranges.append(Internal::ViewportRequest{axis, Range{axis->viewportMin(), axis->viewportMax()}});
+        return ranges.size() - 1;
+    };
+    if (plotRect_.width() > kMinLockedPlotLength && plotRect_.height() > kMinLockedPlotLength) {
+        for (const auto& group : Internal::aspectLockGroups(attachedAxes())) {
+            auto members = QList<Internal::LockedSpan>{};
+            for (auto* member : group.members) {
+                members.append(Internal::LockedSpan{ranges.at(rangeIndex(member)).range, plotLength(member), member->aspectRatio()});
+            }
+            const auto anchorIndex = rangeIndex(group.anchor);
+            ranges[anchorIndex].range = Internal::containLockedSpans(Internal::LockedSpan{ranges.at(anchorIndex).range, plotLength(group.anchor)}, members);
+            for (auto i = qsizetype{0}; i < members.size(); ++i) {
+                ranges[rangeIndex(group.members.at(i))].range = members.at(i).range;
+            }
+        }
+    }
+    auto axes = QList<QPointer<Axis>>{};
+    for (const auto& request : std::as_const(ranges)) {
+        axes.append(request.axis);
+    }
+    const auto guard = QScopedValueRollback{settingViewportRanges_, true};
+    for (auto i = qsizetype{0}; i < ranges.size(); ++i) {
+        if (axes.at(i)) {
+            axes.at(i)->setViewportRange(ranges.at(i).range.min, ranges.at(i).range.max);
+        }
+    }
+}
+
+void PlotView::containLockedGroups()
+{
+    setViewportRanges({});
+}
+
+void PlotView::axisRangeChanged()
+{
+    if (!settingViewportRanges_) {
+        containLockedGroups();
+    }
+}
+
+qreal PlotView::plotLength(const Axis* axis) const
+{
+    return axis->orientation() == Qt::Horizontal ? plotRect_.width() : plotRect_.height();
 }
 
 const Internal::PointerTracker& PlotView::pointer() const

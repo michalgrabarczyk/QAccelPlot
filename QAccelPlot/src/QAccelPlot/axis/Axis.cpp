@@ -379,6 +379,38 @@ void Axis::setAutoRescale(const bool on)
     autoRescaleToData();
 }
 
+Axis* Axis::aspectAxis() const
+{
+    return aspectAxis_;
+}
+
+void Axis::setAspectAxis(Axis* axis)
+{
+    if (aspectAxis_ == axis) {
+        return;
+    }
+    aspectAxis_ = axis;
+    emit aspectAxisChanged();
+}
+
+qreal Axis::aspectRatio() const
+{
+    return aspectRatio_;
+}
+
+void Axis::setAspectRatio(const qreal ratio)
+{
+    if (!std::isfinite(ratio) || ratio <= 0.0) {
+        qCWarning(lcQAccelPlot) << "Axis.aspectRatio must be positive and finite, ignoring" << ratio;
+        return;
+    }
+    if (nearlyEqual(aspectRatio_, ratio)) {
+        return;
+    }
+    aspectRatio_ = ratio;
+    emit aspectRatioChanged();
+}
+
 void Axis::toggleLogScale()
 {
     setLogScale(!logScale_);
