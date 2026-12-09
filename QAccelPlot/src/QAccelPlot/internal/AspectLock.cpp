@@ -62,7 +62,7 @@ AspectLinkStatus aspectLinkStatus(const Axis* axis, const QList<Axis*>& attached
         return AspectLinkStatus::Chain;
     }
     if (axis->logScale() || target->logScale()) {
-        return AspectLinkStatus::Pending;
+        return AspectLinkStatus::LogScale;
     }
     return AspectLinkStatus::Active;
 }
@@ -76,6 +76,8 @@ const char* aspectLinkWarning(const AspectLinkStatus status)
         return "Axis.aspectAxis ignored: the locked axes must be perpendicular";
     case AspectLinkStatus::OtherPlot:
         return "Axis.aspectAxis ignored: the locked axes must belong to the same PlotView";
+    case AspectLinkStatus::LogScale:
+        return "Axis.aspectAxis suspended: aspect locks do not apply while either axis uses a log scale";
     case AspectLinkStatus::Unlocked:
     case AspectLinkStatus::Active:
     case AspectLinkStatus::Pending:

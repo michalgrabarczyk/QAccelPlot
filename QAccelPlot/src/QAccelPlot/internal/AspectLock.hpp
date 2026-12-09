@@ -19,7 +19,8 @@ namespace Internal {
 enum class AspectLinkStatus {
     Unlocked,        ///< The axis has no \c aspectAxis.
     Active,          ///< The link is in effect.
-    Pending,         ///< The \c aspectAxis is not attached to a plot yet, or the link spans a log-scale axis.
+    Pending,         ///< The \c aspectAxis is not attached to a plot yet.
+    LogScale,        ///< Either axis uses a log scale; the link is suspended until both are linear.
     Chain,           ///< The \c aspectAxis is locked itself, or another axis is locked to this one.
     SameOrientation, ///< Both axes have the same orientation.
     OtherPlot,       ///< The \c aspectAxis belongs to another \c PlotView.
