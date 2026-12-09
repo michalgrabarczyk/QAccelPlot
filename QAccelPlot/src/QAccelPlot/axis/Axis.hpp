@@ -92,7 +92,8 @@ class Axis : public QQuickPaintedItem {
     /// the ratio, the plot widens whichever viewport range is too short around its center, and never shrinks one: after a
     /// resize, a viewport range set from code, a rectangle zoom, a rescale to the data (also through \c autoRescale),
     /// and a change of \c aspectAxis or \c aspectRatio. Chains, cycles, and
-    /// links to an axis of the same orientation or of another \c PlotView are ignored with a warning. Clearing the
+    /// links to an axis of the same orientation or of another \c PlotView are ignored with a warning. While either axis
+    /// uses a log scale, the lock is suspended with a warning and takes effect again once both are linear. Clearing the
     /// property leaves the viewport ranges as they are.
     Q_PROPERTY(Axis* aspectAxis READ aspectAxis WRITE setAspectAxis NOTIFY aspectAxisChanged)
     /// \brief Pixels per data unit on this axis divided by pixels per data unit on \c aspectAxis. Default: 1.

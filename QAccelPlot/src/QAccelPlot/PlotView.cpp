@@ -815,6 +815,7 @@ void PlotView::connectAxisSignals(Axis* axis)
     connect(axis, &Axis::aspectAxisChanged, this, &PlotView::refreshAspectLocks, Qt::UniqueConnection);
     connect(axis, &Axis::aspectRatioChanged, this, &PlotView::refreshAspectLocks, Qt::UniqueConnection);
     connect(axis, &Axis::logScaleChanged, this, &PlotView::cancelRectangleSelection, Qt::UniqueConnection);
+    connect(axis, &Axis::logScaleChanged, this, &PlotView::refreshAspectLocks, Qt::UniqueConnection);
     connect(axis, &Axis::orientationChanged, this, &PlotView::cancelRectangleSelection, Qt::UniqueConnection);
     connect(axis, &QQuickItem::visibleChanged, this, &PlotView::layoutAxes, Qt::UniqueConnection);
     connect(axis, &Axis::layoutSizeChanged, this, &PlotView::layoutAxes, Qt::UniqueConnection);
@@ -840,6 +841,7 @@ void PlotView::disconnectAxisSignals(Axis* axis)
     disconnect(axis, &Axis::aspectAxisChanged, this, &PlotView::refreshAspectLocks);
     disconnect(axis, &Axis::aspectRatioChanged, this, &PlotView::refreshAspectLocks);
     disconnect(axis, &Axis::logScaleChanged, this, &PlotView::cancelRectangleSelection);
+    disconnect(axis, &Axis::logScaleChanged, this, &PlotView::refreshAspectLocks);
     disconnect(axis, &Axis::orientationChanged, this, &PlotView::cancelRectangleSelection);
     disconnect(axis, &QQuickItem::visibleChanged, this, &PlotView::layoutAxes);
     disconnect(axis, &Axis::layoutSizeChanged, this, &PlotView::layoutAxes);

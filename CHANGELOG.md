@@ -32,6 +32,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   axis at a fixed ratio of pixels per data unit, such as square pixels for a
   microscope image. After a resize, a viewport range set from code, a
   rectangle zoom, or a rescale, the plot widens whichever range is too short.
+  A log-scale axis suspends the lock.
 
 ### Changed
 

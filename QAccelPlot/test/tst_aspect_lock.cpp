@@ -83,6 +83,54 @@ struct LockRig {
     QAccelPlot::Axis* yAxis{new QAccelPlot::Axis{&plot}};
 };
 
+// Counts the warnings about log-scale axes logged while it is in scope.
+class LogScaleWarnings {
+public:
+    LogScaleWarnings()
+        : previous_{qInstallMessageHandler(&LogScaleWarnings::handle)}
+    {
+        counter() = 0;
+    }
+
+    ~LogScaleWarnings()
+    {
+        qInstallMessageHandler(previous_);
+    }
+    Q_DISABLE_COPY_MOVE(LogScaleWarnings)
+
+    [[nodiscard]] int count() const
+    {
+        return counter();
+    }
+
+private:
+    static int& counter()
+    {
+        static auto count = 0;
+        return count;
+    }
+
+    static void handle(const QtMsgType type, [[maybe_unused]] const QMessageLogContext& context, const QString& message)
+    {
+        if (type == QtWarningMsg && message.contains(QStringLiteral("log scale"))) {
+            ++counter();
+        }
+    }
+
+    QtMessageHandler previous_;
+};
+
+// Toggles the log scale of axis, with the L key when keyL is true.
+void toggleLogScale(QAccelPlot::Axis* axis, const bool keyL)
+{
+    if (keyL) {
+        auto event = QKeyEvent{QEvent::KeyPress, Qt::Key_L, Qt::NoModifier, QStringLiteral("l")};
+        QCoreApplication::sendEvent(axis, &event);
+    } else {
+        axis->setLogScale(!axis->logScale());
+    }
+}
+
 } // namespace
 
 #define QCOMPARE_NEAR(actual, expected)                                                                                                                        \
@@ -119,6 +167,10 @@ private slots:
     void rescaleToData_ofOneLockedAxis_updatesEachViewportOnce();
     void autoRescale_onOneLockedAxis_zoomsTheOtherAsDataGrows();
     void autoRescale_withNarrowerData_keepsTheView();
+    void logScale_suspendsTheLockWithOneWarning_data();
+    void logScale_suspendsTheLockWithOneWarning();
+    void linearAgain_appliesContain_data();
+    void linearAgain_appliesContain();
 };
 
 void TestAspectLock::defaults_noLock()
@@ -649,6 +701,79 @@ void TestAspectLock::autoRescale_withNarrowerData_keepsTheView()
     QCOMPARE(ySpy.count(), 0);
     QCOMPARE_NEAR(rig.yAxis->viewportMin(), 0.0);
     QCOMPARE_NEAR(rig.yAxis->viewportMax(), 10.0);
+}
+
+void TestAspectLock::logScale_suspendsTheLockWithOneWarning_data()
+{
+    QTest::addColumn<bool>("anchor");
+    QTest::addColumn<bool>("keyL");
+    QTest::newRow("anchor") << true << false;
+    QTest::newRow("locked") << false << false;
+    QTest::newRow("anchor, L key") << true << true;
+    QTest::newRow("locked, L key") << false << true;
+}
+
+void TestAspectLock::logScale_suspendsTheLockWithOneWarning()
+{
+    QFETCH(const bool, anchor);
+    QFETCH(const bool, keyL);
+    auto rig = LockRig{};
+    rig.xAxis->setViewportRange(1.0, 21.0);
+    rig.yAxis->setViewportRange(1.0, 11.0);
+    rig.yAxis->setAspectAxis(rig.xAxis);
+    auto* logAxis = anchor ? rig.xAxis : rig.yAxis;
+    auto* otherAxis = anchor ? rig.yAxis : rig.xAxis;
+    const auto warnings = LogScaleWarnings{};
+
+    toggleLogScale(logAxis, keyL);
+
+    QVERIFY(logAxis->logScale());
+    QCOMPARE(warnings.count(), 1);
+
+    // Neither a range set from code nor a resize is contained, and staying suspended warns no more.
+    rig.xAxis->setViewportRange(1.0, 100.0);
+    rig.plot.setSize({400.0, 400.0});
+    toggleLogScale(otherAxis, keyL);
+    toggleLogScale(logAxis, keyL);
+
+    QVERIFY(otherAxis->logScale());
+    QCOMPARE(warnings.count(), 1);
+    QCOMPARE_NEAR(rig.xAxis->viewportMin(), 1.0);
+    QCOMPARE_NEAR(rig.xAxis->viewportMax(), 100.0);
+    QCOMPARE_NEAR(rig.yAxis->viewportMin(), 1.0);
+    QCOMPARE_NEAR(rig.yAxis->viewportMax(), 11.0);
+}
+
+void TestAspectLock::linearAgain_appliesContain_data()
+{
+    logScale_suspendsTheLockWithOneWarning_data();
+}
+
+void TestAspectLock::linearAgain_appliesContain()
+{
+    QFETCH(const bool, anchor);
+    QFETCH(const bool, keyL);
+    auto rig = LockRig{};
+    rig.xAxis->setViewportRange(1.0, 21.0);
+    rig.yAxis->setViewportRange(1.0, 11.0);
+    rig.yAxis->setAspectAxis(rig.xAxis);
+    auto* logAxis = anchor ? rig.xAxis : rig.yAxis;
+    const auto warnings = LogScaleWarnings{};
+    toggleLogScale(logAxis, keyL);
+    rig.xAxis->setViewportRange(1.0, 100.0);
+
+    toggleLogScale(logAxis, keyL);
+
+    QVERIFY(!logAxis->logScale());
+    QCOMPARE_NEAR(lockRatio(rig.plot, rig.yAxis, rig.xAxis), 1.0);
+    QVERIFY(covers(rig.xAxis, 1.0, 100.0));
+    QVERIFY(covers(rig.yAxis, 1.0, 11.0));
+
+    // The ratio holds again, and the next change into log scale warns again.
+    rig.plot.setSize({400.0, 400.0});
+    QCOMPARE_NEAR(lockRatio(rig.plot, rig.yAxis, rig.xAxis), 1.0);
+    toggleLogScale(logAxis, keyL);
+    QCOMPARE(warnings.count(), 2);
 }
 
 QTEST_MAIN(TestAspectLock)
