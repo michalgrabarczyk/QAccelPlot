@@ -40,6 +40,9 @@ struct AspectLockGroup {
 /// \brief Returns the locked groups formed by the active links among the axes \a attached to one plot.
 [[nodiscard]] QList<AspectLockGroup> aspectLockGroups(const QList<Axis*>& attached);
 
+/// \brief Returns the group in \a groups that \a axis anchors or belongs to, or \c nullptr.
+[[nodiscard]] const AspectLockGroup* findAspectLockGroup(const QList<AspectLockGroup>& groups, const Axis* axis);
+
 /// \brief A viewport range to set on an axis.
 struct ViewportRequest {
     Axis* axis{nullptr}; ///< \brief The axis to update.

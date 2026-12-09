@@ -237,13 +237,13 @@ private:
     bool emitMouseMoved(const QSinglePointEvent& event);
     bool tryForwardKeyEventToAxis(Axis* axis, const QPointF& mousePos, QKeyEvent* event);
     bool tryZoomAxisAtPosition(Axis* axis, const QPointF& pos, qreal wheelSteps);
-    void zoomAxisAtRatio(Axis* axis, qreal ratio, qreal wheelSteps);
+    // Zooms every axis around the cursor at pos in the plot area; each locked group by its anchor's zoom scale factor.
+    void zoomPlotAreaAtPosition(const QPointF& pos, qreal wheelSteps);
     void connectAxisSignals(Axis* axis);
     void disconnectAxisSignals(Axis* axis);
     void axisDestroyed(QObject* object);
     void connectAxis(Axis* axis, Axis::Side side);
     void disconnectAxis(Axis* axis);
-    void zoomAxis(Axis* axis, qreal factor, qreal centerRatio);
     void panAxis(Axis* axis, qreal delta, qreal length);
     QList<Axis*> attachedAxes() const;
     void updateRectangleSelection(const QPointF& pos);

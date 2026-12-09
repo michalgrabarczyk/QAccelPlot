@@ -5,8 +5,10 @@
 #include "QAccelPlot/PlotView.hpp"
 #include "QAccelPlot/axis/Axis.hpp"
 
+#include <QMouseEvent>
 #include <QRegularExpression>
 #include <QSignalSpy>
+#include <QWheelEvent>
 #include <QtTest/QtTest>
 
 #include <algorithm>
@@ -16,6 +18,40 @@
 namespace {
 
 constexpr auto kTolerance = 1e-9;
+constexpr auto kWheelStep = 120;
+
+class TestablePlot final : public QAccelPlot::PlotView {
+public:
+    using QAccelPlot::PlotView::mouseMoveEvent;
+    using QAccelPlot::PlotView::mousePressEvent;
+    using QAccelPlot::PlotView::mouseReleaseEvent;
+    using QAccelPlot::PlotView::wheelEvent;
+};
+
+void wheel(TestablePlot& plot, const QPointF& pos, const int deltaY)
+{
+    auto event = QWheelEvent{pos, pos, QPoint{}, QPoint{0, deltaY}, Qt::NoButton, Qt::NoModifier, Qt::NoScrollPhase, false};
+    plot.wheelEvent(&event);
+}
+
+void drag(TestablePlot& plot, const QPointF& from, const QPointF& to)
+{
+    auto press = QMouseEvent{QEvent::MouseButtonPress, from, from, from, Qt::LeftButton, Qt::LeftButton, Qt::NoModifier};
+    plot.mousePressEvent(&press);
+    auto move = QMouseEvent{QEvent::MouseMove, to, to, to, Qt::NoButton, Qt::LeftButton, Qt::NoModifier};
+    plot.mouseMoveEvent(&move);
+    auto release = QMouseEvent{QEvent::MouseButtonRelease, to, to, to, Qt::LeftButton, Qt::NoButton, Qt::NoModifier};
+    plot.mouseReleaseEvent(&release);
+}
+
+// Returns a point over axis, at the fraction along of its length.
+QPointF overAxis(const QAccelPlot::Axis* axis, const qreal along)
+{
+    if (axis->orientation() == Qt::Horizontal) {
+        return {axis->x() + axis->width() * along, axis->y() + axis->height() / 2.0};
+    }
+    return {axis->x() + axis->width() / 2.0, axis->y() + axis->height() * along};
+}
 
 bool fuzzyEqual(const qreal actual, const qreal expected)
 {
@@ -73,9 +109,22 @@ struct LockRig {
         return axis;
     }
 
-    QAccelPlot::PlotView plot;
+    TestablePlot plot;
     QAccelPlot::Axis* xAxis{new QAccelPlot::Axis{&plot}};
     QAccelPlot::Axis* yAxis{new QAccelPlot::Axis{&plot}};
+};
+
+// A LockRig whose x and y axes take up layout space, so that the wheel can reach them, with yAxis locked to xAxis
+// and viewport ranges that already match a ratio of 1: ten pixels per data unit on both axes.
+struct WheelRig : LockRig {
+    WheelRig()
+    {
+        xAxis->setLayoutSize(40.0);
+        yAxis->setLayoutSize(40.0);
+        yAxis->setAspectAxis(xAxis);
+        xAxis->setViewportRange(0.0, plot.plotRect().width() / 10.0);
+        yAxis->setViewportRange(0.0, plot.plotRect().height() / 10.0);
+    }
 };
 
 } // namespace
@@ -108,6 +157,15 @@ private slots:
     void emptyPlotArea_leavesRangesAlone();
     void clearingAspectAxis_leavesRangesAsTheyAre();
     void contain_updatesEachViewportOnce();
+    void wheelOverAnchorAxis_zoomsTheGroupAroundItsCenters();
+    void wheelOverLockedAxis_zoomsTheAnchorAroundItsCenter();
+    void wheelOverAxis_usesThatAxisZoomScaleFactor();
+    void wheelInPlotArea_zoomsEachAxisAroundTheCursor();
+    void wheelInPlotArea_usesTheAnchorZoomScaleFactor();
+    void wheelInPlotArea_zoomsAxesOutsideTheGroupByTheirOwnFactor();
+    void wheelOverStarGroup_keepsEveryRatio();
+    void wheel_updatesEachViewportOnce();
+    void pan_staysIndependent();
 };
 
 void TestAspectLock::defaults_noLock()
@@ -506,6 +564,176 @@ void TestAspectLock::contain_updatesEachViewportOnce()
     QCOMPARE(ySpy.count(), 1);
     QCOMPARE_NEAR(rig.yAxis->viewportMin(), -5.0);
     QCOMPARE_NEAR(rig.yAxis->viewportMax(), 15.0);
+}
+
+void TestAspectLock::wheelOverAnchorAxis_zoomsTheGroupAroundItsCenters()
+{
+    auto rig = WheelRig{};
+    rig.xAxis->setViewportRange(10.0, 10.0 + span(rig.xAxis));
+    const auto xSpan = span(rig.xAxis);
+    const auto ySpan = span(rig.yAxis);
+    const auto yCenter = center(rig.yAxis);
+
+    wheel(rig.plot, overAxis(rig.xAxis, 0.0), kWheelStep);
+
+    QCOMPARE_NEAR(rig.xAxis->viewportMin(), 10.0);
+    QCOMPARE_NEAR(span(rig.xAxis), 0.9 * xSpan);
+    QCOMPARE_NEAR(span(rig.yAxis), 0.9 * ySpan);
+    QCOMPARE_NEAR(center(rig.yAxis), yCenter);
+    QCOMPARE_NEAR(lockRatio(rig.plot, rig.yAxis, rig.xAxis), 1.0);
+}
+
+void TestAspectLock::wheelOverLockedAxis_zoomsTheAnchorAroundItsCenter()
+{
+    auto rig = WheelRig{};
+    const auto yMax = rig.yAxis->viewportMax();
+    const auto xSpan = span(rig.xAxis);
+    const auto ySpan = span(rig.yAxis);
+    const auto xCenter = center(rig.xAxis);
+
+    wheel(rig.plot, overAxis(rig.yAxis, 0.0), -kWheelStep);
+
+    QCOMPARE_NEAR(rig.yAxis->viewportMax(), yMax);
+    QCOMPARE_NEAR(span(rig.yAxis), ySpan / 0.9);
+    QCOMPARE_NEAR(span(rig.xAxis), xSpan / 0.9);
+    QCOMPARE_NEAR(center(rig.xAxis), xCenter);
+    QCOMPARE_NEAR(lockRatio(rig.plot, rig.yAxis, rig.xAxis), 1.0);
+}
+
+void TestAspectLock::wheelOverAxis_usesThatAxisZoomScaleFactor()
+{
+    auto rig = WheelRig{};
+    rig.xAxis->setZoomScaleFactor(0.9);
+    rig.yAxis->setZoomScaleFactor(0.5);
+    const auto xSpan = span(rig.xAxis);
+    const auto ySpan = span(rig.yAxis);
+
+    wheel(rig.plot, overAxis(rig.yAxis, 0.5), kWheelStep);
+
+    QCOMPARE_NEAR(span(rig.xAxis), 0.5 * xSpan);
+    QCOMPARE_NEAR(span(rig.yAxis), 0.5 * ySpan);
+
+    wheel(rig.plot, overAxis(rig.xAxis, 0.5), kWheelStep);
+
+    QCOMPARE_NEAR(span(rig.xAxis), 0.45 * xSpan);
+    QCOMPARE_NEAR(span(rig.yAxis), 0.45 * ySpan);
+    QCOMPARE_NEAR(lockRatio(rig.plot, rig.yAxis, rig.xAxis), 1.0);
+}
+
+void TestAspectLock::wheelInPlotArea_zoomsEachAxisAroundTheCursor()
+{
+    auto rig = WheelRig{};
+    const auto rect = rig.plot.plotRect();
+    const auto cursor = QPointF{rect.x() + rect.width() * 0.25, rect.y() + rect.height() * 0.75};
+    const auto xUnderCursor = rig.plot.pixelToDataX(cursor.x());
+    const auto yUnderCursor = rig.plot.pixelToDataY(cursor.y());
+    const auto xSpan = span(rig.xAxis);
+    const auto ySpan = span(rig.yAxis);
+
+    wheel(rig.plot, cursor, kWheelStep);
+
+    QCOMPARE_NEAR(span(rig.xAxis), 0.9 * xSpan);
+    QCOMPARE_NEAR(span(rig.yAxis), 0.9 * ySpan);
+    QCOMPARE_NEAR(rig.plot.pixelToDataX(cursor.x()), xUnderCursor);
+    QCOMPARE_NEAR(rig.plot.pixelToDataY(cursor.y()), yUnderCursor);
+    QCOMPARE_NEAR(lockRatio(rig.plot, rig.yAxis, rig.xAxis), 1.0);
+}
+
+void TestAspectLock::wheelInPlotArea_usesTheAnchorZoomScaleFactor()
+{
+    auto rig = WheelRig{};
+    rig.xAxis->setZoomScaleFactor(0.8);
+    rig.yAxis->setZoomScaleFactor(0.5);
+    const auto xSpan = span(rig.xAxis);
+    const auto ySpan = span(rig.yAxis);
+
+    for (auto step = 0; step < 3; ++step) {
+        wheel(rig.plot, rig.plot.plotRect().center(), kWheelStep);
+    }
+
+    QCOMPARE_NEAR(span(rig.xAxis), 0.512 * xSpan);
+    QCOMPARE_NEAR(span(rig.yAxis), 0.512 * ySpan);
+    QCOMPARE_NEAR(lockRatio(rig.plot, rig.yAxis, rig.xAxis), 1.0);
+}
+
+void TestAspectLock::wheelInPlotArea_zoomsAxesOutsideTheGroupByTheirOwnFactor()
+{
+    auto rig = WheelRig{};
+    auto* x2Axis = rig.addAxis(&QAccelPlot::PlotView::setX2Axis);
+    x2Axis->setViewportRange(0.0, 100.0);
+    x2Axis->setZoomScaleFactor(0.5);
+    rig.xAxis->setZoomScaleFactor(0.8);
+    const auto xSpan = span(rig.xAxis);
+
+    wheel(rig.plot, rig.plot.plotRect().center(), kWheelStep);
+
+    QCOMPARE_NEAR(span(rig.xAxis), 0.8 * xSpan);
+    QCOMPARE_NEAR(span(x2Axis), 50.0);
+    QCOMPARE_NEAR(lockRatio(rig.plot, rig.yAxis, rig.xAxis), 1.0);
+}
+
+void TestAspectLock::wheelOverStarGroup_keepsEveryRatio()
+{
+    auto rig = WheelRig{};
+    auto* y2Axis = rig.addAxis(&QAccelPlot::PlotView::setY2Axis);
+    y2Axis->setLayoutSize(40.0);
+    y2Axis->setAspectRatio(0.5);
+    y2Axis->setAspectAxis(rig.xAxis);
+    rig.xAxis->setViewportRange(0.0, rig.plot.plotRect().width() / 10.0);
+    rig.yAxis->setViewportRange(0.0, rig.plot.plotRect().height() / 10.0);
+    y2Axis->setViewportRange(0.0, rig.plot.plotRect().height() / 5.0);
+    const auto xSpan = span(rig.xAxis);
+    const auto ySpan = span(rig.yAxis);
+    const auto y2Span = span(y2Axis);
+    const auto yCenter = center(rig.yAxis);
+
+    wheel(rig.plot, overAxis(y2Axis, 0.25), kWheelStep);
+
+    QCOMPARE_NEAR(span(rig.xAxis), 0.9 * xSpan);
+    QCOMPARE_NEAR(span(rig.yAxis), 0.9 * ySpan);
+    QCOMPARE_NEAR(span(y2Axis), 0.9 * y2Span);
+    QCOMPARE_NEAR(center(rig.yAxis), yCenter);
+    QCOMPARE_NEAR(lockRatio(rig.plot, rig.yAxis, rig.xAxis), 1.0);
+    QCOMPARE_NEAR(lockRatio(rig.plot, y2Axis, rig.xAxis), 0.5);
+}
+
+void TestAspectLock::wheel_updatesEachViewportOnce()
+{
+    auto rig = WheelRig{};
+    auto* y2Axis = rig.addAxis(&QAccelPlot::PlotView::setY2Axis);
+    y2Axis->setAspectAxis(rig.xAxis);
+    y2Axis->setViewportRange(0.0, rig.plot.plotRect().height() / 10.0);
+    const QSignalSpy xSpy{rig.xAxis, &QAccelPlot::Axis::rangeChanged};
+    const QSignalSpy ySpy{rig.yAxis, &QAccelPlot::Axis::rangeChanged};
+    const QSignalSpy y2Spy{y2Axis, &QAccelPlot::Axis::rangeChanged};
+
+    wheel(rig.plot, overAxis(rig.yAxis, 0.25), kWheelStep);
+
+    QCOMPARE(xSpy.count(), 1);
+    QCOMPARE(ySpy.count(), 1);
+    QCOMPARE(y2Spy.count(), 1);
+
+    wheel(rig.plot, rig.plot.plotRect().center(), kWheelStep);
+
+    QCOMPARE(xSpy.count(), 2);
+    QCOMPARE(ySpy.count(), 2);
+    QCOMPARE(y2Spy.count(), 2);
+}
+
+void TestAspectLock::pan_staysIndependent()
+{
+    auto rig = WheelRig{};
+    const auto rect = rig.plot.plotRect();
+    const auto yMin = rig.yAxis->viewportMin();
+    const auto yMax = rig.yAxis->viewportMax();
+    const auto xSpan = span(rig.xAxis);
+
+    drag(rig.plot, rect.center(), rect.center() + QPointF{50.0, 0.0});
+
+    QCOMPARE_NEAR(rig.xAxis->viewportMin(), -5.0);
+    QCOMPARE_NEAR(span(rig.xAxis), xSpan);
+    QCOMPARE(rig.yAxis->viewportMin(), yMin);
+    QCOMPARE(rig.yAxis->viewportMax(), yMax);
 }
 
 QTEST_MAIN(TestAspectLock)

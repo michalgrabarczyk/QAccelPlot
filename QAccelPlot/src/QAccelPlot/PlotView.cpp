@@ -49,6 +49,21 @@ qreal verticalRatio(const QPointF& pos, const QRectF& rect)
     return qBound(0.0, 1.0 - (pos.y() - rect.y()) / rect.height(), 1.0);
 }
 
+// Position of a range's center along the range, for zooming around it.
+constexpr auto kCenterRatio = qreal{0.5};
+
+// Returns the span multiplier for wheelSteps notches with the zoom scale factor of axis.
+qreal wheelFactor(const Axis* axis, const qreal wheelSteps)
+{
+    return Internal::wheelZoomFactor(axis->zoomScaleFactor(), wheelSteps > 0, std::abs(wheelSteps));
+}
+
+// Returns the request that zooms axis by factor around the point at centerRatio along its viewport range.
+Internal::ViewportRequest zoomRequest(Axis* axis, const qreal factor, const qreal centerRatio)
+{
+    return Internal::ViewportRequest{axis, Internal::zoomedRange({axis->viewportMin(), axis->viewportMax()}, factor, centerRatio, axis->logScale())};
+}
+
 const QMetaMethod& mouseMovedSignal()
 {
     static const auto signal = QMetaMethod::fromSignal(&PlotView::mouseMoved);
@@ -425,17 +440,7 @@ void PlotView::wheelEvent(QWheelEvent* event)
 
     // Zoom all axes if cursor is inside the plot area
     if (!plotRect_.isEmpty() && plotRect_.contains(pos)) {
-        const auto xRatio = horizontalRatio(pos, plotRect_);
-        const auto yRatio = verticalRatio(pos, plotRect_);
-
-        zoomAxisAtRatio(xAxis_, xRatio, wheelSteps);
-        zoomAxisAtRatio(x2Axis_, xRatio, wheelSteps);
-        zoomAxisAtRatio(yAxis_, yRatio, wheelSteps);
-        zoomAxisAtRatio(y2Axis_, yRatio, wheelSteps);
-        for (const auto axis : extraAxes_) {
-            const auto ratio = (axis->orientation() == Qt::Horizontal) ? xRatio : yRatio;
-            zoomAxisAtRatio(axis, ratio, wheelSteps);
-        }
+        zoomPlotAreaAtPosition(pos, wheelSteps);
         event->accept();
         return;
     }
@@ -792,16 +797,34 @@ bool PlotView::tryZoomAxisAtPosition(Axis* axis, const QPointF& pos, const qreal
         return false;
     }
     const auto ratio = (axis->orientation() == Qt::Horizontal) ? horizontalRatio(pos, rect) : verticalRatio(pos, rect);
-    zoomAxisAtRatio(axis, ratio, wheelSteps);
+    // The rest of the axis' locked group zooms by the same factor around its centers.
+    const auto factor = wheelFactor(axis, wheelSteps);
+    auto requests = QList<Internal::ViewportRequest>{zoomRequest(axis, factor, ratio)};
+    const auto groups = Internal::aspectLockGroups(attachedAxes());
+    if (const auto* group = Internal::findAspectLockGroup(groups, axis)) {
+        for (auto* other : group->members + QList<Axis*>{group->anchor}) {
+            if (other != axis) {
+                requests.append(zoomRequest(other, factor, kCenterRatio));
+            }
+        }
+    }
+    setViewportRanges(requests);
     return true;
 }
 
-void PlotView::zoomAxisAtRatio(Axis* axis, const qreal ratio, const qreal wheelSteps)
+void PlotView::zoomPlotAreaAtPosition(const QPointF& pos, const qreal wheelSteps)
 {
-    if (!axis) {
-        return;
+    const auto xRatio = horizontalRatio(pos, plotRect_);
+    const auto yRatio = verticalRatio(pos, plotRect_);
+    const auto axes = attachedAxes();
+    const auto groups = Internal::aspectLockGroups(axes);
+    auto requests = QList<Internal::ViewportRequest>{};
+    for (auto* axis : axes) {
+        const auto* group = Internal::findAspectLockGroup(groups, axis);
+        const auto factor = wheelFactor(group ? group->anchor : axis, wheelSteps);
+        requests.append(zoomRequest(axis, factor, axis->orientation() == Qt::Horizontal ? xRatio : yRatio));
     }
-    zoomAxis(axis, Internal::wheelZoomFactor(axis->zoomScaleFactor(), wheelSteps > 0, std::abs(wheelSteps)), ratio);
+    setViewportRanges(requests);
 }
 
 void PlotView::connectAxisSignals(Axis* axis)
@@ -896,15 +919,6 @@ void PlotView::disconnectAxis(Axis* axis)
 {
     disconnectAxisSignals(axis);
     axis->setParentItem(nullptr);
-}
-
-void PlotView::zoomAxis(Axis* axis, const qreal factor, const qreal centerRatio)
-{
-    if (!axis) {
-        return;
-    }
-    const auto range = Internal::zoomedRange({axis->viewportMin(), axis->viewportMax()}, factor, centerRatio, axis->logScale());
-    axis->setViewportRange(range.min, range.max);
 }
 
 void PlotView::panAxis(Axis* axis, const qreal delta, const qreal length)

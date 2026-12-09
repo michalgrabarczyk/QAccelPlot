@@ -102,6 +102,14 @@ QList<AspectLockGroup> aspectLockGroups(const QList<Axis*>& attached)
     return groups;
 }
 
+const AspectLockGroup* findAspectLockGroup(const QList<AspectLockGroup>& groups, const Axis* axis)
+{
+    const auto found = std::find_if(groups.cbegin(), groups.cend(), [axis](const AspectLockGroup& group) {
+        return group.anchor == axis || std::find(group.members.cbegin(), group.members.cend(), axis) != group.members.cend();
+    });
+    return found != groups.cend() ? &*found : nullptr;
+}
+
 Range containLockedSpans(const LockedSpan& anchor, QList<LockedSpan>& members)
 {
     if (!isUsable(anchor) || !std::all_of(members.cbegin(), members.cend(), isUsable)) {
