@@ -31,7 +31,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `Axis.aspectAxis` and `Axis.aspectRatio` lock an axis to a perpendicular
   axis at a fixed ratio of pixels per data unit, such as square pixels for a
   microscope image. After a resize or a viewport range set from code, the plot
-  widens whichever range is too short.
+  widens whichever range is too short. A log-scale axis suspends the lock.
 
 ### Changed
 
