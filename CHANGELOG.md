@@ -31,6 +31,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Aspect ratio lock: `Axis.aspectAxis` and `Axis.aspectRatio` keep a fixed
   ratio of pixels per data unit between perpendicular axes, such as square
   pixels for a microscope image.
+- Per-axis interactions via `Axis.interactions`: `Interaction` flags choose
+  whether dragging, the wheel, and double-clicks pan, zoom, and rescale an
+  axis, on the axis and in the plot area.
 
 ### Changed
 

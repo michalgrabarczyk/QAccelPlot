@@ -211,6 +211,8 @@ installed; see
 - Double-click an axis to rescale that axis only.
 - Accept the event in `PlotView.mouseDoubleClicked` or `Axis.doubleClicked` to
   skip the rescale.
+- Set `Axis.interactions` to limit the gestures per axis. See
+  [Limit interactions per axis](cookbook/multiple-axes.md#limit-interactions-per-axis).
 
 See [Troubleshooting](troubleshooting.md) for common setup issues.
 

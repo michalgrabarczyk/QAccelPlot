@@ -19,8 +19,9 @@ QAccelPlot.Plot {
 }
 ```
 
-- Ctrl + left drag (Command on macOS) selects a region; release to zoom all
-  attached axes.
+- Ctrl + left drag (Command on macOS) selects a region; release to zoom the
+  attached axes that allow `Interaction.Zoom`. See
+  [Limit interactions per axis](multiple-axes.md#limit-interactions-per-axis).
 - Escape cancels. Double-click rescales to the data. Ordinary left dragging pans.
 - The selection is clipped to the plot area and must be at least
   `rectangleZoom.minimumSize` logical pixels wide and high, 6 by default.
