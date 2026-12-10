@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT
 //
 #include "HoverEvents.hpp"
+#include "QAccelPlot/Interaction.hpp"
 #include "QAccelPlot/axis/Axis.hpp"
 #include "QAccelPlot/axis/AxisTickPainter.hpp"
 #include "QAccelPlot/axis/ColorBar.hpp"
@@ -184,12 +185,12 @@ struct Scene {
     }
 };
 
-/// An interactive scene that has been rendered once, so the bar is laid out.
+/// A scene with every interaction on that has been rendered once, so the bar is laid out.
 struct InteractiveScene : Scene {
     explicit InteractiveScene(const Qt::Orientation orientation)
         : Scene{orientation, orientation == Qt::Vertical ? QSize{100, 200} : QSize{201, 60}}
     {
-        bar.setInteractive(true);
+        bar.setInteractions(Interaction::All);
         render();
     }
 
@@ -273,10 +274,12 @@ private slots:
     void qmlColorBarLabelExposesUnitText();
     void qmlColorBarInsidePlot();
     void pixelToValueInvertsValueToPixel();
-    void gesturesAreIgnoredUnlessInteractive();
-    void hoverIsReportedWhileInteractive();
+    void gesturesAreIgnoredByDefault();
+    void eachInteractionEnablesOnlyItsGesture_data();
+    void eachInteractionEnablesOnlyItsGesture();
+    void clearingPanEndsDrag();
+    void hoverIsReportedWithoutInteractions();
     void qmlBorderColorFollowsHovered();
-    void leavingInteractiveModeClearsHover();
     void horizontalDragPansRange();
     void verticalDragIsInverted();
     void dragPinsDataResolvedRange();
@@ -297,8 +300,8 @@ private slots:
     void keysHeatmapSeries();
     void keysLogHeatmapWithZeroCell();
     void keysBarSeries();
-    void qmlInteractiveColorBar();
-    void onlyInteractiveBarKeepsEventsFromPlot();
+    void qmlColorBarSetsInteractions();
+    void onlyBarWithInteractionsKeepsEventsFromPlot();
 };
 
 void ColorBarTest::defaults()
@@ -319,11 +322,11 @@ void ColorBarTest::defaults()
     QCOMPARE(bar.ticker()->subtickLengthOut(), 2.0);
     QCOMPARE(bar.ticker()->subtickCount(), 0);
     QCOMPARE(bar.ticker()->tickWidth(), 1.0);
-    QCOMPARE(bar.interactive(), false);
+    QCOMPARE(bar.interactions(), Interactions{Interaction::None});
     QCOMPARE(bar.zoomScaleFactor(), 0.9);
     QCOMPARE(bar.acceptedMouseButtons(), Qt::MouseButtons{Qt::NoButton});
     QCOMPARE(bar.hovered(), false);
-    QCOMPARE(bar.acceptHoverEvents(), false);
+    QCOMPARE(bar.acceptHoverEvents(), true);
 }
 
 void ColorBarTest::negativeSizesAreClamped()
@@ -794,7 +797,7 @@ void ColorBarTest::pixelToValueInvertsValueToPixel()
     QCOMPARE_NEAR(scene.bar.pixelToValue(50.0, 100.0), 10.0);
 }
 
-void ColorBarTest::gesturesAreIgnoredUnlessInteractive()
+void ColorBarTest::gesturesAreIgnoredByDefault()
 {
     auto scene = Scene{Qt::Horizontal, QSize{201, 60}};
     QVERIFY(!scene.render().isNull());
@@ -806,16 +809,62 @@ void ColorBarTest::gesturesAreIgnoredUnlessInteractive()
     QCOMPARE(scene.colormap.min(), 0.0);
     QCOMPARE(scene.colormap.max(), 1.0);
 
-    scene.bar.setInteractive(true);
+    scene.bar.setInteractions(Interaction::All);
     QCOMPARE(scene.bar.acceptedMouseButtons(), Qt::MouseButtons{Qt::LeftButton});
-    scene.bar.setInteractive(false);
+    scene.bar.setInteractions(Interaction::None);
     QCOMPARE(scene.bar.acceptedMouseButtons(), Qt::MouseButtons{Qt::NoButton});
 }
 
-void ColorBarTest::hoverIsReportedWhileInteractive()
+void ColorBarTest::eachInteractionEnablesOnlyItsGesture_data()
+{
+    QTest::addColumn<int>("interaction");
+    QTest::newRow("pan") << static_cast<int>(Interaction::Pan);
+    QTest::newRow("zoom") << static_cast<int>(Interaction::Zoom);
+    QTest::newRow("rescale") << static_cast<int>(Interaction::Rescale);
+}
+
+void ColorBarTest::eachInteractionEnablesOnlyItsGesture()
+{
+    QFETCH(const int, interaction);
+    const auto allowed = Interactions{static_cast<Interaction>(interaction)};
+    auto scene = InteractiveScene{Qt::Horizontal};
+    scene.bar.setInteractions(allowed);
+    const auto expectedButtons = allowed.testFlag(Interaction::Zoom) ? Qt::MouseButtons{Qt::NoButton} : Qt::MouseButtons{Qt::LeftButton};
+    QCOMPARE(scene.bar.acceptedMouseButtons(), expectedButtons);
+
+    scene.colormap.setRange(10.0, 30.0);
+    drag(scene.bar, scene.center(), scene.center() + QPointF{scene.stripLength() / 4.0, 0.0});
+    QCOMPARE(scene.colormap.min() != 10.0, allowed.testFlag(Interaction::Pan));
+
+    scene.colormap.setRange(10.0, 30.0);
+    QCOMPARE(wheel(scene.bar, scene.center(), kWheelStep), allowed.testFlag(Interaction::Zoom));
+    QCOMPARE(scene.colormap.max() - scene.colormap.min() < 20.0, allowed.testFlag(Interaction::Zoom));
+
+    scene.colormap.setRange(10.0, 30.0);
+    doubleClick(scene.bar, scene.center());
+    QCOMPARE(std::isnan(scene.colormap.min()), allowed.testFlag(Interaction::Rescale));
+}
+
+void ColorBarTest::clearingPanEndsDrag()
+{
+    auto scene = InteractiveScene{Qt::Horizontal};
+    scene.colormap.setRange(10.0, 30.0);
+    auto press = mouseEvent(QEvent::MouseButtonPress, scene.center(), Qt::LeftButton, Qt::LeftButton);
+    scene.bar.mousePressEvent(&press);
+
+    scene.bar.setInteractions(Interaction::All & ~Interactions{Interaction::Pan});
+    scene.bar.setInteractions(Interaction::All);
+    auto move = mouseEvent(QEvent::MouseMove, scene.center() + QPointF{scene.stripLength() / 4.0, 0.0}, Qt::NoButton, Qt::LeftButton);
+    scene.bar.mouseMoveEvent(&move);
+    QVERIFY(!move.isAccepted());
+    QCOMPARE(scene.colormap.min(), 10.0);
+    QCOMPARE(scene.colormap.max(), 30.0);
+}
+
+void ColorBarTest::hoverIsReportedWithoutInteractions()
 {
     auto scene = Scene{Qt::Vertical, QSize{100, 200}};
-    scene.bar.setInteractive(true);
+    QCOMPARE(scene.bar.interactions(), Interactions{Interaction::None});
     QVERIFY(scene.bar.acceptHoverEvents());
 
     auto spy = QSignalSpy{&scene.bar, &ColorBar::hoveredChanged};
@@ -839,7 +888,6 @@ void ColorBarTest::qmlBorderColorFollowsHovered()
         import QAccelPlot as QAccelPlot
 
         QAccelPlot.ColorBar {
-            interactive: true
             border.color: hovered ? "#00ff00" : "#ff0000"
         }
     )",
@@ -857,20 +905,6 @@ void ColorBarTest::qmlBorderColorFollowsHovered()
     auto leave = QAccelPlotTest::hoverEvent(QEvent::HoverLeave, {}, {});
     QCoreApplication::sendEvent(bar, &leave);
     QCOMPARE(bar->border()->color(), QColor{"#ff0000"});
-}
-
-void ColorBarTest::leavingInteractiveModeClearsHover()
-{
-    auto scene = InteractiveScene{Qt::Vertical};
-    auto enter = QAccelPlotTest::hoverEvent(QEvent::HoverEnter, scene.center(), scene.center());
-    scene.bar.hoverEnterEvent(&enter);
-    QVERIFY(scene.bar.hovered());
-
-    auto spy = QSignalSpy{&scene.bar, &ColorBar::hoveredChanged};
-    scene.bar.setInteractive(false);
-    QVERIFY(!scene.bar.hovered());
-    QCOMPARE(spy.count(), 1);
-    QVERIFY(!scene.bar.acceptHoverEvents());
 }
 
 void ColorBarTest::horizontalDragPansRange()
@@ -1144,7 +1178,7 @@ void ColorBarTest::keysBarSeries()
     QCOMPARE(bars.dataValueMax(), 3.0);
 }
 
-void ColorBarTest::qmlInteractiveColorBar()
+void ColorBarTest::qmlColorBarSetsInteractions()
 {
     auto engine = QQmlEngine{};
     auto component = QQmlComponent{&engine};
@@ -1158,7 +1192,7 @@ void ColorBarTest::qmlInteractiveColorBar()
             QAccelPlot.ColorBar {
                 objectName: "bar"
                 series: cloud
-                interactive: true
+                interactions: QAccelPlot.Interaction.All
                 zoomScaleFactor: 0.8
                 Component.onCompleted: {
                     ramp.setRange(1, 2);
@@ -1175,13 +1209,13 @@ void ColorBarTest::qmlInteractiveColorBar()
     const auto* const colormap = root->findChild<Colormap*>(QStringLiteral("colormap"));
     QVERIFY(bar);
     QVERIFY(colormap);
-    QCOMPARE(bar->interactive(), true);
+    QCOMPARE(bar->interactions(), Interactions{Interaction::All});
     QCOMPARE(bar->zoomScaleFactor(), 0.8);
     QVERIFY(std::isnan(colormap->min()));
     QVERIFY(std::isnan(colormap->max()));
 }
 
-void ColorBarTest::onlyInteractiveBarKeepsEventsFromPlot()
+void ColorBarTest::onlyBarWithInteractionsKeepsEventsFromPlot()
 {
     auto engine = QQmlEngine{};
     auto component = QQmlComponent{&engine};
@@ -1238,7 +1272,7 @@ void ColorBarTest::onlyInteractiveBarKeepsEventsFromPlot()
         QCoreApplication::sendEvent(&window, &event);
     };
 
-    // A bar that is not interactive leaves the gestures to the plot.
+    // A bar without interactions leaves the gestures to the plot.
     dragOnBar();
     QVERIFY(xAxis->viewportMin() < 0.0);
     wheelOnBar();
@@ -1246,7 +1280,7 @@ void ColorBarTest::onlyInteractiveBarKeepsEventsFromPlot()
     QCOMPARE(colormap->min(), 0.0);
     QCOMPARE(colormap->max(), 5.0);
 
-    bar->setInteractive(true);
+    bar->setInteractions(Interaction::All);
     const auto viewportMin = xAxis->viewportMin();
     const auto viewportMax = xAxis->viewportMax();
     dragOnBar();

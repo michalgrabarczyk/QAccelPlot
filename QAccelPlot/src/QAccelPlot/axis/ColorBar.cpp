@@ -99,6 +99,7 @@ ColorBar::ColorBar(QQuickItem* parent)
     ticker_->setSubtickLengthOut(2.0);
     ticker_->setSubtickCount(0);
     ticker_->setTickWidth(1.0);
+    setAcceptHoverEvents(Internal::hoverEnabled());
 
     const auto tickerSignals = {&AxisTicker::tickColorChanged, &AxisTicker::tickLabelColorChanged, &AxisTicker::tickCountChanged,
         &AxisTicker::subtickCountChanged, &AxisTicker::tickPlacementChanged, &AxisTicker::tickLengthChanged, &AxisTicker::subtickLengthChanged,
@@ -191,25 +192,25 @@ void ColorBar::setTickLabelWidth(const qreal width)
     invalidate();
 }
 
-bool ColorBar::interactive() const
+InteractionNS::Interactions ColorBar::interactions() const
 {
-    return interactive_;
+    return interactions_;
 }
 
-void ColorBar::setInteractive(const bool interactive)
+void ColorBar::setInteractions(const InteractionNS::Interactions interactions)
 {
-    if (interactive_ == interactive) {
+    if (interactions_ == interactions) {
         return;
     }
-    interactive_ = interactive;
-    setAcceptedMouseButtons(interactive_ ? Qt::LeftButton : Qt::NoButton);
-    setAcceptHoverEvents(interactive_ && Internal::hoverEnabled());
-    if (!interactive_) {
-        // No release or hover-leave event follows.
+    interactions_ = interactions;
+    // The wheel reaches the bar without accepted buttons.
+    const auto usesLeftButton = interactions_.testFlag(Interaction::Pan) || interactions_.testFlag(Interaction::Rescale);
+    setAcceptedMouseButtons(usesLeftButton ? Qt::LeftButton : Qt::NoButton);
+    if (!interactions_.testFlag(Interaction::Pan)) {
+        // No release event follows.
         isDragging_ = false;
-        setHovered(false);
     }
-    emit interactiveChanged();
+    emit interactionsChanged();
 }
 
 qreal ColorBar::zoomScaleFactor() const
@@ -292,7 +293,7 @@ void ColorBar::hoverLeaveEvent(QHoverEvent* event)
 
 void ColorBar::mousePressEvent(QMouseEvent* event)
 {
-    if (!interactive_ || event->button() != Qt::LeftButton || !seriesColormap()) {
+    if (!interactions_.testFlag(Interaction::Pan) || event->button() != Qt::LeftButton || !seriesColormap()) {
         QQuickPaintedItem::mousePressEvent(event);
         return;
     }
@@ -331,7 +332,7 @@ void ColorBar::mouseReleaseEvent(QMouseEvent* event)
 
 void ColorBar::mouseDoubleClickEvent(QMouseEvent* event)
 {
-    if (!interactive_ || event->button() != Qt::LeftButton || !seriesColormap()) {
+    if (!interactions_.testFlag(Interaction::Rescale) || event->button() != Qt::LeftButton || !seriesColormap()) {
         QQuickPaintedItem::mouseDoubleClickEvent(event);
         return;
     }
@@ -349,7 +350,7 @@ void ColorBar::wheelEvent(QWheelEvent* event)
 {
     const auto steps = event->angleDelta().y() / 120.0;
     const auto& strip = layout_.strip;
-    if (!interactive_ || steps == 0 || strip.isEmpty() || !seriesColormap()) {
+    if (!interactions_.testFlag(Interaction::Zoom) || steps == 0 || strip.isEmpty() || !seriesColormap()) {
         QQuickPaintedItem::wheelEvent(event);
         return;
     }

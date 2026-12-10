@@ -39,7 +39,7 @@ Item {
             barThickness: 24
             tickLabelWidth: 30
             series: overlay.heatmap
-            interactive: true
+            interactions: QAccelPlot.Interaction.All
             label.text: overlay.barLabel
             label.color: colorPalette.axisLabel
             border.color: hovered ? colorPalette.hover : colorPalette.axisLine

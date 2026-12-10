@@ -65,6 +65,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   finished gesture still fill the rows at once.
 - Before 1.0, an installed QAccelPlot satisfies `find_package(QAccelPlot 0.X)`
   only for the same minor version, since each 0.x release may break the API.
+- `ColorBar.interactive` is replaced by `interactions`, which takes
+  `Interaction` flags and defaults to `Interaction.None`. Write
+  `interactions: QAccelPlot.Interaction.All` for `interactive: true`.
+  `hovered` is now reported whatever `interactions` allows.
 
 ### Fixed
 
