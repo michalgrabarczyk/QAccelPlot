@@ -111,7 +111,8 @@ public:
     /// Axes with an aspect lock are widened around the center of the rectangle until the ratio holds, so the whole
     /// rectangle stays visible. Updates each viewport range once.
     Q_INVOKABLE bool zoomToRect(const QRectF& rect);
-    /// \brief Rescales all attached axes to their data, as \c Axis::rescaleToData() does.
+    /// \brief Rescales all attached axes to their data, as \c Axis::rescaleToData() does, regardless of their
+    /// \c interactions.
     ///
     /// Fits every axis first, then widens the ranges of aspect-locked axes until the ratio holds, so each viewport
     /// range is updated once.
@@ -203,7 +204,7 @@ signals:
     /// Call \c event->accept() to consume further built-in handling. A left-button release always ends an active drag.
     void mouseReleased(PlotMouseEvent* event);
     /// \brief Emitted when a mouse button is double-clicked over the plot.
-    /// Call \c event->accept() to consume the event and suppress built-in handling (rescale all axes).
+    /// Call \c event->accept() to consume the event and suppress built-in handling (rescale the attached axes that allow \c Interaction.Rescale).
     void mouseDoubleClicked(PlotMouseEvent* event);
     /// \brief Emitted when the mouse is moved over the plot.
     /// Call \c event->accept() to consume the event and suppress built-in handling (panning or selection updates).
@@ -261,6 +262,8 @@ private:
     // contain widens; each axis gets at most one setViewportRange(). Gestures, rectangle zoom, and rescaling pass
     // all their ranges in one call, so that contain sees them together.
     void setViewportRanges(const QList<Internal::ViewportRequest>& requests);
+    // Fits axes to their data in one setViewportRanges() call; an axis without data keeps its viewport.
+    void rescaleAxes(const QList<Axis*>& axes);
     // Applies contain once control returns to the event loop after a viewport range changed outside
     // setViewportRanges(), so that following changes of the other bound or of other axes are seen with it.
     void axisRangeChanged();

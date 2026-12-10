@@ -172,6 +172,13 @@ private slots:
     void wheelOverAxisWithoutZoom_isConsumedAndKeepsEveryViewport();
     void wheelOverAxisWithoutPan_stillZoomsAroundCursor();
     void axisDoubleClickWithoutRescale_emitsSignalAndKeepsEveryViewport();
+    void plotDrag_pansOnlyAxesWithPan();
+    void plotDragWithoutPan_changesNothingAndStillEmitsSignals();
+    void plotDrag_clearingPanStopsThatAxisAtNextMove();
+    void plotWheel_zoomsOnlyAxesWithZoom();
+    void plotDoubleClick_rescalesOnlyAxesWithRescale();
+    void acceptedPlotDoubleClick_rescalesNoAxisWithRescale();
+    void rangeSettersFromCode_ignoreInteractions();
     void keyPress_isForwardedToAxisUnderPointer();
     void keyPress_followsWindowHoverOverAxes();
 
@@ -941,6 +948,213 @@ void TestPlotInteraction::axisDoubleClickWithoutRescale_emitsSignalAndKeepsEvery
     QCOMPARE(xAxis->viewportMax(), 25.0);
     QCOMPARE(yAxis->viewportMin(), 0.0);
     QCOMPARE(yAxis->viewportMax(), 10.0);
+}
+
+void TestPlotInteraction::plotDrag_pansOnlyAxesWithPan()
+{
+    auto plot = TestablePlot{};
+    plot.setSize({300.0, 200.0});
+    auto* xAxis = new QAccelPlot::Axis{&plot};
+    auto* yAxis = new QAccelPlot::Axis{&plot};
+    auto* extraAxis = new QAccelPlot::Axis{&plot, QAccelPlot::Axis::Right};
+    plot.setXAxis(xAxis);
+    plot.setYAxis(yAxis);
+    auto extraAxes = plot.extraAxes();
+    extraAxes.append(&extraAxes, extraAxis);
+    setViewport(xAxis, 0.0, 100.0);
+    setViewport(yAxis, 0.0, 10.0);
+    setViewport(extraAxis, 0.0, 10.0);
+    yAxis->setInteractions(QAccelPlot::Interaction::Zoom | QAccelPlot::Interaction::Rescale);
+
+    const auto rect = plot.plotRect();
+    const auto start = rect.center();
+    drag(plot, start, start + QPointF{rect.width() / 10.0, rect.height() / 10.0});
+
+    QCOMPARE_NEAR(xAxis->viewportMin(), -10.0);
+    QCOMPARE_NEAR(xAxis->viewportMax(), 90.0);
+    QCOMPARE(yAxis->viewportMin(), 0.0);
+    QCOMPARE(yAxis->viewportMax(), 10.0);
+    QCOMPARE_NEAR(extraAxis->viewportMin(), 1.0);
+    QCOMPARE_NEAR(extraAxis->viewportMax(), 11.0);
+}
+
+void TestPlotInteraction::plotDragWithoutPan_changesNothingAndStillEmitsSignals()
+{
+    auto plot = TestablePlot{};
+    plot.setSize({300.0, 200.0});
+    auto* xAxis = new QAccelPlot::Axis{&plot};
+    auto* yAxis = new QAccelPlot::Axis{&plot};
+    plot.setXAxis(xAxis);
+    plot.setYAxis(yAxis);
+    setViewport(xAxis, 0.0, 100.0);
+    setViewport(yAxis, 0.0, 10.0);
+    xAxis->setInteractions(QAccelPlot::Interaction::None);
+    yAxis->setInteractions(QAccelPlot::Interaction::Zoom | QAccelPlot::Interaction::Rescale);
+    auto pressed = QSignalSpy{&plot, &QAccelPlot::PlotView::mousePressed};
+    auto moved = QSignalSpy{&plot, &QAccelPlot::PlotView::mouseMoved};
+    auto released = QSignalSpy{&plot, &QAccelPlot::PlotView::mouseReleased};
+
+    const auto start = plot.plotRect().center();
+    drag(plot, start, start + QPointF{30.0, 20.0});
+
+    QCOMPARE(pressed.count(), 1);
+    QCOMPARE(moved.count(), 1);
+    QCOMPARE(released.count(), 1);
+    QCOMPARE(xAxis->viewportMin(), 0.0);
+    QCOMPARE(xAxis->viewportMax(), 100.0);
+    QCOMPARE(yAxis->viewportMin(), 0.0);
+    QCOMPARE(yAxis->viewportMax(), 10.0);
+}
+
+void TestPlotInteraction::plotDrag_clearingPanStopsThatAxisAtNextMove()
+{
+    auto plot = TestablePlot{};
+    plot.setSize({300.0, 200.0});
+    auto* xAxis = new QAccelPlot::Axis{&plot};
+    auto* yAxis = new QAccelPlot::Axis{&plot};
+    plot.setXAxis(xAxis);
+    plot.setYAxis(yAxis);
+    setViewport(xAxis, 0.0, 100.0);
+    setViewport(yAxis, 0.0, 10.0);
+
+    const auto rect = plot.plotRect();
+    const auto step = QPointF{rect.width() / 10.0, rect.height() / 10.0};
+    const auto start = rect.center();
+    auto press = mouseEvent(QEvent::MouseButtonPress, start, Qt::LeftButton, Qt::LeftButton);
+    plot.mousePressEvent(&press);
+    auto firstMove = mouseEvent(QEvent::MouseMove, start + step, Qt::NoButton, Qt::LeftButton);
+    plot.mouseMoveEvent(&firstMove);
+    xAxis->setInteractions(QAccelPlot::Interaction::Zoom | QAccelPlot::Interaction::Rescale);
+    auto secondMove = mouseEvent(QEvent::MouseMove, start + 2.0 * step, Qt::NoButton, Qt::LeftButton);
+    plot.mouseMoveEvent(&secondMove);
+    auto release = mouseEvent(QEvent::MouseButtonRelease, start + 2.0 * step, Qt::LeftButton, Qt::NoButton);
+    plot.mouseReleaseEvent(&release);
+
+    // The x axis keeps the first step only; the y axis follows both steps.
+    QCOMPARE_NEAR(xAxis->viewportMin(), -10.0);
+    QCOMPARE_NEAR(xAxis->viewportMax(), 90.0);
+    QCOMPARE_NEAR(yAxis->viewportMin(), 2.0);
+    QCOMPARE_NEAR(yAxis->viewportMax(), 12.0);
+}
+
+void TestPlotInteraction::plotWheel_zoomsOnlyAxesWithZoom()
+{
+    auto plot = TestablePlot{};
+    plot.setSize({300.0, 200.0});
+    auto* xAxis = new QAccelPlot::Axis{&plot};
+    auto* yAxis = new QAccelPlot::Axis{&plot};
+    auto* extraAxis = new QAccelPlot::Axis{&plot, QAccelPlot::Axis::Right};
+    plot.setXAxis(xAxis);
+    plot.setYAxis(yAxis);
+    auto extraAxes = plot.extraAxes();
+    extraAxes.append(&extraAxes, extraAxis);
+    setViewport(xAxis, 0.0, 100.0);
+    setViewport(yAxis, 0.0, 10.0);
+    setViewport(extraAxis, 0.0, 10.0);
+    xAxis->setInteractions(QAccelPlot::Interaction::Pan | QAccelPlot::Interaction::Rescale);
+
+    // Zooming in by 0.9 around the plot center keeps the center value centered.
+    wheel(plot, plot.plotRect().center(), kWheelStep);
+
+    QCOMPARE(xAxis->viewportMin(), 0.0);
+    QCOMPARE(xAxis->viewportMax(), 100.0);
+    QCOMPARE_NEAR(yAxis->viewportMin(), 0.5);
+    QCOMPARE_NEAR(yAxis->viewportMax(), 9.5);
+    QCOMPARE_NEAR(extraAxis->viewportMin(), 0.5);
+    QCOMPARE_NEAR(extraAxis->viewportMax(), 9.5);
+}
+
+void TestPlotInteraction::plotDoubleClick_rescalesOnlyAxesWithRescale()
+{
+    auto plot = TestablePlot{};
+    plot.setSize({300.0, 200.0});
+    auto* xAxis = new QAccelPlot::Axis{&plot};
+    auto* yAxis = new QAccelPlot::Axis{&plot};
+    auto* extraAxis = new QAccelPlot::Axis{&plot, QAccelPlot::Axis::Right};
+    plot.setXAxis(xAxis);
+    plot.setYAxis(yAxis);
+    auto extraAxes = plot.extraAxes();
+    extraAxes.append(&extraAxes, extraAxis);
+    setViewport(xAxis, 0.0, 100.0);
+    setViewport(yAxis, 0.0, 10.0);
+    setViewport(extraAxis, 0.0, 10.0);
+    xAxis->setDataRange(5.0, 25.0);
+    yAxis->setDataRange(-3.0, 3.0);
+    extraAxis->setDataRange(2.0, 4.0);
+    yAxis->setInteractions(QAccelPlot::Interaction::Pan | QAccelPlot::Interaction::Zoom);
+    auto spy = QSignalSpy{&plot, &QAccelPlot::PlotView::mouseDoubleClicked};
+
+    auto doubleClick = mouseEvent(QEvent::MouseButtonDblClick, plot.plotRect().center(), Qt::LeftButton, Qt::LeftButton);
+    plot.mouseDoubleClickEvent(&doubleClick);
+
+    QCOMPARE(spy.count(), 1);
+    QCOMPARE(xAxis->viewportMin(), 5.0);
+    QCOMPARE(xAxis->viewportMax(), 25.0);
+    QCOMPARE(yAxis->viewportMin(), 0.0);
+    QCOMPARE(yAxis->viewportMax(), 10.0);
+    QCOMPARE(extraAxis->viewportMin(), 2.0);
+    QCOMPARE(extraAxis->viewportMax(), 4.0);
+}
+
+void TestPlotInteraction::acceptedPlotDoubleClick_rescalesNoAxisWithRescale()
+{
+    auto plot = TestablePlot{};
+    plot.setSize({300.0, 200.0});
+    auto* xAxis = new QAccelPlot::Axis{&plot};
+    auto* yAxis = new QAccelPlot::Axis{&plot};
+    plot.setXAxis(xAxis);
+    plot.setYAxis(yAxis);
+    setViewport(xAxis, 0.0, 100.0);
+    setViewport(yAxis, 0.0, 10.0);
+    xAxis->setDataRange(5.0, 25.0);
+    yAxis->setDataRange(-3.0, 3.0);
+    yAxis->setInteractions(QAccelPlot::Interaction::Rescale);
+    connect(&plot, &QAccelPlot::PlotView::mouseDoubleClicked, [](QAccelPlot::PlotMouseEvent* event) { event->accept(); });
+
+    auto doubleClick = mouseEvent(QEvent::MouseButtonDblClick, plot.plotRect().center(), Qt::LeftButton, Qt::LeftButton);
+    plot.mouseDoubleClickEvent(&doubleClick);
+
+    QCOMPARE(xAxis->viewportMin(), 0.0);
+    QCOMPARE(xAxis->viewportMax(), 100.0);
+    QCOMPARE(yAxis->viewportMin(), 0.0);
+    QCOMPARE(yAxis->viewportMax(), 10.0);
+}
+
+void TestPlotInteraction::rangeSettersFromCode_ignoreInteractions()
+{
+    auto plot = QAccelPlot::PlotView{};
+    plot.setSize({300.0, 200.0});
+    auto* xAxis = new QAccelPlot::Axis{&plot};
+    auto* yAxis = new QAccelPlot::Axis{&plot};
+    plot.setXAxis(xAxis);
+    plot.setYAxis(yAxis);
+    xAxis->setInteractions(QAccelPlot::Interaction::None);
+    yAxis->setInteractions(QAccelPlot::Interaction::None);
+    xAxis->setDataRange(5.0, 25.0);
+    yAxis->setDataRange(-3.0, 3.0);
+
+    setViewport(xAxis, 1.0, 2.0);
+    QCOMPARE(xAxis->viewportMin(), 1.0);
+    QCOMPARE(xAxis->viewportMax(), 2.0);
+    xAxis->setViewportRange(3.0, 4.0);
+    QCOMPARE(xAxis->viewportMin(), 3.0);
+    QCOMPARE(xAxis->viewportMax(), 4.0);
+    xAxis->rescaleToData();
+    QCOMPARE(xAxis->viewportMin(), 5.0);
+    QCOMPARE(xAxis->viewportMax(), 25.0);
+
+    setViewport(xAxis, 0.0, 100.0);
+    setViewport(yAxis, 0.0, 10.0);
+    plot.rescaleAllAxes();
+    QCOMPARE(xAxis->viewportMin(), 5.0);
+    QCOMPARE(xAxis->viewportMax(), 25.0);
+    QCOMPARE(yAxis->viewportMin(), -3.0);
+    QCOMPARE(yAxis->viewportMax(), 3.0);
+
+    setViewport(yAxis, 0.0, 10.0);
+    yAxis->setAutoRescale(true);
+    QCOMPARE(yAxis->viewportMin(), -3.0);
+    QCOMPARE(yAxis->viewportMax(), 3.0);
 }
 
 void TestPlotInteraction::keyPress_isForwardedToAxisUnderPointer()

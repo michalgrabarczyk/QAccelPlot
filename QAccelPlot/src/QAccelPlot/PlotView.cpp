@@ -236,14 +236,7 @@ bool PlotView::zoomToRect(const QRectF& rect)
 
 void PlotView::rescaleAllAxes()
 {
-    auto requests = QList<Internal::ViewportRequest>{};
-    for (auto* axis : attachedAxes()) {
-        // An axis without data keeps its viewport instead of jumping to the default data range.
-        if (axis->hasDataRange()) {
-            requests.append(Internal::ViewportRequest{axis, Internal::dataFitRange({axis->dataMin(), axis->dataMax()}, axis->logScale())});
-        }
-    }
-    setViewportRanges(requests);
+    rescaleAxes(attachedAxes());
 }
 
 Axis* PlotView::xAxis() const
@@ -612,7 +605,10 @@ void PlotView::mouseDoubleClickEvent(QMouseEvent* event)
         return;
     }
     if (event->button() == Qt::LeftButton) {
-        rescaleAllAxes();
+        // Unlike rescaleAllAxes(), the gesture skips axes that don't allow Rescale.
+        auto rescaled = attachedAxes();
+        rescaled.removeIf([](const Axis* axis) { return !axis->interactions().testFlag(Interaction::Rescale); });
+        rescaleAxes(rescaled);
         event->accept();
     } else {
         QQuickItem::mouseDoubleClickEvent(event);
@@ -817,15 +813,15 @@ bool PlotView::tryZoomAxisAtPosition(Axis* axis, const QPointF& pos, const qreal
     if (!rect.contains(pos)) {
         return false;
     }
-    // An axis without Zoom still consumes the wheel, so it does not fall through to the plot-area zoom.
-    if (!axis->interactions().testFlag(Interaction::Zoom)) {
-        return true;
-    }
+    // An axis without Zoom keeps its range but still consumes the wheel, so it does not fall through to the plot-area zoom.
     const auto ratio = (axis->orientation() == Qt::Horizontal) ? horizontalRatio(pos, rect) : verticalRatio(pos, rect);
     // The rest of the axis' locked group zooms by the same factor around its centers.
     const auto factor = wheelFactor(axis, wheelSteps);
     auto requests = QList<Internal::ViewportRequest>{};
     for (auto* zoomed : Internal::aspectLockGroupOf(attachedAxes(), axis).axes()) {
+        if (!zoomed->interactions().testFlag(Interaction::Zoom)) {
+            continue;
+        }
         requests.append(zoomRequest(zoomed, factor, zoomed == axis ? ratio : kCenterRatio));
     }
     setViewportRanges(requests);
@@ -839,6 +835,9 @@ void PlotView::zoomPlotAreaAtPosition(const QPointF& pos, const qreal wheelSteps
     const auto axes = attachedAxes();
     auto requests = QList<Internal::ViewportRequest>{};
     for (auto* axis : axes) {
+        if (!axis->interactions().testFlag(Interaction::Zoom)) {
+            continue;
+        }
         const auto factor = wheelFactor(Internal::aspectLockGroupOf(axes, axis).anchor, wheelSteps);
         requests.append(zoomRequest(axis, factor, axis->orientation() == Qt::Horizontal ? xRatio : yRatio));
     }
@@ -943,7 +942,8 @@ void PlotView::disconnectAxis(Axis* axis)
 
 void PlotView::panAxis(Axis* axis, const qreal delta, const qreal length)
 {
-    if (!axis || length == 0) {
+    // Read on every move, so clearing Pan during a drag stops the axis at the next move.
+    if (!axis || length == 0 || !axis->interactions().testFlag(Interaction::Pan)) {
         return;
     }
     const auto range = Internal::pannedRange({axis->viewportMin(), axis->viewportMax()}, delta / length, axis->logScale());
@@ -1171,6 +1171,18 @@ void PlotView::setViewportRanges(const QList<Internal::ViewportRequest>& request
             entry.axis->setViewportRange(entry.range.min, entry.range.max);
         }
     }
+}
+
+void PlotView::rescaleAxes(const QList<Axis*>& axes)
+{
+    auto requests = QList<Internal::ViewportRequest>{};
+    for (auto* axis : axes) {
+        // An axis without data keeps its viewport instead of jumping to the default data range.
+        if (axis->hasDataRange()) {
+            requests.append(Internal::ViewportRequest{axis, Internal::dataFitRange({axis->dataMin(), axis->dataMax()}, axis->logScale())});
+        }
+    }
+    setViewportRanges(requests);
 }
 
 void PlotView::axisRangeChanged()
