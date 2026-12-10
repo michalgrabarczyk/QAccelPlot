@@ -39,14 +39,24 @@ constexpr auto kOverlayZ = qreal{2};
 // Width and height layoutAxes() gives an empty plot area; aspect locks apply only to a larger plot area.
 constexpr auto kEmptyPlotAreaLength = qreal{1};
 
+// Returns ratio clamped to [0, 1]. Works on values: MSVC 19.52 miscompiles the reference-returning qBound inlined into
+// zoomPlotAreaAtPosition, loading the clamped value where it needs its address.
+qreal clampedRatio(const qreal ratio)
+{
+    if (ratio < 0.0) {
+        return 0.0;
+    }
+    return ratio > 1.0 ? 1.0 : ratio;
+}
+
 qreal horizontalRatio(const QPointF& pos, const QRectF& rect)
 {
-    return qBound(0.0, (pos.x() - rect.x()) / rect.width(), 1.0);
+    return clampedRatio((pos.x() - rect.x()) / rect.width());
 }
 
 qreal verticalRatio(const QPointF& pos, const QRectF& rect)
 {
-    return qBound(0.0, 1.0 - (pos.y() - rect.y()) / rect.height(), 1.0);
+    return clampedRatio(1.0 - (pos.y() - rect.y()) / rect.height());
 }
 
 // Position of a range's center along the range, for zooming around it.
