@@ -205,24 +205,23 @@ bool PlotView::zoomToRect(const QRectF& rect)
         return false;
     }
     cancelRectangleSelection();
+    auto requests = QList<Internal::ViewportRequest>{};
     for (const auto& axisRange : ranges) {
         if (axisRange.axis) {
-            axisRange.axis->setViewportRange(axisRange.range.min, axisRange.range.max);
+            requests.append(Internal::ViewportRequest{axisRange.axis, axisRange.range});
         }
     }
+    setViewportRanges(requests);
     return true;
 }
 
 void PlotView::rescaleAllAxes()
 {
-    for (const auto axis : {xAxis_, yAxis_, x2Axis_, y2Axis_}) {
-        if (axis) {
-            axis->rescaleToData();
-        }
+    auto requests = QList<Internal::ViewportRequest>{};
+    for (auto* axis : attachedAxes()) {
+        requests.append(Internal::ViewportRequest{axis, axis->rescaledRange()});
     }
-    for (const auto axis : extraAxes_) {
-        axis->rescaleToData();
-    }
+    setViewportRanges(requests);
 }
 
 Axis* PlotView::xAxis() const

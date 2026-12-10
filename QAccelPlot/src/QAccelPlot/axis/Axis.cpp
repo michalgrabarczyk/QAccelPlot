@@ -11,6 +11,7 @@
 #include "QAccelPlot/axis/AxisTickPainter.hpp"
 #include "QAccelPlot/axis/internal/AxisLabelLayout.hpp"
 #include "QAccelPlot/axis/internal/RangeGesture.hpp"
+#include "QAccelPlot/internal/AspectLock.hpp"
 #include "QAccelPlot/series/PlotSeries.hpp"
 
 #include <algorithm>
@@ -418,9 +419,13 @@ void Axis::toggleLogScale()
 
 void Axis::rescaleToData()
 {
-    ensureDataRange();
-    const auto range = dataFitRange();
-    setViewportRange(range.min, range.max);
+    const auto range = rescaledRange();
+    if (auto* plot = qobject_cast<PlotView*>(parentItem())) {
+        // The plot applies the aspect lock's contain policy, so the range changes at most once.
+        plot->setViewportRanges({Internal::ViewportRequest{this, range}});
+    } else {
+        setViewportRange(range.min, range.max);
+    }
 }
 
 void Axis::paint(QPainter* painter)
@@ -663,6 +668,12 @@ Range Axis::dataFitRange() const
     const auto half
         = dataMin_ != 0.0 ? std::max(std::numeric_limits<qreal>::denorm_min(), std::abs(dataMin_) * kFlatLinearRangeFraction) : kFlatLinearZeroHalfRange;
     return {std::max(std::numeric_limits<qreal>::lowest(), dataMin_ - half), std::min(std::numeric_limits<qreal>::max(), dataMin_ + half)};
+}
+
+Range Axis::rescaledRange() const
+{
+    ensureDataRange();
+    return dataFitRange();
 }
 
 void Axis::autoRescaleToData()
