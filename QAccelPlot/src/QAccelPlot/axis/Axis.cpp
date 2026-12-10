@@ -22,6 +22,7 @@
 #include <QMouseEvent>
 #include <QPainter>
 #include <QPen>
+#include <QScopedValueRollback>
 
 #include <cmath>
 
@@ -113,7 +114,10 @@ void Axis::setViewportMin(const qreal m)
     }
     viewportMin_ = m;
     emit viewportMinChanged();
-    emit rangeChanged();
+    {
+        const auto oneBound = QScopedValueRollback{settingOneBound_, true};
+        emit rangeChanged();
+    }
     invalidateTicks();
 }
 
@@ -129,7 +133,10 @@ void Axis::setViewportMax(const qreal m)
     }
     viewportMax_ = m;
     emit viewportMaxChanged();
-    emit rangeChanged();
+    {
+        const auto oneBound = QScopedValueRollback{settingOneBound_, true};
+        emit rangeChanged();
+    }
     invalidateTicks();
 }
 

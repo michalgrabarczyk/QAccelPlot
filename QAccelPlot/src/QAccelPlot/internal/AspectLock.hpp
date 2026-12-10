@@ -7,6 +7,7 @@
 #include "QAccelPlot/Range.hpp"
 
 #include <QList>
+#include <QPointer>
 #include <QtGlobal>
 
 namespace QAccelPlot {
@@ -36,22 +37,27 @@ enum class AspectLinkStatus {
 struct AspectLockGroup {
     Axis* anchor{nullptr}; ///< \brief The axis the members are locked to.
     QList<Axis*> members;  ///< \brief The axes whose \c aspectAxis is \c anchor.
+
+    /// \brief Returns the members followed by the anchor.
+    [[nodiscard]] QList<Axis*> axes() const;
 };
 
 /// \brief Returns the locked groups formed by the active links among the axes \a attached to one plot.
 [[nodiscard]] QList<AspectLockGroup> aspectLockGroups(const QList<Axis*>& attached);
 
-/// \brief Returns the group in \a groups that \a axis anchors or belongs to, or \c nullptr.
-[[nodiscard]] const AspectLockGroup* findAspectLockGroup(const QList<AspectLockGroup>& groups, const Axis* axis);
+/// \brief Returns the locked group among the axes \a attached to one plot that \a axis anchors or belongs to.
+///
+/// An axis outside every locked group gets a group of its own, with \a axis as the anchor and no members.
+[[nodiscard]] AspectLockGroup aspectLockGroupOf(const QList<Axis*>& attached, Axis* axis);
 
 /// \brief A viewport range to set on an axis.
 struct ViewportRequest {
-    Axis* axis{nullptr}; ///< \brief The axis to update.
+    QPointer<Axis> axis; ///< \brief The axis to update; null once it is destroyed.
     Range range;         ///< \brief The requested viewport range; may be reversed.
 };
 
 /// \brief A viewport range of a locked axis with the pixel length it is drawn on.
-struct LockedSpan {
+struct LockedRange {
     Range range;      ///< \brief Viewport range; may be reversed.
     qreal length;     ///< \brief Pixel length of the axis in the plot area.
     qreal ratio{1.0}; ///< \brief Pixels per data unit on this axis divided by those on the anchor; unused for the anchor.
@@ -62,7 +68,7 @@ struct LockedSpan {
 /// Widens the shorter of each member's and the \a anchor's ranges around its center until every member in
 /// \a members has its \c ratio to the anchor, and never shrinks a range. Updates \a members in place and returns
 /// the anchor's range. Keeps the direction of reversed ranges. Leaves every range alone when one is not finite.
-[[nodiscard]] Range containLockedSpans(const LockedSpan& anchor, QList<LockedSpan>& members);
+[[nodiscard]] Range containLockedRanges(const LockedRange& anchor, QList<LockedRange>& members);
 
 } // namespace Internal
 } // namespace QAccelPlot

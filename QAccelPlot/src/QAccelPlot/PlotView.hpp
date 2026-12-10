@@ -17,6 +17,7 @@
 #include <QHash>
 #include <QKeyEvent>
 #include <QPointF>
+#include <QPointer>
 #include <QQmlListProperty>
 #include <QQuickItem>
 #include <QRectF>
@@ -260,9 +261,8 @@ private:
     // contain widens; each axis gets at most one setViewportRange(). Gestures, rectangle zoom, and rescaling pass
     // all their ranges in one call, so that contain sees them together.
     void setViewportRanges(const QList<Internal::ViewportRequest>& requests);
-    // Widens the viewport ranges of the locked groups to their aspect ratios.
-    void containLockedGroups();
-    // Applies contain after a viewport range changed outside setViewportRanges().
+    // Applies contain after a viewport range changed outside setViewportRanges(): at once, or, after a change of one
+    // bound, once control returns to the event loop, so that a following change of the other bound is seen with it.
     void axisRangeChanged();
     // Returns the pixel length of the plot area along \a axis.
     qreal plotLength(const Axis* axis) const;
@@ -307,6 +307,10 @@ private:
     QHash<const Axis*, Internal::AspectLinkStatus> aspectLinkStatus_;
     // True while setViewportRanges() sets the ranges, so that their rangeChanged() does not apply contain again.
     bool settingViewportRanges_{false};
+    // True while a contain queued by axisRangeChanged() waits for the event loop.
+    bool aspectContainScheduled_{false};
+    // The aspectAxis of each pending link, watched so that the link is checked again once the axis is attached.
+    QList<QPointer<Axis>> pendingAspectAxes_;
 };
 
 } // namespace QAccelPlot

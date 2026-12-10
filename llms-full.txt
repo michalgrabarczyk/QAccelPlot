@@ -2389,8 +2389,9 @@ QAccelPlot.Plot {
   lock to the same one, such as `yAxis` and `y2Axis` to `xAxis`. A chain, a
   cycle, an axis of the same orientation, or an axis of another plot is
   ignored with a warning.
-- The lock works on span magnitudes, so a reversed axis, such as y pointing
-  down for an image, keeps its direction.
+- The lock compares how many data units each range covers, whatever its
+  direction, so a reversed axis, such as y pointing down for an image, keeps
+  its direction.
 - Clearing `aspectAxis` keeps the current viewport ranges.
 
 The plot keeps the ratio by widening, never shrinking (*contain*): whenever
@@ -2400,7 +2401,9 @@ visible, and the plot area keeps filling the item. Contain runs after:
 
 - a resize of the plot area;
 - a viewport range set from code; ranges declared in any order give the same
-  view;
+  view. After `viewportMin` or `viewportMax` alone changes, such as through a
+  binding, contain waits until control returns to the event loop, so the
+  other bound's change is seen with it;
 - a rectangle zoom: a rectangle of another shape is widened to fit, so all
   of it stays visible;
 - a rescale to the data, by `rescaleToData()`, `rescaleAllAxes()`, a

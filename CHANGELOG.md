@@ -28,12 +28,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   ticks to the round-value ticks.
 - `HeatmapSeries` and `PointCloud` keep double values as doubles and map them
   onto the colormap as split-precision values.
-- `Axis.aspectAxis` and `Axis.aspectRatio` lock an axis to a perpendicular
-  axis at a fixed ratio of pixels per data unit, such as square pixels for a
-  microscope image. After a resize, a viewport range set from code, a
-  rectangle zoom, or a rescale, the plot widens whichever range is too short.
-  Wheel zooming zooms the locked axes together, and a log-scale axis
-  suspends the lock.
+- Aspect ratio lock: `Axis.aspectAxis` and `Axis.aspectRatio` keep a fixed
+  ratio of pixels per data unit between perpendicular axes, such as square
+  pixels for a microscope image.
 
 ### Changed
 

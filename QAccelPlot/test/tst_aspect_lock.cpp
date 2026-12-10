@@ -197,11 +197,16 @@ private slots:
     void viewportRanges_sameResultInEitherOrder();
     void widerRangeFromCode_widensTheOtherAxis();
     void narrowingOneAxisFromCode_isWidenedBack();
+    void separateMinAndMax_sameResultInEitherOrder_data();
+    void separateMinAndMax_sameResultInEitherOrder();
+    void movingMinAndMaxTogether_keepsTheOtherAxis();
     void reversedRanges_keepTheirDirection();
     void starGroup_locksEveryMemberToTheAnchor();
     void invalidLinks_areIgnoredWithAWarning_data();
     void invalidLinks_areIgnoredWithAWarning();
     void invalidLink_takesEffectOnceValid();
+    void linkToAxisOfPlotDeclaredLater_warnsOnAttach();
+    void rejectedLinkToAnAnchor_leavesItsLockActive();
     void lockDeclaredBeforeAttaching_takesEffectOnAttach();
     void emptyPlotArea_leavesRangesAlone();
     void clearingAspectAxis_leavesRangesAsTheyAre();
@@ -393,6 +398,7 @@ void TestAspectLock::narrowingOneAxisFromCode_isWidenedBack()
     rig.yAxis->setAspectAxis(rig.xAxis);
 
     rig.xAxis->setViewportMax(10.0);
+    QCoreApplication::processEvents();
 
     QCOMPARE_NEAR(rig.xAxis->viewportMin(), -5.0);
     QCOMPARE_NEAR(rig.xAxis->viewportMax(), 15.0);
@@ -400,9 +406,64 @@ void TestAspectLock::narrowingOneAxisFromCode_isWidenedBack()
     QCOMPARE_NEAR(rig.yAxis->viewportMax(), 10.0);
 
     rig.yAxis->setViewportMin(5.0);
+    QCoreApplication::processEvents();
 
     QCOMPARE_NEAR(rig.yAxis->viewportMin(), 2.5);
     QCOMPARE_NEAR(rig.yAxis->viewportMax(), 12.5);
+}
+
+void TestAspectLock::separateMinAndMax_sameResultInEitherOrder_data()
+{
+    QTest::addColumn<bool>("minFirst");
+    QTest::newRow("min first") << true;
+    QTest::newRow("max first") << false;
+}
+
+void TestAspectLock::separateMinAndMax_sameResultInEitherOrder()
+{
+    QFETCH(const bool, minFirst);
+    auto rig = LockRig{};
+    rig.xAxis->setViewportRange(0.0, 20.0);
+    rig.yAxis->setViewportRange(0.0, 10.0);
+    rig.yAxis->setAspectAxis(rig.xAxis);
+
+    // Either order passes through a range longer than the final one: [25, 10] or [0, 35].
+    if (minFirst) {
+        rig.yAxis->setViewportMin(25.0);
+        rig.yAxis->setViewportMax(35.0);
+    } else {
+        rig.yAxis->setViewportMax(35.0);
+        rig.yAxis->setViewportMin(25.0);
+    }
+    QCoreApplication::processEvents();
+
+    // [25, 35] is as long as [0, 10], so x keeps its range.
+    QCOMPARE_NEAR(rig.yAxis->viewportMin(), 25.0);
+    QCOMPARE_NEAR(rig.yAxis->viewportMax(), 35.0);
+    QCOMPARE_NEAR(rig.xAxis->viewportMin(), 0.0);
+    QCOMPARE_NEAR(rig.xAxis->viewportMax(), 20.0);
+}
+
+void TestAspectLock::movingMinAndMaxTogether_keepsTheOtherAxis()
+{
+    auto rig = LockRig{};
+    rig.xAxis->setViewportRange(0.0, 20.0);
+    rig.yAxis->setViewportRange(0.0, 10.0);
+    rig.yAxis->setAspectAxis(rig.xAxis);
+    const QSignalSpy xSpy{rig.xAxis, &QAccelPlot::Axis::rangeChanged};
+
+    // Like the bindings viewportMin: c - 5 and viewportMax: c + 5 while c moves up and down.
+    for (const auto c : {30.0, 55.0, 20.0, -10.0}) {
+        rig.yAxis->setViewportMin(c - 5.0);
+        rig.yAxis->setViewportMax(c + 5.0);
+        QCoreApplication::processEvents();
+    }
+
+    QCOMPARE(xSpy.count(), 0);
+    QCOMPARE_NEAR(rig.xAxis->viewportMin(), 0.0);
+    QCOMPARE_NEAR(rig.xAxis->viewportMax(), 20.0);
+    QCOMPARE_NEAR(rig.yAxis->viewportMin(), -15.0);
+    QCOMPARE_NEAR(rig.yAxis->viewportMax(), -5.0);
 }
 
 void TestAspectLock::reversedRanges_keepTheirDirection()
@@ -528,6 +589,43 @@ void TestAspectLock::invalidLink_takesEffectOnceValid()
     QCOMPARE_NEAR(lockRatio(rig.plot, rig.yAxis, rig.xAxis), 1.0);
     QVERIFY(covers(rig.xAxis, 0.0, 20.0));
     QVERIFY(covers(rig.yAxis, 0.0, 20.0));
+}
+
+void TestAspectLock::linkToAxisOfPlotDeclaredLater_warnsOnAttach()
+{
+    auto rig = LockRig{};
+    rig.xAxis->setViewportRange(0.0, 20.0);
+    rig.yAxis->setViewportRange(0.0, 10.0);
+    auto otherPlot = QAccelPlot::PlotView{};
+    auto* otherX = new QAccelPlot::Axis{};
+    otherX->setParent(&otherPlot);
+    otherX->setViewportRange(0.0, 10.0);
+    rig.yAxis->setAspectAxis(otherX);
+
+    QTest::ignoreMessage(QtWarningMsg, QRegularExpression{QStringLiteral("same PlotView")});
+    otherPlot.setXAxis(otherX);
+    otherPlot.setSize({400.0, 200.0});
+
+    QCOMPARE_NEAR(rig.yAxis->viewportMax(), 10.0);
+    QCOMPARE_NEAR(otherX->viewportMin(), 0.0);
+    QCOMPARE_NEAR(otherX->viewportMax(), 10.0);
+}
+
+void TestAspectLock::rejectedLinkToAnAnchor_leavesItsLockActive()
+{
+    auto rig = LockRig{};
+    auto* x2Axis = rig.addAxis(&QAccelPlot::PlotView::setX2Axis);
+    rig.xAxis->setViewportRange(0.0, 20.0);
+    rig.yAxis->setViewportRange(0.0, 10.0);
+    rig.xAxis->setAspectAxis(rig.yAxis);
+
+    // Only x2's own link warns; x is not an anchor of a chain, because the link to it is rejected.
+    QTest::ignoreMessage(QtWarningMsg, QRegularExpression{QStringLiteral("must be perpendicular")});
+    x2Axis->setAspectAxis(rig.xAxis);
+    rig.yAxis->setViewportRange(0.0, 20.0);
+
+    QCOMPARE_NEAR(lockRatio(rig.plot, rig.xAxis, rig.yAxis), 1.0);
+    QCOMPARE_NEAR(span(rig.xAxis), 40.0);
 }
 
 void TestAspectLock::lockDeclaredBeforeAttaching_takesEffectOnAttach()

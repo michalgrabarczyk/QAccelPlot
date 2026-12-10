@@ -16,31 +16,34 @@ namespace {
 // Relative slack below which a range is not widened, so that rounding never changes a range that already fits.
 constexpr auto kWidenTolerance = 1e-12;
 
-qreal spanOf(const Range& range)
+/// \brief Returns how many data units \a range covers: the magnitude of its span, whatever its direction.
+qreal dataLength(const Range& range)
 {
     return std::abs(range.max - range.min);
 }
 
-/// \brief Returns \a range widened to \a span around its center, keeping its direction, or \a range when it is already as long.
-Range widened(const Range& range, const qreal span)
+/// \brief Returns \a range widened to cover \a length data units around its center, keeping its direction, or \a range when it already covers as many.
+Range widened(const Range& range, const qreal length)
 {
-    if (span <= spanOf(range) * (1.0 + kWidenTolerance)) {
+    if (length <= dataLength(range) * (1.0 + kWidenTolerance)) {
         return range;
     }
     const auto center = (range.min + range.max) / 2.0;
-    const auto half = range.max < range.min ? -span / 2.0 : span / 2.0;
+    const auto half = range.max < range.min ? -length / 2.0 : length / 2.0;
     return Range{center - half, center + half};
 }
 
-bool isUsable(const LockedSpan& span)
+/// \brief Returns whether contain can work with \a locked: a finite range on a nonempty pixel length, and a positive finite ratio.
+bool isUsable(const LockedRange& locked)
 {
-    return std::isfinite(span.range.min) && std::isfinite(span.range.max) && std::isfinite(span.length) && span.length > 0.0 && std::isfinite(span.ratio)
-        && span.ratio > 0.0;
+    return std::isfinite(locked.range.min) && std::isfinite(locked.range.max) && std::isfinite(locked.length) && locked.length > 0.0
+        && std::isfinite(locked.ratio) && locked.ratio > 0.0;
 }
 
+/// \brief Returns whether \a axis is locked to the perpendicular \a target, a link not rejected for its orientation.
 bool isLockedTo(const Axis* axis, const Axis* target)
 {
-    return axis->aspectAxis() == target;
+    return axis->aspectAxis() == target && axis->orientation() != target->orientation();
 }
 
 }
@@ -58,7 +61,8 @@ AspectLinkStatus aspectLinkStatus(const Axis* axis, const QList<Axis*>& attached
         return qobject_cast<const PlotView*>(target->parentItem()) ? AspectLinkStatus::OtherPlot : AspectLinkStatus::Pending;
     }
     const auto isTarget = std::any_of(attached.cbegin(), attached.cend(), [axis](const Axis* other) { return isLockedTo(other, axis); });
-    if (target->aspectAxis() || isTarget) {
+    const auto* targetAnchor = target->aspectAxis();
+    if ((targetAnchor && isLockedTo(target, targetAnchor)) || isTarget) {
         return AspectLinkStatus::Chain;
     }
     if (axis->logScale() || target->logScale()) {
@@ -86,6 +90,11 @@ const char* aspectLinkWarning(const AspectLinkStatus status)
     return nullptr;
 }
 
+QList<Axis*> AspectLockGroup::axes() const
+{
+    return members + QList<Axis*>{anchor};
+}
+
 QList<AspectLockGroup> aspectLockGroups(const QList<Axis*>& attached)
 {
     auto groups = QList<AspectLockGroup>{};
@@ -104,28 +113,27 @@ QList<AspectLockGroup> aspectLockGroups(const QList<Axis*>& attached)
     return groups;
 }
 
-const AspectLockGroup* findAspectLockGroup(const QList<AspectLockGroup>& groups, const Axis* axis)
+AspectLockGroup aspectLockGroupOf(const QList<Axis*>& attached, Axis* axis)
 {
-    const auto found = std::find_if(groups.cbegin(), groups.cend(), [axis](const AspectLockGroup& group) {
-        return group.anchor == axis || std::find(group.members.cbegin(), group.members.cend(), axis) != group.members.cend();
-    });
-    return found != groups.cend() ? &*found : nullptr;
+    const auto groups = aspectLockGroups(attached);
+    const auto found = std::find_if(groups.cbegin(), groups.cend(), [axis](const AspectLockGroup& group) { return group.axes().contains(axis); });
+    return found != groups.cend() ? *found : AspectLockGroup{axis, {}};
 }
 
-Range containLockedSpans(const LockedSpan& anchor, QList<LockedSpan>& members)
+Range containLockedRanges(const LockedRange& anchor, QList<LockedRange>& members)
 {
     if (!isUsable(anchor) || !std::all_of(members.cbegin(), members.cend(), isUsable)) {
         return anchor.range;
     }
-    // A member drawn with ratio r needs anchor span = r * anchorLength * memberSpan / memberLength.
-    auto anchorSpan = spanOf(anchor.range);
+    // A member drawn with ratio r needs the anchor to cover r * anchorLength * memberDataLength / memberLength data units.
+    auto anchorDataLength = dataLength(anchor.range);
     for (const auto& member : std::as_const(members)) {
-        anchorSpan = std::max(anchorSpan, member.ratio * anchor.length * spanOf(member.range) / member.length);
+        anchorDataLength = std::max(anchorDataLength, member.ratio * anchor.length * dataLength(member.range) / member.length);
     }
     for (auto& member : members) {
-        member.range = widened(member.range, member.length * anchorSpan / (member.ratio * anchor.length));
+        member.range = widened(member.range, member.length * anchorDataLength / (member.ratio * anchor.length));
     }
-    return widened(anchor.range, anchorSpan);
+    return widened(anchor.range, anchorDataLength);
 }
 
 } // namespace QAccelPlot::Internal

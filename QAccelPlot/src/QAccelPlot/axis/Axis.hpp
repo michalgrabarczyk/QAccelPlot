@@ -91,7 +91,9 @@ class Axis : public QQuickPaintedItem {
     /// Several axes may lock to the same axis. Whenever the plot area's shape and the viewport ranges stop matching
     /// the ratio, the plot widens whichever viewport range is too short around its center, and never shrinks one: after a
     /// resize, a viewport range set from code, a rectangle zoom, a rescale to the data (also through \c autoRescale),
-    /// and a change of \c aspectAxis or \c aspectRatio. Chains, cycles, and
+    /// and a change of \c aspectAxis or \c aspectRatio. After \c viewportMin or \c viewportMax alone changes, it widens
+    /// once control returns to the event loop, so that setting both bounds separately, in either order, gives the same
+    /// result as \c setViewportRange(). Chains, cycles, and
     /// links to an axis of the same orientation or of another \c PlotView are ignored with a warning. While either axis
     /// uses a log scale, the lock is suspended with a warning and takes effect again once both are linear. Clearing the
     /// property leaves the viewport ranges as they are.
@@ -363,6 +365,9 @@ private:
     bool autoRescale_{false};
     QPointer<Axis> aspectAxis_;
     qreal aspectRatio_{1.0};
+    // True while setViewportMin() or setViewportMax() emits rangeChanged(), so that the plot applies the aspect lock
+    // only once the other bound may have changed too.
+    bool settingOneBound_{false};
     bool extendWidgetForLabels_{true};
     bool clampEdgeLabels_{true};
     Qt::Orientation orientation_{Qt::Horizontal};
