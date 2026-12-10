@@ -113,6 +113,32 @@ std::optional<RectangleAxisRange> rectangleAxisRange(Axis* axis, const QRectF& s
     return RectangleAxisRange{axis, Range{min, max}};
 }
 
+/// Returns the orientations in which at least one of \a axes allows Zoom.
+Qt::Orientations zoomOrientations(const QList<Axis*>& axes)
+{
+    auto orientations = Qt::Orientations{};
+    for (const auto* axis : axes) {
+        if (axis->interactions().testFlag(Interaction::Zoom)) {
+            orientations |= axis->orientation();
+        }
+    }
+    return orientations;
+}
+
+/// Returns \a selection stretched to the full size of \a plotRect in each orientation that \a zoom leaves out.
+QRectF spanUnzoomedOrientations(QRectF selection, const QRectF& plotRect, const Qt::Orientations zoom)
+{
+    if (!zoom.testFlag(Qt::Horizontal)) {
+        selection.setLeft(plotRect.left());
+        selection.setRight(plotRect.right());
+    }
+    if (!zoom.testFlag(Qt::Vertical)) {
+        selection.setTop(plotRect.top());
+        selection.setBottom(plotRect.bottom());
+    }
+    return selection;
+}
+
 }
 
 PlotView::PlotView(QQuickItem* parent)
@@ -208,12 +234,17 @@ bool PlotView::zoomToRect(const QRectF& rect)
     if (!isFiniteRect(rect) || !isFiniteRect(plotRect_) || plotRect_.isEmpty()) {
         return false;
     }
+    const auto zoom = zoomOrientations(attachedAxes());
     const auto selection = rect.normalized().intersected(plotRect_);
-    if (selection.isEmpty() || !PlotDragRect::meetsMinimum(selection, rectangleZoom_->minimumSize())) {
+    if (selection.isEmpty()
+        || !PlotDragRect::meetsMinimum(selection, rectangleZoom_->minimumSize(), zoom.testFlag(Qt::Horizontal), zoom.testFlag(Qt::Vertical))) {
         return false;
     }
     auto ranges = QList<RectangleAxisRange>{};
     for (auto* axis : attachedAxes()) {
+        if (!axis->interactions().testFlag(Interaction::Zoom)) {
+            continue;
+        }
         const auto range = rectangleAxisRange(axis, selection, plotRect_);
         if (!range) {
             return false;
@@ -472,14 +503,15 @@ void PlotView::mousePressEvent(QMouseEvent* event)
     }
     if (event->button() == Qt::LeftButton) {
         setFocus(true);
-        if (rectangleZoom_->enabled() && PlotDragRect::modifiersMatch(event->modifiers(), rectangleZoom_->modifiers())) {
+        const auto zoom = zoomOrientations(attachedAxes());
+        if (rectangleZoom_->enabled() && PlotDragRect::modifiersMatch(event->modifiers(), rectangleZoom_->modifiers()) && zoom != Qt::Orientations{}) {
             if (plotRect_.isEmpty() || !plotRect_.contains(event->position())) {
                 event->ignore();
                 return;
             }
             dragMode_ = DragMode::RectangleZoom;
             zoomDrag_.begin(event->position());
-            rectangleZoom_->setSelection(true, zoomDrag_.rect());
+            rectangleZoom_->setSelection(true, spanUnzoomedOrientations(zoomDrag_.rect(), plotRect_, zoom));
         } else {
             dragMode_ = DragMode::Pan;
         }
@@ -973,7 +1005,7 @@ void PlotView::updateRectangleSelection(const QPointF& pos)
         return;
     }
     zoomDrag_.moveTo(pos, plotRect_);
-    rectangleZoom_->setSelection(true, zoomDrag_.rect());
+    rectangleZoom_->setSelection(true, spanUnzoomedOrientations(zoomDrag_.rect(), plotRect_, zoomOrientations(attachedAxes())));
 }
 
 void PlotView::cancelRectangleSelection()
