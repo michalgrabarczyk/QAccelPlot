@@ -13,4 +13,5 @@ qaccelplot_add_example(Heatmap
         qml/HeatmapColorBar.qml
         qml/InterferencePage.qml
         qml/LogBinsPage.qml
+        qml/MicroscopePage.qml
 )

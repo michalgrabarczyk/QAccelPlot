@@ -45,6 +45,9 @@ density. Points are drawn in data order.
 
 The default legend shows the marker shape and `color`.
 
+For positions in space, such as a map, lock `yAxis` to `xAxis` so circles
+stay round while zooming; see [Keep square pixels](heatmaps.md#keep-square-pixels).
+
 ## Color points by value
 
 Give each point a value and assign a [`Colormap`][colormap]:

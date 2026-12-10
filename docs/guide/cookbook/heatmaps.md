@@ -1,5 +1,5 @@
 ---
-description: "Draw a grid of values as colored cells in QAccelPlot with HeatmapSeries: grid shape and placement, colormaps and color bars, reading cells under the pointer, and streaming grids from worker threads."
+description: "Draw a grid of values as colored cells in QAccelPlot with HeatmapSeries: grid shape and placement, square pixels with an aspect ratio lock, colormaps and color bars, reading cells under the pointer, and streaming grids from worker threads."
 ---
 
 <!--
@@ -81,6 +81,74 @@ QAccelPlot.Plot {
 - `Log` spacing needs both edges of that dimension positive. Set them: an
   unset edge resolves to index space, which starts at 0. Otherwise the series
   draws nothing, reports no data range in that dimension, and logs a warning.
+
+## Keep square pixels
+
+An image in spatial coordinates, such as a microscope scan, needs one data
+unit equally long on both axes. Lock the y axis to the x axis with
+[`aspectAxis`][aspect-axis]:
+
+```qml
+QAccelPlot.Plot {
+    id: plot
+    xAxis: QAccelPlot.Axis { viewportMin: 0; viewportMax: 4 }
+    yAxis: QAccelPlot.Axis {
+        viewportMin: 0; viewportMax: 2
+        aspectAxis: plot.xAxis
+    }
+
+    QAccelPlot.HeatmapSeries {
+        xAxis: plot.xAxis
+        yAxis: plot.yAxis
+        // A 4 x 2 µm scan; 512 x 256 cells are square.
+        xMin: 0; xMax: 4
+        yMin: 0; yMax: 2
+    }
+}
+```
+
+- `aspectRatio` (default 1) is pixels per data unit on the locked axis divided
+  by pixels per data unit on `aspectAxis`. With 2, one y unit is twice as long
+  on screen as one x unit.
+- `aspectAxis` must be a perpendicular axis of the same plot. Several axes may
+  lock to the same one, such as `yAxis` and `y2Axis` to `xAxis`. A chain, a
+  cycle, an axis of the same orientation, or an axis of another plot is
+  ignored with a warning.
+- The lock works on span magnitudes, so a reversed axis, such as y pointing
+  down for an image, keeps its direction.
+- Clearing `aspectAxis` keeps the current viewport ranges.
+
+The plot keeps the ratio by widening, never shrinking (*contain*): whenever
+the plot area's shape and the viewport ranges stop matching, it widens
+whichever range is too short around its center. Everything requested stays
+visible, and the plot area keeps filling the item. Contain runs after:
+
+- a resize of the plot area;
+- a viewport range set from code; ranges declared in any order give the same
+  view;
+- a rectangle zoom: a rectangle of another shape is widened to fit, so all
+  of it stays visible;
+- a rescale to the data, by `rescaleToData()`, `rescaleAllAxes()`, a
+  double-click, or `autoRescale` on either axis;
+- a change of `aspectAxis` or `aspectRatio`.
+
+Because contain only widens, narrowing one axis from code can be undone when
+the other axis is the wider one. To zoom from code, set both ranges.
+
+Gestures keep the ratio:
+
+- Wheel zoom over an axis zooms that axis around the cursor, and the other
+  locked axes by the same factor around their centers.
+- Wheel zoom in the plot area zooms every axis around the cursor. A locked
+  group zooms by the `zoomScaleFactor` of the axis it is locked to.
+- Panning, in the plot area or on an axis, moves each axis on its own.
+
+While either axis uses a log scale, including after the L key toggles it,
+the lock is suspended and a warning is logged. It takes effect again once
+both axes are linear.
+
+The same lock keeps circles round in a [scatter plot](point-clouds.md) or a
+[trajectory](basic-plot.md).
 
 ## Choose the colors
 
@@ -191,3 +259,4 @@ Complete source: [`examples/plot_types/heatmap`](https://github.com/michalgrabar
 [heatmap-series]: ../api/classQAccelPlot_1_1HeatmapSeries.md
 [colormap]: ../api/classQAccelPlot_1_1Colormap.md
 [color-bar]: ../api/classQAccelPlot_1_1ColorBar.md
+[aspect-axis]: ../api/classQAccelPlot_1_1Axis.md#property-aspectaxis-12
