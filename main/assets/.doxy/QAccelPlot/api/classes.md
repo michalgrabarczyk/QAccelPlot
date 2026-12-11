@@ -5,6 +5,8 @@
 ## a
 
 * [**ArcLengthScale**](structQAccelPlot_1_1BandEdgeRenderer_1_1ArcLengthScale.md)
+* [**AspectLockGroup**](structQAccelPlot_1_1Internal_1_1AspectLockGroup.md)
+([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * [**AutoSpacing**](structQAccelPlot_1_1CandlestickSeries_1_1AutoSpacing.md)
 * [**Axis**](classQAccelPlot_1_1Axis.md)
 ([**QAccelPlot**](namespaceQAccelPlot.md))
@@ -292,6 +294,8 @@
 ([**QAccelPlot**](namespaceQAccelPlot.md))
 * [**LineVertex**](structQAccelPlot_1_1LineVertex.md)
 ([**QAccelPlot**](namespaceQAccelPlot.md))
+* [**LockedRange**](structQAccelPlot_1_1Internal_1_1LockedRange.md)
+([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * [**LogGradientMapping**](structQAccelPlot_1_1Internal_1_1LogGradientMapping.md)
 ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 
@@ -486,5 +490,7 @@
 * [**Vertex**](structQAccelPlot_1_1Internal_1_1RectVertexCache_1_1Vertex.md)
 * [**View**](structQAccelPlot_1_1DataPointStore_1_1View.md)
 ([**QAccelPlot::DataPointStore**](classQAccelPlot_1_1DataPointStore.md))
+* [**ViewportRequest**](structQAccelPlot_1_1Internal_1_1ViewportRequest.md)
+([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 
 

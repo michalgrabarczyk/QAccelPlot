@@ -62,6 +62,7 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
 * **struct** [**QAccelPlot::InspectionRecord**](structQAccelPlot_1_1InspectionRecord.md) _A native record of a series that is not a plain XY series, such as a bar, rectangle, or band._ 
 * **struct** [**QAccelPlot::InspectionRow**](structQAccelPlot_1_1InspectionRow.md) _Inspection result of one series, as shown by one row of an_ `InspectionRowModel` _._
 * **struct** [**QAccelPlot::InspectionSummary**](structQAccelPlot_1_1InspectionSummary.md) _Data-point-weighted Y statistics over the valid data points inside a region._ 
+* **struct** [**QAccelPlot::Internal::AspectLockGroup**](structQAccelPlot_1_1Internal_1_1AspectLockGroup.md) _An anchor axis and the perpendicular axes locked to it._ 
 * **struct** [**QAccelPlot::Internal::AxisLabelLayoutParams**](structQAccelPlot_1_1Internal_1_1AxisLabelLayoutParams.md) _Inputs that place an axis label relative to the axis baseline._ 
 * **struct** [**QAccelPlot::Internal::CategoryTable::Entry**](structQAccelPlot_1_1Internal_1_1CategoryTable_1_1Entry.md) _One category: the value data points carry, an optional name, and an optional color._ 
 * **struct** [**QAccelPlot::Internal::DataTextureUploadTotals**](structQAccelPlot_1_1Internal_1_1DataTextureUploadTotals.md) _How many data textures were uploaded since the last reset, and how many bytes they held._ 
@@ -83,6 +84,7 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
 * **struct** [**QAccelPlot::Internal::ItemOpacityUniforms**](structQAccelPlot_1_1Internal_1_1ItemOpacityUniforms.md) _The std140 uniform members that shaders/item\_opacity.glsl reads, at a 16-byte aligned offset._ 
 * **struct** [**QAccelPlot::Internal::ItemTiming**](structQAccelPlot_1_1Internal_1_1ItemTiming.md) _The timing of the items of one group, as shares of the transition duration._ 
 * **struct** [**QAccelPlot::Internal::ItemTrail**](structQAccelPlot_1_1Internal_1_1ItemTrail.md) _How the shaders fade the oldest items under a_ `FadeTrail` _effect._
+* **struct** [**QAccelPlot::Internal::LockedRange**](structQAccelPlot_1_1Internal_1_1LockedRange.md) _A viewport range of a locked axis with the pixel length it is drawn on._ 
 * **struct** [**QAccelPlot::Internal::LogGradientMapping**](structQAccelPlot_1_1Internal_1_1LogGradientMapping.md) _Converts an interpolated x = log10(value / reference) to the palette coordinate scale \* (10^x - 1) + offset._ 
 * **struct** [**QAccelPlot::Internal::NumberView**](structQAccelPlot_1_1Internal_1_1NumberView.md) _Read-only strided view over numbers stored as doubles or as floats; at most one pointer is set._ 
 * **struct** [**QAccelPlot::Internal::OpacitySegment**](structQAccelPlot_1_1Internal_1_1OpacitySegment.md) _One animation of item opacity, on the timeline of an item._ 
@@ -99,6 +101,7 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
 * **struct** [**QAccelPlot::Internal::TransitionSlots**](structQAccelPlot_1_1Internal_1_1TransitionSlots.md) _Slots a data change animates._ 
 * **struct** [**QAccelPlot::Internal::TransitionStep**](structQAccelPlot_1_1Internal_1_1TransitionStep.md) _The state of one slot's transition at the frame._ 
 * **struct** [**QAccelPlot::Internal::UnitPrefix**](structQAccelPlot_1_1Internal_1_1UnitPrefix.md) _An SI unit prefix: its output symbol and its power of ten._ 
+* **struct** [**QAccelPlot::Internal::ViewportRequest**](structQAccelPlot_1_1Internal_1_1ViewportRequest.md) _A viewport range to set on an axis._ 
 * **struct** [**QAccelPlot::LegendEntry**](structQAccelPlot_1_1LegendEntry.md) _How a legend draws one row of a series: its label, symbol, color, line, and marker._ 
 * **struct** [**QAccelPlot::LineCurveRenderParams**](structQAccelPlot_1_1LineCurveRenderParams.md) _Input parameters for_ [_**LineCurveLineRenderer::paint()**_](classQAccelPlot_1_1LineCurveLineRenderer.md#function-paint) _, assembled on the main thread._
 * **struct** [**QAccelPlot::LineStroke::Uniforms**](structQAccelPlot_1_1LineStroke_1_1Uniforms.md) [_**Uniforms**_](structQAccelPlot_1_1LineStroke_1_1Uniforms.md) _of a line material that do not depend on its shader variant._

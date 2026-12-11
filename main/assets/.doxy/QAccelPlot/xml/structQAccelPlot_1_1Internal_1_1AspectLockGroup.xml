@@ -1,0 +1,86 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structQAccelPlot_1_1Internal_1_1AspectLockGroup" kind="struct" language="C++" prot="public">
+    <compoundname>QAccelPlot::Internal::AspectLockGroup</compoundname>
+    <includes local="no">AspectLock.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1AspectLockGroup_1a7abffa416b15d66c24871c0999f5a510" prot="public" static="no" mutable="no">
+        <type><ref refid="classQAccelPlot_1_1Axis" kindref="compound">Axis</ref> *</type>
+        <definition>Axis* QAccelPlot::Internal::AspectLockGroup::anchor</definition>
+        <argsstring></argsstring>
+        <name>anchor</name>
+        <qualifiedname>QAccelPlot::Internal::AspectLockGroup::anchor</qualifiedname>
+        <initializer>{nullptr}</initializer>
+        <briefdescription>
+<para>The axis the members are locked to. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" line="38" column="10" bodyfile="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" bodystart="38" bodyend="38"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1AspectLockGroup_1a07b9b549ae2c10626922365998ed9879" prot="public" static="no" mutable="no">
+        <type>QList&lt; <ref refid="classQAccelPlot_1_1Axis" kindref="compound">Axis</ref> * &gt;</type>
+        <definition>QList&lt;Axis*&gt; QAccelPlot::Internal::AspectLockGroup::members</definition>
+        <argsstring></argsstring>
+        <name>members</name>
+        <qualifiedname>QAccelPlot::Internal::AspectLockGroup::members</qualifiedname>
+        <briefdescription>
+<para>The axes whose <computeroutput>aspectAxis</computeroutput> is <computeroutput>anchor</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" line="39" column="11" bodyfile="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" bodystart="39" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structQAccelPlot_1_1Internal_1_1AspectLockGroup_1a55821de2993f0e2a9d7549607178a532" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>QList&lt; <ref refid="classQAccelPlot_1_1Axis" kindref="compound">Axis</ref> * &gt;</type>
+        <definition>QList&lt; Axis * &gt; QAccelPlot::Internal::AspectLockGroup::axes</definition>
+        <argsstring>() const</argsstring>
+        <name>axes</name>
+        <qualifiedname>QAccelPlot::Internal::AspectLockGroup::axes</qualifiedname>
+        <briefdescription>
+<para>Returns the members followed by the anchor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" line="42" column="12"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>An anchor axis and the perpendicular axes locked to it. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="2">
+        <label>QAccelPlot::Axis</label>
+        <link refid="classQAccelPlot_1_1Axis"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>QAccelPlot::Internal::AspectLockGroup</label>
+        <link refid="structQAccelPlot_1_1Internal_1_1AspectLockGroup"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>anchor</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>QQuickPaintedItem</label>
+      </node>
+    </collaborationgraph>
+    <location file="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" line="37" column="1" bodyfile="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" bodystart="37" bodyend="43"/>
+    <listofallmembers>
+      <member refid="structQAccelPlot_1_1Internal_1_1AspectLockGroup_1a7abffa416b15d66c24871c0999f5a510" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::AspectLockGroup</scope><name>anchor</name></member>
+      <member refid="structQAccelPlot_1_1Internal_1_1AspectLockGroup_1a55821de2993f0e2a9d7549607178a532" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::AspectLockGroup</scope><name>axes</name></member>
+      <member refid="structQAccelPlot_1_1Internal_1_1AspectLockGroup_1a07b9b549ae2c10626922365998ed9879" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::AspectLockGroup</scope><name>members</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

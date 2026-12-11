@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structQAccelPlot_1_1Internal_1_1ViewportRequest" kind="struct" language="C++" prot="public">
+    <compoundname>QAccelPlot::Internal::ViewportRequest</compoundname>
+    <includes local="no">AspectLock.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1ViewportRequest_1aaa0188e8a7b25c666d9189110fa8fac0" prot="public" static="no" mutable="no">
+        <type>QPointer&lt; <ref refid="classQAccelPlot_1_1Axis" kindref="compound">Axis</ref> &gt;</type>
+        <definition>QPointer&lt;Axis&gt; QAccelPlot::Internal::ViewportRequest::axis</definition>
+        <argsstring></argsstring>
+        <name>axis</name>
+        <qualifiedname>QAccelPlot::Internal::ViewportRequest::axis</qualifiedname>
+        <briefdescription>
+<para>The axis to update; null once it is destroyed. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" line="55" column="14" bodyfile="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" bodystart="55" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1ViewportRequest_1acfe5ca1b64599b5a676b37e721a11ffb" prot="public" static="no" mutable="no">
+        <type><ref refid="structQAccelPlot_1_1Range" kindref="compound">Range</ref></type>
+        <definition>Range QAccelPlot::Internal::ViewportRequest::range</definition>
+        <argsstring></argsstring>
+        <name>range</name>
+        <qualifiedname>QAccelPlot::Internal::ViewportRequest::range</qualifiedname>
+        <briefdescription>
+<para>The requested viewport range; may be reversed. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" line="56" column="11" bodyfile="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" bodystart="56" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>A viewport range to set on an axis. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>QAccelPlot::Internal::ViewportRequest</label>
+        <link refid="structQAccelPlot_1_1Internal_1_1ViewportRequest"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>range</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>QAccelPlot::Range</label>
+        <link refid="structQAccelPlot_1_1Range"/>
+      </node>
+    </collaborationgraph>
+    <location file="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" line="54" column="1" bodyfile="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" bodystart="54" bodyend="57"/>
+    <listofallmembers>
+      <member refid="structQAccelPlot_1_1Internal_1_1ViewportRequest_1aaa0188e8a7b25c666d9189110fa8fac0" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::ViewportRequest</scope><name>axis</name></member>
+      <member refid="structQAccelPlot_1_1Internal_1_1ViewportRequest_1acfe5ca1b64599b5a676b37e721a11ffb" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::ViewportRequest</scope><name>range</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

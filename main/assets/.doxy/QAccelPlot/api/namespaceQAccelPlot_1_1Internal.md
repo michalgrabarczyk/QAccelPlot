@@ -43,6 +43,7 @@
 
 | Type | Name |
 | ---: | :--- |
+| struct | [**AspectLockGroup**](structQAccelPlot_1_1Internal_1_1AspectLockGroup.md) <br>_An anchor axis and the perpendicular axes locked to it._  |
 | struct | [**AxisLabelLayoutParams**](structQAccelPlot_1_1Internal_1_1AxisLabelLayoutParams.md) <br>_Inputs that place an axis label relative to the axis baseline._  |
 | class | [**CategoryList**](classQAccelPlot_1_1Internal_1_1CategoryList.md) <br>_The_ `categories` _list of a series: the_`Category` _objects and a lookup table that follows their edits._ |
 | class | [**CategoryTable**](classQAccelPlot_1_1Internal_1_1CategoryTable.md) <br>_A snapshot of the categories of a series, looked up by value or name._  |
@@ -70,6 +71,7 @@
 | struct | [**ItemOpacityUniforms**](structQAccelPlot_1_1Internal_1_1ItemOpacityUniforms.md) <br>_The std140 uniform members that shaders/item\_opacity.glsl reads, at a 16-byte aligned offset._  |
 | struct | [**ItemTiming**](structQAccelPlot_1_1Internal_1_1ItemTiming.md) <br>_The timing of the items of one group, as shares of the transition duration._  |
 | struct | [**ItemTrail**](structQAccelPlot_1_1Internal_1_1ItemTrail.md) <br>_How the shaders fade the oldest items under a_ `FadeTrail` _effect._ |
+| struct | [**LockedRange**](structQAccelPlot_1_1Internal_1_1LockedRange.md) <br>_A viewport range of a locked axis with the pixel length it is drawn on._  |
 | struct | [**LogGradientMapping**](structQAccelPlot_1_1Internal_1_1LogGradientMapping.md) <br>_Converts an interpolated x = log10(value / reference) to the palette coordinate scale \* (10^x - 1) + offset._  |
 | struct | [**NumberView**](structQAccelPlot_1_1Internal_1_1NumberView.md) <br>_Read-only strided view over numbers stored as doubles or as floats; at most one pointer is set._  |
 | struct | [**OpacitySegment**](structQAccelPlot_1_1Internal_1_1OpacitySegment.md) <br>_One animation of item opacity, on the timeline of an item._  |
@@ -98,12 +100,14 @@
 | struct | [**TransitionSlots**](structQAccelPlot_1_1Internal_1_1TransitionSlots.md) <br>_Slots a data change animates._  |
 | struct | [**TransitionStep**](structQAccelPlot_1_1Internal_1_1TransitionStep.md) <br>_The state of one slot's transition at the frame._  |
 | struct | [**UnitPrefix**](structQAccelPlot_1_1Internal_1_1UnitPrefix.md) <br>_An SI unit prefix: its output symbol and its power of ten._  |
+| struct | [**ViewportRequest**](structQAccelPlot_1_1Internal_1_1ViewportRequest.md) <br>_A viewport range to set on an axis._  |
 
 
 ## Public Types
 
 | Type | Name |
 | ---: | :--- |
+| enum  | [**AspectLinkStatus**](#enum-aspectlinkstatus)  <br>_Whether the link from an axis to its_ `aspectAxis` _is in effect, and why not._ |
 | enum  | [**InspectionAxis**](#enum-inspectionaxis)  <br>_Data dimension a query measures along, or along which a series' records are ordered._  |
 | enum  | [**InspectionMatching**](#enum-inspectionmatching)  <br>_How_ `PlotInspector` _and_`SelectionTool` _match a series' data points to a position._ |
 | enum  | [**TransitionKind**](#enum-transitionkind)  <br>_How a transition moves its items: one value per transition class._  |
@@ -118,6 +122,8 @@
 |  int | [**kFadeCurveSamples**](#variable-kfadecurvesamples)   = `32`<br>_Number of opacity samples over the timeline of an item._  |
 |  int | [**kFadeGroupCount**](#variable-kfadegroupcount)   = `2`<br>_Most transition groups that fade at once: the kept items, and the added or removed ones._  |
 |  int | [**kFadeStartSamples**](#variable-kfadestartsamples)   = `16`<br>_Number of samples of the start times of the items along an eased reveal front._  |
+|  auto | [**kLogScaleMinPositiveValue**](#variable-klogscaleminpositivevalue)   = `1e-10`<br>_Smallest positive value a log-scale viewport range starts at when its own bound is not positive._  |
+|  auto | [**kLogScaleRangeFactor**](#variable-klogscalerangefactor)   = `10.0`<br>_Factor that turns one positive value into a log-scale range, such as a maximum above a clamped minimum._  |
 |  int | [**kMaxDataTextureWidth**](#variable-kmaxdatatexturewidth)   = `{8192}`<br>_Largest number of floats stored per data texture row, one float per RGBA8 texel._  |
 |  int | [**kTrailEasingSamples**](#variable-ktraileasingsamples)   = `16`<br>_Number of samples of the_ `FadeTrail` _easing curve._ |
 
@@ -141,6 +147,10 @@
 | Type | Name |
 | ---: | :--- |
 |  void | [**allocateRecordVertices**](#function-allocaterecordvertices) (QSGGeometryNode & node, const [**RecordFrame**](structQAccelPlot_1_1Internal_1_1RecordFrame.md) & frame) <br>_Sizes the vertex buffer of_ _node_ _for_`reservedRecordCount()` _records of__frame_ _._ |
+|  AspectLinkStatus | [**aspectLinkStatus**](#function-aspectlinkstatus) (const [**Axis**](classQAccelPlot_1_1Axis.md) \* axis, const QList&lt; [**Axis**](classQAccelPlot_1_1Axis.md) \* &gt; & attached) <br>_Returns the status of the link from_ _axis_ _to its_`aspectAxis` _among the axes__attached_ _to one plot._ |
+|  const char \* | [**aspectLinkWarning**](#function-aspectlinkwarning) (AspectLinkStatus status) <br>_Returns the warning that explains a rejected_ _status_ _, or_`nullptr` _when__status_ _warns about nothing._ |
+|  [**AspectLockGroup**](structQAccelPlot_1_1Internal_1_1AspectLockGroup.md) | [**aspectLockGroupOf**](#function-aspectlockgroupof) (const QList&lt; [**Axis**](classQAccelPlot_1_1Axis.md) \* &gt; & attached, [**Axis**](classQAccelPlot_1_1Axis.md) \* axis) <br>_Returns the locked group among the axes_ _attached_ _to one plot that__axis_ _anchors or belongs to._ |
+|  QList&lt; [**AspectLockGroup**](structQAccelPlot_1_1Internal_1_1AspectLockGroup.md) &gt; | [**aspectLockGroups**](#function-aspectlockgroups) (const QList&lt; [**Axis**](classQAccelPlot_1_1Axis.md) \* &gt; & attached) <br>_Returns the locked groups formed by the active links among the axes_ _attached_ _to one plot._ |
 |  bool | [**assignNonNegative**](#function-assignnonnegative) (qreal & member, qreal requested) <br>_Stores_ _requested_ _, clamped to 0 or more, in__member_ _and returns_`true` _when that changes it._ |
 |  QPointF | [**axisLabelCenter**](#function-axislabelcenter) (const [**AxisLabelLayoutParams**](structQAccelPlot_1_1Internal_1_1AxisLabelLayoutParams.md) & params) <br>_Returns the center of the axis label described by_ _params_ _, in item coordinates._ |
 |  qreal | [**clampAntialiasingFeather**](#function-clampantialiasingfeather) (qreal feather) <br>_Returns_ _feather_ _clamped to the [0, 10] pixel range of the series'_`antialiasingFeather` _properties._ |
@@ -148,7 +158,9 @@
 |  int | [**compareGlowStyles**](#function-compareglowstyles) (const [**GlowStyle**](structQAccelPlot_1_1Internal_1_1GlowStyle.md) & left, const [**GlowStyle**](structQAccelPlot_1_1Internal_1_1GlowStyle.md) & right) noexcept<br>_Orders_ _left_ _and__right_ _for_`QSGMaterial::compare()` _: negative, 0, or positive._ |
 |  int | [**compareItemFades**](#function-compareitemfades) (const [**ItemFade**](structQAccelPlot_1_1Internal_1_1ItemFade.md) & left, const [**ItemFade**](structQAccelPlot_1_1Internal_1_1ItemFade.md) & right) noexcept<br>_Orders_ _left_ _and__right_ _for_`QSGMaterial::compare()` _: negative, 0, or positive._ |
 |  int | [**compareItemTrails**](#function-compareitemtrails) (const [**ItemTrail**](structQAccelPlot_1_1Internal_1_1ItemTrail.md) & left, const [**ItemTrail**](structQAccelPlot_1_1Internal_1_1ItemTrail.md) & right) noexcept<br>_Orders_ _left_ _and__right_ _for_`QSGMaterial::compare()` _: negative, 0, or positive._ |
+|  [**Range**](structQAccelPlot_1_1Range.md) | [**containLockedRanges**](#function-containlockedranges) (const [**LockedRange**](structQAccelPlot_1_1Internal_1_1LockedRange.md) & anchor, QList&lt; [**LockedRange**](structQAccelPlot_1_1Internal_1_1LockedRange.md) &gt; & members) <br>_Applies the contain policy to a locked group._  |
 |  QSGGeometryNode \* | [**createRecordNode**](#function-createrecordnode) (const QSGGeometry::AttributeSet & attributes, QSGMaterial \* material) <br>_Returns an empty triangle node of_ _attributes_ _that owns its geometry and__material_ _._ |
+|  [**Range**](structQAccelPlot_1_1Range.md) | [**dataFitRange**](#function-datafitrange) (const [**Range**](structQAccelPlot_1_1Range.md) & dataRange, bool logScale) <br>_Returns the viewport range that fits_ _dataRange_ _on an axis with__logScale_ _._ |
 |  int | [**dataTextureHeight**](#function-datatextureheight) (const int floatCount, const int width) <br>_Returns the number of rows of_ _width_ _floats needed to store__floatCount_ _floats._ |
 |  qint64 | [**dataTextureItemCapacity**](#function-datatextureitemcapacity) (const int maxTextureSize, const int floatsPerItem) <br>_Returns how many items of_ _floatsPerItem_ _floats fit in a data texture on a GPU with texture limit__maxTextureSize_ _._ |
 |  [**DataTextureUploadTotals**](structQAccelPlot_1_1Internal_1_1DataTextureUploadTotals.md) | [**dataTextureUploadTotals**](#function-datatextureuploadtotals) () <br>_Returns the totals since the last reset. Thread-safe._  |
@@ -247,6 +259,29 @@
 
 ## Public Types Documentation
 
+
+
+
+
+### enum AspectLinkStatus {#enum-aspectlinkstatus}
+
+_Whether the link from an axis to its_ `aspectAxis` _is in effect, and why not._
+```C++
+enum QAccelPlot::Internal::AspectLinkStatus {
+    Unlocked,
+    Active,
+    Pending,
+    LogScale,
+    Chain,
+    SameOrientation,
+    OtherPlot
+};
+```
+
+
+
+
+<hr>
 
 
 
@@ -354,6 +389,36 @@ int QAccelPlot::Internal::kFadeStartSamples;
 
 
 
+### variable kLogScaleMinPositiveValue {#variable-klogscaleminpositivevalue}
+
+_Smallest positive value a log-scale viewport range starts at when its own bound is not positive._ 
+```C++
+auto QAccelPlot::Internal::kLogScaleMinPositiveValue;
+```
+
+
+
+
+<hr>
+
+
+
+
+### variable kLogScaleRangeFactor {#variable-klogscalerangefactor}
+
+_Factor that turns one positive value into a log-scale range, such as a maximum above a clamped minimum._ 
+```C++
+auto QAccelPlot::Internal::kLogScaleRangeFactor;
+```
+
+
+
+
+<hr>
+
+
+
+
 ### variable kMaxDataTextureWidth {#variable-kmaxdatatexturewidth}
 
 _Largest number of floats stored per data texture row, one float per RGBA8 texel._ 
@@ -393,6 +458,80 @@ _Sizes the vertex buffer of_ _node_ _for_`reservedRecordCount()` _records of__fr
 void QAccelPlot::Internal::allocateRecordVertices (
     QSGGeometryNode & node,
     const RecordFrame & frame
+) 
+```
+
+
+
+
+<hr>
+
+
+
+
+### function aspectLinkStatus {#function-aspectlinkstatus}
+
+_Returns the status of the link from_ _axis_ _to its_`aspectAxis` _among the axes__attached_ _to one plot._
+```C++
+AspectLinkStatus QAccelPlot::Internal::aspectLinkStatus (
+    const Axis * axis,
+    const QList< Axis * > & attached
+) 
+```
+
+
+
+
+<hr>
+
+
+
+
+### function aspectLinkWarning {#function-aspectlinkwarning}
+
+_Returns the warning that explains a rejected_ _status_ _, or_`nullptr` _when__status_ _warns about nothing._
+```C++
+const char * QAccelPlot::Internal::aspectLinkWarning (
+    AspectLinkStatus status
+) 
+```
+
+
+
+
+<hr>
+
+
+
+
+### function aspectLockGroupOf {#function-aspectlockgroupof}
+
+_Returns the locked group among the axes_ _attached_ _to one plot that__axis_ _anchors or belongs to._
+```C++
+AspectLockGroup QAccelPlot::Internal::aspectLockGroupOf (
+    const QList< Axis * > & attached,
+    Axis * axis
+) 
+```
+
+
+
+An axis outside every locked group gets a group of its own, with _axis_ as the anchor and no members. 
+
+
+        
+
+<hr>
+
+
+
+
+### function aspectLockGroups {#function-aspectlockgroups}
+
+_Returns the locked groups formed by the active links among the axes_ _attached_ _to one plot._
+```C++
+QList< AspectLockGroup > QAccelPlot::Internal::aspectLockGroups (
+    const QList< Axis * > & attached
 ) 
 ```
 
@@ -541,6 +680,28 @@ int QAccelPlot::Internal::compareItemTrails (
 
 
 
+### function containLockedRanges {#function-containlockedranges}
+
+_Applies the contain policy to a locked group._ 
+```C++
+Range QAccelPlot::Internal::containLockedRanges (
+    const LockedRange & anchor,
+    QList< LockedRange > & members
+) 
+```
+
+
+
+Widens the shorter of each member's and the _anchor's_ ranges around its center until every member in _members_ has its `ratio` to the anchor, and never shrinks a range. Updates _members_ in place and returns the anchor's range. Keeps the direction of reversed ranges. Leaves every range alone when one is not finite. 
+
+
+        
+
+<hr>
+
+
+
+
 ### function createRecordNode {#function-createrecordnode}
 
 _Returns an empty triangle node of_ _attributes_ _that owns its geometry and__material_ _._
@@ -554,6 +715,28 @@ QSGGeometryNode * QAccelPlot::Internal::createRecordNode (
 
 
 For series whose shader derives every vertex from its index and reads the data points from the data texture. The vertex buffer is in static GPU memory, as it only changes with `reservedRecordCount()`. 
+
+
+        
+
+<hr>
+
+
+
+
+### function dataFitRange {#function-datafitrange}
+
+_Returns the viewport range that fits_ _dataRange_ _on an axis with__logScale_ _._
+```C++
+Range QAccelPlot::Internal::dataFitRange (
+    const Range & dataRange,
+    bool logScale
+) 
+```
+
+
+
+A log scale raises a bound that is not positive. Flat data, where `min` equals `max`, gets a small range around its value instead of a zero span. 
 
 
         

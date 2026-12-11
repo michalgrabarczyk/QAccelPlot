@@ -124,7 +124,7 @@ flowchart TB
 |  QColor | [**plotAreaColor**](#function-plotareacolor-22) () const<br>_Returns the plot area background color._  |
 |  QRectF | [**plotRect**](#function-plotrect-22) () const<br>_Returns the current plot area rectangle in item-local coordinates._  |
 |  [**PlotRectangleZoom**](classQAccelPlot_1_1PlotRectangleZoom.md) \* | [**rectangleZoom**](#function-rectanglezoom-22) () const<br>_Returns the rectangle zoom configuration object._  |
-|  Q\_INVOKABLE void | [**rescaleAllAxes**](#function-rescaleallaxes) () <br>_Calls_ `Axis::rescaleToData()` _on all attached axes._ |
+|  Q\_INVOKABLE void | [**rescaleAllAxes**](#function-rescaleallaxes) () <br>_Rescales all attached axes to their data, as_ `Axis::rescaleToData()` _does._ |
 |  QList&lt; [**PlotSeries**](classQAccelPlot_1_1PlotSeries.md) \* &gt; | [**series**](#function-series-22) () const<br>_Returns all plot-series children currently registered with this canvas._  |
 |  void | [**setAxesAreaColor**](#function-setaxesareacolor) (const QColor & c) <br>_Sets the axes surround background color to_ _c_ _._ |
 |  void | [**setPadding**](#function-setpadding) (qreal p) <br>_Sets the canvas padding to_ _p_ _pixels._ |
@@ -137,7 +137,7 @@ flowchart TB
 |  Axis \* | [**xAxis**](#function-xaxis-22) () const<br>_Returns the primary horizontal axis._  |
 |  Axis \* | [**y2Axis**](#function-y2axis-22) () const<br>_Returns the secondary vertical axis, or_ `nullptr` _if not set._ |
 |  Axis \* | [**yAxis**](#function-yaxis-22) () const<br>_Returns the primary vertical axis._  |
-|  Q\_INVOKABLE bool | [**zoomToRect**](#function-zoomtorect) (const QRectF & rect) <br>_Zooms all attached axes to an item-local pixel rectangle and returns whether it was applied. Normalizes and clips the rectangle to plotRect; rejects selections smaller than rectangleZoom.minimumSize or ranges that are nonfinite, collapsed, or nonpositive on logarithmic axes. Does not require enabled._  |
+|  Q\_INVOKABLE bool | [**zoomToRect**](#function-zoomtorect) (const QRectF & rect) <br>_Zooms all attached axes to an item-local pixel rectangle and returns whether it was applied. Normalizes and clips the rectangle to plotRect; rejects selections smaller than rectangleZoom.minimumSize or ranges that are nonfinite, collapsed, or nonpositive on logarithmic axes. Does not require enabled. Axes with an aspect lock are widened around the center of the rectangle until the ratio holds, so the whole rectangle stays visible. Updates each viewport range once._  |
 |   | [**~PlotView**](#function-plotview) () override<br>_Destroys the plot after disconnecting attached axis signals._  |
 
 
@@ -887,13 +887,17 @@ PlotRectangleZoom * QAccelPlot::PlotView::rectangleZoom () const
 
 ### function rescaleAllAxes {#function-rescaleallaxes}
 
-_Calls_ `Axis::rescaleToData()` _on all attached axes._
+_Rescales all attached axes to their data, as_ `Axis::rescaleToData()` _does._
 ```C++
 Q_INVOKABLE void QAccelPlot::PlotView::rescaleAllAxes () 
 ```
 
 
 
+Fits every axis first, then widens the ranges of aspect-locked axes until the ratio holds, so each viewport range is updated once. 
+
+
+        
 
 <hr>
 
@@ -1096,7 +1100,7 @@ Axis * QAccelPlot::PlotView::yAxis () const
 
 ### function zoomToRect {#function-zoomtorect}
 
-_Zooms all attached axes to an item-local pixel rectangle and returns whether it was applied. Normalizes and clips the rectangle to plotRect; rejects selections smaller than rectangleZoom.minimumSize or ranges that are nonfinite, collapsed, or nonpositive on logarithmic axes. Does not require enabled._ 
+_Zooms all attached axes to an item-local pixel rectangle and returns whether it was applied. Normalizes and clips the rectangle to plotRect; rejects selections smaller than rectangleZoom.minimumSize or ranges that are nonfinite, collapsed, or nonpositive on logarithmic axes. Does not require enabled. Axes with an aspect lock are widened around the center of the rectangle until the ratio holds, so the whole rectangle stays visible. Updates each viewport range once._ 
 ```C++
 Q_INVOKABLE bool QAccelPlot::PlotView::zoomToRect (
     const QRectF & rect

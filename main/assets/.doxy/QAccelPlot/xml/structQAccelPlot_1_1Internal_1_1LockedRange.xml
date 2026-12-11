@@ -1,0 +1,79 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structQAccelPlot_1_1Internal_1_1LockedRange" kind="struct" language="C++" prot="public">
+    <compoundname>QAccelPlot::Internal::LockedRange</compoundname>
+    <includes local="no">AspectLock.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1LockedRange_1a54eb44e69525b7269a89f34592c6df28" prot="public" static="no" mutable="no">
+        <type><ref refid="structQAccelPlot_1_1Range" kindref="compound">Range</ref></type>
+        <definition>Range QAccelPlot::Internal::LockedRange::range</definition>
+        <argsstring></argsstring>
+        <name>range</name>
+        <qualifiedname>QAccelPlot::Internal::LockedRange::range</qualifiedname>
+        <briefdescription>
+<para>Viewport range; may be reversed. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" line="61" column="11" bodyfile="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" bodystart="61" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1LockedRange_1a5e00f3f0c263c2bb77de7e96677c4214" prot="public" static="no" mutable="no">
+        <type>qreal</type>
+        <definition>qreal QAccelPlot::Internal::LockedRange::length</definition>
+        <argsstring></argsstring>
+        <name>length</name>
+        <qualifiedname>QAccelPlot::Internal::LockedRange::length</qualifiedname>
+        <briefdescription>
+<para>Pixel length of the axis in the plot area. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" line="62" column="11" bodyfile="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" bodystart="62" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1LockedRange_1a5592cf5a7eb18ab753d3e2212c7c30c0" prot="public" static="no" mutable="no">
+        <type>qreal</type>
+        <definition>qreal QAccelPlot::Internal::LockedRange::ratio</definition>
+        <argsstring></argsstring>
+        <name>ratio</name>
+        <qualifiedname>QAccelPlot::Internal::LockedRange::ratio</qualifiedname>
+        <initializer>{1.0}</initializer>
+        <briefdescription>
+<para>Pixels per data unit on this axis divided by those on the anchor; unused for the anchor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" line="63" column="11" bodyfile="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" bodystart="63" bodyend="63"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>A viewport range of a locked axis with the pixel length it is drawn on. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>QAccelPlot::Internal::LockedRange</label>
+        <link refid="structQAccelPlot_1_1Internal_1_1LockedRange"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>range</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>QAccelPlot::Range</label>
+        <link refid="structQAccelPlot_1_1Range"/>
+      </node>
+    </collaborationgraph>
+    <location file="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" line="60" column="1" bodyfile="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" bodystart="60" bodyend="64"/>
+    <listofallmembers>
+      <member refid="structQAccelPlot_1_1Internal_1_1LockedRange_1a5e00f3f0c263c2bb77de7e96677c4214" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::LockedRange</scope><name>length</name></member>
+      <member refid="structQAccelPlot_1_1Internal_1_1LockedRange_1a54eb44e69525b7269a89f34592c6df28" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::LockedRange</scope><name>range</name></member>
+      <member refid="structQAccelPlot_1_1Internal_1_1LockedRange_1a5592cf5a7eb18ab753d3e2212c7c30c0" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::LockedRange</scope><name>ratio</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

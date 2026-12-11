@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Draw a grid of values as colored cells in QAccelPlot with HeatmapSeries: grid shape and placement, colormaps and color bars, reading cells under the pointer, and streaming grids from worker threads.">
+        <meta name="description" content="Draw a grid of values as colored cells in QAccelPlot with HeatmapSeries: grid shape and placement, square pixels, colormaps and color bars, reading cells under the pointer, and streaming grids from worker threads.">
       
       
       
@@ -64,7 +64,7 @@
     
     
 
-<meta property="og:description" content="Draw a grid of values as colored cells in QAccelPlot with HeatmapSeries: grid shape and placement, colormaps and color bars, reading cells under the pointer, and streaming grids from worker threads.">
+<meta property="og:description" content="Draw a grid of values as colored cells in QAccelPlot with HeatmapSeries: grid shape and placement, square pixels, colormaps and color bars, reading cells under the pointer, and streaming grids from worker threads.">
 
 <script type="application/ld+json">
 {
@@ -456,6 +456,8 @@
       
         
       
+        
+      
     
     
     
@@ -637,6 +639,34 @@
     
   
     Multiple axes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../aspect-ratio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aspect ratio lock
   
 
     
@@ -844,6 +874,17 @@
     <span class="md-ellipsis">
       
         Use logarithmic axes and spacing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#keep-square-pixels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keep square pixels
       
     </span>
   </a>
@@ -1570,6 +1611,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#keep-square-pixels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keep square pixels
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#choose-the-colors" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1731,16 +1783,45 @@ independently of the axis scale:</p>
   unset edge resolves to index space, which starts at 0. Otherwise the series
   draws nothing, reports no data range in that dimension, and logs a warning.</li>
 </ul>
+<h2 id="keep-square-pixels">Keep square pixels<a class="headerlink" href="#keep-square-pixels" title="Permanent link">&para;</a></h2>
+<p>An image in spatial coordinates, such as a microscope scan, needs one data
+unit equally long on both axes. Lock the y axis to the x axis with
+<a href="../../api/classQAccelPlot_1_1Axis/#property-aspectaxis-12"><code>aspectAxis</code></a>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Plot</span> <span class="p">{</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="kd">id: plot</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="k">xAxis:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Axis</span> <span class="p">{</span> <span class="k">viewportMin:</span> <span class="mi">0</span><span class="p">;</span> <span class="k">viewportMax:</span> <span class="mi">4</span> <span class="p">}</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="k">yAxis:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Axis</span> <span class="p">{</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>        <span class="k">viewportMin:</span> <span class="mi">0</span><span class="p">;</span> <span class="k">viewportMax:</span> <span class="mi">2</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>        <span class="k">aspectAxis:</span> <span class="nx">plot</span><span class="p">.</span><span class="nx">xAxis</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="p">}</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">HeatmapSeries</span> <span class="p">{</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>        <span class="k">xAxis:</span> <span class="nx">plot</span><span class="p">.</span><span class="nx">xAxis</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>        <span class="k">yAxis:</span> <span class="nx">plot</span><span class="p">.</span><span class="nx">yAxis</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>        <span class="c1">// A 4 x 2 µm scan; 512 x 256 cells are square.</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>        <span class="k">xMin:</span> <span class="mi">0</span><span class="p">;</span> <span class="k">xMax:</span> <span class="mi">4</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>        <span class="k">yMin:</span> <span class="mi">0</span><span class="p">;</span> <span class="k">yMax:</span> <span class="mi">2</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>    <span class="p">}</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="p">}</span>
+</code></pre></div>
+<ul>
+<li>Cells are square only when the grid has as many columns per data unit as
+  rows: 512 columns over 4 µm and 256 rows over 2 µm.</li>
+<li>For an image stored top row first, reverse the y axis by setting
+  <code>viewportMin</code> above <code>viewportMax</code>. The lock keeps that direction.</li>
+</ul>
+<p>For how the plot keeps the ratio while zooming, resizing, and rescaling, see
+<a href="../aspect-ratio/">Aspect ratio lock</a>.</p>
 <h2 id="choose-the-colors">Choose the colors<a class="headerlink" href="#choose-the-colors" title="Permanent link">&para;</a></h2>
 <p>The series starts with its own Viridis <code>Colormap</code>, with the value range
 resolved from the data. Change it in place, or assign a shared one:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">HeatmapSeries</span> <span class="p">{</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">colormap:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Colormap</span> <span class="p">{</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>        <span class="k">preset:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Colormap</span><span class="p">.</span><span class="nx">Inferno</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>        <span class="k">min:</span> <span class="o">-</span><span class="mi">1</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>        <span class="k">max:</span> <span class="mi">1</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="p">}</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">HeatmapSeries</span> <span class="p">{</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="k">colormap:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Colormap</span> <span class="p">{</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>        <span class="k">preset:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Colormap</span><span class="p">.</span><span class="nx">Inferno</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>        <span class="k">min:</span> <span class="o">-</span><span class="mi">1</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>        <span class="k">max:</span> <span class="mi">1</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="p">}</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="p">}</span>
 </code></pre></div>
 <p>The colormap works as for <a href="../point-clouds/#color-points-by-value">point clouds</a>:
 presets, <code>reversed</code>, custom <code>stops</code>, fixed or data-resolved <code>min</code> and <code>max</code>,
@@ -1756,11 +1837,11 @@ colormap, neither do values at or below zero or subnormal values.</p>
 <h2 id="show-a-color-bar">Show a color bar<a class="headerlink" href="#show-a-color-bar" title="Permanent link">&para;</a></h2>
 <p>A <a href="../../api/classQAccelPlot_1_1ColorBar/"><code>ColorBar</code></a> keys a heatmap as it keys a point cloud; see
 <a href="../point-clouds/#show-a-color-bar">Show a color bar</a>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">ColorBar</span> <span class="p">{</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="k">series:</span> <span class="nx">heatmap</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="k">label.text:</span> <span class="s2">"Amplitude"</span>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    <span class="k">interactive:</span> <span class="kc">true</span>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">ColorBar</span> <span class="p">{</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="k">series:</span> <span class="nx">heatmap</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="k">label.text:</span> <span class="s2">"Amplitude"</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="k">interactive:</span> <span class="kc">true</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="p">}</span>
 </code></pre></div>
 <p>A heatmap has no legend entry: the color bar is its key. A histogram of the
 values can key it instead; see
@@ -1771,11 +1852,11 @@ cursor in every mode. Its row has the cell center (geometric under <code>Log</co
 spacing) as <code>dataPointX</code> and <code>dataPointY</code>, the value as <code>dataPointValue</code> and
 <code>valueText</code>, and <code>row * columns + column</code> as <code>dataPointIndex</code>.
 <code>InspectionTooltip</code> shows the center and the value:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">PlotInspector</span> <span class="p">{</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="k">plot:</span> <span class="nx">plot</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">InspectionTooltip</span> <span class="p">{}</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">PlotInspector</span> <span class="p">{</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="k">plot:</span> <span class="nx">plot</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">InspectionTooltip</span> <span class="p">{}</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="p">}</span>
 </code></pre></div>
 <p>A cell with a non-finite value is still a match. In code,
 <code>inspection.dataPointAtPosition()</code> returns the same data point for a
@@ -1787,8 +1868,8 @@ cell's record, whose <code>fields</code> are <code>x</code> and <code>y</code> (
 matches a cell.</p>
 <h2 id="set-data-from-c">Set data from C++<a class="headerlink" href="#set-data-from-c" title="Permanent link">&para;</a></h2>
 <p><code>setValues()</code> replaces the values and the shape together:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1">// columns * rows doubles, row by row.</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">heatmap</span><span class="o">-&gt;</span><span class="n">setValues</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">values</span><span class="p">),</span><span class="w"> </span><span class="n">columns</span><span class="p">,</span><span class="w"> </span><span class="n">rows</span><span class="p">);</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1">// columns * rows doubles, row by row.</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">heatmap</span><span class="o">-&gt;</span><span class="n">setValues</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">values</span><span class="p">),</span><span class="w"> </span><span class="n">columns</span><span class="p">,</span><span class="w"> </span><span class="n">rows</span><span class="p">);</span>
 </code></pre></div>
 <p><code>setValuesF()</code> takes a <code>std::vector&lt;float&gt;</code> instead. From a worker thread,
 <code>postValues()</code> and <code>postValuesF()</code> take the same arguments and queue the

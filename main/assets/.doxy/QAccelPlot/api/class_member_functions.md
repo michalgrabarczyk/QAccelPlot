@@ -7,6 +7,8 @@
 
 * **Axis** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **addDataRangeSource** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
+* **aspectAxis** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
+* **aspectRatio** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **autoRescale** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **autoRescaleToData** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **AxisLabel** ([**QAccelPlot::AxisLabel**](classQAccelPlot_1_1AxisLabel.md))
@@ -41,6 +43,7 @@
 * **appendAnimation** ([**QAccelPlot::DataTransition**](classQAccelPlot_1_1DataTransition.md))
 * **appendErrorData** ([**QAccelPlot::ErrorBarSeries**](classQAccelPlot_1_1ErrorBarSeries.md))
 * **applyShape** ([**QAccelPlot::HeatmapSeries**](classQAccelPlot_1_1HeatmapSeries.md))
+* **axes** ([**QAccelPlot::Internal::AspectLockGroup**](structQAccelPlot_1_1Internal_1_1AspectLockGroup.md))
 * **appendCategory** ([**QAccelPlot::Internal::CategoryList**](classQAccelPlot_1_1Internal_1_1CategoryList.md))
 * **assign** ([**QAccelPlot::Internal::CellValues**](classQAccelPlot_1_1Internal_1_1CellValues.md))
 * **at** ([**QAccelPlot::Internal::CellValues**](classQAccelPlot_1_1Internal_1_1CellValues.md), [**QAccelPlot::Internal::NumberView**](structQAccelPlot_1_1Internal_1_1NumberView.md), [**QAccelPlot::Internal::OverlayChildren**](classQAccelPlot_1_1Internal_1_1OverlayChildren.md), [**QAccelPlot::Internal::SeriesEffectList**](classQAccelPlot_1_1Internal_1_1SeriesEffectList.md))
@@ -63,6 +66,7 @@
 * **attachedAxes** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
 * **axesAreaColor** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
 * **axisDestroyed** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
+* **axisRangeChanged** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
 * **animateValues** ([**QAccelPlot::PointCloud**](classQAccelPlot_1_1PointCloud.md))
 * **acquire** ([**QAccelPlot::SeriesInspection**](classQAccelPlot_1_1SeriesInspection.md))
 * **animates** ([**QAccelPlot::TransitionRunner**](classQAccelPlot_1_1TransitionRunner.md))
@@ -232,7 +236,6 @@
 
 ## d
 
-* **dataFitRange** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **dataMax** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **dataMin** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **defaultLabelRotation** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
@@ -691,6 +694,7 @@
 * **pixelToDataX** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
 * **pixelToDataY** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
 * **plotAreaColor** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
+* **plotLength** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
 * **pointer** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
 * **PointCloud** ([**QAccelPlot::PointCloud**](classQAccelPlot_1_1PointCloud.md))
 * **pointAt** ([**QAccelPlot::PointCloud**](classQAccelPlot_1_1PointCloud.md))
@@ -805,6 +809,7 @@
 * **reportDataRangesChanged** ([**QAccelPlot::PlotSeries**](classQAccelPlot_1_1PlotSeries.md))
 * **resolvePlotRect** ([**QAccelPlot::PlotSeries**](classQAccelPlot_1_1PlotSeries.md))
 * **rectangleZoom** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
+* **refreshAspectLocks** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
 * **registerSeries** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
 * **rescaleAllAxes** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
 * **replaceDataPoints** ([**QAccelPlot::PointCloud**](classQAccelPlot_1_1PointCloud.md))
@@ -830,6 +835,8 @@
 
 ## s
 
+* **setAspectAxis** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
+* **setAspectRatio** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **setAutoRescale** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **setBaselineColor** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **setBaselinePadding** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
@@ -1074,6 +1081,7 @@
 * **setAxesAreaColor** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
 * **setPadding** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md), [**QAccelPlot::TextLabel**](classQAccelPlot_1_1TextLabel.md))
 * **setPlotAreaColor** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
+* **setViewportRanges** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
 * **setX2Axis** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
 * **setY2Axis** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
 * **spatialIndexReady** ([**QAccelPlot::PointCloud**](classQAccelPlot_1_1PointCloud.md))
@@ -1290,8 +1298,7 @@
 
 * **zoomScaleFactor** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md), [**QAccelPlot::ColorBar**](classQAccelPlot_1_1ColorBar.md))
 * **zoomRange** ([**QAccelPlot::ColorBar**](classQAccelPlot_1_1ColorBar.md))
-* **zoomAxis** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
-* **zoomAxisAtRatio** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
+* **zoomPlotAreaAtPosition** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
 * **zoomToRect** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
 
 

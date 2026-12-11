@@ -30,6 +30,8 @@
 
 | Type | Name |
 | ---: | :--- |
+| file | [**AspectLock.hpp**](AspectLock_8hpp.md) <br> |
+| file | [**DataFitRange.hpp**](DataFitRange_8hpp.md) <br> |
 | file | [**GlowStyle.hpp**](GlowStyle_8hpp.md) <br> |
 | file | [**ItemFade.hpp**](ItemFade_8hpp.md) <br> |
 | file | [**MaxTextureSize.hpp**](MaxTextureSize_8hpp.md) <br> |

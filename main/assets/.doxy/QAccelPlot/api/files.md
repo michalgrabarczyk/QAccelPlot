@@ -74,6 +74,8 @@ Here is a list of all files with brief descriptions:
                 * **file** [**SelectionTool.hpp**](SelectionTool_8hpp.md)     
                 * **file** [**SeriesInspection.hpp**](SeriesInspection_8hpp.md)     
             * **dir** [**internal**](dir_78f1acf6f1aae410b1e370fefb18a5f4.md)     
+                * **file** [**AspectLock.hpp**](AspectLock_8hpp.md)     
+                * **file** [**DataFitRange.hpp**](DataFitRange_8hpp.md)     
                 * **file** [**GlowStyle.hpp**](GlowStyle_8hpp.md)     
                 * **file** [**ItemFade.hpp**](ItemFade_8hpp.md)     
                 * **file** [**MaxTextureSize.hpp**](MaxTextureSize_8hpp.md)     

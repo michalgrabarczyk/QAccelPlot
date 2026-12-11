@@ -5,7 +5,12 @@
 
 ## a
 
+* **AspectLinkStatus** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **allocateRecordVertices** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
+* **aspectLinkStatus** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
+* **aspectLinkWarning** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
+* **aspectLockGroupOf** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
+* **aspectLockGroups** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **assignNonNegative** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **axisLabelCenter** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **appendEnvelopeSamples** ([**QAccelPlot::LineCurveGapFilter**](namespaceQAccelPlot_1_1LineCurveGapFilter.md))
@@ -21,12 +26,14 @@
 * **compareGlowStyles** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **compareItemFades** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **compareItemTrails** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
+* **containLockedRanges** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **createRecordNode** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **createNode** ([**QAccelPlot::LineStroke**](namespaceQAccelPlot_1_1LineStroke.md))
 
 
 ## d
 
+* **dataFitRange** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **dataTextureHeight** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **dataTextureItemCapacity** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **dataTextureUploadTotals** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
@@ -78,6 +85,8 @@
 * **kFadeCurveSamples** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **kFadeGroupCount** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **kFadeStartSamples** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
+* **kLogScaleMinPositiveValue** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
+* **kLogScaleRangeFactor** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **kMaxDataTextureWidth** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **kTrailEasingSamples** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **keptItemsChanged** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))

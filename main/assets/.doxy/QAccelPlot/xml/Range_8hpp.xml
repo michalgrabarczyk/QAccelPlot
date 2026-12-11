@@ -8,6 +8,8 @@
     <includedby refid="Axis_8hpp" local="yes">QAccelPlot/src/QAccelPlot/axis/Axis.hpp</includedby>
     <includedby refid="RangeGesture_8hpp" local="yes">QAccelPlot/src/QAccelPlot/axis/internal/RangeGesture.hpp</includedby>
     <includedby refid="GradientCoordinates_8hpp" local="yes">QAccelPlot/src/QAccelPlot/effects/internal/GradientCoordinates.hpp</includedby>
+    <includedby refid="AspectLock_8hpp" local="yes">QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp</includedby>
+    <includedby refid="DataFitRange_8hpp" local="yes">QAccelPlot/src/QAccelPlot/internal/DataFitRange.hpp</includedby>
     <includedby refid="BandSeries_8hpp" local="yes">QAccelPlot/src/QAccelPlot/series/BandSeries.hpp</includedby>
     <includedby refid="ColormappedSeries_8hpp" local="yes">QAccelPlot/src/QAccelPlot/series/ColormappedSeries.hpp</includedby>
     <includedby refid="DataPointStore_8hpp" local="yes">QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp</includedby>

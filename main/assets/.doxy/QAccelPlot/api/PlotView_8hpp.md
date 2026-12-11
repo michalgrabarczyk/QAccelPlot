@@ -26,8 +26,10 @@
 * `#include "QAccelPlot/series/PlotSeries.hpp"`
 * `#include "QAccelPlot/theme/ColorPalette.hpp"`
 * `#include <QColor>`
+* `#include <QHash>`
 * `#include <QKeyEvent>`
 * `#include <QPointF>`
+* `#include <QPointer>`
 * `#include <QQmlListProperty>`
 * `#include <QQuickItem>`
 * `#include <QRectF>`

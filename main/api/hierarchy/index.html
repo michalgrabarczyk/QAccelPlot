@@ -452,6 +452,8 @@
       
         
       
+        
+      
     
     
     
@@ -633,6 +635,34 @@
     
   
     Multiple axes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbook/aspect-ratio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aspect ratio lock
   
 
     
@@ -1501,6 +1531,7 @@
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1InspectionRecord/"><strong>QAccelPlot::InspectionRecord</strong></a> <em>A native record of a series that is not a plain XY series, such as a bar, rectangle, or band.</em> </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1InspectionRow/"><strong>QAccelPlot::InspectionRow</strong></a> <em>Inspection result of one series, as shown by one row of an</em> <code>InspectionRowModel</code> <em>.</em></li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1InspectionSummary/"><strong>QAccelPlot::InspectionSummary</strong></a> <em>Data-point-weighted Y statistics over the valid data points inside a region.</em> </li>
+<li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1AspectLockGroup/"><strong>QAccelPlot::Internal::AspectLockGroup</strong></a> <em>An anchor axis and the perpendicular axes locked to it.</em> </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1AxisLabelLayoutParams/"><strong>QAccelPlot::Internal::AxisLabelLayoutParams</strong></a> <em>Inputs that place an axis label relative to the axis baseline.</em> </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1CategoryTable_1_1Entry/"><strong>QAccelPlot::Internal::CategoryTable::Entry</strong></a> <em>One category: the value data points carry, an optional name, and an optional color.</em> </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1DataTextureUploadTotals/"><strong>QAccelPlot::Internal::DataTextureUploadTotals</strong></a> <em>How many data textures were uploaded since the last reset, and how many bytes they held.</em> </li>
@@ -1522,6 +1553,7 @@
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1ItemOpacityUniforms/"><strong>QAccelPlot::Internal::ItemOpacityUniforms</strong></a> <em>The std140 uniform members that shaders/item_opacity.glsl reads, at a 16-byte aligned offset.</em> </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1ItemTiming/"><strong>QAccelPlot::Internal::ItemTiming</strong></a> <em>The timing of the items of one group, as shares of the transition duration.</em> </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1ItemTrail/"><strong>QAccelPlot::Internal::ItemTrail</strong></a> <em>How the shaders fade the oldest items under a</em> <code>FadeTrail</code> <em>effect.</em></li>
+<li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1LockedRange/"><strong>QAccelPlot::Internal::LockedRange</strong></a> <em>A viewport range of a locked axis with the pixel length it is drawn on.</em> </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1LogGradientMapping/"><strong>QAccelPlot::Internal::LogGradientMapping</strong></a> <em>Converts an interpolated x = log10(value / reference) to the palette coordinate scale * (10^x - 1) + offset.</em> </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1NumberView/"><strong>QAccelPlot::Internal::NumberView</strong></a> <em>Read-only strided view over numbers stored as doubles or as floats; at most one pointer is set.</em> </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1OpacitySegment/"><strong>QAccelPlot::Internal::OpacitySegment</strong></a> <em>One animation of item opacity, on the timeline of an item.</em> </li>
@@ -1538,6 +1570,7 @@
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1TransitionSlots/"><strong>QAccelPlot::Internal::TransitionSlots</strong></a> <em>Slots a data change animates.</em> </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1TransitionStep/"><strong>QAccelPlot::Internal::TransitionStep</strong></a> <em>The state of one slot's transition at the frame.</em> </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1UnitPrefix/"><strong>QAccelPlot::Internal::UnitPrefix</strong></a> <em>An SI unit prefix: its output symbol and its power of ten.</em> </li>
+<li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1ViewportRequest/"><strong>QAccelPlot::Internal::ViewportRequest</strong></a> <em>A viewport range to set on an axis.</em> </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1LegendEntry/"><strong>QAccelPlot::LegendEntry</strong></a> <em>How a legend draws one row of a series: its label, symbol, color, line, and marker.</em> </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1LineCurveRenderParams/"><strong>QAccelPlot::LineCurveRenderParams</strong></a> <em>Input parameters for</em> <a href="../classQAccelPlot_1_1LineCurveLineRenderer/#function-paint"><em><strong>LineCurveLineRenderer::paint()</strong></em></a> <em>, assembled on the main thread.</em></li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1LineStroke_1_1Uniforms/"><strong>QAccelPlot::LineStroke::Uniforms</strong></a> <a href="../structQAccelPlot_1_1LineStroke_1_1Uniforms/"><em><strong>Uniforms</strong></em></a> <em>of a line material that do not depend on its shader variant.</em></li>

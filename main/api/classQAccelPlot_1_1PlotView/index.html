@@ -448,6 +448,8 @@
       
         
       
+        
+      
     
     
     
@@ -629,6 +631,34 @@
     
   
     Multiple axes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbook/aspect-ratio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aspect ratio lock
   
 
     
@@ -2410,7 +2440,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">Q_INVOKABLE void</td>
-<td style="text-align: left;"><a href="#function-rescaleallaxes"><strong>rescaleAllAxes</strong></a> () <br><em>Calls</em> <code>Axis::rescaleToData()</code> <em>on all attached axes.</em></td>
+<td style="text-align: left;"><a href="#function-rescaleallaxes"><strong>rescaleAllAxes</strong></a> () <br><em>Rescales all attached axes to their data, as</em> <code>Axis::rescaleToData()</code> <em>does.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">QList&lt; <a href="../classQAccelPlot_1_1PlotSeries/"><strong>PlotSeries</strong></a> * &gt;</td>
@@ -2462,7 +2492,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">Q_INVOKABLE bool</td>
-<td style="text-align: left;"><a href="#function-zoomtorect"><strong>zoomToRect</strong></a> (const QRectF &amp; rect) <br><em>Zooms all attached axes to an item-local pixel rectangle and returns whether it was applied. Normalizes and clips the rectangle to plotRect; rejects selections smaller than rectangleZoom.minimumSize or ranges that are nonfinite, collapsed, or nonpositive on logarithmic axes. Does not require enabled.</em></td>
+<td style="text-align: left;"><a href="#function-zoomtorect"><strong>zoomToRect</strong></a> (const QRectF &amp; rect) <br><em>Zooms all attached axes to an item-local pixel rectangle and returns whether it was applied. Normalizes and clips the rectangle to plotRect; rejects selections smaller than rectangleZoom.minimumSize or ranges that are nonfinite, collapsed, or nonpositive on logarithmic axes. Does not require enabled. Axes with an aspect lock are widened around the center of the rectangle until the ratio holds, so the whole rectangle stays visible. Updates each viewport range once.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;"></td>
@@ -2763,9 +2793,10 @@
 <hr>
 
 <h3 id="function-rescaleallaxes">function rescaleAllAxes<a class="headerlink" href="#function-rescaleallaxes" title="Permanent link">&para;</a></h3>
-<p><em>Calls</em> <code>Axis::rescaleToData()</code> <em>on all attached axes.</em>
+<p><em>Rescales all attached axes to their data, as</em> <code>Axis::rescaleToData()</code> <em>does.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a><span class="n">Q_INVOKABLE</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PlotView</span><span class="o">::</span><span class="n">rescaleAllAxes</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
 </code></pre></div></p>
+<p>Fits every axis first, then widens the ranges of aspect-locked axes until the ratio holds, so each viewport range is updated once. </p>
 <hr>
 
 <h3 id="function-series-22">function series<a class="headerlink" href="#function-series-22" title="Permanent link">&para;</a></h3>
@@ -2855,7 +2886,7 @@
 <hr>
 
 <h3 id="function-zoomtorect">function zoomToRect<a class="headerlink" href="#function-zoomtorect" title="Permanent link">&para;</a></h3>
-<p><em>Zooms all attached axes to an item-local pixel rectangle and returns whether it was applied. Normalizes and clips the rectangle to plotRect; rejects selections smaller than rectangleZoom.minimumSize or ranges that are nonfinite, collapsed, or nonpositive on logarithmic axes. Does not require enabled.</em> 
+<p><em>Zooms all attached axes to an item-local pixel rectangle and returns whether it was applied. Normalizes and clips the rectangle to plotRect; rejects selections smaller than rectangleZoom.minimumSize or ranges that are nonfinite, collapsed, or nonpositive on logarithmic axes. Does not require enabled. Axes with an aspect lock are widened around the center of the rectangle until the ratio holds, so the whole rectangle stays visible. Updates each viewport range once.</em> 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-58-1" name="__codelineno-58-1" href="#__codelineno-58-1"></a><span class="n">Q_INVOKABLE</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PlotView</span><span class="o">::</span><span class="n">zoomToRect</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-58-2" name="__codelineno-58-2" href="#__codelineno-58-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QRectF</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">rect</span>
 <a id="__codelineno-58-3" name="__codelineno-58-3" href="#__codelineno-58-3"></a><span class="p">)</span><span class="w"> </span>

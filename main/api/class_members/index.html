@@ -448,6 +448,8 @@
       
         
       
+        
+      
     
     
     
@@ -629,6 +631,34 @@
     
   
     Multiple axes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbook/aspect-ratio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aspect ratio lock
   
 
     
@@ -1734,6 +1764,10 @@
 <ul>
 <li><strong>Axis</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>)</li>
 <li><strong>addDataRangeSource</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>)</li>
+<li><strong>aspectAxis</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>)</li>
+<li><strong>aspectAxis_</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>)</li>
+<li><strong>aspectRatio</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>)</li>
+<li><strong>aspectRatio_</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>)</li>
 <li><strong>autoRescale</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>)</li>
 <li><strong>autoRescaleToData</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>)</li>
 <li><strong>autoRescale_</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>)</li>
@@ -1779,6 +1813,8 @@
 <li><strong>appendAnimation</strong> (<a href="../classQAccelPlot_1_1DataTransition/"><strong>QAccelPlot::DataTransition</strong></a>)</li>
 <li><strong>appendErrorData</strong> (<a href="../classQAccelPlot_1_1ErrorBarSeries/"><strong>QAccelPlot::ErrorBarSeries</strong></a>)</li>
 <li><strong>applyShape</strong> (<a href="../classQAccelPlot_1_1HeatmapSeries/"><strong>QAccelPlot::HeatmapSeries</strong></a>)</li>
+<li><strong>anchor</strong> (<a href="../structQAccelPlot_1_1Internal_1_1AspectLockGroup/"><strong>QAccelPlot::Internal::AspectLockGroup</strong></a>)</li>
+<li><strong>axes</strong> (<a href="../structQAccelPlot_1_1Internal_1_1AspectLockGroup/"><strong>QAccelPlot::Internal::AspectLockGroup</strong></a>)</li>
 <li><strong>alongFraction</strong> (<a href="../structQAccelPlot_1_1Internal_1_1AxisLabelLayoutParams/"><strong>QAccelPlot::Internal::AxisLabelLayoutParams</strong></a>)</li>
 <li><strong>appendCategory</strong> (<a href="../classQAccelPlot_1_1Internal_1_1CategoryList/"><strong>QAccelPlot::Internal::CategoryList</strong></a>)</li>
 <li><strong>assign</strong> (<a href="../classQAccelPlot_1_1Internal_1_1CellValues/"><strong>QAccelPlot::Internal::CellValues</strong></a>)</li>
@@ -1790,6 +1826,7 @@
 <li><strong>appended</strong> (<a href="../classQAccelPlot_1_1Internal_1_1SourceInspection/"><strong>QAccelPlot::Internal::SourceInspection</strong></a>)</li>
 <li><strong>advance</strong> (<a href="../classQAccelPlot_1_1Internal_1_1StoreTransition/"><strong>QAccelPlot::Internal::StoreTransition</strong></a>, <a href="../classQAccelPlot_1_1TransitionRunner/"><strong>QAccelPlot::TransitionRunner</strong></a>)</li>
 <li><strong>any</strong> (<a href="../structQAccelPlot_1_1Internal_1_1TransitionSlots/"><strong>QAccelPlot::Internal::TransitionSlots</strong></a>)</li>
+<li><strong>axis</strong> (<a href="../structQAccelPlot_1_1Internal_1_1ViewportRequest/"><strong>QAccelPlot::Internal::ViewportRequest</strong></a>, <a href="../structQAccelPlot_1_1GridNode_1_1GridLineCollectionParams/"><strong>QAccelPlot::GridNode::GridLineCollectionParams</strong></a>)</li>
 <li><strong>antialiasingFeather</strong> (<a href="../classQAccelPlot_1_1LineCurve/"><strong>QAccelPlot::LineCurve</strong></a>, <a href="../structQAccelPlot_1_1LineCurveRenderParams/"><strong>QAccelPlot::LineCurveRenderParams</strong></a>, <a href="../classQAccelPlot_1_1LineMaterial/"><strong>QAccelPlot::LineMaterial</strong></a>, <a href="../structQAccelPlot_1_1LineStroke_1_1Uniforms/"><strong>QAccelPlot::LineStroke::Uniforms</strong></a>, <a href="../classQAccelPlot_1_1PointCloud/"><strong>QAccelPlot::PointCloud</strong></a>, <a href="../classQAccelPlot_1_1PointCloudMaterial/"><strong>QAccelPlot::PointCloudMaterial</strong></a>, <a href="../structQAccelPlot_1_1PointCurveRenderParams/"><strong>QAccelPlot::PointCurveRenderParams</strong></a>, <a href="../classQAccelPlot_1_1PointMaterial/"><strong>QAccelPlot::PointMaterial</strong></a>)</li>
 <li><strong>antialiasingFeather_</strong> (<a href="../classQAccelPlot_1_1LineCurve/"><strong>QAccelPlot::LineCurve</strong></a>, <a href="../classQAccelPlot_1_1PointCloud/"><strong>QAccelPlot::PointCloud</strong></a>)</li>
 <li><strong>applyFloatArray</strong> (<a href="../classQAccelPlot_1_1LineCurve/"><strong>QAccelPlot::LineCurve</strong></a>)</li>
@@ -1804,17 +1841,19 @@
 <li><strong>animating_</strong> (<a href="../classQAccelPlot_1_1PlotSeries/"><strong>QAccelPlot::PlotSeries</strong></a>)</li>
 <li><strong>appendDataPoint</strong> (<a href="../classQAccelPlot_1_1PlotSeries/"><strong>QAccelPlot::PlotSeries</strong></a>)</li>
 <li><strong>appendExtraAxis</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
+<li><strong>aspectContainScheduled_</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
+<li><strong>aspectLinkStatus_</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
 <li><strong>attachedAxes</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
 <li><strong>axesAreaColor</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
 <li><strong>axesAreaColor_</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
 <li><strong>axisDestroyed</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
+<li><strong>axisRangeChanged</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
 <li><strong>animateValues</strong> (<a href="../classQAccelPlot_1_1PointCloud/"><strong>QAccelPlot::PointCloud</strong></a>)</li>
 <li><strong>acquire</strong> (<a href="../classQAccelPlot_1_1SeriesInspection/"><strong>QAccelPlot::SeriesInspection</strong></a>)</li>
 <li><strong>animates</strong> (<a href="../classQAccelPlot_1_1TransitionRunner/"><strong>QAccelPlot::TransitionRunner</strong></a>)</li>
 <li><strong>allowedPrefixes</strong> (<a href="../classQAccelPlot_1_1UnitTickLabelFormatter/"><strong>QAccelPlot::UnitTickLabelFormatter</strong></a>)</li>
 <li><strong>allowedPrefixes_</strong> (<a href="../classQAccelPlot_1_1UnitTickLabelFormatter/"><strong>QAccelPlot::UnitTickLabelFormatter</strong></a>)</li>
 <li><strong>applyAllowedPrefixes</strong> (<a href="../classQAccelPlot_1_1UnitTickLabelFormatter/"><strong>QAccelPlot::UnitTickLabelFormatter</strong></a>)</li>
-<li><strong>axis</strong> (<a href="../structQAccelPlot_1_1GridNode_1_1GridLineCollectionParams/"><strong>QAccelPlot::GridNode::GridLineCollectionParams</strong></a>)</li>
 <li><strong>a</strong> (<a href="../structQAccelPlot_1_1Internal_1_1RectVertexCache_1_1Vertex/"><strong>QAccelPlot::Internal::RectVertexCache::Vertex</strong></a>)</li>
 </ul>
 <h2 id="b">b<a class="headerlink" href="#b" title="Permanent link">&para;</a></h2>
@@ -2061,7 +2100,6 @@
 </ul>
 <h2 id="d">d<a class="headerlink" href="#d" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>dataFitRange</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>)</li>
 <li><strong>dataMax</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>)</li>
 <li><strong>dataMax_</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>)</li>
 <li><strong>dataMin</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>)</li>
@@ -2545,7 +2583,7 @@
 <li><strong>logScaleX</strong> (<a href="../classQAccelPlot_1_1DataTextureMaterial/"><strong>QAccelPlot::DataTextureMaterial</strong></a>, <a href="../structQAccelPlot_1_1Internal_1_1RectUbo/"><strong>QAccelPlot::Internal::RectUbo</strong></a>, <a href="../structQAccelPlot_1_1LineCurveRenderParams/"><strong>QAccelPlot::LineCurveRenderParams</strong></a>, <a href="../structQAccelPlot_1_1LineStroke_1_1Uniforms/"><strong>QAccelPlot::LineStroke::Uniforms</strong></a>, <a href="../classQAccelPlot_1_1PlotSeries/"><strong>QAccelPlot::PlotSeries</strong></a>, <a href="../structQAccelPlot_1_1PointCurveRenderParams/"><strong>QAccelPlot::PointCurveRenderParams</strong></a>, <a href="../structQAccelPlot_1_1BandEdgeRenderer_1_1ArcLengthScale/"><strong>QAccelPlot::BandEdgeRenderer::ArcLengthScale</strong></a>, <a href="../structQAccelPlot_1_1LineCurveLineRenderer_1_1FillSampleCache/"><strong>QAccelPlot::LineCurveLineRenderer::FillSampleCache</strong></a>, <a href="../structQAccelPlot_1_1RectangleSeries_1_1HitTestInputs/"><strong>QAccelPlot::RectangleSeries::HitTestInputs</strong></a>)</li>
 <li><strong>logScaleY</strong> (<a href="../classQAccelPlot_1_1DataTextureMaterial/"><strong>QAccelPlot::DataTextureMaterial</strong></a>, <a href="../structQAccelPlot_1_1Internal_1_1RectUbo/"><strong>QAccelPlot::Internal::RectUbo</strong></a>, <a href="../structQAccelPlot_1_1LineCurveRenderParams/"><strong>QAccelPlot::LineCurveRenderParams</strong></a>, <a href="../structQAccelPlot_1_1LineStroke_1_1Uniforms/"><strong>QAccelPlot::LineStroke::Uniforms</strong></a>, <a href="../classQAccelPlot_1_1PlotSeries/"><strong>QAccelPlot::PlotSeries</strong></a>, <a href="../structQAccelPlot_1_1PointCurveRenderParams/"><strong>QAccelPlot::PointCurveRenderParams</strong></a>, <a href="../structQAccelPlot_1_1BandEdgeRenderer_1_1ArcLengthScale/"><strong>QAccelPlot::BandEdgeRenderer::ArcLengthScale</strong></a>, <a href="../structQAccelPlot_1_1LineCurveLineRenderer_1_1FillSampleCache/"><strong>QAccelPlot::LineCurveLineRenderer::FillSampleCache</strong></a>, <a href="../structQAccelPlot_1_1RectangleSeries_1_1HitTestInputs/"><strong>QAccelPlot::RectangleSeries::HitTestInputs</strong></a>)</li>
 <li><strong>loading_</strong> (<a href="../classQAccelPlot_1_1DataTransition/"><strong>QAccelPlot::DataTransition</strong></a>, <a href="../classQAccelPlot_1_1Internal_1_1SeriesEffectList/"><strong>QAccelPlot::Internal::SeriesEffectList</strong></a>)</li>
-<li><strong>length</strong> (<a href="../classQAccelPlot_1_1FadeTrail/"><strong>QAccelPlot::FadeTrail</strong></a>, <a href="../structQAccelPlot_1_1Internal_1_1ItemFadeGroup/"><strong>QAccelPlot::Internal::ItemFadeGroup</strong></a>, <a href="../structQAccelPlot_1_1Internal_1_1ItemTiming/"><strong>QAccelPlot::Internal::ItemTiming</strong></a>, <a href="../structQAccelPlot_1_1Internal_1_1ItemTrail/"><strong>QAccelPlot::Internal::ItemTrail</strong></a>, <a href="../classQAccelPlot_1_1Internal_1_1OpacityTimeline/"><strong>QAccelPlot::Internal::OpacityTimeline</strong></a>)</li>
+<li><strong>length</strong> (<a href="../classQAccelPlot_1_1FadeTrail/"><strong>QAccelPlot::FadeTrail</strong></a>, <a href="../structQAccelPlot_1_1Internal_1_1ItemFadeGroup/"><strong>QAccelPlot::Internal::ItemFadeGroup</strong></a>, <a href="../structQAccelPlot_1_1Internal_1_1ItemTiming/"><strong>QAccelPlot::Internal::ItemTiming</strong></a>, <a href="../structQAccelPlot_1_1Internal_1_1ItemTrail/"><strong>QAccelPlot::Internal::ItemTrail</strong></a>, <a href="../structQAccelPlot_1_1Internal_1_1LockedRange/"><strong>QAccelPlot::Internal::LockedRange</strong></a>, <a href="../classQAccelPlot_1_1Internal_1_1OpacityTimeline/"><strong>QAccelPlot::Internal::OpacityTimeline</strong></a>)</li>
 <li><strong>length_</strong> (<a href="../classQAccelPlot_1_1FadeTrail/"><strong>QAccelPlot::FadeTrail</strong></a>, <a href="../classQAccelPlot_1_1Internal_1_1OpacityTimeline/"><strong>QAccelPlot::Internal::OpacityTimeline</strong></a>)</li>
 <li><strong>logGradient</strong> (<a href="../classQAccelPlot_1_1GradientFillMaterial/"><strong>QAccelPlot::GradientFillMaterial</strong></a>)</li>
 <li><strong>logGradientOffset</strong> (<a href="../classQAccelPlot_1_1GradientFillMaterial/"><strong>QAccelPlot::GradientFillMaterial</strong></a>)</li>
@@ -2612,6 +2650,7 @@
 <li><strong>maximumText</strong> (<a href="../structQAccelPlot_1_1InspectionRow/"><strong>QAccelPlot::InspectionRow</strong></a>)</li>
 <li><strong>meanText</strong> (<a href="../structQAccelPlot_1_1InspectionRow/"><strong>QAccelPlot::InspectionRow</strong></a>)</li>
 <li><strong>minimumText</strong> (<a href="../structQAccelPlot_1_1InspectionRow/"><strong>QAccelPlot::InspectionRow</strong></a>)</li>
+<li><strong>members</strong> (<a href="../structQAccelPlot_1_1Internal_1_1AspectLockGroup/"><strong>QAccelPlot::Internal::AspectLockGroup</strong></a>)</li>
 <li><strong>Mode</strong> (<a href="../structQAccelPlot_1_1Internal_1_1HeatmapShaderMapping/"><strong>QAccelPlot::Internal::HeatmapShaderMapping</strong></a>, <a href="../classQAccelPlot_1_1PlotInspector/"><strong>QAccelPlot::PlotInspector</strong></a>, <a href="../classQAccelPlot_1_1SelectionTool/"><strong>QAccelPlot::SelectionTool</strong></a>)</li>
 <li><strong>mode</strong> (<a href="../structQAccelPlot_1_1Internal_1_1HeatmapShaderMapping/"><strong>QAccelPlot::Internal::HeatmapShaderMapping</strong></a>, <a href="../classQAccelPlot_1_1PlotInspector/"><strong>QAccelPlot::PlotInspector</strong></a>, <a href="../classQAccelPlot_1_1SelectionTool/"><strong>QAccelPlot::SelectionTool</strong></a>)</li>
 <li><strong>modified</strong> (<a href="../classQAccelPlot_1_1Internal_1_1InspectionCache/"><strong>QAccelPlot::Internal::InspectionCache</strong></a>, <a href="../classQAccelPlot_1_1Internal_1_1SourceInspection/"><strong>QAccelPlot::Internal::SourceInspection</strong></a>)</li>
@@ -2820,10 +2859,12 @@
 <li><strong>PlotView</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
 <li><strong>padding_</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>, <a href="../classQAccelPlot_1_1TextLabel/"><strong>QAccelPlot::TextLabel</strong></a>)</li>
 <li><strong>panAxis</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
+<li><strong>pendingAspectAxes_</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
 <li><strong>pixelToDataX</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
 <li><strong>pixelToDataY</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
 <li><strong>plotAreaColor</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
 <li><strong>plotAreaColor_</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
+<li><strong>plotLength</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
 <li><strong>pointer</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
 <li><strong>pointer_</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
 <li><strong>PointCloud</strong> (<a href="../classQAccelPlot_1_1PointCloud/"><strong>QAccelPlot::PointCloud</strong></a>)</li>
@@ -2880,7 +2921,7 @@
 <li><strong>resolvedStops_</strong> (<a href="../classQAccelPlot_1_1Colormap/"><strong>QAccelPlot::Colormap</strong></a>)</li>
 <li><strong>reversed</strong> (<a href="../classQAccelPlot_1_1Colormap/"><strong>QAccelPlot::Colormap</strong></a>)</li>
 <li><strong>reversed_</strong> (<a href="../classQAccelPlot_1_1Colormap/"><strong>QAccelPlot::Colormap</strong></a>)</li>
-<li><strong>range</strong> (<a href="../classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange/"><strong>QAccelPlot::ColormappedSeries::ColorValueRange</strong></a>, <a href="../structQAccelPlot_1_1Internal_1_1GrowRange/"><strong>QAccelPlot::Internal::GrowRange</strong></a>, <a href="../structQAccelPlot_1_1Internal_1_1ItemFadeGroupUniforms/"><strong>QAccelPlot::Internal::ItemFadeGroupUniforms</strong></a>, <a href="../classQAccelPlot_1_1RangeAccumulator/"><strong>QAccelPlot::RangeAccumulator</strong></a>)</li>
+<li><strong>range</strong> (<a href="../classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange/"><strong>QAccelPlot::ColormappedSeries::ColorValueRange</strong></a>, <a href="../structQAccelPlot_1_1Internal_1_1GrowRange/"><strong>QAccelPlot::Internal::GrowRange</strong></a>, <a href="../structQAccelPlot_1_1Internal_1_1ItemFadeGroupUniforms/"><strong>QAccelPlot::Internal::ItemFadeGroupUniforms</strong></a>, <a href="../structQAccelPlot_1_1Internal_1_1LockedRange/"><strong>QAccelPlot::Internal::LockedRange</strong></a>, <a href="../structQAccelPlot_1_1Internal_1_1ViewportRequest/"><strong>QAccelPlot::Internal::ViewportRequest</strong></a>, <a href="../classQAccelPlot_1_1RangeAccumulator/"><strong>QAccelPlot::RangeAccumulator</strong></a>)</li>
 <li><strong>reconnectColormapSignals</strong> (<a href="../classQAccelPlot_1_1ColormappedSeries/"><strong>QAccelPlot::ColormappedSeries</strong></a>, <a href="../classQAccelPlot_1_1GradientFill/"><strong>QAccelPlot::GradientFill</strong></a>, <a href="../classQAccelPlot_1_1GradientStroke/"><strong>QAccelPlot::GradientStroke</strong></a>)</li>
 <li><strong>refreshColorStops</strong> (<a href="../classQAccelPlot_1_1ColormappedSeries/"><strong>QAccelPlot::ColormappedSeries</strong></a>)</li>
 <li><strong>rangeRule</strong> (<a href="../structQAccelPlot_1_1DataPointStore_1_1Layout/"><strong>QAccelPlot::DataPointStore::Layout</strong></a>)</li>
@@ -2940,6 +2981,7 @@
 <li><strong>refreshNodes</strong> (<a href="../classQAccelPlot_1_1Internal_1_1InspectionIndex/"><strong>QAccelPlot::Internal::InspectionIndex</strong></a>)</li>
 <li><strong>reorder</strong> (<a href="../classQAccelPlot_1_1Internal_1_1InspectionIndex/"><strong>QAccelPlot::Internal::InspectionIndex</strong></a>)</li>
 <li><strong>right</strong> (<a href="../structQAccelPlot_1_1Internal_1_1InspectionNeighbors/"><strong>QAccelPlot::Internal::InspectionNeighbors</strong></a>, <a href="../structQAccelPlot_1_1CandlestickSeries_1_1PixelBox/"><strong>QAccelPlot::CandlestickSeries::PixelBox</strong></a>, <a href="../structQAccelPlot_1_1Internal_1_1InspectionIndex_1_1Node/"><strong>QAccelPlot::Internal::InspectionIndex::Node</strong></a>)</li>
+<li><strong>ratio</strong> (<a href="../structQAccelPlot_1_1Internal_1_1LockedRange/"><strong>QAccelPlot::Internal::LockedRange</strong></a>)</li>
 <li><strong>reference</strong> (<a href="../structQAccelPlot_1_1Internal_1_1LogGradientMapping/"><strong>QAccelPlot::Internal::LogGradientMapping</strong></a>)</li>
 <li><strong>restack</strong> (<a href="../classQAccelPlot_1_1Internal_1_1OverlayChildren/"><strong>QAccelPlot::Internal::OverlayChildren</strong></a>)</li>
 <li><strong>release</strong> (<a href="../classQAccelPlot_1_1Internal_1_1PointerTracker/"><strong>QAccelPlot::Internal::PointerTracker</strong></a>, <a href="../classQAccelPlot_1_1SelectionTool/"><strong>QAccelPlot::SelectionTool</strong></a>)</li>
@@ -2973,6 +3015,7 @@
 <li><strong>rectangleZoom</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
 <li><strong>rectangleZoomOverlay_</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
 <li><strong>rectangleZoom_</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
+<li><strong>refreshAspectLocks</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
 <li><strong>registerSeries</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
 <li><strong>rescaleAllAxes</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
 <li><strong>replaceDataPoints</strong> (<a href="../classQAccelPlot_1_1PointCloud/"><strong>QAccelPlot::PointCloud</strong></a>)</li>
@@ -3004,6 +3047,8 @@
 <h2 id="s">s<a class="headerlink" href="#s" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Side</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>)</li>
+<li><strong>setAspectAxis</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>)</li>
+<li><strong>setAspectRatio</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>)</li>
 <li><strong>setAutoRescale</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>)</li>
 <li><strong>setBaselineColor</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>)</li>
 <li><strong>setBaselinePadding</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>)</li>
@@ -3306,8 +3351,10 @@
 <li><strong>setAxesAreaColor</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
 <li><strong>setPadding</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>, <a href="../classQAccelPlot_1_1TextLabel/"><strong>QAccelPlot::TextLabel</strong></a>)</li>
 <li><strong>setPlotAreaColor</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
+<li><strong>setViewportRanges</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
 <li><strong>setX2Axis</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
 <li><strong>setY2Axis</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
+<li><strong>settingViewportRanges_</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
 <li><strong>spatialIndexBudget_</strong> (<a href="../classQAccelPlot_1_1PointCloud/"><strong>QAccelPlot::PointCloud</strong></a>)</li>
 <li><strong>spatialIndexReady</strong> (<a href="../classQAccelPlot_1_1PointCloud/"><strong>QAccelPlot::PointCloud</strong></a>)</li>
 <li><strong>spatialIndexValid_</strong> (<a href="../classQAccelPlot_1_1PointCloud/"><strong>QAccelPlot::PointCloud</strong></a>)</li>
@@ -3643,9 +3690,8 @@
 <li><strong>zoomScaleFactor</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>, <a href="../classQAccelPlot_1_1ColorBar/"><strong>QAccelPlot::ColorBar</strong></a>)</li>
 <li><strong>zoomScaleFactor_</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>, <a href="../classQAccelPlot_1_1ColorBar/"><strong>QAccelPlot::ColorBar</strong></a>)</li>
 <li><strong>zoomRange</strong> (<a href="../classQAccelPlot_1_1ColorBar/"><strong>QAccelPlot::ColorBar</strong></a>)</li>
-<li><strong>zoomAxis</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
-<li><strong>zoomAxisAtRatio</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
 <li><strong>zoomDrag_</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
+<li><strong>zoomPlotAreaAtPosition</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
 <li><strong>zoomToRect</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
 </ul>
 <h2 id="_1">~<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>

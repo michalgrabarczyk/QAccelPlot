@@ -57,6 +57,8 @@ class Axis : public QQuickPaintedItem {
     Q_PROPERTY(bool logScale READ logScale WRITE setLogScale NOTIFY logScaleChanged)
     Q_PROPERTY(qreal zoomScaleFactor READ zoomScaleFactor WRITE setZoomScaleFactor NOTIFY zoomScaleFactorChanged)
     Q_PROPERTY(bool autoRescale READ autoRescale WRITE setAutoRescale NOTIFY autoRescaleChanged)
+    Q_PROPERTY(Axis* aspectAxis READ aspectAxis WRITE setAspectAxis NOTIFY aspectAxisChanged)
+    Q_PROPERTY(qreal aspectRatio READ aspectRatio WRITE setAspectRatio NOTIFY aspectRatioChanged)
 
 public:
     enum Side { Left, Top, Right, Bottom };
@@ -126,6 +128,12 @@ public:
     bool autoRescale() const;
     void setAutoRescale(bool on);
 
+    Axis* aspectAxis() const;
+    void setAspectAxis(Axis* axis);
+
+    qreal aspectRatio() const;
+    void setAspectRatio(qreal ratio);
+
     Q_INVOKABLE void toggleLogScale();
 
     Q_INVOKABLE void rescaleToData();
@@ -159,6 +167,8 @@ signals:
     void logScaleChanged();
     void zoomScaleFactorChanged();
     void autoRescaleChanged();
+    void aspectAxisChanged();
+    void aspectRatioChanged();
     void doubleClicked(PlotMouseEvent* event);
 
 protected:
@@ -185,7 +195,6 @@ private:
     void invalidateDataRange();
     void ensureDataRange() const;
     void setDataRangeValues(qreal min, qreal max);
-    Range dataFitRange() const;
     void autoRescaleToData();
     qreal valueResolution(qreal value, qreal length) const;
     TickSetFormat valueFormat() const;
@@ -220,6 +229,8 @@ private:
     bool logScale_{false};
     qreal zoomScaleFactor_{0.9};
     bool autoRescale_{false};
+    QPointer<Axis> aspectAxis_;
+    qreal aspectRatio_{1.0};
     bool extendWidgetForLabels_{true};
     bool clampEdgeLabels_{true};
     Qt::Orientation orientation_{Qt::Horizontal};

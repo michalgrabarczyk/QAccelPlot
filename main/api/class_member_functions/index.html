@@ -448,6 +448,8 @@
       
         
       
+        
+      
     
     
     
@@ -629,6 +631,34 @@
     
   
     Multiple axes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbook/aspect-ratio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aspect ratio lock
   
 
     
@@ -1723,6 +1753,8 @@
 <ul>
 <li><strong>Axis</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>)</li>
 <li><strong>addDataRangeSource</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>)</li>
+<li><strong>aspectAxis</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>)</li>
+<li><strong>aspectRatio</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>)</li>
 <li><strong>autoRescale</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>)</li>
 <li><strong>autoRescaleToData</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>)</li>
 <li><strong>AxisLabel</strong> (<a href="../classQAccelPlot_1_1AxisLabel/"><strong>QAccelPlot::AxisLabel</strong></a>)</li>
@@ -1757,6 +1789,7 @@
 <li><strong>appendAnimation</strong> (<a href="../classQAccelPlot_1_1DataTransition/"><strong>QAccelPlot::DataTransition</strong></a>)</li>
 <li><strong>appendErrorData</strong> (<a href="../classQAccelPlot_1_1ErrorBarSeries/"><strong>QAccelPlot::ErrorBarSeries</strong></a>)</li>
 <li><strong>applyShape</strong> (<a href="../classQAccelPlot_1_1HeatmapSeries/"><strong>QAccelPlot::HeatmapSeries</strong></a>)</li>
+<li><strong>axes</strong> (<a href="../structQAccelPlot_1_1Internal_1_1AspectLockGroup/"><strong>QAccelPlot::Internal::AspectLockGroup</strong></a>)</li>
 <li><strong>appendCategory</strong> (<a href="../classQAccelPlot_1_1Internal_1_1CategoryList/"><strong>QAccelPlot::Internal::CategoryList</strong></a>)</li>
 <li><strong>assign</strong> (<a href="../classQAccelPlot_1_1Internal_1_1CellValues/"><strong>QAccelPlot::Internal::CellValues</strong></a>)</li>
 <li><strong>at</strong> (<a href="../classQAccelPlot_1_1Internal_1_1CellValues/"><strong>QAccelPlot::Internal::CellValues</strong></a>, <a href="../structQAccelPlot_1_1Internal_1_1NumberView/"><strong>QAccelPlot::Internal::NumberView</strong></a>, <a href="../classQAccelPlot_1_1Internal_1_1OverlayChildren/"><strong>QAccelPlot::Internal::OverlayChildren</strong></a>, <a href="../classQAccelPlot_1_1Internal_1_1SeriesEffectList/"><strong>QAccelPlot::Internal::SeriesEffectList</strong></a>)</li>
@@ -1779,6 +1812,7 @@
 <li><strong>attachedAxes</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
 <li><strong>axesAreaColor</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
 <li><strong>axisDestroyed</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
+<li><strong>axisRangeChanged</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
 <li><strong>animateValues</strong> (<a href="../classQAccelPlot_1_1PointCloud/"><strong>QAccelPlot::PointCloud</strong></a>)</li>
 <li><strong>acquire</strong> (<a href="../classQAccelPlot_1_1SeriesInspection/"><strong>QAccelPlot::SeriesInspection</strong></a>)</li>
 <li><strong>animates</strong> (<a href="../classQAccelPlot_1_1TransitionRunner/"><strong>QAccelPlot::TransitionRunner</strong></a>)</li>
@@ -1945,7 +1979,6 @@
 </ul>
 <h2 id="d">d<a class="headerlink" href="#d" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>dataFitRange</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>)</li>
 <li><strong>dataMax</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>)</li>
 <li><strong>dataMin</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>)</li>
 <li><strong>defaultLabelRotation</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>)</li>
@@ -2393,6 +2426,7 @@
 <li><strong>pixelToDataX</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
 <li><strong>pixelToDataY</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
 <li><strong>plotAreaColor</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
+<li><strong>plotLength</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
 <li><strong>pointer</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
 <li><strong>PointCloud</strong> (<a href="../classQAccelPlot_1_1PointCloud/"><strong>QAccelPlot::PointCloud</strong></a>)</li>
 <li><strong>pointAt</strong> (<a href="../classQAccelPlot_1_1PointCloud/"><strong>QAccelPlot::PointCloud</strong></a>)</li>
@@ -2505,6 +2539,7 @@
 <li><strong>reportDataRangesChanged</strong> (<a href="../classQAccelPlot_1_1PlotSeries/"><strong>QAccelPlot::PlotSeries</strong></a>)</li>
 <li><strong>resolvePlotRect</strong> (<a href="../classQAccelPlot_1_1PlotSeries/"><strong>QAccelPlot::PlotSeries</strong></a>)</li>
 <li><strong>rectangleZoom</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
+<li><strong>refreshAspectLocks</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
 <li><strong>registerSeries</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
 <li><strong>rescaleAllAxes</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
 <li><strong>replaceDataPoints</strong> (<a href="../classQAccelPlot_1_1PointCloud/"><strong>QAccelPlot::PointCloud</strong></a>)</li>
@@ -2529,6 +2564,8 @@
 </ul>
 <h2 id="s">s<a class="headerlink" href="#s" title="Permanent link">&para;</a></h2>
 <ul>
+<li><strong>setAspectAxis</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>)</li>
+<li><strong>setAspectRatio</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>)</li>
 <li><strong>setAutoRescale</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>)</li>
 <li><strong>setBaselineColor</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>)</li>
 <li><strong>setBaselinePadding</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>)</li>
@@ -2773,6 +2810,7 @@
 <li><strong>setAxesAreaColor</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
 <li><strong>setPadding</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>, <a href="../classQAccelPlot_1_1TextLabel/"><strong>QAccelPlot::TextLabel</strong></a>)</li>
 <li><strong>setPlotAreaColor</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
+<li><strong>setViewportRanges</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
 <li><strong>setX2Axis</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
 <li><strong>setY2Axis</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
 <li><strong>spatialIndexReady</strong> (<a href="../classQAccelPlot_1_1PointCloud/"><strong>QAccelPlot::PointCloud</strong></a>)</li>
@@ -2982,8 +3020,7 @@
 <ul>
 <li><strong>zoomScaleFactor</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>, <a href="../classQAccelPlot_1_1ColorBar/"><strong>QAccelPlot::ColorBar</strong></a>)</li>
 <li><strong>zoomRange</strong> (<a href="../classQAccelPlot_1_1ColorBar/"><strong>QAccelPlot::ColorBar</strong></a>)</li>
-<li><strong>zoomAxis</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
-<li><strong>zoomAxisAtRatio</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
+<li><strong>zoomPlotAreaAtPosition</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
 <li><strong>zoomToRect</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
 </ul>
 <h2 id="_1">~<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>

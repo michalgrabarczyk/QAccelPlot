@@ -70,6 +70,8 @@ flowchart TB
 
 | Type | Name |
 | ---: | :--- |
+| property [**Axis**](classQAccelPlot_1_1Axis.md#function-axis) \* | [**aspectAxis**](classQAccelPlot_1_1Axis.md#property-aspectaxis-12)  <br>_Perpendicular axis of the same plot that this axis is locked to with_ `aspectRatio` _. Default:_`null` _, no lock._ |
+| property qreal | [**aspectRatio**](classQAccelPlot_1_1Axis.md#property-aspectratio-12)  <br>_Pixels per data unit on this axis divided by pixels per data unit on_ `aspectAxis` _. Default: 1._ |
 | property bool | [**autoRescale**](classQAccelPlot_1_1Axis.md#property-autorescale-12)  <br>_Whether the viewport follows the data range. Default:_ `false` _._ |
 | property QColor | [**baselineColor**](classQAccelPlot_1_1Axis.md#property-baselinecolor-12)  <br>_Color of the axis baseline. Default:_ `Colors.dark.axisLine` _._ |
 | property qreal | [**baselinePadding**](classQAccelPlot_1_1Axis.md#property-baselinepadding-12)  <br>_Pixels of padding between the plot area edge and the baseline. Default: 0._  |
@@ -95,6 +97,8 @@ flowchart TB
 
 | Type | Name |
 | ---: | :--- |
+| signal void | [**aspectAxisChanged**](classQAccelPlot_1_1Axis.md#signal-aspectaxischanged)  <br>_Emitted when the aspectAxis property changes._  |
+| signal void | [**aspectRatioChanged**](classQAccelPlot_1_1Axis.md#signal-aspectratiochanged)  <br>_Emitted when the aspectRatio property changes._  |
 | signal void | [**autoRescaleChanged**](classQAccelPlot_1_1Axis.md#signal-autorescalechanged)  <br>_Emitted when the autoRescale property changes._  |
 | signal void | [**baselineColorChanged**](classQAccelPlot_1_1Axis.md#signal-baselinecolorchanged)  <br>_Emitted when the baselineColor property changes._  |
 | signal void | [**baselinePaddingChanged**](classQAccelPlot_1_1Axis.md#signal-baselinepaddingchanged)  <br>_Emitted when the baselinePadding property changes._  |
@@ -121,6 +125,8 @@ flowchart TB
 | Type | Name |
 | ---: | :--- |
 |   | [**Axis**](#function-axis) (QQuickItem \* parent=nullptr, [**Side**](classQAccelPlot_1_1Axis.md#enum-side) side=Bottom) <br>_Constructs an_ [_**Axis**_](classQAccelPlot_1_1Axis.md) _with the given__parent_ _and initial__side_ _._ |
+|  [**Axis**](classQAccelPlot_1_1Axis.md#function-axis) \* | [**aspectAxis**](#function-aspectaxis-22) () const<br>_Returns the axis this axis is locked to, or_ `nullptr` _when it is not locked._ |
+|  qreal | [**aspectRatio**](#function-aspectratio-22) () const<br>_Returns pixels per data unit on this axis divided by pixels per data unit on_ `aspectAxis` _._ |
 |  bool | [**autoRescale**](#function-autorescale-22) () const<br>_Returns_ `true` _when the viewport follows the data range._ |
 |  QColor | [**baselineColor**](#function-baselinecolor-22) () const<br>_Returns the axis baseline color._  |
 |  qreal | [**baselinePadding**](#function-baselinepadding-22) () const<br>_Returns the padding between the plot area edge and the baseline in pixels._  |
@@ -141,6 +147,8 @@ flowchart TB
 |  void | [**paint**](#function-paint) (QPainter \* painter) override<br>_Paints the axis widget (tick marks, labels, label text, background)._  |
 |  Q\_INVOKABLE qreal | [**pixelToCoord**](#function-pixeltocoord) (qreal pos, qreal length) const<br>_Maps a pixel_ _pos_ _along an axis of__length_ _pixels back to a data-space value._ |
 |  Q\_INVOKABLE void | [**rescaleToData**](#function-rescaletodata) () <br>_Sets_ `viewportMin` _and_`viewportMax` _to the current_`dataMin` _/_`dataMax` _range._ |
+|  void | [**setAspectAxis**](#function-setaspectaxis) ([**Axis**](classQAccelPlot_1_1Axis.md#function-axis) \* axis) <br>_Locks this axis to the perpendicular_ _axis_ _;_`nullptr` _releases the lock._ |
+|  void | [**setAspectRatio**](#function-setaspectratio) (qreal ratio) <br>_Sets the aspect ratio to_ _ratio_ _; zero, negative, and non-finite values are rejected with a warning._ |
 |  void | [**setAutoRescale**](#function-setautorescale) (bool on) <br>_Sets whether the viewport follows the data range to_ _on_ _. Enabling it rescales to the current data range._ |
 |  void | [**setBaselineColor**](#function-setbaselinecolor) (const QColor & c) <br>_Sets the axis baseline color to_ _c_ _._ |
 |  void | [**setBaselinePadding**](#function-setbaselinepadding) (qreal padding) <br>_Sets the padding between the plot area edge and the baseline to_ _padding_ _pixels._ |
@@ -261,6 +269,44 @@ enum QAccelPlot::Axis::Side {
 <hr>
 ## Public Properties Documentation
 
+
+
+
+
+### property aspectAxis {#property-aspectaxis-12}
+
+_Perpendicular axis of the same plot that this axis is locked to with_ `aspectRatio` _. Default:_`null` _, no lock._
+```C++
+Axis* QAccelPlot::Axis::aspectAxis;
+```
+
+
+
+Several axes may lock to the same axis. Whenever the plot area's shape and the viewport ranges stop matching the ratio, the plot widens whichever viewport range is too short around its center, and never shrinks one: after a resize, a viewport range set from code, a rectangle zoom, a rescale to the data (also through `autoRescale`), and a change of `aspectAxis` or `aspectRatio`. A viewport range set from code is widened once control returns to the event loop, so that setting both bounds separately, in either order, gives the same result as `setViewportRange()`. Chains, cycles, and links to an axis of the same orientation or of another `PlotView` are ignored with a warning. While either axis uses a log scale, the lock is suspended with a warning and takes effect again once both are linear. Clearing the property leaves the viewport ranges as they are. 
+
+
+        
+
+<hr>
+
+
+
+
+### property aspectRatio {#property-aspectratio-12}
+
+_Pixels per data unit on this axis divided by pixels per data unit on_ `aspectAxis` _. Default: 1._
+```C++
+qreal QAccelPlot::Axis::aspectRatio;
+```
+
+
+
+A ratio of 1 draws one data unit equally long on both axes. Zero, negative, and non-finite values are rejected. 
+
+
+        
+
+<hr>
 
 
 
@@ -534,6 +580,36 @@ On a zoom-in step the range is multiplied by this value; on zoom-out by its reci
 
 
 
+### signal aspectAxisChanged {#signal-aspectaxischanged}
+
+_Emitted when the aspectAxis property changes._ 
+```C++
+void QAccelPlot::Axis::aspectAxisChanged;
+```
+
+
+
+
+<hr>
+
+
+
+
+### signal aspectRatioChanged {#signal-aspectratiochanged}
+
+_Emitted when the aspectRatio property changes._ 
+```C++
+void QAccelPlot::Axis::aspectRatioChanged;
+```
+
+
+
+
+<hr>
+
+
+
+
 ### signal autoRescaleChanged {#signal-autorescalechanged}
 
 _Emitted when the autoRescale property changes._ 
@@ -799,6 +875,36 @@ explicit QAccelPlot::Axis::Axis (
     QQuickItem * parent=nullptr,
     Side side=Bottom
 ) 
+```
+
+
+
+
+<hr>
+
+
+
+
+### function aspectAxis {#function-aspectaxis-22}
+
+_Returns the axis this axis is locked to, or_ `nullptr` _when it is not locked._
+```C++
+Axis * QAccelPlot::Axis::aspectAxis () const
+```
+
+
+
+
+<hr>
+
+
+
+
+### function aspectRatio {#function-aspectratio-22}
+
+_Returns pixels per data unit on this axis divided by pixels per data unit on_ `aspectAxis` _._
+```C++
+qreal QAccelPlot::Axis::aspectRatio () const
 ```
 
 
@@ -1122,10 +1228,44 @@ Q_INVOKABLE void QAccelPlot::Axis::rescaleToData ()
 
 
 
-Emits `rangeChanged()` once. 
+With an aspect lock, the range of this axis or of the other locked axes may be widened to keep the ratio (see `aspectAxis`). Emits `rangeChanged()` at most once on each axis. 
 
 
         
+
+<hr>
+
+
+
+
+### function setAspectAxis {#function-setaspectaxis}
+
+_Locks this axis to the perpendicular_ _axis_ _;_`nullptr` _releases the lock._
+```C++
+void QAccelPlot::Axis::setAspectAxis (
+    Axis * axis
+) 
+```
+
+
+
+
+<hr>
+
+
+
+
+### function setAspectRatio {#function-setaspectratio}
+
+_Sets the aspect ratio to_ _ratio_ _; zero, negative, and non-finite values are rejected with a warning._
+```C++
+void QAccelPlot::Axis::setAspectRatio (
+    qreal ratio
+) 
+```
+
+
+
 
 <hr>
 
