@@ -12,6 +12,7 @@
 #include "QAccelPlot/axis/internal/AxisLabelLayout.hpp"
 #include "QAccelPlot/axis/internal/RangeGesture.hpp"
 #include "QAccelPlot/internal/AspectLock.hpp"
+#include "QAccelPlot/internal/DataFitRange.hpp"
 #include "QAccelPlot/series/PlotSeries.hpp"
 
 #include <algorithm>
@@ -22,7 +23,6 @@
 #include <QMouseEvent>
 #include <QPainter>
 #include <QPen>
-#include <QScopedValueRollback>
 
 #include <cmath>
 
@@ -32,15 +32,6 @@ namespace {
 
 constexpr auto kMinZoomScaleFactor = 0.0;
 constexpr auto kMaxZoomScaleFactor = 1.0;
-constexpr auto kLogScaleMinPositiveValue = 1e-10;
-// Multiplicative factor used to synthesize a valid log-scale range from a single positive value
-// (e.g. a flat-data viewport centered on it, or a fallback max above a clamped min).
-constexpr auto kLogScaleRangeFactor = 10.0;
-// Fraction of the value's own magnitude used as the linear half-range around a single value.
-constexpr auto kFlatLinearRangeFraction = 0.1;
-// Half-range used to synthesize a linear viewport when the value is exactly zero, where a
-// magnitude-relative range would degenerate to zero width.
-constexpr auto kFlatLinearZeroHalfRange = 1.0;
 // Data range of an axis whose series have no data.
 constexpr auto kFallbackDataMin = 0.0;
 constexpr auto kFallbackDataMax = 1.0;
@@ -114,10 +105,7 @@ void Axis::setViewportMin(const qreal m)
     }
     viewportMin_ = m;
     emit viewportMinChanged();
-    {
-        const auto oneBound = QScopedValueRollback{settingOneBound_, true};
-        emit rangeChanged();
-    }
+    emit rangeChanged();
     invalidateTicks();
 }
 
@@ -133,10 +121,7 @@ void Axis::setViewportMax(const qreal m)
     }
     viewportMax_ = m;
     emit viewportMaxChanged();
-    {
-        const auto oneBound = QScopedValueRollback{settingOneBound_, true};
-        emit rangeChanged();
-    }
+    emit rangeChanged();
     invalidateTicks();
 }
 
@@ -348,8 +333,8 @@ void Axis::setLogScale(const bool on)
     if (logScale_ && (viewportMin_ <= 0.0 || viewportMax_ <= 0.0)) {
         // A non-positive viewport is invalid for log scale — coordToPixel() returns 0
         // for every value in that case, collapsing every curve to a single point.
-        const auto newMin = viewportMin_ > 0.0 ? viewportMin_ : kLogScaleMinPositiveValue;
-        const auto newMax = viewportMax_ > newMin ? viewportMax_ : newMin * kLogScaleRangeFactor;
+        const auto newMin = viewportMin_ > 0.0 ? viewportMin_ : Internal::kLogScaleMinPositiveValue;
+        const auto newMax = viewportMax_ > newMin ? viewportMax_ : newMin * Internal::kLogScaleRangeFactor;
         setViewportRange(newMin, newMax);
     }
     emit logScaleChanged();
@@ -426,7 +411,7 @@ void Axis::toggleLogScale()
 
 void Axis::rescaleToData()
 {
-    const auto range = rescaledRange();
+    const auto range = Internal::dataFitRange({dataMin(), dataMax()}, logScale_);
     if (auto* plot = qobject_cast<PlotView*>(parentItem())) {
         // The plot applies the aspect lock's contain policy, so the range changes at most once.
         plot->setViewportRanges({Internal::ViewportRequest{this, range}});
@@ -653,34 +638,6 @@ void Axis::setDataRangeValues(const qreal min, const qreal max)
     if (maxChanged) {
         emit dataMaxChanged();
     }
-}
-
-Range Axis::dataFitRange() const
-{
-    if (dataMin_ < dataMax_) {
-        if (logScale_) {
-            const auto minimum = dataMin_ > 0 ? dataMin_ : kLogScaleMinPositiveValue;
-            return {minimum, dataMax_ > minimum ? dataMax_ : minimum * kLogScaleRangeFactor};
-        }
-        return {dataMin_, dataMax_};
-    }
-
-    // Flat data (a constant series or a single point): dataMin_ == dataMax_ would
-    // otherwise give a zero-width viewport. Synthesize a small range around the value instead.
-    if (logScale_) {
-        const auto center = dataMin_ > 0 ? dataMin_ : kLogScaleMinPositiveValue;
-        return {std::max(std::numeric_limits<qreal>::denorm_min(), center / kLogScaleRangeFactor),
-            std::min(std::numeric_limits<qreal>::max(), center * kLogScaleRangeFactor)};
-    }
-    const auto half
-        = dataMin_ != 0.0 ? std::max(std::numeric_limits<qreal>::denorm_min(), std::abs(dataMin_) * kFlatLinearRangeFraction) : kFlatLinearZeroHalfRange;
-    return {std::max(std::numeric_limits<qreal>::lowest(), dataMin_ - half), std::min(std::numeric_limits<qreal>::max(), dataMin_ + half)};
-}
-
-Range Axis::rescaledRange() const
-{
-    ensureDataRange();
-    return dataFitRange();
 }
 
 void Axis::autoRescaleToData()

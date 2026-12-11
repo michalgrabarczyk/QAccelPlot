@@ -363,6 +363,8 @@ void TestAspectLock::viewportRanges_sameResultInEitherOrder()
     yFirst.yAxis->setAspectAxis(yFirst.xAxis);
     yFirst.yAxis->setViewportRange(-50.0, 50.0);
     yFirst.xAxis->setViewportRange(0.0, 10.0);
+    // A range set from code is widened once control returns to the event loop.
+    QCoreApplication::processEvents();
 
     QCOMPARE_NEAR(xFirst.xAxis->viewportMin(), yFirst.xAxis->viewportMin());
     QCOMPARE_NEAR(xFirst.xAxis->viewportMax(), yFirst.xAxis->viewportMax());
@@ -383,6 +385,7 @@ void TestAspectLock::widerRangeFromCode_widensTheOtherAxis()
     rig.yAxis->setAspectAxis(rig.xAxis);
 
     rig.yAxis->setViewportRange(0.0, 20.0);
+    QCoreApplication::processEvents();
 
     QCOMPARE_NEAR(rig.xAxis->viewportMin(), -10.0);
     QCOMPARE_NEAR(rig.xAxis->viewportMax(), 30.0);
@@ -480,6 +483,7 @@ void TestAspectLock::reversedRanges_keepTheirDirection()
     QCOMPARE_NEAR(rig.yAxis->viewportMax(), 0.0);
 
     rig.yAxis->setViewportRange(0.0, 20.0);
+    QCoreApplication::processEvents();
 
     QCOMPARE_NEAR(lockRatio(rig.plot, rig.yAxis, rig.xAxis), 1.0);
     QVERIFY(rig.xAxis->viewportMin() > rig.xAxis->viewportMax());
@@ -505,6 +509,7 @@ void TestAspectLock::starGroup_locksEveryMemberToTheAnchor()
     QVERIFY(covers(y2Axis, 0.0, 40.0));
 
     rig.yAxis->setViewportRange(-100.0, 100.0);
+    QCoreApplication::processEvents();
 
     QCOMPARE_NEAR(lockRatio(rig.plot, rig.yAxis, rig.xAxis), 1.0);
     QCOMPARE_NEAR(lockRatio(rig.plot, y2Axis, rig.xAxis), 0.5);
@@ -556,6 +561,7 @@ void TestAspectLock::invalidLinks_areIgnoredWithAWarning()
     }
     rig.xAxis->setViewportRange(0.0, 40.0);
     rig.yAxis->setViewportRange(0.0, 10.0);
+    QCoreApplication::processEvents();
 
     QCOMPARE_NEAR(rig.xAxis->viewportMin(), 0.0);
     QCOMPARE_NEAR(rig.xAxis->viewportMax(), 40.0);
@@ -582,6 +588,7 @@ void TestAspectLock::invalidLink_takesEffectOnceValid()
     QTest::ignoreMessage(QtWarningMsg, QRegularExpression{QStringLiteral("chains and cycles")});
     rig.xAxis->setAspectAxis(rig.yAxis);
     rig.yAxis->setViewportRange(0.0, 20.0);
+    QCoreApplication::processEvents();
     QCOMPARE_NEAR(rig.xAxis->viewportMax(), 20.0);
 
     rig.xAxis->setAspectAxis(nullptr);
@@ -623,6 +630,7 @@ void TestAspectLock::rejectedLinkToAnAnchor_leavesItsLockActive()
     QTest::ignoreMessage(QtWarningMsg, QRegularExpression{QStringLiteral("must be perpendicular")});
     x2Axis->setAspectAxis(rig.xAxis);
     rig.yAxis->setViewportRange(0.0, 20.0);
+    QCoreApplication::processEvents();
 
     QCOMPARE_NEAR(lockRatio(rig.plot, rig.xAxis, rig.yAxis), 1.0);
     QCOMPARE_NEAR(span(rig.xAxis), 40.0);

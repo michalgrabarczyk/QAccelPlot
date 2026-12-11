@@ -55,9 +55,9 @@ visible, and the plot area keeps filling the item. Contain runs after:
 
 - a resize of the plot area;
 - a viewport range set from code; ranges declared in any order give the same
-  view. After `viewportMin` or `viewportMax` alone changes, such as through a
-  binding, contain waits until control returns to the event loop, so the
-  other bound's change is seen with it;
+  view. Contain waits until control returns to the event loop, so a change of
+  the other bound or of the other axis, such as through a binding, is seen
+  with it;
 - a [rectangle zoom](rectangle-zoom.md): a rectangle of another shape is
   widened to fit, so all of it stays visible;
 - a rescale to the data, by `rescaleToData()`, `rescaleAllAxes()`, a

@@ -261,8 +261,8 @@ private:
     // contain widens; each axis gets at most one setViewportRange(). Gestures, rectangle zoom, and rescaling pass
     // all their ranges in one call, so that contain sees them together.
     void setViewportRanges(const QList<Internal::ViewportRequest>& requests);
-    // Applies contain after a viewport range changed outside setViewportRanges(): at once, or, after a change of one
-    // bound, once control returns to the event loop, so that a following change of the other bound is seen with it.
+    // Applies contain once control returns to the event loop after a viewport range changed outside
+    // setViewportRanges(), so that following changes of the other bound or of other axes are seen with it.
     void axisRangeChanged();
     // Returns the pixel length of the plot area along \a axis.
     qreal plotLength(const Axis* axis) const;

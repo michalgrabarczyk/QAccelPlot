@@ -12,6 +12,7 @@
 #include "QAccelPlot/grid/Grid.hpp"
 #include "QAccelPlot/grid/GridNode.hpp"
 #include "QAccelPlot/internal/AspectLock.hpp"
+#include "QAccelPlot/internal/DataFitRange.hpp"
 #include "QAccelPlot/internal/PointerTracker.hpp"
 #include "QAccelPlot/internal/RectangleZoomOverlay.hpp"
 
@@ -237,7 +238,7 @@ void PlotView::rescaleAllAxes()
 {
     auto requests = QList<Internal::ViewportRequest>{};
     for (auto* axis : attachedAxes()) {
-        requests.append(Internal::ViewportRequest{axis, axis->rescaledRange()});
+        requests.append(Internal::ViewportRequest{axis, Internal::dataFitRange({axis->dataMin(), axis->dataMax()}, axis->logScale())});
     }
     setViewportRanges(requests);
 }
@@ -1168,22 +1169,18 @@ void PlotView::axisRangeChanged()
     if (settingViewportRanges_) {
         return;
     }
-    const auto* axis = qobject_cast<const Axis*>(sender());
-    if (axis && axis->settingOneBound_) {
-        // The other bound may follow, so apply contain once both are set.
-        if (!aspectContainScheduled_) {
-            aspectContainScheduled_ = true;
-            QMetaObject::invokeMethod(
-                this,
-                [this]() {
-                    aspectContainScheduled_ = false;
-                    setViewportRanges({});
-                },
-                Qt::QueuedConnection);
-        }
-        return;
+    // Other bounds and axes may follow, such as the second bound set through a binding, so apply contain once
+    // they all are set.
+    if (!aspectContainScheduled_) {
+        aspectContainScheduled_ = true;
+        QMetaObject::invokeMethod(
+            this,
+            [this]() {
+                aspectContainScheduled_ = false;
+                setViewportRanges({});
+            },
+            Qt::QueuedConnection);
     }
-    setViewportRanges({});
 }
 
 qreal PlotView::plotLength(const Axis* axis) const
