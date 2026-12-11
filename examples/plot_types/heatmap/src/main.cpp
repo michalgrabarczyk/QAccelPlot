@@ -13,8 +13,10 @@
 #include <QLocale>
 #include <QQmlApplicationEngine>
 
+#include <algorithm>
 #include <cmath>
 #include <cstddef>
+#include <cstdint>
 #include <cstdlib>
 #include <utility>
 #include <vector>
@@ -96,6 +98,74 @@ std::vector<float> frequencySweep()
     return values;
 }
 
+constexpr auto kScanColumns = 512;
+constexpr auto kScanRows = 256;
+// The scan size in micrometers, matching MicroscopePage.qml. Pixels are square: 4 / 512 = 2 / 256.
+constexpr auto kScanWidth = 4.0;
+constexpr auto kScanHeight = 2.0;
+constexpr auto kParticleCount = 70;
+
+// A uniform value in [0, 1) from a 64-bit linear congruential generator, the same on every platform.
+double nextUniform(std::uint64_t& state)
+{
+    state = state * 6364136223846793005ULL + 1442695040888963407ULL;
+    return static_cast<double>(state >> 11U) * (1.0 / 9007199254740992.0);
+}
+
+struct Particle {
+    double x{};
+    double y{};
+    double radius{};
+    double height{};
+};
+
+// Round particles at random positions on the scan, taller when wider.
+std::vector<Particle> particles()
+{
+    auto state = std::uint64_t{2026};
+    auto result = std::vector<Particle>{};
+    result.reserve(kParticleCount);
+    for (auto index = 0; index < kParticleCount; ++index) {
+        const auto x = kScanWidth * nextUniform(state);
+        const auto y = kScanHeight * nextUniform(state);
+        const auto radius = 0.04 + 0.08 * nextUniform(state);
+        result.push_back({x, y, radius, 100.0 * radius + 3.0 * nextUniform(state)});
+    }
+    return result;
+}
+
+// Height in nm of a scanning probe image: round particles on a substrate with an atomic step,
+// gentle roughness, a little noise, and an offset per scan line. Row 0 is at y = 0.
+std::vector<float> microscopeScan()
+{
+    constexpr auto kHalfPi = 1.5707963267948966;
+    constexpr auto kStepHeight = 3.0;
+    const auto scatteredParticles = particles();
+    auto noise = std::uint64_t{7};
+    auto values = std::vector<float>{};
+    values.reserve(static_cast<std::size_t>(kScanColumns) * kScanRows);
+    const auto pixelSize = kScanWidth / kScanColumns;
+    for (auto row = 0; row < kScanRows; ++row) {
+        const auto y = (row + 0.5) * pixelSize;
+        const auto lineOffset = 0.6 * (nextUniform(noise) - 0.5);
+        for (auto column = 0; column < kScanColumns; ++column) {
+            const auto x = (column + 0.5) * pixelSize;
+            const auto substrate = (x + 0.6 * y > 2.2 ? kStepHeight : 0.0) + 0.8 * std::sin(2.1 * x + 1.3 * y) + 0.5 * std::cos(3.7 * y - 0.9 * x) + lineOffset
+                + 0.4 * nextUniform(noise);
+            auto particleHeight = 0.0;
+            for (const auto& particle : scatteredParticles) {
+                const auto distance = std::hypot(x - particle.x, y - particle.y);
+                if (distance < particle.radius) {
+                    const auto profile = std::cos(kHalfPi * distance / particle.radius);
+                    particleHeight = std::max(particleHeight, particle.height * profile * profile);
+                }
+            }
+            values.push_back(static_cast<float>(substrate + 2.0 + particleHeight));
+        }
+    }
+    return values;
+}
+
 } // namespace
 
 int main(int argc, char* argv[])
@@ -111,14 +181,16 @@ int main(int argc, char* argv[])
     auto* root = engine.rootObjects().value(0);
     auto* interference = root ? root->findChild<QAccelPlot::HeatmapSeries*>(QStringLiteral("interferenceHeatmap")) : nullptr;
     auto* logBins = root ? root->findChild<QAccelPlot::HeatmapSeries*>(QStringLiteral("logBinsHeatmap")) : nullptr;
+    auto* microscope = root ? root->findChild<QAccelPlot::HeatmapSeries*>(QStringLiteral("microscopeHeatmap")) : nullptr;
     auto* amplitudeHistogram = root ? root->findChild<QAccelPlot::BarSeries*>(QStringLiteral("amplitudeHistogram")) : nullptr;
-    if (!interference || !logBins || !amplitudeHistogram) {
+    if (!interference || !logBins || !microscope || !amplitudeHistogram) {
         qCritical() << "Unable to find the heatmaps and the histogram";
         return EXIT_FAILURE;
     }
     auto pattern = interferencePattern();
     interference->setValuesF(std::vector<float>(pattern), kColumns, kRows);
     logBins->setValuesF(frequencySweep(), kSweepColumns, kSweepRows);
+    microscope->setValuesF(microscopeScan(), kScanColumns, kScanRows);
     auto histogram = QAccelPlotExample::VisibleHistogram{interference, amplitudeHistogram, std::move(pattern), kHistogramBins};
 
     QAccelPlotExample::setupScreenshotHandler(app, engine);

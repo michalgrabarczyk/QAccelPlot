@@ -11,6 +11,8 @@
 #include "QAccelPlot/axis/internal/RangeGesture.hpp"
 #include "QAccelPlot/grid/Grid.hpp"
 #include "QAccelPlot/grid/GridNode.hpp"
+#include "QAccelPlot/internal/AspectLock.hpp"
+#include "QAccelPlot/internal/DataFitRange.hpp"
 #include "QAccelPlot/internal/PointerTracker.hpp"
 #include "QAccelPlot/internal/RectangleZoomOverlay.hpp"
 
@@ -22,6 +24,7 @@
 #include <QPointer>
 #include <QQuickWindow>
 #include <QSGRectangleNode>
+#include <QScopedValueRollback>
 #include <QWheelEvent>
 
 #include <algorithm>
@@ -34,15 +37,50 @@ namespace {
 
 // Above the series (0), the zoom rectangle (0.5), and the legend of Plot (1).
 constexpr auto kOverlayZ = qreal{2};
+// Width and height layoutAxes() gives an empty plot area; aspect locks apply only to a larger plot area.
+constexpr auto kEmptyPlotAreaLength = qreal{1};
+
+// Returns ratio clamped to [0, 1]. Works on values: MSVC 19.52 miscompiles the reference-returning qBound inlined into
+// zoomPlotAreaAtPosition, loading the clamped value where it needs its address.
+qreal clampedRatio(const qreal ratio)
+{
+    if (ratio < 0.0) {
+        return 0.0;
+    }
+    return ratio > 1.0 ? 1.0 : ratio;
+}
 
 qreal horizontalRatio(const QPointF& pos, const QRectF& rect)
 {
-    return qBound(0.0, (pos.x() - rect.x()) / rect.width(), 1.0);
+    return clampedRatio((pos.x() - rect.x()) / rect.width());
 }
 
 qreal verticalRatio(const QPointF& pos, const QRectF& rect)
 {
-    return qBound(0.0, 1.0 - (pos.y() - rect.y()) / rect.height(), 1.0);
+    return clampedRatio(1.0 - (pos.y() - rect.y()) / rect.height());
+}
+
+// Position of a range's center along the range, for zooming around it.
+constexpr auto kCenterRatio = qreal{0.5};
+
+// Returns the span multiplier for wheelSteps notches with the zoom scale factor of axis.
+qreal wheelFactor(const Axis* axis, const qreal wheelSteps)
+{
+    return Internal::wheelZoomFactor(axis->zoomScaleFactor(), wheelSteps > 0, std::abs(wheelSteps));
+}
+
+// Returns the request that zooms axis by factor around the point at centerRatio along its viewport range.
+Internal::ViewportRequest zoomRequest(Axis* axis, const qreal factor, const qreal centerRatio)
+{
+    return Internal::ViewportRequest{axis, Internal::zoomedRange({axis->viewportMin(), axis->viewportMax()}, factor, centerRatio, axis->logScale())};
+}
+
+// Returns the range in entries requested for axis, which entries must contain.
+Range& requestedRange(QList<Internal::ViewportRequest>& entries, const Axis* axis)
+{
+    const auto entry = std::find_if(entries.begin(), entries.end(), [axis](const Internal::ViewportRequest& e) { return e.axis == axis; });
+    Q_ASSERT(entry != entries.end());
+    return entry->range;
 }
 
 const QMetaMethod& mouseMovedSignal()
@@ -186,24 +224,23 @@ bool PlotView::zoomToRect(const QRectF& rect)
         return false;
     }
     cancelRectangleSelection();
+    auto requests = QList<Internal::ViewportRequest>{};
     for (const auto& axisRange : ranges) {
         if (axisRange.axis) {
-            axisRange.axis->setViewportRange(axisRange.range.min, axisRange.range.max);
+            requests.append(Internal::ViewportRequest{axisRange.axis, axisRange.range});
         }
     }
+    setViewportRanges(requests);
     return true;
 }
 
 void PlotView::rescaleAllAxes()
 {
-    for (const auto axis : {xAxis_, yAxis_, x2Axis_, y2Axis_}) {
-        if (axis) {
-            axis->rescaleToData();
-        }
+    auto requests = QList<Internal::ViewportRequest>{};
+    for (auto* axis : attachedAxes()) {
+        requests.append(Internal::ViewportRequest{axis, Internal::dataFitRange({axis->dataMin(), axis->dataMax()}, axis->logScale())});
     }
-    for (const auto axis : extraAxes_) {
-        axis->rescaleToData();
-    }
+    setViewportRanges(requests);
 }
 
 Axis* PlotView::xAxis() const
@@ -421,17 +458,7 @@ void PlotView::wheelEvent(QWheelEvent* event)
 
     // Zoom all axes if cursor is inside the plot area
     if (!plotRect_.isEmpty() && plotRect_.contains(pos)) {
-        const auto xRatio = horizontalRatio(pos, plotRect_);
-        const auto yRatio = verticalRatio(pos, plotRect_);
-
-        zoomAxisAtRatio(xAxis_, xRatio, wheelSteps);
-        zoomAxisAtRatio(x2Axis_, xRatio, wheelSteps);
-        zoomAxisAtRatio(yAxis_, yRatio, wheelSteps);
-        zoomAxisAtRatio(y2Axis_, yRatio, wheelSteps);
-        for (const auto axis : extraAxes_) {
-            const auto ratio = (axis->orientation() == Qt::Horizontal) ? xRatio : yRatio;
-            zoomAxisAtRatio(axis, ratio, wheelSteps);
-        }
+        zoomPlotAreaAtPosition(pos, wheelSteps);
         event->accept();
         return;
     }
@@ -788,16 +815,27 @@ bool PlotView::tryZoomAxisAtPosition(Axis* axis, const QPointF& pos, const qreal
         return false;
     }
     const auto ratio = (axis->orientation() == Qt::Horizontal) ? horizontalRatio(pos, rect) : verticalRatio(pos, rect);
-    zoomAxisAtRatio(axis, ratio, wheelSteps);
+    // The rest of the axis' locked group zooms by the same factor around its centers.
+    const auto factor = wheelFactor(axis, wheelSteps);
+    auto requests = QList<Internal::ViewportRequest>{};
+    for (auto* zoomed : Internal::aspectLockGroupOf(attachedAxes(), axis).axes()) {
+        requests.append(zoomRequest(zoomed, factor, zoomed == axis ? ratio : kCenterRatio));
+    }
+    setViewportRanges(requests);
     return true;
 }
 
-void PlotView::zoomAxisAtRatio(Axis* axis, const qreal ratio, const qreal wheelSteps)
+void PlotView::zoomPlotAreaAtPosition(const QPointF& pos, const qreal wheelSteps)
 {
-    if (!axis) {
-        return;
+    const auto xRatio = horizontalRatio(pos, plotRect_);
+    const auto yRatio = verticalRatio(pos, plotRect_);
+    const auto axes = attachedAxes();
+    auto requests = QList<Internal::ViewportRequest>{};
+    for (auto* axis : axes) {
+        const auto factor = wheelFactor(Internal::aspectLockGroupOf(axes, axis).anchor, wheelSteps);
+        requests.append(zoomRequest(axis, factor, axis->orientation() == Qt::Horizontal ? xRatio : yRatio));
     }
-    zoomAxis(axis, Internal::wheelZoomFactor(axis->zoomScaleFactor(), wheelSteps > 0, std::abs(wheelSteps)), ratio);
+    setViewportRanges(requests);
 }
 
 void PlotView::connectAxisSignals(Axis* axis)
@@ -808,7 +846,11 @@ void PlotView::connectAxisSignals(Axis* axis)
     connect(axis, &Axis::dataMaxChanged, this, &PlotView::update, Qt::UniqueConnection);
     connect(axis, &Axis::rangeChanged, this, &PlotView::update, Qt::UniqueConnection);
     connect(axis, &Axis::rangeChanged, this, &PlotView::cancelRectangleSelection, Qt::UniqueConnection);
+    connect(axis, &Axis::rangeChanged, this, &PlotView::axisRangeChanged, Qt::UniqueConnection);
+    connect(axis, &Axis::aspectAxisChanged, this, &PlotView::refreshAspectLocks, Qt::UniqueConnection);
+    connect(axis, &Axis::aspectRatioChanged, this, &PlotView::refreshAspectLocks, Qt::UniqueConnection);
     connect(axis, &Axis::logScaleChanged, this, &PlotView::cancelRectangleSelection, Qt::UniqueConnection);
+    connect(axis, &Axis::logScaleChanged, this, &PlotView::refreshAspectLocks, Qt::UniqueConnection);
     connect(axis, &Axis::orientationChanged, this, &PlotView::cancelRectangleSelection, Qt::UniqueConnection);
     connect(axis, &QQuickItem::visibleChanged, this, &PlotView::layoutAxes, Qt::UniqueConnection);
     connect(axis, &Axis::layoutSizeChanged, this, &PlotView::layoutAxes, Qt::UniqueConnection);
@@ -830,7 +872,11 @@ void PlotView::disconnectAxisSignals(Axis* axis)
     disconnect(axis, &Axis::dataMaxChanged, this, &PlotView::update);
     disconnect(axis, &Axis::rangeChanged, this, &PlotView::update);
     disconnect(axis, &Axis::rangeChanged, this, &PlotView::cancelRectangleSelection);
+    disconnect(axis, &Axis::rangeChanged, this, &PlotView::axisRangeChanged);
+    disconnect(axis, &Axis::aspectAxisChanged, this, &PlotView::refreshAspectLocks);
+    disconnect(axis, &Axis::aspectRatioChanged, this, &PlotView::refreshAspectLocks);
     disconnect(axis, &Axis::logScaleChanged, this, &PlotView::cancelRectangleSelection);
+    disconnect(axis, &Axis::logScaleChanged, this, &PlotView::refreshAspectLocks);
     disconnect(axis, &Axis::orientationChanged, this, &PlotView::cancelRectangleSelection);
     disconnect(axis, &QQuickItem::visibleChanged, this, &PlotView::layoutAxes);
     disconnect(axis, &Axis::layoutSizeChanged, this, &PlotView::layoutAxes);
@@ -886,15 +932,6 @@ void PlotView::disconnectAxis(Axis* axis)
 {
     disconnectAxisSignals(axis);
     axis->setParentItem(nullptr);
-}
-
-void PlotView::zoomAxis(Axis* axis, const qreal factor, const qreal centerRatio)
-{
-    if (!axis) {
-        return;
-    }
-    const auto range = Internal::zoomedRange({axis->viewportMin(), axis->viewportMax()}, factor, centerRatio, axis->logScale());
-    axis->setViewportRange(range.min, range.max);
 }
 
 void PlotView::panAxis(Axis* axis, const qreal delta, const qreal length)
@@ -1059,6 +1096,96 @@ void PlotView::layoutAxes()
             }
         }
     }
+
+    // Attaching and detaching axes and resizing the plot area all end here.
+    refreshAspectLocks();
+}
+
+void PlotView::refreshAspectLocks()
+{
+    const auto attached = attachedAxes();
+    auto statuses = QHash<const Axis*, Internal::AspectLinkStatus>{};
+    auto pendingAspectAxes = QList<QPointer<Axis>>{};
+    for (const auto* axis : attached) {
+        const auto status = Internal::aspectLinkStatus(axis, attached);
+        const auto* warning = Internal::aspectLinkWarning(status);
+        if (warning && aspectLinkStatus_.value(axis, Internal::AspectLinkStatus::Unlocked) != status) {
+            qCWarning(lcQAccelPlot) << warning;
+        }
+        statuses.insert(axis, status);
+        if (status == Internal::AspectLinkStatus::Pending) {
+            pendingAspectAxes.append(axis->aspectAxis());
+        }
+    }
+    aspectLinkStatus_ = statuses;
+    // A pending link is checked again once its aspectAxis is attached, possibly by another plot.
+    for (const auto& target : std::as_const(pendingAspectAxes_)) {
+        if (target) {
+            disconnect(target, &QQuickItem::parentChanged, this, &PlotView::refreshAspectLocks);
+        }
+    }
+    for (const auto& target : std::as_const(pendingAspectAxes)) {
+        connect(target, &QQuickItem::parentChanged, this, &PlotView::refreshAspectLocks, Qt::UniqueConnection);
+    }
+    pendingAspectAxes_ = pendingAspectAxes;
+    setViewportRanges({});
+}
+
+void PlotView::setViewportRanges(const QList<Internal::ViewportRequest>& requests)
+{
+    auto entries = requests;
+    const auto groups = Internal::aspectLockGroups(attachedAxes());
+    for (const auto& group : groups) {
+        for (auto* axis : group.axes()) {
+            if (std::none_of(entries.cbegin(), entries.cend(), [axis](const Internal::ViewportRequest& e) { return e.axis == axis; })) {
+                entries.append(Internal::ViewportRequest{axis, Range{axis->viewportMin(), axis->viewportMax()}});
+            }
+        }
+    }
+    if (plotRect_.width() > kEmptyPlotAreaLength && plotRect_.height() > kEmptyPlotAreaLength) {
+        for (const auto& group : groups) {
+            auto members = QList<Internal::LockedRange>{};
+            for (auto* member : group.members) {
+                members.append(Internal::LockedRange{requestedRange(entries, member), plotLength(member), member->aspectRatio()});
+            }
+            auto& anchorRange = requestedRange(entries, group.anchor);
+            anchorRange = Internal::containLockedRanges(Internal::LockedRange{anchorRange, plotLength(group.anchor)}, members);
+            for (auto i = qsizetype{0}; i < members.size(); ++i) {
+                requestedRange(entries, group.members.at(i)) = members.at(i).range;
+            }
+        }
+    }
+    const auto guard = QScopedValueRollback{settingViewportRanges_, true};
+    for (const auto& entry : std::as_const(entries)) {
+        // A rangeChanged() handler may have destroyed an axis set later.
+        if (entry.axis) {
+            entry.axis->setViewportRange(entry.range.min, entry.range.max);
+        }
+    }
+}
+
+void PlotView::axisRangeChanged()
+{
+    if (settingViewportRanges_) {
+        return;
+    }
+    // Other bounds and axes may follow, such as the second bound set through a binding, so apply contain once
+    // they all are set.
+    if (!aspectContainScheduled_) {
+        aspectContainScheduled_ = true;
+        QMetaObject::invokeMethod(
+            this,
+            [this]() {
+                aspectContainScheduled_ = false;
+                setViewportRanges({});
+            },
+            Qt::QueuedConnection);
+    }
+}
+
+qreal PlotView::plotLength(const Axis* axis) const
+{
+    return axis->orientation() == Qt::Horizontal ? plotRect_.width() : plotRect_.height();
 }
 
 const Internal::PointerTracker& PlotView::pointer() const

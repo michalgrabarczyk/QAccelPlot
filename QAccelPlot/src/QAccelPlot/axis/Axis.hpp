@@ -86,6 +86,22 @@ class Axis : public QQuickPaintedItem {
     /// records unless their data ranges were passed with the data. The viewport is kept when the last series on the axis clears
     /// its data.
     Q_PROPERTY(bool autoRescale READ autoRescale WRITE setAutoRescale NOTIFY autoRescaleChanged)
+    /// \brief Perpendicular axis of the same plot that this axis is locked to with \c aspectRatio. Default: \c null, no lock.
+    ///
+    /// Several axes may lock to the same axis. Whenever the plot area's shape and the viewport ranges stop matching
+    /// the ratio, the plot widens whichever viewport range is too short around its center, and never shrinks one: after a
+    /// resize, a viewport range set from code, a rectangle zoom, a rescale to the data (also through \c autoRescale),
+    /// and a change of \c aspectAxis or \c aspectRatio. A viewport range set from code is widened once control returns
+    /// to the event loop, so that setting both bounds separately, in either order, gives the same result as
+    /// \c setViewportRange(). Chains, cycles, and
+    /// links to an axis of the same orientation or of another \c PlotView are ignored with a warning. While either axis
+    /// uses a log scale, the lock is suspended with a warning and takes effect again once both are linear. Clearing the
+    /// property leaves the viewport ranges as they are.
+    Q_PROPERTY(Axis* aspectAxis READ aspectAxis WRITE setAspectAxis NOTIFY aspectAxisChanged)
+    /// \brief Pixels per data unit on this axis divided by pixels per data unit on \c aspectAxis. Default: 1.
+    ///
+    /// A ratio of 1 draws one data unit equally long on both axes. Zero, negative, and non-finite values are rejected.
+    Q_PROPERTY(qreal aspectRatio READ aspectRatio WRITE setAspectRatio NOTIFY aspectRatioChanged)
 
 public:
     /// \brief Side of the plot on which the axis is positioned.
@@ -198,12 +214,23 @@ public:
     /// \brief Sets whether the viewport follows the data range to \a on. Enabling it rescales to the current data range.
     void setAutoRescale(bool on);
 
+    /// \brief Returns the axis this axis is locked to, or \c nullptr when it is not locked.
+    Axis* aspectAxis() const;
+    /// \brief Locks this axis to the perpendicular \a axis; \c nullptr releases the lock.
+    void setAspectAxis(Axis* axis);
+
+    /// \brief Returns pixels per data unit on this axis divided by pixels per data unit on \c aspectAxis.
+    qreal aspectRatio() const;
+    /// \brief Sets the aspect ratio to \a ratio; zero, negative, and non-finite values are rejected with a warning.
+    void setAspectRatio(qreal ratio);
+
     /// \brief Toggles the log-scale mode on or off.
     Q_INVOKABLE void toggleLogScale();
 
     /// \brief Sets \c viewportMin and \c viewportMax to the current \c dataMin / \c dataMax range.
     ///
-    /// Emits \c rangeChanged() once.
+    /// With an aspect lock, the range of this axis or of the other locked axes may be widened to keep the ratio
+    /// (see \c aspectAxis). Emits \c rangeChanged() at most once on each axis.
     Q_INVOKABLE void rescaleToData();
 
     /// \brief Paints the axis widget (tick marks, labels, label text, background).
@@ -265,6 +292,10 @@ signals:
     void zoomScaleFactorChanged();
     /// \brief Emitted when the autoRescale property changes.
     void autoRescaleChanged();
+    /// \brief Emitted when the aspectAxis property changes.
+    void aspectAxisChanged();
+    /// \brief Emitted when the aspectRatio property changes.
+    void aspectRatioChanged();
     /// \brief Emitted when the axis is double-clicked with the left button.
     /// Call \c event->accept() to suppress built-in handling (rescale this axis to its data when it belongs to a \c PlotView).
     void doubleClicked(PlotMouseEvent* event);
@@ -294,7 +325,6 @@ private:
     void invalidateDataRange();
     void ensureDataRange() const;
     void setDataRangeValues(qreal min, qreal max);
-    Range dataFitRange() const;
     void autoRescaleToData();
     qreal valueResolution(qreal value, qreal length) const;
     TickSetFormat valueFormat() const;
@@ -329,6 +359,8 @@ private:
     bool logScale_{false};
     qreal zoomScaleFactor_{0.9};
     bool autoRescale_{false};
+    QPointer<Axis> aspectAxis_;
+    qreal aspectRatio_{1.0};
     bool extendWidgetForLabels_{true};
     bool clampEdgeLabels_{true};
     Qt::Orientation orientation_{Qt::Horizontal};

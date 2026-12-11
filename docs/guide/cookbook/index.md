@@ -1,5 +1,5 @@
 ---
-description: "QAccelPlot cookbook — recipes for static plots, real-time scrolling data, axis formats, axis labels, multiple axes, styling, annotations, data inspection, point clouds, heatmaps, rectangle zoom, bar charts, histograms, bands, error bars, background data production, and exporting images."
+description: "QAccelPlot cookbook — recipes for static plots, real-time scrolling data, axis formats, axis labels, multiple axes, aspect ratio lock, styling, annotations, data inspection, point clouds, heatmaps, rectangle zoom, bar charts, histograms, bands, error bars, background data production, and exporting images."
 ---
 
 <!--
@@ -18,6 +18,7 @@ Each recipe links to a complete runnable example.
 | [Axis formats](axis-formats.md) | Date/time, categories, logarithmic scales, and custom labels |
 | [Axis labels](axis-labels.md) | Label alignment, rotation, padding, and custom label items |
 | [Multiple axes](multiple-axes.md) | Secondary scales and signals with different domains |
+| [Aspect ratio lock](aspect-ratio.md) | Equal units on both axes for images, maps, and trajectories, kept while zooming |
 | [Styling and transitions](styling.md) | Dashes, markers, gradients, fills, glow, and animated updates |
 | [Annotations and tools](annotations.md) | Data-attached labels, regions, measurement tools, and mouse handling |
 | [Data inspection](data-inspection.md) | Crosshair, tooltip, nearest-data-point queries, region statistics, and selection |

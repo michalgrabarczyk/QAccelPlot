@@ -34,6 +34,7 @@ DOC_FILES = [
     GUIDE_DIR / "cookbook" / "realtime.md",
     GUIDE_DIR / "cookbook" / "axis-formats.md",
     GUIDE_DIR / "cookbook" / "multiple-axes.md",
+    GUIDE_DIR / "cookbook" / "aspect-ratio.md",
     GUIDE_DIR / "cookbook" / "styling.md",
     GUIDE_DIR / "cookbook" / "annotations.md",
     GUIDE_DIR / "cookbook" / "data-inspection.md",

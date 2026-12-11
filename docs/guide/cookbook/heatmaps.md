@@ -1,5 +1,5 @@
 ---
-description: "Draw a grid of values as colored cells in QAccelPlot with HeatmapSeries: grid shape and placement, colormaps and color bars, reading cells under the pointer, and streaming grids from worker threads."
+description: "Draw a grid of values as colored cells in QAccelPlot with HeatmapSeries: grid shape and placement, square pixels, colormaps and color bars, reading cells under the pointer, and streaming grids from worker threads."
 ---
 
 <!--
@@ -81,6 +81,39 @@ QAccelPlot.Plot {
 - `Log` spacing needs both edges of that dimension positive. Set them: an
   unset edge resolves to index space, which starts at 0. Otherwise the series
   draws nothing, reports no data range in that dimension, and logs a warning.
+
+## Keep square pixels
+
+An image in spatial coordinates, such as a microscope scan, needs one data
+unit equally long on both axes. Lock the y axis to the x axis with
+[`aspectAxis`][aspect-axis]:
+
+```qml
+QAccelPlot.Plot {
+    id: plot
+    xAxis: QAccelPlot.Axis { viewportMin: 0; viewportMax: 4 }
+    yAxis: QAccelPlot.Axis {
+        viewportMin: 0; viewportMax: 2
+        aspectAxis: plot.xAxis
+    }
+
+    QAccelPlot.HeatmapSeries {
+        xAxis: plot.xAxis
+        yAxis: plot.yAxis
+        // A 4 x 2 µm scan; 512 x 256 cells are square.
+        xMin: 0; xMax: 4
+        yMin: 0; yMax: 2
+    }
+}
+```
+
+- Cells are square only when the grid has as many columns per data unit as
+  rows: 512 columns over 4 µm and 256 rows over 2 µm.
+- For an image stored top row first, reverse the y axis by setting
+  `viewportMin` above `viewportMax`. The lock keeps that direction.
+
+For how the plot keeps the ratio while zooming, resizing, and rescaling, see
+[Aspect ratio lock](aspect-ratio.md).
 
 ## Choose the colors
 
@@ -191,3 +224,4 @@ Complete source: [`examples/plot_types/heatmap`](https://github.com/michalgrabar
 [heatmap-series]: ../api/classQAccelPlot_1_1HeatmapSeries.md
 [colormap]: ../api/classQAccelPlot_1_1Colormap.md
 [color-bar]: ../api/classQAccelPlot_1_1ColorBar.md
+[aspect-axis]: ../api/classQAccelPlot_1_1Axis.md#property-aspectaxis-12

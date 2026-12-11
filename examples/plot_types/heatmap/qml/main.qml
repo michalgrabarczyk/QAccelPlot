@@ -37,12 +37,12 @@ Window {
 
         ExampleHeader {
             title: "Heatmap"
-            subtitle: "HeatmapSeries colors a grid of values: two-wave interference, and a frequency sweep in log-spaced rows."
+            subtitle: "HeatmapSeries colors a grid of values: two-wave interference, a frequency sweep in log-spaced rows, and a microscope scan with square pixels."
             interactions: [
                 "Hover a cell to read its value",
-                "Choose a <b>Colormap</b>, or check <b>Reversed</b>",
                 "Drag or wheel the color bar or the histogram to change the color range",
-                "Switch to <b>Log-spaced bins</b> for rows of equal frequency ratio on a log axis"
+                "Switch to <b>Log-spaced bins</b> for rows of equal frequency ratio on a log axis",
+                "Zoom either axis on <b>Microscope</b>: the other axis follows, so pixels stay square"
             ]
 
             Label {
@@ -64,7 +64,8 @@ Window {
         ExamplePages {
             tabs: [
                 { name: "interference", title: "Interference" },
-                { name: "logBins", title: "Log-spaced bins" }
+                { name: "logBins", title: "Log-spaced bins" },
+                { name: "microscope", title: "Microscope" }
             ]
 
             InterferencePage {
@@ -73,6 +74,11 @@ Window {
                 reversed: reversedBox.checked
             }
             LogBinsPage {
+                colorPalette: window.colorPalette
+                preset: window.presets[presetBox.currentIndex].preset
+                reversed: reversedBox.checked
+            }
+            MicroscopePage {
                 colorPalette: window.colorPalette
                 preset: window.presets[presetBox.currentIndex].preset
                 reversed: reversedBox.checked
