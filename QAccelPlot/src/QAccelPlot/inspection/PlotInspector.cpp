@@ -265,6 +265,7 @@ void PlotInspector::setFollowPointer(const bool follow)
         return;
     }
     followPointer_ = follow;
+    forgetStep();
     schedule();
     emit followPointerChanged();
 }
@@ -281,6 +282,7 @@ void PlotInspector::setCursorX(const qreal x)
     }
     pinnedX_ = x;
     pinnedXInPixels_ = false;
+    forgetStep();
     if (!followPointer_) {
         cursorX_ = x;
         cursorPixel_.setX(pinnedPixel().x());
@@ -301,6 +303,7 @@ void PlotInspector::setCursorY(const qreal y)
     }
     pinnedY_ = y;
     pinnedYInPixels_ = false;
+    forgetStep();
     if (!followPointer_) {
         cursorY_ = y;
         cursorPixel_.setY(pinnedPixel().y());
@@ -321,6 +324,7 @@ void PlotInspector::setCursorPixelX(const qreal x)
     }
     pinnedX_ = x;
     pinnedXInPixels_ = true;
+    forgetStep();
     if (!followPointer_) {
         cursorX_ = pinnedData().x();
         cursorPixel_.setX(x);
@@ -341,6 +345,7 @@ void PlotInspector::setCursorPixelY(const qreal y)
     }
     pinnedY_ = y;
     pinnedYInPixels_ = true;
+    forgetStep();
     if (!followPointer_) {
         cursorY_ = pinnedData().y();
         cursorPixel_.setY(y);
@@ -424,10 +429,7 @@ void PlotInspector::stepCursor(const int steps)
         auto* inspection = row.series->inspection();
         auto target = row.dataPoint;
         auto remaining = std::abs(steps);
-        // An interpolated row sits between its lower neighbor and the next data point.
-        const auto lower = row.dataPoint.interpolated ? lowerNeighborIndex(*inspection, row.dataPoint) : row.dataPoint.index;
-        auto index = lower + (row.dataPoint.interpolated && direction < 0 ? 0 : direction);
-        for (; remaining > 0; index += direction) {
+        for (auto index = firstStepIndex(*inspection, row.dataPoint, direction); remaining > 0; index += direction) {
             const auto candidate = inspection->dataPointAt(index);
             if (candidate.valid()) {
                 target = candidate;
@@ -445,6 +447,10 @@ void PlotInspector::stepCursor(const int steps)
         pinnedY_ = plot_->pixelToDataY(pixel.y());
         pinnedXInPixels_ = false;
         pinnedYInPixels_ = false;
+        // An interpolated target found no record to step to; it has none to report.
+        steppedSeries_ = target.interpolated ? nullptr : row.series;
+        steppedIndex_ = target.index;
+        steppedRevision_ = target.dataRevision;
         refresh();
         return;
     }
@@ -464,6 +470,12 @@ void PlotInspector::flush()
     if (pending_) {
         refresh();
     }
+}
+
+void PlotInspector::forgetStep()
+{
+    steppedSeries_ = nullptr;
+    steppedIndex_ = -1;
 }
 
 void PlotInspector::reconnect()
@@ -581,12 +593,26 @@ PlotInspector::Mode PlotInspector::effectiveMode(const QPointF& cursor) const
     return std::isfinite(cursor.x()) ? mode_ : NearestY;
 }
 
-int PlotInspector::lowerNeighborIndex(SeriesInspection& inspection, const InspectionDataPoint& dataPoint) const
+int PlotInspector::firstStepIndex(SeriesInspection& inspection, const InspectionDataPoint& dataPoint, const int direction) const
 {
+    if (!dataPoint.interpolated) {
+        return dataPoint.index + direction;
+    }
     const auto cursor = activeCursor();
     const auto byY = (cursor ? effectiveMode(*cursor) : mode_) == NearestY;
+    const auto along = [byY](const InspectionDataPoint& point) { return byY ? point.pixelY : point.pixelX; };
     const auto bracket = byY ? inspection.bracketByY(dataPoint.pixelY) : inspection.bracketByX(dataPoint.pixelX);
-    return bracket.left.valid() ? bracket.left.index : dataPoint.index;
+    // A cursor on a neighbor is at that record; between the neighbors a step back reaches the left one.
+    constexpr auto kSamePixel = 1e-6;
+    for (const auto& neighbor : {bracket.left, bracket.right}) {
+        if (neighbor.valid() && std::abs(along(neighbor) - along(dataPoint)) < kSamePixel) {
+            return neighbor.index + direction;
+        }
+    }
+    if (!bracket.left.valid()) {
+        return dataPoint.index + direction;
+    }
+    return bracket.left.index + (direction < 0 ? 0 : direction);
 }
 
 bool PlotInspector::inspect(const QPointF& cursor, State& state) const
@@ -648,6 +674,11 @@ QList<PlotInspector::Query> PlotInspector::queryRows(const QPointF& cursor) cons
 InspectionDataPoint PlotInspector::matchDataPoint(PlotSeries& series, const Mode mode, const QPointF& cursor, const QPointF& local) const
 {
     auto& inspection = *series.inspection();
+    if (!followPointer_ && steppedSeries_ == &series && steppedRevision_ == series.dataRevision()) {
+        auto result = inspection.dataPointAt(steppedIndex_);
+        result.distance = 0.0;
+        return result;
+    }
     if (inspection.matching() == Internal::InspectionMatching::Nearest) {
         return mode == NearestXY ? inspection.nearest(local, radius_) : dataPointAlong(inspection, mode, local);
     }
