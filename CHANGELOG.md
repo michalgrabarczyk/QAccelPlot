@@ -98,8 +98,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   small data ranges.
 - Series on a reversed axis no longer lose precision when panned far from
   their data.
-- A `GradientFill` shown again after its opacity was 0 or it was disabled
-  follows data changed in the meantime instead of keeping the old outline.
+- A `GradientFill` hidden with `opacity: 0` or `enabled: false` no longer
+  shows its old outline when shown again after the data changed.
 
 ## [0.6.0] — 2026-11-16
 

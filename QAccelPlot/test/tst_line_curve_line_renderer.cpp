@@ -34,6 +34,7 @@ class LineCurveLineRendererTest : public QObject {
 private slots:
     void gradientChangesPreserveOwnedRoot();
     void decimatedFillKeepsPeaks();
+    void fillFollowsDataChangedWhileHidden_data();
     void fillFollowsDataChangedWhileHidden();
 };
 
@@ -118,9 +119,17 @@ void LineCurveLineRendererTest::decimatedFillKeepsPeaks()
     }
 }
 
+void LineCurveLineRendererTest::fillFollowsDataChangedWhileHidden_data()
+{
+    QTest::addColumn<bool>("hideByDisabling");
+    QTest::newRow("opacity 0") << false;
+    QTest::newRow("disabled") << true;
+}
+
 void LineCurveLineRendererTest::fillFollowsDataChangedWhileHidden()
 {
     using namespace QAccelPlot;
+    QFETCH(const bool, hideByDisabling);
     constexpr auto kPointCount = 3;
     constexpr auto kHeight = 100.0;
     // The data is replaced in place, so only the data-changed flag tells the renderer.
@@ -140,20 +149,21 @@ void LineCurveLineRendererTest::fillFollowsDataChangedWhileHidden()
     fill.baselineValue = 0;
     const auto renderer = LineCurveLineRenderer{};
     auto root = std::unique_ptr<QSGNode>{};
-    const auto paint = [&](const bool dataChanged, const float opacity) {
-        fill.opacity = opacity;
+    const auto paint = [&](const bool dataChanged, const bool shown) {
+        fill.enabled = shown || !hideByDisabling;
+        fill.opacity = shown || hideByDisabling ? 1.0f : 0.0f;
         const auto params = LineCurveRenderParams{nullptr, data, {data.data(), nullptr}, kPointCount, dataChanged, Qt::red, false, 1, {0, 0}, {2, 1},
             {100, kHeight}, &xAxis, &yAxis, false, false, true, 1, gradient, fill, nullptr, nullptr};
         root.reset(renderer.paint(root.release(), params));
     };
 
-    paint(true, 1);
+    paint(true, true);
     // The fill is hidden while the data rises from the baseline to the top of the plot.
     for (auto i = 0; i < kPointCount; ++i) {
         data[static_cast<std::size_t>(i) * 2 + 1] = 1;
     }
-    paint(true, 0);
-    paint(false, 1);
+    paint(true, false);
+    paint(false, true);
 
     // Fill vertices are {x, y, gradientCoordinate} in pixels and alternate baseline and curve.
     const auto* geometry = static_cast<const QSGGeometryNode*>(root->firstChild())->geometry();
