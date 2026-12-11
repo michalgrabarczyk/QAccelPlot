@@ -68,10 +68,6 @@ legend: QAccelPlot.Legend {
 }
 ```
 
-For a curve in spatial coordinates, such as a trajectory, lock `yAxis` to
-`xAxis` so one unit is equally long on both axes; see
-[Keep square pixels](heatmaps.md#keep-square-pixels).
-
 QML [`setData()`](../api/classQAccelPlot_1_1LineCurve.md#function-setdata-18)
 suits small or rarely changing data. For large or frequent updates, see
 [Select the data path](../performance.md#select-the-data-path).

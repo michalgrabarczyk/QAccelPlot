@@ -106,6 +106,7 @@ nav:
       - Axis formats: cookbook/axis-formats.md
       - Axis labels: cookbook/axis-labels.md
       - Multiple axes: cookbook/multiple-axes.md
+      - Aspect ratio lock: cookbook/aspect-ratio.md
       - Styling and transitions: cookbook/styling.md
       - Annotations and tools: cookbook/annotations.md
       - Data inspection: cookbook/data-inspection.md
