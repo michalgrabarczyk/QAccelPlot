@@ -114,6 +114,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   at the old plot area until the next repaint.
 - A log axis zoomed in between two powers of ten, such as 20 to 80, labels
   round values instead of showing only subticks.
+- A `GradientFill` shown again after its opacity was 0 or it was disabled
+  follows data changed in the meantime instead of keeping the old outline.
 
 ## [0.6.0] — 2026-11-16
 
