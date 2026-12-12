@@ -84,6 +84,7 @@ private slots:
     void writeNotifiesOnceAndRoundTrips();
     void sizeRejectsInvalidValues_data();
     void sizeRejectsInvalidValues();
+    void staggerIgnoresNaNAndClampsInfinity();
 };
 
 void PropertyNotificationsTest::writeNotifiesOnceAndRoundTrips_data()
@@ -256,7 +257,6 @@ void PropertyNotificationsTest::sizeRejectsInvalidValues_data()
     row("LineCurve", "", "lineWidth", 3.0);
     row("LineCurve", "marker", "size", 6.0);
     row("LineCurve", "marker", "strokeWidth", 3.0);
-    row("MorphTransition", "", "stagger", 0.5);
     row("RectangleSeries", "", "minimumWidth", 4.0);
     row("RectangleSeries", "", "minimumHeight", 3.0);
 }
@@ -290,6 +290,23 @@ void PropertyNotificationsTest::sizeRejectsInvalidValues()
     metaProperty.write(object, -3.0);
     QCOMPARE(metaProperty.read(object).toReal(), 0.0);
     QCOMPARE(spy.count(), 1);
+}
+
+void PropertyNotificationsTest::staggerIgnoresNaNAndClampsInfinity()
+{
+    auto transition = MorphTransition{};
+    transition.setStagger(0.5);
+    auto spy = QSignalSpy{&transition, &DataTransition::staggerChanged};
+
+    transition.setStagger(std::numeric_limits<qreal>::quiet_NaN());
+    QCOMPARE(transition.stagger(), 0.5);
+    QCOMPARE(spy.count(), 0);
+
+    transition.setStagger(std::numeric_limits<qreal>::infinity());
+    QCOMPARE(transition.stagger(), 1.0);
+    transition.setStagger(-std::numeric_limits<qreal>::infinity());
+    QCOMPARE(transition.stagger(), 0.0);
+    QCOMPARE(spy.count(), 2);
 }
 
 } // namespace QAccelPlot

@@ -5,7 +5,6 @@
 #include "QAccelPlot/series/RectangleSeries.hpp"
 #include "QAccelPlot/legend/LegendEntry.hpp"
 
-#include "QAccelPlot/MathUtils.hpp"
 #include "QAccelPlot/QAccelPlotLogging.hpp"
 #include "QAccelPlot/materials/DataTextureMaterial.hpp"
 #include "QAccelPlot/materials/RectMaterial.hpp"
