@@ -112,6 +112,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - The plot area background, grid, and border follow a new `padding`, axis
   `layoutSize` or visibility, or a replaced axis right away, instead of staying
   at the old plot area until the next repaint.
+- A log axis zoomed in between two powers of ten, such as 20 to 80, labels
+  round values instead of showing only subticks.
 
 ## [0.6.0] — 2026-11-16
 
