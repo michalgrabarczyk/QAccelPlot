@@ -98,6 +98,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   small data ranges.
 - Series on a reversed axis no longer lose precision when panned far from
   their data.
+- The plot area background, grid, and border follow a new `padding`, axis
+  `layoutSize` or visibility, or a replaced axis right away, instead of staying
+  at the old plot area until the next repaint.
 
 ## [0.6.0] — 2026-11-16
 
