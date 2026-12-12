@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT
 //
 #include "QAccelPlot/PlotView.hpp"
+#include "QAccelPlot/axis/Axis.hpp"
 #include "QAccelPlot/series/PointCloud.hpp"
 
 #include <QGuiApplication>
@@ -168,6 +169,9 @@ private slots:
     void rendersEveryPointOfSeveralPointClouds();
     void rendersPointsBeyondFirstTextureRows();
     void plotWithoutLegendLogsNoWarnings();
+    void plotAreaFollowsLayoutChanges_data();
+    void plotAreaFollowsLayoutChanges();
+    void gridFollowsReplacedAxis();
 };
 
 void PlotRenderingTest::replacingLegendDetachesPreviousItem()
@@ -371,6 +375,124 @@ void PlotRenderingTest::plotWithoutLegendLogsNoWarnings()
     // A new size moves the plot area, which the legend position follows.
     root->setProperty("width", 500);
     QVERIFY2(warnings.isEmpty(), qPrintable(warnings.join(QLatin1Char('|'))));
+}
+
+void PlotRenderingTest::plotAreaFollowsLayoutChanges_data()
+{
+    QTest::addColumn<bool>("setOnAxis");
+    QTest::addColumn<QByteArray>("property");
+    QTest::addColumn<QVariant>("value");
+    QTest::addColumn<QPoint>("probe");
+    QTest::addColumn<QColor>("before");
+    QTest::addColumn<QColor>("after");
+
+    // The plot area (red) starts at x = 60: 10 padding plus a 50 pixel y axis over the axes area (blue).
+    QTest::newRow("padding grows") << false << QByteArray{"padding"} << QVariant{70} << QPoint{65, 150} << QColor{Qt::red} << QColor{Qt::blue};
+    QTest::newRow("axis hidden") << true << QByteArray{"visible"} << QVariant{false} << QPoint{35, 150} << QColor{Qt::blue} << QColor{Qt::red};
+    QTest::newRow("axis shrinks") << true << QByteArray{"layoutSize"} << QVariant{20} << QPoint{40, 150} << QColor{Qt::blue} << QColor{Qt::red};
+}
+
+void PlotRenderingTest::plotAreaFollowsLayoutChanges()
+{
+    QFETCH(const bool, setOnAxis);
+    QFETCH(const QByteArray, property);
+    QFETCH(const QVariant, value);
+    QFETCH(const QPoint, probe);
+    QFETCH(const QColor, before);
+    QFETCH(const QColor, after);
+
+    auto window = QQuickWindow{};
+    window.setColor(Qt::black);
+    window.resize(kWindowWidth, kWindowHeight);
+
+    auto engine = QQmlEngine{};
+    auto component = QQmlComponent{&engine};
+    component.setData(R"(
+        import QtQuick
+        import QAccelPlot as QAccelPlot
+
+        QAccelPlot.PlotView {
+            width: 400
+            height: 300
+            padding: 10
+            plotAreaColor: "red"
+            axesAreaColor: "blue"
+            yAxis: QAccelPlot.Axis { layoutSize: 50 }
+        }
+    )",
+        QUrl{});
+    const auto root = std::unique_ptr<QObject>{component.create()};
+    QVERIFY2(root, qPrintable(component.errorString()));
+    auto* plot = qobject_cast<PlotView*>(root.get());
+    QVERIFY(plot);
+    plot->setParentItem(window.contentItem());
+
+    window.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
+    QVERIFY(isColor(window.grabWindow().pixelColor(probe), before));
+
+    // A layout change must redraw the plot background, grid, and border at the new plot area.
+    QObject* changed = setOnAxis ? static_cast<QObject*>(plot->yAxis()) : plot;
+    QVERIFY(changed->setProperty(property.constData(), value));
+    QVERIFY(isColor(window.grabWindow().pixelColor(probe), after));
+}
+
+void PlotRenderingTest::gridFollowsReplacedAxis()
+{
+    auto window = QQuickWindow{};
+    if (window.rendererInterface()->graphicsApi() == QSGRendererInterface::Software) {
+        QSKIP("Grid lines require a hardware scene graph backend");
+    }
+    window.setColor(Qt::black);
+    window.resize(kWindowWidth, kWindowHeight);
+
+    auto engine = QQmlEngine{};
+    auto component = QQmlComponent{&engine};
+    component.setData(R"(
+        import QtQuick
+        import QAccelPlot as QAccelPlot
+
+        QAccelPlot.PlotView {
+            width: 400
+            height: 300
+            plotAreaColor: "red"
+            grid.gridColor: "#00ff00"
+            grid.gridLineWidth: 3
+            grid.subGridVisible: false
+            grid.gridVerticalLinesVisible: false
+
+            property QAccelPlot.Axis shiftedAxis: QAccelPlot.Axis { layoutSize: 50; viewportMin: 0.5; viewportMax: 10.5 }
+
+            yAxis: QAccelPlot.Axis { layoutSize: 50; viewportMin: 0; viewportMax: 10 }
+        }
+    )",
+        QUrl{});
+    const auto root = std::unique_ptr<QObject>{component.create()};
+    QVERIFY2(root, qPrintable(component.errorString()));
+    auto* plot = qobject_cast<PlotView*>(root.get());
+    QVERIFY(plot);
+    plot->setParentItem(window.contentItem());
+
+    window.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
+
+    // Find a horizontal grid line of the first axis in the middle of the plot area.
+    const auto x = qRound(plot->plotRect().center().x());
+    const auto image = window.grabWindow();
+    auto lineY = -1;
+    for (auto y = qRound(plot->plotRect().top()) + 5; y < qRound(plot->plotRect().bottom()) - 5 && lineY < 0; ++y) {
+        if (isColor(image.pixelColor(x, y), Qt::green)) {
+            lineY = y;
+        }
+    }
+    QVERIFY(lineY >= 0);
+
+    // An axis with the same layout size leaves the plot area as is, but its ticks move the grid lines.
+    auto* shiftedAxis = root->property("shiftedAxis").value<Axis*>();
+    QVERIFY(shiftedAxis);
+    plot->setYAxis(shiftedAxis);
+    QCOMPARE(plot->yAxis(), shiftedAxis);
+    QVERIFY(isColor(window.grabWindow().pixelColor(x, lineY), Qt::red));
 }
 
 } // namespace QAccelPlot
