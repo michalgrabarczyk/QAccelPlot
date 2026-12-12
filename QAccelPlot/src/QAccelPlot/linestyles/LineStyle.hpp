@@ -18,10 +18,10 @@ inline constexpr int kMaxDashPatternSize = 8;
 /// needs to touch the QObject hierarchy directly.
 struct DashParameters {
     bool enabled{false};                  ///< \brief \c true when dashed rendering is active.
-    float period{0.0f};                   ///< \brief Total dash+gap cycle length in pixels.
+    float period{0.0f};                   ///< \brief Length of one dash cycle in pixels, covering \c pattern twice when it is odd-length.
     float offset{0.0f};                   ///< \brief Phase offset into the dash pattern in pixels.
     int patternSize{0};                   ///< \brief Number of valid entries in \c pattern.
-    float pattern[kMaxDashPatternSize]{}; ///< \brief Alternating dash/gap lengths.
+    float pattern[kMaxDashPatternSize]{}; ///< \brief Alternating dash/gap lengths; the renderer repeats an odd-length pattern to make it even.
 };
 
 /// \brief Abstract base class for all line styles.
