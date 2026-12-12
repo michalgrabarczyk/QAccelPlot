@@ -372,6 +372,10 @@ std::shared_ptr<DataTexture> LineCurveLineRenderer::dataTexture(QSGNode* node)
 void LineCurveLineRenderer::updateFillGeometry(QSGGeometryNode* fillNode, const LineCurveRenderParams& params) const
 {
     const auto fillEnabled = params.gradientFillPayload.isValid() && params.xAxis && params.yAxis;
+    if (!fillEnabled && params.dataChanged) {
+        // A hidden fill skips fillSamples(), and the next frame no longer reports the change.
+        fillSampleCache_ = {};
+    }
     const auto* samples = fillEnabled ? &fillSamples(params) : nullptr;
     const auto vertexCount = samples ? fillVertexCount(*samples) : 0;
     if (fillNode->geometry()->vertexCount() != vertexCount) {

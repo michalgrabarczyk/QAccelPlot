@@ -34,6 +34,8 @@ class LineCurveLineRendererTest : public QObject {
 private slots:
     void gradientChangesPreserveOwnedRoot();
     void decimatedFillKeepsPeaks();
+    void fillFollowsDataChangedWhileHidden_data();
+    void fillFollowsDataChangedWhileHidden();
 };
 
 void LineCurveLineRendererTest::gradientChangesPreserveOwnedRoot()
@@ -114,6 +116,61 @@ void LineCurveLineRendererTest::decimatedFillKeepsPeaks()
             reached = std::abs(vertices[v * 3] - spikeX) < 0.5f && vertices[v * 3 + 1] < 0.5f;
         }
         QVERIFY2(reached, qPrintable(QStringLiteral("fill misses the spike at sample %1").arg(spike)));
+    }
+}
+
+void LineCurveLineRendererTest::fillFollowsDataChangedWhileHidden_data()
+{
+    QTest::addColumn<bool>("hideByDisabling");
+    QTest::newRow("opacity 0") << false;
+    QTest::newRow("disabled") << true;
+}
+
+void LineCurveLineRendererTest::fillFollowsDataChangedWhileHidden()
+{
+    using namespace QAccelPlot;
+    QFETCH(const bool, hideByDisabling);
+    constexpr auto kPointCount = 3;
+    constexpr auto kHeight = 100.0;
+    // The data is replaced in place, so only the data-changed flag tells the renderer.
+    auto data = std::vector<float>{0, 0, 1, 0, 2, 0};
+    auto xAxis = Axis{};
+    xAxis.setOrientation(Qt::Horizontal);
+    xAxis.setViewportMin(0);
+    xAxis.setViewportMax(2);
+    auto yAxis = Axis{};
+    yAxis.setOrientation(Qt::Vertical);
+    yAxis.setViewportMin(0);
+    yAxis.setViewportMax(1);
+    const auto gradient = GradientColorPayload{};
+    auto fill = GradientFillPayload{};
+    fill.enabled = true;
+    fill.stops = {{0, Qt::red}, {1, Qt::blue}};
+    fill.baselineValue = 0;
+    const auto renderer = LineCurveLineRenderer{};
+    auto root = std::unique_ptr<QSGNode>{};
+    const auto paint = [&](const bool dataChanged, const bool shown) {
+        fill.enabled = shown || !hideByDisabling;
+        fill.opacity = shown || hideByDisabling ? 1.0f : 0.0f;
+        const auto params = LineCurveRenderParams{nullptr, data, {data.data(), nullptr}, kPointCount, dataChanged, Qt::red, false, 1, {0, 0}, {2, 1},
+            {100, kHeight}, &xAxis, &yAxis, false, false, true, 1, gradient, fill, nullptr, nullptr};
+        root.reset(renderer.paint(root.release(), params));
+    };
+
+    paint(true, true);
+    // The fill is hidden while the data rises from the baseline to the top of the plot.
+    for (auto i = 0; i < kPointCount; ++i) {
+        data[static_cast<std::size_t>(i) * 2 + 1] = 1;
+    }
+    paint(true, false);
+    paint(false, true);
+
+    // Fill vertices are {x, y, gradientCoordinate} in pixels and alternate baseline and curve.
+    const auto* geometry = static_cast<const QSGGeometryNode*>(root->firstChild())->geometry();
+    QCOMPARE(geometry->vertexCount(), kPointCount * 2);
+    const auto* vertices = static_cast<const float*>(geometry->vertexData());
+    for (auto i = 0; i < kPointCount; ++i) {
+        QCOMPARE(vertices[(i * 2 + 1) * 3 + 1], 0.0f);
     }
 }
 
