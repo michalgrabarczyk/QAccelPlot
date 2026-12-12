@@ -34,6 +34,7 @@ class LineCurveLineRendererTest : public QObject {
 private slots:
     void gradientChangesPreserveOwnedRoot();
     void decimatedFillKeepsPeaks();
+    void fillDoesNotOverlapAtBaselineCrossing();
 };
 
 void LineCurveLineRendererTest::gradientChangesPreserveOwnedRoot()
@@ -115,6 +116,57 @@ void LineCurveLineRendererTest::decimatedFillKeepsPeaks()
         }
         QVERIFY2(reached, qPrintable(QStringLiteral("fill misses the spike at sample %1").arg(spike)));
     }
+}
+
+void LineCurveLineRendererTest::fillDoesNotOverlapAtBaselineCrossing()
+{
+    using namespace QAccelPlot;
+    // The curve runs from (0, 1) to (1, -1) and crosses the baseline 0 halfway, so the fill is two
+    // triangles of 50 x 50 / 2 pixels each in a 100 x 100 viewport.
+    constexpr auto kSize = 100.0;
+    constexpr auto kFilledArea = 2500.0;
+    const auto data = std::vector<float>{0, 1, 1, -1};
+    auto xAxis = Axis{};
+    xAxis.setOrientation(Qt::Horizontal);
+    xAxis.setViewportMin(0);
+    xAxis.setViewportMax(1);
+    auto yAxis = Axis{};
+    yAxis.setOrientation(Qt::Vertical);
+    yAxis.setViewportMin(-1);
+    yAxis.setViewportMax(1);
+    const auto gradient = GradientColorPayload{};
+    auto fill = GradientFillPayload{};
+    fill.enabled = true;
+    fill.stops = {{0, Qt::red}, {1, Qt::blue}};
+    fill.direction = Qt::Horizontal;
+    fill.gradientValueMin = 0;
+    fill.gradientValueMax = 1;
+    fill.baselineValue = 0.0;
+    const auto params = LineCurveRenderParams{nullptr, data, {data.data(), nullptr}, 2, true, Qt::red, false, 1, {0, -1}, {1, 1}, {kSize, kSize}, &xAxis,
+        &yAxis, false, false, true, 1, gradient, fill, nullptr, nullptr};
+
+    const auto root = std::unique_ptr<QSGNode>{LineCurveLineRenderer{}.paint(nullptr, params)};
+    const auto* geometry = static_cast<const QSGGeometryNode*>(root->firstChild())->geometry();
+    QCOMPARE(geometry->drawingMode(), QSGGeometry::DrawTriangleStrip);
+
+    // Overlapping triangles cover pixels twice, which the blended fill shows as a darker area.
+    const auto* vertices = static_cast<const float*>(geometry->vertexData());
+    auto coveredArea = 0.0;
+    for (auto v = 2; v < geometry->vertexCount(); ++v) {
+        const auto* a = vertices + (v - 2) * 3;
+        const auto* b = vertices + (v - 1) * 3;
+        const auto* c = vertices + v * 3;
+        coveredArea += std::abs((b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1])) / 2.0;
+    }
+    QCOMPARE(coveredArea, kFilledArea);
+
+    // The strip passes through the crossing at x = 0.5, where the horizontal gradient is halfway.
+    auto crossingFound = false;
+    for (auto v = 0; v < geometry->vertexCount() && !crossingFound; ++v) {
+        const auto* vertex = vertices + v * 3;
+        crossingFound = qFuzzyCompare(vertex[0], 50.0f) && qFuzzyCompare(vertex[1], 50.0f) && qFuzzyCompare(vertex[2], 0.5f);
+    }
+    QVERIFY(crossingFound);
 }
 
 QTEST_MAIN(LineCurveLineRendererTest)
