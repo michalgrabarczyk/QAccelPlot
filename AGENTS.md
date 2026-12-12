@@ -209,3 +209,9 @@ Single-context: one `CONTEXT.md` and `docs/adr/` at the repo root. See `docs/age
 
 A scheduled workflow runs `improve-codebase-architecture` unattended and opens a
 `nightly-architecture` pull request. See `docs/agents/nightly-architecture.md`.
+
+### Nightly bug fix
+
+A scheduled workflow hunts for bugs unattended, fixes the top one test-first, and opens a
+`nightly-bugfix` pull request whose first commit is the failing test. See
+`docs/agents/nightly-bugfix.md`.
