@@ -153,7 +153,7 @@ qreal Axis::dataMin() const
 void Axis::setDataMin(const qreal m)
 {
     ensureDataRange();
-    dataRangeOrigin_ = DataRangeOrigin::Application;
+    markApplicationDataRange();
     if (nearlyEqual(dataMin_, m)) {
         return;
     }
@@ -171,7 +171,7 @@ qreal Axis::dataMax() const
 void Axis::setDataMax(const qreal m)
 {
     ensureDataRange();
-    dataRangeOrigin_ = DataRangeOrigin::Application;
+    markApplicationDataRange();
     if (nearlyEqual(dataMax_, m)) {
         return;
     }
@@ -183,7 +183,7 @@ void Axis::setDataMax(const qreal m)
 void Axis::setDataRange(const qreal min, const qreal max)
 {
     dataRangeStale_ = false;
-    dataRangeOrigin_ = DataRangeOrigin::Application;
+    markApplicationDataRange();
     setDataRangeValues(min, max);
     autoRescaleToData();
 }
@@ -609,7 +609,7 @@ void Axis::invalidateDataRange()
     if (!nearlyEqual(previousMax, dataMax_)) {
         emit dataMaxChanged();
     }
-    // An axis whose series were all cleared keeps its viewport instead of jumping to the fallback range.
+    // Without series data the viewport is kept, whether the data range is the application's or the fallback.
     if (dataRangeOrigin_ == DataRangeOrigin::Series) {
         rescaleToData();
     }
@@ -649,6 +649,13 @@ void Axis::setDataRangeValues(const qreal min, const qreal max)
     }
     if (maxChanged) {
         emit dataMaxChanged();
+    }
+}
+
+void Axis::markApplicationDataRange()
+{
+    if (dataRangeOrigin_ == DataRangeOrigin::None) {
+        dataRangeOrigin_ = DataRangeOrigin::Application;
     }
 }
 

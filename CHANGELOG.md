@@ -63,8 +63,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
-- A double-click, `rescaleAllAxes()`, or `rescaleToData()` keeps the viewport
-  of an axis with no data instead of resetting it to [0, 1].
+- A double-click, `rescaleAllAxes()`, `rescaleToData()`, or `autoRescale`
+  keeps the viewport of an axis with no data instead of resetting it to
+  [0, 1].
 - `GradientFill` and `GradientStroke` give one data value one color between
   points on a log axis.
 - `LineCurve`, `PointCloud`, and `ErrorBarSeries` ignore a NaN or infinite

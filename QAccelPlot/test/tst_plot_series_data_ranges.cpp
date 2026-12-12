@@ -111,6 +111,7 @@ private slots:
     void clearedEmptyLineCurveKeepsApplicationDataRange();
     void rescaleAfterEmptySeriesUsesApplicationDataRange();
     void clearingReportedRangeUpdatesAxis();
+    void clearingSeriesDropsDataMinSetOverItsRange();
     void autoRescaleFollowsEachAppendedPoint();
     void autoRescaleFollowsReplacedData();
     void replacedPointWidensAndShrinksTheRanges();
@@ -120,6 +121,7 @@ private slots:
     void replacingBeforeTheRangesAreReadScansOnce();
     void autoRescaleKeepsViewportWhenLastSeriesClears();
     void autoRescaleFitsRemainingSeriesWhenOneClears();
+    void rescaleAfterLastSeriesClearsKeepsViewport();
 };
 
 void PlotSeriesDataRangesTest::commonDataApiDispatchesThroughBase()
@@ -594,6 +596,21 @@ void PlotSeriesDataRangesTest::autoRescaleKeepsViewportWhenLastSeriesClears()
     QCOMPARE(yAxis.viewportMax(), 1.0);
 }
 
+void PlotSeriesDataRangesTest::clearingSeriesDropsDataMinSetOverItsRange()
+{
+    auto axis = Axis{};
+    auto cloud = PointCloud{};
+    cloud.setXAxis(&axis);
+    cloud.setData(QList<QPointF>{{2.0, 3.0}, {4.0, 6.0}});
+    QCOMPARE(axis.dataMax(), 4.0);
+    axis.setDataMin(-10.0);
+
+    cloud.clearData();
+
+    QCOMPARE(axis.dataMin(), 0.0);
+    QCOMPARE(axis.dataMax(), 1.0);
+}
+
 void PlotSeriesDataRangesTest::autoRescaleFitsRemainingSeriesWhenOneClears()
 {
     auto xAxis = Axis{};
@@ -614,6 +631,22 @@ void PlotSeriesDataRangesTest::autoRescaleFitsRemainingSeriesWhenOneClears()
 
     QCOMPARE(yAxis.viewportMin(), 1.0);
     QCOMPARE(yAxis.viewportMax(), 2.0);
+}
+
+void PlotSeriesDataRangesTest::rescaleAfterLastSeriesClearsKeepsViewport()
+{
+    auto axis = Axis{};
+    auto curve = LineCurve{};
+    curve.setYAxis(&axis);
+    curve.setData(QList<QPointF>{{0.0, 20.0}, {1.0, 30.0}});
+    axis.rescaleToData();
+    curve.clearData();
+    axis.setViewportRange(32.0, 212.0);
+
+    axis.rescaleToData();
+
+    QCOMPARE(axis.viewportMin(), 32.0);
+    QCOMPARE(axis.viewportMax(), 212.0);
 }
 
 } // namespace QAccelPlot
