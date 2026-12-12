@@ -10,6 +10,8 @@
 #include <QSaveFile>
 #include <QUrl>
 
+#include <limits>
+
 namespace QAccelPlot::Internal {
 
 namespace {
@@ -47,6 +49,11 @@ QByteArray imageFormatForPath(const QString& path)
 {
     const auto suffix = QFileInfo(path).suffix().toLower().toLatin1();
     return QImageWriter::supportedImageFormats().contains(suffix) ? suffix : QByteArray{};
+}
+
+qreal maxImageResolution()
+{
+    return std::numeric_limits<int>::max() * kMetersPerInch;
 }
 
 void setImageResolution(QImage& image, const qreal dpi)

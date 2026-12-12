@@ -62,7 +62,8 @@ class PlotExporter : public QObject {
     /// \brief Resolution stored in saved files, in dots per inch; 0 stores 96 times the effective scale. Default: 0.
     ///
     /// Assign \c undefined to return to 0. The default makes documents place the image at its
-    /// on-screen size.
+    /// on-screen size. Values above about 5.45e7, which image files cannot store, are ignored with
+    /// a warning.
     Q_PROPERTY(qreal dpi READ dpi WRITE setDpi RESET resetDpi NOTIFY dpiChanged)
     /// \brief Leaves out the plot's \c axesAreaColor and \c plotAreaColor backgrounds. Default: false.
     ///
@@ -102,7 +103,7 @@ public:
     void resetQuality();
     /// \brief Returns the resolution stored in saved files; 0 means 96 times the effective scale.
     qreal dpi() const;
-    /// \brief Sets the stored resolution; negative and nonfinite values are ignored with a warning.
+    /// \brief Sets the stored resolution; negative, nonfinite, and unstorable values are ignored with a warning.
     void setDpi(qreal dpi);
     /// \brief Sets the stored resolution to 0, 96 times the effective scale.
     void resetDpi();

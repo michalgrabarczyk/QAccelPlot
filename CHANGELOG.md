@@ -76,6 +76,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Series size properties, such as `BarSeries.barWidth`, `LineCurve.lineWidth`,
   and `marker.size`, ignore NaN and infinity, and `LineCurve.lineWidth`
   clamps negative widths to 0. `DataTransition.stagger` ignores NaN.
+- `PlotExporter.dpi` ignores values above about 5.45e7 with a warning; they
+  overflowed and saved a negative resolution.
 - A `DashLine` pattern with an odd number of lengths repeats to make it even,
   as in SVG `stroke-dasharray`: `[5]` drew a solid line and `[10, 5, 2]` drew
   12 px dashes.
