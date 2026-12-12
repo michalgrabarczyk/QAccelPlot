@@ -130,11 +130,9 @@ qreal ErrorBarSeries::lineWidth() const
 
 void ErrorBarSeries::setLineWidth(const qreal width)
 {
-    const auto clamped = std::max(width, qreal{0.0});
-    if (nearlyEqual(lineWidth_, clamped)) {
+    if (!Internal::assignNonNegative(lineWidth_, width)) {
         return;
     }
-    lineWidth_ = clamped;
     emit lineWidthChanged();
     update();
 }
@@ -146,11 +144,9 @@ qreal ErrorBarSeries::capLength() const
 
 void ErrorBarSeries::setCapLength(const qreal length)
 {
-    const auto clamped = std::max(length, qreal{0.0});
-    if (nearlyEqual(capLength_, clamped)) {
+    if (!Internal::assignNonNegative(capLength_, length)) {
         return;
     }
-    capLength_ = clamped;
     emit capLengthChanged();
     update();
 }

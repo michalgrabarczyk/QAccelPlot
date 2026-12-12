@@ -123,11 +123,9 @@ qreal BarSeries::barWidth() const
 
 void BarSeries::setBarWidth(const qreal width)
 {
-    const auto clamped = std::max(width, qreal{0.0});
-    if (nearlyEqual(barWidth_, clamped)) {
+    if (!Internal::assignNonNegative(barWidth_, width)) {
         return;
     }
-    barWidth_ = clamped;
     onGeometryChanged();
     emit barWidthChanged();
 }
@@ -169,11 +167,9 @@ qreal BarSeries::minimumWidth() const
 
 void BarSeries::setMinimumWidth(const qreal width)
 {
-    const auto clamped = std::max(width, qreal{0.0});
-    if (nearlyEqual(minimumWidth_, clamped)) {
+    if (!Internal::assignNonNegative(minimumWidth_, width)) {
         return;
     }
-    minimumWidth_ = clamped;
     emit minimumWidthChanged();
     update();
 }

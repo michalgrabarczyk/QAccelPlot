@@ -3,10 +3,8 @@
 // SPDX-License-Identifier: MIT
 //
 #include "QAccelPlot/series/SeriesMarker.hpp"
-#include "QAccelPlot/MathUtils.hpp"
 #include "QAccelPlot/QAccelPlotLogging.hpp"
-
-#include <algorithm>
+#include "QAccelPlot/series/internal/SeriesSupport.hpp"
 
 namespace QAccelPlot {
 
@@ -44,11 +42,9 @@ qreal SeriesMarker::size() const
 
 void SeriesMarker::setSize(const qreal size)
 {
-    const auto clamped = std::max(size, qreal{0.0});
-    if (nearlyEqual(size_, clamped)) {
+    if (!Internal::assignNonNegative(size_, size)) {
         return;
     }
-    size_ = clamped;
     emit sizeChanged();
 }
 
@@ -73,11 +69,9 @@ qreal SeriesMarker::strokeWidth() const
 
 void SeriesMarker::setStrokeWidth(const qreal width)
 {
-    const auto clamped = std::max(width, qreal{0.0});
-    if (nearlyEqual(strokeWidth_, clamped)) {
+    if (!Internal::assignNonNegative(strokeWidth_, width)) {
         return;
     }
-    strokeWidth_ = clamped;
     emit strokeWidthChanged();
 }
 

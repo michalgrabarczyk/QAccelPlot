@@ -10,6 +10,7 @@
 #include <QAbstractAnimation>
 
 #include <algorithm>
+#include <cmath>
 #include <utility>
 
 namespace QAccelPlot {
@@ -116,6 +117,9 @@ qreal DataTransition::stagger() const
 
 void DataTransition::setStagger(const qreal stagger)
 {
+    if (std::isnan(stagger)) {
+        return;
+    }
     const auto clamped = std::clamp(stagger, 0.0, 1.0);
     if (stagger_ == clamped) {
         return;

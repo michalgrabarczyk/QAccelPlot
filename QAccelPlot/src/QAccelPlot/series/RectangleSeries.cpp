@@ -5,7 +5,6 @@
 #include "QAccelPlot/series/RectangleSeries.hpp"
 #include "QAccelPlot/legend/LegendEntry.hpp"
 
-#include "QAccelPlot/MathUtils.hpp"
 #include "QAccelPlot/QAccelPlotLogging.hpp"
 #include "QAccelPlot/materials/DataTextureMaterial.hpp"
 #include "QAccelPlot/materials/RectMaterial.hpp"
@@ -130,11 +129,9 @@ qreal RectangleSeries::minimumWidth() const
 
 void RectangleSeries::setMinimumWidth(const qreal width)
 {
-    const auto clamped = std::max(width, qreal{0.0});
-    if (nearlyEqual(minimumWidth_, clamped)) {
+    if (!Internal::assignNonNegative(minimumWidth_, width)) {
         return;
     }
-    minimumWidth_ = clamped;
     emit minimumWidthChanged();
     update();
 }
@@ -146,11 +143,9 @@ qreal RectangleSeries::minimumHeight() const
 
 void RectangleSeries::setMinimumHeight(const qreal height)
 {
-    const auto clamped = std::max(height, qreal{0.0});
-    if (nearlyEqual(minimumHeight_, clamped)) {
+    if (!Internal::assignNonNegative(minimumHeight_, height)) {
         return;
     }
-    minimumHeight_ = clamped;
     emit minimumHeightChanged();
     update();
 }

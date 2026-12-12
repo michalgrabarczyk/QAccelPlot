@@ -3,10 +3,8 @@
 // SPDX-License-Identifier: MIT
 //
 #include "QAccelPlot/series/BandEdges.hpp"
-#include "QAccelPlot/MathUtils.hpp"
 #include "QAccelPlot/linestyles/SolidLine.hpp"
-
-#include <algorithm>
+#include "QAccelPlot/series/internal/SeriesSupport.hpp"
 
 namespace QAccelPlot {
 
@@ -23,11 +21,9 @@ qreal BandEdges::width() const
 
 void BandEdges::setWidth(const qreal width)
 {
-    const auto clamped = std::max(width, qreal{0.0});
-    if (nearlyEqual(width_, clamped)) {
+    if (!Internal::assignNonNegative(width_, width)) {
         return;
     }
-    width_ = clamped;
     emit widthChanged();
 }
 

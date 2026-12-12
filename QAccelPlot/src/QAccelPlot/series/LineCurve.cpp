@@ -165,12 +165,11 @@ qreal LineCurve::lineWidth() const
     return lineWidth_;
 }
 
-void LineCurve::setLineWidth(qreal w)
+void LineCurve::setLineWidth(const qreal width)
 {
-    if (nearlyEqual(lineWidth_, w)) {
+    if (!Internal::assignNonNegative(lineWidth_, width)) {
         return;
     }
-    lineWidth_ = w;
     emit lineWidthChanged();
     // lineWidth is a material uniform — no vertex rebuild needed.
     update();
