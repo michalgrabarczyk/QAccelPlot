@@ -300,7 +300,11 @@ AxisTickValues AxisTickPainter::computeTickValues(const qreal viewportMin, const
         return {};
     }
     if (logScale && viewportLow > 0) {
-        return computeLogScaleTickValues(viewportLow, viewportHigh, *ticker);
+        auto values = computeLogScaleTickValues(viewportLow, viewportHigh, *ticker);
+        // A viewport inside one decade holds no power of ten; linear round values keep it labeled.
+        if (!values.majorValues.isEmpty()) {
+            return values;
+        }
     }
     return computeLinearTickValues(viewportLow, viewportHigh, *ticker);
 }

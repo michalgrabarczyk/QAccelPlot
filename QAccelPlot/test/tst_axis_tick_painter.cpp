@@ -363,6 +363,8 @@ private slots:
     void computeTicks_logScaleTicksAndSubticks();
     void computeTicks_logScaleMajorTicksReceiveNonZeroStep();
     void computeTicks_logScaleLabelsUsePowersOfTen();
+    void computeTicks_logScaleInsideOneDecadeLabelsRoundValues_data();
+    void computeTicks_logScaleInsideOneDecadeLabelsRoundValues();
     void computeTicks_nullTickerIsEmpty();
     void computeTicks_degenerateViewportIsEmpty_data();
     void computeTicks_degenerateViewportIsEmpty();
@@ -1047,6 +1049,31 @@ void TestAxisTickPainter::computeTicks_logScaleLabelsUsePowersOfTen()
     const auto expected = QStringList{
         QStringLiteral("10\u207B\u00B2"), QStringLiteral("10\u207B\u00B9"), QStringLiteral("10\u2070"), QStringLiteral("10\u00B9"), QStringLiteral("10\u00B2")};
     QCOMPARE(labels, expected);
+}
+
+void TestAxisTickPainter::computeTicks_logScaleInsideOneDecadeLabelsRoundValues_data()
+{
+    QTest::addColumn<qreal>("viewportMin");
+    QTest::addColumn<qreal>("viewportMax");
+    QTest::addColumn<QList<qreal>>("values");
+    QTest::addColumn<QStringList>("labels");
+    QTest::newRow("tens") << 20.0 << 80.0 << QList<qreal>{20.0, 40.0, 60.0, 80.0} << QStringList{"20", "40", "60", "80"};
+    QTest::newRow("units") << 1.5 << 9.0 << QList<qreal>{2.0, 4.0, 6.0, 8.0} << QStringList{"2", "4", "6", "8"};
+}
+
+void TestAxisTickPainter::computeTicks_logScaleInsideOneDecadeLabelsRoundValues()
+{
+    QFETCH(const qreal, viewportMin);
+    QFETCH(const qreal, viewportMax);
+    QFETCH(const QList<qreal>, values);
+    QFETCH(const QStringList, labels);
+    auto ticker = QAccelPlot::AxisTicker{};
+
+    const auto ticks = QAccelPlot::AxisTickPainter::computeTicks(viewportMin, viewportMax, true, &ticker);
+
+    QCOMPARE(tickValues(ticks), values);
+    QCOMPARE(tickLabels(ticks), labels);
+    QVERIFY(!ticks.subtickValues.isEmpty());
 }
 
 void TestAxisTickPainter::computeTicks_logScaleTicksAndSubticks()

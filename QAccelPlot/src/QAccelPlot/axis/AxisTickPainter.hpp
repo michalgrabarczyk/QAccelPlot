@@ -57,14 +57,16 @@ public:
 
     /// \brief Returns the visible ticks, subticks and formatted labels for the \a viewportMin to \a viewportMax range.
     ///
-    /// Uses log-scale placement when \a logScale is set and both bounds are positive. Labels are produced by
-    /// \a ticker's formatter from the whole set of visible major ticks, together with the axis-wide unit text. The
-    /// formatter may invoke a QML/JS callback, so this must be called on the formatter's thread.
+    /// Places ticks as \c computeTickValues() does. Labels are produced by \a ticker's formatter from the whole set of
+    /// visible major ticks, together with the axis-wide unit text. The formatter may invoke a QML/JS callback, so this
+    /// must be called on the formatter's thread.
     static AxisTicks computeTicks(qreal viewportMin, qreal viewportMax, bool logScale, const AxisTicker* ticker);
 
     /// \brief Returns the visible tick and subtick values for the \a viewportMin to \a viewportMax range, without labels.
     ///
-    /// Does not format labels, so it is safe on the render thread. A linear step never goes below the formatter's
+    /// Uses log-scale placement, a major tick at each power of ten, when \a logScale is set and both bounds are positive.
+    /// A log range that holds no power of ten gets linear placement instead, so it still has labeled ticks. Does not
+    /// format labels, so it is safe on the render thread. A linear step never goes below the formatter's
     /// \c TickLabelFormatter::minimumTickStep(), and the tick and subtick counts are capped at \c kMaximumTickCount and
     /// \c kMaximumSubtickCount. Empty when \a ticker is null or has no major ticks, and for a collapsed or nonfinite
     /// viewport.
