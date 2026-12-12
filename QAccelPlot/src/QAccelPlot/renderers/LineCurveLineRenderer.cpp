@@ -25,6 +25,7 @@
 namespace QAccelPlot {
 
 namespace {
+// Sampling budget of a gradient fill. Each baseline crossing adds two vertices on top of it.
 constexpr int kMaxFillVertices = 60000;
 
 struct GradientFillVertex {
@@ -91,28 +92,54 @@ QSGGeometryNode* createFillNode(const int vertexCount)
     return node;
 }
 
-// Vertex count of a gap-aware gradient fill: one triangle strip per sampled run, joined by two
-// degenerate vertices so the strip never spans a gap.
-int fillVertexCount(const FillSamples& samples)
+// Returns the pixel row of the baseline a gradient fill reaches down or up to.
+float fillBaselinePixel(const GradientFillPayload& gradientFillPayload, const Axis* yAxis, const qreal height)
 {
+    return static_cast<float>(yAxis->coordToPixel(gradientFillPayload.baselineValue.value_or(yAxis->viewportMin()), height));
+}
+
+// Returns true when the fill outline crosses the baseline between two consecutive points at pixel rows
+// previousY and y. A point on the baseline does not cross it.
+bool crossesBaseline(const float previousY, const float y, const float baselinePixel)
+{
+    return (previousY - baselinePixel) * (y - baselinePixel) < 0.0f;
+}
+
+// Vertex count of a gap-aware gradient fill: one triangle strip per sampled run, joined by two
+// degenerate vertices so the strip never spans a gap, plus two vertices per baseline crossing.
+int fillVertexCount(const FillSamples& samples, const Axis* yAxis, const qreal height, const GradientFillPayload& gradientFillPayload)
+{
+    const auto baselinePixel = fillBaselinePixel(gradientFillPayload, yAxis, height);
     auto vertexCount = int{0};
     auto drawnRuns = int{0};
+    auto nextPoint = std::size_t{0};
     for (const auto runPoints : samples.pointCounts) {
-        if (runPoints > 0) {
-            vertexCount += runPoints * 2;
-            ++drawnRuns;
+        if (runPoints <= 0) {
+            continue;
+        }
+        vertexCount += runPoints * 2;
+        ++drawnRuns;
+        auto previousY = float{0};
+        for (auto point = int{0}; point < runPoints; ++point) {
+            const auto y = static_cast<float>(yAxis->coordToPixel(samples.points[nextPoint++].y(), height));
+            if (point > 0 && crossesBaseline(previousY, y, baselinePixel)) {
+                vertexCount += 2;
+            }
+            previousY = y;
         }
     }
     // Two restart vertices (the previous run's last vertex and the next run's first vertex) per join.
     return vertexCount + std::max(0, drawnRuns - 1) * 2;
 }
 
+// Writes the fill strip counted by fillVertexCount. Where the outline crosses the baseline between two
+// points, the strip passes through the crossing twice, so the triangles on either side of it do not overlap.
 void assembleFillVertices(QSGGeometry* geometry, const FillSamples& samples, Axis* xAxis, Axis* yAxis, const qreal width, const qreal height,
     const GradientFillPayload& gradientFillPayload, const std::optional<Internal::LogGradientMapping>& logMapping)
 {
     auto* vertices = static_cast<GradientFillVertex*>(geometry->vertexData());
     const auto baselineData = gradientFillPayload.baselineValue.value_or(yAxis->viewportMin());
-    const auto baselinePixel = static_cast<float>(yAxis->coordToPixel(baselineData, height));
+    const auto baselinePixel = fillBaselinePixel(gradientFillPayload, yAxis, height);
     // A non-positive baseline has no log value, so it takes the value of the height it is drawn at.
     const auto baselineValue = yAxis->logScale() && baselineData <= 0.0 ? yAxis->pixelToCoord(baselinePixel, height) : baselineData;
 
@@ -137,6 +164,15 @@ void assembleFillVertices(QSGGeometry* geometry, const FillSamples& samples, Axi
 
             const auto curveGradient = gradientFillVertexValue(gradientFillPayload, logMapping, px, py);
             const auto baselineGradient = gradientFillVertexValue(gradientFillPayload, logMapping, px, baselineValue);
+            if (point > 0 && crossesBaseline(vertices[written - 1].y, yPixel, baselinePixel)) {
+                const auto& previous = vertices[written - 2];
+                const auto t = (vertices[written - 1].y - baselinePixel) / (vertices[written - 1].y - yPixel);
+                // Gradient values are linear in pixels, so the crossing interpolates them along the baseline.
+                const auto crossing = GradientFillVertex{
+                    previous.x + t * (xPixel - previous.x), baselinePixel, previous.gradientCoordinate + t * (baselineGradient - previous.gradientCoordinate)};
+                vertices[written++] = crossing;
+                vertices[written++] = crossing;
+            }
             vertices[written++] = {xPixel, baselinePixel, baselineGradient};
             vertices[written++] = {xPixel, yPixel, curveGradient};
         }
@@ -373,7 +409,7 @@ void LineCurveLineRenderer::updateFillGeometry(QSGGeometryNode* fillNode, const 
 {
     const auto fillEnabled = params.gradientFillPayload.isValid() && params.xAxis && params.yAxis;
     const auto* samples = fillEnabled ? &fillSamples(params) : nullptr;
-    const auto vertexCount = samples ? fillVertexCount(*samples) : 0;
+    const auto vertexCount = samples ? fillVertexCount(*samples, params.yAxis, params.viewportSize.y(), params.gradientFillPayload) : 0;
     if (fillNode->geometry()->vertexCount() != vertexCount) {
         fillNode->geometry()->allocate(vertexCount);
     }
