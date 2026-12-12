@@ -55,7 +55,8 @@ DashParameters DashLine::dashParameters() const
         params.pattern[i] = seg;
         period += seg;
     }
-    // An odd-length pattern repeats once more to make it even, as in SVG stroke-dasharray.
+    // An odd-length pattern repeats once more to make it even, as in SVG stroke-dasharray. The line
+    // shaders do the repeat (dash.glsl), because a doubled pattern of five or seven lengths would not fit.
     if (params.patternSize % 2 == 1) {
         period *= 2.0f;
     }

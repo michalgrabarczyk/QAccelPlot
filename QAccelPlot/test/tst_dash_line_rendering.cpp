@@ -82,11 +82,11 @@ class DashLineRenderingTest : public QObject {
     Q_OBJECT
 
 private slots:
-    void oddPatternsRepeatToEvenLength_data();
-    void oddPatternsRepeatToEvenLength();
+    void dashRunsFollowSvgDasharray_data();
+    void dashRunsFollowSvgDasharray();
 };
 
-void DashLineRenderingTest::oddPatternsRepeatToEvenLength_data()
+void DashLineRenderingTest::dashRunsFollowSvgDasharray_data()
 {
     QTest::addColumn<QString>("pattern");
     QTest::addColumn<QString>("effects");
@@ -106,7 +106,7 @@ void DashLineRenderingTest::oddPatternsRepeatToEvenLength_data()
     QTest::newRow("[10, 5, 2] gradient") << QStringLiteral("10, 5, 2") << QString::fromUtf8(kGradientStroke) << triple;
 }
 
-void DashLineRenderingTest::oddPatternsRepeatToEvenLength()
+void DashLineRenderingTest::dashRunsFollowSvgDasharray()
 {
     QFETCH(const QString, pattern);
     QFETCH(const QString, effects);

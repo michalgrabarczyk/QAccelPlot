@@ -10,7 +10,7 @@
 
 namespace QAccelPlot {
 
-/// \brief A line style that renders the curve as a customisable dashed line.
+/// \brief A line style that renders the curve as a customizable dashed line.
 ///
 /// The \c pattern property accepts a list of alternating dash and gap lengths in pixels,
 /// following the same convention as SVG \c stroke-dasharray: an odd-length list repeats once

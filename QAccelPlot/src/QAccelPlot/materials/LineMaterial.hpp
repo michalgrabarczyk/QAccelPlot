@@ -31,7 +31,7 @@ public:
     float antialiasingFeather{1.0f}; ///< \brief Anti-aliasing feather width in pixels.
 
     // Dash line uniforms (std140 offsets 132–175 in the UBO).
-    float dashPeriod{0.0f}; ///< \brief Total dash+gap cycle length in pixels.
+    float dashPeriod{0.0f}; ///< \brief Length of one dash cycle in pixels, covering \c dashPattern twice when it is odd-length.
     float dashOffset{0.0f}; ///< \brief Phase offset into the dash pattern.
     int dashPatternSize{0}; ///< \brief Number of valid entries in \c dashPattern.
     float dashPattern[8]{}; ///< \brief Alternating dash/gap lengths (up to 8 entries).
