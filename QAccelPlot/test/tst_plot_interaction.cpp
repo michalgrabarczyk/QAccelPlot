@@ -148,6 +148,7 @@ private slots:
     void zoomToRect_updatesEachViewportOnce();
     void acceptedPressDoesNotStartDrag();
     void doubleClick_rescalesAxesToData();
+    void doubleClick_keepsViewportOfAxisWithoutData();
     void acceptedDoubleClickDoesNotRescale();
     void rescaleAllAxes_fitsEveryAxisToData();
 
@@ -159,6 +160,7 @@ private slots:
     void axisKeyL_togglesLogScale();
     void axisDoubleClick_emitsSignal();
     void axisDoubleClick_rescalesToData();
+    void axisDoubleClick_keepsViewportWithoutData();
     void axisDoubleClick_outsidePlotKeepsViewport();
     void acceptedAxisDoubleClickDoesNotRescale();
     void axisDoubleClick_eachEventStartsUnaccepted();
@@ -516,6 +518,28 @@ void TestPlotInteraction::doubleClick_rescalesAxesToData()
     QCOMPARE(extraAxis->viewportMax(), 3.0);
 }
 
+void TestPlotInteraction::doubleClick_keepsViewportOfAxisWithoutData()
+{
+    auto plot = TestablePlot{};
+    plot.setSize({300.0, 200.0});
+    auto* xAxis = new QAccelPlot::Axis{&plot};
+    auto* y2Axis = new QAccelPlot::Axis{&plot};
+    plot.setXAxis(xAxis);
+    plot.setY2Axis(y2Axis);
+    setViewport(xAxis, 0.0, 100.0);
+    setViewport(y2Axis, 32.0, 212.0);
+    xAxis->setDataRange(5.0, 25.0);
+
+    const auto pos = plot.plotRect().center();
+    auto doubleClick = mouseEvent(QEvent::MouseButtonDblClick, pos, Qt::LeftButton, Qt::LeftButton);
+    plot.mouseDoubleClickEvent(&doubleClick);
+
+    QCOMPARE(xAxis->viewportMin(), 5.0);
+    QCOMPARE(xAxis->viewportMax(), 25.0);
+    QCOMPARE(y2Axis->viewportMin(), 32.0);
+    QCOMPARE(y2Axis->viewportMax(), 212.0);
+}
+
 void TestPlotInteraction::acceptedDoubleClickDoesNotRescale()
 {
     auto plot = TestablePlot{};
@@ -674,6 +698,21 @@ void TestPlotInteraction::axisDoubleClick_rescalesToData()
     QVERIFY(doubleClick.isAccepted());
     QCOMPARE(xAxis->viewportMin(), 5.0);
     QCOMPARE(xAxis->viewportMax(), 25.0);
+}
+
+void TestPlotInteraction::axisDoubleClick_keepsViewportWithoutData()
+{
+    auto plot = TestablePlot{};
+    plot.setSize({300.0, 200.0});
+    auto* y2Axis = new TestableAxis{&plot};
+    plot.setY2Axis(y2Axis);
+    setViewport(y2Axis, 32.0, 212.0);
+
+    auto doubleClick = mouseEvent(QEvent::MouseButtonDblClick, {10.0, 10.0}, Qt::LeftButton, Qt::LeftButton);
+    y2Axis->mouseDoubleClickEvent(&doubleClick);
+
+    QCOMPARE(y2Axis->viewportMin(), 32.0);
+    QCOMPARE(y2Axis->viewportMax(), 212.0);
 }
 
 void TestPlotInteraction::axisDoubleClick_outsidePlotKeepsViewport()

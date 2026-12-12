@@ -71,6 +71,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - A `DashLine` pattern with an odd number of lengths repeats to make it even,
   as in SVG `stroke-dasharray`: `[5]` drew a solid line and `[10, 5, 2]` drew
   12 px dashes.
+- A double-click, `rescaleAllAxes()`, `rescaleToData()`, or `autoRescale`
+  keeps the viewport of an axis with no data instead of resetting it to
+  [0, 1].
 - `GradientFill` and `GradientStroke` give one data value one color between
   points on a log axis.
 - `LineCurve`, `PointCloud`, and `ErrorBarSeries` ignore a NaN or infinite
