@@ -21,6 +21,7 @@ private slots:
     void maximumLengthDashPatternIsNotTruncated();
     void emptyDashPatternDisablesDashing();
     void zeroLengthDashPatternKeepsPositivePeriod();
+    void oddDashPatternPeriodCoversTwoRepeats();
     void unchangedDashPatternDoesNotNotify();
     void solidAndNoLineStyles();
 };
@@ -96,6 +97,17 @@ void LineStylesTest::zeroLengthDashPatternKeepsPositivePeriod()
     const auto params = dash.dashParameters();
     QVERIFY(params.enabled);
     QCOMPARE(params.period, 1.0f);
+}
+
+void LineStylesTest::oddDashPatternPeriodCoversTwoRepeats()
+{
+    auto dash = DashLine{};
+    dash.setPattern({10.0, 5.0, 2.0});
+
+    // SVG stroke-dasharray repeats an odd-length pattern to make it even: 10 on, 5 off, 2 on, 10 off, 5 on, 2 off.
+    const auto params = dash.dashParameters();
+    QCOMPARE(params.patternSize, 3);
+    QCOMPARE(params.period, 34.0f);
 }
 
 void LineStylesTest::unchangedDashPatternDoesNotNotify()

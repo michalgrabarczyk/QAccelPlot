@@ -38,6 +38,7 @@ layout(std140, binding = 0) uniform buf {
     vec4 glowParams;
 } ubuf;
 
+#include "dash.glsl"
 #include "glow.glsl"
 
 void main() {
@@ -47,17 +48,8 @@ void main() {
     }
 
     // Dash discard: skip fragment if it falls inside a gap segment.
-    if (ubuf.dashPatternSize > 0 && ubuf.dashPeriod > 0.0) {
-        float t = mod(v_arcLength + ubuf.dashOffset, ubuf.dashPeriod);
-        float cursor = 0.0;
-        for (int i = 0; i < ubuf.dashPatternSize; ++i) {
-            float segLen = ubuf.dashPattern[i / 4][i % 4];
-            cursor += segLen;
-            if (t < cursor) {
-                if (i % 2 == 1) { discard; }
-                break;
-            }
-        }
+    if (inDashGap(v_arcLength, ubuf.dashOffset, ubuf.dashPeriod, ubuf.dashPatternSize, ubuf.dashPattern)) {
+        discard;
     }
 
     // Coverage ramps linearly across `antialiasingFeather` pixels centred on the

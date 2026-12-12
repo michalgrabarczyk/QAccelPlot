@@ -42,6 +42,7 @@ layout(std140, binding = 0) uniform buf {
     vec4 glowParams;
 } ubuf;
 
+#include "dash.glsl"
 #include "glow.glsl"
 
 layout(binding = 2) uniform sampler2D gradientSampler;
@@ -70,17 +71,8 @@ void main() {
         discard;
     }
 
-    if (ubuf.dashPatternSize > 0 && ubuf.dashPeriod > 0.0) {
-        float t = mod(v_arcLength + ubuf.dashOffset, ubuf.dashPeriod);
-        float cursor = 0.0;
-        for (int i = 0; i < ubuf.dashPatternSize; ++i) {
-            float segmentLength = ubuf.dashPattern[i / 4][i % 4];
-            cursor += segmentLength;
-            if (t < cursor) {
-                if (i % 2 == 1) { discard; }
-                break;
-            }
-        }
+    if (inDashGap(v_arcLength, ubuf.dashOffset, ubuf.dashPeriod, ubuf.dashPatternSize, ubuf.dashPattern)) {
+        discard;
     }
 
     // Coverage ramps linearly across `antialiasingFeather` pixels centred on the
