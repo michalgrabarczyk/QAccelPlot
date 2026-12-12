@@ -91,7 +91,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Translucent `GradientFill`, `GradientStroke`, and colormap colors no longer
   render too dark.
 - Series no longer draw corrupted data on GPUs with a maximum texture size
-  below 8192.
+  below 8192, also on Qt 6.2 to 6.5 and, with OpenGL, in builds without the
+  private Qt API. The guide documents `QACCELPLOT_MAX_TEXTURE_SIZE`.
 - A `HeatmapSeries` with a cell edge at zero no longer rescales a log axis to
   start near `1e-17`.
 - `Glow` no longer fills the inside of hollow markers.
