@@ -55,6 +55,10 @@ DashParameters DashLine::dashParameters() const
         params.pattern[i] = seg;
         period += seg;
     }
+    // An odd-length pattern repeats once more to make it even, as in SVG stroke-dasharray.
+    if (params.patternSize % 2 == 1) {
+        period *= 2.0f;
+    }
     params.period = period > 0.0f ? period : 1.0f;
     params.offset = 0.0f;
     return params;

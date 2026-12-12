@@ -49,7 +49,9 @@ Line styles are `QAccelPlot.SolidLine`, `QAccelPlot.DashLine`, and
 `QAccelPlot.NoLine`. `NoLine` with a marker shape gives a marker-only series.
 Marker settings are grouped under `marker`: `shape`, `size`, `filled`, and
 `strokeWidth`.
-A dash pattern lists alternating on/off lengths in pixels.
+A dash pattern lists alternating on/off lengths in pixels. As in SVG
+`stroke-dasharray`, an odd-length list repeats to make it even: `[5]` draws
+5 px dashes with 5 px gaps.
 
 ## Antialiasing
 
