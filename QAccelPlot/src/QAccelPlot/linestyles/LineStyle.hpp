@@ -21,7 +21,7 @@ struct DashParameters {
     float period{0.0f};                   ///< \brief Length of one dash cycle in pixels, covering \c pattern twice when it is odd-length.
     float offset{0.0f};                   ///< \brief Phase offset into the dash pattern in pixels.
     int patternSize{0};                   ///< \brief Number of valid entries in \c pattern.
-    float pattern[kMaxDashPatternSize]{}; ///< \brief Alternating dash/gap lengths; an odd-length pattern repeats once more to make it even.
+    float pattern[kMaxDashPatternSize]{}; ///< \brief Alternating dash/gap lengths; the renderer repeats an odd-length pattern to make it even.
 };
 
 /// \brief Abstract base class for all line styles.
