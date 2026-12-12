@@ -559,7 +559,8 @@ void PointCloud::setHoveredIndex(const int index)
 
 int PointCloud::hoverPointCount() const
 {
-    return std::min(dataPoints().renderCount(), renderCapacity_);
+    // A transition frame holds the stored points first and then the removed ones, which hover skips.
+    return std::min({dataPoints().renderCount(), count(), renderCapacity_});
 }
 
 void PointCloud::invalidateSpatialIndex()

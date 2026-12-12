@@ -100,6 +100,7 @@ private slots:
     void growFromAnInfiniteOpenStartsAtTheViewportEdge();
     void dataIsTheNewOneFromTheStart();
     void hoverPicksTheDrawnCandles();
+    void hoverSkipsTheRemovedCandles();
     void appendingAndReplacingSkipTheAnimation();
     void clearDataRunsTheExitTransition();
     void cancellingShowsTargetData();
@@ -262,6 +263,21 @@ void CandlestickSeriesTransitionsTest::hoverPicksTheDrawnCandles()
     candles_->setUpdateTransition(nullptr);
     QCOMPARE(candles_->candleIndexAt(pixelAt(5.0, 5.0)), -1);
     QCOMPARE(candles_->candleIndexAt(pixelAt(8.0, 5.0)), 0);
+}
+
+void CandlestickSeriesTransitionsTest::hoverSkipsTheRemovedCandles()
+{
+    auto grow = HeldHalfway<GrowTransition>{};
+    candles_->setHoverRadius(0.0);
+    candles_->setData(candlesAt({2.0, 8.0}), 2);
+    candles_->setExitTransition(&grow);
+    candles_->setData(candlesAt({2.0}), 1);
+    // The removed candle is drawn half way back to its open 4: a body from 4 to 5.
+    QTRY_VERIFY(shows({{2.0, 5.0, Qt::red}, {8.0, 4.5, Qt::red}}));
+
+    QCOMPARE(candles_->candleIndexAt(pixelAt(2.0, 5.0)), 0);
+    QCOMPARE(candles_->candleIndexAt(pixelAt(8.0, 4.5)), -1);
+    candles_->setExitTransition(nullptr);
 }
 
 void CandlestickSeriesTransitionsTest::appendingAndReplacingSkipTheAnimation()

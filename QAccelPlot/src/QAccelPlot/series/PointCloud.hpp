@@ -221,7 +221,7 @@ private:
     /// \brief Finishes a change of the values alone, which leaves the data ranges as they are.
     void finishValueChange(int previousCount);
     void setHoveredIndex(int index);
-    /// \brief Returns the number of points that take part in hover: those drawn.
+    /// \brief Returns the number of points that take part in hover: those drawn, without the ones an exit transition removes.
     int hoverPointCount() const;
     void invalidateSpatialIndex();
     /// \brief Returns \c true when the spatial index answers the next query, building it once scanning has cost as much.

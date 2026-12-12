@@ -107,6 +107,7 @@ private slots:
     void floatDataAnimates();
     void dataIsTheNewOneFromTheStart();
     void hoverPicksTheDrawnErrorBars();
+    void hoverSkipsTheRemovedErrorBars();
     void transitionReachesTargetData();
     void interruptedTransitionShowsTargetData_data();
     void interruptedTransitionShowsTargetData();
@@ -286,6 +287,21 @@ void ErrorBarSeriesTransitionsTest::hoverPicksTheDrawnErrorBars()
     bars_->setUpdateTransition(nullptr);
     QCOMPARE(bars_->errorBarIndexAt(pixelAt(5.0, 5.0)), -1);
     QCOMPARE(bars_->errorBarIndexAt(pixelAt(8.0, 5.0)), 0);
+}
+
+void ErrorBarSeriesTransitionsTest::hoverSkipsTheRemovedErrorBars()
+{
+    auto grow = HeldHalfway<GrowTransition>{};
+    bars_->setHoverRadius(0.0);
+    bars_->setData(errorBarsAt({2.0, 8.0}), 2);
+    bars_->setExitTransition(&grow);
+    bars_->setData(errorBarsAt({2.0}), 1);
+    // The removed error bar is drawn half way down to 0: from 2 to 3.
+    QTRY_VERIFY(shows({{2.0, 5.0, Qt::red}, {8.0, 2.5, Qt::red}}));
+
+    QCOMPARE(bars_->errorBarIndexAt(pixelAt(2.0, 5.0)), 0);
+    QCOMPARE(bars_->errorBarIndexAt(pixelAt(8.0, 2.5)), -1);
+    bars_->setExitTransition(nullptr);
 }
 
 void ErrorBarSeriesTransitionsTest::transitionReachesTargetData()
