@@ -65,7 +65,8 @@ bool mapsThroughLog(const Colormap& colormap, const Range& range)
     return colormap.logScale() && range.min > 0.0 && range.max > 0.0;
 }
 
-// The series hands its range to the shader in single precision.
+// The series hands its range to the shader in single precision. The range may be reversed, with
+// its minimum above its maximum.
 bool isRepresentable(const Range& range, const bool logSpace)
 {
     // False for NaN and infinity as well.
@@ -73,10 +74,10 @@ bool isRepresentable(const Range& range, const bool logSpace)
     if (!fitsFloat(range.min) || !fitsFloat(range.max)) {
         return false;
     }
-    if (logSpace && range.min < kSmallestPositiveFloat) {
+    if (logSpace && std::min(range.min, range.max) < kSmallestPositiveFloat) {
         return false;
     }
-    return range.max - range.min > kMinRelativeSpan * std::max(std::abs(range.min), std::abs(range.max));
+    return std::abs(range.max - range.min) > kMinRelativeSpan * std::max(std::abs(range.min), std::abs(range.max));
 }
 
 void applyRange(Colormap& colormap, const Range& range, const bool logSpace)

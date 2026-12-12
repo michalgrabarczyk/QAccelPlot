@@ -120,6 +120,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   round values instead of showing only subticks.
 - A `GradientFill` hidden with `opacity: 0` or `enabled: false` no longer
   shows its old outline when shown again after the data changed.
+- An interactive `ColorBar` pans and zooms a colormap range whose `min` is
+  above its `max`, keeping it reversed, instead of ignoring drag and wheel.
 
 ## [0.6.0] — 2026-11-16
 
