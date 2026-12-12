@@ -153,6 +153,7 @@ qreal Axis::dataMin() const
 void Axis::setDataMin(const qreal m)
 {
     ensureDataRange();
+    markApplicationDataRange();
     if (nearlyEqual(dataMin_, m)) {
         return;
     }
@@ -170,6 +171,7 @@ qreal Axis::dataMax() const
 void Axis::setDataMax(const qreal m)
 {
     ensureDataRange();
+    markApplicationDataRange();
     if (nearlyEqual(dataMax_, m)) {
         return;
     }
@@ -181,8 +183,15 @@ void Axis::setDataMax(const qreal m)
 void Axis::setDataRange(const qreal min, const qreal max)
 {
     dataRangeStale_ = false;
+    markApplicationDataRange();
     setDataRangeValues(min, max);
     autoRescaleToData();
+}
+
+bool Axis::hasDataRange() const
+{
+    ensureDataRange();
+    return dataRangeOrigin_ != DataRangeOrigin::None;
 }
 
 Qt::Orientation Axis::orientation() const
@@ -411,6 +420,9 @@ void Axis::toggleLogScale()
 
 void Axis::rescaleToData()
 {
+    if (!hasDataRange()) {
+        return;
+    }
     const auto range = Internal::dataFitRange({dataMin(), dataMax()}, logScale_);
     if (auto* plot = qobject_cast<PlotView*>(parentItem())) {
         // The plot applies the aspect lock's contain policy, so the range changes at most once.
@@ -597,8 +609,8 @@ void Axis::invalidateDataRange()
     if (!nearlyEqual(previousMax, dataMax_)) {
         emit dataMaxChanged();
     }
-    // An axis whose series were all cleared keeps its viewport instead of jumping to the fallback range.
-    if (dataRangeFromSeries_) {
+    // Without series data the viewport is kept, whether the data range is the application's or the fallback.
+    if (dataRangeOrigin_ == DataRangeOrigin::Series) {
         rescaleToData();
     }
 }
@@ -614,16 +626,16 @@ void Axis::ensureDataRange() const
         ranges.include(source.dimension == Qt::Horizontal ? source.series->xDataRange() : source.series->yDataRange());
     }
 
-    const auto range = ranges.range();
-    if (range) {
+    if (const auto range = ranges.range()) {
         dataMin_ = range->min;
         dataMax_ = range->max;
-    } else if (dataRangeFromSeries_) {
+        dataRangeOrigin_ = DataRangeOrigin::Series;
+    } else if (dataRangeOrigin_ == DataRangeOrigin::Series) {
         // A series that never had data must not replace an application-set data range.
         dataMin_ = kFallbackDataMin;
         dataMax_ = kFallbackDataMax;
+        dataRangeOrigin_ = DataRangeOrigin::None;
     }
-    dataRangeFromSeries_ = range.has_value();
 }
 
 void Axis::setDataRangeValues(const qreal min, const qreal max)
@@ -637,6 +649,13 @@ void Axis::setDataRangeValues(const qreal min, const qreal max)
     }
     if (maxChanged) {
         emit dataMaxChanged();
+    }
+}
+
+void Axis::markApplicationDataRange()
+{
+    if (dataRangeOrigin_ == DataRangeOrigin::None) {
+        dataRangeOrigin_ = DataRangeOrigin::Application;
     }
 }
 

@@ -148,6 +148,9 @@ public:
     ///
     /// Unlike \c setDataMin() and \c setDataMax(), this never computes the range from the series.
     Q_INVOKABLE void setDataRange(qreal min, qreal max);
+    /// \brief Returns \c true if \c dataMin and \c dataMax come from a bound series with data or were set by the
+    /// application, rather than being the default range.
+    bool hasDataRange() const;
 
     /// \brief Returns the axis orientation.
     Qt::Orientation orientation() const;
@@ -229,8 +232,9 @@ public:
 
     /// \brief Sets \c viewportMin and \c viewportMax to the current \c dataMin / \c dataMax range.
     ///
-    /// With an aspect lock, the range of this axis or of the other locked axes may be widened to keep the ratio
-    /// (see \c aspectAxis). Emits \c rangeChanged() at most once on each axis.
+    /// Keeps the viewport while the axis has no data range (see \c hasDataRange()). With an aspect lock, the range of
+    /// this axis or of the other locked axes may be widened to keep the ratio (see \c aspectAxis). Emits
+    /// \c rangeChanged() at most once on each axis.
     Q_INVOKABLE void rescaleToData();
 
     /// \brief Paints the axis widget (tick marks, labels, label text, background).
@@ -319,12 +323,16 @@ private:
         const PlotSeries* series;
         Qt::Orientation dimension;
     };
+    // Where the data range came from; None while it is the default range.
+    enum class DataRangeOrigin { None, Series, Application };
 
     void addDataRangeSource(const PlotSeries* series, Qt::Orientation dimension);
     void removeDataRangeSource(const PlotSeries* series, Qt::Orientation dimension);
     void invalidateDataRange();
     void ensureDataRange() const;
     void setDataRangeValues(qreal min, qreal max);
+    // Marks a data range set by the application, unless the series' range is still in effect.
+    void markApplicationDataRange();
     void autoRescaleToData();
     qreal valueResolution(qreal value, qreal length) const;
     TickSetFormat valueFormat() const;
@@ -341,8 +349,7 @@ private:
     mutable qreal dataMax_{1.0};
     // True while a series changed its records since the data range was last computed.
     mutable bool dataRangeStale_{false};
-    // True when the data range came from the series rather than from the application.
-    mutable bool dataRangeFromSeries_{false};
+    mutable DataRangeOrigin dataRangeOrigin_{DataRangeOrigin::None};
     QList<DataRangeSource> dataRangeSources_;
     bool hovered_{false};
     bool isDragging_{false};
