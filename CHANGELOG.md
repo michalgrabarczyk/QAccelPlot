@@ -60,6 +60,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   fixed, and an unset one follows the data range or the axis minimum. Delete the
   `valueMinSource`, `valueMaxSource`, and `baseline` lines; for
   `GradientFillBaseline.AxisMinimum`, leave `baselineValue` unset.
+- `SelectionTool.model` recomputes its rows at most once per event-loop pass,
+  on the next pass, instead of after every data update. `select()` and a
+  finished gesture still fill the rows at once.
 
 ### Fixed
 

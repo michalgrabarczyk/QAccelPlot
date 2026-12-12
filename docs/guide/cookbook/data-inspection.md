@@ -184,8 +184,8 @@ must match exactly and a shorter drag only clears the selection.
   unbounded in its other dimension.
 - Visible XY series bound to the axis of every bounded dimension are selected,
   so an X range also covers series on a secondary Y axis.
-- `model` has one row of statistics per selected series, recomputed when data
-  changes. `indices(series, offset, limit)` pages through the selected data points.
+- `model` has one row of statistics per selected series, recomputed on the
+  next event-loop pass when data changes. `indices(series, offset, limit)` pages through the selected data points.
 - `select(xMin, xMax, yMin, yMax)` sets the region from code; `clear()` removes
   it. `selectionChanged` reports a new or cleared region, `completed` a
   finished gesture.

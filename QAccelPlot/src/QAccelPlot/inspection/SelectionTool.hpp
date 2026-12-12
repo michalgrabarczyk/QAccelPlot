@@ -23,7 +23,8 @@ class SelectionRectangle;
 /// other children. To draw them yourself, set \c visible to false and bind an overlay item to
 /// \c selectionRect.
 /// The region is kept in data coordinates, so it follows panning and zooming and survives data
-/// updates: the model rows are recomputed whenever a series changes. An infinite limit leaves
+/// updates: the model rows are recomputed whenever a series changes, at most once per event-loop
+/// pass. Setting the region recomputes them at once. An infinite limit leaves
 /// that side of the region unbounded, as a range selection does for its other dimension.
 ///
 /// \sa SeriesInspection, InspectionRowModel
@@ -206,6 +207,9 @@ private:
     void release(PlotMouseEvent* event);
     void cancelGesture();
     void setRegion(const Region& region);
+    // Coalesces the changes of one event-loop pass into a single refresh on the next pass.
+    void scheduleRows();
+    void flushRows();
     void refreshRows();
     bool selects(const PlotSeries* series) const;
     QRectF gestureRect() const;
@@ -227,6 +231,7 @@ private:
     bool hasSelection_{false};
     Region region_;
     quint64 rowsGeneration_{0};
+    bool rowsPending_{false};
     InspectionRowModel* model_;
     QList<QMetaObject::Connection> connections_;
     // Owned as a QObject child.
