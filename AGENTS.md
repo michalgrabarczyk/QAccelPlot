@@ -162,6 +162,11 @@ Next to `src/` in `QAccelPlot/`: `qml/` (QML helper types such as `Plot` and
   identifiers (e.g., "color" not "colour", "normalize" not "normalise").
 - Name branches `fix/<name>` for bug fixes and `dev/<name>` for everything
   else; keep `<name>` short, lowercase, and hyphen-separated.
+- Update a branch by rebasing it on `origin/main` and force-pushing with
+  `--force-with-lease`; don't merge `main` into it.
+- Merge pull requests with a merge commit. When merging several, rebase each
+  on `origin/main` right before merging it, never on another pull request's
+  branch, so each one branches off the previous merge commit.
 
 ## Common Pitfalls
 
