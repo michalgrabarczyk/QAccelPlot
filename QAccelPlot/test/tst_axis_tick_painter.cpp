@@ -1071,7 +1071,6 @@ void TestAxisTickPainter::computeTicks_logScaleInsideOneDecadeLabelsRoundValues(
 
     const auto ticks = QAccelPlot::AxisTickPainter::computeTicks(viewportMin, viewportMax, true, &ticker);
 
-    // No power of ten lies inside the viewport, so the axis labels round values instead of showing only subticks.
     QCOMPARE(tickValues(ticks), values);
     QCOMPARE(tickLabels(ticks), labels);
     QVERIFY(!ticks.subtickValues.isEmpty());
