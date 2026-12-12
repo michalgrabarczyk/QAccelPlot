@@ -1115,7 +1115,8 @@ xAxis: QAccelPlot.Axis {
 
 Logarithmic ranges must stay positive. The default
 `NumericTickLabelFormatter` labels each decade tick as a power of ten, such as
-`10⁻³` and `10²`.
+`10⁻³` and `10²`. Zoomed in so that no decade is visible, as in 20–80, the
+axis labels linear round values instead: `20`, `40`, `60`, `80`.
 
 ## Units and SI prefixes
 
