@@ -323,12 +323,16 @@ private:
         const PlotSeries* series;
         Qt::Orientation dimension;
     };
+    // Where the data range came from; None while it is the default range.
+    enum class DataRangeOrigin { None, Series, Application };
 
     void addDataRangeSource(const PlotSeries* series, Qt::Orientation dimension);
     void removeDataRangeSource(const PlotSeries* series, Qt::Orientation dimension);
     void invalidateDataRange();
     void ensureDataRange() const;
     void setDataRangeValues(qreal min, qreal max);
+    // Marks a data range set by the application, unless the series' range is still in effect.
+    void markApplicationDataRange();
     void autoRescaleToData();
     qreal valueResolution(qreal value, qreal length) const;
     TickSetFormat valueFormat() const;
@@ -345,8 +349,6 @@ private:
     mutable qreal dataMax_{1.0};
     // True while a series changed its records since the data range was last computed.
     mutable bool dataRangeStale_{false};
-    // Where the data range came from; None while it is the default range.
-    enum class DataRangeOrigin { None, Series, Application };
     mutable DataRangeOrigin dataRangeOrigin_{DataRangeOrigin::None};
     QList<DataRangeSource> dataRangeSources_;
     bool hovered_{false};
