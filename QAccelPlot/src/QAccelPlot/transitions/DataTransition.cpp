@@ -117,7 +117,7 @@ qreal DataTransition::stagger() const
 
 void DataTransition::setStagger(const qreal stagger)
 {
-    if (!std::isfinite(stagger)) {
+    if (std::isnan(stagger)) {
         return;
     }
     const auto clamped = std::clamp(stagger, 0.0, 1.0);
