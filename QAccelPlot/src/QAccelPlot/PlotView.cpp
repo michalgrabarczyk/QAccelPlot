@@ -1097,7 +1097,9 @@ void PlotView::layoutAxes()
         }
     }
 
-    // Attaching and detaching axes and resizing the plot area all end here.
+    // Attaching and detaching axes and resizing the plot area all end here. The background, grid,
+    // and border follow the plot area and the primary axes, which can change while the item keeps its size.
+    update();
     refreshAspectLocks();
 }
 
