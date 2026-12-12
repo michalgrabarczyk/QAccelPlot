@@ -1,0 +1,307 @@
+#
+# SPDX-FileCopyrightText: 2026 Michal Grabarczyk
+# SPDX-License-Identifier: MIT
+#
+# Each night Claude hunts for bugs, takes the top-priority one, fixes it test-first, and opens a
+# pull request labeled nightly-bugfix. The prompt is .github/prompts/nightly-bugfix.md.
+#
+# The workflow doesn't take Claude's word for the test-first order. It applies the test changes
+# alone and requires the named tests to fail, then applies the fix and requires them and the
+# whole unit-test suite to pass. The pull request carries the test and the fix as two commits.
+#
+# Secrets:
+#   CLAUDE_CODE_OAUTH_TOKEN or ANTHROPIC_API_KEY  Claude authentication (one is enough).
+#   NIGHTLY_PR_TOKEN (optional)                   Token that opens the pull request. Pull requests
+#                                                 opened with GITHUB_TOKEN don't start CI, so
+#                                                 use a fine-grained token with Contents and
+#                                                 Pull requests write access to get CI runs.
+name: Nightly bug fix
+
+on:
+  schedule:
+    - cron: '0 5 * * *'
+  workflow_dispatch:
+    inputs:
+      focus:
+        description: Module, subsystem, issue number, or symptom to hunt in (empty hunts everywhere)
+        required: false
+        default: ''
+      force:
+        description: Run even when a nightly-bugfix pull request is still open
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+env:
+  LABEL: nightly-bugfix
+  OUT_DIR: .nightly-bugfix
+
+jobs:
+  # One fix at a time: a new pull request waits until the previous one is merged or closed.
+  gate:
+    name: Check for an open nightly pull request
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      pull-requests: read
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          open=$(gh pr list --repo "$GITHUB_REPOSITORY" --label "$LABEL" --state open --json number --jq length)
+          if [ "$open" -gt 0 ] && [ "$FORCE" != "true" ]; then
+            echo "::notice::A $LABEL pull request is still open; skipping."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  # Claude works with a read-only token; the open-pr job does the writing.
+  hunt:
+    name: Hunt, test, and fix
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: read
+    outputs:
+      has_patch: ${{ steps.verify.outputs.has_patch }}
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install system dependencies
+        run: >-
+          bash .github/scripts/apt_install.sh build-essential cmake ninja-build xvfb
+          libgl1-mesa-dev libxcb-cursor0 libxkbcommon-x11-0 clang-format-19
+
+      - name: Install Qt
+        uses: ./.github/actions/install-qt
+        with:
+          version: '6.7.3'
+
+      # A warm build lets Claude spend its turns on the bug rather than the first build.
+      - name: Configure and build
+        run: |
+          cmake -S . -B build -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DQACCELPLOT_BUILD_TESTS=ON \
+            -DQACCELPLOT_BUILD_EXAMPLES=ON \
+            -DQACCELPLOT_FORCE_ASSERTS=ON \
+            -DQACCELPLOT_WARNINGS_AS_ERRORS=ON
+          cmake --build build --parallel 4
+
+      - name: Prepare prompt
+        id: prompt
+        env:
+          FOCUS: ${{ inputs.focus }}
+        run: |
+          mkdir -p "$OUT_DIR"
+          echo "$OUT_DIR/" >> .git/info/exclude
+          {
+            echo 'text<<PROMPT_EOF'
+            python3 - <<'PY'
+          import os
+          text = open(".github/prompts/nightly-bugfix.md", encoding="utf-8").read()
+          text = text.split("-->", 1)[1].strip()
+          print(text.replace("{{FOCUS}}", os.environ.get("FOCUS", "").replace("`", "'")))
+          PY
+            echo 'PROMPT_EOF'
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Run Claude
+        uses: anthropics/claude-code-action@v1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          github_token: ${{ github.token }}
+          plugin_marketplaces: https://github.com/mattpocock/skills.git
+          plugins: mattpocock-skills@mattpocock
+          prompt: ${{ steps.prompt.outputs.text }}
+          claude_args: >-
+            --model claude-opus-5-5
+            --effort medium
+            --max-turns 400
+            --permission-mode acceptEdits
+            --allowedTools "Read,Edit,Write,Glob,Grep,Skill,Agent,Task,TodoWrite,Bash(cmake:*),Bash(ctest:*),Bash(xvfb-run:*),Bash(clang-format-19:*),Bash(python3 scripts/check-source-text.py),Bash(git log:*),Bash(git diff:*),Bash(git status:*),Bash(git show:*),Bash(git ls-files:*),Bash(git grep:*),Bash(git blame:*),Bash(git restore:*),Bash(git clean:*),Bash(gh pr list:*),Bash(gh pr view:*),Bash(gh issue list:*),Bash(gh issue view:*),Bash(ls:*),Bash(find:*),Bash(cat:*),Bash(head:*),Bash(tail:*),Bash(wc:*),Bash(grep:*),Bash(mkdir:*),Bash(date:*)"
+
+      # Replays the change as two commits: the test changes alone must build and fail, the whole
+      # change must build and pass.
+      - name: Verify test-first
+        id: verify
+        run: |
+          set -uo pipefail
+          echo "has_patch=false" >> "$GITHUB_OUTPUT"
+
+          reject() {
+            echo "::error::$1"
+            echo "Rejected: $1" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          }
+          excerpt() {
+            grep -E 'FAIL!|XPASS|QFATAL|Loc: |Actual |Expected |Totals:|tests passed|tests failed|\*\*\*|Timeout|Segmentation|Subprocess' "$1" \
+              | head -n 60 | cut -c 1-300
+          }
+
+          if [ -e "$OUT_DIR/skip.md" ]; then
+            cat "$OUT_DIR/skip.md" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          for f in pr-title.txt pr-body.md test-title.txt test-files.txt test-names.txt; do
+            [ -s "$OUT_DIR/$f" ] || reject "Claude did not write $OUT_DIR/$f or $OUT_DIR/skip.md."
+          done
+
+          git add -A
+          git diff --cached --binary > "$OUT_DIR/change.patch"
+          [ -s "$OUT_DIR/change.patch" ] || reject "Claude left no change."
+
+          mapfile -t test_files < <(sed 's/\r$//' "$OUT_DIR/test-files.txt" | grep -v '^[[:space:]]*$')
+          mapfile -t test_names < <(sed 's/\r$//' "$OUT_DIR/test-names.txt" | grep -v '^[[:space:]]*$')
+          include=(); exclude=()
+          for f in "${test_files[@]}"; do
+            [[ "$f" =~ ^[A-Za-z0-9_./-]+$ ]] || reject "Unexpected test file path: $f"
+            git diff --cached --quiet -- "$f" && reject "$f is listed as a test file but is unchanged."
+            include+=("--include=$f"); exclude+=("--exclude=$f")
+          done
+          for t in "${test_names[@]}"; do
+            [[ "$t" =~ ^[A-Za-z0-9_.-]+$ ]] || reject "Unexpected test name: $t"
+          done
+          [ -n "$(git diff --cached --name-only -- . "${test_files[@]/#/:(exclude)}")" ] \
+            || reject "The change has no fix outside the test files."
+          regex="^($(IFS='|'; echo "${test_names[*]}"))\$"
+
+          # Red: the test changes alone.
+          git reset -q --hard HEAD
+          git apply --index "${include[@]}" "$OUT_DIR/change.patch" || reject "The test changes don't apply alone."
+          cmake --build build --parallel 4 > "$OUT_DIR/red-build.log" 2>&1 \
+            || { tail -n 50 "$OUT_DIR/red-build.log"; reject "The test changes don't build without the fix."; }
+          matched=$(ctest --test-dir build -N -R "$regex" | grep -cE '^ *Test +#')
+          [ "$matched" -eq "${#test_names[@]}" ] \
+            || reject "test-names.txt names ${#test_names[@]} tests, ctest found $matched."
+          if xvfb-run -a ctest --test-dir build --output-on-failure -R "$regex" > "$OUT_DIR/red.log" 2>&1; then
+            cat "$OUT_DIR/red.log"
+            reject "The new tests pass without the fix, so they don't catch the bug."
+          fi
+
+          # Green: the whole change.
+          git apply --index "${exclude[@]}" "$OUT_DIR/change.patch" || reject "The fix doesn't apply on top of the tests."
+          git diff --cached --binary | cmp -s - "$OUT_DIR/change.patch" \
+            || reject "Test and fix commits don't add up to the change."
+          cmake --build build --parallel 4 > "$OUT_DIR/green-build.log" 2>&1 \
+            || { tail -n 50 "$OUT_DIR/green-build.log"; reject "The change doesn't build."; }
+          xvfb-run -a ctest --test-dir build --output-on-failure -R "$regex" > "$OUT_DIR/green.log" 2>&1 \
+            || { cat "$OUT_DIR/green.log"; reject "The new tests fail with the fix."; }
+          xvfb-run -a ctest --test-dir build --output-on-failure -L '^unit-test$' > "$OUT_DIR/suite.log" 2>&1 \
+            || { tail -n 80 "$OUT_DIR/suite.log"; reject "The unit-test suite fails with the fix."; }
+
+          {
+            echo '## Test-first check'
+            echo
+            echo 'The nightly workflow replayed this pull request commit by commit.'
+            echo
+            echo "**Red**: with only the test commit, \`${test_names[*]}\` fails:"
+            echo
+            echo '```text'
+            excerpt "$OUT_DIR/red.log"
+            echo '```'
+            echo
+            echo '**Green**: with the fix, the same tests and the whole unit-test suite pass:'
+            echo
+            echo '```text'
+            grep -E 'tests passed|tests failed' "$OUT_DIR/green.log" | head -n 1 | sed 's/^/new tests: /'
+            grep -E 'tests passed|tests failed' "$OUT_DIR/suite.log" | head -n 1 | sed 's/^/unit-test: /'
+            echo '```'
+          } > "$OUT_DIR/test-first.md"
+          cat "$OUT_DIR/test-first.md" >> "$GITHUB_STEP_SUMMARY"
+          echo "has_patch=true" >> "$GITHUB_OUTPUT"
+
+      - name: Upload report and change
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nightly-bugfix
+          path: ${{ env.OUT_DIR }}/
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 30
+
+  open-pr:
+    name: Open pull request
+    needs: hunt
+    if: needs.hunt.outputs.has_patch == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          token: ${{ secrets.NIGHTLY_PR_TOKEN || github.token }}
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: nightly-bugfix
+          path: ${{ runner.temp }}/nightly
+
+      - name: Commit the test, then the fix, and open the pull request
+        env:
+          GH_TOKEN: ${{ secrets.NIGHTLY_PR_TOKEN || github.token }}
+          IN: ${{ runner.temp }}/nightly
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          git apply --check "$IN/change.patch"
+
+          # The hunt job can't be trusted to leave CI alone.
+          if git apply --numstat "$IN/change.patch" | cut -f 3 | grep -q '^\.github/'; then
+            echo "::error::The change edits .github/; refusing to open a pull request."
+            git apply --numstat "$IN/change.patch"
+            exit 1
+          fi
+
+          mapfile -t test_files < <(sed 's/\r$//' "$IN/test-files.txt" | grep -v '^[[:space:]]*$')
+          include=(); exclude=()
+          for f in "${test_files[@]}"; do include+=("--include=$f"); exclude+=("--exclude=$f"); done
+
+          branch="fix/nightly-bugfix-$(date -u +%Y-%m-%d)"
+          title=$(head -n 1 "$IN/pr-title.txt")
+          test_title=$(head -n 1 "$IN/test-title.txt")
+          git switch -c "$branch"
+          commit() {
+            git -c user.name='github-actions[bot]' \
+                -c user.email='41898341+github-actions[bot]@users.noreply.github.com' \
+                commit -q -m "$1"
+          }
+          git apply --index "${include[@]}" "$IN/change.patch"
+          commit "$test_title"
+          git apply --index "${exclude[@]}" "$IN/change.patch"
+          commit "$title"
+          git push --force-with-lease origin "$branch"
+
+          { cat "$IN/pr-body.md"; echo; cat "$IN/test-first.md"; } > body.md
+          printf '\n---\nNightly bug fix: [run, logs, and ranked candidates](%s)\n' "$RUN_URL" >> body.md
+
+          gh label create "$LABEL" --color B60205 \
+            --description 'Opened by the nightly bug fix' 2>/dev/null || true
+          gh pr create --base main --head "$branch" --title "$title" \
+            --body-file body.md --label "$LABEL"
