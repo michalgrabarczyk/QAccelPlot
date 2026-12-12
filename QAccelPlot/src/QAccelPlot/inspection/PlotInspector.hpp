@@ -227,10 +227,15 @@ private:
     struct Query;
     struct State;
 
+    // Data point stepCursor() moved to. Its series reports it while the cursor and data stay put, as other data points can share its position.
+    struct SteppedPoint {
+        QPointer<PlotSeries> series;
+        int index{-1};
+        quint64 dataRevision{0};
+    };
+
     void schedule();
     void flush();
-    // Forgets the record stepCursor() moved to, after the cursor moved some other way.
-    void forgetStep();
     void reconnect();
     void connectSeries(PlotSeries* series);
     bool inspects(PlotSeries* series) const;
@@ -242,8 +247,8 @@ private:
     std::optional<QPointF> activeCursor() const;
     // Returns the mode the cursor allows: without one of its coordinates, series are matched along the other axis.
     Mode effectiveMode(const QPointF& cursor) const;
-    // Returns the source index of the first record a step in direction from dataPoint visits.
-    // An interpolated dataPoint on a step line can carry the index of the record after it, so its neighbors decide.
+    // Returns the source index of the first data point a step in direction from dataPoint visits.
+    // An interpolated dataPoint on a step line can carry the index of the data point after it, so its neighbors decide.
     int firstStepIndex(SeriesInspection& inspection, const InspectionDataPoint& dataPoint, int direction) const;
     // Fills state with the results at cursor. Returns false when user code run by a label formatter invalidated them.
     bool inspect(const QPointF& cursor, State& state) const;
@@ -282,10 +287,7 @@ private:
     qreal pinnedY_;
     bool pinnedXInPixels_{false};
     bool pinnedYInPixels_{false};
-    // Record stepCursor() moved to. Its series reports it while the cursor and data stay put, as other records can share its position.
-    QPointer<PlotSeries> steppedSeries_;
-    int steppedIndex_{-1};
-    quint64 steppedRevision_{0};
+    SteppedPoint stepped_;
     QString cursorXText_;
     QString cursorYText_;
     int validCount_{0};

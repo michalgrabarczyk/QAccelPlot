@@ -265,7 +265,7 @@ void PlotInspector::setFollowPointer(const bool follow)
         return;
     }
     followPointer_ = follow;
-    forgetStep();
+    stepped_ = {};
     schedule();
     emit followPointerChanged();
 }
@@ -282,7 +282,7 @@ void PlotInspector::setCursorX(const qreal x)
     }
     pinnedX_ = x;
     pinnedXInPixels_ = false;
-    forgetStep();
+    stepped_ = {};
     if (!followPointer_) {
         cursorX_ = x;
         cursorPixel_.setX(pinnedPixel().x());
@@ -303,7 +303,7 @@ void PlotInspector::setCursorY(const qreal y)
     }
     pinnedY_ = y;
     pinnedYInPixels_ = false;
-    forgetStep();
+    stepped_ = {};
     if (!followPointer_) {
         cursorY_ = y;
         cursorPixel_.setY(pinnedPixel().y());
@@ -324,7 +324,7 @@ void PlotInspector::setCursorPixelX(const qreal x)
     }
     pinnedX_ = x;
     pinnedXInPixels_ = true;
-    forgetStep();
+    stepped_ = {};
     if (!followPointer_) {
         cursorX_ = pinnedData().x();
         cursorPixel_.setX(x);
@@ -345,7 +345,7 @@ void PlotInspector::setCursorPixelY(const qreal y)
     }
     pinnedY_ = y;
     pinnedYInPixels_ = true;
-    forgetStep();
+    stepped_ = {};
     if (!followPointer_) {
         cursorY_ = pinnedData().y();
         cursorPixel_.setY(y);
@@ -447,10 +447,8 @@ void PlotInspector::stepCursor(const int steps)
         pinnedY_ = plot_->pixelToDataY(pixel.y());
         pinnedXInPixels_ = false;
         pinnedYInPixels_ = false;
-        // An interpolated target found no record to step to; it has none to report.
-        steppedSeries_ = target.interpolated ? nullptr : row.series;
-        steppedIndex_ = target.index;
-        steppedRevision_ = target.dataRevision;
+        // An interpolated target found no data point to step to, so there is none to report.
+        stepped_ = target.interpolated ? SteppedPoint{} : SteppedPoint{row.series, target.index, target.dataRevision};
         refresh();
         return;
     }
@@ -470,12 +468,6 @@ void PlotInspector::flush()
     if (pending_) {
         refresh();
     }
-}
-
-void PlotInspector::forgetStep()
-{
-    steppedSeries_ = nullptr;
-    steppedIndex_ = -1;
 }
 
 void PlotInspector::reconnect()
@@ -600,12 +592,12 @@ int PlotInspector::firstStepIndex(SeriesInspection& inspection, const Inspection
     }
     const auto cursor = activeCursor();
     const auto byY = (cursor ? effectiveMode(*cursor) : mode_) == NearestY;
-    const auto along = [byY](const InspectionDataPoint& point) { return byY ? point.pixelY : point.pixelX; };
+    const auto axisPixel = [byY](const InspectionDataPoint& point) { return byY ? point.pixelY : point.pixelX; };
     const auto bracket = byY ? inspection.bracketByY(dataPoint.pixelY) : inspection.bracketByX(dataPoint.pixelX);
-    // A cursor on a neighbor is at that record; between the neighbors a step back reaches the left one.
+    // A cursor on a neighbor is at that data point; between the neighbors a step back reaches the left one.
     constexpr auto kSamePixel = 1e-6;
     for (const auto& neighbor : {bracket.left, bracket.right}) {
-        if (neighbor.valid() && std::abs(along(neighbor) - along(dataPoint)) < kSamePixel) {
+        if (neighbor.valid() && std::abs(axisPixel(neighbor) - axisPixel(dataPoint)) < kSamePixel) {
             return neighbor.index + direction;
         }
     }
@@ -674,8 +666,8 @@ QList<PlotInspector::Query> PlotInspector::queryRows(const QPointF& cursor) cons
 InspectionDataPoint PlotInspector::matchDataPoint(PlotSeries& series, const Mode mode, const QPointF& cursor, const QPointF& local) const
 {
     auto& inspection = *series.inspection();
-    if (!followPointer_ && steppedSeries_ == &series && steppedRevision_ == series.dataRevision()) {
-        auto result = inspection.dataPointAt(steppedIndex_);
+    if (!followPointer_ && stepped_.series == &series && stepped_.dataRevision == series.dataRevision()) {
+        auto result = inspection.dataPointAt(stepped_.index);
         result.distance = 0.0;
         return result;
     }
