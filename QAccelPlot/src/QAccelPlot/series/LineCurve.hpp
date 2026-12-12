@@ -70,7 +70,7 @@ class LineCurve : public PlotSeries {
 
     /// \brief Base line color. Default: \c Colors.dark.seriesPrimary.
     Q_PROPERTY(QColor color READ color WRITE setColor NOTIFY colorChanged)
-    /// \brief Line stroke width in pixels. Default: 1.
+    /// \brief Line stroke width in pixels, clamped to at least 0. Default: 1.
     Q_PROPERTY(qreal lineWidth READ lineWidth WRITE setLineWidth NOTIFY lineWidthChanged)
     /// \brief Pick distance in pixels from the line; 0 disables line hover. Markers are picked within their size. Default: 10.
     Q_PROPERTY(qreal hoverRadius READ hoverRadius WRITE setHoverRadius NOTIFY hoverRadiusChanged)
@@ -104,8 +104,8 @@ public:
 
     /// \brief Returns the line stroke width.
     qreal lineWidth() const;
-    /// \brief Sets the line stroke width to \a w pixels.
-    void setLineWidth(qreal w);
+    /// \brief Sets the line stroke width to \a width pixels. Negative values are clamped to 0.
+    void setLineWidth(qreal width);
 
     /// \brief Returns the hover pick distance from the line in pixels.
     qreal hoverRadius() const;

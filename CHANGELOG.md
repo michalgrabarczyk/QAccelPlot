@@ -65,6 +65,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - `GradientFill` no longer spills past the curve where the curve crosses the
   baseline between two points.
+- Series size properties, such as `BarSeries.barWidth`, `LineCurve.lineWidth`,
+  and `marker.size`, ignore NaN and infinity, and `LineCurve.lineWidth`
+  clamps negative widths to 0. `DataTransition.stagger` ignores NaN.
 - `GradientFill` and `GradientStroke` give one data value one color between
   points on a log axis.
 - `LineCurve`, `PointCloud`, and `ErrorBarSeries` ignore a NaN or infinite

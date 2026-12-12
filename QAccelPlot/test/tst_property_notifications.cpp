@@ -30,6 +30,7 @@
 #include <QtTest/QtTest>
 
 #include <functional>
+#include <limits>
 #include <map>
 #include <memory>
 
@@ -81,6 +82,9 @@ class PropertyNotificationsTest : public QObject {
 private slots:
     void writeNotifiesOnceAndRoundTrips_data();
     void writeNotifiesOnceAndRoundTrips();
+    void sizeRejectsInvalidValues_data();
+    void sizeRejectsInvalidValues();
+    void staggerIgnoresNaNAndClampsInfinity();
 };
 
 void PropertyNotificationsTest::writeNotifiesOnceAndRoundTrips_data()
@@ -231,6 +235,78 @@ void PropertyNotificationsTest::writeNotifiesOnceAndRoundTrips()
 
     QVERIFY(metaProperty.write(object.get(), value));
     QCOMPARE(spy.count(), 1);
+}
+
+void PropertyNotificationsTest::sizeRejectsInvalidValues_data()
+{
+    QTest::addColumn<QString>("type");
+    QTest::addColumn<QByteArray>("group");
+    QTest::addColumn<QByteArray>("property");
+    QTest::addColumn<qreal>("value");
+
+    const auto row = [](const char* type, const char* group, const char* property, const qreal value) {
+        const auto path = *group ? QByteArray{group} + '.' + property : QByteArray{property};
+        QTest::addRow("%s.%s", type, path.constData()) << QString::fromLatin1(type) << QByteArray{group} << QByteArray{property} << value;
+    };
+
+    row("BandEdges", "", "width", 2.0);
+    row("BarSeries", "", "barWidth", 0.5);
+    row("BarSeries", "", "minimumWidth", 3.0);
+    row("ErrorBarSeries", "", "lineWidth", 3.0);
+    row("ErrorBarSeries", "", "capLength", 12.0);
+    row("LineCurve", "", "lineWidth", 3.0);
+    row("LineCurve", "marker", "size", 6.0);
+    row("LineCurve", "marker", "strokeWidth", 3.0);
+    row("RectangleSeries", "", "minimumWidth", 4.0);
+    row("RectangleSeries", "", "minimumHeight", 3.0);
+}
+
+void PropertyNotificationsTest::sizeRejectsInvalidValues()
+{
+    QFETCH(const QString, type);
+    QFETCH(const QByteArray, group);
+    QFETCH(const QByteArray, property);
+    QFETCH(const qreal, value);
+
+    const auto factory = factories().find(type);
+    QVERIFY2(factory != factories().end(), qPrintable(type));
+    const auto owner = factory->second();
+    auto* object = group.isEmpty() ? owner.get() : owner->property(group.constData()).value<QObject*>();
+    QVERIFY2(object, group.constData());
+    const auto* meta = object->metaObject();
+    const auto metaProperty = meta->property(meta->indexOfProperty(property.constData()));
+    QVERIFY2(metaProperty.isValid(), property.constData());
+    QVERIFY(metaProperty.write(object, value));
+
+    auto spy = QSignalSpy{object, metaProperty.notifySignal()};
+    constexpr auto kNaN = std::numeric_limits<qreal>::quiet_NaN();
+    constexpr auto kInf = std::numeric_limits<qreal>::infinity();
+    for (const auto invalid : {kNaN, kInf}) {
+        metaProperty.write(object, invalid);
+        QCOMPARE(metaProperty.read(object).toReal(), value);
+    }
+    QCOMPARE(spy.count(), 0);
+
+    metaProperty.write(object, -3.0);
+    QCOMPARE(metaProperty.read(object).toReal(), 0.0);
+    QCOMPARE(spy.count(), 1);
+}
+
+void PropertyNotificationsTest::staggerIgnoresNaNAndClampsInfinity()
+{
+    auto transition = MorphTransition{};
+    transition.setStagger(0.5);
+    auto spy = QSignalSpy{&transition, &DataTransition::staggerChanged};
+
+    transition.setStagger(std::numeric_limits<qreal>::quiet_NaN());
+    QCOMPARE(transition.stagger(), 0.5);
+    QCOMPARE(spy.count(), 0);
+
+    transition.setStagger(std::numeric_limits<qreal>::infinity());
+    QCOMPARE(transition.stagger(), 1.0);
+    transition.setStagger(-std::numeric_limits<qreal>::infinity());
+    QCOMPARE(transition.stagger(), 0.0);
+    QCOMPARE(spy.count(), 2);
 }
 
 } // namespace QAccelPlot
