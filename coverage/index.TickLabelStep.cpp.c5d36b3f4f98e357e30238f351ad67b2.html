@@ -26,7 +26,7 @@
     </tr>
     <tr>
       <th scope="row">Date:</th>
-      <td>2026-12-12 20:09:23</td>
+      <td>2026-12-13 00:09:32</td>
     </tr>
   </table>
 </div>
@@ -71,7 +71,7 @@
       <th>Block coverage</th>
     </tr>
     <tr><td><a href="#l19">QAccelPlot::Internal::(anonymous namespace)::threeDigitStep(double) (line 19)</a></td><td>called 84 times</td><td>100.0%</td></tr>
-    <tr><td><a href="#l30">QAccelPlot::Internal::tickLabelStep(QAccelPlot::TickSet const&amp;, long long) (line 30)</a></td><td>called 4104 times</td><td>95.0%</td></tr>
+    <tr><td><a href="#l30">QAccelPlot::Internal::tickLabelStep(QAccelPlot::TickSet const&amp;, long long) (line 30)</a></td><td>called 4213 times</td><td>95.0%</td></tr>
   </table>
 </details>
 
@@ -292,7 +292,7 @@
       <td class="lineno"><a id="l30" href="#l30">30</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">4104</td>
+      <td class="linecount coveredLine">4213</td>
       <td class="src coveredLine"><span class="n">qreal</span><span class="w"> </span><span class="nf">tickLabelStep</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">TickSet</span><span class="o">&amp;</span><span class="w"> </span><span class="n">tickSet</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">qsizetype</span><span class="w"> </span><span class="n">index</span><span class="p">)</span></td>
     </tr>
     <tr class="source-line">
@@ -306,7 +306,7 @@
       <td class="lineno"><a id="l32" href="#l32">32</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">4104</td>
+      <td class="linecount coveredLine">4213</td>
       <td class="src coveredLine"><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tickSet</span><span class="p">.</span><span class="n">values</span><span class="p">.</span><span class="n">at</span><span class="p">(</span><span class="n">index</span><span class="p">);</span></td>
     </tr>
     <tr class="source-line">
@@ -315,12 +315,12 @@
         <details class="linebranchDetails">
           <summary class="linebranchSummary">2/2</summary>
           <div class="linebranchContents">
-            <div class="takenBranch">&check; Branch 0 taken 26 times.</div>
-            <div class="takenBranch">&check; Branch 1 taken 4078 times.</div>
+            <div class="takenBranch">&check; Branch 0 taken 24 times.</div>
+            <div class="takenBranch">&check; Branch 1 taken 4189 times.</div>
           </div>
         </details>
       </td>
-      <td class="linecount coveredLine">4104</td>
+      <td class="linecount coveredLine">4213</td>
       <td class="src coveredLine"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">tickSet</span><span class="p">.</span><span class="n">logScale</span><span class="p">)</span><span class="w"> </span><span class="p">{</span></td>
     </tr>
     <tr class="source-line">
@@ -336,14 +336,14 @@
         <details class="linebranchDetails">
           <summary class="linebranchSummary">3/4</summary>
           <div class="linebranchContents">
-            <div class="takenBranch">&check; Branch 1 taken 26 times.</div>
+            <div class="takenBranch">&check; Branch 1 taken 24 times.</div>
             <div class="notTakenBranch">&cross; Branch 2 not taken.</div>
-            <div class="takenBranch">&check; Branch 3 taken 18 times.</div>
+            <div class="takenBranch">&check; Branch 3 taken 16 times.</div>
             <div class="takenBranch">&check; Branch 4 taken 8 times.</div>
           </div>
         </details>
       </td>
-      <td class="linecount partialCoveredLine">26</td>
+      <td class="linecount partialCoveredLine">24</td>
       <td class="src partialCoveredLine"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">tickSet</span><span class="p">.</span><span class="n">isBound</span><span class="p">(</span><span class="n">index</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">threeDigitStep</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">abs</span><span class="p">(</span><span class="n">value</span><span class="p">))</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">value</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
@@ -359,19 +359,19 @@
         <details class="linebranchDetails">
           <summary class="linebranchSummary">2/2</summary>
           <div class="linebranchContents">
-            <div class="takenBranch">&check; Branch 1 taken 4012 times.</div>
-            <div class="takenBranch">&check; Branch 2 taken 66 times.</div>
+            <div class="takenBranch">&check; Branch 1 taken 4121 times.</div>
+            <div class="takenBranch">&check; Branch 2 taken 68 times.</div>
           </div>
         </details>
       </td>
-      <td class="linecount coveredLine">4078</td>
+      <td class="linecount coveredLine">4189</td>
       <td class="src coveredLine"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">tickSet</span><span class="p">.</span><span class="n">bounds</span><span class="p">.</span><span class="n">contains</span><span class="p">(</span><span class="nb">true</span><span class="p">))</span><span class="w"> </span><span class="p">{</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l38" href="#l38">38</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">4012</td>
+      <td class="linecount coveredLine">4121</td>
       <td class="src coveredLine"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">tickSet</span><span class="p">.</span><span class="n">step</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
@@ -385,7 +385,7 @@
       <td class="lineno"><a id="l40" href="#l40">40</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">66</td>
+      <td class="linecount coveredLine">68</td>
       <td class="src coveredLine"><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">spanStep</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">threeDigitStep</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">abs</span><span class="p">(</span><span class="n">tickSet</span><span class="p">.</span><span class="n">viewportMax</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">tickSet</span><span class="p">.</span><span class="n">viewportMin</span><span class="p">));</span></td>
     </tr>
     <tr class="source-line">
@@ -394,12 +394,12 @@
         <details class="linebranchDetails">
           <summary class="linebranchSummary">1/2</summary>
           <div class="linebranchContents">
-            <div class="takenBranch">&check; Branch 0 taken 66 times.</div>
+            <div class="takenBranch">&check; Branch 0 taken 68 times.</div>
             <div class="notTakenBranch">&cross; Branch 1 not taken.</div>
           </div>
         </details>
       </td>
-      <td class="linecount partialCoveredLine">66</td>
+      <td class="linecount partialCoveredLine">68</td>
       <td class="src partialCoveredLine"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">tickSet</span><span class="p">.</span><span class="n">step</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.0</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">min</span><span class="p">(</span><span class="n">tickSet</span><span class="p">.</span><span class="n">step</span><span class="p">,</span><span class="w"> </span><span class="n">spanStep</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">spanStep</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
