@@ -86,7 +86,7 @@ See [QAccelPlot::LineMaterial](classQAccelPlot_1_1LineMaterial.md)
 |  float | [**dashOffset**](classQAccelPlot_1_1LineMaterial.md#variable-dashoffset)   = `{0.0f}`<br>_Phase offset into the dash pattern._  |
 |  float | [**dashPattern**](classQAccelPlot_1_1LineMaterial.md#variable-dashpattern)   = `{}`<br>_Alternating dash/gap lengths (up to 8 entries)._  |
 |  int | [**dashPatternSize**](classQAccelPlot_1_1LineMaterial.md#variable-dashpatternsize)   = `{0}`<br>_Number of valid entries in_ `dashPattern` _._ |
-|  float | [**dashPeriod**](classQAccelPlot_1_1LineMaterial.md#variable-dashperiod)   = `{0.0f}`<br>_Total dash+gap cycle length in pixels._  |
+|  float | [**dashPeriod**](classQAccelPlot_1_1LineMaterial.md#variable-dashperiod)   = `{0.0f}`<br>_Length of one dash cycle in pixels, covering_ `dashPattern` _twice when it is odd-length._ |
 |  float | [**lineWidth**](classQAccelPlot_1_1LineMaterial.md#variable-linewidth)   = `{1.0f}`<br>_Rendered line width in pixels._  |
 |  float | [**pointCount**](classQAccelPlot_1_1LineMaterial.md#variable-pointcount)   = `{0.0f}`<br>_Number of data points (used to index the data texture)._  |
 |  float | [**stepMode**](classQAccelPlot_1_1LineMaterial.md#variable-stepmode)   = `{0.0f}`<br>`StepMode` _of the line, as a float (std140 offset 180 in the UBO)._ |

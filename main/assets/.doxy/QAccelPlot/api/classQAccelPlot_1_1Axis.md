@@ -135,6 +135,7 @@ flowchart TB
 |  qreal | [**dataMax**](#function-datamax-22) () const<br>_Returns the maximum data value of the bound series, computing it if their data changed._  |
 |  qreal | [**dataMin**](#function-datamin-22) () const<br>_Returns the minimum data value of the bound series, computing it if their data changed._  |
 |  Q\_INVOKABLE QString | [**formatValue**](#function-formatvalue) (qreal value, qreal length) const<br>_Formats_ _value_ _for a readout on an axis of__length_ _pixels._ |
+|  bool | [**hasDataRange**](#function-hasdatarange) () const<br>_Returns_ `true` _if_`dataMin` _and_`dataMax` _come from a bound series with data or were set by the application, rather than being the default range._ |
 |  QColor | [**hoverColor**](#function-hovercolor-22) () const<br>_Returns the hovered tick/label color._  |
 |  bool | [**hovered**](#function-hovered-22) () const<br>_Returns_ `true` _if the mouse is currently over the axis widget._ |
 |  qreal | [**inwardTickOverlap**](#function-inwardtickoverlap) () const<br>_Returns the inward tick overlap beyond_ `baselinePadding` _, used by_[_**PlotView**_](classQAccelPlot_1_1PlotView.md) _to size the plot area._ |
@@ -1045,6 +1046,21 @@ Uses the tick label formatter with a precision one decimal digit finer than a pi
 
 
 
+### function hasDataRange {#function-hasdatarange}
+
+_Returns_ `true` _if_`dataMin` _and_`dataMax` _come from a bound series with data or were set by the application, rather than being the default range._
+```C++
+bool QAccelPlot::Axis::hasDataRange () const
+```
+
+
+
+
+<hr>
+
+
+
+
 ### function hoverColor {#function-hovercolor-22}
 
 _Returns the hovered tick/label color._ 
@@ -1228,7 +1244,7 @@ Q_INVOKABLE void QAccelPlot::Axis::rescaleToData ()
 
 
 
-With an aspect lock, the range of this axis or of the other locked axes may be widened to keep the ratio (see `aspectAxis`). Emits `rangeChanged()` at most once on each axis. 
+Keeps the viewport while the axis has no data range (see `hasDataRange()`). With an aspect lock, the range of this axis or of the other locked axes may be widened to keep the ratio (see `aspectAxis`). Emits `rangeChanged()` at most once on each axis. 
 
 
         

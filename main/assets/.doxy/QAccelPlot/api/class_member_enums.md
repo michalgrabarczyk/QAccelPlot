@@ -12,6 +12,7 @@
 
 ## d
 
+* **DataRangeOrigin** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **Dimension** ([**QAccelPlot::DataPointStore**](classQAccelPlot_1_1DataPointStore.md))
 * **DataChange** ([**QAccelPlot::PlotSeries**](classQAccelPlot_1_1PlotSeries.md))
 * **DragMode** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))

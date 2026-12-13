@@ -78,7 +78,7 @@ flowchart TB
 |  float | [**dashOffset**](#variable-dashoffset)   = `{0.0f}`<br>_Phase offset into the dash pattern._  |
 |  float | [**dashPattern**](#variable-dashpattern)   = `{}`<br>_Alternating dash/gap lengths (up to 8 entries)._  |
 |  int | [**dashPatternSize**](#variable-dashpatternsize)   = `{0}`<br>_Number of valid entries in_ `dashPattern` _._ |
-|  float | [**dashPeriod**](#variable-dashperiod)   = `{0.0f}`<br>_Total dash+gap cycle length in pixels._  |
+|  float | [**dashPeriod**](#variable-dashperiod)   = `{0.0f}`<br>_Length of one dash cycle in pixels, covering_ `dashPattern` _twice when it is odd-length._ |
 |  float | [**lineWidth**](#variable-linewidth)   = `{1.0f}`<br>_Rendered line width in pixels._  |
 |  float | [**pointCount**](#variable-pointcount)   = `{0.0f}`<br>_Number of data points (used to index the data texture)._  |
 |  float | [**stepMode**](#variable-stepmode)   = `{0.0f}`<br>`StepMode` _of the line, as a float (std140 offset 180 in the UBO)._ |
@@ -323,7 +323,7 @@ int QAccelPlot::LineMaterial::dashPatternSize;
 
 ### variable dashPeriod {#variable-dashperiod}
 
-_Total dash+gap cycle length in pixels._ 
+_Length of one dash cycle in pixels, covering_ `dashPattern` _twice when it is odd-length._
 ```C++
 float QAccelPlot::LineMaterial::dashPeriod;
 ```

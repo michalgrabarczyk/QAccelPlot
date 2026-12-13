@@ -47,9 +47,9 @@ _Plain-data snapshot of dash rendering parameters._ [More...](#detailed-descript
 | ---: | :--- |
 |  bool | [**enabled**](#variable-enabled)   = `{false}`<br>`true` _when dashed rendering is active._ |
 |  float | [**offset**](#variable-offset)   = `{0.0f}`<br>_Phase offset into the dash pattern in pixels._  |
-|  float | [**pattern**](#variable-pattern)   = `{}`<br>_Alternating dash/gap lengths._  |
+|  float | [**pattern**](#variable-pattern)   = `{}`<br>_Alternating dash/gap lengths; the renderer repeats an odd-length pattern to make it even._  |
 |  int | [**patternSize**](#variable-patternsize)   = `{0}`<br>_Number of valid entries in_ `pattern` _._ |
-|  float | [**period**](#variable-period)   = `{0.0f}`<br>_Total dash+gap cycle length in pixels._  |
+|  float | [**period**](#variable-period)   = `{0.0f}`<br>_Length of one dash cycle in pixels, covering_ `pattern` _twice when it is odd-length._ |
 
 
 
@@ -139,7 +139,7 @@ float QAccelPlot::DashParameters::offset;
 
 ### variable pattern {#variable-pattern}
 
-_Alternating dash/gap lengths._ 
+_Alternating dash/gap lengths; the renderer repeats an odd-length pattern to make it even._ 
 ```C++
 float QAccelPlot::DashParameters::pattern[kMaxDashPatternSize];
 ```
@@ -169,7 +169,7 @@ int QAccelPlot::DashParameters::patternSize;
 
 ### variable period {#variable-period}
 
-_Total dash+gap cycle length in pixels._ 
+_Length of one dash cycle in pixels, covering_ `pattern` _twice when it is odd-length._
 ```C++
 float QAccelPlot::DashParameters::period;
 ```

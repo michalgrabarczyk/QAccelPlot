@@ -37,7 +37,7 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
     * **struct** [**CurveChunk**](structQAccelPlot_1_1CurveChunk.md) _Axis-aligned bounding box (AABB) for a contiguous block of curve points, used for hit-test culling._     
     * **struct** [**CurveDataView**](structQAccelPlot_1_1CurveDataView.md) _Read-only view over either interleaved float or double curve coordinates._     
     * **struct** [**CurveHitTestParams**](structQAccelPlot_1_1CurveHitTestParams.md) _All inputs required for a_ `contains()` _hit-test, bundled to reduce parameter count._    
-    * **class** [**DashLine**](classQAccelPlot_1_1DashLine.md) _A line style that renders the curve as a customisable dashed line._     
+    * **class** [**DashLine**](classQAccelPlot_1_1DashLine.md) _A line style that renders the curve as a customizable dashed line._     
     * **struct** [**DashParameters**](structQAccelPlot_1_1DashParameters.md) _Plain-data snapshot of dash rendering parameters._     
     * **struct** [**DashedLineVertex**](structQAccelPlot_1_1DashedLineVertex.md) _Vertex of a dashed line ribbon: a_ `LineVertex` _and the screen-space arc length the dash pattern follows._    
     * **class** [**DataAnchor**](classQAccelPlot_1_1DataAnchor.md) _A QQuickItem that tracks a data-coordinate rectangle in pixel space._     

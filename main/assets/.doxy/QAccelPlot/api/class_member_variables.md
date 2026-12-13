@@ -139,7 +139,7 @@
 
 * **dataMax\_** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **dataMin\_** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
-* **dataRangeFromSeries\_** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
+* **dataRangeOrigin\_** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **dataRangeSources\_** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **dataRangeStale\_** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **doubleClickEvent\_** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))

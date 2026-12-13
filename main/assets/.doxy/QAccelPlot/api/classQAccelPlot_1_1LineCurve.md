@@ -94,7 +94,7 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 | property [**LineCurveGaps**](classQAccelPlot_1_1LineCurveGaps.md) \* | [**gaps**](classQAccelPlot_1_1LineCurve.md#property-gaps-12)  <br>_Grouped gap-rendering settings, e.g._ `gaps.nanMode` _._ |
 | property qreal | [**hoverRadius**](classQAccelPlot_1_1LineCurve.md#property-hoverradius-12)  <br>_Pick distance in pixels from the line; 0 disables line hover. Markers are picked within their size. Default: 10._  |
 | property [**LineStyle**](classQAccelPlot_1_1LineStyle.md) \* | [**lineStyle**](classQAccelPlot_1_1LineCurve.md#property-linestyle-12)  <br>_Line style (_ [_**SolidLine**_](classQAccelPlot_1_1SolidLine.md) _,_[_**DashLine**_](classQAccelPlot_1_1DashLine.md) _, or_[_**NoLine**_](classQAccelPlot_1_1NoLine.md) _). Default:_[_**SolidLine**_](classQAccelPlot_1_1SolidLine.md) _._ |
-| property qreal | [**lineWidth**](classQAccelPlot_1_1LineCurve.md#property-linewidth-12)  <br>_Line stroke width in pixels. Default: 1._  |
+| property qreal | [**lineWidth**](classQAccelPlot_1_1LineCurve.md#property-linewidth-12)  <br>_Line stroke width in pixels, clamped to at least 0. Default: 1._  |
 | property [**SeriesMarker**](classQAccelPlot_1_1SeriesMarker.md) \* | [**marker**](classQAccelPlot_1_1LineCurve.md#property-marker-12)  <br>_Grouped marker settings, e.g._ `marker.shape` _and_`marker.size` _._ |
 | property [**StepMode**](namespaceQAccelPlot_1_1StepModeNS.md#enum-mode) | [**stepMode**](classQAccelPlot_1_1LineCurve.md#property-stepmode-12)  <br>_How the line joins consecutive data points. Default:_ `StepMode.None` _._ |
 | property [**DataTransition**](classQAccelPlot_1_1DataTransition.md) \* | [**updateTransition**](classQAccelPlot_1_1LineCurve.md#property-updatetransition-12)  <br>_Transition of the points a data change keeps, or_ `nullptr` _to move them at once._ |
@@ -198,7 +198,7 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 |  void | [**setExitTransition**](#function-setexittransition) ([**EnterExitTransition**](classQAccelPlot_1_1EnterExitTransition.md) \* transition) <br>_Sets the transition of removed points to_ _transition_ _._ |
 |  void | [**setHoverRadius**](#function-sethoverradius) (qreal radius) <br>_Sets the hover pick distance from the line to_ _radius_ _pixels. Negative values are clamped to 0. Marker hit testing is unaffected._ |
 |  void | [**setLineStyle**](#function-setlinestyle) ([**LineStyle**](classQAccelPlot_1_1LineStyle.md) \* style) <br>_Sets the line style to_ _style_ _._ |
-|  void | [**setLineWidth**](#function-setlinewidth) (qreal w) <br>_Sets the line stroke width to_ _w_ _pixels._ |
+|  void | [**setLineWidth**](#function-setlinewidth) (qreal width) <br>_Sets the line stroke width to_ _width_ _pixels. Negative values are clamped to 0._ |
 |  void | [**setStepMode**](#function-setstepmode) ([**StepMode**](namespaceQAccelPlot_1_1StepModeNS.md#enum-mode) mode) <br>_Sets how the line joins consecutive data points to_ _mode_ _._ |
 |  void | [**setUpdateTransition**](#function-setupdatetransition) ([**DataTransition**](classQAccelPlot_1_1DataTransition.md) \* transition) <br>_Sets the transition of kept points to_ _transition_ _._ |
 |  [**StepMode**](namespaceQAccelPlot_1_1StepModeNS.md#enum-mode) | [**stepMode**](#function-stepmode-22) () const<br>_Returns how the line joins consecutive data points._  |
@@ -541,7 +541,7 @@ LineStyle* QAccelPlot::LineCurve::lineStyle;
 
 ### property lineWidth {#property-linewidth-12}
 
-_Line stroke width in pixels. Default: 1._ 
+_Line stroke width in pixels, clamped to at least 0. Default: 1._ 
 ```C++
 qreal QAccelPlot::LineCurve::lineWidth;
 ```
@@ -1292,10 +1292,10 @@ void QAccelPlot::LineCurve::setLineStyle (
 
 ### function setLineWidth {#function-setlinewidth}
 
-_Sets the line stroke width to_ _w_ _pixels._
+_Sets the line stroke width to_ _width_ _pixels. Negative values are clamped to 0._
 ```C++
 void QAccelPlot::LineCurve::setLineWidth (
-    qreal w
+    qreal width
 ) 
 ```
 

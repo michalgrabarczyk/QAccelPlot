@@ -1765,7 +1765,9 @@ module with an alias to keep <code>Colors</code> out of the unqualified namespac
 <code>QAccelPlot.NoLine</code>. <code>NoLine</code> with a marker shape gives a marker-only series.
 Marker settings are grouped under <code>marker</code>: <code>shape</code>, <code>size</code>, <code>filled</code>, and
 <code>strokeWidth</code>.
-A dash pattern lists alternating on/off lengths in pixels.</p>
+A dash pattern lists alternating on/off lengths in pixels. As in SVG
+<code>stroke-dasharray</code>, an odd-length list repeats to make it even: <code>[5]</code> draws
+5 px dashes with 5 px gaps.</p>
 <h2 id="antialiasing">Antialiasing<a class="headerlink" href="#antialiasing" title="Permanent link">&para;</a></h2>
 <p>Series smooth their edges with the <code>antialiasing</code> property every <code>Item</code> has.
 <code>HeatmapSeries</code> ignores it.</p>

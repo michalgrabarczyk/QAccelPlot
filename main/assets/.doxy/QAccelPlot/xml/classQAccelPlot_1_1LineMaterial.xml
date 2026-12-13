@@ -79,7 +79,7 @@
         <qualifiedname>QAccelPlot::LineMaterial::dashPeriod</qualifiedname>
         <initializer>{0.0f}</initializer>
         <briefdescription>
-<para>Total dash+gap cycle length in pixels. </para>
+<para>Length of one dash cycle in pixels, covering <computeroutput>dashPattern</computeroutput> twice when it is odd-length. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>

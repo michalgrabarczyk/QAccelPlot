@@ -31,7 +31,7 @@
         <read>lineWidth</read>
         <write>setLineWidth</write>
         <briefdescription>
-<para>Line stroke width in pixels. Default: 1. </para>
+<para>Line stroke width in pixels, clamped to at least 0. Default: 1. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -557,18 +557,18 @@
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="106" column="11"/>
       </memberdef>
-      <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1a0b6cc43cfb928538d12b40cfd3f1756c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1a384fc37369cbf96df96ff18f5a1f8ddb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void QAccelPlot::LineCurve::setLineWidth</definition>
-        <argsstring>(qreal w)</argsstring>
+        <argsstring>(qreal width)</argsstring>
         <name>setLineWidth</name>
         <qualifiedname>QAccelPlot::LineCurve::setLineWidth</qualifiedname>
         <param>
           <type>qreal</type>
-          <declname>w</declname>
+          <declname>width</declname>
         </param>
         <briefdescription>
-<para>Sets the line stroke width to <emphasis>w</emphasis> pixels. </para>
+<para>Sets the line stroke width to <emphasis>width</emphasis> pixels. Negative values are clamped to 0. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -2050,7 +2050,7 @@
       <member refid="classQAccelPlot_1_1LineCurve_1a90e5132df7becbc0c563104a7da7b305" prot="public" virt="non-virtual"><scope>QAccelPlot::LineCurve</scope><name>setHoverRadius</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a75695e62b548ccf79a1fe9c1f477a502" prot="public" virt="non-virtual"><scope>QAccelPlot::LineCurve</scope><name>setLegendSymbol</name></member>
       <member refid="classQAccelPlot_1_1LineCurve_1a869fd8132a4e956efe33910168aec807" prot="public" virt="non-virtual"><scope>QAccelPlot::LineCurve</scope><name>setLineStyle</name></member>
-      <member refid="classQAccelPlot_1_1LineCurve_1a0b6cc43cfb928538d12b40cfd3f1756c" prot="public" virt="non-virtual"><scope>QAccelPlot::LineCurve</scope><name>setLineWidth</name></member>
+      <member refid="classQAccelPlot_1_1LineCurve_1a384fc37369cbf96df96ff18f5a1f8ddb" prot="public" virt="non-virtual"><scope>QAccelPlot::LineCurve</scope><name>setLineWidth</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a239ef82d18c15985a337307cbc7872b4" prot="public" virt="non-virtual"><scope>QAccelPlot::LineCurve</scope><name>setName</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a812c27ea194ec2f2c4bedde2cafb93f8" prot="public" virt="non-virtual"><scope>QAccelPlot::LineCurve</scope><name>setPlotRect</name></member>
       <member refid="classQAccelPlot_1_1LineCurve_1a7531888983f6389c1fe31ae5464787c7" prot="public" virt="non-virtual"><scope>QAccelPlot::LineCurve</scope><name>setStepMode</name></member>

@@ -2439,7 +2439,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">property qreal</td>
-<td style="text-align: left;"><a href="./#property-linewidth-12"><strong>lineWidth</strong></a>  <br><em>Line stroke width in pixels. Default: 1.</em></td>
+<td style="text-align: left;"><a href="./#property-linewidth-12"><strong>lineWidth</strong></a>  <br><em>Line stroke width in pixels, clamped to at least 0. Default: 1.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">property <a href="../classQAccelPlot_1_1SeriesMarker/"><strong>SeriesMarker</strong></a> *</td>
@@ -2757,7 +2757,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-setlinewidth"><strong>setLineWidth</strong></a> (qreal w) <br><em>Sets the line stroke width to</em> <em>w</em> <em>pixels.</em></td>
+<td style="text-align: left;"><a href="#function-setlinewidth"><strong>setLineWidth</strong></a> (qreal width) <br><em>Sets the line stroke width to</em> <em>width</em> <em>pixels. Negative values are clamped to 0.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
@@ -3250,7 +3250,7 @@
 <hr>
 
 <h3 id="property-linewidth-12">property lineWidth<a class="headerlink" href="#property-linewidth-12" title="Permanent link">&para;</a></h3>
-<p><em>Line stroke width in pixels. Default: 1.</em> 
+<p><em>Line stroke width in pixels, clamped to at least 0. Default: 1.</em> 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">LineCurve</span><span class="o">::</span><span class="n">lineWidth</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
@@ -3584,9 +3584,9 @@
 <hr>
 
 <h3 id="function-setlinewidth">function setLineWidth<a class="headerlink" href="#function-setlinewidth" title="Permanent link">&para;</a></h3>
-<p><em>Sets the line stroke width to</em> <em>w</em> <em>pixels.</em>
+<p><em>Sets the line stroke width to</em> <em>width</em> <em>pixels. Negative values are clamped to 0.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-52-1" name="__codelineno-52-1" href="#__codelineno-52-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">LineCurve</span><span class="o">::</span><span class="n">setLineWidth</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-52-2" name="__codelineno-52-2" href="#__codelineno-52-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">w</span>
+<a id="__codelineno-52-2" name="__codelineno-52-2" href="#__codelineno-52-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">width</span>
 <a id="__codelineno-52-3" name="__codelineno-52-3" href="#__codelineno-52-3"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
 <hr>

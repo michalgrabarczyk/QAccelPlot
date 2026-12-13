@@ -63,7 +63,7 @@ public:
     void setColor(const QColor& c);
 
     qreal lineWidth() const;
-    void setLineWidth(qreal w);
+    void setLineWidth(qreal width);
 
     qreal hoverRadius() const;
     void setHoverRadius(qreal radius);

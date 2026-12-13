@@ -2298,6 +2298,15 @@
 <ul>
 <li><code>GradientFill</code> no longer spills past the curve where the curve crosses the
   baseline between two points.</li>
+<li>Series size properties, such as <code>BarSeries.barWidth</code>, <code>LineCurve.lineWidth</code>,
+  and <code>marker.size</code>, ignore NaN and infinity, and <code>LineCurve.lineWidth</code>
+  clamps negative widths to 0. <code>DataTransition.stagger</code> ignores NaN.</li>
+<li>A <code>DashLine</code> pattern with an odd number of lengths repeats to make it even,
+  as in SVG <code>stroke-dasharray</code>: <code>[5]</code> drew a solid line and <code>[10, 5, 2]</code> drew
+  12 px dashes.</li>
+<li>A double-click, <code>rescaleAllAxes()</code>, <code>rescaleToData()</code>, or <code>autoRescale</code>
+  keeps the viewport of an axis with no data instead of resetting it to
+  [0, 1].</li>
 <li><code>GradientFill</code> and <code>GradientStroke</code> give one data value one color between
   points on a log axis.</li>
 <li><code>LineCurve</code>, <code>PointCloud</code>, and <code>ErrorBarSeries</code> ignore a NaN or infinite
@@ -2336,6 +2345,10 @@
 <li>The plot area background, grid, and border follow a new <code>padding</code>, axis
   <code>layoutSize</code> or visibility, or a replaced axis right away, instead of staying
   at the old plot area until the next repaint.</li>
+<li>A log axis zoomed in between two powers of ten, such as 20 to 80, labels
+  round values instead of showing only subticks.</li>
+<li>A <code>GradientFill</code> hidden with <code>opacity: 0</code> or <code>enabled: false</code> no longer
+  shows its old outline when shown again after the data changed.</li>
 </ul>
 <h2 id="060-2026-11-16">[0.6.0] — 2026-11-16<a class="headerlink" href="#060-2026-11-16" title="Permanent link">&para;</a></h2>
 <h3 id="added_1">Added<a class="headerlink" href="#added_1" title="Permanent link">&para;</a></h3>

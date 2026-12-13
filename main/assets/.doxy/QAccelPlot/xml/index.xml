@@ -31,6 +31,10 @@
     <member refid="classQAccelPlot_1_1Axis_1abeb42076f0b2796e528aed24e345244daebac4202a45343a82ddad8760797597f" kind="enumvalue"><name>Start</name></member>
     <member refid="classQAccelPlot_1_1Axis_1abeb42076f0b2796e528aed24e345244dacf791c17ba1f95cb5ea3cdbac59d91e5" kind="enumvalue"><name>Center</name></member>
     <member refid="classQAccelPlot_1_1Axis_1abeb42076f0b2796e528aed24e345244da1dd0df1f69e53943f970b69183528f08" kind="enumvalue"><name>End</name></member>
+    <member refid="classQAccelPlot_1_1Axis_1ab40461635432ba6253773935c02aabda" kind="enum"><name>DataRangeOrigin</name></member>
+    <member refid="classQAccelPlot_1_1Axis_1ab40461635432ba6253773935c02aabdaa6adf97f83acf6453d4a6a4b1070f3754" kind="enumvalue"><name>None</name></member>
+    <member refid="classQAccelPlot_1_1Axis_1ab40461635432ba6253773935c02aabdaa9d948e617b083222afc868add2f50ec2" kind="enumvalue"><name>Series</name></member>
+    <member refid="classQAccelPlot_1_1Axis_1ab40461635432ba6253773935c02aabdaae498749f3c42246d50b15c81c101d988" kind="enumvalue"><name>Application</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a7dc4f6741ca21456941ee90ca647fcbe" kind="property"><name>viewportMin</name></member>
     <member refid="classQAccelPlot_1_1Axis_1ae7112f0aac515a9fad256f21696f3e31" kind="property"><name>viewportMax</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a7ff8bbf8f594cce69d3a56c9b7f7dc25" kind="property"><name>dataMin</name></member>
@@ -56,7 +60,7 @@
     <member refid="classQAccelPlot_1_1Axis_1a495dabe0e0bf8870e2bb07e4e215f52c" kind="variable"><name>dataMin_</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a0cc25df16f162e4759e2256b6b8dc223" kind="variable"><name>dataMax_</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a91b5c61fad6a70a5cc76f25f1688ba37" kind="variable"><name>dataRangeStale_</name></member>
-    <member refid="classQAccelPlot_1_1Axis_1a15ca6a746e464d3cd06c1283b25ae463" kind="variable"><name>dataRangeFromSeries_</name></member>
+    <member refid="classQAccelPlot_1_1Axis_1ab641c34b2d94fbf21cef06f0f5f84edb" kind="variable"><name>dataRangeOrigin_</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a2a814e688b01678392bef9d96eca2786" kind="variable"><name>dataRangeSources_</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a82e738c90d9c07a2a7601d2635cc9e5f" kind="variable"><name>hovered_</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a8199c37c2877e916ce3cf3fb330f667c" kind="variable"><name>isDragging_</name></member>
@@ -92,6 +96,7 @@
     <member refid="classQAccelPlot_1_1Axis_1a160ec813704b49d4a7906aac7badb3f2" kind="function"><name>dataMax</name></member>
     <member refid="classQAccelPlot_1_1Axis_1af9d7c5d69a2fd822642cb82b3e9d0323" kind="function"><name>setDataMax</name></member>
     <member refid="classQAccelPlot_1_1Axis_1accbd16f06365bf877e5a19f3da91fd59" kind="function"><name>setDataRange</name></member>
+    <member refid="classQAccelPlot_1_1Axis_1a74e5225d36195fcb8586653b5c6bdbca" kind="function"><name>hasDataRange</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a380d835e16ec218eec1c3818620fa939" kind="function"><name>orientation</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a0eea4717445edb64d3eeaef12916042d" kind="function"><name>setOrientation</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a5356937718bcc7cb8d7fd9ede9308a7e" kind="function"><name>label</name></member>
@@ -162,6 +167,7 @@
     <member refid="classQAccelPlot_1_1Axis_1a27f34309001173545b6ed448c225d315" kind="function"><name>invalidateDataRange</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a4c1405b3ab187d674906c8a292981483" kind="function"><name>ensureDataRange</name></member>
     <member refid="classQAccelPlot_1_1Axis_1afa568c5d7e9bb84b6c29282c278477e0" kind="function"><name>setDataRangeValues</name></member>
+    <member refid="classQAccelPlot_1_1Axis_1a9972d7909b3e7e873a18b4f3a31cc158" kind="function"><name>markApplicationDataRange</name></member>
     <member refid="classQAccelPlot_1_1Axis_1af39f6cbab3836a0c97a71ea3be8af174" kind="function"><name>autoRescaleToData</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a42b69b0e37fb6bbc286fba9b117b325d" kind="function"><name>valueResolution</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a6880c2db10267f315a2220ec769e6ae1" kind="function"><name>valueFormat</name></member>
@@ -2471,7 +2477,7 @@
     <member refid="classQAccelPlot_1_1LineCurve_1a3a402a001bee52f8caa9bb823bd93752" kind="function"><name>color</name></member>
     <member refid="classQAccelPlot_1_1LineCurve_1adde3a2b4b580868777dc03add814a1db" kind="function"><name>setColor</name></member>
     <member refid="classQAccelPlot_1_1LineCurve_1ad994fcbd64368c3bf92c14b7c56df7ce" kind="function"><name>lineWidth</name></member>
-    <member refid="classQAccelPlot_1_1LineCurve_1a0b6cc43cfb928538d12b40cfd3f1756c" kind="function"><name>setLineWidth</name></member>
+    <member refid="classQAccelPlot_1_1LineCurve_1a384fc37369cbf96df96ff18f5a1f8ddb" kind="function"><name>setLineWidth</name></member>
     <member refid="classQAccelPlot_1_1LineCurve_1a1381ed7edc4ba7cdec68612c3277ad1d" kind="function"><name>hoverRadius</name></member>
     <member refid="classQAccelPlot_1_1LineCurve_1a90e5132df7becbc0c563104a7da7b305" kind="function"><name>setHoverRadius</name></member>
     <member refid="classQAccelPlot_1_1LineCurve_1a08bb762988239ff635f63fe0eda7be17" kind="function"><name>enterTransition</name></member>

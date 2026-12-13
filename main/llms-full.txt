@@ -1115,7 +1115,8 @@ xAxis: QAccelPlot.Axis {
 
 Logarithmic ranges must stay positive. The default
 `NumericTickLabelFormatter` labels each decade tick as a power of ten, such as
-`10⁻³` and `10²`.
+`10⁻³` and `10²`. Zoomed in so that no decade is visible, as in 20–80, the
+axis labels linear round values instead: `20`, `40`, `60`, `80`.
 
 ## Units and SI prefixes
 
@@ -1470,7 +1471,9 @@ Line styles are `QAccelPlot.SolidLine`, `QAccelPlot.DashLine`, and
 `QAccelPlot.NoLine`. `NoLine` with a marker shape gives a marker-only series.
 Marker settings are grouped under `marker`: `shape`, `size`, `filled`, and
 `strokeWidth`.
-A dash pattern lists alternating on/off lengths in pixels.
+A dash pattern lists alternating on/off lengths in pixels. As in SVG
+`stroke-dasharray`, an odd-length list repeats to make it even: `[5]` draws
+5 px dashes with 5 px gaps.
 
 ## Antialiasing
 
