@@ -69,6 +69,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `PointCloud`, `CandlestickSeries`, and `ErrorBarSeries` hover skips the
   data points an exit transition removes, so `hoveredIndex` stays below
   `count`.
+- `GradientStroke` along a log axis spans the whole palette for value ranges
+  narrower than 1e-6, and a `valueMin` above `valueMax` reverses it.
 - `GradientFill` no longer spills past the curve where the curve crosses the
   baseline between two points.
 - Series size properties, such as `BarSeries.barWidth`, `LineCurve.lineWidth`,

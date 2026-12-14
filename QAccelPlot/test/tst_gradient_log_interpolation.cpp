@@ -14,6 +14,7 @@
 #include <QSGRendererInterface>
 #include <QtTest/QtTest>
 
+#include <algorithm>
 #include <cmath>
 #include <cstdlib>
 #include <memory>
@@ -25,6 +26,8 @@ constexpr auto kValueMin = 1.0;
 constexpr auto kValueMax = 1000.0;
 constexpr auto kNarrowMin = 1000000.0;
 constexpr auto kNarrowMax = 1000020.0;
+constexpr auto kSmallMin = 1e-10;
+constexpr auto kSmallMax = 1e-7;
 constexpr auto kColorTolerance = 6;
 
 struct Scene {
@@ -38,6 +41,17 @@ struct Scene {
     qreal valueMax{kValueMax};
 };
 
+// The axis spans the gradient range in ascending order, so a reversed gradient range reverses the ramp.
+qreal axisMin(const Scene& scene)
+{
+    return std::min(scene.valueMin, scene.valueMax);
+}
+
+qreal axisMax(const Scene& scene)
+{
+    return std::max(scene.valueMin, scene.valueMax);
+}
+
 QString qmlNumber(const qreal value)
 {
     return QString::number(value, 'g', 17);
@@ -47,8 +61,8 @@ QByteArray sceneQml(const Scene& scene)
 {
     const auto gradientAxis = QStringLiteral("logScale: %1; viewportMin: %2; viewportMax: %3")
                                   .arg(scene.logScale ? QStringLiteral("true") : QStringLiteral("false"))
-                                  .arg(qmlNumber(scene.valueMin))
-                                  .arg(qmlNumber(scene.valueMax));
+                                  .arg(qmlNumber(axisMin(scene)))
+                                  .arg(qmlNumber(axisMax(scene)));
     const auto otherAxis = QStringLiteral("viewportMin: 0; viewportMax: 1");
     const auto effect
         = scene.fill ? QStringLiteral("GradientFill { opacity: 1; baselineValue: %1; ").arg(qmlNumber(scene.baseline)) : QStringLiteral("GradientStroke { ");
@@ -92,9 +106,10 @@ LineCurve {
 qreal expectedPosition(const Scene& scene, const QPoint& pixel)
 {
     const auto fraction = scene.vertical ? 1.0 - (pixel.y() + 0.5) / kSize : (pixel.x() + 0.5) / kSize;
-    const auto range = scene.valueMax - scene.valueMin;
-    const auto value = scene.logScale ? scene.valueMin * std::pow(scene.valueMax / scene.valueMin, fraction) : scene.valueMin + range * fraction;
-    const auto normalized = (value - scene.valueMin) / range;
+    const auto low = axisMin(scene);
+    const auto high = axisMax(scene);
+    const auto value = scene.logScale ? low * std::pow(high / low, fraction) : low + (high - low) * fraction;
+    const auto normalized = (value - scene.valueMin) / (scene.valueMax - scene.valueMin);
     return scene.vertical ? 1.0 - normalized : normalized;
 }
 
@@ -139,6 +154,19 @@ void GradientLogInterpolationTest::colorFollowsDataValueBetweenVertices_data()
                                                << narrowProbes;
     QTest::newRow("stroke, log Y, narrow range") << Scene{false, true, true, {0.5, kNarrowMin}, {0.5, kNarrowMax}, kNarrowMin, kNarrowMin, kNarrowMax}
                                                  << narrowProbes;
+    // Values far below 1 must still span the whole palette.
+    QTest::newRow("fill, log Y, small values") << Scene{true, true, true, {0.0, kSmallMax}, {1.0, kSmallMax}, kSmallMin, kSmallMin, kSmallMax} << verticalFill;
+    QTest::newRow("stroke, log Y, small values") << Scene{false, true, true, {0.5, kSmallMin}, {0.5, kSmallMax}, kSmallMin, kSmallMin, kSmallMax}
+                                                 << verticalStroke;
+    QTest::newRow("stroke, log X, small values") << Scene{false, true, false, {kSmallMin, 0.5}, {kSmallMax, 0.5}, kSmallMin, kSmallMin, kSmallMax}
+                                                 << horizontal;
+    // A valueMin above valueMax reverses the ramp.
+    QTest::newRow("fill, log Y, reversed range") << Scene{true, true, true, {0.0, kValueMax}, {1.0, kValueMax}, kValueMin, kValueMax, kValueMin}
+                                                 << verticalFill;
+    QTest::newRow("stroke, log Y, reversed range") << Scene{false, true, true, {0.5, kValueMin}, {0.5, kValueMax}, kValueMin, kValueMax, kValueMin}
+                                                   << verticalStroke;
+    QTest::newRow("stroke, log X, reversed range") << Scene{false, true, false, {kValueMin, 0.5}, {kValueMax, 0.5}, kValueMin, kValueMax, kValueMin}
+                                                   << horizontal;
     QTest::newRow("fill, linear Y") << Scene{true, false, true, {0.0, 10.0}, {1.0, 1000.0}} << verticalFill;
     QTest::newRow("stroke, linear Y") << Scene{false, false, true, {0.5, 1.0}, {0.5, 1000.0}} << verticalStroke;
     QTest::newRow("fill, linear X") << Scene{true, false, false, {1.0, 1.0}, {1000.0, 1.0}, 0.0} << horizontal;

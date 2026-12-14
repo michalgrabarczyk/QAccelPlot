@@ -48,6 +48,7 @@ layout(std140, binding = 0) uniform buf {
 layout(binding = 2) uniform sampler2D gradientSampler;
 
 #include "gradient_log.glsl"
+#include "math_utils.glsl"
 
 // Returns the palette coordinate of the fragment.
 float gradientCoordinate() {
@@ -57,7 +58,7 @@ float gradientCoordinate() {
     }
     float valueMin = ubuf.gradientParameters.y;
     float valueMax = ubuf.gradientParameters.z;
-    float gradientRange = max(valueMax - valueMin, 1e-6);
+    float gradientRange = nonZeroGradientRange(valueMin, valueMax);
     float reference = logGradientReference(valueMin, valueMax);
     float scale = reference / gradientRange;
     float offset = (reference - valueMin) / gradientRange;
