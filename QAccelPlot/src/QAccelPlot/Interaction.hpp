@@ -19,14 +19,14 @@ namespace InteractionNS {
 Q_NAMESPACE
 QML_NAMED_ELEMENT(Interaction)
 
-/// \brief Mouse gesture that changes a viewport range.
+/// \brief Mouse gesture that changes a range: an axis's viewport range or a color bar's value range.
 ///
 /// Combine values with \c | and \c & ~, for example <tt>Interaction.All & ~Interaction.Rescale</tt>.
 enum class Interaction {
     None = 0x0,    ///< \brief No gesture.
-    Pan = 0x1,     ///< \brief Dragging moves the viewport range.
-    Zoom = 0x2,    ///< \brief The mouse wheel zooms the viewport range.
-    Rescale = 0x4, ///< \brief A double-click fits the viewport range to the data.
+    Pan = 0x1,     ///< \brief Dragging moves the range.
+    Zoom = 0x2,    ///< \brief The mouse wheel zooms the range.
+    Rescale = 0x4, ///< \brief A double-click fits the range to the data.
     All = 0x7,     ///< \brief Every gesture: \c Pan, \c Zoom, and \c Rescale.
 };
 Q_DECLARE_FLAGS(Interactions, Interaction)

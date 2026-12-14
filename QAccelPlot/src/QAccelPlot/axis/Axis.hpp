@@ -242,6 +242,8 @@ public:
     InteractionNS::Interactions interactions() const;
     /// \brief Sets the mouse gestures that change the viewport range to \a interactions.
     void setInteractions(InteractionNS::Interactions interactions);
+    /// \brief Returns whether \c interactions includes \a interaction.
+    bool allows(Interaction interaction) const;
 
     /// \brief Toggles the log-scale mode on or off.
     Q_INVOKABLE void toggleLogScale();

@@ -106,7 +106,9 @@ public:
     /// \brief Returns \c true if the item-local point (\a x, \a y) lies inside the plot area.
     Q_INVOKABLE bool isInsidePlotArea(qreal x, qreal y) const;
     /// \brief Zooms the attached axes with \c Interaction.Zoom to an item-local pixel rectangle and returns whether
-    /// it was applied. Keeps the range of the other axes and returns false when no attached axis has \c Interaction.Zoom.
+    /// it was applied.
+    ///
+    /// Keeps the range of the other axes and returns false when no attached axis has \c Interaction.Zoom.
     /// Normalizes and clips the rectangle to plotRect; rejects selections smaller than rectangleZoom.minimumSize in an
     /// orientation that zooms, or ranges that are nonfinite, collapsed, or nonpositive on logarithmic axes. Does not
     /// require enabled. Axes with an aspect lock are widened around the center of the rectangle until the ratio holds,
@@ -255,6 +257,7 @@ private:
     void panAxis(Axis* axis, qreal delta, qreal length);
     QList<Axis*> attachedAxes() const;
     void updateRectangleSelection(const QPointF& pos);
+    void showRectangleSelection(Qt::Orientations zoom);
     void cancelRectangleSelection();
     void layoutAxes();
     // Checks every aspect lock again, warns once about each newly rejected link, and applies contain.

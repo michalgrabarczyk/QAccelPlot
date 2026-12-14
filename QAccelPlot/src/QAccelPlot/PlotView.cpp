@@ -118,7 +118,7 @@ Qt::Orientations zoomOrientations(const QList<Axis*>& axes)
 {
     auto orientations = Qt::Orientations{};
     for (const auto* axis : axes) {
-        if (axis->interactions().testFlag(Interaction::Zoom)) {
+        if (axis->allows(Interaction::Zoom)) {
             orientations |= axis->orientation();
         }
     }
@@ -236,13 +236,12 @@ bool PlotView::zoomToRect(const QRectF& rect)
     }
     const auto zoom = zoomOrientations(attachedAxes());
     const auto selection = rect.normalized().intersected(plotRect_);
-    if (selection.isEmpty()
-        || !PlotDragRect::meetsMinimum(selection, rectangleZoom_->minimumSize(), zoom.testFlag(Qt::Horizontal), zoom.testFlag(Qt::Vertical))) {
+    if (selection.isEmpty() || !PlotDragRect::meetsMinimum(selection, rectangleZoom_->minimumSize(), zoom)) {
         return false;
     }
     auto ranges = QList<RectangleAxisRange>{};
     for (auto* axis : attachedAxes()) {
-        if (!axis->interactions().testFlag(Interaction::Zoom)) {
+        if (!axis->allows(Interaction::Zoom)) {
             continue;
         }
         const auto range = rectangleAxisRange(axis, selection, plotRect_);
@@ -511,7 +510,7 @@ void PlotView::mousePressEvent(QMouseEvent* event)
             }
             dragMode_ = DragMode::RectangleZoom;
             zoomDrag_.begin(event->position());
-            rectangleZoom_->setSelection(true, spanUnzoomedOrientations(zoomDrag_.rect(), plotRect_, zoom));
+            showRectangleSelection(zoom);
         } else {
             dragMode_ = DragMode::Pan;
         }
@@ -639,7 +638,7 @@ void PlotView::mouseDoubleClickEvent(QMouseEvent* event)
     if (event->button() == Qt::LeftButton) {
         // Unlike rescaleAllAxes(), the gesture skips axes that don't allow Rescale.
         auto rescaled = attachedAxes();
-        rescaled.removeIf([](const Axis* axis) { return !axis->interactions().testFlag(Interaction::Rescale); });
+        rescaled.removeIf([](const Axis* axis) { return !axis->allows(Interaction::Rescale); });
         rescaleAxes(rescaled);
         event->accept();
     } else {
@@ -851,7 +850,7 @@ bool PlotView::tryZoomAxisAtPosition(Axis* axis, const QPointF& pos, const qreal
     const auto factor = wheelFactor(axis, wheelSteps);
     auto requests = QList<Internal::ViewportRequest>{};
     for (auto* zoomed : Internal::aspectLockGroupOf(attachedAxes(), axis).axes()) {
-        if (!zoomed->interactions().testFlag(Interaction::Zoom)) {
+        if (!zoomed->allows(Interaction::Zoom)) {
             continue;
         }
         requests.append(zoomRequest(zoomed, factor, zoomed == axis ? ratio : kCenterRatio));
@@ -867,7 +866,7 @@ void PlotView::zoomPlotAreaAtPosition(const QPointF& pos, const qreal wheelSteps
     const auto axes = attachedAxes();
     auto requests = QList<Internal::ViewportRequest>{};
     for (auto* axis : axes) {
-        if (!axis->interactions().testFlag(Interaction::Zoom)) {
+        if (!axis->allows(Interaction::Zoom)) {
             continue;
         }
         const auto factor = wheelFactor(Internal::aspectLockGroupOf(axes, axis).anchor, wheelSteps);
@@ -975,7 +974,7 @@ void PlotView::disconnectAxis(Axis* axis)
 void PlotView::panAxis(Axis* axis, const qreal delta, const qreal length)
 {
     // Read on every move, so clearing Pan during a drag stops the axis at the next move.
-    if (!axis || length == 0 || !axis->interactions().testFlag(Interaction::Pan)) {
+    if (!axis || length == 0 || !axis->allows(Interaction::Pan)) {
         return;
     }
     const auto range = Internal::pannedRange({axis->viewportMin(), axis->viewportMax()}, delta / length, axis->logScale());
@@ -1005,7 +1004,12 @@ void PlotView::updateRectangleSelection(const QPointF& pos)
         return;
     }
     zoomDrag_.moveTo(pos, plotRect_);
-    rectangleZoom_->setSelection(true, spanUnzoomedOrientations(zoomDrag_.rect(), plotRect_, zoomOrientations(attachedAxes())));
+    showRectangleSelection(zoomOrientations(attachedAxes()));
+}
+
+void PlotView::showRectangleSelection(const Qt::Orientations zoom)
+{
+    rectangleZoom_->setSelection(true, spanUnzoomedOrientations(zoomDrag_.rect(), plotRect_, zoom));
 }
 
 void PlotView::cancelRectangleSelection()

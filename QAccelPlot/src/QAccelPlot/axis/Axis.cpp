@@ -427,6 +427,11 @@ void Axis::setInteractions(const InteractionNS::Interactions interactions)
     emit interactionsChanged();
 }
 
+bool Axis::allows(const Interaction interaction) const
+{
+    return interactions_.testFlag(interaction);
+}
+
 void Axis::toggleLogScale()
 {
     setLogScale(!logScale_);
@@ -713,7 +718,7 @@ void Axis::mouseMoveEvent(QMouseEvent* event)
     if (isDragging_) {
         const auto delta = event->position() - lastMousePos_;
         lastMousePos_ = event->position();
-        if (!interactions_.testFlag(Interaction::Pan)) {
+        if (!allows(Interaction::Pan)) {
             event->accept();
             return;
         }
@@ -753,7 +758,7 @@ void Axis::mouseDoubleClickEvent(QMouseEvent* event)
     doubleClickEvent_.reset(*event);
     emit doubleClicked(&doubleClickEvent_);
     const auto* plot = qobject_cast<PlotView*>(parentItem());
-    if (!doubleClickEvent_.isAccepted() && interactions_.testFlag(Interaction::Rescale) && plot && plot->isAxisRegistered(this)) {
+    if (!doubleClickEvent_.isAccepted() && allows(Interaction::Rescale) && plot && plot->isAxisRegistered(this)) {
         rescaleToData();
     }
     // Consumed even when a handler accepted it or Rescale is off, so the plot does not rescale all axes.

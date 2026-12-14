@@ -40,9 +40,9 @@ bool PlotDragRect::modifiersMatch(const Qt::KeyboardModifiers pressed, const Qt:
     return pressed == required;
 }
 
-bool PlotDragRect::meetsMinimum(const QRectF& rect, const qreal minimumSize, const bool checkWidth, const bool checkHeight)
+bool PlotDragRect::meetsMinimum(const QRectF& rect, const qreal minimumSize, const Qt::Orientations checked)
 {
-    return (!checkWidth || rect.width() >= minimumSize) && (!checkHeight || rect.height() >= minimumSize);
+    return (!checked.testFlag(Qt::Horizontal) || rect.width() >= minimumSize) && (!checked.testFlag(Qt::Vertical) || rect.height() >= minimumSize);
 }
 
 } // namespace QAccelPlot

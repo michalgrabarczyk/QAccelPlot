@@ -169,6 +169,7 @@ private slots:
     void axisInteractions_defaultToAll();
     void axisInteractions_acceptFlagExpressionsFromQml();
     void axisDragWithoutPan_keepsViewport();
+    void axisDrag_clearingPanStopsAtNextMove();
     void wheelOverAxisWithoutZoom_isConsumedAndKeepsEveryViewport();
     void wheelOverAxisWithoutPan_stillZoomsAroundCursor();
     void axisDoubleClickWithoutRescale_emitsSignalAndKeepsEveryViewport();
@@ -865,6 +866,32 @@ void TestPlotInteraction::axisDragWithoutPan_keepsViewport()
     QVERIFY(press.isAccepted());
     QCOMPARE(axis.viewportMin(), 0.0);
     QCOMPARE(axis.viewportMax(), 100.0);
+}
+
+void TestPlotInteraction::axisDrag_clearingPanStopsAtNextMove()
+{
+    auto axis = TestableAxis{};
+    axis.setSize({250.0, 50.0});
+    setViewport(&axis, 0.0, 100.0);
+
+    auto press = mouseEvent(QEvent::MouseButtonPress, {100.0, 10.0}, Qt::LeftButton, Qt::LeftButton);
+    axis.mousePressEvent(&press);
+    auto firstMove = mouseEvent(QEvent::MouseMove, {125.0, 10.0}, Qt::NoButton, Qt::LeftButton);
+    axis.mouseMoveEvent(&firstMove);
+    const auto pannedMin = axis.viewportMin();
+    const auto pannedMax = axis.viewportMax();
+    QVERIFY(pannedMin < 0.0);
+
+    axis.setInteractions(QAccelPlot::Interaction::Zoom | QAccelPlot::Interaction::Rescale);
+    auto secondMove = mouseEvent(QEvent::MouseMove, {150.0, 10.0}, Qt::NoButton, Qt::LeftButton);
+    axis.mouseMoveEvent(&secondMove);
+    auto release = mouseEvent(QEvent::MouseButtonRelease, {150.0, 10.0}, Qt::LeftButton, Qt::NoButton);
+    axis.mouseReleaseEvent(&release);
+
+    // The drag is still consumed but keeps the first step only.
+    QVERIFY(secondMove.isAccepted());
+    QCOMPARE(axis.viewportMin(), pannedMin);
+    QCOMPARE(axis.viewportMax(), pannedMax);
 }
 
 void TestPlotInteraction::wheelOverAxisWithoutZoom_isConsumedAndKeepsEveryViewport()
