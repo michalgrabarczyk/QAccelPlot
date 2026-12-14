@@ -63,7 +63,8 @@ isn't obvious. Choose the seam yourself instead of confirming it with the user.
 2. **Red.** Build and run only that test:
    `xvfb-run -a ctest --test-dir build --output-on-failure -R '^tst_name$'`. It must fail on
    the assertion that describes the bug. If it passes, your diagnosis is wrong: fix the test or
-   drop the candidate and take the next one. Keep the failing output for the PR body.
+   drop the candidate, revert your edits for it, and take the next one. Keep the failing
+   output for the PR body.
 3. **Fix.** Change only library code, the smallest change that fixes the root cause rather than
    the symptom. Don't edit the test after it went red unless it was wrong, and if so, go back to
    step 2.
@@ -106,6 +107,8 @@ If it succeeds, write these files in `.nightly-bugfix/`:
   in one line each. The workflow appends its own red and green check. No test plan section and
   no AI attribution.
 
-If no candidate qualifies, or you can't get a red test and a green suite, discard your source
-changes with `git restore` and `git clean` (never touch `.nightly-bugfix/` or `build/`), and
-write `.nightly-bugfix/skip.md` saying why and what you found. No pull request is opened then.
+If you stop without the files above, write `.nightly-bugfix/skip.md` saying why and what you
+found: no candidate qualifies, you can't get a red test and a green suite, or a command you need
+is denied and you can't work around it (name the command). Leave your source changes in place;
+the workflow ignores them and opens no pull request. Never delete `.nightly-bugfix/` or
+`build/`.

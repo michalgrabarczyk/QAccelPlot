@@ -123,6 +123,7 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
       - name: Run Claude
+        id: claude
         uses: anthropics/claude-code-action@v1
         env:
           GH_TOKEN: ${{ github.token }}
@@ -133,12 +134,31 @@ jobs:
           plugin_marketplaces: https://github.com/mattpocock/skills.git
           plugins: mattpocock-skills@mattpocock
           prompt: ${{ steps.prompt.outputs.text }}
+          display_report: true
           claude_args: >-
             --model claude-opus-5-5
             --effort medium
             --max-turns 400
             --permission-mode acceptEdits
-            --allowedTools "Read,Edit,Write,Glob,Grep,Skill,Agent,Task,TodoWrite,Bash(cmake:*),Bash(ctest:*),Bash(xvfb-run:*),Bash(clang-format-19:*),Bash(python3 scripts/check-source-text.py),Bash(git log:*),Bash(git diff:*),Bash(git status:*),Bash(git show:*),Bash(git ls-files:*),Bash(git grep:*),Bash(git blame:*),Bash(git restore:*),Bash(git clean:*),Bash(gh pr list:*),Bash(gh pr view:*),Bash(ls:*),Bash(find:*),Bash(cat:*),Bash(head:*),Bash(tail:*),Bash(wc:*),Bash(grep:*),Bash(mkdir:*),Bash(date:*)"
+            --allowedTools "Read,Edit,Write,Glob,Grep,Skill,Agent,Task,TodoWrite,Bash(cmake:*),Bash(ctest:*),Bash(xvfb-run:*),Bash(clang-format-19:*),Bash(python3 scripts/check-source-text.py),Bash(git log:*),Bash(git diff:*),Bash(git status:*),Bash(git show:*),Bash(git ls-files:*),Bash(git grep:*),Bash(git blame:*),Bash(gh pr list:*),Bash(gh pr view:*),Bash(ls:*),Bash(find:*),Bash(cat:*),Bash(head:*),Bash(tail:*),Bash(wc:*),Bash(grep:*),Bash(mkdir:*),Bash(date:*)"
+
+      # Claude's tools can still delete files: report a directory later steps need that is gone.
+      # The transcript shows why a run stopped; anyone who can read the job log can download it.
+      - name: Check the workspace and keep the transcript
+        if: always() && steps.claude.outcome != 'skipped'
+        env:
+          TRANSCRIPT: ${{ steps.claude.outputs.execution_file }}
+        run: |
+          for dir in build "$OUT_DIR"; do
+            if [ ! -d "$dir" ]; then
+              echo "::error::Claude deleted $dir/."
+              echo "Claude deleted \`$dir/\`." >> "$GITHUB_STEP_SUMMARY"
+            fi
+          done
+          mkdir -p "$OUT_DIR"
+          if [ -n "$TRANSCRIPT" ] && [ -f "$TRANSCRIPT" ]; then
+            cp "$TRANSCRIPT" "$OUT_DIR/transcript.json"
+          fi
 
       - name: Collect the change
         id: patch

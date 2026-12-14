@@ -20,7 +20,7 @@ requests** when `NIGHTLY_PR_TOKEN` is not set.
 | Job | Token | What it does |
 | --- | --- | --- |
 | `gate` | read | Skips the run while a `nightly-architecture` pull request is open. |
-| `review` | read | Builds the project, runs Claude, and uploads the HTML report, the PR text, and the change as the `nightly-architecture` artifact. |
+| `review` | read | Builds the project, runs Claude, and uploads the HTML report, the PR text or `skip.md`, Claude's transcript, and the change as the `nightly-architecture` artifact. |
 | `open-pr` | write | Applies the change on `dev/nightly-architecture-<date>`, refuses changes under `.github/`, commits, and opens the pull request. |
 
 Claude never holds a write token and can't commit, push, or edit `.github/`.
@@ -32,3 +32,9 @@ Claude never holds a write token and can't commit, push, or edit `.github/`.
 - **Reject a finding**: close the pull request with a comment saying why. Later runs read
   closed nightly pull requests and don't propose the same candidate.
 - **Reject it for good**: record the decision as an ADR in `docs/adr/`.
+
+## When a run opens nothing
+
+The job summary shows Claude's report and the reason the workflow stopped: `skip.md`, a note
+that Claude produced nothing, or a directory Claude deleted. The artifact holds the full
+transcript in `transcript.json`.

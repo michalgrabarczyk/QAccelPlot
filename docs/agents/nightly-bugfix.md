@@ -16,7 +16,7 @@ The same secrets as the [nightly architecture review](nightly-architecture.md#se
 | Job | Token | What it does |
 | --- | --- | --- |
 | `gate` | read | Skips the run while a `nightly-bugfix` pull request is open. |
-| `hunt` | read | Builds the project, runs Claude, checks the test-first order, and uploads the ranked candidates, the logs, the PR text, and the change as the `nightly-bugfix` artifact. |
+| `hunt` | read | Builds the project, runs Claude, checks the test-first order, and uploads the ranked candidates, the logs, the PR text or `skip.md`, Claude's transcript, and the change as the `nightly-bugfix` artifact. |
 | `open-pr` | write | Commits the test, then the fix, on `fix/nightly-bugfix-<date>`, refuses changes under `.github/`, and opens the pull request. |
 
 Claude never holds a write token and can't commit, push, or edit `.github/`.
@@ -41,3 +41,9 @@ that passes opens a pull request with two commits, the failing test and then the
 - **Reject a fix**: close the pull request with a comment saying why. Later runs read closed
   nightly pull requests and don't fix the same bug again.
 - **Not a bug**: record the intended behavior in the `///` docs or as an ADR in `docs/adr/`.
+
+## When a run opens nothing
+
+The job summary shows Claude's report and the reason the workflow stopped: `skip.md`, a
+rejection from the test-first check, or a directory Claude deleted. The artifact holds the full
+transcript in `transcript.json`.

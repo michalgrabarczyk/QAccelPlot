@@ -61,6 +61,8 @@ If it succeeds, write:
   why it ranked first), what changed, the decisions you made for the maintainer to check, and
   the other candidates in one line each. No test plan section and no AI attribution.
 
-If no candidate is worth a pull request, or you can't get the build and tests green, discard
-your source changes with `git restore` and `git clean` (never touch `.nightly-architecture/` or
-`build/`), and write `.nightly-architecture/skip.md` saying why. No pull request is opened then.
+If you stop without the files above, write `.nightly-architecture/skip.md` saying why: no
+candidate is worth a pull request, you can't get the build and tests green, or a command you
+need is denied and you can't work around it (name the command). Leave your source changes in
+place; the workflow ignores them and opens no pull request. Never delete
+`.nightly-architecture/` or `build/`.
