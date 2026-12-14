@@ -265,7 +265,7 @@ void PlotInspector::setFollowPointer(const bool follow)
         return;
     }
     followPointer_ = follow;
-    stepped_ = {};
+    pinnedDataPoint_ = {};
     schedule();
     emit followPointerChanged();
 }
@@ -282,7 +282,7 @@ void PlotInspector::setCursorX(const qreal x)
     }
     pinnedX_ = x;
     pinnedXInPixels_ = false;
-    stepped_ = {};
+    pinnedDataPoint_ = {};
     if (!followPointer_) {
         cursorX_ = x;
         cursorPixel_.setX(pinnedPixel().x());
@@ -303,7 +303,7 @@ void PlotInspector::setCursorY(const qreal y)
     }
     pinnedY_ = y;
     pinnedYInPixels_ = false;
-    stepped_ = {};
+    pinnedDataPoint_ = {};
     if (!followPointer_) {
         cursorY_ = y;
         cursorPixel_.setY(pinnedPixel().y());
@@ -324,7 +324,7 @@ void PlotInspector::setCursorPixelX(const qreal x)
     }
     pinnedX_ = x;
     pinnedXInPixels_ = true;
-    stepped_ = {};
+    pinnedDataPoint_ = {};
     if (!followPointer_) {
         cursorX_ = pinnedData().x();
         cursorPixel_.setX(x);
@@ -345,7 +345,7 @@ void PlotInspector::setCursorPixelY(const qreal y)
     }
     pinnedY_ = y;
     pinnedYInPixels_ = true;
-    stepped_ = {};
+    pinnedDataPoint_ = {};
     if (!followPointer_) {
         cursorY_ = pinnedData().y();
         cursorPixel_.setY(y);
@@ -448,7 +448,7 @@ void PlotInspector::stepCursor(const int steps)
         pinnedXInPixels_ = false;
         pinnedYInPixels_ = false;
         // An interpolated target found no data point to step to, so there is none to report.
-        stepped_ = target.interpolated ? SteppedPoint{} : SteppedPoint{row.series, target.index, target.dataRevision};
+        pinnedDataPoint_ = target.interpolated ? PinnedDataPoint{} : PinnedDataPoint{row.series, target.index, target.dataRevision};
         refresh();
         return;
     }
@@ -666,8 +666,8 @@ QList<PlotInspector::Query> PlotInspector::queryRows(const QPointF& cursor) cons
 InspectionDataPoint PlotInspector::matchDataPoint(PlotSeries& series, const Mode mode, const QPointF& cursor, const QPointF& local) const
 {
     auto& inspection = *series.inspection();
-    if (!followPointer_ && stepped_.series == &series && stepped_.dataRevision == series.dataRevision()) {
-        auto result = inspection.dataPointAt(stepped_.index);
+    if (!followPointer_ && pinnedDataPoint_.series == &series && pinnedDataPoint_.dataRevision == series.dataRevision()) {
+        auto result = inspection.dataPointAt(pinnedDataPoint_.index);
         result.distance = 0.0;
         return result;
     }

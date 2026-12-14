@@ -227,8 +227,9 @@ private:
     struct Query;
     struct State;
 
-    // Data point stepCursor() moved to. Its series reports it while the cursor and data stay put, as other data points can share its position.
-    struct SteppedPoint {
+    // Data point the pinned cursor sits on after stepCursor(). Its series reports it instead of matching the cursor position,
+    // which other data points can share.
+    struct PinnedDataPoint {
         QPointer<PlotSeries> series;
         int index{-1};
         quint64 dataRevision{0};
@@ -287,7 +288,7 @@ private:
     qreal pinnedY_;
     bool pinnedXInPixels_{false};
     bool pinnedYInPixels_{false};
-    SteppedPoint stepped_;
+    PinnedDataPoint pinnedDataPoint_;
     QString cursorXText_;
     QString cursorYText_;
     int validCount_{0};
