@@ -722,6 +722,22 @@
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/export/internal/ImageFile.hpp" line="17" column="12" declfile="QAccelPlot/src/QAccelPlot/export/internal/ImageFile.hpp" declline="17" declcolumn="12"/>
       </memberdef>
+      <memberdef kind="function" id="ImageFile_8hpp_1a19cd503a43411d6e8cd1a1eeb7265ec2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>qreal</type>
+        <definition>qreal QAccelPlot::Internal::maxImageResolution</definition>
+        <argsstring>()</argsstring>
+        <name>maxImageResolution</name>
+        <qualifiedname>QAccelPlot::Internal::maxImageResolution</qualifiedname>
+        <briefdescription>
+<para>Returns the largest resolution in dots per inch that <computeroutput>setImageResolution()</computeroutput> can store. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Images store it as <computeroutput>int</computeroutput> dots per meter. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/export/internal/ImageFile.hpp" line="22" column="7" declfile="QAccelPlot/src/QAccelPlot/export/internal/ImageFile.hpp" declline="22" declcolumn="7"/>
+      </memberdef>
       <memberdef kind="function" id="ImageFile_8hpp_1a35e7866f6024957da987ec41cc0f2927" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void QAccelPlot::Internal::setImageResolution</definition>
@@ -737,13 +753,13 @@
           <declname>dpi</declname>
         </param>
         <briefdescription>
-<para>Sets the resolution stored with <emphasis>image</emphasis> to <emphasis>dpi</emphasis> dots per inch. </para>
+<para>Sets the resolution stored with <emphasis>image</emphasis> to <emphasis>dpi</emphasis> dots per inch, at most <computeroutput>maxImageResolution()</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/export/internal/ImageFile.hpp" line="20" column="6" declfile="QAccelPlot/src/QAccelPlot/export/internal/ImageFile.hpp" declline="20" declcolumn="6"/>
+        <location file="QAccelPlot/src/QAccelPlot/export/internal/ImageFile.hpp" line="25" column="6" declfile="QAccelPlot/src/QAccelPlot/export/internal/ImageFile.hpp" declline="25" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="ImageFile_8hpp_1a77d2509d9cb06cd5384518b034e8f436" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>QString</type>
@@ -775,7 +791,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/export/internal/ImageFile.hpp" line="27" column="9" declfile="QAccelPlot/src/QAccelPlot/export/internal/ImageFile.hpp" declline="27" declcolumn="9"/>
+        <location file="QAccelPlot/src/QAccelPlot/export/internal/ImageFile.hpp" line="32" column="9" declfile="QAccelPlot/src/QAccelPlot/export/internal/ImageFile.hpp" declline="32" declcolumn="9"/>
       </memberdef>
       <memberdef kind="function" id="NumericLabel_8hpp_1a2ad4b1631c8b609b307e45fc0c9130b4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>QString</type>

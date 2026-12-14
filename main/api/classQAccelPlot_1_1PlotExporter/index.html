@@ -2181,7 +2181,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-setdpi"><strong>setDpi</strong></a> (qreal dpi) <br><em>Sets the stored resolution; negative and nonfinite values are ignored with a warning.</em></td>
+<td style="text-align: left;"><a href="#function-setdpi"><strong>setDpi</strong></a> (qreal dpi) <br><em>Sets the stored resolution; negative, nonfinite, and unstorable values are ignored with a warning.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
@@ -2249,7 +2249,7 @@
 <p><em>Resolution stored in saved files, in dots per inch; 0 stores 96 times the effective scale. Default: 0.</em> 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PlotExporter</span><span class="o">::</span><span class="n">dpi</span><span class="p">;</span>
 </code></pre></div></p>
-<p>Assign <code>undefined</code> to return to 0. The default makes documents place the image at its on-screen size. </p>
+<p>Assign <code>undefined</code> to return to 0. The default makes documents place the image at its on-screen size. Values above about 5.45e7, which image files cannot store, are ignored with a warning. </p>
 <hr>
 
 <h3 id="property-plot-12">property plot<a class="headerlink" href="#property-plot-12" title="Permanent link">&para;</a></h3>
@@ -2434,7 +2434,7 @@
 <hr>
 
 <h3 id="function-setdpi">function setDpi<a class="headerlink" href="#function-setdpi" title="Permanent link">&para;</a></h3>
-<p><em>Sets the stored resolution; negative and nonfinite values are ignored with a warning.</em> 
+<p><em>Sets the stored resolution; negative, nonfinite, and unstorable values are ignored with a warning.</em> 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PlotExporter</span><span class="o">::</span><span class="n">setDpi</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">dpi</span>
 <a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a><span class="p">)</span><span class="w"> </span>

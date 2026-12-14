@@ -186,6 +186,7 @@
 |  [**LogGradientMapping**](structQAccelPlot_1_1Internal_1_1LogGradientMapping.md) | [**logGradientMapping**](#function-loggradientmapping) (const Qt::Orientation direction, const qreal minimum, const qreal maximum) <br>_Returns the mapping of a gradient running from_ _minimum_ _to__maximum_ _along a log axis._ |
 |  float | [**logGradientValue**](#function-loggradientvalue) (const qreal value, const qreal reference) <br>_Returns log10(_ _value_ _/__reference_ _), the value to interpolate across a log axis._ |
 |  QString | [**logTickLabel**](#function-logticklabel) (qreal value) <br>_Returns a decade_ _value_ _as a superscript power of ten, such as "10²" or "10⁻³"._ |
+|  qreal | [**maxImageResolution**](#function-maximageresolution) () <br>_Returns the largest resolution in dots per inch that_ `setImageResolution()` _can store._ |
 |  int | [**maxTextureSize**](#function-maxtexturesize) (QQuickWindow \* window) <br>_Returns the largest texture width and height, in pixels, that_ _window's_ _GPU supports._ |
 |  QString | [**numericLabel**](#function-numericlabel) (qreal value, qreal tickStep, int decimals=-1) <br>_Returns_ _value_ _with__decimals_ _decimal places, or, while__decimals_ _is negative, with the decimal places needed to write__tickStep_ _exactly._ |
 |  [**Range**](structQAccelPlot_1_1Range.md) | [**pannedRange**](#function-pannedrange) (const [**Range**](structQAccelPlot_1_1Range.md) & range, qreal fraction, bool logarithmic) <br>_Returns_ _range_ _shifted by__fraction_ _of its span; a positive__fraction_ _moves it toward_`max` _._ |
@@ -202,7 +203,7 @@
 |  void | [**resetDataTextureUploadTotals**](#function-resetdatatextureuploadtotals) () <br>_Sets the totals back to zero. Thread-safe._  |
 |  void | [**resolveGradientValueRange**](#function-resolvegradientvaluerange) (Payload & payload, const [**Range**](structQAccelPlot_1_1Range.md) & dataRange) <br>_Fills each unset gradient value bound of_ _payload_ _from__dataRange_ _._ |
 |  QSizeF | [**rotatedBoundingSize**](#function-rotatedboundingsize) (const QSizeF & size, qreal degrees) <br>_Returns the size of the box that holds_ _size_ _rotated by__degrees_ _._ |
-|  void | [**setImageResolution**](#function-setimageresolution) (QImage & image, qreal dpi) <br>_Sets the resolution stored with_ _image_ _to__dpi_ _dots per inch._ |
+|  void | [**setImageResolution**](#function-setimageresolution) (QImage & image, qreal dpi) <br>_Sets the resolution stored with_ _image_ _to__dpi_ _dots per inch, at most_`maxImageResolution()` _._ |
 |  std::size\_t | [**shortestLength**](#function-shortestlength) (const Lists &... lists) <br>_Returns the size of the shortest of_ _lists_ _._ |
 |  const QList&lt; [**UnitPrefix**](structQAccelPlot_1_1Internal_1_1UnitPrefix.md) &gt; & | [**siUnitPrefixes**](#function-siunitprefixes) () <br>_Returns every SI prefix from quecto to quetta, including the bare unit, by ascending exponent._  |
 |  [**UnitPrefix**](structQAccelPlot_1_1Internal_1_1UnitPrefix.md) | [**snappedUnitPrefix**](#function-snappedunitprefix) (int exponent, const QList&lt; [**UnitPrefix**](structQAccelPlot_1_1Internal_1_1UnitPrefix.md) &gt; & prefixes) <br>_Returns the prefix of_ _prefixes_ _with the largest exponent not above__exponent_ _._ |
@@ -1222,6 +1223,25 @@ A value that is not a positive power of ten falls back to `numericLabel(value, v
 
 
 
+### function maxImageResolution {#function-maximageresolution}
+
+_Returns the largest resolution in dots per inch that_ `setImageResolution()` _can store._
+```C++
+qreal QAccelPlot::Internal::maxImageResolution () 
+```
+
+
+
+Images store it as `int` dots per meter. 
+
+
+        
+
+<hr>
+
+
+
+
 ### function maxTextureSize {#function-maxtexturesize}
 
 _Returns the largest texture width and height, in pixels, that_ _window's_ _GPU supports._
@@ -1579,7 +1599,7 @@ QSizeF QAccelPlot::Internal::rotatedBoundingSize (
 
 ### function setImageResolution {#function-setimageresolution}
 
-_Sets the resolution stored with_ _image_ _to__dpi_ _dots per inch._
+_Sets the resolution stored with_ _image_ _to__dpi_ _dots per inch, at most_`maxImageResolution()` _._
 ```C++
 void QAccelPlot::Internal::setImageResolution (
     QImage & image,

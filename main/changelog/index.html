@@ -2302,11 +2302,15 @@
 <li><code>PointCloud</code>, <code>CandlestickSeries</code>, and <code>ErrorBarSeries</code> hover skips the
   data points an exit transition removes, so <code>hoveredIndex</code> stays below
   <code>count</code>.</li>
+<li><code>GradientStroke</code> along a log axis spans the whole palette for value ranges
+  narrower than 1e-6, and a <code>valueMin</code> above <code>valueMax</code> reverses it.</li>
 <li><code>GradientFill</code> no longer spills past the curve where the curve crosses the
   baseline between two points.</li>
 <li>Series size properties, such as <code>BarSeries.barWidth</code>, <code>LineCurve.lineWidth</code>,
   and <code>marker.size</code>, ignore NaN and infinity, and <code>LineCurve.lineWidth</code>
   clamps negative widths to 0. <code>DataTransition.stagger</code> ignores NaN.</li>
+<li><code>PlotExporter.dpi</code> ignores values above about 5.45e7 with a warning; they
+  overflowed and saved a negative resolution.</li>
 <li>A <code>DashLine</code> pattern with an odd number of lengths repeats to make it even,
   as in SVG <code>stroke-dasharray</code>: <code>[5]</code> drew a solid line and <code>[10, 5, 2]</code> drew
   12 px dashes.</li>

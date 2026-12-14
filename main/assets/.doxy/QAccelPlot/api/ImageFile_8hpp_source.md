@@ -24,6 +24,8 @@ QString localFilePath(const QString& pathOrUrl);
 
 QByteArray imageFormatForPath(const QString& path);
 
+qreal maxImageResolution();
+
 void setImageResolution(QImage& image, qreal dpi);
 
 QString writeImageFile(const QImage& image, const QString& path, const QByteArray& format, int quality);

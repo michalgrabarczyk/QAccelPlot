@@ -4418,6 +4418,7 @@
     <member refid="GrabSize_8hpp_1a064b4a4757b002339611751756816610" kind="function"><name>grabSizeFor</name></member>
     <member refid="ImageFile_8hpp_1ada9a07f1567e73f6eb0bac5305aeaefa" kind="function"><name>localFilePath</name></member>
     <member refid="ImageFile_8hpp_1afd21fed10a07314ea38c3997bd36661b" kind="function"><name>imageFormatForPath</name></member>
+    <member refid="ImageFile_8hpp_1a19cd503a43411d6e8cd1a1eeb7265ec2" kind="function"><name>maxImageResolution</name></member>
     <member refid="ImageFile_8hpp_1a35e7866f6024957da987ec41cc0f2927" kind="function"><name>setImageResolution</name></member>
     <member refid="ImageFile_8hpp_1a77d2509d9cb06cd5384518b034e8f436" kind="function"><name>writeImageFile</name></member>
     <member refid="NumericLabel_8hpp_1a2ad4b1631c8b609b307e45fc0c9130b4" kind="function"><name>numericLabel</name></member>

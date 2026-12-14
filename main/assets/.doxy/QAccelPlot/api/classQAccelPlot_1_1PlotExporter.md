@@ -110,7 +110,7 @@ flowchart TB
 |  void | [**resetScale**](#function-resetscale) () <br>_Sets the scale to 0, the window's device pixel ratio._  |
 |  Q\_INVOKABLE bool | [**save**](#function-save) (const QString & path) <br>_Saves the plot to_ _path_ _in the format its suffix names._ |
 |  qreal | [**scale**](#function-scale-22) () const<br>_Returns the image pixels per logical pixel; 0 means the window's device pixel ratio._  |
-|  void | [**setDpi**](#function-setdpi) (qreal dpi) <br>_Sets the stored resolution; negative and nonfinite values are ignored with a warning._  |
+|  void | [**setDpi**](#function-setdpi) (qreal dpi) <br>_Sets the stored resolution; negative, nonfinite, and unstorable values are ignored with a warning._  |
 |  void | [**setPlot**](#function-setplot) ([**PlotView**](classQAccelPlot_1_1PlotView.md) \* plot) <br>_Sets the plot to export; a request in progress keeps its plot._  |
 |  void | [**setQuality**](#function-setquality) (int quality) <br>_Sets the encoder quality; values outside -1 to 100 are ignored with a warning._  |
 |  void | [**setScale**](#function-setscale) (qreal scale) <br>_Sets the image pixels per logical pixel; negative and nonfinite values are ignored with a warning._  |
@@ -214,7 +214,7 @@ qreal QAccelPlot::PlotExporter::dpi;
 
 
 
-Assign `undefined` to return to 0. The default makes documents place the image at its on-screen size. 
+Assign `undefined` to return to 0. The default makes documents place the image at its on-screen size. Values above about 5.45e7, which image files cannot store, are ignored with a warning. 
 
 
         
@@ -678,7 +678,7 @@ qreal QAccelPlot::PlotExporter::scale () const
 
 ### function setDpi {#function-setdpi}
 
-_Sets the stored resolution; negative and nonfinite values are ignored with a warning._ 
+_Sets the stored resolution; negative, nonfinite, and unstorable values are ignored with a warning._ 
 ```C++
 void QAccelPlot::PlotExporter::setDpi (
     qreal dpi
