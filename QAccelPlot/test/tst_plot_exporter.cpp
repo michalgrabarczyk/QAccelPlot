@@ -21,6 +21,7 @@
 #include <QtTest/QtTest>
 
 #include <cstdlib>
+#include <limits>
 #include <memory>
 
 #ifdef QACCELPLOT_TEST_GUI_PRIVATE
@@ -97,6 +98,7 @@ private slots:
     void grabSizeIsTheClosestReachable_data();
     void grabSizeIsTheClosestReachable();
     void grabsAtScaleWithResolution();
+    void rejectsDpiBeyondStoredResolution();
     void leavesOutBackgroundsOnlyForTheCapture();
     void rasterizesPaintedItemsAtScaleAndRestoresThem();
     void rejectsRequestWhileBusy();
@@ -379,6 +381,22 @@ void PlotExporterTest::grabsAtScaleWithResolution()
     QVERIFY(isColor(image.pixelColor(2, 2), Qt::blue));
 
     exporter.setDpi(300.0);
+    QCOMPARE(grab(exporter).dotsPerMeterX(), qRound(300.0 / 0.0254));
+}
+
+void PlotExporterTest::rejectsDpiBeyondStoredResolution()
+{
+    // Images store the resolution as int dots per meter, which overflows above about 5.45e7 dpi.
+    const auto maxDpi = std::numeric_limits<int>::max() * 0.0254;
+    auto exporter = PlotExporter{};
+    exporter.setPlot(plot_);
+    exporter.setDpi(maxDpi);
+    QCOMPARE(grab(exporter).dotsPerMeterX(), std::numeric_limits<int>::max());
+
+    exporter.setDpi(300.0);
+    QTest::ignoreMessage(QtWarningMsg, QRegularExpression("ignoring dpi"));
+    exporter.setDpi(6.0e7);
+    QCOMPARE(exporter.dpi(), 300.0);
     QCOMPARE(grab(exporter).dotsPerMeterX(), qRound(300.0 / 0.0254));
 }
 

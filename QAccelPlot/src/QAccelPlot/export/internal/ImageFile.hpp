@@ -16,7 +16,12 @@ QString localFilePath(const QString& pathOrUrl);
 /// \brief Returns the lowercase \c QImageWriter format for \a path's suffix, or an empty array when none can write it.
 QByteArray imageFormatForPath(const QString& path);
 
-/// \brief Sets the resolution stored with \a image to \a dpi dots per inch.
+/// \brief Returns the largest resolution in dots per inch that \c setImageResolution() can store.
+///
+/// Images store it as \c int dots per meter.
+qreal maxImageResolution();
+
+/// \brief Sets the resolution stored with \a image to \a dpi dots per inch, at most \c maxImageResolution().
 void setImageResolution(QImage& image, qreal dpi);
 
 /// \brief Writes \a image to \a path in \a format and returns an error message, or an empty string on success.

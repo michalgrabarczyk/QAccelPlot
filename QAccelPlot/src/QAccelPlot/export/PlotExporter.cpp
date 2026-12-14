@@ -220,8 +220,8 @@ qreal PlotExporter::dpi() const
 
 void PlotExporter::setDpi(const qreal dpi)
 {
-    if (!isValidFactor(dpi)) {
-        qCWarning(lcQAccelPlot) << "PlotExporter: ignoring dpi" << dpi << "; it must be 0 or positive.";
+    if (!isValidFactor(dpi) || dpi > Internal::maxImageResolution()) {
+        qCWarning(lcQAccelPlot) << "PlotExporter: ignoring dpi" << dpi << "; it must be from 0 to" << Internal::maxImageResolution() << ".";
         return;
     }
     if (dpi_ == dpi) {
