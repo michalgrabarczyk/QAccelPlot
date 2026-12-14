@@ -138,7 +138,7 @@ QAccelPlot.Plot {
   selection gesture pans instead. [`zoomToRect()`][zoom-to-rect] also zooms
   only the axes with `Interaction.Zoom`.
 - Setting ranges from code ignores the flags: `viewportMin`, `viewportMax`,
-  `rescaleToData()`, `rescaleAllAxes()`, and `autoRescale` change every axis.
+  `setViewportRange()`, `rescaleToData()`, `rescaleAllAxes()`, and `autoRescale` change every axis.
 - `ColorBar.interactions` takes the same flags but defaults to
   `Interaction.None`; see [Show a color bar](point-clouds.md#show-a-color-bar).
 

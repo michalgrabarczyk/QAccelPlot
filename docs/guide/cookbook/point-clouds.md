@@ -138,11 +138,15 @@ QAccelPlot.Plot {
   a left drag (`Interaction.Pan`), zoom it with the wheel (`Interaction.Zoom`),
   and resolve it from the data again with a double-click
   (`Interaction.Rescale`). The default, `Interaction.None`, leaves these
-  gestures to the plot below. The gestures set the colormap's `min` and `max`,
-  so leave both unbound.
+  gestures to the plot below. With any other value, the bar takes every drag,
+  wheel step, and double-click on it, and the ones it doesn't allow do
+  nothing. The gestures set the colormap's `min` and `max`, so leave both
+  unbound.
 - `hovered` is `true` while the mouse pointer is over the bar, whatever
   `interactions` allows. The bar draws no highlight itself; bind
-  `border.color` to `hovered` for one.
+  `border.color` to `hovered` for one. A bar that takes hover hides it from
+  the plot beneath, so set `hoverEnabled: false` on a bar over the plot area
+  to keep series hover and hover inspection working there.
 
 ## Stream point data
 

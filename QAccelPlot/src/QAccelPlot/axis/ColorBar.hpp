@@ -83,16 +83,26 @@ class ColorBar : public QQuickPaintedItem {
     /// \brief Mouse gestures on the bar that change the colormap's value range. Default: \c Interaction.None.
     ///
     /// A drag along the ramp follows \c Interaction.Pan, the wheel follows \c Interaction.Zoom, and a double-click
-    /// follows \c Interaction.Rescale. The bar leaves a gesture it doesn't allow to the items below it. Clearing
-    /// \c Interaction.Pan during a drag ends the drag.
+    /// follows \c Interaction.Rescale. With any value but \c Interaction.None, the bar consumes every press, drag,
+    /// wheel step, and double-click on it, so a gesture it doesn't allow does nothing and doesn't reach the items
+    /// below it. With \c Interaction.None, or while the series has no colormap, the bar leaves them all to the items
+    /// below it. Clearing \c Interaction.Pan during a drag ends the drag.
     Q_PROPERTY(InteractionNS::Interactions interactions READ interactions WRITE setInteractions NOTIFY interactionsChanged)
     /// \brief Fraction by which the value range is multiplied on each inward mouse-wheel step. Must be in (0, 1). Default: 0.9.
     ///
     /// On a zoom-out step the range is multiplied by the reciprocal. Used only while \c interactions includes
     /// \c Interaction.Zoom.
     Q_PROPERTY(qreal zoomScaleFactor READ zoomScaleFactor WRITE setZoomScaleFactor NOTIFY zoomScaleFactorChanged)
+    /// \brief Whether the bar reacts to the mouse cursor. Default: \c true.
+    ///
+    /// When \c false, the bar accepts no hover events, \c hovered stays \c false, and hover reaches the items beneath
+    /// it. In Qt Quick, an item that accepts hover hides it from the sibling items beneath it, so set it to \c false
+    /// on a bar laid over a plot to keep the plot's hover and hover inspection working. Independent of
+    /// \c interactions. \c QACCELPLOT_HOVER_ENABLED=0 turns hover off for every bar regardless of this property.
+    Q_PROPERTY(bool hoverEnabled READ hoverEnabled WRITE setHoverEnabled NOTIFY hoverEnabledChanged)
     /// \brief Read-only: \c true while the mouse cursor is over the bar, whatever \c interactions allows.
     ///
+    /// Always \c false while \c hoverEnabled is \c false.
     /// The bar draws no highlight of its own. Bind to it, for example
     /// <tt>border.color: hovered ? "white" : "gray"</tt>.
     Q_PROPERTY(bool hovered READ hovered NOTIFY hoveredChanged)
@@ -142,6 +152,13 @@ public:
     /// \brief Sets the zoom scale factor to \a factor (clamped to the range (0, 1)).
     void setZoomScaleFactor(qreal factor);
 
+    /// \brief Returns whether the bar reacts to the mouse cursor.
+    bool hoverEnabled() const;
+    /// \brief Sets whether the bar reacts to the mouse cursor to \a enabled.
+    ///
+    /// Turning hover off while the bar is hovered clears \c hovered at once.
+    void setHoverEnabled(bool enabled);
+
     /// \brief Returns \c true while the mouse cursor is over the bar.
     bool hovered() const;
 
@@ -183,6 +200,8 @@ signals:
     void interactionsChanged();
     /// \brief Emitted when the zoomScaleFactor property changes.
     void zoomScaleFactorChanged();
+    /// \brief Emitted when the hoverEnabled property changes.
+    void hoverEnabledChanged();
     /// \brief Emitted when the hovered property changes.
     void hoveredChanged();
 
@@ -191,17 +210,20 @@ protected:
     void hoverEnterEvent(QHoverEvent* event) override;
     /// \brief Clears the hovered state.
     void hoverLeaveEvent(QHoverEvent* event) override;
-    /// \brief Starts panning the value range on a left-button press while \c interactions includes \c Interaction.Pan.
+    /// \brief Consumes a left-button press while \c interactions is not \c Interaction.None, and starts panning the
+    /// value range when it includes \c Interaction.Pan.
     void mousePressEvent(QMouseEvent* event) override;
     /// \brief Pans the value range by the distance dragged along the ramp.
     void mouseMoveEvent(QMouseEvent* event) override;
-    /// \brief Ends panning on a left-button release.
+    /// \brief Ends a consumed press on a left-button release.
     void mouseReleaseEvent(QMouseEvent* event) override;
-    /// \brief Calls \c rescaleToData() on a left-button double-click while \c interactions includes \c Interaction.Rescale.
+    /// \brief Consumes a left-button double-click while \c interactions is not \c Interaction.None, and calls
+    /// \c rescaleToData() when it includes \c Interaction.Rescale.
     void mouseDoubleClickEvent(QMouseEvent* event) override;
-    /// \brief Ends panning when the mouse grab is lost.
+    /// \brief Ends a consumed press when the mouse grab is lost.
     void mouseUngrabEvent() override;
-    /// \brief Zooms the value range around the value under the cursor while \c interactions includes \c Interaction.Zoom.
+    /// \brief Consumes the wheel while \c interactions is not \c Interaction.None, and zooms the value range around the
+    /// value under the cursor when it includes \c Interaction.Zoom.
     void wheelEvent(QWheelEvent* event) override;
     /// \brief Captures the colormap, formats tick labels, and lays out the bar on the GUI thread, ahead of \c paint().
     void updatePolish() override;
@@ -220,6 +242,7 @@ private:
 
     void setHovered(bool hovered);
     Colormap* seriesColormap() const;
+    bool consumesGestures() const;
     qreal stripLength() const;
     void panRange(qreal fraction);
     void zoomRange(qreal factor, qreal anchorRatio);
@@ -249,8 +272,12 @@ private:
     qreal tickLabelWidth_{16.0};
     InteractionNS::Interactions interactions_{Interaction::None};
     qreal zoomScaleFactor_{0.9};
+    bool hoverEnabled_{true};
     bool hovered_{false};
     AxisTicker* ticker_;
+    // A left press consumed by the bar is in progress.
+    bool isPressed_{false};
+    // The press pans the value range.
     bool isDragging_{false};
     QPointF lastMousePos_;
 

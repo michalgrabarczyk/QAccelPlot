@@ -71,7 +71,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `ColorBar.interactive` is replaced by `interactions`, which takes
   `Interaction` flags and defaults to `Interaction.None`. Write
   `interactions: QAccelPlot.Interaction.All` for `interactive: true`.
-  `hovered` is now reported whatever `interactions` allows.
+  `hovered` is now reported whatever `interactions` allows, and
+  `hoverEnabled: false` lets hover through to the plot beneath.
 
 ### Fixed
 

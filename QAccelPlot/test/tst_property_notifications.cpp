@@ -129,6 +129,7 @@ void PropertyNotificationsTest::writeNotifiesOnceAndRoundTrips_data()
     row("ColorBar", "tickLabelWidth", 30.0);
     row("ColorBar", "interactions", QVariant::fromValue(Interactions{Interaction::Pan}));
     row("ColorBar", "zoomScaleFactor", 0.5);
+    row("ColorBar", "hoverEnabled", false);
 
     row("Colormap", "logScale", true);
 

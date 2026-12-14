@@ -240,6 +240,100 @@ bool isUniform(const QImage& image, const QColor& color)
     return true;
 }
 
+/// A plot with a horizontal color bar over its plot area, shown in a window. The bar keys a point cloud with
+/// data at x in [2, 3], and the colormap's range is [0, 5].
+struct PlotWithBar {
+    QQmlEngine engine;
+    QQuickWindow window;
+    std::unique_ptr<QQuickItem> root;
+    ColorBar* bar{nullptr};
+    const Colormap* colormap{nullptr};
+    const Axis* xAxis{nullptr};
+    // Window position of the gestures, over the middle of the strip.
+    QPoint press;
+    // Empty unless creating or showing the plot failed.
+    QString error;
+
+    PlotWithBar()
+        : error{show()}
+    {
+    }
+
+    /// Creates and shows the plot, and returns an error message on failure.
+    QString show()
+    {
+        auto component = QQmlComponent{&engine};
+        component.setData(R"(
+            import QtQuick
+            import QAccelPlot as QAccelPlot
+
+            QAccelPlot.Plot {
+                id: plot
+                width: 400
+                height: 300
+                legendVisible: false
+                xAxis: QAccelPlot.Axis { objectName: "xAxis"; viewportMin: 0; viewportMax: 10 }
+                yAxis: QAccelPlot.Axis { viewportMin: 0; viewportMax: 10 }
+                QAccelPlot.PointCloud {
+                    id: cloud
+                    objectName: "cloud"
+                    xAxis: plot.xAxis
+                    yAxis: plot.yAxis
+                    colormap: QAccelPlot.Colormap { objectName: "colormap"; min: 0; max: 5 }
+                }
+                QAccelPlot.ColorBar {
+                    objectName: "bar"
+                    series: cloud
+                    orientation: Qt.Horizontal
+                    x: plot.plotRect.x + 20
+                    y: plot.plotRect.y + 20
+                }
+            }
+        )",
+            QUrl{});
+        root.reset(qobject_cast<QQuickItem*>(component.create()));
+        if (!root) {
+            return component.errorString();
+        }
+        bar = root->findChild<ColorBar*>(QStringLiteral("bar"));
+        colormap = root->findChild<Colormap*>(QStringLiteral("colormap"));
+        xAxis = root->findChild<Axis*>(QStringLiteral("xAxis"));
+        auto* const cloud = root->findChild<PointCloud*>(QStringLiteral("cloud"));
+        if (!bar || !colormap || !xAxis || !cloud) {
+            return QStringLiteral("missing object");
+        }
+        cloud->setDataF(std::vector<float>{2.0f, 2.0f, 3.0f, 3.0f}, std::vector<float>{1.0f, 2.0f}, 2);
+
+        window.resize(400, 300);
+        root->setParentItem(window.contentItem());
+        window.show();
+        if (!QTest::qWaitForWindowExposed(&window) || window.grabWindow().isNull()) {
+            return QStringLiteral("window not exposed");
+        }
+        press = bar->mapToScene(QPointF{bar->width() / 2.0, 6.0}).toPoint();
+        return {};
+    }
+
+    void dragOnBar()
+    {
+        QTest::mousePress(&window, Qt::LeftButton, Qt::NoModifier, press);
+        QTest::mouseMove(&window, press + QPoint{40, 0});
+        QTest::mouseRelease(&window, Qt::LeftButton, Qt::NoModifier, press + QPoint{40, 0});
+    }
+
+    void wheelOnBar()
+    {
+        auto event = QWheelEvent{
+            QPointF{press}, window.mapToGlobal(QPointF{press}), QPoint{}, QPoint{0, kWheelStep}, Qt::NoButton, Qt::NoModifier, Qt::NoScrollPhase, false};
+        QCoreApplication::sendEvent(&window, &event);
+    }
+
+    void doubleClickOnBar()
+    {
+        QTest::mouseDClick(&window, Qt::LeftButton, Qt::NoModifier, press);
+    }
+};
+
 } // namespace
 
 #define QCOMPARE_NEAR(actual, expected)                                                                                                                        \
@@ -302,6 +396,9 @@ private slots:
     void keysBarSeries();
     void qmlColorBarSetsInteractions();
     void onlyBarWithInteractionsKeepsEventsFromPlot();
+    void barConsumesGesturesItDoesNotAllow_data();
+    void barConsumesGesturesItDoesNotAllow();
+    void hoverDisabledBarLetsHoverThrough();
 };
 
 void ColorBarTest::defaults()
@@ -327,6 +424,7 @@ void ColorBarTest::defaults()
     QCOMPARE(bar.acceptedMouseButtons(), Qt::MouseButtons{Qt::NoButton});
     QCOMPARE(bar.hovered(), false);
     QCOMPARE(bar.acceptHoverEvents(), true);
+    QCOMPARE(bar.hoverEnabled(), true);
 }
 
 void ColorBarTest::negativeSizesAreClamped()
@@ -829,15 +927,16 @@ void ColorBarTest::eachInteractionEnablesOnlyItsGesture()
     const auto allowed = Interactions{static_cast<Interaction>(interaction)};
     auto scene = InteractiveScene{Qt::Horizontal};
     scene.bar.setInteractions(allowed);
-    const auto expectedButtons = allowed.testFlag(Interaction::Zoom) ? Qt::MouseButtons{Qt::NoButton} : Qt::MouseButtons{Qt::LeftButton};
-    QCOMPARE(scene.bar.acceptedMouseButtons(), expectedButtons);
+    // Every gesture is consumed, so the bar takes the left button even when only Zoom is allowed.
+    QCOMPARE(scene.bar.acceptedMouseButtons(), Qt::MouseButtons{Qt::LeftButton});
 
     scene.colormap.setRange(10.0, 30.0);
     drag(scene.bar, scene.center(), scene.center() + QPointF{scene.stripLength() / 4.0, 0.0});
     QCOMPARE(scene.colormap.min() != 10.0, allowed.testFlag(Interaction::Pan));
 
     scene.colormap.setRange(10.0, 30.0);
-    QCOMPARE(wheel(scene.bar, scene.center(), kWheelStep), allowed.testFlag(Interaction::Zoom));
+    // Consumed even when Zoom is off.
+    QVERIFY(wheel(scene.bar, scene.center(), kWheelStep));
     QCOMPARE(scene.colormap.max() - scene.colormap.min() < 20.0, allowed.testFlag(Interaction::Zoom));
 
     scene.colormap.setRange(10.0, 30.0);
@@ -856,7 +955,8 @@ void ColorBarTest::clearingPanEndsDrag()
     scene.bar.setInteractions(Interaction::All);
     auto move = mouseEvent(QEvent::MouseMove, scene.center() + QPointF{scene.stripLength() / 4.0, 0.0}, Qt::NoButton, Qt::LeftButton);
     scene.bar.mouseMoveEvent(&move);
-    QVERIFY(!move.isAccepted());
+    // The press is still consumed, so the move does not reach the items beneath.
+    QVERIFY(move.isAccepted());
     QCOMPARE(scene.colormap.min(), 10.0);
     QCOMPARE(scene.colormap.max(), 30.0);
 }
@@ -1217,31 +1317,82 @@ void ColorBarTest::qmlColorBarSetsInteractions()
 
 void ColorBarTest::onlyBarWithInteractionsKeepsEventsFromPlot()
 {
+    auto scene = PlotWithBar{};
+    QVERIFY2(scene.error.isEmpty(), qPrintable(scene.error));
+
+    // A bar without interactions leaves the gestures to the plot.
+    scene.dragOnBar();
+    QVERIFY(scene.xAxis->viewportMin() < 0.0);
+    scene.wheelOnBar();
+    QVERIFY(scene.xAxis->viewportMax() - scene.xAxis->viewportMin() < 10.0);
+    QCOMPARE(scene.colormap->min(), 0.0);
+    QCOMPARE(scene.colormap->max(), 5.0);
+
+    scene.bar->setInteractions(Interaction::All);
+    const auto viewportMin = scene.xAxis->viewportMin();
+    const auto viewportMax = scene.xAxis->viewportMax();
+    scene.dragOnBar();
+    QVERIFY(scene.colormap->min() < 0.0);
+    QCOMPARE_NEAR(scene.colormap->max() - scene.colormap->min(), 5.0);
+    scene.wheelOnBar();
+    QVERIFY(scene.colormap->max() - scene.colormap->min() < 5.0);
+    QCOMPARE(scene.xAxis->viewportMin(), viewportMin);
+    QCOMPARE(scene.xAxis->viewportMax(), viewportMax);
+}
+
+void ColorBarTest::barConsumesGesturesItDoesNotAllow_data()
+{
+    QTest::addColumn<int>("interaction");
+    QTest::newRow("pan") << static_cast<int>(Interaction::Pan);
+    QTest::newRow("zoom") << static_cast<int>(Interaction::Zoom);
+    QTest::newRow("rescale") << static_cast<int>(Interaction::Rescale);
+}
+
+void ColorBarTest::barConsumesGesturesItDoesNotAllow()
+{
+    QFETCH(const int, interaction);
+    const auto allowed = Interactions{static_cast<Interaction>(interaction)};
+    auto scene = PlotWithBar{};
+    QVERIFY2(scene.error.isEmpty(), qPrintable(scene.error));
+    scene.bar->setInteractions(allowed);
+    const auto viewportMin = scene.xAxis->viewportMin();
+    const auto viewportMax = scene.xAxis->viewportMax();
+
+    if (!allowed.testFlag(Interaction::Pan)) {
+        scene.dragOnBar();
+    }
+    if (!allowed.testFlag(Interaction::Zoom)) {
+        scene.wheelOnBar();
+    }
+    if (!allowed.testFlag(Interaction::Rescale)) {
+        scene.doubleClickOnBar();
+    }
+    QCOMPARE(scene.xAxis->viewportMin(), viewportMin);
+    QCOMPARE(scene.xAxis->viewportMax(), viewportMax);
+    QCOMPARE(scene.colormap->min(), 0.0);
+    QCOMPARE(scene.colormap->max(), 5.0);
+}
+
+void ColorBarTest::hoverDisabledBarLetsHoverThrough()
+{
     auto engine = QQmlEngine{};
     auto component = QQmlComponent{&engine};
     component.setData(R"(
         import QtQuick
         import QAccelPlot as QAccelPlot
 
-        QAccelPlot.Plot {
-            id: plot
-            width: 400
-            height: 300
-            legendVisible: false
-            xAxis: QAccelPlot.Axis { objectName: "xAxis"; viewportMin: 0; viewportMax: 10 }
-            yAxis: QAccelPlot.Axis { viewportMin: 0; viewportMax: 10 }
-            QAccelPlot.PointCloud {
-                id: cloud
-                xAxis: plot.xAxis
-                yAxis: plot.yAxis
-                colormap: QAccelPlot.Colormap { objectName: "colormap"; min: 0; max: 5 }
+        Item {
+            width: 200
+            height: 200
+            MouseArea {
+                objectName: "beneath"
+                anchors.fill: parent
+                hoverEnabled: true
             }
             QAccelPlot.ColorBar {
                 objectName: "bar"
-                series: cloud
-                orientation: Qt.Horizontal
-                x: plot.plotRect.x + 20
-                y: plot.plotRect.y + 20
+                width: 100
+                height: 100
             }
         }
     )",
@@ -1249,47 +1400,32 @@ void ColorBarTest::onlyBarWithInteractionsKeepsEventsFromPlot()
     const auto root = std::unique_ptr<QQuickItem>{qobject_cast<QQuickItem*>(component.create())};
     QVERIFY2(root, qPrintable(component.errorString()));
     auto* const bar = root->findChild<ColorBar*>(QStringLiteral("bar"));
-    const auto* const colormap = root->findChild<Colormap*>(QStringLiteral("colormap"));
-    const auto* const xAxis = root->findChild<Axis*>(QStringLiteral("xAxis"));
-    QVERIFY(bar && colormap && xAxis);
+    const auto* const beneath = root->findChild<QQuickItem*>(QStringLiteral("beneath"));
+    QVERIFY(bar && beneath);
 
     auto window = QQuickWindow{};
-    window.resize(400, 300);
+    window.resize(200, 200);
     root->setParentItem(window.contentItem());
     window.show();
     QVERIFY(QTest::qWaitForWindowExposed(&window));
-    QVERIFY(!window.grabWindow().isNull());
-
-    const auto press = bar->mapToScene(QPointF{bar->width() / 2.0, 6.0}).toPoint();
-    const auto dragOnBar = [&window, press]() {
-        QTest::mousePress(&window, Qt::LeftButton, Qt::NoModifier, press);
-        QTest::mouseMove(&window, press + QPoint{40, 0});
-        QTest::mouseRelease(&window, Qt::LeftButton, Qt::NoModifier, press + QPoint{40, 0});
-    };
-    const auto wheelOnBar = [&window, press]() {
-        auto event = QWheelEvent{
-            QPointF{press}, window.mapToGlobal(QPointF{press}), QPoint{}, QPoint{0, kWheelStep}, Qt::NoButton, Qt::NoModifier, Qt::NoScrollPhase, false};
+    const auto moveTo = [&window](const QPointF& pos) {
+        auto event = QMouseEvent{QEvent::MouseMove, pos, pos, window.mapToGlobal(pos), Qt::NoButton, Qt::NoButton, Qt::NoModifier};
         QCoreApplication::sendEvent(&window, &event);
     };
 
-    // A bar without interactions leaves the gestures to the plot.
-    dragOnBar();
-    QVERIFY(xAxis->viewportMin() < 0.0);
-    wheelOnBar();
-    QVERIFY(xAxis->viewportMax() - xAxis->viewportMin() < 10.0);
-    QCOMPARE(colormap->min(), 0.0);
-    QCOMPARE(colormap->max(), 5.0);
+    // A hovered bar hides hover from the item beneath it.
+    moveTo(QPointF{50.0, 50.0});
+    QVERIFY(bar->hovered());
+    QVERIFY(!beneath->property("containsMouse").toBool());
 
-    bar->setInteractions(Interaction::All);
-    const auto viewportMin = xAxis->viewportMin();
-    const auto viewportMax = xAxis->viewportMax();
-    dragOnBar();
-    QVERIFY(colormap->min() < 0.0);
-    QCOMPARE_NEAR(colormap->max() - colormap->min(), 5.0);
-    wheelOnBar();
-    QVERIFY(colormap->max() - colormap->min() < 5.0);
-    QCOMPARE(xAxis->viewportMin(), viewportMin);
-    QCOMPARE(xAxis->viewportMax(), viewportMax);
+    auto spy = QSignalSpy{bar, &ColorBar::hoveredChanged};
+    bar->setHoverEnabled(false);
+    QVERIFY(!bar->hovered());
+    QCOMPARE(spy.count(), 1);
+
+    moveTo(QPointF{51.0, 51.0});
+    QVERIFY(!bar->hovered());
+    QVERIFY(beneath->property("containsMouse").toBool());
 }
 
 } // namespace QAccelPlot

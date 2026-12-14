@@ -99,7 +99,7 @@ ColorBar::ColorBar(QQuickItem* parent)
     ticker_->setSubtickLengthOut(2.0);
     ticker_->setSubtickCount(0);
     ticker_->setTickWidth(1.0);
-    setAcceptHoverEvents(Internal::hoverEnabled());
+    setAcceptHoverEvents(Internal::hoverEnabled() && hoverEnabled_);
 
     const auto tickerSignals = {&AxisTicker::tickColorChanged, &AxisTicker::tickLabelColorChanged, &AxisTicker::tickCountChanged,
         &AxisTicker::subtickCountChanged, &AxisTicker::tickPlacementChanged, &AxisTicker::tickLengthChanged, &AxisTicker::subtickLengthChanged,
@@ -203,9 +203,8 @@ void ColorBar::setInteractions(const InteractionNS::Interactions interactions)
         return;
     }
     interactions_ = interactions;
-    // The wheel reaches the bar without accepted buttons.
-    const auto usesLeftButton = interactions_.testFlag(Interaction::Pan) || interactions_.testFlag(Interaction::Rescale);
-    setAcceptedMouseButtons(usesLeftButton ? Qt::LeftButton : Qt::NoButton);
+    // The bar consumes presses even for gestures it doesn't allow. The wheel reaches it without accepted buttons.
+    setAcceptedMouseButtons(interactions_ != Interaction::None ? Qt::LeftButton : Qt::NoButton);
     if (!interactions_.testFlag(Interaction::Pan)) {
         // No release event follows.
         isDragging_ = false;
@@ -226,6 +225,25 @@ void ColorBar::setZoomScaleFactor(const qreal factor)
     }
     zoomScaleFactor_ = clampedFactor;
     emit zoomScaleFactorChanged();
+}
+
+bool ColorBar::hoverEnabled() const
+{
+    return hoverEnabled_;
+}
+
+void ColorBar::setHoverEnabled(const bool enabled)
+{
+    if (hoverEnabled_ == enabled) {
+        return;
+    }
+    hoverEnabled_ = enabled;
+    setAcceptHoverEvents(Internal::hoverEnabled() && hoverEnabled_);
+    if (!hoverEnabled_) {
+        // No hover leave event follows.
+        setHovered(false);
+    }
+    emit hoverEnabledChanged();
 }
 
 bool ColorBar::hovered() const
@@ -293,18 +311,19 @@ void ColorBar::hoverLeaveEvent(QHoverEvent* event)
 
 void ColorBar::mousePressEvent(QMouseEvent* event)
 {
-    if (!interactions_.testFlag(Interaction::Pan) || event->button() != Qt::LeftButton || !seriesColormap()) {
+    if (event->button() != Qt::LeftButton || !consumesGestures()) {
         QQuickPaintedItem::mousePressEvent(event);
         return;
     }
-    isDragging_ = true;
+    isPressed_ = true;
+    isDragging_ = interactions_.testFlag(Interaction::Pan);
     lastMousePos_ = event->position();
     event->accept();
 }
 
 void ColorBar::mouseMoveEvent(QMouseEvent* event)
 {
-    if (!isDragging_) {
+    if (!isPressed_) {
         QQuickPaintedItem::mouseMoveEvent(event);
         return;
     }
@@ -312,7 +331,7 @@ void ColorBar::mouseMoveEvent(QMouseEvent* event)
     lastMousePos_ = event->position();
 
     const auto length = stripLength();
-    if (length > 0.0) {
+    if (isDragging_ && length > 0.0) {
         // The colors follow the cursor. Dragging right brings lower values into view. Dragging down
         // brings higher ones, because the minimum is at the bottom.
         panRange(orientation_ == Qt::Horizontal ? -delta.x() / length : delta.y() / length);
@@ -322,7 +341,8 @@ void ColorBar::mouseMoveEvent(QMouseEvent* event)
 
 void ColorBar::mouseReleaseEvent(QMouseEvent* event)
 {
-    if (event->button() == Qt::LeftButton && isDragging_) {
+    if (event->button() == Qt::LeftButton && isPressed_) {
+        isPressed_ = false;
         isDragging_ = false;
         event->accept();
     } else {
@@ -332,31 +352,37 @@ void ColorBar::mouseReleaseEvent(QMouseEvent* event)
 
 void ColorBar::mouseDoubleClickEvent(QMouseEvent* event)
 {
-    if (!interactions_.testFlag(Interaction::Rescale) || event->button() != Qt::LeftButton || !seriesColormap()) {
+    if (event->button() != Qt::LeftButton || !consumesGestures()) {
         QQuickPaintedItem::mouseDoubleClickEvent(event);
         return;
     }
-    rescaleToData();
+    if (interactions_.testFlag(Interaction::Rescale)) {
+        rescaleToData();
+    }
     event->accept();
 }
 
 void ColorBar::mouseUngrabEvent()
 {
+    isPressed_ = false;
     isDragging_ = false;
     QQuickPaintedItem::mouseUngrabEvent();
 }
 
 void ColorBar::wheelEvent(QWheelEvent* event)
 {
-    const auto steps = event->angleDelta().y() / 120.0;
-    const auto& strip = layout_.strip;
-    if (!interactions_.testFlag(Interaction::Zoom) || steps == 0 || strip.isEmpty() || !seriesColormap()) {
+    if (!consumesGestures()) {
         QQuickPaintedItem::wheelEvent(event);
         return;
     }
-    const auto position = event->position();
-    const auto anchorRatio = orientation_ == Qt::Horizontal ? (position.x() - strip.left()) / strip.width() : (strip.bottom() - position.y()) / strip.height();
-    zoomRange(Internal::wheelZoomFactor(zoomScaleFactor_, steps > 0, std::abs(steps)), std::clamp(anchorRatio, 0.0, 1.0));
+    const auto steps = event->angleDelta().y() / 120.0;
+    const auto& strip = layout_.strip;
+    if (interactions_.testFlag(Interaction::Zoom) && steps != 0 && !strip.isEmpty()) {
+        const auto position = event->position();
+        const auto anchorRatio
+            = orientation_ == Qt::Horizontal ? (position.x() - strip.left()) / strip.width() : (strip.bottom() - position.y()) / strip.height();
+        zoomRange(Internal::wheelZoomFactor(zoomScaleFactor_, steps > 0, std::abs(steps)), std::clamp(anchorRatio, 0.0, 1.0));
+    }
     event->accept();
 }
 
@@ -392,6 +418,12 @@ void ColorBar::setHovered(const bool hovered)
 Colormap* ColorBar::seriesColormap() const
 {
     return series_ ? series_->colormap() : nullptr;
+}
+
+bool ColorBar::consumesGestures() const
+{
+    // A bar without a colormap draws nothing, so it leaves every gesture to the items below it.
+    return interactions_ != Interaction::None && seriesColormap();
 }
 
 qreal ColorBar::stripLength() const
