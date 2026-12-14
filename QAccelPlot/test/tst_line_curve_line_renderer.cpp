@@ -183,7 +183,7 @@ void LineCurveLineRendererTest::fillFollowsDataChangedWhileHidden()
     using namespace QAccelPlot;
     QFETCH(const bool, hideByDisabling);
     constexpr auto kPointCount = 3;
-    constexpr auto kHeight = 100.0;
+    constexpr auto kHeight = 100.0f;
     // The data is replaced in place, so only the data-changed flag tells the renderer.
     auto data = std::vector<float>{0, 0, 1, 0, 2, 0};
     auto xAxis = Axis{};
