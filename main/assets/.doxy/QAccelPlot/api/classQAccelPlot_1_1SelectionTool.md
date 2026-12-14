@@ -184,7 +184,7 @@ flowchart TB
 ## Detailed Description
 
 
-The tool draws the gesture and the selected region in the plot's overlay, below the overlay's other children. To draw them yourself, set `visible` to false and bind an overlay item to `selectionRect`. The region is kept in data coordinates, so it follows panning and zooming and survives data updates: the model rows are recomputed whenever a series changes. An infinite limit leaves that side of the region unbounded, as a range selection does for its other dimension.
+The tool draws the gesture and the selected region in the plot's overlay, below the overlay's other children. To draw them yourself, set `visible` to false and bind an overlay item to `selectionRect`. The region is kept in data coordinates, so it follows panning and zooming and survives data updates: the model rows are recomputed whenever a series changes, at most once per event-loop pass. Setting the region recomputes them at once. An infinite limit leaves that side of the region unbounded, as a range selection does for its other dimension.
 
 
 

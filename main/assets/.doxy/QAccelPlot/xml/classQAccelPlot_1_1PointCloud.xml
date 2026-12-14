@@ -1490,7 +1490,7 @@
         <name>hoverPointCount</name>
         <qualifiedname>QAccelPlot::PointCloud::hoverPointCount</qualifiedname>
         <briefdescription>
-<para>Returns the number of points that take part in hover: those drawn. </para>
+<para>Returns the number of points that take part in hover: those drawn, without the ones an exit transition removes. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>

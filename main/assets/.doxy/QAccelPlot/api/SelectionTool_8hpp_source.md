@@ -130,6 +130,9 @@ private:
     void release(PlotMouseEvent* event);
     void cancelGesture();
     void setRegion(const Region& region);
+    // Coalesces the changes of one event-loop pass into a single refresh on the next pass.
+    void scheduleRows();
+    void flushRows();
     void refreshRows();
     bool selects(const PlotSeries* series) const;
     QRectF gestureRect() const;
@@ -151,6 +154,7 @@ private:
     bool hasSelection_{false};
     Region region_;
     quint64 rowsGeneration_{0};
+    bool rowsPending_{false};
     InspectionRowModel* model_;
     QList<QMetaObject::Connection> connections_;
     // Owned as a QObject child.

@@ -3822,6 +3822,7 @@
     <member refid="classQAccelPlot_1_1SelectionTool_1ac278407ceaae4f08e4f71e734928e9b3" kind="variable"><name>hasSelection_</name></member>
     <member refid="classQAccelPlot_1_1SelectionTool_1afe8e6730cf0d3339a5fafff1dc79db8e" kind="variable"><name>region_</name></member>
     <member refid="classQAccelPlot_1_1SelectionTool_1a0b32d00935b2e05dcefede06dde36dce" kind="variable"><name>rowsGeneration_</name></member>
+    <member refid="classQAccelPlot_1_1SelectionTool_1ad3f4b42ac05ba8c2b3d352f0d2bd44b3" kind="variable"><name>rowsPending_</name></member>
     <member refid="classQAccelPlot_1_1SelectionTool_1ad6b343d989482400e3f9f17ad4ec57c2" kind="variable"><name>model_</name></member>
     <member refid="classQAccelPlot_1_1SelectionTool_1aad9c01b673b7d0216b5813ddd6a0c245" kind="variable"><name>connections_</name></member>
     <member refid="classQAccelPlot_1_1SelectionTool_1ab60abbc5c3755e3899a8066e725ccfb0" kind="variable"><name>rectangle_</name></member>
@@ -3882,6 +3883,8 @@
     <member refid="classQAccelPlot_1_1SelectionTool_1aa7aa5319a55cf24f0b326dc297deb21c" kind="function"><name>release</name></member>
     <member refid="classQAccelPlot_1_1SelectionTool_1adac56b9ed68c65f5b22f128fdf21ade2" kind="function"><name>cancelGesture</name></member>
     <member refid="classQAccelPlot_1_1SelectionTool_1ad06cc72e6981d2e6462a0f6eaca1635f" kind="function"><name>setRegion</name></member>
+    <member refid="classQAccelPlot_1_1SelectionTool_1a679e3c7727b2cb009fc38ab0e04699db" kind="function"><name>scheduleRows</name></member>
+    <member refid="classQAccelPlot_1_1SelectionTool_1a294ac93361f58cd5148ca9052a833204" kind="function"><name>flushRows</name></member>
     <member refid="classQAccelPlot_1_1SelectionTool_1a22e349b58eebae302db2c399fca4fb81" kind="function"><name>refreshRows</name></member>
     <member refid="classQAccelPlot_1_1SelectionTool_1a4a00094d76e606bfc2798a8d3490fd36" kind="function"><name>selects</name></member>
     <member refid="classQAccelPlot_1_1SelectionTool_1afd84561d88e51e898cc515f00393bd03" kind="function"><name>gestureRect</name></member>

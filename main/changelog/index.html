@@ -2293,9 +2293,15 @@
   fixed, and an unset one follows the data range or the axis minimum. Delete the
   <code>valueMinSource</code>, <code>valueMaxSource</code>, and <code>baseline</code> lines; for
   <code>GradientFillBaseline.AxisMinimum</code>, leave <code>baselineValue</code> unset.</li>
+<li><code>SelectionTool.model</code> recomputes its rows at most once per event-loop pass,
+  on the next pass, instead of after every data update. <code>select()</code> and a
+  finished gesture still fill the rows at once.</li>
 </ul>
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
 <ul>
+<li><code>PointCloud</code>, <code>CandlestickSeries</code>, and <code>ErrorBarSeries</code> hover skips the
+  data points an exit transition removes, so <code>hoveredIndex</code> stays below
+  <code>count</code>.</li>
 <li><code>GradientFill</code> no longer spills past the curve where the curve crosses the
   baseline between two points.</li>
 <li>Series size properties, such as <code>BarSeries.barWidth</code>, <code>LineCurve.lineWidth</code>,
@@ -2350,6 +2356,8 @@
   round values instead of showing only subticks.</li>
 <li>A <code>GradientFill</code> hidden with <code>opacity: 0</code> or <code>enabled: false</code> no longer
   shows its old outline when shown again after the data changed.</li>
+<li>An interactive <code>ColorBar</code> pans and zooms a colormap range whose <code>min</code> is
+  above its <code>max</code>, keeping it reversed, instead of ignoring drag and wheel.</li>
 </ul>
 <h2 id="060-2026-11-16">[0.6.0] — 2026-11-16<a class="headerlink" href="#060-2026-11-16" title="Permanent link">&para;</a></h2>
 <h3 id="added_1">Added<a class="headerlink" href="#added_1" title="Permanent link">&para;</a></h3>

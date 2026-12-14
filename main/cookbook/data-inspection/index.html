@@ -1895,8 +1895,8 @@ must match exactly and a shorter drag only clears the selection.</p>
   unbounded in its other dimension.</li>
 <li>Visible XY series bound to the axis of every bounded dimension are selected,
   so an X range also covers series on a secondary Y axis.</li>
-<li><code>model</code> has one row of statistics per selected series, recomputed when data
-  changes. <code>indices(series, offset, limit)</code> pages through the selected data points.</li>
+<li><code>model</code> has one row of statistics per selected series, recomputed on the
+  next event-loop pass when data changes. <code>indices(series, offset, limit)</code> pages through the selected data points.</li>
 <li><code>select(xMin, xMax, yMin, yMax)</code> sets the region from code; <code>clear()</code> removes
   it. <code>selectionChanged</code> reports a new or cleared region, <code>completed</code> a
   finished gesture.</li>
