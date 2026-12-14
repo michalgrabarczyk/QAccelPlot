@@ -281,12 +281,15 @@ private slots:
     void verticalDragIsInverted();
     void dragPinsDataResolvedRange();
     void dragOnLogColormapPansInLogSpace();
+    void dragOnReversedRangePansAndKeepsItReversed();
     void rightButtonDoesNotPan();
     void wheelMagnitudeIsIndependentOfEventCount_data();
     void wheelMagnitudeIsIndependentOfEventCount();
     void wheelZoomsAroundCursor();
     void wheelOutUndoesWheelIn();
     void wheelOnLogColormapZoomsInLogSpace();
+    void wheelOnReversedRangeZoomsAndKeepsItReversed();
+    void wheelOnReversedLogRangeZoomsInLogSpace();
     void zoomStopsAtSinglePrecision();
     void doubleClickRescalesToData();
     void gesturesAreIgnoredWithoutColormap();
@@ -919,6 +922,18 @@ void ColorBarTest::dragOnLogColormapPansInLogSpace()
     QCOMPARE_NEAR(scene.colormap.max(), 1000.0);
 }
 
+void ColorBarTest::dragOnReversedRangePansAndKeepsItReversed()
+{
+    auto scene = InteractiveScene{Qt::Horizontal};
+    scene.colormap.setRange(30.0, 10.0);
+
+    // The minimum bound, 30, is on the left. The colors follow the cursor: dragging right by a
+    // quarter of the strip brings the values from the left into view.
+    drag(scene.bar, scene.center(), scene.center() + QPointF{scene.stripLength() / 4.0, 0.0});
+    QCOMPARE_NEAR(scene.colormap.min(), 35.0);
+    QCOMPARE_NEAR(scene.colormap.max(), 15.0);
+}
+
 void ColorBarTest::rightButtonDoesNotPan()
 {
     auto scene = InteractiveScene{Qt::Horizontal};
@@ -996,6 +1011,32 @@ void ColorBarTest::wheelOnLogColormapZoomsInLogSpace()
     wheel(scene.bar, scene.center(), kWheelStep);
     QCOMPARE_NEAR(scene.colormap.min(), 10.0);
     QCOMPARE_NEAR(scene.colormap.max(), 1000.0);
+}
+
+void ColorBarTest::wheelOnReversedRangeZoomsAndKeepsItReversed()
+{
+    auto scene = InteractiveScene{Qt::Vertical};
+    scene.colormap.setRange(80.0, 0.0);
+    scene.bar.setZoomScaleFactor(0.5);
+
+    // A quarter of the strip above its bottom end, where the value is 60.
+    const auto cursor = scene.center() + QPointF{0.0, scene.stripLength() / 4.0};
+    QVERIFY(wheel(scene.bar, cursor, kWheelStep));
+    QCOMPARE_NEAR(scene.colormap.min(), 70.0);
+    QCOMPARE_NEAR(scene.colormap.max(), 30.0);
+}
+
+void ColorBarTest::wheelOnReversedLogRangeZoomsInLogSpace()
+{
+    auto scene = InteractiveScene{Qt::Horizontal};
+    scene.colormap.setLogScale(true);
+    scene.colormap.setRange(10000.0, 1.0);
+    scene.bar.setZoomScaleFactor(0.5);
+
+    // The center of four decades is 100.
+    QVERIFY(wheel(scene.bar, scene.center(), kWheelStep));
+    QCOMPARE_NEAR(scene.colormap.min(), 1000.0);
+    QCOMPARE_NEAR(scene.colormap.max(), 10.0);
 }
 
 void ColorBarTest::zoomStopsAtSinglePrecision()
