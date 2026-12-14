@@ -1471,7 +1471,9 @@ Line styles are `QAccelPlot.SolidLine`, `QAccelPlot.DashLine`, and
 `QAccelPlot.NoLine`. `NoLine` with a marker shape gives a marker-only series.
 Marker settings are grouped under `marker`: `shape`, `size`, `filled`, and
 `strokeWidth`.
-A dash pattern lists alternating on/off lengths in pixels.
+A dash pattern lists alternating on/off lengths in pixels. As in SVG
+`stroke-dasharray`, an odd-length list repeats to make it even: `[5]` draws
+5 px dashes with 5 px gaps.
 
 ## Antialiasing
 
@@ -2099,8 +2101,8 @@ must match exactly and a shorter drag only clears the selection.
   unbounded in its other dimension.
 - Visible XY series bound to the axis of every bounded dimension are selected,
   so an X range also covers series on a secondary Y axis.
-- `model` has one row of statistics per selected series, recomputed when data
-  changes. `indices(series, offset, limit)` pages through the selected data points.
+- `model` has one row of statistics per selected series, recomputed on the
+  next event-loop pass when data changes. `indices(series, offset, limit)` pages through the selected data points.
 - `select(xMin, xMax, yMin, yMax)` sets the region from code; `clear()` removes
   it. `selectionChanged` reports a new or cleared region, `completed` a
   finished gesture.

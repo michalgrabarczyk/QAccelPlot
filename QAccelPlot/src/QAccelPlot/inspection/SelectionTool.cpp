@@ -326,7 +326,7 @@ void SelectionTool::reconnect()
     connections_.push_back(connect(plot_, &PlotView::seriesChanged, this, [this] {
         model_->retainSeries(plot_ ? plot_->series() : QList<PlotSeries*>{});
         reconnect();
-        refreshRows();
+        scheduleRows();
     }));
     for (auto* axis : {xAxis(), yAxis()}) {
         if (axis) {
@@ -343,18 +343,18 @@ void SelectionTool::reconnect()
 
 void SelectionTool::connectSeries(PlotSeries* series)
 {
-    connections_.push_back(connect(series, &PlotSeries::dataRevisionChanged, this, &SelectionTool::refreshRows));
-    connections_.push_back(connect(series->inspection(), &SeriesInspection::statusChanged, this, &SelectionTool::refreshRows));
-    connections_.push_back(connect(series, &PlotSeries::xAxisChanged, this, &SelectionTool::refreshRows));
+    connections_.push_back(connect(series, &PlotSeries::dataRevisionChanged, this, &SelectionTool::scheduleRows));
+    connections_.push_back(connect(series->inspection(), &SeriesInspection::statusChanged, this, &SelectionTool::scheduleRows));
+    connections_.push_back(connect(series, &PlotSeries::xAxisChanged, this, &SelectionTool::scheduleRows));
     connections_.push_back(connect(series, &PlotSeries::yAxisChanged, this, [this] {
         reconnect();
-        refreshRows();
+        scheduleRows();
     }));
     if (auto* axis = series->yAxis()) {
-        connections_.push_back(connect(axis->ticker(), &AxisTicker::tickLabelFormatterChanged, this, &SelectionTool::refreshRows, Qt::UniqueConnection));
-        connections_.push_back(connect(axis->ticker(), &AxisTicker::tickLabelFormatChanged, this, &SelectionTool::refreshRows, Qt::UniqueConnection));
+        connections_.push_back(connect(axis->ticker(), &AxisTicker::tickLabelFormatterChanged, this, &SelectionTool::scheduleRows, Qt::UniqueConnection));
+        connections_.push_back(connect(axis->ticker(), &AxisTicker::tickLabelFormatChanged, this, &SelectionTool::scheduleRows, Qt::UniqueConnection));
     }
-    connections_.push_back(connect(series, &QQuickItem::visibleChanged, this, &SelectionTool::refreshRows));
+    connections_.push_back(connect(series, &QQuickItem::visibleChanged, this, &SelectionTool::scheduleRows));
 }
 
 void SelectionTool::resetAxes()
@@ -428,8 +428,25 @@ void SelectionTool::setRegion(const Region& region)
     emit selectionRectChanged();
 }
 
+void SelectionTool::scheduleRows()
+{
+    if (rowsPending_) {
+        return;
+    }
+    rowsPending_ = true;
+    QMetaObject::invokeMethod(this, &SelectionTool::flushRows, Qt::QueuedConnection);
+}
+
+void SelectionTool::flushRows()
+{
+    if (rowsPending_) {
+        refreshRows();
+    }
+}
+
 void SelectionTool::refreshRows()
 {
+    rowsPending_ = false;
     if (!hasSelection_ || !plot_) {
         return;
     }
@@ -462,8 +479,8 @@ void SelectionTool::refreshRows()
         }
         rows.push_back(entry.row);
     }
-    // A formatter that changed the data has already triggered a newer refresh.
-    if (generation == rowsGeneration_) {
+    // A formatter that changed the selection or the data has made these rows stale; a newer refresh replaces them.
+    if (generation == rowsGeneration_ && !rowsPending_) {
         model_->setRows(rows);
     }
 }

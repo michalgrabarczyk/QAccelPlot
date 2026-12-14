@@ -55,6 +55,7 @@ private slots:
     void ranges();
     void boxAndCode();
     void followsData();
+    void coalescesRefreshes();
     void rectangle();
 };
 
@@ -119,7 +120,7 @@ void TestSelectionTool::formatterChangesRefreshLabels()
         formatter.reset();
         expected = QStringLiteral("1.000");
     }
-    QCOMPARE(tool.model()->get(0).value("meanText").toString(), expected);
+    QTRY_COMPARE(tool.model()->get(0).value("meanText").toString(), expected);
 }
 
 void TestSelectionTool::gesture()
@@ -327,7 +328,7 @@ void TestSelectionTool::boxAndCode()
     QVERIFY(tool.select(4, 6, 0, 1000));
     QCOMPARE(tool.model()->get(0).value("series").value<PlotSeries*>(), secondary);
     secondary->setYAxis(&rig.y);
-    QCOMPARE(tool.model()->count(), 0);
+    QTRY_COMPARE(tool.model()->count(), 0);
 }
 
 void TestSelectionTool::followsData()
@@ -341,20 +342,20 @@ void TestSelectionTool::followsData()
     QCOMPARE(tool.model()->get(0).value("summaryCount").toInt(), 2);
     const auto revision = tool.indices(curve).dataRevision;
 
-    // New data keeps the region and updates the statistics; pages report the revision they used.
+    // New data keeps the region and updates the statistics on the next event-loop pass; pages report the revision they used.
     auto changed = QSignalSpy{&tool, &SelectionTool::selectionChanged};
     auto resets = QSignalSpy{tool.model(), &QAbstractItemModel::modelReset};
     curve->appendData(4, 9);
     QVERIFY(tool.hasSelection());
     QCOMPARE(changed.count(), 0);
+    QTRY_COMPARE(tool.model()->get(0).value("summaryCount").toInt(), 3);
     QCOMPARE(resets.count(), 0);
-    QCOMPARE(tool.model()->get(0).value("summaryCount").toInt(), 3);
     QCOMPARE(tool.model()->get(0).value("maximum").toDouble(), 9.0);
     const auto page = tool.indices(curve);
     QVERIFY(page.dataRevision > revision);
     QCOMPARE(page.indices, (QList<int>{1, 2, 3}));
     curve->setData(std::vector<double>{2, 7}, 1);
-    QCOMPARE(tool.model()->get(0).value("summaryCount").toInt(), 1);
+    QTRY_COMPARE(tool.model()->get(0).value("summaryCount").toInt(), 1);
 
     // Panning moves the overlay with the data.
     const auto before = tool.selectionRect();
@@ -369,7 +370,54 @@ void TestSelectionTool::followsData()
     delete second;
     QCOMPARE(tool.model()->count(), 1);
     curve->setVisible(false);
+    QTRY_COMPARE(tool.model()->count(), 0);
+}
+
+void TestSelectionTool::coalescesRefreshes()
+{
+    auto rig = PlotRig{0, 10, 0, 10};
+    auto* curve = rig.addCurve({1, 1, 2, 2});
+    QTRY_COMPARE(rig.plot.series().size(), 1);
+    auto tool = SelectionTool{};
+    tool.setPlot(&rig.plot);
+    QVERIFY(tool.select(0, 10, -kInfinity, kInfinity));
+    QCOMPARE(tool.model()->get(0).value("summaryCount").toInt(), 2);
+
+    // Several data revisions in one event-loop pass recompute the rows once, on the next pass.
+    auto updates = QSignalSpy{tool.model(), &QAbstractItemModel::dataChanged};
+    curve->appendData(3, 3);
+    curve->appendData(4, 4);
+    curve->appendData(5, 5);
+    QCOMPARE(updates.count(), 0);
+    QCOMPARE(tool.model()->get(0).value("summaryCount").toInt(), 2);
+    QTRY_COMPARE(updates.count(), 1);
+    QCOMPARE(tool.model()->get(0).value("summaryCount").toInt(), 5);
+    QCoreApplication::processEvents();
+    QCOMPARE(updates.count(), 1);
+
+    // Selecting from code publishes the rows at once and absorbs a pending refresh.
+    curve->appendData(6, 6);
+    QVERIFY(tool.select(0, 10, -kInfinity, kInfinity));
+    QCOMPARE(updates.count(), 2);
+    QCOMPARE(tool.model()->get(0).value("summaryCount").toInt(), 6);
+    QCoreApplication::processEvents();
+    QCOMPARE(updates.count(), 2);
+
+    // A refresh pending when the selection is cleared publishes nothing.
+    curve->appendData(7, 7);
+    tool.clear();
+    QCoreApplication::processEvents();
     QCOMPARE(tool.model()->count(), 0);
+
+    // Rows that a label formatter made stale by changing the data are replaced on the next pass, not published.
+    auto formatter = MutationFormatter{};
+    rig.y.ticker()->setTickLabelFormatter(&formatter);
+    QCoreApplication::processEvents();
+    formatter.action = [&] { curve->appendData(8, 8); };
+    QVERIFY(tool.select(0, 10, -kInfinity, kInfinity));
+    QCOMPARE(tool.model()->count(), 0);
+    QTRY_COMPARE(tool.model()->count(), 1);
+    QCOMPARE(tool.model()->get(0).value("summaryCount").toInt(), 8);
 }
 
 void TestSelectionTool::rectangle()
