@@ -366,7 +366,8 @@ int CandlestickSeries::candleIndexAt(const QPointF& position) const
     ensureSpatialGrid();
     // The ranges hold the candle width in data units, so only the pixel minimums reach past them.
     const auto overhang = 0.5 * std::max(lineWidth_, minimumWidth_);
-    const auto drawnCount = std::min(dataPoints().drawnView().count, renderCapacity_);
+    // A transition frame holds the stored data points first and then the removed ones, which hover skips.
+    const auto drawnCount = std::min({dataPoints().drawnView().count, count(), renderCapacity_});
     return hitIndex_->nearest({position, hoverRadius_, overhang, drawnCount}, *xAxis(), *yAxis(), size(),
         [this, &position](const int index) { return pixelDistance(index, position); });
 }

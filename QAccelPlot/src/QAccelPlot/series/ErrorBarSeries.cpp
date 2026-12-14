@@ -318,7 +318,8 @@ int ErrorBarSeries::errorBarIndexAt(const QPointF& position) const
     ensureSpatialGrid();
     // An error bar's line and caps reach past its position by half their width.
     const auto overhang = 0.5 * std::max(lineWidth_, capLength_);
-    const auto drawnCount = std::min(dataPoints().drawnView().count, renderCapacity_);
+    // A transition frame holds the stored data points first and then the removed ones, which hover skips.
+    const auto drawnCount = std::min({dataPoints().drawnView().count, count(), renderCapacity_});
     return hitIndex_->nearest({position, hoverRadius_, overhang, drawnCount}, *xAxis(), *yAxis(), size(),
         [this, &position](const int index) { return pixelDistance(index, position); });
 }

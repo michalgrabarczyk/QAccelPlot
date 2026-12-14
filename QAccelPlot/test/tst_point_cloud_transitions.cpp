@@ -2,6 +2,7 @@
 // SPDX-FileCopyrightText: 2026 Michal Grabarczyk
 // SPDX-License-Identifier: MIT
 //
+#include "HoverEvents.hpp"
 #include "OpacityAnimations.hpp"
 #include "QAccelPlot/axis/Axis.hpp"
 #include "QAccelPlot/effects/Colormap.hpp"
@@ -123,6 +124,7 @@ private slots:
     void newDataContinuesFromTheDrawnPoints();
     void dataIsTheNewOneFromTheStart();
     void hoverPicksTheDrawnPoints();
+    void hoverSkipsTheRemovedPoints();
     void transitionReachesTargetData();
     void interruptedTransitionShowsTargetData_data();
     void interruptedTransitionShowsTargetData();
@@ -454,6 +456,24 @@ void PointCloudTransitionsTest::hoverPicksTheDrawnPoints()
     scene_.cloud->setUpdateTransition(nullptr);
     QCOMPARE(scene_.cloud->pointIndexAt(pixelAt(5.0, 5.0)), -1);
     QCOMPARE(scene_.cloud->pointIndexAt(pixelAt(8.0, 8.0)), 0);
+}
+
+void PointCloudTransitionsTest::hoverSkipsTheRemovedPoints()
+{
+    auto grow = HeldHalfway<GrowTransition>{};
+    scene_.cloud->setData(std::vector<double>{2.0, 8.0, 5.0, 8.0}, 2);
+    scene_.cloud->setExitTransition(&grow);
+    scene_.cloud->setData(std::vector<double>{2.0, 8.0}, 1);
+    // The removed point is drawn half way down to the baseline.
+    QTRY_VERIFY(shows({{2.0, 8.0, Qt::red}, {5.0, 4.0, Qt::red}}));
+
+    QCOMPARE(scene_.cloud->pointIndexAt(pixelAt(2.0, 8.0)), 0);
+    QCOMPARE(scene_.cloud->pointIndexAt(pixelAt(5.0, 4.0)), -1);
+
+    auto move = QAccelPlotTest::hoverEvent(QEvent::HoverMove, pixelAt(5.0, 4.0), pixelAt(2.0, 8.0));
+    QCoreApplication::sendEvent(scene_.cloud.get(), &move);
+    QCOMPARE(scene_.cloud->hoveredIndex(), -1);
+    scene_.cloud->setExitTransition(nullptr);
 }
 
 void PointCloudTransitionsTest::transitionReachesTargetData()
