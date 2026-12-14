@@ -3729,7 +3729,7 @@
 <a id="__codelineno-51-2" name="__codelineno-51-2" href="#__codelineno-51-2"></a><span class="w">    </span><span class="n">QQuickWindow</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">window</span>
 <a id="__codelineno-51-3" name="__codelineno-51-3" href="#__codelineno-51-3"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
-<p>Falls back to 8192 when the RHI cannot be queried (Qt older than 6.6, or a build without the private Qt API). <code>QACCELPLOT_MAX_TEXTURE_SIZE</code> lowers the result, for example to exercise capacity limits in tests. </p>
+<p>Asks Qt's RHI in builds with the private Qt API. Without it, asks OpenGL on the render thread while the window's context is current, and returns the limit last read there on other threads. Falls back to 8192 on other backends, or before OpenGL was first asked. <code>QACCELPLOT_MAX_TEXTURE_SIZE</code> lowers the result, for example to exercise capacity limits. </p>
 <hr>
 
 <h3 id="function-numericlabel">function numericLabel<a class="headerlink" href="#function-numericlabel" title="Permanent link">&para;</a></h3>

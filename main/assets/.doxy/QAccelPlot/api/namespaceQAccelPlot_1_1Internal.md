@@ -1233,7 +1233,7 @@ int QAccelPlot::Internal::maxTextureSize (
 
 
 
-Falls back to 8192 when the RHI cannot be queried (Qt older than 6.6, or a build without the private Qt API). `QACCELPLOT_MAX_TEXTURE_SIZE` lowers the result, for example to exercise capacity limits in tests. 
+Asks Qt's RHI in builds with the private Qt API. Without it, asks OpenGL on the render thread while the window's context is current, and returns the limit last read there on other threads. Falls back to 8192 on other backends, or before OpenGL was first asked. `QACCELPLOT_MAX_TEXTURE_SIZE` lowers the result, for example to exercise capacity limits. 
 
 
         

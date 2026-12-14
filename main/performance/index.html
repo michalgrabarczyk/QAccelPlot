@@ -550,6 +550,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#gpu-texture-limit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GPU texture limit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#performance-lab" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1720,6 +1731,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#gpu-texture-limit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GPU texture limit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#performance-lab" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1942,6 +1964,16 @@ on <code>QACCELPLOT_USE_QT_PRIVATE_API</code>:</p>
 use the public path.</p>
 <p>Compare both modes with your workload, or build the
 <a href="#performance-lab">Performance Lab</a> once with each value.</p>
+<h2 id="gpu-texture-limit">GPU texture limit<a class="headerlink" href="#gpu-texture-limit" title="Permanent link">&para;</a></h2>
+<p>How many points or records a series draws, and how large an image export can
+be, depend on the GPU's maximum texture size. With
+<code>QACCELPLOT_USE_QT_PRIVATE_API=ON</code>, QAccelPlot asks Qt for that limit on every
+backend. With <code>OFF</code>, it asks only OpenGL and OpenGL ES, and assumes 8192 on
+Direct3D, Vulkan, and Metal.</p>
+<p>The <code>QACCELPLOT_MAX_TEXTURE_SIZE</code> environment variable lowers the limit, for
+example to <code>4096</code> for a Vulkan GPU in an <code>OFF</code> build, or to try capacity limits
+on a desktop GPU. A value above the GPU's limit has no effect. QAccelPlot reads
+the variable once, when a plot first renders.</p>
 <h2 id="performance-lab">Performance Lab<a class="headerlink" href="#performance-lab" title="Permanent link">&para;</a></h2>
 <p><a href="https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/showcases/performance"><code>examples/showcases/performance</code></a>
 streams a <code>LineCurve</code>, a <code>PointCloud</code>, a <code>RectangleSeries</code>, a <code>BarSeries</code>, and

@@ -1284,11 +1284,11 @@
 <para>Returns the largest texture width and height, in pixels, that <emphasis>window&apos;s</emphasis> GPU supports. </para>
         </briefdescription>
         <detaileddescription>
-<para>Falls back to 8192 when the RHI cannot be queried (Qt older than 6.6, or a build without the private Qt API). <computeroutput>QACCELPLOT_MAX_TEXTURE_SIZE</computeroutput> lowers the result, for example to exercise capacity limits in tests. </para>
+<para>Asks Qt&apos;s RHI in builds with the private Qt API. Without it, asks OpenGL on the render thread while the window&apos;s context is current, and returns the limit last read there on other threads. Falls back to 8192 on other backends, or before OpenGL was first asked. <computeroutput>QACCELPLOT_MAX_TEXTURE_SIZE</computeroutput> lowers the result, for example to exercise capacity limits. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/internal/MaxTextureSize.hpp" line="18" column="5" declfile="QAccelPlot/src/QAccelPlot/internal/MaxTextureSize.hpp" declline="18" declcolumn="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/internal/MaxTextureSize.hpp" line="19" column="5" declfile="QAccelPlot/src/QAccelPlot/internal/MaxTextureSize.hpp" declline="19" declcolumn="5"/>
       </memberdef>
       <memberdef kind="function" id="DataTextureLayout_8hpp_1abd7746c889e72f64bdc8fc77bb61c070" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>int</type>
