@@ -34,6 +34,12 @@ An installed QAccelPlot package follows the same rule in `find_package()`.
 Before 1.0, `find_package(QAccelPlot 0.6)` accepts only 0.6; from 1.0, a
 request accepts any later release with the same major version.
 
+The compatibility promise covers the QML types and the C++ API in namespace
+`QAccelPlot`. Namespace `QAccelPlot::Internal` and the headers under
+`internal/`, `materials/`, and `renderers/` are implementation details. Some
+are installed because public headers include them. Code that uses them
+directly may need changes in any release.
+
 ## Changelog
 
 The changelog has one dated section per release. Changes not yet released are
