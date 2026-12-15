@@ -143,7 +143,7 @@ jobs:
             --effort medium
             --max-turns 400
             --permission-mode acceptEdits
-            --allowedTools "Read,Edit,Write,Glob,Grep,Skill,Agent,Task,TodoWrite,Bash(cmake:*),Bash(ctest:*),Bash(xvfb-run:*),Bash(clang-format-19:*),Bash(python3 scripts/check-source-text.py),Bash(git log:*),Bash(git diff:*),Bash(git status:*),Bash(git show:*),Bash(git ls-files:*),Bash(git grep:*),Bash(git blame:*),Bash(gh pr list:*),Bash(gh pr view:*),Bash(gh issue list:*),Bash(gh issue view:*),Bash(ls:*),Bash(find:*),Bash(cat:*),Bash(head:*),Bash(tail:*),Bash(wc:*),Bash(grep:*),Bash(mkdir:*),Bash(date:*)"
+            --allowedTools "Read,Edit,Write,Glob,Grep,Skill,TodoWrite,Bash(cmake:*),Bash(ctest:*),Bash(xvfb-run:*),Bash(clang-format-19:*),Bash(python3 scripts/check-source-text.py),Bash(git log:*),Bash(git diff:*),Bash(git status:*),Bash(git show:*),Bash(git ls-files:*),Bash(git grep:*),Bash(git blame:*),Bash(gh pr list:*),Bash(gh pr view:*),Bash(gh issue list:*),Bash(gh issue view:*),Bash(ls:*),Bash(find:*),Bash(cat:*),Bash(head:*),Bash(tail:*),Bash(wc:*),Bash(grep:*),Bash(mkdir:*),Bash(date:*)"
 
       # Claude's tools can still delete files: report a directory later steps need that is gone.
       # The transcript shows why a run stopped; anyone who can read the job log can download it.
