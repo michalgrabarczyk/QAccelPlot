@@ -132,6 +132,10 @@ Next to `src/` in `QAccelPlot/`: `qml/` (QML helper types such as `Plot` and
   lives in the top-level `src/QAccelPlot/internal/`.
 - Follow Qt's signal/slot naming: `fooChanged()` signal paired with
   `setFoo()` setter.
+- Give a public function that takes float data buffers an `F` suffix
+  (`setDataF()`, `postDataF()`, `setValuesF()`, `fromSamplesF()`); the
+  unsuffixed name takes doubles. Never tell float from double input by
+  overload alone.
 - Give every public C++ member a `/// \brief` documentation comment.
 - When defining a variable in `.cpp`, prefer `auto v = double{};` over
   `double v{};`.
@@ -177,7 +181,8 @@ Next to `src/` in `QAccelPlot/`: `qml/` (QML helper types such as `Plot` and
 - **Threading**: Never write directly to a `QQuickItem` from a worker thread.
   `setDataF(std::vector<float>&&, int)` moves the buffer immediately and must
   be called on the curve's thread (normally the UI thread); from a worker
-  thread, use `LineCurve::postData()`, which queues the handoff.
+  thread, use `LineCurve::postDataF()` (or `postData()` for doubles), which
+  queues the handoff.
 - **Data ranges**: Data setters do not scan for the data range. A series
   computes it when something reads it (`rescaleToData()`, an axis with
   `autoRescale`, `dataMin`/`dataMax`, a gradient with an unset bound). A series must
