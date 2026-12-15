@@ -140,12 +140,12 @@ QAccelPlot.Plot {
 
 ## Stream point data
 
-From a worker thread, hand over complete frames with `postData()`, which
-moves the buffers:
+From a worker thread, hand over complete frames with `postDataF()`, or
+`postData()` for doubles, which moves the buffers:
 
 ```cpp
 // Worker thread
-cloud->postData(std::move(xy), std::move(values), pointCount);
+cloud->postDataF(std::move(xy), std::move(values), pointCount);
 ```
 
 Post no faster than frames are presented; see

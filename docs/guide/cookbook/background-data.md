@@ -1,5 +1,5 @@
 ---
-description: "Produce QAccelPlot data on a background thread and safely hand off buffers to the UI thread using postData and one-batch patterns."
+description: "Produce QAccelPlot data on a background thread and safely hand off buffers to the UI thread using postDataF and one-batch patterns."
 ---
 
 <!--
@@ -14,7 +14,7 @@ completed buffers.
 
 ## Simplest handoff
 
-[`LineCurve::postData()`][post-data] can be called from any thread. It moves
+[`LineCurve::postDataF()`][post-data-f] can be called from any thread. It moves
 the buffer into a queued call that runs [`setDataF()`][set-data-f] on the
 curve's thread:
 
@@ -23,9 +23,11 @@ void Producer::publish(QAccelPlot::LineCurve* curve)
 {
     auto points = buildInterleavedPoints();
     const auto count = static_cast<int>(points.size() / 2);
-    curve->postData(std::move(points), count);
+    curve->postDataF(std::move(points), count);
 }
 ```
+
+For a double buffer, [`postData()`][post-data] runs `setData()` instead.
 
 ## One-batch handoff
 
@@ -51,5 +53,6 @@ only after profiling the simpler handoff.
 
 Complete source: [`examples/showcases/performance`](https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/showcases/performance)
 
-[post-data]: ../api/classQAccelPlot_1_1LineCurve.md#function-postdata-22
+[post-data-f]: ../api/classQAccelPlot_1_1LineCurve.md#function-postdataf
+[post-data]: ../api/classQAccelPlot_1_1LineCurve.md#function-postdata
 [set-data-f]: ../api/classQAccelPlot_1_1LineCurve.md#function-setdataf-26

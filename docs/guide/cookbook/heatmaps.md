@@ -199,7 +199,7 @@ heatmap->setValues(std::move(values), columns, rows);
 handoff; see [Background data production](background-data.md).
 
 The `PlotSeries` setters, such as `setDataF(std::move(values), count)` and
-`postData()`, take one value per cell and keep `columns`, so `count` must be
+`postDataF()`, take one value per cell and keep `columns`, so `count` must be
 a multiple of it. Setting `columns` keeps the values and recomputes `rows`.
 
 ## Limits

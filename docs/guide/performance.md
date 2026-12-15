@@ -25,7 +25,7 @@ workload that matches your application, for example in the
 | [`setData(std::vector<double>&&, count)`][set-data-moved] | C++ data is interleaved doubles | Moved, no copy |
 | [`setDataF(const float*, count)`][set-data-f-copy] | Interleaved floats stay caller-owned | One copy into a reusable buffer |
 | [`setDataF(std::vector<float>&&, count)`][set-data-f-moved] | Interleaved floats, on the curve's thread | Moved, no copy |
-| `postData()` with a [float][post-data] or [double][post-data-double] vector | A worker thread owns the completed buffer | Queues the moved-buffer handoff |
+| [`postDataF()`][post-data-f] or [`postData()`][post-data] with a float or double vector | A worker thread owns the completed buffer | Queues the moved-buffer handoff |
 
 Start with [`setDataF(std::vector<float>&&, count)`][set-data-f-moved] for large
 C++ data sets.
@@ -36,7 +36,7 @@ and rebase the GPU buffer so nearby values stay distinct. The `F` APIs store
 floats.
 
 The table shows `LineCurve`. Every series has `setData()`,
-`setDataF()`, and `postData()` overloads for its own record layout.
+`setDataF()`, `postData()`, and `postDataF()` overloads for its own record layout.
 
 A `LineCurve` builds its own vertex buffer. Updates with the same point count
 reuse it, and a growing point count writes vertices only for the added points.
@@ -79,7 +79,7 @@ valid, such as switching an axis to a logarithmic scale, discards them.
 ## Keep work off the UI thread
 
 Generate data on a worker thread and hand off only completed buffers, using
-[`postData()`][post-data] or a queued call. Never write to a `QQuickItem` from
+[`postDataF()`][post-data-f], [`postData()`][post-data], or a queued call. Never write to a `QQuickItem` from
 the worker. If producers are faster than the display, keep at most one pending
 batch; see [Background data production](cookbook/background-data.md).
 
@@ -186,7 +186,7 @@ lab reports:
 [append-data]: api/classQAccelPlot_1_1LineCurve.md#function-appenddata
 [rescale-to-data]: api/classQAccelPlot_1_1Axis.md#function-rescaletodata
 [auto-rescale]: api/classQAccelPlot_1_1Axis.md#property-autorescale-12
-[post-data]: api/classQAccelPlot_1_1LineCurve.md#function-postdata-22
-[post-data-double]: api/classQAccelPlot_1_1LineCurve.md#function-postdata-12
+[post-data-f]: api/classQAccelPlot_1_1LineCurve.md#function-postdataf
+[post-data]: api/classQAccelPlot_1_1LineCurve.md#function-postdata
 [data-min]: api/classQAccelPlot_1_1Axis.md#property-datamin-12
 [data-max]: api/classQAccelPlot_1_1Axis.md#property-datamax-12
