@@ -22,8 +22,9 @@ class PlotRectangleZoom : public QObject {
     QML_ANONYMOUS
     /// \brief Enables rectangle selection with the left mouse button. Default: false.
     ///
-    /// A selection zooms only the axes whose \c interactions include \c Interaction.Zoom. No selection starts
-    /// when no attached axis has it, and the press pans the plot instead.
+    /// A selection zooms only the axes whose \c interactions include \c Interaction.Zoom, and an aspect-locked
+    /// group only when all its axes do. No selection starts when no attached axis zooms, and the press pans the plot
+    /// instead.
     Q_PROPERTY(bool enabled READ enabled WRITE setEnabled NOTIFY enabledChanged)
     /// \brief Required Qt::KeyboardModifiers for starting selection. Default: Qt::ControlModifier.
     Q_PROPERTY(Qt::KeyboardModifiers modifiers READ modifiers WRITE setModifiers NOTIFY modifiersChanged)

@@ -2,6 +2,7 @@
 // SPDX-FileCopyrightText: 2026 Michal Grabarczyk
 // SPDX-License-Identifier: MIT
 //
+#include "QAccelPlot/PlotRectangleZoom.hpp"
 #include "QAccelPlot/PlotView.hpp"
 #include "QAccelPlot/axis/Axis.hpp"
 
@@ -230,6 +231,12 @@ private slots:
     void logScale_suspendsTheLockWithOneWarning();
     void linearAgain_appliesContain_data();
     void linearAgain_appliesContain();
+    void wheelOverLockedAxis_withoutZoomOnPartner_changesNeither();
+    void wheelInPlotArea_withoutZoomOnPartner_zoomsOnlyOtherAxes();
+    void wheel_withZoomOnEveryMember_zoomsTheGroupAndKeepsTheRatio();
+    void rectangleZoom_skipsGroupWithoutZoomOnAMember();
+    void doubleClick_rescalesAllowedAxisAndWidensItsPartner();
+    void pan_withoutPanOnPartner_movesOnlyTheAllowedAxis();
 };
 
 void TestAspectLock::defaults_noLock()
@@ -1104,6 +1111,145 @@ void TestAspectLock::linearAgain_appliesContain()
     QCOMPARE_NEAR(lockRatio(rig.plot, rig.yAxis, rig.xAxis), 1.0);
     toggleLogScale(logAxis, keyL);
     QCOMPARE(warnings.count(), 2);
+}
+
+void TestAspectLock::wheelOverLockedAxis_withoutZoomOnPartner_changesNeither()
+{
+    auto rig = WheelRig{};
+    rig.xAxis->setInteractions(QAccelPlot::Interaction::Pan | QAccelPlot::Interaction::Rescale);
+    const auto xMin = rig.xAxis->viewportMin();
+    const auto xMax = rig.xAxis->viewportMax();
+    const auto yMin = rig.yAxis->viewportMin();
+    const auto yMax = rig.yAxis->viewportMax();
+
+    wheel(rig.plot, overAxis(rig.yAxis, 0.5), -kWheelStep);
+    wheel(rig.plot, overAxis(rig.xAxis, 0.5), -kWheelStep);
+
+    QCOMPARE(rig.xAxis->viewportMin(), xMin);
+    QCOMPARE(rig.xAxis->viewportMax(), xMax);
+    QCOMPARE(rig.yAxis->viewportMin(), yMin);
+    QCOMPARE(rig.yAxis->viewportMax(), yMax);
+}
+
+void TestAspectLock::wheelInPlotArea_withoutZoomOnPartner_zoomsOnlyOtherAxes()
+{
+    auto rig = WheelRig{};
+    auto* x2Axis = rig.addAxis(&QAccelPlot::PlotView::setX2Axis);
+    x2Axis->setViewportRange(0.0, 10.0);
+    rig.xAxis->setInteractions(QAccelPlot::Interaction::Pan);
+    const auto xMin = rig.xAxis->viewportMin();
+    const auto xMax = rig.xAxis->viewportMax();
+    const auto yMin = rig.yAxis->viewportMin();
+    const auto yMax = rig.yAxis->viewportMax();
+
+    wheel(rig.plot, rig.plot.plotRect().center(), -kWheelStep);
+
+    QCOMPARE(rig.xAxis->viewportMin(), xMin);
+    QCOMPARE(rig.xAxis->viewportMax(), xMax);
+    QCOMPARE(rig.yAxis->viewportMin(), yMin);
+    QCOMPARE(rig.yAxis->viewportMax(), yMax);
+    QCOMPARE_NEAR(span(x2Axis), 10.0 / 0.9);
+}
+
+void TestAspectLock::wheel_withZoomOnEveryMember_zoomsTheGroupAndKeepsTheRatio()
+{
+    auto rig = WheelRig{};
+    rig.xAxis->setInteractions(QAccelPlot::Interaction::Zoom);
+    rig.yAxis->setInteractions(QAccelPlot::Interaction::Zoom);
+    const auto xSpan = span(rig.xAxis);
+    const auto ySpan = span(rig.yAxis);
+
+    wheel(rig.plot, overAxis(rig.yAxis, 0.5), -kWheelStep);
+
+    QCOMPARE_NEAR(span(rig.xAxis), xSpan / 0.9);
+    QCOMPARE_NEAR(span(rig.yAxis), ySpan / 0.9);
+    QCOMPARE_NEAR(lockRatio(rig.plot, rig.yAxis, rig.xAxis), 1.0);
+
+    wheel(rig.plot, rig.plot.plotRect().center(), kWheelStep);
+
+    QCOMPARE_NEAR(span(rig.xAxis), xSpan);
+    QCOMPARE_NEAR(span(rig.yAxis), ySpan);
+    QCOMPARE_NEAR(lockRatio(rig.plot, rig.yAxis, rig.xAxis), 1.0);
+}
+
+void TestAspectLock::rectangleZoom_skipsGroupWithoutZoomOnAMember()
+{
+    auto rig = LockRig{};
+    rig.plot.rectangleZoom()->setEnabled(true);
+    rig.xAxis->setViewportRange(0.0, 40.0);
+    rig.yAxis->setViewportRange(0.0, 20.0);
+    rig.yAxis->setAspectAxis(rig.xAxis);
+    rig.xAxis->setInteractions(QAccelPlot::Interaction::Pan | QAccelPlot::Interaction::Rescale);
+    // With no other axis that may zoom, nothing zooms.
+    QVERIFY(!rig.plot.zoomToRect(QRectF{0.0, 0.0, 100.0, 100.0}));
+
+    auto* x2Axis = rig.addAxis(&QAccelPlot::PlotView::setX2Axis);
+    x2Axis->setViewportRange(0.0, 40.0);
+
+    // Only x2Axis zooms, so a selection 2 px high meets the minimum size: no vertical axis zooms.
+    QVERIFY(rig.plot.zoomToRect(QRectF{100.0, 50.0, 100.0, 2.0}));
+    QCOMPARE_NEAR(x2Axis->viewportMin(), 10.0);
+    QCOMPARE_NEAR(x2Axis->viewportMax(), 20.0);
+
+    // The selection spans the full plot area height, which no axis zooms.
+    const auto from = QPointF{200.0, 50.0};
+    const auto to = QPointF{300.0, 52.0};
+    auto press = QMouseEvent{QEvent::MouseButtonPress, from, from, from, Qt::LeftButton, Qt::LeftButton, Qt::ControlModifier};
+    rig.plot.mousePressEvent(&press);
+    auto move = QMouseEvent{QEvent::MouseMove, to, to, to, Qt::NoButton, Qt::LeftButton, Qt::ControlModifier};
+    rig.plot.mouseMoveEvent(&move);
+    QCOMPARE(rig.plot.rectangleZoom()->selectionRect(), QRectF(200.0, 0.0, 100.0, 200.0));
+    auto release = QMouseEvent{QEvent::MouseButtonRelease, to, to, to, Qt::LeftButton, Qt::NoButton, Qt::ControlModifier};
+    rig.plot.mouseReleaseEvent(&release);
+
+    QCOMPARE_NEAR(x2Axis->viewportMin(), 15.0);
+    QCOMPARE_NEAR(x2Axis->viewportMax(), 17.5);
+    QCOMPARE(rig.xAxis->viewportMin(), 0.0);
+    QCOMPARE(rig.xAxis->viewportMax(), 40.0);
+    QCOMPARE(rig.yAxis->viewportMin(), 0.0);
+    QCOMPARE(rig.yAxis->viewportMax(), 20.0);
+}
+
+void TestAspectLock::doubleClick_rescalesAllowedAxisAndWidensItsPartner()
+{
+    auto rig = LockRig{};
+    rig.xAxis->setViewportRange(100.0, 104.0);
+    rig.yAxis->setViewportRange(100.0, 102.0);
+    rig.yAxis->setAspectAxis(rig.xAxis);
+    rig.xAxis->setDataRange(0.0, 10.0);
+    rig.yAxis->setDataRange(0.0, 10.0);
+    rig.xAxis->setInteractions(QAccelPlot::Interaction::Pan | QAccelPlot::Interaction::Zoom);
+    const QSignalSpy xSpy{rig.xAxis, &QAccelPlot::Axis::rangeChanged};
+    const QSignalSpy ySpy{rig.yAxis, &QAccelPlot::Axis::rangeChanged};
+
+    const auto pos = rig.plot.plotRect().center();
+    auto doubleClick = QMouseEvent{QEvent::MouseButtonDblClick, pos, pos, pos, Qt::LeftButton, Qt::LeftButton, Qt::NoModifier};
+    rig.plot.mouseDoubleClickEvent(&doubleClick);
+
+    // y fits its data; x keeps its center 102 and widens to the 20 units the ratio needs at 400 x 200 px.
+    QCOMPARE(xSpy.count(), 1);
+    QCOMPARE(ySpy.count(), 1);
+    QCOMPARE_NEAR(rig.yAxis->viewportMin(), 0.0);
+    QCOMPARE_NEAR(rig.yAxis->viewportMax(), 10.0);
+    QCOMPARE_NEAR(rig.xAxis->viewportMin(), 92.0);
+    QCOMPARE_NEAR(rig.xAxis->viewportMax(), 112.0);
+}
+
+void TestAspectLock::pan_withoutPanOnPartner_movesOnlyTheAllowedAxis()
+{
+    auto rig = WheelRig{};
+    rig.xAxis->setInteractions(QAccelPlot::Interaction::Zoom | QAccelPlot::Interaction::Rescale);
+    const auto rect = rig.plot.plotRect();
+    const auto xMin = rig.xAxis->viewportMin();
+    const auto xMax = rig.xAxis->viewportMax();
+    const auto ySpan = span(rig.yAxis);
+
+    drag(rig.plot, rect.center(), rect.center() + QPointF{50.0, 50.0});
+
+    QCOMPARE(rig.xAxis->viewportMin(), xMin);
+    QCOMPARE(rig.xAxis->viewportMax(), xMax);
+    QCOMPARE_NEAR(rig.yAxis->viewportMin(), 5.0);
+    QCOMPARE_NEAR(span(rig.yAxis), ySpan);
 }
 
 QTEST_MAIN(TestAspectLock)

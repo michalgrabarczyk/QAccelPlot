@@ -110,7 +110,9 @@ class Axis : public QQuickPaintedItem {
     /// so it changes no range on any axis; \c doubleClicked() is still emitted. Gestures in the plot area
     /// follow the same flags: a drag pans, the wheel and a rectangle selection zoom, and a double-click rescales
     /// only the attached axes that allow it. The flags are read on every event, so a change during a drag applies
-    /// at the next move.
+    /// at the next move. An axis locked through \c aspectAxis zooms with its group, and only when every axis in the
+    /// group has \c Interaction.Zoom; panning stays per axis. After a double-click rescales the axes that allow it,
+    /// the lock may widen any axis in the group, whatever its flags.
     /// Setting the viewport from code is not affected.
     Q_PROPERTY(InteractionNS::Interactions interactions READ interactions WRITE setInteractions NOTIFY interactionsChanged)
 

@@ -108,7 +108,8 @@ public:
     /// \brief Zooms the attached axes with \c Interaction.Zoom to an item-local pixel rectangle and returns whether
     /// it was applied.
     ///
-    /// Keeps the range of the other axes and returns false when no attached axis has \c Interaction.Zoom.
+    /// An aspect-locked group zooms only when every axis in it has \c Interaction.Zoom. Keeps the range of the other
+    /// axes and returns false when no attached axis zooms.
     /// Normalizes and clips the rectangle to plotRect; rejects selections smaller than rectangleZoom.minimumSize in an
     /// orientation that zooms, or ranges that are nonfinite, collapsed, or nonpositive on logarithmic axes. Does not
     /// require enabled. Axes with an aspect lock are widened around the center of the rectangle until the ratio holds,

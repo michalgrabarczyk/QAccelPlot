@@ -1384,8 +1384,13 @@ QAccelPlot.Plot {
   the full plot area in the other orientation. With no such axis, the
   selection gesture pans instead. [`zoomToRect()`][zoom-to-rect] also zooms
   only the axes with `Interaction.Zoom`.
+- An [aspect-locked](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/aspect-ratio/) group zooms as one unit, by the wheel
+  or a rectangle selection, only when every axis in it allows
+  `Interaction.Zoom`. Panning stays per axis. After a double-click rescales
+  the axes that allow it, the lock may widen any axis in the group.
 - Setting ranges from code ignores the flags: `viewportMin`, `viewportMax`,
-  `setViewportRange()`, `rescaleToData()`, `rescaleAllAxes()`, and `autoRescale` change every axis.
+  `setViewportRange()`, `rescaleToData()`, `rescaleAllAxes()`, `autoRescale`,
+  and the aspect lock's widening change every axis.
 - `ColorBar.interactions` takes the same flags but defaults to
   `Interaction.None`; see [Show a color bar](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/point-clouds/#show-a-color-bar).
 
@@ -1468,6 +1473,10 @@ the other axis is the wider one. To zoom from code, set both ranges.
 - Wheel zoom in the plot area zooms every axis around the cursor. A locked
   group zooms by the `zoomScaleFactor` of the axis it is locked to.
 - Panning, in the plot area or on an axis, moves each axis on its own.
+- With [`Axis.interactions`](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/multiple-axes/#limit-interactions-per-axis), a
+  locked group zooms only when every axis in it allows `Interaction.Zoom`. A
+  double-click rescales only the axes that allow `Interaction.Rescale`, and
+  contain may then widen the others.
 
 ## Log scales
 

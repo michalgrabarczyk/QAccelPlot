@@ -113,14 +113,27 @@ std::optional<RectangleAxisRange> rectangleAxisRange(Axis* axis, const QRectF& s
     return RectangleAxisRange{axis, Range{min, max}};
 }
 
-/// Returns the orientations in which at least one of \a axes allows Zoom.
-Qt::Orientations zoomOrientations(const QList<Axis*>& axes)
+/// Returns whether every axis of \a group allows Zoom, so that the group zooms as one unit.
+bool groupAllowsZoom(const Internal::AspectLockGroup& group)
+{
+    const auto axes = group.axes();
+    return std::all_of(axes.cbegin(), axes.cend(), [](const Axis* axis) { return axis->allows(Interaction::Zoom); });
+}
+
+/// Returns the axes among \a attached that zoom gestures change: those whose locked group allows Zoom on every axis.
+QList<Axis*> zoomableAxes(const QList<Axis*>& attached)
+{
+    auto zoomable = attached;
+    zoomable.removeIf([&attached](Axis* axis) { return !groupAllowsZoom(Internal::aspectLockGroupOf(attached, axis)); });
+    return zoomable;
+}
+
+/// Returns the orientations in which zoom gestures change at least one of the axes \a attached to one plot.
+Qt::Orientations zoomOrientations(const QList<Axis*>& attached)
 {
     auto orientations = Qt::Orientations{};
-    for (const auto* axis : axes) {
-        if (axis->allows(Interaction::Zoom)) {
-            orientations |= axis->orientation();
-        }
+    for (const auto* axis : zoomableAxes(attached)) {
+        orientations |= axis->orientation();
     }
     return orientations;
 }
@@ -240,10 +253,7 @@ bool PlotView::zoomToRect(const QRectF& rect)
         return false;
     }
     auto ranges = QList<RectangleAxisRange>{};
-    for (auto* axis : attachedAxes()) {
-        if (!axis->allows(Interaction::Zoom)) {
-            continue;
-        }
+    for (auto* axis : zoomableAxes(attachedAxes())) {
         const auto range = rectangleAxisRange(axis, selection, plotRect_);
         if (!range) {
             return false;
@@ -844,15 +854,17 @@ bool PlotView::tryZoomAxisAtPosition(Axis* axis, const QPointF& pos, const qreal
     if (!rect.contains(pos)) {
         return false;
     }
-    // An axis without Zoom keeps its range but still consumes the wheel, so it does not fall through to the plot-area zoom.
+    // A locked group zooms only when every axis in it allows Zoom. Otherwise the axis keeps its range but still
+    // consumes the wheel, so it does not fall through to the plot-area zoom.
+    const auto group = Internal::aspectLockGroupOf(attachedAxes(), axis);
+    if (!groupAllowsZoom(group)) {
+        return true;
+    }
     const auto ratio = (axis->orientation() == Qt::Horizontal) ? horizontalRatio(pos, rect) : verticalRatio(pos, rect);
     // The rest of the axis' locked group zooms by the same factor around its centers.
     const auto factor = wheelFactor(axis, wheelSteps);
     auto requests = QList<Internal::ViewportRequest>{};
-    for (auto* zoomed : Internal::aspectLockGroupOf(attachedAxes(), axis).axes()) {
-        if (!zoomed->allows(Interaction::Zoom)) {
-            continue;
-        }
+    for (auto* zoomed : group.axes()) {
         requests.append(zoomRequest(zoomed, factor, zoomed == axis ? ratio : kCenterRatio));
     }
     setViewportRanges(requests);
@@ -865,10 +877,7 @@ void PlotView::zoomPlotAreaAtPosition(const QPointF& pos, const qreal wheelSteps
     const auto yRatio = verticalRatio(pos, plotRect_);
     const auto axes = attachedAxes();
     auto requests = QList<Internal::ViewportRequest>{};
-    for (auto* axis : axes) {
-        if (!axis->allows(Interaction::Zoom)) {
-            continue;
-        }
+    for (auto* axis : zoomableAxes(axes)) {
         const auto factor = wheelFactor(Internal::aspectLockGroupOf(axes, axis).anchor, wheelSteps);
         requests.append(zoomRequest(axis, factor, axis->orientation() == Qt::Horizontal ? xRatio : yRatio));
     }
