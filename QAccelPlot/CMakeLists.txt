@@ -235,10 +235,17 @@ if(QACCELPLOT_INSTALL)
         INSTALL_DESTINATION "${CMAKE_INSTALL_LIBDIR}/cmake/QAccelPlot"
     )
 
+    # Before 1.0 each minor release may break the API (docs/guide/versioning.md).
+    if(PROJECT_VERSION_MAJOR EQUAL 0)
+        set(_qaccelplot_version_compat SameMinorVersion)
+    else()
+        set(_qaccelplot_version_compat SameMajorVersion)
+    endif()
+
     write_basic_package_version_file(
         "${CMAKE_CURRENT_BINARY_DIR}/QAccelPlotConfigVersion.cmake"
         VERSION     ${PROJECT_VERSION}
-        COMPATIBILITY SameMajorVersion
+        COMPATIBILITY ${_qaccelplot_version_compat}
     )
 
     install(FILES

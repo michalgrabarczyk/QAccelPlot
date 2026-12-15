@@ -63,6 +63,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `SelectionTool.model` recomputes its rows at most once per event-loop pass,
   on the next pass, instead of after every data update. `select()` and a
   finished gesture still fill the rows at once.
+- Before 1.0, an installed QAccelPlot satisfies `find_package(QAccelPlot 0.X)`
+  only for the same minor version, since each 0.x release may break the API.
 
 ### Fixed
 

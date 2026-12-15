@@ -14,11 +14,25 @@ releases under matching Git tags such as `v0.1.0`.
 
 ## Compatibility
 
-QAccelPlot follows [Semantic Versioning](https://semver.org/):
+QAccelPlot follows [Semantic Versioning](https://semver.org/), which treats
+major version 0 as initial development.
+
+Before 1.0:
+
+- Each release increments `MINOR` (`0.6.0`, `0.7.0`, ...) and may rename or
+  remove API. The changelog lists these changes under **Changed** and
+  **Removed**; read them before upgrading.
+- `PATCH` stays at zero. Fixes ship in the next minor release.
+
+From 1.0:
 
 - A patch release contains backward-compatible fixes.
 - A minor release adds backward-compatible functionality.
 - A major release may make breaking changes.
+
+An installed QAccelPlot package follows the same rule in `find_package()`.
+Before 1.0, `find_package(QAccelPlot 0.6)` accepts only 0.6; from 1.0, a
+request accepts any later release with the same major version.
 
 ## Changelog
 
@@ -37,7 +51,8 @@ FetchContent_Declare(
 )
 ```
 
-`main` holds unreleased work and may change without notice.
+`main` holds unreleased work and may change without notice. It reports the
+version of the next release, such as 0.7.0 before `v0.7.0` is tagged.
 
 ## Documentation versions
 
