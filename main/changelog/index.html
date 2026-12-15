@@ -2296,6 +2296,8 @@
 <li><code>SelectionTool.model</code> recomputes its rows at most once per event-loop pass,
   on the next pass, instead of after every data update. <code>select()</code> and a
   finished gesture still fill the rows at once.</li>
+<li>Before 1.0, an installed QAccelPlot satisfies <code>find_package(QAccelPlot 0.X)</code>
+  only for the same minor version, since each 0.x release may break the API.</li>
 </ul>
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
 <ul>

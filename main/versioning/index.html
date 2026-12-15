@@ -1634,12 +1634,24 @@ SPDX-License-Identifier: MIT
 <p>QAccelPlot uses release numbers in the form <code>MAJOR.MINOR.PATCH</code> and publishes
 releases under matching Git tags such as <code>v0.1.0</code>.</p>
 <h2 id="compatibility">Compatibility<a class="headerlink" href="#compatibility" title="Permanent link">&para;</a></h2>
-<p>QAccelPlot follows <a href="https://semver.org/">Semantic Versioning</a>:</p>
+<p>QAccelPlot follows <a href="https://semver.org/">Semantic Versioning</a>, which treats
+major version 0 as initial development.</p>
+<p>Before 1.0:</p>
+<ul>
+<li>Each release increments <code>MINOR</code> (<code>0.6.0</code>, <code>0.7.0</code>, ...) and may rename or
+  remove API. The changelog lists these changes under <strong>Changed</strong> and
+  <strong>Removed</strong>; read them before upgrading.</li>
+<li><code>PATCH</code> stays at zero. Fixes ship in the next minor release.</li>
+</ul>
+<p>From 1.0:</p>
 <ul>
 <li>A patch release contains backward-compatible fixes.</li>
 <li>A minor release adds backward-compatible functionality.</li>
 <li>A major release may make breaking changes.</li>
 </ul>
+<p>An installed QAccelPlot package follows the same rule in <code>find_package()</code>.
+Before 1.0, <code>find_package(QAccelPlot 0.6)</code> accepts only 0.6; from 1.0, a
+request accepts any later release with the same major version.</p>
 <h2 id="changelog">Changelog<a class="headerlink" href="#changelog" title="Permanent link">&para;</a></h2>
 <p>The changelog has one dated section per release. Changes not yet released are
 under <code>[Unreleased]</code>.</p>
@@ -1651,7 +1663,8 @@ under <code>[Unreleased]</code>.</p>
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="s">GIT_TAG</span><span class="w"> </span><span class="s">v0.6.0</span>
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="p">)</span>
 </code></pre></div>
-<p><code>main</code> holds unreleased work and may change without notice.</p>
+<p><code>main</code> holds unreleased work and may change without notice. It reports the
+version of the next release, such as 0.7.0 before <code>v0.7.0</code> is tagged.</p>
 <h2 id="documentation-versions">Documentation versions<a class="headerlink" href="#documentation-versions" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
