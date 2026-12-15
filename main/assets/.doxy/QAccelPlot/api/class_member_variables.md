@@ -200,6 +200,7 @@
 * **destroyedConnections\_** ([**QAccelPlot::TransitionRunner**](classQAccelPlot_1_1TransitionRunner.md))
 * **dimension** ([**QAccelPlot::Axis::DataRangeSource**](structQAccelPlot_1_1Axis_1_1DataRangeSource.md))
 * **done** ([**QAccelPlot::Internal::InspectionCache::Job**](structQAccelPlot_1_1Internal_1_1InspectionCache_1_1Job.md))
+* **dataRevision** ([**QAccelPlot::PlotInspector::PinnedDataPoint**](structQAccelPlot_1_1PlotInspector_1_1PinnedDataPoint.md))
 
 
 ## e
@@ -332,7 +333,7 @@
 * **intensity** ([**QAccelPlot::Internal::GlowStyle**](structQAccelPlot_1_1Internal_1_1GlowStyle.md))
 * **image** ([**QAccelPlot::Internal::GrabSize**](structQAccelPlot_1_1Internal_1_1GrabSize.md))
 * **index\_** ([**QAccelPlot::Internal::InspectionCache**](classQAccelPlot_1_1Internal_1_1InspectionCache.md))
-* **index** ([**QAccelPlot::Internal::InspectionHit**](structQAccelPlot_1_1Internal_1_1InspectionHit.md), [**QAccelPlot::Internal::InspectionIndex::Point**](structQAccelPlot_1_1Internal_1_1InspectionIndex_1_1Point.md), [**QAccelPlot::PlotSeries::DataUpdate**](structQAccelPlot_1_1PlotSeries_1_1DataUpdate.md), [**QAccelPlot::Internal::InspectionCache::Job**](structQAccelPlot_1_1Internal_1_1InspectionCache_1_1Job.md))
+* **index** ([**QAccelPlot::Internal::InspectionHit**](structQAccelPlot_1_1Internal_1_1InspectionHit.md), [**QAccelPlot::Internal::InspectionIndex::Point**](structQAccelPlot_1_1Internal_1_1InspectionIndex_1_1Point.md), [**QAccelPlot::PlotSeries::DataUpdate**](structQAccelPlot_1_1PlotSeries_1_1DataUpdate.md), [**QAccelPlot::Internal::InspectionCache::Job**](structQAccelPlot_1_1Internal_1_1InspectionCache_1_1Job.md), [**QAccelPlot::PlotInspector::PinnedDataPoint**](structQAccelPlot_1_1PlotInspector_1_1PinnedDataPoint.md))
 * **itemCount** ([**QAccelPlot::Internal::ItemTrail**](structQAccelPlot_1_1Internal_1_1ItemTrail.md))
 * **included\_** ([**QAccelPlot::PlotInspector**](classQAccelPlot_1_1PlotInspector.md))
 * **interpolate\_** ([**QAccelPlot::PlotInspector**](classQAccelPlot_1_1PlotInspector.md))
@@ -528,6 +529,7 @@
 * **packed** ([**QAccelPlot::LineVertex**](structQAccelPlot_1_1LineVertex.md))
 * **plot\_** ([**QAccelPlot::PlotExporter**](classQAccelPlot_1_1PlotExporter.md), [**QAccelPlot::PlotInspector**](classQAccelPlot_1_1PlotInspector.md), [**QAccelPlot::SelectionTool**](classQAccelPlot_1_1SelectionTool.md))
 * **pending\_** ([**QAccelPlot::PlotInspector**](classQAccelPlot_1_1PlotInspector.md), [**QAccelPlot::TransitionRunner**](classQAccelPlot_1_1TransitionRunner.md))
+* **pinnedDataPoint\_** ([**QAccelPlot::PlotInspector**](classQAccelPlot_1_1PlotInspector.md))
 * **pinnedXInPixels\_** ([**QAccelPlot::PlotInspector**](classQAccelPlot_1_1PlotInspector.md))
 * **pinnedX\_** ([**QAccelPlot::PlotInspector**](classQAccelPlot_1_1PlotInspector.md))
 * **pinnedYInPixels\_** ([**QAccelPlot::PlotInspector**](classQAccelPlot_1_1PlotInspector.md))
@@ -630,7 +632,7 @@
 * **subGridNode\_** ([**QAccelPlot::GridNode**](classQAccelPlot_1_1GridNode.md))
 * **splitValues** ([**QAccelPlot::HeatmapMaterial**](classQAccelPlot_1_1HeatmapMaterial.md), [**QAccelPlot::Internal::SplitPrecisionUniforms**](structQAccelPlot_1_1Internal_1_1SplitPrecisionUniforms.md), [**QAccelPlot::PointCloudMaterial**](classQAccelPlot_1_1PointCloudMaterial.md))
 * **status** ([**QAccelPlot::InspectionBracket**](structQAccelPlot_1_1InspectionBracket.md), [**QAccelPlot::InspectionDataPoint**](structQAccelPlot_1_1InspectionDataPoint.md), [**QAccelPlot::InspectionPage**](structQAccelPlot_1_1InspectionPage.md), [**QAccelPlot::InspectionRecord**](structQAccelPlot_1_1InspectionRecord.md), [**QAccelPlot::InspectionSummary**](structQAccelPlot_1_1InspectionSummary.md))
-* **series** ([**QAccelPlot::InspectionRow**](structQAccelPlot_1_1InspectionRow.md), [**QAccelPlot::Axis::DataRangeSource**](structQAccelPlot_1_1Axis_1_1DataRangeSource.md), [**QAccelPlot::LegendModel::Row**](structQAccelPlot_1_1LegendModel_1_1Row.md))
+* **series** ([**QAccelPlot::InspectionRow**](structQAccelPlot_1_1InspectionRow.md), [**QAccelPlot::Axis::DataRangeSource**](structQAccelPlot_1_1Axis_1_1DataRangeSource.md), [**QAccelPlot::LegendModel::Row**](structQAccelPlot_1_1LegendModel_1_1Row.md), [**QAccelPlot::PlotInspector::PinnedDataPoint**](structQAccelPlot_1_1PlotInspector_1_1PinnedDataPoint.md))
 * **summary** ([**QAccelPlot::InspectionRow**](structQAccelPlot_1_1InspectionRow.md), [**QAccelPlot::Internal::InspectionIndex::Node**](structQAccelPlot_1_1Internal_1_1InspectionIndex_1_1Node.md))
 * **seriesName\_** ([**QAccelPlot::Internal::CategoryList**](classQAccelPlot_1_1Internal_1_1CategoryList.md))
 * **starts\_** ([**QAccelPlot::Internal::FrontStarts**](classQAccelPlot_1_1Internal_1_1FrontStarts.md), [**QAccelPlot::Internal::ItemClock**](classQAccelPlot_1_1Internal_1_1ItemClock.md))

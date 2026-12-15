@@ -140,6 +140,7 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
 * **struct** [**QAccelPlot::Internal::SourceInspection::Block**](structQAccelPlot_1_1Internal_1_1SourceInspection_1_1Block.md) 
 * **struct** [**QAccelPlot::LegendModel::Row**](structQAccelPlot_1_1LegendModel_1_1Row.md) 
 * **struct** [**QAccelPlot::LineCurveLineRenderer::FillSampleCache**](structQAccelPlot_1_1LineCurveLineRenderer_1_1FillSampleCache.md) 
+* **struct** [**QAccelPlot::PlotInspector::PinnedDataPoint**](structQAccelPlot_1_1PlotInspector_1_1PinnedDataPoint.md) 
 * **struct** [**QAccelPlot::PointCloud::HoverQuery**](structQAccelPlot_1_1PointCloud_1_1HoverQuery.md) _A hover query in the spatial index's coordinates. With the data, it decides the answer._ 
 * **struct** [**QAccelPlot::PointCloud::Points**](structQAccelPlot_1_1PointCloud_1_1Points.md) _Points of_ `stride` _doubles each: (x, y), or (x, y, value)._
 * **struct** [**QAccelPlot::PointSpatialIndex::IndexedPoint**](structQAccelPlot_1_1PointSpatialIndex_1_1IndexedPoint.md) 

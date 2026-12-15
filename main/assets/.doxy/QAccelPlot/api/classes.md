@@ -338,6 +338,7 @@
 ([**QAccelPlot::AxisTickPainter**](classQAccelPlot_1_1AxisTickPainter.md))
 * [**Params**](structQAccelPlot_1_1AxisTickPainter_1_1Params.md)
 ([**QAccelPlot::AxisTickPainter**](classQAccelPlot_1_1AxisTickPainter.md))
+* [**PinnedDataPoint**](structQAccelPlot_1_1PlotInspector_1_1PinnedDataPoint.md)
 * [**PixelBox**](structQAccelPlot_1_1CandlestickSeries_1_1PixelBox.md)
 * [**PlotDragRect**](classQAccelPlot_1_1PlotDragRect.md)
 ([**QAccelPlot**](namespaceQAccelPlot.md))

@@ -2767,6 +2767,11 @@
     <member refid="structQAccelPlot_1_1AxisTickPainter_1_1Params_1a268c77662a3f1abf15c1344f546276c5" kind="variable"><name>clampEdgeLabels</name></member>
     <member refid="structQAccelPlot_1_1AxisTickPainter_1_1Params_1a55da5f11220dbbc111e56bc1f20ec17b" kind="variable"><name>labelOverflow</name></member>
   </compound>
+  <compound refid="structQAccelPlot_1_1PlotInspector_1_1PinnedDataPoint" kind="struct"><name>QAccelPlot::PlotInspector::PinnedDataPoint</name>
+    <member refid="structQAccelPlot_1_1PlotInspector_1_1PinnedDataPoint_1abd5f4918f08c4ca8dc3c7797af331b78" kind="variable"><name>series</name></member>
+    <member refid="structQAccelPlot_1_1PlotInspector_1_1PinnedDataPoint_1a204dc9d1c70c93c77c63e4c7208d7327" kind="variable"><name>index</name></member>
+    <member refid="structQAccelPlot_1_1PlotInspector_1_1PinnedDataPoint_1ae7a730d868355d12168e1d278d141e7c" kind="variable"><name>dataRevision</name></member>
+  </compound>
   <compound refid="structQAccelPlot_1_1CandlestickSeries_1_1PixelBox" kind="struct"><name>QAccelPlot::CandlestickSeries::PixelBox</name>
     <member refid="structQAccelPlot_1_1CandlestickSeries_1_1PixelBox_1a9485db9eb2a73513ecad0f8bcfb7efea" kind="variable"><name>left</name></member>
     <member refid="structQAccelPlot_1_1CandlestickSeries_1_1PixelBox_1a3ec5b8170866feae9d52b4e47591da18" kind="variable"><name>right</name></member>
@@ -2900,6 +2905,7 @@
     <member refid="classQAccelPlot_1_1PlotInspector_1ad46c27f6446bd717cb965f940e074ac0" kind="variable"><name>pinnedY_</name></member>
     <member refid="classQAccelPlot_1_1PlotInspector_1ac47c318d7c7dd31dcad42c32f1efbb8a" kind="variable"><name>pinnedXInPixels_</name></member>
     <member refid="classQAccelPlot_1_1PlotInspector_1acd611e65e239d538a85a4fa8961930e0" kind="variable"><name>pinnedYInPixels_</name></member>
+    <member refid="classQAccelPlot_1_1PlotInspector_1a4946224a75105c999d002b5eb214ef7a" kind="variable"><name>pinnedDataPoint_</name></member>
     <member refid="classQAccelPlot_1_1PlotInspector_1a22d3b039c0b76678a2059f62361d7d99" kind="variable"><name>cursorXText_</name></member>
     <member refid="classQAccelPlot_1_1PlotInspector_1a29c11b60ed7f43dd3e44a6b6218d6771" kind="variable"><name>cursorYText_</name></member>
     <member refid="classQAccelPlot_1_1PlotInspector_1aa7e7470ce45c6e8cb17046413d1997e9" kind="variable"><name>validCount_</name></member>
@@ -2972,7 +2978,7 @@
     <member refid="classQAccelPlot_1_1PlotInspector_1a514b3aee07202bd4e01fe45f93761fac" kind="function"><name>pinnedPixel</name></member>
     <member refid="classQAccelPlot_1_1PlotInspector_1a7ffa20c62e4c58138eed724941490fe5" kind="function"><name>activeCursor</name></member>
     <member refid="classQAccelPlot_1_1PlotInspector_1a3345ef3db8fbe96f1766f6144e3793ab" kind="function"><name>effectiveMode</name></member>
-    <member refid="classQAccelPlot_1_1PlotInspector_1a6e93449a8ea17040c3de60ba57fe5196" kind="function"><name>lowerNeighborIndex</name></member>
+    <member refid="classQAccelPlot_1_1PlotInspector_1accf0d9f584b0d71ebccf59df9f1d748c" kind="function"><name>firstStepIndex</name></member>
     <member refid="classQAccelPlot_1_1PlotInspector_1aecc195716a3ae7f199d1cf0dab218134" kind="function"><name>inspect</name></member>
     <member refid="classQAccelPlot_1_1PlotInspector_1ae5ec2dfb1769bd5a9978c0e56f95e05b" kind="function"><name>queryRows</name></member>
     <member refid="classQAccelPlot_1_1PlotInspector_1a7de00794b2eac0eaa3c0d89c56380bce" kind="function"><name>matchDataPoint</name></member>
