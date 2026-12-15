@@ -1652,6 +1652,11 @@ major version 0 as initial development.</p>
 <p>An installed QAccelPlot package follows the same rule in <code>find_package()</code>.
 Before 1.0, <code>find_package(QAccelPlot 0.6)</code> accepts only 0.6; from 1.0, a
 request accepts any later release with the same major version.</p>
+<p>The compatibility promise covers the QML types and the C++ API in namespace
+<code>QAccelPlot</code>. Namespace <code>QAccelPlot::Internal</code> and the headers under
+<code>internal/</code>, <code>materials/</code>, and <code>renderers/</code> are implementation details. Some
+are installed because public headers include them. Code that uses them
+directly may need changes in any release.</p>
 <h2 id="changelog">Changelog<a class="headerlink" href="#changelog" title="Permanent link">&para;</a></h2>
 <p>The changelog has one dated section per release. Changes not yet released are
 under <code>[Unreleased]</code>.</p>
