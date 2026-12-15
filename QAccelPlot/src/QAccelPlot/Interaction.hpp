@@ -23,11 +23,11 @@ QML_NAMED_ELEMENT(Interaction)
 ///
 /// Combine values with \c | and \c & ~, for example <tt>Interaction.All & ~Interaction.Rescale</tt>.
 enum class Interaction {
-    None = 0x0,    ///< \brief No gesture.
-    Pan = 0x1,     ///< \brief Dragging moves the range.
-    Zoom = 0x2,    ///< \brief The mouse wheel zooms the range.
-    Rescale = 0x4, ///< \brief A double-click fits the range to the data.
-    All = 0x7,     ///< \brief Every gesture: \c Pan, \c Zoom, and \c Rescale.
+    None = 0x0,                 ///< \brief No gesture.
+    Pan = 0x1,                  ///< \brief Dragging moves the range.
+    Zoom = 0x2,                 ///< \brief The mouse wheel zooms the range.
+    Rescale = 0x4,              ///< \brief A double-click fits the range to the data.
+    All = Pan | Zoom | Rescale, ///< \brief Every gesture: \c Pan, \c Zoom, and \c Rescale.
 };
 Q_DECLARE_FLAGS(Interactions, Interaction)
 Q_FLAG_NS(Interactions)
