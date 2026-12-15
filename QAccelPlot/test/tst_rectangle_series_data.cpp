@@ -280,8 +280,8 @@ void RectangleSeriesDataTest::postedFloatDataIsAppliedFromWorkerThread()
 {
     auto rectangles = RectangleSeries{};
     auto worker = std::thread{[&rectangles]() {
-        rectangles.postData(std::vector<float>{1.0f, 2.0f, 3.0f, 4.0f}, 1);
-        rectangles.postData(std::vector<float>{5.0f, 6.0f, 7.0f, 8.0f, 9.0f, 10.0f, 11.0f, 12.0f}, std::vector<int>{4, 5}, 2);
+        rectangles.postDataF(std::vector<float>{1.0f, 2.0f, 3.0f, 4.0f}, 1);
+        rectangles.postDataF(std::vector<float>{5.0f, 6.0f, 7.0f, 8.0f, 9.0f, 10.0f, 11.0f, 12.0f}, std::vector<int>{4, 5}, 2);
     }};
     worker.join();
 

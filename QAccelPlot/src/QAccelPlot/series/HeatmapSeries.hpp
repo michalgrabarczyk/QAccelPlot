@@ -52,8 +52,8 @@ class HeatmapMaterial;
 /// next changes. Double input (\c setValues(), \c postValues(), \c setData(), and QML
 /// \c setValues()) is stored as doubles and read back exactly by \c valueAt(), \c dataValueMin,
 /// \c dataValueMax, and inspection. Float input (\c setValuesF(), \c postValuesF(), and
-/// \c setDataF()) is stored as floats. \c postValues(), \c postValuesF(), and \c postData() may
-/// be called from any thread.
+/// \c setDataF()) is stored as floats. \c postValues(), \c postValuesF(), \c postData(), and
+/// \c postDataF() may be called from any thread.
 ///
 /// \par Precision
 /// Double values map onto the colormap as split-precision values, a float high part plus a float

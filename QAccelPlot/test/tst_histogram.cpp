@@ -13,6 +13,7 @@
 #include <functional>
 #include <limits>
 #include <random>
+#include <type_traits>
 #include <vector>
 
 using BinBuilder = int (*)(int);
@@ -52,13 +53,21 @@ constexpr auto kMaximumBinCount = 1'000'000;
 template <typename Sample> int binsSpanningSamples(const int binCount)
 {
     const auto samples = std::vector<Sample>{Sample{1}, Sample{2}};
-    return Histogram::fromSamples(samples.data(), samples.size(), binCount).binCount();
+    if constexpr (std::is_same_v<Sample, float>) {
+        return Histogram::fromSamplesF(samples.data(), samples.size(), binCount).binCount();
+    } else {
+        return Histogram::fromSamples(samples.data(), samples.size(), binCount).binCount();
+    }
 }
 
 template <typename Sample> int binsInRange(const int binCount)
 {
     const auto samples = std::vector<Sample>{Sample{1}, Sample{2}};
-    return Histogram::fromSamples(samples.data(), samples.size(), binCount, 0.0, 4.0).binCount();
+    if constexpr (std::is_same_v<Sample, float>) {
+        return Histogram::fromSamplesF(samples.data(), samples.size(), binCount, 0.0, 4.0).binCount();
+    } else {
+        return Histogram::fromSamples(samples.data(), samples.size(), binCount, 0.0, 4.0).binCount();
+    }
 }
 
 int binsBetween(const std::vector<double>& edges)
@@ -300,10 +309,10 @@ void HistogramTest::floatSamplesMatchDoubleSamples()
     const auto doubles = Values{0.25, 0.5, 1.5, 2.75, 3.0, kNaN};
     const auto floats = std::vector<float>(doubles.cbegin(), doubles.cend());
 
-    QCOMPARE(Histogram::fromSamples(floats.data(), floats.size(), 3).values(), Histogram::fromSamples(doubles.data(), doubles.size(), 3).values());
-    QCOMPARE(Histogram::fromSamples(floats.data(), floats.size(), 3, 0.0, 3.0).values(),
+    QCOMPARE(Histogram::fromSamplesF(floats.data(), floats.size(), 3).values(), Histogram::fromSamples(doubles.data(), doubles.size(), 3).values());
+    QCOMPARE(Histogram::fromSamplesF(floats.data(), floats.size(), 3, 0.0, 3.0).values(),
         Histogram::fromSamples(doubles.data(), doubles.size(), 3, 0.0, 3.0).values());
-    QCOMPARE(Histogram::fromSamples(floats.data(), floats.size(), Values{0.0, 0.5, 3.0}).values(), histogramOf(doubles, {0.0, 0.5, 3.0}).values());
+    QCOMPARE(Histogram::fromSamplesF(floats.data(), floats.size(), Values{0.0, 0.5, 3.0}).values(), histogramOf(doubles, {0.0, 0.5, 3.0}).values());
 }
 
 void HistogramTest::unevenEdgesAreNotUniform()
@@ -340,7 +349,7 @@ void HistogramTest::invalidArgumentsGiveAnEmptyHistogram()
     expectWarning("Histogram received a null sample pointer for 2 samples");
     QCOMPARE(Histogram::fromSamples(static_cast<const double*>(nullptr), 2, 4).binCount(), 0);
     expectWarning("Histogram received a null sample pointer for 2 samples");
-    QCOMPARE(Histogram::fromSamples(static_cast<const float*>(nullptr), 2, Values{0.0, 1.0}).binCount(), 0);
+    QCOMPARE(Histogram::fromSamplesF(static_cast<const float*>(nullptr), 2, Values{0.0, 1.0}).binCount(), 0);
 
     for (const auto& edges : {Values{}, Values{1.0}, Values{0.0, 2.0, 1.0}, Values{0.0, 1.0, 1.0}, Values{0.0, kNaN, 2.0}, Values{0.0, kInf}}) {
         expectWarning("Histogram needs at least two finite, strictly increasing edges");

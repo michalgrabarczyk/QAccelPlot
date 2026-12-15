@@ -32,7 +32,7 @@ namespace QAccelPlot {
 ///
 /// The \c setData() overloads retain double-precision coordinates, including large timestamp values.
 /// Methods whose names end in \c F store interleaved float XY pairs <tt>[x0, y0, x1, y1, …]</tt>.
-/// For maximum throughput prefer \c setDataF(std::vector<float>&&, int) or \c postData(std::vector<float>&&, int), which move
+/// For maximum throughput prefer \c setDataF(std::vector<float>&&, int) or \c postDataF(std::vector<float>&&, int), which move
 /// an already-interleaved float buffer with zero allocation and no type conversion. \c postData(std::vector<double>&&, int)
 /// hands off a double-precision buffer from a worker thread instead.
 /// The curve is rendered on the Qt Scene Graph render thread using GPU-side data textures, making it suitable
@@ -158,6 +158,7 @@ public:
     /// \brief Sets data from separate X and Y vectors. If sizes don't match, the shorter length is used.
     void setData(const std::vector<double>& xs, const std::vector<double>& ys);
     using PlotSeries::postData;
+    using PlotSeries::postDataF;
     using PlotSeries::setData;
     using PlotSeries::setDataF;
     /// \brief Removes all data points from the curve.

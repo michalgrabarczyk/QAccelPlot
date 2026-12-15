@@ -202,7 +202,7 @@ void SeriesDataPointsTest::postedDataIsAppliedFromWorkerThread()
 
     auto worker = std::thread{[&plotSeries, stride]() {
         plotSeries->postData(makeValues<double>(2, stride), 2);
-        plotSeries->postData(makeValues<float>(3, stride), 3);
+        plotSeries->postDataF(makeValues<float>(3, stride), 3);
     }};
     worker.join();
 

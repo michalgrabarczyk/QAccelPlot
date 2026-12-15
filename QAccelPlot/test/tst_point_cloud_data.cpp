@@ -396,8 +396,8 @@ void PointCloudDataTest::postDataIsAppliedFromWorkerThread()
 {
     auto cloud = PointCloud{};
     auto worker = std::thread{[&cloud]() {
-        cloud.postData(std::vector<float>{1.0f, 2.0f, 3.0f, 4.0f}, std::vector<float>{0.1f, 0.2f}, 2);
-        cloud.postData(std::vector<float>{5.0f, 6.0f, 7.0f, 8.0f, 9.0f, 10.0f}, 3);
+        cloud.postDataF(std::vector<float>{1.0f, 2.0f, 3.0f, 4.0f}, std::vector<float>{0.1f, 0.2f}, 2);
+        cloud.postDataF(std::vector<float>{5.0f, 6.0f, 7.0f, 8.0f, 9.0f, 10.0f}, 3);
     }};
     worker.join();
 

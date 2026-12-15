@@ -176,18 +176,18 @@ Histogram Histogram::fromSamples(const double* samples, const std::size_t sample
     return binned(samples, sampleCount, std::move(edges));
 }
 
-Histogram Histogram::fromSamples(const float* samples, const std::size_t sampleCount, const int binCount)
+Histogram Histogram::fromSamplesF(const float* samples, const std::size_t sampleCount, const int binCount)
 {
     return spanning(samples, sampleCount, binCount);
 }
 
-Histogram Histogram::fromSamples(const float* samples, const std::size_t sampleCount, const int binCount, const double min, const double max)
+Histogram Histogram::fromSamplesF(const float* samples, const std::size_t sampleCount, const int binCount, const double min, const double max)
 {
     auto edges = linearEdges(min, max, binCount);
     return edges.empty() ? Histogram{} : binned(samples, sampleCount, std::move(edges));
 }
 
-Histogram Histogram::fromSamples(const float* samples, const std::size_t sampleCount, std::vector<double> edges)
+Histogram Histogram::fromSamplesF(const float* samples, const std::size_t sampleCount, std::vector<double> edges)
 {
     return binned(samples, sampleCount, std::move(edges));
 }

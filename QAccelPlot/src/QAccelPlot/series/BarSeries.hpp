@@ -238,6 +238,7 @@ public:
     void setDataF(std::vector<float>&& data, std::vector<int>&& categories, int barCount);
 
     using PlotSeries::postData;
+    using PlotSeries::postDataF;
     using PlotSeries::setData;
     using PlotSeries::setDataF;
 
@@ -245,7 +246,7 @@ public:
     void postData(std::vector<double>&& data, std::vector<int>&& categories, int barCount);
 
     /// \brief Thread-safe: queues \c setDataF(\a data, \a categories, \a barCount) to the item's thread.
-    void postData(std::vector<float>&& data, std::vector<int>&& categories, int barCount);
+    void postDataF(std::vector<float>&& data, std::vector<int>&& categories, int barCount);
 
     /// \brief Moves ranged bars into the series: \a data holds \a barCount × 3 doubles (from, to, value). Clears categories.
     void setRangedData(std::vector<double>&& data, int barCount);

@@ -41,8 +41,8 @@ struct LegendEntry;
 /// backed by the series' data points. Concrete series define their data point layout, rendering,
 /// and hit testing.
 ///
-/// \c setData(), \c setDataF(), and \c postData() take interleaved values, one data point after
-/// another, in the layout of the series:
+/// \c setData(), \c setDataF(), \c postData(), and \c postDataF() take interleaved values, one data
+/// point after another, in the layout of the series:
 ///
 /// | Series               | Data point                    | Values |
 /// | -------------------- | ----------------------------- | ------ |
@@ -210,7 +210,7 @@ public:
     /// \brief Queues a moved double buffer for assignment on the series' thread.
     void postData(std::vector<double>&& data, int count);
     /// \brief Queues a moved float buffer for assignment on the series' thread.
-    void postData(std::vector<float>&& data, int count);
+    void postDataF(std::vector<float>&& data, int count);
     /// \brief Removes all data points from the series.
     virtual void clearData();
 

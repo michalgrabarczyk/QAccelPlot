@@ -262,7 +262,7 @@ public:
         }
         auto worker = std::thread{[this, phase] {
             for (auto* series : series_) {
-                series->postData(records(kind_.layout, recordCount_, phase), recordCount_);
+                series->postDataF(records(kind_.layout, recordCount_, phase), recordCount_);
             }
         }};
         worker.join();

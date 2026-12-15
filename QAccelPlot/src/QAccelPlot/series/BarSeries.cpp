@@ -354,7 +354,7 @@ void BarSeries::postData(std::vector<double>&& data, std::vector<int>&& categori
         Qt::QueuedConnection);
 }
 
-void BarSeries::postData(std::vector<float>&& data, std::vector<int>&& categories, const int barCount)
+void BarSeries::postDataF(std::vector<float>&& data, std::vector<int>&& categories, const int barCount)
 {
     QMetaObject::invokeMethod(
         this,
