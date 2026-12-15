@@ -100,7 +100,8 @@ jobs:
           -L '^unit-test$'
 
   # Installs the library, then builds and runs QAccelPlot/test/consumer twice: against the
-  # installed package, and against the checkout through add_subdirectory.
+  # installed package, where it also compiles every installed header on its own, and against
+  # the checkout through add_subdirectory.
   package:
     name: Package / Qt ${{ matrix.qt_version }} / ${{ matrix.os_name }}
     if: github.event_name != 'push'
