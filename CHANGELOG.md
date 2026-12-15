@@ -84,6 +84,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - A double-click, `rescaleAllAxes()`, `rescaleToData()`, or `autoRescale`
   keeps the viewport of an axis with no data instead of resetting it to
   [0, 1].
+- `PlotInspector.stepCursor()` moves one data point per step with
+  `interpolate` on and across data points that share an X or Y.
 - `GradientFill` and `GradientStroke` give one data value one color between
   points on a log axis.
 - `LineCurve`, `PointCloud`, and `ErrorBarSeries` ignore a NaN or infinite

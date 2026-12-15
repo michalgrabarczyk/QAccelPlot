@@ -111,6 +111,9 @@ private slots:
     void rows();
     void matching();
     void steppingFromHeldValues();
+    void steppingInterpolated();
+    void steppingAcrossSharedX();
+    void steppingAcrossSharedY();
     void matchingByY();
     void summariesAndFilters();
     void notifications();
@@ -238,6 +241,102 @@ void TestPlotInspector::steppingFromHeldValues()
     QCOMPARE(indexAfterStep(-1), 0);
     QCOMPARE(indexAfterStep(1), 1);
     QCOMPARE(indexAfterStep(2), 2);
+}
+
+void TestPlotInspector::steppingInterpolated()
+{
+    auto rig = PlotRig{0, 10, 0, 10};
+    rig.addCurve({1, 1, 2, 5, 3, 2, 4, 7, 5, 3, 6, 6});
+    QTRY_COMPARE(rig.plot.series().size(), 1);
+    auto inspector = PlotInspector{};
+    inspector.setPlot(&rig.plot);
+    inspector.setMode(PlotInspector::NearestX);
+    inspector.setInterpolate(true);
+    inspector.setFollowPointer(false);
+    inspector.setCursorX(4);
+    inspector.setCursorY(5);
+    inspector.refresh();
+    const auto step = [&](const int steps) {
+        inspector.stepCursor(steps);
+        return inspector.cursorX();
+    };
+
+    // Each step lands on the next data point, although the cursor then sits on a data point an interpolated row brackets.
+    QCOMPARE(step(-1), 3.0);
+    QCOMPARE(step(-1), 2.0);
+    QCOMPARE(step(-1), 1.0);
+    QCOMPARE(step(1), 2.0);
+    QCOMPARE(step(1), 3.0);
+    QCOMPARE(step(1), 4.0);
+    QCOMPARE(step(1), 5.0);
+    QCOMPARE(step(1), 6.0);
+    QCOMPARE(step(-2), 4.0);
+
+    // Between two data points a step goes to either neighbor.
+    inspector.setCursorX(3.5);
+    QCOMPARE(step(-1), 3.0);
+    inspector.setCursorX(3.5);
+    QCOMPARE(step(1), 4.0);
+}
+
+void TestPlotInspector::steppingAcrossSharedX()
+{
+    auto rig = PlotRig{0, 10, 0, 10};
+    rig.addCurve({1, 1, 2, 5, 2, 8, 3, 2});
+    QTRY_COMPARE(rig.plot.series().size(), 1);
+    auto inspector = PlotInspector{};
+    inspector.setPlot(&rig.plot);
+    inspector.setMode(PlotInspector::NearestX);
+    inspector.setFollowPointer(false);
+    inspector.setCursorX(1);
+    inspector.setCursorY(1);
+    inspector.refresh();
+    const auto step = [&](const int steps) {
+        inspector.stepCursor(steps);
+        return inspector.model()->get(0).value("dataPointIndex").toInt();
+    };
+
+    // Each step visits one of the two data points at x 2.
+    QCOMPARE(step(1), 1);
+    QCOMPARE(step(1), 2);
+    QCOMPARE(step(1), 3);
+    QCOMPARE(step(-1), 2);
+    QCOMPARE(step(-1), 1);
+    QCOMPARE(step(-1), 0);
+    QCOMPARE(step(2), 2);
+    QCOMPARE(inspector.model()->get(0).value("dataPointY").toDouble(), 8.0);
+
+    // Moving the cursor some other way matches the series again.
+    inspector.setCursorX(3);
+    inspector.refresh();
+    QCOMPARE(inspector.model()->get(0).value("dataPointIndex").toInt(), 3);
+}
+
+void TestPlotInspector::steppingAcrossSharedY()
+{
+    auto rig = PlotRig{0, 10, 0, 10};
+    rig.addCurve({1, 1, 5, 2, 8, 2, 2, 3});
+    QTRY_COMPARE(rig.plot.series().size(), 1);
+    auto inspector = PlotInspector{};
+    inspector.setPlot(&rig.plot);
+    inspector.setMode(PlotInspector::NearestY);
+    inspector.setInterpolate(true);
+    inspector.setFollowPointer(false);
+    inspector.setCursorX(1);
+    inspector.setCursorY(1);
+    inspector.refresh();
+    const auto step = [&](const int steps) {
+        inspector.stepCursor(steps);
+        return inspector.model()->get(0).value("dataPointIndex").toInt();
+    };
+
+    // Along Y, interpolated, each step visits one of the two data points at y 2.
+    QCOMPARE(step(1), 1);
+    QCOMPARE(step(1), 2);
+    QCOMPARE(step(1), 3);
+    QCOMPARE(step(-1), 2);
+    QCOMPARE(step(-1), 1);
+    QCOMPARE(step(-1), 0);
 }
 
 void TestPlotInspector::matchingByY()

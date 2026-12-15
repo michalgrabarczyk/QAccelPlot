@@ -227,6 +227,14 @@ private:
     struct Query;
     struct State;
 
+    // Data point the pinned cursor sits on after stepCursor(). Its series reports it instead of matching the cursor position,
+    // which other data points can share.
+    struct PinnedDataPoint {
+        QPointer<PlotSeries> series;
+        int index{-1};
+        quint64 dataRevision{0};
+    };
+
     void schedule();
     void flush();
     void reconnect();
@@ -240,8 +248,9 @@ private:
     std::optional<QPointF> activeCursor() const;
     // Returns the mode the cursor allows: without one of its coordinates, series are matched along the other axis.
     Mode effectiveMode(const QPointF& cursor) const;
-    // Returns the source index of the data point at or before an interpolated dataPoint. On a step line its index can be the one after.
-    int lowerNeighborIndex(SeriesInspection& inspection, const InspectionDataPoint& dataPoint) const;
+    // Returns the source index of the first data point a step in direction from dataPoint visits.
+    // An interpolated dataPoint on a step line can carry the index of the data point after it, so its neighbors decide.
+    int firstStepIndex(SeriesInspection& inspection, const InspectionDataPoint& dataPoint, int direction) const;
     // Fills state with the results at cursor. Returns false when user code run by a label formatter invalidated them.
     bool inspect(const QPointF& cursor, State& state) const;
     QList<Query> queryRows(const QPointF& cursor) const;
@@ -279,6 +288,7 @@ private:
     qreal pinnedY_;
     bool pinnedXInPixels_{false};
     bool pinnedYInPixels_{false};
+    PinnedDataPoint pinnedDataPoint_;
     QString cursorXText_;
     QString cursorYText_;
     int validCount_{0};
