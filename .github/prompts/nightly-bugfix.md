@@ -27,9 +27,8 @@ guide in `docs/guide/`, `CHANGELOG.md`, or `AGENTS.md`, or that crashes, asserts
 out of bounds, races, or gives a wrong result. Style, refactors, performance, and missing
 features are not bugs.
 
-- Fan out: give `Agent` subagents separate folders of `QAccelPlot/src/QAccelPlot/` (and
-  `QAccelPlot/qml/`) to read in parallel. Tell each to report suspected bugs with file, line,
-  trigger, and expected versus actual behavior, and not to edit files.
+- Hunt on your own, without subagents, and don't try to cover the whole library. Stop once you
+  have a handful of candidates, about three to five, including at least one a test can show.
 - Recently changed code is the likeliest place: start from `git log --since='21 days ago'`.
 - Probe the edges: empty, single-point, NaN, and Inf data; zero-width and inverted ranges; log
   axes with non-positive values; properties reset with `undefined`; data handed over from a

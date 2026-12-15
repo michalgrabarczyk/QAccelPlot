@@ -1,7 +1,7 @@
 # Nightly bug fix
 
-`.github/workflows/nightly-bugfix.yml` runs every day at 05:00 UTC. Claude hunts the library for
-bugs, ranks them, fixes the top one test-first with the `tdd` skill from
+`.github/workflows/nightly-bugfix.yml` runs every day at 05:00 UTC. Claude hunts for a few bugs
+on its own, without subagents, ranks them, fixes the top one test-first with the `tdd` skill from
 [mattpocock/skills](https://github.com/mattpocock/skills), and opens a pull request labeled
 `nightly-bugfix`, written with the `pr` skill. The rules for the unattended run are in
 `.github/prompts/nightly-bugfix.md`.
