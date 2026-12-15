@@ -14,6 +14,7 @@
 #include <limits>
 #include <random>
 #include <type_traits>
+#include <utility>
 #include <vector>
 
 using BinBuilder = int (*)(int);
@@ -50,24 +51,23 @@ void expectWarning(const char* pattern)
 
 constexpr auto kMaximumBinCount = 1'000'000;
 
+template <typename Sample, typename... Args> Histogram histogramFromSamples(const std::vector<Sample>& samples, Args&&... args)
+{
+    if constexpr (std::is_same_v<Sample, float>) {
+        return Histogram::fromSamplesF(samples.data(), samples.size(), std::forward<Args>(args)...);
+    } else {
+        return Histogram::fromSamples(samples.data(), samples.size(), std::forward<Args>(args)...);
+    }
+}
+
 template <typename Sample> int binsSpanningSamples(const int binCount)
 {
-    const auto samples = std::vector<Sample>{Sample{1}, Sample{2}};
-    if constexpr (std::is_same_v<Sample, float>) {
-        return Histogram::fromSamplesF(samples.data(), samples.size(), binCount).binCount();
-    } else {
-        return Histogram::fromSamples(samples.data(), samples.size(), binCount).binCount();
-    }
+    return histogramFromSamples(std::vector<Sample>{Sample{1}, Sample{2}}, binCount).binCount();
 }
 
 template <typename Sample> int binsInRange(const int binCount)
 {
-    const auto samples = std::vector<Sample>{Sample{1}, Sample{2}};
-    if constexpr (std::is_same_v<Sample, float>) {
-        return Histogram::fromSamplesF(samples.data(), samples.size(), binCount, 0.0, 4.0).binCount();
-    } else {
-        return Histogram::fromSamples(samples.data(), samples.size(), binCount, 0.0, 4.0).binCount();
-    }
+    return histogramFromSamples(std::vector<Sample>{Sample{1}, Sample{2}}, binCount, 0.0, 4.0).binCount();
 }
 
 int binsBetween(const std::vector<double>& edges)

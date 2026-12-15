@@ -132,10 +132,10 @@ Next to `src/` in `QAccelPlot/`: `qml/` (QML helper types such as `Plot` and
   lives in the top-level `src/QAccelPlot/internal/`.
 - Follow Qt's signal/slot naming: `fooChanged()` signal paired with
   `setFoo()` setter.
-- Give a public function that takes float data buffers an `F` suffix
-  (`setDataF()`, `postDataF()`, `setValuesF()`, `fromSamplesF()`); the
-  unsuffixed name takes doubles. Never tell float from double input by
-  overload alone.
+- Give a user-facing function that sets, posts, appends, or builds from float
+  data buffers an `F` suffix (the series `setDataF()` and `postDataF()`,
+  `Histogram::fromSamplesF()`); the unsuffixed name takes doubles. Never tell
+  float from double input by overload alone.
 - Give every public C++ member a `/// \brief` documentation comment.
 - When defining a variable in `.cpp`, prefer `auto v = double{};` over
   `double v{};`.

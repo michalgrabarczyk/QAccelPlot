@@ -43,7 +43,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Float data overloads take an `F` suffix: the float `postData()` overloads
   of `PlotSeries`, `BarSeries`, `RectangleSeries`, and `PointCloud` are
   `postDataF()`, and the float `Histogram::fromSamples()` overloads are
-  `fromSamplesF()`. Rename calls that pass float buffers.
+  `fromSamplesF()`.
 - The `PointCloud` `setData()` and `postData()` overloads with double
   positions take `std::vector<double>` values. Pass double values, or use
   `setDataF()` or `postDataF()` with float positions and values. Double values,
