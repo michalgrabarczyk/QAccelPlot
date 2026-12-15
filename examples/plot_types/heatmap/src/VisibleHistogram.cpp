@@ -57,7 +57,7 @@ void VisibleHistogram::recount()
         const auto rowStart = values_.cbegin() + static_cast<std::ptrdiff_t>(row) * columns;
         visibleValues_.insert(visibleValues_.end(), rowStart + firstColumn, rowStart + std::max(firstColumn, lastColumn + 1));
     }
-    const auto histogram = QAccelPlot::Histogram::fromSamples(visibleValues_.data(), visibleValues_.size(), edges_);
+    const auto histogram = QAccelPlot::Histogram::fromSamplesF(visibleValues_.data(), visibleValues_.size(), edges_);
     bars_->setRangedData(histogram.barData(), histogram.binCount());
 }
 

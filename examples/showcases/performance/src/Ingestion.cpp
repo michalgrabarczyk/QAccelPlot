@@ -51,7 +51,7 @@ void applyRecords(QAccelPlot::PlotSeries& series, SeriesPart& part, const Ingest
         series.setData(std::move(part.doubles), part.count);
         break;
     case Ingestion::FloatPost:
-        series.postData(std::move(part.floats), part.count);
+        series.postDataF(std::move(part.floats), part.count);
         break;
     }
 }
