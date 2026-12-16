@@ -26,7 +26,7 @@
     </tr>
     <tr>
       <th scope="row">Date:</th>
-      <td>2026-12-16 07:55:01</td>
+      <td>2026-12-16 08:38:05</td>
     </tr>
   </table>
 </div>
@@ -70,13 +70,13 @@
       <th>Call count</th>
       <th>Block coverage</th>
     </tr>
-    <tr><td><a href="#l49">QAccelPlot::Internal::assignNonNegative(double&amp;, double) (line 49)</a></td><td>called 659 times</td><td>100.0%</td></tr>
-    <tr><td><a href="#l42">QAccelPlot::Internal::clampAntialiasingFeather(double) (line 42)</a></td><td>called 69 times</td><td>100.0%</td></tr>
+    <tr><td><a href="#l49">QAccelPlot::Internal::assignNonNegative(double&amp;, double) (line 49)</a></td><td>called 668 times</td><td>100.0%</td></tr>
+    <tr><td><a href="#l42">QAccelPlot::Internal::clampAntialiasingFeather(double) (line 42)</a></td><td>called 75 times</td><td>100.0%</td></tr>
     <tr><td><a href="#l69">QAccelPlot::Internal::growBaseline(double, QAccelPlot::Axis const*) (line 69)</a></td><td>called 117 times</td><td>100.0%</td></tr>
     <tr><td><a href="#l59">QAccelPlot::Internal::growRange(QAccelPlot::Axis const*) (line 59)</a></td><td>called 129 times</td><td>80.0%</td></tr>
-    <tr><td><a href="#l21">QAccelPlot::Internal::hoverEnabled() (line 21)</a></td><td>called 1092 times</td><td>100.0%</td></tr>
-    <tr><td><a href="#l34">QAccelPlot::Internal::recordCapacity(QQuickWindow*, int, int) (line 34)</a></td><td>called 1080 times</td><td>100.0%</td></tr>
-    <tr><td><a href="#l28">QAccelPlot::Internal::supportsCustomShaderRendering(QQuickWindow const*) (line 28)</a></td><td>called 1810 times</td><td>91.0%</td></tr>
+    <tr><td><a href="#l21">QAccelPlot::Internal::hoverEnabled() (line 21)</a></td><td>called 1155 times</td><td>100.0%</td></tr>
+    <tr><td><a href="#l34">QAccelPlot::Internal::recordCapacity(QQuickWindow*, int, int) (line 34)</a></td><td>called 1083 times</td><td>100.0%</td></tr>
+    <tr><td><a href="#l28">QAccelPlot::Internal::supportsCustomShaderRendering(QQuickWindow const*) (line 28)</a></td><td>called 1819 times</td><td>91.0%</td></tr>
   </table>
 </details>
 
@@ -234,7 +234,7 @@
       <td class="lineno"><a id="l21" href="#l21">21</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">1092</td>
+      <td class="linecount coveredLine">1155</td>
       <td class="src coveredLine"><span class="kt">bool</span><span class="w"> </span><span class="nf">hoverEnabled</span><span class="p">()</span></td>
     </tr>
     <tr class="source-line">
@@ -248,14 +248,14 @@
       <td class="lineno"><a id="l23" href="#l23">23</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">1092</td>
+      <td class="linecount coveredLine">1155</td>
       <td class="src coveredLine"><span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="n">isInteger</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l24" href="#l24">24</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">1092</td>
+      <td class="linecount coveredLine">1155</td>
       <td class="src coveredLine"><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">qEnvironmentVariableIntValue</span><span class="p">(</span><span class="s">"QACCELPLOT_HOVER_ENABLED"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">isInteger</span><span class="p">);</span></td>
     </tr>
     <tr class="source-line">
@@ -265,13 +265,13 @@
           <summary class="linebranchSummary">3/4</summary>
           <div class="linebranchContents">
             <div class="takenBranch">&check; Branch 0 taken 3 times.</div>
-            <div class="takenBranch">&check; Branch 1 taken 1089 times.</div>
+            <div class="takenBranch">&check; Branch 1 taken 1152 times.</div>
             <div class="notTakenBranch">&cross; Branch 2 not taken.</div>
             <div class="takenBranch">&check; Branch 3 taken 3 times.</div>
           </div>
         </details>
       </td>
-      <td class="linecount partialCoveredLine">1092</td>
+      <td class="linecount partialCoveredLine">1155</td>
       <td class="src partialCoveredLine"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="o">!</span><span class="n">isInteger</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
@@ -292,7 +292,7 @@
       <td class="lineno"><a id="l28" href="#l28">28</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">1810</td>
+      <td class="linecount coveredLine">1819</td>
       <td class="src coveredLine"><span class="kt">bool</span><span class="w"> </span><span class="nf">supportsCustomShaderRendering</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">QQuickWindow</span><span class="o">*</span><span class="w"> </span><span class="n">window</span><span class="p">)</span></td>
     </tr>
     <tr class="source-line">
@@ -308,12 +308,12 @@
         <details class="linebranchDetails">
           <summary class="linebranchSummary">1/2</summary>
           <div class="linebranchContents">
-            <div class="takenBranch">&check; Branch 0 taken 1810 times.</div>
+            <div class="takenBranch">&check; Branch 0 taken 1819 times.</div>
             <div class="notTakenBranch">&cross; Branch 1 not taken.</div>
           </div>
         </details>
       </td>
-      <td class="linecount partialCoveredLine">1810</td>
+      <td class="linecount partialCoveredLine">1819</td>
       <td class="src partialCoveredLine"><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="o">*</span><span class="w"> </span><span class="n">rendererInterface</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">window</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">window</span><span class="o">-&gt;</span><span class="n">rendererInterface</span><span class="p">()</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
@@ -322,14 +322,14 @@
         <details class="linebranchDetails">
           <summary class="linebranchSummary">3/4</summary>
           <div class="linebranchContents">
-            <div class="takenBranch">&check; Branch 0 taken 1810 times.</div>
+            <div class="takenBranch">&check; Branch 0 taken 1819 times.</div>
             <div class="notTakenBranch">&cross; Branch 1 not taken.</div>
-            <div class="takenBranch">&check; Branch 3 taken 1791 times.</div>
+            <div class="takenBranch">&check; Branch 3 taken 1800 times.</div>
             <div class="takenBranch">&check; Branch 4 taken 19 times.</div>
           </div>
         </details>
       </td>
-      <td class="linecount partialCoveredLine">1810</td>
+      <td class="linecount partialCoveredLine">1819</td>
       <td class="src partialCoveredLine"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">rendererInterface</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">rendererInterface</span><span class="o">-&gt;</span><span class="n">graphicsApi</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">QSGRendererInterface</span><span class="o">::</span><span class="n">Software</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
@@ -350,7 +350,7 @@
       <td class="lineno"><a id="l34" href="#l34">34</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">1080</td>
+      <td class="linecount coveredLine">1083</td>
       <td class="src coveredLine"><span class="kt">int</span><span class="w"> </span><span class="nf">recordCapacity</span><span class="p">(</span><span class="n">QQuickWindow</span><span class="o">*</span><span class="w"> </span><span class="n">window</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">floatsPerRecord</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">vertexBytesPerRecord</span><span class="p">)</span></td>
     </tr>
     <tr class="source-line">
@@ -364,21 +364,21 @@
       <td class="lineno"><a id="l36" href="#l36">36</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">1080</td>
+      <td class="linecount coveredLine">1083</td>
       <td class="src coveredLine"><span class="w">    </span><span class="k">constexpr</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">kMaxExactVertexId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">qint64</span><span class="p">{</span><span class="mi">1</span><span class="p">}</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">24</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l37" href="#l37">37</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">1080</td>
+      <td class="linecount coveredLine">1083</td>
       <td class="src coveredLine"><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">textureRecords</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dataTextureItemCapacity</span><span class="p">(</span><span class="n">maxTextureSize</span><span class="p">(</span><span class="n">window</span><span class="p">),</span><span class="w"> </span><span class="n">floatsPerRecord</span><span class="p">);</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l38" href="#l38">38</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">1080</td>
+      <td class="linecount coveredLine">1083</td>
       <td class="src coveredLine"><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">geometryRecords</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">qint64</span><span class="p">{</span><span class="n">std</span><span class="o">::</span><span class="n">numeric_limits</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;::</span><span class="n">max</span><span class="p">()</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">vertexBytesPerRecord</span><span class="p">};</span></td>
     </tr>
     <tr class="source-line">
@@ -387,12 +387,12 @@
         <details class="linebranchDetails">
           <summary class="linebranchSummary">1/2</summary>
           <div class="linebranchContents">
-            <div class="takenBranch">&check; Branch 1 taken 1080 times.</div>
+            <div class="takenBranch">&check; Branch 1 taken 1083 times.</div>
             <div class="notTakenBranch">&cross; Branch 2 not taken.</div>
           </div>
         </details>
       </td>
-      <td class="linecount partialCoveredLine">1080</td>
+      <td class="linecount partialCoveredLine">1083</td>
       <td class="src partialCoveredLine"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">min</span><span class="p">({</span><span class="n">textureRecords</span><span class="p">,</span><span class="w"> </span><span class="n">geometryRecords</span><span class="p">,</span><span class="w"> </span><span class="n">kMaxExactVertexId</span><span class="p">}));</span></td>
     </tr>
     <tr class="source-line">
@@ -413,7 +413,7 @@
       <td class="lineno"><a id="l42" href="#l42">42</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">69</td>
+      <td class="linecount coveredLine">75</td>
       <td class="src coveredLine"><span class="n">qreal</span><span class="w"> </span><span class="nf">clampAntialiasingFeather</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">qreal</span><span class="w"> </span><span class="n">feather</span><span class="p">)</span></td>
     </tr>
     <tr class="source-line">
@@ -427,14 +427,14 @@
       <td class="lineno"><a id="l44" href="#l44">44</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">69</td>
+      <td class="linecount coveredLine">75</td>
       <td class="src coveredLine"><span class="w">    </span><span class="k">constexpr</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">kMinFeather</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">qreal</span><span class="p">{</span><span class="mf">0.0</span><span class="p">};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l45" href="#l45">45</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">69</td>
+      <td class="linecount coveredLine">75</td>
       <td class="src coveredLine"><span class="w">    </span><span class="k">constexpr</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">kMaxFeather</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">qreal</span><span class="p">{</span><span class="mf">10.0</span><span class="p">};</span></td>
     </tr>
     <tr class="source-line">
@@ -443,12 +443,12 @@
         <details class="linebranchDetails">
           <summary class="linebranchSummary">1/2</summary>
           <div class="linebranchContents">
-            <div class="takenBranch">&check; Branch 1 taken 69 times.</div>
+            <div class="takenBranch">&check; Branch 1 taken 75 times.</div>
             <div class="notTakenBranch">&cross; Branch 2 not taken.</div>
           </div>
         </details>
       </td>
-      <td class="linecount partialCoveredLine">138</td>
+      <td class="linecount partialCoveredLine">150</td>
       <td class="src partialCoveredLine"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">clamp</span><span class="p">(</span><span class="n">feather</span><span class="p">,</span><span class="w"> </span><span class="n">kMinFeather</span><span class="p">,</span><span class="w"> </span><span class="n">kMaxFeather</span><span class="p">);</span></td>
     </tr>
     <tr class="source-line">
@@ -469,7 +469,7 @@
       <td class="lineno"><a id="l49" href="#l49">49</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">659</td>
+      <td class="linecount coveredLine">668</td>
       <td class="src coveredLine"><span class="kt">bool</span><span class="w"> </span><span class="nf">assignNonNegative</span><span class="p">(</span><span class="n">qreal</span><span class="o">&amp;</span><span class="w"> </span><span class="n">member</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">qreal</span><span class="w"> </span><span class="n">requested</span><span class="p">)</span></td>
     </tr>
     <tr class="source-line">
@@ -483,7 +483,7 @@
       <td class="lineno"><a id="l51" href="#l51">51</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">659</td>
+      <td class="linecount coveredLine">668</td>
       <td class="src coveredLine"><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">clamped</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">max</span><span class="p">(</span><span class="n">requested</span><span class="p">,</span><span class="w"> </span><span class="n">qreal</span><span class="p">{</span><span class="mf">0.0</span><span class="p">});</span></td>
     </tr>
     <tr class="source-line">
@@ -492,23 +492,23 @@
         <details class="linebranchDetails">
           <summary class="linebranchSummary">6/6</summary>
           <div class="linebranchContents">
-            <div class="takenBranch">&check; Branch 1 taken 631 times.</div>
+            <div class="takenBranch">&check; Branch 1 taken 640 times.</div>
             <div class="takenBranch">&check; Branch 2 taken 28 times.</div>
-            <div class="takenBranch">&check; Branch 4 taken 128 times.</div>
-            <div class="takenBranch">&check; Branch 5 taken 503 times.</div>
-            <div class="takenBranch">&check; Branch 6 taken 156 times.</div>
-            <div class="takenBranch">&check; Branch 7 taken 503 times.</div>
+            <div class="takenBranch">&check; Branch 4 taken 134 times.</div>
+            <div class="takenBranch">&check; Branch 5 taken 506 times.</div>
+            <div class="takenBranch">&check; Branch 6 taken 162 times.</div>
+            <div class="takenBranch">&check; Branch 7 taken 506 times.</div>
           </div>
         </details>
       </td>
-      <td class="linecount coveredLine">659</td>
+      <td class="linecount coveredLine">668</td>
       <td class="src coveredLine"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">std</span><span class="o">::</span><span class="n">isfinite</span><span class="p">(</span><span class="n">clamped</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">nearlyEqual</span><span class="p">(</span><span class="n">member</span><span class="p">,</span><span class="w"> </span><span class="n">clamped</span><span class="p">))</span><span class="w"> </span><span class="p">{</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l53" href="#l53">53</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">156</td>
+      <td class="linecount coveredLine">162</td>
       <td class="src coveredLine"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
@@ -522,14 +522,14 @@
       <td class="lineno"><a id="l55" href="#l55">55</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">503</td>
+      <td class="linecount coveredLine">506</td>
       <td class="src coveredLine"><span class="w">    </span><span class="n">member</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">clamped</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l56" href="#l56">56</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">503</td>
+      <td class="linecount coveredLine">506</td>
       <td class="src coveredLine"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
