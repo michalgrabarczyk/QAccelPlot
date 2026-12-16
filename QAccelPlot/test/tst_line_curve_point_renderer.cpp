@@ -21,7 +21,7 @@ namespace {
 PointCurveRenderParams makeParams(
     const std::vector<float>& data, const int pointCount, const GradientColorPayload& gradientPayload, std::shared_ptr<DataTexture> dataTexture = nullptr)
 {
-    return PointCurveRenderParams{nullptr, data, pointCount, true, std::move(dataTexture), QColor(Qt::white), false, 4.0, QVector2D(0, 0), QVector2D(1, 1),
+    return PointCurveRenderParams{nullptr, data, pointCount, true, std::move(dataTexture), QColor(Qt::white), 4.0, QVector2D(0, 0), QVector2D(1, 1),
         QVector2D(100, 100), false, false, false, 0.0, gradientPayload, nullptr, 0, 1.0, true};
 }
 

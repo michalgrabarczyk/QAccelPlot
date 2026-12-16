@@ -171,6 +171,7 @@ Item {
                 xAxis: plot.xAxis
                 yAxis: plot.yAxis
                 color: root.colorPalette.seriesPrimary
+                hoverColor: root.colorPalette.text
                 marker.size: 4
                 updateTransition: root.sampleTransition
             }

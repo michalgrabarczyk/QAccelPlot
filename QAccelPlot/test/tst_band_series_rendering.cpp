@@ -447,12 +447,7 @@ void BandSeriesRenderingTest::hoverReachesStackedBands()
     QCOMPARE(hoveredAt(7.0), (std::array<bool, 3>{true, false, false}));
     QCOMPARE(hoveredAt(9.0), (std::array<bool, 3>{false, false, false}));
 
-    // With hoverRadius 0 the line leaves hover to the band beneath it.
-    line->setProperty("hoverRadius", 0.0);
-    QCOMPARE(hoveredAt(5.0), (std::array<bool, 3>{false, true, false}));
-
     // A series with hover turned off is unhovered at once and leaves hover to the series beneath it.
-    line->setProperty("hoverRadius", 10.0);
     hoveredAt(9.0);
     QCOMPARE(hoveredAt(5.0), (std::array<bool, 3>{false, false, true}));
     line->setProperty("hoverEnabled", false);

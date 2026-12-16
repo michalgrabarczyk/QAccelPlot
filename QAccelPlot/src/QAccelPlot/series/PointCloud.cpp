@@ -11,6 +11,7 @@
 #include "QAccelPlot/axis/Axis.hpp"
 #include "QAccelPlot/effects/FadeTrail.hpp"
 #include "QAccelPlot/effects/Glow.hpp"
+#include "QAccelPlot/internal/Hover.hpp"
 #include "QAccelPlot/internal/MaxTextureSize.hpp"
 #include "QAccelPlot/materials/PointCloudMaterial.hpp"
 #include "QAccelPlot/materials/internal/DataTextureLayout.hpp"
@@ -82,6 +83,7 @@ void clearPointVertices(QSGGeometry* geometry)
 PointCloud::PointCloud(QQuickItem* parent)
     : ColormappedSeries(DataPointStore::Layout{{DataPointStore::Dimension::X, DataPointStore::Dimension::Y}, DataPointStore::RangeRule::WholeDataPoint, 1},
           DataPointWording{"data point", "points", "coordinates", "coordinates"}, parent)
+    , hoverRadius_(Internal::kDefaultHoverRadius)
     , transition_(std::make_unique<TransitionRunner>(this))
     , spatialIndexBudget_(std::make_unique<Internal::HoverIndexBudget>(kAssumedIndexCostPerPoint))
 {
@@ -145,6 +147,28 @@ void PointCloud::setAntialiasingFeather(const qreal feather)
     antialiasingFeather_ = clamped;
     emit antialiasingFeatherChanged();
     update();
+}
+
+QColor PointCloud::hoverColor() const
+{
+    return hoverColor_;
+}
+
+void PointCloud::setHoverColor(const QColor& color)
+{
+    if (hoverColor_ == color) {
+        return;
+    }
+    hoverColor_ = color;
+    emit hoverColorChanged();
+    if (hoveredIndex_ >= 0) {
+        update();
+    }
+}
+
+void PointCloud::resetHoverColor()
+{
+    setHoverColor(QColor{});
 }
 
 qreal PointCloud::hoverRadius() const
@@ -302,7 +326,7 @@ std::optional<LegendEntry> PointCloud::legendEntry() const
 
 int PointCloud::pointIndexAt(const QPointF& position) const
 {
-    if (count() <= 0 || !xAxis() || !yAxis() || width() <= 0.0 || height() <= 0.0 || hoverRadius_ <= 0.0) {
+    if (count() <= 0 || !xAxis() || !yAxis() || width() <= 0.0 || height() <= 0.0) {
         return -1;
     }
 
@@ -323,10 +347,14 @@ int PointCloud::pointIndexAt(const QPointF& position) const
         return -1;
     }
 
+    // Pixel markers ignore the marker size and draw one pixel.
+    constexpr auto kPixelMarkerRadiusPx = 0.5;
+    const auto markerRadius = marker_->shape() == MarkerShape::Pixel ? kPixelMarkerRadiusPx : marker_->size();
+    const auto pickRadius = markerRadius + hoverRadius_;
     // Convert the pixel radius to mapped data units separately per axis. The origins cancel in
     // these differences, but the cursor itself must move into the index's origin-relative space.
-    const auto radiusX = std::abs(viewportMaxX - viewportMinX) / width() * hoverRadius_;
-    const auto radiusY = std::abs(viewportMaxY - viewportMinY) / height() * hoverRadius_;
+    const auto radiusX = std::abs(viewportMaxX - viewportMinX) / width() * pickRadius;
+    const auto radiusY = std::abs(viewportMaxY - viewportMinY) / height() * pickRadius;
     // The index holds the render data, which is relative to the render origin.
     const auto originX = dataPoints().renderOrigin(DataPointStore::Dimension::X);
     const auto originY = dataPoints().renderOrigin(DataPointStore::Dimension::Y);
@@ -415,6 +443,8 @@ QSGNode* PointCloud::updatePaintNode(QSGNode* oldNode, [[maybe_unused]] UpdatePa
     material->colorMap.upload(window, useValueColor ? colorStops() : GradientTexture::neutralStops());
 
     material->color = color_;
+    material->hoverColor = hoverColor_.isValid() ? hoverColor_ : QColor{Qt::transparent};
+    material->hoveredIndex = hoverColor_.isValid() ? static_cast<float>(hoveredIndex_) : -1.0f;
     // The render data is origin-relative, so the domain is shifted by the same origin.
     const auto originX = points.renderOrigin(DataPointStore::Dimension::X);
     const auto originY = points.renderOrigin(DataPointStore::Dimension::Y);
@@ -555,6 +585,9 @@ void PointCloud::setHoveredIndex(const int index)
     hoveredIndex_ = index;
     setHovered(index >= 0);
     emit hoveredIndexChanged();
+    if (hoverColor_.isValid()) {
+        update();
+    }
 }
 
 int PointCloud::hoverPointCount() const

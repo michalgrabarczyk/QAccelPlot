@@ -25,12 +25,12 @@ namespace QAccelPlot {
 ///
 /// \par Usage patterns
 /// - **Point annotation**: set \c dataX1 == \c dataX2 and \c dataY1 == \c dataY2.
-///   The item has zero size but contains() still responds within hoverThreshold.
+///   The item has zero size but contains() still responds within hoverRadius.
 /// - **Vertical line**: set \c dataX1 == \c dataX2 and different Y values.
 ///   The item has zero width but a non-zero height.
 /// - **Rectangle / range band**: supply four distinct data coordinates.
 ///
-/// The contains() override expands the logical hit area by hoverThreshold in every
+/// The contains() override expands the logical hit area by hoverRadius in every
 /// direction, so HoverHandler and TapHandler work correctly on zero-size anchors.
 ///
 /// \sa Axis
@@ -60,11 +60,11 @@ class DataAnchor : public QQuickItem {
     /// \brief Y data coordinate of the second (top or bottom) edge of the anchor.
     Q_PROPERTY(qreal dataY2 READ dataY2 WRITE setDataY2 NOTIFY dataY2Changed)
 
-    /// \brief Radius in pixels by which contains() expands the logical hit area.
+    /// \brief Pick distance in pixels beyond the anchor's edges, by which contains() expands the hit area. Default: 6.
     ///
     /// Useful for zero-size anchors (point or line) where the item's bounding rect
     /// would otherwise have no area to interact with.
-    Q_PROPERTY(qreal hoverThreshold READ hoverThreshold WRITE setHoverThreshold NOTIFY hoverThresholdChanged)
+    Q_PROPERTY(qreal hoverRadius READ hoverRadius WRITE setHoverRadius NOTIFY hoverRadiusChanged)
 
 public:
     /// \brief Constructs a DataAnchor with the given \a parent.
@@ -105,13 +105,13 @@ public:
     /// \brief Sets the Y data coordinate of the second edge to \a value.
     void setDataY2(qreal value);
 
-    /// \brief Returns the hover threshold in pixels.
-    qreal hoverThreshold() const;
-    /// \brief Sets the hover threshold to \a threshold pixels.
-    void setHoverThreshold(qreal threshold);
+    /// \brief Returns the hover pick distance in pixels.
+    qreal hoverRadius() const;
+    /// \brief Sets the hover pick distance to \a radius pixels.
+    void setHoverRadius(qreal radius);
 
     /// \brief Returns \c true if \a point falls within the item's bounding rect
-    ///        expanded by hoverThreshold on all sides.
+    ///        expanded by hoverRadius on all sides.
     /// \param point Point in item-local coordinates.
     bool contains(const QPointF& point) const override;
 
@@ -130,8 +130,8 @@ signals:
     void dataX2Changed();
     /// \brief Emitted when the dataY2 property changes.
     void dataY2Changed();
-    /// \brief Emitted when the hoverThreshold property changes.
-    void hoverThresholdChanged();
+    /// \brief Emitted when the hoverRadius property changes.
+    void hoverRadiusChanged();
 
 private:
     void updateGeometry();
@@ -143,7 +143,7 @@ private:
     qreal dataY1_{0.0};
     qreal dataX2_{0.0};
     qreal dataY2_{0.0};
-    qreal hoverThreshold_{8.0};
+    qreal hoverRadius_;
 };
 
 } // namespace QAccelPlot

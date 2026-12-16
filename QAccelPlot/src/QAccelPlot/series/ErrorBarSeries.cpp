@@ -7,6 +7,7 @@
 #include "QAccelPlot/MathUtils.hpp"
 #include "QAccelPlot/axis/Axis.hpp"
 #include "QAccelPlot/effects/Glow.hpp"
+#include "QAccelPlot/internal/Hover.hpp"
 #include "QAccelPlot/materials/ErrorBarMaterial.hpp"
 #include "QAccelPlot/series/internal/InterleavedData.hpp"
 #include "QAccelPlot/series/internal/RecordHitIndex.hpp"
@@ -71,7 +72,7 @@ ErrorBarSeries::ErrorBarSeries(QQuickItem* parent)
     : PlotSeries(DataPointStore::Layout{errorBarColumns(Qt::Vertical), DataPointStore::RangeRule::EachCoordinate, 0},
           DataPointWording{"data point", "data points", "values", "values"}, parent)
     , color_(ColorPalette::dark().seriesPrimary)
-    , hoverColor_(ColorPalette::dark().hover)
+    , hoverRadius_(Internal::kDefaultHoverRadius)
     , transition_(std::make_unique<TransitionRunner>(this))
     , storeTransition_(std::make_unique<Internal::StoreTransition>(*transition_, dataPoints()))
     , hitIndex_(std::make_unique<Internal::RecordHitIndex>())
@@ -179,6 +180,11 @@ void ErrorBarSeries::setHoverColor(const QColor& color)
     hoverColor_ = color;
     emit hoverColorChanged();
     update();
+}
+
+void ErrorBarSeries::resetHoverColor()
+{
+    setHoverColor(QColor{});
 }
 
 qreal ErrorBarSeries::hoverRadius() const
@@ -564,7 +570,7 @@ void ErrorBarSeries::updateMaterial(ErrorBarMaterial& material, const int drawnC
     material.logScaleX = logScaleX() ? 1.0f : 0.0f;
     material.logScaleY = logScaleY() ? 1.0f : 0.0f;
     material.hoverColor = hoverColor_.isValid() ? hoverColor_ : color_;
-    material.hoveredIndex = static_cast<float>(hoveredIndex_);
+    material.hoveredIndex = hoverColor_.isValid() ? static_cast<float>(hoveredIndex_) : -1.0f;
     material.lineWidth = static_cast<float>(lineWidth_);
     material.capLength = static_cast<float>(capLength_);
     material.offset = static_cast<float>(offset_);

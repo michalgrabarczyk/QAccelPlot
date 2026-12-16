@@ -2,6 +2,7 @@
 // SPDX-FileCopyrightText: 2026 Michal Grabarczyk
 // SPDX-License-Identifier: MIT
 //
+#include "HoverEvents.hpp"
 #include "QAccelPlot/axis/Axis.hpp"
 #include "QAccelPlot/effects/Colormap.hpp"
 #include "QAccelPlot/series/PointCloud.hpp"
@@ -132,6 +133,7 @@ private slots:
     void transitionFramesResolveSmallStepsOnALargeOffset();
     void doubleValuesTakeTwiceTheTextureOfFloatValues();
     void animatedFloatValuesKeepTheFloatTextureLimit();
+    void hoverColorDrawsTheHoveredPoint();
 
 private:
     // Returns a description of the first point at x = 1, 2, ... not showing its expected color, or an empty string.
@@ -324,6 +326,32 @@ void PointCloudRenderingTest::animatedFloatValuesKeepTheFloatTextureLimit()
     QCOMPARE(cloud_->valueAt(kOversizedPointCount - 1), 0.5);
     QCOMPARE(warnings.count(), 0);
     cloud_->setUpdateTransition(nullptr);
+}
+
+void PointCloudRenderingTest::hoverColorDrawsTheHoveredPoint()
+{
+    grayscale_->setRange(0.0, 1.0);
+    // The middle point takes its colormap color, which the hover color overrides.
+    cloud_->setDataF({1.0f, 5.0f, 2.0f, 5.0f, 3.0f, 5.0f}, {0.0f, 1.0f, 1.0f}, 3);
+    auto hover = QAccelPlotTest::hoverEvent(QEvent::HoverEnter, pixelAt(2.0, 5.0), pixelAt(2.0, 5.0));
+    QCoreApplication::sendEvent(cloud_.get(), &hover);
+    QCOMPARE(cloud_->hoveredIndex(), 1);
+
+    // An unset hover color draws no highlight.
+    verifyRow({Qt::black, Qt::white, Qt::white});
+    if (QTest::currentTestFailed()) {
+        return;
+    }
+
+    cloud_->setHoverColor(Qt::blue);
+    verifyRow({Qt::black, Qt::blue, Qt::white});
+    if (QTest::currentTestFailed()) {
+        return;
+    }
+
+    cloud_->resetHoverColor();
+    QVERIFY(!cloud_->hoverColor().isValid());
+    verifyRow({Qt::black, Qt::white, Qt::white});
 }
 
 QString PointCloudRenderingTest::rowMismatch(const std::initializer_list<QColor> expected) const

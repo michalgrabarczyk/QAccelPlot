@@ -56,8 +56,8 @@ struct AxesFixture {
 LineCurveRenderParams renderParams(const std::vector<float>& data, AxesFixture& axes, const StepMode mode, const GradientColorPayload& gradient,
     const GradientFillPayload& fill, const LineStyle* lineStyle)
 {
-    return LineCurveRenderParams{nullptr, data, {data.data(), nullptr}, static_cast<int>(data.size() / 2), true, Qt::red, false, 1, {0, 0}, {10, 10},
-        {1000, 100}, &axes.xAxis, &axes.yAxis, false, false, true, 1, gradient, fill, nullptr, lineStyle, mode};
+    return LineCurveRenderParams{nullptr, data, {data.data(), nullptr}, static_cast<int>(data.size() / 2), true, Qt::red, 1, {0, 0}, {10, 10}, {1000, 100},
+        &axes.xAxis, &axes.yAxis, false, false, true, 1, gradient, fill, nullptr, lineStyle, mode};
 }
 
 QPointF corner(const std::vector<double>& data, const int from, const int corner, const StepMode mode, const bool logScaleX = false)
@@ -96,7 +96,7 @@ constexpr auto kStepScene = R"(
         yAxis: plot.yAxis
         color: "red"
         lineWidth: 3
-        hoverRadius: 0
+        hoverEnabled: false
         stepMode: StepMode.After
         Component.onCompleted: setData([Qt.point(1, 2), Qt.point(5, 8), Qt.point(9, 4)])
     }
@@ -114,7 +114,7 @@ constexpr auto kFillScene = R"(
         yAxis: plot.yAxis
         color: "red"
         lineWidth: 1
-        hoverRadius: 0
+        hoverEnabled: false
         stepMode: StepMode.After
         effects: GradientFill {
             baselineValue: 0
@@ -139,7 +139,7 @@ constexpr auto kLogScene = R"(
         yAxis: plot.yAxis
         color: "red"
         lineWidth: 3
-        hoverRadius: 0
+        hoverEnabled: false
         stepMode: StepMode.Center
         Component.onCompleted: setData([Qt.point(2, 2), Qt.point(50, 8)])
     }
@@ -156,7 +156,7 @@ constexpr auto kGapScene = R"(
         yAxis: plot.yAxis
         color: "red"
         lineWidth: 3
-        hoverRadius: 0
+        hoverEnabled: false
         stepMode: StepMode.After
         Component.onCompleted: setData([Qt.point(1, 2), Qt.point(5, NaN), Qt.point(8, 4), Qt.point(9, 6)])
     }

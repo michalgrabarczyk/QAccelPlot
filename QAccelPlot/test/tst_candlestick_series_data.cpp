@@ -144,6 +144,7 @@ void CandlestickSeriesDataTest::defaultsUseThePalette()
     QCOMPARE(candles.upColor(), ColorPalette::dark().candleUp);
     QCOMPARE(candles.downColor(), ColorPalette::dark().candleDown);
     QVERIFY(!candles.hoverColor().isValid());
+    QCOMPARE(candles.hoverRadius(), 6.0);
     QCOMPARE(candles.style(), CandlestickSeries::Style::Candlestick);
     QCOMPARE(candles.candleWidth(), 0.8);
     QCOMPARE(candles.spacing(), 1.0);
@@ -564,6 +565,8 @@ void CandlestickSeriesDataTest::hoverEventsTrackCandleUnderCursor()
 {
     auto fixture = CandleFixture{};
     auto& candles = fixture.candles;
+    // The candles leave a 12-pixel gap, whose middle a pick distance of 4 does not reach.
+    candles.setHoverRadius(4.0);
     candles.setData(QList<qreal>{2, 8}, QList<qreal>{4, 6}, QList<qreal>{7, 7}, QList<qreal>{3, 3}, QList<qreal>{6, 4});
     auto spy = QSignalSpy{&candles, &CandlestickSeries::hoveredIndexChanged};
 
@@ -589,6 +592,8 @@ void CandlestickSeriesDataTest::inspectionReturnsRecords()
 {
     auto fixture = CandleFixture{};
     auto& candles = fixture.candles;
+    // The candles leave a 12-pixel gap, whose middle a pick distance of 4 does not reach.
+    candles.setHoverRadius(4.0);
     candles.setData(QList<qreal>{2, 8}, QList<qreal>{4, 6}, QList<qreal>{7, 7}, QList<qreal>{3, 3}, QList<qreal>{6, 4});
 
     const auto record = candles.inspection()->recordAt(1);

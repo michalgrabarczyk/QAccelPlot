@@ -45,7 +45,7 @@ void writePointVertices(QSGGeometry* geometry, const std::vector<char>* vertexCa
 
 void updatePointMaterial(PointMaterial& material, const PointCurveRenderParams& params)
 {
-    material.color = params.hovered ? params.color.lighter(150) : params.color;
+    material.color = params.color;
     material.markerSize = static_cast<float>(params.markerSize);
     material.domainMin = params.domainMin;
     material.domainMax = params.domainMax;

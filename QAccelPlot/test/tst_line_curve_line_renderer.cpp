@@ -45,8 +45,8 @@ void LineCurveLineRendererTest::gradientChangesPreserveOwnedRoot()
     const auto data = std::vector<float>{0, 0, 1, 1};
     auto gradient = GradientColorPayload{};
     const auto fill = GradientFillPayload{};
-    const auto params = LineCurveRenderParams{nullptr, data, {data.data(), nullptr}, 2, false, Qt::red, false, 1, {0, 0}, {1, 1}, {100, 100}, nullptr, nullptr,
-        false, false, true, 1, gradient, fill, nullptr, nullptr};
+    const auto params = LineCurveRenderParams{nullptr, data, {data.data(), nullptr}, 2, false, Qt::red, 1, {0, 0}, {1, 1}, {100, 100}, nullptr, nullptr, false,
+        false, true, 1, gradient, fill, nullptr, nullptr};
     const auto renderer = LineCurveLineRenderer{};
     auto initial = std::unique_ptr<QSGNode>{renderer.paint(nullptr, params)};
     auto destroyed = false;
@@ -100,7 +100,7 @@ void LineCurveLineRendererTest::decimatedFillKeepsPeaks()
     fill.stops = {{0, Qt::red}, {1, Qt::blue}};
     fill.gradientValueMin = 0;
     fill.gradientValueMax = 1;
-    const auto params = LineCurveRenderParams{nullptr, data, {data.data(), nullptr}, kPointCount, true, Qt::red, false, 1, {0, 0}, {kPointCount - 1, 1},
+    const auto params = LineCurveRenderParams{nullptr, data, {data.data(), nullptr}, kPointCount, true, Qt::red, 1, {0, 0}, {kPointCount - 1, 1},
         {kWidth, kHeight}, &xAxis, &yAxis, false, false, true, 1, gradient, fill, nullptr, nullptr};
 
     const auto root = std::unique_ptr<QSGNode>{LineCurveLineRenderer{}.paint(nullptr, params)};
@@ -144,8 +144,8 @@ void LineCurveLineRendererTest::fillDoesNotOverlapAtBaselineCrossing()
     fill.gradientValueMin = 0;
     fill.gradientValueMax = 1;
     fill.baselineValue = 0.0;
-    const auto params = LineCurveRenderParams{nullptr, data, {data.data(), nullptr}, 2, true, Qt::red, false, 1, {0, -1}, {1, 1}, {kSize, kSize}, &xAxis,
-        &yAxis, false, false, true, 1, gradient, fill, nullptr, nullptr};
+    const auto params = LineCurveRenderParams{nullptr, data, {data.data(), nullptr}, 2, true, Qt::red, 1, {0, -1}, {1, 1}, {kSize, kSize}, &xAxis, &yAxis,
+        false, false, true, 1, gradient, fill, nullptr, nullptr};
 
     const auto root = std::unique_ptr<QSGNode>{LineCurveLineRenderer{}.paint(nullptr, params)};
     const auto* geometry = static_cast<const QSGGeometryNode*>(root->firstChild())->geometry();
@@ -204,8 +204,8 @@ void LineCurveLineRendererTest::fillFollowsDataChangedWhileHidden()
     const auto paint = [&](const bool dataChanged, const bool shown) {
         fill.enabled = shown || !hideByDisabling;
         fill.opacity = shown || hideByDisabling ? 1.0f : 0.0f;
-        const auto params = LineCurveRenderParams{nullptr, data, {data.data(), nullptr}, kPointCount, dataChanged, Qt::red, false, 1, {0, 0}, {2, 1},
-            {100, kHeight}, &xAxis, &yAxis, false, false, true, 1, gradient, fill, nullptr, nullptr};
+        const auto params = LineCurveRenderParams{nullptr, data, {data.data(), nullptr}, kPointCount, dataChanged, Qt::red, 1, {0, 0}, {2, 1}, {100, kHeight},
+            &xAxis, &yAxis, false, false, true, 1, gradient, fill, nullptr, nullptr};
         root.reset(renderer.paint(root.release(), params));
     };
 

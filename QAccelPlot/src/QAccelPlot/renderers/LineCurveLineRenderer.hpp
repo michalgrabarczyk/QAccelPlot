@@ -38,8 +38,7 @@ struct LineCurveRenderParams {
     CurveDataView sourceData;                       ///< \brief Original float or double data used by CPU-side operations.
     int pointCount;                                 ///< \brief Number of points in \c data.
     bool dataChanged;                               ///< \brief Whether the data buffer has changed since the last frame.
-    QColor color;                                   ///< \brief Base line color.
-    bool hovered;                                   ///< \brief Whether the curve is currently hovered.
+    QColor color;                                   ///< \brief Line color, the hover color while the curve is hovered.
     qreal lineWidth;                                ///< \brief Line width in pixels.
     QVector2D domainMin;                            ///< \brief Minimum data-space coordinate.
     QVector2D domainMax;                            ///< \brief Maximum data-space coordinate.
@@ -114,7 +113,7 @@ private:
     const FillSamples& fillSamples(const LineCurveRenderParams& params) const;
     /// \brief Rebuilds \a samples: the fill outline of every run of valid data points, decimated to the fill vertex budget.
     static void rebuildFillSamples(const LineCurveRenderParams& params, FillSamples& samples);
-    void updateLineMaterial(LineMaterial* material, const LineCurveRenderParams& params, const QColor& effectiveColor, const DashParameters& dashParams) const;
+    void updateLineMaterial(LineMaterial* material, const LineCurveRenderParams& params, const DashParameters& dashParams) const;
     std::vector<float> computeArcLengths(const LineCurveRenderParams& params, const DashParameters& dashParams) const;
     // Writes the vertices of geometry, in its solid or dashed layout; arcLengths are those of a dashed line.
     void updateLineVertices(QSGGeometry* geometry, const LineCurveRenderParams& params, const std::vector<float>& arcLengths) const;

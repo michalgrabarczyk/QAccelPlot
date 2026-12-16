@@ -93,12 +93,12 @@ class LineCurveHoverTest : public QObject {
     Q_OBJECT
 
 private slots:
-    void zeroHoverRadiusPassesHoverToSeriesBeneath();
+    void hoverRadiusChangePassesHoverToSeriesBeneath();
     void hoverRadiusChangeUpdatesHoveredIndex_data();
     void hoverRadiusChangeUpdatesHoveredIndex();
 };
 
-void LineCurveHoverTest::zeroHoverRadiusPassesHoverToSeriesBeneath()
+void LineCurveHoverTest::hoverRadiusChangePassesHoverToSeriesBeneath()
 {
     auto window = QQuickWindow{};
     window.resize(400, 300);
@@ -118,20 +118,28 @@ void LineCurveHoverTest::zeroHoverRadiusPassesHoverToSeriesBeneath()
     QVERIFY(line);
     const auto pixel = [plot](const qreal x, const qreal y) { return QPoint{qRound(plot->dataToPixelX(x)), qRound(plot->dataToPixelY(y))}; };
 
-    QTest::mouseMove(&window, pixel(5.0, 5.0));
+    // 5 pixels above the 1-pixel line: within the default reach of 6.5 pixels from its center.
+    QTest::mouseMove(&window, pixel(5.0, 5.0) - QPoint{0, 5});
     QVERIFY(line->property("hovered").toBool());
     QCOMPARE(band->property("hoveredIndex").toInt(), -1);
 
     // The cursor stays put: the change alone moves hover to the rectangle.
-    line->setProperty("hoverRadius", 0.0);
+    line->setProperty("hoverRadius", 2.0);
     QTRY_VERIFY(!line->property("hovered").toBool());
     QCOMPARE(band->property("hoveredIndex").toInt(), 0);
 
+    // 0 still hovers the drawn line.
+    line->setProperty("hoverRadius", 0.0);
+    line->setProperty("lineWidth", 4.0);
     QTest::mouseMove(&window, pixel(3.0, 5.0));
+    QVERIFY(line->property("hovered").toBool());
+    QCOMPARE(band->property("hoveredIndex").toInt(), -1);
+
+    QTest::mouseMove(&window, pixel(3.0, 5.0) - QPoint{0, 5});
     QVERIFY(!line->property("hovered").toBool());
     QCOMPARE(band->property("hoveredIndex").toInt(), 0);
 
-    line->setProperty("hoverRadius", 10.0);
+    line->setProperty("hoverRadius", 6.0);
     QTRY_VERIFY(line->property("hovered").toBool());
     QCOMPARE(band->property("hoveredIndex").toInt(), -1);
 }

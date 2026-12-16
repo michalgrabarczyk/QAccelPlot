@@ -68,7 +68,7 @@ class StoreTransition;
 ///
 /// \par Hover
 /// \c hoveredIndex is the error bar within \c hoverRadius pixels of the cursor, the nearest one when
-/// several are, and the one with the highest index on a tie. \c hoverColor draws it. Only the topmost
+/// several are, and the one with the highest index on a tie. A valid \c hoverColor draws it. Only the topmost
 /// series under the cursor is hovered: set \c hoverEnabled to \c false to leave hover to the series
 /// beneath.
 ///
@@ -102,9 +102,11 @@ class ErrorBarSeries : public PlotSeries {
     ///
     /// Bind it to \c BarSeries::barOffset to center error bars on grouped bars. Auto-ranging ignores it.
     Q_PROPERTY(qreal offset READ offset WRITE setOffset NOTIFY offsetChanged)
-    /// \brief Color of the hovered error bar. Default: \c Colors.dark.hover; an invalid color draws it in \c color.
-    Q_PROPERTY(QColor hoverColor READ hoverColor WRITE setHoverColor NOTIFY hoverColorChanged)
-    /// \brief Pick distance in pixels from an error bar or its caps, clamped to at least 0. Default: 6.
+    /// \brief Color of the hovered error bar. Unset by default: no highlight.
+    ///
+    /// Reads an invalid color while unset; assign \c undefined to remove the highlight.
+    Q_PROPERTY(QColor hoverColor READ hoverColor WRITE setHoverColor RESET resetHoverColor NOTIFY hoverColorChanged)
+    /// \brief Pick distance in pixels beyond the drawn error bar and its caps, clamped to at least 0; 0 picks only the drawn error bar. Default: 6.
     Q_PROPERTY(qreal hoverRadius READ hoverRadius WRITE setHoverRadius NOTIFY hoverRadiusChanged)
     /// \brief Transition of the error bars a data change adds, or \c nullptr to show them at once.
     Q_PROPERTY(EnterExitTransition* enterTransition READ enterTransition WRITE setEnterTransition NOTIFY enterTransitionChanged)
@@ -146,12 +148,14 @@ public:
     /// \brief Sets the shift of every error bar across its bounds to \a offset data units.
     void setOffset(qreal offset);
 
-    /// \brief Returns the color of the hovered error bar.
+    /// \brief Returns the color of the hovered error bar, or an invalid color while unset.
     QColor hoverColor() const;
-    /// \brief Sets the color of the hovered error bar to \a color.
+    /// \brief Sets the color of the hovered error bar to \a color. An invalid color removes the highlight.
     void setHoverColor(const QColor& color);
+    /// \brief Unsets the color of the hovered error bar, so no highlight is drawn.
+    void resetHoverColor();
 
-    /// \brief Returns the hover pick distance in pixels.
+    /// \brief Returns the hover pick distance beyond the drawn error bar, in pixels.
     qreal hoverRadius() const;
     /// \brief Sets the hover pick distance to \a radius pixels. Negative values are clamped to 0.
     void setHoverRadius(qreal radius);
@@ -300,7 +304,7 @@ private:
     qreal capLength_{8.0};
     qreal offset_{0.0};
     QColor hoverColor_;
-    qreal hoverRadius_{6.0};
+    qreal hoverRadius_;
     int hoveredIndex_{-1};
     std::unique_ptr<TransitionRunner> transition_;
     // Shows the runs of transition_ as the drawn data points.

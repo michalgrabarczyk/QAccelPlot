@@ -115,9 +115,11 @@ class CandlestickSeries : public PlotSeries {
     Q_PROPERTY(qreal lineWidth READ lineWidth WRITE setLineWidth NOTIFY lineWidthChanged)
     /// \brief Smallest candle width in pixels, clamped to at least 0. Default: 1.
     Q_PROPERTY(qreal minimumWidth READ minimumWidth WRITE setMinimumWidth NOTIFY minimumWidthChanged)
-    /// \brief Color of the hovered candle. Default: an invalid color, which draws it in its own color.
-    Q_PROPERTY(QColor hoverColor READ hoverColor WRITE setHoverColor NOTIFY hoverColorChanged)
-    /// \brief Pick distance in pixels from a candle, clamped to at least 0. Default: 4.
+    /// \brief Color of the hovered candle. Unset by default: no highlight.
+    ///
+    /// Reads an invalid color while unset; assign \c undefined to remove the highlight.
+    Q_PROPERTY(QColor hoverColor READ hoverColor WRITE setHoverColor RESET resetHoverColor NOTIFY hoverColorChanged)
+    /// \brief Pick distance in pixels beyond the drawn candle, clamped to at least 0; 0 picks only the drawn candle. Default: 6.
     Q_PROPERTY(qreal hoverRadius READ hoverRadius WRITE setHoverRadius NOTIFY hoverRadiusChanged)
     /// \brief Transition of the candles a data change adds, or \c nullptr to show them at once.
     Q_PROPERTY(EnterExitTransition* enterTransition READ enterTransition WRITE setEnterTransition NOTIFY enterTransitionChanged)
@@ -178,12 +180,14 @@ public:
     /// \brief Sets the smallest candle width to \a width pixels. Negative values are clamped to 0.
     void setMinimumWidth(qreal width);
 
-    /// \brief Returns the color of the hovered candle, or an invalid color.
+    /// \brief Returns the color of the hovered candle, or an invalid color while unset.
     QColor hoverColor() const;
-    /// \brief Sets the color of the hovered candle to \a color; an invalid color draws it in its own color.
+    /// \brief Sets the color of the hovered candle to \a color. An invalid color removes the highlight.
     void setHoverColor(const QColor& color);
+    /// \brief Unsets the color of the hovered candle, so no highlight is drawn.
+    void resetHoverColor();
 
-    /// \brief Returns the hover pick distance in pixels.
+    /// \brief Returns the hover pick distance beyond the drawn candle, in pixels.
     qreal hoverRadius() const;
     /// \brief Sets the hover pick distance to \a radius pixels. Negative values are clamped to 0.
     void setHoverRadius(qreal radius);
@@ -356,7 +360,7 @@ private:
     qreal lineWidth_{1.0};
     qreal minimumWidth_{1.0};
     QColor hoverColor_;
-    qreal hoverRadius_{4.0};
+    qreal hoverRadius_;
     int hoveredIndex_{-1};
     std::unique_ptr<TransitionRunner> transition_;
     // Shows the runs of transition_ as the drawn data points.

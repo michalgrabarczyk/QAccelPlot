@@ -31,8 +31,7 @@ struct PointCurveRenderParams {
     int pointCount;                              ///< \brief Number of points in \c data.
     bool dataChanged;                            ///< \brief Whether data has changed since the last frame.
     std::shared_ptr<DataTexture> dataTexture;    ///< \brief Texture that already holds \c data, or \c nullptr to upload \c data.
-    QColor color;                                ///< \brief Base marker color.
-    bool hovered;                                ///< \brief Whether the curve is currently hovered.
+    QColor color;                                ///< \brief Marker color, the hover color while the curve is hovered.
     qreal markerSize;                            ///< \brief Marker radius in pixels.
     QVector2D domainMin;                         ///< \brief Minimum data-space coordinate.
     QVector2D domainMax;                         ///< \brief Maximum data-space coordinate.

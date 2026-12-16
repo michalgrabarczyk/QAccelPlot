@@ -21,6 +21,7 @@
 #include "QAccelPlot/series/CandlestickSeries.hpp"
 #include "QAccelPlot/series/ErrorBarSeries.hpp"
 #include "QAccelPlot/series/LineCurve.hpp"
+#include "QAccelPlot/series/PointCloud.hpp"
 #include "QAccelPlot/series/RectangleSeries.hpp"
 #include "QAccelPlot/theme/ColorPalette.hpp"
 #include "QAccelPlot/transitions/MorphTransition.hpp"
@@ -68,6 +69,7 @@ const std::map<QString, Factory>& factories()
         {QStringLiteral("LineCurve"), make<LineCurve>()},
         {QStringLiteral("MorphTransition"), make<MorphTransition>()},
         {QStringLiteral("PlotView"), make<PlotView>()},
+        {QStringLiteral("PointCloud"), make<PointCloud>()},
         {QStringLiteral("RectangleSeries"), make<RectangleSeries>()},
         {QStringLiteral("TextLabel"), make<TextLabel>()},
         {QStringLiteral("TextTickLabelFormatter"), make<TextTickLabelFormatter>()},
@@ -100,6 +102,7 @@ void PropertyNotificationsTest::writeNotifiesOnceAndRoundTrips_data()
 
     row("Axis", "baselineColor", QColor{Qt::magenta});
     row("Axis", "hoverColor", QColor{Qt::yellow});
+    row("Axis", "hoverEnabled", false);
     row("Axis", "baselinePadding", 9.0);
 
     row("AxisLabel", "text", QStringLiteral("Time"));
@@ -137,7 +140,7 @@ void PropertyNotificationsTest::writeNotifiesOnceAndRoundTrips_data()
     row("DataAnchor", "dataY1", 2.5);
     row("DataAnchor", "dataX2", 3.5);
     row("DataAnchor", "dataY2", 4.5);
-    row("DataAnchor", "hoverThreshold", 2.0);
+    row("DataAnchor", "hoverRadius", 2.0);
 
     row("DateTimeTickLabelFormatter", "dateTimeFormat", QStringLiteral("yyyy"));
 
@@ -169,6 +172,7 @@ void PropertyNotificationsTest::writeNotifiesOnceAndRoundTrips_data()
     row("Grid", "subGridVerticalLinesVisible", false);
 
     row("LineCurve", "name", QStringLiteral("Series A"));
+    row("LineCurve", "hoverColor", QColor{Qt::yellow});
     row("LineCurve", "hoverRadius", 4.0);
     row("LineCurve", "hoverEnabled", false);
 
@@ -206,6 +210,9 @@ void PropertyNotificationsTest::writeNotifiesOnceAndRoundTrips_data()
     row("ErrorBarSeries", "offset", 0.25);
     row("ErrorBarSeries", "hoverColor", palette.seriesYellow);
     row("ErrorBarSeries", "hoverRadius", 2.0);
+
+    row("PointCloud", "hoverColor", palette.seriesYellow);
+    row("PointCloud", "hoverRadius", 2.0);
 
     row("RectangleSeries", "color", palette.seriesSecondary);
     row("RectangleSeries", "hoverColor", palette.seriesYellow);

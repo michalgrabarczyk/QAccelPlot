@@ -145,7 +145,7 @@ Item {
             // hover to the bands beneath it.
             QAccelPlot.LineCurve {
                 name: "Forecast"
-                hoverRadius: 0
+                hoverEnabled: false
                 xAxis: plot.xAxis
                 yAxis: plot.yAxis
                 color: root.colorPalette.seriesPrimary

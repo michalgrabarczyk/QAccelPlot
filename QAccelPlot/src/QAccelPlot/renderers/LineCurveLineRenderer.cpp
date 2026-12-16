@@ -374,12 +374,10 @@ QSGNode* LineCurveLineRenderer::paint(QSGNode* oldNode, const LineCurveRenderPar
         node->geometry()->allocate(vertexCount);
     }
 
-    const auto effectiveColor = params.hovered ? params.color.lighter(150) : params.color;
-
     auto* material = static_cast<LineMaterial*>(node->material());
     // Step modes can lay out the same vertex count differently.
     const auto stepModeChanged = material->stepMode != static_cast<float>(params.stepMode);
-    updateLineMaterial(material, params, effectiveColor, dashParams);
+    updateLineMaterial(material, params, dashParams);
 
     if (params.dataChanged || rootRecreated) {
         material->uploadTexture(params.window, params.data.data(), params.pointCount * 2);
@@ -478,11 +476,10 @@ void LineCurveLineRenderer::rebuildFillSamples(const LineCurveRenderParams& para
     }
 }
 
-void LineCurveLineRenderer::updateLineMaterial(
-    LineMaterial* material, const LineCurveRenderParams& params, const QColor& effectiveColor, const DashParameters& dashParams) const
+void LineCurveLineRenderer::updateLineMaterial(LineMaterial* material, const LineCurveRenderParams& params, const DashParameters& dashParams) const
 {
     LineStroke::applyUniforms(*material,
-        LineStroke::Uniforms{effectiveColor, params.lineWidth, params.domainMin, params.domainMax, params.viewportSize, params.logScaleX, params.logScaleY,
+        LineStroke::Uniforms{params.color, params.lineWidth, params.domainMin, params.domainMax, params.viewportSize, params.logScaleX, params.logScaleY,
             params.pointCount, params.antialiasingEnabled, params.antialiasingFeather, dashParams});
     material->stepMode = static_cast<float>(params.stepMode);
     material->itemFade = params.itemFade;

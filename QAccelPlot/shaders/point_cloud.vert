@@ -9,6 +9,7 @@ layout(location = 0) out vec2 v_uv;        // +-1 is markerSize; the quad extend
 layout(location = 1) out float v_colorT;   // normalized colormap coordinate
 layout(location = 2) out float v_useValue; // 1.0 when the colormap applies to this point
 layout(location = 3) out float v_itemOpacity;
+layout(location = 4) out float v_hovered;  // 1.0 for the hovered point
 
 layout(std140, binding = 0) uniform buf {
     mat4  matrix;              //   0-63
@@ -37,6 +38,8 @@ layout(std140, binding = 0) uniform buf {
     vec4 itemFadeTrailEasing[4];
     vec4 glowColor;         // Glow effect, see glow.glsl
     vec4 glowParams;
+    vec4  hoverColor;          // 736-751
+    float hoveredIndex;        // 752-755: -1 for none
 } ubuf;
 
 layout(binding = 1) uniform sampler2D dataSampler;
@@ -55,6 +58,7 @@ void discardPoint() {
     v_uv = vec2(0.0);
     v_colorT = 0.0;
     v_useValue = 0.0;
+    v_hovered = 0.0;
     gl_Position = kCulledClipPosition;
 }
 
@@ -83,6 +87,7 @@ void main() {
         }
     }
 
+    v_hovered = int(marker.index) == int(ubuf.hoveredIndex) ? 1.0 : 0.0;
     v_uv = marker.uv;
     gl_Position = marker.position;
 }

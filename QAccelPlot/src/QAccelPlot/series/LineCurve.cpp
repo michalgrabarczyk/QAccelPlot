@@ -12,6 +12,7 @@
 #include "QAccelPlot/effects/GradientStroke.hpp"
 #include "QAccelPlot/effects/internal/GradientCoordinates.hpp"
 #include "QAccelPlot/inspection/internal/InspectionTypes.hpp"
+#include "QAccelPlot/internal/Hover.hpp"
 #include "QAccelPlot/internal/MaxTextureSize.hpp"
 #include "QAccelPlot/legend/LegendEntry.hpp"
 #include "QAccelPlot/materials/internal/DataTextureLayout.hpp"
@@ -114,6 +115,7 @@ int pointCapacity(QQuickWindow* window, const bool hasLine, const bool hasPoints
 LineCurve::LineCurve(QQuickItem* parent)
     : PlotSeries(DataPointStore::Layout{{DataPointStore::Dimension::X, DataPointStore::Dimension::Y}, DataPointStore::RangeRule::EachCoordinate, 0},
           DataPointWording{"data point", "points", "doubles", "floats"}, parent)
+    , hoverRadius_(Internal::kDefaultHoverRadius)
     , transition_(std::make_unique<TransitionRunner>(this))
 {
     setFlag(ItemHasContents, true);
@@ -173,6 +175,28 @@ void LineCurve::setLineWidth(const qreal width)
     emit lineWidthChanged();
     // lineWidth is a material uniform — no vertex rebuild needed.
     update();
+}
+
+QColor LineCurve::hoverColor() const
+{
+    return hoverColor_;
+}
+
+void LineCurve::setHoverColor(const QColor& color)
+{
+    if (hoverColor_ == color) {
+        return;
+    }
+    hoverColor_ = color;
+    emit hoverColorChanged();
+    if (hovered()) {
+        update();
+    }
+}
+
+void LineCurve::resetHoverColor()
+{
+    setHoverColor(QColor{});
 }
 
 qreal LineCurve::hoverRadius() const
@@ -444,6 +468,7 @@ QSGNode* LineCurve::updatePaintNode(QSGNode* oldNode, [[maybe_unused]] UpdatePai
     const auto fade = renderedFade();
     const auto glow = effectList().glowStyle(color_);
     const auto trail = effectList().itemTrail(drawnPointCount);
+    const auto drawnColor = hovered() && hoverColor_.isValid() ? hoverColor_ : color_;
 
     // A root container node holds both child nodes when both line and points are active.
     // When only one is active we return it directly (no container overhead).
@@ -470,19 +495,19 @@ QSGNode* LineCurve::updatePaintNode(QSGNode* oldNode, [[maybe_unused]] UpdatePai
     QSGNode* pointNode = nullptr;
 
     if (hasLine) {
-        const auto lineParams = LineCurveRenderParams{window(), renderData(), sourceDataView(), drawnPointCount, dataChanged, color_, hovered(), lineWidth_,
-            domainMin, domainMax, viewportSize, xAxis(), yAxis(), xAxis()->logScale(), yAxis()->logScale(), antialiasing(), antialiasingFeather_,
-            renderGradientPayload, gradientFillPayload, hasPoints ? nullptr : cache, lineStyle_, stepMode_, fade, trail, glow};
+        const auto lineParams = LineCurveRenderParams{window(), renderData(), sourceDataView(), drawnPointCount, dataChanged, drawnColor, lineWidth_, domainMin,
+            domainMax, viewportSize, xAxis(), yAxis(), xAxis()->logScale(), yAxis()->logScale(), antialiasing(), antialiasingFeather_, renderGradientPayload,
+            gradientFillPayload, hasPoints ? nullptr : cache, lineStyle_, stepMode_, fade, trail, glow};
         lineNode = lineRenderer_.paint(lineOldNode, lineParams);
     }
 
     if (hasPoints) {
         const auto shapeType = static_cast<int>(marker_->shape()) - 1;
         // Markers draw the points the line already uploaded.
-        const auto pointParams = PointCurveRenderParams{window(), renderData(), drawnPointCount, dataChanged,
-            hasLine ? LineCurveLineRenderer::dataTexture(lineNode) : nullptr, color_, hovered(), marker_->size(), domainMin, domainMax, viewportSize,
-            xAxis()->logScale(), yAxis()->logScale(), antialiasing(), antialiasingFeather_, renderGradientPayload, hasLine ? nullptr : cache, shapeType,
-            marker_->strokeWidth(), marker_->filled(), fade, trail, glow};
+        const auto pointParams
+            = PointCurveRenderParams{window(), renderData(), drawnPointCount, dataChanged, hasLine ? LineCurveLineRenderer::dataTexture(lineNode) : nullptr,
+                drawnColor, marker_->size(), domainMin, domainMax, viewportSize, xAxis()->logScale(), yAxis()->logScale(), antialiasing(), antialiasingFeather_,
+                renderGradientPayload, hasLine ? nullptr : cache, shapeType, marker_->strokeWidth(), marker_->filled(), fade, trail, glow};
         pointNode = pointRenderer_.paint(pointOldNode, pointParams);
     }
 
@@ -518,9 +543,10 @@ QSGNode* LineCurve::updatePaintNode(QSGNode* oldNode, [[maybe_unused]] UpdatePai
 void LineCurve::hoverEnterEvent(QHoverEvent* event)
 {
     setHovered(true);
-    // Color changes via hovered are handled by the material uniform (effectiveColor);
-    // no vertex rebuild is needed since per-vertex RGBA is only used with gradient effects.
-    update();
+    // The hover color is a material uniform, so no vertex rebuild is needed.
+    if (hoverColor_.isValid()) {
+        update();
+    }
     QQuickItem::hoverEnterEvent(event);
 }
 
@@ -528,7 +554,9 @@ void LineCurve::hoverLeaveEvent(QHoverEvent* event)
 {
     if (hovered()) {
         setHovered(false);
-        update();
+        if (hoverColor_.isValid()) {
+            update();
+        }
     }
     QQuickItem::hoverLeaveEvent(event);
 }
@@ -554,17 +582,19 @@ bool LineCurve::contains(const QPointF& point) const
     const auto drawnPointCount = std::min(renderPointCount(), renderCapacity_);
 
     if (marker_->shape() != MarkerShape::None) {
-        // Pixel markers ignore the marker size, so hover them within a small fixed radius.
-        constexpr static auto kPixelMarkerHitRadiusPx = qreal{3.0};
-        const auto hitRadius = marker_->shape() == MarkerShape::Pixel ? kPixelMarkerHitRadiusPx : marker_->size();
+        // Pixel markers ignore the marker size and draw one pixel.
+        constexpr static auto kPixelMarkerRadiusPx = qreal{0.5};
+        const auto markerRadius = marker_->shape() == MarkerShape::Pixel ? kPixelMarkerRadiusPx : marker_->size();
+        const auto hitRadius = markerRadius + hoverRadius_;
         if (pointRenderer_.contains(point, CurveHitTestParams{sourceDataView(), drawnPointCount, chunks_, xAxis(), yAxis(), w, h, hitRadius, logX, logY})) {
             return true;
         }
     }
 
-    if (lineStyle_ && lineStyle_->showLine() && hoverRadius_ > 0.0) {
+    if (lineStyle_ && lineStyle_->showLine()) {
+        const auto hitThreshold = 0.5 * lineWidth_ + hoverRadius_;
         return lineRenderer_.contains(
-            point, CurveHitTestParams{sourceDataView(), drawnPointCount, chunks_, xAxis(), yAxis(), w, h, hoverRadius_, logX, logY, stepMode_});
+            point, CurveHitTestParams{sourceDataView(), drawnPointCount, chunks_, xAxis(), yAxis(), w, h, hitThreshold, logX, logY, stepMode_});
     }
 
     return false;
