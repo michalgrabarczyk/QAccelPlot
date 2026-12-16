@@ -66,8 +66,9 @@ flowchart TB
 | ---: | :--- |
 | property qreal | [**barThickness**](classQAccelPlot_1_1ColorBar.md#property-barthickness-12)  <br>_Thickness in pixels of the color strip across the ramp direction. Default: 12._  |
 | property [**Border**](classQAccelPlot_1_1Border.md) \* | [**border**](classQAccelPlot_1_1ColorBar.md#property-border-12)  <br>_Outline inside the strip's edges, e.g._ `border.width: 2` _. Default:_`Colors.dark.axisLine` _, width 1._ |
-| property bool | [**hovered**](classQAccelPlot_1_1ColorBar.md#property-hovered-12)  <br>_Read-only:_ `true` _while the mouse cursor is over the bar. Reported only while_`interactive` _is set._ |
-| property bool | [**interactive**](classQAccelPlot_1_1ColorBar.md#property-interactive-12)  <br>_Whether dragging, the mouse wheel, and double-clicking change the colormap's value range. Default:_ `false` _._ |
+| property bool | [**hoverEnabled**](classQAccelPlot_1_1ColorBar.md#property-hoverenabled-12)  <br>_Whether the bar reacts to the mouse cursor. Default:_ `true` _._ |
+| property bool | [**hovered**](classQAccelPlot_1_1ColorBar.md#property-hovered-12)  <br>_Read-only:_ `true` _while the mouse cursor is over the bar, whatever_`interactions` _allows._ |
+| property InteractionNS::Interactions | [**interactions**](classQAccelPlot_1_1ColorBar.md#property-interactions-12)  <br>_Mouse gestures on the bar that change the colormap's value range. Default:_ `Interaction.None` _._ |
 | property [**TextLabel**](classQAccelPlot_1_1TextLabel.md) \* | [**label**](classQAccelPlot_1_1ColorBar.md#property-label-12)  <br>[_**Axis**_](classQAccelPlot_1_1Axis.md) _label drawn beside the tick labels, e.g._`label.text: "Intensity"` _. Negative padding counts as 0._ |
 | property Qt::Orientation | [**orientation**](classQAccelPlot_1_1ColorBar.md#property-orientation-12)  <br>_Direction of the ramp:_ `Qt.Vertical` _or_`Qt.Horizontal` _. Default:_`Qt.Vertical` _._ |
 | property [**ColormappedSeries**](classQAccelPlot_1_1ColormappedSeries.md) \* | [**series**](classQAccelPlot_1_1ColorBar.md#property-series-12)  <br>_Series whose colormap and resolved value range are shown. Default: null._  |
@@ -83,8 +84,9 @@ flowchart TB
 | Type | Name |
 | ---: | :--- |
 | signal void | [**barThicknessChanged**](classQAccelPlot_1_1ColorBar.md#signal-barthicknesschanged)  <br>_Emitted when the barThickness property changes._  |
+| signal void | [**hoverEnabledChanged**](classQAccelPlot_1_1ColorBar.md#signal-hoverenabledchanged)  <br>_Emitted when the hoverEnabled property changes._  |
 | signal void | [**hoveredChanged**](classQAccelPlot_1_1ColorBar.md#signal-hoveredchanged)  <br>_Emitted when the hovered property changes._  |
-| signal void | [**interactiveChanged**](classQAccelPlot_1_1ColorBar.md#signal-interactivechanged)  <br>_Emitted when the interactive property changes._  |
+| signal void | [**interactionsChanged**](classQAccelPlot_1_1ColorBar.md#signal-interactionschanged)  <br>_Emitted when the interactions property changes._  |
 | signal void | [**orientationChanged**](classQAccelPlot_1_1ColorBar.md#signal-orientationchanged)  <br>_Emitted when the orientation property changes._  |
 | signal void | [**seriesChanged**](classQAccelPlot_1_1ColorBar.md#signal-serieschanged)  <br>_Emitted when the series property changes._  |
 | signal void | [**tickLabelWidthChanged**](classQAccelPlot_1_1ColorBar.md#signal-ticklabelwidthchanged)  <br>_Emitted when the tickLabelWidth property changes._  |
@@ -100,8 +102,9 @@ flowchart TB
 |   | [**ColorBar**](#function-colorbar) (QQuickItem \* parent=nullptr) <br>_Constructs a_ [_**ColorBar**_](classQAccelPlot_1_1ColorBar.md) _with the given__parent_ _._ |
 |  qreal | [**barThickness**](#function-barthickness-22) () const<br>_Returns the strip thickness in pixels._  |
 |  [**Border**](classQAccelPlot_1_1Border.md) \* | [**border**](#function-border-22) () const<br>_Returns the strip outline settings. The object is owned by the bar._  |
-|  bool | [**hovered**](#function-hovered-22) () const<br>_Returns_ `true` _while the mouse cursor is over an interactive bar._ |
-|  bool | [**interactive**](#function-interactive-22) () const<br>_Returns whether the gestures that change the colormap's value range are enabled._  |
+|  bool | [**hoverEnabled**](#function-hoverenabled-22) () const<br>_Returns whether the bar reacts to the mouse cursor._  |
+|  bool | [**hovered**](#function-hovered-22) () const<br>_Returns_ `true` _while the mouse cursor is over the bar._ |
+|  InteractionNS::Interactions | [**interactions**](#function-interactions-22) () const<br>_Returns the mouse gestures that change the colormap's value range._  |
 |  [**TextLabel**](classQAccelPlot_1_1TextLabel.md) \* | [**label**](#function-label-22) () const<br>_Returns the axis label settings. The object is owned by the bar._  |
 |  Qt::Orientation | [**orientation**](#function-orientation-22) () const<br>_Returns the ramp direction._  |
 |  void | [**paint**](#function-paint) (QPainter \* painter) override<br>_Paints the strip, ticks, tick labels, and axis label computed in_ `updatePolish()` _._ |
@@ -109,7 +112,8 @@ flowchart TB
 |  Q\_INVOKABLE void | [**rescaleToData**](#function-rescaletodata) () <br>_Unsets the colormap's_ `min` _and_`max` _, so the range is resolved from the data again._ |
 |  [**ColormappedSeries**](classQAccelPlot_1_1ColormappedSeries.md) \* | [**series**](#function-series-22) () const<br>_Returns the series whose colormap is shown, or_ `nullptr` _._ |
 |  void | [**setBarThickness**](#function-setbarthickness) (qreal thickness) <br>_Sets the strip thickness to_ _thickness_ _pixels. Negative values are clamped to 0._ |
-|  void | [**setInteractive**](#function-setinteractive) (bool interactive) <br>_Sets whether the gestures that change the colormap's value range are enabled to_ _interactive_ _._ |
+|  void | [**setHoverEnabled**](#function-sethoverenabled) (bool enabled) <br>_Sets whether the bar reacts to the mouse cursor to_ _enabled_ _._ |
+|  void | [**setInteractions**](#function-setinteractions) (InteractionNS::Interactions interactions) <br>_Sets the mouse gestures that change the colormap's value range to_ _interactions_ _._ |
 |  void | [**setOrientation**](#function-setorientation) (Qt::Orientation orientation) <br>_Sets the ramp direction to_ _orientation_ _._ |
 |  void | [**setSeries**](#function-setseries) ([**ColormappedSeries**](classQAccelPlot_1_1ColormappedSeries.md) \* series) <br>_Sets the series whose colormap is shown to_ _series_ _._ |
 |  void | [**setTickLabelWidth**](#function-setticklabelwidth) (qreal width) <br>_Sets the width reserved for tick labels to_ _width_ _pixels. Negative values are clamped to 0._ |
@@ -150,13 +154,13 @@ flowchart TB
 |  void | [**geometryChange**](#function-geometrychange) (const QRectF & newGeometry, const QRectF & oldGeometry) override<br>_Schedules a new layout when the item is resized._  |
 |  void | [**hoverEnterEvent**](#function-hoverenterevent) (QHoverEvent \* event) override<br>_Marks the bar as hovered._  |
 |  void | [**hoverLeaveEvent**](#function-hoverleaveevent) (QHoverEvent \* event) override<br>_Clears the hovered state._  |
-|  void | [**mouseDoubleClickEvent**](#function-mousedoubleclickevent) (QMouseEvent \* event) override<br>_Calls_ `rescaleToData()` _on a left-button double-click while_`interactive` _is set._ |
+|  void | [**mouseDoubleClickEvent**](#function-mousedoubleclickevent) (QMouseEvent \* event) override<br>_Consumes a left-button double-click while_ `interactions` _is not_`Interaction.None` _, and calls_`rescaleToData()` _when it includes_`Interaction.Rescale` _._ |
 |  void | [**mouseMoveEvent**](#function-mousemoveevent) (QMouseEvent \* event) override<br>_Pans the value range by the distance dragged along the ramp._  |
-|  void | [**mousePressEvent**](#function-mousepressevent) (QMouseEvent \* event) override<br>_Starts panning the value range on a left-button press while_ `interactive` _is set._ |
-|  void | [**mouseReleaseEvent**](#function-mousereleaseevent) (QMouseEvent \* event) override<br>_Ends panning on a left-button release._  |
-|  void | [**mouseUngrabEvent**](#function-mouseungrabevent) () override<br>_Ends panning when the mouse grab is lost._  |
+|  void | [**mousePressEvent**](#function-mousepressevent) (QMouseEvent \* event) override<br>_Consumes a left-button press while_ `interactions` _is not_`Interaction.None` _, and starts panning the value range when it includes_`Interaction.Pan` _._ |
+|  void | [**mouseReleaseEvent**](#function-mousereleaseevent) (QMouseEvent \* event) override<br>_Ends a consumed press on a left-button release._  |
+|  void | [**mouseUngrabEvent**](#function-mouseungrabevent) () override<br>_Ends a consumed press when the mouse grab is lost._  |
 |  void | [**updatePolish**](#function-updatepolish) () override<br>_Captures the colormap, formats tick labels, and lays out the bar on the GUI thread, ahead of_ `paint()` _._ |
-|  void | [**wheelEvent**](#function-wheelevent) (QWheelEvent \* event) override<br>_Zooms the value range around the value under the cursor while_ `interactive` _is set._ |
+|  void | [**wheelEvent**](#function-wheelevent) (QWheelEvent \* event) override<br>_Consumes the wheel while_ `interactions` _is not_`Interaction.None` _, and zooms the value range around the value under the cursor when it includes_`Interaction.Zoom` _._ |
 
 
 
@@ -185,7 +189,7 @@ QAccelPlot.ColorBar {
 The implicit size fits the strip, ticks, tick labels, and `label`, with a length of 160 pixels along the ramp. A vertical bar gives its tick labels the fixed `tickLabelWidth` and clips wider ones. Tick labels at the ends are kept inside the item.
 
 
-With `interactive` set, a left drag along the ramp pans the colormap's value range, the mouse wheel zooms it around the value under the cursor, and a double-click calls `rescaleToData()`. The gestures write `Colormap::min` and `Colormap::max`, so every series sharing the colormap follows. A QML binding on either bound overrides them when it is next evaluated.
+With `interactions : QAccelPlot.Interaction.All`, a left drag along the ramp pans the colormap's value range, the mouse wheel zooms it around the value under the cursor, and a double-click calls `rescaleToData()`. The gestures write `Colormap::min` and `Colormap::max`, so every series sharing the colormap follows. A QML binding on either bound overrides them when it is next evaluated.
 
 
 
@@ -231,31 +235,54 @@ Border* QAccelPlot::ColorBar::border;
 
 
 
-### property hovered {#property-hovered-12}
+### property hoverEnabled {#property-hoverenabled-12}
 
-_Read-only:_ `true` _while the mouse cursor is over the bar. Reported only while_`interactive` _is set._
+_Whether the bar reacts to the mouse cursor. Default:_ `true` _._
 ```C++
-bool QAccelPlot::ColorBar::hovered;
+bool QAccelPlot::ColorBar::hoverEnabled;
 ```
 
 
 
+When `false`, the bar accepts no hover events, `hovered` stays `false`, and hover reaches the items beneath it. In Qt Quick, an item that accepts hover hides it from the sibling items beneath it, so set it to `false` on a bar laid over a plot to keep the plot's hover and hover inspection working. Independent of `interactions`. `QACCELPLOT_HOVER_ENABLED=0` turns hover off for every bar regardless of this property. 
+
+
+        
 
 <hr>
 
 
 
 
-### property interactive {#property-interactive-12}
+### property hovered {#property-hovered-12}
 
-_Whether dragging, the mouse wheel, and double-clicking change the colormap's value range. Default:_ `false` _._
+_Read-only:_ `true` _while the mouse cursor is over the bar, whatever_`interactions` _allows._
 ```C++
-bool QAccelPlot::ColorBar::interactive;
+bool QAccelPlot::ColorBar::hovered;
 ```
 
 
 
-While `false`, the bar leaves mouse and wheel events to the items below it. 
+Always `false` while `hoverEnabled` is `false`. The bar draws no highlight of its own. Bind to it, for example `border.color:  hovered ? "white" : "gray"`. 
+
+
+        
+
+<hr>
+
+
+
+
+### property interactions {#property-interactions-12}
+
+_Mouse gestures on the bar that change the colormap's value range. Default:_ `Interaction.None` _._
+```C++
+InteractionNS::Interactions QAccelPlot::ColorBar::interactions;
+```
+
+
+
+A drag along the ramp follows `Interaction.Pan`, the wheel follows `Interaction.Zoom`, and a double-click follows `Interaction.Rescale`. With any value but `Interaction.None`, the bar consumes every press, drag, wheel step, and double-click on it, so a gesture it doesn't allow does nothing and doesn't reach the items below it. With `Interaction.None`, or while the series has no colormap, the bar leaves them all to the items below it. Clearing `Interaction.Pan` during a drag ends the drag. 
 
 
         
@@ -361,7 +388,7 @@ qreal QAccelPlot::ColorBar::zoomScaleFactor;
 
 
 
-On a zoom-out step the range is multiplied by the reciprocal. Used only while `interactive` is set. 
+On a zoom-out step the range is multiplied by the reciprocal. Used only while `interactions` includes `Interaction.Zoom`. 
 
 
         
@@ -388,6 +415,21 @@ void QAccelPlot::ColorBar::barThicknessChanged;
 
 
 
+### signal hoverEnabledChanged {#signal-hoverenabledchanged}
+
+_Emitted when the hoverEnabled property changes._ 
+```C++
+void QAccelPlot::ColorBar::hoverEnabledChanged;
+```
+
+
+
+
+<hr>
+
+
+
+
 ### signal hoveredChanged {#signal-hoveredchanged}
 
 _Emitted when the hovered property changes._ 
@@ -403,11 +445,11 @@ void QAccelPlot::ColorBar::hoveredChanged;
 
 
 
-### signal interactiveChanged {#signal-interactivechanged}
+### signal interactionsChanged {#signal-interactionschanged}
 
-_Emitted when the interactive property changes._ 
+_Emitted when the interactions property changes._ 
 ```C++
-void QAccelPlot::ColorBar::interactiveChanged;
+void QAccelPlot::ColorBar::interactionsChanged;
 ```
 
 
@@ -527,9 +569,24 @@ Border * QAccelPlot::ColorBar::border () const
 
 
 
+### function hoverEnabled {#function-hoverenabled-22}
+
+_Returns whether the bar reacts to the mouse cursor._ 
+```C++
+bool QAccelPlot::ColorBar::hoverEnabled () const
+```
+
+
+
+
+<hr>
+
+
+
+
 ### function hovered {#function-hovered-22}
 
-_Returns_ `true` _while the mouse cursor is over an interactive bar._
+_Returns_ `true` _while the mouse cursor is over the bar._
 ```C++
 bool QAccelPlot::ColorBar::hovered () const
 ```
@@ -542,11 +599,11 @@ bool QAccelPlot::ColorBar::hovered () const
 
 
 
-### function interactive {#function-interactive-22}
+### function interactions {#function-interactions-22}
 
-_Returns whether the gestures that change the colormap's value range are enabled._ 
+_Returns the mouse gestures that change the colormap's value range._ 
 ```C++
-bool QAccelPlot::ColorBar::interactive () const
+InteractionNS::Interactions QAccelPlot::ColorBar::interactions () const
 ```
 
 
@@ -673,12 +730,33 @@ void QAccelPlot::ColorBar::setBarThickness (
 
 
 
-### function setInteractive {#function-setinteractive}
+### function setHoverEnabled {#function-sethoverenabled}
 
-_Sets whether the gestures that change the colormap's value range are enabled to_ _interactive_ _._
+_Sets whether the bar reacts to the mouse cursor to_ _enabled_ _._
 ```C++
-void QAccelPlot::ColorBar::setInteractive (
-    bool interactive
+void QAccelPlot::ColorBar::setHoverEnabled (
+    bool enabled
+) 
+```
+
+
+
+Turning hover off while the bar is hovered clears `hovered` at once. 
+
+
+        
+
+<hr>
+
+
+
+
+### function setInteractions {#function-setinteractions}
+
+_Sets the mouse gestures that change the colormap's value range to_ _interactions_ _._
+```C++
+void QAccelPlot::ColorBar::setInteractions (
+    InteractionNS::Interactions interactions
 ) 
 ```
 
@@ -900,7 +978,7 @@ void QAccelPlot::ColorBar::hoverLeaveEvent (
 
 ### function mouseDoubleClickEvent {#function-mousedoubleclickevent}
 
-_Calls_ `rescaleToData()` _on a left-button double-click while_`interactive` _is set._
+_Consumes a left-button double-click while_ `interactions` _is not_`Interaction.None` _, and calls_`rescaleToData()` _when it includes_`Interaction.Rescale` _._
 ```C++
 void QAccelPlot::ColorBar::mouseDoubleClickEvent (
     QMouseEvent * event
@@ -934,7 +1012,7 @@ void QAccelPlot::ColorBar::mouseMoveEvent (
 
 ### function mousePressEvent {#function-mousepressevent}
 
-_Starts panning the value range on a left-button press while_ `interactive` _is set._
+_Consumes a left-button press while_ `interactions` _is not_`Interaction.None` _, and starts panning the value range when it includes_`Interaction.Pan` _._
 ```C++
 void QAccelPlot::ColorBar::mousePressEvent (
     QMouseEvent * event
@@ -951,7 +1029,7 @@ void QAccelPlot::ColorBar::mousePressEvent (
 
 ### function mouseReleaseEvent {#function-mousereleaseevent}
 
-_Ends panning on a left-button release._ 
+_Ends a consumed press on a left-button release._ 
 ```C++
 void QAccelPlot::ColorBar::mouseReleaseEvent (
     QMouseEvent * event
@@ -968,7 +1046,7 @@ void QAccelPlot::ColorBar::mouseReleaseEvent (
 
 ### function mouseUngrabEvent {#function-mouseungrabevent}
 
-_Ends panning when the mouse grab is lost._ 
+_Ends a consumed press when the mouse grab is lost._ 
 ```C++
 void QAccelPlot::ColorBar::mouseUngrabEvent () override
 ```
@@ -998,7 +1076,7 @@ void QAccelPlot::ColorBar::updatePolish () override
 
 ### function wheelEvent {#function-wheelevent}
 
-_Zooms the value range around the value under the cursor while_ `interactive` _is set._
+_Consumes the wheel while_ `interactions` _is not_`Interaction.None` _, and zooms the value range around the value under the cursor when it includes_`Interaction.Zoom` _._
 ```C++
 void QAccelPlot::ColorBar::wheelEvent (
     QWheelEvent * event

@@ -6,6 +6,8 @@
 ## i
 
 * **InspectionStatus** ([**QAccelPlot**](namespaceQAccelPlot.md))
+* **Interaction** ([**QAccelPlot**](namespaceQAccelPlot.md))
+* **Interactions** ([**QAccelPlot**](namespaceQAccelPlot.md))
 
 
 ## m

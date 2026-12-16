@@ -10,6 +10,7 @@
 
 ## i
 
+* **Interaction** ([**QAccelPlot::InteractionNS**](namespaceQAccelPlot_1_1InteractionNS.md))
 * **InspectionAxis** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **InspectionMatching** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 

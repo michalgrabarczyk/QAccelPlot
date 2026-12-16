@@ -18,6 +18,7 @@
 
 
 * `#include "QAccelPlot/Border.hpp"`
+* `#include "QAccelPlot/Interaction.hpp"`
 * `#include "QAccelPlot/axis/AxisTicker.hpp"`
 * `#include "QAccelPlot/axis/AxisTicks.hpp"`
 * `#include "QAccelPlot/axis/TextLabel.hpp"`

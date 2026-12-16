@@ -80,6 +80,7 @@ flowchart TB
 | property qreal | [**dataMin**](classQAccelPlot_1_1Axis.md#property-datamin-12)  <br>_Minimum data value of the series bound to this axis. Default: 0._  |
 | property QColor | [**hoverColor**](classQAccelPlot_1_1Axis.md#property-hovercolor-12)  <br>_Tick and label color applied when the axis is hovered. Default:_ `Colors.dark.hover` _._ |
 | property bool | [**hovered**](classQAccelPlot_1_1Axis.md#property-hovered-12)  <br>_Read-only:_ `true` _while the mouse cursor is over the axis widget._ |
+| property InteractionNS::Interactions | [**interactions**](classQAccelPlot_1_1Axis.md#property-interactions-12)  <br>_Mouse gestures on the axis that change its viewport range. Default:_ `Interaction.All` _._ |
 | property [**AxisLabel**](classQAccelPlot_1_1AxisLabel.md) \* | [**label**](classQAccelPlot_1_1Axis.md#property-label-12)  <br>_Read-only constant: axis label and its placement, e.g._ `label.text: "Time (s)"` _._ |
 | property qreal | [**layoutSize**](classQAccelPlot_1_1Axis.md#property-layoutsize-12)  <br>_Layout thickness in pixels: width for vertical axes and height for horizontal axes. Default: 50._  |
 | property bool | [**logScale**](classQAccelPlot_1_1Axis.md#property-logscale-12)  <br>_Whether the axis uses a base-10 logarithmic scale. Default:_ `false` _._ |
@@ -108,6 +109,7 @@ flowchart TB
 | signal void | [**doubleClicked**](classQAccelPlot_1_1Axis.md#signal-doubleclicked) ([**PlotMouseEvent**](classQAccelPlot_1_1PlotMouseEvent.md) \* event) <br>_Emitted when the axis is double-clicked with the left button. Call_ `event->accept()` _to suppress built-in handling (rescale this axis to its data when it belongs to a_`PlotView` _)._ |
 | signal void | [**hoverColorChanged**](classQAccelPlot_1_1Axis.md#signal-hovercolorchanged)  <br>_Emitted when the hoverColor property changes._  |
 | signal void | [**hoveredChanged**](classQAccelPlot_1_1Axis.md#signal-hoveredchanged)  <br>_Emitted when the hovered property changes._  |
+| signal void | [**interactionsChanged**](classQAccelPlot_1_1Axis.md#signal-interactionschanged)  <br>_Emitted when the interactions property changes._  |
 | signal void | [**layoutSizeChanged**](classQAccelPlot_1_1Axis.md#signal-layoutsizechanged)  <br>_Emitted when the layoutSize property changes._  |
 | signal void | [**logScaleChanged**](classQAccelPlot_1_1Axis.md#signal-logscalechanged)  <br>_Emitted when the logScale property changes._  |
 | signal void | [**orientationChanged**](classQAccelPlot_1_1Axis.md#signal-orientationchanged)  <br>_Emitted when the orientation property changes._  |
@@ -125,6 +127,7 @@ flowchart TB
 | Type | Name |
 | ---: | :--- |
 |   | [**Axis**](#function-axis) (QQuickItem \* parent=nullptr, [**Side**](classQAccelPlot_1_1Axis.md#enum-side) side=Bottom) <br>_Constructs an_ [_**Axis**_](classQAccelPlot_1_1Axis.md) _with the given__parent_ _and initial__side_ _._ |
+|  bool | [**allows**](#function-allows) ([**Interaction**](namespaceQAccelPlot_1_1InteractionNS.md#enum-interaction) interaction) const<br>_Returns whether_ `interactions` _includes__interaction_ _._ |
 |  [**Axis**](classQAccelPlot_1_1Axis.md#function-axis) \* | [**aspectAxis**](#function-aspectaxis-22) () const<br>_Returns the axis this axis is locked to, or_ `nullptr` _when it is not locked._ |
 |  qreal | [**aspectRatio**](#function-aspectratio-22) () const<br>_Returns pixels per data unit on this axis divided by pixels per data unit on_ `aspectAxis` _._ |
 |  bool | [**autoRescale**](#function-autorescale-22) () const<br>_Returns_ `true` _when the viewport follows the data range._ |
@@ -138,6 +141,7 @@ flowchart TB
 |  bool | [**hasDataRange**](#function-hasdatarange) () const<br>_Returns_ `true` _if_`dataMin` _and_`dataMax` _come from a bound series with data or were set by the application, rather than being the default range._ |
 |  QColor | [**hoverColor**](#function-hovercolor-22) () const<br>_Returns the hovered tick/label color._  |
 |  bool | [**hovered**](#function-hovered-22) () const<br>_Returns_ `true` _if the mouse is currently over the axis widget._ |
+|  InteractionNS::Interactions | [**interactions**](#function-interactions-22) () const<br>_Returns the mouse gestures that change the viewport range._  |
 |  qreal | [**inwardTickOverlap**](#function-inwardtickoverlap) () const<br>_Returns the inward tick overlap beyond_ `baselinePadding` _, used by_[_**PlotView**_](classQAccelPlot_1_1PlotView.md) _to size the plot area._ |
 |  [**AxisLabel**](classQAccelPlot_1_1AxisLabel.md) \* | [**label**](#function-label-22) () const<br>_Returns the axis label configuration object. Include_ `AxisLabel.hpp` _to use it._ |
 |  qreal | [**labelOverflow**](#function-labeloverflow) () const<br>_Returns extra width/height needed to accommodate edge tick labels that extend beyond the axis bounds._  |
@@ -158,6 +162,7 @@ flowchart TB
 |  void | [**setDataMin**](#function-setdatamin) (qreal m) <br>_Sets the data minimum to_ _m_ _until a bound series with data changes its records._ |
 |  Q\_INVOKABLE void | [**setDataRange**](#function-setdatarange) (qreal min, qreal max) <br>_Sets the data range to [_ _min_ _,__max_ _] until a bound series with data changes its records._ |
 |  void | [**setHoverColor**](#function-sethovercolor) (const QColor & c) <br>_Sets the hovered color to_ _c_ _._ |
+|  void | [**setInteractions**](#function-setinteractions) (InteractionNS::Interactions interactions) <br>_Sets the mouse gestures that change the viewport range to_ _interactions_ _._ |
 |  void | [**setLayoutSize**](#function-setlayoutsize) (qreal size) <br>_Sets the layout thickness to_ _size_ _pixels. Negative values are clamped to zero._ |
 |  void | [**setLogScale**](#function-setlogscale) (bool on) <br>_Sets log-scale mode to_ _on_ _._ |
 |  void | [**setOrientation**](#function-setorientation) (Qt::Orientation o) <br>_Sets the axis orientation to_ _o_ _._ |
@@ -434,6 +439,25 @@ bool QAccelPlot::Axis::hovered;
 
 
 
+
+<hr>
+
+
+
+
+### property interactions {#property-interactions-12}
+
+_Mouse gestures on the axis that change its viewport range. Default:_ `Interaction.All` _._
+```C++
+InteractionNS::Interactions QAccelPlot::Axis::interactions;
+```
+
+
+
+A drag on the axis follows `Interaction.Pan`, the wheel over the axis follows `Interaction.Zoom`, and a double-click on the axis follows `Interaction.Rescale`. A gesture the axis doesn't allow is still consumed, so it changes no range on any axis; `doubleClicked()` is still emitted. Gestures in the plot area follow the same flags: a drag pans, the wheel and a rectangle selection zoom, and a double-click rescales only the attached axes that allow it. The flags are read on every event, so a change during a drag applies at the next move. An axis locked through `aspectAxis` zooms with its group, and only when every axis in the group has `Interaction.Zoom`; panning stays per axis. After a double-click rescales the axes that allow it, the lock may widen any axis in the group, whatever its flags. Setting the viewport from code is not affected. 
+
+
+        
 
 <hr>
 
@@ -746,6 +770,21 @@ void QAccelPlot::Axis::hoveredChanged;
 
 
 
+### signal interactionsChanged {#signal-interactionschanged}
+
+_Emitted when the interactions property changes._ 
+```C++
+void QAccelPlot::Axis::interactionsChanged;
+```
+
+
+
+
+<hr>
+
+
+
+
 ### signal layoutSizeChanged {#signal-layoutsizechanged}
 
 _Emitted when the layoutSize property changes._ 
@@ -876,6 +915,23 @@ explicit QAccelPlot::Axis::Axis (
     QQuickItem * parent=nullptr,
     Side side=Bottom
 ) 
+```
+
+
+
+
+<hr>
+
+
+
+
+### function allows {#function-allows}
+
+_Returns whether_ `interactions` _includes__interaction_ _._
+```C++
+bool QAccelPlot::Axis::allows (
+    Interaction interaction
+) const
 ```
 
 
@@ -1081,6 +1137,21 @@ QColor QAccelPlot::Axis::hoverColor () const
 _Returns_ `true` _if the mouse is currently over the axis widget._
 ```C++
 bool QAccelPlot::Axis::hovered () const
+```
+
+
+
+
+<hr>
+
+
+
+
+### function interactions {#function-interactions-22}
+
+_Returns the mouse gestures that change the viewport range._ 
+```C++
+InteractionNS::Interactions QAccelPlot::Axis::interactions () const
 ```
 
 
@@ -1418,6 +1489,23 @@ _Sets the hovered color to_ _c_ _._
 ```C++
 void QAccelPlot::Axis::setHoverColor (
     const QColor & c
+) 
+```
+
+
+
+
+<hr>
+
+
+
+
+### function setInteractions {#function-setinteractions}
+
+_Sets the mouse gestures that change the viewport range to_ _interactions_ _._
+```C++
+void QAccelPlot::Axis::setInteractions (
+    InteractionNS::Interactions interactions
 ) 
 ```
 

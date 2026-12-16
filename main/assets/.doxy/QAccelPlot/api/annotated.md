@@ -82,6 +82,7 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
     * **struct** [**InspectionRow**](structQAccelPlot_1_1InspectionRow.md) _Inspection result of one series, as shown by one row of an_ `InspectionRowModel` _._    
     * **class** [**InspectionRowModel**](classQAccelPlot_1_1InspectionRowModel.md) _List model with one stable row per inspected series._     
     * **struct** [**InspectionSummary**](structQAccelPlot_1_1InspectionSummary.md) _Data-point-weighted Y statistics over the valid data points inside a region._     
+    * **namespace** [**InteractionNS**](namespaceQAccelPlot_1_1InteractionNS.md) _Namespace exposing the mouse interaction flags to QML as_ `Interaction` _._    
     * **namespace** [**Internal**](namespaceQAccelPlot_1_1Internal.md)     
         * **struct** [**AspectLockGroup**](structQAccelPlot_1_1Internal_1_1AspectLockGroup.md) _An anchor axis and the perpendicular axes locked to it._     
         * **struct** [**AxisLabelLayoutParams**](structQAccelPlot_1_1Internal_1_1AxisLabelLayoutParams.md) _Inputs that place an axis label relative to the axis baseline._     

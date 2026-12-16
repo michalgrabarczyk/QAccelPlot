@@ -2264,6 +2264,9 @@
 <li>Aspect ratio lock: <code>Axis.aspectAxis</code> and <code>Axis.aspectRatio</code> keep a fixed
   ratio of pixels per data unit between perpendicular axes, such as square
   pixels for a microscope image.</li>
+<li>Per-axis interactions via <code>Axis.interactions</code>: <code>Interaction</code> flags choose
+  whether dragging, the wheel, and double-clicks pan, zoom, and rescale an
+  axis, on the axis and in the plot area.</li>
 </ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
@@ -2302,6 +2305,11 @@
   finished gesture still fill the rows at once.</li>
 <li>Before 1.0, an installed QAccelPlot satisfies <code>find_package(QAccelPlot 0.X)</code>
   only for the same minor version, since each 0.x release may break the API.</li>
+<li><code>ColorBar.interactive</code> is replaced by <code>interactions</code>, which takes
+  <code>Interaction</code> flags and defaults to <code>Interaction.None</code>. Write
+  <code>interactions: QAccelPlot.Interaction.All</code> for <code>interactive: true</code>.
+  <code>hovered</code> is now reported whatever <code>interactions</code> allows, and
+  <code>hoverEnabled: false</code> lets hover through to the plot beneath.</li>
 </ul>
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
 <ul>

@@ -37,6 +37,7 @@
 | Type | Name |
 | ---: | :--- |
 | namespace | [**InspectionNS**](namespaceQAccelPlot_1_1InspectionNS.md) <br>_Namespace exposing the inspection_ `Status` _enum to QML as_`Inspection` _._ |
+| namespace | [**InteractionNS**](namespaceQAccelPlot_1_1InteractionNS.md) <br>_Namespace exposing the mouse interaction flags to QML as_ `Interaction` _._ |
 | namespace | [**Internal**](namespaceQAccelPlot_1_1Internal.md) <br> |
 | namespace | [**LineCurveGapFilter**](namespaceQAccelPlot_1_1LineCurveGapFilter.md) <br>_Stateless helpers implementing the invalid-data-point contract shared by_ [_**LineCurve**_](classQAccelPlot_1_1LineCurve.md) _subsystems._ |
 | namespace | [**LineStroke**](namespaceQAccelPlot_1_1LineStroke.md) <br>_Building blocks for the line ribbon drawn by the line shaders, shared by the line renderers._  |
@@ -169,6 +170,8 @@
 | Type | Name |
 | ---: | :--- |
 | typedef [**InspectionNS::Status**](namespaceQAccelPlot_1_1InspectionNS.md#enum-status) | [**InspectionStatus**](#typedef-inspectionstatus)  <br> |
+| typedef [**InteractionNS::Interaction**](namespaceQAccelPlot_1_1InteractionNS.md#enum-interaction) | [**Interaction**](#typedef-interaction)  <br> |
+| typedef InteractionNS::Interactions | [**Interactions**](#typedef-interactions)  <br> |
 | typedef [**MarkerShapeNS::Shape**](namespaceQAccelPlot_1_1MarkerShapeNS.md#enum-shape) | [**MarkerShape**](#typedef-markershape)  <br> |
 | typedef [**NanGapModeNS::Mode**](namespaceQAccelPlot_1_1NanGapModeNS.md#enum-mode) | [**NanGapMode**](#typedef-nangapmode)  <br> |
 | typedef [**StepModeNS::Mode**](namespaceQAccelPlot_1_1StepModeNS.md#enum-mode) | [**StepMode**](#typedef-stepmode)  <br> |
@@ -247,6 +250,34 @@
 
 ```C++
 using QAccelPlot::InspectionStatus =  InspectionNS::Status;
+```
+
+
+
+
+<hr>
+
+
+
+
+### typedef Interaction {#typedef-interaction}
+
+```C++
+using QAccelPlot::Interaction =  InteractionNS::Interaction;
+```
+
+
+
+
+<hr>
+
+
+
+
+### typedef Interactions {#typedef-interactions}
+
+```C++
+using QAccelPlot::Interactions =  InteractionNS::Interactions;
 ```
 
 

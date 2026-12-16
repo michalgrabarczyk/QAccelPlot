@@ -28,7 +28,7 @@ public:
     [[nodiscard]] QRectF rect() const;
 
     [[nodiscard]] static bool modifiersMatch(Qt::KeyboardModifiers pressed, Qt::KeyboardModifiers required);
-    [[nodiscard]] static bool meetsMinimum(const QRectF& rect, qreal minimumSize, bool checkWidth = true, bool checkHeight = true);
+    [[nodiscard]] static bool meetsMinimum(const QRectF& rect, qreal minimumSize, Qt::Orientations checked = Qt::Horizontal | Qt::Vertical);
 
 private:
     bool active_{false};

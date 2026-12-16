@@ -8,6 +8,7 @@ Here is a list of all files with brief descriptions:
     * **dir** [**src**](dir_3588d0448386bbe164b4703bb7530415.md)     
         * **dir** [**QAccelPlot**](dir_0cbea278626d30118177d562182e643b.md)     
             * **file** [**Border.hpp**](Border_8hpp.md)     
+            * **file** [**Interaction.hpp**](Interaction_8hpp.md)     
             * **file** [**MathUtils.hpp**](MathUtils_8hpp.md)     
             * **file** [**PlotDragRect.hpp**](PlotDragRect_8hpp.md)     
             * **file** [**PlotMouseEvent.hpp**](PlotMouseEvent_8hpp.md)     

@@ -1643,7 +1643,7 @@
 <tbody>
 <tr>
 <td style="text-align: right;">bool</td>
-<td style="text-align: left;"><a href="#function-meetsminimum"><strong>meetsMinimum</strong></a> (const QRectF &amp; rect, qreal minimumSize, bool checkWidth=true, bool checkHeight=true) <br><em>Returns true when</em> <em>rect</em> <em>is at least__minimumSize</em> <em>in every checked dimension.</em></td>
+<td style="text-align: left;"><a href="#function-meetsminimum"><strong>meetsMinimum</strong></a> (const QRectF &amp; rect, qreal minimumSize, Qt::Orientations checked=Qt::Horizontal|Qt::Vertical) <br><em>Returns true when</em> <em>rect</em> <em>is at least__minimumSize</em> <em>wide when__checked</em> <em>includes</em><code>Qt::Horizontal</code> <em>, and at least__minimumSize</em> <em>high when it includes</em><code>Qt::Vertical</code> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">bool</td>
@@ -1688,13 +1688,12 @@
 <hr>
 <h2 id="public-static-functions-documentation">Public Static Functions Documentation<a class="headerlink" href="#public-static-functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-meetsminimum">function meetsMinimum<a class="headerlink" href="#function-meetsminimum" title="Permanent link">&para;</a></h3>
-<p><em>Returns true when</em> <em>rect</em> <em>is at least__minimumSize</em> <em>in every checked dimension.</em>
+<p><em>Returns true when</em> <em>rect</em> <em>is at least__minimumSize</em> <em>wide when__checked</em> <em>includes</em><code>Qt::Horizontal</code> <em>, and at least__minimumSize</em> <em>high when it includes</em><code>Qt::Vertical</code> <em>.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">static</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PlotDragRect</span><span class="o">::</span><span class="n">meetsMinimum</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QRectF</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">rect</span><span class="p">,</span>
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">minimumSize</span><span class="p">,</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">checkWidth</span><span class="o">=</span><span class="nb">true</span><span class="p">,</span>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">checkHeight</span><span class="o">=</span><span class="nb">true</span>
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="p">)</span><span class="w"> </span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">    </span><span class="n">Qt</span><span class="o">::</span><span class="n">Orientations</span><span class="w"> </span><span class="n">checked</span><span class="o">=</span><span class="n">Qt</span><span class="o">::</span><span class="n">Horizontal</span><span class="o">|</span><span class="n">Qt</span><span class="o">::</span><span class="n">Vertical</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
 <hr>
 

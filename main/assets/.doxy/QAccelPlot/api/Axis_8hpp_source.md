@@ -14,6 +14,7 @@
 //
 #pragma once
 
+#include "QAccelPlot/Interaction.hpp"
 #include "QAccelPlot/PlotMouseEvent.hpp"
 #include "QAccelPlot/Range.hpp"
 #include "QAccelPlot/axis/AxisMapping.hpp"
@@ -59,6 +60,7 @@ class Axis : public QQuickPaintedItem {
     Q_PROPERTY(bool autoRescale READ autoRescale WRITE setAutoRescale NOTIFY autoRescaleChanged)
     Q_PROPERTY(Axis* aspectAxis READ aspectAxis WRITE setAspectAxis NOTIFY aspectAxisChanged)
     Q_PROPERTY(qreal aspectRatio READ aspectRatio WRITE setAspectRatio NOTIFY aspectRatioChanged)
+    Q_PROPERTY(InteractionNS::Interactions interactions READ interactions WRITE setInteractions NOTIFY interactionsChanged)
 
 public:
     enum Side { Left, Top, Right, Bottom };
@@ -135,6 +137,10 @@ public:
     qreal aspectRatio() const;
     void setAspectRatio(qreal ratio);
 
+    InteractionNS::Interactions interactions() const;
+    void setInteractions(InteractionNS::Interactions interactions);
+    bool allows(Interaction interaction) const;
+
     Q_INVOKABLE void toggleLogScale();
 
     Q_INVOKABLE void rescaleToData();
@@ -170,6 +176,7 @@ signals:
     void autoRescaleChanged();
     void aspectAxisChanged();
     void aspectRatioChanged();
+    void interactionsChanged();
     void doubleClicked(PlotMouseEvent* event);
 
 protected:
@@ -235,6 +242,7 @@ private:
     bool autoRescale_{false};
     QPointer<Axis> aspectAxis_;
     qreal aspectRatio_{1.0};
+    InteractionNS::Interactions interactions_{Interaction::All};
     bool extendWidgetForLabels_{true};
     bool clampEdgeLabels_{true};
     Qt::Orientation orientation_{Qt::Horizontal};

@@ -69,6 +69,8 @@
 ## i
 
 * **InspectionStatus** ([**QAccelPlot**](namespaceQAccelPlot.md))
+* **Interaction** ([**QAccelPlot**](namespaceQAccelPlot.md), [**QAccelPlot::InteractionNS**](namespaceQAccelPlot_1_1InteractionNS.md))
+* **Interactions** ([**QAccelPlot**](namespaceQAccelPlot.md))
 * **InspectionAxis** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **InspectionMatching** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **imageFormatForPath** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))

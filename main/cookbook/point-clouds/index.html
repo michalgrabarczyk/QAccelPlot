@@ -1799,9 +1799,19 @@ the resolved value range:</p>
 <li>Set <code>height</code> on a vertical bar, or <code>width</code> on a horizontal one, to change its
   length. Raise <code>tickLabelWidth</code> when the labels of a vertical bar are clipped.</li>
 <li><code>ticker</code> configures the ticks, as on <code>Axis.ticker</code>.</li>
-<li><code>interactive: true</code> lets the user pan the range with a left drag, zoom it
-  with the wheel, and resolve it from the data again with a double-click. The
-  gestures set the colormap's <code>min</code> and <code>max</code>, so leave both unbound.</li>
+<li><code>interactions: QAccelPlot.Interaction.All</code> lets the user pan the range with
+  a left drag (<code>Interaction.Pan</code>), zoom it with the wheel (<code>Interaction.Zoom</code>),
+  and resolve it from the data again with a double-click
+  (<code>Interaction.Rescale</code>). The default, <code>Interaction.None</code>, leaves these
+  gestures to the plot below. With any other value, the bar takes every drag,
+  wheel step, and double-click on it, and the ones it doesn't allow do
+  nothing. The gestures set the colormap's <code>min</code> and <code>max</code>, so leave both
+  unbound.</li>
+<li><code>hovered</code> is <code>true</code> while the mouse pointer is over the bar, whatever
+  <code>interactions</code> allows. The bar draws no highlight itself; bind
+  <code>border.color</code> to <code>hovered</code> for one. A bar that takes hover hides it from
+  the plot beneath, so set <code>hoverEnabled: false</code> on a bar over the plot area
+  to keep series hover and hover inspection working there.</li>
 </ul>
 <h2 id="stream-point-data">Stream point data<a class="headerlink" href="#stream-point-data" title="Permanent link">&para;</a></h2>
 <p>From a worker thread, hand over complete frames with <code>postDataF()</code>, or

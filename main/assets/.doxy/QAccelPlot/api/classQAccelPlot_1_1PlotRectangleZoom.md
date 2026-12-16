@@ -182,6 +182,10 @@ QML_ANONYMOUSbool QAccelPlot::PlotRectangleZoom::enabled;
 
 
 
+A selection zooms only the axes whose `interactions` include `Interaction.Zoom`, and an aspect-locked group only when all its axes do. No selection starts when no attached axis zooms, and the press pans the plot instead. 
+
+
+        
 
 <hr>
 
@@ -212,6 +216,10 @@ qreal QAccelPlot::PlotRectangleZoom::minimumSize;
 
 
 
+Only the sizes in orientations with a zooming axis are checked. 
+
+
+        
 
 <hr>
 
@@ -242,7 +250,7 @@ QRectF QAccelPlot::PlotRectangleZoom::selectionRect;
 
 
 
-The plot's `overlay` shares these coordinates, so an item there can bind to it directly. 
+When only the axes of one orientation zoom, it spans the full plot area in the other orientation. The plot's `overlay` shares these coordinates, so an item there can bind to it directly. 
 
 
         

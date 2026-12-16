@@ -15,6 +15,7 @@
 #pragma once
 
 #include "QAccelPlot/Border.hpp"
+#include "QAccelPlot/Interaction.hpp"
 #include "QAccelPlot/axis/AxisTicker.hpp"
 #include "QAccelPlot/axis/AxisTicks.hpp"
 #include "QAccelPlot/axis/TextLabel.hpp"
@@ -45,8 +46,9 @@ class ColorBar : public QQuickPaintedItem {
     Q_PROPERTY(qreal barThickness READ barThickness WRITE setBarThickness NOTIFY barThicknessChanged)
     Q_PROPERTY(Border* border READ border CONSTANT)
     Q_PROPERTY(qreal tickLabelWidth READ tickLabelWidth WRITE setTickLabelWidth NOTIFY tickLabelWidthChanged)
-    Q_PROPERTY(bool interactive READ interactive WRITE setInteractive NOTIFY interactiveChanged)
+    Q_PROPERTY(InteractionNS::Interactions interactions READ interactions WRITE setInteractions NOTIFY interactionsChanged)
     Q_PROPERTY(qreal zoomScaleFactor READ zoomScaleFactor WRITE setZoomScaleFactor NOTIFY zoomScaleFactorChanged)
+    Q_PROPERTY(bool hoverEnabled READ hoverEnabled WRITE setHoverEnabled NOTIFY hoverEnabledChanged)
     Q_PROPERTY(bool hovered READ hovered NOTIFY hoveredChanged)
     Q_PROPERTY(AxisTicker* ticker READ ticker CONSTANT)
 
@@ -69,11 +71,14 @@ public:
     qreal tickLabelWidth() const;
     void setTickLabelWidth(qreal width);
 
-    bool interactive() const;
-    void setInteractive(bool interactive);
+    InteractionNS::Interactions interactions() const;
+    void setInteractions(InteractionNS::Interactions interactions);
 
     qreal zoomScaleFactor() const;
     void setZoomScaleFactor(qreal factor);
+
+    bool hoverEnabled() const;
+    void setHoverEnabled(bool enabled);
 
     bool hovered() const;
 
@@ -93,8 +98,9 @@ signals:
     void orientationChanged();
     void barThicknessChanged();
     void tickLabelWidthChanged();
-    void interactiveChanged();
+    void interactionsChanged();
     void zoomScaleFactorChanged();
+    void hoverEnabledChanged();
     void hoveredChanged();
 
 protected:
@@ -121,6 +127,7 @@ private:
 
     void setHovered(bool hovered);
     Colormap* seriesColormap() const;
+    bool consumesGestures() const;
     qreal stripLength() const;
     void panRange(qreal fraction);
     void zoomRange(qreal factor, qreal anchorRatio);
@@ -148,10 +155,14 @@ private:
     qreal barThickness_{12.0};
     Border* border_{new Border{ColorPalette::dark().axisLine, 1.0, this}};
     qreal tickLabelWidth_{16.0};
-    bool interactive_{false};
+    InteractionNS::Interactions interactions_{Interaction::None};
     qreal zoomScaleFactor_{0.9};
+    bool hoverEnabled_{true};
     bool hovered_{false};
     AxisTicker* ticker_;
+    // A left press consumed by the bar is in progress.
+    bool isPressed_{false};
+    // The press pans the value range.
     bool isDragging_{false};
     QPointF lastMousePos_;
 

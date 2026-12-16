@@ -1753,6 +1753,7 @@
 <ul>
 <li><strong>Axis</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>)</li>
 <li><strong>addDataRangeSource</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>)</li>
+<li><strong>allows</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>)</li>
 <li><strong>aspectAxis</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>)</li>
 <li><strong>aspectRatio</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>)</li>
 <li><strong>autoRescale</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>)</li>
@@ -1898,6 +1899,7 @@
 <li><strong>ColorBar</strong> (<a href="../classQAccelPlot_1_1ColorBar/"><strong>QAccelPlot::ColorBar</strong></a>)</li>
 <li><strong>captureColormap</strong> (<a href="../classQAccelPlot_1_1ColorBar/"><strong>QAccelPlot::ColorBar</strong></a>)</li>
 <li><strong>computeLayout</strong> (<a href="../classQAccelPlot_1_1ColorBar/"><strong>QAccelPlot::ColorBar</strong></a>)</li>
+<li><strong>consumesGestures</strong> (<a href="../classQAccelPlot_1_1ColorBar/"><strong>QAccelPlot::ColorBar</strong></a>)</li>
 <li><strong>ColorPalette</strong> (<a href="../classQAccelPlot_1_1ColorPalette/"><strong>QAccelPlot::ColorPalette</strong></a>)</li>
 <li><strong>createDark</strong> (<a href="../classQAccelPlot_1_1ColorPalette/"><strong>QAccelPlot::ColorPalette</strong></a>)</li>
 <li><strong>createLight</strong> (<a href="../classQAccelPlot_1_1ColorPalette/"><strong>QAccelPlot::ColorPalette</strong></a>)</li>
@@ -2172,6 +2174,7 @@
 <li><strong>hoveredIndex</strong> (<a href="../classQAccelPlot_1_1BarSeries/"><strong>QAccelPlot::BarSeries</strong></a>, <a href="../classQAccelPlot_1_1CandlestickSeries/"><strong>QAccelPlot::CandlestickSeries</strong></a>, <a href="../classQAccelPlot_1_1ErrorBarSeries/"><strong>QAccelPlot::ErrorBarSeries</strong></a>, <a href="../classQAccelPlot_1_1PointCloud/"><strong>QAccelPlot::PointCloud</strong></a>, <a href="../classQAccelPlot_1_1RectangleSeries/"><strong>QAccelPlot::RectangleSeries</strong></a>)</li>
 <li><strong>halfCandleWidth</strong> (<a href="../classQAccelPlot_1_1CandlestickSeries/"><strong>QAccelPlot::CandlestickSeries</strong></a>)</li>
 <li><strong>hoverRadius</strong> (<a href="../classQAccelPlot_1_1CandlestickSeries/"><strong>QAccelPlot::CandlestickSeries</strong></a>, <a href="../classQAccelPlot_1_1ErrorBarSeries/"><strong>QAccelPlot::ErrorBarSeries</strong></a>, <a href="../classQAccelPlot_1_1LineCurve/"><strong>QAccelPlot::LineCurve</strong></a>, <a href="../classQAccelPlot_1_1PointCloud/"><strong>QAccelPlot::PointCloud</strong></a>)</li>
+<li><strong>hoverEnabled</strong> (<a href="../classQAccelPlot_1_1ColorBar/"><strong>QAccelPlot::ColorBar</strong></a>, <a href="../classQAccelPlot_1_1PlotSeries/"><strong>QAccelPlot::PlotSeries</strong></a>)</li>
 <li><strong>hoverThreshold</strong> (<a href="../classQAccelPlot_1_1DataAnchor/"><strong>QAccelPlot::DataAnchor</strong></a>)</li>
 <li><strong>hasAttributes</strong> (<a href="../classQAccelPlot_1_1DataPointStore/"><strong>QAccelPlot::DataPointStore</strong></a>)</li>
 <li><strong>hasDrawn</strong> (<a href="../classQAccelPlot_1_1DataPointStore/"><strong>QAccelPlot::DataPointStore</strong></a>)</li>
@@ -2185,7 +2188,6 @@
 <li><strong>hasGradientEffect</strong> (<a href="../classQAccelPlot_1_1LineCurve/"><strong>QAccelPlot::LineCurve</strong></a>)</li>
 <li><strong>handleAxisRangeChanged</strong> (<a href="../classQAccelPlot_1_1PlotSeries/"><strong>QAccelPlot::PlotSeries</strong></a>)</li>
 <li><strong>handleAxisScaleChanged</strong> (<a href="../classQAccelPlot_1_1PlotSeries/"><strong>QAccelPlot::PlotSeries</strong></a>)</li>
-<li><strong>hoverEnabled</strong> (<a href="../classQAccelPlot_1_1PlotSeries/"><strong>QAccelPlot::PlotSeries</strong></a>)</li>
 <li><strong>hasValues</strong> (<a href="../classQAccelPlot_1_1PointCloud/"><strong>QAccelPlot::PointCloud</strong></a>)</li>
 <li><strong>hoverPointCount</strong> (<a href="../classQAccelPlot_1_1PointCloud/"><strong>QAccelPlot::PointCloud</strong></a>)</li>
 <li><strong>hitTestInputs</strong> (<a href="../classQAccelPlot_1_1RectangleSeries/"><strong>QAccelPlot::RectangleSeries</strong></a>)</li>
@@ -2193,13 +2195,13 @@
 </ul>
 <h2 id="i">i<a class="headerlink" href="#i" title="Permanent link">&para;</a></h2>
 <ul>
+<li><strong>interactions</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>, <a href="../classQAccelPlot_1_1ColorBar/"><strong>QAccelPlot::ColorBar</strong></a>)</li>
 <li><strong>invalidateDataRange</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>)</li>
 <li><strong>invalidateTicks</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>)</li>
 <li><strong>inwardTickOverlap</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>)</li>
 <li><strong>inspectionRecord</strong> (<a href="../classQAccelPlot_1_1BarSeries/"><strong>QAccelPlot::BarSeries</strong></a>, <a href="../classQAccelPlot_1_1HeatmapSeries/"><strong>QAccelPlot::HeatmapSeries</strong></a>, <a href="../classQAccelPlot_1_1PlotSeries/"><strong>QAccelPlot::PlotSeries</strong></a>, <a href="../classQAccelPlot_1_1RectangleSeries/"><strong>QAccelPlot::RectangleSeries</strong></a>)</li>
 <li><strong>inspectionRecordAt</strong> (<a href="../classQAccelPlot_1_1BarSeries/"><strong>QAccelPlot::BarSeries</strong></a>, <a href="../classQAccelPlot_1_1HeatmapSeries/"><strong>QAccelPlot::HeatmapSeries</strong></a>, <a href="../classQAccelPlot_1_1PlotSeries/"><strong>QAccelPlot::PlotSeries</strong></a>, <a href="../classQAccelPlot_1_1RectangleSeries/"><strong>QAccelPlot::RectangleSeries</strong></a>)</li>
 <li><strong>isHorizontal</strong> (<a href="../classQAccelPlot_1_1BarSeries/"><strong>QAccelPlot::BarSeries</strong></a>, <a href="../classQAccelPlot_1_1ErrorBarSeries/"><strong>QAccelPlot::ErrorBarSeries</strong></a>)</li>
-<li><strong>interactive</strong> (<a href="../classQAccelPlot_1_1ColorBar/"><strong>QAccelPlot::ColorBar</strong></a>)</li>
 <li><strong>invalidate</strong> (<a href="../classQAccelPlot_1_1ColorBar/"><strong>QAccelPlot::ColorBar</strong></a>, <a href="../classQAccelPlot_1_1Internal_1_1InspectionCache/"><strong>QAccelPlot::Internal::InspectionCache</strong></a>, <a href="../classQAccelPlot_1_1Internal_1_1RecordHitIndex/"><strong>QAccelPlot::Internal::RecordHitIndex</strong></a>, <a href="../classQAccelPlot_1_1Internal_1_1RectVertexCache/"><strong>QAccelPlot::Internal::RectVertexCache</strong></a>, <a href="../classQAccelPlot_1_1LineCurveVertexCache/"><strong>QAccelPlot::LineCurveVertexCache</strong></a>)</li>
 <li><strong>include</strong> (<a href="../classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange/"><strong>QAccelPlot::ColormappedSeries::ColorValueRange</strong></a>, <a href="../classQAccelPlot_1_1Internal_1_1InspectionIndex/"><strong>QAccelPlot::Internal::InspectionIndex</strong></a>, <a href="../classQAccelPlot_1_1RangeAccumulator/"><strong>QAccelPlot::RangeAccumulator</strong></a>, <a href="../structQAccelPlot_1_1CandlestickSeries_1_1AutoSpacing/"><strong>QAccelPlot::CandlestickSeries::AutoSpacing</strong></a>)</li>
 <li><strong>invalidateRender</strong> (<a href="../classQAccelPlot_1_1DataPointStore/"><strong>QAccelPlot::DataPointStore</strong></a>)</li>
@@ -2547,6 +2549,7 @@
 <li><strong>refreshAspectLocks</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
 <li><strong>registerSeries</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
 <li><strong>rescaleAllAxes</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
+<li><strong>rescaleAxes</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
 <li><strong>replaceDataPoints</strong> (<a href="../classQAccelPlot_1_1PointCloud/"><strong>QAccelPlot::PointCloud</strong></a>)</li>
 <li><strong>RangeAccumulator</strong> (<a href="../classQAccelPlot_1_1RangeAccumulator/"><strong>QAccelPlot::RangeAccumulator</strong></a>)</li>
 <li><strong>RectMaterial</strong> (<a href="../classQAccelPlot_1_1RectMaterial/"><strong>QAccelPlot::RectMaterial</strong></a>)</li>
@@ -2580,6 +2583,7 @@
 <li><strong>setDataRange</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>)</li>
 <li><strong>setDataRangeValues</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>)</li>
 <li><strong>setHoverColor</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>, <a href="../classQAccelPlot_1_1BarSeries/"><strong>QAccelPlot::BarSeries</strong></a>, <a href="../classQAccelPlot_1_1CandlestickSeries/"><strong>QAccelPlot::CandlestickSeries</strong></a>, <a href="../classQAccelPlot_1_1ErrorBarSeries/"><strong>QAccelPlot::ErrorBarSeries</strong></a>, <a href="../classQAccelPlot_1_1RectangleSeries/"><strong>QAccelPlot::RectangleSeries</strong></a>)</li>
+<li><strong>setInteractions</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>, <a href="../classQAccelPlot_1_1ColorBar/"><strong>QAccelPlot::ColorBar</strong></a>)</li>
 <li><strong>setLayoutSize</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>)</li>
 <li><strong>setLogScale</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>, <a href="../classQAccelPlot_1_1Colormap/"><strong>QAccelPlot::Colormap</strong></a>)</li>
 <li><strong>setOrientation</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>, <a href="../classQAccelPlot_1_1BarSeries/"><strong>QAccelPlot::BarSeries</strong></a>, <a href="../classQAccelPlot_1_1ColorBar/"><strong>QAccelPlot::ColorBar</strong></a>, <a href="../classQAccelPlot_1_1ErrorBarSeries/"><strong>QAccelPlot::ErrorBarSeries</strong></a>)</li>
@@ -2658,8 +2662,8 @@
 <li><strong>series</strong> (<a href="../classQAccelPlot_1_1ColorBar/"><strong>QAccelPlot::ColorBar</strong></a>, <a href="../classQAccelPlot_1_1LegendModel/"><strong>QAccelPlot::LegendModel</strong></a>, <a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
 <li><strong>seriesColormap</strong> (<a href="../classQAccelPlot_1_1ColorBar/"><strong>QAccelPlot::ColorBar</strong></a>)</li>
 <li><strong>setBarThickness</strong> (<a href="../classQAccelPlot_1_1ColorBar/"><strong>QAccelPlot::ColorBar</strong></a>)</li>
+<li><strong>setHoverEnabled</strong> (<a href="../classQAccelPlot_1_1ColorBar/"><strong>QAccelPlot::ColorBar</strong></a>, <a href="../classQAccelPlot_1_1PlotSeries/"><strong>QAccelPlot::PlotSeries</strong></a>)</li>
 <li><strong>setHovered</strong> (<a href="../classQAccelPlot_1_1ColorBar/"><strong>QAccelPlot::ColorBar</strong></a>, <a href="../classQAccelPlot_1_1PlotSeries/"><strong>QAccelPlot::PlotSeries</strong></a>)</li>
-<li><strong>setInteractive</strong> (<a href="../classQAccelPlot_1_1ColorBar/"><strong>QAccelPlot::ColorBar</strong></a>)</li>
 <li><strong>setSeries</strong> (<a href="../classQAccelPlot_1_1ColorBar/"><strong>QAccelPlot::ColorBar</strong></a>, <a href="../classQAccelPlot_1_1LegendModel/"><strong>QAccelPlot::LegendModel</strong></a>)</li>
 <li><strong>setTickLabelWidth</strong> (<a href="../classQAccelPlot_1_1ColorBar/"><strong>QAccelPlot::ColorBar</strong></a>)</li>
 <li><strong>stripLength</strong> (<a href="../classQAccelPlot_1_1ColorBar/"><strong>QAccelPlot::ColorBar</strong></a>)</li>
@@ -2807,7 +2811,6 @@
 <li><strong>setSelection</strong> (<a href="../classQAccelPlot_1_1PlotRectangleZoom/"><strong>QAccelPlot::PlotRectangleZoom</strong></a>)</li>
 <li><strong>setVisible</strong> (<a href="../classQAccelPlot_1_1PlotRectangleZoom/"><strong>QAccelPlot::PlotRectangleZoom</strong></a>, <a href="../classQAccelPlot_1_1SelectionTool/"><strong>QAccelPlot::SelectionTool</strong></a>)</li>
 <li><strong>setAnimating</strong> (<a href="../classQAccelPlot_1_1PlotSeries/"><strong>QAccelPlot::PlotSeries</strong></a>)</li>
-<li><strong>setHoverEnabled</strong> (<a href="../classQAccelPlot_1_1PlotSeries/"><strong>QAccelPlot::PlotSeries</strong></a>)</li>
 <li><strong>setLegendSymbol</strong> (<a href="../classQAccelPlot_1_1PlotSeries/"><strong>QAccelPlot::PlotSeries</strong></a>)</li>
 <li><strong>storeDataPoints</strong> (<a href="../classQAccelPlot_1_1PlotSeries/"><strong>QAccelPlot::PlotSeries</strong></a>)</li>
 <li><strong>supportHover</strong> (<a href="../classQAccelPlot_1_1PlotSeries/"><strong>QAccelPlot::PlotSeries</strong></a>)</li>
@@ -2818,6 +2821,7 @@
 <li><strong>setViewportRanges</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
 <li><strong>setX2Axis</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
 <li><strong>setY2Axis</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
+<li><strong>showRectangleSelection</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
 <li><strong>spatialIndexReady</strong> (<a href="../classQAccelPlot_1_1PointCloud/"><strong>QAccelPlot::PointCloud</strong></a>)</li>
 <li><strong>setMinimumHeight</strong> (<a href="../classQAccelPlot_1_1RectangleSeries/"><strong>QAccelPlot::RectangleSeries</strong></a>)</li>
 <li><strong>spatialGridReady</strong> (<a href="../classQAccelPlot_1_1RectangleSeries/"><strong>QAccelPlot::RectangleSeries</strong></a>)</li>

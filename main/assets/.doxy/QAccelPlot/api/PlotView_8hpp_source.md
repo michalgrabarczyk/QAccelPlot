@@ -171,6 +171,7 @@ private:
     void panAxis(Axis* axis, qreal delta, qreal length);
     QList<Axis*> attachedAxes() const;
     void updateRectangleSelection(const QPointF& pos);
+    void showRectangleSelection(Qt::Orientations zoom);
     void cancelRectangleSelection();
     void layoutAxes();
     // Checks every aspect lock again, warns once about each newly rejected link, and applies contain.
@@ -179,6 +180,8 @@ private:
     // contain widens; each axis gets at most one setViewportRange(). Gestures, rectangle zoom, and rescaling pass
     // all their ranges in one call, so that contain sees them together.
     void setViewportRanges(const QList<Internal::ViewportRequest>& requests);
+    // Fits axes to their data in one setViewportRanges() call; an axis without data keeps its viewport.
+    void rescaleAxes(const QList<Axis*>& axes);
     // Applies contain once control returns to the event loop after a viewport range changed outside
     // setViewportRanges(), so that following changes of the other bound or of other axes are seen with it.
     void axisRangeChanged();

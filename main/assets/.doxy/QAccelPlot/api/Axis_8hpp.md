@@ -17,6 +17,7 @@
 
 
 
+* `#include "QAccelPlot/Interaction.hpp"`
 * `#include "QAccelPlot/PlotMouseEvent.hpp"`
 * `#include "QAccelPlot/Range.hpp"`
 * `#include "QAccelPlot/axis/AxisMapping.hpp"`

@@ -72,7 +72,7 @@ _Rectangle dragged out inside the plot area, shared by rectangle zoom and data s
 
 | Type | Name |
 | ---: | :--- |
-|  bool | [**meetsMinimum**](#function-meetsminimum) (const QRectF & rect, qreal minimumSize, bool checkWidth=true, bool checkHeight=true) <br>_Returns true when_ _rect_ _is at least__minimumSize_ _in every checked dimension._ |
+|  bool | [**meetsMinimum**](#function-meetsminimum) (const QRectF & rect, qreal minimumSize, Qt::Orientations checked=Qt::Horizontal\|Qt::Vertical) <br>_Returns true when_ _rect_ _is at least__minimumSize_ _wide when__checked_ _includes_`Qt::Horizontal` _, and at least__minimumSize_ _high when it includes_`Qt::Vertical` _._ |
 |  bool | [**modifiersMatch**](#function-modifiersmatch) (Qt::KeyboardModifiers pressed, Qt::KeyboardModifiers required) <br>_Returns true when the pressed modifiers are exactly the_ _required_ _ones._ |
 
 
@@ -190,13 +190,12 @@ QRectF QAccelPlot::PlotDragRect::rect () const
 
 ### function meetsMinimum {#function-meetsminimum}
 
-_Returns true when_ _rect_ _is at least__minimumSize_ _in every checked dimension._
+_Returns true when_ _rect_ _is at least__minimumSize_ _wide when__checked_ _includes_`Qt::Horizontal` _, and at least__minimumSize_ _high when it includes_`Qt::Vertical` _._
 ```C++
 static bool QAccelPlot::PlotDragRect::meetsMinimum (
     const QRectF & rect,
     qreal minimumSize,
-    bool checkWidth=true,
-    bool checkHeight=true
+    Qt::Orientations checked=Qt::Horizontal|Qt::Vertical
 ) 
 ```
 

@@ -1650,6 +1650,10 @@ the other axis is the wider one. To zoom from code, set both ranges.</p>
 <li>Wheel zoom in the plot area zooms every axis around the cursor. A locked
   group zooms by the <code>zoomScaleFactor</code> of the axis it is locked to.</li>
 <li>Panning, in the plot area or on an axis, moves each axis on its own.</li>
+<li>With <a href="../multiple-axes/#limit-interactions-per-axis"><code>Axis.interactions</code></a>, a
+  locked group zooms only when every axis in it allows <code>Interaction.Zoom</code>. A
+  double-click rescales only the axes that allow <code>Interaction.Rescale</code>, and
+  contain may then widen the others.</li>
 </ul>
 <h2 id="log-scales">Log scales<a class="headerlink" href="#log-scales" title="Permanent link">&para;</a></h2>
 <p>While either axis uses a log scale, including after the L key toggles it,

@@ -6,6 +6,7 @@ Here is a list of all namespaces with brief descriptions:
 
 * **namespace** [**QAccelPlot**](namespaceQAccelPlot.md)     
     * **namespace** [**InspectionNS**](namespaceQAccelPlot_1_1InspectionNS.md) _Namespace exposing the inspection_ `Status` _enum to QML as_`Inspection` _._    
+    * **namespace** [**InteractionNS**](namespaceQAccelPlot_1_1InteractionNS.md) _Namespace exposing the mouse interaction flags to QML as_ `Interaction` _._    
     * **namespace** [**Internal**](namespaceQAccelPlot_1_1Internal.md)     
         * **namespace** [**InspectionScan**](namespaceQAccelPlot_1_1Internal_1_1InspectionScan.md) _Inspection queries that scan every record; used for small series that are not ordered along the queried axis._     
     * **namespace** [**LineCurveGapFilter**](namespaceQAccelPlot_1_1LineCurveGapFilter.md) _Stateless helpers implementing the invalid-data-point contract shared by_ [_**LineCurve**_](classQAccelPlot_1_1LineCurve.md) _subsystems._    

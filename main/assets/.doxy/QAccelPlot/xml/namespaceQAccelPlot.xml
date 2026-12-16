@@ -117,6 +117,7 @@
     <innernamespace refid="namespaceQAccelPlot_1_1TickPlacementNS">QAccelPlot::TickPlacementNS</innernamespace>
     <innernamespace refid="namespaceQAccelPlot_1_1Internal">QAccelPlot::Internal</innernamespace>
     <innernamespace refid="namespaceQAccelPlot_1_1InspectionNS">QAccelPlot::InspectionNS</innernamespace>
+    <innernamespace refid="namespaceQAccelPlot_1_1InteractionNS">QAccelPlot::InteractionNS</innernamespace>
     <innernamespace refid="namespaceQAccelPlot_1_1LineStroke">QAccelPlot::LineStroke</innernamespace>
     <innernamespace refid="namespaceQAccelPlot_1_1LineCurveGapFilter">QAccelPlot::LineCurveGapFilter</innernamespace>
     <innernamespace refid="namespaceQAccelPlot_1_1NanGapModeNS">QAccelPlot::NanGapModeNS</innernamespace>
@@ -150,6 +151,34 @@
         <inbodydescription>
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/inspection/InspectionResult.hpp" line="39" column="1" bodyfile="QAccelPlot/src/QAccelPlot/inspection/InspectionResult.hpp" bodystart="39" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="Interaction_8hpp_1a0a34e56d07fa67b00a1a4c98e4185964" prot="public" static="no">
+        <type><ref refid="namespaceQAccelPlot_1_1InteractionNS_1a83be9920798a21e37568c7c21da9b6c5" kindref="member">InteractionNS::Interaction</ref></type>
+        <definition>using QAccelPlot::Interaction =  InteractionNS::Interaction</definition>
+        <argsstring></argsstring>
+        <name>Interaction</name>
+        <qualifiedname>QAccelPlot::Interaction</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/Interaction.hpp" line="37" column="1" bodyfile="QAccelPlot/src/QAccelPlot/Interaction.hpp" bodystart="37" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="Interaction_8hpp_1aa1b2c33f5a31303621be971626671996" prot="public" static="no">
+        <type>InteractionNS::Interactions</type>
+        <definition>using QAccelPlot::Interactions =  InteractionNS::Interactions</definition>
+        <argsstring></argsstring>
+        <name>Interactions</name>
+        <qualifiedname>QAccelPlot::Interactions</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/Interaction.hpp" line="38" column="1" bodyfile="QAccelPlot/src/QAccelPlot/Interaction.hpp" bodystart="38" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="LineCurveGaps_8hpp_1a97419fc87218478d43a1d2f797cbd040" prot="public" static="no">
         <type><ref refid="namespaceQAccelPlot_1_1NanGapModeNS_1a7bc1561c858ec08f1c94fbc418062732" kindref="member">NanGapModeNS::Mode</ref></type>

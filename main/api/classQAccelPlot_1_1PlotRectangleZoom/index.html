@@ -2056,6 +2056,7 @@
 <p><em>Enables rectangle selection with the left mouse button. Default: false.</em> 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">QML_ANONYMOUSbool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PlotRectangleZoom</span><span class="o">::</span><span class="n">enabled</span><span class="p">;</span>
 </code></pre></div></p>
+<p>A selection zooms only the axes whose <code>interactions</code> include <code>Interaction.Zoom</code>, and an aspect-locked group only when all its axes do. No selection starts when no attached axis zooms, and the press pans the plot instead. </p>
 <hr>
 
 <h3 id="property-fillcolor-12">property fillColor<a class="headerlink" href="#property-fillcolor-12" title="Permanent link">&para;</a></h3>
@@ -2068,6 +2069,7 @@
 <p><em>Minimum selection width and height in logical pixels. Default: 6; clamped to zero or greater.</em> 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PlotRectangleZoom</span><span class="o">::</span><span class="n">minimumSize</span><span class="p">;</span>
 </code></pre></div></p>
+<p>Only the sizes in orientations with a zooming axis are checked. </p>
 <hr>
 
 <h3 id="property-modifiers-12">property modifiers<a class="headerlink" href="#property-modifiers-12" title="Permanent link">&para;</a></h3>
@@ -2080,7 +2082,7 @@
 <p><em>Selection rectangle in the plot's coordinates, in logical pixels; empty when inactive.</em> 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">QRectF</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PlotRectangleZoom</span><span class="o">::</span><span class="n">selectionRect</span><span class="p">;</span>
 </code></pre></div></p>
-<p>The plot's <code>overlay</code> shares these coordinates, so an item there can bind to it directly. </p>
+<p>When only the axes of one orientation zoom, it spans the full plot area in the other orientation. The plot's <code>overlay</code> shares these coordinates, so an item there can bind to it directly. </p>
 <hr>
 
 <h3 id="property-visible">property visible<a class="headerlink" href="#property-visible" title="Permanent link">&para;</a></h3>
