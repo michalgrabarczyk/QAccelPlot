@@ -26,7 +26,7 @@
     </tr>
     <tr>
       <th scope="row">Date:</th>
-      <td>2026-12-15 20:48:05</td>
+      <td>2026-12-16 07:45:35</td>
     </tr>
   </table>
 </div>
@@ -91,7 +91,7 @@
     <tr><td><a href="#l522">QAccelPlot::PlotSeries::dataPointRanges(int) const (line 522)</a></td><td>called 1191 times</td><td>100.0%</td></tr>
     <tr><td><a href="#l436">QAccelPlot::PlotSeries::dataPointValueCount() const (line 436)</a></td><td>called 1313 times</td><td>100.0%</td></tr>
     <tr><td><a href="#l441">QAccelPlot::PlotSeries::dataPoints() (line 441)</a></td><td>called 10743 times</td><td>100.0%</td></tr>
-    <tr><td><a href="#l446">QAccelPlot::PlotSeries::dataPoints() const (line 446)</a></td><td>called 13540050 times</td><td>100.0%</td></tr>
+    <tr><td><a href="#l446">QAccelPlot::PlotSeries::dataPoints() const (line 446)</a></td><td>called 13540047 times</td><td>100.0%</td></tr>
     <tr><td><a href="#l117">QAccelPlot::PlotSeries::dataRevision() const (line 117)</a></td><td>called 11284534 times</td><td>100.0%</td></tr>
     <tr><td><a href="#l856">QAccelPlot::PlotSeries::deliverTopmostHover(QHoverEvent*) (line 856)</a></td><td>not called</td><td>0.0%</td></tr>
     <tr><td><a href="#l746">QAccelPlot::PlotSeries::effectList() const (line 746)</a></td><td>called 5664 times</td><td>100.0%</td></tr>
@@ -129,8 +129,8 @@
     <tr><td><a href="#l588">QAccelPlot::PlotSeries::positionInspectionSupported() const (line 588)</a></td><td>called 5 times</td><td>100.0%</td></tr>
     <tr><td><a href="#l370">QAccelPlot::PlotSeries::postData(std::vector&lt;double, std::allocator&lt;double&gt; &gt;&amp;&amp;, int) (line 370)</a></td><td>called 13 times</td><td>55.0%</td></tr>
     <tr><td><a href="#l373">QAccelPlot::PlotSeries::postData(std::vector&lt;double, std::allocator&lt;double&gt; &gt;&amp;&amp;, int)::{lambda()#1}::operator()() (line 373)</a></td><td>called 13 times</td><td>100.0%</td></tr>
-    <tr><td><a href="#l376">QAccelPlot::PlotSeries::postData(std::vector&lt;float, std::allocator&lt;float&gt; &gt;&amp;&amp;, int) (line 376)</a></td><td>called 87 times</td><td>55.0%</td></tr>
-    <tr><td><a href="#l378">QAccelPlot::PlotSeries::postData(std::vector&lt;float, std::allocator&lt;float&gt; &gt;&amp;&amp;, int)::{lambda()#1}::operator()() (line 378)</a></td><td>called 87 times</td><td>100.0%</td></tr>
+    <tr><td><a href="#l376">QAccelPlot::PlotSeries::postDataF(std::vector&lt;float, std::allocator&lt;float&gt; &gt;&amp;&amp;, int) (line 376)</a></td><td>called 87 times</td><td>55.0%</td></tr>
+    <tr><td><a href="#l378">QAccelPlot::PlotSeries::postDataF(std::vector&lt;float, std::allocator&lt;float&gt; &gt;&amp;&amp;, int)::{lambda()#1}::operator()() (line 378)</a></td><td>called 87 times</td><td>100.0%</td></tr>
     <tr><td><a href="#l569">QAccelPlot::PlotSeries::recordInspectionSupported() const (line 569)</a></td><td>called 1 time</td><td>100.0%</td></tr>
     <tr><td><a href="#l510">QAccelPlot::PlotSeries::replaceDataPoint(int, double const*) (line 510)</a></td><td>called 272 times</td><td>83.0%</td></tr>
     <tr><td><a href="#l795">QAccelPlot::PlotSeries::replacementMayShrinkDataRanges(QAccelPlot::DataPointStore::Ranges const&amp;, QAccelPlot::DataPointStore::Ranges const&amp;) const (line 795)</a></td><td>called 1288 times</td><td>100.0%</td></tr>
@@ -3307,7 +3307,7 @@
       <td class="linebranch">
       </td>
       <td class="linecount coveredLine">87</td>
-      <td class="src coveredLine"><span class="kt">void</span><span class="w"> </span><span class="n">PlotSeries</span><span class="o">::</span><span class="n">postData</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;&amp;&amp;</span><span class="w"> </span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">count</span><span class="p">)</span></td>
+      <td class="src coveredLine"><span class="kt">void</span><span class="w"> </span><span class="n">PlotSeries</span><span class="o">::</span><span class="n">postDataF</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;&amp;&amp;</span><span class="w"> </span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">count</span><span class="p">)</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l377" href="#l377">377</a></td>
@@ -3875,7 +3875,7 @@
       <td class="lineno"><a id="l446" href="#l446">446</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">13540050</td>
+      <td class="linecount coveredLine">13540047</td>
       <td class="src coveredLine"><span class="k">const</span><span class="w"> </span><span class="n">DataPointStore</span><span class="o">&amp;</span><span class="w"> </span><span class="n">PlotSeries</span><span class="o">::</span><span class="n">dataPoints</span><span class="p">()</span><span class="w"> </span><span class="k">const</span></td>
     </tr>
     <tr class="source-line">
@@ -3889,7 +3889,7 @@
       <td class="lineno"><a id="l448" href="#l448">448</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">13540050</td>
+      <td class="linecount coveredLine">13540047</td>
       <td class="src coveredLine"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">dataPoints_</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
