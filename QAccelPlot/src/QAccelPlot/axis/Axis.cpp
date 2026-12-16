@@ -371,6 +371,9 @@ qreal Axis::zoomScaleFactor() const
 
 void Axis::setZoomScaleFactor(const qreal factor)
 {
+    if (std::isnan(factor)) {
+        return;
+    }
     const auto clampedFactor = std::clamp(factor, kMinZoomScaleFactor, kMaxZoomScaleFactor);
     if (nearlyEqual(zoomScaleFactor_, clampedFactor)) {
         return;
