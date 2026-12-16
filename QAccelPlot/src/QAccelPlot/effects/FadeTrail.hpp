@@ -25,9 +25,9 @@ class FadeTrail : public SeriesEffect {
     Q_OBJECT
     QML_NAMED_ELEMENT(FadeTrail)
 
-    /// \brief Share of the items that fades, counted from the oldest, clamped to [0, 1]. Default: 0.5.
+    /// \brief Share of the items that fades, counted from the oldest, clamped to [0, 1]; NaN is ignored. Default: 0.5.
     Q_PROPERTY(qreal length READ length WRITE setLength NOTIFY lengthChanged)
-    /// \brief Opacity of the oldest item, clamped to [0, 1]. Default: 0.
+    /// \brief Opacity of the oldest item, clamped to [0, 1]; NaN is ignored. Default: 0.
     Q_PROPERTY(qreal minOpacity READ minOpacity WRITE setMinOpacity NOTIFY minOpacityChanged)
     /// \brief How the opacity rises along the fading items, from the oldest. Default: \c QEasingCurve::InQuad.
     ///
@@ -41,12 +41,12 @@ public:
 
     /// \brief Returns the share of the items that fades.
     qreal length() const;
-    /// \brief Sets the share of the items that fades to \a length, clamped to [0, 1].
+    /// \brief Sets the share of the items that fades to \a length, clamped to [0, 1]; NaN is ignored.
     void setLength(qreal length);
 
     /// \brief Returns the opacity of the oldest item.
     qreal minOpacity() const;
-    /// \brief Sets the opacity of the oldest item to \a opacity, clamped to [0, 1].
+    /// \brief Sets the opacity of the oldest item to \a opacity, clamped to [0, 1]; NaN is ignored.
     void setMinOpacity(qreal opacity);
 
     /// \brief Returns how the opacity rises along the fading items.

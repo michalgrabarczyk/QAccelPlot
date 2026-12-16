@@ -13,6 +13,7 @@
 #include <QVariant>
 
 #include <algorithm>
+#include <cmath>
 #include <limits>
 
 namespace QAccelPlot {
@@ -155,6 +156,9 @@ qreal GradientFill::opacity() const
 
 void GradientFill::setOpacity(const qreal value)
 {
+    if (std::isnan(value)) {
+        return;
+    }
     const auto clamped = std::clamp(value, qreal{0.0}, qreal{1.0});
     if (nearlyEqual(opacity_, clamped)) {
         return;

@@ -2,6 +2,8 @@
 // SPDX-FileCopyrightText: 2026 Michal Grabarczyk
 // SPDX-License-Identifier: MIT
 //
+#include "QAccelPlot/effects/FadeTrail.hpp"
+#include "QAccelPlot/effects/Glow.hpp"
 #include "QAccelPlot/effects/GradientFill.hpp"
 #include "QAccelPlot/effects/GradientStroke.hpp"
 #include "QAccelPlot/series/BarSeries.hpp"
@@ -11,6 +13,7 @@
 #include <QQmlEngine>
 #include <QtTest/QtTest>
 
+#include <limits>
 #include <memory>
 
 namespace QAccelPlot {
@@ -66,6 +69,21 @@ void appendEffect(PlotSeries& series, SeriesEffect* effect)
     list.append(&list, effect);
 }
 
+// Returns a new effect of the QML element name type.
+std::unique_ptr<SeriesEffect> createEffect(const QString& type)
+{
+    if (type == QLatin1String("FadeTrail")) {
+        return std::make_unique<FadeTrail>();
+    }
+    if (type == QLatin1String("Glow")) {
+        return std::make_unique<Glow>();
+    }
+    if (type == QLatin1String("GradientFill")) {
+        return std::make_unique<GradientFill>();
+    }
+    return {};
+}
+
 } // namespace
 
 class SeriesEffectsTest : public QObject {
@@ -79,6 +97,8 @@ private slots:
     void clearingTheListRemovesEveryEffect();
     void clearedEffectNoLongerRedrawsTheSeries();
     void seriesFromQmlNamesItselfInTheWarning();
+    void clampedPropertyIgnoresInvalidValues_data();
+    void clampedPropertyIgnoresInvalidValues();
 };
 
 void SeriesEffectsTest::supportedEffectsAreListed()
@@ -185,6 +205,53 @@ void SeriesEffectsTest::seriesFromQmlNamesItselfInTheWarning()
 
     QVERIFY2(bars, qPrintable(component.errorString()));
     QCOMPARE(WarningLog::messages(), QStringList{QStringLiteral(R"(GradientStroke is not supported by BarSeries "profit"; the effect is ignored)")});
+}
+
+void SeriesEffectsTest::clampedPropertyIgnoresInvalidValues_data()
+{
+    QTest::addColumn<QString>("type");
+    QTest::addColumn<QByteArray>("property");
+    QTest::addColumn<qreal>("value");
+    QTest::addColumn<QList<qreal>>("invalidValues");
+
+    constexpr auto kNaN = std::numeric_limits<qreal>::quiet_NaN();
+    constexpr auto kInf = std::numeric_limits<qreal>::infinity();
+    const auto row = [](const char* type, const char* property, const qreal value, const QList<qreal>& invalidValues) {
+        QTest::addRow("%s.%s", type, property) << QString::fromLatin1(type) << QByteArray{property} << value << invalidValues;
+    };
+
+    // A property clamped to [0, 1] clamps infinity like any other value outside it, so only NaN is invalid.
+    row("FadeTrail", "length", 0.25, {kNaN});
+    row("FadeTrail", "minOpacity", 0.25, {kNaN});
+    row("Glow", "intensity", 0.25, {kNaN});
+    row("GradientFill", "opacity", 0.25, {kNaN});
+    // A size in pixels ignores NaN and infinity, as series sizes such as LineCurve.lineWidth do.
+    row("Glow", "radius", 3.0, {kNaN, kInf});
+}
+
+void SeriesEffectsTest::clampedPropertyIgnoresInvalidValues()
+{
+    QFETCH(const QString, type);
+    QFETCH(const QByteArray, property);
+    QFETCH(const qreal, value);
+    QFETCH(const QList<qreal>, invalidValues);
+
+    const auto effect = createEffect(type);
+    QVERIFY2(effect, qPrintable(type));
+    const auto* meta = effect->metaObject();
+    const auto metaProperty = meta->property(meta->indexOfProperty(property.constData()));
+    QVERIFY2(metaProperty.isValid(), property.constData());
+    QVERIFY(metaProperty.write(effect.get(), value));
+    auto propertySpy = QSignalSpy{effect.get(), metaProperty.notifySignal()};
+    auto effectSpy = QSignalSpy{effect.get(), &SeriesEffect::effectChanged};
+
+    for (const auto invalid : invalidValues) {
+        metaProperty.write(effect.get(), invalid);
+        QCOMPARE(metaProperty.read(effect.get()).toReal(), value);
+    }
+
+    QCOMPARE(propertySpy.count(), 0);
+    QCOMPARE(effectSpy.count(), 0);
 }
 
 } // namespace QAccelPlot

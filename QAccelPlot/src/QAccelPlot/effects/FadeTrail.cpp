@@ -7,6 +7,7 @@
 #include "QAccelPlot/internal/ItemFade.hpp"
 
 #include <algorithm>
+#include <cmath>
 #include <cstddef>
 
 namespace QAccelPlot {
@@ -23,6 +24,9 @@ qreal FadeTrail::length() const
 
 void FadeTrail::setLength(const qreal length)
 {
+    if (std::isnan(length)) {
+        return;
+    }
     const auto clamped = std::clamp(length, 0.0, 1.0);
     if (length_ == clamped) {
         return;
@@ -39,6 +43,9 @@ qreal FadeTrail::minOpacity() const
 
 void FadeTrail::setMinOpacity(const qreal opacity)
 {
+    if (std::isnan(opacity)) {
+        return;
+    }
     const auto clamped = std::clamp(opacity, 0.0, 1.0);
     if (minOpacity_ == clamped) {
         return;

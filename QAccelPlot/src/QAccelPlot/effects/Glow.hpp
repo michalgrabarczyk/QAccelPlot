@@ -37,9 +37,9 @@ class Glow : public SeriesEffect {
     ///
     /// Reads an invalid color while unset; assign \c undefined to unset it.
     Q_PROPERTY(QColor color READ color WRITE setColor RESET resetColor NOTIFY colorChanged)
-    /// \brief Width of the halo in pixels, clamped to at least 0. Default: 8.
+    /// \brief Width of the halo in pixels, clamped to at least 0; NaN and infinity are ignored. Default: 8.
     Q_PROPERTY(qreal radius READ radius WRITE setRadius NOTIFY radiusChanged)
-    /// \brief Opacity of the halo next to the shape, clamped to [0, 1]. Default: 0.5.
+    /// \brief Opacity of the halo next to the shape, clamped to [0, 1]; NaN is ignored. Default: 0.5.
     Q_PROPERTY(qreal intensity READ intensity WRITE setIntensity NOTIFY intensityChanged)
 
 public:
@@ -55,12 +55,12 @@ public:
 
     /// \brief Returns the halo width in pixels.
     qreal radius() const;
-    /// \brief Sets the halo width to \a radius pixels, clamped to at least 0.
+    /// \brief Sets the halo width to \a radius pixels, clamped to at least 0; NaN and infinity are ignored.
     void setRadius(qreal radius);
 
     /// \brief Returns the halo opacity next to the shape.
     qreal intensity() const;
-    /// \brief Sets the halo opacity next to the shape to \a intensity, clamped to [0, 1].
+    /// \brief Sets the halo opacity next to the shape to \a intensity, clamped to [0, 1]; NaN is ignored.
     void setIntensity(qreal intensity);
 
     /// \cond INTERNAL

@@ -52,7 +52,7 @@ class GradientFill : public SeriesEffect {
     ///
     /// Reads NaN while unset; assign \c undefined to unset it.
     Q_PROPERTY(qreal baselineValue READ baselineValue WRITE setBaselineValue RESET resetBaselineValue NOTIFY baselineValueChanged)
-    /// \brief Overall opacity of the fill area in [0, 1]. Default: 0.35.
+    /// \brief Overall opacity of the fill area, clamped to [0, 1]; NaN is ignored. Default: 0.35.
     ///
     /// Applies to the fill only. The curve's \c opacity and the \c opacity of its parent
     /// items also apply, so the rendered fill alpha is the product of all of them.
@@ -100,7 +100,7 @@ public:
 
     /// \brief Returns the fill opacity.
     qreal opacity() const;
-    /// \brief Sets the fill opacity to \a value.
+    /// \brief Sets the fill opacity to \a value, clamped to [0, 1]; NaN is ignored.
     void setOpacity(qreal value);
 
     /// \brief Returns a snapshot of all fill parameters, updated on the GUI thread when the effect changes.
