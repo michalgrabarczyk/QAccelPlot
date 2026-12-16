@@ -156,7 +156,8 @@ values the same transitions, so both move together.
 ## Hover
 
 `hoveredIndex` is the error bar within `hoverRadius` pixels (default 6) of the
-mouse pointer, and `hoverColor` draws it. Only the topmost series under the
+mouse pointer. Set `hoverColor` to draw it in that color; it is unset by
+default, which draws no highlight. Only the topmost series under the
 mouse pointer is hovered: over a marker, the series drawn on top takes hover.
 Set `hoverEnabled: false` to leave hover to the series beneath.
 

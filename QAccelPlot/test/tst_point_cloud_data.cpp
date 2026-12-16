@@ -90,6 +90,7 @@ private slots:
     void pointIndexAtUsesLogarithmicMapping();
     void pointIndexAtKeepsItsAnswersOnceIndexed();
     void pointIndexAtFollowsChangesAtTheSamePosition();
+    void hoverRadiusCountsFromTheDrawnPoint();
     void propertySettersClampAndNotify();
     void doubleDataKeepsPrecisionForLargeCoordinates();
     void doubleDataSurvivesLogScaleChange();
@@ -594,10 +595,17 @@ void PointCloudDataTest::pointIndexAtFollowsChangesAtTheSamePosition()
     const auto position = QPointF(23.0, 90.0);
     QCOMPARE(cloud.pointIndexAt(position), 0);
 
+    // The pick distance counts from the marker's edge, so the marker size moves it too.
+    cloud.marker()->setSize(0.5);
     cloud.setHoverRadius(2.0);
     QCOMPARE(cloud.pointIndexAt(position), -1);
     cloud.setHoverRadius(5.0);
     QCOMPARE(cloud.pointIndexAt(position), 0);
+    cloud.setHoverRadius(2.0);
+    QCOMPARE(cloud.pointIndexAt(position), -1);
+    cloud.marker()->setSize(3.0);
+    QCOMPARE(cloud.pointIndexAt(position), 0);
+    cloud.setHoverRadius(5.0);
 
     // Zooming in moves the point to pixel x = 40.
     axes.x.setViewportMax(50.0);
@@ -623,6 +631,32 @@ void PointCloudDataTest::pointIndexAtFollowsChangesAtTheSamePosition()
     QCOMPARE(cloud.pointIndexAt(position), 1);
     cloud.clearData();
     QCOMPARE(cloud.pointIndexAt(position), -1);
+}
+
+void PointCloudDataTest::hoverRadiusCountsFromTheDrawnPoint()
+{
+    auto axes = AxisPair{0.0, 100.0};
+    auto cloud = PointCloud{};
+    cloud.setSize({200.0, 100.0});
+    cloud.setXAxis(&axes.x);
+    cloud.setYAxis(&axes.y);
+    // Pixel position (20, 90).
+    cloud.setDataF(std::vector<float>{10.0f, 10.0f}, 1);
+
+    // The default reaches 6 pixels beyond the default marker size of 3.
+    QCOMPARE(cloud.hoverRadius(), 6.0);
+    QCOMPARE(cloud.pointIndexAt(QPointF(28.0, 90.0)), 0);
+    QCOMPARE(cloud.pointIndexAt(QPointF(30.0, 90.0)), -1);
+
+    // 0 picks the drawn marker only, and keeps hover on.
+    cloud.setHoverRadius(0.0);
+    QCOMPARE(cloud.pointIndexAt(QPointF(22.0, 90.0)), 0);
+    QCOMPARE(cloud.pointIndexAt(QPointF(24.0, 90.0)), -1);
+
+    // A pixel marker counts as half a pixel wide.
+    cloud.marker()->setShape(MarkerShape::Pixel);
+    QCOMPARE(cloud.pointIndexAt(QPointF(20.0, 90.0)), 0);
+    QCOMPARE(cloud.pointIndexAt(QPointF(21.0, 90.0)), -1);
 }
 
 void PointCloudDataTest::propertySettersClampAndNotify()

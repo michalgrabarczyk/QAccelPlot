@@ -215,6 +215,7 @@ void ErrorBarSeriesDataTest::hitTestFindsLinesAndCaps()
     auto& bars = fixture.bars;
     bars.setLineWidth(2);
     bars.setCapLength(10);
+    QCOMPARE(bars.hoverRadius(), 6.0);
     bars.setHoverRadius(0);
     bars.setData(QList<qreal>{5}, QList<qreal>{5}, QList<qreal>{3}, QList<qreal>{7});
 

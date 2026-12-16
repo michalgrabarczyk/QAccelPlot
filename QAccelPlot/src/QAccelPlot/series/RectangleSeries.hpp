@@ -86,8 +86,10 @@ class RectangleSeries : public PlotSeries {
     ///
     /// On rectangles too small for two outlines, the outline narrows so at least 1 px of fill stays visible.
     Q_PROPERTY(Border* border READ border CONSTANT)
-    /// \brief Fill color of the rectangle under the cursor. Default: an invalid color, no highlight.
-    Q_PROPERTY(QColor hoverColor READ hoverColor WRITE setHoverColor NOTIFY hoverColorChanged)
+    /// \brief Fill color of the rectangle under the cursor. Unset by default: no highlight.
+    ///
+    /// Reads an invalid color while unset; assign \c undefined to remove the highlight.
+    Q_PROPERTY(QColor hoverColor READ hoverColor WRITE setHoverColor RESET resetHoverColor NOTIFY hoverColorChanged)
     /// \brief Minimum drawn width in pixels, so narrow rectangles stay visible when zoomed out. Default: 1.
     ///
     /// Narrower rectangles are widened around their center. Hover uses the widened size. Clamped to at least 0.
@@ -116,10 +118,12 @@ public:
     /// \brief Returns the grouped outline settings. The object is owned by the series.
     Border* border() const;
 
-    /// \brief Returns the fill color of the hovered rectangle.
+    /// \brief Returns the fill color of the hovered rectangle, or an invalid color while unset.
     QColor hoverColor() const;
-    /// \brief Sets the fill color of the hovered rectangle to \a color. An invalid color disables the highlight.
+    /// \brief Sets the fill color of the hovered rectangle to \a color. An invalid color removes the highlight.
     void setHoverColor(const QColor& color);
+    /// \brief Unsets the fill color of the hovered rectangle, so no highlight is drawn.
+    void resetHoverColor();
 
     /// \brief Returns the minimum drawn width in pixels.
     qreal minimumWidth() const;

@@ -79,7 +79,12 @@ class PointCloud : public ColormappedSeries {
     Q_PROPERTY(SeriesMarker* marker READ marker CONSTANT)
     /// \brief Antialiasing feather width in pixels, clamped to [0, 10]. Has effect only when the inherited \c antialiasing is \c true. Default: 1.
     Q_PROPERTY(qreal antialiasingFeather READ antialiasingFeather WRITE setAntialiasingFeather NOTIFY antialiasingFeatherChanged)
-    /// \brief Pick distance in pixels from a point's center; 0 disables hover. Default: 6.
+    /// \brief Color of the hovered point, over \c color and the colormap. Unset by default: no highlight.
+    ///
+    /// Reads an invalid color while unset; assign \c undefined to remove the highlight.
+    Q_PROPERTY(QColor hoverColor READ hoverColor WRITE setHoverColor RESET resetHoverColor NOTIFY hoverColorChanged)
+    /// \brief Pick distance in pixels beyond a drawn point, <tt>marker.size</tt> from its center, clamped to at least 0;
+    /// 0 picks only the drawn point. Default: 6.
     Q_PROPERTY(qreal hoverRadius READ hoverRadius WRITE setHoverRadius NOTIFY hoverRadiusChanged)
     /// \brief Transition of the points a data change adds, or \c nullptr to show them at once.
     Q_PROPERTY(EnterExitTransition* enterTransition READ enterTransition WRITE setEnterTransition NOTIFY enterTransitionChanged)
@@ -109,9 +114,16 @@ public:
     /// \brief Sets the antialiasing feather width to \a feather pixels, clamped to [0, 10].
     void setAntialiasingFeather(qreal feather);
 
-    /// \brief Returns the hover pick distance in pixels.
+    /// \brief Returns the color of the hovered point, or an invalid color while unset.
+    QColor hoverColor() const;
+    /// \brief Sets the color of the hovered point to \a color. An invalid color removes the highlight.
+    void setHoverColor(const QColor& color);
+    /// \brief Unsets the color of the hovered point, so no highlight is drawn.
+    void resetHoverColor();
+
+    /// \brief Returns the hover pick distance beyond a drawn point, in pixels.
     qreal hoverRadius() const;
-    /// \brief Sets the hover pick distance to \a radius pixels. Negative values are clamped to 0.
+    /// \brief Sets the hover pick distance beyond a drawn point to \a radius pixels. Negative values are clamped to 0.
     void setHoverRadius(qreal radius);
 
     /// \brief Returns the transition of added points, or \c nullptr.
@@ -173,6 +185,8 @@ signals:
     void colorChanged();
     /// \brief Emitted when the antialiasingFeather property changes.
     void antialiasingFeatherChanged();
+    /// \brief Emitted when the hoverColor property changes.
+    void hoverColorChanged();
     /// \brief Emitted when the hoverRadius property changes.
     void hoverRadiusChanged();
     /// \brief Emitted when the enterTransition property changes.
@@ -259,7 +273,8 @@ private:
     QColor color_{ColorPalette::dark().seriesPrimary};
     SeriesMarker* marker_{new SeriesMarker{MarkerShape::Circle, 3.0, SeriesMarker::NoneShape::Rejected, this}};
     qreal antialiasingFeather_{1.0};
-    qreal hoverRadius_{6.0};
+    QColor hoverColor_;
+    qreal hoverRadius_;
     int hoveredIndex_{-1};
     std::unique_ptr<TransitionRunner> transition_;
     // The previous transition frame, reused for the next one.

@@ -15,8 +15,14 @@
 #include "QAccelPlot/formatters/TextTickLabelFormatter.hpp"
 #include "QAccelPlot/inspection/SelectionTool.hpp"
 #include "QAccelPlot/series/BandSeries.hpp"
+#include "QAccelPlot/series/BarSeries.hpp"
+#include "QAccelPlot/series/CandlestickSeries.hpp"
 #include "QAccelPlot/series/Category.hpp"
+#include "QAccelPlot/series/ErrorBarSeries.hpp"
 #include "QAccelPlot/series/HeatmapSeries.hpp"
+#include "QAccelPlot/series/LineCurve.hpp"
+#include "QAccelPlot/series/PointCloud.hpp"
+#include "QAccelPlot/series/RectangleSeries.hpp"
 #include "QAccelPlot/theme/ColorPalette.hpp"
 #include "QAccelPlot/transitions/GrowTransition.hpp"
 
@@ -47,13 +53,19 @@ const std::map<QString, Factory>& factories()
         {QStringLiteral("AxisLabel"), make<AxisLabel>()},
         {QStringLiteral("AxisTicker"), make<AxisTicker>()},
         {QStringLiteral("BandEdges"), make<BandEdges>()},
+        {QStringLiteral("BarSeries"), make<BarSeries>()},
+        {QStringLiteral("CandlestickSeries"), make<CandlestickSeries>()},
         {QStringLiteral("Category"), make<Category>()},
         {QStringLiteral("Colormap"), make<Colormap>()},
+        {QStringLiteral("ErrorBarSeries"), make<ErrorBarSeries>()},
         {QStringLiteral("Glow"), make<Glow>()},
         {QStringLiteral("GradientFill"), make<GradientFill>()},
         {QStringLiteral("GradientStroke"), make<GradientStroke>()},
         {QStringLiteral("GrowTransition"), make<GrowTransition>()},
         {QStringLiteral("HeatmapSeries"), make<HeatmapSeries>()},
+        {QStringLiteral("LineCurve"), make<LineCurve>()},
+        {QStringLiteral("PointCloud"), make<PointCloud>()},
+        {QStringLiteral("RectangleSeries"), make<RectangleSeries>()},
         {QStringLiteral("PlotExporter"), make<PlotExporter>()},
         {QStringLiteral("TextLabel"), make<TextLabel>()},
     };
@@ -77,6 +89,8 @@ class ResettablePropertiesTest : public QObject {
 private slots:
     void resetRestoresTheDefault_data();
     void resetRestoresTheDefault();
+    void hoverColorsAreUnsetByDefault_data();
+    void hoverColorsAreUnsetByDefault();
     void tickLabelColorFollowsTickColor();
     void axisLabelColorFollowsBaselineColor();
     void colorBarLabelColorResetsToAxisLine();
@@ -119,6 +133,9 @@ void ResettablePropertiesTest::resetRestoresTheDefault_data()
     row("PlotExporter", "scale", 2.0);
     row("PlotExporter", "quality", 50);
     row("PlotExporter", "dpi", 300.0);
+    for (const auto* type : {"BarSeries", "CandlestickSeries", "ErrorBarSeries", "LineCurve", "PointCloud", "RectangleSeries"}) {
+        row(type, "hoverColor", QColor{Qt::yellow});
+    }
 }
 
 void ResettablePropertiesTest::resetRestoresTheDefault()
@@ -146,6 +163,21 @@ void ResettablePropertiesTest::resetRestoresTheDefault()
 
     QVERIFY(metaProperty.reset(object.get()));
     QCOMPARE(spy.count(), 2);
+}
+
+void ResettablePropertiesTest::hoverColorsAreUnsetByDefault_data()
+{
+    QTest::addColumn<QString>("type");
+    for (const auto* type : {"BarSeries", "CandlestickSeries", "ErrorBarSeries", "LineCurve", "PointCloud", "RectangleSeries"}) {
+        QTest::newRow(type) << QString::fromLatin1(type);
+    }
+}
+
+void ResettablePropertiesTest::hoverColorsAreUnsetByDefault()
+{
+    QFETCH(const QString, type);
+    const auto object = factories().at(type)();
+    QVERIFY(!object->property("hoverColor").value<QColor>().isValid());
 }
 
 void ResettablePropertiesTest::tickLabelColorFollowsTickColor()
@@ -329,6 +361,12 @@ void ResettablePropertiesTest::undefinedResetsFromQml()
             QAccelPlot.Glow { objectName: "glow"; color: root.automatic ? undefined : "red" }
             QAccelPlot.GrowTransition { objectName: "grow"; baseline: root.automatic ? undefined : 3 }
             QAccelPlot.PlotExporter { objectName: "exporter"; scale: root.automatic ? undefined : 2 }
+            QAccelPlot.ErrorBarSeries { objectName: "hover1"; hoverColor: root.automatic ? undefined : "red" }
+            QAccelPlot.LineCurve { objectName: "hover2"; hoverColor: root.automatic ? undefined : "red" }
+            QAccelPlot.PointCloud { objectName: "hover3"; hoverColor: root.automatic ? undefined : "red" }
+            QAccelPlot.BarSeries { objectName: "hover4"; hoverColor: root.automatic ? undefined : "red" }
+            QAccelPlot.RectangleSeries { objectName: "hover5"; hoverColor: root.automatic ? undefined : "red" }
+            QAccelPlot.CandlestickSeries { objectName: "hover6"; hoverColor: root.automatic ? undefined : "red" }
             QAccelPlot.SelectionTool { id: tool; objectName: "tool" }
             function assignUndefined() {
                 tool.xAxis = undefined;
@@ -368,6 +406,9 @@ void ResettablePropertiesTest::undefinedResetsFromQml()
     QVERIFY(!qobject_cast<Glow*>(find("glow"))->color().isValid());
     QVERIFY(std::isnan(qobject_cast<GrowTransition*>(find("grow"))->baseline()));
     QCOMPARE(qobject_cast<PlotExporter*>(find("exporter"))->scale(), 0.0);
+    for (const auto* name : {"hover1", "hover2", "hover3", "hover4", "hover5", "hover6"}) {
+        QVERIFY2(!find(name)->property("hoverColor").value<QColor>().isValid(), name);
+    }
 
     root->setProperty("automatic", false);
     QCOMPARE(axis->label()->color(), QColor{Qt::red});

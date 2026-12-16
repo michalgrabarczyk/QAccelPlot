@@ -98,17 +98,22 @@ Only the topmost series under the mouse pointer is hovered. Every series except
 `HeatmapSeries` reports `hovered`; `hoverEnabled: false` leaves hover to the
 series beneath. The other hover properties depend on what the series draws:
 
-| Series | Hovered over | `hoveredIndex` | `hoverRadius` | `hoverColor` |
+| Series | Hovered over | `hoveredIndex` | `hoverRadius` | `hoverColor` draws |
 | --- | --- | --- | --- | --- |
-| `LineCurve` | The line within `hoverRadius`, a marker within its size | — | 10 | — (drawn lighter) |
-| `PointCloud` | The nearest point within `hoverRadius` of its center | Yes | 6 | — |
-| `ErrorBarSeries` | The nearest error bar within `hoverRadius` | Yes | 6 | `Colors.dark.hover` |
-| `CandlestickSeries` | The nearest candle within `hoverRadius` | Yes | 4 | No highlight |
-| `BarSeries`, `RectangleSeries` | A bar or rectangle | Yes | — | No highlight |
+| `LineCurve` | The line or a marker | — | Yes | The line and markers |
+| `PointCloud` | The nearest point | Yes | Yes | The hovered point |
+| `ErrorBarSeries` | The nearest error bar | Yes | Yes | The hovered error bar |
+| `CandlestickSeries` | The nearest candle | Yes | Yes | The hovered candle |
+| `BarSeries`, `RectangleSeries` | The bar or rectangle under the pointer | Yes | — | The hovered bar or rectangle |
 | `BandSeries` | The band or an edge line | — | — | — |
 
-The `hoverRadius` and `hoverColor` columns give the defaults. `hoverRadius: 0`
-on a line drawn over another series leaves hover to the series beneath.
+- `hoverRadius` is the pick distance in pixels beyond the drawn line, marker,
+  point, error bar, or candle. It defaults to 6; `0` picks only the drawn mark.
+- `hoverColor` is unset by default, which draws no highlight. Assign
+  `undefined` to unset it again. To react to hover without a highlight, bind to
+  `hovered` or `hoveredIndex`.
+- `Axis` also reports `hovered` and draws its ticks and labels in `hoverColor`
+  while hovered; `hoverEnabled: false` turns that off.
 
 ## Invalid data points and gaps
 

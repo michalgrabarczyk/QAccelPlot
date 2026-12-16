@@ -76,7 +76,7 @@ Item {
                 objectName: "rawSamples"
                 name: "Samples"
                 visible: rawSwitch.checked
-                hoverRadius: 0
+                hoverEnabled: false
                 xAxis: plot.xAxis
                 yAxis: plot.yAxis
                 color: root.withAlpha(root.colorPalette.seriesMuted, 0.35)
@@ -96,7 +96,7 @@ Item {
             QAccelPlot.LineCurve {
                 objectName: "rollingMean"
                 name: "Rolling mean"
-                hoverRadius: 0
+                hoverEnabled: false
                 xAxis: plot.xAxis
                 yAxis: plot.yAxis
                 color: root.colorPalette.seriesSecondary

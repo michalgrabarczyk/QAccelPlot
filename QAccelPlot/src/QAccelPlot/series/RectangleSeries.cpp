@@ -122,6 +122,11 @@ void RectangleSeries::setHoverColor(const QColor& color)
     update();
 }
 
+void RectangleSeries::resetHoverColor()
+{
+    setHoverColor(QColor{});
+}
+
 qreal RectangleSeries::minimumWidth() const
 {
     return minimumWidth_;

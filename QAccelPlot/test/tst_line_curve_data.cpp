@@ -4,6 +4,7 @@
 //
 #include "HoverEvents.hpp"
 #include "QAccelPlot/effects/GradientFill.hpp"
+#include "QAccelPlot/linestyles/NoLine.hpp"
 #include "QAccelPlot/linestyles/SolidLine.hpp"
 #include "QAccelPlot/series/LineCurve.hpp"
 #include "QAccelPlot/series/LineCurveVertexCache.hpp"
@@ -50,7 +51,8 @@ private slots:
     void postedDoubleDataPreservesModernEpochPrecision();
     void hoverEnterAndLeaveToggleHovered();
     void lineAndMarkerCurveContainsLineAndMarkers();
-    void hoverRadiusLimitsLineHitTest();
+    void hoverRadiusCountsFromDrawnLine();
+    void hoverRadiusCountsFromDrawnMarkers();
     void replacedDataPointMovesTheHitTest();
     void hitTestFollowsDataUpdates_data();
     void hitTestFollowsDataUpdates();
@@ -499,7 +501,7 @@ void LineCurveDataTest::lineAndMarkerCurveContainsLineAndMarkers()
     QVERIFY(!item.contains({50, 20}));
 }
 
-void LineCurveDataTest::hoverRadiusLimitsLineHitTest()
+void LineCurveDataTest::hoverRadiusCountsFromDrawnLine()
 {
     auto xAxis = Axis{};
     xAxis.setOrientation(Qt::Horizontal);
@@ -512,26 +514,61 @@ void LineCurveDataTest::hoverRadiusLimitsLineHitTest()
     curve.setData(QList<QPointF>{{0.1, 0.5}, {0.9, 0.5}});
     const auto& item = static_cast<const QQuickItem&>(curve);
 
-    QCOMPARE(curve.hoverRadius(), 10.0);
+    // The default reaches 6 pixels beyond the half line width.
+    QCOMPARE(curve.hoverRadius(), 6.0);
+    QVERIFY(item.contains({50, 44}));
+    QVERIFY(!item.contains({50, 43}));
+
+    curve.setLineWidth(5.0);
     QVERIFY(item.contains({50, 42}));
-    QVERIFY(!item.contains({50, 38}));
+    QVERIFY(!item.contains({50, 41}));
+    curve.setLineWidth(1.0);
 
     curve.setHoverRadius(4.0);
     for (const auto radius : {std::numeric_limits<qreal>::quiet_NaN(), std::numeric_limits<qreal>::infinity()}) {
         curve.setHoverRadius(radius);
         QCOMPARE(curve.hoverRadius(), 4.0);
     }
-    QVERIFY(item.contains({50, 47}));
+    QVERIFY(item.contains({50, 46}));
     QVERIFY(!item.contains({50, 45}));
 
+    // 0 still hovers the drawn line itself.
     curve.setHoverRadius(-1.0);
     QCOMPARE(curve.hoverRadius(), 0.0);
-    QVERIFY(!item.contains({50, 50}));
-    QVERIFY(!item.contains({10, 50}));
+    QVERIFY(item.contains({50, 50}));
+    QVERIFY(!item.contains({50, 49}));
+}
 
+void LineCurveDataTest::hoverRadiusCountsFromDrawnMarkers()
+{
+    auto xAxis = Axis{};
+    xAxis.setOrientation(Qt::Horizontal);
+    auto yAxis = Axis{};
+    yAxis.setOrientation(Qt::Vertical);
+    auto curve = LineCurve{};
+    curve.setXAxis(&xAxis);
+    curve.setYAxis(&yAxis);
+    curve.setPlotRect({0, 0, 100, 100});
+    curve.setData(QList<QPointF>{{0.1, 0.5}, {0.9, 0.5}});
+    curve.setLineStyle(new NoLine{&curve});
     curve.marker()->setShape(MarkerShape::Circle);
-    QVERIFY(item.contains({10, 50}));
+    curve.marker()->setSize(4.0);
+    const auto& item = static_cast<const QQuickItem&>(curve);
+
+    // Markers reach hoverRadius beyond their size.
+    QVERIFY(item.contains({10, 41}));
+    QVERIFY(!item.contains({10, 39}));
     QVERIFY(!item.contains({50, 50}));
+
+    curve.setHoverRadius(0.0);
+    QVERIFY(item.contains({10, 47}));
+    QVERIFY(!item.contains({10, 45}));
+
+    // A pixel marker counts as half a pixel wide.
+    curve.marker()->setShape(MarkerShape::Pixel);
+    curve.setHoverRadius(2.0);
+    QVERIFY(item.contains({10, 48}));
+    QVERIFY(!item.contains({10, 47}));
 }
 
 void LineCurveDataTest::replacedDataPointMovesTheHitTest()

@@ -7,9 +7,9 @@
 #include "QAccelPlot/MathUtils.hpp"
 #include "QAccelPlot/QAccelPlotLogging.hpp"
 #include "QAccelPlot/inspection/internal/InspectionTypes.hpp"
+#include "QAccelPlot/internal/Hover.hpp"
 #include "QAccelPlot/legend/LegendEntry.hpp"
 #include "QAccelPlot/series/internal/SeriesEffectList.hpp"
-#include "QAccelPlot/series/internal/SeriesSupport.hpp"
 
 #include <QHoverEvent>
 #include <QVarLengthArray>
@@ -894,7 +894,7 @@ bool PlotSeries::coveredBySeriesAbove(const QPointF& position) const
 
 void PlotSeries::updateAcceptHoverEvents()
 {
-    const auto accept = hoverSupported_ && hoverEnabled_ && Internal::hoverEnabled();
+    const auto accept = hoverSupported_ && hoverEnabled_ && Internal::hoverAllowedByEnvironment();
     if (accept == acceptHoverEvents()) {
         return;
     }

@@ -11,6 +11,7 @@
 #include <QByteArray>
 #include <QSGMaterialShader>
 
+#include <cstddef>
 #include <cstring>
 
 namespace QAccelPlot {
@@ -33,12 +34,15 @@ struct PointCloudUboTail {
     Internal::SplitPrecisionUniforms splitPrecision; // 168–175
     Internal::ItemOpacityUniforms itemOpacity;       // 176–703
     Internal::GlowUniforms glow;                     // 704–735
+    float hoverColor[4];                             // 736–751
+    float hoveredIndex;                              // 752–755
 };
 
 constexpr auto kPointCloudUboSize = kCommonUniformSize + static_cast<int>(sizeof(PointCloudUboTail));
 
-static_assert(sizeof(PointCloudUboTail) == 620);
-static_assert(kPointCloudUboSize == 736);
+static_assert(sizeof(PointCloudUboTail) == 640);
+static_assert(offsetof(PointCloudUboTail, hoverColor) + kCommonUniformSize == 736);
+static_assert(kPointCloudUboSize == 756);
 
 template <typename T> int compareValues(const T left, const T right)
 {
@@ -82,6 +86,11 @@ public:
         tail.splitPrecision = Internal::splitPrecisionUniforms(material->splitValues);
         tail.itemOpacity = Internal::itemOpacityUniforms(material->itemFade, material->itemTrail);
         tail.glow = Internal::glowUniforms(material->glow);
+        tail.hoverColor[0] = static_cast<float>(material->hoverColor.redF());
+        tail.hoverColor[1] = static_cast<float>(material->hoverColor.greenF());
+        tail.hoverColor[2] = static_cast<float>(material->hoverColor.blueF());
+        tail.hoverColor[3] = static_cast<float>(material->hoverColor.alphaF());
+        tail.hoveredIndex = material->hoveredIndex;
         std::memcpy(buffer->data() + kCommonUniformSize, &tail, sizeof(tail));
         return true;
     }
@@ -129,6 +138,8 @@ int PointCloudMaterial::compareExtra(const QSGMaterial* other) const
         compareValues(markerFilled, material->markerFilled),
         compareValues(valueLogScale, material->valueLogScale),
         compareValues(splitValues, material->splitValues),
+        compareValues(hoveredIndex, material->hoveredIndex),
+        compareValues(hoverColor.rgba(), material->hoverColor.rgba()),
     };
     for (const auto result : fields) {
         if (result != 0) {

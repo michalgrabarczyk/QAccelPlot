@@ -72,7 +72,11 @@ class LineCurve : public PlotSeries {
     Q_PROPERTY(QColor color READ color WRITE setColor NOTIFY colorChanged)
     /// \brief Line stroke width in pixels, clamped to at least 0. Default: 1.
     Q_PROPERTY(qreal lineWidth READ lineWidth WRITE setLineWidth NOTIFY lineWidthChanged)
-    /// \brief Pick distance in pixels from the line; 0 disables line hover. Markers are picked within their size. Default: 10.
+    /// \brief Color of the line and markers while the curve is hovered. Unset by default: no highlight.
+    ///
+    /// Reads an invalid color while unset; assign \c undefined to remove the highlight.
+    Q_PROPERTY(QColor hoverColor READ hoverColor WRITE setHoverColor RESET resetHoverColor NOTIFY hoverColorChanged)
+    /// \brief Pick distance in pixels beyond the drawn line and markers, clamped to at least 0; 0 picks only the drawn line and markers. Default: 6.
     Q_PROPERTY(qreal hoverRadius READ hoverRadius WRITE setHoverRadius NOTIFY hoverRadiusChanged)
     /// \brief Transition of the points a data change adds, or \c nullptr to show them at once.
     Q_PROPERTY(EnterExitTransition* enterTransition READ enterTransition WRITE setEnterTransition NOTIFY enterTransitionChanged)
@@ -107,10 +111,16 @@ public:
     /// \brief Sets the line stroke width to \a width pixels. Negative values are clamped to 0.
     void setLineWidth(qreal width);
 
-    /// \brief Returns the hover pick distance from the line in pixels.
+    /// \brief Returns the color of the hovered line and markers, or an invalid color while unset.
+    QColor hoverColor() const;
+    /// \brief Sets the color of the hovered line and markers to \a color. An invalid color removes the highlight.
+    void setHoverColor(const QColor& color);
+    /// \brief Unsets the color of the hovered line and markers, so no highlight is drawn.
+    void resetHoverColor();
+
+    /// \brief Returns the hover pick distance beyond the drawn line and markers, in pixels.
     qreal hoverRadius() const;
-    /// \brief Sets the hover pick distance from the line to \a radius pixels. Negative values are clamped to 0.
-    /// Marker hit testing is unaffected.
+    /// \brief Sets the hover pick distance beyond the drawn line and markers to \a radius pixels. Negative values are clamped to 0.
     void setHoverRadius(qreal radius);
 
     /// \brief Returns the transition of added points, or \c nullptr.
@@ -190,6 +200,8 @@ signals:
     void colorChanged();
     /// \brief Emitted when the lineWidth property changes.
     void lineWidthChanged();
+    /// \brief Emitted when the hoverColor property changes.
+    void hoverColorChanged();
     /// \brief Emitted when the hoverRadius property changes.
     void hoverRadiusChanged();
     /// \brief Emitted when the enterTransition property changes.
@@ -245,7 +257,8 @@ private:
 
     QColor color_{ColorPalette::dark().seriesPrimary};
     qreal lineWidth_{1.0};
-    qreal hoverRadius_{10.0};
+    QColor hoverColor_;
+    qreal hoverRadius_;
     // While its run is pending, the frames are the store's drawn points; the stored points are its target.
     std::unique_ptr<TransitionRunner> transition_;
     // The previous transition frame, reused for the next one.

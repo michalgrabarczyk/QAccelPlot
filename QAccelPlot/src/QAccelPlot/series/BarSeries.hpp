@@ -122,8 +122,10 @@ class BarSeries : public ColormappedSeries {
     ///
     /// On bars too small for two outlines, the outline narrows so at least 1 px of fill stays visible.
     Q_PROPERTY(Border* border READ border CONSTANT)
-    /// \brief Fill color of the bar under the cursor. Default: an invalid color, no highlight.
-    Q_PROPERTY(QColor hoverColor READ hoverColor WRITE setHoverColor NOTIFY hoverColorChanged)
+    /// \brief Fill color of the bar under the cursor. Unset by default: no highlight.
+    ///
+    /// Reads an invalid color while unset; assign \c undefined to remove the highlight.
+    Q_PROPERTY(QColor hoverColor READ hoverColor WRITE setHoverColor RESET resetHoverColor NOTIFY hoverColorChanged)
     /// \brief Transition of the bars a data change adds, or \c nullptr to show them at once.
     Q_PROPERTY(EnterExitTransition* enterTransition READ enterTransition WRITE setEnterTransition NOTIFY enterTransitionChanged)
     /// \brief Transition of the bars a data change keeps, or \c nullptr to move them at once.
@@ -189,10 +191,12 @@ public:
     /// \brief Returns the grouped outline settings. The object is owned by the series.
     Border* border() const;
 
-    /// \brief Returns the fill color of the hovered bar.
+    /// \brief Returns the fill color of the hovered bar, or an invalid color while unset.
     QColor hoverColor() const;
-    /// \brief Sets the fill color of the hovered bar to \a color. An invalid color disables the highlight.
+    /// \brief Sets the fill color of the hovered bar to \a color. An invalid color removes the highlight.
     void setHoverColor(const QColor& color);
+    /// \brief Unsets the fill color of the hovered bar, so no highlight is drawn.
+    void resetHoverColor();
 
     /// \brief Returns the transition of added bars, or \c nullptr.
     EnterExitTransition* enterTransition() const;

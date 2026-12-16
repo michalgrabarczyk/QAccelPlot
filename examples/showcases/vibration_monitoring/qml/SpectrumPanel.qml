@@ -131,7 +131,7 @@ DashboardPanel {
                 dataX2: panel.monitor.bpfoHz
                 dataY1: 0.6
                 dataY2: 0.6
-                hoverThreshold: 40
+                hoverRadius: 40
 
                 HoverHandler {
                     id: peakHover

@@ -13,6 +13,7 @@
 #include "QAccelPlot/axis/internal/RangeGesture.hpp"
 #include "QAccelPlot/internal/AspectLock.hpp"
 #include "QAccelPlot/internal/DataFitRange.hpp"
+#include "QAccelPlot/internal/Hover.hpp"
 #include "QAccelPlot/series/PlotSeries.hpp"
 
 #include <algorithm>
@@ -38,13 +39,6 @@ constexpr auto kFallbackDataMax = 1.0;
 constexpr auto kHorizontalLabelOverflow = 25.0;
 constexpr auto kVerticalLabelOverflow = 10.0;
 
-bool hoverEnabled()
-{
-    auto isInteger = false;
-    const auto value = qEnvironmentVariableIntValue("QACCELPLOT_HOVER_ENABLED", &isInteger);
-    return !isInteger || value != 0;
-}
-
 /// \brief Returns the position along the axis for \a alignment: 0 at the minimum-value end, 1 at the maximum-value end.
 qreal alignmentFraction(const Axis::LabelAlignment alignment)
 {
@@ -67,7 +61,7 @@ Axis::Axis(QQuickItem* parent, Side side)
     , ticker_(new AxisTicker(this))
 {
     label_->setDefaultColor(baselineColor_);
-    setAcceptHoverEvents(hoverEnabled());
+    setAcceptHoverEvents(Internal::hoverAllowedByEnvironment());
     setAcceptedMouseButtons(Qt::LeftButton);
     connect(ticker_, &AxisTicker::tickColorChanged, this, [this]() { update(); });
     connect(ticker_, &AxisTicker::tickLabelColorChanged, this, [this]() { update(); });
@@ -239,6 +233,25 @@ void Axis::setSide(Side s)
 bool Axis::hovered() const
 {
     return hovered_;
+}
+
+bool Axis::hoverEnabled() const
+{
+    return hoverEnabled_;
+}
+
+void Axis::setHoverEnabled(const bool enabled)
+{
+    if (hoverEnabled_ == enabled) {
+        return;
+    }
+    hoverEnabled_ = enabled;
+    setAcceptHoverEvents(enabled && Internal::hoverAllowedByEnvironment());
+    if (!enabled) {
+        // Qt would send the leave only on the next frame, and Qt older than 6.3 not at all.
+        setHovered(false);
+    }
+    emit hoverEnabledChanged();
 }
 
 QColor Axis::baselineColor() const
@@ -687,17 +700,13 @@ void Axis::autoRescaleToData()
 
 void Axis::hoverEnterEvent(QHoverEvent* event)
 {
-    hovered_ = true;
-    emit hoveredChanged();
-    update();
+    setHovered(true);
     QQuickPaintedItem::hoverEnterEvent(event);
 }
 
 void Axis::hoverLeaveEvent(QHoverEvent* event)
 {
-    hovered_ = false;
-    emit hoveredChanged();
-    update();
+    setHovered(false);
     QQuickPaintedItem::hoverLeaveEvent(event);
 }
 
@@ -916,6 +925,16 @@ void Axis::invalidateTicks()
 {
     valueFormat_.reset();
     polish();
+    update();
+}
+
+void Axis::setHovered(const bool hovered)
+{
+    if (hovered_ == hovered) {
+        return;
+    }
+    hovered_ = hovered;
+    emit hoveredChanged();
     update();
 }
 

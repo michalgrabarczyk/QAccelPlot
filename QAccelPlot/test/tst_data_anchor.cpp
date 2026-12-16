@@ -16,7 +16,7 @@ private slots:
     void destroyedAxisIsClearedInsteadOfDangling();
     void geometryFollowsDataCoordinates();
     void replacedAxesNoLongerMoveTheAnchor();
-    void containsExpandsByHoverThreshold();
+    void containsExpandsByHoverRadius();
 };
 
 namespace {
@@ -104,11 +104,12 @@ void DataAnchorTest::replacedAxesNoLongerMoveTheAnchor()
     QCOMPARE(QRectF(anchor.position(), anchor.size()), geometry);
 }
 
-void DataAnchorTest::containsExpandsByHoverThreshold()
+void DataAnchorTest::containsExpandsByHoverRadius()
 {
     auto anchor = DataAnchor{};
     anchor.setSize(QSizeF{20, 10});
-    anchor.setHoverThreshold(4.0);
+    QCOMPARE(anchor.hoverRadius(), 6.0);
+    anchor.setHoverRadius(4.0);
     const auto& item = static_cast<const QQuickItem&>(anchor);
 
     QVERIFY(item.contains(QPointF{10, 5}));

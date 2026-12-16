@@ -40,7 +40,7 @@ PlotView {
         yAxis: plot.yAxis
         color: "red"
         lineWidth: 3
-        hoverRadius: 0
+        hoverEnabled: false
         lineStyle: DashLine { pattern: [%1] }
         %2
         Component.onCompleted: setData([Qt.point(1, 5), Qt.point(9, 5)])

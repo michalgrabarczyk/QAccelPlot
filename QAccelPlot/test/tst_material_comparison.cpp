@@ -269,6 +269,8 @@ void MaterialComparisonTest::pointCloudMaterialsCompareMarkerAndColorUniforms()
     QVERIFY(differsFrom([](PointCloudMaterial& m) { m.markerStrokeWidth = 2.0f; }));
     QVERIFY(differsFrom([](PointCloudMaterial& m) { m.useVertexColor = 1.0f; }));
     QVERIFY(differsFrom([](PointCloudMaterial& m) { m.domainMax.setX(3.0f); }));
+    QVERIFY(differsFrom([](PointCloudMaterial& m) { m.hoveredIndex = 2.0f; }));
+    QVERIFY(differsFrom([](PointCloudMaterial& m) { m.hoverColor = Qt::yellow; }));
 }
 
 void MaterialComparisonTest::pointCloudMaterialsCompareDataTextureIdentity()
@@ -366,6 +368,7 @@ void MaterialComparisonTest::materialsCompareColorValuesAcrossSpecs()
     QVERIFY(comparesColorValues<CandlestickMaterial>(&CandlestickMaterial::downColor));
     QVERIFY(comparesColorValues<CandlestickMaterial>(&CandlestickMaterial::hoverColor));
     QVERIFY(comparesColorValues<CandlestickMaterial>(&CandlestickMaterial::glowDownColor));
+    QVERIFY(comparesColorValues<PointCloudMaterial>(&PointCloudMaterial::hoverColor));
 }
 
 } // namespace QAccelPlot

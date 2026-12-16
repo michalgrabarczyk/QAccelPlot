@@ -16,9 +16,6 @@ class Axis;
 
 namespace QAccelPlot::Internal {
 
-/// \brief Returns whether series accept hover events: \c false only when \c QACCELPLOT_HOVER_ENABLED is 0.
-bool hoverEnabled();
-
 /// \brief Returns \c true when \a window renders through a hardware scene graph backend that runs custom shaders.
 bool supportsCustomShaderRendering(const QQuickWindow* window);
 

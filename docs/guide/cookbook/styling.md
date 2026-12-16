@@ -48,7 +48,8 @@ QAccelPlot.LineCurve {
 Line styles are `QAccelPlot.SolidLine`, `QAccelPlot.DashLine`, and
 `QAccelPlot.NoLine`. `NoLine` with a marker shape gives a marker-only series.
 Marker settings are grouped under `marker`: `shape`, `size`, `filled`, and
-`strokeWidth`.
+`strokeWidth`. Set `hoverColor` to draw the line and markers in another color
+while the curve is hovered, for example `hoverColor: Qt.lighter(color, 1.5)`.
 A dash pattern lists alternating on/off lengths in pixels. As in SVG
 `stroke-dasharray`, an odd-length list repeats to make it even: `[5]` draws
 5 px dashes with 5 px gaps.
@@ -148,7 +149,7 @@ QAccelPlot.LineCurve {
 `Pixel` draws each data point as one logical pixel and ignores `marker.size` and
 antialiasing. Use it with a semi-transparent color for scatter plots with
 hundreds of thousands of points, where overlapping points build up density.
-Hover still detects a `Pixel` marker within 3 px.
+Hover counts a `Pixel` marker as half a pixel wide, plus `hoverRadius`.
 
 ## Gradient stroke and fill
 

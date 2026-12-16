@@ -34,9 +34,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Per-axis interactions via `Axis.interactions`: `Interaction` flags choose
   whether dragging, the wheel, and double-clicks pan, zoom, and rescale an
   axis, on the axis and in the plot area.
+- `LineCurve.hoverColor` and `PointCloud.hoverColor` highlight the hovered
+  curve or point.
+- `Axis.hoverEnabled` turns off an axis's hover, as on series and `ColorBar`.
 
 ### Changed
 
+- Hover highlighting is opt-in: an unset `hoverColor` draws no highlight on
+  every series. `ErrorBarSeries` no longer highlights in `Colors.dark.hover`,
+  and a hovered `LineCurve` is no longer drawn lighter. Set `hoverColor` to
+  restore them.
+- `hoverRadius` counts pixels beyond the drawn line, marker, point, error bar,
+  or candle, and defaults to 6. `LineCurve` lines pick closer than before and
+  markers and points farther. `hoverRadius: 0` hovers only the drawn mark; use
+  `hoverEnabled: false` to turn hover off.
+- `DataAnchor.hoverThreshold` is renamed `hoverRadius` and defaults to 6.
 - `HeatmapSeries::setValues()` and `postValues()` take
   `std::vector<double>`; the float overloads are renamed `setValuesF()` and
   `postValuesF()`. Rename calls that pass `std::vector<float>`. Double

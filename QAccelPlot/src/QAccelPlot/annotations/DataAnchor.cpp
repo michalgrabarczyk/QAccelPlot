@@ -5,6 +5,7 @@
 #include "QAccelPlot/annotations/DataAnchor.hpp"
 
 #include "QAccelPlot/MathUtils.hpp"
+#include "QAccelPlot/internal/Hover.hpp"
 
 #include <algorithm>
 
@@ -12,6 +13,7 @@ namespace QAccelPlot {
 
 DataAnchor::DataAnchor(QQuickItem* parent)
     : QQuickItem(parent)
+    , hoverRadius_(Internal::kDefaultHoverRadius)
 {
     setFlag(ItemHasContents, false);
     setAcceptHoverEvents(true);
@@ -135,23 +137,23 @@ void DataAnchor::setDataY2(const qreal value)
     updateGeometry();
 }
 
-qreal DataAnchor::hoverThreshold() const
+qreal DataAnchor::hoverRadius() const
 {
-    return hoverThreshold_;
+    return hoverRadius_;
 }
 
-void DataAnchor::setHoverThreshold(const qreal threshold)
+void DataAnchor::setHoverRadius(const qreal radius)
 {
-    if (nearlyEqual(hoverThreshold_, threshold)) {
+    if (nearlyEqual(hoverRadius_, radius)) {
         return;
     }
-    hoverThreshold_ = threshold;
-    emit hoverThresholdChanged();
+    hoverRadius_ = radius;
+    emit hoverRadiusChanged();
 }
 
 bool DataAnchor::contains(const QPointF& point) const
 {
-    const auto expanded = QRectF(0, 0, width(), height()).adjusted(-hoverThreshold_, -hoverThreshold_, hoverThreshold_, hoverThreshold_);
+    const auto expanded = QRectF(0, 0, width(), height()).adjusted(-hoverRadius_, -hoverRadius_, hoverRadius_, hoverRadius_);
     return expanded.contains(point);
 }
 

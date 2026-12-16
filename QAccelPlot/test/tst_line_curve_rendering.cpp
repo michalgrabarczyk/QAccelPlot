@@ -2,6 +2,7 @@
 // SPDX-FileCopyrightText: 2026 Michal Grabarczyk
 // SPDX-License-Identifier: MIT
 //
+#include "HoverEvents.hpp"
 #include "OpacityAnimations.hpp"
 #include "QAccelPlot/effects/Colormap.hpp"
 #include "QAccelPlot/effects/GradientStroke.hpp"
@@ -20,11 +21,14 @@
 #include <cstddef>
 #include <cstring>
 #include <memory>
+#include <utility>
 #include <vector>
 
 namespace {
 class RenderableCurve final : public QAccelPlot::LineCurve {
 public:
+    using LineCurve::hoverEnterEvent;
+    using LineCurve::hoverLeaveEvent;
     using LineCurve::updatePaintNode;
 };
 }
@@ -37,6 +41,7 @@ private slots:
     void gradientDataRangeIsCurveDataRange();
     void markerVerticesFollowPointCount();
     void fadingTransitionReachesTheMaterials();
+    void hoverColorReachesTheMaterials();
 };
 
 void LineCurveRenderingTest::markersSurviveSinglePointDatasets()
@@ -210,6 +215,48 @@ void LineCurveRenderingTest::fadingTransitionReachesTheMaterials()
         QCOMPARE(entering.curve.back(), 1.0f);
     }
     curve.setEnterTransition(nullptr);
+}
+
+void LineCurveRenderingTest::hoverColorReachesTheMaterials()
+{
+    auto window = QQuickWindow{};
+    if (window.rendererInterface()->graphicsApi() == QSGRendererInterface::Software) {
+        QSKIP("Custom curve materials require a hardware scene graph backend");
+    }
+    auto xAxis = QAccelPlot::Axis{};
+    auto yAxis = QAccelPlot::Axis{};
+    auto curve = RenderableCurve{};
+    curve.setParentItem(window.contentItem());
+    curve.setXAxis(&xAxis);
+    curve.setYAxis(&yAxis);
+    curve.setPlotRect({0, 0, 100, 100});
+    curve.setColor(Qt::red);
+    curve.marker()->setShape(QAccelPlot::MarkerShape::Circle);
+    curve.setData(QList<QPointF>{{0.0, 0.0}, {1.0, 1.0}});
+    auto node = std::unique_ptr<QSGNode>{};
+    // Returns the colors of the line and the markers.
+    const auto drawnColors = [&] {
+        node.reset(curve.updatePaintNode(node.release(), nullptr));
+        const auto* line = static_cast<QSGGeometryNode*>(node->firstChild()->firstChild()->nextSibling());
+        const auto* markers = static_cast<QSGGeometryNode*>(node->lastChild());
+        return std::pair{static_cast<const QAccelPlot::DataTextureMaterial*>(line->material())->color,
+            static_cast<const QAccelPlot::DataTextureMaterial*>(markers->material())->color};
+    };
+    const auto red = std::pair{QColor{Qt::red}, QColor{Qt::red}};
+    const auto yellow = std::pair{QColor{Qt::yellow}, QColor{Qt::yellow}};
+
+    // An unset hover color keeps the curve's own color while hovered.
+    auto enter = QAccelPlotTest::hoverEvent(QEvent::HoverEnter, {50, 50}, {50, 50});
+    curve.hoverEnterEvent(&enter);
+    QVERIFY(curve.hovered());
+    QCOMPARE(drawnColors(), red);
+
+    curve.setHoverColor(Qt::yellow);
+    QCOMPARE(drawnColors(), yellow);
+
+    auto leave = QAccelPlotTest::hoverEvent(QEvent::HoverLeave, {50, 50}, {50, 50});
+    curve.hoverLeaveEvent(&leave);
+    QCOMPARE(drawnColors(), red);
 }
 
 QTEST_MAIN(LineCurveRenderingTest)

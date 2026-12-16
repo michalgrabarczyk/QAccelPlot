@@ -7,6 +7,7 @@
 #include "QAccelPlot/MathUtils.hpp"
 #include "QAccelPlot/axis/Axis.hpp"
 #include "QAccelPlot/effects/Glow.hpp"
+#include "QAccelPlot/internal/Hover.hpp"
 #include "QAccelPlot/legend/LegendEntry.hpp"
 #include "QAccelPlot/materials/CandlestickMaterial.hpp"
 #include "QAccelPlot/series/internal/InterleavedData.hpp"
@@ -85,6 +86,7 @@ CandlestickSeries::CandlestickSeries(QQuickItem* parent)
     : PlotSeries(candleLayout(), DataPointWording{"data point", "candles", "values", "values"}, parent)
     , upColor_(ColorPalette::dark().candleUp)
     , downColor_(ColorPalette::dark().candleDown)
+    , hoverRadius_(Internal::kDefaultHoverRadius)
     , transition_(std::make_unique<TransitionRunner>(this))
     , storeTransition_(std::make_unique<Internal::StoreTransition>(*transition_, dataPoints()))
     , hitIndex_(std::make_unique<Internal::RecordHitIndex>())
@@ -244,6 +246,11 @@ void CandlestickSeries::setHoverColor(const QColor& color)
     hoverColor_ = color;
     emit hoverColorChanged();
     update();
+}
+
+void CandlestickSeries::resetHoverColor()
+{
+    setHoverColor(QColor{});
 }
 
 qreal CandlestickSeries::hoverRadius() const

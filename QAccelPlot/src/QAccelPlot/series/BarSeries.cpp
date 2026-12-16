@@ -238,6 +238,11 @@ void BarSeries::setHoverColor(const QColor& color)
     update();
 }
 
+void BarSeries::resetHoverColor()
+{
+    setHoverColor(QColor{});
+}
+
 EnterExitTransition* BarSeries::enterTransition() const
 {
     return qobject_cast<EnterExitTransition*>(transition_->transition(TransitionRunner::Slot::Enter));
