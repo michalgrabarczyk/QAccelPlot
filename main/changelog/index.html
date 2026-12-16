@@ -2267,9 +2267,21 @@
 <li>Per-axis interactions via <code>Axis.interactions</code>: <code>Interaction</code> flags choose
   whether dragging, the wheel, and double-clicks pan, zoom, and rescale an
   axis, on the axis and in the plot area.</li>
+<li><code>LineCurve.hoverColor</code> and <code>PointCloud.hoverColor</code> highlight the hovered
+  curve or point.</li>
+<li><code>Axis.hoverEnabled</code> turns off an axis's hover, as on series and <code>ColorBar</code>.</li>
 </ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
+<li>Hover highlighting is opt-in: an unset <code>hoverColor</code> draws no highlight on
+  every series. <code>ErrorBarSeries</code> no longer highlights in <code>Colors.dark.hover</code>,
+  and a hovered <code>LineCurve</code> is no longer drawn lighter. Set <code>hoverColor</code> to
+  restore them.</li>
+<li><code>hoverRadius</code> counts pixels beyond the drawn line, marker, point, error bar,
+  or candle, and defaults to 6. <code>LineCurve</code> lines pick closer than before and
+  markers and points farther. <code>hoverRadius: 0</code> hovers only the drawn mark; use
+  <code>hoverEnabled: false</code> to turn hover off.</li>
+<li><code>DataAnchor.hoverThreshold</code> is renamed <code>hoverRadius</code> and defaults to 6.</li>
 <li><code>HeatmapSeries::setValues()</code> and <code>postValues()</code> take
   <code>std::vector&lt;double&gt;</code>; the float overloads are renamed <code>setValuesF()</code> and
   <code>postValuesF()</code>. Rename calls that pass <code>std::vector&lt;float&gt;</code>. Double

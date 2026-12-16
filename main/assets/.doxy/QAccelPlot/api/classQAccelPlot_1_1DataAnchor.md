@@ -68,7 +68,7 @@ flowchart TB
 | property qreal | [**dataX2**](classQAccelPlot_1_1DataAnchor.md#property-datax2-12)  <br>_X data coordinate of the second (right) edge of the anchor._  |
 | property qreal | [**dataY1**](classQAccelPlot_1_1DataAnchor.md#property-datay1-12)  <br>_Y data coordinate of the first (bottom or top) edge of the anchor._  |
 | property qreal | [**dataY2**](classQAccelPlot_1_1DataAnchor.md#property-datay2-12)  <br>_Y data coordinate of the second (top or bottom) edge of the anchor._  |
-| property qreal | [**hoverThreshold**](classQAccelPlot_1_1DataAnchor.md#property-hoverthreshold-12)  <br>_Radius in pixels by which_ [_**contains()**_](classQAccelPlot_1_1DataAnchor.md#function-contains) _expands the logical hit area._ |
+| property qreal | [**hoverRadius**](classQAccelPlot_1_1DataAnchor.md#property-hoverradius-12)  <br>_Pick distance in pixels beyond the anchor's edges, by which_ [_**contains()**_](classQAccelPlot_1_1DataAnchor.md#function-contains) _expands the hit area. Default: 6._ |
 | property QRectF | [**plotRect**](classQAccelPlot_1_1DataAnchor.md#property-plotrect-12)  <br>_The pixel rectangle of the plot canvas, used together with the axes to compute the item's position and size._  |
 | property [**Axis**](classQAccelPlot_1_1Axis.md) \* | [**xAxis**](classQAccelPlot_1_1DataAnchor.md#property-xaxis-12)  <br>_The horizontal axis used to map data X coordinates to pixel positions._  |
 | property [**Axis**](classQAccelPlot_1_1Axis.md) \* | [**yAxis**](classQAccelPlot_1_1DataAnchor.md#property-yaxis-12)  <br>_The vertical axis used to map data Y coordinates to pixel positions._  |
@@ -84,7 +84,7 @@ flowchart TB
 | signal void | [**dataX2Changed**](classQAccelPlot_1_1DataAnchor.md#signal-datax2changed)  <br>_Emitted when the dataX2 property changes._  |
 | signal void | [**dataY1Changed**](classQAccelPlot_1_1DataAnchor.md#signal-datay1changed)  <br>_Emitted when the dataY1 property changes._  |
 | signal void | [**dataY2Changed**](classQAccelPlot_1_1DataAnchor.md#signal-datay2changed)  <br>_Emitted when the dataY2 property changes._  |
-| signal void | [**hoverThresholdChanged**](classQAccelPlot_1_1DataAnchor.md#signal-hoverthresholdchanged)  <br>_Emitted when the hoverThreshold property changes._  |
+| signal void | [**hoverRadiusChanged**](classQAccelPlot_1_1DataAnchor.md#signal-hoverradiuschanged)  <br>_Emitted when the hoverRadius property changes._  |
 | signal void | [**plotRectChanged**](classQAccelPlot_1_1DataAnchor.md#signal-plotrectchanged)  <br>_Emitted when the plotRect property changes._  |
 | signal void | [**xAxisChanged**](classQAccelPlot_1_1DataAnchor.md#signal-xaxischanged)  <br>_Emitted when the xAxis property changes._  |
 | signal void | [**yAxisChanged**](classQAccelPlot_1_1DataAnchor.md#signal-yaxischanged)  <br>_Emitted when the yAxis property changes._  |
@@ -97,18 +97,18 @@ flowchart TB
 | Type | Name |
 | ---: | :--- |
 |   | [**DataAnchor**](#function-dataanchor) (QQuickItem \* parent=nullptr) <br>_Constructs a_ [_**DataAnchor**_](classQAccelPlot_1_1DataAnchor.md) _with the given__parent_ _._ |
-|  bool | [**contains**](#function-contains) (const QPointF & point) override const<br>_Returns_ `true` _if__point_ _falls within the item's bounding rect expanded by hoverThreshold on all sides._ |
+|  bool | [**contains**](#function-contains) (const QPointF & point) override const<br>_Returns_ `true` _if__point_ _falls within the item's bounding rect expanded by hoverRadius on all sides._ |
 |  qreal | [**dataX1**](#function-datax1-22) () const<br>_Returns the X data coordinate of the first edge._  |
 |  qreal | [**dataX2**](#function-datax2-22) () const<br>_Returns the X data coordinate of the second edge._  |
 |  qreal | [**dataY1**](#function-datay1-22) () const<br>_Returns the Y data coordinate of the first edge._  |
 |  qreal | [**dataY2**](#function-datay2-22) () const<br>_Returns the Y data coordinate of the second edge._  |
-|  qreal | [**hoverThreshold**](#function-hoverthreshold-22) () const<br>_Returns the hover threshold in pixels._  |
+|  qreal | [**hoverRadius**](#function-hoverradius-22) () const<br>_Returns the hover pick distance in pixels._  |
 |  QRectF | [**plotRect**](#function-plotrect-22) () const<br>_Returns the plot canvas pixel rectangle._  |
 |  void | [**setDataX1**](#function-setdatax1) (qreal value) <br>_Sets the X data coordinate of the first edge to_ _value_ _._ |
 |  void | [**setDataX2**](#function-setdatax2) (qreal value) <br>_Sets the X data coordinate of the second edge to_ _value_ _._ |
 |  void | [**setDataY1**](#function-setdatay1) (qreal value) <br>_Sets the Y data coordinate of the first edge to_ _value_ _._ |
 |  void | [**setDataY2**](#function-setdatay2) (qreal value) <br>_Sets the Y data coordinate of the second edge to_ _value_ _._ |
-|  void | [**setHoverThreshold**](#function-sethoverthreshold) (qreal threshold) <br>_Sets the hover threshold to_ _threshold_ _pixels._ |
+|  void | [**setHoverRadius**](#function-sethoverradius) (qreal radius) <br>_Sets the hover pick distance to_ _radius_ _pixels._ |
 |  void | [**setPlotRect**](#function-setplotrect) (const QRectF & rect) <br>_Sets the plot canvas pixel rectangle to_ _rect_ _, triggering a geometry update._ |
 |  void | [**setXAxis**](#function-setxaxis) ([**Axis**](classQAccelPlot_1_1Axis.md) \* axis) <br>_Sets the horizontal axis to_ _axis_ _, reconnecting range-change tracking._ |
 |  void | [**setYAxis**](#function-setyaxis) ([**Axis**](classQAccelPlot_1_1Axis.md) \* axis) <br>_Sets the vertical axis to_ _axis_ _, reconnecting range-change tracking._ |
@@ -154,14 +154,14 @@ Declare [**DataAnchor**](classQAccelPlot_1_1DataAnchor.md) as a direct child of 
 **
 
 
-* **Point annotation**: set `dataX1` == `dataX2` and `dataY1` == `dataY2`. The item has zero size but [**contains()**](classQAccelPlot_1_1DataAnchor.md#function-contains) still responds within hoverThreshold.
+* **Point annotation**: set `dataX1` == `dataX2` and `dataY1` == `dataY2`. The item has zero size but [**contains()**](classQAccelPlot_1_1DataAnchor.md#function-contains) still responds within hoverRadius.
 * **Vertical line**: set `dataX1` == `dataX2` and different Y values. The item has zero width but a non-zero height.
 * **Rectangle / range band**: supply four distinct data coordinates.
 
 
 
 
-The [**contains()**](classQAccelPlot_1_1DataAnchor.md#function-contains) override expands the logical hit area by hoverThreshold in every direction, so HoverHandler and TapHandler work correctly on zero-size anchors.
+The [**contains()**](classQAccelPlot_1_1DataAnchor.md#function-contains) override expands the logical hit area by hoverRadius in every direction, so HoverHandler and TapHandler work correctly on zero-size anchors.
 
 
 
@@ -237,11 +237,11 @@ qreal QAccelPlot::DataAnchor::dataY2;
 
 
 
-### property hoverThreshold {#property-hoverthreshold-12}
+### property hoverRadius {#property-hoverradius-12}
 
-_Radius in pixels by which_ [_**contains()**_](classQAccelPlot_1_1DataAnchor.md#function-contains) _expands the logical hit area._
+_Pick distance in pixels beyond the anchor's edges, by which_ [_**contains()**_](classQAccelPlot_1_1DataAnchor.md#function-contains) _expands the hit area. Default: 6._
 ```C++
-qreal QAccelPlot::DataAnchor::hoverThreshold;
+qreal QAccelPlot::DataAnchor::hoverRadius;
 ```
 
 
@@ -363,11 +363,11 @@ void QAccelPlot::DataAnchor::dataY2Changed;
 
 
 
-### signal hoverThresholdChanged {#signal-hoverthresholdchanged}
+### signal hoverRadiusChanged {#signal-hoverradiuschanged}
 
-_Emitted when the hoverThreshold property changes._ 
+_Emitted when the hoverRadius property changes._ 
 ```C++
-void QAccelPlot::DataAnchor::hoverThresholdChanged;
+void QAccelPlot::DataAnchor::hoverRadiusChanged;
 ```
 
 
@@ -444,7 +444,7 @@ explicit QAccelPlot::DataAnchor::DataAnchor (
 
 ### function contains {#function-contains}
 
-_Returns_ `true` _if__point_ _falls within the item's bounding rect expanded by hoverThreshold on all sides._
+_Returns_ `true` _if__point_ _falls within the item's bounding rect expanded by hoverRadius on all sides._
 ```C++
 bool QAccelPlot::DataAnchor::contains (
     const QPointF & point
@@ -530,11 +530,11 @@ qreal QAccelPlot::DataAnchor::dataY2 () const
 
 
 
-### function hoverThreshold {#function-hoverthreshold-22}
+### function hoverRadius {#function-hoverradius-22}
 
-_Returns the hover threshold in pixels._ 
+_Returns the hover pick distance in pixels._ 
 ```C++
-qreal QAccelPlot::DataAnchor::hoverThreshold () const
+qreal QAccelPlot::DataAnchor::hoverRadius () const
 ```
 
 
@@ -628,12 +628,12 @@ void QAccelPlot::DataAnchor::setDataY2 (
 
 
 
-### function setHoverThreshold {#function-sethoverthreshold}
+### function setHoverRadius {#function-sethoverradius}
 
-_Sets the hover threshold to_ _threshold_ _pixels._
+_Sets the hover pick distance to_ _radius_ _pixels._
 ```C++
-void QAccelPlot::DataAnchor::setHoverThreshold (
-    qreal threshold
+void QAccelPlot::DataAnchor::setHoverRadius (
+    qreal radius
 ) 
 ```
 

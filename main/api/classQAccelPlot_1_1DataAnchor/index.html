@@ -1557,10 +1557,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#property-hoverthreshold-12" class="md-nav__link">
+  <a href="#property-hoverradius-12" class="md-nav__link">
     <span class="md-ellipsis">
       
-        property hoverThreshold
+        property hoverRadius
       
     </span>
   </a>
@@ -1662,10 +1662,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#signal-hoverthresholdchanged" class="md-nav__link">
+  <a href="#signal-hoverradiuschanged" class="md-nav__link">
     <span class="md-ellipsis">
       
-        signal hoverThresholdChanged
+        signal hoverRadiusChanged
       
     </span>
   </a>
@@ -1789,10 +1789,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#function-hoverthreshold-22" class="md-nav__link">
+  <a href="#function-hoverradius-22" class="md-nav__link">
     <span class="md-ellipsis">
       
-        function hoverThreshold
+        function hoverRadius
       
     </span>
   </a>
@@ -1855,10 +1855,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#function-sethoverthreshold" class="md-nav__link">
+  <a href="#function-sethoverradius" class="md-nav__link">
     <span class="md-ellipsis">
       
-        function setHoverThreshold
+        function setHoverRadius
       
     </span>
   </a>
@@ -1983,7 +1983,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">property qreal</td>
-<td style="text-align: left;"><a href="./#property-hoverthreshold-12"><strong>hoverThreshold</strong></a>  <br><em>Radius in pixels by which</em> <a href="./#function-contains"><em><strong>contains()</strong></em></a> <em>expands the logical hit area.</em></td>
+<td style="text-align: left;"><a href="./#property-hoverradius-12"><strong>hoverRadius</strong></a>  <br><em>Pick distance in pixels beyond the anchor's edges, by which</em> <a href="./#function-contains"><em><strong>contains()</strong></em></a> <em>expands the hit area. Default: 6.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">property QRectF</td>
@@ -2026,7 +2026,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">signal void</td>
-<td style="text-align: left;"><a href="./#signal-hoverthresholdchanged"><strong>hoverThresholdChanged</strong></a>  <br><em>Emitted when the hoverThreshold property changes.</em></td>
+<td style="text-align: left;"><a href="./#signal-hoverradiuschanged"><strong>hoverRadiusChanged</strong></a>  <br><em>Emitted when the hoverRadius property changes.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">signal void</td>
@@ -2057,7 +2057,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">bool</td>
-<td style="text-align: left;"><a href="#function-contains"><strong>contains</strong></a> (const QPointF &amp; point) override const<br><em>Returns</em> <code>true</code> <em>if__point</em> <em>falls within the item's bounding rect expanded by hoverThreshold on all sides.</em></td>
+<td style="text-align: left;"><a href="#function-contains"><strong>contains</strong></a> (const QPointF &amp; point) override const<br><em>Returns</em> <code>true</code> <em>if__point</em> <em>falls within the item's bounding rect expanded by hoverRadius on all sides.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">qreal</td>
@@ -2077,7 +2077,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">qreal</td>
-<td style="text-align: left;"><a href="#function-hoverthreshold-22"><strong>hoverThreshold</strong></a> () const<br><em>Returns the hover threshold in pixels.</em></td>
+<td style="text-align: left;"><a href="#function-hoverradius-22"><strong>hoverRadius</strong></a> () const<br><em>Returns the hover pick distance in pixels.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">QRectF</td>
@@ -2101,7 +2101,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-sethoverthreshold"><strong>setHoverThreshold</strong></a> (qreal threshold) <br><em>Sets the hover threshold to</em> <em>threshold</em> <em>pixels.</em></td>
+<td style="text-align: left;"><a href="#function-sethoverradius"><strong>setHoverRadius</strong></a> (qreal radius) <br><em>Sets the hover pick distance to</em> <em>radius</em> <em>pixels.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
@@ -2130,11 +2130,11 @@
 <p>**
 **</p>
 <ul>
-<li><strong>Point annotation</strong>: set <code>dataX1</code> == <code>dataX2</code> and <code>dataY1</code> == <code>dataY2</code>. The item has zero size but <a href="./#function-contains"><strong>contains()</strong></a> still responds within hoverThreshold.</li>
+<li><strong>Point annotation</strong>: set <code>dataX1</code> == <code>dataX2</code> and <code>dataY1</code> == <code>dataY2</code>. The item has zero size but <a href="./#function-contains"><strong>contains()</strong></a> still responds within hoverRadius.</li>
 <li><strong>Vertical line</strong>: set <code>dataX1</code> == <code>dataX2</code> and different Y values. The item has zero width but a non-zero height.</li>
 <li><strong>Rectangle / range band</strong>: supply four distinct data coordinates.</li>
 </ul>
-<p>The <a href="./#function-contains"><strong>contains()</strong></a> override expands the logical hit area by hoverThreshold in every direction, so HoverHandler and TapHandler work correctly on zero-size anchors.</p>
+<p>The <a href="./#function-contains"><strong>contains()</strong></a> override expands the logical hit area by hoverRadius in every direction, so HoverHandler and TapHandler work correctly on zero-size anchors.</p>
 <p><strong>See also:</strong> <a href="../classQAccelPlot_1_1Axis/"><strong>Axis</strong></a> </p>
 <h2 id="public-properties-documentation">Public Properties Documentation<a class="headerlink" href="#public-properties-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="property-datax1-12">property dataX1<a class="headerlink" href="#property-datax1-12" title="Permanent link">&para;</a></h3>
@@ -2161,9 +2161,9 @@
 </code></pre></div></p>
 <hr>
 
-<h3 id="property-hoverthreshold-12">property hoverThreshold<a class="headerlink" href="#property-hoverthreshold-12" title="Permanent link">&para;</a></h3>
-<p><em>Radius in pixels by which</em> <a href="./#function-contains"><em><strong>contains()</strong></em></a> <em>expands the logical hit area.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataAnchor</span><span class="o">::</span><span class="n">hoverThreshold</span><span class="p">;</span>
+<h3 id="property-hoverradius-12">property hoverRadius<a class="headerlink" href="#property-hoverradius-12" title="Permanent link">&para;</a></h3>
+<p><em>Pick distance in pixels beyond the anchor's edges, by which</em> <a href="./#function-contains"><em><strong>contains()</strong></em></a> <em>expands the hit area. Default: 6.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataAnchor</span><span class="o">::</span><span class="n">hoverRadius</span><span class="p">;</span>
 </code></pre></div></p>
 <p>Useful for zero-size anchors (point or line) where the item's bounding rect would otherwise have no area to interact with. </p>
 <hr>
@@ -2210,9 +2210,9 @@
 </code></pre></div></p>
 <hr>
 
-<h3 id="signal-hoverthresholdchanged">signal hoverThresholdChanged<a class="headerlink" href="#signal-hoverthresholdchanged" title="Permanent link">&para;</a></h3>
-<p><em>Emitted when the hoverThreshold property changes.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataAnchor</span><span class="o">::</span><span class="n">hoverThresholdChanged</span><span class="p">;</span>
+<h3 id="signal-hoverradiuschanged">signal hoverRadiusChanged<a class="headerlink" href="#signal-hoverradiuschanged" title="Permanent link">&para;</a></h3>
+<p><em>Emitted when the hoverRadius property changes.</em> 
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataAnchor</span><span class="o">::</span><span class="n">hoverRadiusChanged</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
@@ -2243,7 +2243,7 @@
 <hr>
 
 <h3 id="function-contains">function contains<a class="headerlink" href="#function-contains" title="Permanent link">&para;</a></h3>
-<p><em>Returns</em> <code>true</code> <em>if__point</em> <em>falls within the item's bounding rect expanded by hoverThreshold on all sides.</em>
+<p><em>Returns</em> <code>true</code> <em>if__point</em> <em>falls within the item's bounding rect expanded by hoverRadius on all sides.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataAnchor</span><span class="o">::</span><span class="n">contains</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QPointF</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">point</span>
 <a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
@@ -2278,9 +2278,9 @@
 </code></pre></div></p>
 <hr>
 
-<h3 id="function-hoverthreshold-22">function hoverThreshold<a class="headerlink" href="#function-hoverthreshold-22" title="Permanent link">&para;</a></h3>
-<p><em>Returns the hover threshold in pixels.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataAnchor</span><span class="o">::</span><span class="n">hoverThreshold</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<h3 id="function-hoverradius-22">function hoverRadius<a class="headerlink" href="#function-hoverradius-22" title="Permanent link">&para;</a></h3>
+<p><em>Returns the hover pick distance in pixels.</em> 
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataAnchor</span><span class="o">::</span><span class="n">hoverRadius</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
@@ -2322,10 +2322,10 @@
 </code></pre></div></p>
 <hr>
 
-<h3 id="function-sethoverthreshold">function setHoverThreshold<a class="headerlink" href="#function-sethoverthreshold" title="Permanent link">&para;</a></h3>
-<p><em>Sets the hover threshold to</em> <em>threshold</em> <em>pixels.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataAnchor</span><span class="o">::</span><span class="n">setHoverThreshold</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">threshold</span>
+<h3 id="function-sethoverradius">function setHoverRadius<a class="headerlink" href="#function-sethoverradius" title="Permanent link">&para;</a></h3>
+<p><em>Sets the hover pick distance to</em> <em>radius</em> <em>pixels.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataAnchor</span><span class="o">::</span><span class="n">setHoverRadius</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">radius</span>
 <a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
 <hr>

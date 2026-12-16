@@ -67,6 +67,8 @@ flowchart TB
 |  float | [**antialiasingEnabled**](#variable-antialiasingenabled)   = `{1.0f}`<br>_1.0 when GPU anti-aliasing is active._  |
 |  float | [**antialiasingFeather**](#variable-antialiasingfeather)   = `{1.0f}`<br>_Anti-aliasing feather width in pixels._  |
 |  [**GradientTexture**](classQAccelPlot_1_1GradientTexture.md) | [**colorMap**](#variable-colormap)  <br>[_**Colormap**_](classQAccelPlot_1_1Colormap.md) _lookup texture sampled at binding 2._ |
+|  QColor | [**hoverColor**](#variable-hovercolor)   = `{Qt::transparent}`<br>_Color of the highlighted point._  |
+|  float | [**hoveredIndex**](#variable-hoveredindex)   = `{-1.0f}`<br>_Index of the highlighted point, or -1 for none._  |
 |  float | [**markerFilled**](#variable-markerfilled)   = `{1.0f}`<br>_1.0 for filled markers, 0.0 for hollow outlines._  |
 |  float | [**markerSize**](#variable-markersize)   = `{3.0f}`<br>_Marker radius in pixels._  |
 |  float | [**markerStrokeWidth**](#variable-markerstrokewidth)   = `{1.0f}`<br>_Outline width in pixels for hollow markers._  |
@@ -245,7 +247,9 @@ Point positions (and optional per-point values) are read from the inherited data
 * 164–167 float opacity (inherited item opacity from the render state)
 * 168–175 [**Internal::SplitPrecisionUniforms**](structQAccelPlot_1_1Internal_1_1SplitPrecisionUniforms.md) splitPrecision (splitValues, splitPrecisionOne, see split\_precision.glsl)
 * 176–703 [**Internal::ItemOpacityUniforms**](structQAccelPlot_1_1Internal_1_1ItemOpacityUniforms.md) itemOpacity (item fade groups and trail, see item\_opacity.glsl)
-* 704–735 [**Internal::GlowUniforms**](structQAccelPlot_1_1Internal_1_1GlowUniforms.md) glow (glowColor, glowParams, see glow.glsl) 
+* 704–735 [**Internal::GlowUniforms**](structQAccelPlot_1_1Internal_1_1GlowUniforms.md) glow (glowColor, glowParams, see glow.glsl)
+* 736–751 vec4 hoverColor
+* 752–755 float hoveredIndex 
 
 
 
@@ -295,6 +299,36 @@ float QAccelPlot::PointCloudMaterial::antialiasingFeather;
 [_**Colormap**_](classQAccelPlot_1_1Colormap.md) _lookup texture sampled at binding 2._
 ```C++
 GradientTexture QAccelPlot::PointCloudMaterial::colorMap;
+```
+
+
+
+
+<hr>
+
+
+
+
+### variable hoverColor {#variable-hovercolor}
+
+_Color of the highlighted point._ 
+```C++
+QColor QAccelPlot::PointCloudMaterial::hoverColor;
+```
+
+
+
+
+<hr>
+
+
+
+
+### variable hoveredIndex {#variable-hoveredindex}
+
+_Index of the highlighted point, or -1 for none._ 
+```C++
+float QAccelPlot::PointCloudMaterial::hoveredIndex;
 ```
 
 

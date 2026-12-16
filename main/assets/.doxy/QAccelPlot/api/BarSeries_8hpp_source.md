@@ -56,7 +56,7 @@ class BarSeries : public ColormappedSeries {
     Q_PROPERTY(QQmlListProperty<Category> categories READ categories NOTIFY categoriesChanged)
     Q_PROPERTY(ColorSource colorSource READ colorSource WRITE setColorSource NOTIFY colorSourceChanged)
     Q_PROPERTY(Border* border READ border CONSTANT)
-    Q_PROPERTY(QColor hoverColor READ hoverColor WRITE setHoverColor NOTIFY hoverColorChanged)
+    Q_PROPERTY(QColor hoverColor READ hoverColor WRITE setHoverColor RESET resetHoverColor NOTIFY hoverColorChanged)
     Q_PROPERTY(EnterExitTransition* enterTransition READ enterTransition WRITE setEnterTransition NOTIFY enterTransitionChanged)
     Q_PROPERTY(DataTransition* updateTransition READ updateTransition WRITE setUpdateTransition NOTIFY updateTransitionChanged)
     Q_PROPERTY(EnterExitTransition* exitTransition READ exitTransition WRITE setExitTransition NOTIFY exitTransitionChanged)
@@ -101,6 +101,7 @@ public:
 
     QColor hoverColor() const;
     void setHoverColor(const QColor& color);
+    void resetHoverColor();
 
     EnterExitTransition* enterTransition() const;
     void setEnterTransition(EnterExitTransition* transition);

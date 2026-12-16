@@ -90,7 +90,7 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 | property [**Border**](classQAccelPlot_1_1Border.md) \* | [**border**](classQAccelPlot_1_1RectangleSeries.md#property-border-12)  <br>_Outline inside each rectangle's edges, e.g._ `border.width: 1` _. Default: black, width 0._ |
 | property QQmlListProperty&lt; [**Category**](classQAccelPlot_1_1Category.md) &gt; | [**categories**](classQAccelPlot_1_1RectangleSeries.md#property-categories-12)  <br>_The rectangles' categories. Default: empty._  |
 | property QColor | [**color**](classQAccelPlot_1_1RectangleSeries.md#property-color-12)  <br>_Fill color of rectangles without a category color. Default:_ `Colors.dark.seriesPrimary` _with alpha 50._ |
-| property QColor | [**hoverColor**](classQAccelPlot_1_1RectangleSeries.md#property-hovercolor-12)  <br>_Fill color of the rectangle under the cursor. Default: an invalid color, no highlight._  |
+| property QColor | [**hoverColor**](classQAccelPlot_1_1RectangleSeries.md#property-hovercolor-12)  <br>_Fill color of the rectangle under the cursor. Unset by default: no highlight._  |
 | property int | [**hoveredIndex**](classQAccelPlot_1_1RectangleSeries.md#property-hoveredindex-12)  <br>_Read-only: index of the rectangle under the cursor, or -1 when none._  |
 | property qreal | [**minimumHeight**](classQAccelPlot_1_1RectangleSeries.md#property-minimumheight-12)  <br>_Minimum drawn height in pixels, like_ `minimumWidth` _. Default: 1._ |
 | property qreal | [**minimumWidth**](classQAccelPlot_1_1RectangleSeries.md#property-minimumwidth-12)  <br>_Minimum drawn width in pixels, so narrow rectangles stay visible when zoomed out. Default: 1._  |
@@ -165,7 +165,7 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 | virtual Q\_INVOKABLE void | [**clearData**](#function-cleardata) () override<br>_Removes all rectangles._  |
 |  QColor | [**color**](#function-color-22) () const<br>_Returns the rectangle fill color._  |
 |  bool | [**contains**](#function-contains) (const QPointF & point) override const<br>_Returns_ `true` _when a rectangle lies under item position__point_ _._ |
-|  QColor | [**hoverColor**](#function-hovercolor-22) () const<br>_Returns the fill color of the hovered rectangle._  |
+|  QColor | [**hoverColor**](#function-hovercolor-22) () const<br>_Returns the fill color of the hovered rectangle, or an invalid color while unset._  |
 |  int | [**hoveredIndex**](#function-hoveredindex-22) () const<br>_Returns the index of the hovered rectangle, or -1 if none._  |
 | virtual QList&lt; [**LegendEntry**](structQAccelPlot_1_1LegendEntry.md) &gt; | [**legendEntries**](#function-legendentries) () override const<br>_Returns one legend entry per category, or the_ `legendEntry()` _when there are no categories._ |
 | virtual std::optional&lt; [**LegendEntry**](structQAccelPlot_1_1LegendEntry.md) &gt; | [**legendEntry**](#function-legendentry) () override const<br>_Returns the legend entry: the symbol and color of the rectangles._  |
@@ -177,6 +177,7 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 |  void | [**postDataF**](#function-postdataf-22) (std::vector&lt; float &gt; && data, int count) <br>_Queues a moved float buffer for assignment on the series' thread._  |
 |  Q\_INVOKABLE QVariantMap | [**rectangleAt**](#function-rectangleat) (int index) const<br>_Returns rectangle_ _index_ _as an object with_`x1` _,_`y1` _,_`x2` _,_`y2` _properties._ |
 |  int | [**rectangleIndexAt**](#function-rectangleindexat) (const QPointF & position) const<br>_Returns the index of the topmost rectangle under item position_ _position_ _, or -1._ |
+|  void | [**resetHoverColor**](#function-resethovercolor) () <br>_Unsets the fill color of the hovered rectangle, so no highlight is drawn._  |
 |  void | [**setCategories**](#function-setcategories) (const QList&lt; [**Category**](classQAccelPlot_1_1Category.md) \* &gt; & categories) <br>_Replaces the categories with_ _categories_ _. The series does not take ownership._ |
 |  void | [**setColor**](#function-setcolor) (const QColor & color) <br>_Sets the fill color to_ _color_ _._ |
 |  Q\_INVOKABLE void | [**setData**](#function-setdata-16) (const QVariantList & rects) <br>_Loads rectangles from_ _rects_ _, a QML list of objects with_`x1` _,_`y1` _,_`x2` _,_`y2` _properties._ |
@@ -191,7 +192,7 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 |  void | [**setDataF**](#function-setdataf-45) (const float \* data, int count, const [**DataBounds**](structQAccelPlot_1_1PlotSeries_1_1DataBounds.md) & bounds) <br>_Like_ `setDataF` _(__data_ _,__count_ _), with the data ranges given as__bounds_ _instead of scanned for._ |
 |  void | [**setDataF**](#function-setdataf-55) (std::vector&lt; float &gt; && data, int count, const [**DataBounds**](structQAccelPlot_1_1PlotSeries_1_1DataBounds.md) & bounds) <br>_Like_ `setDataF` _(__data_ _,__count_ _), with the data ranges given as__bounds_ _instead of scanned for._ |
 |  Q\_INVOKABLE void | [**setDataPointCategories**](#function-setdatapointcategories) (const QVariantList & categories) <br>_Sets one category per rectangle, each a category_ `value` _or_`name` _._ |
-|  void | [**setHoverColor**](#function-sethovercolor) (const QColor & color) <br>_Sets the fill color of the hovered rectangle to_ _color_ _. An invalid color disables the highlight._ |
+|  void | [**setHoverColor**](#function-sethovercolor) (const QColor & color) <br>_Sets the fill color of the hovered rectangle to_ _color_ _. An invalid color removes the highlight._ |
 |  void | [**setMinimumHeight**](#function-setminimumheight) (qreal height) <br>_Sets the minimum drawn height to_ _height_ _pixels. Negative values are clamped to 0._ |
 |  void | [**setMinimumWidth**](#function-setminimumwidth) (qreal width) <br>_Sets the minimum drawn width to_ _width_ _pixels. Negative values are clamped to 0._ |
 |   | [**~RectangleSeries**](#function-rectangleseries) () override<br>_Destroys the rectangle series._  |
@@ -477,13 +478,17 @@ QColor QAccelPlot::RectangleSeries::color;
 
 ### property hoverColor {#property-hovercolor-12}
 
-_Fill color of the rectangle under the cursor. Default: an invalid color, no highlight._ 
+_Fill color of the rectangle under the cursor. Unset by default: no highlight._ 
 ```C++
 QColor QAccelPlot::RectangleSeries::hoverColor;
 ```
 
 
 
+Reads an invalid color while unset; assign `undefined` to remove the highlight. 
+
+
+        
 
 <hr>
 
@@ -735,7 +740,7 @@ Hover delivery uses this test, so stacked series underneath still receive hover 
 
 ### function hoverColor {#function-hovercolor-22}
 
-_Returns the fill color of the hovered rectangle._ 
+_Returns the fill color of the hovered rectangle, or an invalid color while unset._ 
 ```C++
 QColor QAccelPlot::RectangleSeries::hoverColor () const
 ```
@@ -929,6 +934,21 @@ _Returns the index of the topmost rectangle under item position_ _position_ _, o
 int QAccelPlot::RectangleSeries::rectangleIndexAt (
     const QPointF & position
 ) const
+```
+
+
+
+
+<hr>
+
+
+
+
+### function resetHoverColor {#function-resethovercolor}
+
+_Unsets the fill color of the hovered rectangle, so no highlight is drawn._ 
+```C++
+void QAccelPlot::RectangleSeries::resetHoverColor () 
 ```
 
 
@@ -1207,7 +1227,7 @@ An empty list clears them; any other size must equal `count`. Other values leave
 
 ### function setHoverColor {#function-sethovercolor}
 
-_Sets the fill color of the hovered rectangle to_ _color_ _. An invalid color disables the highlight._
+_Sets the fill color of the hovered rectangle to_ _color_ _. An invalid color removes the highlight._
 ```C++
 void QAccelPlot::RectangleSeries::setHoverColor (
     const QColor & color

@@ -79,6 +79,7 @@ flowchart TB
 | property qreal | [**dataMax**](classQAccelPlot_1_1Axis.md#property-datamax-12)  <br>_Maximum data value of the series bound to this axis. Default: 1. Computed like_ `dataMin` _._ |
 | property qreal | [**dataMin**](classQAccelPlot_1_1Axis.md#property-datamin-12)  <br>_Minimum data value of the series bound to this axis. Default: 0._  |
 | property QColor | [**hoverColor**](classQAccelPlot_1_1Axis.md#property-hovercolor-12)  <br>_Tick and label color applied when the axis is hovered. Default:_ `Colors.dark.hover` _._ |
+| property bool | [**hoverEnabled**](classQAccelPlot_1_1Axis.md#property-hoverenabled-12)  <br>_Whether the axis reacts to the mouse cursor and draws in_ `hoverColor` _under it. Default:_`true` _._ |
 | property bool | [**hovered**](classQAccelPlot_1_1Axis.md#property-hovered-12)  <br>_Read-only:_ `true` _while the mouse cursor is over the axis widget._ |
 | property InteractionNS::Interactions | [**interactions**](classQAccelPlot_1_1Axis.md#property-interactions-12)  <br>_Mouse gestures on the axis that change its viewport range. Default:_ `Interaction.All` _._ |
 | property [**AxisLabel**](classQAccelPlot_1_1AxisLabel.md) \* | [**label**](classQAccelPlot_1_1Axis.md#property-label-12)  <br>_Read-only constant: axis label and its placement, e.g._ `label.text: "Time (s)"` _._ |
@@ -108,6 +109,7 @@ flowchart TB
 | signal void | [**dataMinChanged**](classQAccelPlot_1_1Axis.md#signal-dataminchanged)  <br>_Emitted when the dataMin property changes._  |
 | signal void | [**doubleClicked**](classQAccelPlot_1_1Axis.md#signal-doubleclicked) ([**PlotMouseEvent**](classQAccelPlot_1_1PlotMouseEvent.md) \* event) <br>_Emitted when the axis is double-clicked with the left button. Call_ `event->accept()` _to suppress built-in handling (rescale this axis to its data when it belongs to a_`PlotView` _)._ |
 | signal void | [**hoverColorChanged**](classQAccelPlot_1_1Axis.md#signal-hovercolorchanged)  <br>_Emitted when the hoverColor property changes._  |
+| signal void | [**hoverEnabledChanged**](classQAccelPlot_1_1Axis.md#signal-hoverenabledchanged)  <br>_Emitted when the hoverEnabled property changes._  |
 | signal void | [**hoveredChanged**](classQAccelPlot_1_1Axis.md#signal-hoveredchanged)  <br>_Emitted when the hovered property changes._  |
 | signal void | [**interactionsChanged**](classQAccelPlot_1_1Axis.md#signal-interactionschanged)  <br>_Emitted when the interactions property changes._  |
 | signal void | [**layoutSizeChanged**](classQAccelPlot_1_1Axis.md#signal-layoutsizechanged)  <br>_Emitted when the layoutSize property changes._  |
@@ -140,6 +142,7 @@ flowchart TB
 |  Q\_INVOKABLE QString | [**formatValue**](#function-formatvalue) (qreal value, qreal length) const<br>_Formats_ _value_ _for a readout on an axis of__length_ _pixels._ |
 |  bool | [**hasDataRange**](#function-hasdatarange) () const<br>_Returns_ `true` _if_`dataMin` _and_`dataMax` _come from a bound series with data or were set by the application, rather than being the default range._ |
 |  QColor | [**hoverColor**](#function-hovercolor-22) () const<br>_Returns the hovered tick/label color._  |
+|  bool | [**hoverEnabled**](#function-hoverenabled-22) () const<br>_Returns whether the axis reacts to the mouse cursor._  |
 |  bool | [**hovered**](#function-hovered-22) () const<br>_Returns_ `true` _if the mouse is currently over the axis widget._ |
 |  InteractionNS::Interactions | [**interactions**](#function-interactions-22) () const<br>_Returns the mouse gestures that change the viewport range._  |
 |  qreal | [**inwardTickOverlap**](#function-inwardtickoverlap) () const<br>_Returns the inward tick overlap beyond_ `baselinePadding` _, used by_[_**PlotView**_](classQAccelPlot_1_1PlotView.md) _to size the plot area._ |
@@ -162,6 +165,7 @@ flowchart TB
 |  void | [**setDataMin**](#function-setdatamin) (qreal m) <br>_Sets the data minimum to_ _m_ _until a bound series with data changes its records._ |
 |  Q\_INVOKABLE void | [**setDataRange**](#function-setdatarange) (qreal min, qreal max) <br>_Sets the data range to [_ _min_ _,__max_ _] until a bound series with data changes its records._ |
 |  void | [**setHoverColor**](#function-sethovercolor) (const QColor & c) <br>_Sets the hovered color to_ _c_ _._ |
+|  void | [**setHoverEnabled**](#function-sethoverenabled) (bool enabled) <br>_Sets whether the axis reacts to the mouse cursor to_ _enabled_ _. Turning it off clears_`hovered` _at once._ |
 |  void | [**setInteractions**](#function-setinteractions) (InteractionNS::Interactions interactions) <br>_Sets the mouse gestures that change the viewport range to_ _interactions_ _._ |
 |  void | [**setLayoutSize**](#function-setlayoutsize) (qreal size) <br>_Sets the layout thickness to_ _size_ _pixels. Negative values are clamped to zero._ |
 |  void | [**setLogScale**](#function-setlogscale) (bool on) <br>_Sets log-scale mode to_ _on_ _._ |
@@ -424,6 +428,25 @@ QColor QAccelPlot::Axis::hoverColor;
 
 
 
+
+<hr>
+
+
+
+
+### property hoverEnabled {#property-hoverenabled-12}
+
+_Whether the axis reacts to the mouse cursor and draws in_ `hoverColor` _under it. Default:_`true` _._
+```C++
+bool QAccelPlot::Axis::hoverEnabled;
+```
+
+
+
+When `false`, the axis is never hovered; dragging and the wheel still work. `QACCELPLOT_HOVER_ENABLED=0` turns hover off for every axis regardless of this property. 
+
+
+        
 
 <hr>
 
@@ -745,6 +768,21 @@ void QAccelPlot::Axis::doubleClicked;
 _Emitted when the hoverColor property changes._ 
 ```C++
 void QAccelPlot::Axis::hoverColorChanged;
+```
+
+
+
+
+<hr>
+
+
+
+
+### signal hoverEnabledChanged {#signal-hoverenabledchanged}
+
+_Emitted when the hoverEnabled property changes._ 
+```C++
+void QAccelPlot::Axis::hoverEnabledChanged;
 ```
 
 
@@ -1132,6 +1170,21 @@ QColor QAccelPlot::Axis::hoverColor () const
 
 
 
+### function hoverEnabled {#function-hoverenabled-22}
+
+_Returns whether the axis reacts to the mouse cursor._ 
+```C++
+bool QAccelPlot::Axis::hoverEnabled () const
+```
+
+
+
+
+<hr>
+
+
+
+
 ### function hovered {#function-hovered-22}
 
 _Returns_ `true` _if the mouse is currently over the axis widget._
@@ -1489,6 +1542,23 @@ _Sets the hovered color to_ _c_ _._
 ```C++
 void QAccelPlot::Axis::setHoverColor (
     const QColor & c
+) 
+```
+
+
+
+
+<hr>
+
+
+
+
+### function setHoverEnabled {#function-sethoverenabled}
+
+_Sets whether the axis reacts to the mouse cursor to_ _enabled_ _. Turning it off clears_`hovered` _at once._
+```C++
+void QAccelPlot::Axis::setHoverEnabled (
+    bool enabled
 ) 
 ```
 

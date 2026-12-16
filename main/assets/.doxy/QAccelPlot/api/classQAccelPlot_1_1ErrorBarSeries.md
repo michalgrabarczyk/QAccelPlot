@@ -91,8 +91,8 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 | property QColor | [**color**](classQAccelPlot_1_1ErrorBarSeries.md#property-color-12)  <br>_Line color. Default:_ `Colors.dark.seriesPrimary` _._ |
 | property [**EnterExitTransition**](classQAccelPlot_1_1EnterExitTransition.md) \* | [**enterTransition**](classQAccelPlot_1_1ErrorBarSeries.md#property-entertransition-12)  <br>_Transition of the error bars a data change adds, or_ `nullptr` _to show them at once._ |
 | property [**EnterExitTransition**](classQAccelPlot_1_1EnterExitTransition.md) \* | [**exitTransition**](classQAccelPlot_1_1ErrorBarSeries.md#property-exittransition-12)  <br>_Transition of the error bars a data change removes, or_ `nullptr` _to remove them at once._ |
-| property QColor | [**hoverColor**](classQAccelPlot_1_1ErrorBarSeries.md#property-hovercolor-12)  <br>_Color of the hovered error bar. Default:_ `Colors.dark.hover` _; an invalid color draws it in_`color` _._ |
-| property qreal | [**hoverRadius**](classQAccelPlot_1_1ErrorBarSeries.md#property-hoverradius-12)  <br>_Pick distance in pixels from an error bar or its caps, clamped to at least 0. Default: 6._  |
+| property QColor | [**hoverColor**](classQAccelPlot_1_1ErrorBarSeries.md#property-hovercolor-12)  <br>_Color of the hovered error bar. Unset by default: no highlight._  |
+| property qreal | [**hoverRadius**](classQAccelPlot_1_1ErrorBarSeries.md#property-hoverradius-12)  <br>_Pick distance in pixels beyond the drawn error bar and its caps, clamped to at least 0; 0 picks only the drawn error bar. Default: 6._  |
 | property int | [**hoveredIndex**](classQAccelPlot_1_1ErrorBarSeries.md#property-hoveredindex-12)  <br>_Read-only: index of the error bar under the cursor, or -1 when none._  |
 | property qreal | [**lineWidth**](classQAccelPlot_1_1ErrorBarSeries.md#property-linewidth-12)  <br>_Width in pixels of the error bars and their caps, clamped to at least 0. Default: 1.5._  |
 | property qreal | [**offset**](classQAccelPlot_1_1ErrorBarSeries.md#property-offset-12)  <br>_Shift of every error bar across its bounds, in data units of the other axis. Default: 0._  |
@@ -180,13 +180,14 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 |  Q\_INVOKABLE QVariantMap | [**errorBarAt**](#function-errorbarat) (int index) const<br>_Returns data point_ _index_ _as an object with_`x` _,_`y` _,_`low` _, and_`high` _properties, or an empty object when out of range._ |
 |  Q\_INVOKABLE int | [**errorBarIndexAt**](#function-errorbarindexat) (const QPointF & position) const<br>_Returns the index of the error bar within_ `hoverRadius` _of item position__position_ _, or -1._ |
 |  [**EnterExitTransition**](classQAccelPlot_1_1EnterExitTransition.md) \* | [**exitTransition**](#function-exittransition-22) () const<br>_Returns the transition of removed error bars, or_ `nullptr` _._ |
-|  QColor | [**hoverColor**](#function-hovercolor-22) () const<br>_Returns the color of the hovered error bar._  |
-|  qreal | [**hoverRadius**](#function-hoverradius-22) () const<br>_Returns the hover pick distance in pixels._  |
+|  QColor | [**hoverColor**](#function-hovercolor-22) () const<br>_Returns the color of the hovered error bar, or an invalid color while unset._  |
+|  qreal | [**hoverRadius**](#function-hoverradius-22) () const<br>_Returns the hover pick distance beyond the drawn error bar, in pixels._  |
 |  int | [**hoveredIndex**](#function-hoveredindex-22) () const<br>_Returns the index of the hovered error bar, or -1 if none._  |
 |  qreal | [**lineWidth**](#function-linewidth-22) () const<br>_Returns the line width in pixels._  |
 |  qreal | [**offset**](#function-offset-22) () const<br>_Returns the shift of every error bar across its bounds, in data units._  |
 |  Qt::Orientation | [**orientation**](#function-orientation-22) () const<br>_Returns the axis the bounds lie on._  |
 |  Q\_INVOKABLE void | [**replaceData**](#function-replacedata) (int index, qreal x, qreal y, qreal low, qreal high) <br>_Replaces data point_ _index_ _with (__x_ _,__y_ _,__low_ _,__high_ _). Triggers a redraw._ |
+|  void | [**resetHoverColor**](#function-resethovercolor) () <br>_Unsets the color of the hovered error bar, so no highlight is drawn._  |
 |  void | [**setCapLength**](#function-setcaplength) (qreal length) <br>_Sets the cap length to_ _length_ _pixels. Negative values are clamped to 0._ |
 |  void | [**setColor**](#function-setcolor) (const QColor & color) <br>_Sets the line color to_ _color_ _._ |
 |  Q\_INVOKABLE void | [**setData**](#function-setdata-16) (const QList&lt; qreal &gt; & xs, const QList&lt; qreal &gt; & ys, const QList&lt; qreal &gt; & lows, const QList&lt; qreal &gt; & highs) <br>_Replaces the data points with_ _xs_ _,__ys_ _,__lows_ _, and__highs_ _. If the sizes differ, the shortest length is used._ |
@@ -205,7 +206,7 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 |  void | [**setErrorData**](#function-seterrordata-34) (const std::vector&lt; double &gt; & xs, const std::vector&lt; double &gt; & ys, const std::vector&lt; double &gt; & errors) <br>_Replaces the data points with_ _xs_ _and__ys_ _, each with an error from__errors_ _on both sides of the value._ |
 |  void | [**setErrorData**](#function-seterrordata-44) (const std::vector&lt; double &gt; & xs, const std::vector&lt; double &gt; & ys, const std::vector&lt; double &gt; & minuses, const std::vector&lt; double &gt; & pluses) <br>_Replaces the data points with_ _xs_ _and__ys_ _, each with an error from__minuses_ _below and__pluses_ _above the value._ |
 |  void | [**setExitTransition**](#function-setexittransition) ([**EnterExitTransition**](classQAccelPlot_1_1EnterExitTransition.md) \* transition) <br>_Sets the transition of removed error bars to_ _transition_ _._ |
-|  void | [**setHoverColor**](#function-sethovercolor) (const QColor & color) <br>_Sets the color of the hovered error bar to_ _color_ _._ |
+|  void | [**setHoverColor**](#function-sethovercolor) (const QColor & color) <br>_Sets the color of the hovered error bar to_ _color_ _. An invalid color removes the highlight._ |
 |  void | [**setHoverRadius**](#function-sethoverradius) (qreal radius) <br>_Sets the hover pick distance to_ _radius_ _pixels. Negative values are clamped to 0._ |
 |  void | [**setLineWidth**](#function-setlinewidth) (qreal width) <br>_Sets the line width to_ _width_ _pixels. Negative values are clamped to 0._ |
 |  void | [**setOffset**](#function-setoffset) (qreal offset) <br>_Sets the shift of every error bar across its bounds to_ _offset_ _data units._ |
@@ -419,7 +420,7 @@ A data point is not drawn or hovered when its position (`x` for vertical, `y` fo
 **
 **
 
-`hoveredIndex` is the error bar within `hoverRadius` pixels of the cursor, the nearest one when several are, and the one with the highest index on a tie. `hoverColor` draws it. Only the topmost series under the cursor is hovered: set `hoverEnabled` to `false` to leave hover to the series beneath.
+`hoveredIndex` is the error bar within `hoverRadius` pixels of the cursor, the nearest one when several are, and the one with the highest index on a tie. A valid `hoverColor` draws it. Only the topmost series under the cursor is hovered: set `hoverEnabled` to `false` to leave hover to the series beneath.
 
 
 
@@ -516,13 +517,17 @@ EnterExitTransition* QAccelPlot::ErrorBarSeries::exitTransition;
 
 ### property hoverColor {#property-hovercolor-12}
 
-_Color of the hovered error bar. Default:_ `Colors.dark.hover` _; an invalid color draws it in_`color` _._
+_Color of the hovered error bar. Unset by default: no highlight._ 
 ```C++
 QColor QAccelPlot::ErrorBarSeries::hoverColor;
 ```
 
 
 
+Reads an invalid color while unset; assign `undefined` to remove the highlight. 
+
+
+        
 
 <hr>
 
@@ -531,7 +536,7 @@ QColor QAccelPlot::ErrorBarSeries::hoverColor;
 
 ### property hoverRadius {#property-hoverradius-12}
 
-_Pick distance in pixels from an error bar or its caps, clamped to at least 0. Default: 6._ 
+_Pick distance in pixels beyond the drawn error bar and its caps, clamped to at least 0; 0 picks only the drawn error bar. Default: 6._ 
 ```C++
 qreal QAccelPlot::ErrorBarSeries::hoverRadius;
 ```
@@ -1010,7 +1015,7 @@ EnterExitTransition * QAccelPlot::ErrorBarSeries::exitTransition () const
 
 ### function hoverColor {#function-hovercolor-22}
 
-_Returns the color of the hovered error bar._ 
+_Returns the color of the hovered error bar, or an invalid color while unset._ 
 ```C++
 QColor QAccelPlot::ErrorBarSeries::hoverColor () const
 ```
@@ -1025,7 +1030,7 @@ QColor QAccelPlot::ErrorBarSeries::hoverColor () const
 
 ### function hoverRadius {#function-hoverradius-22}
 
-_Returns the hover pick distance in pixels._ 
+_Returns the hover pick distance beyond the drawn error bar, in pixels._ 
 ```C++
 qreal QAccelPlot::ErrorBarSeries::hoverRadius () const
 ```
@@ -1117,6 +1122,21 @@ An _index_ out of range logs a warning and changes nothing.
 
 
         
+
+<hr>
+
+
+
+
+### function resetHoverColor {#function-resethovercolor}
+
+_Unsets the color of the hovered error bar, so no highlight is drawn._ 
+```C++
+void QAccelPlot::ErrorBarSeries::resetHoverColor () 
+```
+
+
+
 
 <hr>
 
@@ -1471,7 +1491,7 @@ void QAccelPlot::ErrorBarSeries::setExitTransition (
 
 ### function setHoverColor {#function-sethovercolor}
 
-_Sets the color of the hovered error bar to_ _color_ _._
+_Sets the color of the hovered error bar to_ _color_ _. An invalid color removes the highlight._
 ```C++
 void QAccelPlot::ErrorBarSeries::setHoverColor (
     const QColor & color

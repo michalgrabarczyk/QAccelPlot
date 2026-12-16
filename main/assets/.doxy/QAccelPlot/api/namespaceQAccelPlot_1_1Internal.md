@@ -119,6 +119,7 @@
 
 | Type | Name |
 | ---: | :--- |
+|  auto | [**kDefaultHoverRadius**](#variable-kdefaulthoverradius)   = `qreal{6.0}`<br>_Default_ `hoverRadius` _of the series and annotations that pick marks: pixels beyond the drawn edge._ |
 |  int | [**kFadeCurveSamples**](#variable-kfadecurvesamples)   = `32`<br>_Number of opacity samples over the timeline of an item._  |
 |  int | [**kFadeGroupCount**](#variable-kfadegroupcount)   = `2`<br>_Most transition groups that fade at once: the kept items, and the added or removed ones._  |
 |  int | [**kFadeStartSamples**](#variable-kfadestartsamples)   = `16`<br>_Number of samples of the start times of the items along an eased reveal front._  |
@@ -173,7 +174,7 @@
 |  [**GrabSize**](structQAccelPlot_1_1Internal_1_1GrabSize.md) | [**grabSizeFor**](#function-grabsizefor) (const QSize & pixels, qreal devicePixelRatio) <br>_Returns the grab whose image is closest to_ _pixels_ _in a window at__devicePixelRatio_ _._ |
 |  double | [**growBaseline**](#function-growbaseline) (double baseline, const [**Axis**](classQAccelPlot_1_1Axis.md) \* valueAxis) <br>_Returns the value that items drawn from_ _baseline_ _on__valueAxis_ _grow from._ |
 |  [**GrowRange**](structQAccelPlot_1_1Internal_1_1GrowRange.md) | [**growRange**](#function-growrange) (const [**Axis**](classQAccelPlot_1_1Axis.md) \* valueAxis) <br>_Returns the visible range of_ _valueAxis_ _that places grow baselines; without an axis, both bounds are 0._ |
-|  bool | [**hoverEnabled**](#function-hoverenabled) () <br>_Returns whether series accept hover events:_ `false` _only when_`QACCELPLOT_HOVER_ENABLED` _is 0._ |
+|  bool | [**hoverAllowedByEnvironment**](#function-hoverallowedbyenvironment) () <br>_Returns whether items may accept hover events:_ `false` _only when_`QACCELPLOT_HOVER_ENABLED` _is 0._ |
 |  QByteArray | [**imageFormatForPath**](#function-imageformatforpath) (const QString & path) <br>_Returns the lowercase_ `QImageWriter` _format for__path's_ _suffix, or an empty array when none can write it._ |
 |  std::vector&lt; double &gt; | [**interleave**](#function-interleave) (std::initializer\_list&lt; std::reference\_wrapper&lt; const QList&lt; qreal &gt; &gt; &gt; columns) <br>_Interleaves the first values of_ _columns_ _, as many as the shortest column holds, into data points of one value per column._ |
 |  std::vector&lt; double &gt; | [**interleave**](#function-interleave) (std::initializer\_list&lt; std::reference\_wrapper&lt; const std::vector&lt; double &gt; &gt; &gt; columns) <br>`std::vector` _overload of_`interleave` _(__columns_ _)._ |
@@ -341,6 +342,21 @@ enum QAccelPlot::Internal::TransitionKind {
 <hr>
 ## Public Attributes Documentation
 
+
+
+
+
+### variable kDefaultHoverRadius {#variable-kdefaulthoverradius}
+
+_Default_ `hoverRadius` _of the series and annotations that pick marks: pixels beyond the drawn edge._
+```C++
+auto QAccelPlot::Internal::kDefaultHoverRadius;
+```
+
+
+
+
+<hr>
 
 
 
@@ -974,11 +990,11 @@ GrowRange QAccelPlot::Internal::growRange (
 
 
 
-### function hoverEnabled {#function-hoverenabled}
+### function hoverAllowedByEnvironment {#function-hoverallowedbyenvironment}
 
-_Returns whether series accept hover events:_ `false` _only when_`QACCELPLOT_HOVER_ENABLED` _is 0._
+_Returns whether items may accept hover events:_ `false` _only when_`QACCELPLOT_HOVER_ENABLED` _is 0._
 ```C++
-bool QAccelPlot::Internal::hoverEnabled () 
+bool QAccelPlot::Internal::hoverAllowedByEnvironment () 
 ```
 
 

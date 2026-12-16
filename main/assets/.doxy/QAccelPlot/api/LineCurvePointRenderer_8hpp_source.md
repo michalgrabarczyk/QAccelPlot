@@ -41,7 +41,6 @@ struct PointCurveRenderParams {
     bool dataChanged;                            
     std::shared_ptr<DataTexture> dataTexture;    
     QColor color;                                
-    bool hovered;                                
     qreal markerSize;                            
     QVector2D domainMin;                         
     QVector2D domainMax;                         

@@ -55,7 +55,7 @@ class CandlestickSeries : public PlotSeries {
     Q_PROPERTY(qreal spacing READ spacing WRITE setSpacing RESET resetSpacing NOTIFY spacingChanged)
     Q_PROPERTY(qreal lineWidth READ lineWidth WRITE setLineWidth NOTIFY lineWidthChanged)
     Q_PROPERTY(qreal minimumWidth READ minimumWidth WRITE setMinimumWidth NOTIFY minimumWidthChanged)
-    Q_PROPERTY(QColor hoverColor READ hoverColor WRITE setHoverColor NOTIFY hoverColorChanged)
+    Q_PROPERTY(QColor hoverColor READ hoverColor WRITE setHoverColor RESET resetHoverColor NOTIFY hoverColorChanged)
     Q_PROPERTY(qreal hoverRadius READ hoverRadius WRITE setHoverRadius NOTIFY hoverRadiusChanged)
     Q_PROPERTY(EnterExitTransition* enterTransition READ enterTransition WRITE setEnterTransition NOTIFY enterTransitionChanged)
     Q_PROPERTY(DataTransition* updateTransition READ updateTransition WRITE setUpdateTransition NOTIFY updateTransitionChanged)
@@ -97,6 +97,7 @@ public:
 
     QColor hoverColor() const;
     void setHoverColor(const QColor& color);
+    void resetHoverColor();
 
     qreal hoverRadius() const;
     void setHoverRadius(qreal radius);
@@ -221,7 +222,7 @@ private:
     qreal lineWidth_{1.0};
     qreal minimumWidth_{1.0};
     QColor hoverColor_;
-    qreal hoverRadius_{4.0};
+    qreal hoverRadius_;
     int hoveredIndex_{-1};
     std::unique_ptr<TransitionRunner> transition_;
     // Shows the runs of transition_ as the drawn data points.

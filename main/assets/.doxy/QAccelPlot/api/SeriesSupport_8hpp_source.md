@@ -26,8 +26,6 @@ class Axis;
 
 namespace QAccelPlot::Internal {
 
-bool hoverEnabled();
-
 bool supportsCustomShaderRendering(const QQuickWindow* window);
 
 int recordCapacity(QQuickWindow* window, int floatsPerRecord, int vertexBytesPerRecord);

@@ -48,7 +48,6 @@ struct LineCurveRenderParams {
     int pointCount;                                 
     bool dataChanged;                               
     QColor color;                                   
-    bool hovered;                                   
     qreal lineWidth;                                
     QVector2D domainMin;                            
     QVector2D domainMax;                            
@@ -102,7 +101,7 @@ private:
     void updateFillGeometry(QSGGeometryNode* fillNode, const LineCurveRenderParams& params) const;
     const FillSamples& fillSamples(const LineCurveRenderParams& params) const;
     static void rebuildFillSamples(const LineCurveRenderParams& params, FillSamples& samples);
-    void updateLineMaterial(LineMaterial* material, const LineCurveRenderParams& params, const QColor& effectiveColor, const DashParameters& dashParams) const;
+    void updateLineMaterial(LineMaterial* material, const LineCurveRenderParams& params, const DashParameters& dashParams) const;
     std::vector<float> computeArcLengths(const LineCurveRenderParams& params, const DashParameters& dashParams) const;
     // Writes the vertices of geometry, in its solid or dashed layout; arcLengths are those of a dashed line.
     void updateLineVertices(QSGGeometry* geometry, const LineCurveRenderParams& params, const std::vector<float>& arcLengths) const;

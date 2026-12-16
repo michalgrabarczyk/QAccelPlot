@@ -1911,7 +1911,8 @@ values the same transitions, so both move together.</p>
 </ul>
 <h2 id="hover">Hover<a class="headerlink" href="#hover" title="Permanent link">&para;</a></h2>
 <p><code>hoveredIndex</code> is the error bar within <code>hoverRadius</code> pixels (default 6) of the
-mouse pointer, and <code>hoverColor</code> draws it. Only the topmost series under the
+mouse pointer. Set <code>hoverColor</code> to draw it in that color; it is unset by
+default, which draws no highlight. Only the topmost series under the
 mouse pointer is hovered: over a marker, the series drawn on top takes hover.
 Set <code>hoverEnabled: false</code> to leave hover to the series beneath.</p>
 <p>Error bars and the series drawn on top usually share indices, so one tooltip

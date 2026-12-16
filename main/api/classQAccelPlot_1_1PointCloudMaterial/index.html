@@ -1590,6 +1590,28 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#variable-hovercolor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable hoverColor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#variable-hoveredindex" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable hoveredIndex
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#variable-markerfilled" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1828,6 +1850,14 @@
 <td style="text-align: left;"><a href="#variable-colormap"><strong>colorMap</strong></a>  <br><a href="../classQAccelPlot_1_1Colormap/"><em><strong>Colormap</strong></em></a> <em>lookup texture sampled at binding 2.</em></td>
 </tr>
 <tr>
+<td style="text-align: right;">QColor</td>
+<td style="text-align: left;"><a href="#variable-hovercolor"><strong>hoverColor</strong></a>   = <code>{Qt::transparent}</code><br><em>Color of the highlighted point.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">float</td>
+<td style="text-align: left;"><a href="#variable-hoveredindex"><strong>hoveredIndex</strong></a>   = <code>{-1.0f}</code><br><em>Index of the highlighted point, or -1 for none.</em></td>
+</tr>
+<tr>
 <td style="text-align: right;">float</td>
 <td style="text-align: left;"><a href="#variable-markerfilled"><strong>markerFilled</strong></a>   = <code>{1.0f}</code><br><em>1.0 for filled markers, 0.0 for hollow outlines.</em></td>
 </tr>
@@ -2052,7 +2082,9 @@
 <li>164–167 float opacity (inherited item opacity from the render state)</li>
 <li>168–175 <a href="../structQAccelPlot_1_1Internal_1_1SplitPrecisionUniforms/"><strong>Internal::SplitPrecisionUniforms</strong></a> splitPrecision (splitValues, splitPrecisionOne, see split_precision.glsl)</li>
 <li>176–703 <a href="../structQAccelPlot_1_1Internal_1_1ItemOpacityUniforms/"><strong>Internal::ItemOpacityUniforms</strong></a> itemOpacity (item fade groups and trail, see item_opacity.glsl)</li>
-<li>704–735 <a href="../structQAccelPlot_1_1Internal_1_1GlowUniforms/"><strong>Internal::GlowUniforms</strong></a> glow (glowColor, glowParams, see glow.glsl) </li>
+<li>704–735 <a href="../structQAccelPlot_1_1Internal_1_1GlowUniforms/"><strong>Internal::GlowUniforms</strong></a> glow (glowColor, glowParams, see glow.glsl)</li>
+<li>736–751 vec4 hoverColor</li>
+<li>752–755 float hoveredIndex </li>
 </ul>
 <h2 id="public-attributes-documentation">Public Attributes Documentation<a class="headerlink" href="#public-attributes-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="variable-antialiasingenabled">variable antialiasingEnabled<a class="headerlink" href="#variable-antialiasingenabled" title="Permanent link">&para;</a></h3>
@@ -2073,85 +2105,97 @@
 </code></pre></div></p>
 <hr>
 
+<h3 id="variable-hovercolor">variable hoverColor<a class="headerlink" href="#variable-hovercolor" title="Permanent link">&para;</a></h3>
+<p><em>Color of the highlighted point.</em> 
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">QColor</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloudMaterial</span><span class="o">::</span><span class="n">hoverColor</span><span class="p">;</span>
+</code></pre></div></p>
+<hr>
+
+<h3 id="variable-hoveredindex">variable hoveredIndex<a class="headerlink" href="#variable-hoveredindex" title="Permanent link">&para;</a></h3>
+<p><em>Index of the highlighted point, or -1 for none.</em> 
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kt">float</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloudMaterial</span><span class="o">::</span><span class="n">hoveredIndex</span><span class="p">;</span>
+</code></pre></div></p>
+<hr>
+
 <h3 id="variable-markerfilled">variable markerFilled<a class="headerlink" href="#variable-markerfilled" title="Permanent link">&para;</a></h3>
 <p><em>1.0 for filled markers, 0.0 for hollow outlines.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kt">float</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloudMaterial</span><span class="o">::</span><span class="n">markerFilled</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kt">float</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloudMaterial</span><span class="o">::</span><span class="n">markerFilled</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="variable-markersize">variable markerSize<a class="headerlink" href="#variable-markersize" title="Permanent link">&para;</a></h3>
 <p><em>Marker radius in pixels.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kt">float</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloudMaterial</span><span class="o">::</span><span class="n">markerSize</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kt">float</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloudMaterial</span><span class="o">::</span><span class="n">markerSize</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="variable-markerstrokewidth">variable markerStrokeWidth<a class="headerlink" href="#variable-markerstrokewidth" title="Permanent link">&para;</a></h3>
 <p><em>Outline width in pixels for hollow markers.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kt">float</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloudMaterial</span><span class="o">::</span><span class="n">markerStrokeWidth</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kt">float</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloudMaterial</span><span class="o">::</span><span class="n">markerStrokeWidth</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="variable-shapetype">variable shapeType<a class="headerlink" href="#variable-shapetype" title="Permanent link">&para;</a></h3>
 <p><em>Marker shape:</em> <code>MarkerShape</code> <em>value minus one (0 = Circle).</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloudMaterial</span><span class="o">::</span><span class="n">shapeType</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloudMaterial</span><span class="o">::</span><span class="n">shapeType</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="variable-splitvalues">variable splitValues<a class="headerlink" href="#variable-splitvalues" title="Permanent link">&para;</a></h3>
 <p><em>True when each value takes a high and a low float in the data texture.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloudMaterial</span><span class="o">::</span><span class="n">splitValues</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloudMaterial</span><span class="o">::</span><span class="n">splitValues</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="variable-stride">variable stride<a class="headerlink" href="#variable-stride" title="Permanent link">&para;</a></h3>
 <p><em>Floats per point in the data texture: 2 (x, y), 3 (x, y, value), or 4 (x, y, high, low).</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kt">float</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloudMaterial</span><span class="o">::</span><span class="n">stride</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kt">float</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloudMaterial</span><span class="o">::</span><span class="n">stride</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="variable-valuelogscale">variable valueLogScale<a class="headerlink" href="#variable-valuelogscale" title="Permanent link">&para;</a></h3>
 <p><em>1.0 to place values on the ramp in log10 of their high parts instead of linearly.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kt">float</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloudMaterial</span><span class="o">::</span><span class="n">valueLogScale</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kt">float</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloudMaterial</span><span class="o">::</span><span class="n">valueLogScale</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="variable-valuemax">variable valueMax<a class="headerlink" href="#variable-valuemax" title="Permanent link">&para;</a></h3>
 <p><em>Split-precision (high, low) value mapped to colormap position 1.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">QVector2D</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloudMaterial</span><span class="o">::</span><span class="n">valueMax</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">QVector2D</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloudMaterial</span><span class="o">::</span><span class="n">valueMax</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="variable-valuemin">variable valueMin<a class="headerlink" href="#variable-valuemin" title="Permanent link">&para;</a></h3>
 <p><em>Split-precision (high, low) value mapped to colormap position 0.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">QVector2D</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloudMaterial</span><span class="o">::</span><span class="n">valueMin</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">QVector2D</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloudMaterial</span><span class="o">::</span><span class="n">valueMin</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 <h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-pointcloudmaterial">function PointCloudMaterial<a class="headerlink" href="#function-pointcloudmaterial" title="Permanent link">&para;</a></h3>
 <p><em>Constructs a</em> <a href="./"><em><strong>PointCloudMaterial</strong></em></a> <em>with default uniform values.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloudMaterial</span><span class="o">::</span><span class="n">PointCloudMaterial</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloudMaterial</span><span class="o">::</span><span class="n">PointCloudMaterial</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-createshader">function createShader<a class="headerlink" href="#function-createshader" title="Permanent link">&para;</a></h3>
 <p><em>Creates and returns the point cloud shader program.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">QSGMaterialShader</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloudMaterial</span><span class="o">::</span><span class="n">createShader</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">    </span><span class="n">QSGRendererInterface</span><span class="o">::</span><span class="n">RenderMode</span>
-<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">QSGMaterialShader</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloudMaterial</span><span class="o">::</span><span class="n">createShader</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">    </span><span class="n">QSGRendererInterface</span><span class="o">::</span><span class="n">RenderMode</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-type">function type<a class="headerlink" href="#function-type" title="Permanent link">&para;</a></h3>
 <p><em>Returns the unique material type identifier for this class.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">QSGMaterialType</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloudMaterial</span><span class="o">::</span><span class="n">type</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">QSGMaterialType</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloudMaterial</span><span class="o">::</span><span class="n">type</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 <h2 id="protected-functions-documentation">Protected Functions Documentation<a class="headerlink" href="#protected-functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-compareextra">function compareExtra<a class="headerlink" href="#function-compareextra" title="Permanent link">&para;</a></h3>
 <p><em>Compares point-cloud-specific uniforms and the colormap texture identity.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloudMaterial</span><span class="o">::</span><span class="n">compareExtra</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QSGMaterial</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">other</span>
-<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloudMaterial</span><span class="o">::</span><span class="n">compareExtra</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QSGMaterial</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">other</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <p>Implements <a href="../classQAccelPlot_1_1DataTextureMaterial/#function-compareextra"><em>QAccelPlot::DataTextureMaterial::compareExtra</em></a></p>
 <hr>

@@ -124,16 +124,16 @@
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/annotations/DataAnchor.hpp" line="61" column="5" bodyfile="QAccelPlot/src/QAccelPlot/annotations/DataAnchor.hpp" bodystart="61" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="property" id="classQAccelPlot_1_1DataAnchor_1ae24e2c6d74b7516db139408815c991cf" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+      <memberdef kind="property" id="classQAccelPlot_1_1DataAnchor_1a4f0c330fc39132b7111f648745481f18" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type>qreal</type>
-        <definition>qreal QAccelPlot::DataAnchor::hoverThreshold</definition>
+        <definition>qreal QAccelPlot::DataAnchor::hoverRadius</definition>
         <argsstring></argsstring>
-        <name>hoverThreshold</name>
-        <qualifiedname>QAccelPlot::DataAnchor::hoverThreshold</qualifiedname>
-        <read>hoverThreshold</read>
-        <write>setHoverThreshold</write>
+        <name>hoverRadius</name>
+        <qualifiedname>QAccelPlot::DataAnchor::hoverRadius</qualifiedname>
+        <read>hoverRadius</read>
+        <write>setHoverRadius</write>
         <briefdescription>
-<para>Radius in pixels by which <ref refid="classQAccelPlot_1_1DataAnchor_1a2d4ff666ce153eb6f08813e2dbcb20d6" kindref="member">contains()</ref> expands the logical hit area. </para>
+<para>Pick distance in pixels beyond the anchor&apos;s edges, by which <ref refid="classQAccelPlot_1_1DataAnchor_1a2d4ff666ce153eb6f08813e2dbcb20d6" kindref="member">contains()</ref> expands the hit area. Default: 6. </para>
         </briefdescription>
         <detaileddescription>
 <para>Useful for zero-size anchors (point or line) where the item&apos;s bounding rect would otherwise have no area to interact with. </para>
@@ -246,20 +246,19 @@
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/annotations/DataAnchor.hpp" line="145" column="11" bodyfile="QAccelPlot/src/QAccelPlot/annotations/DataAnchor.hpp" bodystart="145" bodyend="145"/>
       </memberdef>
-      <memberdef kind="variable" id="classQAccelPlot_1_1DataAnchor_1a2f5adb4c5207cec8ecbbc8fa967ed3b0" prot="private" static="no" mutable="no">
+      <memberdef kind="variable" id="classQAccelPlot_1_1DataAnchor_1a557d195b4c147acd5ec2c7fd8cc03b3b" prot="private" static="no" mutable="no">
         <type>qreal</type>
-        <definition>qreal QAccelPlot::DataAnchor::hoverThreshold_</definition>
+        <definition>qreal QAccelPlot::DataAnchor::hoverRadius_</definition>
         <argsstring></argsstring>
-        <name>hoverThreshold_</name>
-        <qualifiedname>QAccelPlot::DataAnchor::hoverThreshold_</qualifiedname>
-        <initializer>{8.0}</initializer>
+        <name>hoverRadius_</name>
+        <qualifiedname>QAccelPlot::DataAnchor::hoverRadius_</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/annotations/DataAnchor.hpp" line="146" column="11" bodyfile="QAccelPlot/src/QAccelPlot/annotations/DataAnchor.hpp" bodystart="146" bodyend="146"/>
+        <location file="QAccelPlot/src/QAccelPlot/annotations/DataAnchor.hpp" line="146" column="11" bodyfile="QAccelPlot/src/QAccelPlot/annotations/DataAnchor.hpp" bodystart="146" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -521,14 +520,14 @@
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/annotations/DataAnchor.hpp" line="106" column="10"/>
       </memberdef>
-      <memberdef kind="function" id="classQAccelPlot_1_1DataAnchor_1af8be3d58d7bf41dbd5b1efbf1087dd2a" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classQAccelPlot_1_1DataAnchor_1a52df02ed24ef86eebaccc26fa4075092" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>qreal</type>
-        <definition>qreal QAccelPlot::DataAnchor::hoverThreshold</definition>
+        <definition>qreal QAccelPlot::DataAnchor::hoverRadius</definition>
         <argsstring>() const</argsstring>
-        <name>hoverThreshold</name>
-        <qualifiedname>QAccelPlot::DataAnchor::hoverThreshold</qualifiedname>
+        <name>hoverRadius</name>
+        <qualifiedname>QAccelPlot::DataAnchor::hoverRadius</qualifiedname>
         <briefdescription>
-<para>Returns the hover threshold in pixels. </para>
+<para>Returns the hover pick distance in pixels. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -536,18 +535,18 @@
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/annotations/DataAnchor.hpp" line="109" column="11"/>
       </memberdef>
-      <memberdef kind="function" id="classQAccelPlot_1_1DataAnchor_1af564a6f49b5acb3fbc79caf495fe6a3d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classQAccelPlot_1_1DataAnchor_1a9baa2746c09bc3da8980093bb5cbe2ab" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
-        <definition>void QAccelPlot::DataAnchor::setHoverThreshold</definition>
-        <argsstring>(qreal threshold)</argsstring>
-        <name>setHoverThreshold</name>
-        <qualifiedname>QAccelPlot::DataAnchor::setHoverThreshold</qualifiedname>
+        <definition>void QAccelPlot::DataAnchor::setHoverRadius</definition>
+        <argsstring>(qreal radius)</argsstring>
+        <name>setHoverRadius</name>
+        <qualifiedname>QAccelPlot::DataAnchor::setHoverRadius</qualifiedname>
         <param>
           <type>qreal</type>
-          <declname>threshold</declname>
+          <declname>radius</declname>
         </param>
         <briefdescription>
-<para>Sets the hover threshold to <emphasis>threshold</emphasis> pixels. </para>
+<para>Sets the hover pick distance to <emphasis>radius</emphasis> pixels. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -566,7 +565,7 @@
           <declname>point</declname>
         </param>
         <briefdescription>
-<para>Returns <computeroutput>true</computeroutput> if <emphasis>point</emphasis> falls within the item&apos;s bounding rect expanded by hoverThreshold on all sides. </para>
+<para>Returns <computeroutput>true</computeroutput> if <emphasis>point</emphasis> falls within the item&apos;s bounding rect expanded by hoverRadius on all sides. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -691,14 +690,14 @@
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/annotations/DataAnchor.hpp" line="132" column="10"/>
       </memberdef>
-      <memberdef kind="signal" id="classQAccelPlot_1_1DataAnchor_1a3b62c968bf2e879ab6c9bf25a9ad8ba3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="signal" id="classQAccelPlot_1_1DataAnchor_1a0d1b3405178f521c50d433534b585973" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
-        <definition>void QAccelPlot::DataAnchor::hoverThresholdChanged</definition>
+        <definition>void QAccelPlot::DataAnchor::hoverRadiusChanged</definition>
         <argsstring>()</argsstring>
-        <name>hoverThresholdChanged</name>
-        <qualifiedname>QAccelPlot::DataAnchor::hoverThresholdChanged</qualifiedname>
+        <name>hoverRadiusChanged</name>
+        <qualifiedname>QAccelPlot::DataAnchor::hoverRadiusChanged</qualifiedname>
         <briefdescription>
-<para>Emitted when the hoverThreshold property changes. </para>
+<para>Emitted when the hoverRadius property changes. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -729,13 +728,13 @@
     <detaileddescription>
 <para>Declare <ref refid="classQAccelPlot_1_1DataAnchor" kindref="compound">DataAnchor</ref> as a direct child of <ref refid="classQAccelPlot_1_1PlotView" kindref="compound">PlotView</ref> and nest any visual QML items (Rectangle, Text, HoverHandler, TapHandler …) inside it — they will follow pan and zoom automatically as the axes change.</para>
 <para><simplesect kind="par"><title>Usage patterns</title><para><itemizedlist>
-<listitem><para><bold>Point annotation</bold>: set <computeroutput>dataX1</computeroutput> == <computeroutput>dataX2</computeroutput> and <computeroutput>dataY1</computeroutput> == <computeroutput>dataY2</computeroutput>. The item has zero size but <ref refid="classQAccelPlot_1_1DataAnchor_1a2d4ff666ce153eb6f08813e2dbcb20d6" kindref="member">contains()</ref> still responds within hoverThreshold.</para>
+<listitem><para><bold>Point annotation</bold>: set <computeroutput>dataX1</computeroutput> == <computeroutput>dataX2</computeroutput> and <computeroutput>dataY1</computeroutput> == <computeroutput>dataY2</computeroutput>. The item has zero size but <ref refid="classQAccelPlot_1_1DataAnchor_1a2d4ff666ce153eb6f08813e2dbcb20d6" kindref="member">contains()</ref> still responds within hoverRadius.</para>
 </listitem><listitem><para><bold>Vertical line</bold>: set <computeroutput>dataX1</computeroutput> == <computeroutput>dataX2</computeroutput> and different Y values. The item has zero width but a non-zero height.</para>
 </listitem><listitem><para><bold>Rectangle / range band</bold>: supply four distinct data coordinates.</para>
 </listitem></itemizedlist>
 </para>
 </simplesect>
-The <ref refid="classQAccelPlot_1_1DataAnchor_1a2d4ff666ce153eb6f08813e2dbcb20d6" kindref="member">contains()</ref> override expands the logical hit area by hoverThreshold in every direction, so HoverHandler and TapHandler work correctly on zero-size anchors.</para>
+The <ref refid="classQAccelPlot_1_1DataAnchor_1a2d4ff666ce153eb6f08813e2dbcb20d6" kindref="member">contains()</ref> override expands the logical hit area by hoverRadius in every direction, so HoverHandler and TapHandler work correctly on zero-size anchors.</para>
 <para><simplesect kind="see"><para><ref refid="classQAccelPlot_1_1Axis" kindref="compound">Axis</ref> </para>
 </simplesect>
 </para>
@@ -782,10 +781,10 @@ The <ref refid="classQAccelPlot_1_1DataAnchor_1a2d4ff666ce153eb6f08813e2dbcb20d6
       <member refid="classQAccelPlot_1_1DataAnchor_1ae9eca662c229412c00b2f41755903bd9" prot="public" virt="non-virtual"><scope>QAccelPlot::DataAnchor</scope><name>dataY2</name></member>
       <member refid="classQAccelPlot_1_1DataAnchor_1a915f92deb5b20ccea9ddc108b1182101" prot="private" virt="non-virtual"><scope>QAccelPlot::DataAnchor</scope><name>dataY2_</name></member>
       <member refid="classQAccelPlot_1_1DataAnchor_1a52e85600515cf9fb5e0ad03e67bab5b9" prot="public" virt="non-virtual"><scope>QAccelPlot::DataAnchor</scope><name>dataY2Changed</name></member>
-      <member refid="classQAccelPlot_1_1DataAnchor_1ae24e2c6d74b7516db139408815c991cf" prot="public" virt="non-virtual"><scope>QAccelPlot::DataAnchor</scope><name>hoverThreshold</name></member>
-      <member refid="classQAccelPlot_1_1DataAnchor_1af8be3d58d7bf41dbd5b1efbf1087dd2a" prot="public" virt="non-virtual"><scope>QAccelPlot::DataAnchor</scope><name>hoverThreshold</name></member>
-      <member refid="classQAccelPlot_1_1DataAnchor_1a2f5adb4c5207cec8ecbbc8fa967ed3b0" prot="private" virt="non-virtual"><scope>QAccelPlot::DataAnchor</scope><name>hoverThreshold_</name></member>
-      <member refid="classQAccelPlot_1_1DataAnchor_1a3b62c968bf2e879ab6c9bf25a9ad8ba3" prot="public" virt="non-virtual"><scope>QAccelPlot::DataAnchor</scope><name>hoverThresholdChanged</name></member>
+      <member refid="classQAccelPlot_1_1DataAnchor_1a4f0c330fc39132b7111f648745481f18" prot="public" virt="non-virtual"><scope>QAccelPlot::DataAnchor</scope><name>hoverRadius</name></member>
+      <member refid="classQAccelPlot_1_1DataAnchor_1a52df02ed24ef86eebaccc26fa4075092" prot="public" virt="non-virtual"><scope>QAccelPlot::DataAnchor</scope><name>hoverRadius</name></member>
+      <member refid="classQAccelPlot_1_1DataAnchor_1a557d195b4c147acd5ec2c7fd8cc03b3b" prot="private" virt="non-virtual"><scope>QAccelPlot::DataAnchor</scope><name>hoverRadius_</name></member>
+      <member refid="classQAccelPlot_1_1DataAnchor_1a0d1b3405178f521c50d433534b585973" prot="public" virt="non-virtual"><scope>QAccelPlot::DataAnchor</scope><name>hoverRadiusChanged</name></member>
       <member refid="classQAccelPlot_1_1DataAnchor_1a4f95699d1c680ea24fe57b3ba3da6e87" prot="public" virt="non-virtual"><scope>QAccelPlot::DataAnchor</scope><name>plotRect</name></member>
       <member refid="classQAccelPlot_1_1DataAnchor_1aee47686f6ee0294f845b889f0371a084" prot="public" virt="non-virtual"><scope>QAccelPlot::DataAnchor</scope><name>plotRect</name></member>
       <member refid="classQAccelPlot_1_1DataAnchor_1a38367d0ba309b8d1836b12c761fc3806" prot="private" virt="non-virtual"><scope>QAccelPlot::DataAnchor</scope><name>plotRect_</name></member>
@@ -794,7 +793,7 @@ The <ref refid="classQAccelPlot_1_1DataAnchor_1a2d4ff666ce153eb6f08813e2dbcb20d6
       <member refid="classQAccelPlot_1_1DataAnchor_1a9b3507d4130a5426cd3cd209dbca3044" prot="public" virt="non-virtual"><scope>QAccelPlot::DataAnchor</scope><name>setDataX2</name></member>
       <member refid="classQAccelPlot_1_1DataAnchor_1af71bcfc9672ae79f0e9df69d6d90a60b" prot="public" virt="non-virtual"><scope>QAccelPlot::DataAnchor</scope><name>setDataY1</name></member>
       <member refid="classQAccelPlot_1_1DataAnchor_1aa1fed5c7aeb094f9ab19e26dffaa8c45" prot="public" virt="non-virtual"><scope>QAccelPlot::DataAnchor</scope><name>setDataY2</name></member>
-      <member refid="classQAccelPlot_1_1DataAnchor_1af564a6f49b5acb3fbc79caf495fe6a3d" prot="public" virt="non-virtual"><scope>QAccelPlot::DataAnchor</scope><name>setHoverThreshold</name></member>
+      <member refid="classQAccelPlot_1_1DataAnchor_1a9baa2746c09bc3da8980093bb5cbe2ab" prot="public" virt="non-virtual"><scope>QAccelPlot::DataAnchor</scope><name>setHoverRadius</name></member>
       <member refid="classQAccelPlot_1_1DataAnchor_1a3e83cd29ff580c59d0b73e3d01fd4a10" prot="public" virt="non-virtual"><scope>QAccelPlot::DataAnchor</scope><name>setPlotRect</name></member>
       <member refid="classQAccelPlot_1_1DataAnchor_1ac836d2cdaf3c2b368812203e46b1c381" prot="public" virt="non-virtual"><scope>QAccelPlot::DataAnchor</scope><name>setXAxis</name></member>
       <member refid="classQAccelPlot_1_1DataAnchor_1aea4d2ef7e14224c3cf2ece1a21c93c90" prot="public" virt="non-virtual"><scope>QAccelPlot::DataAnchor</scope><name>setYAxis</name></member>

@@ -266,6 +266,22 @@
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/internal/DataFitRange.hpp" line="14" column="23" bodyfile="QAccelPlot/src/QAccelPlot/internal/DataFitRange.hpp" bodystart="14" bodyend="-1"/>
       </memberdef>
+      <memberdef kind="variable" id="Hover_8hpp_1a9b8c22745969f32f1783ee51c658ed5b" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto QAccelPlot::Internal::kDefaultHoverRadius</definition>
+        <argsstring></argsstring>
+        <name>kDefaultHoverRadius</name>
+        <qualifiedname>QAccelPlot::Internal::kDefaultHoverRadius</qualifiedname>
+        <initializer>= qreal{6.0}</initializer>
+        <briefdescription>
+<para>Default <computeroutput>hoverRadius</computeroutput> of the series and annotations that pick marks: pixels beyond the drawn edge. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/internal/Hover.hpp" line="12" column="16" bodyfile="QAccelPlot/src/QAccelPlot/internal/Hover.hpp" bodystart="12" bodyend="12"/>
+      </memberdef>
       <memberdef kind="variable" id="ItemFade_8hpp_1aabf08b838b544720ff7abd3a355330ea" prot="public" static="no" constexpr="yes" mutable="no">
         <type>int</type>
         <definition>int QAccelPlot::Internal::kFadeCurveSamples</definition>
@@ -1212,6 +1228,21 @@
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/internal/GlowStyle.hpp" line="25" column="6" declfile="QAccelPlot/src/QAccelPlot/internal/GlowStyle.hpp" declline="25" declcolumn="6"/>
       </memberdef>
+      <memberdef kind="function" id="Hover_8hpp_1acf39ede3e754279fa4d5e9922fe5276f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool QAccelPlot::Internal::hoverAllowedByEnvironment</definition>
+        <argsstring>()</argsstring>
+        <name>hoverAllowedByEnvironment</name>
+        <qualifiedname>QAccelPlot::Internal::hoverAllowedByEnvironment</qualifiedname>
+        <briefdescription>
+<para>Returns whether items may accept hover events: <computeroutput>false</computeroutput> only when <computeroutput>QACCELPLOT_HOVER_ENABLED</computeroutput> is 0. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/internal/Hover.hpp" line="15" column="6" declfile="QAccelPlot/src/QAccelPlot/internal/Hover.hpp" declline="15" declcolumn="6"/>
+      </memberdef>
       <memberdef kind="function" id="ItemFade_8hpp_1a82f8e67f1c7ec939587d6109a23029ee" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="structQAccelPlot_1_1Internal_1_1ItemFadeGroup" kindref="compound">ItemFadeGroup</ref></type>
         <definition>ItemFadeGroup QAccelPlot::Internal::compactedFadeGroup</definition>
@@ -1880,21 +1911,6 @@
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/series/internal/RectGeometry.hpp" line="29" column="7" declfile="QAccelPlot/src/QAccelPlot/series/internal/RectGeometry.hpp" declline="29" declcolumn="7"/>
       </memberdef>
-      <memberdef kind="function" id="SeriesSupport_8hpp_1aa0d65f61e140a98b727f1649918c3566" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>bool</type>
-        <definition>bool QAccelPlot::Internal::hoverEnabled</definition>
-        <argsstring>()</argsstring>
-        <name>hoverEnabled</name>
-        <qualifiedname>QAccelPlot::Internal::hoverEnabled</qualifiedname>
-        <briefdescription>
-<para>Returns whether series accept hover events: <computeroutput>false</computeroutput> only when <computeroutput>QACCELPLOT_HOVER_ENABLED</computeroutput> is 0. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/internal/SeriesSupport.hpp" line="20" column="6" declfile="QAccelPlot/src/QAccelPlot/series/internal/SeriesSupport.hpp" declline="20" declcolumn="6"/>
-      </memberdef>
       <memberdef kind="function" id="SeriesSupport_8hpp_1ac34e08413bb3b53ff8e1154bf2c494dc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
         <definition>bool QAccelPlot::Internal::supportsCustomShaderRendering</definition>
@@ -1912,7 +1928,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/internal/SeriesSupport.hpp" line="23" column="6" declfile="QAccelPlot/src/QAccelPlot/series/internal/SeriesSupport.hpp" declline="23" declcolumn="6"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/SeriesSupport.hpp" line="20" column="6" declfile="QAccelPlot/src/QAccelPlot/series/internal/SeriesSupport.hpp" declline="20" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="SeriesSupport_8hpp_1a1115a2b55eeca9e9b1f936432726572f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>int</type>
@@ -1940,7 +1956,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/internal/SeriesSupport.hpp" line="30" column="5" declfile="QAccelPlot/src/QAccelPlot/series/internal/SeriesSupport.hpp" declline="30" declcolumn="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/SeriesSupport.hpp" line="27" column="5" declfile="QAccelPlot/src/QAccelPlot/series/internal/SeriesSupport.hpp" declline="27" declcolumn="5"/>
       </memberdef>
       <memberdef kind="function" id="SeriesSupport_8hpp_1a4d22277096776b7ab88ec04d5a44ae88" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>qreal</type>
@@ -1959,7 +1975,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/internal/SeriesSupport.hpp" line="33" column="7" declfile="QAccelPlot/src/QAccelPlot/series/internal/SeriesSupport.hpp" declline="33" declcolumn="7"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/SeriesSupport.hpp" line="30" column="7" declfile="QAccelPlot/src/QAccelPlot/series/internal/SeriesSupport.hpp" declline="30" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="SeriesSupport_8hpp_1a0dc34270b91cbc5c5a63d964fcd721dc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -1983,7 +1999,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/internal/SeriesSupport.hpp" line="38" column="6" declfile="QAccelPlot/src/QAccelPlot/series/internal/SeriesSupport.hpp" declline="38" declcolumn="6"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/SeriesSupport.hpp" line="35" column="6" declfile="QAccelPlot/src/QAccelPlot/series/internal/SeriesSupport.hpp" declline="35" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="SeriesSupport_8hpp_1a92ef4b729e607389356b8505ee1e88b5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="structQAccelPlot_1_1Internal_1_1GrowRange" kindref="compound">GrowRange</ref></type>
@@ -2002,7 +2018,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/internal/SeriesSupport.hpp" line="41" column="11" declfile="QAccelPlot/src/QAccelPlot/series/internal/SeriesSupport.hpp" declline="41" declcolumn="11"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/SeriesSupport.hpp" line="38" column="11" declfile="QAccelPlot/src/QAccelPlot/series/internal/SeriesSupport.hpp" declline="38" declcolumn="11"/>
       </memberdef>
       <memberdef kind="function" id="SeriesSupport_8hpp_1a4415b1f9588a64676a5ce8c4726806d0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>double</type>
@@ -2026,7 +2042,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/internal/SeriesSupport.hpp" line="48" column="8" declfile="QAccelPlot/src/QAccelPlot/series/internal/SeriesSupport.hpp" declline="48" declcolumn="8"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/SeriesSupport.hpp" line="45" column="8" declfile="QAccelPlot/src/QAccelPlot/series/internal/SeriesSupport.hpp" declline="45" declcolumn="8"/>
       </memberdef>
       <memberdef kind="function" id="SplitPrecision_8hpp_1ab408b21f8093ac124e75ece5487282fa" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="structQAccelPlot_1_1Internal_1_1SplitPrecisionValue" kindref="compound">SplitPrecisionValue</ref></type>

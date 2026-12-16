@@ -96,8 +96,8 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 | property QColor | [**downColor**](classQAccelPlot_1_1CandlestickSeries.md#property-downcolor-12)  <br>_Color of down candles, whose close is below their open. Default:_ `Colors.dark.candleDown` _._ |
 | property [**EnterExitTransition**](classQAccelPlot_1_1EnterExitTransition.md) \* | [**enterTransition**](classQAccelPlot_1_1CandlestickSeries.md#property-entertransition-12)  <br>_Transition of the candles a data change adds, or_ `nullptr` _to show them at once._ |
 | property [**EnterExitTransition**](classQAccelPlot_1_1EnterExitTransition.md) \* | [**exitTransition**](classQAccelPlot_1_1CandlestickSeries.md#property-exittransition-12)  <br>_Transition of the candles a data change removes, or_ `nullptr` _to remove them at once._ |
-| property QColor | [**hoverColor**](classQAccelPlot_1_1CandlestickSeries.md#property-hovercolor-12)  <br>_Color of the hovered candle. Default: an invalid color, which draws it in its own color._  |
-| property qreal | [**hoverRadius**](classQAccelPlot_1_1CandlestickSeries.md#property-hoverradius-12)  <br>_Pick distance in pixels from a candle, clamped to at least 0. Default: 4._  |
+| property QColor | [**hoverColor**](classQAccelPlot_1_1CandlestickSeries.md#property-hovercolor-12)  <br>_Color of the hovered candle. Unset by default: no highlight._  |
+| property qreal | [**hoverRadius**](classQAccelPlot_1_1CandlestickSeries.md#property-hoverradius-12)  <br>_Pick distance in pixels beyond the drawn candle, clamped to at least 0; 0 picks only the drawn candle. Default: 6._  |
 | property int | [**hoveredIndex**](classQAccelPlot_1_1CandlestickSeries.md#property-hoveredindex-12)  <br>_Read-only: index of the candle under the cursor, or -1 when none._  |
 | property qreal | [**lineWidth**](classQAccelPlot_1_1CandlestickSeries.md#property-linewidth-12)  <br>_Width in pixels of wicks, OHLC lines, and ticks, clamped to at least 0. Default: 1._  |
 | property qreal | [**minimumWidth**](classQAccelPlot_1_1CandlestickSeries.md#property-minimumwidth-12)  <br>_Smallest candle width in pixels, clamped to at least 0. Default: 1._  |
@@ -187,13 +187,14 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 |  QColor | [**downColor**](#function-downcolor-22) () const<br>_Returns the color of down candles._  |
 |  [**EnterExitTransition**](classQAccelPlot_1_1EnterExitTransition.md) \* | [**enterTransition**](#function-entertransition-22) () const<br>_Returns the transition of added candles, or_ `nullptr` _._ |
 |  [**EnterExitTransition**](classQAccelPlot_1_1EnterExitTransition.md) \* | [**exitTransition**](#function-exittransition-22) () const<br>_Returns the transition of removed candles, or_ `nullptr` _._ |
-|  QColor | [**hoverColor**](#function-hovercolor-22) () const<br>_Returns the color of the hovered candle, or an invalid color._  |
-|  qreal | [**hoverRadius**](#function-hoverradius-22) () const<br>_Returns the hover pick distance in pixels._  |
+|  QColor | [**hoverColor**](#function-hovercolor-22) () const<br>_Returns the color of the hovered candle, or an invalid color while unset._  |
+|  qreal | [**hoverRadius**](#function-hoverradius-22) () const<br>_Returns the hover pick distance beyond the drawn candle, in pixels._  |
 |  int | [**hoveredIndex**](#function-hoveredindex-22) () const<br>_Returns the index of the hovered candle, or -1 if none._  |
 | virtual std::optional&lt; [**LegendEntry**](structQAccelPlot_1_1LegendEntry.md) &gt; | [**legendEntry**](#function-legendentry) () override const<br>_Returns a legend entry with the_ `Candle` _symbol in the up and down colors._ |
 |  qreal | [**lineWidth**](#function-linewidth-22) () const<br>_Returns the width of wicks, OHLC lines, and ticks in pixels._  |
 |  qreal | [**minimumWidth**](#function-minimumwidth-22) () const<br>_Returns the smallest candle width in pixels._  |
 |  Q\_INVOKABLE void | [**replaceData**](#function-replacedata) (int index, qreal x, qreal open, qreal high, qreal low, qreal close) <br>_Replaces data point_ _index_ _with (__x_ _,__open_ _,__high_ _,__low_ _,__close_ _). Triggers a redraw._ |
+|  void | [**resetHoverColor**](#function-resethovercolor) () <br>_Unsets the color of the hovered candle, so no highlight is drawn._  |
 |  void | [**resetSpacing**](#function-resetspacing) () <br>_Returns to the default spacing: the smallest positive gap between consecutive x values._  |
 |  void | [**setCandleWidth**](#function-setcandlewidth) (qreal width) <br>_Sets the candle width to_ _width_ _times_`spacing` _. Negative values are clamped to 0._ |
 |  Q\_INVOKABLE void | [**setData**](#function-setdata-16) (const QList&lt; qreal &gt; & xs, const QList&lt; qreal &gt; & opens, const QList&lt; qreal &gt; & highs, const QList&lt; qreal &gt; & lows, const QList&lt; qreal &gt; & closes) <br>_Replaces the data points with_ _xs_ _,__opens_ _,__highs_ _,__lows_ _, and__closes_ _. If the sizes differ, the shortest length is used._ |
@@ -209,7 +210,7 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 |  void | [**setDownColor**](#function-setdowncolor) (const QColor & color) <br>_Sets the color of down candles to_ _color_ _._ |
 |  void | [**setEnterTransition**](#function-setentertransition) ([**EnterExitTransition**](classQAccelPlot_1_1EnterExitTransition.md) \* transition) <br>_Sets the transition of added candles to_ _transition_ _._ |
 |  void | [**setExitTransition**](#function-setexittransition) ([**EnterExitTransition**](classQAccelPlot_1_1EnterExitTransition.md) \* transition) <br>_Sets the transition of removed candles to_ _transition_ _._ |
-|  void | [**setHoverColor**](#function-sethovercolor) (const QColor & color) <br>_Sets the color of the hovered candle to_ _color_ _; an invalid color draws it in its own color._ |
+|  void | [**setHoverColor**](#function-sethovercolor) (const QColor & color) <br>_Sets the color of the hovered candle to_ _color_ _. An invalid color removes the highlight._ |
 |  void | [**setHoverRadius**](#function-sethoverradius) (qreal radius) <br>_Sets the hover pick distance to_ _radius_ _pixels. Negative values are clamped to 0._ |
 |  void | [**setLineWidth**](#function-setlinewidth) (qreal width) <br>_Sets the width of wicks, OHLC lines, and ticks to_ _width_ _pixels. Negative values are clamped to 0._ |
 |  void | [**setMinimumWidth**](#function-setminimumwidth) (qreal width) <br>_Sets the smallest candle width to_ _width_ _pixels. Negative values are clamped to 0._ |
@@ -552,13 +553,17 @@ EnterExitTransition* QAccelPlot::CandlestickSeries::exitTransition;
 
 ### property hoverColor {#property-hovercolor-12}
 
-_Color of the hovered candle. Default: an invalid color, which draws it in its own color._ 
+_Color of the hovered candle. Unset by default: no highlight._ 
 ```C++
 QColor QAccelPlot::CandlestickSeries::hoverColor;
 ```
 
 
 
+Reads an invalid color while unset; assign `undefined` to remove the highlight. 
+
+
+        
 
 <hr>
 
@@ -567,7 +572,7 @@ QColor QAccelPlot::CandlestickSeries::hoverColor;
 
 ### property hoverRadius {#property-hoverradius-12}
 
-_Pick distance in pixels from a candle, clamped to at least 0. Default: 4._ 
+_Pick distance in pixels beyond the drawn candle, clamped to at least 0; 0 picks only the drawn candle. Default: 6._ 
 ```C++
 qreal QAccelPlot::CandlestickSeries::hoverRadius;
 ```
@@ -1068,7 +1073,7 @@ EnterExitTransition * QAccelPlot::CandlestickSeries::exitTransition () const
 
 ### function hoverColor {#function-hovercolor-22}
 
-_Returns the color of the hovered candle, or an invalid color._ 
+_Returns the color of the hovered candle, or an invalid color while unset._ 
 ```C++
 QColor QAccelPlot::CandlestickSeries::hoverColor () const
 ```
@@ -1083,7 +1088,7 @@ QColor QAccelPlot::CandlestickSeries::hoverColor () const
 
 ### function hoverRadius {#function-hoverradius-22}
 
-_Returns the hover pick distance in pixels._ 
+_Returns the hover pick distance beyond the drawn candle, in pixels._ 
 ```C++
 qreal QAccelPlot::CandlestickSeries::hoverRadius () const
 ```
@@ -1178,6 +1183,21 @@ An _index_ out of range logs a warning and changes nothing. The data ranges and 
 
 
         
+
+<hr>
+
+
+
+
+### function resetHoverColor {#function-resethovercolor}
+
+_Unsets the color of the hovered candle, so no highlight is drawn._ 
+```C++
+void QAccelPlot::CandlestickSeries::resetHoverColor () 
+```
+
+
+
 
 <hr>
 
@@ -1463,7 +1483,7 @@ void QAccelPlot::CandlestickSeries::setExitTransition (
 
 ### function setHoverColor {#function-sethovercolor}
 
-_Sets the color of the hovered candle to_ _color_ _; an invalid color draws it in its own color._
+_Sets the color of the hovered candle to_ _color_ _. An invalid color removes the highlight._
 ```C++
 void QAccelPlot::CandlestickSeries::setHoverColor (
     const QColor & color

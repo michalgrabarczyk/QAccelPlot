@@ -42,6 +42,7 @@ class PointCloud : public ColormappedSeries {
     Q_PROPERTY(QColor color READ color WRITE setColor NOTIFY colorChanged)
     Q_PROPERTY(SeriesMarker* marker READ marker CONSTANT)
     Q_PROPERTY(qreal antialiasingFeather READ antialiasingFeather WRITE setAntialiasingFeather NOTIFY antialiasingFeatherChanged)
+    Q_PROPERTY(QColor hoverColor READ hoverColor WRITE setHoverColor RESET resetHoverColor NOTIFY hoverColorChanged)
     Q_PROPERTY(qreal hoverRadius READ hoverRadius WRITE setHoverRadius NOTIFY hoverRadiusChanged)
     Q_PROPERTY(EnterExitTransition* enterTransition READ enterTransition WRITE setEnterTransition NOTIFY enterTransitionChanged)
     Q_PROPERTY(DataTransition* updateTransition READ updateTransition WRITE setUpdateTransition NOTIFY updateTransitionChanged)
@@ -59,6 +60,10 @@ public:
 
     qreal antialiasingFeather() const;
     void setAntialiasingFeather(qreal feather);
+
+    QColor hoverColor() const;
+    void setHoverColor(const QColor& color);
+    void resetHoverColor();
 
     qreal hoverRadius() const;
     void setHoverRadius(qreal radius);
@@ -94,6 +99,7 @@ public:
 signals:
     void colorChanged();
     void antialiasingFeatherChanged();
+    void hoverColorChanged();
     void hoverRadiusChanged();
     void enterTransitionChanged();
     void updateTransitionChanged();
@@ -155,7 +161,8 @@ private:
     QColor color_{ColorPalette::dark().seriesPrimary};
     SeriesMarker* marker_{new SeriesMarker{MarkerShape::Circle, 3.0, SeriesMarker::NoneShape::Rejected, this}};
     qreal antialiasingFeather_{1.0};
-    qreal hoverRadius_{6.0};
+    QColor hoverColor_;
+    qreal hoverRadius_;
     int hoveredIndex_{-1};
     std::unique_ptr<TransitionRunner> transition_;
     // The previous transition frame, reused for the next one.

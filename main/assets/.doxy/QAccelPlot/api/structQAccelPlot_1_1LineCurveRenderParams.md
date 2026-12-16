@@ -47,7 +47,7 @@ _Input parameters for_ [_**LineCurveLineRenderer::paint()**_](classQAccelPlot_1_
 | ---: | :--- |
 |  bool | [**antialiasingEnabled**](#variable-antialiasingenabled)  <br>_Whether GPU-side anti-aliasing is active._  |
 |  qreal | [**antialiasingFeather**](#variable-antialiasingfeather)  <br>_Anti-aliasing feather width in pixels._  |
-|  QColor | [**color**](#variable-color)  <br>_Base line color._  |
+|  QColor | [**color**](#variable-color)  <br>_Line color, the hover color while the curve is hovered._  |
 |  const std::vector&lt; float &gt; & | [**data**](#variable-data)  <br>_GPU-ready interleaved XY float data._  |
 |  bool | [**dataChanged**](#variable-datachanged)  <br>_Whether the data buffer has changed since the last frame._  |
 |  QVector2D | [**domainMax**](#variable-domainmax)  <br>_Maximum data-space coordinate._  |
@@ -55,7 +55,6 @@ _Input parameters for_ [_**LineCurveLineRenderer::paint()**_](classQAccelPlot_1_
 |  [**Internal::GlowStyle**](structQAccelPlot_1_1Internal_1_1GlowStyle.md) | [**glow**](#variable-glow)   = `{}`<br>_Halo of a_ `Glow` _effect around the line._ |
 |  const [**GradientFillPayload**](structQAccelPlot_1_1GradientFillPayload.md) & | [**gradientFillPayload**](#variable-gradientfillpayload)  <br>_Gradient fill parameters._  |
 |  const [**GradientColorPayload**](structQAccelPlot_1_1GradientColorPayload.md) & | [**gradientPayload**](#variable-gradientpayload)  <br>_Gradient stroke parameters._  |
-|  bool | [**hovered**](#variable-hovered)  <br>_Whether the curve is currently hovered._  |
 |  [**Internal::ItemFade**](structQAccelPlot_1_1Internal_1_1ItemFade.md) | [**itemFade**](#variable-itemfade)   = `{}`<br>_Points a running transition fades, as indices into_ `data` _._ |
 |  [**Internal::ItemTrail**](structQAccelPlot_1_1Internal_1_1ItemTrail.md) | [**itemTrail**](#variable-itemtrail)   = `{}`<br>_Oldest points a_ `FadeTrail` _fades._ |
 |  const [**LineStyle**](classQAccelPlot_1_1LineStyle.md) \* | [**lineStyle**](#variable-linestyle)  <br>_Active line style (dash pattern etc.)._  |
@@ -152,7 +151,7 @@ qreal QAccelPlot::LineCurveRenderParams::antialiasingFeather;
 
 ### variable color {#variable-color}
 
-_Base line color._ 
+_Line color, the hover color while the curve is hovered._ 
 ```C++
 QColor QAccelPlot::LineCurveRenderParams::color;
 ```
@@ -260,21 +259,6 @@ const GradientFillPayload& QAccelPlot::LineCurveRenderParams::gradientFillPayloa
 _Gradient stroke parameters._ 
 ```C++
 const GradientColorPayload& QAccelPlot::LineCurveRenderParams::gradientPayload;
-```
-
-
-
-
-<hr>
-
-
-
-
-### variable hovered {#variable-hovered}
-
-_Whether the curve is currently hovered._ 
-```C++
-bool QAccelPlot::LineCurveRenderParams::hovered;
 ```
 
 

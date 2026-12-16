@@ -1764,7 +1764,8 @@ module with an alias to keep <code>Colors</code> out of the unqualified namespac
 <p>Line styles are <code>QAccelPlot.SolidLine</code>, <code>QAccelPlot.DashLine</code>, and
 <code>QAccelPlot.NoLine</code>. <code>NoLine</code> with a marker shape gives a marker-only series.
 Marker settings are grouped under <code>marker</code>: <code>shape</code>, <code>size</code>, <code>filled</code>, and
-<code>strokeWidth</code>.
+<code>strokeWidth</code>. Set <code>hoverColor</code> to draw the line and markers in another color
+while the curve is hovered, for example <code>hoverColor: Qt.lighter(color, 1.5)</code>.
 A dash pattern lists alternating on/off lengths in pixels. As in SVG
 <code>stroke-dasharray</code>, an odd-length list repeats to make it even: <code>[5]</code> draws
 5 px dashes with 5 px gaps.</p>
@@ -1914,7 +1915,7 @@ properties.</p>
 <p><code>Pixel</code> draws each data point as one logical pixel and ignores <code>marker.size</code> and
 antialiasing. Use it with a semi-transparent color for scatter plots with
 hundreds of thousands of points, where overlapping points build up density.
-Hover still detects a <code>Pixel</code> marker within 3 px.</p>
+Hover counts a <code>Pixel</code> marker as half a pixel wide, plus <code>hoverRadius</code>.</p>
 <h2 id="gradient-stroke-and-fill">Gradient stroke and fill<a class="headerlink" href="#gradient-stroke-and-fill" title="Permanent link">&para;</a></h2>
 <p>Effects are attached through the series' <a href="../../api/classQAccelPlot_1_1PlotSeries/#property-effects-12"><code>effects</code></a> property:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">LineCurve</span> <span class="p">{</span>

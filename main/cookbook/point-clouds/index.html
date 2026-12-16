@@ -1846,7 +1846,9 @@ drawn, not picked, and do not contribute to axis data ranges. They stay in
 storage, so indices are stable.</p>
 <h2 id="hover">Hover<a class="headerlink" href="#hover" title="Permanent link">&para;</a></h2>
 <p><code>hoveredIndex</code> is the index of the valid point nearest to the mouse pointer
-within <code>hoverRadius</code> pixels, or <code>-1</code>. Combine it with <code>pointAt()</code>, <code>valueAt()</code>,
+within <code>hoverRadius</code> pixels (default 6) of its marker, or <code>-1</code>. Set <code>hoverColor</code>
+to draw the hovered point in that color, over <code>color</code> and the colormap; it is
+unset by default, which draws no highlight. Combine it with <code>pointAt()</code>, <code>valueAt()</code>,
 and a <code>QAccelPlot.DataAnchor</code> to show a tooltip:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">DataAnchor</span> <span class="p">{</span>
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="nx">readonly</span> <span class="nx">property</span> <span class="nx">point</span> <span class="k">hovered:</span> <span class="nx">samples</span><span class="p">.</span><span class="nx">hoveredIndex</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="o">?</span> <span class="nx">samples</span><span class="p">.</span><span class="nx">pointAt</span><span class="p">(</span><span class="nx">samples</span><span class="p">.</span><span class="nx">hoveredIndex</span><span class="p">)</span> <span class="o">:</span> <span class="nx">Qt</span><span class="p">.</span><span class="nx">point</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>

@@ -107,7 +107,8 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 | property QColor | [**color**](classQAccelPlot_1_1PointCloud.md#property-color-12)  <br>_Uniform marker color, also used by the legend. Default:_ `Colors.dark.seriesPrimary` _._ |
 | property [**EnterExitTransition**](classQAccelPlot_1_1EnterExitTransition.md) \* | [**enterTransition**](classQAccelPlot_1_1PointCloud.md#property-entertransition-12)  <br>_Transition of the points a data change adds, or_ `nullptr` _to show them at once._ |
 | property [**EnterExitTransition**](classQAccelPlot_1_1EnterExitTransition.md) \* | [**exitTransition**](classQAccelPlot_1_1PointCloud.md#property-exittransition-12)  <br>_Transition of the points a data change removes, or_ `nullptr` _to remove them at once._ |
-| property qreal | [**hoverRadius**](classQAccelPlot_1_1PointCloud.md#property-hoverradius-12)  <br>_Pick distance in pixels from a point's center; 0 disables hover. Default: 6._  |
+| property QColor | [**hoverColor**](classQAccelPlot_1_1PointCloud.md#property-hovercolor-12)  <br>_Color of the hovered point, over_ `color` _and the colormap. Unset by default: no highlight._ |
+| property qreal | [**hoverRadius**](classQAccelPlot_1_1PointCloud.md#property-hoverradius-12)  <br>_Pick distance in pixels beyond a drawn point,_ `marker.size` _from its center, clamped to at least 0; 0 picks only the drawn point. Default: 6._ |
 | property int | [**hoveredIndex**](classQAccelPlot_1_1PointCloud.md#property-hoveredindex-12)  <br>_Read-only: index of the valid point nearest the pointer within_ `hoverRadius` _, or -1 when none._ |
 | property [**SeriesMarker**](classQAccelPlot_1_1SeriesMarker.md) \* | [**marker**](classQAccelPlot_1_1PointCloud.md#property-marker-12)  <br>_Grouped marker settings, e.g._ `marker.shape` _and_`marker.size` _._`marker.shape` _defaults to_`Circle` _and does not accept_`None` _, because a cloud always draws markers;_`marker.size` _defaults to 3._ |
 | property [**DataTransition**](classQAccelPlot_1_1DataTransition.md) \* | [**updateTransition**](classQAccelPlot_1_1PointCloud.md#property-updatetransition-12)  <br>_Transition of the points a data change keeps, or_ `nullptr` _to move them at once._ |
@@ -158,6 +159,7 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 | signal void | [**colorChanged**](classQAccelPlot_1_1PointCloud.md#signal-colorchanged)  <br>_Emitted when the color property changes._  |
 | signal void | [**enterTransitionChanged**](classQAccelPlot_1_1PointCloud.md#signal-entertransitionchanged)  <br>_Emitted when the enterTransition property changes._  |
 | signal void | [**exitTransitionChanged**](classQAccelPlot_1_1PointCloud.md#signal-exittransitionchanged)  <br>_Emitted when the exitTransition property changes._  |
+| signal void | [**hoverColorChanged**](classQAccelPlot_1_1PointCloud.md#signal-hovercolorchanged)  <br>_Emitted when the hoverColor property changes._  |
 | signal void | [**hoverRadiusChanged**](classQAccelPlot_1_1PointCloud.md#signal-hoverradiuschanged)  <br>_Emitted when the hoverRadius property changes._  |
 | signal void | [**hoveredIndexChanged**](classQAccelPlot_1_1PointCloud.md#signal-hoveredindexchanged)  <br>_Emitted when the hovered point changes._  |
 | signal void | [**updateTransitionChanged**](classQAccelPlot_1_1PointCloud.md#signal-updatetransitionchanged)  <br>_Emitted when the updateTransition property changes._  |
@@ -209,7 +211,8 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 |  bool | [**contains**](#function-contains) (const QPointF & point) override const<br>_Returns_ `true` _when a valid point lies within_`hoverRadius` _of item position__point_ _._ |
 |  [**EnterExitTransition**](classQAccelPlot_1_1EnterExitTransition.md) \* | [**enterTransition**](#function-entertransition-22) () const<br>_Returns the transition of added points, or_ `nullptr` _._ |
 |  [**EnterExitTransition**](classQAccelPlot_1_1EnterExitTransition.md) \* | [**exitTransition**](#function-exittransition-22) () const<br>_Returns the transition of removed points, or_ `nullptr` _._ |
-|  qreal | [**hoverRadius**](#function-hoverradius-22) () const<br>_Returns the hover pick distance in pixels._  |
+|  QColor | [**hoverColor**](#function-hovercolor-22) () const<br>_Returns the color of the hovered point, or an invalid color while unset._  |
+|  qreal | [**hoverRadius**](#function-hoverradius-22) () const<br>_Returns the hover pick distance beyond a drawn point, in pixels._  |
 |  int | [**hoveredIndex**](#function-hoveredindex-22) () const<br>_Returns the index of the hovered point, or -1._  |
 | virtual std::optional&lt; [**LegendEntry**](structQAccelPlot_1_1LegendEntry.md) &gt; | [**legendEntry**](#function-legendentry) () override const<br>_Returns the legend entry: the symbol, color, and marker of the points._  |
 |  [**SeriesMarker**](classQAccelPlot_1_1SeriesMarker.md) \* | [**marker**](#function-marker-22) () const<br>_Returns the grouped marker settings. The object is owned by the cloud._  |
@@ -219,6 +222,7 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 |  void | [**postData**](#function-postdata-22) (std::vector&lt; double &gt; && data, int count) <br>_Queues a moved double buffer for assignment on the series' thread._  |
 |  void | [**postDataF**](#function-postdataf-12) (std::vector&lt; float &gt; && xyInterleaved, std::vector&lt; float &gt; && values, int pointCount) <br>_Thread-safe: queues_ `setDataF` _(__xyInterleaved_ _,__values_ _,__pointCount_ _) to the item's thread._ |
 |  void | [**postDataF**](#function-postdataf-22) (std::vector&lt; float &gt; && data, int count) <br>_Queues a moved float buffer for assignment on the series' thread._  |
+|  void | [**resetHoverColor**](#function-resethovercolor) () <br>_Unsets the color of the hovered point, so no highlight is drawn._  |
 |  void | [**setAntialiasingFeather**](#function-setantialiasingfeather) (qreal feather) <br>_Sets the antialiasing feather width to_ _feather_ _pixels, clamped to [0, 10]._ |
 |  void | [**setColor**](#function-setcolor) (const QColor & color) <br>_Sets the uniform marker color to_ _color_ _._ |
 |  Q\_INVOKABLE void | [**setData**](#function-setdata-16) (const QList&lt; QPointF &gt; & points) <br>_Replaces all points with_ _points_ _and clears per-point values._ |
@@ -234,7 +238,8 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 |  void | [**setDataF**](#function-setdataf-55) (std::vector&lt; float &gt; && data, int count, const [**DataBounds**](structQAccelPlot_1_1PlotSeries_1_1DataBounds.md) & bounds) <br>_Like_ `setDataF` _(__data_ _,__count_ _), with the data ranges given as__bounds_ _instead of scanned for._ |
 |  void | [**setEnterTransition**](#function-setentertransition) ([**EnterExitTransition**](classQAccelPlot_1_1EnterExitTransition.md) \* transition) <br>_Sets the transition of added points to_ _transition_ _._ |
 |  void | [**setExitTransition**](#function-setexittransition) ([**EnterExitTransition**](classQAccelPlot_1_1EnterExitTransition.md) \* transition) <br>_Sets the transition of removed points to_ _transition_ _._ |
-|  void | [**setHoverRadius**](#function-sethoverradius) (qreal radius) <br>_Sets the hover pick distance to_ _radius_ _pixels. Negative values are clamped to 0._ |
+|  void | [**setHoverColor**](#function-sethovercolor) (const QColor & color) <br>_Sets the color of the hovered point to_ _color_ _. An invalid color removes the highlight._ |
+|  void | [**setHoverRadius**](#function-sethoverradius) (qreal radius) <br>_Sets the hover pick distance beyond a drawn point to_ _radius_ _pixels. Negative values are clamped to 0._ |
 |  void | [**setUpdateTransition**](#function-setupdatetransition) ([**DataTransition**](classQAccelPlot_1_1DataTransition.md) \* transition) <br>_Sets the transition of kept points to_ _transition_ _._ |
 |  Q\_INVOKABLE void | [**setValues**](#function-setvalues) (const QList&lt; qreal &gt; & values) <br>_Sets one value per point, kept as a double._  |
 |  [**DataTransition**](classQAccelPlot_1_1DataTransition.md) \* | [**updateTransition**](#function-updatetransition-22) () const<br>_Returns the transition of kept points, or_ `nullptr` _._ |
@@ -573,9 +578,28 @@ EnterExitTransition* QAccelPlot::PointCloud::exitTransition;
 
 
 
+### property hoverColor {#property-hovercolor-12}
+
+_Color of the hovered point, over_ `color` _and the colormap. Unset by default: no highlight._
+```C++
+QColor QAccelPlot::PointCloud::hoverColor;
+```
+
+
+
+Reads an invalid color while unset; assign `undefined` to remove the highlight. 
+
+
+        
+
+<hr>
+
+
+
+
 ### property hoverRadius {#property-hoverradius-12}
 
-_Pick distance in pixels from a point's center; 0 disables hover. Default: 6._ 
+_Pick distance in pixels beyond a drawn point,_ `marker.size` _from its center, clamped to at least 0; 0 picks only the drawn point. Default: 6._
 ```C++
 qreal QAccelPlot::PointCloud::hoverRadius;
 ```
@@ -685,6 +709,21 @@ void QAccelPlot::PointCloud::enterTransitionChanged;
 _Emitted when the exitTransition property changes._ 
 ```C++
 void QAccelPlot::PointCloud::exitTransitionChanged;
+```
+
+
+
+
+<hr>
+
+
+
+
+### signal hoverColorChanged {#signal-hovercolorchanged}
+
+_Emitted when the hoverColor property changes._ 
+```C++
+void QAccelPlot::PointCloud::hoverColorChanged;
 ```
 
 
@@ -857,9 +896,24 @@ EnterExitTransition * QAccelPlot::PointCloud::exitTransition () const
 
 
 
+### function hoverColor {#function-hovercolor-22}
+
+_Returns the color of the hovered point, or an invalid color while unset._ 
+```C++
+QColor QAccelPlot::PointCloud::hoverColor () const
+```
+
+
+
+
+<hr>
+
+
+
+
 ### function hoverRadius {#function-hoverradius-22}
 
-_Returns the hover pick distance in pixels._ 
+_Returns the hover pick distance beyond a drawn point, in pixels._ 
 ```C++
 qreal QAccelPlot::PointCloud::hoverRadius () const
 ```
@@ -1017,6 +1071,21 @@ void QAccelPlot::PointCloud::postDataF (
     std::vector< float > && data,
     int count
 ) 
+```
+
+
+
+
+<hr>
+
+
+
+
+### function resetHoverColor {#function-resethovercolor}
+
+_Unsets the color of the hovered point, so no highlight is drawn._ 
+```C++
+void QAccelPlot::PointCloud::resetHoverColor () 
 ```
 
 
@@ -1306,9 +1375,26 @@ void QAccelPlot::PointCloud::setExitTransition (
 
 
 
+### function setHoverColor {#function-sethovercolor}
+
+_Sets the color of the hovered point to_ _color_ _. An invalid color removes the highlight._
+```C++
+void QAccelPlot::PointCloud::setHoverColor (
+    const QColor & color
+) 
+```
+
+
+
+
+<hr>
+
+
+
+
 ### function setHoverRadius {#function-sethoverradius}
 
-_Sets the hover pick distance to_ _radius_ _pixels. Negative values are clamped to 0._
+_Sets the hover pick distance beyond a drawn point to_ _radius_ _pixels. Negative values are clamped to 0._
 ```C++
 void QAccelPlot::PointCloud::setHoverRadius (
     qreal radius

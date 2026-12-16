@@ -62,7 +62,7 @@
 
 ## h
 
-* **hoverEnabled** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
+* **hoverAllowedByEnvironment** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 
 
 ## i

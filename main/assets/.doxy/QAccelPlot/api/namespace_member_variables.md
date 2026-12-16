@@ -5,6 +5,7 @@
 
 ## k
 
+* **kDefaultHoverRadius** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **kFadeCurveSamples** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **kFadeGroupCount** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **kFadeStartSamples** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))

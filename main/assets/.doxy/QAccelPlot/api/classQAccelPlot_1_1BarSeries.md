@@ -117,7 +117,7 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 | property [**ColorSource**](classQAccelPlot_1_1BarSeries.md#enum-colorsource) | [**colorSource**](classQAccelPlot_1_1BarSeries.md#property-colorsource-12)  <br>_What the_ `colormap` _maps to a bar's color. Default:_`Value` _._ |
 | property [**EnterExitTransition**](classQAccelPlot_1_1EnterExitTransition.md) \* | [**enterTransition**](classQAccelPlot_1_1BarSeries.md#property-entertransition-12)  <br>_Transition of the bars a data change adds, or_ `nullptr` _to show them at once._ |
 | property [**EnterExitTransition**](classQAccelPlot_1_1EnterExitTransition.md) \* | [**exitTransition**](classQAccelPlot_1_1BarSeries.md#property-exittransition-12)  <br>_Transition of the bars a data change removes, or_ `nullptr` _to remove them at once._ |
-| property QColor | [**hoverColor**](classQAccelPlot_1_1BarSeries.md#property-hovercolor-12)  <br>_Fill color of the bar under the cursor. Default: an invalid color, no highlight._  |
+| property QColor | [**hoverColor**](classQAccelPlot_1_1BarSeries.md#property-hovercolor-12)  <br>_Fill color of the bar under the cursor. Unset by default: no highlight._  |
 | property int | [**hoveredIndex**](classQAccelPlot_1_1BarSeries.md#property-hoveredindex-12)  <br>_Read-only: index of the bar under the cursor, or -1 when none._  |
 | property qreal | [**minimumWidth**](classQAccelPlot_1_1BarSeries.md#property-minimumwidth-12)  <br>_Minimum drawn bar width in pixels, so bars stay visible when zoomed out. Default: 1. Clamped to at least 0._  |
 | property Qt::Orientation | [**orientation**](classQAccelPlot_1_1BarSeries.md#property-orientation-12)  <br>_Direction the bars grow in. Default:_ `Qt.Vertical` _, positions on the X axis and values on the Y axis._ |
@@ -233,7 +233,7 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 |  bool | [**contains**](#function-contains) (const QPointF & point) override const<br>_Returns_ `true` _when a bar lies under item position__point_ _._ |
 |  [**EnterExitTransition**](classQAccelPlot_1_1EnterExitTransition.md) \* | [**enterTransition**](#function-entertransition-22) () const<br>_Returns the transition of added bars, or_ `nullptr` _._ |
 |  [**EnterExitTransition**](classQAccelPlot_1_1EnterExitTransition.md) \* | [**exitTransition**](#function-exittransition-22) () const<br>_Returns the transition of removed bars, or_ `nullptr` _._ |
-|  QColor | [**hoverColor**](#function-hovercolor-22) () const<br>_Returns the fill color of the hovered bar._  |
+|  QColor | [**hoverColor**](#function-hovercolor-22) () const<br>_Returns the fill color of the hovered bar, or an invalid color while unset._  |
 |  int | [**hoveredIndex**](#function-hoveredindex-22) () const<br>_Returns the index of the hovered bar, or -1 if none._  |
 | virtual QList&lt; [**LegendEntry**](structQAccelPlot_1_1LegendEntry.md) &gt; | [**legendEntries**](#function-legendentries) () override const<br>_Returns one legend entry per category, or the_ `legendEntry()` _when there are no categories or a_`colormap` _is assigned._ |
 | virtual std::optional&lt; [**LegendEntry**](structQAccelPlot_1_1LegendEntry.md) &gt; | [**legendEntry**](#function-legendentry) () override const<br>_Returns the legend entry: the symbol and color of the bars._  |
@@ -246,6 +246,7 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 |  void | [**postRangedData**](#function-postrangeddata) (std::vector&lt; double &gt; && data, int barCount) <br>_Thread-safe: queues_ `setRangedData` _(__data_ _,__barCount_ _) to the item's thread._ |
 |  Q\_INVOKABLE void | [**replaceData**](#function-replacedata-12) (int index, qreal position, qreal value) <br>_Replaces bar_ _index_ _with (__position_ _,__value_ _), keeping its category. Triggers a redraw._ |
 |  Q\_INVOKABLE void | [**replaceData**](#function-replacedata-22) (int index, qreal position, qreal value, const QVariant & category) <br>_Like_ `replaceData` _(__index_ _,__position_ _,__value_ _) and also sets the bar's category to__category_ _._ |
+|  void | [**resetHoverColor**](#function-resethovercolor) () <br>_Unsets the fill color of the hovered bar, so no highlight is drawn._  |
 |  void | [**setBarOffset**](#function-setbaroffset) (qreal offset) <br>_Sets the shift of every bar along the position axis to_ _offset_ _data units._ |
 |  void | [**setBarWidth**](#function-setbarwidth) (qreal width) <br>_Sets the bar width to_ _width_ _data units. Negative values are clamped to 0._ |
 |  void | [**setBaselineValue**](#function-setbaselinevalue) (qreal baselineValue) <br>_Sets the value the bars start from to_ _baselineValue_ _. NaN is ignored._ |
@@ -266,7 +267,7 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 |  Q\_INVOKABLE void | [**setDataPointCategories**](#function-setdatapointcategories) (const QVariantList & categories) <br>_Sets one category per bar, each a category_ `value` _or_`name` _._ |
 |  void | [**setEnterTransition**](#function-setentertransition) ([**EnterExitTransition**](classQAccelPlot_1_1EnterExitTransition.md) \* transition) <br>_Sets the transition of added bars to_ _transition_ _._ |
 |  void | [**setExitTransition**](#function-setexittransition) ([**EnterExitTransition**](classQAccelPlot_1_1EnterExitTransition.md) \* transition) <br>_Sets the transition of removed bars to_ _transition_ _._ |
-|  void | [**setHoverColor**](#function-sethovercolor) (const QColor & color) <br>_Sets the fill color of the hovered bar to_ _color_ _. An invalid color disables the highlight._ |
+|  void | [**setHoverColor**](#function-sethovercolor) (const QColor & color) <br>_Sets the fill color of the hovered bar to_ _color_ _. An invalid color removes the highlight._ |
 |  void | [**setMinimumWidth**](#function-setminimumwidth) (qreal width) <br>_Sets the minimum drawn bar width to_ _width_ _pixels. Negative values are clamped to 0._ |
 |  void | [**setOrientation**](#function-setorientation) (Qt::Orientation orientation) <br>_Sets the direction the bars grow in to_ _orientation_ _._ |
 |  void | [**setRangedData**](#function-setrangeddata-12) (std::vector&lt; double &gt; && data, int barCount) <br>_Moves ranged bars into the series:_ _data_ _holds__barCount_ _× 3 doubles (from, to, value). Clears categories._ |
@@ -741,13 +742,17 @@ EnterExitTransition* QAccelPlot::BarSeries::exitTransition;
 
 ### property hoverColor {#property-hovercolor-12}
 
-_Fill color of the bar under the cursor. Default: an invalid color, no highlight._ 
+_Fill color of the bar under the cursor. Unset by default: no highlight._ 
 ```C++
 QColor QAccelPlot::BarSeries::hoverColor;
 ```
 
 
 
+Reads an invalid color while unset; assign `undefined` to remove the highlight. 
+
+
+        
 
 <hr>
 
@@ -1243,7 +1248,7 @@ EnterExitTransition * QAccelPlot::BarSeries::exitTransition () const
 
 ### function hoverColor {#function-hovercolor-22}
 
-_Returns the fill color of the hovered bar._ 
+_Returns the fill color of the hovered bar, or an invalid color while unset._ 
 ```C++
 QColor QAccelPlot::BarSeries::hoverColor () const
 ```
@@ -1468,6 +1473,21 @@ _category_ is a category `value` or `name`. Any other value leaves the bar witho
 
 
         
+
+<hr>
+
+
+
+
+### function resetHoverColor {#function-resethovercolor}
+
+_Unsets the fill color of the hovered bar, so no highlight is drawn._ 
+```C++
+void QAccelPlot::BarSeries::resetHoverColor () 
+```
+
+
+
 
 <hr>
 
@@ -1847,7 +1867,7 @@ void QAccelPlot::BarSeries::setExitTransition (
 
 ### function setHoverColor {#function-sethovercolor}
 
-_Sets the fill color of the hovered bar to_ _color_ _. An invalid color disables the highlight._
+_Sets the fill color of the hovered bar to_ _color_ _. An invalid color removes the highlight._
 ```C++
 void QAccelPlot::BarSeries::setHoverColor (
     const QColor & color

@@ -45,6 +45,7 @@ class LineCurve : public PlotSeries {
     
     Q_PROPERTY(QColor color READ color WRITE setColor NOTIFY colorChanged)
     Q_PROPERTY(qreal lineWidth READ lineWidth WRITE setLineWidth NOTIFY lineWidthChanged)
+    Q_PROPERTY(QColor hoverColor READ hoverColor WRITE setHoverColor RESET resetHoverColor NOTIFY hoverColorChanged)
     Q_PROPERTY(qreal hoverRadius READ hoverRadius WRITE setHoverRadius NOTIFY hoverRadiusChanged)
     Q_PROPERTY(EnterExitTransition* enterTransition READ enterTransition WRITE setEnterTransition NOTIFY enterTransitionChanged)
     Q_PROPERTY(DataTransition* updateTransition READ updateTransition WRITE setUpdateTransition NOTIFY updateTransitionChanged)
@@ -64,6 +65,10 @@ public:
 
     qreal lineWidth() const;
     void setLineWidth(qreal width);
+
+    QColor hoverColor() const;
+    void setHoverColor(const QColor& color);
+    void resetHoverColor();
 
     qreal hoverRadius() const;
     void setHoverRadius(qreal radius);
@@ -114,6 +119,7 @@ protected:
 signals:
     void colorChanged();
     void lineWidthChanged();
+    void hoverColorChanged();
     void hoverRadiusChanged();
     void enterTransitionChanged();
     void updateTransitionChanged();
@@ -162,7 +168,8 @@ private:
 
     QColor color_{ColorPalette::dark().seriesPrimary};
     qreal lineWidth_{1.0};
-    qreal hoverRadius_{10.0};
+    QColor hoverColor_;
+    qreal hoverRadius_;
     // While its run is pending, the frames are the store's drawn points; the stored points are its target.
     std::unique_ptr<TransitionRunner> transition_;
     // The previous transition frame, reused for the next one.

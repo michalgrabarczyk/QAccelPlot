@@ -53,7 +53,7 @@ class DataAnchor : public QQuickItem {
     Q_PROPERTY(qreal dataY2 READ dataY2 WRITE setDataY2 NOTIFY dataY2Changed)
 
     
-    Q_PROPERTY(qreal hoverThreshold READ hoverThreshold WRITE setHoverThreshold NOTIFY hoverThresholdChanged)
+    Q_PROPERTY(qreal hoverRadius READ hoverRadius WRITE setHoverRadius NOTIFY hoverRadiusChanged)
 
 public:
     explicit DataAnchor(QQuickItem* parent = nullptr);
@@ -79,8 +79,8 @@ public:
     qreal dataY2() const;
     void setDataY2(qreal value);
 
-    qreal hoverThreshold() const;
-    void setHoverThreshold(qreal threshold);
+    qreal hoverRadius() const;
+    void setHoverRadius(qreal radius);
 
     bool contains(const QPointF& point) const override;
 
@@ -92,7 +92,7 @@ signals:
     void dataY1Changed();
     void dataX2Changed();
     void dataY2Changed();
-    void hoverThresholdChanged();
+    void hoverRadiusChanged();
 
 private:
     void updateGeometry();
@@ -104,7 +104,7 @@ private:
     qreal dataY1_{0.0};
     qreal dataX2_{0.0};
     qreal dataY2_{0.0};
-    qreal hoverThreshold_{8.0};
+    qreal hoverRadius_;
 };
 
 } // namespace QAccelPlot

@@ -1806,44 +1806,44 @@ series beneath. The other hover properties depend on what the series draws:</p>
 <th>Hovered over</th>
 <th><code>hoveredIndex</code></th>
 <th><code>hoverRadius</code></th>
-<th><code>hoverColor</code></th>
+<th><code>hoverColor</code> draws</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>LineCurve</code></td>
-<td>The line within <code>hoverRadius</code>, a marker within its size</td>
+<td>The line or a marker</td>
 <td>—</td>
-<td>10</td>
-<td>— (drawn lighter)</td>
+<td>Yes</td>
+<td>The line and markers</td>
 </tr>
 <tr>
 <td><code>PointCloud</code></td>
-<td>The nearest point within <code>hoverRadius</code> of its center</td>
+<td>The nearest point</td>
 <td>Yes</td>
-<td>6</td>
-<td>—</td>
+<td>Yes</td>
+<td>The hovered point</td>
 </tr>
 <tr>
 <td><code>ErrorBarSeries</code></td>
-<td>The nearest error bar within <code>hoverRadius</code></td>
+<td>The nearest error bar</td>
 <td>Yes</td>
-<td>6</td>
-<td><code>Colors.dark.hover</code></td>
+<td>Yes</td>
+<td>The hovered error bar</td>
 </tr>
 <tr>
 <td><code>CandlestickSeries</code></td>
-<td>The nearest candle within <code>hoverRadius</code></td>
+<td>The nearest candle</td>
 <td>Yes</td>
-<td>4</td>
-<td>No highlight</td>
+<td>Yes</td>
+<td>The hovered candle</td>
 </tr>
 <tr>
 <td><code>BarSeries</code>, <code>RectangleSeries</code></td>
-<td>A bar or rectangle</td>
+<td>The bar or rectangle under the pointer</td>
 <td>Yes</td>
 <td>—</td>
-<td>No highlight</td>
+<td>The hovered bar or rectangle</td>
 </tr>
 <tr>
 <td><code>BandSeries</code></td>
@@ -1854,8 +1854,15 @@ series beneath. The other hover properties depend on what the series draws:</p>
 </tr>
 </tbody>
 </table>
-<p>The <code>hoverRadius</code> and <code>hoverColor</code> columns give the defaults. <code>hoverRadius: 0</code>
-on a line drawn over another series leaves hover to the series beneath.</p>
+<ul>
+<li><code>hoverRadius</code> is the pick distance in pixels beyond the drawn line, marker,
+  point, error bar, or candle. It defaults to 6; <code>0</code> picks only the drawn mark.</li>
+<li><code>hoverColor</code> is unset by default, which draws no highlight. Assign
+  <code>undefined</code> to unset it again. To react to hover without a highlight, bind to
+  <code>hovered</code> or <code>hoveredIndex</code>.</li>
+<li><code>Axis</code> also reports <code>hovered</code> and draws its ticks and labels in <code>hoverColor</code>
+  while hovered; <code>hoverEnabled: false</code> turns that off.</li>
+</ul>
 <h2 id="invalid-data-points-and-gaps">Invalid data points and gaps<a class="headerlink" href="#invalid-data-points-and-gaps" title="Permanent link">&para;</a></h2>
 <p><code>LineCurve</code> applies one invalid-data-point contract to rendering, gradient fills,
 dash patterns, transitions, auto-ranging, and hover hit testing. For the other

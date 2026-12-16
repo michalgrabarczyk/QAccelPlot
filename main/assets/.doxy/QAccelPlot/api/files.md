@@ -78,6 +78,7 @@ Here is a list of all files with brief descriptions:
                 * **file** [**AspectLock.hpp**](AspectLock_8hpp.md)     
                 * **file** [**DataFitRange.hpp**](DataFitRange_8hpp.md)     
                 * **file** [**GlowStyle.hpp**](GlowStyle_8hpp.md)     
+                * **file** [**Hover.hpp**](Hover_8hpp.md)     
                 * **file** [**ItemFade.hpp**](ItemFade_8hpp.md)     
                 * **file** [**MaxTextureSize.hpp**](MaxTextureSize_8hpp.md)     
                 * **file** [**NumberView.hpp**](NumberView_8hpp.md)     

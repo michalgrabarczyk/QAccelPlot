@@ -48,6 +48,7 @@ class Axis : public QQuickPaintedItem {
     Q_PROPERTY(Qt::Orientation orientation READ orientation WRITE setOrientation NOTIFY orientationChanged)
     Q_PROPERTY(AxisLabel* label READ label CONSTANT)
     Q_PROPERTY(bool hovered READ hovered NOTIFY hoveredChanged)
+    Q_PROPERTY(bool hoverEnabled READ hoverEnabled WRITE setHoverEnabled NOTIFY hoverEnabledChanged)
     Q_PROPERTY(QColor baselineColor READ baselineColor WRITE setBaselineColor NOTIFY baselineColorChanged)
     Q_PROPERTY(qreal baselineWidth READ baselineWidth WRITE setBaselineWidth NOTIFY baselineWidthChanged)
     Q_PROPERTY(QColor hoverColor READ hoverColor WRITE setHoverColor NOTIFY hoverColorChanged)
@@ -103,6 +104,9 @@ public:
     void setSide(Side s);
 
     bool hovered() const;
+
+    bool hoverEnabled() const;
+    void setHoverEnabled(bool enabled);
 
     QColor baselineColor() const;
     void setBaselineColor(const QColor& c);
@@ -163,6 +167,7 @@ signals:
     void dataMaxChanged();
     void orientationChanged();
     void hoveredChanged();
+    void hoverEnabledChanged();
     void rangeChanged();
 
     void baselineColorChanged();
@@ -215,6 +220,7 @@ private:
     void createLabelItem();
     void connectLabel();
     void invalidateTicks();
+    void setHovered(bool hovered);
 
     qreal viewportMin_{0.0};
     qreal viewportMax_{1.0};
@@ -226,6 +232,7 @@ private:
     mutable DataRangeOrigin dataRangeOrigin_{DataRangeOrigin::None};
     QList<DataRangeSource> dataRangeSources_;
     bool hovered_{false};
+    bool hoverEnabled_{true};
     bool isDragging_{false};
     QPointF lastMousePos_;
     PlotMouseEvent doubleClickEvent_{this};

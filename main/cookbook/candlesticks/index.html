@@ -2005,8 +2005,8 @@ the bars in the lower part of the plot.</p>
 </tr>
 <tr>
 <td><code>hoverColor</code></td>
-<td>Invalid</td>
-<td>Draws the hovered candle; invalid leaves it in its own color.</td>
+<td>Unset</td>
+<td>Draws the hovered candle; unset draws no highlight. Assign <code>undefined</code> to unset it.</td>
 </tr>
 </tbody>
 </table>
@@ -2055,7 +2055,7 @@ worker-thread handoff, and data bounds, see
 </ul>
 <h2 id="hover">Hover<a class="headerlink" href="#hover" title="Permanent link">&para;</a></h2>
 <p><code>hoveredIndex</code> is the candle whose body, wick, line, or ticks lie within
-<code>hoverRadius</code> pixels (default 4) of the mouse pointer; the nearest one wins, and
+<code>hoverRadius</code> pixels (default 6) of the mouse pointer; the nearest one wins, and
 the highest index on a tie. Read it for a tooltip:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nx">readonly</span> <span class="nx">property</span> <span class="kd">var</span> <span class="k">hovered:</span> <span class="nx">candles</span><span class="p">.</span><span class="nx">hoveredIndex</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="o">?</span> <span class="nx">candles</span><span class="p">.</span><span class="nx">candleAt</span><span class="p">(</span><span class="nx">candles</span><span class="p">.</span><span class="nx">hoveredIndex</span><span class="p">)</span> <span class="o">:</span> <span class="kc">null</span>
 </code></pre></div>

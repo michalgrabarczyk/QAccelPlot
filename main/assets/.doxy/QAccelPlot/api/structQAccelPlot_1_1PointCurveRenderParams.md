@@ -47,7 +47,7 @@ _Input parameters for_ [_**LineCurvePointRenderer::paint()**_](classQAccelPlot_1
 | ---: | :--- |
 |  bool | [**antialiasingEnabled**](#variable-antialiasingenabled)  <br>_Whether GPU-side anti-aliasing is active._  |
 |  qreal | [**antialiasingFeather**](#variable-antialiasingfeather)  <br>_Anti-aliasing feather width in pixels._  |
-|  QColor | [**color**](#variable-color)  <br>_Base marker color._  |
+|  QColor | [**color**](#variable-color)  <br>_Marker color, the hover color while the curve is hovered._  |
 |  const std::vector&lt; float &gt; & | [**data**](#variable-data)  <br>_GPU-ready interleaved XY float data._  |
 |  bool | [**dataChanged**](#variable-datachanged)  <br>_Whether data has changed since the last frame._  |
 |  std::shared\_ptr&lt; [**DataTexture**](classQAccelPlot_1_1DataTexture.md) &gt; | [**dataTexture**](#variable-datatexture)  <br>_Texture that already holds_ `data` _, or_`nullptr` _to upload_`data` _._ |
@@ -55,7 +55,6 @@ _Input parameters for_ [_**LineCurvePointRenderer::paint()**_](classQAccelPlot_1
 |  QVector2D | [**domainMin**](#variable-domainmin)  <br>_Minimum data-space coordinate._  |
 |  [**Internal::GlowStyle**](structQAccelPlot_1_1Internal_1_1GlowStyle.md) | [**glow**](#variable-glow)   = `{}`<br>_Halo of a_ `Glow` _effect around the markers._ |
 |  const [**GradientColorPayload**](structQAccelPlot_1_1GradientColorPayload.md) & | [**gradientPayload**](#variable-gradientpayload)  <br>_Gradient color parameters, with value bounds in the coordinates of_ `data` _._ |
-|  bool | [**hovered**](#variable-hovered)  <br>_Whether the curve is currently hovered._  |
 |  [**Internal::ItemFade**](structQAccelPlot_1_1Internal_1_1ItemFade.md) | [**itemFade**](#variable-itemfade)   = `{}`<br>_Points a running transition fades, as indices into_ `data` _._ |
 |  [**Internal::ItemTrail**](structQAccelPlot_1_1Internal_1_1ItemTrail.md) | [**itemTrail**](#variable-itemtrail)   = `{}`<br>_Oldest points a_ `FadeTrail` _fades._ |
 |  bool | [**logScaleX**](#variable-logscalex)  <br>_Whether the X axis uses log scale._  |
@@ -150,7 +149,7 @@ qreal QAccelPlot::PointCurveRenderParams::antialiasingFeather;
 
 ### variable color {#variable-color}
 
-_Base marker color._ 
+_Marker color, the hover color while the curve is hovered._ 
 ```C++
 QColor QAccelPlot::PointCurveRenderParams::color;
 ```
@@ -258,21 +257,6 @@ Internal::GlowStyle QAccelPlot::PointCurveRenderParams::glow;
 _Gradient color parameters, with value bounds in the coordinates of_ `data` _._
 ```C++
 const GradientColorPayload& QAccelPlot::PointCurveRenderParams::gradientPayload;
-```
-
-
-
-
-<hr>
-
-
-
-
-### variable hovered {#variable-hovered}
-
-_Whether the curve is currently hovered._ 
-```C++
-bool QAccelPlot::PointCurveRenderParams::hovered;
 ```
 
 

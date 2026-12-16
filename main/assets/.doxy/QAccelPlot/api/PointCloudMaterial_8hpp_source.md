@@ -26,18 +26,20 @@ public:
     QSGMaterialType* type() const override;
     QSGMaterialShader* createShader(QSGRendererInterface::RenderMode) const override;
 
-    float markerSize{3.0f};          
-    float antialiasingEnabled{1.0f}; 
-    float antialiasingFeather{1.0f}; 
-    QVector2D valueMin{0.0f, 0.0f};  
-    QVector2D valueMax{1.0f, 0.0f};  
-    float stride{2.0f};              
-    int shapeType{0};                
-    float markerStrokeWidth{1.0f};   
-    float markerFilled{1.0f};        
-    float valueLogScale{0.0f};       
-    bool splitValues{false};         
-    GradientTexture colorMap;        
+    float markerSize{3.0f};             
+    float antialiasingEnabled{1.0f};    
+    float antialiasingFeather{1.0f};    
+    QVector2D valueMin{0.0f, 0.0f};     
+    QVector2D valueMax{1.0f, 0.0f};     
+    float stride{2.0f};                 
+    int shapeType{0};                   
+    float markerStrokeWidth{1.0f};      
+    float markerFilled{1.0f};           
+    float valueLogScale{0.0f};          
+    bool splitValues{false};            
+    QColor hoverColor{Qt::transparent}; 
+    float hoveredIndex{-1.0f};          
+    GradientTexture colorMap;           
 
 protected:
     int compareExtra(const QSGMaterial* other) const override;

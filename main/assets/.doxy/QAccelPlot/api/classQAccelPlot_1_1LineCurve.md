@@ -92,7 +92,8 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 | property [**EnterExitTransition**](classQAccelPlot_1_1EnterExitTransition.md) \* | [**enterTransition**](classQAccelPlot_1_1LineCurve.md#property-entertransition-12)  <br>_Transition of the points a data change adds, or_ `nullptr` _to show them at once._ |
 | property [**EnterExitTransition**](classQAccelPlot_1_1EnterExitTransition.md) \* | [**exitTransition**](classQAccelPlot_1_1LineCurve.md#property-exittransition-12)  <br>_Transition of the points a data change removes, or_ `nullptr` _to remove them at once._ |
 | property [**LineCurveGaps**](classQAccelPlot_1_1LineCurveGaps.md) \* | [**gaps**](classQAccelPlot_1_1LineCurve.md#property-gaps-12)  <br>_Grouped gap-rendering settings, e.g._ `gaps.nanMode` _._ |
-| property qreal | [**hoverRadius**](classQAccelPlot_1_1LineCurve.md#property-hoverradius-12)  <br>_Pick distance in pixels from the line; 0 disables line hover. Markers are picked within their size. Default: 10._  |
+| property QColor | [**hoverColor**](classQAccelPlot_1_1LineCurve.md#property-hovercolor-12)  <br>_Color of the line and markers while the curve is hovered. Unset by default: no highlight._  |
+| property qreal | [**hoverRadius**](classQAccelPlot_1_1LineCurve.md#property-hoverradius-12)  <br>_Pick distance in pixels beyond the drawn line and markers, clamped to at least 0; 0 picks only the drawn line and markers. Default: 6._  |
 | property [**LineStyle**](classQAccelPlot_1_1LineStyle.md) \* | [**lineStyle**](classQAccelPlot_1_1LineCurve.md#property-linestyle-12)  <br>_Line style (_ [_**SolidLine**_](classQAccelPlot_1_1SolidLine.md) _,_[_**DashLine**_](classQAccelPlot_1_1DashLine.md) _, or_[_**NoLine**_](classQAccelPlot_1_1NoLine.md) _). Default:_[_**SolidLine**_](classQAccelPlot_1_1SolidLine.md) _._ |
 | property qreal | [**lineWidth**](classQAccelPlot_1_1LineCurve.md#property-linewidth-12)  <br>_Line stroke width in pixels, clamped to at least 0. Default: 1._  |
 | property [**SeriesMarker**](classQAccelPlot_1_1SeriesMarker.md) \* | [**marker**](classQAccelPlot_1_1LineCurve.md#property-marker-12)  <br>_Grouped marker settings, e.g._ `marker.shape` _and_`marker.size` _._ |
@@ -132,6 +133,7 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 | signal void | [**colorChanged**](classQAccelPlot_1_1LineCurve.md#signal-colorchanged)  <br>_Emitted when the color property changes._  |
 | signal void | [**enterTransitionChanged**](classQAccelPlot_1_1LineCurve.md#signal-entertransitionchanged)  <br>_Emitted when the enterTransition property changes._  |
 | signal void | [**exitTransitionChanged**](classQAccelPlot_1_1LineCurve.md#signal-exittransitionchanged)  <br>_Emitted when the exitTransition property changes._  |
+| signal void | [**hoverColorChanged**](classQAccelPlot_1_1LineCurve.md#signal-hovercolorchanged)  <br>_Emitted when the hoverColor property changes._  |
 | signal void | [**hoverRadiusChanged**](classQAccelPlot_1_1LineCurve.md#signal-hoverradiuschanged)  <br>_Emitted when the hoverRadius property changes._  |
 | signal void | [**lineStyleChanged**](classQAccelPlot_1_1LineCurve.md#signal-linestylechanged)  <br>_Emitted when the lineStyle property changes._  |
 | signal void | [**lineWidthChanged**](classQAccelPlot_1_1LineCurve.md#signal-linewidthchanged)  <br>_Emitted when the lineWidth property changes._  |
@@ -174,7 +176,8 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 |  [**EnterExitTransition**](classQAccelPlot_1_1EnterExitTransition.md) \* | [**enterTransition**](#function-entertransition-22) () const<br>_Returns the transition of added points, or_ `nullptr` _._ |
 |  [**EnterExitTransition**](classQAccelPlot_1_1EnterExitTransition.md) \* | [**exitTransition**](#function-exittransition-22) () const<br>_Returns the transition of removed points, or_ `nullptr` _._ |
 |  [**LineCurveGaps**](classQAccelPlot_1_1LineCurveGaps.md) \* | [**gaps**](#function-gaps-22) () const<br>_Returns the grouped gap-rendering settings. The object is owned by the curve._  |
-|  qreal | [**hoverRadius**](#function-hoverradius-22) () const<br>_Returns the hover pick distance from the line in pixels._  |
+|  QColor | [**hoverColor**](#function-hovercolor-22) () const<br>_Returns the color of the hovered line and markers, or an invalid color while unset._  |
+|  qreal | [**hoverRadius**](#function-hoverradius-22) () const<br>_Returns the hover pick distance beyond the drawn line and markers, in pixels._  |
 | virtual std::optional&lt; [**LegendEntry**](structQAccelPlot_1_1LegendEntry.md) &gt; | [**legendEntry**](#function-legendentry) () override const<br>_Returns the legend entry: the symbol, color, line, and marker of the curve._  |
 |  [**LineStyle**](classQAccelPlot_1_1LineStyle.md) \* | [**lineStyle**](#function-linestyle-22) () const<br>_Returns the active line style._  |
 |  qreal | [**lineWidth**](#function-linewidth-22) () const<br>_Returns the line stroke width._  |
@@ -182,6 +185,7 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 |  void | [**postData**](#function-postdata) (std::vector&lt; double &gt; && data, int count) <br>_Queues a moved double buffer for assignment on the series' thread._  |
 |  void | [**postDataF**](#function-postdataf) (std::vector&lt; float &gt; && data, int count) <br>_Queues a moved float buffer for assignment on the series' thread._  |
 |  Q\_INVOKABLE void | [**replaceData**](#function-replacedata) (int index, qreal x, qreal y) <br>_Replaces data point_ _index_ _with (__x_ _,__y_ _). Triggers a redraw._ |
+|  void | [**resetHoverColor**](#function-resethovercolor) () <br>_Unsets the color of the hovered line and markers, so no highlight is drawn._  |
 |  void | [**setAntialiasingFeather**](#function-setantialiasingfeather) (qreal feather) <br>_Sets the antialiasing feather width to_ _feather_ _pixels, clamped to [0, 10]._ |
 |  void | [**setColor**](#function-setcolor) (const QColor & c) <br>_Sets the line color to_ _c_ _._ |
 |  Q\_INVOKABLE void | [**setData**](#function-setdata-16) (const QList&lt; QPointF &gt; & data) <br>_Replaces the curve data with_ _data_ _(a list of QPointF values)._ |
@@ -196,7 +200,8 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 |  void | [**setDataF**](#function-setdataf-44) (std::vector&lt; float &gt; && data, int count, const [**DataBounds**](structQAccelPlot_1_1PlotSeries_1_1DataBounds.md) & bounds) <br>_Like_ `setDataF` _(__data_ _,__count_ _), with the data ranges given as__bounds_ _instead of scanned for._ |
 |  void | [**setEnterTransition**](#function-setentertransition) ([**EnterExitTransition**](classQAccelPlot_1_1EnterExitTransition.md) \* transition) <br>_Sets the transition of added points to_ _transition_ _._ |
 |  void | [**setExitTransition**](#function-setexittransition) ([**EnterExitTransition**](classQAccelPlot_1_1EnterExitTransition.md) \* transition) <br>_Sets the transition of removed points to_ _transition_ _._ |
-|  void | [**setHoverRadius**](#function-sethoverradius) (qreal radius) <br>_Sets the hover pick distance from the line to_ _radius_ _pixels. Negative values are clamped to 0. Marker hit testing is unaffected._ |
+|  void | [**setHoverColor**](#function-sethovercolor) (const QColor & color) <br>_Sets the color of the hovered line and markers to_ _color_ _. An invalid color removes the highlight._ |
+|  void | [**setHoverRadius**](#function-sethoverradius) (qreal radius) <br>_Sets the hover pick distance beyond the drawn line and markers to_ _radius_ _pixels. Negative values are clamped to 0._ |
 |  void | [**setLineStyle**](#function-setlinestyle) ([**LineStyle**](classQAccelPlot_1_1LineStyle.md) \* style) <br>_Sets the line style to_ _style_ _._ |
 |  void | [**setLineWidth**](#function-setlinewidth) (qreal width) <br>_Sets the line stroke width to_ _width_ _pixels. Negative values are clamped to 0._ |
 |  void | [**setStepMode**](#function-setstepmode) ([**StepMode**](namespaceQAccelPlot_1_1StepModeNS.md#enum-mode) mode) <br>_Sets how the line joins consecutive data points to_ _mode_ _._ |
@@ -509,9 +514,28 @@ LineCurveGaps* QAccelPlot::LineCurve::gaps;
 
 
 
+### property hoverColor {#property-hovercolor-12}
+
+_Color of the line and markers while the curve is hovered. Unset by default: no highlight._ 
+```C++
+QColor QAccelPlot::LineCurve::hoverColor;
+```
+
+
+
+Reads an invalid color while unset; assign `undefined` to remove the highlight. 
+
+
+        
+
+<hr>
+
+
+
+
 ### property hoverRadius {#property-hoverradius-12}
 
-_Pick distance in pixels from the line; 0 disables line hover. Markers are picked within their size. Default: 10._ 
+_Pick distance in pixels beyond the drawn line and markers, clamped to at least 0; 0 picks only the drawn line and markers. Default: 6._ 
 ```C++
 qreal QAccelPlot::LineCurve::hoverRadius;
 ```
@@ -651,6 +675,21 @@ void QAccelPlot::LineCurve::enterTransitionChanged;
 _Emitted when the exitTransition property changes._ 
 ```C++
 void QAccelPlot::LineCurve::exitTransitionChanged;
+```
+
+
+
+
+<hr>
+
+
+
+
+### signal hoverColorChanged {#signal-hovercolorchanged}
+
+_Emitted when the hoverColor property changes._ 
+```C++
+void QAccelPlot::LineCurve::hoverColorChanged;
 ```
 
 
@@ -865,9 +904,24 @@ LineCurveGaps * QAccelPlot::LineCurve::gaps () const
 
 
 
+### function hoverColor {#function-hovercolor-22}
+
+_Returns the color of the hovered line and markers, or an invalid color while unset._ 
+```C++
+QColor QAccelPlot::LineCurve::hoverColor () const
+```
+
+
+
+
+<hr>
+
+
+
+
 ### function hoverRadius {#function-hoverradius-22}
 
-_Returns the hover pick distance from the line in pixels._ 
+_Returns the hover pick distance beyond the drawn line and markers, in pixels._ 
 ```C++
 qreal QAccelPlot::LineCurve::hoverRadius () const
 ```
@@ -995,6 +1049,21 @@ An _index_ out of range logs a warning and changes nothing.
 
 
         
+
+<hr>
+
+
+
+
+### function resetHoverColor {#function-resethovercolor}
+
+_Unsets the color of the hovered line and markers, so no highlight is drawn._ 
+```C++
+void QAccelPlot::LineCurve::resetHoverColor () 
+```
+
+
+
 
 <hr>
 
@@ -1256,9 +1325,26 @@ void QAccelPlot::LineCurve::setExitTransition (
 
 
 
+### function setHoverColor {#function-sethovercolor}
+
+_Sets the color of the hovered line and markers to_ _color_ _. An invalid color removes the highlight._
+```C++
+void QAccelPlot::LineCurve::setHoverColor (
+    const QColor & color
+) 
+```
+
+
+
+
+<hr>
+
+
+
+
 ### function setHoverRadius {#function-sethoverradius}
 
-_Sets the hover pick distance from the line to_ _radius_ _pixels. Negative values are clamped to 0. Marker hit testing is unaffected._
+_Sets the hover pick distance beyond the drawn line and markers to_ _radius_ _pixels. Negative values are clamped to 0._
 ```C++
 void QAccelPlot::LineCurve::setHoverRadius (
     qreal radius
