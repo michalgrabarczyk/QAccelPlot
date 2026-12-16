@@ -2020,7 +2020,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">property qreal</td>
-<td style="text-align: left;"><a href="./#property-opacity-12"><strong>opacity</strong></a>  <br><em>Overall opacity of the fill area in [0, 1]. Default: 0.35.</em></td>
+<td style="text-align: left;"><a href="./#property-opacity-12"><strong>opacity</strong></a>  <br><em>Overall opacity of the fill area, clamped to [0, 1]; NaN is ignored. Default: 0.35.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">property qreal</td>
@@ -2178,7 +2178,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-setopacity"><strong>setOpacity</strong></a> (qreal value) <br><em>Sets the fill opacity to</em> <em>value</em> <em>.</em></td>
+<td style="text-align: left;"><a href="#function-setopacity"><strong>setOpacity</strong></a> (qreal value) <br><em>Sets the fill opacity to</em> <em>value</em> <em>, clamped to [0, 1]; NaN is ignored.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
@@ -2257,7 +2257,7 @@
 <hr>
 
 <h3 id="property-opacity-12">property opacity<a class="headerlink" href="#property-opacity-12" title="Permanent link">&para;</a></h3>
-<p><em>Overall opacity of the fill area in [0, 1]. Default: 0.35.</em> 
+<p><em>Overall opacity of the fill area, clamped to [0, 1]; NaN is ignored. Default: 0.35.</em> 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">GradientFill</span><span class="o">::</span><span class="n">opacity</span><span class="p">;</span>
 </code></pre></div></p>
 <p>Applies to the fill only. The curve's <code>opacity</code> and the <code>opacity</code> of its parent items also apply, so the rendered fill alpha is the product of all of them. </p>
@@ -2422,7 +2422,7 @@
 <hr>
 
 <h3 id="function-setopacity">function setOpacity<a class="headerlink" href="#function-setopacity" title="Permanent link">&para;</a></h3>
-<p><em>Sets the fill opacity to</em> <em>value</em> <em>.</em>
+<p><em>Sets the fill opacity to</em> <em>value</em> <em>, clamped to [0, 1]; NaN is ignored.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">GradientFill</span><span class="o">::</span><span class="n">setOpacity</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">value</span>
 <a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a><span class="p">)</span><span class="w"> </span>

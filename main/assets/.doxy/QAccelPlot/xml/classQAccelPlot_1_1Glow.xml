@@ -32,7 +32,7 @@
         <read>radius</read>
         <write>setRadius</write>
         <briefdescription>
-<para>Width of the halo in pixels, clamped to at least 0. Default: 8. </para>
+<para>Width of the halo in pixels, clamped to at least 0; NaN and infinity are ignored. Default: 8. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -49,7 +49,7 @@
         <read>intensity</read>
         <write>setIntensity</write>
         <briefdescription>
-<para>Opacity of the halo next to the shape, clamped to [0, 1]. Default: 0.5. </para>
+<para>Opacity of the halo next to the shape, clamped to [0, 1]; NaN is ignored. Default: 0.5. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -200,7 +200,7 @@
           <declname>radius</declname>
         </param>
         <briefdescription>
-<para>Sets the halo width to <emphasis>radius</emphasis> pixels, clamped to at least 0. </para>
+<para>Sets the halo width to <emphasis>radius</emphasis> pixels, clamped to at least 0; NaN and infinity are ignored. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -234,7 +234,7 @@
           <declname>intensity</declname>
         </param>
         <briefdescription>
-<para>Sets the halo opacity next to the shape to <emphasis>intensity</emphasis>, clamped to [0, 1]. </para>
+<para>Sets the halo opacity next to the shape to <emphasis>intensity</emphasis>, clamped to [0, 1]; NaN is ignored. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>

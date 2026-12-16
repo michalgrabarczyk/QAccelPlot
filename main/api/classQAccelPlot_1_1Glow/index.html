@@ -1788,11 +1788,11 @@
 </tr>
 <tr>
 <td style="text-align: right;">property qreal</td>
-<td style="text-align: left;"><a href="./#property-intensity-12"><strong>intensity</strong></a>  <br><em>Opacity of the halo next to the shape, clamped to [0, 1]. Default: 0.5.</em></td>
+<td style="text-align: left;"><a href="./#property-intensity-12"><strong>intensity</strong></a>  <br><em>Opacity of the halo next to the shape, clamped to [0, 1]; NaN is ignored. Default: 0.5.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">property qreal</td>
-<td style="text-align: left;"><a href="./#property-radius-12"><strong>radius</strong></a>  <br><em>Width of the halo in pixels, clamped to at least 0. Default: 8.</em></td>
+<td style="text-align: left;"><a href="./#property-radius-12"><strong>radius</strong></a>  <br><em>Width of the halo in pixels, clamped to at least 0; NaN and infinity are ignored. Default: 8.</em></td>
 </tr>
 </tbody>
 </table>
@@ -1890,11 +1890,11 @@
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-setintensity"><strong>setIntensity</strong></a> (qreal intensity) <br><em>Sets the halo opacity next to the shape to</em> <em>intensity</em> <em>, clamped to [0, 1].</em></td>
+<td style="text-align: left;"><a href="#function-setintensity"><strong>setIntensity</strong></a> (qreal intensity) <br><em>Sets the halo opacity next to the shape to</em> <em>intensity</em> <em>, clamped to [0, 1]; NaN is ignored.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-setradius"><strong>setRadius</strong></a> (qreal radius) <br><em>Sets the halo width to</em> <em>radius</em> <em>pixels, clamped to at least 0.</em></td>
+<td style="text-align: left;"><a href="#function-setradius"><strong>setRadius</strong></a> (qreal radius) <br><em>Sets the halo width to</em> <em>radius</em> <em>pixels, clamped to at least 0; NaN and infinity are ignored.</em></td>
 </tr>
 </tbody>
 </table>
@@ -1968,13 +1968,13 @@
 <hr>
 
 <h3 id="property-intensity-12">property intensity<a class="headerlink" href="#property-intensity-12" title="Permanent link">&para;</a></h3>
-<p><em>Opacity of the halo next to the shape, clamped to [0, 1]. Default: 0.5.</em> 
+<p><em>Opacity of the halo next to the shape, clamped to [0, 1]; NaN is ignored. Default: 0.5.</em> 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Glow</span><span class="o">::</span><span class="n">intensity</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="property-radius-12">property radius<a class="headerlink" href="#property-radius-12" title="Permanent link">&para;</a></h3>
-<p><em>Width of the halo in pixels, clamped to at least 0. Default: 8.</em> 
+<p><em>Width of the halo in pixels, clamped to at least 0; NaN and infinity are ignored. Default: 8.</em> 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Glow</span><span class="o">::</span><span class="n">radius</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
@@ -2038,7 +2038,7 @@
 <hr>
 
 <h3 id="function-setintensity">function setIntensity<a class="headerlink" href="#function-setintensity" title="Permanent link">&para;</a></h3>
-<p><em>Sets the halo opacity next to the shape to</em> <em>intensity</em> <em>, clamped to [0, 1].</em>
+<p><em>Sets the halo opacity next to the shape to</em> <em>intensity</em> <em>, clamped to [0, 1]; NaN is ignored.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Glow</span><span class="o">::</span><span class="n">setIntensity</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">intensity</span>
 <a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="p">)</span><span class="w"> </span>
@@ -2046,7 +2046,7 @@
 <hr>
 
 <h3 id="function-setradius">function setRadius<a class="headerlink" href="#function-setradius" title="Permanent link">&para;</a></h3>
-<p><em>Sets the halo width to</em> <em>radius</em> <em>pixels, clamped to at least 0.</em>
+<p><em>Sets the halo width to</em> <em>radius</em> <em>pixels, clamped to at least 0; NaN and infinity are ignored.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Glow</span><span class="o">::</span><span class="n">setRadius</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">radius</span>
 <a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="p">)</span><span class="w"> </span>

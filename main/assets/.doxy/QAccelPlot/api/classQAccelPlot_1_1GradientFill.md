@@ -84,7 +84,7 @@ flowchart TB
 | property [**Colormap**](classQAccelPlot_1_1Colormap.md) \* | [**colormap**](classQAccelPlot_1_1GradientFill.md#property-colormap-12)  <br>[_**Colormap**_](classQAccelPlot_1_1Colormap.md) _supplying the color stops. Overrides_`gradient` _when set._ |
 | property Qt::Orientation | [**direction**](classQAccelPlot_1_1GradientFill.md#property-direction-12)  <br>[_**Axis**_](classQAccelPlot_1_1Axis.md) _along which the gradient color varies:_`Qt.Horizontal` _for X values,_`Qt.Vertical` _for Y values. Default:_`Qt.Horizontal` _._ |
 | property QObject \* | [**gradient**](classQAccelPlot_1_1GradientFill.md#property-gradient-12)  <br>_A Qt_ `Gradient` _(or compatible) object supplying the color stops._ |
-| property qreal | [**opacity**](classQAccelPlot_1_1GradientFill.md#property-opacity-12)  <br>_Overall opacity of the fill area in [0, 1]. Default: 0.35._  |
+| property qreal | [**opacity**](classQAccelPlot_1_1GradientFill.md#property-opacity-12)  <br>_Overall opacity of the fill area, clamped to [0, 1]; NaN is ignored. Default: 0.35._  |
 | property qreal | [**valueMax**](classQAccelPlot_1_1GradientFill.md#property-valuemax-12)  <br>_Data value at gradient position 1. Unset by default: the largest value of each series along_ `direction` _, or of its axis data range when the series has no valid data point._ |
 | property qreal | [**valueMin**](classQAccelPlot_1_1GradientFill.md#property-valuemin-12)  <br>_Data value at gradient position 0. Unset by default: the smallest value of each series along_ `direction` _, or of its axis data range when the series has no valid data point._ |
 
@@ -148,7 +148,7 @@ See [QAccelPlot::SeriesEffect](classQAccelPlot_1_1SeriesEffect.md)
 |  void | [**setColormap**](#function-setcolormap) ([**Colormap**](classQAccelPlot_1_1Colormap.md) \* colormap) <br>_Sets the colormap to_ _colormap_ _. Pass_`nullptr` _to take the stops from_`gradient` _._ |
 |  void | [**setDirection**](#function-setdirection) (Qt::Orientation direction) <br>_Sets the gradient direction to_ _direction_ _._ |
 |  void | [**setGradient**](#function-setgradient) (QObject \* gradient) <br>_Sets the Qt Gradient object to_ _gradient_ _._ |
-|  void | [**setOpacity**](#function-setopacity) (qreal value) <br>_Sets the fill opacity to_ _value_ _._ |
+|  void | [**setOpacity**](#function-setopacity) (qreal value) <br>_Sets the fill opacity to_ _value_ _, clamped to [0, 1]; NaN is ignored._ |
 |  void | [**setValueMax**](#function-setvaluemax) (qreal value) <br>_Sets the data value at gradient position 1 to_ _value_ _. NaN unsets it._ |
 |  void | [**setValueMin**](#function-setvaluemin) (qreal value) <br>_Sets the data value at gradient position 0 to_ _value_ _. NaN unsets it._ |
 |  qreal | [**valueMax**](#function-valuemax-22) () const<br>_Returns the data value at gradient position 1, or NaN when each series' data range applies._  |
@@ -308,7 +308,7 @@ QObject* QAccelPlot::GradientFill::gradient;
 
 ### property opacity {#property-opacity-12}
 
-_Overall opacity of the fill area in [0, 1]. Default: 0.35._ 
+_Overall opacity of the fill area, clamped to [0, 1]; NaN is ignored. Default: 0.35._ 
 ```C++
 qreal QAccelPlot::GradientFill::opacity;
 ```
@@ -715,7 +715,7 @@ void QAccelPlot::GradientFill::setGradient (
 
 ### function setOpacity {#function-setopacity}
 
-_Sets the fill opacity to_ _value_ _._
+_Sets the fill opacity to_ _value_ _, clamped to [0, 1]; NaN is ignored._
 ```C++
 void QAccelPlot::GradientFill::setOpacity (
     qreal value

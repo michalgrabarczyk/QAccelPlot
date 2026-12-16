@@ -81,8 +81,8 @@ flowchart TB
 | Type | Name |
 | ---: | :--- |
 | property QEasingCurve | [**easing**](classQAccelPlot_1_1FadeTrail.md#property-easing-12)  <br>_How the opacity rises along the fading items, from the oldest. Default:_ `QEasingCurve::InQuad` _._ |
-| property qreal | [**length**](classQAccelPlot_1_1FadeTrail.md#property-length-12)  <br>_Share of the items that fades, counted from the oldest, clamped to [0, 1]. Default: 0.5._  |
-| property qreal | [**minOpacity**](classQAccelPlot_1_1FadeTrail.md#property-minopacity-12)  <br>_Opacity of the oldest item, clamped to [0, 1]. Default: 0._  |
+| property qreal | [**length**](classQAccelPlot_1_1FadeTrail.md#property-length-12)  <br>_Share of the items that fades, counted from the oldest, clamped to [0, 1]; NaN is ignored. Default: 0.5._  |
+| property qreal | [**minOpacity**](classQAccelPlot_1_1FadeTrail.md#property-minopacity-12)  <br>_Opacity of the oldest item, clamped to [0, 1]; NaN is ignored. Default: 0._  |
 
 
 ## Public Properties inherited from QAccelPlot::SeriesEffect
@@ -130,8 +130,8 @@ See [QAccelPlot::SeriesEffect](classQAccelPlot_1_1SeriesEffect.md)
 |  qreal | [**length**](#function-length-22) () const<br>_Returns the share of the items that fades._  |
 |  qreal | [**minOpacity**](#function-minopacity-22) () const<br>_Returns the opacity of the oldest item._  |
 |  void | [**setEasing**](#function-seteasing) (const QEasingCurve & easing) <br>_Sets how the opacity rises along the fading items to_ _easing_ _._ |
-|  void | [**setLength**](#function-setlength) (qreal length) <br>_Sets the share of the items that fades to_ _length_ _, clamped to [0, 1]._ |
-|  void | [**setMinOpacity**](#function-setminopacity) (qreal opacity) <br>_Sets the opacity of the oldest item to_ _opacity_ _, clamped to [0, 1]._ |
+|  void | [**setLength**](#function-setlength) (qreal length) <br>_Sets the share of the items that fades to_ _length_ _, clamped to [0, 1]; NaN is ignored._ |
+|  void | [**setMinOpacity**](#function-setminopacity) (qreal opacity) <br>_Sets the opacity of the oldest item to_ _opacity_ _, clamped to [0, 1]; NaN is ignored._ |
 
 
 ## Public Functions inherited from QAccelPlot::SeriesEffect
@@ -238,7 +238,7 @@ QEasingCurve QAccelPlot::FadeTrail::easing;
 
 ### property length {#property-length-12}
 
-_Share of the items that fades, counted from the oldest, clamped to [0, 1]. Default: 0.5._ 
+_Share of the items that fades, counted from the oldest, clamped to [0, 1]; NaN is ignored. Default: 0.5._ 
 ```C++
 qreal QAccelPlot::FadeTrail::length;
 ```
@@ -253,7 +253,7 @@ qreal QAccelPlot::FadeTrail::length;
 
 ### property minOpacity {#property-minopacity-12}
 
-_Opacity of the oldest item, clamped to [0, 1]. Default: 0._ 
+_Opacity of the oldest item, clamped to [0, 1]; NaN is ignored. Default: 0._ 
 ```C++
 qreal QAccelPlot::FadeTrail::minOpacity;
 ```
@@ -396,7 +396,7 @@ void QAccelPlot::FadeTrail::setEasing (
 
 ### function setLength {#function-setlength}
 
-_Sets the share of the items that fades to_ _length_ _, clamped to [0, 1]._
+_Sets the share of the items that fades to_ _length_ _, clamped to [0, 1]; NaN is ignored._
 ```C++
 void QAccelPlot::FadeTrail::setLength (
     qreal length
@@ -413,7 +413,7 @@ void QAccelPlot::FadeTrail::setLength (
 
 ### function setMinOpacity {#function-setminopacity}
 
-_Sets the opacity of the oldest item to_ _opacity_ _, clamped to [0, 1]._
+_Sets the opacity of the oldest item to_ _opacity_ _, clamped to [0, 1]; NaN is ignored._
 ```C++
 void QAccelPlot::FadeTrail::setMinOpacity (
     qreal opacity
