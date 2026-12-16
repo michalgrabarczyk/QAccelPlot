@@ -187,28 +187,12 @@ if(QACCELPLOT_INSTALL)
     )
 
     # --- Headers (preserves subdirectory structure) ---
+    # Installs the internal/ headers too, because public headers include some
+    # of them. The consumer test compiles every installed header on its own.
     install(
         DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/src/QAccelPlot/"
         DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/QAccelPlot"
         FILES_MATCHING PATTERN "*.hpp"
-        PATTERN "internal" EXCLUDE
-    )
-    # Internal headers that the installed headers include.
-    install(FILES
-        "${CMAKE_CURRENT_SOURCE_DIR}/src/QAccelPlot/internal/GlowStyle.hpp"
-        "${CMAKE_CURRENT_SOURCE_DIR}/src/QAccelPlot/internal/ItemFade.hpp"
-        "${CMAKE_CURRENT_SOURCE_DIR}/src/QAccelPlot/internal/NumberView.hpp"
-        "${CMAKE_CURRENT_SOURCE_DIR}/src/QAccelPlot/internal/ResettableValue.hpp"
-        DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/QAccelPlot/internal"
-    )
-    install(FILES
-        "${CMAKE_CURRENT_SOURCE_DIR}/src/QAccelPlot/series/internal/CellValues.hpp"
-        DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/QAccelPlot/series/internal"
-    )
-    install(FILES
-        "${CMAKE_CURRENT_SOURCE_DIR}/src/QAccelPlot/transitions/internal/OpacityTimeline.hpp"
-        "${CMAKE_CURRENT_SOURCE_DIR}/src/QAccelPlot/transitions/internal/TransitionFrame.hpp"
-        DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/QAccelPlot/transitions/internal"
     )
 
     # --- QML module directory (qmldir, typeinfo, QML files) ---

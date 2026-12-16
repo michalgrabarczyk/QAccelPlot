@@ -36,9 +36,9 @@ request accepts any later release with the same major version.
 
 The compatibility promise covers the QML types and the C++ API in namespace
 `QAccelPlot`. Namespace `QAccelPlot::Internal` and the headers under
-`internal/`, `materials/`, and `renderers/` are implementation details. Some
-are installed because public headers include them. Code that uses them
-directly may need changes in any release.
+`internal/`, `materials/`, and `renderers/` are implementation details.
+They are installed because public headers include some of them. Code that
+uses them directly may need changes in any release.
 
 ## Changelog
 
