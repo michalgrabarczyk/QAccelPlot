@@ -2,6 +2,7 @@
 // SPDX-FileCopyrightText: 2026 Michal Grabarczyk
 // SPDX-License-Identifier: MIT
 //
+#include "QAccelPlot/Interaction.hpp"
 #include "QAccelPlot/PlotView.hpp"
 #include "QAccelPlot/annotations/DataAnchor.hpp"
 #include "QAccelPlot/axis/Axis.hpp"
@@ -126,8 +127,9 @@ void PropertyNotificationsTest::writeNotifiesOnceAndRoundTrips_data()
     row("ColorBar", "orientation", QVariant::fromValue(Qt::Horizontal));
     row("ColorBar", "barThickness", 20.0);
     row("ColorBar", "tickLabelWidth", 30.0);
-    row("ColorBar", "interactive", true);
+    row("ColorBar", "interactions", QVariant::fromValue(Interactions{Interaction::Pan}));
     row("ColorBar", "zoomScaleFactor", 0.5);
+    row("ColorBar", "hoverEnabled", false);
 
     row("Colormap", "logScale", true);
 

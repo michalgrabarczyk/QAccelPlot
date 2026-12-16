@@ -4,6 +4,7 @@
 //
 #pragma once
 
+#include "QAccelPlot/Interaction.hpp"
 #include "QAccelPlot/PlotMouseEvent.hpp"
 #include "QAccelPlot/Range.hpp"
 #include "QAccelPlot/axis/AxisMapping.hpp"
@@ -102,6 +103,18 @@ class Axis : public QQuickPaintedItem {
     ///
     /// A ratio of 1 draws one data unit equally long on both axes. Zero, negative, and non-finite values are rejected.
     Q_PROPERTY(qreal aspectRatio READ aspectRatio WRITE setAspectRatio NOTIFY aspectRatioChanged)
+    /// \brief Mouse gestures on the axis that change its viewport range. Default: \c Interaction.All.
+    ///
+    /// A drag on the axis follows \c Interaction.Pan, the wheel over the axis follows \c Interaction.Zoom, and a
+    /// double-click on the axis follows \c Interaction.Rescale. A gesture the axis doesn't allow is still consumed,
+    /// so it changes no range on any axis; \c doubleClicked() is still emitted. Gestures in the plot area
+    /// follow the same flags: a drag pans, the wheel and a rectangle selection zoom, and a double-click rescales
+    /// only the attached axes that allow it. The flags are read on every event, so a change during a drag applies
+    /// at the next move. An axis locked through \c aspectAxis zooms with its group, and only when every axis in the
+    /// group has \c Interaction.Zoom; panning stays per axis. After a double-click rescales the axes that allow it,
+    /// the lock may widen any axis in the group, whatever its flags.
+    /// Setting the viewport from code is not affected.
+    Q_PROPERTY(InteractionNS::Interactions interactions READ interactions WRITE setInteractions NOTIFY interactionsChanged)
 
 public:
     /// \brief Side of the plot on which the axis is positioned.
@@ -227,6 +240,13 @@ public:
     /// \brief Sets the aspect ratio to \a ratio; zero, negative, and non-finite values are rejected with a warning.
     void setAspectRatio(qreal ratio);
 
+    /// \brief Returns the mouse gestures that change the viewport range.
+    InteractionNS::Interactions interactions() const;
+    /// \brief Sets the mouse gestures that change the viewport range to \a interactions.
+    void setInteractions(InteractionNS::Interactions interactions);
+    /// \brief Returns whether \c interactions includes \a interaction.
+    bool allows(Interaction interaction) const;
+
     /// \brief Toggles the log-scale mode on or off.
     Q_INVOKABLE void toggleLogScale();
 
@@ -300,6 +320,8 @@ signals:
     void aspectAxisChanged();
     /// \brief Emitted when the aspectRatio property changes.
     void aspectRatioChanged();
+    /// \brief Emitted when the interactions property changes.
+    void interactionsChanged();
     /// \brief Emitted when the axis is double-clicked with the left button.
     /// Call \c event->accept() to suppress built-in handling (rescale this axis to its data when it belongs to a \c PlotView).
     void doubleClicked(PlotMouseEvent* event);
@@ -368,6 +390,7 @@ private:
     bool autoRescale_{false};
     QPointer<Axis> aspectAxis_;
     qreal aspectRatio_{1.0};
+    InteractionNS::Interactions interactions_{Interaction::All};
     bool extendWidgetForLabels_{true};
     bool clampEdgeLabels_{true};
     Qt::Orientation orientation_{Qt::Horizontal};

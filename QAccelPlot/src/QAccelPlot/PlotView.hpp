@@ -105,13 +105,18 @@ public:
     Q_INVOKABLE qreal pixelToDataY(qreal pixelY) const;
     /// \brief Returns \c true if the item-local point (\a x, \a y) lies inside the plot area.
     Q_INVOKABLE bool isInsidePlotArea(qreal x, qreal y) const;
-    /// \brief Zooms all attached axes to an item-local pixel rectangle and returns whether it was applied.
-    /// Normalizes and clips the rectangle to plotRect; rejects selections smaller than rectangleZoom.minimumSize
-    /// or ranges that are nonfinite, collapsed, or nonpositive on logarithmic axes. Does not require enabled.
-    /// Axes with an aspect lock are widened around the center of the rectangle until the ratio holds, so the whole
-    /// rectangle stays visible. Updates each viewport range once.
+    /// \brief Zooms the attached axes with \c Interaction.Zoom to an item-local pixel rectangle and returns whether
+    /// it was applied.
+    ///
+    /// An aspect-locked group zooms only when every axis in it has \c Interaction.Zoom. Keeps the range of the other
+    /// axes and returns false when no attached axis zooms.
+    /// Normalizes and clips the rectangle to plotRect; rejects selections smaller than rectangleZoom.minimumSize in an
+    /// orientation that zooms, or ranges that are nonfinite, collapsed, or nonpositive on logarithmic axes. Does not
+    /// require enabled. Axes with an aspect lock are widened around the center of the rectangle until the ratio holds,
+    /// so the whole rectangle stays visible. Updates each viewport range once.
     Q_INVOKABLE bool zoomToRect(const QRectF& rect);
-    /// \brief Rescales all attached axes to their data, as \c Axis::rescaleToData() does.
+    /// \brief Rescales all attached axes to their data, as \c Axis::rescaleToData() does, regardless of their
+    /// \c interactions.
     ///
     /// Fits every axis first, then widens the ranges of aspect-locked axes until the ratio holds, so each viewport
     /// range is updated once.
@@ -203,7 +208,7 @@ signals:
     /// Call \c event->accept() to consume further built-in handling. A left-button release always ends an active drag.
     void mouseReleased(PlotMouseEvent* event);
     /// \brief Emitted when a mouse button is double-clicked over the plot.
-    /// Call \c event->accept() to consume the event and suppress built-in handling (rescale all axes).
+    /// Call \c event->accept() to consume the event and suppress built-in handling (rescale the attached axes that allow \c Interaction.Rescale).
     void mouseDoubleClicked(PlotMouseEvent* event);
     /// \brief Emitted when the mouse is moved over the plot.
     /// Call \c event->accept() to consume the event and suppress built-in handling (panning or selection updates).
@@ -253,6 +258,7 @@ private:
     void panAxis(Axis* axis, qreal delta, qreal length);
     QList<Axis*> attachedAxes() const;
     void updateRectangleSelection(const QPointF& pos);
+    void showRectangleSelection(Qt::Orientations zoom);
     void cancelRectangleSelection();
     void layoutAxes();
     // Checks every aspect lock again, warns once about each newly rejected link, and applies contain.
@@ -261,6 +267,8 @@ private:
     // contain widens; each axis gets at most one setViewportRange(). Gestures, rectangle zoom, and rescaling pass
     // all their ranges in one call, so that contain sees them together.
     void setViewportRanges(const QList<Internal::ViewportRequest>& requests);
+    // Fits axes to their data in one setViewportRanges() call; an axis without data keeps its viewport.
+    void rescaleAxes(const QList<Axis*>& axes);
     // Applies contain once control returns to the event loop after a viewport range changed outside
     // setViewportRanges(), so that following changes of the other bound or of other axes are seen with it.
     void axisRangeChanged();

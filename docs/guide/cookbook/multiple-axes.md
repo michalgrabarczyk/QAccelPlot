@@ -103,5 +103,53 @@ QAccelPlot.Plot {
 
 Complete source: [`examples/axes/multiple_axes`](https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/axes/multiple_axes)
 
+## Limit interactions per axis
+
+[`interactions`][axis-interactions] picks the mouse gestures that may change an
+axis's viewport range. It takes `Interaction` flags and defaults to
+`Interaction.All`:
+
+| Flag | Gesture |
+| --- | --- |
+| `Interaction.Pan` | Left drag on the axis or in the plot area |
+| `Interaction.Zoom` | Wheel over the axis or the plot area, and [rectangle zoom](rectangle-zoom.md) |
+| `Interaction.Rescale` | Double-click on the axis or in the plot area |
+
+```qml
+import QAccelPlot as QAccelPlot
+
+QAccelPlot.Plot {
+    // Never moved by the mouse.
+    xAxis: QAccelPlot.Axis {
+        interactions: QAccelPlot.Interaction.None
+    }
+    // Pans and zooms, but a double-click keeps the range.
+    yAxis: QAccelPlot.Axis {
+        interactions: QAccelPlot.Interaction.All & ~QAccelPlot.Interaction.Rescale
+    }
+}
+```
+
+- A gesture in the plot area changes only the attached axes that allow it.
+- A gesture on an axis that doesn't allow it changes no range; the plot area
+  doesn't take it over. `Axis.doubleClicked` is still emitted.
+- A rectangle selection zooms only the axes with `Interaction.Zoom` and spans
+  the full plot area in the other orientation. With no such axis, the
+  selection gesture pans instead. [`zoomToRect()`][zoom-to-rect] also zooms
+  only the axes with `Interaction.Zoom`.
+- An [aspect-locked](aspect-ratio.md) group zooms as one unit, by the wheel
+  or a rectangle selection, only when every axis in it allows
+  `Interaction.Zoom`. Panning stays per axis. After a double-click rescales
+  the axes that allow it, the lock may widen any axis in the group.
+- Setting ranges from code ignores the flags: `viewportMin`, `viewportMax`,
+  `setViewportRange()`, `rescaleToData()`, `rescaleAllAxes()`, `autoRescale`,
+  and the aspect lock's widening change every axis.
+- `ColorBar.interactions` takes the same flags but defaults to
+  `Interaction.None`; see [Show a color bar](point-clouds.md#show-a-color-bar).
+
+Complete source: [`examples/showcases/vibration_monitoring`](https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/showcases/vibration_monitoring)
+
 [x2-axis]: ../api/classQAccelPlot_1_1PlotView.md#property-x2axis-12
 [y2-axis]: ../api/classQAccelPlot_1_1PlotView.md#property-y2axis-12
+[axis-interactions]: ../api/classQAccelPlot_1_1Axis.md#property-interactions-12
+[zoom-to-rect]: ../api/classQAccelPlot_1_1PlotView.md#function-zoomtorect

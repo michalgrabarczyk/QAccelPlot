@@ -396,7 +396,9 @@ void SelectionTool::release(PlotMouseEvent* event)
         return;
     }
     drag_.moveTo({event->x(), event->y()}, plot_->plotRect());
-    const auto selects = PlotDragRect::meetsMinimum(drag_.rect(), minimumSize_, mode_ != YRange, mode_ != XRange);
+    // A range mode leaves the other dimension unbounded, so only the dragged one must meet the minimum.
+    const auto checked = mode_ == XRange ? Qt::Orientations{Qt::Horizontal} : mode_ == YRange ? Qt::Orientations{Qt::Vertical} : Qt::Horizontal | Qt::Vertical;
+    const auto selects = PlotDragRect::meetsMinimum(drag_.rect(), minimumSize_, checked);
     const auto region = regionFromGesture(drag_.rect());
     drag_.end();
     event->accept();

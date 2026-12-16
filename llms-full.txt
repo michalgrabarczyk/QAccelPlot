@@ -301,6 +301,8 @@ installed; see
 - Double-click an axis to rescale that axis only.
 - Accept the event in `PlotView.mouseDoubleClicked` or `Axis.doubleClicked` to
   skip the rescale.
+- Set `Axis.interactions` to limit the gestures per axis. See
+  [Limit interactions per axis](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/multiple-axes/#limit-interactions-per-axis).
 
 See [Troubleshooting](https://michalgrabarczyk.github.io/QAccelPlot/troubleshooting/) for common setup issues.
 
@@ -1348,8 +1350,56 @@ QAccelPlot.Plot {
 
 Complete source: [`examples/axes/multiple_axes`](https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/axes/multiple_axes)
 
+## Limit interactions per axis
+
+[`interactions`][axis-interactions] picks the mouse gestures that may change an
+axis's viewport range. It takes `Interaction` flags and defaults to
+`Interaction.All`:
+
+| Flag | Gesture |
+| --- | --- |
+| `Interaction.Pan` | Left drag on the axis or in the plot area |
+| `Interaction.Zoom` | Wheel over the axis or the plot area, and [rectangle zoom](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/rectangle-zoom/) |
+| `Interaction.Rescale` | Double-click on the axis or in the plot area |
+
+```qml
+import QAccelPlot as QAccelPlot
+
+QAccelPlot.Plot {
+    // Never moved by the mouse.
+    xAxis: QAccelPlot.Axis {
+        interactions: QAccelPlot.Interaction.None
+    }
+    // Pans and zooms, but a double-click keeps the range.
+    yAxis: QAccelPlot.Axis {
+        interactions: QAccelPlot.Interaction.All & ~QAccelPlot.Interaction.Rescale
+    }
+}
+```
+
+- A gesture in the plot area changes only the attached axes that allow it.
+- A gesture on an axis that doesn't allow it changes no range; the plot area
+  doesn't take it over. `Axis.doubleClicked` is still emitted.
+- A rectangle selection zooms only the axes with `Interaction.Zoom` and spans
+  the full plot area in the other orientation. With no such axis, the
+  selection gesture pans instead. [`zoomToRect()`][zoom-to-rect] also zooms
+  only the axes with `Interaction.Zoom`.
+- An [aspect-locked](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/aspect-ratio/) group zooms as one unit, by the wheel
+  or a rectangle selection, only when every axis in it allows
+  `Interaction.Zoom`. Panning stays per axis. After a double-click rescales
+  the axes that allow it, the lock may widen any axis in the group.
+- Setting ranges from code ignores the flags: `viewportMin`, `viewportMax`,
+  `setViewportRange()`, `rescaleToData()`, `rescaleAllAxes()`, `autoRescale`,
+  and the aspect lock's widening change every axis.
+- `ColorBar.interactions` takes the same flags but defaults to
+  `Interaction.None`; see [Show a color bar](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/point-clouds/#show-a-color-bar).
+
+Complete source: [`examples/showcases/vibration_monitoring`](https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/showcases/vibration_monitoring)
+
 [x2-axis]: ../api/classQAccelPlot_1_1PlotView.md#property-x2axis-12
 [y2-axis]: ../api/classQAccelPlot_1_1PlotView.md#property-y2axis-12
+[axis-interactions]: ../api/classQAccelPlot_1_1Axis.md#property-interactions-12
+[zoom-to-rect]: ../api/classQAccelPlot_1_1PlotView.md#function-zoomtorect
 
 
 ---
@@ -1423,6 +1473,10 @@ the other axis is the wider one. To zoom from code, set both ranges.
 - Wheel zoom in the plot area zooms every axis around the cursor. A locked
   group zooms by the `zoomScaleFactor` of the axis it is locked to.
 - Panning, in the plot area or on an axis, moves each axis on its own.
+- With [`Axis.interactions`](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/multiple-axes/#limit-interactions-per-axis), a
+  locked group zooms only when every axis in it allows `Interaction.Zoom`. A
+  double-click rescales only the axes that allow `Interaction.Rescale`, and
+  contain may then widen the others.
 
 ## Log scales
 
@@ -2289,9 +2343,19 @@ QAccelPlot.Plot {
 - Set `height` on a vertical bar, or `width` on a horizontal one, to change its
   length. Raise `tickLabelWidth` when the labels of a vertical bar are clipped.
 - `ticker` configures the ticks, as on `Axis.ticker`.
-- `interactive: true` lets the user pan the range with a left drag, zoom it
-  with the wheel, and resolve it from the data again with a double-click. The
-  gestures set the colormap's `min` and `max`, so leave both unbound.
+- `interactions: QAccelPlot.Interaction.All` lets the user pan the range with
+  a left drag (`Interaction.Pan`), zoom it with the wheel (`Interaction.Zoom`),
+  and resolve it from the data again with a double-click
+  (`Interaction.Rescale`). The default, `Interaction.None`, leaves these
+  gestures to the plot below. With any other value, the bar takes every drag,
+  wheel step, and double-click on it, and the ones it doesn't allow do
+  nothing. The gestures set the colormap's `min` and `max`, so leave both
+  unbound.
+- `hovered` is `true` while the mouse pointer is over the bar, whatever
+  `interactions` allows. The bar draws no highlight itself; bind
+  `border.color` to `hovered` for one. A bar that takes hover hides it from
+  the plot beneath, so set `hoverEnabled: false` on a bar over the plot area
+  to keep series hover and hover inspection working there.
 
 ## Stream point data
 
@@ -2526,7 +2590,7 @@ A [`ColorBar`][color-bar] keys a heatmap as it keys a point cloud; see
 QAccelPlot.ColorBar {
     series: heatmap
     label.text: "Amplitude"
-    interactive: true
+    interactions: QAccelPlot.Interaction.All
 }
 ```
 
@@ -2617,8 +2681,9 @@ QAccelPlot.Plot {
 }
 ```
 
-- Ctrl + left drag (Command on macOS) selects a region; release to zoom all
-  attached axes.
+- Ctrl + left drag (Command on macOS) selects a region; release to zoom the
+  attached axes that allow `Interaction.Zoom`. See
+  [Limit interactions per axis](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/multiple-axes/#limit-interactions-per-axis).
 - Escape cancels. Double-click rescales to the data. Ordinary left dragging pans.
 - The selection is clipped to the plot area and must be at least
   `rectangleZoom.minimumSize` logical pixels wide and high, 6 by default.

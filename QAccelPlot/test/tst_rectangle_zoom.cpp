@@ -128,6 +128,10 @@ private slots:
     void wheelDuringSelectionIsConsumed();
     void doubleClickCancelsAndRescales();
     void windowDragOutsidePlot();
+    void zoomToRectKeepsAxesWithoutZoom();
+    void noZoomAxisStartsNoSelection();
+    void oneZoomOrientationSpansOther_data();
+    void oneZoomOrientationSpansOther();
 };
 
 void TestRectangleZoom::configuration()
@@ -528,6 +532,71 @@ void TestRectangleZoom::windowDragOutsidePlot()
     QVERIFY(f.x->viewportMin() > 20 && f.x->viewportMin() < 30);
     QCOMPARE(f.x->viewportMax(), 100.0);
     QCOMPARE(f.y->viewportMin(), -10.0);
+}
+
+void TestRectangleZoom::zoomToRectKeepsAxesWithoutZoom()
+{
+    auto f = Fixture{};
+    auto* y2 = new QAccelPlot::Axis{&f.plot};
+    f.plot.setY2Axis(y2);
+    setRange(y2, 0, 100);
+    f.y->setInteractions(QAccelPlot::Interaction::Pan | QAccelPlot::Interaction::Rescale);
+    y2->setInteractions(QAccelPlot::Interaction::Pan);
+    QVERIFY(f.plot.zoomToRect(f.selection()));
+    compareRange(f.x, 25, 75);
+    compareRange(f.y, -10, 10);
+    compareRange(y2, 0, 100);
+}
+
+void TestRectangleZoom::noZoomAxisStartsNoSelection()
+{
+    auto f = Fixture{};
+    f.x->setInteractions(QAccelPlot::Interaction::Pan);
+    f.y->setInteractions(QAccelPlot::Interaction::Pan);
+    QVERIFY(!f.plot.zoomToRect(f.selection()));
+    compareRange(f.x, 0, 100);
+    compareRange(f.y, -10, 10);
+
+    auto activeSpy = QSignalSpy{f.plot.rectangleZoom(), &QAccelPlot::PlotRectangleZoom::activeChanged};
+    press(f, f.point(0.25, 0.25));
+    QVERIFY(!f.plot.rectangleZoom()->active());
+    move(f, f.point(0.5, 0.5));
+    release(f, f.point(0.5, 0.5));
+    QCOMPARE(activeSpy.count(), 0);
+    compareRange(f.x, -25, 75);
+    compareRange(f.y, -5, 15);
+}
+
+void TestRectangleZoom::oneZoomOrientationSpansOther_data()
+{
+    QTest::addColumn<bool>("horizontalZooms");
+    QTest::newRow("horizontal") << true;
+    QTest::newRow("vertical") << false;
+}
+
+void TestRectangleZoom::oneZoomOrientationSpansOther()
+{
+    QFETCH(const bool, horizontalZooms);
+    auto f = Fixture{};
+    (horizontalZooms ? f.y : f.x)->setInteractions(QAccelPlot::Interaction::Pan);
+
+    press(f, f.point(0.25, 0.25));
+    QVERIFY(f.plot.rectangleZoom()->active());
+    move(f, f.point(0.75, 0.75));
+    const auto expected = horizontalZooms ? QRectF{f.point(0.25, 0), f.point(0.75, 1)} : QRectF{f.point(0, 0.25), f.point(1, 0.75)};
+    QCOMPARE(f.plot.rectangleZoom()->selectionRect(), expected);
+    release(f, f.point(0.75, 0.75));
+    compareRange(f.x, horizontalZooms ? 25 : 0, horizontalZooms ? 75 : 100);
+    compareRange(f.y, horizontalZooms ? -10 : -5, horizontalZooms ? 10 : 5);
+
+    // Only the zooming orientation has to meet the minimum size.
+    setRange(f.x, 0, 100);
+    setRange(f.y, -10, 10);
+    const auto thin = horizontalZooms ? QRectF{f.point(0.25, 0.5), QSizeF{f.plot.plotRect().width() / 2, 1}}
+                                      : QRectF{f.point(0.5, 0.25), QSizeF{1, f.plot.plotRect().height() / 2}};
+    QVERIFY(f.plot.zoomToRect(thin));
+    compareRange(f.x, horizontalZooms ? 25 : 0, horizontalZooms ? 75 : 100);
+    compareRange(f.y, horizontalZooms ? -10 : -5, horizontalZooms ? 10 : 5);
 }
 
 QTEST_MAIN(TestRectangleZoom)

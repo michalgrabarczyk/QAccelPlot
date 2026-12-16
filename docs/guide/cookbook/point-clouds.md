@@ -134,9 +134,19 @@ QAccelPlot.Plot {
 - Set `height` on a vertical bar, or `width` on a horizontal one, to change its
   length. Raise `tickLabelWidth` when the labels of a vertical bar are clipped.
 - `ticker` configures the ticks, as on `Axis.ticker`.
-- `interactive: true` lets the user pan the range with a left drag, zoom it
-  with the wheel, and resolve it from the data again with a double-click. The
-  gestures set the colormap's `min` and `max`, so leave both unbound.
+- `interactions: QAccelPlot.Interaction.All` lets the user pan the range with
+  a left drag (`Interaction.Pan`), zoom it with the wheel (`Interaction.Zoom`),
+  and resolve it from the data again with a double-click
+  (`Interaction.Rescale`). The default, `Interaction.None`, leaves these
+  gestures to the plot below. With any other value, the bar takes every drag,
+  wheel step, and double-click on it, and the ones it doesn't allow do
+  nothing. The gestures set the colormap's `min` and `max`, so leave both
+  unbound.
+- `hovered` is `true` while the mouse pointer is over the bar, whatever
+  `interactions` allows. The bar draws no highlight itself; bind
+  `border.color` to `hovered` for one. A bar that takes hover hides it from
+  the plot beneath, so set `hoverEnabled: false` on a bar over the plot area
+  to keep series hover and hover inspection working there.
 
 ## Stream point data
 

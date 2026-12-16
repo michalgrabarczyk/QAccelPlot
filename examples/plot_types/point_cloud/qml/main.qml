@@ -158,7 +158,7 @@ Window {
                         height: 260
                         barThickness: 24
                         series: cloud
-                        interactive: true
+                        interactions: QAccelPlot.Interaction.All
                         label.text: "Step length"
                         label.color: colorPalette.axisLabel
                         border.color: hovered ? colorPalette.hover : colorPalette.axisLine

@@ -21,10 +21,16 @@ class PlotRectangleZoom : public QObject {
     Q_OBJECT
     QML_ANONYMOUS
     /// \brief Enables rectangle selection with the left mouse button. Default: false.
+    ///
+    /// A selection zooms only the axes whose \c interactions include \c Interaction.Zoom, and an aspect-locked
+    /// group only when all its axes do. No selection starts when no attached axis zooms, and the press pans the plot
+    /// instead.
     Q_PROPERTY(bool enabled READ enabled WRITE setEnabled NOTIFY enabledChanged)
     /// \brief Required Qt::KeyboardModifiers for starting selection. Default: Qt::ControlModifier.
     Q_PROPERTY(Qt::KeyboardModifiers modifiers READ modifiers WRITE setModifiers NOTIFY modifiersChanged)
     /// \brief Minimum selection width and height in logical pixels. Default: 6; clamped to zero or greater.
+    ///
+    /// Only the sizes in orientations with a zooming axis are checked.
     Q_PROPERTY(qreal minimumSize READ minimumSize WRITE setMinimumSize NOTIFY minimumSizeChanged)
     /// \brief Selection fill color. Default: Colors.dark.rectangleZoomFill.
     Q_PROPERTY(QColor fillColor READ fillColor WRITE setFillColor NOTIFY fillColorChanged)
@@ -38,6 +44,7 @@ class PlotRectangleZoom : public QObject {
     Q_PROPERTY(bool active READ active NOTIFY activeChanged)
     /// \brief Selection rectangle in the plot's coordinates, in logical pixels; empty when inactive.
     ///
+    /// When only the axes of one orientation zoom, it spans the full plot area in the other orientation.
     /// The plot's \c overlay shares these coordinates, so an item there can bind to it directly.
     Q_PROPERTY(QRectF selectionRect READ selectionRect NOTIFY selectionRectChanged)
 

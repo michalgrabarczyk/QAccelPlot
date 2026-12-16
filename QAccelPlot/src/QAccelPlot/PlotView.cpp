@@ -113,6 +113,45 @@ std::optional<RectangleAxisRange> rectangleAxisRange(Axis* axis, const QRectF& s
     return RectangleAxisRange{axis, Range{min, max}};
 }
 
+/// Returns whether every axis of \a group allows Zoom, so that the group zooms as one unit.
+bool groupAllowsZoom(const Internal::AspectLockGroup& group)
+{
+    const auto axes = group.axes();
+    return std::all_of(axes.cbegin(), axes.cend(), [](const Axis* axis) { return axis->allows(Interaction::Zoom); });
+}
+
+/// Returns the axes among \a attached that zoom gestures change: those whose locked group allows Zoom on every axis.
+QList<Axis*> zoomableAxes(const QList<Axis*>& attached)
+{
+    auto zoomable = attached;
+    zoomable.removeIf([&attached](Axis* axis) { return !groupAllowsZoom(Internal::aspectLockGroupOf(attached, axis)); });
+    return zoomable;
+}
+
+/// Returns the orientations in which zoom gestures change at least one of the axes \a attached to one plot.
+Qt::Orientations zoomOrientations(const QList<Axis*>& attached)
+{
+    auto orientations = Qt::Orientations{};
+    for (const auto* axis : zoomableAxes(attached)) {
+        orientations |= axis->orientation();
+    }
+    return orientations;
+}
+
+/// Returns \a selection stretched to the full size of \a plotRect in each orientation that \a zoom leaves out.
+QRectF spanUnzoomedOrientations(QRectF selection, const QRectF& plotRect, const Qt::Orientations zoom)
+{
+    if (!zoom.testFlag(Qt::Horizontal)) {
+        selection.setLeft(plotRect.left());
+        selection.setRight(plotRect.right());
+    }
+    if (!zoom.testFlag(Qt::Vertical)) {
+        selection.setTop(plotRect.top());
+        selection.setBottom(plotRect.bottom());
+    }
+    return selection;
+}
+
 }
 
 PlotView::PlotView(QQuickItem* parent)
@@ -208,12 +247,13 @@ bool PlotView::zoomToRect(const QRectF& rect)
     if (!isFiniteRect(rect) || !isFiniteRect(plotRect_) || plotRect_.isEmpty()) {
         return false;
     }
+    const auto zoom = zoomOrientations(attachedAxes());
     const auto selection = rect.normalized().intersected(plotRect_);
-    if (selection.isEmpty() || !PlotDragRect::meetsMinimum(selection, rectangleZoom_->minimumSize())) {
+    if (selection.isEmpty() || !PlotDragRect::meetsMinimum(selection, rectangleZoom_->minimumSize(), zoom)) {
         return false;
     }
     auto ranges = QList<RectangleAxisRange>{};
-    for (auto* axis : attachedAxes()) {
+    for (auto* axis : zoomableAxes(attachedAxes())) {
         const auto range = rectangleAxisRange(axis, selection, plotRect_);
         if (!range) {
             return false;
@@ -236,14 +276,7 @@ bool PlotView::zoomToRect(const QRectF& rect)
 
 void PlotView::rescaleAllAxes()
 {
-    auto requests = QList<Internal::ViewportRequest>{};
-    for (auto* axis : attachedAxes()) {
-        // An axis without data keeps its viewport instead of jumping to the default data range.
-        if (axis->hasDataRange()) {
-            requests.append(Internal::ViewportRequest{axis, Internal::dataFitRange({axis->dataMin(), axis->dataMax()}, axis->logScale())});
-        }
-    }
-    setViewportRanges(requests);
+    rescaleAxes(attachedAxes());
 }
 
 Axis* PlotView::xAxis() const
@@ -479,14 +512,15 @@ void PlotView::mousePressEvent(QMouseEvent* event)
     }
     if (event->button() == Qt::LeftButton) {
         setFocus(true);
-        if (rectangleZoom_->enabled() && PlotDragRect::modifiersMatch(event->modifiers(), rectangleZoom_->modifiers())) {
+        const auto zoom = zoomOrientations(attachedAxes());
+        if (rectangleZoom_->enabled() && PlotDragRect::modifiersMatch(event->modifiers(), rectangleZoom_->modifiers()) && zoom != Qt::Orientations{}) {
             if (plotRect_.isEmpty() || !plotRect_.contains(event->position())) {
                 event->ignore();
                 return;
             }
             dragMode_ = DragMode::RectangleZoom;
             zoomDrag_.begin(event->position());
-            rectangleZoom_->setSelection(true, zoomDrag_.rect());
+            showRectangleSelection(zoom);
         } else {
             dragMode_ = DragMode::Pan;
         }
@@ -612,7 +646,10 @@ void PlotView::mouseDoubleClickEvent(QMouseEvent* event)
         return;
     }
     if (event->button() == Qt::LeftButton) {
-        rescaleAllAxes();
+        // Unlike rescaleAllAxes(), the gesture skips axes that don't allow Rescale.
+        auto rescaled = attachedAxes();
+        rescaled.removeIf([](const Axis* axis) { return !axis->allows(Interaction::Rescale); });
+        rescaleAxes(rescaled);
         event->accept();
     } else {
         QQuickItem::mouseDoubleClickEvent(event);
@@ -817,11 +854,17 @@ bool PlotView::tryZoomAxisAtPosition(Axis* axis, const QPointF& pos, const qreal
     if (!rect.contains(pos)) {
         return false;
     }
+    // A locked group zooms only when every axis in it allows Zoom. Otherwise the axis keeps its range but still
+    // consumes the wheel, so it does not fall through to the plot-area zoom.
+    const auto group = Internal::aspectLockGroupOf(attachedAxes(), axis);
+    if (!groupAllowsZoom(group)) {
+        return true;
+    }
     const auto ratio = (axis->orientation() == Qt::Horizontal) ? horizontalRatio(pos, rect) : verticalRatio(pos, rect);
     // The rest of the axis' locked group zooms by the same factor around its centers.
     const auto factor = wheelFactor(axis, wheelSteps);
     auto requests = QList<Internal::ViewportRequest>{};
-    for (auto* zoomed : Internal::aspectLockGroupOf(attachedAxes(), axis).axes()) {
+    for (auto* zoomed : group.axes()) {
         requests.append(zoomRequest(zoomed, factor, zoomed == axis ? ratio : kCenterRatio));
     }
     setViewportRanges(requests);
@@ -834,7 +877,7 @@ void PlotView::zoomPlotAreaAtPosition(const QPointF& pos, const qreal wheelSteps
     const auto yRatio = verticalRatio(pos, plotRect_);
     const auto axes = attachedAxes();
     auto requests = QList<Internal::ViewportRequest>{};
-    for (auto* axis : axes) {
+    for (auto* axis : zoomableAxes(axes)) {
         const auto factor = wheelFactor(Internal::aspectLockGroupOf(axes, axis).anchor, wheelSteps);
         requests.append(zoomRequest(axis, factor, axis->orientation() == Qt::Horizontal ? xRatio : yRatio));
     }
@@ -939,7 +982,8 @@ void PlotView::disconnectAxis(Axis* axis)
 
 void PlotView::panAxis(Axis* axis, const qreal delta, const qreal length)
 {
-    if (!axis || length == 0) {
+    // Read on every move, so clearing Pan during a drag stops the axis at the next move.
+    if (!axis || length == 0 || !axis->allows(Interaction::Pan)) {
         return;
     }
     const auto range = Internal::pannedRange({axis->viewportMin(), axis->viewportMax()}, delta / length, axis->logScale());
@@ -969,7 +1013,12 @@ void PlotView::updateRectangleSelection(const QPointF& pos)
         return;
     }
     zoomDrag_.moveTo(pos, plotRect_);
-    rectangleZoom_->setSelection(true, zoomDrag_.rect());
+    showRectangleSelection(zoomOrientations(attachedAxes()));
+}
+
+void PlotView::showRectangleSelection(const Qt::Orientations zoom)
+{
+    rectangleZoom_->setSelection(true, spanUnzoomedOrientations(zoomDrag_.rect(), plotRect_, zoom));
 }
 
 void PlotView::cancelRectangleSelection()
@@ -1167,6 +1216,18 @@ void PlotView::setViewportRanges(const QList<Internal::ViewportRequest>& request
             entry.axis->setViewportRange(entry.range.min, entry.range.max);
         }
     }
+}
+
+void PlotView::rescaleAxes(const QList<Axis*>& axes)
+{
+    auto requests = QList<Internal::ViewportRequest>{};
+    for (auto* axis : axes) {
+        // An axis without data keeps its viewport instead of jumping to the default data range.
+        if (axis->hasDataRange()) {
+            requests.append(Internal::ViewportRequest{axis, Internal::dataFitRange({axis->dataMin(), axis->dataMax()}, axis->logScale())});
+        }
+    }
+    setViewportRanges(requests);
 }
 
 void PlotView::axisRangeChanged()

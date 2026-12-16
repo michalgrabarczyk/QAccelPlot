@@ -152,7 +152,7 @@ A [`ColorBar`][color-bar] keys a heatmap as it keys a point cloud; see
 QAccelPlot.ColorBar {
     series: heatmap
     label.text: "Amplitude"
-    interactive: true
+    interactions: QAccelPlot.Interaction.All
 }
 ```
 

@@ -58,21 +58,24 @@ DashboardPanel {
         grid.subGridVisible: false
 
         // Log counts keep the few tonal cells visible next to the many at the noise floor. The
-        // counts only shape the key, so their axis is hidden.
+        // counts only shape the key, so their axis is hidden and ignores the mouse.
         xAxis: ExampleAxis {
             colorPalette: panel.colorPalette
             visible: false
+            interactions: QAccelPlot.Interaction.None
             layoutSize: 0
             logScale: true
             viewportMin: 1
             viewportMax: 2e4
         }
 
+        // A double-click on this axis keeps the range; the key's own double-click below resets it.
         yAxis: ExampleAxis {
             colorPalette: panel.colorPalette
             viewportMin: panel.defaultLevelMin
             viewportMax: panel.defaultLevelMax
             layoutSize: 32
+            interactions: QAccelPlot.Interaction.All & ~QAccelPlot.Interaction.Rescale
         }
 
         onMouseDoubleClicked: event => {

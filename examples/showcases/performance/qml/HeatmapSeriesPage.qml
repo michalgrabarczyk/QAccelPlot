@@ -75,7 +75,7 @@ QAccelPlot.Plot {
             tickLabelWidth: 30
             series: plot.keySeries
             // Writes the shared colormap's range until "Auto color range" is next toggled.
-            interactive: true
+            interactions: QAccelPlot.Interaction.All
             label.text: "level"
             label.color: QAccelPlot.Colors.dark.axisLabel
             border.color: hovered ? QAccelPlot.Colors.dark.hover : QAccelPlot.Colors.dark.axisLine

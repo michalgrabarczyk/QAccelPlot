@@ -25,8 +25,9 @@ public:
 
     /// \brief Returns true when the pressed modifiers are exactly the \a required ones.
     [[nodiscard]] static bool modifiersMatch(Qt::KeyboardModifiers pressed, Qt::KeyboardModifiers required);
-    /// \brief Returns true when \a rect is at least \a minimumSize in every checked dimension.
-    [[nodiscard]] static bool meetsMinimum(const QRectF& rect, qreal minimumSize, bool checkWidth = true, bool checkHeight = true);
+    /// \brief Returns true when \a rect is at least \a minimumSize wide when \a checked includes \c Qt::Horizontal, and
+    /// at least \a minimumSize high when it includes \c Qt::Vertical.
+    [[nodiscard]] static bool meetsMinimum(const QRectF& rect, qreal minimumSize, Qt::Orientations checked = Qt::Horizontal | Qt::Vertical);
 
 private:
     bool active_{false};
