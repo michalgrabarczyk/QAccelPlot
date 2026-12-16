@@ -389,6 +389,7 @@ private slots:
     void axis_formatsTickLabelsOnGuiThread();
     void axis_paintsTitleOnEverySide_data();
     void axis_paintsTitleOnEverySide();
+    void axis_hoverEnabledClearsHover();
 };
 
 void TestAxisTickPainter::logTickControls_data()
@@ -1476,6 +1477,34 @@ void TestAxisTickPainter::axis_paintsTitleOnEverySide()
     axis.hoverLeaveEvent(&leave);
     QVERIFY(!axis.hovered());
     QCOMPARE(hoveredSpy.count(), 2);
+}
+
+void TestAxisTickPainter::axis_hoverEnabledClearsHover()
+{
+    const auto hoverColor = QColor{Qt::blue};
+    auto axis = HoverableAxis{nullptr, QAccelPlot::Axis::Bottom};
+    axis.setSize({200, 80});
+    axis.setBaselineColor(Qt::green);
+    axis.setHoverColor(hoverColor);
+    QVERIFY(axis.hoverEnabled());
+    auto enabledSpy = QSignalSpy{&axis, &QAccelPlot::Axis::hoverEnabledChanged};
+    auto hoveredSpy = QSignalSpy{&axis, &QAccelPlot::Axis::hoveredChanged};
+
+    auto enter = QAccelPlotTest::hoverEvent(QEvent::HoverEnter, QPointF{}, QPointF{});
+    axis.hoverEnterEvent(&enter);
+    QVERIFY(axis.hovered());
+
+    // Turning hover off unhovers the axis at once and stops hover events.
+    axis.setHoverEnabled(false);
+    QVERIFY(!axis.hovered());
+    QVERIFY(!axis.acceptHoverEvents());
+    QCOMPARE(countPaintedPixels(axis, hoverColor), 0);
+    QCOMPARE(hoveredSpy.count(), 2);
+    QCOMPARE(enabledSpy.count(), 1);
+
+    axis.setHoverEnabled(true);
+    QVERIFY(axis.acceptHoverEvents());
+    QCOMPARE(enabledSpy.count(), 2);
 }
 
 QTEST_MAIN(TestAxisTickPainter)

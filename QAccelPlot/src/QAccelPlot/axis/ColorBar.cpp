@@ -9,7 +9,7 @@
 #include "QAccelPlot/axis/Axis.hpp"
 #include "QAccelPlot/axis/AxisTickPainter.hpp"
 #include "QAccelPlot/axis/internal/RangeGesture.hpp"
-#include "QAccelPlot/series/internal/SeriesSupport.hpp"
+#include "QAccelPlot/internal/Hover.hpp"
 
 #include <QFontMetricsF>
 #include <QHoverEvent>
@@ -99,7 +99,7 @@ ColorBar::ColorBar(QQuickItem* parent)
     ticker_->setSubtickLengthOut(2.0);
     ticker_->setSubtickCount(0);
     ticker_->setTickWidth(1.0);
-    setAcceptHoverEvents(Internal::hoverEnabled() && hoverEnabled_);
+    setAcceptHoverEvents(Internal::hoverAllowedByEnvironment() && hoverEnabled_);
 
     const auto tickerSignals = {&AxisTicker::tickColorChanged, &AxisTicker::tickLabelColorChanged, &AxisTicker::tickCountChanged,
         &AxisTicker::subtickCountChanged, &AxisTicker::tickPlacementChanged, &AxisTicker::tickLengthChanged, &AxisTicker::subtickLengthChanged,
@@ -238,7 +238,7 @@ void ColorBar::setHoverEnabled(const bool enabled)
         return;
     }
     hoverEnabled_ = enabled;
-    setAcceptHoverEvents(Internal::hoverEnabled() && hoverEnabled_);
+    setAcceptHoverEvents(Internal::hoverAllowedByEnvironment() && hoverEnabled_);
     if (!hoverEnabled_) {
         // No hover leave event follows.
         setHovered(false);

@@ -58,6 +58,11 @@ class Axis : public QQuickPaintedItem {
     Q_PROPERTY(AxisLabel* label READ label CONSTANT)
     /// \brief Read-only: \c true while the mouse cursor is over the axis widget.
     Q_PROPERTY(bool hovered READ hovered NOTIFY hoveredChanged)
+    /// \brief Whether the axis reacts to the mouse cursor and draws in \c hoverColor under it. Default: \c true.
+    ///
+    /// When \c false, the axis is never hovered; dragging and the wheel still work.
+    /// \c QACCELPLOT_HOVER_ENABLED=0 turns hover off for every axis regardless of this property.
+    Q_PROPERTY(bool hoverEnabled READ hoverEnabled WRITE setHoverEnabled NOTIFY hoverEnabledChanged)
     /// \brief Color of the axis baseline. Default: \c Colors.dark.axisLine.
     Q_PROPERTY(QColor baselineColor READ baselineColor WRITE setBaselineColor NOTIFY baselineColorChanged)
     /// \brief Width in pixels of the axis baseline. Default: 2.
@@ -181,6 +186,11 @@ public:
     /// \brief Returns \c true if the mouse is currently over the axis widget.
     bool hovered() const;
 
+    /// \brief Returns whether the axis reacts to the mouse cursor.
+    bool hoverEnabled() const;
+    /// \brief Sets whether the axis reacts to the mouse cursor to \a enabled. Turning it off clears \c hovered at once.
+    void setHoverEnabled(bool enabled);
+
     /// \brief Returns the axis baseline color.
     QColor baselineColor() const;
     /// \brief Sets the axis baseline color to \a c.
@@ -295,6 +305,8 @@ signals:
     void orientationChanged();
     /// \brief Emitted when the hovered property changes.
     void hoveredChanged();
+    /// \brief Emitted when the hoverEnabled property changes.
+    void hoverEnabledChanged();
     /// \brief Emitted when either viewportMin or viewportMax changes.
     void rangeChanged();
 
@@ -363,6 +375,8 @@ private:
     void createLabelItem();
     void connectLabel();
     void invalidateTicks();
+    /// \brief Sets \c hovered to \a hovered, repainting and notifying when it changes.
+    void setHovered(bool hovered);
 
     qreal viewportMin_{0.0};
     qreal viewportMax_{1.0};
@@ -374,6 +388,7 @@ private:
     mutable DataRangeOrigin dataRangeOrigin_{DataRangeOrigin::None};
     QList<DataRangeSource> dataRangeSources_;
     bool hovered_{false};
+    bool hoverEnabled_{true};
     bool isDragging_{false};
     QPointF lastMousePos_;
     PlotMouseEvent doubleClickEvent_{this};

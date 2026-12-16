@@ -18,13 +18,6 @@
 
 namespace QAccelPlot::Internal {
 
-bool hoverEnabled()
-{
-    auto isInteger = false;
-    const auto value = qEnvironmentVariableIntValue("QACCELPLOT_HOVER_ENABLED", &isInteger);
-    return !isInteger || value != 0;
-}
-
 bool supportsCustomShaderRendering(const QQuickWindow* window)
 {
     const auto* rendererInterface = window ? window->rendererInterface() : nullptr;

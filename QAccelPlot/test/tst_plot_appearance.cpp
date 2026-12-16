@@ -380,7 +380,10 @@ void TestPlotAppearance::axisHoverEnvironmentControlsAcceptance()
     qunsetenv(variableName);
     const auto defaultAxis = QAccelPlot::Axis{};
     qputenv(variableName, "0");
-    const auto hoverDisabledAxis = QAccelPlot::Axis{};
+    auto hoverDisabledAxis = QAccelPlot::Axis{};
+    // The variable overrides hoverEnabled.
+    hoverDisabledAxis.setHoverEnabled(false);
+    hoverDisabledAxis.setHoverEnabled(true);
 
     if (wasSet) {
         qputenv(variableName, previousValue);
