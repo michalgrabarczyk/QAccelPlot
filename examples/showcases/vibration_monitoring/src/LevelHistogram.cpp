@@ -65,7 +65,7 @@ void LevelHistogram::recount()
         }
     }
     const auto histogram
-        = QAccelPlot::Histogram::fromSamples(visibleLevels_.data(), visibleLevels_.size(), kLevelBands, kLowestLevelDecibels, kHighestLevelDecibels);
+        = QAccelPlot::Histogram::fromSamplesF(visibleLevels_.data(), visibleLevels_.size(), kLevelBands, kLowestLevelDecibels, kHighestLevelDecibels);
     bars_->setRangedData(histogram.barData(), histogram.binCount());
 }
 

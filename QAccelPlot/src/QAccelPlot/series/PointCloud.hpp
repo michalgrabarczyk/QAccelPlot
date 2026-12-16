@@ -35,7 +35,7 @@ class HoverIndexBudget;
 /// names end in \c F take interleaved float XY pairs <tt>[x0, y0, x1, y1, …]</tt> and an optional
 /// value vector with one float per point; the others take doubles for both, and keep them as
 /// doubles. \c valueAt(), the value range, and inspection return the values as stored.
-/// \c postData() may be called from any thread.
+/// \c postData() and \c postDataF() may be called from any thread.
 ///
 /// \par Invalid points
 /// Non-finite coordinates, and non-positive coordinates on a logarithmic axis, are kept in storage
@@ -148,12 +148,13 @@ public:
     /// Values take half the GPU texture of \c setData() and map onto the colormap at float precision.
     void setDataF(std::vector<float>&& xyInterleaved, std::vector<float>&& values, int pointCount);
     using PlotSeries::postData;
+    using PlotSeries::postDataF;
     using PlotSeries::setData;
     using PlotSeries::setDataF;
     /// \brief Thread-safe: queues \c setData(\a xyInterleaved, \a values, \a pointCount) to the item's thread.
     void postData(std::vector<double>&& xyInterleaved, std::vector<double>&& values, int pointCount);
     /// \brief Thread-safe: queues \c setDataF(\a xyInterleaved, \a values, \a pointCount) to the item's thread.
-    void postData(std::vector<float>&& xyInterleaved, std::vector<float>&& values, int pointCount);
+    void postDataF(std::vector<float>&& xyInterleaved, std::vector<float>&& values, int pointCount);
     /// \brief Removes all points and values.
     Q_INVOKABLE void clearData() override;
     /// \brief Returns the legend entry: the symbol, color, and marker of the points.

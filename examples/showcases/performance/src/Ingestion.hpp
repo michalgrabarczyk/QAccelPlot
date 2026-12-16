@@ -21,7 +21,7 @@ enum class Ingestion {
     FloatMove,  ///< \brief <tt>setDataF(std::vector<float>&&, int)</tt>.
     FloatCopy,  ///< \brief <tt>setDataF(const float*, int)</tt>.
     DoubleMove, ///< \brief <tt>setData(std::vector<double>&&, int)</tt>.
-    FloatPost,  ///< \brief <tt>postData(std::vector<float>&&, int)</tt>.
+    FloatPost,  ///< \brief <tt>postDataF(std::vector<float>&&, int)</tt>.
 };
 
 /// \brief Returns the ingestion named \a name in the QML settings, or \c FloatMove for an unknown name.
@@ -57,7 +57,7 @@ template <typename Series, typename Part> void applyCategorizedRecords(Series& s
         series.setData(std::move(part.doubles), std::move(part.categories), part.count);
         break;
     case Ingestion::FloatPost:
-        series.postData(std::move(part.floats), std::move(part.categories), part.count);
+        series.postDataF(std::move(part.floats), std::move(part.categories), part.count);
         break;
     }
 }

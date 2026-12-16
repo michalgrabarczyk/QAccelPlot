@@ -270,7 +270,7 @@ void PointCloud::postData(std::vector<double>&& xyInterleaved, std::vector<doubl
         Qt::QueuedConnection);
 }
 
-void PointCloud::postData(std::vector<float>&& xyInterleaved, std::vector<float>&& values, const int pointCount)
+void PointCloud::postDataF(std::vector<float>&& xyInterleaved, std::vector<float>&& values, const int pointCount)
 {
     QMetaObject::invokeMethod(
         this,

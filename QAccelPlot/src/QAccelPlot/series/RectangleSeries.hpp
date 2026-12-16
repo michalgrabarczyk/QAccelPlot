@@ -145,6 +145,7 @@ public:
     // The PlotSeries overloads take interleaved (x1, y1, x2, y2) rectangles, as doubles or floats,
     // and clear the rectangles' categories.
     using PlotSeries::postData;
+    using PlotSeries::postDataF;
     using PlotSeries::setData;
     using PlotSeries::setDataF;
 
@@ -159,7 +160,7 @@ public:
     void postData(std::vector<double>&& data, std::vector<int>&& categories, int rectCount);
 
     /// \brief Thread-safe: queues \c setDataF(\a data, \a categories, \a rectCount) to the item's thread.
-    void postData(std::vector<float>&& data, std::vector<int>&& categories, int rectCount);
+    void postDataF(std::vector<float>&& data, std::vector<int>&& categories, int rectCount);
 
     /// \brief Removes all rectangles.
     Q_INVOKABLE void clearData() override;

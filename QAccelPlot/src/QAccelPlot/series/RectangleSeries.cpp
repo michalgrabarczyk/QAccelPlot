@@ -212,7 +212,7 @@ void RectangleSeries::postData(std::vector<double>&& data, std::vector<int>&& ca
         Qt::QueuedConnection);
 }
 
-void RectangleSeries::postData(std::vector<float>&& data, std::vector<int>&& categories, const int rectCount)
+void RectangleSeries::postDataF(std::vector<float>&& data, std::vector<int>&& categories, const int rectCount)
 {
     QMetaObject::invokeMethod(
         this,

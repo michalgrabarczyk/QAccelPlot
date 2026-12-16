@@ -178,7 +178,7 @@ void AcquisitionWorker::postAlarmEnvelope(const int channel) const
         band[bin * 3 + 1] = envelope[bin];
         band[bin * 3 + 2] = kAlarmZoneTop;
     }
-    targets_.alarmEnvelope->postData(std::move(band), static_cast<int>(envelope.size()));
+    targets_.alarmEnvelope->postDataF(std::move(band), static_cast<int>(envelope.size()));
 }
 
 void AcquisitionWorker::produceFrame()
@@ -252,7 +252,7 @@ void AcquisitionWorker::postWaveforms() const
             points[static_cast<std::size_t>(i) * 2] = static_cast<float>(i - kWindowSamples) * sampleSeconds;
             points[static_cast<std::size_t>(i) * 2 + 1] = offset + scale * samples[i];
         }
-        targets_.waveforms.at(static_cast<std::size_t>(channel))->postData(std::move(points), kWindowSamples);
+        targets_.waveforms.at(static_cast<std::size_t>(channel))->postDataF(std::move(points), kWindowSamples);
     }
 }
 
@@ -278,7 +278,7 @@ void AcquisitionWorker::postAnalysis(const int channel, const std::int64_t tick)
         spectrum[static_cast<std::size_t>(bin) * 2] = static_cast<float>(bin) * binHz;
         spectrum[static_cast<std::size_t>(bin) * 2 + 1] = spectrumAmplitudes_[static_cast<std::size_t>(bin)];
     }
-    targets_.spectrum->postData(std::move(spectrum), kSpectrumBins);
+    targets_.spectrum->postDataF(std::move(spectrum), kSpectrumBins);
 
     auto grid = std::vector<float>{};
     spectrogram_.copyGrid(grid);
@@ -293,7 +293,7 @@ void AcquisitionWorker::postAnalysis(const int channel, const std::int64_t tick)
         bars[static_cast<std::size_t>(bar) * 2] = static_cast<float>(channelOffset(bar));
         bars[static_cast<std::size_t>(bar) * 2 + 1] = static_cast<float>(std::sqrt(sumOfSquares / kSampleRate));
     }
-    targets_.rms->postData(std::move(bars), kChannelCount);
+    targets_.rms->postDataF(std::move(bars), kChannelCount);
 }
 
 } // namespace QAccelPlotExample

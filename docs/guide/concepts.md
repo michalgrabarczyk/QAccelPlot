@@ -190,7 +190,7 @@ nodes and use precompiled shaders for the active graphics API. The software
 backend cannot run these shaders.
 
 Produce data on a worker thread if needed, but never mutate UI objects from it.
-Use [`LineCurve::postData()`][post-data] or a queued call. See
+Use [`LineCurve::postDataF()`][post-data-f] or a queued call. See
 [Background data production](cookbook/background-data.md).
 
 [plot-rect]: api/classQAccelPlot_1_1PlotView.md#property-plotrect-12
@@ -212,5 +212,5 @@ Use [`LineCurve::postData()`][post-data] or a queued call. See
 [pixel-to-data-x]: api/classQAccelPlot_1_1PlotView.md#function-pixeltodatax
 [pixel-to-data-y]: api/classQAccelPlot_1_1PlotView.md#function-pixeltodatay
 [is-inside-plot-area]: api/classQAccelPlot_1_1PlotView.md#function-isinsideplotarea
-[post-data]: api/classQAccelPlot_1_1LineCurve.md#function-postdata-22
+[post-data-f]: api/classQAccelPlot_1_1LineCurve.md#function-postdataf
 [line-curve]: api/classQAccelPlot_1_1LineCurve.md

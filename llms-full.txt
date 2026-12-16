@@ -19,7 +19,7 @@ frame.
 - **Throughput** — 1–10M points replaced and drawn every frame at 60 FPS,
   without downsampling
 - **Data paths** — QML points, double vectors, moved `float` buffers, and
-  worker-thread `postData()`
+  worker-thread `postDataF()` and `postData()`
 - **Interaction** — pan, cursor-centered, per-axis, and rectangle zoom, rescale,
   hover hit testing, and plot mouse events for custom tools
 - **Inspection** — crosshair, tooltip, nearest-data-point queries, and region
@@ -496,7 +496,7 @@ nodes and use precompiled shaders for the active graphics API. The software
 backend cannot run these shaders.
 
 Produce data on a worker thread if needed, but never mutate UI objects from it.
-Use [`LineCurve::postData()`][post-data] or a queued call. See
+Use [`LineCurve::postDataF()`][post-data-f] or a queued call. See
 [Background data production](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/background-data/).
 
 [plot-rect]: api/classQAccelPlot_1_1PlotView.md#property-plotrect-12
@@ -518,7 +518,7 @@ Use [`LineCurve::postData()`][post-data] or a queued call. See
 [pixel-to-data-x]: api/classQAccelPlot_1_1PlotView.md#function-pixeltodatax
 [pixel-to-data-y]: api/classQAccelPlot_1_1PlotView.md#function-pixeltodatay
 [is-inside-plot-area]: api/classQAccelPlot_1_1PlotView.md#function-isinsideplotarea
-[post-data]: api/classQAccelPlot_1_1LineCurve.md#function-postdata-22
+[post-data-f]: api/classQAccelPlot_1_1LineCurve.md#function-postdataf
 [line-curve]: api/classQAccelPlot_1_1LineCurve.md
 
 
@@ -544,7 +544,7 @@ workload that matches your application, for example in the
 | [`setData(std::vector<double>&&, count)`][set-data-moved] | C++ data is interleaved doubles | Moved, no copy |
 | [`setDataF(const float*, count)`][set-data-f-copy] | Interleaved floats stay caller-owned | One copy into a reusable buffer |
 | [`setDataF(std::vector<float>&&, count)`][set-data-f-moved] | Interleaved floats, on the curve's thread | Moved, no copy |
-| `postData()` with a [float][post-data] or [double][post-data-double] vector | A worker thread owns the completed buffer | Queues the moved-buffer handoff |
+| [`postDataF()`][post-data-f] or [`postData()`][post-data] with a float or double vector | A worker thread owns the completed buffer | Queues the moved-buffer handoff |
 
 Start with [`setDataF(std::vector<float>&&, count)`][set-data-f-moved] for large
 C++ data sets.
@@ -555,7 +555,7 @@ and rebase the GPU buffer so nearby values stay distinct. The `F` APIs store
 floats.
 
 The table shows `LineCurve`. Every series has `setData()`,
-`setDataF()`, and `postData()` overloads for its own record layout.
+`setDataF()`, `postData()`, and `postDataF()` overloads for its own record layout.
 
 A `LineCurve` builds its own vertex buffer. Updates with the same point count
 reuse it, and a growing point count writes vertices only for the added points.
@@ -598,7 +598,7 @@ valid, such as switching an axis to a logarithmic scale, discards them.
 ## Keep work off the UI thread
 
 Generate data on a worker thread and hand off only completed buffers, using
-[`postData()`][post-data] or a queued call. Never write to a `QQuickItem` from
+[`postDataF()`][post-data-f], [`postData()`][post-data], or a queued call. Never write to a `QQuickItem` from
 the worker. If producers are faster than the display, keep at most one pending
 batch; see [Background data production](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/background-data/).
 
@@ -705,8 +705,8 @@ lab reports:
 [append-data]: api/classQAccelPlot_1_1LineCurve.md#function-appenddata
 [rescale-to-data]: api/classQAccelPlot_1_1Axis.md#function-rescaletodata
 [auto-rescale]: api/classQAccelPlot_1_1Axis.md#property-autorescale-12
-[post-data]: api/classQAccelPlot_1_1LineCurve.md#function-postdata-22
-[post-data-double]: api/classQAccelPlot_1_1LineCurve.md#function-postdata-12
+[post-data-f]: api/classQAccelPlot_1_1LineCurve.md#function-postdataf
+[post-data]: api/classQAccelPlot_1_1LineCurve.md#function-postdata
 [data-min]: api/classQAccelPlot_1_1Axis.md#property-datamin-12
 [data-max]: api/classQAccelPlot_1_1Axis.md#property-datamax-12
 
@@ -736,8 +736,8 @@ See [Select the data path](https://michalgrabarczyk.github.io/QAccelPlot/perform
 
 No. Access QML objects and properties, including `setDataF()`, on the UI
 thread. Produce data on any thread and hand it off through
-[`postData()`](https://michalgrabarczyk.github.io/QAccelPlot/api/classQAccelPlot_1_1LineCurve/#function-postdata-22) or a
-queued call. See [Background data production](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/background-data/).
+[`postDataF()`](https://michalgrabarczyk.github.io/QAccelPlot/api/classQAccelPlot_1_1LineCurve/#function-postdataf),
+[`postData()`](https://michalgrabarczyk.github.io/QAccelPlot/api/classQAccelPlot_1_1LineCurve/#function-postdata), or a queued call. See [Background data production](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/background-data/).
 
 ## Which Qt versions are supported?
 
@@ -2295,12 +2295,12 @@ QAccelPlot.Plot {
 
 ## Stream point data
 
-From a worker thread, hand over complete frames with `postData()`, which
-moves the buffers:
+From a worker thread, hand over complete frames with `postDataF()`, or
+`postData()` for doubles, which moves the buffers:
 
 ```cpp
 // Worker thread
-cloud->postData(std::move(xy), std::move(values), pointCount);
+cloud->postDataF(std::move(xy), std::move(values), pointCount);
 ```
 
 Post no faster than frames are presented; see
@@ -2573,7 +2573,7 @@ heatmap->setValues(std::move(values), columns, rows);
 handoff; see [Background data production](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/background-data/).
 
 The `PlotSeries` setters, such as `setDataF(std::move(values), count)` and
-`postData()`, take one value per cell and keep `columns`, so `count` must be
+`postDataF()`, take one value per cell and keep `columns`, so `count` must be
 a multiple of it. Setting `columns` keeps the values and recomputes `rows`.
 
 ## Limits
@@ -2841,7 +2841,7 @@ data, so large positions such as epoch timestamps stay precise.
 Ranged bars are interleaved `(from, to, value)` triples passed to
 `setRangedData()`, or to `postRangedData()` from a worker thread.
 
-For the highest throughput, use `setDataF()`, or `postData()` from a worker
+For the highest throughput, use `setDataF()`, or `postDataF()` from a worker
 thread; see the
 [Performance guide](https://michalgrabarczyk.github.io/QAccelPlot/performance/).
 
@@ -2941,7 +2941,7 @@ const auto density = Histogram::fromSamples(samples.data(), samples.size(), Hist
 bars->setRangedData(density.barData(), density.binCount());
 ```
 
-`samples` is an array of `double` or `float`. The functions keep no state, so
+`samples` is an array of `double`; `fromSamplesF()` takes `float` samples. The functions keep no state, so
 a worker thread can build the histogram and pass its data to
 `postRangedData()`.
 `Histogram::fromCounts(edges, counts)` wraps data that is already binned.
@@ -3081,7 +3081,8 @@ For float buffers, worker-thread handoff, and data bounds, see
 
 - `setData()` keeps doubles and uploads them relative to an origin near the
   viewport, so epoch timestamps stay precise. `setDataF()` stores floats.
-- `postData()` hands a buffer over from any thread without copying it.
+- `postData()` and `postDataF()` hand a buffer over from any thread without
+  copying it.
 - `setData(xs, lows, highs)` takes three separate arrays, from QML or C++.
 - `appendData(x, low, high)` adds one data point, and
   `replaceData(index, x, low, high)` replaces one.
@@ -3128,7 +3129,7 @@ completed buffers.
 
 ## Simplest handoff
 
-[`LineCurve::postData()`][post-data] can be called from any thread. It moves
+[`LineCurve::postDataF()`][post-data-f] can be called from any thread. It moves
 the buffer into a queued call that runs [`setDataF()`][set-data-f] on the
 curve's thread:
 
@@ -3137,9 +3138,11 @@ void Producer::publish(QAccelPlot::LineCurve* curve)
 {
     auto points = buildInterleavedPoints();
     const auto count = static_cast<int>(points.size() / 2);
-    curve->postData(std::move(points), count);
+    curve->postDataF(std::move(points), count);
 }
 ```
+
+For a double buffer, [`postData()`][post-data] runs `setData()` instead.
 
 ## One-batch handoff
 
@@ -3165,7 +3168,8 @@ only after profiling the simpler handoff.
 
 Complete source: [`examples/showcases/performance`](https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/showcases/performance)
 
-[post-data]: ../api/classQAccelPlot_1_1LineCurve.md#function-postdata-22
+[post-data-f]: ../api/classQAccelPlot_1_1LineCurve.md#function-postdataf
+[post-data]: ../api/classQAccelPlot_1_1LineCurve.md#function-postdata
 [set-data-f]: ../api/classQAccelPlot_1_1LineCurve.md#function-setdataf-26
 
 
@@ -3315,8 +3319,9 @@ See [Data inspection](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/dat
 - `setData()` — QML data or double-precision C++ containers.
 - `setDataF(std::vector<float>&&, count)` — large interleaved buffers on the
   curve's thread.
-- [`postData()`](https://michalgrabarczyk.github.io/QAccelPlot/api/classQAccelPlot_1_1LineCurve/#function-postdata-22) —
-  completed buffers from a worker thread.
+- [`postDataF()`](https://michalgrabarczyk.github.io/QAccelPlot/api/classQAccelPlot_1_1LineCurve/#function-postdataf) and
+  [`postData()`](https://michalgrabarczyk.github.io/QAccelPlot/api/classQAccelPlot_1_1LineCurve/#function-postdata) — completed float or double
+  buffers from a worker thread.
 - `PlotSeries::DataBounds` — passed with the data when its data ranges are already known.
 - `NaN` marks a missing data point; `gaps.nanMode` breaks or connects the curve.
   See [Invalid data points and gaps](https://michalgrabarczyk.github.io/QAccelPlot/concepts/#invalid-data-points-and-gaps).

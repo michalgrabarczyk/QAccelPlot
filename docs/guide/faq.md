@@ -28,8 +28,8 @@ See [Select the data path](performance.md#select-the-data-path).
 
 No. Access QML objects and properties, including `setDataF()`, on the UI
 thread. Produce data on any thread and hand it off through
-[`postData()`](api/classQAccelPlot_1_1LineCurve.md#function-postdata-22) or a
-queued call. See [Background data production](cookbook/background-data.md).
+[`postDataF()`](api/classQAccelPlot_1_1LineCurve.md#function-postdataf),
+[`postData()`](api/classQAccelPlot_1_1LineCurve.md#function-postdata), or a queued call. See [Background data production](cookbook/background-data.md).
 
 ## Which Qt versions are supported?
 

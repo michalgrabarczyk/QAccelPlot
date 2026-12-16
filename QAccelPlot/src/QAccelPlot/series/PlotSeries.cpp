@@ -373,7 +373,7 @@ void PlotSeries::postData(std::vector<double>&& data, const int count)
     QMetaObject::invokeMethod(this, [this, values = std::move(data), count]() mutable { setData(std::move(values), count); }, Qt::QueuedConnection);
 }
 
-void PlotSeries::postData(std::vector<float>&& data, const int count)
+void PlotSeries::postDataF(std::vector<float>&& data, const int count)
 {
     QMetaObject::invokeMethod(this, [this, values = std::move(data), count]() mutable { setDataF(std::move(values), count); }, Qt::QueuedConnection);
 }

@@ -196,7 +196,7 @@ data, so large positions such as epoch timestamps stay precise.
 Ranged bars are interleaved `(from, to, value)` triples passed to
 `setRangedData()`, or to `postRangedData()` from a worker thread.
 
-For the highest throughput, use `setDataF()`, or `postData()` from a worker
+For the highest throughput, use `setDataF()`, or `postDataF()` from a worker
 thread; see the
 [Performance guide](../performance.md).
 

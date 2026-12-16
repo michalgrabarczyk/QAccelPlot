@@ -88,7 +88,7 @@ const auto density = Histogram::fromSamples(samples.data(), samples.size(), Hist
 bars->setRangedData(density.barData(), density.binCount());
 ```
 
-`samples` is an array of `double` or `float`. The functions keep no state, so
+`samples` is an array of `double`; `fromSamplesF()` takes `float` samples. The functions keep no state, so
 a worker thread can build the histogram and pass its data to
 `postRangedData()`.
 `Histogram::fromCounts(edges, counts)` wraps data that is already binned.

@@ -65,12 +65,12 @@ public:
     static Histogram fromSamples(const double* samples, std::size_t sampleCount, int binCount, double min, double max);
     /// \brief Counts \a sampleCount \a samples into the bins between \a edges, which must be finite and strictly increasing.
     static Histogram fromSamples(const double* samples, std::size_t sampleCount, std::vector<double> edges);
-    /// \brief Float overload of \c fromSamples(\a samples, \a sampleCount, \a binCount).
-    static Histogram fromSamples(const float* samples, std::size_t sampleCount, int binCount);
-    /// \brief Float overload of \c fromSamples(\a samples, \a sampleCount, \a binCount, \a min, \a max).
-    static Histogram fromSamples(const float* samples, std::size_t sampleCount, int binCount, double min, double max);
-    /// \brief Float overload of \c fromSamples(\a samples, \a sampleCount, \a edges).
-    static Histogram fromSamples(const float* samples, std::size_t sampleCount, std::vector<double> edges);
+    /// \brief Like \c fromSamples(\a samples, \a sampleCount, \a binCount), for float samples.
+    static Histogram fromSamplesF(const float* samples, std::size_t sampleCount, int binCount);
+    /// \brief Like \c fromSamples(\a samples, \a sampleCount, \a binCount, \a min, \a max), for float samples.
+    static Histogram fromSamplesF(const float* samples, std::size_t sampleCount, int binCount, double min, double max);
+    /// \brief Like \c fromSamples(\a samples, \a sampleCount, \a edges), for float samples.
+    static Histogram fromSamplesF(const float* samples, std::size_t sampleCount, std::vector<double> edges);
     /// \brief Wraps data that is already binned: \a counts has one finite, non-negative value per bin between \a edges.
     static Histogram fromCounts(std::vector<double> edges, std::vector<double> counts);
 

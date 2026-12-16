@@ -18,7 +18,7 @@ frame.
 - **Throughput** — 1–10M points replaced and drawn every frame at 60 FPS,
   without downsampling
 - **Data paths** — QML points, double vectors, moved `float` buffers, and
-  worker-thread `postData()`
+  worker-thread `postDataF()` and `postData()`
 - **Interaction** — pan, cursor-centered, per-axis, and rectangle zoom, rescale,
   hover hit testing, and plot mouse events for custom tools
 - **Inspection** — crosshair, tooltip, nearest-data-point queries, and region
