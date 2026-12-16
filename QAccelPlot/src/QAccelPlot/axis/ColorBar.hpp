@@ -149,7 +149,7 @@ public:
 
     /// \brief Returns the zoom scale factor.
     qreal zoomScaleFactor() const;
-    /// \brief Sets the zoom scale factor to \a factor (clamped to the range (0, 1)).
+    /// \brief Sets the zoom scale factor to \a factor (clamped to the range (0, 1)); NaN is ignored.
     void setZoomScaleFactor(qreal factor);
 
     /// \brief Returns whether the bar reacts to the mouse cursor.
