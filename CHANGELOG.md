@@ -102,6 +102,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Series size properties, such as `BarSeries.barWidth`, `LineCurve.lineWidth`,
   and `marker.size`, ignore NaN and infinity, and `LineCurve.lineWidth`
   clamps negative widths to 0. `DataTransition.stagger` ignores NaN.
+- `FadeTrail.length` and `minOpacity`, `Glow.intensity`, and `GradientFill.opacity`
+  ignore NaN, and `Glow.radius` ignores NaN and infinity, instead of storing them.
 - `PlotExporter.dpi` ignores values above about 5.45e7 with a warning; they
   overflowed and saved a negative resolution.
 - A `DashLine` pattern with an odd number of lengths repeats to make it even,
