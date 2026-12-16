@@ -186,7 +186,7 @@ public:
     Q_INVOKABLE QVariantMap rectangleAt(int index) const;
 
     /// \brief Returns the index of the topmost rectangle under item position \a position, or -1.
-    int rectangleIndexAt(const QPointF& position) const;
+    Q_INVOKABLE int rectangleIndexAt(const QPointF& position) const;
     /// \brief Returns \c true when a rectangle lies under item position \a point.
     ///
     /// Hover delivery uses this test, so stacked series underneath still receive hover events

@@ -212,7 +212,9 @@ QAccelPlot.DataAnchor {
 ```
 
 Only positions near a point count as inside the series, so stacked series
-underneath still receive hover events elsewhere. For the lookup cost, see
+underneath still receive hover events elsewhere. `pointIndexAt(position)`
+applies the hover test to any position in the series item, such as a click,
+and returns the index or -1. For the lookup cost, see
 [Hover interactions](../performance.md#hover-interactions).
 
 ## Limits

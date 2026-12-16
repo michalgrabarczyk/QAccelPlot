@@ -279,7 +279,7 @@ public:
     Q_INVOKABLE QVariantMap barAt(int index) const;
 
     /// \brief Returns the index of the topmost bar under item position \a position, or -1.
-    int barIndexAt(const QPointF& position) const;
+    Q_INVOKABLE int barIndexAt(const QPointF& position) const;
     /// \brief Returns \c true when a bar lies under item position \a point.
     ///
     /// Hover delivery uses this test, so stacked series underneath still receive hover events outside the bars.
