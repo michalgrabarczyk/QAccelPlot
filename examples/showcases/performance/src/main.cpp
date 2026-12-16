@@ -6,6 +6,7 @@
 #include "ExampleUtils.hpp"
 #include "ShowcaseController.hpp"
 
+#include <QByteArray>
 #include <QElapsedTimer>
 #include <QGuiApplication>
 #include <QLocale>
@@ -15,6 +16,7 @@
 #include <QSurfaceFormat>
 #include <QTimer>
 
+#include <algorithm>
 #include <atomic>
 #include <memory>
 #include <utility>
@@ -31,6 +33,13 @@ void disableVSync()
     auto format = QSurfaceFormat::defaultFormat();
     format.setSwapInterval(0);
     QSurfaceFormat::setDefaultFormat(format);
+}
+
+// Returns true when the command line asks for a screenshot. Reads argv, because the decision
+// to disable vsync must be made before QGuiApplication exists.
+bool screenshotRequested(const int argc, char* argv[])
+{
+    return std::any_of(argv, argv + argc, [](const char* argument) { return qstrcmp(argument, "--screenshot") == 0; });
 }
 
 struct FrameMetrics {
@@ -100,14 +109,19 @@ int main(int argc, char* argv[])
 {
     QLocale::setDefault(QLocale::English);
     QAccelPlotExample::configureGraphicsApi();
-    disableVSync();
+    const auto screenshotMode = screenshotRequested(argc, argv);
+    // A screenshot measures nothing, so it keeps vsync. Without vsync, Qt 6.8 on macOS drives
+    // frames with a one-shot timer, and Metal can defer that update request and leave the
+    // window waiting for it forever.
+    if (!screenshotMode) {
+        disableVSync();
+    }
 
     QGuiApplication app(argc, argv);
 
     QQmlApplicationEngine engine;
     QAccelPlotExample::setupEngineFailureHandler(app, engine);
 
-    const auto screenshotMode = QCoreApplication::arguments().contains(QStringLiteral("--screenshot"));
     const auto initialProperties = QVariantMap{{QStringLiteral("metricsEnabled"), !screenshotMode}};
     engine.setInitialProperties(initialProperties);
     engine.load(QUrl(QStringLiteral("qrc:/app/qml/main.qml")));
