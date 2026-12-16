@@ -29,6 +29,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdlib>
+#include <limits>
 #include <memory>
 #include <vector>
 
@@ -383,6 +384,7 @@ private slots:
     void wheelMagnitudeIsIndependentOfEventCount_data();
     void wheelMagnitudeIsIndependentOfEventCount();
     void wheelZoomsAroundCursor();
+    void nanZoomScaleFactorIsIgnored();
     void wheelOutUndoesWheelIn();
     void wheelOnLogColormapZoomsInLogSpace();
     void wheelOnReversedRangeZoomsAndKeepsItReversed();
@@ -1119,6 +1121,22 @@ void ColorBarTest::wheelZoomsAroundCursor()
     QVERIFY(wheel(scene.bar, cursor, kWheelStep));
     QCOMPARE_NEAR(scene.colormap.min(), 10.0);
     QCOMPARE_NEAR(scene.colormap.max(), 50.0);
+}
+
+void ColorBarTest::nanZoomScaleFactorIsIgnored()
+{
+    auto scene = InteractiveScene{Qt::Vertical};
+    scene.colormap.setRange(0.0, 80.0);
+    auto spy = QSignalSpy{&scene.bar, &ColorBar::zoomScaleFactorChanged};
+
+    scene.bar.setZoomScaleFactor(std::numeric_limits<double>::quiet_NaN());
+
+    QCOMPARE(scene.bar.zoomScaleFactor(), 0.9);
+    QCOMPARE(spy.count(), 0);
+    // The default factor of 0.9 still shrinks the range from 80 to 72 around the center value 40.
+    QVERIFY(wheel(scene.bar, scene.center(), kWheelStep));
+    QCOMPARE_NEAR(scene.colormap.min(), 4.0);
+    QCOMPARE_NEAR(scene.colormap.max(), 76.0);
 }
 
 void ColorBarTest::wheelOutUndoesWheelIn()
