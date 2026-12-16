@@ -146,7 +146,7 @@ Both update the data ranges and the default `spacing` in place, except:
 | --- | --- | --- |
 | `upColor` | `Colors.dark.candleUp` | Up candles. |
 | `downColor` | `Colors.dark.candleDown` | Down candles. |
-| `hoverColor` | Invalid | Draws the hovered candle; invalid leaves it in its own color. |
+| `hoverColor` | Unset | Draws the hovered candle; unset draws no highlight. Assign `undefined` to unset it. |
 
 A `Glow` effect surrounds each candle in its own color, unless `Glow.color` is set.
 The legend shows an up candle next to a down candle.
@@ -201,7 +201,7 @@ Set `enterTransition`, `updateTransition`, and `exitTransition`, as for a
 ## Hover
 
 `hoveredIndex` is the candle whose body, wick, line, or ticks lie within
-`hoverRadius` pixels (default 4) of the mouse pointer; the nearest one wins, and
+`hoverRadius` pixels (default 6) of the mouse pointer; the nearest one wins, and
 the highest index on a tie. Read it for a tooltip:
 
 ```qml

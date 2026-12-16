@@ -48,7 +48,9 @@ Item {
 [`DataAnchor`][data-anchor] maps a data-space point, line, or rectangle to its
 item geometry. Its children (`Rectangle`, `Text`, `Canvas`, input handlers)
 follow panning and zooming. Set matching X and/or Y coordinates for a point or
-line; set all four bounds for a rectangle.
+line; set all four bounds for a rectangle. Its hit area reaches `hoverRadius`
+pixels (default 6) beyond its edges, so hover and tap handlers work on a
+zero-size point or line.
 
 Each `DataAnchor` and its children add `QQuickItem`s, so use it for a moderate
 number of rich annotations. For thousands of simple regions, use
@@ -81,7 +83,7 @@ Infinite edges don't change the axes' data ranges.
 | `categories`, `category` | Per-rectangle color and name: a rectangle's `category` picks the entry with that `value`; others use `color` |
 | `minimumWidth`, `minimumHeight` | Minimum drawn size in pixels (default 1), so short events stay visible |
 | `border.width`, `border.color` | Outline inside each rectangle, e.g. to separate adjacent states |
-| `hoverColor` | Fill of the hovered rectangle |
+| `hoverColor` | Fill of the hovered rectangle; unset by default, which draws no highlight |
 | [`hoveredIndex`][hovered-index], `rectangleAt()` | The rectangle under the mouse pointer and its bounds, for tooltips |
 
 A state timeline puts one lane per row, colored by category:

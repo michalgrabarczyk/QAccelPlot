@@ -190,7 +190,9 @@ storage, so indices are stable.
 ## Hover
 
 `hoveredIndex` is the index of the valid point nearest to the mouse pointer
-within `hoverRadius` pixels, or `-1`. Combine it with `pointAt()`, `valueAt()`,
+within `hoverRadius` pixels (default 6) of its marker, or `-1`. Set `hoverColor`
+to draw the hovered point in that color, over `color` and the colormap; it is
+unset by default, which draws no highlight. Combine it with `pointAt()`, `valueAt()`,
 and a `QAccelPlot.DataAnchor` to show a tooltip:
 
 ```qml

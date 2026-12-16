@@ -406,17 +406,22 @@ Only the topmost series under the mouse pointer is hovered. Every series except
 `HeatmapSeries` reports `hovered`; `hoverEnabled: false` leaves hover to the
 series beneath. The other hover properties depend on what the series draws:
 
-| Series | Hovered over | `hoveredIndex` | `hoverRadius` | `hoverColor` |
+| Series | Hovered over | `hoveredIndex` | `hoverRadius` | `hoverColor` draws |
 | --- | --- | --- | --- | --- |
-| `LineCurve` | The line within `hoverRadius`, a marker within its size | — | 10 | — (drawn lighter) |
-| `PointCloud` | The nearest point within `hoverRadius` of its center | Yes | 6 | — |
-| `ErrorBarSeries` | The nearest error bar within `hoverRadius` | Yes | 6 | `Colors.dark.hover` |
-| `CandlestickSeries` | The nearest candle within `hoverRadius` | Yes | 4 | No highlight |
-| `BarSeries`, `RectangleSeries` | A bar or rectangle | Yes | — | No highlight |
+| `LineCurve` | The line or a marker | — | Yes | The line and markers |
+| `PointCloud` | The nearest point | Yes | Yes | The hovered point |
+| `ErrorBarSeries` | The nearest error bar | Yes | Yes | The hovered error bar |
+| `CandlestickSeries` | The nearest candle | Yes | Yes | The hovered candle |
+| `BarSeries`, `RectangleSeries` | The bar or rectangle under the pointer | Yes | — | The hovered bar or rectangle |
 | `BandSeries` | The band or an edge line | — | — | — |
 
-The `hoverRadius` and `hoverColor` columns give the defaults. `hoverRadius: 0`
-on a line drawn over another series leaves hover to the series beneath.
+- `hoverRadius` is the pick distance in pixels beyond the drawn line, marker,
+  point, error bar, or candle. It defaults to 6; `0` picks only the drawn mark.
+- `hoverColor` is unset by default, which draws no highlight. Assign
+  `undefined` to unset it again. To react to hover without a highlight, bind to
+  `hovered` or `hoveredIndex`.
+- `Axis` also reports `hovered` and draws its ticks and labels in `hoverColor`
+  while hovered; `hoverEnabled: false` turns that off.
 
 ## Invalid data points and gaps
 
@@ -612,7 +617,7 @@ Hover cost per mouse move:
 
 | Series | Cost |
 | --- | --- |
-| `LineCurve` | Builds one bounding box per 512 points on the first move after a data change, then tests the segments and markers in the boxes near the cursor. `hoverRadius: 0` skips the segments. |
+| `LineCurve` | Builds one bounding box per 512 points on the first move after a data change, then tests the segments and markers in the boxes near the cursor. |
 | `PointCloud`, `RectangleSeries` | Tests every record, roughly 1–2 ms per million, until those scans have cost as much as a spatial index. The index is then built, and later moves test only nearby records. Data replaced every frame never builds one. |
 | `BarSeries` | Builds a grid on the first move after a data change, then tests nearby bars. |
 
@@ -1537,7 +1542,8 @@ QAccelPlot.LineCurve {
 Line styles are `QAccelPlot.SolidLine`, `QAccelPlot.DashLine`, and
 `QAccelPlot.NoLine`. `NoLine` with a marker shape gives a marker-only series.
 Marker settings are grouped under `marker`: `shape`, `size`, `filled`, and
-`strokeWidth`.
+`strokeWidth`. Set `hoverColor` to draw the line and markers in another color
+while the curve is hovered, for example `hoverColor: Qt.lighter(color, 1.5)`.
 A dash pattern lists alternating on/off lengths in pixels. As in SVG
 `stroke-dasharray`, an odd-length list repeats to make it even: `[5]` draws
 5 px dashes with 5 px gaps.
@@ -1637,7 +1643,7 @@ QAccelPlot.LineCurve {
 `Pixel` draws each data point as one logical pixel and ignores `marker.size` and
 antialiasing. Use it with a semi-transparent color for scatter plots with
 hundreds of thousands of points, where overlapping points build up density.
-Hover still detects a `Pixel` marker within 3 px.
+Hover counts a `Pixel` marker as half a pixel wide, plus `hoverRadius`.
 
 ## Gradient stroke and fill
 
@@ -1867,7 +1873,9 @@ Item {
 [`DataAnchor`][data-anchor] maps a data-space point, line, or rectangle to its
 item geometry. Its children (`Rectangle`, `Text`, `Canvas`, input handlers)
 follow panning and zooming. Set matching X and/or Y coordinates for a point or
-line; set all four bounds for a rectangle.
+line; set all four bounds for a rectangle. Its hit area reaches `hoverRadius`
+pixels (default 6) beyond its edges, so hover and tap handlers work on a
+zero-size point or line.
 
 Each `DataAnchor` and its children add `QQuickItem`s, so use it for a moderate
 number of rich annotations. For thousands of simple regions, use
@@ -1900,7 +1908,7 @@ Infinite edges don't change the axes' data ranges.
 | `categories`, `category` | Per-rectangle color and name: a rectangle's `category` picks the entry with that `value`; others use `color` |
 | `minimumWidth`, `minimumHeight` | Minimum drawn size in pixels (default 1), so short events stay visible |
 | `border.width`, `border.color` | Outline inside each rectangle, e.g. to separate adjacent states |
-| `hoverColor` | Fill of the hovered rectangle |
+| `hoverColor` | Fill of the hovered rectangle; unset by default, which draws no highlight |
 | [`hoveredIndex`][hovered-index], `rectangleAt()` | The rectangle under the mouse pointer and its bounds, for tooltips |
 
 A state timeline puts one lane per row, colored by category:
@@ -2399,7 +2407,9 @@ storage, so indices are stable.
 ## Hover
 
 `hoveredIndex` is the index of the valid point nearest to the mouse pointer
-within `hoverRadius` pixels, or `-1`. Combine it with `pointAt()`, `valueAt()`,
+within `hoverRadius` pixels (default 6) of its marker, or `-1`. Set `hoverColor`
+to draw the hovered point in that color, over `color` and the colormap; it is
+unset by default, which draws no highlight. Combine it with `pointAt()`, `valueAt()`,
 and a `QAccelPlot.DataAnchor` to show a tooltip:
 
 ```qml
@@ -2870,7 +2880,8 @@ QAccelPlot.BarSeries {
 
 `hoveredIndex` is the bar under the mouse pointer, or -1. `barAt(index)`
 returns its `position`, `value`, `category`, and `categoryName`; a ranged bar has `from` and
-`to` instead of `position`. Set `hoverColor` to highlight it.
+`to` instead of `position`. Set `hoverColor` to highlight it; it is unset by
+default, which draws no highlight.
 `minimumWidth` also widens the hover area.
 
 ## Animate data changes
