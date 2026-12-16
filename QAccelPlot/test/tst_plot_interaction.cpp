@@ -20,6 +20,7 @@
 #include <QtTest/QtTest>
 
 #include <cmath>
+#include <limits>
 #include <memory>
 
 namespace {
@@ -142,6 +143,7 @@ private slots:
     void wheelOutOnLogAxis_keepsAUsableViewport();
     void zoomScaleFactor_extremesStillZoom_data();
     void zoomScaleFactor_extremesStillZoom();
+    void zoomScaleFactor_nanIsIgnored();
     void dragInPlotArea_pansAllAxes();
     void dragOnLogAxis_pansInLogSpace();
     void wheel_updatesEachViewportOnce();
@@ -374,6 +376,24 @@ void TestPlotInteraction::zoomScaleFactor_extremesStillZoom()
     wheel(plot, plot.plotRect().center(), kWheelStep);
 
     QCOMPARE_NEAR(xAxis->viewportMax() - xAxis->viewportMin(), expectedRange);
+}
+
+void TestPlotInteraction::zoomScaleFactor_nanIsIgnored()
+{
+    auto plot = TestablePlot{};
+    plot.setSize({300.0, 200.0});
+    auto* xAxis = new QAccelPlot::Axis{&plot};
+    plot.setXAxis(xAxis);
+    setViewport(xAxis, 0.0, 100.0);
+    auto spy = QSignalSpy{xAxis, &QAccelPlot::Axis::zoomScaleFactorChanged};
+
+    xAxis->setZoomScaleFactor(std::numeric_limits<double>::quiet_NaN());
+
+    QCOMPARE(xAxis->zoomScaleFactor(), 0.9);
+    QCOMPARE(spy.count(), 0);
+    // The default factor of 0.9 still multiplies the range on a zoom-in step.
+    wheel(plot, plot.plotRect().center(), kWheelStep);
+    QCOMPARE_NEAR(xAxis->viewportMax() - xAxis->viewportMin(), 90.0);
 }
 
 void TestPlotInteraction::dragInPlotArea_pansAllAxes()
