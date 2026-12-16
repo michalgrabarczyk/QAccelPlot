@@ -1804,10 +1804,10 @@ the resolved value range:</p>
   gestures set the colormap's <code>min</code> and <code>max</code>, so leave both unbound.</li>
 </ul>
 <h2 id="stream-point-data">Stream point data<a class="headerlink" href="#stream-point-data" title="Permanent link">&para;</a></h2>
-<p>From a worker thread, hand over complete frames with <code>postData()</code>, which
-moves the buffers:</p>
+<p>From a worker thread, hand over complete frames with <code>postDataF()</code>, or
+<code>postData()</code> for doubles, which moves the buffers:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1">// Worker thread</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">cloud</span><span class="o">-&gt;</span><span class="n">postData</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">xy</span><span class="p">),</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">values</span><span class="p">),</span><span class="w"> </span><span class="n">pointCount</span><span class="p">);</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">cloud</span><span class="o">-&gt;</span><span class="n">postDataF</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">xy</span><span class="p">),</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">values</span><span class="p">),</span><span class="w"> </span><span class="n">pointCount</span><span class="p">);</span>
 </code></pre></div>
 <p>Post no faster than frames are presented; see
 <a href="../background-data/">Background data production</a>.</p>

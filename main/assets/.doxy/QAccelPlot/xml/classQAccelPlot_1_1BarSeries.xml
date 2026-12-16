@@ -291,7 +291,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="431" column="21" bodyfile="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" bodystart="431" bodyend="431"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="432" column="21" bodyfile="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" bodystart="432" bodyend="432"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1BarSeries_1a45cbb6a9dee2202cdf2e10ccd3f67cac" prot="private" static="no" mutable="no">
         <type>qreal</type>
@@ -306,7 +306,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="432" column="11" bodyfile="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" bodystart="432" bodyend="432"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="433" column="11" bodyfile="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" bodystart="433" bodyend="433"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1BarSeries_1a5598154ccb6d5db8bd86d26f2f4e93a2" prot="private" static="no" mutable="no">
         <type>qreal</type>
@@ -321,7 +321,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="433" column="11" bodyfile="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" bodystart="433" bodyend="433"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="434" column="11" bodyfile="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" bodystart="434" bodyend="434"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1BarSeries_1abf50c4a1930c81bf46840371bfa723b6" prot="private" static="no" mutable="no">
         <type>qreal</type>
@@ -336,7 +336,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="434" column="11" bodyfile="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" bodystart="434" bodyend="434"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="435" column="11" bodyfile="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" bodystart="435" bodyend="435"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1BarSeries_1a260bdc1e0a37dbf96e05e81358824b14" prot="private" static="no" mutable="no">
         <type>qreal</type>
@@ -351,7 +351,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="435" column="11" bodyfile="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" bodystart="435" bodyend="435"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="436" column="11" bodyfile="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" bodystart="436" bodyend="436"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1BarSeries_1aec3ca2366e2a0c1897b765abc96a3b2b" prot="private" static="no" mutable="no">
         <type>QColor</type>
@@ -365,7 +365,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="436" column="12" bodyfile="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" bodystart="436" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="437" column="12" bodyfile="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" bodystart="437" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1BarSeries_1a5cf81d1f1263af6503bf7f42ff2b3b11" prot="private" static="no" mutable="no">
         <type>std::unique_ptr&lt; <ref refid="classQAccelPlot_1_1Internal_1_1CategoryList" kindref="compound">Internal::CategoryList</ref> &gt;</type>
@@ -379,7 +379,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="437" column="21" bodyfile="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" bodystart="437" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="438" column="21" bodyfile="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" bodystart="438" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1BarSeries_1a9666d7aee12c710b787220b9c119e0c3" prot="private" static="no" mutable="no">
         <type><ref refid="classQAccelPlot_1_1BarSeries_1a38d41b31564b97fbce19301120330a64" kindref="member">ColorSource</ref></type>
@@ -394,7 +394,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="438" column="17" bodyfile="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" bodystart="438" bodyend="438"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="439" column="17" bodyfile="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" bodystart="439" bodyend="439"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1BarSeries_1ac8922ef9a7afa12e7b3e025b7eb30dfe" prot="private" static="no" mutable="no">
         <type><ref refid="classQAccelPlot_1_1Border" kindref="compound">Border</ref> *</type>
@@ -409,7 +409,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="439" column="12" bodyfile="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" bodystart="439" bodyend="439"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="440" column="12" bodyfile="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" bodystart="440" bodyend="440"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1BarSeries_1a3ed90cb99cb820f2d9bafc6720d92001" prot="private" static="no" mutable="no">
         <type>QColor</type>
@@ -423,7 +423,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="440" column="12" bodyfile="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" bodystart="440" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="441" column="12" bodyfile="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" bodystart="441" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1BarSeries_1a146e6150c522b94f1718b8cf18dd2cf2" prot="private" static="no" mutable="no">
         <type>int</type>
@@ -438,7 +438,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="441" column="9" bodyfile="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" bodystart="441" bodyend="441"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="442" column="9" bodyfile="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" bodystart="442" bodyend="442"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1BarSeries_1ab4543c3cb209771760905822a3ef6136" prot="private" static="no" mutable="no">
         <type>std::unique_ptr&lt; <ref refid="classQAccelPlot_1_1TransitionRunner" kindref="compound">TransitionRunner</ref> &gt;</type>
@@ -452,7 +452,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="442" column="21" bodyfile="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" bodystart="442" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="443" column="21" bodyfile="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" bodystart="443" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1BarSeries_1a88858025dbc0b5bbf25161c35b093c36" prot="private" static="no" mutable="no">
         <type>std::vector&lt; int &gt;</type>
@@ -466,7 +466,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="445" column="17" bodyfile="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" bodystart="445" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="446" column="17" bodyfile="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" bodystart="446" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1BarSeries_1adcf5fb5cd7c79b12ca43138e63c223f2" prot="private" static="no" mutable="no">
         <type>std::vector&lt; bool &gt;</type>
@@ -480,7 +480,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="447" column="17" bodyfile="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" bodystart="447" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="448" column="17" bodyfile="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" bodystart="448" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1BarSeries_1a790ba56862896119bc42502ed7eb2dfd" prot="private" static="no" mutable="no">
         <type>std::vector&lt; double &gt;</type>
@@ -494,7 +494,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="449" column="17" bodyfile="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" bodystart="449" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="450" column="17" bodyfile="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" bodystart="450" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1BarSeries_1a28f7316a65638f3f1203e3f646a1f9be" prot="private" static="no" mutable="no">
         <type>std::uint64_t</type>
@@ -509,7 +509,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="451" column="19" bodyfile="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" bodystart="451" bodyend="451"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="452" column="19" bodyfile="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" bodystart="452" bodyend="452"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1BarSeries_1a30c15425f82ff326594d53725fd56ef7" prot="private" static="no" mutable="no">
         <type>std::unique_ptr&lt; <ref refid="classQAccelPlot_1_1Internal_1_1RectVertexCache" kindref="compound">Internal::RectVertexCache</ref> &gt;</type>
@@ -523,7 +523,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="453" column="21" bodyfile="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" bodystart="453" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="454" column="21" bodyfile="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" bodystart="454" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1BarSeries_1abebf99c32189e63d23a9e1079f661e9f" prot="private" static="no" mutable="no">
         <type>bool</type>
@@ -538,7 +538,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="455" column="10" bodyfile="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" bodystart="455" bodyend="455"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="456" column="10" bodyfile="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" bodystart="456" bodyend="456"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1BarSeries_1a170b8ba59db0a03ad0bc4bfa23564942" prot="private" static="no" mutable="yes">
         <type>std::vector&lt; double &gt;</type>
@@ -552,7 +552,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="457" column="25" bodyfile="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" bodystart="457" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="458" column="25" bodyfile="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" bodystart="458" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1BarSeries_1af4f1f26daf31caa0cdcc29985993f8fd" prot="private" static="no" mutable="yes">
         <type><ref refid="classQAccelPlot_1_1SpatialGrid" kindref="compound">SpatialGrid</ref></type>
@@ -566,7 +566,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="458" column="25" bodyfile="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" bodystart="458" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="459" column="25" bodyfile="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" bodystart="459" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1BarSeries_1ad68d068fb25e23f4fcf42d46a6de1feb" prot="private" static="no" mutable="yes">
         <type>bool</type>
@@ -581,7 +581,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="459" column="18" bodyfile="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" bodystart="459" bodyend="459"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="460" column="18" bodyfile="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" bodystart="460" bodyend="460"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -1218,14 +1218,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="245" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="246" column="10"/>
       </memberdef>
-      <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1a7d87a4f60adc6511cde30e4fe9161bd6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1aeaa76746feb8314d4a65f9773a48fdcb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
-        <definition>void QAccelPlot::BarSeries::postData</definition>
+        <definition>void QAccelPlot::BarSeries::postDataF</definition>
         <argsstring>(std::vector&lt; float &gt; &amp;&amp;data, std::vector&lt; int &gt; &amp;&amp;categories, int barCount)</argsstring>
-        <name>postData</name>
-        <qualifiedname>QAccelPlot::BarSeries::postData</qualifiedname>
+        <name>postDataF</name>
+        <qualifiedname>QAccelPlot::BarSeries::postDataF</qualifiedname>
         <param>
           <type>std::vector&lt; float &gt; &amp;&amp;</type>
           <declname>data</declname>
@@ -1245,7 +1245,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="248" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="249" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1a1635826f800ddc65da095e03a72c1e20" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1268,7 +1268,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="251" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="252" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1a0463fed8c1c0ba5cbecac108018d03c2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1295,7 +1295,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="253" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="254" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1a1d918989e80e29b968f4680f811f419a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1318,7 +1318,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="255" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="256" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1a1128846c139b4bf98785326558985dad" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>Q_INVOKABLE void</type>
@@ -1334,7 +1334,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="258" column="22"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="259" column="22"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1aa8a1354da5e51022c4e9cb2d3d7155df" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>std::optional&lt; <ref refid="structQAccelPlot_1_1LegendEntry" kindref="compound">LegendEntry</ref> &gt;</type>
@@ -1350,7 +1350,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="260" column="19"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="261" column="19"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1ae40e81143ba79022b92c6b235d629386" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>QList&lt; <ref refid="structQAccelPlot_1_1LegendEntry" kindref="compound">LegendEntry</ref> &gt;</type>
@@ -1366,7 +1366,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="262" column="11"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="263" column="11"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1aba18113da6e2726d357ce321170bd29d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>Q_INVOKABLE void</type>
@@ -1386,7 +1386,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="268" column="22"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="269" column="22"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1a50b913d33661eeca6c7485d2136f9e3a" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>Q_INVOKABLE QVariantMap</type>
@@ -1406,7 +1406,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="274" column="29"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="275" column="29"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1a3817903f4ad2624e51bd623f29fe862e" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>int</type>
@@ -1425,7 +1425,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="277" column="9"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="278" column="9"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1a2d621c5b0435cb54b65f68601208f95b" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -1445,7 +1445,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="281" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="282" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1acbf8fb06d9d8ca2a5ab3a0c4e060a4b4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1470,12 +1470,12 @@
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="240" column="5"/>
       </memberdef>
-      <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1aad3e05b7da4d8c16ca53819017e7b6e0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1aac24dff55d5f386498e043bbaa4af4e5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
-        <definition>void QAccelPlot::PlotSeries::postData</definition>
+        <definition>void QAccelPlot::PlotSeries::postDataF</definition>
         <argsstring>(std::vector&lt; float &gt; &amp;&amp;data, int count)</argsstring>
-        <name>postData</name>
-        <qualifiedname>QAccelPlot::BarSeries::postData</qualifiedname>
+        <name>postDataF</name>
+        <qualifiedname>QAccelPlot::BarSeries::postDataF</qualifiedname>
         <param>
           <type>std::vector&lt; float &gt; &amp;&amp;</type>
           <declname>data</declname>
@@ -1491,7 +1491,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="240" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="241" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1a5615889cceabfee35f5e3e2dbd25f455" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1515,7 +1515,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="241" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="242" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1af143a846c63372800995a0bd4f058598" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1538,7 +1538,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="241" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="242" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1a683165ce25c4f4a2f0cf3a36852c3721" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1565,7 +1565,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="241" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="242" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1ad10aa7307918305c127eb0b98c962484" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1592,7 +1592,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="241" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="242" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1aa3475ca31d506b1b1c28ea586d61402e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1615,7 +1615,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="242" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="243" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1a1180d75ce402fbf92fd7d95a4d0acda4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1638,7 +1638,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="242" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="243" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1ab0d977683b1b06807842ade3c6011a3a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1665,7 +1665,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="242" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="243" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1a795dc3374e83da98b6a471bb55f51fbd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1692,7 +1692,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="242" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="243" column="5"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="signal">
@@ -1709,7 +1709,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="285" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="286" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1BarSeries_1a00cbe22c385822442bb844d143b464bc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1724,7 +1724,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="287" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="288" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1BarSeries_1a4256e22e1b71d9691f15eeb21d2cadb7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1739,7 +1739,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="289" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="290" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1BarSeries_1acf1f15d2de24433d3f75309d25cc0bc6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1754,7 +1754,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="291" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="292" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1BarSeries_1a7a8a18465a75203a16031c3256aa0697" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1769,7 +1769,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="293" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="294" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1BarSeries_1ab3ed4146c06f60dfce6e8f6843f43401" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1784,7 +1784,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="295" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="296" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1BarSeries_1a1545c1451f2f1ba4ad0e8b5aa382c5e2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1799,7 +1799,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="297" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="298" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1BarSeries_1a1d7b09e8291b682dd4b2203b5428b145" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1814,7 +1814,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="299" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="300" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1BarSeries_1a081d50587420ec37880e74e6e60ff106" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1829,7 +1829,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="301" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="302" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1BarSeries_1a84132c056e8b071d8a287e080debb02d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1844,7 +1844,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="303" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="304" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1BarSeries_1a62c69fece166c1f6144a520258d221e9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1859,7 +1859,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="305" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="306" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1BarSeries_1a6c4ead19d2fe854396d439ed2d455b1e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1874,7 +1874,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="307" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="308" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1BarSeries_1a1f6e94225f0428888bf55003e9107596" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1889,7 +1889,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="309" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="310" column="10"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="protected-func">
@@ -1912,7 +1912,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="312" column="13"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="313" column="13"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1ae7b6d208449e96807c0930f6a09c7244" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>bool</type>
@@ -1928,7 +1928,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="314" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="315" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1a41760a88ec011ddbace58769612b4581" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type><ref refid="structQAccelPlot_1_1InspectionRecord" kindref="compound">InspectionRecord</ref></type>
@@ -1948,7 +1948,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="316" column="22"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="317" column="22"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1acdcb1b36417bdd1ad09f97ecbd8739e5" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type><ref refid="structQAccelPlot_1_1InspectionRecord" kindref="compound">InspectionRecord</ref></type>
@@ -1968,7 +1968,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="318" column="22"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="319" column="22"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1a66aecd184b51fcdb983c10a2f2912be9" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1986,7 +1986,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="319" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="320" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1aa2aaf30b77884e671be1f2b131a67edc" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2004,7 +2004,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="320" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="321" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1a58f2d2bb5451bec9e68ae71c9f7b3bae" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2022,7 +2022,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="321" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="322" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1a980bc148bc354c668080a9e393af6e71" prot="protected" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
@@ -2042,7 +2042,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="323" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="324" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1a954bf36c0c83407c340fdea1f9833fbc" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>int</type>
@@ -2058,7 +2058,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="325" column="9"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="326" column="9"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1a5b5f325f5916fac62618e816fa997f2e" prot="protected" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
@@ -2074,7 +2074,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="327" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="328" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1a735bbac8ac544d6cf2ba582ccf376bcb" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type><ref refid="structQAccelPlot_1_1PlotSeries_1_1DataRanges" kindref="compound">DataRanges</ref></type>
@@ -2091,7 +2091,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="328" column="16"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="329" column="16"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1ac2dbba8e9ee7ab208fabf1966213e3d1" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type><ref refid="structQAccelPlot_1_1DataPointStore_1_1Ranges" kindref="compound">DataPointStore::Ranges</ref></type>
@@ -2111,7 +2111,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="330" column="28"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="331" column="28"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1a5d395ec9c2c75674189e2a5b4c286e63" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>bool</type>
@@ -2131,7 +2131,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="332" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="333" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1a009a971558b9d8ef7b12b64a141c54c8" prot="protected" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
@@ -2151,7 +2151,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="334" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="335" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1a5e3a2d05c751f4ac3cd7ba34bdea8095" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>void</type>
@@ -2172,7 +2172,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="338" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="339" column="10"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -2192,7 +2192,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="358" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="359" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1a728916acf404b474323b164dacb881df" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2218,7 +2218,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="360" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="361" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1a7f086ee94bd85f7719b96d974329ae10" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2240,7 +2240,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="362" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="363" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1a1b56dc06ba4b62a26f77efa99e459c51" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2254,7 +2254,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="363" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="364" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1a7627491b0ee8668dc126d41553333831" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -2285,7 +2285,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="364" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="365" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1ad2b1027f07f78b96a4025932759218f0" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2303,7 +2303,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="366" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="367" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1a147437cf57f2cc2ed716a98be7912924" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2334,7 +2334,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="367" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="368" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1aff372629f738b1134943cbeac5c5da0c" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2365,7 +2365,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="368" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="369" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1a758db22cca132b1201b9700419cb9471" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -2387,7 +2387,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="370" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="371" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1ae8a39ae8c782dae9294fa7a7c379e4bb" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2426,7 +2426,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="372" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="373" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1ab5861258587b1a16339cd6bef44082c5" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2452,7 +2452,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="373" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="374" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1a0e4f957e4342f31a3f3f630117dbfcbb" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2478,7 +2478,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="375" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="376" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1a45031cdcc810457dfb92c6b18a9154ac" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2500,7 +2500,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="376" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="377" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1a254e47df8bc852e9b3755c15d94e9545" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -2514,7 +2514,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="378" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="379" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1ab35aa6e4825de754407021c4f9cc8c7e" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; double &gt;</type>
@@ -2528,7 +2528,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="380" column="17"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="381" column="17"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1ad949903a40da4a03fadc738884593324" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>Bars</type>
@@ -2542,7 +2542,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="382" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="383" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1a28b35344c35273e490c01b033b1b9a77" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>int</type>
@@ -2556,7 +2556,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="383" column="9"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="384" column="9"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1a2d0b7d92764f0a9d82efee4f92c252d7" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>const std::vector&lt; int &gt; &amp;</type>
@@ -2570,7 +2570,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="384" column="23"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="385" column="23"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1a1b93cb56889272165df61f6ba7395d63" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::optional&lt; int &gt;</type>
@@ -2588,7 +2588,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="386" column="19"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="387" column="19"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1a2f29d8a6304f00341e3f651f44fede14" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; int &gt;</type>
@@ -2610,7 +2610,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="389" column="17"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="390" column="17"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1af298621a3790c5c03eb4e79c474a2b2d" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; bool &gt;</type>
@@ -2636,7 +2636,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="391" column="17"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="392" column="17"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1a2a8dac36b746c4b94a60ce7cfce3c97f" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2662,7 +2662,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="393" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="394" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1aca9f00e39626a7b7b7c9594090141380" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2680,7 +2680,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="395" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="396" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1a777d153ca06a63642a6f94c4cd4c713d" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2694,7 +2694,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="396" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="397" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1a479ef603a480d40944555b88da780b98" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2708,7 +2708,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="398" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="399" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1a2daf9209b06e71d24af3ebc6cb5a4267" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2722,7 +2722,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="400" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="401" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1aecd79de28f9c70c9aa7d5370501a44db" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2736,7 +2736,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="402" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="403" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1a319c0fd64cb9b76f908d77ac24b5abc0" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -2750,7 +2750,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="403" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="404" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1a53afa58ab0482ef2fd29b0b599fecfaa" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>int</type>
@@ -2764,7 +2764,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="405" column="9"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="406" column="9"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1ad8d17e509e6ad8ee017e091448604635" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>double</type>
@@ -2786,7 +2786,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="407" column="12"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="408" column="12"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1a025627324c1eba5a9e6871e771272e7c" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>double</type>
@@ -2804,7 +2804,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="408" column="12"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="409" column="12"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1a5ff2b6cc1189c653bffa5b43b3acb8d3" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::array&lt; double, 2 &gt;</type>
@@ -2822,7 +2822,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="410" column="16"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="411" column="16"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1ae25d406b21746e24e33992f69ead69cc" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::array&lt; double, 4 &gt;</type>
@@ -2840,7 +2840,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="412" column="16"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="413" column="16"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1a133f70d1cddae6e1bce06b52e1ca3775" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -2854,7 +2854,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="413" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="414" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1a6654456525bd5e0b6595cb78f5bd6a1e" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>QColor</type>
@@ -2872,7 +2872,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="414" column="12"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="415" column="12"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1a95c2e050bccb016b0a1fc5b38eebddc1" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -2894,7 +2894,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="416" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="417" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1a3cac581398609e2438dfec724e185afc" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2912,7 +2912,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="417" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="418" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1a28284e00725a1beb6c6bf29e3250d184" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>QSGNode *</type>
@@ -2930,7 +2930,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="418" column="13"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="419" column="13"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1afb1896ce1ebcb0f006313380559b8e8f" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2952,7 +2952,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="420" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="421" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1aeed9c88d9c13dbfb7fad8e038b4f992f" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2974,7 +2974,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="422" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="423" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1af81a600787f2128bc0ece4042ded31d4" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -2988,7 +2988,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="424" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="425" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1ac3d0dbb455ca54bd44f034cd8fb93191" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -3002,7 +3002,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="425" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="426" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1a3aeb60e0e6308bffb1c1115bf42fb4a2" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -3020,7 +3020,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="427" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="428" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1aa1f3642eaffb73c6e0af5ba96e4b932b" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>BarRanges</type>
@@ -3046,7 +3046,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="429" column="15"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="430" column="15"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -3121,7 +3121,7 @@
         <label>QQuickItem</label>
       </node>
     </collaborationgraph>
-    <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="96" column="1" bodyfile="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" bodystart="96" bodyend="460"/>
+    <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="96" column="1" bodyfile="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" bodystart="96" bodyend="461"/>
     <listofallmembers>
       <member refid="classQAccelPlot_1_1BarSeries_1a777d153ca06a63642a6f94c4cd4c713d" prot="private" virt="non-virtual"><scope>QAccelPlot::BarSeries</scope><name>advanceTransition</name></member>
       <member refid="classQAccelPlot_1_1BarSeries_1a758db22cca132b1201b9700419cb9471" prot="private" virt="non-virtual"><scope>QAccelPlot::BarSeries</scope><name>animatesBars</name></member>
@@ -3285,9 +3285,9 @@
       <member refid="classQAccelPlot_1_1PlotSeries_1a9bc3829157d222d0382bca8fd0025c54" prot="protected" virt="virtual"><scope>QAccelPlot::BarSeries</scope><name>positionInspectionSupported</name></member>
       <member refid="classQAccelPlot_1_1BarSeries_1a5ff2b6cc1189c653bffa5b43b3acb8d3" prot="private" virt="non-virtual"><scope>QAccelPlot::BarSeries</scope><name>positionSpan</name></member>
       <member refid="classQAccelPlot_1_1BarSeries_1ae2f29dae679cc3b13f9a22fbe50212aa" prot="public" virt="non-virtual"><scope>QAccelPlot::BarSeries</scope><name>postData</name></member>
-      <member refid="classQAccelPlot_1_1BarSeries_1a7d87a4f60adc6511cde30e4fe9161bd6" prot="public" virt="non-virtual"><scope>QAccelPlot::BarSeries</scope><name>postData</name></member>
       <member refid="classQAccelPlot_1_1BarSeries_1acbf8fb06d9d8ca2a5ab3a0c4e060a4b4" prot="public" virt="non-virtual"><scope>QAccelPlot::BarSeries</scope><name>postData</name></member>
-      <member refid="classQAccelPlot_1_1BarSeries_1aad3e05b7da4d8c16ca53819017e7b6e0" prot="public" virt="non-virtual"><scope>QAccelPlot::BarSeries</scope><name>postData</name></member>
+      <member refid="classQAccelPlot_1_1BarSeries_1aeaa76746feb8314d4a65f9773a48fdcb" prot="public" virt="non-virtual"><scope>QAccelPlot::BarSeries</scope><name>postDataF</name></member>
+      <member refid="classQAccelPlot_1_1BarSeries_1aac24dff55d5f386498e043bbaa4af4e5" prot="public" virt="non-virtual"><scope>QAccelPlot::BarSeries</scope><name>postDataF</name></member>
       <member refid="classQAccelPlot_1_1BarSeries_1a1d918989e80e29b968f4680f811f419a" prot="public" virt="non-virtual"><scope>QAccelPlot::BarSeries</scope><name>postRangedData</name></member>
       <member refid="classQAccelPlot_1_1BarSeries_1ae7b6d208449e96807c0930f6a09c7244" prot="protected" virt="virtual"><scope>QAccelPlot::BarSeries</scope><name>recordInspectionSupported</name></member>
       <member refid="classQAccelPlot_1_1BarSeries_1a28284e00725a1beb6c6bf29e3250d184" prot="private" virt="non-virtual"><scope>QAccelPlot::BarSeries</scope><name>releaseNode</name></member>

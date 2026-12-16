@@ -156,7 +156,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="258" column="12" bodyfile="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" bodystart="258" bodyend="258"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="259" column="12" bodyfile="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" bodystart="259" bodyend="259"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1PointCloud_1a822d60e46036546f1f90c8569ab93858" prot="private" static="no" mutable="no">
         <type><ref refid="classQAccelPlot_1_1SeriesMarker" kindref="compound">SeriesMarker</ref> *</type>
@@ -171,7 +171,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="259" column="18" bodyfile="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" bodystart="259" bodyend="259"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="260" column="18" bodyfile="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" bodystart="260" bodyend="260"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1PointCloud_1aa0f835b2844f13994753d6a5490be044" prot="private" static="no" mutable="no">
         <type>qreal</type>
@@ -186,7 +186,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="260" column="11" bodyfile="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" bodystart="260" bodyend="260"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="261" column="11" bodyfile="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" bodystart="261" bodyend="261"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1PointCloud_1a0b42684ec23bb720e245c2e225e6d643" prot="private" static="no" mutable="no">
         <type>qreal</type>
@@ -201,7 +201,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="261" column="11" bodyfile="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" bodystart="261" bodyend="261"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="262" column="11" bodyfile="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" bodystart="262" bodyend="262"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1PointCloud_1ae675afc6f71e938d1b857f62b9705d0b" prot="private" static="no" mutable="no">
         <type>int</type>
@@ -216,7 +216,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="262" column="9" bodyfile="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" bodystart="262" bodyend="262"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="263" column="9" bodyfile="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" bodystart="263" bodyend="263"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1PointCloud_1a88fdaeb6803ae6065e81b8efb0d251dc" prot="private" static="no" mutable="no">
         <type>std::unique_ptr&lt; <ref refid="classQAccelPlot_1_1TransitionRunner" kindref="compound">TransitionRunner</ref> &gt;</type>
@@ -230,7 +230,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="263" column="21" bodyfile="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" bodystart="263" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="264" column="21" bodyfile="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" bodystart="264" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1PointCloud_1a94a62a9ebc787f1d8b3fa1c78e95a669" prot="private" static="no" mutable="no">
         <type>std::vector&lt; double &gt;</type>
@@ -244,7 +244,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="265" column="17" bodyfile="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" bodystart="265" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="266" column="17" bodyfile="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" bodystart="266" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1PointCloud_1a08576e864dd31f3b8b680d046a26a8ce" prot="private" static="no" mutable="no">
         <type>std::uint64_t</type>
@@ -259,7 +259,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="268" column="19" bodyfile="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" bodystart="268" bodyend="268"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="269" column="19" bodyfile="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" bodystart="269" bodyend="269"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1PointCloud_1a42499fdd03596b6179c6605b18429408" prot="private" static="no" mutable="yes">
         <type><ref refid="classQAccelPlot_1_1PointSpatialIndex" kindref="compound">PointSpatialIndex</ref></type>
@@ -273,7 +273,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="270" column="31" bodyfile="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" bodystart="270" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="271" column="31" bodyfile="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" bodystart="271" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1PointCloud_1a1c81fe4e4bbacf7ef2a726bd877a1595" prot="private" static="no" mutable="yes">
         <type>bool</type>
@@ -288,7 +288,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="271" column="18" bodyfile="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" bodystart="271" bodyend="271"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="272" column="18" bodyfile="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" bodystart="272" bodyend="272"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1PointCloud_1a1aceacac5898df34fc7a6526e6452b04" prot="private" static="no" mutable="yes">
         <type>std::uint64_t</type>
@@ -303,7 +303,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="273" column="27" bodyfile="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" bodystart="273" bodyend="273"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="274" column="27" bodyfile="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" bodystart="274" bodyend="274"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1PointCloud_1aea57bda0aacc8688a186a31dc7cc9e86" prot="private" static="no" mutable="no">
         <type>std::unique_ptr&lt; <ref refid="classQAccelPlot_1_1Internal_1_1HoverIndexBudget" kindref="compound">Internal::HoverIndexBudget</ref> &gt;</type>
@@ -317,7 +317,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="274" column="21" bodyfile="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" bodystart="274" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="275" column="21" bodyfile="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" bodystart="275" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1PointCloud_1ad1049b66d981e9ad4f5191843148e964" prot="private" static="no" mutable="yes">
         <type>std::optional&lt; HoverQuery &gt;</type>
@@ -331,7 +331,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="277" column="27" bodyfile="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" bodystart="277" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="278" column="27" bodyfile="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" bodystart="278" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1PointCloud_1a3e818cfa638e1233cdc795f6b33acf7d" prot="private" static="no" mutable="yes">
         <type>int</type>
@@ -346,7 +346,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="278" column="17" bodyfile="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" bodystart="278" bodyend="278"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="279" column="17" bodyfile="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" bodystart="279" bodyend="279"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -776,14 +776,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="154" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="155" column="10"/>
       </memberdef>
-      <memberdef kind="function" id="classQAccelPlot_1_1PointCloud_1a7edd7b0179cbbaa27c9ecadaa5d87390" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classQAccelPlot_1_1PointCloud_1a68f974aebf529a66d4d2ebfa6daca8b9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
-        <definition>void QAccelPlot::PointCloud::postData</definition>
+        <definition>void QAccelPlot::PointCloud::postDataF</definition>
         <argsstring>(std::vector&lt; float &gt; &amp;&amp;xyInterleaved, std::vector&lt; float &gt; &amp;&amp;values, int pointCount)</argsstring>
-        <name>postData</name>
-        <qualifiedname>QAccelPlot::PointCloud::postData</qualifiedname>
+        <name>postDataF</name>
+        <qualifiedname>QAccelPlot::PointCloud::postDataF</qualifiedname>
         <param>
           <type>std::vector&lt; float &gt; &amp;&amp;</type>
           <declname>xyInterleaved</declname>
@@ -803,7 +803,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="156" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="157" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1PointCloud_1aa5205181b8e2333a3ca4e633adb1c160" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>Q_INVOKABLE void</type>
@@ -819,7 +819,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="158" column="22"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="159" column="22"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1PointCloud_1a5aa655aa86c9f0b1059a677985bdbe75" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>std::optional&lt; <ref refid="structQAccelPlot_1_1LegendEntry" kindref="compound">LegendEntry</ref> &gt;</type>
@@ -835,7 +835,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="160" column="19"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="161" column="19"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1PointCloud_1a9117af696764fed41e8f19d0e38ab4e8" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>int</type>
@@ -854,7 +854,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="163" column="9"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="164" column="9"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1PointCloud_1a5e6f1b2626c2c168b597cd57c2e2ccac" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -874,7 +874,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="168" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="169" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1PointCloud_1acbf8fb06d9d8ca2a5ab3a0c4e060a4b4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -899,12 +899,12 @@
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="150" column="5"/>
       </memberdef>
-      <memberdef kind="function" id="classQAccelPlot_1_1PointCloud_1aad3e05b7da4d8c16ca53819017e7b6e0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classQAccelPlot_1_1PointCloud_1aac24dff55d5f386498e043bbaa4af4e5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
-        <definition>void QAccelPlot::PlotSeries::postData</definition>
+        <definition>void QAccelPlot::PlotSeries::postDataF</definition>
         <argsstring>(std::vector&lt; float &gt; &amp;&amp;data, int count)</argsstring>
-        <name>postData</name>
-        <qualifiedname>QAccelPlot::PointCloud::postData</qualifiedname>
+        <name>postDataF</name>
+        <qualifiedname>QAccelPlot::PointCloud::postDataF</qualifiedname>
         <param>
           <type>std::vector&lt; float &gt; &amp;&amp;</type>
           <declname>data</declname>
@@ -920,7 +920,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="150" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="151" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1PointCloud_1a5615889cceabfee35f5e3e2dbd25f455" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -944,7 +944,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="151" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="152" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1PointCloud_1af143a846c63372800995a0bd4f058598" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -967,7 +967,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="151" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="152" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1PointCloud_1a683165ce25c4f4a2f0cf3a36852c3721" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -994,7 +994,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="151" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="152" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1PointCloud_1ad10aa7307918305c127eb0b98c962484" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1021,7 +1021,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="151" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="152" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1PointCloud_1aa3475ca31d506b1b1c28ea586d61402e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1044,7 +1044,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="152" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="153" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1PointCloud_1a1180d75ce402fbf92fd7d95a4d0acda4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1067,7 +1067,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="152" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="153" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1PointCloud_1ab0d977683b1b06807842ade3c6011a3a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1094,7 +1094,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="152" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="153" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1PointCloud_1a795dc3374e83da98b6a471bb55f51fbd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1121,7 +1121,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="152" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="153" column="5"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="signal">
@@ -1138,7 +1138,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="172" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="173" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1PointCloud_1a540a55d471b9b1a858d90d5d1eccfbd2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1153,7 +1153,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="174" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="175" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1PointCloud_1aea50d23675849a6aa3025f8026488769" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1168,7 +1168,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="176" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="177" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1PointCloud_1a6c559b3bbfce37d903d3040747db3609" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1183,7 +1183,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="178" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="179" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1PointCloud_1aece527ac0ff9987799552ca6cb31c69d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1198,7 +1198,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="180" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="181" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1PointCloud_1a6611451f187fca05bf99d8ba15dbf91d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1213,7 +1213,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="182" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="183" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1PointCloud_1a76242f92d2aedf45d9226a8057b57644" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1228,7 +1228,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="184" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="185" column="10"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="protected-func">
@@ -1250,7 +1250,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="197" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="198" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1PointCloud_1aed53c65312b4b7e09789ccb7ab354f1f" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>bool</type>
@@ -1270,7 +1270,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="199" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="200" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1PointCloud_1a7c2ecabe80870f75863ba1705b4f82cb" prot="protected" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
@@ -1286,7 +1286,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="201" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="202" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1PointCloud_1ac39e9a2754413eb78712a70dd6859eec" prot="protected" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
@@ -1306,7 +1306,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="203" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="204" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1PointCloud_1a0ca1d71c53ac9eff996625d4d073d64b" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>void</type>
@@ -1326,7 +1326,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="205" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="206" column="10"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -1342,7 +1342,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="215" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="216" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1PointCloud_1a8158b3b0c19709dc6dbb029bef8bf15b" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -1364,7 +1364,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="216" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="217" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1PointCloud_1a7af7df3a7980fbc41c6eb28f6d47cd9c" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -1392,7 +1392,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="218" column="22"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="219" column="22"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1PointCloud_1a2fe50df8d683c596c10fdf82caf35907" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1418,7 +1418,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="219" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="220" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1PointCloud_1a0a47c01e38cc60394c1657320fa8edf6" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1444,7 +1444,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="220" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="221" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1PointCloud_1ae69297fbaf3cb71d681241abf377de1c" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1463,7 +1463,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="222" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="223" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1PointCloud_1a92742d9da9e925e2dc7394dc39356db9" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1481,7 +1481,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="223" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="224" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1PointCloud_1ad1aed60e9356e823c4dc5b4626c1b3db" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>int</type>
@@ -1496,7 +1496,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="225" column="9"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="226" column="9"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1PointCloud_1aa597feebf4c17132f12964685f18d025" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1510,7 +1510,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="226" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="227" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1PointCloud_1a7c8e358f879c91160d85c3a4e065262f" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -1529,7 +1529,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="228" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="229" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1PointCloud_1a4c23e0924b73e64c794dafdd40424a95" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>int</type>
@@ -1547,7 +1547,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="241" column="9"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="242" column="9"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1PointCloud_1a47fd360744f455eac9a9ad749171094c" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1566,7 +1566,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="243" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="244" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1PointCloud_1a249341c8502c6b43e6dfa1f1b0dc5f10" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; double &gt;</type>
@@ -1581,7 +1581,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="245" column="17"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="246" column="17"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1PointCloud_1a1ea83c3d9a4c723074c88acba0ca9d49" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>Points</type>
@@ -1596,7 +1596,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="247" column="12"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="248" column="12"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1PointCloud_1a60b2601d43310b5f7308afff0b72ed8b" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1615,7 +1615,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="249" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="250" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1PointCloud_1af138fcfdfd37fc45106a7be4b7dd28cd" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1629,7 +1629,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="250" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="251" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1PointCloud_1af823e9e45e31d1e44eba4e5212334770" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1644,7 +1644,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="252" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="253" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1PointCloud_1a0444634c59f1e2b8653e6ac8df408ea7" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1659,7 +1659,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="254" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="255" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1PointCloud_1a666c617e1b03b9473066098808a78d7d" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1674,7 +1674,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="256" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="257" column="10"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -1682,7 +1682,7 @@
     </briefdescription>
     <detaileddescription>
 <para>Every point is drawn as a GPU billboard with one of the marker shapes shared with <computeroutput><ref refid="classQAccelPlot_1_1LineCurve" kindref="compound">LineCurve</ref></computeroutput>. Points are colored uniformly with <computeroutput>color</computeroutput>, or by a per-point scalar value mapped through <computeroutput>colormap</computeroutput>. Points are colored uniformly while <computeroutput>colormap</computeroutput> is null or no values are stored.</para>
-<para>Positions and values are uploaded as a single data texture; the vertex buffer depends only on the point count, so updating a cloud of constant size is one texture upload per frame. Methods whose names end in <computeroutput>F</computeroutput> take interleaved float XY pairs <computeroutput>[x0, y0, x1, y1, …]</computeroutput> and an optional value vector with one float per point; the others take doubles for both, and keep them as doubles. <computeroutput><ref refid="classQAccelPlot_1_1PointCloud_1ac923485b66aa207b95ab790209f9fdc4" kindref="member">valueAt()</ref></computeroutput>, the value range, and inspection return the values as stored. <computeroutput><ref refid="classQAccelPlot_1_1PointCloud_1adef0521baf7a11b419480d2de39a576c" kindref="member">postData()</ref></computeroutput> may be called from any thread.</para>
+<para>Positions and values are uploaded as a single data texture; the vertex buffer depends only on the point count, so updating a cloud of constant size is one texture upload per frame. Methods whose names end in <computeroutput>F</computeroutput> take interleaved float XY pairs <computeroutput>[x0, y0, x1, y1, …]</computeroutput> and an optional value vector with one float per point; the others take doubles for both, and keep them as doubles. <computeroutput><ref refid="classQAccelPlot_1_1PointCloud_1ac923485b66aa207b95ab790209f9fdc4" kindref="member">valueAt()</ref></computeroutput>, the value range, and inspection return the values as stored. <computeroutput><ref refid="classQAccelPlot_1_1PointCloud_1adef0521baf7a11b419480d2de39a576c" kindref="member">postData()</ref></computeroutput> and <computeroutput><ref refid="classQAccelPlot_1_1PointCloud_1a68f974aebf529a66d4d2ebfa6daca8b9" kindref="member">postDataF()</ref></computeroutput> may be called from any thread.</para>
 <para><simplesect kind="par"><title>Invalid points</title><para>Non-finite coordinates, and non-positive coordinates on a logarithmic axis, are kept in storage so indices stay stable, but they are not drawn, not hit-tested, and do not contribute to data ranges. A point with a non-finite value, or a value at or below zero under <computeroutput><ref refid="classQAccelPlot_1_1Colormap_1a827094e553427880c4490e3ee7cd1687" kindref="member">Colormap::logScale</ref></computeroutput>, is drawn with the uniform <computeroutput>color</computeroutput> and does not count toward an unset bound of the value range.</para>
 </simplesect>
 <simplesect kind="par"><title>Transitions</title><para><computeroutput>enterTransition</computeroutput> animates added points, <computeroutput>updateTransition</computeroutput> kept points, and <computeroutput>exitTransition</computeroutput> removed points, matched by index; a staggered transition follows the point order, so sort the points to sweep across the plot. With a <computeroutput><ref refid="classQAccelPlot_1_1MorphTransition" kindref="compound">MorphTransition</ref></computeroutput>, kept points move to their new position, and their values, when the old and the new points both have them, change with them. <computeroutput>count</computeroutput>, <computeroutput><ref refid="classQAccelPlot_1_1PointCloud_1a10f02cf4c7a9680f49605850ba2c4d29" kindref="member">pointAt()</ref></computeroutput>, <computeroutput><ref refid="classQAccelPlot_1_1PointCloud_1ac923485b66aa207b95ab790209f9fdc4" kindref="member">valueAt()</ref></computeroutput>, the data and value ranges, and inspection use the new data from the start of the animation, while hover picks the points as drawn. While a transition is enabled, <computeroutput><ref refid="classQAccelPlot_1_1PointCloud_1ae3454b004bfd167b804a2b25ed64ba12" kindref="member">setValues()</ref></computeroutput> animates as well. Values are interpolated in double precision. Replacing, clearing, or cancelling a transition skips to the new data; <computeroutput><ref refid="classQAccelPlot_1_1PointCloud_1aa5205181b8e2333a3ca4e633adb1c160" kindref="member">clearData()</ref></computeroutput> runs the exit transition.</para>
@@ -1741,7 +1741,7 @@
         <label>QQuickItem</label>
       </node>
     </collaborationgraph>
-    <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="70" column="1" bodyfile="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" bodystart="70" bodyend="279"/>
+    <location file="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" line="70" column="1" bodyfile="QAccelPlot/src/QAccelPlot/series/PointCloud.hpp" bodystart="70" bodyend="280"/>
     <listofallmembers>
       <member refid="classQAccelPlot_1_1PointCloud_1af138fcfdfd37fc45106a7be4b7dd28cd" prot="private" virt="non-virtual"><scope>QAccelPlot::PointCloud</scope><name>advanceTransition</name></member>
       <member refid="classQAccelPlot_1_1PointCloud_1a47fd360744f455eac9a9ad749171094c" prot="private" virt="non-virtual"><scope>QAccelPlot::PointCloud</scope><name>animateValues</name></member>
@@ -1867,9 +1867,9 @@
       <member refid="classQAccelPlot_1_1PointCloud_1a9117af696764fed41e8f19d0e38ab4e8" prot="public" virt="non-virtual"><scope>QAccelPlot::PointCloud</scope><name>pointIndexAt</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a9bc3829157d222d0382bca8fd0025c54" prot="protected" virt="virtual"><scope>QAccelPlot::PointCloud</scope><name>positionInspectionSupported</name></member>
       <member refid="classQAccelPlot_1_1PointCloud_1adef0521baf7a11b419480d2de39a576c" prot="public" virt="non-virtual"><scope>QAccelPlot::PointCloud</scope><name>postData</name></member>
-      <member refid="classQAccelPlot_1_1PointCloud_1a7edd7b0179cbbaa27c9ecadaa5d87390" prot="public" virt="non-virtual"><scope>QAccelPlot::PointCloud</scope><name>postData</name></member>
       <member refid="classQAccelPlot_1_1PointCloud_1acbf8fb06d9d8ca2a5ab3a0c4e060a4b4" prot="public" virt="non-virtual"><scope>QAccelPlot::PointCloud</scope><name>postData</name></member>
-      <member refid="classQAccelPlot_1_1PointCloud_1aad3e05b7da4d8c16ca53819017e7b6e0" prot="public" virt="non-virtual"><scope>QAccelPlot::PointCloud</scope><name>postData</name></member>
+      <member refid="classQAccelPlot_1_1PointCloud_1a68f974aebf529a66d4d2ebfa6daca8b9" prot="public" virt="non-virtual"><scope>QAccelPlot::PointCloud</scope><name>postDataF</name></member>
+      <member refid="classQAccelPlot_1_1PointCloud_1aac24dff55d5f386498e043bbaa4af4e5" prot="public" virt="non-virtual"><scope>QAccelPlot::PointCloud</scope><name>postDataF</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a11565c208e7f6c2615d367e96b133fd9" prot="protected" virt="virtual"><scope>QAccelPlot::PointCloud</scope><name>recordInspectionSupported</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1af46b6cad22a7db687f5b6a93c960abd4" prot="protected" virt="non-virtual"><scope>QAccelPlot::PointCloud</scope><name>renderCapacity_</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a364c6bf8763a43b516412235e6f45b9c" prot="protected" virt="non-virtual"><scope>QAccelPlot::PointCloud</scope><name>replaceDataPoint</name></member>

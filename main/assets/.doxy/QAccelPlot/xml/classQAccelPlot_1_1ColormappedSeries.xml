@@ -505,7 +505,7 @@
       <member refid="classQAccelPlot_1_1PlotSeries_1a041d4bdadcfef0b798f785ec9c65d933" prot="protected" virt="non-virtual"><scope>QAccelPlot::ColormappedSeries</scope><name>PlotSeries</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a9bc3829157d222d0382bca8fd0025c54" prot="protected" virt="virtual"><scope>QAccelPlot::ColormappedSeries</scope><name>positionInspectionSupported</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1acbf8fb06d9d8ca2a5ab3a0c4e060a4b4" prot="public" virt="non-virtual"><scope>QAccelPlot::ColormappedSeries</scope><name>postData</name></member>
-      <member refid="classQAccelPlot_1_1PlotSeries_1aad3e05b7da4d8c16ca53819017e7b6e0" prot="public" virt="non-virtual"><scope>QAccelPlot::ColormappedSeries</scope><name>postData</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1aac24dff55d5f386498e043bbaa4af4e5" prot="public" virt="non-virtual"><scope>QAccelPlot::ColormappedSeries</scope><name>postDataF</name></member>
       <member refid="classQAccelPlot_1_1ColormappedSeries_1a5baa96f31f686200de96e9332964644e" prot="private" virt="non-virtual"><scope>QAccelPlot::ColormappedSeries</scope><name>reconnectColormapSignals</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a11565c208e7f6c2615d367e96b133fd9" prot="protected" virt="virtual"><scope>QAccelPlot::ColormappedSeries</scope><name>recordInspectionSupported</name></member>
       <member refid="classQAccelPlot_1_1ColormappedSeries_1aeec86dd53e118eed3c4cd35af66e5e7a" prot="private" virt="non-virtual"><scope>QAccelPlot::ColormappedSeries</scope><name>refreshColorStops</name></member>

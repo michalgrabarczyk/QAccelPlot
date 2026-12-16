@@ -2868,11 +2868,11 @@
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-postdata-12"><strong>postData</strong></a> (std::vector&lt; double &gt; &amp;&amp; data, int count) <br><em>Queues a moved double buffer for assignment on the series' thread.</em></td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-postdata"><strong>postData</strong></a> (std::vector&lt; double &gt; &amp;&amp; data, int count) <br><em>Queues a moved double buffer for assignment on the series' thread.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-postdata-22"><strong>postData</strong></a> (std::vector&lt; float &gt; &amp;&amp; data, int count) <br><em>Queues a moved float buffer for assignment on the series' thread.</em></td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-postdataf"><strong>postDataF</strong></a> (std::vector&lt; float &gt; &amp;&amp; data, int count) <br><em>Queues a moved float buffer for assignment on the series' thread.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
@@ -3267,7 +3267,7 @@
 </code></pre></div>
 <p>**
 **</p>
-<p><code>setValues()</code> replaces the values and the shape together. The <code>PlotSeries</code> setters take one value per cell and keep <code>columns</code>, so their count must be a multiple of it. <code>DataBounds</code> passed to them replace the grid edges as the data range until the values, the shape, or an edge next changes. Double input (<code>setValues()</code>, <code>postValues()</code>, <code>setData()</code>, and QML <code>setValues()</code>) is stored as doubles and read back exactly by <code>valueAt()</code>, <code>dataValueMin</code>, <code>dataValueMax</code>, and inspection. Float input (<code>setValuesF()</code>, <code>postValuesF()</code>, and <code>setDataF()</code>) is stored as floats. <code>postValues()</code>, <code>postValuesF()</code>, and <code>postData()</code> may be called from any thread.</p>
+<p><code>setValues()</code> replaces the values and the shape together. The <code>PlotSeries</code> setters take one value per cell and keep <code>columns</code>, so their count must be a multiple of it. <code>DataBounds</code> passed to them replace the grid edges as the data range until the values, the shape, or an edge next changes. Double input (<code>setValues()</code>, <code>postValues()</code>, <code>setData()</code>, and QML <code>setValues()</code>) is stored as doubles and read back exactly by <code>valueAt()</code>, <code>dataValueMin</code>, <code>dataValueMax</code>, and inspection. Float input (<code>setValuesF()</code>, <code>postValuesF()</code>, and <code>setDataF()</code>) is stored as floats. <code>postValues()</code>, <code>postValuesF()</code>, <code>postData()</code>, and <code>postDataF()</code> may be called from any thread.</p>
 <p>**
 **</p>
 <p>Double values map onto the colormap as split-precision values, a float high part plus a float low part, so cells that differ far below float resolution, such as <code>1e6 + k * 1e-3</code>, take different colors. A log-scale colormap maps the high parts only, at float precision.</p>

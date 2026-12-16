@@ -556,7 +556,7 @@
     <member refid="classQAccelPlot_1_1BarSeries_1a850995da2f053180fe531fbe1713f1c4" kind="function"><name>setData</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1ac6b32751ebc951223b081df889843199" kind="function"><name>setDataF</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1ae2f29dae679cc3b13f9a22fbe50212aa" kind="function"><name>postData</name></member>
-    <member refid="classQAccelPlot_1_1BarSeries_1a7d87a4f60adc6511cde30e4fe9161bd6" kind="function"><name>postData</name></member>
+    <member refid="classQAccelPlot_1_1BarSeries_1aeaa76746feb8314d4a65f9773a48fdcb" kind="function"><name>postDataF</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a1635826f800ddc65da095e03a72c1e20" kind="function"><name>setRangedData</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a0463fed8c1c0ba5cbecac108018d03c2" kind="function"><name>setRangedData</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a1d918989e80e29b968f4680f811f419a" kind="function"><name>postRangedData</name></member>
@@ -568,7 +568,7 @@
     <member refid="classQAccelPlot_1_1BarSeries_1a3817903f4ad2624e51bd623f29fe862e" kind="function"><name>barIndexAt</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a2d621c5b0435cb54b65f68601208f95b" kind="function"><name>contains</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1acbf8fb06d9d8ca2a5ab3a0c4e060a4b4" kind="function"><name>postData</name></member>
-    <member refid="classQAccelPlot_1_1BarSeries_1aad3e05b7da4d8c16ca53819017e7b6e0" kind="function"><name>postData</name></member>
+    <member refid="classQAccelPlot_1_1BarSeries_1aac24dff55d5f386498e043bbaa4af4e5" kind="function"><name>postDataF</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a5615889cceabfee35f5e3e2dbd25f455" kind="function"><name>setData</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1af143a846c63372800995a0bd4f058598" kind="function"><name>setData</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a683165ce25c4f4a2f0cf3a36852c3721" kind="function"><name>setData</name></member>
@@ -2039,9 +2039,9 @@
     <member refid="classQAccelPlot_1_1Histogram_1ae8d360e2feef940b010358bee6a7f8df" kind="function"><name>fromSamples</name></member>
     <member refid="classQAccelPlot_1_1Histogram_1a09bf6a6375bed21ec4d1a3421664e23b" kind="function"><name>fromSamples</name></member>
     <member refid="classQAccelPlot_1_1Histogram_1ac264a7c00b747d1cdc271f8255fd67ca" kind="function"><name>fromSamples</name></member>
-    <member refid="classQAccelPlot_1_1Histogram_1a361a3ae31cfa806488de8cf001814ad1" kind="function"><name>fromSamples</name></member>
-    <member refid="classQAccelPlot_1_1Histogram_1afe7975869b3ac2a2a2ce61363980f7c1" kind="function"><name>fromSamples</name></member>
-    <member refid="classQAccelPlot_1_1Histogram_1ad842a0aeee9feeb386adbf167c7385ad" kind="function"><name>fromSamples</name></member>
+    <member refid="classQAccelPlot_1_1Histogram_1ac28331f50fc18b04103b33b5a9ef9df6" kind="function"><name>fromSamplesF</name></member>
+    <member refid="classQAccelPlot_1_1Histogram_1adadd637620e6c839f1e82e24a453378f" kind="function"><name>fromSamplesF</name></member>
+    <member refid="classQAccelPlot_1_1Histogram_1a9a546b816a805b1a0696b0f1ee80d9c8" kind="function"><name>fromSamplesF</name></member>
     <member refid="classQAccelPlot_1_1Histogram_1ad795ba1054f2dc9eab2229de0b730158" kind="function"><name>fromCounts</name></member>
     <member refid="classQAccelPlot_1_1Histogram_1adeb5f9a99a18848f55df2b9087fe221e" kind="function"><name>linearEdges</name></member>
     <member refid="classQAccelPlot_1_1Histogram_1a0f9d4420b7a79480a2c3951933750d41" kind="function"><name>logEdges</name></member>
@@ -2501,7 +2501,7 @@
     <member refid="classQAccelPlot_1_1LineCurve_1ad6683a1132bd0eaae9a4c7cb7b07ae37" kind="function"><name>clearData</name></member>
     <member refid="classQAccelPlot_1_1LineCurve_1a93e7cff8e144e1ec4edb9e9be11f315e" kind="function"><name>legendEntry</name></member>
     <member refid="classQAccelPlot_1_1LineCurve_1acbf8fb06d9d8ca2a5ab3a0c4e060a4b4" kind="function"><name>postData</name></member>
-    <member refid="classQAccelPlot_1_1LineCurve_1aad3e05b7da4d8c16ca53819017e7b6e0" kind="function"><name>postData</name></member>
+    <member refid="classQAccelPlot_1_1LineCurve_1aac24dff55d5f386498e043bbaa4af4e5" kind="function"><name>postDataF</name></member>
     <member refid="classQAccelPlot_1_1LineCurve_1a5615889cceabfee35f5e3e2dbd25f455" kind="function"><name>setData</name></member>
     <member refid="classQAccelPlot_1_1LineCurve_1af143a846c63372800995a0bd4f058598" kind="function"><name>setData</name></member>
     <member refid="classQAccelPlot_1_1LineCurve_1a683165ce25c4f4a2f0cf3a36852c3721" kind="function"><name>setData</name></member>
@@ -3137,7 +3137,7 @@
     <member refid="classQAccelPlot_1_1PlotSeries_1ab0d977683b1b06807842ade3c6011a3a" kind="function"><name>setDataF</name></member>
     <member refid="classQAccelPlot_1_1PlotSeries_1a795dc3374e83da98b6a471bb55f51fbd" kind="function"><name>setDataF</name></member>
     <member refid="classQAccelPlot_1_1PlotSeries_1acbf8fb06d9d8ca2a5ab3a0c4e060a4b4" kind="function"><name>postData</name></member>
-    <member refid="classQAccelPlot_1_1PlotSeries_1aad3e05b7da4d8c16ca53819017e7b6e0" kind="function"><name>postData</name></member>
+    <member refid="classQAccelPlot_1_1PlotSeries_1aac24dff55d5f386498e043bbaa4af4e5" kind="function"><name>postDataF</name></member>
     <member refid="classQAccelPlot_1_1PlotSeries_1ab8783373622d6edb7e55c3dd435fc399" kind="function"><name>clearData</name></member>
     <member refid="classQAccelPlot_1_1PlotSeries_1ab00872da7b6a8193663a22f0baaf7760" kind="function"><name>xDataRange</name></member>
     <member refid="classQAccelPlot_1_1PlotSeries_1a0d800c59f93164321669d04baa3cc8e6" kind="function"><name>yDataRange</name></member>
@@ -3383,13 +3383,13 @@
     <member refid="classQAccelPlot_1_1PointCloud_1a92e97d9774b81feb98d0a10dcab0471f" kind="function"><name>setData</name></member>
     <member refid="classQAccelPlot_1_1PointCloud_1a7a518695b76d7dcf5bccae0efa4fc50b" kind="function"><name>setDataF</name></member>
     <member refid="classQAccelPlot_1_1PointCloud_1adef0521baf7a11b419480d2de39a576c" kind="function"><name>postData</name></member>
-    <member refid="classQAccelPlot_1_1PointCloud_1a7edd7b0179cbbaa27c9ecadaa5d87390" kind="function"><name>postData</name></member>
+    <member refid="classQAccelPlot_1_1PointCloud_1a68f974aebf529a66d4d2ebfa6daca8b9" kind="function"><name>postDataF</name></member>
     <member refid="classQAccelPlot_1_1PointCloud_1aa5205181b8e2333a3ca4e633adb1c160" kind="function"><name>clearData</name></member>
     <member refid="classQAccelPlot_1_1PointCloud_1a5aa655aa86c9f0b1059a677985bdbe75" kind="function"><name>legendEntry</name></member>
     <member refid="classQAccelPlot_1_1PointCloud_1a9117af696764fed41e8f19d0e38ab4e8" kind="function"><name>pointIndexAt</name></member>
     <member refid="classQAccelPlot_1_1PointCloud_1a5e6f1b2626c2c168b597cd57c2e2ccac" kind="function"><name>contains</name></member>
     <member refid="classQAccelPlot_1_1PointCloud_1acbf8fb06d9d8ca2a5ab3a0c4e060a4b4" kind="function"><name>postData</name></member>
-    <member refid="classQAccelPlot_1_1PointCloud_1aad3e05b7da4d8c16ca53819017e7b6e0" kind="function"><name>postData</name></member>
+    <member refid="classQAccelPlot_1_1PointCloud_1aac24dff55d5f386498e043bbaa4af4e5" kind="function"><name>postDataF</name></member>
     <member refid="classQAccelPlot_1_1PointCloud_1a5615889cceabfee35f5e3e2dbd25f455" kind="function"><name>setData</name></member>
     <member refid="classQAccelPlot_1_1PointCloud_1af143a846c63372800995a0bd4f058598" kind="function"><name>setData</name></member>
     <member refid="classQAccelPlot_1_1PointCloud_1a683165ce25c4f4a2f0cf3a36852c3721" kind="function"><name>setData</name></member>
@@ -3623,7 +3623,7 @@
     <member refid="classQAccelPlot_1_1RectangleSeries_1a8d04ef7be6d840aa4d724e7c48643202" kind="function"><name>setData</name></member>
     <member refid="classQAccelPlot_1_1RectangleSeries_1abeec0a409c0467c991eb559500dd79fb" kind="function"><name>setDataF</name></member>
     <member refid="classQAccelPlot_1_1RectangleSeries_1a4c1102c1902b597e1d03201aac3f5176" kind="function"><name>postData</name></member>
-    <member refid="classQAccelPlot_1_1RectangleSeries_1afa940d994549d840a47a7464fab9f680" kind="function"><name>postData</name></member>
+    <member refid="classQAccelPlot_1_1RectangleSeries_1a1a557ad03e39f4ca0042752ba7e0f798" kind="function"><name>postDataF</name></member>
     <member refid="classQAccelPlot_1_1RectangleSeries_1a83e7c1afb39f6ddbd7a7e04b3f5b381d" kind="function"><name>clearData</name></member>
     <member refid="classQAccelPlot_1_1RectangleSeries_1aff69c7666b5181aa9ee950c4eeb3dab1" kind="function"><name>legendEntry</name></member>
     <member refid="classQAccelPlot_1_1RectangleSeries_1abd082065e3d4b9ce39095a77dd91231b" kind="function"><name>legendEntries</name></member>
@@ -3632,7 +3632,7 @@
     <member refid="classQAccelPlot_1_1RectangleSeries_1a7c5a7e5963b1e1701f7370a0cca8571a" kind="function"><name>rectangleIndexAt</name></member>
     <member refid="classQAccelPlot_1_1RectangleSeries_1a1c3b4741371bc812b93a9cf557f00fbe" kind="function"><name>contains</name></member>
     <member refid="classQAccelPlot_1_1RectangleSeries_1acbf8fb06d9d8ca2a5ab3a0c4e060a4b4" kind="function"><name>postData</name></member>
-    <member refid="classQAccelPlot_1_1RectangleSeries_1aad3e05b7da4d8c16ca53819017e7b6e0" kind="function"><name>postData</name></member>
+    <member refid="classQAccelPlot_1_1RectangleSeries_1aac24dff55d5f386498e043bbaa4af4e5" kind="function"><name>postDataF</name></member>
     <member refid="classQAccelPlot_1_1RectangleSeries_1a5615889cceabfee35f5e3e2dbd25f455" kind="function"><name>setData</name></member>
     <member refid="classQAccelPlot_1_1RectangleSeries_1af143a846c63372800995a0bd4f058598" kind="function"><name>setData</name></member>
     <member refid="classQAccelPlot_1_1RectangleSeries_1a683165ce25c4f4a2f0cf3a36852c3721" kind="function"><name>setData</name></member>

@@ -164,8 +164,8 @@ flowchart TB
 |  [**LegendSymbol**](classQAccelPlot_1_1PlotSeries.md#enum-legendsymbol) | [**legendSymbol**](#function-legendsymbol-22) () const<br> |
 |  QString | [**name**](#function-name-22) () const<br> |
 |  QRectF | [**plotRect**](#function-plotrect-22) () const<br> |
-|  void | [**postData**](#function-postdata-12) (std::vector&lt; double &gt; && data, int count) <br>_Queues a moved double buffer for assignment on the series' thread._  |
-|  void | [**postData**](#function-postdata-22) (std::vector&lt; float &gt; && data, int count) <br>_Queues a moved float buffer for assignment on the series' thread._  |
+|  void | [**postData**](#function-postdata) (std::vector&lt; double &gt; && data, int count) <br>_Queues a moved double buffer for assignment on the series' thread._  |
+|  void | [**postDataF**](#function-postdataf) (std::vector&lt; float &gt; && data, int count) <br>_Queues a moved float buffer for assignment on the series' thread._  |
 |  void | [**setData**](#function-setdata-14) (const double \* data, int count) <br>_Replaces the series data with_ _count_ _data points copied from an interleaved double array._ |
 |  void | [**setData**](#function-setdata-24) (std::vector&lt; double &gt; && data, int count) <br>_Replaces the series data by moving an interleaved double buffer._  |
 |  void | [**setData**](#function-setdata-34) (const double \* data, int count, const [**DataBounds**](structQAccelPlot_1_1PlotSeries_1_1DataBounds.md) & bounds) <br>_Like_ `setData` _(__data_ _,__count_ _), with the data ranges given as__bounds_ _instead of scanned for._ |
@@ -278,7 +278,7 @@ flowchart TB
 [**PlotSeries**](classQAccelPlot_1_1PlotSeries.md) owns the integration shared by every plot type: axis bindings, plot-area layout, data-range reporting, legend metadata, and a common C++ data-setting API backed by the series' data points. Concrete series define their data point layout, rendering, and hit testing.
 
 
-`setData()`, `setDataF()`, and `postData()` take interleaved values, one data point after another, in the layout of the series:
+`setData()`, `setDataF()`, `postData()`, and `postDataF()` take interleaved values, one data point after another, in the layout of the series:
 
 
 
@@ -939,7 +939,7 @@ QRectF QAccelPlot::PlotSeries::plotRect () const
 
 
 
-### function postData {#function-postdata-12}
+### function postData {#function-postdata}
 
 _Queues a moved double buffer for assignment on the series' thread._ 
 ```C++
@@ -957,11 +957,11 @@ void QAccelPlot::PlotSeries::postData (
 
 
 
-### function postData {#function-postdata-22}
+### function postDataF {#function-postdataf}
 
 _Queues a moved float buffer for assignment on the series' thread._ 
 ```C++
-void QAccelPlot::PlotSeries::postData (
+void QAccelPlot::PlotSeries::postDataF (
     std::vector< float > && data,
     int count
 ) 

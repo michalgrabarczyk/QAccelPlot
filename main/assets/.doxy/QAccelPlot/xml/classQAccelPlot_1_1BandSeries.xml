@@ -1045,7 +1045,7 @@
       <member refid="classQAccelPlot_1_1PlotSeries_1a041d4bdadcfef0b798f785ec9c65d933" prot="protected" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>PlotSeries</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a9bc3829157d222d0382bca8fd0025c54" prot="protected" virt="virtual"><scope>QAccelPlot::BandSeries</scope><name>positionInspectionSupported</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1acbf8fb06d9d8ca2a5ab3a0c4e060a4b4" prot="public" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>postData</name></member>
-      <member refid="classQAccelPlot_1_1PlotSeries_1aad3e05b7da4d8c16ca53819017e7b6e0" prot="public" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>postData</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1aac24dff55d5f386498e043bbaa4af4e5" prot="public" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>postDataF</name></member>
       <member refid="classQAccelPlot_1_1BandSeries_1a3bf610900c2493001d3435086599f669" prot="private" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>rangeAt</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a11565c208e7f6c2615d367e96b133fd9" prot="protected" virt="virtual"><scope>QAccelPlot::BandSeries</scope><name>recordInspectionSupported</name></member>
       <member refid="classQAccelPlot_1_1BandSeries_1aa080b4b3822be01b8414e58a54e8a1c0" prot="private" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>refreshHovered</name></member>

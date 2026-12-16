@@ -1275,12 +1275,12 @@
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/series/PlotSeries.hpp" line="211" column="10"/>
       </memberdef>
-      <memberdef kind="function" id="classQAccelPlot_1_1PlotSeries_1aad3e05b7da4d8c16ca53819017e7b6e0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classQAccelPlot_1_1PlotSeries_1aac24dff55d5f386498e043bbaa4af4e5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
-        <definition>void QAccelPlot::PlotSeries::postData</definition>
+        <definition>void QAccelPlot::PlotSeries::postDataF</definition>
         <argsstring>(std::vector&lt; float &gt; &amp;&amp;data, int count)</argsstring>
-        <name>postData</name>
-        <qualifiedname>QAccelPlot::PlotSeries::postData</qualifiedname>
+        <name>postDataF</name>
+        <qualifiedname>QAccelPlot::PlotSeries::postDataF</qualifiedname>
         <param>
           <type>std::vector&lt; float &gt; &amp;&amp;</type>
           <declname>data</declname>
@@ -2559,7 +2559,7 @@
     </briefdescription>
     <detaileddescription>
 <para><ref refid="classQAccelPlot_1_1PlotSeries" kindref="compound">PlotSeries</ref> owns the integration shared by every plot type: axis bindings, plot-area layout, data-range reporting, legend metadata, and a common C++ data-setting API backed by the series&apos; data points. Concrete series define their data point layout, rendering, and hit testing.</para>
-<para><computeroutput><ref refid="classQAccelPlot_1_1PlotSeries_1a5615889cceabfee35f5e3e2dbd25f455" kindref="member">setData()</ref></computeroutput>, <computeroutput><ref refid="classQAccelPlot_1_1PlotSeries_1aa3475ca31d506b1b1c28ea586d61402e" kindref="member">setDataF()</ref></computeroutput>, and <computeroutput><ref refid="classQAccelPlot_1_1PlotSeries_1acbf8fb06d9d8ca2a5ab3a0c4e060a4b4" kindref="member">postData()</ref></computeroutput> take interleaved values, one data point after another, in the layout of the series:</para>
+<para><computeroutput><ref refid="classQAccelPlot_1_1PlotSeries_1a5615889cceabfee35f5e3e2dbd25f455" kindref="member">setData()</ref></computeroutput>, <computeroutput><ref refid="classQAccelPlot_1_1PlotSeries_1aa3475ca31d506b1b1c28ea586d61402e" kindref="member">setDataF()</ref></computeroutput>, <computeroutput><ref refid="classQAccelPlot_1_1PlotSeries_1acbf8fb06d9d8ca2a5ab3a0c4e060a4b4" kindref="member">postData()</ref></computeroutput>, and <computeroutput><ref refid="classQAccelPlot_1_1PlotSeries_1aac24dff55d5f386498e043bbaa4af4e5" kindref="member">postDataF()</ref></computeroutput> take interleaved values, one data point after another, in the layout of the series:</para>
 <para><table rows="9" cols="3"><row>
 <entry thead="yes"><para>Series  </para>
 </entry><entry thead="yes"><para>Data point  </para>
@@ -2820,7 +2820,7 @@
       <member refid="classQAccelPlot_1_1PlotSeries_1a041d4bdadcfef0b798f785ec9c65d933" prot="protected" virt="non-virtual"><scope>QAccelPlot::PlotSeries</scope><name>PlotSeries</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a9bc3829157d222d0382bca8fd0025c54" prot="protected" virt="virtual"><scope>QAccelPlot::PlotSeries</scope><name>positionInspectionSupported</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1acbf8fb06d9d8ca2a5ab3a0c4e060a4b4" prot="public" virt="non-virtual"><scope>QAccelPlot::PlotSeries</scope><name>postData</name></member>
-      <member refid="classQAccelPlot_1_1PlotSeries_1aad3e05b7da4d8c16ca53819017e7b6e0" prot="public" virt="non-virtual"><scope>QAccelPlot::PlotSeries</scope><name>postData</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1aac24dff55d5f386498e043bbaa4af4e5" prot="public" virt="non-virtual"><scope>QAccelPlot::PlotSeries</scope><name>postDataF</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a11565c208e7f6c2615d367e96b133fd9" prot="protected" virt="virtual"><scope>QAccelPlot::PlotSeries</scope><name>recordInspectionSupported</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1af46b6cad22a7db687f5b6a93c960abd4" prot="protected" virt="non-virtual"><scope>QAccelPlot::PlotSeries</scope><name>renderCapacity_</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a364c6bf8763a43b516412235e6f45b9c" prot="protected" virt="non-virtual"><scope>QAccelPlot::PlotSeries</scope><name>replaceDataPoint</name></member>

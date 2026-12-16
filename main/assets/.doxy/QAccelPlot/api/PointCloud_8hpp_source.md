@@ -80,10 +80,11 @@ public:
     void setData(std::vector<double>&& xyInterleaved, std::vector<double>&& values, int pointCount);
     void setDataF(std::vector<float>&& xyInterleaved, std::vector<float>&& values, int pointCount);
     using PlotSeries::postData;
+    using PlotSeries::postDataF;
     using PlotSeries::setData;
     using PlotSeries::setDataF;
     void postData(std::vector<double>&& xyInterleaved, std::vector<double>&& values, int pointCount);
-    void postData(std::vector<float>&& xyInterleaved, std::vector<float>&& values, int pointCount);
+    void postDataF(std::vector<float>&& xyInterleaved, std::vector<float>&& values, int pointCount);
     Q_INVOKABLE void clearData() override;
     std::optional<LegendEntry> legendEntry() const override;
 

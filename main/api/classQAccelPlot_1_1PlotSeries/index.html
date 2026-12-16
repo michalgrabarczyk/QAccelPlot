@@ -2037,7 +2037,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#function-postdata-12" class="md-nav__link">
+  <a href="#function-postdata" class="md-nav__link">
     <span class="md-ellipsis">
       
         function postData
@@ -2048,10 +2048,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#function-postdata-22" class="md-nav__link">
+  <a href="#function-postdataf" class="md-nav__link">
     <span class="md-ellipsis">
       
-        function postData
+        function postDataF
       
     </span>
   </a>
@@ -3119,11 +3119,11 @@
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-postdata-12"><strong>postData</strong></a> (std::vector&lt; double &gt; &amp;&amp; data, int count) <br><em>Queues a moved double buffer for assignment on the series' thread.</em></td>
+<td style="text-align: left;"><a href="#function-postdata"><strong>postData</strong></a> (std::vector&lt; double &gt; &amp;&amp; data, int count) <br><em>Queues a moved double buffer for assignment on the series' thread.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-postdata-22"><strong>postData</strong></a> (std::vector&lt; float &gt; &amp;&amp; data, int count) <br><em>Queues a moved float buffer for assignment on the series' thread.</em></td>
+<td style="text-align: left;"><a href="#function-postdataf"><strong>postDataF</strong></a> (std::vector&lt; float &gt; &amp;&amp; data, int count) <br><em>Queues a moved float buffer for assignment on the series' thread.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
@@ -3426,7 +3426,7 @@
 </table>
 <h2 id="detailed-description">Detailed Description<a class="headerlink" href="#detailed-description" title="Permanent link">&para;</a></h2>
 <p><a href="./"><strong>PlotSeries</strong></a> owns the integration shared by every plot type: axis bindings, plot-area layout, data-range reporting, legend metadata, and a common C++ data-setting API backed by the series' data points. Concrete series define their data point layout, rendering, and hit testing.</p>
-<p><code>setData()</code>, <code>setDataF()</code>, and <code>postData()</code> take interleaved values, one data point after another, in the layout of the series:</p>
+<p><code>setData()</code>, <code>setDataF()</code>, <code>postData()</code>, and <code>postDataF()</code> take interleaved values, one data point after another, in the layout of the series:</p>
 <table>
 <thead>
 <tr>
@@ -3762,7 +3762,7 @@
 </code></pre></div>
 <hr>
 
-<h3 id="function-postdata-12">function postData<a class="headerlink" href="#function-postdata-12" title="Permanent link">&para;</a></h3>
+<h3 id="function-postdata">function postData<a class="headerlink" href="#function-postdata" title="Permanent link">&para;</a></h3>
 <p><em>Queues a moved double buffer for assignment on the series' thread.</em> 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PlotSeries</span><span class="o">::</span><span class="n">postData</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-38-2" name="__codelineno-38-2" href="#__codelineno-38-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">data</span><span class="p">,</span>
@@ -3771,9 +3771,9 @@
 </code></pre></div></p>
 <hr>
 
-<h3 id="function-postdata-22">function postData<a class="headerlink" href="#function-postdata-22" title="Permanent link">&para;</a></h3>
+<h3 id="function-postdataf">function postDataF<a class="headerlink" href="#function-postdataf" title="Permanent link">&para;</a></h3>
 <p><em>Queues a moved float buffer for assignment on the series' thread.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PlotSeries</span><span class="o">::</span><span class="n">postData</span><span class="w"> </span><span class="p">(</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PlotSeries</span><span class="o">::</span><span class="n">postDataF</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-39-2" name="__codelineno-39-2" href="#__codelineno-39-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">data</span><span class="p">,</span>
 <a id="__codelineno-39-3" name="__codelineno-39-3" href="#__codelineno-39-3"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">count</span>
 <a id="__codelineno-39-4" name="__codelineno-39-4" href="#__codelineno-39-4"></a><span class="p">)</span><span class="w"> </span>

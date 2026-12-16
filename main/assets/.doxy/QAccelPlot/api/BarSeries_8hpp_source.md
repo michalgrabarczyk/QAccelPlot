@@ -121,12 +121,13 @@ public:
     void setDataF(std::vector<float>&& data, std::vector<int>&& categories, int barCount);
 
     using PlotSeries::postData;
+    using PlotSeries::postDataF;
     using PlotSeries::setData;
     using PlotSeries::setDataF;
 
     void postData(std::vector<double>&& data, std::vector<int>&& categories, int barCount);
 
-    void postData(std::vector<float>&& data, std::vector<int>&& categories, int barCount);
+    void postDataF(std::vector<float>&& data, std::vector<int>&& categories, int barCount);
 
     void setRangedData(std::vector<double>&& data, int barCount);
     void setRangedData(std::vector<double>&& data, std::vector<int>&& categories, int barCount);

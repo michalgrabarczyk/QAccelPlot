@@ -1739,7 +1739,8 @@ are separate bands, widest first.</p>
 <ul>
 <li><code>setData()</code> keeps doubles and uploads them relative to an origin near the
   viewport, so epoch timestamps stay precise. <code>setDataF()</code> stores floats.</li>
-<li><code>postData()</code> hands a buffer over from any thread without copying it.</li>
+<li><code>postData()</code> and <code>postDataF()</code> hand a buffer over from any thread without
+  copying it.</li>
 <li><code>setData(xs, lows, highs)</code> takes three separate arrays, from QML or C++.</li>
 <li><code>appendData(x, low, high)</code> adds one data point, and
   <code>replaceData(index, x, low, high)</code> replaces one.</li>

@@ -1817,7 +1817,7 @@ workload that matches your application, for example in the
 <td>Moved, no copy</td>
 </tr>
 <tr>
-<td><code>postData()</code> with a <a href="../api/classQAccelPlot_1_1LineCurve/#function-postdata-22">float</a> or <a href="../api/classQAccelPlot_1_1LineCurve/#function-postdata-12">double</a> vector</td>
+<td><a href="../api/classQAccelPlot_1_1LineCurve/#function-postdataf"><code>postDataF()</code></a> or <a href="../api/classQAccelPlot_1_1LineCurve/#function-postdata"><code>postData()</code></a> with a float or double vector</td>
 <td>A worker thread owns the completed buffer</td>
 <td>Queues the moved-buffer handoff</td>
 </tr>
@@ -1830,7 +1830,7 @@ coordinates, or small differences at a large offset. These paths keep doubles
 and rebase the GPU buffer so nearby values stay distinct. The <code>F</code> APIs store
 floats.</p>
 <p>The table shows <code>LineCurve</code>. Every series has <code>setData()</code>,
-<code>setDataF()</code>, and <code>postData()</code> overloads for its own record layout.</p>
+<code>setDataF()</code>, <code>postData()</code>, and <code>postDataF()</code> overloads for its own record layout.</p>
 <p>A <code>LineCurve</code> builds its own vertex buffer. Updates with the same point count
 reuse it, and a growing point count writes vertices only for the added points.</p>
 <h2 id="data-ranges-are-computed-on-demand">Data ranges are computed on demand<a class="headerlink" href="#data-ranges-are-computed-on-demand" title="Permanent link">&para;</a></h2>
@@ -1882,7 +1882,7 @@ valid, such as switching an axis to a logarithmic scale, discards them.</p>
 </ul>
 <h2 id="keep-work-off-the-ui-thread">Keep work off the UI thread<a class="headerlink" href="#keep-work-off-the-ui-thread" title="Permanent link">&para;</a></h2>
 <p>Generate data on a worker thread and hand off only completed buffers, using
-<a href="../api/classQAccelPlot_1_1LineCurve/#function-postdata-22"><code>postData()</code></a> or a queued call. Never write to a <code>QQuickItem</code> from
+<a href="../api/classQAccelPlot_1_1LineCurve/#function-postdataf"><code>postDataF()</code></a>, <a href="../api/classQAccelPlot_1_1LineCurve/#function-postdata"><code>postData()</code></a>, or a queued call. Never write to a <code>QQuickItem</code> from
 the worker. If producers are faster than the display, keep at most one pending
 batch; see <a href="../cookbook/background-data/">Background data production</a>.</p>
 <h2 id="optional-rendering-costs">Optional rendering costs<a class="headerlink" href="#optional-rendering-costs" title="Permanent link">&para;</a></h2>

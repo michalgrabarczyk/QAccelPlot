@@ -118,7 +118,7 @@ public:
     void setDataF(const float* data, int count, const DataBounds& bounds);
     void setDataF(std::vector<float>&& data, int count, const DataBounds& bounds);
     void postData(std::vector<double>&& data, int count);
-    void postData(std::vector<float>&& data, int count);
+    void postDataF(std::vector<float>&& data, int count);
     virtual void clearData();
 
     std::optional<Range> xDataRange() const;

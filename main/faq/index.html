@@ -1689,8 +1689,8 @@ See <a href="../performance/#select-the-data-path">Select the data path</a>.</p>
 <h2 id="is-qaccelplot-thread-safe">Is QAccelPlot thread-safe?<a class="headerlink" href="#is-qaccelplot-thread-safe" title="Permanent link">&para;</a></h2>
 <p>No. Access QML objects and properties, including <code>setDataF()</code>, on the UI
 thread. Produce data on any thread and hand it off through
-<a href="../api/classQAccelPlot_1_1LineCurve/#function-postdata-22"><code>postData()</code></a> or a
-queued call. See <a href="../cookbook/background-data/">Background data production</a>.</p>
+<a href="../api/classQAccelPlot_1_1LineCurve/#function-postdataf"><code>postDataF()</code></a>,
+<a href="../api/classQAccelPlot_1_1LineCurve/#function-postdata"><code>postData()</code></a>, or a queued call. See <a href="../cookbook/background-data/">Background data production</a>.</p>
 <h2 id="which-qt-versions-are-supported">Which Qt versions are supported?<a class="headerlink" href="#which-qt-versions-are-supported" title="Permanent link">&para;</a></h2>
 <p>Qt 6.2 or newer with Core, Gui, Quick, and ShaderTools. <code>QuickPrivate</code> is
 optional; see

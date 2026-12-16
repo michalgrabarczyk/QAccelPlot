@@ -88,12 +88,12 @@ _Samples counted into bins, convertible to_ `BarSeries` _data._[More...](#detail
 | ---: | :--- |
 |  std::vector&lt; double &gt; | [**decadeEdges**](#function-decadeedges) (double min, double max) <br>_Returns the edges from_ _min_ _to__max_ _at 1, 2, ..., 9 times each power of ten: the ticks of a logarithmic axis._ |
 |  [**Histogram**](classQAccelPlot_1_1Histogram.md) | [**fromCounts**](#function-fromcounts) (std::vector&lt; double &gt; edges, std::vector&lt; double &gt; counts) <br>_Wraps data that is already binned:_ _counts_ _has one finite, non-negative value per bin between__edges_ _._ |
-|  [**Histogram**](classQAccelPlot_1_1Histogram.md) | [**fromSamples**](#function-fromsamples-16) (const double \* samples, std::size\_t sampleCount, int binCount) <br>_Counts_ _sampleCount_ ___samples_ _into__binCount_ _equal bins spanning the finite samples._ |
-|  [**Histogram**](classQAccelPlot_1_1Histogram.md) | [**fromSamples**](#function-fromsamples-26) (const double \* samples, std::size\_t sampleCount, int binCount, double min, double max) <br>_Counts_ _sampleCount_ ___samples_ _into__binCount_ _equal bins from__min_ _to__max_ _._ |
-|  [**Histogram**](classQAccelPlot_1_1Histogram.md) | [**fromSamples**](#function-fromsamples-36) (const double \* samples, std::size\_t sampleCount, std::vector&lt; double &gt; edges) <br>_Counts_ _sampleCount_ ___samples_ _into the bins between__edges_ _, which must be finite and strictly increasing._ |
-|  [**Histogram**](classQAccelPlot_1_1Histogram.md) | [**fromSamples**](#function-fromsamples-46) (const float \* samples, std::size\_t sampleCount, int binCount) <br>_Float overload of_ `fromSamples` _(__samples_ _,__sampleCount_ _,__binCount_ _)._ |
-|  [**Histogram**](classQAccelPlot_1_1Histogram.md) | [**fromSamples**](#function-fromsamples-56) (const float \* samples, std::size\_t sampleCount, int binCount, double min, double max) <br>_Float overload of_ `fromSamples` _(__samples_ _,__sampleCount_ _,__binCount_ _,__min_ _,__max_ _)._ |
-|  [**Histogram**](classQAccelPlot_1_1Histogram.md) | [**fromSamples**](#function-fromsamples-66) (const float \* samples, std::size\_t sampleCount, std::vector&lt; double &gt; edges) <br>_Float overload of_ `fromSamples` _(__samples_ _,__sampleCount_ _,__edges_ _)._ |
+|  [**Histogram**](classQAccelPlot_1_1Histogram.md) | [**fromSamples**](#function-fromsamples-13) (const double \* samples, std::size\_t sampleCount, int binCount) <br>_Counts_ _sampleCount_ ___samples_ _into__binCount_ _equal bins spanning the finite samples._ |
+|  [**Histogram**](classQAccelPlot_1_1Histogram.md) | [**fromSamples**](#function-fromsamples-23) (const double \* samples, std::size\_t sampleCount, int binCount, double min, double max) <br>_Counts_ _sampleCount_ ___samples_ _into__binCount_ _equal bins from__min_ _to__max_ _._ |
+|  [**Histogram**](classQAccelPlot_1_1Histogram.md) | [**fromSamples**](#function-fromsamples-33) (const double \* samples, std::size\_t sampleCount, std::vector&lt; double &gt; edges) <br>_Counts_ _sampleCount_ ___samples_ _into the bins between__edges_ _, which must be finite and strictly increasing._ |
+|  [**Histogram**](classQAccelPlot_1_1Histogram.md) | [**fromSamplesF**](#function-fromsamplesf-13) (const float \* samples, std::size\_t sampleCount, int binCount) <br>_Like_ `fromSamples` _(__samples_ _,__sampleCount_ _,__binCount_ _), for float samples._ |
+|  [**Histogram**](classQAccelPlot_1_1Histogram.md) | [**fromSamplesF**](#function-fromsamplesf-23) (const float \* samples, std::size\_t sampleCount, int binCount, double min, double max) <br>_Like_ `fromSamples` _(__samples_ _,__sampleCount_ _,__binCount_ _,__min_ _,__max_ _), for float samples._ |
+|  [**Histogram**](classQAccelPlot_1_1Histogram.md) | [**fromSamplesF**](#function-fromsamplesf-33) (const float \* samples, std::size\_t sampleCount, std::vector&lt; double &gt; edges) <br>_Like_ `fromSamples` _(__samples_ _,__sampleCount_ _,__edges_ _), for float samples._ |
 |  std::vector&lt; double &gt; | [**linearEdges**](#function-linearedges) (double min, double max, int binCount) <br>_Returns_ _binCount_ _+ 1 equally spaced edges from__min_ _to__max_ _, or an empty vector for invalid arguments._ |
 |  std::vector&lt; double &gt; | [**logEdges**](#function-logedges) (double min, double max, int binCount) <br>_Returns_ _binCount_ _+ 1 edges from__min_ _to__max_ _, equally spaced on a logarithmic axis._ |
 
@@ -431,7 +431,7 @@ static Histogram QAccelPlot::Histogram::fromCounts (
 
 
 
-### function fromSamples {#function-fromsamples-16}
+### function fromSamples {#function-fromsamples-13}
 
 _Counts_ _sampleCount_ ___samples_ _into__binCount_ _equal bins spanning the finite samples._
 ```C++
@@ -454,7 +454,7 @@ The range is 0 to 1 without finite samples, and widens by at least 0.5 on each s
 
 
 
-### function fromSamples {#function-fromsamples-26}
+### function fromSamples {#function-fromsamples-23}
 
 _Counts_ _sampleCount_ ___samples_ _into__binCount_ _equal bins from__min_ _to__max_ _._
 ```C++
@@ -475,7 +475,7 @@ static Histogram QAccelPlot::Histogram::fromSamples (
 
 
 
-### function fromSamples {#function-fromsamples-36}
+### function fromSamples {#function-fromsamples-33}
 
 _Counts_ _sampleCount_ ___samples_ _into the bins between__edges_ _, which must be finite and strictly increasing._
 ```C++
@@ -494,11 +494,11 @@ static Histogram QAccelPlot::Histogram::fromSamples (
 
 
 
-### function fromSamples {#function-fromsamples-46}
+### function fromSamplesF {#function-fromsamplesf-13}
 
-_Float overload of_ `fromSamples` _(__samples_ _,__sampleCount_ _,__binCount_ _)._
+_Like_ `fromSamples` _(__samples_ _,__sampleCount_ _,__binCount_ _), for float samples._
 ```C++
-static Histogram QAccelPlot::Histogram::fromSamples (
+static Histogram QAccelPlot::Histogram::fromSamplesF (
     const float * samples,
     std::size_t sampleCount,
     int binCount
@@ -513,11 +513,11 @@ static Histogram QAccelPlot::Histogram::fromSamples (
 
 
 
-### function fromSamples {#function-fromsamples-56}
+### function fromSamplesF {#function-fromsamplesf-23}
 
-_Float overload of_ `fromSamples` _(__samples_ _,__sampleCount_ _,__binCount_ _,__min_ _,__max_ _)._
+_Like_ `fromSamples` _(__samples_ _,__sampleCount_ _,__binCount_ _,__min_ _,__max_ _), for float samples._
 ```C++
-static Histogram QAccelPlot::Histogram::fromSamples (
+static Histogram QAccelPlot::Histogram::fromSamplesF (
     const float * samples,
     std::size_t sampleCount,
     int binCount,
@@ -534,11 +534,11 @@ static Histogram QAccelPlot::Histogram::fromSamples (
 
 
 
-### function fromSamples {#function-fromsamples-66}
+### function fromSamplesF {#function-fromsamplesf-33}
 
-_Float overload of_ `fromSamples` _(__samples_ _,__sampleCount_ _,__edges_ _)._
+_Like_ `fromSamples` _(__samples_ _,__sampleCount_ _,__edges_ _), for float samples._
 ```C++
-static Histogram QAccelPlot::Histogram::fromSamples (
+static Histogram QAccelPlot::Histogram::fromSamplesF (
     const float * samples,
     std::size_t sampleCount,
     std::vector< double > edges

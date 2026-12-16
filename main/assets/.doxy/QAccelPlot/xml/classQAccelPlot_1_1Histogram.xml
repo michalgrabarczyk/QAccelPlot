@@ -267,12 +267,12 @@
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/data/Histogram.hpp" line="67" column="22"/>
       </memberdef>
-      <memberdef kind="function" id="classQAccelPlot_1_1Histogram_1a361a3ae31cfa806488de8cf001814ad1" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classQAccelPlot_1_1Histogram_1ac28331f50fc18b04103b33b5a9ef9df6" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classQAccelPlot_1_1Histogram" kindref="compound">Histogram</ref></type>
-        <definition>static Histogram QAccelPlot::Histogram::fromSamples</definition>
+        <definition>static Histogram QAccelPlot::Histogram::fromSamplesF</definition>
         <argsstring>(const float *samples, std::size_t sampleCount, int binCount)</argsstring>
-        <name>fromSamples</name>
-        <qualifiedname>QAccelPlot::Histogram::fromSamples</qualifiedname>
+        <name>fromSamplesF</name>
+        <qualifiedname>QAccelPlot::Histogram::fromSamplesF</qualifiedname>
         <param>
           <type>const float *</type>
           <declname>samples</declname>
@@ -286,7 +286,7 @@
           <declname>binCount</declname>
         </param>
         <briefdescription>
-<para>Float overload of <computeroutput>fromSamples</computeroutput>(<emphasis>samples</emphasis>, <emphasis>sampleCount</emphasis>, <emphasis>binCount</emphasis>). </para>
+<para>Like <computeroutput>fromSamples</computeroutput>(<emphasis>samples</emphasis>, <emphasis>sampleCount</emphasis>, <emphasis>binCount</emphasis>), for float samples. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -294,12 +294,12 @@
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/data/Histogram.hpp" line="69" column="22"/>
       </memberdef>
-      <memberdef kind="function" id="classQAccelPlot_1_1Histogram_1afe7975869b3ac2a2a2ce61363980f7c1" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classQAccelPlot_1_1Histogram_1adadd637620e6c839f1e82e24a453378f" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classQAccelPlot_1_1Histogram" kindref="compound">Histogram</ref></type>
-        <definition>static Histogram QAccelPlot::Histogram::fromSamples</definition>
+        <definition>static Histogram QAccelPlot::Histogram::fromSamplesF</definition>
         <argsstring>(const float *samples, std::size_t sampleCount, int binCount, double min, double max)</argsstring>
-        <name>fromSamples</name>
-        <qualifiedname>QAccelPlot::Histogram::fromSamples</qualifiedname>
+        <name>fromSamplesF</name>
+        <qualifiedname>QAccelPlot::Histogram::fromSamplesF</qualifiedname>
         <param>
           <type>const float *</type>
           <declname>samples</declname>
@@ -321,7 +321,7 @@
           <declname>max</declname>
         </param>
         <briefdescription>
-<para>Float overload of <computeroutput>fromSamples</computeroutput>(<emphasis>samples</emphasis>, <emphasis>sampleCount</emphasis>, <emphasis>binCount</emphasis>, <emphasis>min</emphasis>, <emphasis>max</emphasis>). </para>
+<para>Like <computeroutput>fromSamples</computeroutput>(<emphasis>samples</emphasis>, <emphasis>sampleCount</emphasis>, <emphasis>binCount</emphasis>, <emphasis>min</emphasis>, <emphasis>max</emphasis>), for float samples. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -329,12 +329,12 @@
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/data/Histogram.hpp" line="71" column="22"/>
       </memberdef>
-      <memberdef kind="function" id="classQAccelPlot_1_1Histogram_1ad842a0aeee9feeb386adbf167c7385ad" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classQAccelPlot_1_1Histogram_1a9a546b816a805b1a0696b0f1ee80d9c8" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classQAccelPlot_1_1Histogram" kindref="compound">Histogram</ref></type>
-        <definition>static Histogram QAccelPlot::Histogram::fromSamples</definition>
+        <definition>static Histogram QAccelPlot::Histogram::fromSamplesF</definition>
         <argsstring>(const float *samples, std::size_t sampleCount, std::vector&lt; double &gt; edges)</argsstring>
-        <name>fromSamples</name>
-        <qualifiedname>QAccelPlot::Histogram::fromSamples</qualifiedname>
+        <name>fromSamplesF</name>
+        <qualifiedname>QAccelPlot::Histogram::fromSamplesF</qualifiedname>
         <param>
           <type>const float *</type>
           <declname>samples</declname>
@@ -348,7 +348,7 @@
           <declname>edges</declname>
         </param>
         <briefdescription>
-<para>Float overload of <computeroutput>fromSamples</computeroutput>(<emphasis>samples</emphasis>, <emphasis>sampleCount</emphasis>, <emphasis>edges</emphasis>). </para>
+<para>Like <computeroutput>fromSamples</computeroutput>(<emphasis>samples</emphasis>, <emphasis>sampleCount</emphasis>, <emphasis>edges</emphasis>), for float samples. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -726,9 +726,9 @@
       <member refid="classQAccelPlot_1_1Histogram_1ae8d360e2feef940b010358bee6a7f8df" prot="public" virt="non-virtual"><scope>QAccelPlot::Histogram</scope><name>fromSamples</name></member>
       <member refid="classQAccelPlot_1_1Histogram_1a09bf6a6375bed21ec4d1a3421664e23b" prot="public" virt="non-virtual"><scope>QAccelPlot::Histogram</scope><name>fromSamples</name></member>
       <member refid="classQAccelPlot_1_1Histogram_1ac264a7c00b747d1cdc271f8255fd67ca" prot="public" virt="non-virtual"><scope>QAccelPlot::Histogram</scope><name>fromSamples</name></member>
-      <member refid="classQAccelPlot_1_1Histogram_1a361a3ae31cfa806488de8cf001814ad1" prot="public" virt="non-virtual"><scope>QAccelPlot::Histogram</scope><name>fromSamples</name></member>
-      <member refid="classQAccelPlot_1_1Histogram_1afe7975869b3ac2a2a2ce61363980f7c1" prot="public" virt="non-virtual"><scope>QAccelPlot::Histogram</scope><name>fromSamples</name></member>
-      <member refid="classQAccelPlot_1_1Histogram_1ad842a0aeee9feeb386adbf167c7385ad" prot="public" virt="non-virtual"><scope>QAccelPlot::Histogram</scope><name>fromSamples</name></member>
+      <member refid="classQAccelPlot_1_1Histogram_1ac28331f50fc18b04103b33b5a9ef9df6" prot="public" virt="non-virtual"><scope>QAccelPlot::Histogram</scope><name>fromSamplesF</name></member>
+      <member refid="classQAccelPlot_1_1Histogram_1adadd637620e6c839f1e82e24a453378f" prot="public" virt="non-virtual"><scope>QAccelPlot::Histogram</scope><name>fromSamplesF</name></member>
+      <member refid="classQAccelPlot_1_1Histogram_1a9a546b816a805b1a0696b0f1ee80d9c8" prot="public" virt="non-virtual"><scope>QAccelPlot::Histogram</scope><name>fromSamplesF</name></member>
       <member refid="classQAccelPlot_1_1Histogram_1ac468433607f9a45f3aff2520b11320a1" prot="public" virt="non-virtual"><scope>QAccelPlot::Histogram</scope><name>isUniform</name></member>
       <member refid="classQAccelPlot_1_1Histogram_1adeb5f9a99a18848f55df2b9087fe221e" prot="public" virt="non-virtual"><scope>QAccelPlot::Histogram</scope><name>linearEdges</name></member>
       <member refid="classQAccelPlot_1_1Histogram_1a0f9d4420b7a79480a2c3951933750d41" prot="public" virt="non-virtual"><scope>QAccelPlot::Histogram</scope><name>logEdges</name></member>

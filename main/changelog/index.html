@@ -2273,9 +2273,13 @@
   values, including from QML <code>setValues()</code> and <code>setData()</code>, use twice the GPU
   texture, so the largest drawable grid halves (about 33 million cells with an
   8192-pixel texture limit). Pass float values to keep the old limit.</li>
+<li>Float data overloads take an <code>F</code> suffix: the float <code>postData()</code> overloads
+  of <code>PlotSeries</code>, <code>BarSeries</code>, <code>RectangleSeries</code>, and <code>PointCloud</code> are
+  <code>postDataF()</code>, and the float <code>Histogram::fromSamples()</code> overloads are
+  <code>fromSamplesF()</code>.</li>
 <li>The <code>PointCloud</code> <code>setData()</code> and <code>postData()</code> overloads with double
   positions take <code>std::vector&lt;double&gt;</code> values. Pass double values, or use
-  <code>setDataF()</code> or <code>postData()</code> with float positions and values. Double values,
+  <code>setDataF()</code> or <code>postDataF()</code> with float positions and values. Double values,
   including from QML <code>setValues()</code>, take four texture floats per point instead
   of three (about 16 instead of 22 million drawable points with an 8192-pixel
   texture limit), and a cloud over the limit draws nothing instead of the

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Produce QAccelPlot data on a background thread and safely hand off buffers to the UI thread using postData and one-batch patterns.">
+        <meta name="description" content="Produce QAccelPlot data on a background thread and safely hand off buffers to the UI thread using postDataF and one-batch patterns.">
       
       
       
@@ -64,7 +64,7 @@
     
     
 
-<meta property="og:description" content="Produce QAccelPlot data on a background thread and safely hand off buffers to the UI thread using postData and one-batch patterns.">
+<meta property="og:description" content="Produce QAccelPlot data on a background thread and safely hand off buffers to the UI thread using postDataF and one-batch patterns.">
 
 <script type="application/ld+json">
 {
@@ -1570,16 +1570,17 @@ SPDX-License-Identifier: MIT
 <p>Produce large or expensive buffers off the UI thread and hand over only
 completed buffers.</p>
 <h2 id="simplest-handoff">Simplest handoff<a class="headerlink" href="#simplest-handoff" title="Permanent link">&para;</a></h2>
-<p><a href="../../api/classQAccelPlot_1_1LineCurve/#function-postdata-22"><code>LineCurve::postData()</code></a> can be called from any thread. It moves
+<p><a href="../../api/classQAccelPlot_1_1LineCurve/#function-postdataf"><code>LineCurve::postDataF()</code></a> can be called from any thread. It moves
 the buffer into a queued call that runs <a href="../../api/classQAccelPlot_1_1LineCurve/#function-setdataf-26"><code>setDataF()</code></a> on the
 curve's thread:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">Producer::publish</span><span class="p">(</span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">LineCurve</span><span class="o">*</span><span class="w"> </span><span class="n">curve</span><span class="p">)</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="p">{</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="n">points</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">buildInterleavedPoints</span><span class="p">();</span>
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">(</span><span class="n">points</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="n">curve</span><span class="o">-&gt;</span><span class="n">postData</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">points</span><span class="p">),</span><span class="w"> </span><span class="n">count</span><span class="p">);</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="n">curve</span><span class="o">-&gt;</span><span class="n">postDataF</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">points</span><span class="p">),</span><span class="w"> </span><span class="n">count</span><span class="p">);</span>
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="p">}</span>
 </code></pre></div>
+<p>For a double buffer, <a href="../../api/classQAccelPlot_1_1LineCurve/#function-postdata"><code>postData()</code></a> runs <code>setData()</code> instead.</p>
 <h2 id="one-batch-handoff">One-batch handoff<a class="headerlink" href="#one-batch-handoff" title="Permanent link">&para;</a></h2>
 <p>For high-rate updates, keep one pending batch. The worker prepares the next
 batch and waits until the UI thread has consumed the previous one. Once per
