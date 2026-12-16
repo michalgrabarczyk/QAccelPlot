@@ -245,7 +245,7 @@ public:
     void setLogScale(bool on);
     /// \brief Returns the zoom scale factor.
     qreal zoomScaleFactor() const;
-    /// \brief Sets the zoom scale factor to \a factor (clamped to the range (0, 1)).
+    /// \brief Sets the zoom scale factor to \a factor (clamped to the range (0, 1)); NaN is ignored.
     ///
     /// Smaller values (e.g. 0.5) produce faster zooming; values closer to 1.0 (e.g. 0.95) produce slower zooming.
     void setZoomScaleFactor(qreal factor);
