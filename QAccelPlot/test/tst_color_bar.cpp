@@ -1413,10 +1413,13 @@ void ColorBarTest::hoverDisabledBarLetsHoverThrough()
         QCoreApplication::sendEvent(&window, &event);
     };
 
-    // A hovered bar hides hover from the item beneath it.
     moveTo(QPointF{50.0, 50.0});
     QVERIFY(bar->hovered());
+#if QT_VERSION >= QT_VERSION_CHECK(6, 7, 0)
+    // A hovered bar hides hover from the item beneath it. Older Qt passes the
+    // ignored hover event on to siblings, so the item beneath sees it too.
     QVERIFY(!beneath->property("containsMouse").toBool());
+#endif
 
     auto spy = QSignalSpy{bar, &ColorBar::hoveredChanged};
     bar->setHoverEnabled(false);
