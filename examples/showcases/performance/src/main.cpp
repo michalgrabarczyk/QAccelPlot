@@ -3,6 +3,8 @@
 // SPDX-License-Identifier: MIT
 //
 #include "DataDeliveryMetrics.hpp"
+#include "DisplayController.hpp"
+#include "DisplayOptions.hpp"
 #include "ExampleUtils.hpp"
 #include "ShowcaseController.hpp"
 
@@ -13,11 +15,14 @@
 #include <QObject>
 #include <QQmlApplicationEngine>
 #include <QQuickWindow>
+#include <QStringList>
 #include <QSurfaceFormat>
 #include <QTimer>
 
 #include <algorithm>
 #include <atomic>
+#include <cstdio>
+#include <iterator>
 #include <memory>
 #include <utility>
 
@@ -26,20 +31,21 @@ using QAccelPlotExample::steadyNanoseconds;
 
 namespace {
 
-// Presents without waiting for vsync, so the display's refresh rate does not cap the measured
-// frame rate. Must run before QGuiApplication.
-void disableVSync()
+// Sets the swap interval the window starts with. Must run before QGuiApplication.
+void setDefaultVsync(const bool vsync)
 {
     auto format = QSurfaceFormat::defaultFormat();
-    format.setSwapInterval(0);
+    format.setSwapInterval(vsync ? 1 : 0);
     QSurfaceFormat::setDefaultFormat(format);
 }
 
-// Returns true when the command line asks for a screenshot. Reads argv, because the decision
-// to disable vsync must be made before QGuiApplication exists.
-bool screenshotRequested(const int argc, char* argv[])
+// Returns the command-line arguments. Reads argv, because the swap interval must be set
+// before QGuiApplication exists.
+QStringList commandLineArguments(const int argc, char* argv[])
 {
-    return std::any_of(argv, argv + argc, [](const char* argument) { return qstrcmp(argument, "--screenshot") == 0; });
+    auto arguments = QStringList{};
+    std::transform(argv, argv + argc, std::back_inserter(arguments), [](const char* argument) { return QString::fromLocal8Bit(argument); });
+    return arguments;
 }
 
 struct FrameMetrics {
@@ -109,26 +115,29 @@ int main(int argc, char* argv[])
 {
     QLocale::setDefault(QLocale::English);
     QAccelPlotExample::configureGraphicsApi();
-    const auto screenshotMode = screenshotRequested(argc, argv);
-    // A screenshot measures nothing, so it keeps vsync. Without vsync, Qt 6.8 on macOS drives
-    // frames with a one-shot timer, and Metal can defer that update request and leave the
-    // window waiting for it forever.
-    if (!screenshotMode) {
-        disableVSync();
+    const auto arguments = commandLineArguments(argc, argv);
+    const auto displayOptions = QAccelPlotExample::parseDisplayOptions(arguments);
+    if (!displayOptions.error.isEmpty()) {
+        std::fprintf(stderr, "%s\n", qPrintable(displayOptions.error));
+        return 1;
     }
+    const auto screenshotMode = arguments.contains(QStringLiteral("--screenshot"));
+    setDefaultVsync(displayOptions.vsync);
 
     QGuiApplication app(argc, argv);
 
     QQmlApplicationEngine engine;
     QAccelPlotExample::setupEngineFailureHandler(app, engine);
 
-    const auto initialProperties = QVariantMap{{QStringLiteral("metricsEnabled"), !screenshotMode}};
+    const auto initialProperties = QVariantMap{{QStringLiteral("metricsEnabled"), !screenshotMode}, {QStringLiteral("vsync"), displayOptions.vsync}};
     engine.setInitialProperties(initialProperties);
     engine.load(QUrl(QStringLiteral("qrc:/app/qml/main.qml")));
     auto* root = engine.rootObjects().value(0);
     auto* window = qobject_cast<QQuickWindow*>(root);
 
     if (window) {
+        // Owned by the window.
+        new QAccelPlotExample::DisplayController(window, root);
         auto deliveryMetrics = std::make_shared<DataDeliveryMetrics>();
         // Owned by the window, which stops the workers when it is destroyed.
         new QAccelPlotExample::ShowcaseController(window, root, deliveryMetrics, screenshotMode);

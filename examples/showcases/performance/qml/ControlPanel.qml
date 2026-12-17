@@ -31,6 +31,26 @@ ScrollView {
         spacing: 12
 
         Label {
+            text: "DISPLAY"
+            color: root.colorPalette.text
+            font.bold: true
+        }
+
+        OptionSwitch {
+            label: "Vsync"
+            checked: root.window.vsync
+            Layout.fillWidth: true
+            onToggled: checked => root.window.vsync = checked
+        }
+
+        Label {
+            text: "On shows what users see: each frame waits for the display's refresh. Off measures headroom above the refresh rate."
+            color: root.colorPalette.textMuted
+            wrapMode: Text.WordWrap
+            Layout.fillWidth: true
+        }
+
+        Label {
             text: "LIVE DATASET"
             color: root.colorPalette.text
             font.bold: true

@@ -11,6 +11,9 @@ Window {
     id: window
 
     property bool metricsEnabled: true
+    // Whether the window presents in step with the display's refresh. Set at startup from the
+    // command line; DisplayController applies changes to the window.
+    property bool vsync: true
     // Created from components, so resetting a page can replace its settings with a fresh object.
     property QtObject lineCurveSettings: lineCurveDefaults.createObject(window)
     property QtObject pointCloudSettings: pointCloudDefaults.createObject(window)

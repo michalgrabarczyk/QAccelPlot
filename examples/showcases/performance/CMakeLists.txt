@@ -7,6 +7,8 @@ qaccelplot_add_example(Performance
         src/BarSeriesFeed.cpp
         src/DataDeliveryMetrics.cpp
         src/DatasetParts.cpp
+        src/DisplayController.cpp
+        src/DisplayOptions.cpp
         src/GalaxyGenerator.cpp
         src/HeatmapSeriesFeed.cpp
         src/Ingestion.cpp

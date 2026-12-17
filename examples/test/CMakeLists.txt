@@ -51,6 +51,15 @@ target_include_directories(tst_data_delivery_metrics PRIVATE
     "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src"
 )
 
+add_qaccelplot_standalone_test(tst_display_options
+    examples
+    tst_display_options.cpp
+    "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src/DisplayOptions.cpp"
+)
+target_include_directories(tst_display_options PRIVATE
+    "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src"
+)
+
 # ── Visual tests (screenshot capture + validation) ────────────────────────────
 if(QACCELPLOT_BUILD_VISUAL_TESTS)
     # Scenario names are described in cmake/QAccelPlotTestHelpers.cmake.
