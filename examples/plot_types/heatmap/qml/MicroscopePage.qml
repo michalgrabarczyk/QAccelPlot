@@ -22,7 +22,6 @@ Item {
         xAxis: ExampleAxis {
             viewportMin: 0
             viewportMax: 4
-            // Panning and zooming out stop at the edges of the scan.
             limits.lowerBound: scan.xMin
             limits.upperBound: scan.xMax
             label.text: "x (µm)"
