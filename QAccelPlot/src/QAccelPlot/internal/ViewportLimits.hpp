@@ -24,5 +24,11 @@ namespace Internal {
 /// \brief Returns \a viewport kept inside the limits of \a axis, as \c limitedRange() does with its bounds and scale.
 [[nodiscard]] Range limitedRange(const Axis* axis, const Range& viewport);
 
+/// \brief Returns the interval the limits of \a axis keep its viewport range inside, never reversed.
+///
+/// An end without an effective bound is NaN: unset, at or below zero on a log axis, or both ends while the bounds are
+/// inverted. Equal bounds give the range \c dataFitRange() fits to that value, which \c limitedRange() pins to.
+[[nodiscard]] Range effectiveLimits(const Axis* axis);
+
 } // namespace Internal
 } // namespace QAccelPlot

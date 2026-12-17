@@ -113,14 +113,16 @@ public:
     /// Normalizes and clips the rectangle to plotRect; rejects selections smaller than rectangleZoom.minimumSize in an
     /// orientation that zooms, or ranges that are nonfinite, collapsed, or nonpositive on logarithmic axes. Does not
     /// require enabled. Axes with an aspect lock are widened around the center of the rectangle until the ratio holds,
-    /// so the whole rectangle stays visible. Each viewport range is then kept inside its axis' \c limits: a range that
-    /// crosses a bound keeps its span and is shifted inside. Updates each viewport range once.
+    /// so the whole rectangle stays visible unless the \c limits stop the widening (see \c Axis::aspectAxis). Each
+    /// viewport range is then kept inside its axis' \c limits: a range that crosses a bound keeps its span and is
+    /// shifted inside. Updates each viewport range once.
     Q_INVOKABLE bool zoomToRect(const QRectF& rect);
     /// \brief Rescales all attached axes to their data, as \c Axis::rescaleToData() does, regardless of their
     /// \c interactions.
     ///
     /// Fits every axis first, keeping it inside its \c limits, then widens the ranges of aspect-locked axes until the
-    /// ratio holds, so each viewport range is updated once.
+    /// ratio holds, as far as their \c limits allow (see \c Axis::aspectAxis), so each viewport range is updated
+    /// once.
     Q_INVOKABLE void rescaleAllAxes();
 
     /// \brief Returns the primary horizontal axis.
@@ -263,8 +265,9 @@ private:
     void layoutAxes();
     // Checks every aspect lock again, warns once about each newly rejected link, and applies contain.
     void refreshAspectLocks();
-    // Sets each requested viewport range, widened by the contain policy of its locked group or kept inside the limits
-    // of an unlocked axis, and every other range contain widens; each axis gets at most one setViewportRange().
+    // Sets each requested viewport range, fitted by the contain policy of its locked group inside the limits of the
+    // group's axes or kept inside the limits of an unlocked axis, and every other range contain changes; each axis
+    // gets at most one setViewportRange().
     // Gestures, rectangle zoom, and rescaling pass all their ranges in one call, so that contain sees them together.
     void setViewportRanges(const QList<Internal::ViewportRequest>& requests);
     // Fits axes to their data in one setViewportRanges() call; an axis without data keeps its viewport.

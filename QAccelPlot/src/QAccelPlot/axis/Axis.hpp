@@ -99,9 +99,12 @@ class Axis : public QQuickPaintedItem {
     /// \brief Perpendicular axis of the same plot that this axis is locked to with \c aspectRatio. Default: \c null, no lock.
     ///
     /// Several axes may lock to the same axis. Whenever the plot area's shape and the viewport ranges stop matching
-    /// the ratio, the plot widens whichever viewport range is too short around its center, and never shrinks one: after a
-    /// resize, a viewport range set from code, a rectangle zoom, a rescale to the data (also through \c autoRescale),
-    /// and a change of \c aspectAxis or \c aspectRatio. A viewport range set from code is widened once control returns
+    /// the ratio, the plot widens whichever viewport range is too short around its center: after a resize, a viewport
+    /// range set from code, a rectangle zoom, a rescale to the data (also through \c autoRescale), and a change of
+    /// \c aspectAxis, \c aspectRatio, or \c limits. The \c limits of every axis in the group win: where widening
+    /// would cross them, the plot shows the largest viewport ranges with the ratio that fit inside them, centered on
+    /// the requested ranges and then shifted inside the limits, so zooming out stops when the first axis spans its
+    /// limits. Without limits, no viewport range shrinks. A viewport range set from code is widened once control returns
     /// to the event loop, so that setting both bounds separately, in either order, gives the same result as
     /// \c setViewportRange(). Chains, cycles, and
     /// links to an axis of the same orientation or of another \c PlotView are ignored with a warning. While either axis

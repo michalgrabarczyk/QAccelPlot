@@ -1199,19 +1199,23 @@ void PlotView::setViewportRanges(const QList<Internal::ViewportRequest>& request
     for (const auto& group : groups) {
         lockedAxes += group.axes();
     }
+    // Contain needs the pixel lengths of the plot area; without them, locked axes are limited one by one.
+    const auto containable = plotRect_.width() > kEmptyPlotAreaLength && plotRect_.height() > kEmptyPlotAreaLength;
     for (auto& entry : entries) {
-        if (entry.axis && !lockedAxes.contains(entry.axis)) {
+        if (entry.axis && (!containable || !lockedAxes.contains(entry.axis))) {
             entry.range = Internal::limitedRange(entry.axis, entry.range);
         }
     }
-    if (plotRect_.width() > kEmptyPlotAreaLength && plotRect_.height() > kEmptyPlotAreaLength) {
+    if (containable) {
         for (const auto& group : groups) {
             auto members = QList<Internal::LockedRange>{};
             for (auto* member : group.members) {
-                members.append(Internal::LockedRange{requestedRange(entries, member), plotLength(member), member->aspectRatio()});
+                members.append(
+                    Internal::LockedRange{requestedRange(entries, member), plotLength(member), member->aspectRatio(), Internal::effectiveLimits(member)});
             }
             auto& anchorRange = requestedRange(entries, group.anchor);
-            anchorRange = Internal::containLockedRanges(Internal::LockedRange{anchorRange, plotLength(group.anchor)}, members);
+            anchorRange = Internal::containLockedRanges(
+                Internal::LockedRange{anchorRange, plotLength(group.anchor), 1.0, Internal::effectiveLimits(group.anchor)}, members);
             for (auto i = qsizetype{0}; i < members.size(); ++i) {
                 requestedRange(entries, group.members.at(i)) = members.at(i).range;
             }

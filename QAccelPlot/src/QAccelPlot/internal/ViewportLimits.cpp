@@ -10,6 +10,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <limits>
 
 namespace QAccelPlot::Internal {
 
@@ -77,6 +78,22 @@ Range limitedRange(const Axis* axis, const Range& viewport)
 {
     const auto* limits = axis->limits();
     return limitedRange(viewport, limits->lowerBound(), limits->upperBound(), axis->logScale());
+}
+
+Range effectiveLimits(const Axis* axis)
+{
+    constexpr auto nan = std::numeric_limits<double>::quiet_NaN();
+    const auto* limits = axis->limits();
+    const auto logScale = axis->logScale();
+    const auto lower = isEffective(limits->lowerBound(), logScale) ? limits->lowerBound() : nan;
+    const auto upper = isEffective(limits->upperBound(), logScale) ? limits->upperBound() : nan;
+    if (std::isnan(lower) || std::isnan(upper)) {
+        return Range{lower, upper};
+    }
+    if (nearlyEqual(lower, upper)) {
+        return dataFitRange({lower, lower}, logScale);
+    }
+    return lower < upper ? Range{lower, upper} : Range{nan, nan};
 }
 
 } // namespace QAccelPlot::Internal

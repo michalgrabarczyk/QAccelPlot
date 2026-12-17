@@ -178,6 +178,15 @@ struct Rig {
     TestableAxis* yAxis{new TestableAxis{&plot}};
 };
 
+// Locks the y axis of rig to its x axis at ratio 1 and sets both viewport ranges.
+void lockRig(Rig& rig, const QAccelPlot::Range& x, const QAccelPlot::Range& y)
+{
+    rig.yAxis->setAspectAxis(rig.xAxis);
+    rig.xAxis->setViewportRange(x.min, x.max);
+    rig.yAxis->setViewportRange(y.min, y.max);
+    Rig::settle();
+}
+
 } // namespace
 
 #define QCOMPARE_NEAR(actual, expected)                                                                                                                        \
@@ -222,7 +231,7 @@ private slots:
     void logScale_ignoresNonPositiveBounds();
     void logScale_keepsTheSpanInLogSpace();
     void axisWithoutPlot_clampsItself();
-    void lockedGroup_keepsTheLockBehavior();
+    void lockedGroupWheelOut_stopsWhenTheFirstAxisSpansItsLimits();
 };
 
 void TestAxisLimits::bounds_areUnsetByDefault()
@@ -738,19 +747,22 @@ void TestAxisLimits::axisWithoutPlot_clampsItself()
     QCOMPARE_RANGE(&axis, -20.0, 0.0);
 }
 
-void TestAxisLimits::lockedGroup_keepsTheLockBehavior()
+void TestAxisLimits::lockedGroupWheelOut_stopsWhenTheFirstAxisSpansItsLimits()
 {
-    // The limits of locked axes are left to the aspect lock for now.
+    // The 400 x 200 px plot area shows twice as many x units as y units at ratio 1, so y spans its limits first.
     auto rig = Rig{};
-    rig.yAxis->setAspectAxis(rig.xAxis);
-    rig.xAxis->setViewportRange(0.0, 40.0);
-    rig.yAxis->setViewportRange(0.0, 20.0);
+    lockRig(rig, {0.0, 20.0}, {0.0, 10.0});
+    setLimits(rig.xAxis, 0.0, 100.0);
+    setLimits(rig.yAxis, 0.0, 20.0);
     Rig::settle();
-    setLimits(rig.xAxis, 0.0, 10.0);
 
-    Rig::settle();
-    QCOMPARE_RANGE(rig.xAxis, 0.0, 40.0);
+    for (auto step = 0; step < 40; ++step) {
+        wheel(rig.plot, rig.plot.plotRect().center(), -kWheelStep);
+    }
+
     QCOMPARE_RANGE(rig.yAxis, 0.0, 20.0);
+    QCOMPARE_NEAR(span(rig.xAxis), 40.0);
+    QVERIFY(rig.xAxis->viewportMin() >= 0.0 && rig.xAxis->viewportMax() <= 100.0);
 }
 
 QTEST_MAIN(TestAxisLimits)

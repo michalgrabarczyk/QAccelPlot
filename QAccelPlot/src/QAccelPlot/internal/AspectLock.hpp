@@ -10,6 +10,8 @@
 #include <QPointer>
 #include <QtGlobal>
 
+#include <limits>
+
 namespace QAccelPlot {
 
 class Axis;
@@ -61,13 +63,18 @@ struct LockedRange {
     Range range;      ///< \brief Viewport range; may be reversed.
     qreal length;     ///< \brief Pixel length of the axis in the plot area.
     qreal ratio{1.0}; ///< \brief Pixels per data unit on this axis divided by those on the anchor; unused for the anchor.
+    /// \brief Interval the range must stay inside, never reversed; a NaN end is unlimited.
+    Range limits{std::numeric_limits<double>::quiet_NaN(), std::numeric_limits<double>::quiet_NaN()};
 };
 
 /// \brief Applies the contain policy to a locked group.
 ///
 /// Widens the shorter of each member's and the \a anchor's ranges around its center until every member in
-/// \a members has its \c ratio to the anchor, and never shrinks a range. Updates \a members in place and returns
-/// the anchor's range. Keeps the direction of reversed ranges. Leaves every range alone when one is not finite.
+/// \a members has its \c ratio to the anchor. The limits win: when the widened ranges don't fit inside every
+/// range's \c limits, all of them shrink around their centers to the largest ranges with the ratios that fit, so
+/// the first range to span its limits stops the group. Each range is then shifted inside its limits, keeping its
+/// span. Without limits, no range shrinks. Updates \a members in place and returns the anchor's range. Keeps the
+/// direction of reversed ranges. When a range or pixel length is not usable, only shifts each range inside its limits.
 [[nodiscard]] Range containLockedRanges(const LockedRange& anchor, QList<LockedRange>& members);
 
 } // namespace Internal

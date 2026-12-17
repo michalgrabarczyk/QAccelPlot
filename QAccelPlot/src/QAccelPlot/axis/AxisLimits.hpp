@@ -23,8 +23,9 @@ namespace QAccelPlot {
 /// the viewport range to the range \c Axis::rescaleToData() shows for that value. A \c lowerBound above
 /// \c upperBound makes both ineffective, with a warning. While the axis uses a log scale, a bound at or below zero is
 /// ignored. To follow the data, bind a bound to a series' grid edges or to the axis' \c dataMin and \c dataMax; the
-/// latter scans the series' records on each data update unless their data ranges are passed with the data. While the
-/// axis is locked by \c Axis::aspectAxis, the limits don't apply.
+/// latter scans the series' records on each data update unless their data ranges are passed with the data. With an
+/// aspect lock (\c Axis::aspectAxis), the limits win and the lock keeps its ratio: zooming out stops when the first
+/// axis in the locked group spans its limits.
 ///
 /// \sa Axis
 class AxisLimits : public QObject {
