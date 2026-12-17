@@ -97,10 +97,17 @@ FrameMetricsRecorder::FrameMetricsRecorder(const std::int64_t startNanoseconds, 
 void FrameMetricsRecorder::setDisplay(const std::int64_t refreshPeriodNanoseconds, const bool vsync)
 {
     const auto lock = std::lock_guard{mutex_};
-    if (refreshPeriodNanoseconds > 0) {
-        refreshPeriodNanoseconds_ = refreshPeriodNanoseconds;
+    const auto period = refreshPeriodNanoseconds > 0 ? refreshPeriodNanoseconds : refreshPeriodNanoseconds_;
+    if (period == refreshPeriodNanoseconds_ && vsync == vsync_) {
+        return;
     }
+    refreshPeriodNanoseconds_ = period;
     vsync_ = vsync;
+    // Intervals measured with the old setting would mix two distributions.
+    lastNewDataSwapNanoseconds_.reset();
+    windowIntervals_.clear();
+    windowDataToScreen_.clear();
+    strip_.clear();
 }
 
 void FrameMetricsRecorder::loadingStarted(const std::int64_t atNanoseconds)
@@ -155,20 +162,22 @@ void FrameMetricsRecorder::inputReceived(const std::int64_t atNanoseconds)
     pendingInputs_.push_back(atNanoseconds);
 }
 
-void FrameMetricsRecorder::animationAdvanced(const std::int64_t atNanoseconds)
+void FrameMetricsRecorder::guiWorkStarted(const std::int64_t atNanoseconds)
 {
     const auto lock = std::lock_guard{mutex_};
-    animationAdvancedNanoseconds_ = atNanoseconds;
+    guiWorkStartedNanoseconds_ = atNanoseconds;
+}
+
+void FrameMetricsRecorder::guiWorkEnded(const std::int64_t atNanoseconds)
+{
+    const auto lock = std::lock_guard{mutex_};
+    endGuiStage(atNanoseconds);
 }
 
 void FrameMetricsRecorder::syncStarted(const std::uint64_t capturedSequence, const std::int64_t atNanoseconds)
 {
     const auto lock = std::lock_guard{mutex_};
-    if (animationAdvancedNanoseconds_) {
-        guiStages_.push_back(atNanoseconds - *animationAdvancedNanoseconds_);
-        guiBusyNanoseconds_ += guiStages_.back();
-        animationAdvancedNanoseconds_.reset();
-    }
+    endGuiStage(atNanoseconds);
     syncStartedNanoseconds_ = atNanoseconds;
     synchronizedInputs_.insert(synchronizedInputs_.end(), pendingInputs_.begin(), pendingInputs_.end());
     pendingInputs_.clear();
@@ -260,6 +269,15 @@ FrameMetricsRecorder::Snapshot FrameMetricsRecorder::takeSnapshot(const std::int
     copiedDatasets_ = 0;
     copyNanoseconds_ = 0;
     return snapshot;
+}
+
+void FrameMetricsRecorder::endGuiStage(const std::int64_t atNanoseconds)
+{
+    if (guiWorkStartedNanoseconds_) {
+        guiStages_.push_back(atNanoseconds - *guiWorkStartedNanoseconds_);
+        guiBusyNanoseconds_ += guiStages_.back();
+        guiWorkStartedNanoseconds_.reset();
+    }
 }
 
 void FrameMetricsRecorder::recordInterval(const std::int64_t swappedNanoseconds, const std::int64_t nanoseconds)

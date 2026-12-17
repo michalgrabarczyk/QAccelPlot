@@ -79,7 +79,7 @@ public:
         std::optional<std::int64_t> dataToScreenP50Nanoseconds;
         /// \brief 95th percentile of the data-to-screen time in the rolling window.
         std::optional<std::int64_t> dataToScreenP95Nanoseconds;
-        /// \brief Median time from animationAdvanced() to syncStarted().
+        /// \brief Median time from guiWorkStarted() to guiWorkEnded(), or to syncStarted() without it.
         std::optional<std::int64_t> guiNanoseconds;
         /// \brief Median time from syncStarted() to syncEnded(), while the GUI thread is blocked.
         std::optional<std::int64_t> syncNanoseconds;
@@ -110,7 +110,8 @@ public:
 
     /// \brief Sets the display's refresh period and whether presents wait for vsync.
     ///
-    /// The default is 60 Hz with vsync. A non-positive period is ignored.
+    /// The default is 60 Hz with vsync. A non-positive period is ignored. A change restarts the
+    /// rolling window and the strip, and leaves out the interval that spans it.
     void setDisplay(std::int64_t refreshPeriodNanoseconds, bool vsync);
 
     /// \brief Records that a settings change started loading data, which starts a cold-cost measurement.
@@ -130,8 +131,14 @@ public:
     /// \brief Records a mouse press, move, or wheel event on the window.
     void inputReceived(std::int64_t atNanoseconds);
 
-    /// \brief Records that the GUI thread advanced animations, which starts the GUI stage of a frame.
-    void animationAdvanced(std::int64_t atNanoseconds);
+    /// \brief Records that the GUI thread started preparing a frame, before polish, which starts the GUI stage.
+    void guiWorkStarted(std::int64_t atNanoseconds);
+
+    /// \brief Records that the GUI thread finished its work for the frame, which ends the GUI stage.
+    ///
+    /// The time from here to syncStarted(), when the GUI thread waits for the render thread, is
+    /// left out of the GUI stage and counts as idle. Without this call the stage ends at syncStarted().
+    void guiWorkEnded(std::int64_t atNanoseconds);
 
     /// \brief Records that synchronization started for a frame showing the dataset numbered \a capturedSequence.
     ///
@@ -158,6 +165,8 @@ private:
         std::int64_t nanoseconds{0};
     };
 
+    /// \brief Ends the GUI stage of the current frame at atNanoseconds, if it is open.
+    void endGuiStage(std::int64_t atNanoseconds);
     /// \brief Records the interval ending at the frame swapped at swappedNanoseconds.
     void recordInterval(std::int64_t swappedNanoseconds, std::int64_t nanoseconds);
     /// \brief Returns whether the span from fromNanoseconds to the frame being swapped overlaps loading.
@@ -182,8 +191,8 @@ private:
     std::int64_t lastAppliedNanoseconds_{0};
     std::optional<std::uint64_t> datasetBytes_;
 
-    // The frame between animationAdvanced() and frameSwapped().
-    std::optional<std::int64_t> animationAdvancedNanoseconds_;
+    // The frame between guiWorkStarted() and frameSwapped().
+    std::optional<std::int64_t> guiWorkStartedNanoseconds_;
     std::optional<std::int64_t> syncStartedNanoseconds_;
     std::optional<std::int64_t> syncEndedNanoseconds_;
     std::uint64_t capturedSequence_{0};

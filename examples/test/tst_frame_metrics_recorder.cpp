@@ -104,6 +104,7 @@ private slots:
     void measuresColdCostToTheFirstFrameOfNewData();
     void measuresColdCostWhenLoadingEndsAfterTheSwap();
     void reportsStageMediansAndGuiIdle();
+    void guiStageEndsWhereGuiWorkEnds();
     void reportsGpuTimeAsUnavailableUntilReported();
     void measuresInputToTheNextSynchronizedFrame();
     void reportsProcessCpuOverTheInterval();
@@ -112,6 +113,7 @@ private slots:
     void windowForgetsFramesOlderThanTenSeconds();
     void stripClassifiesIntervalsByRefreshes();
     void stripKeepsTheLast240Intervals();
+    void displayChangeRestartsTheWindow();
     void reportCarriesRunSettingsAndEveryMetric();
     void reportSummarizesTheWholeRun();
 };
@@ -267,7 +269,7 @@ void FrameMetricsRecorderTest::measuresColdCostWhenLoadingEndsAfterTheSwap()
 void FrameMetricsRecorderTest::reportsStageMediansAndGuiIdle()
 {
     struct Frame {
-        std::int64_t animationAdvanced;
+        std::int64_t guiWorkStarted;
         std::int64_t syncStarted;
         std::int64_t syncEnded;
         std::int64_t swapped;
@@ -277,7 +279,7 @@ void FrameMetricsRecorderTest::reportsStageMediansAndGuiIdle()
     const auto frames = std::vector<Frame>{{0, 4, 6, 16}, {20, 23, 26, 30}, {40, 45, 46, 60}};
     auto recorder = FrameMetricsRecorder{0};
     for (const auto& frame : frames) {
-        recorder.animationAdvanced(frame.animationAdvanced * kMs);
+        recorder.guiWorkStarted(frame.guiWorkStarted * kMs);
         recorder.syncStarted(0, frame.syncStarted * kMs);
         recorder.syncEnded(frame.syncEnded * kMs);
         recorder.frameSwapped(frame.swapped * kMs);
@@ -289,6 +291,22 @@ void FrameMetricsRecorderTest::reportsStageMediansAndGuiIdle()
     QCOMPARE(snapshot.renderThreadNanoseconds, std::optional{10 * kMs});
     QVERIFY(snapshot.guiIdle.has_value());
     QCOMPARE(*snapshot.guiIdle, 0.82);
+}
+
+void FrameMetricsRecorderTest::guiStageEndsWhereGuiWorkEnds()
+{
+    auto recorder = FrameMetricsRecorder{0};
+    // The GUI thread works 3 ms, then waits 10 ms for the render thread to start the sync.
+    recorder.guiWorkStarted(0);
+    recorder.guiWorkEnded(3 * kMs);
+    recorder.syncStarted(0, 13 * kMs);
+    recorder.syncEnded(15 * kMs);
+    recorder.frameSwapped(16 * kMs);
+
+    const auto snapshot = recorder.takeSnapshot(100 * kMs, std::nullopt);
+    QCOMPARE(snapshot.guiNanoseconds, std::optional{3 * kMs});
+    QVERIFY(snapshot.guiIdle.has_value());
+    QCOMPARE(*snapshot.guiIdle, 0.95);
 }
 
 void FrameMetricsRecorderTest::reportsGpuTimeAsUnavailableUntilReported()
@@ -346,7 +364,7 @@ void FrameMetricsRecorderTest::snapshotsResetIntervalCountersAndKeepTheWindow()
     auto recorder = FrameMetricsRecorder{0, 0};
     recorder.setDisplay(10 * kMs, true);
     auto sequence = std::uint64_t{0};
-    recorder.animationAdvanced(0);
+    recorder.guiWorkStarted(0);
     recorder.inputReceived(kMs);
     recorder.gpuTimeReported(kMs);
     recorder.datasetCopied(kMs, 100);
@@ -420,6 +438,22 @@ void FrameMetricsRecorderTest::stripKeepsTheLast240Intervals()
     QCOMPARE(strip.size(), std::size_t{240});
     QCOMPARE(strip.front().nanoseconds, 61 * kMs / 10);
     QCOMPARE(strip.back().nanoseconds, 30 * kMs);
+}
+
+void FrameMetricsRecorderTest::displayChangeRestartsTheWindow()
+{
+    auto recorder = FrameMetricsRecorder{0};
+    recorder.setDisplay(10 * kMs, true);
+    auto sequence = std::uint64_t{0};
+    const auto lastSwap = presentIntervals(recorder, sequence, 10 * kMs, {10 * kMs, 30 * kMs});
+    recorder.setDisplay(10 * kMs, false);
+    // The first interval spans the change, so only the two after it count.
+    (void)presentIntervals(recorder, sequence, lastSwap + 40 * kMs, {5 * kMs, 6 * kMs});
+
+    const auto snapshot = recorder.takeSnapshot(kSecond, std::nullopt);
+    QCOMPARE(snapshot.frameIntervals.maxNanoseconds, std::optional{6 * kMs});
+    QCOMPARE(snapshot.strip.size(), std::size_t{2});
+    QCOMPARE(snapshot.strip.front().nanoseconds, 5 * kMs);
 }
 
 void FrameMetricsRecorderTest::reportCarriesRunSettingsAndEveryMetric()
