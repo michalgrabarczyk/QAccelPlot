@@ -108,7 +108,8 @@ struct RangeCount {
     QSignalSpy spy;
 };
 
-// Counts the warnings about inverted limits logged while it is in scope.
+// Counts the warnings about inverted limits logged while it is in scope. QTest::ignoreMessage() only fails when an
+// expected warning is missing; failing on an extra one needs QTest::failOnWarning(), which is new in Qt 6.3.
 class InvertedLimitsWarnings {
 public:
     InvertedLimitsWarnings()
@@ -161,7 +162,7 @@ struct Rig {
         settle();
     }
 
-    // Returns control to the event loop, where the clamp of ranges set from code runs.
+    // Returns control to the event loop, where ranges set from code are kept inside the limits.
     static void settle()
     {
         QCoreApplication::processEvents();
@@ -207,7 +208,7 @@ private slots:
     void bounds_rejectInfinity();
     void rangeFromCode_crossingABound_keepsSpanAndShiftsInside_data();
     void rangeFromCode_crossingABound_keepsSpanAndShiftsInside();
-    void rangeFromCode_isClampedOnceControlReturnsToTheEventLoop();
+    void rangeFromCode_isKeptInsideOnceControlReturnsToTheEventLoop();
     void boundsAndRange_sameResultInEitherOrder();
     void plotDrag_stopsAtEachBoundKeepingSpan();
     void axisDrag_stopsAtEachBoundKeepingSpan();
@@ -220,9 +221,9 @@ private slots:
     void rescale_staysInsideTheLimits();
     void autoRescale_staysInsideTheLimits();
     void gestures_updateEachViewportOnce();
-    void interactionsOff_stillClamp();
+    void interactionsOff_stillKeepInside();
     void secondaryAxis_hasItsOwnLimits();
-    void boundChange_clampsTheViewportRangeAgain();
+    void boundChange_keepsTheViewportRangeInsideAgain();
     void clearingABound_freesThatEnd();
     void equalBounds_pinTheRangeARescaleShows_data();
     void equalBounds_pinTheRangeARescaleShows();
@@ -230,7 +231,7 @@ private slots:
     void reversedRange_keepsItsDirection();
     void logScale_ignoresNonPositiveBounds();
     void logScale_keepsTheSpanInLogSpace();
-    void axisWithoutPlot_clampsItself();
+    void axisWithoutPlot_keepsItselfInside();
     void lockedGroupWheelOut_stopsWhenTheFirstAxisSpansItsLimits();
     void lockedGroupResize_fitsInsideTheLimits();
     void lockedGroupRescale_fitsInsideTheLimits();
@@ -329,7 +330,7 @@ void TestAxisLimits::rangeFromCode_crossingABound_keepsSpanAndShiftsInside()
     QCOMPARE_RANGE(rig.xAxis, expectedMin, expectedMax);
 }
 
-void TestAxisLimits::rangeFromCode_isClampedOnceControlReturnsToTheEventLoop()
+void TestAxisLimits::rangeFromCode_isKeptInsideOnceControlReturnsToTheEventLoop()
 {
     auto rig = Rig{};
     rig.xAxis->limits()->setLowerBound(0.0);
@@ -535,7 +536,7 @@ void TestAxisLimits::gestures_updateEachViewportOnce()
     QCOMPARE(yCount.count(), 4);
 }
 
-void TestAxisLimits::interactionsOff_stillClamp()
+void TestAxisLimits::interactionsOff_stillKeepInside()
 {
     auto rig = Rig{};
     rig.xAxis->setInteractions(QAccelPlot::InteractionNS::Interactions{});
@@ -573,7 +574,7 @@ void TestAxisLimits::secondaryAxis_hasItsOwnLimits()
     QCOMPARE_RANGE(y2Axis, 2.0, 12.0);
 }
 
-void TestAxisLimits::boundChange_clampsTheViewportRangeAgain()
+void TestAxisLimits::boundChange_keepsTheViewportRangeInsideAgain()
 {
     auto rig = Rig{};
     setLimits(rig.xAxis, 0.0, 100.0);
@@ -722,7 +723,7 @@ void TestAxisLimits::logScale_keepsTheSpanInLogSpace()
     QCOMPARE_RANGE(rig.xAxis, 1.0, 1e6);
 }
 
-void TestAxisLimits::axisWithoutPlot_clampsItself()
+void TestAxisLimits::axisWithoutPlot_keepsItselfInside()
 {
     auto axis = TestableAxis{};
     axis.setSize({250.0, 50.0});

@@ -15,9 +15,8 @@ namespace QAccelPlot {
 /// Each bound is optional; an unset bound doesn't limit its end. Every change of the viewport range is kept inside
 /// the limits: panning stops at a bound keeping the span, and zooming out stops when the viewport range spans the
 /// limits. A viewport range whose span fits within the limits keeps its span and is shifted inside them; one whose
-/// span exceeds the limits becomes the limits. A viewport range set from code is clamped once control returns to the
-/// event loop, so the order of the assignments doesn't matter, and the viewport range is clamped again whenever a
-/// bound changes.
+/// span exceeds the limits becomes the limits. A viewport range set from code is kept inside the limits once control
+/// returns to the event loop, so the order of the assignments doesn't matter, and again whenever a bound changes.
 ///
 /// Bounds limit values whatever the axis direction: a reversed viewport range keeps its direction. Equal bounds pin
 /// the viewport range to the range \c Axis::rescaleToData() shows for that value. A \c lowerBound above
