@@ -42,6 +42,18 @@ target_include_directories(tst_performance_generators PRIVATE
     "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src"
 )
 
+add_qaccelplot_test(tst_series_feeder
+    examples
+    tst_series_feeder.cpp
+    "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src/DatasetParts.cpp"
+    "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src/FrameMetricsRecorder.cpp"
+    "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src/Ingestion.cpp"
+    "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src/PageScene.cpp"
+)
+target_include_directories(tst_series_feeder PRIVATE
+    "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src"
+)
+
 add_qaccelplot_standalone_test(tst_display_options
     examples
     tst_display_options.cpp

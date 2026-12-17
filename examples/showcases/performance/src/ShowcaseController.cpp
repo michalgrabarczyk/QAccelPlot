@@ -57,7 +57,8 @@ void ShowcaseController::onFrame()
     if (page != activePage_) {
         activatePage(page, timeSeconds);
     }
-    // Read before the update, so the frame that first draws the new data still counts as loading.
+    // Read before the update, so loading starts on the first frame after a settings change and
+    // the frame that first draws the new data still counts as loading.
     setLoading(activePage_ && feeder(*activePage_).isLoading());
     if (activePage_ && feeder(*activePage_).update(timeSeconds)) {
         // Numbered after the series took the data, so a frame synchronized later shows it.
