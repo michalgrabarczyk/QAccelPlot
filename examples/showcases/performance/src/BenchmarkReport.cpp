@@ -147,6 +147,32 @@ QJsonObject settingsObject(const BenchmarkRun& run)
     return settings;
 }
 
+// Returns the report's settings and environment of run.
+QJsonObject runObject(const BenchmarkRun& run)
+{
+    auto report = QJsonObject{};
+    report.insert(QLatin1String("settings"), settingsObject(run));
+    report.insert(QLatin1String("qtVersion"), run.qtVersion);
+    report.insert(QLatin1String("graphicsBackend"), run.graphicsBackend);
+    report.insert(QLatin1String("refreshRateHz"), run.refreshRateHz);
+    return report;
+}
+
+// Returns the report entry of one preset of a capacity ramp.
+QJsonObject rampStepObject(const BenchmarkRun& run, const CapacityRamp::Step& step)
+{
+    auto stepRun = run;
+    stepRun.recordCount = step.recordCount;
+    const auto stepReport = buildBenchmarkReport(stepRun, step.snapshots);
+    auto object = QJsonObject{};
+    object.insert(QLatin1String("recordCount"), static_cast<double>(step.recordCount));
+    object.insert(QLatin1String("frameP95Ms"), milliseconds(step.frameP95Nanoseconds));
+    object.insert(QLatin1String("passed"), step.passed);
+    object.insert(QLatin1String("summary"), stepReport.value(QLatin1String("summary")));
+    object.insert(QLatin1String("snapshots"), stepReport.value(QLatin1String("snapshots")));
+    return object;
+}
+
 } // namespace
 
 QJsonObject buildBenchmarkReport(const BenchmarkRun& run, const std::vector<FrameMetricsRecorder::Snapshot>& snapshots)
@@ -156,13 +182,30 @@ QJsonObject buildBenchmarkReport(const BenchmarkRun& run, const std::vector<Fram
         perSecond.append(metricsObject(snapshot));
     }
 
-    auto report = QJsonObject{};
-    report.insert(QLatin1String("settings"), settingsObject(run));
-    report.insert(QLatin1String("qtVersion"), run.qtVersion);
-    report.insert(QLatin1String("graphicsBackend"), run.graphicsBackend);
-    report.insert(QLatin1String("refreshRateHz"), run.refreshRateHz);
+    auto report = runObject(run);
     report.insert(QLatin1String("summary"), metricsObject(summaryMetrics(snapshots)));
     report.insert(QLatin1String("snapshots"), perSecond);
+    return report;
+}
+
+QJsonObject buildRampReport(const BenchmarkRun& run, const CapacityRamp& ramp)
+{
+    auto steps = QJsonArray{};
+    for (const auto& step : ramp.steps()) {
+        steps.append(rampStepObject(run, step));
+    }
+    const auto largest = ramp.largestPassingCount();
+
+    auto result = QJsonObject{};
+    result.insert(QLatin1String("refreshPeriodMs"), static_cast<double>(ramp.refreshPeriodNanoseconds()) / 1e6);
+    result.insert(QLatin1String("largestPassingCount"), largest ? QJsonValue{static_cast<double>(*largest)} : QJsonValue{QJsonValue::Null});
+    result.insert(QLatin1String("steps"), steps);
+
+    auto report = runObject(run);
+    auto settings = report.value(QLatin1String("settings")).toObject();
+    settings.insert(QLatin1String("recordCount"), QJsonValue{QJsonValue::Null});
+    report.insert(QLatin1String("settings"), settings);
+    report.insert(QLatin1String("ramp"), result);
     return report;
 }
 

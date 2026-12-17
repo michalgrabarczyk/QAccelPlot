@@ -5,7 +5,11 @@
 qaccelplot_add_example(Performance
     SOURCES
         src/BarSeriesFeed.cpp
+        src/BenchmarkCollector.cpp
+        src/BenchmarkOptions.cpp
         src/BenchmarkReport.cpp
+        src/BenchmarkRunner.cpp
+        src/CapacityRamp.cpp
         src/Clocks.cpp
         src/DatasetParts.cpp
         src/DisplayController.cpp

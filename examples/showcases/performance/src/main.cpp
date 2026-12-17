@@ -2,6 +2,8 @@
 // SPDX-FileCopyrightText: 2026 Michal Grabarczyk
 // SPDX-License-Identifier: MIT
 //
+#include "BenchmarkOptions.hpp"
+#include "BenchmarkRunner.hpp"
 #include "Clocks.hpp"
 #include "DisplayController.hpp"
 #include "DisplayOptions.hpp"
@@ -54,6 +56,11 @@ int main(int argc, char* argv[])
         std::fprintf(stderr, "%s\n", qPrintable(displayOptions.error));
         return 1;
     }
+    const auto benchmark = QAccelPlotExample::parseBenchmarkArguments(arguments, displayOptions.vsync);
+    if (!benchmark.error.isEmpty()) {
+        std::fprintf(stderr, "%s\n", qPrintable(benchmark.error));
+        return 1;
+    }
     const auto screenshotMode = arguments.contains(QStringLiteral("--screenshot"));
     setDefaultVsync(displayOptions.vsync);
 
@@ -68,19 +75,25 @@ int main(int argc, char* argv[])
     auto* root = engine.rootObjects().value(0);
     auto* window = qobject_cast<QQuickWindow*>(root);
 
+    QAccelPlotExample::DisplayController* display = nullptr;
+    QAccelPlotExample::FrameMetricsReporter* reporter = nullptr;
     if (window) {
         // Owned by the window.
-        auto* display = new QAccelPlotExample::DisplayController(window, root);
+        display = new QAccelPlotExample::DisplayController(window, root);
         auto recorder
             = std::make_shared<QAccelPlotExample::FrameMetricsRecorder>(QAccelPlotExample::steadyNanoseconds(), QAccelPlotExample::processCpuNanoseconds());
         // Owned by the window, which stops the workers when it is destroyed.
         auto* showcase = new QAccelPlotExample::ShowcaseController(window, root, recorder, screenshotMode);
         if (!screenshotMode) {
             // Owned by the window.
-            new QAccelPlotExample::FrameMetricsReporter(window, root, showcase, display, recorder);
+            reporter = new QAccelPlotExample::FrameMetricsReporter(window, root, showcase, display, recorder);
         }
     }
     QAccelPlotExample::setupScreenshotHandler(app, engine);
+    if (benchmark.options && reporter) {
+        // Owned by the window. Created after --page selected the page and before the first frame.
+        new QAccelPlotExample::BenchmarkRunner(window, root, reporter, display, *benchmark.options);
+    }
 
     return QGuiApplication::exec();
 }

@@ -51,10 +51,32 @@ target_include_directories(tst_display_options PRIVATE
     "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src"
 )
 
+add_qaccelplot_standalone_test(tst_benchmark_options
+    examples
+    tst_benchmark_options.cpp
+    "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src/BenchmarkOptions.cpp"
+)
+target_include_directories(tst_benchmark_options PRIVATE
+    "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src"
+)
+
+add_qaccelplot_standalone_test(tst_benchmark
+    examples
+    tst_benchmark.cpp
+    "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src/BenchmarkCollector.cpp"
+    "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src/BenchmarkReport.cpp"
+    "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src/CapacityRamp.cpp"
+    "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src/FrameMetricsRecorder.cpp"
+)
+target_include_directories(tst_benchmark PRIVATE
+    "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src"
+)
+
 add_qaccelplot_standalone_test(tst_frame_metrics_recorder
     examples
     tst_frame_metrics_recorder.cpp
     "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src/BenchmarkReport.cpp"
+    "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src/CapacityRamp.cpp"
     "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src/FrameMetricsRecorder.cpp"
 )
 target_include_directories(tst_frame_metrics_recorder PRIVATE

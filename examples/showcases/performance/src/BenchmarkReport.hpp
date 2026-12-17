@@ -4,6 +4,7 @@
 //
 #pragma once
 
+#include "CapacityRamp.hpp"
 #include "FrameMetricsRecorder.hpp"
 
 #include <QJsonObject>
@@ -44,5 +45,13 @@ struct BenchmarkRun {
 /// and \c snapshots. The summary and each snapshot carry the same metric keys. Durations are in
 /// milliseconds with an \c Ms suffix, and a metric without samples is \c null.
 [[nodiscard]] QJsonObject buildBenchmarkReport(const BenchmarkRun& run, const std::vector<FrameMetricsRecorder::Snapshot>& snapshots);
+
+/// \brief Returns the JSON report of a capacity \a ramp run with the settings of \a run.
+///
+/// Holds the same \c settings, with a null \c recordCount, and environment as buildBenchmarkReport(),
+/// plus \c ramp with \c refreshPeriodMs, \c largestPassingCount, which is \c null when no preset
+/// passed, and \c steps. Each step holds \c recordCount, \c frameP95Ms, \c passed, and that
+/// preset's \c summary and \c snapshots.
+[[nodiscard]] QJsonObject buildRampReport(const BenchmarkRun& run, const CapacityRamp& ramp);
 
 } // namespace QAccelPlotExample
