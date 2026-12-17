@@ -22,6 +22,9 @@ Item {
         xAxis: ExampleAxis {
             viewportMin: 0
             viewportMax: 4
+            // Panning and zooming out stop at the edges of the scan.
+            limits.lowerBound: scan.xMin
+            limits.upperBound: scan.xMax
             label.text: "x (µm)"
         }
 
@@ -30,6 +33,8 @@ Item {
             viewportMin: 0
             viewportMax: 2
             aspectAxis: scanPlot.xAxis
+            limits.lowerBound: scan.yMin
+            limits.upperBound: scan.yMax
             label.text: "y (µm)"
         }
 

@@ -42,7 +42,7 @@ Window {
                 "Hover a cell to read its value",
                 "Drag or wheel the color bar or the histogram to change the color range",
                 "Switch to <b>Log-spaced bins</b> for rows of equal frequency ratio on a log axis",
-                "Zoom either axis on <b>Microscope</b>: the other axis follows, so pixels stay square"
+                "Pan or zoom on <b>Microscope</b>: pixels stay square and the view stays on the scan"
             ]
 
             Label {
