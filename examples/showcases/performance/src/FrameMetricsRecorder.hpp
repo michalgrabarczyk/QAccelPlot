@@ -113,7 +113,8 @@ public:
     /// \brief Sets the display's refresh period and whether presents wait for vsync.
     ///
     /// The default is 60 Hz with vsync. A non-positive period is ignored. A change restarts the
-    /// rolling window and the strip, and leaves out the interval that spans it.
+    /// rolling window and the strip, and leaves out the interval that spans it and the
+    /// data-to-screen times of datasets applied before it.
     void setDisplay(std::int64_t refreshPeriodNanoseconds, bool vsync);
 
     /// \brief Records that a settings change started loading data, which starts a cold-cost measurement.
@@ -195,6 +196,7 @@ private:
     std::optional<std::int64_t> coldCostNanoseconds_;
 
     std::uint64_t lastAppliedSequence_{0};
+    std::uint64_t lastSequenceBeforeDisplayChange_{0};
     std::int64_t lastAppliedNanoseconds_{0};
     std::optional<std::uint64_t> datasetBytes_;
 

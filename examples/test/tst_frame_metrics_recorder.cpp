@@ -114,6 +114,7 @@ private slots:
     void stripClassifiesIntervalsByRefreshes();
     void stripKeepsTheLast240Intervals();
     void displayChangeRestartsTheWindow();
+    void displayChangeDropsDataToScreenOfEarlierDatasets();
     void reportCarriesRunSettingsAndEveryMetric();
     void reportSummarizesTheWholeRun();
 };
@@ -458,6 +459,28 @@ void FrameMetricsRecorderTest::displayChangeRestartsTheWindow()
     QCOMPARE(snapshot.frameIntervals.maxNanoseconds, std::optional{6 * kMs});
     QCOMPARE(snapshot.strip.size(), std::size_t{2});
     QCOMPARE(snapshot.strip.front().nanoseconds, 5 * kMs);
+}
+
+void FrameMetricsRecorderTest::displayChangeDropsDataToScreenOfEarlierDatasets()
+{
+    auto recorder = FrameMetricsRecorder{0};
+    recorder.setDisplay(10 * kMs, true);
+    // Applied with vsync on and shown with it off.
+    recorder.datasetApplied(1, 5 * kMs);
+    recorder.setDisplay(10 * kMs, false);
+    presentFrame(recorder, 1, 30 * kMs);
+    // Captured by a sync before the change and swapped after it.
+    recorder.datasetApplied(2, 35 * kMs);
+    recorder.syncStarted(2, 36 * kMs);
+    recorder.setDisplay(10 * kMs, true);
+    recorder.syncEnded(37 * kMs);
+    recorder.frameSwapped(50 * kMs);
+    recorder.datasetApplied(3, 57 * kMs);
+    presentFrame(recorder, 3, 60 * kMs);
+
+    const auto snapshot = recorder.takeSnapshot(kSecond, std::nullopt);
+    QCOMPARE(snapshot.dataToScreenSamples, std::vector<std::int64_t>{3 * kMs});
+    QCOMPARE(snapshot.dataToScreenP95Nanoseconds, std::optional{3 * kMs});
 }
 
 void FrameMetricsRecorderTest::reportCarriesRunSettingsAndEveryMetric()

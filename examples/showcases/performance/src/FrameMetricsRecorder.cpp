@@ -105,6 +105,7 @@ void FrameMetricsRecorder::setDisplay(const std::int64_t refreshPeriodNanosecond
     vsync_ = vsync;
     // Intervals measured with the old setting would mix two distributions.
     lastNewDataSwapNanoseconds_.reset();
+    lastSequenceBeforeDisplayChange_ = lastAppliedSequence_;
     windowIntervals_.clear();
     windowDataToScreen_.clear();
     strip_.clear();
@@ -236,7 +237,8 @@ void FrameMetricsRecorder::frameSwapped(const std::int64_t atNanoseconds)
         coldCostNanoseconds_ = atNanoseconds - loadingStartedNanoseconds_;
         coldSequence_.reset();
     }
-    if (capturedAppliedNanoseconds_ && !overlapsLoading(*capturedAppliedNanoseconds_)) {
+    const auto appliedAfterDisplayChange = capturedSequence_ > lastSequenceBeforeDisplayChange_;
+    if (capturedAppliedNanoseconds_ && appliedAfterDisplayChange && !overlapsLoading(*capturedAppliedNanoseconds_)) {
         windowDataToScreen_.push_back({atNanoseconds, atNanoseconds - *capturedAppliedNanoseconds_});
         dataToScreenSamples_.push_back(windowDataToScreen_.back().nanoseconds);
     }
