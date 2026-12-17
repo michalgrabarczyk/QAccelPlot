@@ -113,13 +113,14 @@ public:
     /// Normalizes and clips the rectangle to plotRect; rejects selections smaller than rectangleZoom.minimumSize in an
     /// orientation that zooms, or ranges that are nonfinite, collapsed, or nonpositive on logarithmic axes. Does not
     /// require enabled. Axes with an aspect lock are widened around the center of the rectangle until the ratio holds,
-    /// so the whole rectangle stays visible. Updates each viewport range once.
+    /// so the whole rectangle stays visible. Each viewport range is then kept inside its axis' \c limits: a range that
+    /// crosses a bound keeps its span and is shifted inside. Updates each viewport range once.
     Q_INVOKABLE bool zoomToRect(const QRectF& rect);
     /// \brief Rescales all attached axes to their data, as \c Axis::rescaleToData() does, regardless of their
     /// \c interactions.
     ///
-    /// Fits every axis first, then widens the ranges of aspect-locked axes until the ratio holds, so each viewport
-    /// range is updated once.
+    /// Fits every axis first, keeping it inside its \c limits, then widens the ranges of aspect-locked axes until the
+    /// ratio holds, so each viewport range is updated once.
     Q_INVOKABLE void rescaleAllAxes();
 
     /// \brief Returns the primary horizontal axis.

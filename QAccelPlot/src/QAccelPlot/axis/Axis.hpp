@@ -43,8 +43,10 @@ class Axis : public QQuickPaintedItem {
     Q_OBJECT
     QML_NAMED_ELEMENT(Axis)
     /// \brief Lower bound of the visible range. Default: 0.
+    ///
+    /// Kept inside \c limits once control returns to the event loop.
     Q_PROPERTY(qreal viewportMin READ viewportMin WRITE setViewportMin NOTIFY viewportMinChanged)
-    /// \brief Upper bound of the visible range. Default: 1.
+    /// \brief Upper bound of the visible range. Default: 1. Kept inside \c limits as \c viewportMin is.
     Q_PROPERTY(qreal viewportMax READ viewportMax WRITE setViewportMax NOTIFY viewportMaxChanged)
     /// \brief Minimum data value of the series bound to this axis. Default: 0.
     ///
@@ -156,6 +158,7 @@ public:
     /// \brief Sets the visible range to [\a min, \a max] and emits \c rangeChanged() once.
     ///
     /// Unlike \c setViewportMin() followed by \c setViewportMax(), handlers never see one bound updated without the other.
+    /// The range is kept inside \c limits once control returns to the event loop.
     Q_INVOKABLE void setViewportRange(qreal min, qreal max);
 
     /// \brief Returns the minimum data value of the bound series, computing it if their data changed.
@@ -271,9 +274,9 @@ public:
 
     /// \brief Sets \c viewportMin and \c viewportMax to the current \c dataMin / \c dataMax range.
     ///
-    /// Keeps the viewport while the axis has no data range (see \c hasDataRange()). With an aspect lock, the range of
-    /// this axis or of the other locked axes may be widened to keep the ratio (see \c aspectAxis). Emits
-    /// \c rangeChanged() at most once on each axis.
+    /// Keeps the viewport while the axis has no data range (see \c hasDataRange()), and keeps it inside \c limits.
+    /// With an aspect lock, the range of this axis or of the other locked axes may be widened to keep the ratio (see
+    /// \c aspectAxis). Emits \c rangeChanged() at most once on each axis.
     Q_INVOKABLE void rescaleToData();
 
     /// \brief Paints the axis widget (tick marks, labels, label text, background).

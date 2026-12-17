@@ -35,6 +35,10 @@ _Avoid_: extent, bounds, data limits
 The capped line an error bar series draws at one data point, from its low to its high bound along one axis. The data point's value is the coordinate on that axis that the bounds belong to.
 _Avoid_: whisker, error range
 
+**Limits**:
+The range an axis' viewport range must stay inside, so that panning and zooming never show space beyond it. Each bound is optional. Distinct from the data range, which the limits may follow through a binding.
+_Avoid_: clamp range, pan limits, data limits
+
 **OHLC bar**:
 A candle in the OHLC style: a line from its low to its high, with the open as a tick to the left and the close as a tick to the right.
 _Avoid_: bar (alone)
