@@ -199,6 +199,16 @@ void FrameMetricsRecorder::syncEnded(const std::int64_t atNanoseconds)
     syncEndedNanoseconds_ = atNanoseconds;
 }
 
+void FrameMetricsRecorder::renderingEnded(const std::int64_t atNanoseconds)
+{
+    const auto lock = std::lock_guard{mutex_};
+    if (syncEndedNanoseconds_) {
+        renderStages_.push_back(atNanoseconds - *syncEndedNanoseconds_);
+        syncEndedNanoseconds_.reset();
+    }
+    renderingEndedNanoseconds_ = atNanoseconds;
+}
+
 void FrameMetricsRecorder::frameSwapped(const std::int64_t atNanoseconds)
 {
     const auto lock = std::lock_guard{mutex_};
@@ -207,10 +217,11 @@ void FrameMetricsRecorder::frameSwapped(const std::int64_t atNanoseconds)
         inputToScreen_.push_back(atNanoseconds - inputAt);
     }
     synchronizedInputs_.clear();
-    if (syncEndedNanoseconds_) {
-        renderThreadStages_.push_back(atNanoseconds - *syncEndedNanoseconds_);
-        syncEndedNanoseconds_.reset();
+    if (renderingEndedNanoseconds_) {
+        swapStages_.push_back(atNanoseconds - *renderingEndedNanoseconds_);
+        renderingEndedNanoseconds_.reset();
     }
+    syncEndedNanoseconds_.reset();
     if (capturedSequence_ <= lastShownSequence_) {
         return;
     }
@@ -322,7 +333,8 @@ void FrameMetricsRecorder::takeMedians(Snapshot& snapshot)
 {
     snapshot.guiNanoseconds = medianOf(std::exchange(guiStages_, {}));
     snapshot.syncNanoseconds = medianOf(std::exchange(syncStages_, {}));
-    snapshot.renderThreadNanoseconds = medianOf(std::exchange(renderThreadStages_, {}));
+    snapshot.renderNanoseconds = medianOf(std::exchange(renderStages_, {}));
+    snapshot.swapNanoseconds = medianOf(std::exchange(swapStages_, {}));
     snapshot.gpuNanoseconds = medianOf(std::exchange(gpuTimes_, {}));
     snapshot.inputToScreenNanoseconds = medianOf(std::exchange(inputToScreen_, {}));
 }

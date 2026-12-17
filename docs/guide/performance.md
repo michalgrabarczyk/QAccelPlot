@@ -204,7 +204,8 @@ whole refreshes: one refresh, missed one, or a hitch of three or more.
 | | missed | Refreshes missed per second; n/a with vsync off |
 | Frame cost | GUI | GUI thread, from the window's update request, before polish, to the end of animation. Includes applying the dataset and polish. Time blocked waiting for the render thread counts as idle |
 | | sync | GUI thread blocked while the scene graph synchronizes |
-| | render | Render thread, from the end of sync to the end of the swap |
+| | render | Render thread CPU, from the end of sync until the frame's commands are recorded |
+| | swap | Render thread, from submitting the frame to the end of the swap. Includes waiting for a free buffer and, with vsync on, for the refresh |
 | | GPU | GPU time from Qt's timestamps; n/a before Qt 6.6, on backends without them, and in builds with `QACCELPLOT_USE_QT_PRIVATE_API=OFF` |
 | | dataset | Bytes per dataset |
 | Data | updates | Datasets applied per second |
@@ -217,10 +218,12 @@ whole refreshes: one refresh, missed one, or a hitch of three or more.
 | | latency p95 | 95th percentile of data to screen |
 | | input | Median time from a mouse press, move, or wheel event to the swap of the next frame |
 
-Frame cost rows are medians per frame over the last second. A ▲ marks a stage
-above one refresh period. With vsync on, **render** includes the swap's wait
-for the refresh, so it reads about one refresh even when the GPU is nearly
-idle; compare **GPU** for GPU cost.
+Frame cost rows are medians per frame over the last second. A ▲ marks a
+GUI, sync, render, or GPU stage more than 10% above one refresh period, so a
+stage at about one refresh does not flicker with timing jitter. **Swap** is
+never marked: with vsync on, it waits for the refresh and reads about one
+refresh even when the GPU is nearly idle. When the GPU falls behind, the wait
+grows here too; compare **GPU** for GPU cost.
 
 ### Benchmark mode
 

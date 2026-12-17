@@ -66,7 +66,8 @@ QVariantMap panelValues(const FrameMetricsRecorder::Snapshot& snapshot)
         {QStringLiteral("dataToScreenP95Ms"), milliseconds(snapshot.dataToScreenP95Nanoseconds)},
         {QStringLiteral("guiMs"), milliseconds(snapshot.guiNanoseconds)},
         {QStringLiteral("syncMs"), milliseconds(snapshot.syncNanoseconds)},
-        {QStringLiteral("renderThreadMs"), milliseconds(snapshot.renderThreadNanoseconds)},
+        {QStringLiteral("renderMs"), milliseconds(snapshot.renderNanoseconds)},
+        {QStringLiteral("swapMs"), milliseconds(snapshot.swapNanoseconds)},
         {QStringLiteral("gpuMs"), milliseconds(snapshot.gpuNanoseconds)},
         {QStringLiteral("guiIdle"), optionalValue(snapshot.guiIdle)},
         {QStringLiteral("processCpu"), optionalValue(snapshot.processCpu)},
@@ -150,6 +151,8 @@ void FrameMetricsReporter::connectFrameSignals(QQuickWindow* window, const Showc
         window, &QQuickWindow::beforeSynchronizing, this,
         [recorder = recorder_, showcase]() { recorder->syncStarted(showcase->appliedSequence(), steadyNanoseconds()); }, Qt::DirectConnection);
     connect(window, &QQuickWindow::afterSynchronizing, this, [recorder = recorder_]() { recorder->syncEnded(steadyNanoseconds()); }, Qt::DirectConnection);
+    // Emitted once the frame's commands are recorded, before Qt submits them and presents.
+    connect(window, &QQuickWindow::afterRendering, this, [recorder = recorder_]() { recorder->renderingEnded(steadyNanoseconds()); }, Qt::DirectConnection);
 #if QACCELPLOT_LAB_GPU_TIME
     connect(
         window, &QQuickWindow::frameSwapped, this,

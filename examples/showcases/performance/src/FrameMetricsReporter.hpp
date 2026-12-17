@@ -21,7 +21,7 @@ class ShowcaseController;
 
 /// \brief Feeds a \c FrameMetricsRecorder from the window's frames and shows a snapshot once per second.
 ///
-/// Records the GUI thread's work on each frame, sync, swap, and GPU time from the render thread,
+/// Records the GUI thread's work on each frame, sync, render, swap, and GPU time from the render thread,
 /// mouse and wheel input on the window, and the display's refresh period and vsync setting. Once
 /// per report interval it takes a snapshot and sets the QML root's \c metrics property to its
 /// values, unless the interval overlapped loading or a vsync change. \c ShowcaseController

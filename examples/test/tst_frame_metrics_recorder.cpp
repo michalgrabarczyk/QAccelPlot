@@ -77,9 +77,9 @@ void verifyMetricKeys(const QJsonObject& metrics)
     const auto keys = QStringList{QStringLiteral("seconds"), QStringLiteral("fps"), QStringLiteral("allPresentsFps"), QStringLiteral("updateRate"),
         QStringLiteral("frameP50Ms"), QStringLiteral("frameP95Ms"), QStringLiteral("frameP99Ms"), QStringLiteral("frameMaxMs"),
         QStringLiteral("onePercentLowFps"), QStringLiteral("hitchesPerMinute"), QStringLiteral("missedRefreshesPerSecond"), QStringLiteral("dataToScreenP50Ms"),
-        QStringLiteral("dataToScreenP95Ms"), QStringLiteral("guiMs"), QStringLiteral("syncMs"), QStringLiteral("renderThreadMs"), QStringLiteral("gpuMs"),
-        QStringLiteral("guiIdle"), QStringLiteral("processCpu"), QStringLiteral("inputToScreenMs"), QStringLiteral("coldCostMs"), QStringLiteral("dataCopyMs"),
-        QStringLiteral("datasetBytes")};
+        QStringLiteral("dataToScreenP95Ms"), QStringLiteral("guiMs"), QStringLiteral("syncMs"), QStringLiteral("renderMs"), QStringLiteral("swapMs"),
+        QStringLiteral("gpuMs"), QStringLiteral("guiIdle"), QStringLiteral("processCpu"), QStringLiteral("inputToScreenMs"), QStringLiteral("coldCostMs"),
+        QStringLiteral("dataCopyMs"), QStringLiteral("datasetBytes")};
     for (const auto& key : keys) {
         QVERIFY2(metrics.contains(key), qPrintable(key));
     }
@@ -272,23 +272,26 @@ void FrameMetricsRecorderTest::reportsStageMediansAndGuiIdle()
         std::int64_t guiWorkStarted;
         std::int64_t syncStarted;
         std::int64_t syncEnded;
+        std::int64_t renderingEnded;
         std::int64_t swapped;
     };
 
-    // GUI 4, 3, 5; sync 2, 3, 1; render thread 10, 4, 14; GUI busy 18 ms in all.
-    const auto frames = std::vector<Frame>{{0, 4, 6, 16}, {20, 23, 26, 30}, {40, 45, 46, 60}};
+    // GUI 4, 3, 5; sync 2, 3, 1; render 3, 1, 2; swap 7, 3, 12; GUI busy 18 ms in all.
+    const auto frames = std::vector<Frame>{{0, 4, 6, 9, 16}, {20, 23, 26, 27, 30}, {40, 45, 46, 48, 60}};
     auto recorder = FrameMetricsRecorder{0};
     for (const auto& frame : frames) {
         recorder.guiWorkStarted(frame.guiWorkStarted * kMs);
         recorder.syncStarted(0, frame.syncStarted * kMs);
         recorder.syncEnded(frame.syncEnded * kMs);
+        recorder.renderingEnded(frame.renderingEnded * kMs);
         recorder.frameSwapped(frame.swapped * kMs);
     }
 
     const auto snapshot = recorder.takeSnapshot(100 * kMs, std::nullopt);
     QCOMPARE(snapshot.guiNanoseconds, std::optional{4 * kMs});
     QCOMPARE(snapshot.syncNanoseconds, std::optional{2 * kMs});
-    QCOMPARE(snapshot.renderThreadNanoseconds, std::optional{10 * kMs});
+    QCOMPARE(snapshot.renderNanoseconds, std::optional{2 * kMs});
+    QCOMPARE(snapshot.swapNanoseconds, std::optional{7 * kMs});
     QVERIFY(snapshot.guiIdle.has_value());
     QCOMPARE(*snapshot.guiIdle, 0.82);
 }
@@ -378,7 +381,8 @@ void FrameMetricsRecorderTest::snapshotsResetIntervalCountersAndKeepTheWindow()
     QCOMPARE(snapshot.missedRefreshesPerSecond, std::optional{0.0});
     QCOMPARE(snapshot.guiNanoseconds, std::optional<std::int64_t>{});
     QCOMPARE(snapshot.syncNanoseconds, std::optional<std::int64_t>{});
-    QCOMPARE(snapshot.renderThreadNanoseconds, std::optional<std::int64_t>{});
+    QCOMPARE(snapshot.renderNanoseconds, std::optional<std::int64_t>{});
+    QCOMPARE(snapshot.swapNanoseconds, std::optional<std::int64_t>{});
     QCOMPARE(snapshot.gpuNanoseconds, std::optional<std::int64_t>{});
     QCOMPARE(snapshot.inputToScreenNanoseconds, std::optional<std::int64_t>{});
     QCOMPARE(snapshot.dataCopyNanoseconds, std::optional<std::int64_t>{});

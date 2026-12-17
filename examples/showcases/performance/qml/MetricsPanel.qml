@@ -16,6 +16,9 @@ ColumnLayout {
     readonly property var metrics: window.metrics
     readonly property bool reported: metrics.fps !== undefined
     readonly property real refreshMs: 1000 / window.refreshRateHz
+    // A stage is flagged only when its median exceeds the refresh period by this factor, so a
+    // stage at about one refresh does not flicker between flagged and not with timing jitter.
+    readonly property real bottleneckTolerance: 1.1
 
     // Formats value with format, or returns the placeholder for a missing value.
     function shown(value, format) {
@@ -45,9 +48,9 @@ ColumnLayout {
         return shown(value, v => v >= 1e9 ? decimals(v / 1e9) + " GB" : v >= 1e6 ? decimals(v / 1e6) + " MB" : v >= 1e3 ? decimals(v / 1e3) + " KB" : v + " B");
     }
 
-    // Whether a stage's median exceeds one refresh period, which makes it the bottleneck.
+    // Whether a stage's median clearly exceeds one refresh period, which makes it the bottleneck.
     function overBudget(value) {
-        return reported && value !== undefined && value !== null && value > refreshMs;
+        return reported && value !== undefined && value !== null && value > bottleneckTolerance * refreshMs;
     }
 
     spacing: 8
@@ -330,8 +333,13 @@ ColumnLayout {
                     }
                     MetricRow {
                         label: "render"
-                        value: panel.ms(panel.metrics.renderThreadMs)
-                        flagged: panel.overBudget(panel.metrics.renderThreadMs)
+                        value: panel.ms(panel.metrics.renderMs)
+                        flagged: panel.overBudget(panel.metrics.renderMs)
+                    }
+                    // Never flagged: with vsync, the swap waits for the refresh by design.
+                    MetricRow {
+                        label: "swap"
+                        value: panel.ms(panel.metrics.swapMs)
                     }
                     MetricRow {
                         label: "GPU"

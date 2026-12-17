@@ -83,8 +83,10 @@ public:
         std::optional<std::int64_t> guiNanoseconds;
         /// \brief Median time from syncStarted() to syncEnded(), while the GUI thread is blocked.
         std::optional<std::int64_t> syncNanoseconds;
-        /// \brief Median time from syncEnded() to frameSwapped().
-        std::optional<std::int64_t> renderThreadNanoseconds;
+        /// \brief Median time from syncEnded() to renderingEnded(), the render thread's own work.
+        std::optional<std::int64_t> renderNanoseconds;
+        /// \brief Median time from renderingEnded() to frameSwapped(), which includes waiting for vsync.
+        std::optional<std::int64_t> swapNanoseconds;
         /// \brief Median GPU time per frame; unset when the interval had no gpuTimeReported().
         std::optional<std::int64_t> gpuNanoseconds;
         /// \brief Share of wall time the GUI thread spent outside the GUI and sync stages.
@@ -148,6 +150,11 @@ public:
     /// \brief Records that synchronization ended and the GUI thread was released.
     void syncEnded(std::int64_t atNanoseconds);
 
+    /// \brief Records that the render thread recorded the frame and is about to submit and present it.
+    ///
+    /// Ends the render stage and starts the swap stage, which lasts until frameSwapped().
+    void renderingEnded(std::int64_t atNanoseconds);
+
     /// \brief Records that the frame synchronized last was swapped.
     void frameSwapped(std::int64_t atNanoseconds);
 
@@ -195,6 +202,7 @@ private:
     std::optional<std::int64_t> guiWorkStartedNanoseconds_;
     std::optional<std::int64_t> syncStartedNanoseconds_;
     std::optional<std::int64_t> syncEndedNanoseconds_;
+    std::optional<std::int64_t> renderingEndedNanoseconds_;
     std::uint64_t capturedSequence_{0};
     std::optional<std::int64_t> capturedAppliedNanoseconds_;
     std::vector<std::int64_t> pendingInputs_;
@@ -220,7 +228,8 @@ private:
     std::vector<std::int64_t> dataToScreenSamples_;
     std::vector<std::int64_t> guiStages_;
     std::vector<std::int64_t> syncStages_;
-    std::vector<std::int64_t> renderThreadStages_;
+    std::vector<std::int64_t> renderStages_;
+    std::vector<std::int64_t> swapStages_;
     std::vector<std::int64_t> gpuTimes_;
     std::vector<std::int64_t> inputToScreen_;
 };

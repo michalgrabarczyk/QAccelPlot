@@ -46,7 +46,8 @@ QJsonObject metricsObject(const FrameMetricsRecorder::Snapshot& metrics)
     object.insert(QLatin1String("dataToScreenP95Ms"), milliseconds(metrics.dataToScreenP95Nanoseconds));
     object.insert(QLatin1String("guiMs"), milliseconds(metrics.guiNanoseconds));
     object.insert(QLatin1String("syncMs"), milliseconds(metrics.syncNanoseconds));
-    object.insert(QLatin1String("renderThreadMs"), milliseconds(metrics.renderThreadNanoseconds));
+    object.insert(QLatin1String("renderMs"), milliseconds(metrics.renderNanoseconds));
+    object.insert(QLatin1String("swapMs"), milliseconds(metrics.swapNanoseconds));
     object.insert(QLatin1String("gpuMs"), milliseconds(metrics.gpuNanoseconds));
     object.insert(QLatin1String("guiIdle"), jsonValue(metrics.guiIdle));
     object.insert(QLatin1String("processCpu"), jsonValue(metrics.processCpu));
@@ -122,7 +123,8 @@ FrameMetricsRecorder::Snapshot summaryMetrics(const std::vector<FrameMetricsReco
     metrics.dataToScreenP95Nanoseconds = latency.p95Nanoseconds;
     metrics.guiNanoseconds = medianOfSnapshots(snapshots, [](const auto& snapshot) { return snapshot.guiNanoseconds; });
     metrics.syncNanoseconds = medianOfSnapshots(snapshots, [](const auto& snapshot) { return snapshot.syncNanoseconds; });
-    metrics.renderThreadNanoseconds = medianOfSnapshots(snapshots, [](const auto& snapshot) { return snapshot.renderThreadNanoseconds; });
+    metrics.renderNanoseconds = medianOfSnapshots(snapshots, [](const auto& snapshot) { return snapshot.renderNanoseconds; });
+    metrics.swapNanoseconds = medianOfSnapshots(snapshots, [](const auto& snapshot) { return snapshot.swapNanoseconds; });
     metrics.gpuNanoseconds = medianOfSnapshots(snapshots, [](const auto& snapshot) { return snapshot.gpuNanoseconds; });
     metrics.guiIdle = weightedMean(snapshots, [](const auto& snapshot) { return snapshot.guiIdle; });
     metrics.processCpu = weightedMean(snapshots, [](const auto& snapshot) { return snapshot.processCpu; });
