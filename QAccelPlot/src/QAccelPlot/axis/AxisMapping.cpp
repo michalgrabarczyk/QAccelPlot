@@ -13,6 +13,11 @@ double AxisMapping::toMapped(const double value) const noexcept
     return logarithmic ? std::log10(value) : value;
 }
 
+double AxisMapping::fromMapped(const double mapped) const noexcept
+{
+    return logarithmic ? std::pow(10.0, mapped) : mapped;
+}
+
 double AxisMapping::toPixel(const double value, const double length) const noexcept
 {
     const auto ratio = (toMapped(value) - origin) / span;
@@ -22,8 +27,7 @@ double AxisMapping::toPixel(const double value, const double length) const noexc
 double AxisMapping::toCoord(const double pixel, const double length) const noexcept
 {
     const auto ratio = flipped ? 1.0 - (pixel / length) : pixel / length;
-    const auto mapped = origin + ratio * span;
-    return logarithmic ? std::pow(10.0, mapped) : mapped;
+    return fromMapped(origin + ratio * span);
 }
 
 } // namespace QAccelPlot
