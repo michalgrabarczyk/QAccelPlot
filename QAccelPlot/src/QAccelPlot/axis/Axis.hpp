@@ -46,7 +46,9 @@ class Axis : public QQuickPaintedItem {
     ///
     /// Kept inside \c limits once control returns to the event loop.
     Q_PROPERTY(qreal viewportMin READ viewportMin WRITE setViewportMin NOTIFY viewportMinChanged)
-    /// \brief Upper bound of the visible range. Default: 1. Kept inside \c limits as \c viewportMin is.
+    /// \brief Upper bound of the visible range. Default: 1.
+    ///
+    /// Kept inside \c limits as \c viewportMin is.
     Q_PROPERTY(qreal viewportMax READ viewportMax WRITE setViewportMax NOTIFY viewportMaxChanged)
     /// \brief Minimum data value of the series bound to this axis. Default: 0.
     ///
