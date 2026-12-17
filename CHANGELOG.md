@@ -28,6 +28,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   ticks to the round-value ticks.
 - `HeatmapSeries` and `PointCloud` keep double values as doubles and map them
   onto the colormap as split-precision values.
+- Axis limits via `Axis.limits`: `lowerBound` and `upperBound` keep panning,
+  zooming, and rescaling inside a range, fixed or bound to the data. The
+  Heatmap example's Microscope page stays on the scan.
 - Aspect ratio lock: `Axis.aspectAxis` and `Axis.aspectRatio` keep a fixed
   ratio of pixels per data unit between perpendicular axes, such as square
   pixels for a microscope image.
