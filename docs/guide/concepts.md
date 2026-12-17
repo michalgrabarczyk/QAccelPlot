@@ -37,6 +37,8 @@ does so on every data update. A series reports its data range to the
 axes set in its [`xAxis`][series-x-axis] and [`yAxis`][series-y-axis] properties.
 The data range is
 [computed on demand](performance.md#data-ranges-are-computed-on-demand).
+[`limits`](api/classQAccelPlot_1_1Axis.md#property-limits-12) keep the
+viewport range inside optional bounds; see [Axis limits](cookbook/axis-limits.md).
 
 | Plot property | Side |
 | --- | --- |

@@ -23,6 +23,8 @@ QAccelPlot.Plot {
   attached axes that allow `Interaction.Zoom`. See
   [Limit interactions per axis](multiple-axes.md#limit-interactions-per-axis).
 - Escape cancels. Double-click rescales to the data. Ordinary left dragging pans.
+- With [axis limits](axis-limits.md), a rectangle that crosses a bound keeps
+  its size and is shifted inside; one larger than the limits shows the limits.
 - The selection is clipped to the plot area and must be at least
   `rectangleZoom.minimumSize` logical pixels wide and high, 6 by default.
 - `rectangleZoom.modifiers` must match exactly at press time; use

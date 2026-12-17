@@ -345,6 +345,8 @@ does so on every data update. A series reports its data range to the
 axes set in its [`xAxis`][series-x-axis] and [`yAxis`][series-y-axis] properties.
 The data range is
 [computed on demand](https://michalgrabarczyk.github.io/QAccelPlot/performance/#data-ranges-are-computed-on-demand).
+[`limits`](https://michalgrabarczyk.github.io/QAccelPlot/api/classQAccelPlot_1_1Axis/#property-limits-12) keep the
+viewport range inside optional bounds; see [Axis limits](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/axis-limits/).
 
 | Plot property | Side |
 | --- | --- |
@@ -876,6 +878,7 @@ Each recipe links to a complete runnable example.
 | [Axis labels](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/axis-labels/) | Label alignment, rotation, padding, and custom label items |
 | [Multiple axes](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/multiple-axes/) | Secondary scales and signals with different domains |
 | [Aspect ratio lock](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/aspect-ratio/) | Equal units on both axes for images, maps, and trajectories, kept while zooming |
+| [Axis limits](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/axis-limits/) | Bounds that panning and zooming out can't pass, fixed or following the data |
 | [Styling and transitions](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/styling/) | Dashes, markers, gradients, fills, glow, and animated updates |
 | [Annotations and tools](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/annotations/) | Data-attached labels, regions, measurement tools, and mouse handling |
 | [Data inspection](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/data-inspection/) | Crosshair, tooltip, nearest-data-point queries, region statistics, and selection |
@@ -1396,6 +1399,8 @@ QAccelPlot.Plot {
 - Setting ranges from code ignores the flags: `viewportMin`, `viewportMax`,
   `setViewportRange()`, `rescaleToData()`, `rescaleAllAxes()`, `autoRescale`,
   and the aspect lock's widening change every axis.
+- The flags don't affect [axis limits](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/axis-limits/): every change of a
+  viewport range stays inside its axis' limits.
 - `ColorBar.interactions` takes the same flags but defaults to
   `Interaction.None`; see [Show a color bar](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/point-clouds/#show-a-color-bar).
 
@@ -2564,7 +2569,9 @@ QAccelPlot.Plot {
   `viewportMin` above `viewportMax`. The lock keeps that direction.
 
 For how the plot keeps the ratio while zooming, resizing, and rescaling, see
-[Aspect ratio lock](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/aspect-ratio/).
+[Aspect ratio lock](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/aspect-ratio/). To keep the view on the image, bind the
+axis limits to the grid edges; see
+[Keep the view on a heatmap](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/axis-limits/#keep-the-view-on-a-heatmap).
 
 ## Choose the colors
 
@@ -2698,6 +2705,8 @@ QAccelPlot.Plot {
   attached axes that allow `Interaction.Zoom`. See
   [Limit interactions per axis](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/multiple-axes/#limit-interactions-per-axis).
 - Escape cancels. Double-click rescales to the data. Ordinary left dragging pans.
+- With [axis limits](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/axis-limits/), a rectangle that crosses a bound keeps
+  its size and is shifted inside; one larger than the limits shows the limits.
 - The selection is clipped to the plot area and must be at least
   `rectangleZoom.minimumSize` logical pixels wide and high, 6 by default.
 - `rectangleZoom.modifiers` must match exactly at press time; use

@@ -113,7 +113,9 @@ QAccelPlot.Plot {
   `viewportMin` above `viewportMax`. The lock keeps that direction.
 
 For how the plot keeps the ratio while zooming, resizing, and rescaling, see
-[Aspect ratio lock](aspect-ratio.md).
+[Aspect ratio lock](aspect-ratio.md). To keep the view on the image, bind the
+axis limits to the grid edges; see
+[Keep the view on a heatmap](axis-limits.md#keep-the-view-on-a-heatmap).
 
 ## Choose the colors
 

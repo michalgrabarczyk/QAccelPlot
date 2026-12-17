@@ -144,6 +144,8 @@ QAccelPlot.Plot {
 - Setting ranges from code ignores the flags: `viewportMin`, `viewportMax`,
   `setViewportRange()`, `rescaleToData()`, `rescaleAllAxes()`, `autoRescale`,
   and the aspect lock's widening change every axis.
+- The flags don't affect [axis limits](axis-limits.md): every change of a
+  viewport range stays inside its axis' limits.
 - `ColorBar.interactions` takes the same flags but defaults to
   `Interaction.None`; see [Show a color bar](point-clouds.md#show-a-color-bar).
 
