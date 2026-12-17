@@ -108,6 +108,43 @@ struct RangeCount {
     QSignalSpy spy;
 };
 
+// Counts the warnings about inverted limits logged while it is in scope.
+class InvertedLimitsWarnings {
+public:
+    InvertedLimitsWarnings()
+        : previous_{qInstallMessageHandler(&InvertedLimitsWarnings::handle)}
+    {
+        counter() = 0;
+    }
+
+    ~InvertedLimitsWarnings()
+    {
+        qInstallMessageHandler(previous_);
+    }
+    Q_DISABLE_COPY_MOVE(InvertedLimitsWarnings)
+
+    [[nodiscard]] int count() const
+    {
+        return counter();
+    }
+
+private:
+    static int& counter()
+    {
+        static auto count = 0;
+        return count;
+    }
+
+    static void handle(const QtMsgType type, [[maybe_unused]] const QMessageLogContext& context, const QString& message)
+    {
+        if (type == QtWarningMsg && message.contains(QStringLiteral("Axis.limits ignored"))) {
+            ++counter();
+        }
+    }
+
+    QtMessageHandler previous_;
+};
+
 // A plot with a plot area of 400 x 200 pixels whose x and y axes take up 40 pixels each, so that the mouse can
 // reach them, and both viewport ranges at [0, 10].
 struct Rig {
@@ -176,6 +213,16 @@ private slots:
     void gestures_updateEachViewportOnce();
     void interactionsOff_stillClamp();
     void secondaryAxis_hasItsOwnLimits();
+    void boundChange_clampsTheViewportRangeAgain();
+    void clearingABound_freesThatEnd();
+    void equalBounds_pinTheRangeARescaleShows_data();
+    void equalBounds_pinTheRangeARescaleShows();
+    void invertedBounds_areIgnoredWithOneWarning();
+    void reversedRange_keepsItsDirection();
+    void logScale_ignoresNonPositiveBounds();
+    void logScale_keepsTheSpanInLogSpace();
+    void axisWithoutPlot_clampsItself();
+    void lockedGroup_keepsTheLockBehavior();
 };
 
 void TestAxisLimits::bounds_areUnsetByDefault()
@@ -512,6 +559,198 @@ void TestAxisLimits::secondaryAxis_hasItsOwnLimits()
 
     QCOMPARE_RANGE(rig.yAxis, 10.0, 20.0);
     QCOMPARE_RANGE(y2Axis, 2.0, 12.0);
+}
+
+void TestAxisLimits::boundChange_clampsTheViewportRangeAgain()
+{
+    auto rig = Rig{};
+    setLimits(rig.xAxis, 0.0, 100.0);
+    Rig::settle();
+    const auto count = RangeCount{rig.xAxis};
+
+    // As a bound bound to streaming data moves past the viewport range.
+    rig.xAxis->limits()->setLowerBound(30.0);
+    rig.xAxis->limits()->setLowerBound(40.0);
+    Rig::settle();
+    QCOMPARE_RANGE(rig.xAxis, 40.0, 50.0);
+    QCOMPARE(count.count(), 1);
+
+    rig.xAxis->limits()->setUpperBound(45.0);
+    Rig::settle();
+    QCOMPARE_RANGE(rig.xAxis, 40.0, 45.0);
+}
+
+void TestAxisLimits::clearingABound_freesThatEnd()
+{
+    auto rig = Rig{};
+    setLimits(rig.xAxis, 0.0, 100.0);
+    rig.xAxis->limits()->resetLowerBound();
+    rig.xAxis->setViewportRange(-50.0, -40.0);
+    Rig::settle();
+    QCOMPARE_RANGE(rig.xAxis, -50.0, -40.0);
+
+    rig.xAxis->limits()->setUpperBound(kNaN);
+    rig.xAxis->setViewportRange(500.0, 600.0);
+    Rig::settle();
+    QCOMPARE_RANGE(rig.xAxis, 500.0, 600.0);
+}
+
+void TestAxisLimits::equalBounds_pinTheRangeARescaleShows_data()
+{
+    QTest::addColumn<bool>("logScale");
+    QTest::addColumn<qreal>("value");
+
+    QTest::newRow("linear") << false << 5.0;
+    QTest::newRow("linear zero") << false << 0.0;
+    QTest::newRow("log") << true << 100.0;
+}
+
+void TestAxisLimits::equalBounds_pinTheRangeARescaleShows()
+{
+    QFETCH(const bool, logScale);
+    QFETCH(const qreal, value);
+
+    // The range a rescale shows for flat data at value.
+    auto reference = QAccelPlot::Axis{};
+    reference.setLogScale(logScale);
+    reference.setDataRange(value, value);
+    reference.rescaleToData();
+
+    auto rig = Rig{};
+    rig.xAxis->setLogScale(logScale);
+    setLimits(rig.xAxis, value, value);
+    Rig::settle();
+    QCOMPARE_RANGE(rig.xAxis, reference.viewportMin(), reference.viewportMax());
+
+    const auto rect = rig.plot.plotRect();
+    drag(rig.plot, rect.center(), {rect.center() + QPointF{rect.width(), 0.0}});
+    wheel(rig.plot, rect.center(), -kWheelStep);
+    QCOMPARE_RANGE(rig.xAxis, reference.viewportMin(), reference.viewportMax());
+}
+
+void TestAxisLimits::invertedBounds_areIgnoredWithOneWarning()
+{
+    auto rig = Rig{};
+    const auto warnings = InvertedLimitsWarnings{};
+    rig.xAxis->limits()->setLowerBound(50.0);
+    rig.xAxis->limits()->setUpperBound(20.0);
+    QCOMPARE(warnings.count(), 1);
+    // Still inverted: no second warning.
+    rig.xAxis->limits()->setUpperBound(30.0);
+    rig.xAxis->setViewportRange(-5.0, 5.0);
+    Rig::settle();
+    QCOMPARE_RANGE(rig.xAxis, -5.0, 5.0);
+    QCOMPARE(warnings.count(), 1);
+
+    rig.xAxis->limits()->setUpperBound(80.0);
+    Rig::settle();
+    QCOMPARE_RANGE(rig.xAxis, 50.0, 60.0);
+
+    // Each change into the inverted state warns once.
+    rig.xAxis->limits()->setLowerBound(90.0);
+    QCOMPARE(warnings.count(), 2);
+}
+
+void TestAxisLimits::reversedRange_keepsItsDirection()
+{
+    auto rig = Rig{};
+    setLimits(rig.yAxis, 0.0, 100.0);
+
+    rig.yAxis->setViewportRange(5.0, -5.0);
+    Rig::settle();
+    QCOMPARE_RANGE(rig.yAxis, 10.0, 0.0);
+
+    rig.yAxis->setViewportRange(150.0, -50.0);
+    Rig::settle();
+    QCOMPARE_RANGE(rig.yAxis, 100.0, 0.0);
+
+    // Dragging down on a reversed axis brings lower values into view.
+    rig.yAxis->setViewportRange(20.0, 10.0);
+    Rig::settle();
+    const auto rect = rig.plot.plotRect();
+    drag(rig.plot, rect.center(), {rect.center() + QPointF{0.0, 5.0 * rect.height()}});
+    QCOMPARE_RANGE(rig.yAxis, 10.0, 0.0);
+}
+
+void TestAxisLimits::logScale_ignoresNonPositiveBounds()
+{
+    auto rig = Rig{};
+    setLimits(rig.xAxis, -10.0, 1000.0);
+    rig.xAxis->setViewportRange(1.0, 10.0);
+    rig.xAxis->setLogScale(true);
+    rig.xAxis->setViewportRange(1e-3, 1e-1);
+    Rig::settle();
+    QCOMPARE_RANGE(rig.xAxis, 1e-3, 1e-1);
+
+    rig.xAxis->setViewportRange(1e3, 1e5);
+    Rig::settle();
+    QCOMPARE_RANGE(rig.xAxis, 10.0, 1000.0);
+
+    // Back on a linear scale, the lower bound takes effect again.
+    rig.xAxis->setViewportRange(-30.0, -20.0);
+    rig.xAxis->setLogScale(false);
+    Rig::settle();
+    QCOMPARE_RANGE(rig.xAxis, -10.0, 0.0);
+}
+
+void TestAxisLimits::logScale_keepsTheSpanInLogSpace()
+{
+    auto rig = Rig{};
+    rig.xAxis->setViewportRange(1.0, 10.0);
+    rig.xAxis->setLogScale(true);
+    setLimits(rig.xAxis, 1.0, 1e6);
+
+    rig.xAxis->setViewportRange(0.01, 1.0);
+    Rig::settle();
+    QCOMPARE_RANGE(rig.xAxis, 1.0, 100.0);
+
+    for (auto step = 0; step < 100; ++step) {
+        wheel(rig.plot, rig.plot.plotRect().center(), -kWheelStep);
+    }
+    QCOMPARE_RANGE(rig.xAxis, 1.0, 1e6);
+}
+
+void TestAxisLimits::axisWithoutPlot_clampsItself()
+{
+    auto axis = TestableAxis{};
+    axis.setSize({250.0, 50.0});
+    axis.setViewportRange(0.0, 10.0);
+    setLimits(&axis, -20.0, 30.0);
+
+    axis.setViewportRange(-50.0, -45.0);
+    QCOMPARE_RANGE(&axis, -50.0, -45.0);
+    Rig::settle();
+    QCOMPARE_RANGE(&axis, -20.0, -15.0);
+
+    const auto count = RangeCount{&axis};
+    const auto start = QPointF{axis.width() / 2.0, axis.height() / 2.0};
+    drag(axis, start, {start - QPointF{9.0 * axis.width(), 0.0}});
+    QCOMPARE_RANGE(&axis, 25.0, 30.0);
+    QCOMPARE(count.count(), 1);
+
+    axis.setDataRange(-100.0, 100.0);
+    axis.rescaleToData();
+    QCOMPARE_RANGE(&axis, -20.0, 30.0);
+    QCOMPARE(count.count(), 2);
+
+    axis.limits()->setUpperBound(0.0);
+    Rig::settle();
+    QCOMPARE_RANGE(&axis, -20.0, 0.0);
+}
+
+void TestAxisLimits::lockedGroup_keepsTheLockBehavior()
+{
+    // The limits of locked axes are left to the aspect lock for now.
+    auto rig = Rig{};
+    rig.yAxis->setAspectAxis(rig.xAxis);
+    rig.xAxis->setViewportRange(0.0, 40.0);
+    rig.yAxis->setViewportRange(0.0, 20.0);
+    Rig::settle();
+    setLimits(rig.xAxis, 0.0, 10.0);
+
+    Rig::settle();
+    QCOMPARE_RANGE(rig.xAxis, 0.0, 40.0);
+    QCOMPARE_RANGE(rig.yAxis, 0.0, 20.0);
 }
 
 QTEST_MAIN(TestAxisLimits)
