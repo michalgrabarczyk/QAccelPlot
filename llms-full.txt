@@ -734,7 +734,7 @@ whole refreshes: one refresh, missed one, or a hitch of three or more.
 | | sync | GUI thread blocked while the scene graph synchronizes |
 | | render | Render thread CPU, from the end of sync until the frame's commands are recorded |
 | | swap | Render thread, from submitting the frame to the end of the swap. Includes waiting for a free buffer and, with vsync on, for the refresh |
-| | GPU | GPU time from Qt's timestamps; n/a before Qt 6.6, on backends without them, and in builds with `QACCELPLOT_USE_QT_PRIVATE_API=OFF` |
+| | GPU | GPU time from Qt's timestamps. Needs Qt 6.6 or newer, a build with the private Qt API (`QACCELPLOT_USE_QT_PRIVATE_API=ON`, the default), and a backend that reports timestamps; n/a otherwise |
 | | dataset | Bytes per dataset |
 | Data | updates | Datasets applied per second |
 | | throughput | Points, rectangles, bars, or heatmap cells updated per second |
