@@ -232,6 +232,9 @@ private slots:
     void logScale_keepsTheSpanInLogSpace();
     void axisWithoutPlot_clampsItself();
     void lockedGroupWheelOut_stopsWhenTheFirstAxisSpansItsLimits();
+    void lockedGroupResize_fitsInsideTheLimits();
+    void lockedGroupRescale_fitsInsideTheLimits();
+    void lockedGroupRectangleZoom_fitsInsideTheLimits();
 };
 
 void TestAxisLimits::bounds_areUnsetByDefault()
@@ -763,6 +766,59 @@ void TestAxisLimits::lockedGroupWheelOut_stopsWhenTheFirstAxisSpansItsLimits()
     QCOMPARE_RANGE(rig.yAxis, 0.0, 20.0);
     QCOMPARE_NEAR(span(rig.xAxis), 40.0);
     QVERIFY(rig.xAxis->viewportMin() >= 0.0 && rig.xAxis->viewportMax() <= 100.0);
+}
+
+void TestAxisLimits::lockedGroupResize_fitsInsideTheLimits()
+{
+    auto rig = Rig{};
+    lockRig(rig, {0.0, 40.0}, {0.0, 20.0});
+    setLimits(rig.xAxis, 0.0, 40.0);
+    setLimits(rig.yAxis, 0.0, 20.0);
+    Rig::settle();
+
+    // A square plot area would widen y to 40 units; y stops at its limits, so x shrinks around its center to match.
+    rig.plot.setSize({440.0, 440.0});
+
+    QCOMPARE_RANGE(rig.xAxis, 10.0, 30.0);
+    QCOMPARE_RANGE(rig.yAxis, 0.0, 20.0);
+}
+
+void TestAxisLimits::lockedGroupRescale_fitsInsideTheLimits()
+{
+    auto rig = Rig{};
+    lockRig(rig, {5.0, 15.0}, {0.0, 5.0});
+    setLimits(rig.xAxis, 0.0, 20.0);
+    setLimits(rig.yAxis, 0.0, 20.0);
+    Rig::settle();
+    rig.xAxis->setDataRange(-5.0, 50.0);
+    rig.yAxis->setDataRange(-5.0, 50.0);
+    const auto xCount = RangeCount{rig.xAxis};
+    const auto yCount = RangeCount{rig.yAxis};
+
+    // x spans its limits first; both ranges shrink around the data's center, then shift inside the limits.
+    rig.plot.rescaleAllAxes();
+
+    QCOMPARE_RANGE(rig.xAxis, 0.0, 20.0);
+    QCOMPARE_RANGE(rig.yAxis, 10.0, 20.0);
+    QCOMPARE(xCount.count(), 1);
+    QCOMPARE(yCount.count(), 1);
+}
+
+void TestAxisLimits::lockedGroupRectangleZoom_fitsInsideTheLimits()
+{
+    // Square limits on a 400 x 200 px plot area: fully zoomed out, x spans its limits and y shows half of them.
+    auto rig = Rig{};
+    lockRig(rig, {0.0, 10.0}, {0.0, 5.0});
+    setLimits(rig.xAxis, 0.0, 10.0);
+    setLimits(rig.yAxis, 0.0, 10.0);
+    Rig::settle();
+    const auto rect = rig.plot.plotRect();
+
+    // The tall rectangle widens x around its center to [-2, 8], which shifts inside the limits.
+    QVERIFY(rig.plot.zoomToRect(QRectF{QPointF{rig.pixelX(2.0), rect.top()}, QPointF{rig.pixelX(4.0), rect.bottom()}}));
+
+    QCOMPARE_RANGE(rig.xAxis, 0.0, 10.0);
+    QCOMPARE_RANGE(rig.yAxis, 0.0, 5.0);
 }
 
 QTEST_MAIN(TestAxisLimits)
