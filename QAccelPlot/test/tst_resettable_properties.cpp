@@ -5,6 +5,7 @@
 #include "QAccelPlot/PlotView.hpp"
 #include "QAccelPlot/axis/Axis.hpp"
 #include "QAccelPlot/axis/AxisLabel.hpp"
+#include "QAccelPlot/axis/AxisLimits.hpp"
 #include "QAccelPlot/axis/AxisTicker.hpp"
 #include "QAccelPlot/axis/ColorBar.hpp"
 #include "QAccelPlot/effects/Colormap.hpp"
@@ -51,6 +52,7 @@ const std::map<QString, Factory>& factories()
 {
     static const auto instances = std::map<QString, Factory>{
         {QStringLiteral("AxisLabel"), make<AxisLabel>()},
+        {QStringLiteral("AxisLimits"), make<AxisLimits>()},
         {QStringLiteral("AxisTicker"), make<AxisTicker>()},
         {QStringLiteral("BandEdges"), make<BandEdges>()},
         {QStringLiteral("BarSeries"), make<BarSeries>()},
@@ -113,6 +115,8 @@ void ResettablePropertiesTest::resetRestoresTheDefault_data()
 
     row("AxisLabel", "rotation", 45.0);
     row("AxisLabel", "color", QColor{Qt::cyan});
+    row("AxisLimits", "lowerBound", -3.0);
+    row("AxisLimits", "upperBound", 7.0);
     row("TextLabel", "color", QColor{Qt::cyan});
     row("AxisTicker", "tickLabelColor", QColor{Qt::red});
     row("BandEdges", "color", QColor{Qt::darkRed});
@@ -346,6 +350,7 @@ void ResettablePropertiesTest::undefinedResetsFromQml()
                 objectName: "axis"
                 label.color: root.automatic ? undefined : "red"
                 label.rotation: root.automatic ? undefined : 45
+                limits.lowerBound: root.automatic ? undefined : -4
                 ticker.tickLabelColor: root.automatic ? undefined : "red"
                 ticker.tickLabelFormatter.decimals: root.automatic ? undefined : 2
             }
@@ -389,10 +394,12 @@ void ResettablePropertiesTest::undefinedResetsFromQml()
     QCOMPARE(axis->label()->color(), QColor{Qt::red});
     QCOMPARE(heatmap->xMax(), 7.0);
     QCOMPARE(axis->ticker()->tickLabelFormatter()->decimals(), 2);
+    QCOMPARE(axis->limits()->lowerBound(), -4.0);
 
     root->setProperty("automatic", true);
     QCOMPARE(axis->label()->color(), axis->baselineColor());
     QCOMPARE(axis->label()->rotation(), 0.0);
+    QVERIFY(std::isnan(axis->limits()->lowerBound()));
     QCOMPARE(axis->ticker()->tickLabelColor(), axis->ticker()->tickColor());
     QCOMPARE(axis->ticker()->tickLabelFormatter()->decimals(), -1);
     QCOMPARE(heatmap->xMax(), 0.0);
