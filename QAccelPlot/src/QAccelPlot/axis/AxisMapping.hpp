@@ -19,6 +19,8 @@ struct AxisMapping {
 
     /// \brief Returns \a value in mapped space.
     [[nodiscard]] double toMapped(double value) const noexcept;
+    /// \brief Returns the data-space value at \a mapped in mapped space, the inverse of \c toMapped().
+    [[nodiscard]] double fromMapped(double mapped) const noexcept;
     /// \brief Maps a data-space \a value to a pixel position along an axis of \a length pixels.
     [[nodiscard]] double toPixel(double value, double length) const noexcept;
     /// \brief Maps a \a pixel position along an axis of \a length pixels back to a data-space value.

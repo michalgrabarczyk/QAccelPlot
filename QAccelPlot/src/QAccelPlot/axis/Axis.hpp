@@ -7,6 +7,7 @@
 #include "QAccelPlot/Interaction.hpp"
 #include "QAccelPlot/PlotMouseEvent.hpp"
 #include "QAccelPlot/Range.hpp"
+#include "QAccelPlot/axis/AxisLimits.hpp"
 #include "QAccelPlot/axis/AxisMapping.hpp"
 #include "QAccelPlot/axis/AxisTicker.hpp"
 #include "QAccelPlot/axis/AxisTicks.hpp"
@@ -27,6 +28,7 @@ namespace QAccelPlot {
 
 class AxisLabel;
 class PlotSeries;
+class PlotView;
 
 /// \brief A visual axis item that maps a data-space range to pixel coordinates and renders tick marks and labels.
 ///
@@ -41,8 +43,12 @@ class Axis : public QQuickPaintedItem {
     Q_OBJECT
     QML_NAMED_ELEMENT(Axis)
     /// \brief Lower bound of the visible range. Default: 0.
+    ///
+    /// Kept inside \c limits once control returns to the event loop.
     Q_PROPERTY(qreal viewportMin READ viewportMin WRITE setViewportMin NOTIFY viewportMinChanged)
     /// \brief Upper bound of the visible range. Default: 1.
+    ///
+    /// Kept inside \c limits as \c viewportMin is.
     Q_PROPERTY(qreal viewportMax READ viewportMax WRITE setViewportMax NOTIFY viewportMaxChanged)
     /// \brief Minimum data value of the series bound to this axis. Default: 0.
     ///
@@ -95,9 +101,12 @@ class Axis : public QQuickPaintedItem {
     /// \brief Perpendicular axis of the same plot that this axis is locked to with \c aspectRatio. Default: \c null, no lock.
     ///
     /// Several axes may lock to the same axis. Whenever the plot area's shape and the viewport ranges stop matching
-    /// the ratio, the plot widens whichever viewport range is too short around its center, and never shrinks one: after a
-    /// resize, a viewport range set from code, a rectangle zoom, a rescale to the data (also through \c autoRescale),
-    /// and a change of \c aspectAxis or \c aspectRatio. A viewport range set from code is widened once control returns
+    /// the ratio, the plot widens whichever viewport range is too short around its center: after a resize, a viewport
+    /// range set from code, a rectangle zoom, a rescale to the data (also through \c autoRescale), and a change of
+    /// \c aspectAxis, \c aspectRatio, or \c limits. The \c limits of every axis in the group win: where widening
+    /// would cross them, the plot shows the largest viewport ranges with the ratio that fit inside them, centered on
+    /// the requested ranges and then shifted inside the limits, so zooming out stops when the first axis spans its
+    /// limits. Without limits, no viewport range shrinks. A viewport range set from code is widened once control returns
     /// to the event loop, so that setting both bounds separately, in either order, gives the same result as
     /// \c setViewportRange(). Chains, cycles, and
     /// links to an axis of the same orientation or of another \c PlotView are ignored with a warning. While either axis
@@ -120,6 +129,10 @@ class Axis : public QQuickPaintedItem {
     /// the lock may widen any axis in the group, whatever its flags.
     /// Setting the viewport from code is not affected.
     Q_PROPERTY(InteractionNS::Interactions interactions READ interactions WRITE setInteractions NOTIFY interactionsChanged)
+    /// \brief Read-only constant: range the viewport range must stay inside, e.g. <tt>limits.lowerBound: 0</tt>.
+    ///
+    /// Unset by default, so the viewport range is free. See \c AxisLimits.
+    Q_PROPERTY(AxisLimits* limits READ limits CONSTANT)
 
 public:
     /// \brief Side of the plot on which the axis is positioned.
@@ -150,6 +163,7 @@ public:
     /// \brief Sets the visible range to [\a min, \a max] and emits \c rangeChanged() once.
     ///
     /// Unlike \c setViewportMin() followed by \c setViewportMax(), handlers never see one bound updated without the other.
+    /// The range is kept inside \c limits once control returns to the event loop.
     Q_INVOKABLE void setViewportRange(qreal min, qreal max);
 
     /// \brief Returns the minimum data value of the bound series, computing it if their data changed.
@@ -257,14 +271,17 @@ public:
     /// \brief Returns whether \c interactions includes \a interaction.
     bool allows(Interaction interaction) const;
 
+    /// \brief Returns the range the viewport range must stay inside.
+    AxisLimits* limits() const;
+
     /// \brief Toggles the log-scale mode on or off.
     Q_INVOKABLE void toggleLogScale();
 
     /// \brief Sets \c viewportMin and \c viewportMax to the current \c dataMin / \c dataMax range.
     ///
-    /// Keeps the viewport while the axis has no data range (see \c hasDataRange()). With an aspect lock, the range of
-    /// this axis or of the other locked axes may be widened to keep the ratio (see \c aspectAxis). Emits
-    /// \c rangeChanged() at most once on each axis.
+    /// Keeps the viewport while the axis has no data range (see \c hasDataRange()), and keeps it inside \c limits.
+    /// With an aspect lock, the range of this axis or of the other locked axes may be widened to keep the ratio (see
+    /// \c aspectAxis). Emits \c rangeChanged() at most once on each axis.
     Q_INVOKABLE void rescaleToData();
 
     /// \brief Paints the axis widget (tick marks, labels, label text, background).
@@ -377,6 +394,12 @@ private:
     void invalidateTicks();
     /// \brief Sets \c hovered to \a hovered, repainting and notifying when it changes.
     void setHovered(bool hovered);
+    // Returns the plot this axis is attached to, or nullptr.
+    PlotView* attachedPlot() const;
+    // Sets the viewport range to range kept inside the limits, through the parent plot when there is one.
+    void setLimitedViewportRange(const Range& range);
+    // Keeps the viewport range inside the limits once control returns to the event loop.
+    void scheduleLimitsCheck();
 
     qreal viewportMin_{0.0};
     qreal viewportMax_{1.0};
@@ -406,6 +429,9 @@ private:
     QPointer<Axis> aspectAxis_;
     qreal aspectRatio_{1.0};
     InteractionNS::Interactions interactions_{Interaction::All};
+    AxisLimits* limits_;
+    // True while a check queued by scheduleLimitsCheck() waits for the event loop.
+    bool limitsCheckScheduled_{false};
     bool extendWidgetForLabels_{true};
     bool clampEdgeLabels_{true};
     Qt::Orientation orientation_{Qt::Horizontal};

@@ -1,0 +1,826 @@
+//
+// SPDX-FileCopyrightText: 2026 Michal Grabarczyk
+// SPDX-License-Identifier: MIT
+//
+#include "QAccelPlot/PlotView.hpp"
+#include "QAccelPlot/axis/Axis.hpp"
+#include "QAccelPlot/axis/AxisLimits.hpp"
+
+#include <QMetaProperty>
+#include <QMouseEvent>
+#include <QSignalSpy>
+#include <QWheelEvent>
+#include <QtTest/QtTest>
+
+#include <cmath>
+#include <limits>
+
+namespace {
+
+constexpr auto kNaN = std::numeric_limits<qreal>::quiet_NaN();
+constexpr auto kInf = std::numeric_limits<qreal>::infinity();
+constexpr auto kTolerance = 1e-9;
+
+bool fuzzyEqual(const qreal actual, const qreal expected)
+{
+    return std::abs(actual - expected) <= kTolerance * std::max(1.0, std::abs(expected));
+}
+
+constexpr auto kWheelStep = 120;
+
+class TestablePlot final : public QAccelPlot::PlotView {
+public:
+    using QAccelPlot::PlotView::mouseDoubleClickEvent;
+    using QAccelPlot::PlotView::mouseMoveEvent;
+    using QAccelPlot::PlotView::mousePressEvent;
+    using QAccelPlot::PlotView::mouseReleaseEvent;
+    using QAccelPlot::PlotView::wheelEvent;
+};
+
+class TestableAxis final : public QAccelPlot::Axis {
+public:
+    using Axis::Axis;
+    using Axis::mouseMoveEvent;
+    using Axis::mousePressEvent;
+    using Axis::mouseReleaseEvent;
+};
+
+QMouseEvent mouseEvent(const QEvent::Type type, const QPointF& pos, const Qt::MouseButton button, const Qt::MouseButtons buttons)
+{
+    return QMouseEvent{type, pos, pos, pos, button, buttons, Qt::NoModifier};
+}
+
+void wheel(TestablePlot& plot, const QPointF& pos, const int deltaY)
+{
+    auto event = QWheelEvent{pos, pos, QPoint{}, QPoint{0, deltaY}, Qt::NoButton, Qt::NoModifier, Qt::NoScrollPhase, false};
+    plot.wheelEvent(&event);
+}
+
+// Drags with the left button from \a from through each point of \a moves.
+template <typename Target> void drag(Target& target, const QPointF& from, const QList<QPointF>& moves)
+{
+    auto press = mouseEvent(QEvent::MouseButtonPress, from, Qt::LeftButton, Qt::LeftButton);
+    target.mousePressEvent(&press);
+    for (const auto& to : moves) {
+        auto move = mouseEvent(QEvent::MouseMove, to, Qt::NoButton, Qt::LeftButton);
+        target.mouseMoveEvent(&move);
+    }
+    const auto end = moves.isEmpty() ? from : moves.constLast();
+    auto release = mouseEvent(QEvent::MouseButtonRelease, end, Qt::LeftButton, Qt::NoButton);
+    target.mouseReleaseEvent(&release);
+}
+
+void doubleClick(TestablePlot& plot, const QPointF& pos)
+{
+    auto event = mouseEvent(QEvent::MouseButtonDblClick, pos, Qt::LeftButton, Qt::LeftButton);
+    plot.mouseDoubleClickEvent(&event);
+}
+
+// Returns the center of axis in plot coordinates.
+QPointF overAxis(const QAccelPlot::Axis* axis)
+{
+    return {axis->x() + axis->width() / 2.0, axis->y() + axis->height() / 2.0};
+}
+
+qreal span(const QAccelPlot::Axis* axis)
+{
+    return std::abs(axis->viewportMax() - axis->viewportMin());
+}
+
+void setLimits(QAccelPlot::Axis* axis, const qreal lower, const qreal upper)
+{
+    axis->limits()->setLowerBound(lower);
+    axis->limits()->setUpperBound(upper);
+}
+
+// Counts the rangeChanged() emissions of an axis.
+struct RangeCount {
+    explicit RangeCount(QAccelPlot::Axis* axis)
+        : spy{axis, &QAccelPlot::Axis::rangeChanged}
+    {
+    }
+
+    [[nodiscard]] qsizetype count() const
+    {
+        return spy.count();
+    }
+
+    QSignalSpy spy;
+};
+
+// Counts the warnings about inverted limits logged while it is in scope. QTest::ignoreMessage() only fails when an
+// expected warning is missing; failing on an extra one needs QTest::failOnWarning(), which is new in Qt 6.3.
+class InvertedLimitsWarnings {
+public:
+    InvertedLimitsWarnings()
+        : previous_{qInstallMessageHandler(&InvertedLimitsWarnings::handle)}
+    {
+        counter() = 0;
+    }
+
+    ~InvertedLimitsWarnings()
+    {
+        qInstallMessageHandler(previous_);
+    }
+    Q_DISABLE_COPY_MOVE(InvertedLimitsWarnings)
+
+    [[nodiscard]] int count() const
+    {
+        return counter();
+    }
+
+private:
+    static int& counter()
+    {
+        static auto count = 0;
+        return count;
+    }
+
+    static void handle(const QtMsgType type, [[maybe_unused]] const QMessageLogContext& context, const QString& message)
+    {
+        if (type == QtWarningMsg && message.contains(QStringLiteral("Axis.limits ignored"))) {
+            ++counter();
+        }
+    }
+
+    QtMessageHandler previous_;
+};
+
+// A plot with a plot area of 400 x 200 pixels whose x and y axes take up 40 pixels each, so that the mouse can
+// reach them, and both viewport ranges at [0, 10].
+struct Rig {
+    Rig()
+    {
+        plot.setPadding(0.0);
+        xAxis->setLayoutSize(40.0);
+        yAxis->setLayoutSize(40.0);
+        plot.setXAxis(xAxis);
+        plot.setYAxis(yAxis);
+        plot.setSize({440.0, 240.0});
+        xAxis->setViewportRange(0.0, 10.0);
+        yAxis->setViewportRange(0.0, 10.0);
+        settle();
+    }
+
+    // Returns control to the event loop, where ranges set from code are kept inside the limits.
+    static void settle()
+    {
+        QCoreApplication::processEvents();
+    }
+
+    // Returns the item-local pixel x of the value x on the x axis.
+    [[nodiscard]] qreal pixelX(const qreal x) const
+    {
+        return plot.plotRect().left() + xAxis->coordToPixel(x, plot.plotRect().width());
+    }
+
+    TestablePlot plot;
+    TestableAxis* xAxis{new TestableAxis{&plot}};
+    TestableAxis* yAxis{new TestableAxis{&plot}};
+};
+
+// Locks the y axis of rig to its x axis at ratio 1 and sets both viewport ranges.
+void lockRig(Rig& rig, const QAccelPlot::Range& x, const QAccelPlot::Range& y)
+{
+    rig.yAxis->setAspectAxis(rig.xAxis);
+    rig.xAxis->setViewportRange(x.min, x.max);
+    rig.yAxis->setViewportRange(y.min, y.max);
+    Rig::settle();
+}
+
+} // namespace
+
+#define QCOMPARE_NEAR(actual, expected)                                                                                                                        \
+    QVERIFY2(fuzzyEqual((actual), (expected)), qPrintable(QStringLiteral("actual %1, expected %2").arg(actual, 0, 'g', 17).arg(expected, 0, 'g', 17)))
+
+#define QCOMPARE_RANGE(axis, min, max)                                                                                                                         \
+    do {                                                                                                                                                       \
+        QCOMPARE_NEAR((axis)->viewportMin(), (min));                                                                                                           \
+        QCOMPARE_NEAR((axis)->viewportMax(), (max));                                                                                                           \
+    } while (false)
+
+class TestAxisLimits : public QObject {
+    Q_OBJECT
+
+private slots:
+    void bounds_areUnsetByDefault();
+    void bounds_setResetAndNotify();
+    void bounds_rejectInfinity();
+    void rangeFromCode_crossingABound_keepsSpanAndShiftsInside_data();
+    void rangeFromCode_crossingABound_keepsSpanAndShiftsInside();
+    void rangeFromCode_isKeptInsideOnceControlReturnsToTheEventLoop();
+    void boundsAndRange_sameResultInEitherOrder();
+    void plotDrag_stopsAtEachBoundKeepingSpan();
+    void axisDrag_stopsAtEachBoundKeepingSpan();
+    void wheelOut_stopsWhenTheViewportRangeSpansTheLimits();
+    void wheelOutNearABound_zoomsAtFullSpeedAndShifts();
+    void wheelOverAxis_stopsAtTheLimits();
+    void rectangleZoomAcrossABound_keepsSizeAndShiftsInside();
+    void rectangleZoomLargerThanTheLimits_showsTheLimits();
+    void doubleClick_rescalesInsideTheLimits();
+    void rescale_staysInsideTheLimits();
+    void autoRescale_staysInsideTheLimits();
+    void gestures_updateEachViewportOnce();
+    void interactionsOff_stillKeepInside();
+    void secondaryAxis_hasItsOwnLimits();
+    void boundChange_keepsTheViewportRangeInsideAgain();
+    void clearingABound_freesThatEnd();
+    void equalBounds_pinTheRangeARescaleShows_data();
+    void equalBounds_pinTheRangeARescaleShows();
+    void invertedBounds_areIgnoredWithOneWarning();
+    void reversedRange_keepsItsDirection();
+    void logScale_ignoresNonPositiveBounds();
+    void logScale_keepsTheSpanInLogSpace();
+    void axisWithoutPlot_keepsItselfInside();
+    void lockedGroupWheelOut_stopsWhenTheFirstAxisSpansItsLimits();
+    void lockedGroupResize_fitsInsideTheLimits();
+    void lockedGroupRescale_fitsInsideTheLimits();
+    void lockedGroupRectangleZoom_fitsInsideTheLimits();
+};
+
+void TestAxisLimits::bounds_areUnsetByDefault()
+{
+    auto axis = QAccelPlot::Axis{};
+    QVERIFY(axis.limits());
+    QVERIFY(std::isnan(axis.limits()->lowerBound()));
+    QVERIFY(std::isnan(axis.limits()->upperBound()));
+}
+
+void TestAxisLimits::bounds_setResetAndNotify()
+{
+    auto axis = QAccelPlot::Axis{};
+    auto* limits = axis.limits();
+    auto lowerSpy = QSignalSpy{limits, &QAccelPlot::AxisLimits::lowerBoundChanged};
+    auto upperSpy = QSignalSpy{limits, &QAccelPlot::AxisLimits::upperBoundChanged};
+
+    limits->setLowerBound(-2.0);
+    limits->setUpperBound(5.0);
+    limits->setUpperBound(5.0);
+    QCOMPARE(limits->lowerBound(), -2.0);
+    QCOMPARE(limits->upperBound(), 5.0);
+    QCOMPARE(lowerSpy.count(), 1);
+    QCOMPARE(upperSpy.count(), 1);
+
+    // Assigning undefined in QML resets the property; NaN does the same from C++.
+    const auto* meta = limits->metaObject();
+    const auto lowerProperty = meta->property(meta->indexOfProperty("lowerBound"));
+    QVERIFY(lowerProperty.isResettable());
+    QVERIFY(lowerProperty.reset(limits));
+    limits->setUpperBound(kNaN);
+    QVERIFY(std::isnan(limits->lowerBound()));
+    QVERIFY(std::isnan(limits->upperBound()));
+    QCOMPARE(lowerSpy.count(), 2);
+    QCOMPARE(upperSpy.count(), 2);
+
+    limits->resetUpperBound();
+    QCOMPARE(upperSpy.count(), 2);
+}
+
+void TestAxisLimits::bounds_rejectInfinity()
+{
+    auto axis = QAccelPlot::Axis{};
+    auto* limits = axis.limits();
+    limits->setLowerBound(1.0);
+    auto spy = QSignalSpy{limits, &QAccelPlot::AxisLimits::lowerBoundChanged};
+
+    QTest::ignoreMessage(QtWarningMsg, QRegularExpression{QStringLiteral("lowerBound must be finite")});
+    limits->setLowerBound(-kInf);
+    QTest::ignoreMessage(QtWarningMsg, QRegularExpression{QStringLiteral("upperBound must be finite")});
+    limits->setUpperBound(kInf);
+
+    QCOMPARE(limits->lowerBound(), 1.0);
+    QVERIFY(std::isnan(limits->upperBound()));
+    QCOMPARE(spy.count(), 0);
+}
+
+void TestAxisLimits::rangeFromCode_crossingABound_keepsSpanAndShiftsInside_data()
+{
+    QTest::addColumn<qreal>("lower");
+    QTest::addColumn<qreal>("upper");
+    QTest::addColumn<qreal>("min");
+    QTest::addColumn<qreal>("max");
+    QTest::addColumn<qreal>("expectedMin");
+    QTest::addColumn<qreal>("expectedMax");
+
+    QTest::newRow("below lower") << 0.0 << 100.0 << -5.0 << 5.0 << 0.0 << 10.0;
+    QTest::newRow("above upper") << 0.0 << 100.0 << 95.0 << 105.0 << 90.0 << 100.0;
+    QTest::newRow("inside") << 0.0 << 100.0 << 20.0 << 30.0 << 20.0 << 30.0;
+    QTest::newRow("larger than limits") << 0.0 << 100.0 << -50.0 << 300.0 << 0.0 << 100.0;
+    QTest::newRow("lower only") << 0.0 << kNaN << -5.0 << 5.0 << 0.0 << 10.0;
+    QTest::newRow("lower only, far above") << 0.0 << kNaN << 1000.0 << 2000.0 << 1000.0 << 2000.0;
+    QTest::newRow("upper only") << kNaN << 100.0 << 95.0 << 105.0 << 90.0 << 100.0;
+    QTest::newRow("upper only, far below") << kNaN << 100.0 << -2000.0 << -1000.0 << -2000.0 << -1000.0;
+}
+
+void TestAxisLimits::rangeFromCode_crossingABound_keepsSpanAndShiftsInside()
+{
+    QFETCH(const qreal, lower);
+    QFETCH(const qreal, upper);
+    QFETCH(const qreal, min);
+    QFETCH(const qreal, max);
+    QFETCH(const qreal, expectedMin);
+    QFETCH(const qreal, expectedMax);
+
+    auto rig = Rig{};
+    rig.xAxis->limits()->setLowerBound(lower);
+    rig.xAxis->limits()->setUpperBound(upper);
+    rig.xAxis->setViewportRange(min, max);
+    Rig::settle();
+
+    QCOMPARE_RANGE(rig.xAxis, expectedMin, expectedMax);
+}
+
+void TestAxisLimits::rangeFromCode_isKeptInsideOnceControlReturnsToTheEventLoop()
+{
+    auto rig = Rig{};
+    rig.xAxis->limits()->setLowerBound(0.0);
+    rig.xAxis->limits()->setUpperBound(100.0);
+    auto spy = QSignalSpy{rig.xAxis, &QAccelPlot::Axis::rangeChanged};
+
+    rig.xAxis->setViewportMin(-20.0);
+    rig.xAxis->setViewportMax(-10.0);
+    QCOMPARE_RANGE(rig.xAxis, -20.0, -10.0);
+
+    Rig::settle();
+    QCOMPARE_RANGE(rig.xAxis, 0.0, 10.0);
+    QCOMPARE(spy.count(), 3);
+}
+
+void TestAxisLimits::boundsAndRange_sameResultInEitherOrder()
+{
+    // As QML may assign them, starting from a viewport range of [0, 10] outside the new limits.
+    auto boundsFirst = Rig{};
+    boundsFirst.xAxis->limits()->setLowerBound(100.0);
+    boundsFirst.xAxis->limits()->setUpperBound(200.0);
+    boundsFirst.xAxis->setViewportMin(120.0);
+    boundsFirst.xAxis->setViewportMax(150.0);
+    Rig::settle();
+
+    auto rangeFirst = Rig{};
+    rangeFirst.xAxis->setViewportMax(150.0);
+    rangeFirst.xAxis->setViewportMin(120.0);
+    rangeFirst.xAxis->limits()->setUpperBound(200.0);
+    rangeFirst.xAxis->limits()->setLowerBound(100.0);
+    Rig::settle();
+
+    QCOMPARE_RANGE(boundsFirst.xAxis, 120.0, 150.0);
+    QCOMPARE_RANGE(rangeFirst.xAxis, 120.0, 150.0);
+}
+
+void TestAxisLimits::plotDrag_stopsAtEachBoundKeepingSpan()
+{
+    auto rig = Rig{};
+    setLimits(rig.xAxis, -20.0, 30.0);
+    setLimits(rig.yAxis, -5.0, 12.0);
+    const auto rect = rig.plot.plotRect();
+
+    // Dragging right and down brings lower x and higher y values into view.
+    drag(rig.plot, rect.center(), {rect.center() + QPointF{3.0 * rect.width(), 3.0 * rect.height()}});
+    QCOMPARE_RANGE(rig.xAxis, -20.0, -10.0);
+    QCOMPARE_RANGE(rig.yAxis, 2.0, 12.0);
+
+    drag(rig.plot, rect.center(), {rect.center() - QPointF{9.0 * rect.width(), 9.0 * rect.height()}});
+    QCOMPARE_RANGE(rig.xAxis, 20.0, 30.0);
+    QCOMPARE_RANGE(rig.yAxis, -5.0, 5.0);
+}
+
+void TestAxisLimits::axisDrag_stopsAtEachBoundKeepingSpan()
+{
+    auto rig = Rig{};
+    setLimits(rig.xAxis, -20.0, 30.0);
+    const auto start = QPointF{rig.xAxis->width() / 2.0, rig.xAxis->height() / 2.0};
+
+    drag(*rig.xAxis, start, {start + QPointF{5.0 * rig.xAxis->width(), 0.0}});
+    QCOMPARE_RANGE(rig.xAxis, -20.0, -10.0);
+
+    drag(*rig.xAxis, start, {start - QPointF{9.0 * rig.xAxis->width(), 0.0}});
+    QCOMPARE_RANGE(rig.xAxis, 20.0, 30.0);
+}
+
+void TestAxisLimits::wheelOut_stopsWhenTheViewportRangeSpansTheLimits()
+{
+    auto rig = Rig{};
+    setLimits(rig.xAxis, -20.0, 30.0);
+    setLimits(rig.yAxis, 0.0, 40.0);
+    const auto rect = rig.plot.plotRect();
+
+    for (auto step = 0; step < 40; ++step) {
+        wheel(rig.plot, rect.topLeft() + QPointF{rect.width() * 0.3, rect.height() * 0.6}, -kWheelStep);
+    }
+
+    QCOMPARE_RANGE(rig.xAxis, -20.0, 30.0);
+    QCOMPARE_RANGE(rig.yAxis, 0.0, 40.0);
+}
+
+void TestAxisLimits::wheelOutNearABound_zoomsAtFullSpeedAndShifts()
+{
+    auto rig = Rig{};
+    setLimits(rig.xAxis, 0.0, 100.0);
+    const auto expectedSpan = 10.0 / rig.xAxis->zoomScaleFactor();
+
+    wheel(rig.plot, rig.plot.plotRect().center(), -kWheelStep);
+
+    QCOMPARE_NEAR(span(rig.xAxis), expectedSpan);
+    QCOMPARE_RANGE(rig.xAxis, 0.0, expectedSpan);
+}
+
+void TestAxisLimits::wheelOverAxis_stopsAtTheLimits()
+{
+    auto rig = Rig{};
+    setLimits(rig.xAxis, -20.0, 30.0);
+
+    for (auto step = 0; step < 40; ++step) {
+        wheel(rig.plot, overAxis(rig.xAxis), -kWheelStep);
+    }
+
+    QCOMPARE_RANGE(rig.xAxis, -20.0, 30.0);
+    QCOMPARE_RANGE(rig.yAxis, 0.0, 10.0);
+}
+
+void TestAxisLimits::rectangleZoomAcrossABound_keepsSizeAndShiftsInside()
+{
+    auto rig = Rig{};
+    setLimits(rig.xAxis, 2.0, 100.0);
+    const auto rect = rig.plot.plotRect();
+
+    QVERIFY(rig.plot.zoomToRect(QRectF{QPointF{rig.pixelX(1.0), rect.top()}, QPointF{rig.pixelX(4.0), rect.bottom()}}));
+
+    QCOMPARE_RANGE(rig.xAxis, 2.0, 5.0);
+}
+
+void TestAxisLimits::rectangleZoomLargerThanTheLimits_showsTheLimits()
+{
+    auto rig = Rig{};
+    // The bounds take effect once control returns to the event loop, so the zoom starts from [0, 10].
+    setLimits(rig.xAxis, 2.0, 8.0);
+    const auto rect = rig.plot.plotRect();
+
+    QVERIFY(rig.plot.zoomToRect(QRectF{QPointF{rig.pixelX(1.0), rect.top()}, QPointF{rig.pixelX(9.0), rect.bottom()}}));
+
+    QCOMPARE_RANGE(rig.xAxis, 2.0, 8.0);
+}
+
+void TestAxisLimits::doubleClick_rescalesInsideTheLimits()
+{
+    auto rig = Rig{};
+    setLimits(rig.xAxis, 0.0, 20.0);
+    rig.xAxis->setDataRange(-5.0, 50.0);
+    rig.yAxis->setDataRange(-5.0, 50.0);
+
+    doubleClick(rig.plot, rig.plot.plotRect().center());
+
+    QCOMPARE_RANGE(rig.xAxis, 0.0, 20.0);
+    QCOMPARE_RANGE(rig.yAxis, -5.0, 50.0);
+}
+
+void TestAxisLimits::rescale_staysInsideTheLimits()
+{
+    auto rig = Rig{};
+    setLimits(rig.xAxis, 0.0, 20.0);
+    setLimits(rig.yAxis, kNaN, 3.0);
+    rig.xAxis->setDataRange(-5.0, 50.0);
+    rig.yAxis->setDataRange(-5.0, 5.0);
+
+    rig.xAxis->rescaleToData();
+    QCOMPARE_RANGE(rig.xAxis, 0.0, 20.0);
+
+    rig.xAxis->setViewportRange(1.0, 2.0);
+    Rig::settle();
+    rig.plot.rescaleAllAxes();
+    QCOMPARE_RANGE(rig.xAxis, 0.0, 20.0);
+    QCOMPARE_RANGE(rig.yAxis, -7.0, 3.0);
+}
+
+void TestAxisLimits::autoRescale_staysInsideTheLimits()
+{
+    auto rig = Rig{};
+    setLimits(rig.xAxis, 0.0, 20.0);
+    rig.xAxis->setAutoRescale(true);
+
+    rig.xAxis->setDataRange(-5.0, 50.0);
+    QCOMPARE_RANGE(rig.xAxis, 0.0, 20.0);
+
+    rig.xAxis->setDataRange(5.0, 10.0);
+    QCOMPARE_RANGE(rig.xAxis, 5.0, 10.0);
+}
+
+void TestAxisLimits::gestures_updateEachViewportOnce()
+{
+    auto rig = Rig{};
+    setLimits(rig.xAxis, -20.0, 30.0);
+    setLimits(rig.yAxis, -5.0, 12.0);
+    const auto rect = rig.plot.plotRect();
+    const auto xCount = RangeCount{rig.xAxis};
+    const auto yCount = RangeCount{rig.yAxis};
+
+    // Two moves that each cross a bound.
+    drag(rig.plot, rect.center(),
+        {rect.center() + QPointF{3.0 * rect.width(), 3.0 * rect.height()}, rect.center() - QPointF{9.0 * rect.width(), 9.0 * rect.height()}});
+    QCOMPARE(xCount.count(), 2);
+    QCOMPARE(yCount.count(), 2);
+
+    wheel(rig.plot, rect.center(), -10 * kWheelStep);
+    QCOMPARE(xCount.count(), 3);
+    QCOMPARE(yCount.count(), 3);
+
+    QVERIFY(rig.plot.zoomToRect(QRectF{rect.topLeft(), rect.size() / 4.0}));
+    QCOMPARE(xCount.count(), 4);
+    QCOMPARE(yCount.count(), 4);
+
+    const auto start = QPointF{rig.xAxis->width() / 2.0, rig.xAxis->height() / 2.0};
+    drag(*rig.xAxis, start, {start + QPointF{5.0 * rig.xAxis->width(), 0.0}});
+    QCOMPARE(xCount.count(), 5);
+
+    Rig::settle();
+    QCOMPARE(xCount.count(), 5);
+    QCOMPARE(yCount.count(), 4);
+}
+
+void TestAxisLimits::interactionsOff_stillKeepInside()
+{
+    auto rig = Rig{};
+    rig.xAxis->setInteractions(QAccelPlot::InteractionNS::Interactions{});
+    setLimits(rig.xAxis, 0.0, 20.0);
+    setLimits(rig.yAxis, 0.0, 20.0);
+    const auto rect = rig.plot.plotRect();
+
+    drag(rig.plot, rect.center(), {rect.center() + QPointF{3.0 * rect.width(), -3.0 * rect.height()}});
+    QCOMPARE_RANGE(rig.xAxis, 0.0, 10.0);
+    QCOMPARE_RANGE(rig.yAxis, 0.0, 10.0);
+
+    rig.xAxis->setViewportRange(-5.0, 5.0);
+    Rig::settle();
+    QCOMPARE_RANGE(rig.xAxis, 0.0, 10.0);
+
+    rig.xAxis->setDataRange(-5.0, 50.0);
+    rig.plot.rescaleAllAxes();
+    QCOMPARE_RANGE(rig.xAxis, 0.0, 20.0);
+}
+
+void TestAxisLimits::secondaryAxis_hasItsOwnLimits()
+{
+    auto rig = Rig{};
+    auto* y2Axis = new QAccelPlot::Axis{&rig.plot};
+    y2Axis->setLayoutSize(0.0);
+    rig.plot.setY2Axis(y2Axis);
+    y2Axis->setViewportRange(0.0, 10.0);
+    setLimits(y2Axis, -1.0, 12.0);
+    Rig::settle();
+    const auto rect = rig.plot.plotRect();
+
+    drag(rig.plot, rect.center(), {rect.center() + QPointF{0.0, rect.height()}});
+
+    QCOMPARE_RANGE(rig.yAxis, 10.0, 20.0);
+    QCOMPARE_RANGE(y2Axis, 2.0, 12.0);
+}
+
+void TestAxisLimits::boundChange_keepsTheViewportRangeInsideAgain()
+{
+    auto rig = Rig{};
+    setLimits(rig.xAxis, 0.0, 100.0);
+    Rig::settle();
+    const auto count = RangeCount{rig.xAxis};
+
+    // As a bound bound to streaming data moves past the viewport range.
+    rig.xAxis->limits()->setLowerBound(30.0);
+    rig.xAxis->limits()->setLowerBound(40.0);
+    Rig::settle();
+    QCOMPARE_RANGE(rig.xAxis, 40.0, 50.0);
+    QCOMPARE(count.count(), 1);
+
+    rig.xAxis->limits()->setUpperBound(45.0);
+    Rig::settle();
+    QCOMPARE_RANGE(rig.xAxis, 40.0, 45.0);
+}
+
+void TestAxisLimits::clearingABound_freesThatEnd()
+{
+    auto rig = Rig{};
+    setLimits(rig.xAxis, 0.0, 100.0);
+    rig.xAxis->limits()->resetLowerBound();
+    rig.xAxis->setViewportRange(-50.0, -40.0);
+    Rig::settle();
+    QCOMPARE_RANGE(rig.xAxis, -50.0, -40.0);
+
+    rig.xAxis->limits()->setUpperBound(kNaN);
+    rig.xAxis->setViewportRange(500.0, 600.0);
+    Rig::settle();
+    QCOMPARE_RANGE(rig.xAxis, 500.0, 600.0);
+}
+
+void TestAxisLimits::equalBounds_pinTheRangeARescaleShows_data()
+{
+    QTest::addColumn<bool>("logScale");
+    QTest::addColumn<qreal>("value");
+
+    QTest::newRow("linear") << false << 5.0;
+    QTest::newRow("linear zero") << false << 0.0;
+    QTest::newRow("log") << true << 100.0;
+}
+
+void TestAxisLimits::equalBounds_pinTheRangeARescaleShows()
+{
+    QFETCH(const bool, logScale);
+    QFETCH(const qreal, value);
+
+    // The range a rescale shows for flat data at value.
+    auto reference = QAccelPlot::Axis{};
+    reference.setLogScale(logScale);
+    reference.setDataRange(value, value);
+    reference.rescaleToData();
+
+    auto rig = Rig{};
+    rig.xAxis->setLogScale(logScale);
+    setLimits(rig.xAxis, value, value);
+    Rig::settle();
+    QCOMPARE_RANGE(rig.xAxis, reference.viewportMin(), reference.viewportMax());
+
+    const auto rect = rig.plot.plotRect();
+    drag(rig.plot, rect.center(), {rect.center() + QPointF{rect.width(), 0.0}});
+    wheel(rig.plot, rect.center(), -kWheelStep);
+    QCOMPARE_RANGE(rig.xAxis, reference.viewportMin(), reference.viewportMax());
+}
+
+void TestAxisLimits::invertedBounds_areIgnoredWithOneWarning()
+{
+    auto rig = Rig{};
+    const auto warnings = InvertedLimitsWarnings{};
+    rig.xAxis->limits()->setLowerBound(50.0);
+    rig.xAxis->limits()->setUpperBound(20.0);
+    QCOMPARE(warnings.count(), 1);
+    // Still inverted: no second warning.
+    rig.xAxis->limits()->setUpperBound(30.0);
+    rig.xAxis->setViewportRange(-5.0, 5.0);
+    Rig::settle();
+    QCOMPARE_RANGE(rig.xAxis, -5.0, 5.0);
+    QCOMPARE(warnings.count(), 1);
+
+    rig.xAxis->limits()->setUpperBound(80.0);
+    Rig::settle();
+    QCOMPARE_RANGE(rig.xAxis, 50.0, 60.0);
+
+    // Each change into the inverted state warns once.
+    rig.xAxis->limits()->setLowerBound(90.0);
+    QCOMPARE(warnings.count(), 2);
+}
+
+void TestAxisLimits::reversedRange_keepsItsDirection()
+{
+    auto rig = Rig{};
+    setLimits(rig.yAxis, 0.0, 100.0);
+
+    rig.yAxis->setViewportRange(5.0, -5.0);
+    Rig::settle();
+    QCOMPARE_RANGE(rig.yAxis, 10.0, 0.0);
+
+    rig.yAxis->setViewportRange(150.0, -50.0);
+    Rig::settle();
+    QCOMPARE_RANGE(rig.yAxis, 100.0, 0.0);
+
+    // Dragging down on a reversed axis brings lower values into view.
+    rig.yAxis->setViewportRange(20.0, 10.0);
+    Rig::settle();
+    const auto rect = rig.plot.plotRect();
+    drag(rig.plot, rect.center(), {rect.center() + QPointF{0.0, 5.0 * rect.height()}});
+    QCOMPARE_RANGE(rig.yAxis, 10.0, 0.0);
+}
+
+void TestAxisLimits::logScale_ignoresNonPositiveBounds()
+{
+    auto rig = Rig{};
+    setLimits(rig.xAxis, -10.0, 1000.0);
+    rig.xAxis->setViewportRange(1.0, 10.0);
+    rig.xAxis->setLogScale(true);
+    rig.xAxis->setViewportRange(1e-3, 1e-1);
+    Rig::settle();
+    QCOMPARE_RANGE(rig.xAxis, 1e-3, 1e-1);
+
+    rig.xAxis->setViewportRange(1e3, 1e5);
+    Rig::settle();
+    QCOMPARE_RANGE(rig.xAxis, 10.0, 1000.0);
+
+    // Back on a linear scale, the lower bound takes effect again.
+    rig.xAxis->setViewportRange(-30.0, -20.0);
+    rig.xAxis->setLogScale(false);
+    Rig::settle();
+    QCOMPARE_RANGE(rig.xAxis, -10.0, 0.0);
+}
+
+void TestAxisLimits::logScale_keepsTheSpanInLogSpace()
+{
+    auto rig = Rig{};
+    rig.xAxis->setViewportRange(1.0, 10.0);
+    rig.xAxis->setLogScale(true);
+    setLimits(rig.xAxis, 1.0, 1e6);
+
+    rig.xAxis->setViewportRange(0.01, 1.0);
+    Rig::settle();
+    QCOMPARE_RANGE(rig.xAxis, 1.0, 100.0);
+
+    for (auto step = 0; step < 100; ++step) {
+        wheel(rig.plot, rig.plot.plotRect().center(), -kWheelStep);
+    }
+    QCOMPARE_RANGE(rig.xAxis, 1.0, 1e6);
+}
+
+void TestAxisLimits::axisWithoutPlot_keepsItselfInside()
+{
+    auto axis = TestableAxis{};
+    axis.setSize({250.0, 50.0});
+    axis.setViewportRange(0.0, 10.0);
+    setLimits(&axis, -20.0, 30.0);
+
+    axis.setViewportRange(-50.0, -45.0);
+    QCOMPARE_RANGE(&axis, -50.0, -45.0);
+    Rig::settle();
+    QCOMPARE_RANGE(&axis, -20.0, -15.0);
+
+    const auto count = RangeCount{&axis};
+    const auto start = QPointF{axis.width() / 2.0, axis.height() / 2.0};
+    drag(axis, start, {start - QPointF{9.0 * axis.width(), 0.0}});
+    QCOMPARE_RANGE(&axis, 25.0, 30.0);
+    QCOMPARE(count.count(), 1);
+
+    axis.setDataRange(-100.0, 100.0);
+    axis.rescaleToData();
+    QCOMPARE_RANGE(&axis, -20.0, 30.0);
+    QCOMPARE(count.count(), 2);
+
+    axis.limits()->setUpperBound(0.0);
+    Rig::settle();
+    QCOMPARE_RANGE(&axis, -20.0, 0.0);
+}
+
+void TestAxisLimits::lockedGroupWheelOut_stopsWhenTheFirstAxisSpansItsLimits()
+{
+    // The 400 x 200 px plot area shows twice as many x units as y units at ratio 1, so y spans its limits first.
+    auto rig = Rig{};
+    lockRig(rig, {0.0, 20.0}, {0.0, 10.0});
+    setLimits(rig.xAxis, 0.0, 100.0);
+    setLimits(rig.yAxis, 0.0, 20.0);
+    Rig::settle();
+
+    for (auto step = 0; step < 40; ++step) {
+        wheel(rig.plot, rig.plot.plotRect().center(), -kWheelStep);
+    }
+
+    QCOMPARE_RANGE(rig.yAxis, 0.0, 20.0);
+    QCOMPARE_NEAR(span(rig.xAxis), 40.0);
+    QVERIFY(rig.xAxis->viewportMin() >= 0.0 && rig.xAxis->viewportMax() <= 100.0);
+}
+
+void TestAxisLimits::lockedGroupResize_fitsInsideTheLimits()
+{
+    auto rig = Rig{};
+    lockRig(rig, {0.0, 40.0}, {0.0, 20.0});
+    setLimits(rig.xAxis, 0.0, 40.0);
+    setLimits(rig.yAxis, 0.0, 20.0);
+    Rig::settle();
+
+    // A square plot area would widen y to 40 units; y stops at its limits, so x shrinks around its center to match.
+    rig.plot.setSize({440.0, 440.0});
+
+    QCOMPARE_RANGE(rig.xAxis, 10.0, 30.0);
+    QCOMPARE_RANGE(rig.yAxis, 0.0, 20.0);
+}
+
+void TestAxisLimits::lockedGroupRescale_fitsInsideTheLimits()
+{
+    auto rig = Rig{};
+    lockRig(rig, {5.0, 15.0}, {0.0, 5.0});
+    setLimits(rig.xAxis, 0.0, 20.0);
+    setLimits(rig.yAxis, 0.0, 20.0);
+    Rig::settle();
+    rig.xAxis->setDataRange(-5.0, 50.0);
+    rig.yAxis->setDataRange(-5.0, 50.0);
+    const auto xCount = RangeCount{rig.xAxis};
+    const auto yCount = RangeCount{rig.yAxis};
+
+    // x spans its limits first; both ranges shrink around the data's center, then shift inside the limits.
+    rig.plot.rescaleAllAxes();
+
+    QCOMPARE_RANGE(rig.xAxis, 0.0, 20.0);
+    QCOMPARE_RANGE(rig.yAxis, 10.0, 20.0);
+    QCOMPARE(xCount.count(), 1);
+    QCOMPARE(yCount.count(), 1);
+}
+
+void TestAxisLimits::lockedGroupRectangleZoom_fitsInsideTheLimits()
+{
+    // Square limits on a 400 x 200 px plot area: fully zoomed out, x spans its limits and y shows half of them.
+    auto rig = Rig{};
+    lockRig(rig, {0.0, 10.0}, {0.0, 5.0});
+    setLimits(rig.xAxis, 0.0, 10.0);
+    setLimits(rig.yAxis, 0.0, 10.0);
+    Rig::settle();
+    const auto rect = rig.plot.plotRect();
+
+    // The tall rectangle widens x around its center to [-2, 8], which shifts inside the limits.
+    QVERIFY(rig.plot.zoomToRect(QRectF{QPointF{rig.pixelX(2.0), rect.top()}, QPointF{rig.pixelX(4.0), rect.bottom()}}));
+
+    QCOMPARE_RANGE(rig.xAxis, 0.0, 10.0);
+    QCOMPARE_RANGE(rig.yAxis, 0.0, 5.0);
+}
+
+QTEST_MAIN(TestAxisLimits)
+#include "tst_axis_limits.moc"

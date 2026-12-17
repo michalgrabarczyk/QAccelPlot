@@ -13,7 +13,9 @@
 #include "QAccelPlot/grid/GridNode.hpp"
 #include "QAccelPlot/internal/AspectLock.hpp"
 #include "QAccelPlot/internal/DataFitRange.hpp"
+#include "QAccelPlot/internal/EffectiveLimits.hpp"
 #include "QAccelPlot/internal/PointerTracker.hpp"
+#include "QAccelPlot/internal/QueuedOnce.hpp"
 #include "QAccelPlot/internal/RectangleZoomOverlay.hpp"
 
 #include <QCoreApplication>
@@ -81,6 +83,16 @@ Range& requestedRange(QList<Internal::ViewportRequest>& entries, const Axis* axi
     const auto entry = std::find_if(entries.begin(), entries.end(), [axis](const Internal::ViewportRequest& e) { return e.axis == axis; });
     Q_ASSERT(entry != entries.end());
     return entry->range;
+}
+
+// Returns the request that pans axis by delta pixels along length pixels, or nothing when the axis doesn't pan.
+std::optional<Internal::ViewportRequest> panRequest(Axis* axis, const qreal delta, const qreal length)
+{
+    // Read on every move, so clearing Pan during a drag stops the axis at the next move.
+    if (length == 0 || !axis->allows(Interaction::Pan)) {
+        return std::nullopt;
+    }
+    return Internal::ViewportRequest{axis, Internal::pannedRange({axis->viewportMin(), axis->viewportMax()}, delta / length, axis->logScale())};
 }
 
 const QMetaMethod& mouseMovedSignal()
@@ -576,18 +588,14 @@ void PlotView::mouseMoveEvent(QMouseEvent* event)
         const auto pw = plotRect_.width() > 0 ? plotRect_.width() : width();
         const auto ph = plotRect_.height() > 0 ? plotRect_.height() : height();
 
-        panAxis(xAxis_, -delta.x(), pw);
-        panAxis(x2Axis_, -delta.x(), pw);
-        panAxis(yAxis_, delta.y(), ph);
-        panAxis(y2Axis_, delta.y(), ph);
-
-        for (const auto axis : extraAxes_) {
-            if (axis->orientation() == Qt::Horizontal) {
-                panAxis(axis, -delta.x(), pw);
-            } else {
-                panAxis(axis, delta.y(), ph);
+        auto requests = QList<Internal::ViewportRequest>{};
+        for (auto* axis : attachedAxes()) {
+            const auto horizontal = axis->orientation() == Qt::Horizontal;
+            if (const auto request = panRequest(axis, horizontal ? -delta.x() : delta.y(), horizontal ? pw : ph)) {
+                requests.append(*request);
             }
         }
+        setViewportRanges(requests);
         event->accept();
     } else {
         QQuickItem::mouseMoveEvent(event);
@@ -766,9 +774,11 @@ QSGNode* PlotView::updatePaintNode(QSGNode* oldNode, UpdatePaintNodeData*)
     return root;
 }
 
-bool PlotView::isAxisRegistered(Axis* axis) const
+bool PlotView::isAxisRegistered(const Axis* axis) const
 {
-    return axis && (axis == xAxis_ || axis == yAxis_ || axis == x2Axis_ || axis == y2Axis_ || extraAxes_.contains(axis));
+    return axis
+        && (axis == xAxis_ || axis == yAxis_ || axis == x2Axis_ || axis == y2Axis_
+            || std::find(extraAxes_.cbegin(), extraAxes_.cend(), axis) != extraAxes_.cend());
 }
 
 void PlotView::appendExtraAxis(QQmlListProperty<Axis>* list, Axis* axis)
@@ -892,7 +902,7 @@ void PlotView::connectAxisSignals(Axis* axis)
     connect(axis, &Axis::dataMaxChanged, this, &PlotView::update, Qt::UniqueConnection);
     connect(axis, &Axis::rangeChanged, this, &PlotView::update, Qt::UniqueConnection);
     connect(axis, &Axis::rangeChanged, this, &PlotView::cancelRectangleSelection, Qt::UniqueConnection);
-    connect(axis, &Axis::rangeChanged, this, &PlotView::axisRangeChanged, Qt::UniqueConnection);
+    connect(axis, &Axis::rangeChanged, this, &PlotView::scheduleViewportCheck, Qt::UniqueConnection);
     connect(axis, &Axis::aspectAxisChanged, this, &PlotView::refreshAspectLocks, Qt::UniqueConnection);
     connect(axis, &Axis::aspectRatioChanged, this, &PlotView::refreshAspectLocks, Qt::UniqueConnection);
     connect(axis, &Axis::logScaleChanged, this, &PlotView::cancelRectangleSelection, Qt::UniqueConnection);
@@ -918,7 +928,7 @@ void PlotView::disconnectAxisSignals(Axis* axis)
     disconnect(axis, &Axis::dataMaxChanged, this, &PlotView::update);
     disconnect(axis, &Axis::rangeChanged, this, &PlotView::update);
     disconnect(axis, &Axis::rangeChanged, this, &PlotView::cancelRectangleSelection);
-    disconnect(axis, &Axis::rangeChanged, this, &PlotView::axisRangeChanged);
+    disconnect(axis, &Axis::rangeChanged, this, &PlotView::scheduleViewportCheck);
     disconnect(axis, &Axis::aspectAxisChanged, this, &PlotView::refreshAspectLocks);
     disconnect(axis, &Axis::aspectRatioChanged, this, &PlotView::refreshAspectLocks);
     disconnect(axis, &Axis::logScaleChanged, this, &PlotView::cancelRectangleSelection);
@@ -978,16 +988,6 @@ void PlotView::disconnectAxis(Axis* axis)
 {
     disconnectAxisSignals(axis);
     axis->setParentItem(nullptr);
-}
-
-void PlotView::panAxis(Axis* axis, const qreal delta, const qreal length)
-{
-    // Read on every move, so clearing Pan during a drag stops the axis at the next move.
-    if (!axis || length == 0 || !axis->allows(Interaction::Pan)) {
-        return;
-    }
-    const auto range = Internal::pannedRange({axis->viewportMin(), axis->viewportMax()}, delta / length, axis->logScale());
-    axis->setViewportRange(range.min, range.max);
 }
 
 QList<Axis*> PlotView::attachedAxes() const
@@ -1196,14 +1196,27 @@ void PlotView::setViewportRanges(const QList<Internal::ViewportRequest>& request
             }
         }
     }
-    if (plotRect_.width() > kEmptyPlotAreaLength && plotRect_.height() > kEmptyPlotAreaLength) {
+    auto lockedAxes = QList<Axis*>{};
+    for (const auto& group : groups) {
+        lockedAxes += group.axes();
+    }
+    // Contain needs the pixel lengths of the plot area; without them, locked axes are limited one by one.
+    const auto containable = plotRect_.width() > kEmptyPlotAreaLength && plotRect_.height() > kEmptyPlotAreaLength;
+    for (auto& entry : entries) {
+        if (entry.axis && (!containable || !lockedAxes.contains(entry.axis))) {
+            entry.range = Internal::EffectiveLimits{entry.axis}.limited(entry.range);
+        }
+    }
+    if (containable) {
         for (const auto& group : groups) {
             auto members = QList<Internal::LockedRange>{};
             for (auto* member : group.members) {
-                members.append(Internal::LockedRange{requestedRange(entries, member), plotLength(member), member->aspectRatio()});
+                members.append(
+                    Internal::LockedRange{requestedRange(entries, member), plotLength(member), member->aspectRatio(), Internal::EffectiveLimits{member}});
             }
             auto& anchorRange = requestedRange(entries, group.anchor);
-            anchorRange = Internal::containLockedRanges(Internal::LockedRange{anchorRange, plotLength(group.anchor)}, members);
+            anchorRange = Internal::containLockedRanges(
+                Internal::LockedRange{anchorRange, plotLength(group.anchor), 1.0, Internal::EffectiveLimits{group.anchor}}, members);
             for (auto i = qsizetype{0}; i < members.size(); ++i) {
                 requestedRange(entries, group.members.at(i)) = members.at(i).range;
             }
@@ -1230,23 +1243,20 @@ void PlotView::rescaleAxes(const QList<Axis*>& axes)
     setViewportRanges(requests);
 }
 
-void PlotView::axisRangeChanged()
+void PlotView::scheduleViewportCheck()
 {
     if (settingViewportRanges_) {
         return;
     }
-    // Other bounds and axes may follow, such as the second bound set through a binding, so apply contain once
-    // they all are set.
-    if (!aspectContainScheduled_) {
-        aspectContainScheduled_ = true;
-        QMetaObject::invokeMethod(
-            this,
-            [this]() {
-                aspectContainScheduled_ = false;
-                setViewportRanges({});
-            },
-            Qt::QueuedConnection);
-    }
+    // Other bounds and axes may follow, such as the second bound set through a binding, so apply the limits and
+    // contain once they all are set.
+    Internal::invokeQueuedOnce(this, viewportCheckScheduled_, [this]() {
+        auto current = QList<Internal::ViewportRequest>{};
+        for (auto* axis : attachedAxes()) {
+            current.append(Internal::ViewportRequest{axis, Range{axis->viewportMin(), axis->viewportMax()}});
+        }
+        setViewportRanges(current);
+    });
 }
 
 qreal PlotView::plotLength(const Axis* axis) const
