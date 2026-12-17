@@ -5,6 +5,7 @@
 #include "ShowcaseController.hpp"
 
 #include "BarSeriesFeed.hpp"
+#include "Clocks.hpp"
 #include "HeatmapSeriesFeed.hpp"
 #include "LineCurveFeed.hpp"
 #include "PointCloudFeed.hpp"
@@ -24,23 +25,30 @@
 
 namespace QAccelPlotExample {
 
-ShowcaseController::ShowcaseController(QQuickWindow* window, QObject* root, std::shared_ptr<DataDeliveryMetrics> deliveryMetrics, const bool screenshotMode)
+ShowcaseController::ShowcaseController(QQuickWindow* window, QObject* root, std::shared_ptr<FrameMetricsRecorder> recorder, const bool screenshotMode)
     : QObject(window)
     , root_(root)
-    , deliveryMetrics_(std::move(deliveryMetrics))
-    , feeders_{std::make_unique<SeriesFeeder<LineCurveFeed>>(root, deliveryMetrics_, screenshotMode),
-          std::make_unique<SeriesFeeder<PointCloudFeed>>(root, deliveryMetrics_, screenshotMode),
-          std::make_unique<SeriesFeeder<RectangleSeriesFeed>>(root, deliveryMetrics_, screenshotMode),
-          std::make_unique<SeriesFeeder<BarSeriesFeed>>(root, deliveryMetrics_, screenshotMode),
-          std::make_unique<SeriesFeeder<HeatmapSeriesFeed>>(root, deliveryMetrics_, screenshotMode)}
+    , recorder_(std::move(recorder))
+    , feeders_{std::make_unique<SeriesFeeder<LineCurveFeed>>(root, recorder_, screenshotMode),
+          std::make_unique<SeriesFeeder<PointCloudFeed>>(root, recorder_, screenshotMode),
+          std::make_unique<SeriesFeeder<RectangleSeriesFeed>>(root, recorder_, screenshotMode),
+          std::make_unique<SeriesFeeder<BarSeriesFeed>>(root, recorder_, screenshotMode),
+          std::make_unique<SeriesFeeder<HeatmapSeriesFeed>>(root, recorder_, screenshotMode)}
     , screenshotMode_(screenshotMode)
 {
     elapsed_.start();
+    // The first page loads from startup, so its first data counts as a cold cost too.
+    recorder_->loadingStarted(steadyNanoseconds());
     // Pulls at most one batch per frame, so the worker never builds datasets the display cannot show.
     connect(window, &QQuickWindow::afterAnimating, this, &ShowcaseController::onFrame);
 }
 
 ShowcaseController::~ShowcaseController() = default;
+
+std::uint64_t ShowcaseController::appliedSequence() const noexcept
+{
+    return appliedSequence_.load(std::memory_order_acquire);
+}
 
 void ShowcaseController::onFrame()
 {
@@ -52,7 +60,10 @@ void ShowcaseController::onFrame()
     // Read before the update, so the frame that first draws the new data still counts as loading.
     setLoading(activePage_ && feeder(*activePage_).isLoading());
     if (activePage_ && feeder(*activePage_).update(timeSeconds)) {
-        deliveryMetrics_->dataApplied(steadyNanoseconds());
+        // Numbered after the series took the data, so a frame synchronized later shows it.
+        const auto sequence = appliedSequence_.load(std::memory_order_relaxed) + 1;
+        appliedSequence_.store(sequence, std::memory_order_release);
+        recorder_->datasetApplied(sequence, steadyNanoseconds());
     }
 }
 
@@ -86,18 +97,20 @@ void ShowcaseController::activatePage(const std::optional<Page> page, const doub
     if (activePage_) {
         feeder(*activePage_).start(timeSeconds);
     }
-    deliveryMetrics_->restartGapTracking();
 }
 
 void ShowcaseController::setLoading(const bool loading)
 {
+    if (loading == loading_) {
+        return;
+    }
+    loading_ = loading;
     if (loading) {
-        deliveryMetrics_->loadingObserved();
+        recorder_->loadingStarted(steadyNanoseconds());
+    } else {
+        recorder_->loadingEnded(steadyNanoseconds());
     }
-    if (loading != loading_) {
-        loading_ = loading;
-        root_->setProperty("loading", loading);
-    }
+    root_->setProperty("loading", loading);
 }
 
 PageFeeder& ShowcaseController::feeder(const Page page)
