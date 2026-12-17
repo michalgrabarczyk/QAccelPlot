@@ -72,40 +72,6 @@ template <typename Value> auto lastOfSnapshots(const std::vector<FrameMetricsRec
     return last;
 }
 
-// Returns the metrics of the whole run. Rates and shares are weighted by snapshot duration, frame
-// intervals and data-to-screen percentiles cover every sample, and stage times are medians of the
-// per-snapshot medians.
-FrameMetricsRecorder::Snapshot summaryMetrics(const std::vector<FrameMetricsRecorder::Snapshot>& snapshots)
-{
-    auto metrics = FrameMetricsRecorder::Snapshot{};
-    if (snapshots.empty()) {
-        return metrics;
-    }
-    for (const auto& snapshot : snapshots) {
-        metrics.intervalNanoseconds += snapshot.intervalNanoseconds;
-    }
-    metrics.fps = weightedMean(snapshots, [](const auto& snapshot) { return snapshot.fps; }).value_or(0.0);
-    metrics.allPresentsFps = weightedMean(snapshots, [](const auto& snapshot) { return snapshot.allPresentsFps; }).value_or(0.0);
-    metrics.updateRate = weightedMean(snapshots, [](const auto& snapshot) { return snapshot.updateRate; }).value_or(0.0);
-    metrics.frameIntervals = intervalDistribution(gatherSamples(snapshots, &FrameMetricsRecorder::Snapshot::frameIntervalSamples));
-    metrics.missedRefreshesPerSecond = weightedMean(snapshots, [](const auto& snapshot) { return snapshot.missedRefreshesPerSecond; });
-    const auto latency = intervalDistribution(gatherSamples(snapshots, &FrameMetricsRecorder::Snapshot::dataToScreenSamples));
-    metrics.dataToScreenP50Nanoseconds = latency.p50Nanoseconds;
-    metrics.dataToScreenP95Nanoseconds = latency.p95Nanoseconds;
-    metrics.guiNanoseconds = medianOfSnapshots(snapshots, [](const auto& snapshot) { return snapshot.guiNanoseconds; });
-    metrics.syncNanoseconds = medianOfSnapshots(snapshots, [](const auto& snapshot) { return snapshot.syncNanoseconds; });
-    metrics.renderNanoseconds = medianOfSnapshots(snapshots, [](const auto& snapshot) { return snapshot.renderNanoseconds; });
-    metrics.swapNanoseconds = medianOfSnapshots(snapshots, [](const auto& snapshot) { return snapshot.swapNanoseconds; });
-    metrics.gpuNanoseconds = medianOfSnapshots(snapshots, [](const auto& snapshot) { return snapshot.gpuNanoseconds; });
-    metrics.guiIdle = weightedMean(snapshots, [](const auto& snapshot) { return snapshot.guiIdle; });
-    metrics.processCpu = weightedMean(snapshots, [](const auto& snapshot) { return snapshot.processCpu; });
-    metrics.inputToScreenNanoseconds = medianOfSnapshots(snapshots, [](const auto& snapshot) { return snapshot.inputToScreenNanoseconds; });
-    metrics.coldCostNanoseconds = lastOfSnapshots(snapshots, [](const auto& snapshot) { return snapshot.coldCostNanoseconds; });
-    metrics.dataCopyNanoseconds = medianOfSnapshots(snapshots, [](const auto& snapshot) { return snapshot.dataCopyNanoseconds; });
-    metrics.datasetBytes = lastOfSnapshots(snapshots, [](const auto& snapshot) { return snapshot.datasetBytes; });
-    return metrics;
-}
-
 // Returns the settings the run was started with.
 QJsonObject settingsObject(const BenchmarkRun& run)
 {
@@ -148,6 +114,37 @@ QJsonObject rampStepObject(const BenchmarkRun& run, const CapacityRamp::Step& st
 
 } // namespace
 
+FrameMetricsRecorder::Snapshot summarizeRun(const std::vector<FrameMetricsRecorder::Snapshot>& snapshots)
+{
+    auto metrics = FrameMetricsRecorder::Snapshot{};
+    if (snapshots.empty()) {
+        return metrics;
+    }
+    for (const auto& snapshot : snapshots) {
+        metrics.intervalNanoseconds += snapshot.intervalNanoseconds;
+    }
+    metrics.fps = weightedMean(snapshots, [](const auto& snapshot) { return snapshot.fps; }).value_or(0.0);
+    metrics.allPresentsFps = weightedMean(snapshots, [](const auto& snapshot) { return snapshot.allPresentsFps; }).value_or(0.0);
+    metrics.updateRate = weightedMean(snapshots, [](const auto& snapshot) { return snapshot.updateRate; }).value_or(0.0);
+    metrics.frameIntervals = intervalDistribution(gatherSamples(snapshots, &FrameMetricsRecorder::Snapshot::frameIntervalSamples));
+    metrics.missedRefreshesPerSecond = weightedMean(snapshots, [](const auto& snapshot) { return snapshot.missedRefreshesPerSecond; });
+    const auto latency = intervalDistribution(gatherSamples(snapshots, &FrameMetricsRecorder::Snapshot::dataToScreenSamples));
+    metrics.dataToScreenP50Nanoseconds = latency.p50Nanoseconds;
+    metrics.dataToScreenP95Nanoseconds = latency.p95Nanoseconds;
+    metrics.guiNanoseconds = medianOfSnapshots(snapshots, [](const auto& snapshot) { return snapshot.guiNanoseconds; });
+    metrics.syncNanoseconds = medianOfSnapshots(snapshots, [](const auto& snapshot) { return snapshot.syncNanoseconds; });
+    metrics.renderNanoseconds = medianOfSnapshots(snapshots, [](const auto& snapshot) { return snapshot.renderNanoseconds; });
+    metrics.swapNanoseconds = medianOfSnapshots(snapshots, [](const auto& snapshot) { return snapshot.swapNanoseconds; });
+    metrics.gpuNanoseconds = medianOfSnapshots(snapshots, [](const auto& snapshot) { return snapshot.gpuNanoseconds; });
+    metrics.guiIdle = weightedMean(snapshots, [](const auto& snapshot) { return snapshot.guiIdle; });
+    metrics.processCpu = weightedMean(snapshots, [](const auto& snapshot) { return snapshot.processCpu; });
+    metrics.inputToScreenNanoseconds = medianOfSnapshots(snapshots, [](const auto& snapshot) { return snapshot.inputToScreenNanoseconds; });
+    metrics.coldCostNanoseconds = lastOfSnapshots(snapshots, [](const auto& snapshot) { return snapshot.coldCostNanoseconds; });
+    metrics.dataCopyNanoseconds = medianOfSnapshots(snapshots, [](const auto& snapshot) { return snapshot.dataCopyNanoseconds; });
+    metrics.datasetBytes = lastOfSnapshots(snapshots, [](const auto& snapshot) { return snapshot.datasetBytes; });
+    return metrics;
+}
+
 QJsonObject buildBenchmarkReport(const BenchmarkRun& run, const std::vector<FrameMetricsRecorder::Snapshot>& snapshots)
 {
     auto perSecond = QJsonArray{};
@@ -156,7 +153,7 @@ QJsonObject buildBenchmarkReport(const BenchmarkRun& run, const std::vector<Fram
     }
 
     auto report = runObject(run);
-    report.insert(QLatin1String("summary"), metricsObject(summaryMetrics(snapshots)));
+    report.insert(QLatin1String("summary"), metricsObject(summarizeRun(snapshots)));
     report.insert(QLatin1String("snapshots"), perSecond);
     return report;
 }

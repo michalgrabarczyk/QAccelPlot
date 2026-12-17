@@ -39,6 +39,13 @@ struct BenchmarkRun {
     double refreshRateHz{0.0};
 };
 
+/// \brief Returns the metrics of a whole run from its per-second \a snapshots.
+///
+/// Rates and shares are means weighted by snapshot duration. Frame interval and data-to-screen
+/// percentiles, 1% low, and hitches cover every sample. Stage, input, and copy times are medians
+/// of the per-snapshot values, and cold cost and dataset size are the last values set.
+[[nodiscard]] FrameMetricsRecorder::Snapshot summarizeRun(const std::vector<FrameMetricsRecorder::Snapshot>& snapshots);
+
 /// \brief Returns the JSON report of \a run with its per-second \a snapshots and a summary of the whole run.
 ///
 /// The report holds \c settings, \c qtVersion, \c graphicsBackend, \c refreshRateHz, \c summary,

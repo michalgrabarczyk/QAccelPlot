@@ -148,12 +148,9 @@ void BenchmarkRunner::onSnapshot(const FrameMetricsRecorder::Snapshot& snapshot)
 void BenchmarkRunner::finishStep()
 {
     if (!ramp_) {
-        const auto report = buildBenchmarkReport(run(), collector_.snapshots());
-        const auto summary = report.value(QStringLiteral("summary")).toObject();
-        writeReport(report,
-            QStringLiteral("FPS %1, frame p95 %2 ms")
-                .arg(summary.value(QStringLiteral("fps")).toDouble(), 0, 'f', 1)
-                .arg(summary.value(QStringLiteral("frameP95Ms")).toDouble(), 0, 'f', 1));
+        const auto summary = summarizeRun(collector_.snapshots());
+        writeReport(buildBenchmarkReport(run(), collector_.snapshots()),
+            QStringLiteral("FPS %1, frame p95 %2").arg(summary.fps, 0, 'f', 1).arg(millisecondsText(summary.frameIntervals.p95Nanoseconds)));
         return;
     }
     ramp_->finishStep(collector_.snapshots());
