@@ -814,9 +814,9 @@
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="186" column="29"/>
       </memberdef>
-      <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1a7c5a7e5963b1e1701f7370a0cca8571a" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type>int</type>
-        <definition>int QAccelPlot::RectangleSeries::rectangleIndexAt</definition>
+      <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1a01cb17f7ceacfad4380361bb5fe5d7a1" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>Q_INVOKABLE int</type>
+        <definition>Q_INVOKABLE int QAccelPlot::RectangleSeries::rectangleIndexAt</definition>
         <argsstring>(const QPointF &amp;position) const</argsstring>
         <name>rectangleIndexAt</name>
         <qualifiedname>QAccelPlot::RectangleSeries::rectangleIndexAt</qualifiedname>
@@ -831,7 +831,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="189" column="9"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="189" column="21"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1a1c3b4741371bc812b93a9cf557f00fbe" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -1815,7 +1815,7 @@
       <member refid="classQAccelPlot_1_1RectangleSeries_1a09d8e2cd705feb1278a2ae35eebf0f60" prot="protected" virt="virtual"><scope>QAccelPlot::RectangleSeries</scope><name>recordInspectionSupported</name></member>
       <member refid="classQAccelPlot_1_1RectangleSeries_1a127de00580279df93667249b43f68df0" prot="public" virt="non-virtual"><scope>QAccelPlot::RectangleSeries</scope><name>rectangleAt</name></member>
       <member refid="classQAccelPlot_1_1RectangleSeries_1ab3c6ff5f438e199474d3f9a1824c29d5" prot="private" virt="non-virtual"><scope>QAccelPlot::RectangleSeries</scope><name>rectangleColor</name></member>
-      <member refid="classQAccelPlot_1_1RectangleSeries_1a7c5a7e5963b1e1701f7370a0cca8571a" prot="public" virt="non-virtual"><scope>QAccelPlot::RectangleSeries</scope><name>rectangleIndexAt</name></member>
+      <member refid="classQAccelPlot_1_1RectangleSeries_1a01cb17f7ceacfad4380361bb5fe5d7a1" prot="public" virt="non-virtual"><scope>QAccelPlot::RectangleSeries</scope><name>rectangleIndexAt</name></member>
       <member refid="classQAccelPlot_1_1RectangleSeries_1a35ba4802c433a7fa70bd8dec44a848e0" prot="public" virt="non-virtual"><scope>QAccelPlot::RectangleSeries</scope><name>RectangleSeries</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1af46b6cad22a7db687f5b6a93c960abd4" prot="protected" virt="non-virtual"><scope>QAccelPlot::RectangleSeries</scope><name>renderCapacity_</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a364c6bf8763a43b516412235e6f45b9c" prot="protected" virt="non-virtual"><scope>QAccelPlot::RectangleSeries</scope><name>replaceDataPoint</name></member>

@@ -93,7 +93,7 @@ public:
     Q_INVOKABLE void clearData() override;
     std::optional<LegendEntry> legendEntry() const override;
 
-    int pointIndexAt(const QPointF& position) const;
+    Q_INVOKABLE int pointIndexAt(const QPointF& position) const;
     bool contains(const QPointF& point) const override;
 
 signals:

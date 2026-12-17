@@ -1424,9 +1424,9 @@
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="279" column="29"/>
       </memberdef>
-      <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1a3817903f4ad2624e51bd623f29fe862e" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type>int</type>
-        <definition>int QAccelPlot::BarSeries::barIndexAt</definition>
+      <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1a4defbfa64f00d925b82eebcd9b3ad338" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>Q_INVOKABLE int</type>
+        <definition>Q_INVOKABLE int QAccelPlot::BarSeries::barIndexAt</definition>
         <argsstring>(const QPointF &amp;position) const</argsstring>
         <name>barIndexAt</name>
         <qualifiedname>QAccelPlot::BarSeries::barIndexAt</qualifiedname>
@@ -1441,7 +1441,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="282" column="9"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="282" column="21"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1a2d621c5b0435cb54b65f68601208f95b" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -3153,7 +3153,7 @@
       <member refid="classQAccelPlot_1_1BarSeries_1aff372629f738b1134943cbeac5c5da0c" prot="private" virt="non-virtual"><scope>QAccelPlot::BarSeries</scope><name>applyRangedData</name></member>
       <member refid="classQAccelPlot_1_1BarSeries_1a50b913d33661eeca6c7485d2136f9e3a" prot="public" virt="non-virtual"><scope>QAccelPlot::BarSeries</scope><name>barAt</name></member>
       <member refid="classQAccelPlot_1_1BarSeries_1a6654456525bd5e0b6595cb78f5bd6a1e" prot="private" virt="non-virtual"><scope>QAccelPlot::BarSeries</scope><name>barColor</name></member>
-      <member refid="classQAccelPlot_1_1BarSeries_1a3817903f4ad2624e51bd623f29fe862e" prot="public" virt="non-virtual"><scope>QAccelPlot::BarSeries</scope><name>barIndexAt</name></member>
+      <member refid="classQAccelPlot_1_1BarSeries_1a4defbfa64f00d925b82eebcd9b3ad338" prot="public" virt="non-virtual"><scope>QAccelPlot::BarSeries</scope><name>barIndexAt</name></member>
       <member refid="classQAccelPlot_1_1BarSeries_1a6dceb6e0a8ceae14b9529a3006974bdb" prot="public" virt="non-virtual"><scope>QAccelPlot::BarSeries</scope><name>barOffset</name></member>
       <member refid="classQAccelPlot_1_1BarSeries_1aebfad9fd211ec5cc924b90c22284e380" prot="public" virt="non-virtual"><scope>QAccelPlot::BarSeries</scope><name>barOffset</name></member>
       <member refid="classQAccelPlot_1_1BarSeries_1a5598154ccb6d5db8bd86d26f2f4e93a2" prot="private" virt="non-virtual"><scope>QAccelPlot::BarSeries</scope><name>barOffset_</name></member>

@@ -2760,7 +2760,7 @@
 <td style="text-align: left;"><a href="#function-pointat"><strong>pointAt</strong></a> (int index) const<br><em>Returns point</em> <em>index</em> <em>, or a NaN point when__index</em> <em>is out of range.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">int</td>
+<td style="text-align: right;">Q_INVOKABLE int</td>
 <td style="text-align: left;"><a href="#function-pointindexat"><strong>pointIndexAt</strong></a> (const QPointF &amp; position) const<br><em>Returns the index of the valid point within</em> <code>hoverRadius</code> <em>of item position__position</em> <em>, or -1.</em></td>
 </tr>
 <tr>
@@ -3545,10 +3545,11 @@
 
 <h3 id="function-pointindexat">function pointIndexAt<a class="headerlink" href="#function-pointindexat" title="Permanent link">&para;</a></h3>
 <p><em>Returns the index of the valid point within</em> <code>hoverRadius</code> <em>of item position__position</em> <em>, or -1.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloud</span><span class="o">::</span><span class="n">pointIndexAt</span><span class="w"> </span><span class="p">(</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="n">Q_INVOKABLE</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloud</span><span class="o">::</span><span class="n">pointIndexAt</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QPointF</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">position</span>
 <a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
+<p>The nearest point wins; on a tie, the one with the highest index. </p>
 <hr>
 
 <h3 id="function-postdata-12">function postData<a class="headerlink" href="#function-postdata-12" title="Permanent link">&para;</a></h3>

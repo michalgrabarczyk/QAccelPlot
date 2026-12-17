@@ -2061,7 +2061,8 @@ the highest index on a tie. Read it for a tooltip:</p>
 </code></pre></div>
 <p><code>inspection.recordAt(index)</code> and <code>inspection.recordAtPosition(position)</code>
 return the same fields as <code>candleAt()</code>. <code>PlotInspector</code> does not inspect
-candlestick series.</p>
+candlestick series. <code>candleIndexAt(position)</code> applies the hover test to any
+position in the series item, such as a click, and returns the index or -1.</p>
 <h2 id="limits">Limits<a class="headerlink" href="#limits" title="Permanent link">&para;</a></h2>
 <p>At most 16,777,216 (2^24) candles are drawn, fewer on GPUs whose maximum
 texture size is below 10240. Candles beyond the limit are not drawn or hovered,

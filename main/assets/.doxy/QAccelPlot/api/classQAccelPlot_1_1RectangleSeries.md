@@ -176,7 +176,7 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 |  void | [**postDataF**](#function-postdataf-12) (std::vector&lt; float &gt; && data, std::vector&lt; int &gt; && categories, int rectCount) <br>_Thread-safe: queues_ `setDataF` _(__data_ _,__categories_ _,__rectCount_ _) to the item's thread._ |
 |  void | [**postDataF**](#function-postdataf-22) (std::vector&lt; float &gt; && data, int count) <br>_Queues a moved float buffer for assignment on the series' thread._  |
 |  Q\_INVOKABLE QVariantMap | [**rectangleAt**](#function-rectangleat) (int index) const<br>_Returns rectangle_ _index_ _as an object with_`x1` _,_`y1` _,_`x2` _,_`y2` _properties._ |
-|  int | [**rectangleIndexAt**](#function-rectangleindexat) (const QPointF & position) const<br>_Returns the index of the topmost rectangle under item position_ _position_ _, or -1._ |
+|  Q\_INVOKABLE int | [**rectangleIndexAt**](#function-rectangleindexat) (const QPointF & position) const<br>_Returns the index of the topmost rectangle under item position_ _position_ _, or -1._ |
 |  void | [**resetHoverColor**](#function-resethovercolor) () <br>_Unsets the fill color of the hovered rectangle, so no highlight is drawn._  |
 |  void | [**setCategories**](#function-setcategories) (const QList&lt; [**Category**](classQAccelPlot_1_1Category.md) \* &gt; & categories) <br>_Replaces the categories with_ _categories_ _. The series does not take ownership._ |
 |  void | [**setColor**](#function-setcolor) (const QColor & color) <br>_Sets the fill color to_ _color_ _._ |
@@ -931,7 +931,7 @@ Includes `category` when the rectangles have categories, and `categoryName` when
 
 _Returns the index of the topmost rectangle under item position_ _position_ _, or -1._
 ```C++
-int QAccelPlot::RectangleSeries::rectangleIndexAt (
+Q_INVOKABLE int QAccelPlot::RectangleSeries::rectangleIndexAt (
     const QPointF & position
 ) const
 ```

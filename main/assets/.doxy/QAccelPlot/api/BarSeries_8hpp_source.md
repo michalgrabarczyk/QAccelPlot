@@ -142,7 +142,7 @@ public:
 
     Q_INVOKABLE QVariantMap barAt(int index) const;
 
-    int barIndexAt(const QPointF& position) const;
+    Q_INVOKABLE int barIndexAt(const QPointF& position) const;
     bool contains(const QPointF& point) const override;
 
 signals:

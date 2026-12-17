@@ -1888,7 +1888,9 @@ are ranged. <a href="../histograms/">Histograms</a> are drawn this way.</p>
 returns its <code>position</code>, <code>value</code>, <code>category</code>, and <code>categoryName</code>; a ranged bar has <code>from</code> and
 <code>to</code> instead of <code>position</code>. Set <code>hoverColor</code> to highlight it; it is unset by
 default, which draws no highlight.
-<code>minimumWidth</code> also widens the hover area.</p>
+<code>minimumWidth</code> also widens the hover area.
+<code>barIndexAt(position)</code> returns the bar at any position in the series item, such
+as a click, or -1.</p>
 <h2 id="animate-data-changes">Animate data changes<a class="headerlink" href="#animate-data-changes" title="Permanent link">&para;</a></h2>
 <p>Set <code>enterTransition</code>, <code>updateTransition</code>, and <code>exitTransition</code>, as for a
 <a href="../styling/#animated-data-changes"><code>LineCurve</code></a>.</p>

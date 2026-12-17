@@ -578,7 +578,7 @@
     <member refid="classQAccelPlot_1_1BarSeries_1ae40e81143ba79022b92c6b235d629386" kind="function"><name>legendEntries</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1aba18113da6e2726d357ce321170bd29d" kind="function"><name>setDataPointCategories</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a50b913d33661eeca6c7485d2136f9e3a" kind="function"><name>barAt</name></member>
-    <member refid="classQAccelPlot_1_1BarSeries_1a3817903f4ad2624e51bd623f29fe862e" kind="function"><name>barIndexAt</name></member>
+    <member refid="classQAccelPlot_1_1BarSeries_1a4defbfa64f00d925b82eebcd9b3ad338" kind="function"><name>barIndexAt</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a2d621c5b0435cb54b65f68601208f95b" kind="function"><name>contains</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1acbf8fb06d9d8ca2a5ab3a0c4e060a4b4" kind="function"><name>postData</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1aac24dff55d5f386498e043bbaa4af4e5" kind="function"><name>postDataF</name></member>
@@ -3420,7 +3420,7 @@
     <member refid="classQAccelPlot_1_1PointCloud_1a68f974aebf529a66d4d2ebfa6daca8b9" kind="function"><name>postDataF</name></member>
     <member refid="classQAccelPlot_1_1PointCloud_1aa5205181b8e2333a3ca4e633adb1c160" kind="function"><name>clearData</name></member>
     <member refid="classQAccelPlot_1_1PointCloud_1a5aa655aa86c9f0b1059a677985bdbe75" kind="function"><name>legendEntry</name></member>
-    <member refid="classQAccelPlot_1_1PointCloud_1a9117af696764fed41e8f19d0e38ab4e8" kind="function"><name>pointIndexAt</name></member>
+    <member refid="classQAccelPlot_1_1PointCloud_1a33c79b8ec422407d88b81255090009ea" kind="function"><name>pointIndexAt</name></member>
     <member refid="classQAccelPlot_1_1PointCloud_1a5e6f1b2626c2c168b597cd57c2e2ccac" kind="function"><name>contains</name></member>
     <member refid="classQAccelPlot_1_1PointCloud_1acbf8fb06d9d8ca2a5ab3a0c4e060a4b4" kind="function"><name>postData</name></member>
     <member refid="classQAccelPlot_1_1PointCloud_1aac24dff55d5f386498e043bbaa4af4e5" kind="function"><name>postDataF</name></member>
@@ -3666,7 +3666,7 @@
     <member refid="classQAccelPlot_1_1RectangleSeries_1abd082065e3d4b9ce39095a77dd91231b" kind="function"><name>legendEntries</name></member>
     <member refid="classQAccelPlot_1_1RectangleSeries_1a32a25fdd804bacbf0b9d8414f15f0fd0" kind="function"><name>setDataPointCategories</name></member>
     <member refid="classQAccelPlot_1_1RectangleSeries_1a127de00580279df93667249b43f68df0" kind="function"><name>rectangleAt</name></member>
-    <member refid="classQAccelPlot_1_1RectangleSeries_1a7c5a7e5963b1e1701f7370a0cca8571a" kind="function"><name>rectangleIndexAt</name></member>
+    <member refid="classQAccelPlot_1_1RectangleSeries_1a01cb17f7ceacfad4380361bb5fe5d7a1" kind="function"><name>rectangleIndexAt</name></member>
     <member refid="classQAccelPlot_1_1RectangleSeries_1a1c3b4741371bc812b93a9cf557f00fbe" kind="function"><name>contains</name></member>
     <member refid="classQAccelPlot_1_1RectangleSeries_1acbf8fb06d9d8ca2a5ab3a0c4e060a4b4" kind="function"><name>postData</name></member>
     <member refid="classQAccelPlot_1_1RectangleSeries_1aac24dff55d5f386498e043bbaa4af4e5" kind="function"><name>postDataF</name></member>

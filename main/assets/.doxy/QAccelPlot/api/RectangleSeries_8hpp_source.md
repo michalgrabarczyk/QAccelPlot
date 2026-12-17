@@ -106,7 +106,7 @@ public:
 
     Q_INVOKABLE QVariantMap rectangleAt(int index) const;
 
-    int rectangleIndexAt(const QPointF& position) const;
+    Q_INVOKABLE int rectangleIndexAt(const QPointF& position) const;
     bool contains(const QPointF& point) const override;
 
 signals:

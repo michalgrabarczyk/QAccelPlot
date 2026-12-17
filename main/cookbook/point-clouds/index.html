@@ -1865,7 +1865,9 @@ and a <code>QAccelPlot.DataAnchor</code> to show a tooltip:</p>
 <a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="p">}</span>
 </code></pre></div>
 <p>Only positions near a point count as inside the series, so stacked series
-underneath still receive hover events elsewhere. For the lookup cost, see
+underneath still receive hover events elsewhere. <code>pointIndexAt(position)</code>
+applies the hover test to any position in the series item, such as a click,
+and returns the index or -1. For the lookup cost, see
 <a href="../../performance/#hover-interactions">Hover interactions</a>.</p>
 <h2 id="limits">Limits<a class="headerlink" href="#limits" title="Permanent link">&para;</a></h2>
 <ul>

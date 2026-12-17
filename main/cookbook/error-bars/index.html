@@ -1921,7 +1921,9 @@ can read both:</p>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nx">readonly</span> <span class="nx">property</span> <span class="kd">var</span> <span class="k">errorBar:</span> <span class="nx">hovered</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="o">?</span> <span class="nx">errorBars</span><span class="p">.</span><span class="nx">errorBarAt</span><span class="p">(</span><span class="nx">hovered</span><span class="p">)</span> <span class="o">:</span> <span class="kc">null</span>
 </code></pre></div>
 <p><code>inspection.recordAt(index)</code> and <code>inspection.recordAtPosition(position)</code>
-return the same fields as <code>errorBarAt()</code>.</p>
+return the same fields as <code>errorBarAt()</code>. <code>errorBarIndexAt(position)</code> applies
+the hover test to any position in the series item, such as a click, and
+returns the index or -1.</p>
 <h2 id="limits">Limits<a class="headerlink" href="#limits" title="Permanent link">&para;</a></h2>
 <p>At most 16,777,216 (2^24) error bars are drawn, fewer on GPUs whose maximum
 texture size is below 8192. Error bars beyond the limit are not drawn or
