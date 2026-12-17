@@ -19,11 +19,11 @@ namespace QAccelPlotExample {
 struct BenchmarkRun {
     /// \brief Object name of the page, such as \c lineCurve.
     QString page;
-    /// \brief Records per series.
+    /// \brief Records across the page's series.
     std::int64_t recordCount{0};
     /// \brief Number of series on the page.
     int seriesCount{0};
-    /// \brief Name of the ingestion API, such as \c postDataF.
+    /// \brief Name of the ingestion in the page settings, such as \c floatPost.
     QString ingestion;
     /// \brief Whether presents waited for vsync.
     bool vsync{true};

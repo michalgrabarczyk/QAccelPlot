@@ -61,7 +61,7 @@ BenchmarkRun lineCurveRun()
     run.page = QStringLiteral("lineCurve");
     run.recordCount = 10'000'000;
     run.seriesCount = 4;
-    run.ingestion = QStringLiteral("postDataF");
+    run.ingestion = QStringLiteral("floatPost");
     run.vsync = true;
     run.warmUpSeconds = 5.0;
     run.runSeconds = 30.0;
@@ -496,7 +496,7 @@ void FrameMetricsRecorderTest::reportCarriesRunSettingsAndEveryMetric()
     QCOMPARE(settings.value(QStringLiteral("page")).toString(), QStringLiteral("lineCurve"));
     QCOMPARE(settings.value(QStringLiteral("recordCount")).toDouble(), 10'000'000.0);
     QCOMPARE(settings.value(QStringLiteral("seriesCount")).toInt(), 4);
-    QCOMPARE(settings.value(QStringLiteral("ingestion")).toString(), QStringLiteral("postDataF"));
+    QCOMPARE(settings.value(QStringLiteral("ingestion")).toString(), QStringLiteral("floatPost"));
     QCOMPARE(settings.value(QStringLiteral("vsync")).toBool(), true);
     QCOMPARE(settings.value(QStringLiteral("warmUpSeconds")).toDouble(), 5.0);
     QCOMPARE(settings.value(QStringLiteral("runSeconds")).toDouble(), 30.0);

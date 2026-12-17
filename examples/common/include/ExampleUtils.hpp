@@ -16,7 +16,7 @@
 
 namespace QAccelPlotExample {
 
-// Returns the lowercase name of a scene graph graphics API, such as "d3d11" or "opengl".
+/// \brief Returns the lowercase name of a scene graph graphics API, such as \c d3d11 or \c opengl.
 QString graphicsApiName(QSGRendererInterface::GraphicsApi api);
 void configureGraphicsApi();
 void setupEngineFailureHandler(QGuiApplication& app, QQmlApplicationEngine& engine);
