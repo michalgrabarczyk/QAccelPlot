@@ -14,6 +14,7 @@
 #include "QAccelPlot/internal/AspectLock.hpp"
 #include "QAccelPlot/internal/DataFitRange.hpp"
 #include "QAccelPlot/internal/PointerTracker.hpp"
+#include "QAccelPlot/internal/QueuedOnce.hpp"
 #include "QAccelPlot/internal/RectangleZoomOverlay.hpp"
 #include "QAccelPlot/internal/ViewportLimits.hpp"
 
@@ -1249,20 +1250,13 @@ void PlotView::scheduleViewportCheck()
     }
     // Other bounds and axes may follow, such as the second bound set through a binding, so apply the limits and
     // contain once they all are set.
-    if (!viewportCheckScheduled_) {
-        viewportCheckScheduled_ = true;
-        QMetaObject::invokeMethod(
-            this,
-            [this]() {
-                viewportCheckScheduled_ = false;
-                auto current = QList<Internal::ViewportRequest>{};
-                for (auto* axis : attachedAxes()) {
-                    current.append(Internal::ViewportRequest{axis, Range{axis->viewportMin(), axis->viewportMax()}});
-                }
-                setViewportRanges(current);
-            },
-            Qt::QueuedConnection);
-    }
+    Internal::invokeQueuedOnce(this, viewportCheckScheduled_, [this]() {
+        auto current = QList<Internal::ViewportRequest>{};
+        for (auto* axis : attachedAxes()) {
+            current.append(Internal::ViewportRequest{axis, Range{axis->viewportMin(), axis->viewportMax()}});
+        }
+        setViewportRanges(current);
+    });
 }
 
 qreal PlotView::plotLength(const Axis* axis) const

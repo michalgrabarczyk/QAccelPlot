@@ -14,6 +14,7 @@
 #include "QAccelPlot/internal/AspectLock.hpp"
 #include "QAccelPlot/internal/DataFitRange.hpp"
 #include "QAccelPlot/internal/Hover.hpp"
+#include "QAccelPlot/internal/QueuedOnce.hpp"
 #include "QAccelPlot/internal/ViewportLimits.hpp"
 #include "QAccelPlot/series/PlotSeries.hpp"
 
@@ -969,17 +970,10 @@ void Axis::scheduleLimitsCheck()
         plot->scheduleViewportCheck();
         return;
     }
-    if (std::exchange(limitsCheckScheduled_, true)) {
-        return;
-    }
-    QMetaObject::invokeMethod(
-        this,
-        [this]() {
-            limitsCheckScheduled_ = false;
-            // The axis may have been attached to a plot meanwhile.
-            setLimitedViewportRange({viewportMin_, viewportMax_});
-        },
-        Qt::QueuedConnection);
+    Internal::invokeQueuedOnce(this, limitsCheckScheduled_, [this]() {
+        // The axis may have been attached to a plot meanwhile.
+        setLimitedViewportRange({viewportMin_, viewportMax_});
+    });
 }
 
 } // namespace QAccelPlot
