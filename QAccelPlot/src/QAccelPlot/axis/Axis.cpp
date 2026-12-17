@@ -14,6 +14,7 @@
 #include "QAccelPlot/internal/AspectLock.hpp"
 #include "QAccelPlot/internal/DataFitRange.hpp"
 #include "QAccelPlot/internal/Hover.hpp"
+#include "QAccelPlot/internal/ViewportLimits.hpp"
 #include "QAccelPlot/series/PlotSeries.hpp"
 
 #include <algorithm>
@@ -58,6 +59,7 @@ qreal alignmentFraction(const Axis::LabelAlignment alignment)
 Axis::Axis(QQuickItem* parent, Side side)
     : QQuickPaintedItem(parent)
     , label_(new AxisLabel(this))
+    , limits_(new AxisLimits(this))
     , ticker_(new AxisTicker(this))
 {
     label_->setDefaultColor(baselineColor_);
@@ -83,6 +85,14 @@ Axis::Axis(QQuickItem* parent, Side side)
     connect(ticker_, &AxisTicker::tickLabelFormatterChanged, this, &Axis::invalidateTicks);
     connect(ticker_, &AxisTicker::tickLabelFormatChanged, this, &Axis::invalidateTicks);
     connectLabel();
+    connect(limits_, &AxisLimits::lowerBoundChanged, this, &Axis::scheduleLimitsCheck);
+    connect(limits_, &AxisLimits::upperBoundChanged, this, &Axis::scheduleLimitsCheck);
+    // An attached plot checks the limits after a range change itself.
+    connect(this, &Axis::rangeChanged, this, [this]() {
+        if (!attachedPlot() && (!std::isnan(limits_->lowerBound()) || !std::isnan(limits_->upperBound()))) {
+            scheduleLimitsCheck();
+        }
+    });
     setSide(side);
     invalidateTicks();
 }
@@ -445,6 +455,11 @@ bool Axis::allows(const Interaction interaction) const
     return interactions_.testFlag(interaction);
 }
 
+AxisLimits* Axis::limits() const
+{
+    return limits_;
+}
+
 void Axis::toggleLogScale()
 {
     setLogScale(!logScale_);
@@ -455,13 +470,7 @@ void Axis::rescaleToData()
     if (!hasDataRange()) {
         return;
     }
-    const auto range = Internal::dataFitRange({dataMin(), dataMax()}, logScale_);
-    if (auto* plot = qobject_cast<PlotView*>(parentItem())) {
-        // The plot applies the aspect lock's contain policy, so the range changes at most once.
-        plot->setViewportRanges({Internal::ViewportRequest{this, range}});
-    } else {
-        setViewportRange(range.min, range.max);
-    }
+    setLimitedViewportRange(Internal::dataFitRange({dataMin(), dataMax()}, logScale_));
 }
 
 void Axis::paint(QPainter* painter)
@@ -740,8 +749,7 @@ void Axis::mouseMoveEvent(QMouseEvent* event)
         // The content follows the cursor. Dragging right brings lower values into view. Dragging down
         // brings higher ones, because values grow upward while pixel y grows downward.
         const auto fraction = (orientation_ == Qt::Horizontal) ? -delta.x() / dataLength : delta.y() / dataLength;
-        const auto range = Internal::pannedRange({viewportMin_, viewportMax_}, fraction, logScale_);
-        setViewportRange(range.min, range.max);
+        setLimitedViewportRange(Internal::pannedRange({viewportMin_, viewportMax_}, fraction, logScale_));
         event->accept();
     } else {
         QQuickPaintedItem::mouseMoveEvent(event);
@@ -936,6 +944,42 @@ void Axis::setHovered(const bool hovered)
     hovered_ = hovered;
     emit hoveredChanged();
     update();
+}
+
+PlotView* Axis::attachedPlot() const
+{
+    auto* plot = qobject_cast<PlotView*>(parentItem());
+    return plot && plot->isAxisRegistered(this) ? plot : nullptr;
+}
+
+void Axis::setLimitedViewportRange(const Range& range)
+{
+    if (auto* plot = qobject_cast<PlotView*>(parentItem())) {
+        // The plot applies the limits and the aspect lock's contain policy, so the range changes at most once.
+        plot->setViewportRanges({Internal::ViewportRequest{this, range}});
+    } else {
+        const auto limited = Internal::limitedRange(this, range);
+        setViewportRange(limited.min, limited.max);
+    }
+}
+
+void Axis::scheduleLimitsCheck()
+{
+    if (auto* plot = attachedPlot()) {
+        plot->scheduleViewportCheck();
+        return;
+    }
+    if (std::exchange(limitsCheckScheduled_, true)) {
+        return;
+    }
+    QMetaObject::invokeMethod(
+        this,
+        [this]() {
+            limitsCheckScheduled_ = false;
+            // The axis may have been attached to a plot meanwhile.
+            setLimitedViewportRange({viewportMin_, viewportMax_});
+        },
+        Qt::QueuedConnection);
 }
 
 } // namespace QAccelPlot

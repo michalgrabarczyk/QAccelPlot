@@ -7,6 +7,7 @@
 #include "QAccelPlot/Interaction.hpp"
 #include "QAccelPlot/PlotMouseEvent.hpp"
 #include "QAccelPlot/Range.hpp"
+#include "QAccelPlot/axis/AxisLimits.hpp"
 #include "QAccelPlot/axis/AxisMapping.hpp"
 #include "QAccelPlot/axis/AxisTicker.hpp"
 #include "QAccelPlot/axis/AxisTicks.hpp"
@@ -27,6 +28,7 @@ namespace QAccelPlot {
 
 class AxisLabel;
 class PlotSeries;
+class PlotView;
 
 /// \brief A visual axis item that maps a data-space range to pixel coordinates and renders tick marks and labels.
 ///
@@ -120,6 +122,10 @@ class Axis : public QQuickPaintedItem {
     /// the lock may widen any axis in the group, whatever its flags.
     /// Setting the viewport from code is not affected.
     Q_PROPERTY(InteractionNS::Interactions interactions READ interactions WRITE setInteractions NOTIFY interactionsChanged)
+    /// \brief Read-only constant: range the viewport range must stay inside, e.g. <tt>limits.lowerBound: 0</tt>.
+    ///
+    /// Unset by default, so the viewport range is free. See \c AxisLimits.
+    Q_PROPERTY(AxisLimits* limits READ limits CONSTANT)
 
 public:
     /// \brief Side of the plot on which the axis is positioned.
@@ -257,6 +263,9 @@ public:
     /// \brief Returns whether \c interactions includes \a interaction.
     bool allows(Interaction interaction) const;
 
+    /// \brief Returns the range the viewport range must stay inside.
+    AxisLimits* limits() const;
+
     /// \brief Toggles the log-scale mode on or off.
     Q_INVOKABLE void toggleLogScale();
 
@@ -377,6 +386,12 @@ private:
     void invalidateTicks();
     /// \brief Sets \c hovered to \a hovered, repainting and notifying when it changes.
     void setHovered(bool hovered);
+    // Returns the plot this axis is attached to, or nullptr.
+    PlotView* attachedPlot() const;
+    // Sets the viewport range to range kept inside the limits, through the parent plot when there is one.
+    void setLimitedViewportRange(const Range& range);
+    // Keeps the viewport range inside the limits once control returns to the event loop.
+    void scheduleLimitsCheck();
 
     qreal viewportMin_{0.0};
     qreal viewportMax_{1.0};
@@ -406,6 +421,9 @@ private:
     QPointer<Axis> aspectAxis_;
     qreal aspectRatio_{1.0};
     InteractionNS::Interactions interactions_{Interaction::All};
+    AxisLimits* limits_;
+    // True while a check queued by scheduleLimitsCheck() waits for the event loop.
+    bool limitsCheckScheduled_{false};
     bool extendWidgetForLabels_{true};
     bool clampEdgeLabels_{true};
     Qt::Orientation orientation_{Qt::Horizontal};
