@@ -1260,6 +1260,68 @@ Complete source: [`examples/axes/tick_formats`](https://github.com/michalgrabarc
 
 ---
 
+<!-- source: docs/guide/cookbook/axis-labels.md -->
+
+# Axis labels
+
+The `Axis.label` group holds the axis label. `label.text`, `label.font`, and
+`label.color` style it, the placement properties move it, and `label.delegate`
+replaces it with any QML item. `label.color` follows the axis `baselineColor`
+until it is set; assign `undefined` to make it follow again.
+
+## Alignment, rotation, and padding
+
+```qml
+yAxis: QAccelPlot.Axis {
+    label.text: "Amplitude (mV)"
+    label.padding: 40
+    label.alignment: QAccelPlot.Axis.End // top of a y axis
+    label.rotation: 0                    // horizontal text
+    label.offset: Qt.point(0, -2)
+    layoutSize: 140                      // room for the horizontal label
+}
+```
+
+| Property | Effect |
+| --- | --- |
+| `label.alignment` | `Axis.Start`, `Axis.Center` (default), or `Axis.End`. `Start` is the `viewportMin` end: left on horizontal axes, bottom on vertical axes. The label stays flush with that end. |
+| `label.rotation` | Clockwise degrees. Default: 0 on horizontal axes, -90 on the left, 90 on the right. Assign `undefined` to return to the default. |
+| `label.padding` | Gap between the baseline and the near edge of the rotated label. |
+| `label.offset` | Pixel offset applied last. |
+
+The painted label is clipped to the axis item, and the axis does not grow to
+fit it. Raise `layoutSize` for a horizontal label on a vertical axis.
+
+## Custom label item
+
+`label.delegate` takes a component. The axis creates one instance as its child,
+so `parent` is the axis item and anchors, `x`, `y`, and `rotation` place it.
+The item can extend beyond the axis, for example above the plot:
+
+```qml
+yAxis: QAccelPlot.Axis {
+    id: yAxis
+    label.text: "mV"
+    label.delegate: Text {
+        anchors.bottom: parent.top
+        anchors.right: parent.right
+        anchors.rightMargin: 20
+        text: yAxis.label.text
+        font: yAxis.label.font
+        color: yAxis.hovered ? yAxis.hoverColor : yAxis.baselineColor
+    }
+}
+```
+
+While a delegate is set, the axis paints no label and ignores the placement
+properties above. The delegate binds `label.text`, `label.font`, and colors itself.
+Mouse input reaches the axis unless the delegate handles it.
+
+Complete source: [`examples/axes/axis_labels`](https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/axes/axis_labels)
+
+
+---
+
 <!-- source: docs/guide/cookbook/multiple-axes.md -->
 
 # Multiple axes
@@ -1503,6 +1565,132 @@ Complete source: [`examples/plot_types/heatmap`](https://github.com/michalgrabar
 
 [aspect-axis]: ../api/classQAccelPlot_1_1Axis.md#property-aspectaxis-12
 [aspect-ratio]: ../api/classQAccelPlot_1_1Axis.md#property-aspectratio-12
+
+
+---
+
+<!-- source: docs/guide/cookbook/axis-limits.md -->
+
+# Axis limits
+
+[`limits`][axis-limits] keeps an axis' viewport range inside a lower and an
+upper bound. Each bound is optional:
+
+```qml
+xAxis: QAccelPlot.Axis {
+    viewportMin: 0; viewportMax: 60
+    // No negative time; the axis stays free to the right.
+    limits.lowerBound: 0
+    label.text: "Time (s)"
+}
+```
+
+- Panning stops at a bound and keeps the span. Zooming out stops when the
+  viewport range spans the limits.
+- A viewport range that crosses a bound keeps its span and is shifted inside.
+  One wider than the limits becomes the limits.
+- A wheel zoom near a bound zooms at full speed and shifts the range inside,
+  so the data point under the cursor may move.
+- The limits apply to every change of the viewport range: gestures on the
+  axis and in the plot area, [rectangle zoom](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/rectangle-zoom/), a
+  double-click, `viewportMin`, `viewportMax`, `setViewportRange()`,
+  `rescaleToData()`, `rescaleAllAxes()`, and `autoRescale`.
+  [`interactions`](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/multiple-axes/#limit-interactions-per-axis) doesn't
+  affect them.
+- A viewport range set from code is kept inside the limits once control
+  returns to the event loop, so the order of the assignments doesn't matter.
+  It is kept inside again whenever a bound changes.
+- Each axis has its own limits; `y2Axis` is limited independently of `yAxis`.
+
+| Bounds | Effect |
+| --- | --- |
+| Unset (default) | No limit at that end; the bound reads NaN. Assign `undefined` to unset a bound. |
+| Equal | The viewport range is pinned to the range `rescaleToData()` shows for that value. |
+| `lowerBound` above `upperBound` | Both are ignored, with a warning, until they are valid again. |
+| At or below zero on a log axis | That bound is ignored while the axis uses a log scale. |
+
+Bounds limit values, whatever the axis direction: a reversed viewport range
+keeps its direction.
+
+From C++, set a bound on the [`AxisLimits`][axis-limits-class] object:
+
+```cpp
+axis->limits()->setLowerBound(0.0);
+axis->limits()->resetUpperBound();
+```
+
+## Keep the view on a heatmap
+
+Bind the limits to the heatmap's grid edges, so the view never leaves the
+image:
+
+```qml
+QAccelPlot.Plot {
+    id: plot
+    xAxis: QAccelPlot.Axis {
+        viewportMin: 0; viewportMax: 4
+        limits.lowerBound: scan.xMin
+        limits.upperBound: scan.xMax
+    }
+    yAxis: QAccelPlot.Axis {
+        viewportMin: 0; viewportMax: 2
+        limits.lowerBound: scan.yMin
+        limits.upperBound: scan.yMax
+    }
+
+    QAccelPlot.HeatmapSeries {
+        id: scan
+        xAxis: plot.xAxis
+        yAxis: plot.yAxis
+        xMin: 0; xMax: 4
+        yMin: 0; yMax: 2
+    }
+}
+```
+
+The same binding works for any series edge, such as the first and last time
+of a curve.
+
+## Follow the data
+
+Bind the limits to the axis' [`dataMin`][data-min] and [`dataMax`][data-max]
+to follow the data of every series on the axis:
+
+```qml
+yAxis: QAccelPlot.Axis {
+    id: yAxis
+    limits.lowerBound: yAxis.dataMin
+    limits.upperBound: yAxis.dataMax
+}
+```
+
+- The binding reads the data range after every data update, so each update
+  [scans the data](https://michalgrabarczyk.github.io/QAccelPlot/performance/#data-ranges-are-computed-on-demand)
+  unless it passes its data ranges with the data.
+- Flat data gives equal bounds, which pin the view to the range a rescale
+  shows.
+- Mix a fixed bound with one that follows the data, such as
+  `limits.lowerBound: 0` and `limits.upperBound: yAxis.dataMax`.
+
+## With the aspect ratio lock
+
+With an [aspect ratio lock](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/aspect-ratio/), the limits win, and the lock
+keeps its ratio:
+
+- The locked group fits inside every axis' limits. A resize, a rescale, or a
+  rectangle zoom gives the largest viewport ranges with the ratio that fit
+  inside the limits, centered on what was requested.
+- Zooming out stops when the first axis in the group spans its limits. When
+  the plot area and the limits have different shapes, the other axis shows
+  only part of its limits; pan to see the rest.
+- Panning stays per axis.
+
+Complete source: [`examples/plot_types/heatmap`](https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/plot_types/heatmap) (Microscope page)
+
+[axis-limits]: ../api/classQAccelPlot_1_1Axis.md#property-limits-12
+[axis-limits-class]: ../api/classQAccelPlot_1_1AxisLimits.md
+[data-min]: ../api/classQAccelPlot_1_1Axis.md#property-datamin-12
+[data-max]: ../api/classQAccelPlot_1_1Axis.md#property-datamax-12
 
 
 ---
@@ -3209,6 +3397,409 @@ hovered, and a warning is logged once.
 Complete source: [`examples/plot_types/bands`](https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/plot_types/bands)
 
 [band-series]: ../api/classQAccelPlot_1_1BandSeries.md
+
+
+---
+
+<!-- source: docs/guide/cookbook/error-bars.md -->
+
+# Error bars
+
+Use [`QAccelPlot.ErrorBarSeries`][error-bar-series] to draw a line from a low
+to a high bound at each data point, capped at both ends. It does not draw the
+values: draw them with a `PointCloud`, `LineCurve`, or `BarSeries`.
+
+Panning and zooming error bars costs nothing on the CPU, whatever their number.
+
+## Draw error bars under points
+
+```qml
+QAccelPlot.Plot {
+    id: plot
+    xAxis: QAccelPlot.Axis { viewportMin: 0; viewportMax: 4 }
+    yAxis: QAccelPlot.Axis { viewportMin: 0; viewportMax: 10 }
+
+    QAccelPlot.ErrorBarSeries {
+        xAxis: plot.xAxis
+        yAxis: plot.yAxis
+        Component.onCompleted: setErrorData([1, 2, 3], [4.2, 6.1, 5.7], [0.5, 0.8, 0.4])
+    }
+
+    QAccelPlot.PointCloud {
+        name: "Measurements"
+        xAxis: plot.xAxis
+        yAxis: plot.yAxis
+        Component.onCompleted: setData([Qt.point(1, 4.2), Qt.point(2, 6.1), Qt.point(3, 5.7)])
+    }
+}
+```
+
+Declare the error bars before the points, so the markers are drawn and hovered
+on top. Error bars have no legend entry; name the series that draws the values.
+
+## Set errors or bounds
+
+Each data point is `(x, y, low, high)`. `low` and `high` are absolute bounds.
+
+| Function | Takes |
+| --- | --- |
+| `setErrorData(xs, ys, errors)` | One error on both sides of each value |
+| `setErrorData(xs, ys, minuses, pluses)` | An error below and one above each value |
+| `setData(xs, ys, lows, highs)` | The bounds |
+| `appendErrorData(x, y, error)`, `appendErrorData(x, y, minus, plus)`, `appendData(x, y, low, high)` | One data point |
+| `replaceData(index, x, y, low, high)` | One data point, replacing data point `index` |
+
+- The value is `y` for vertical and `x` for horizontal error bars.
+- The signs of the errors are ignored.
+- `errorBarAt(index)` returns `x`, `y`, `low`, and `high`.
+
+## Horizontal error bars
+
+`orientation: Qt.Horizontal` places the bounds on the X axis. The data points
+are still `(x, y, low, high)`, so the same `xs` and `ys` can feed a vertical and
+a horizontal series:
+
+```qml
+QAccelPlot.ErrorBarSeries {
+    orientation: Qt.Horizontal
+    Component.onCompleted: setErrorData(xs, ys, xErrors)
+}
+
+QAccelPlot.ErrorBarSeries {
+    Component.onCompleted: setErrorData(xs, ys, yErrorsBelow, yErrorsAbove)
+}
+```
+
+Changing `orientation` keeps the stored bounds. Set the data again when the
+bounds belong to the other axis.
+
+## Style
+
+| Property | Default | Notes |
+| --- | --- | --- |
+| `color` | `Colors.dark.seriesPrimary` | |
+| `lineWidth` | `1.5` | Pixels, for the line and the caps. |
+| `capLength` | `8` | Pixels across the line. `0` hides the caps. |
+| `offset` | `0` | Data units across the bounds. |
+
+## Error bars on grouped bars
+
+Give each `ErrorBarSeries` the `barOffset` of its `BarSeries`:
+
+```qml
+QAccelPlot.BarSeries {
+    id: lowDose
+    barWidth: 0.25
+    barOffset: 0.25
+    Component.onCompleted: setData(means)
+}
+
+QAccelPlot.ErrorBarSeries {
+    offset: lowDose.barOffset
+    color: "white"
+    Component.onCompleted: setErrorData([0, 1, 2, 3], means, deviations)
+}
+```
+
+Auto-ranging ignores `offset`.
+
+## Feed data from C++
+
+Data points are interleaved `(x, y, low, high)` quadruples:
+
+```cpp
+auto dataPoints = std::vector<double>{};
+dataPoints.reserve(count * 4);
+for (auto i = 0; i < count; ++i) {
+    dataPoints.insert(dataPoints.end(), {x[i], mean[i], mean[i] - sigma[i], mean[i] + sigma[i]});
+}
+errorBars->setData(std::move(dataPoints), count);
+```
+
+`setErrorData()` also takes `std::vector<double>` arguments. For float buffers,
+worker-thread handoff, and data bounds, see
+[Select the data path](https://michalgrabarczyk.github.io/QAccelPlot/performance/#select-the-data-path).
+
+## Animate data changes
+
+Set `enterTransition`, `updateTransition`, and `exitTransition`, as for a
+[`LineCurve`](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/styling/#animated-data-changes). Give the series that draws the
+values the same transitions, so both move together.
+
+- `MorphTransition` moves each kept error bar to the new position, value, and
+  bounds of the same index.
+- `GrowTransition` grows the value and both bounds from its `baseline`, 0 by
+  default, or the low edge of the viewport on a log value axis; the position
+  stays.
+- `DrawTransition` shows the error bars one after another.
+- `count`, `errorBarAt()`, the data ranges, and inspection use the new data
+  from the start of the animation. Hover picks the error bars as drawn.
+- `appendData()`, `appendErrorData()`, and `replaceData()` show the new data
+  at once; `clearData()` runs the exit transition.
+- While a transition is enabled, the float paths store doubles.
+
+## Invalid data points
+
+- An error bar is not drawn when its position (`x` for vertical, `y` for
+  horizontal error bars) is `NaN` or `±Inf`, or not strictly positive on a
+  logarithmic axis, or when its value is `NaN`.
+- A `NaN` bound leaves out that half: the line runs from the value to the other
+  bound. A `NaN` error gives a `NaN` bound.
+- An infinite bound, and a bound that is not strictly positive on a
+  logarithmic axis, extends the line past the plot edge without a cap.
+- Auto-ranging counts every valid coordinate on its own.
+
+## Hover
+
+`hoveredIndex` is the error bar within `hoverRadius` pixels (default 6) of the
+mouse pointer. Set `hoverColor` to draw it in that color; it is unset by
+default, which draws no highlight. Only the topmost series under the
+mouse pointer is hovered: over a marker, the series drawn on top takes hover.
+Set `hoverEnabled: false` to leave hover to the series beneath.
+
+Error bars and the series drawn on top usually share indices, so one tooltip
+can read both:
+
+```qml
+readonly property int hovered: points.hoveredIndex >= 0 ? points.hoveredIndex : errorBars.hoveredIndex
+readonly property var errorBar: hovered >= 0 ? errorBars.errorBarAt(hovered) : null
+```
+
+`inspection.recordAt(index)` and `inspection.recordAtPosition(position)`
+return the same fields as `errorBarAt()`. `errorBarIndexAt(position)` applies
+the hover test to any position in the series item, such as a click, and
+returns the index or -1.
+
+## Limits
+
+At most 16,777,216 (2^24) error bars are drawn, fewer on GPUs whose maximum
+texture size is below 8192. Error bars beyond the limit are not drawn or
+hovered, and a warning is logged once.
+
+Complete source: [`examples/plot_types/error_bars`](https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/plot_types/error_bars)
+
+[error-bar-series]: ../api/classQAccelPlot_1_1ErrorBarSeries.md
+
+
+---
+
+<!-- source: docs/guide/cookbook/candlesticks.md -->
+
+# Candlesticks
+
+Use [`QAccelPlot.CandlestickSeries`][candlestick-series] to draw the open,
+high, low, and close of each data point as a candle: a body from the open to
+the close over a wick from the low to the high, or an OHLC bar.
+
+Panning and zooming candles costs nothing on the CPU, whatever their number.
+
+## Draw candles
+
+```qml
+QAccelPlot.Plot {
+    id: plot
+    xAxis: QAccelPlot.Axis { viewportMin: -1; viewportMax: 4 }
+    yAxis: QAccelPlot.Axis { viewportMin: 9; viewportMax: 12 }
+
+    QAccelPlot.CandlestickSeries {
+        name: "Price"
+        xAxis: plot.xAxis
+        yAxis: plot.yAxis
+        Component.onCompleted: setData([0, 1, 2, 3],
+                                       [10.0, 11.0, 10.4, 10.2],  // open
+                                       [11.2, 11.4, 10.9, 11.6],  // high
+                                       [9.8, 10.3, 9.9, 10.0],    // low
+                                       [11.0, 10.4, 10.2, 11.3])  // close
+    }
+}
+```
+
+A candle whose close is at or above its open is an up candle, drawn in
+`upColor`; any other is a down candle, drawn in `downColor`. The wick takes the
+candle's color.
+
+## Set data
+
+Each data point is `(x, open, high, low, close)`.
+
+| Function | Takes |
+| --- | --- |
+| `setData(xs, opens, highs, lows, closes)` | Every candle; the shortest list sets the count |
+| `appendData(x, open, high, low, close)` | One candle at the end |
+| `replaceData(index, x, open, high, low, close)` | One candle, replacing candle `index` |
+| `clearData()` | Nothing; removes every candle |
+
+`candleAt(index)` returns `x`, `open`, `high`, `low`, and `close`.
+
+## Choose a style
+
+| `style` | Draws |
+| --- | --- |
+| `CandlestickSeries.Candlestick` (default) | A body from the open to the close over a wick from the low to the high |
+| `CandlestickSeries.Ohlc` | A line from the low to the high, the open as a tick to the left and the close as a tick to the right |
+
+Switching the style only changes a shader uniform.
+
+## Candle width and spacing
+
+A candle is `candleWidth` times `spacing` wide. Each OHLC tick is half that.
+
+| Property | Default | Notes |
+| --- | --- | --- |
+| `candleWidth` | `0.8` | Fraction of `spacing`. |
+| `spacing` | The smallest positive gap between consecutive x values | x data units. Assign a value to pin it; assign `undefined` to return to the default. |
+| `minimumWidth` | `1` | Pixels. Candles never get narrower. |
+| `lineWidth` | `1` | Pixels, for wicks, OHLC lines, and ticks. A body is at least this tall. |
+
+- The default `spacing` ignores non-finite x values and takes the gaps in stored
+  order. Without a positive gap, such as with one candle, it is 1.
+- Reading `spacing` returns the spacing in effect. While the default applies,
+  `spacingChanged` is emitted on every data change.
+- Pin `spacing` when the x values have outliers or gaps, such as timestamps
+  that skip weekends, or when a single streamed candle has no neighbor yet.
+
+### Skip non-trading time
+
+Use the candle's index as x, so nights, weekends, and holidays take no room, and
+label the ticks with a formatter that maps the index to its time:
+
+```qml
+xAxis: QAccelPlot.Axis {
+    ticker.tickLabelFormatter: QAccelPlot.NumericTickLabelFormatter {
+        // times holds the start time of each candle.
+        tickLabel: function (index) {
+            const candle = Math.round(index);
+            if (Math.abs(index - candle) > 1e-6 || candle < 0 || candle >= times.length) {
+                return "";
+            }
+            return Qt.formatDateTime(times[candle], "d MMM HH:mm");
+        }
+    }
+}
+```
+
+## Volume bars
+
+Draw volume with a `BarSeries` on a second y axis, declared before the candles
+so they are drawn and hovered on top. Bind its `barWidth` to the candle width:
+
+```qml
+QAccelPlot.BarSeries {
+    xAxis: plot.xAxis
+    yAxis: plot.y2Axis
+    barWidth: candles.candleWidth * candles.spacing
+    hoverEnabled: false
+}
+
+QAccelPlot.CandlestickSeries {
+    id: candles
+    xAxis: plot.xAxis
+    yAxis: plot.yAxis
+}
+```
+
+Set the volume axis' `viewportMax` to a few times the largest volume to keep
+the bars in the lower part of the plot.
+
+## Update a live candle
+
+Replace the last candle as prices arrive, and append one when it closes:
+
+```cpp
+candles->replaceData(last, x, open, high, low, close);
+candles->appendData(x + 1, close, close, close, close);
+```
+
+Both update the data ranges and the default `spacing` in place, except:
+
+- Replacing a candle with another `x` rescans the x values for the default
+  `spacing`.
+- When the default `spacing` changes, or a replaced candle no longer reaches
+  an edge of the data ranges that it reached before, the next read of the data
+  ranges rescans the candles.
+
+## Style
+
+| Property | Default | Notes |
+| --- | --- | --- |
+| `upColor` | `Colors.dark.candleUp` | Up candles. |
+| `downColor` | `Colors.dark.candleDown` | Down candles. |
+| `hoverColor` | Unset | Draws the hovered candle; unset draws no highlight. Assign `undefined` to unset it. |
+
+A `Glow` effect surrounds each candle in its own color, unless `Glow.color` is set.
+The legend shows an up candle next to a down candle.
+
+## Feed data from C++
+
+Data points are interleaved `(x, open, high, low, close)` quintuples:
+
+```cpp
+auto dataPoints = std::vector<double>{};
+dataPoints.reserve(count * 5);
+for (auto i = 0; i < count; ++i) {
+    dataPoints.insert(dataPoints.end(), {x[i], open[i], high[i], low[i], close[i]});
+}
+candles->setData(std::move(dataPoints), count);
+```
+
+`setData()` also takes five `std::vector<double>` arguments. For float buffers,
+worker-thread handoff, and data bounds, see
+[Select the data path](https://michalgrabarczyk.github.io/QAccelPlot/performance/#select-the-data-path).
+
+## Animate data changes
+
+Set `enterTransition`, `updateTransition`, and `exitTransition`, as for a
+[`LineCurve`](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/styling/#animated-data-changes).
+
+- `MorphTransition` moves each kept candle to the new x, open, high, low, and
+  close of the same index.
+- `GrowTransition` grows the high, low, and close from each candle's open; with
+  a `baseline`, the open grows from it too. The x stays.
+- `DrawTransition` shows the candles one after another.
+- `count`, `candleAt()`, the data ranges, `spacing`, and inspection use the new
+  data from the start of the animation. Hover picks the candles as drawn.
+- `appendData()` and `replaceData()` show the new data at once; `clearData()`
+  runs the exit transition.
+- While a transition is enabled, the float paths store doubles.
+
+## Invalid data points
+
+- A candle is not drawn when its `x` is `NaN` or `±Inf`, or not strictly
+  positive on a logarithmic axis, or when its open or close is `NaN`.
+- A `NaN` high or low leaves out that half of the wick or OHLC line, which then
+  ends at the body.
+- An infinite value, and a value that is not strictly positive on a logarithmic
+  axis, extends past the plot edge.
+- Inconsistent values, such as a high below the body, are drawn as given.
+- On a logarithmic x axis, a candle whose left edge would be at or below 0
+  starts at its `x`.
+- Auto-ranging counts every valid coordinate and widens x by half a candle on
+  each side.
+
+## Hover
+
+`hoveredIndex` is the candle whose body, wick, line, or ticks lie within
+`hoverRadius` pixels (default 6) of the mouse pointer; the nearest one wins, and
+the highest index on a tie. Read it for a tooltip:
+
+```qml
+readonly property var hovered: candles.hoveredIndex >= 0 ? candles.candleAt(candles.hoveredIndex) : null
+```
+
+`inspection.recordAt(index)` and `inspection.recordAtPosition(position)`
+return the same fields as `candleAt()`. `PlotInspector` does not inspect
+candlestick series. `candleIndexAt(position)` applies the hover test to any
+position in the series item, such as a click, and returns the index or -1.
+
+## Limits
+
+At most 16,777,216 (2^24) candles are drawn, fewer on GPUs whose maximum
+texture size is below 10240. Candles beyond the limit are not drawn or hovered,
+and a warning is logged once.
+
+Complete source: [`examples/plot_types/candlestick`](https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/plot_types/candlestick)
+
+[candlestick-series]: ../api/classQAccelPlot_1_1CandlestickSeries.md
 
 
 ---
