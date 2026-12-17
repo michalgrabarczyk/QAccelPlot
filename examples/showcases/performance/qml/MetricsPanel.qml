@@ -62,6 +62,7 @@ ColumnLayout {
         required property string value
         property string unit: ""
         required property string detail
+        property bool flagged: false
 
         // Equal shares of the row, whatever the text widths.
         Layout.fillWidth: true
@@ -89,8 +90,8 @@ ColumnLayout {
 
                 Text {
                     id: valueText
-                    text: card.value
-                    color: panel.colorPalette.text
+                    text: (card.flagged ? "▲ " : "") + card.value
+                    color: card.flagged ? panel.colorPalette.statusError : panel.colorPalette.text
                     font.bold: true
                     font.pixelSize: 22
                 }
@@ -187,10 +188,11 @@ ColumnLayout {
         }
 
         MetricCard {
-            label: "DATA TO SCREEN"
-            value: panel.shown(panel.metrics.dataToScreenP50Ms, v => panel.decimals(v))
-            unit: panel.reported && panel.metrics.dataToScreenP50Ms !== undefined ? "ms" : ""
-            detail: "median latency"
+            label: "GPU"
+            value: panel.shown(panel.metrics.gpuMs, v => panel.decimals(v))
+            unit: panel.reported && panel.metrics.gpuMs !== undefined && panel.metrics.gpuMs !== null ? "ms" : ""
+            detail: panel.reported && (panel.metrics.gpuMs === undefined || panel.metrics.gpuMs === null) ? "needs Qt 6.6+ and the private Qt API" : "median frame time, budget " + panel.refreshMs.toFixed(1) + " ms"
+            flagged: panel.overBudget(panel.metrics.gpuMs)
         }
     }
 
@@ -342,11 +344,6 @@ ColumnLayout {
                         value: panel.ms(panel.metrics.swapMs)
                     }
                     MetricRow {
-                        label: "GPU"
-                        value: panel.ms(panel.metrics.gpuMs)
-                        flagged: panel.overBudget(panel.metrics.gpuMs)
-                    }
-                    MetricRow {
                         label: "dataset"
                         value: panel.bytes(panel.metrics.datasetBytes)
                     }
@@ -400,9 +397,10 @@ ColumnLayout {
                         label: "process CPU"
                         value: panel.percent(panel.metrics.processCpu)
                     }
+                    // Data to screen, median and 95th percentile.
                     MetricRow {
-                        label: "latency p95"
-                        value: panel.ms(panel.metrics.dataToScreenP95Ms)
+                        label: "latency"
+                        value: panel.shown(panel.metrics.dataToScreenP50Ms, v => panel.decimals(v) + " / " + panel.shown(panel.metrics.dataToScreenP95Ms, w => panel.decimals(w)) + " ms")
                     }
                     MetricRow {
                         label: "input"

@@ -719,7 +719,7 @@ switch, are left out; **cold cost** measures loading instead.
 | --- | --- |
 | **FPS** | Frames with new data per second, shown against the refresh rate when vsync is on |
 | **Frame p99** | 99th percentile of the frame interval; the target is one refresh period |
-| **Data to screen** | Median time from applying a dataset to the swap of the first frame that shows it. The swap is a lower bound on when the frame reaches the display |
+| **GPU** | Median GPU time per frame from Qt's timestamps, against one refresh period. Needs Qt 6.6 or newer, a build with the private Qt API (`QACCELPLOT_USE_QT_PRIVATE_API=ON`, the default), and a backend that reports timestamps; n/a otherwise |
 
 The strip below the cards shows the last 240 frame intervals, each rounded to
 whole refreshes: one refresh, missed one, or a hitch of three or more.
@@ -734,7 +734,6 @@ whole refreshes: one refresh, missed one, or a hitch of three or more.
 | | sync | GUI thread blocked while the scene graph synchronizes |
 | | render | Render thread CPU, from the end of sync until the frame's commands are recorded |
 | | swap | Render thread, from submitting the frame to the end of the swap. Includes waiting for a free buffer and, with vsync on, for the refresh. On Direct3D 11, Qt issues the recorded commands, data uploads included, only at submit, so their driver cost counts here and render stays small |
-| | GPU | GPU time from Qt's timestamps. Needs Qt 6.6 or newer, a build with the private Qt API (`QACCELPLOT_USE_QT_PRIVATE_API=ON`, the default), and a backend that reports timestamps; n/a otherwise |
 | | dataset | Bytes per dataset |
 | Data | updates | Datasets applied per second |
 | | throughput | Points, rectangles, bars, or heatmap cells updated per second |
@@ -743,15 +742,15 @@ whole refreshes: one refresh, missed one, or a hitch of three or more.
 | | cold cost | From the start of loading to the swap of the first frame with data for the new settings |
 | Headroom | GUI idle | Share of time the GUI thread spends outside the GUI and sync stages |
 | | process CPU | Process CPU time over wall time; 100% is one busy core |
-| | latency p95 | 95th percentile of data to screen |
+| | latency | Median and 95th percentile of the time from applying a dataset to the swap of the first frame that shows it. With vsync it is mostly frame queueing: about two refreshes even for a fast page. The swap is a lower bound on when the frame reaches the display |
 | | input | Median time from a mouse press, move, or wheel event to the swap of the next frame |
 
-Frame cost rows are medians per frame over the last second. A ▲ marks a
-GUI, sync, render, or GPU stage more than 10% above one refresh period, so a
-stage at about one refresh does not flicker with timing jitter. **Swap** is
-never marked: with vsync on, it waits for the refresh and reads about one
-refresh even when the GPU is nearly idle. When the GPU falls behind, the wait
-grows here too; compare **GPU** for GPU cost.
+Frame cost rows are medians per frame over the last second. A ▲ marks the
+**GPU** card or a GUI, sync, or render stage more than 10% above one refresh
+period, so a stage at about one refresh does not flicker with timing jitter.
+**Swap** is never marked: with vsync on, it waits for the refresh and reads
+about one refresh even when the GPU is nearly idle. When the GPU falls behind,
+the wait grows here too; compare the **GPU** card for GPU cost.
 
 ### Benchmark mode
 
