@@ -205,7 +205,7 @@ whole refreshes: one refresh, missed one, or a hitch of three or more.
 | Frame cost | GUI | GUI thread, from the window's update request, before polish, to the end of animation. Includes applying the dataset and polish. Time blocked waiting for the render thread counts as idle |
 | | sync | GUI thread blocked while the scene graph synchronizes |
 | | render | Render thread CPU, from the end of sync until the frame's commands are recorded |
-| | swap | Render thread, from submitting the frame to the end of the swap. Includes waiting for a free buffer and, with vsync on, for the refresh |
+| | swap | Render thread, from submitting the frame to the end of the swap. Includes waiting for a free buffer and, with vsync on, for the refresh. On Direct3D 11, Qt issues the recorded commands, data uploads included, only at submit, so their driver cost counts here and render stays small |
 | | GPU | GPU time from Qt's timestamps. Needs Qt 6.6 or newer, a build with the private Qt API (`QACCELPLOT_USE_QT_PRIVATE_API=ON`, the default), and a backend that reports timestamps; n/a otherwise |
 | | dataset | Bytes per dataset |
 | Data | updates | Datasets applied per second |
