@@ -163,6 +163,8 @@ returns its `position`, `value`, `category`, and `categoryName`; a ranged bar ha
 `to` instead of `position`. Set `hoverColor` to highlight it; it is unset by
 default, which draws no highlight.
 `minimumWidth` also widens the hover area.
+`barIndexAt(position)` returns the bar at any position in the series item, such
+as a click, or -1.
 
 ## Animate data changes
 

@@ -170,7 +170,9 @@ readonly property var errorBar: hovered >= 0 ? errorBars.errorBarAt(hovered) : n
 ```
 
 `inspection.recordAt(index)` and `inspection.recordAtPosition(position)`
-return the same fields as `errorBarAt()`.
+return the same fields as `errorBarAt()`. `errorBarIndexAt(position)` applies
+the hover test to any position in the series item, such as a click, and
+returns the index or -1.
 
 ## Limits
 

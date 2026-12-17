@@ -85,6 +85,7 @@ Infinite edges don't change the axes' data ranges.
 | `border.width`, `border.color` | Outline inside each rectangle, e.g. to separate adjacent states |
 | `hoverColor` | Fill of the hovered rectangle; unset by default, which draws no highlight |
 | [`hoveredIndex`][hovered-index], `rectangleAt()` | The rectangle under the mouse pointer and its bounds, for tooltips |
+| `rectangleIndexAt()` | The rectangle at a position in the series item, such as a click, or -1 |
 
 A state timeline puts one lane per row, colored by category:
 

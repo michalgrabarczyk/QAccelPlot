@@ -173,7 +173,9 @@ public:
     std::optional<LegendEntry> legendEntry() const override;
 
     /// \brief Returns the index of the valid point within \c hoverRadius of item position \a position, or -1.
-    int pointIndexAt(const QPointF& position) const;
+    ///
+    /// The nearest point wins; on a tie, the one with the highest index.
+    Q_INVOKABLE int pointIndexAt(const QPointF& position) const;
     /// \brief Returns \c true when a valid point lies within \c hoverRadius of item position \a point.
     ///
     /// Hover delivery uses this test, so stacked series underneath still receive hover events

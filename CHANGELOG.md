@@ -37,6 +37,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `LineCurve.hoverColor` and `PointCloud.hoverColor` highlight the hovered
   curve or point.
 - `Axis.hoverEnabled` turns off an axis's hover, as on series and `ColorBar`.
+- `barIndexAt()`, `rectangleIndexAt()`, and `PointCloud.pointIndexAt()` can be
+  called from QML, like `candleIndexAt()` and `errorBarIndexAt()`.
 
 ### Changed
 

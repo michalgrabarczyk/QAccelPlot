@@ -194,6 +194,11 @@ add_qaccelplot_test(tst_histogram_qml      core tst_histogram_qml.cpp)
 target_link_libraries(tst_histogram_qml PRIVATE QAccelPlot::QAccelPlot)
 qt_import_qml_plugins(tst_histogram_qml)
 
+add_qaccelplot_test(tst_index_lookup_qml   core tst_index_lookup_qml.cpp)
+# Loads a QML scene, so it needs the QML module plugin.
+target_link_libraries(tst_index_lookup_qml PRIVATE QAccelPlot::QAccelPlot)
+qt_import_qml_plugins(tst_index_lookup_qml)
+
 add_qaccelplot_test(tst_plot_exporter      core tst_plot_exporter.cpp)
 # Renders a QML scene, so it needs the QML module plugin.
 target_link_libraries(tst_plot_exporter PRIVATE QAccelPlot::QAccelPlot)

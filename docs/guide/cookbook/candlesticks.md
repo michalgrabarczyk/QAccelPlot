@@ -210,7 +210,8 @@ readonly property var hovered: candles.hoveredIndex >= 0 ? candles.candleAt(cand
 
 `inspection.recordAt(index)` and `inspection.recordAtPosition(position)`
 return the same fields as `candleAt()`. `PlotInspector` does not inspect
-candlestick series.
+candlestick series. `candleIndexAt(position)` applies the hover test to any
+position in the series item, such as a click, and returns the index or -1.
 
 ## Limits
 
