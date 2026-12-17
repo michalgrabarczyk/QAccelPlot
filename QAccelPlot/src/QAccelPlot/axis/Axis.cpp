@@ -954,7 +954,7 @@ PlotView* Axis::attachedPlot() const
 
 void Axis::setLimitedViewportRange(const Range& range)
 {
-    if (auto* plot = qobject_cast<PlotView*>(parentItem())) {
+    if (auto* plot = attachedPlot()) {
         // The plot applies the limits and the aspect lock's contain policy, so the range changes at most once.
         plot->setViewportRanges({Internal::ViewportRequest{this, range}});
     } else {
