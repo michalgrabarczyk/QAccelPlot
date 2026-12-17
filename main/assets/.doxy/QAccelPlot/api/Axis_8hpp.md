@@ -20,6 +20,7 @@
 * `#include "QAccelPlot/Interaction.hpp"`
 * `#include "QAccelPlot/PlotMouseEvent.hpp"`
 * `#include "QAccelPlot/Range.hpp"`
+* `#include "QAccelPlot/axis/AxisLimits.hpp"`
 * `#include "QAccelPlot/axis/AxisMapping.hpp"`
 * `#include "QAccelPlot/axis/AxisTicker.hpp"`
 * `#include "QAccelPlot/axis/AxisTicks.hpp"`

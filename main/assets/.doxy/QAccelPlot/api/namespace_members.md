@@ -7,6 +7,7 @@
 
 * **AspectLinkStatus** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **allocateRecordVertices** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
+* **areInvertedBounds** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **aspectLinkStatus** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **aspectLinkWarning** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **aspectLockGroupOf** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
@@ -75,6 +76,7 @@
 * **InspectionMatching** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **imageFormatForPath** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **interleave** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
+* **invokeQueuedOnce** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **itemOpacityUniforms** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **itemTiming** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **isValidPoint** ([**QAccelPlot::LineCurveGapFilter**](namespaceQAccelPlot_1_1LineCurveGapFilter.md))

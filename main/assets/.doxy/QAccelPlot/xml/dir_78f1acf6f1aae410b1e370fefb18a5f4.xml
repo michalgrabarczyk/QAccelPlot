@@ -4,6 +4,7 @@
     <compoundname>QAccelPlot/src/QAccelPlot/internal</compoundname>
     <innerfile refid="AspectLock_8hpp">AspectLock.hpp</innerfile>
     <innerfile refid="DataFitRange_8hpp">DataFitRange.hpp</innerfile>
+    <innerfile refid="EffectiveLimits_8hpp">EffectiveLimits.hpp</innerfile>
     <innerfile refid="GlowStyle_8hpp">GlowStyle.hpp</innerfile>
     <innerfile refid="Hover_8hpp">Hover.hpp</innerfile>
     <innerfile refid="ItemFade_8hpp">ItemFade.hpp</innerfile>
@@ -11,6 +12,7 @@
     <innerfile refid="NumberView_8hpp">NumberView.hpp</innerfile>
     <innerfile refid="OutlinedRectangle_8hpp">OutlinedRectangle.hpp</innerfile>
     <innerfile refid="PointerTracker_8hpp">PointerTracker.hpp</innerfile>
+    <innerfile refid="QueuedOnce_8hpp">QueuedOnce.hpp</innerfile>
     <innerfile refid="RectangleZoomOverlay_8hpp">RectangleZoomOverlay.hpp</innerfile>
     <innerfile refid="ResettableValue_8hpp">ResettableValue.hpp</innerfile>
     <briefdescription>

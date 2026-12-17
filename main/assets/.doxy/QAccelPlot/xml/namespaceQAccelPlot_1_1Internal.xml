@@ -21,6 +21,7 @@
     <innerclass refid="structQAccelPlot_1_1Internal_1_1AspectLockGroup" prot="public">QAccelPlot::Internal::AspectLockGroup</innerclass>
     <innerclass refid="structQAccelPlot_1_1Internal_1_1ViewportRequest" prot="public">QAccelPlot::Internal::ViewportRequest</innerclass>
     <innerclass refid="structQAccelPlot_1_1Internal_1_1LockedRange" prot="public">QAccelPlot::Internal::LockedRange</innerclass>
+    <innerclass refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits" prot="public">QAccelPlot::Internal::EffectiveLimits</innerclass>
     <innerclass refid="structQAccelPlot_1_1Internal_1_1GlowStyle" prot="public">QAccelPlot::Internal::GlowStyle</innerclass>
     <innerclass refid="structQAccelPlot_1_1Internal_1_1ItemFadeGroup" prot="public">QAccelPlot::Internal::ItemFadeGroup</innerclass>
     <innerclass refid="structQAccelPlot_1_1Internal_1_1ItemFade" prot="public">QAccelPlot::Internal::ItemFade</innerclass>
@@ -193,7 +194,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" line="20" column="1" bodyfile="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" bodystart="20" bodyend="28"/>
+        <location file="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" line="21" column="1" bodyfile="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" bodystart="21" bodyend="29"/>
       </memberdef>
       <memberdef kind="enum" id="TransitionFrame_8hpp_1a29d17c52eba629733430a9095c1e75dc" prot="public" static="no" strong="yes">
         <type></type>
@@ -1093,7 +1094,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" line="31" column="19" declfile="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" declline="31" declcolumn="19"/>
+        <location file="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" line="32" column="19" declfile="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" declline="32" declcolumn="19"/>
       </memberdef>
       <memberdef kind="function" id="AspectLock_8hpp_1a4e89048cb6a20197e8c406a72c7dfd94" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>const char *</type>
@@ -1112,7 +1113,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" line="34" column="13" declfile="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" declline="34" declcolumn="13"/>
+        <location file="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" line="35" column="13" declfile="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" declline="35" declcolumn="13"/>
       </memberdef>
       <memberdef kind="function" id="AspectLock_8hpp_1aa0279c72872049acbf156f9d096aaded" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>QList&lt; <ref refid="structQAccelPlot_1_1Internal_1_1AspectLockGroup" kindref="compound">AspectLockGroup</ref> &gt;</type>
@@ -1131,7 +1132,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" line="46" column="8" declfile="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" declline="46" declcolumn="8"/>
+        <location file="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" line="47" column="8" declfile="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" declline="47" declcolumn="8"/>
       </memberdef>
       <memberdef kind="function" id="AspectLock_8hpp_1a951fd0b2a314588e3f4da01836f38234" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="structQAccelPlot_1_1Internal_1_1AspectLockGroup" kindref="compound">AspectLockGroup</ref></type>
@@ -1155,7 +1156,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" line="51" column="18" declfile="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" declline="51" declcolumn="18"/>
+        <location file="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" line="52" column="18" declfile="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" declline="52" declcolumn="18"/>
       </memberdef>
       <memberdef kind="function" id="AspectLock_8hpp_1ac9911e98f8d1ccb214c31be429a146fb" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="structQAccelPlot_1_1Range" kindref="compound">Range</ref></type>
@@ -1175,11 +1176,11 @@
 <para>Applies the contain policy to a locked group. </para>
         </briefdescription>
         <detaileddescription>
-<para>Widens the shorter of each member&apos;s and the <emphasis>anchor&apos;s</emphasis> ranges around its center until every member in <emphasis>members</emphasis> has its <computeroutput>ratio</computeroutput> to the anchor, and never shrinks a range. Updates <emphasis>members</emphasis> in place and returns the anchor&apos;s range. Keeps the direction of reversed ranges. Leaves every range alone when one is not finite. </para>
+<para>Widens the shorter of each member&apos;s and the <emphasis>anchor&apos;s</emphasis> ranges around its center until every member in <emphasis>members</emphasis> has its <computeroutput>ratio</computeroutput> to the anchor. The limits win: when the widened ranges don&apos;t fit inside every range&apos;s <computeroutput>limits</computeroutput>, all of them shrink around their centers to the largest ranges with the ratios that fit, so the first range to span its limits stops the group. Each range is then shifted inside its limits, keeping its span. Without limits, no range shrinks. Updates <emphasis>members</emphasis> in place and returns the anchor&apos;s range. Keeps the direction of reversed ranges. When a range or pixel length is not usable, only shifts each range inside its limits. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" line="71" column="8" declfile="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" declline="71" declcolumn="8"/>
+        <location file="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" line="76" column="8" declfile="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" declline="76" declcolumn="8"/>
       </memberdef>
       <memberdef kind="function" id="DataFitRange_8hpp_1a843d7ee853096124e892f4ad088cdf11" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="structQAccelPlot_1_1Range" kindref="compound">Range</ref></type>
@@ -1204,6 +1205,30 @@
         <inbodydescription>
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/internal/DataFitRange.hpp" line="20" column="8" declfile="QAccelPlot/src/QAccelPlot/internal/DataFitRange.hpp" declline="20" declcolumn="8"/>
+      </memberdef>
+      <memberdef kind="function" id="EffectiveLimits_8hpp_1a818113e6061fc4813d7442ffc4cbfc59" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool QAccelPlot::Internal::areInvertedBounds</definition>
+        <argsstring>(double lowerBound, double upperBound)</argsstring>
+        <name>areInvertedBounds</name>
+        <qualifiedname>QAccelPlot::Internal::areInvertedBounds</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>lowerBound</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>upperBound</declname>
+        </param>
+        <briefdescription>
+<para>Returns whether <emphasis>lowerBound</emphasis> is above <emphasis>upperBound</emphasis>, which makes both bounds of limits ineffective. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>A NaN bound never inverts the limits, and nearly equal bounds pin the viewport range instead. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" line="21" column="7" declfile="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" declline="21" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="GlowStyle_8hpp_1a1e767da3cf8613f45a437be4aeb2e078" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>int</type>
@@ -1336,6 +1361,39 @@
         <inbodydescription>
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/internal/MaxTextureSize.hpp" line="19" column="5" declfile="QAccelPlot/src/QAccelPlot/internal/MaxTextureSize.hpp" declline="19" declcolumn="5"/>
+      </memberdef>
+      <memberdef kind="function" id="QueuedOnce_8hpp_1a1476548af7d286ad1a001cfcb52644bc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Function</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void QAccelPlot::Internal::invokeQueuedOnce</definition>
+        <argsstring>(QObject *context, bool &amp;queued, Function function)</argsstring>
+        <name>invokeQueuedOnce</name>
+        <qualifiedname>QAccelPlot::Internal::invokeQueuedOnce</qualifiedname>
+        <param>
+          <type>QObject *</type>
+          <declname>context</declname>
+        </param>
+        <param>
+          <type>bool &amp;</type>
+          <declname>queued</declname>
+        </param>
+        <param>
+          <type>Function</type>
+          <declname>function</declname>
+        </param>
+        <briefdescription>
+<para>Calls <emphasis>function</emphasis> once control returns to the event loop of <emphasis>context</emphasis>, unless a call is already queued. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><emphasis>queued</emphasis> is true while a call waits; it is cleared before <emphasis>function</emphasis> runs, so <emphasis>function</emphasis> may queue the next call. <emphasis>queued</emphasis> must live as long as <emphasis>context</emphasis>, such as a member of it. The call is dropped when <emphasis>context</emphasis> is destroyed first. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/internal/QueuedOnce.hpp" line="19" column="18" bodyfile="QAccelPlot/src/QAccelPlot/internal/QueuedOnce.hpp" bodystart="19" bodyend="31"/>
       </memberdef>
       <memberdef kind="function" id="DataTextureLayout_8hpp_1abd7746c889e72f64bdc8fc77bb61c070" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>int</type>

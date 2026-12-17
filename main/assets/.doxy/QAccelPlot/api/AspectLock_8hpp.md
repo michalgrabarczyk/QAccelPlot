@@ -18,6 +18,7 @@
 
 
 * `#include "QAccelPlot/Range.hpp"`
+* `#include "QAccelPlot/internal/EffectiveLimits.hpp"`
 * `#include <QList>`
 * `#include <QPointer>`
 * `#include <QtGlobal>`

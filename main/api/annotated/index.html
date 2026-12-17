@@ -454,6 +454,8 @@
       
         
       
+        
+      
     
     
     
@@ -663,6 +665,34 @@
     
   
     Aspect ratio lock
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbook/axis-limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Axis limits
   
 
     
@@ -1476,6 +1506,7 @@
 <li><strong>namespace</strong> <a href="../namespaceQAccelPlot/"><strong>QAccelPlot</strong></a>     <ul>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1Axis/"><strong>Axis</strong></a> <em>A visual axis item that maps a data-space range to pixel coordinates and renders tick marks and labels.</em>     </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1AxisLabel/"><strong>AxisLabel</strong></a> <a href="../classQAccelPlot_1_1Axis/"><em><strong>Axis</strong></em></a> <em>label and its placement, grouped as the</em><a href="../classQAccelPlot_1_1Axis/"><em><strong>Axis</strong></em></a> __<code>label</code> <em>property, e.g.</em><code>label.text: "Time (s)"</code> <em>.</em>    </li>
+<li><strong>class</strong> <a href="../classQAccelPlot_1_1AxisLimits/"><strong>AxisLimits</strong></a> <a href="../structQAccelPlot_1_1Range/"><em><strong>Range</strong></em></a> <em>an axis' viewport range must stay inside, grouped as the</em><a href="../classQAccelPlot_1_1Axis/"><em><strong>Axis</strong></em></a> __<code>limits</code> <em>property, e.g.</em><code>limits.lowerBound: 0</code> <em>.</em>    </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1AxisMapping/"><strong>AxisMapping</strong></a> <em>Snapshot of an axis viewport that maps between data values and pixel positions.</em>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1AxisTick/"><strong>AxisTick</strong></a> <em>A single major tick: its data-space value and its formatted label.</em>     </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1AxisTickPainter/"><strong>AxisTickPainter</strong></a> <em>Internal helper that computes and paints tick marks and labels for a single</em> <a href="../classQAccelPlot_1_1Axis/"><em><strong>Axis</strong></em></a> <em>.</em>    <ul>
@@ -1572,6 +1603,7 @@
 </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1Internal_1_1CellValues/"><strong>CellValues</strong></a> <em>Cell values stored as floats or as doubles.</em>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1DataTextureUploadTotals/"><strong>DataTextureUploadTotals</strong></a> <em>How many data textures were uploaded since the last reset, and how many bytes they held.</em>     </li>
+<li><strong>class</strong> <a href="../classQAccelPlot_1_1Internal_1_1EffectiveLimits/"><strong>EffectiveLimits</strong></a> <em>The limits of an axis as they act on its viewport range, resolved once from the bounds and the scale.</em>     </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1Internal_1_1FrontStarts/"><strong>FrontStarts</strong></a> <em>When an eased reveal front reaches each share of the items.</em>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1GlowStyle/"><strong>GlowStyle</strong></a> <em>How the shaders draw a</em> <code>Glow</code> <em>halo; see shaders/glow.glsl.</em>    </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1GlowUniforms/"><strong>GlowUniforms</strong></a> <em>The std140 uniform members of a</em> <code>Glow</code> <em>halo,</em><code>glowColor</code> <em>and</em><code>glowParams</code> <em>, at a 16-byte aligned offset.</em>    </li>

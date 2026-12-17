@@ -7,6 +7,7 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
 * **namespace** [**QAccelPlot**](namespaceQAccelPlot.md)     
     * **class** [**Axis**](classQAccelPlot_1_1Axis.md) _A visual axis item that maps a data-space range to pixel coordinates and renders tick marks and labels._     
     * **class** [**AxisLabel**](classQAccelPlot_1_1AxisLabel.md) [_**Axis**_](classQAccelPlot_1_1Axis.md) _label and its placement, grouped as the_[_**Axis**_](classQAccelPlot_1_1Axis.md) __`label` _property, e.g._`label.text: "Time (s)"` _._    
+    * **class** [**AxisLimits**](classQAccelPlot_1_1AxisLimits.md) [_**Range**_](structQAccelPlot_1_1Range.md) _an axis' viewport range must stay inside, grouped as the_[_**Axis**_](classQAccelPlot_1_1Axis.md) __`limits` _property, e.g._`limits.lowerBound: 0` _._    
     * **struct** [**AxisMapping**](structQAccelPlot_1_1AxisMapping.md) _Snapshot of an axis viewport that maps between data values and pixel positions._     
     * **struct** [**AxisTick**](structQAccelPlot_1_1AxisTick.md) _A single major tick: its data-space value and its formatted label._     
     * **class** [**AxisTickPainter**](classQAccelPlot_1_1AxisTickPainter.md) _Internal helper that computes and paints tick marks and labels for a single_ [_**Axis**_](classQAccelPlot_1_1Axis.md) _._    
@@ -91,6 +92,7 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
             * **struct** [**Entry**](structQAccelPlot_1_1Internal_1_1CategoryTable_1_1Entry.md) _One category: the value data points carry, an optional name, and an optional color._     
         * **class** [**CellValues**](classQAccelPlot_1_1Internal_1_1CellValues.md) _Cell values stored as floats or as doubles._     
         * **struct** [**DataTextureUploadTotals**](structQAccelPlot_1_1Internal_1_1DataTextureUploadTotals.md) _How many data textures were uploaded since the last reset, and how many bytes they held._     
+        * **class** [**EffectiveLimits**](classQAccelPlot_1_1Internal_1_1EffectiveLimits.md) _The limits of an axis as they act on its viewport range, resolved once from the bounds and the scale._     
         * **class** [**FrontStarts**](classQAccelPlot_1_1Internal_1_1FrontStarts.md) _When an eased reveal front reaches each share of the items._     
         * **struct** [**GlowStyle**](structQAccelPlot_1_1Internal_1_1GlowStyle.md) _How the shaders draw a_ `Glow` _halo; see shaders/glow.glsl._    
         * **struct** [**GlowUniforms**](structQAccelPlot_1_1Internal_1_1GlowUniforms.md) _The std140 uniform members of a_ `Glow` _halo,_`glowColor` _and_`glowParams` _, at a 16-byte aligned offset._    

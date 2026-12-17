@@ -894,7 +894,7 @@ Q_INVOKABLE void QAccelPlot::PlotView::rescaleAllAxes ()
 
 
 
-Fits every axis first, then widens the ranges of aspect-locked axes until the ratio holds, so each viewport range is updated once. 
+Fits every axis to its data. An axis without an aspect lock is then kept inside its `limits`. The ranges of an aspect-locked group are widened until the ratio holds and fitted inside the `limits` of its axes in the same step (see `Axis::aspectAxis`). Each viewport range is updated once. 
 
 
         
@@ -1109,7 +1109,7 @@ Q_INVOKABLE bool QAccelPlot::PlotView::zoomToRect (
 
 
 
-An aspect-locked group zooms only when every axis in it has `Interaction.Zoom`. Keeps the range of the other axes and returns false when no attached axis zooms. Normalizes and clips the rectangle to plotRect; rejects selections smaller than rectangleZoom.minimumSize in an orientation that zooms, or ranges that are nonfinite, collapsed, or nonpositive on logarithmic axes. Does not require enabled. Axes with an aspect lock are widened around the center of the rectangle until the ratio holds, so the whole rectangle stays visible. Updates each viewport range once. 
+An aspect-locked group zooms only when every axis in it has `Interaction.Zoom`. Keeps the range of the other axes and returns false when no attached axis zooms. Normalizes and clips the rectangle to plotRect; rejects selections smaller than rectangleZoom.minimumSize in an orientation that zooms, or ranges that are nonfinite, collapsed, or nonpositive on logarithmic axes. Does not require enabled. Axes with an aspect lock are widened around the center of the rectangle until the ratio holds, so the whole rectangle stays visible unless the `limits` stop the widening (see `Axis::aspectAxis`). Each viewport range is then kept inside its axis' `limits:` a range that crosses a bound keeps its span and is shifted inside. Updates each viewport range once. 
 
 
         

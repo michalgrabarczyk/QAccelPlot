@@ -70,6 +70,7 @@ _Snapshot of an axis viewport that maps between data values and pixel positions.
 
 | Type | Name |
 | ---: | :--- |
+|  double | [**fromMapped**](#function-frommapped) (double mapped) noexcept const<br>_Returns the data-space value at_ _mapped_ _in mapped space, the inverse of_`toMapped()` _._ |
 |  double | [**toCoord**](#function-tocoord) (double pixel, double length) noexcept const<br>_Maps a_ _pixel_ _position along an axis of__length_ _pixels back to a data-space value._ |
 |  double | [**toMapped**](#function-tomapped) (double value) noexcept const<br>_Returns_ _value_ _in mapped space._ |
 |  double | [**toPixel**](#function-topixel) (double value, double length) noexcept const<br>_Maps a data-space_ _value_ _to a pixel position along an axis of__length_ _pixels._ |
@@ -187,6 +188,23 @@ bool QAccelPlot::AxisMapping::valid;
 <hr>
 ## Public Functions Documentation
 
+
+
+
+
+### function fromMapped {#function-frommapped}
+
+_Returns the data-space value at_ _mapped_ _in mapped space, the inverse of_`toMapped()` _._
+```C++
+double QAccelPlot::AxisMapping::fromMapped (
+    double mapped
+) noexcept const
+```
+
+
+
+
+<hr>
 
 
 

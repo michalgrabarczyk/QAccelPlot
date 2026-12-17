@@ -61,6 +61,10 @@
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
+         <loc>https://michalgrabarczyk.github.io/QAccelPlot/cookbook/axis-limits/</loc>
+         <lastmod>2026-12-17</lastmod>
+    </url>
+    <url>
          <loc>https://michalgrabarczyk.github.io/QAccelPlot/cookbook/background-data/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
@@ -138,6 +142,10 @@
     </url>
     <url>
          <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/classQAccelPlot_1_1AxisLabel/</loc>
+         <lastmod>2026-12-17</lastmod>
+    </url>
+    <url>
+         <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/classQAccelPlot_1_1AxisLimits/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
@@ -474,6 +482,10 @@
     </url>
     <url>
          <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/structQAccelPlot_1_1Internal_1_1DataTextureUploadTotals/</loc>
+         <lastmod>2026-12-17</lastmod>
+    </url>
+    <url>
+         <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/classQAccelPlot_1_1Internal_1_1EffectiveLimits/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
@@ -1149,6 +1161,14 @@
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
+         <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/AxisLimits_8hpp/</loc>
+         <lastmod>2026-12-17</lastmod>
+    </url>
+    <url>
+         <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/AxisLimits_8hpp_source/</loc>
+         <lastmod>2026-12-17</lastmod>
+    </url>
+    <url>
          <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/AxisMapping_8hpp/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
@@ -1565,6 +1585,14 @@
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
+         <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/EffectiveLimits_8hpp/</loc>
+         <lastmod>2026-12-17</lastmod>
+    </url>
+    <url>
+         <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/EffectiveLimits_8hpp_source/</loc>
+         <lastmod>2026-12-17</lastmod>
+    </url>
+    <url>
          <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/GlowStyle_8hpp/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
@@ -1618,6 +1646,14 @@
     </url>
     <url>
          <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/PointerTracker_8hpp_source/</loc>
+         <lastmod>2026-12-17</lastmod>
+    </url>
+    <url>
+         <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/QueuedOnce_8hpp/</loc>
+         <lastmod>2026-12-17</lastmod>
+    </url>
+    <url>
+         <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/QueuedOnce_8hpp_source/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>

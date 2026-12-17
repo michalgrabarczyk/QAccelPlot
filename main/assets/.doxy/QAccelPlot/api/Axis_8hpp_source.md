@@ -17,6 +17,7 @@
 #include "QAccelPlot/Interaction.hpp"
 #include "QAccelPlot/PlotMouseEvent.hpp"
 #include "QAccelPlot/Range.hpp"
+#include "QAccelPlot/axis/AxisLimits.hpp"
 #include "QAccelPlot/axis/AxisMapping.hpp"
 #include "QAccelPlot/axis/AxisTicker.hpp"
 #include "QAccelPlot/axis/AxisTicks.hpp"
@@ -37,6 +38,7 @@ namespace QAccelPlot {
 
 class AxisLabel;
 class PlotSeries;
+class PlotView;
 
 class Axis : public QQuickPaintedItem {
     Q_OBJECT
@@ -62,6 +64,7 @@ class Axis : public QQuickPaintedItem {
     Q_PROPERTY(Axis* aspectAxis READ aspectAxis WRITE setAspectAxis NOTIFY aspectAxisChanged)
     Q_PROPERTY(qreal aspectRatio READ aspectRatio WRITE setAspectRatio NOTIFY aspectRatioChanged)
     Q_PROPERTY(InteractionNS::Interactions interactions READ interactions WRITE setInteractions NOTIFY interactionsChanged)
+    Q_PROPERTY(AxisLimits* limits READ limits CONSTANT)
 
 public:
     enum Side { Left, Top, Right, Bottom };
@@ -145,6 +148,8 @@ public:
     void setInteractions(InteractionNS::Interactions interactions);
     bool allows(Interaction interaction) const;
 
+    AxisLimits* limits() const;
+
     Q_INVOKABLE void toggleLogScale();
 
     Q_INVOKABLE void rescaleToData();
@@ -221,6 +226,12 @@ private:
     void connectLabel();
     void invalidateTicks();
     void setHovered(bool hovered);
+    // Returns the plot this axis is attached to, or nullptr.
+    PlotView* attachedPlot() const;
+    // Sets the viewport range to range kept inside the limits, through the parent plot when there is one.
+    void setLimitedViewportRange(const Range& range);
+    // Keeps the viewport range inside the limits once control returns to the event loop.
+    void scheduleLimitsCheck();
 
     qreal viewportMin_{0.0};
     qreal viewportMax_{1.0};
@@ -250,6 +261,9 @@ private:
     QPointer<Axis> aspectAxis_;
     qreal aspectRatio_{1.0};
     InteractionNS::Interactions interactions_{Interaction::All};
+    AxisLimits* limits_;
+    // True while a check queued by scheduleLimitsCheck() waits for the event loop.
+    bool limitsCheckScheduled_{false};
     bool extendWidgetForLabels_{true};
     bool clampEdgeLabels_{true};
     Qt::Orientation orientation_{Qt::Horizontal};

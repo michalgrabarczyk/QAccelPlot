@@ -15,6 +15,7 @@
 #pragma once
 
 #include "QAccelPlot/Range.hpp"
+#include "QAccelPlot/internal/EffectiveLimits.hpp"
 
 #include <QList>
 #include <QPointer>
@@ -57,9 +58,10 @@ struct ViewportRequest {
 };
 
 struct LockedRange {
-    Range range;      
-    qreal length;     
-    qreal ratio{1.0}; 
+    Range range;            
+    qreal length;           
+    qreal ratio{1.0};       
+    EffectiveLimits limits; 
 };
 
 [[nodiscard]] Range containLockedRanges(const LockedRange& anchor, QList<LockedRange>& members);

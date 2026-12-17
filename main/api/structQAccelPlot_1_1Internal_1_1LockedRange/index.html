@@ -450,6 +450,8 @@
       
         
       
+        
+      
     
     
     
@@ -659,6 +661,34 @@
     
   
     Aspect ratio lock
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbook/axis-limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Axis limits
   
 
     
@@ -1480,6 +1510,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#variable-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable limits
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#variable-range" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1543,6 +1584,10 @@
 <td style="text-align: left;"><a href="#variable-length"><strong>length</strong></a>  <br><em>Pixel length of the axis in the plot area.</em></td>
 </tr>
 <tr>
+<td style="text-align: right;"><a href="../classQAccelPlot_1_1Internal_1_1EffectiveLimits/"><strong>EffectiveLimits</strong></a></td>
+<td style="text-align: left;"><a href="#variable-limits"><strong>limits</strong></a>  <br><em>Limits the range must stay inside; unlimited by default.</em></td>
+</tr>
+<tr>
 <td style="text-align: right;"><a href="../structQAccelPlot_1_1Range/"><strong>Range</strong></a></td>
 <td style="text-align: left;"><a href="#variable-range"><strong>range</strong></a>  <br><em>Viewport range; may be reversed.</em></td>
 </tr>
@@ -1559,15 +1604,21 @@
 </code></pre></div></p>
 <hr>
 
+<h3 id="variable-limits">variable limits<a class="headerlink" href="#variable-limits" title="Permanent link">&para;</a></h3>
+<p><em>Limits the range must stay inside; unlimited by default.</em> 
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">EffectiveLimits</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">LockedRange</span><span class="o">::</span><span class="n">limits</span><span class="p">;</span>
+</code></pre></div></p>
+<hr>
+
 <h3 id="variable-range">variable range<a class="headerlink" href="#variable-range" title="Permanent link">&para;</a></h3>
 <p><em>Viewport range; may be reversed.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">Range</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">LockedRange</span><span class="o">::</span><span class="n">range</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">Range</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">LockedRange</span><span class="o">::</span><span class="n">range</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="variable-ratio">variable ratio<a class="headerlink" href="#variable-ratio" title="Permanent link">&para;</a></h3>
 <p><em>Pixels per data unit on this axis divided by those on the anchor; unused for the anchor.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">LockedRange</span><span class="o">::</span><span class="n">ratio</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">LockedRange</span><span class="o">::</span><span class="n">ratio</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 

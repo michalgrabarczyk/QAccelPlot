@@ -24,6 +24,7 @@ struct AxisMapping {
     bool valid{false};       
 
     [[nodiscard]] double toMapped(double value) const noexcept;
+    [[nodiscard]] double fromMapped(double mapped) const noexcept;
     [[nodiscard]] double toPixel(double value, double length) const noexcept;
     [[nodiscard]] double toCoord(double pixel, double length) const noexcept;
 };

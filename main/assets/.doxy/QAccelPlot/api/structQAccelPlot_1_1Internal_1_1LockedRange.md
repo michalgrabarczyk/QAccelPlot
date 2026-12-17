@@ -46,6 +46,7 @@ _A viewport range of a locked axis with the pixel length it is drawn on._
 | Type | Name |
 | ---: | :--- |
 |  qreal | [**length**](#variable-length)  <br>_Pixel length of the axis in the plot area._  |
+|  [**EffectiveLimits**](classQAccelPlot_1_1Internal_1_1EffectiveLimits.md) | [**limits**](#variable-limits)  <br>_Limits the range must stay inside; unlimited by default._  |
 |  [**Range**](structQAccelPlot_1_1Range.md) | [**range**](#variable-range)  <br>_Viewport range; may be reversed._  |
 |  qreal | [**ratio**](#variable-ratio)   = `{1.0}`<br>_Pixels per data unit on this axis divided by those on the anchor; unused for the anchor._  |
 
@@ -103,6 +104,21 @@ _A viewport range of a locked axis with the pixel length it is drawn on._
 _Pixel length of the axis in the plot area._ 
 ```C++
 qreal QAccelPlot::Internal::LockedRange::length;
+```
+
+
+
+
+<hr>
+
+
+
+
+### variable limits {#variable-limits}
+
+_Limits the range must stay inside; unlimited by default._ 
+```C++
+EffectiveLimits QAccelPlot::Internal::LockedRange::limits;
 ```
 
 

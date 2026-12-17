@@ -56,6 +56,7 @@
     <member refid="classQAccelPlot_1_1Axis_1a9870212f491e608639d2afa6e2ea8ee0" kind="property"><name>aspectAxis</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a8f80efdb282f31dcb438d2bc360501a1" kind="property"><name>aspectRatio</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a48b582f140367000a7e12b8f91d8ae50" kind="property"><name>interactions</name></member>
+    <member refid="classQAccelPlot_1_1Axis_1a0db3e390d6bd4549a8efd0f52a76a5cb" kind="property"><name>limits</name></member>
     <member refid="classQAccelPlot_1_1Axis_1aa9a8749c8792deb1a5bb343ba9166177" kind="friend"><name>PlotSeries</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a012cbe718a49c188951929a6aae09cfa" kind="variable"><name>viewportMin_</name></member>
     <member refid="classQAccelPlot_1_1Axis_1aa47f4dc54d2030239accd1015c71aa60" kind="variable"><name>viewportMax_</name></member>
@@ -82,6 +83,8 @@
     <member refid="classQAccelPlot_1_1Axis_1a2a4ea697b8e990fafdc49d64e4aa7ec1" kind="variable"><name>aspectAxis_</name></member>
     <member refid="classQAccelPlot_1_1Axis_1aa06f90f889e181e8932d550305a1ccfd" kind="variable"><name>aspectRatio_</name></member>
     <member refid="classQAccelPlot_1_1Axis_1af42151dffffe168a31e084cccf96e099" kind="variable"><name>interactions_</name></member>
+    <member refid="classQAccelPlot_1_1Axis_1a2bdbef2e4aa1cdbbb132758ed4799028" kind="variable"><name>limits_</name></member>
+    <member refid="classQAccelPlot_1_1Axis_1adae63ed61d22cc8a68fdc3894140c742" kind="variable"><name>limitsCheckScheduled_</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a5958ade0438ee967831eb048ceeac036" kind="variable"><name>extendWidgetForLabels_</name></member>
     <member refid="classQAccelPlot_1_1Axis_1ae1a49787707d94d4cb5497ce0e9dabf5" kind="variable"><name>clampEdgeLabels_</name></member>
     <member refid="classQAccelPlot_1_1Axis_1ab8a1514a770269981de531feec574096" kind="variable"><name>orientation_</name></member>
@@ -134,6 +137,7 @@
     <member refid="classQAccelPlot_1_1Axis_1a440ae136d01d83e9741c2198deb881bd" kind="function"><name>interactions</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a75e605ac32c6037f6204f775b11f0556" kind="function"><name>setInteractions</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a16662e326b1dd9357775b62fbcf5fb38" kind="function"><name>allows</name></member>
+    <member refid="classQAccelPlot_1_1Axis_1a2edcbb6b3b9e7d22144511c83f3544a8" kind="function"><name>limits</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a9316e91abccde24af6b84cc454850aa7" kind="function"><name>toggleLogScale</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a1a4057e12caae2776590a0ce4bc38a84" kind="function"><name>rescaleToData</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a3613ed1b3cae19f09cc42571153a751c" kind="function"><name>paint</name></member>
@@ -188,6 +192,9 @@
     <member refid="classQAccelPlot_1_1Axis_1afc375affd5d4f9f19588d63199c0bc45" kind="function"><name>connectLabel</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a47d127dfb87d7401ce91e52300d1db68" kind="function"><name>invalidateTicks</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a10f96f9133c8b465d769ed09e0c5fe30" kind="function"><name>setHovered</name></member>
+    <member refid="classQAccelPlot_1_1Axis_1a92497416d896989d0df228b5dd6bd170" kind="function"><name>attachedPlot</name></member>
+    <member refid="classQAccelPlot_1_1Axis_1a54d856acaea585efb14ce07f51b8283e" kind="function"><name>setLimitedViewportRange</name></member>
+    <member refid="classQAccelPlot_1_1Axis_1af2efc50e02dc34877c52a51ecfc799fd" kind="function"><name>scheduleLimitsCheck</name></member>
   </compound>
   <compound refid="classQAccelPlot_1_1AxisLabel" kind="class"><name>QAccelPlot::AxisLabel</name>
     <member refid="classQAccelPlot_1_1AxisLabel_1a7b865fc92932e4290befa0c0c6936470" kind="property"><name>alignment</name></member>
@@ -224,6 +231,24 @@
     <member refid="structQAccelPlot_1_1Internal_1_1AxisLabelLayoutParams_1aa992419e14fcd7f3785c7a775c2d7d6a" kind="variable"><name>padding</name></member>
     <member refid="structQAccelPlot_1_1Internal_1_1AxisLabelLayoutParams_1a8c430af9a6b07ce17021c869b4e4a2ea" kind="variable"><name>offset</name></member>
   </compound>
+  <compound refid="classQAccelPlot_1_1AxisLimits" kind="class"><name>QAccelPlot::AxisLimits</name>
+    <member refid="classQAccelPlot_1_1AxisLimits_1a16f1330c33d66e9f57d7e2304c31085c" kind="property"><name>lowerBound</name></member>
+    <member refid="classQAccelPlot_1_1AxisLimits_1af09f86b51b3017eeb031358d3f4c384e" kind="property"><name>upperBound</name></member>
+    <member refid="classQAccelPlot_1_1AxisLimits_1ac18bc20c835b18a3a4ff7cfeef9e035b" kind="variable"><name>lowerBound_</name></member>
+    <member refid="classQAccelPlot_1_1AxisLimits_1a44cefff1a082e1764149947305d5c70e" kind="variable"><name>upperBound_</name></member>
+    <member refid="classQAccelPlot_1_1AxisLimits_1a1d81dbf2eb0da7aae63683769aa87d98" kind="function"><name>AxisLimits</name></member>
+    <member refid="classQAccelPlot_1_1AxisLimits_1aaf4aeb48c1c14993d4a8645e1cbcd5e6" kind="function"><name>lowerBound</name></member>
+    <member refid="classQAccelPlot_1_1AxisLimits_1af32305379211049c840d78a9d2c2b435" kind="function"><name>setLowerBound</name></member>
+    <member refid="classQAccelPlot_1_1AxisLimits_1ac9f3429cab2269e8a6b6a7d471420cf8" kind="function"><name>resetLowerBound</name></member>
+    <member refid="classQAccelPlot_1_1AxisLimits_1ab451d3074badc6c2298d4e93a1a30915" kind="function"><name>upperBound</name></member>
+    <member refid="classQAccelPlot_1_1AxisLimits_1ad9bc139f7dd68b25335bc6632eea210f" kind="function"><name>setUpperBound</name></member>
+    <member refid="classQAccelPlot_1_1AxisLimits_1aa22d50ea473c0f5b9562b84176e2a3f3" kind="function"><name>resetUpperBound</name></member>
+    <member refid="classQAccelPlot_1_1AxisLimits_1a1e284014faccf3359e9153dd91a7f8cd" kind="function"><name>isInverted</name></member>
+    <member refid="classQAccelPlot_1_1AxisLimits_1a76a31f114dedcb48a15dac4f50f8a26e" kind="signal"><name>lowerBoundChanged</name></member>
+    <member refid="classQAccelPlot_1_1AxisLimits_1a82c51f550af6db2e5071476fcfbf9a4f" kind="signal"><name>upperBoundChanged</name></member>
+    <member refid="classQAccelPlot_1_1AxisLimits_1ae1bcd9c196fd3558e611aadd598cf878" kind="function"><name>setBound</name></member>
+    <member refid="classQAccelPlot_1_1AxisLimits_1a0932f29671d39c4f94295bb2a9da953c" kind="function"><name>warnIfInverted</name></member>
+  </compound>
   <compound refid="structQAccelPlot_1_1AxisMapping" kind="struct"><name>QAccelPlot::AxisMapping</name>
     <member refid="structQAccelPlot_1_1AxisMapping_1aba537b64d97f21dbed6234a9b62d7f74" kind="variable"><name>origin</name></member>
     <member refid="structQAccelPlot_1_1AxisMapping_1ac03253e006a9d6dc34f7ac13489988df" kind="variable"><name>span</name></member>
@@ -231,6 +256,7 @@
     <member refid="structQAccelPlot_1_1AxisMapping_1a7daaf56d1fd1324b05e107e29f2d3f76" kind="variable"><name>flipped</name></member>
     <member refid="structQAccelPlot_1_1AxisMapping_1a3d8fd5fe78168ed7d9f444ccd61ca713" kind="variable"><name>valid</name></member>
     <member refid="structQAccelPlot_1_1AxisMapping_1af8438c4c2f313f72baba0b76e08bd830" kind="function"><name>toMapped</name></member>
+    <member refid="structQAccelPlot_1_1AxisMapping_1a380c5e71c1a182833c14d39c3dd9325a" kind="function"><name>fromMapped</name></member>
     <member refid="structQAccelPlot_1_1AxisMapping_1a45fd93179ef1aca764cd7718e3e5bad8" kind="function"><name>toPixel</name></member>
     <member refid="structQAccelPlot_1_1AxisMapping_1aab608228fc6532ab17ba1039f1d62e0e" kind="function"><name>toCoord</name></member>
   </compound>
@@ -1491,6 +1517,19 @@
     <member refid="structQAccelPlot_1_1HeatmapSeries_1_1Edges_1a85ecb2014f0e1cce05db366f240521d6" kind="variable"><name>yMax</name></member>
     <member refid="structQAccelPlot_1_1HeatmapSeries_1_1Edges_1a27bd64d4b6800dafc33d7564bcc92c62" kind="function"><name>isFinite</name></member>
   </compound>
+  <compound refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits" kind="class"><name>QAccelPlot::Internal::EffectiveLimits</name>
+    <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1aa277272f88ffbaf541fc1d68013fa86a" kind="variable"><name>interval_</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a1e0f624e05de21105cfdeada6f916fda" kind="variable"><name>scale_</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1aabb12bef22e82f7d3eadc6a92de6bd2f" kind="variable"><name>pinned_</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1ad36e2c8ab7ceb1e39cb992f54acd1aa4" kind="function"><name>EffectiveLimits</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a2d2195c301c0d716c4233509d62fbdd0" kind="function"><name>EffectiveLimits</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1aa041eaf6554eeecb5b1ea098844f935f" kind="function"><name>EffectiveLimits</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a539d4f274dc328fd793cb1c251f86642" kind="function"><name>interval</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a7fe3da54fd4a354df69311a5dd6148cd" kind="function"><name>dataLength</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a2aa9a160437c31121bb6bc201c993803" kind="function"><name>limited</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a0fbb71e7edd1065dd1df59e33a430459" kind="function"><name>shiftedInside</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a41465f0be6672ed44bc4edbb3ee015b9" kind="function"><name>canLimit</name></member>
+  </compound>
   <compound refid="classQAccelPlot_1_1EnterExitTransition" kind="class"><name>QAccelPlot::EnterExitTransition</name>
     <member refid="classQAccelPlot_1_1EnterExitTransition_1a5b3ce488e4da9788e531925013c1f93f" kind="friend"><name>DrawTransition</name></member>
     <member refid="classQAccelPlot_1_1EnterExitTransition_1a79143af34b8fae700c2f6971c0533267" kind="friend"><name>GrowTransition</name></member>
@@ -2694,6 +2733,7 @@
     <member refid="structQAccelPlot_1_1Internal_1_1LockedRange_1a54eb44e69525b7269a89f34592c6df28" kind="variable"><name>range</name></member>
     <member refid="structQAccelPlot_1_1Internal_1_1LockedRange_1a5e00f3f0c263c2bb77de7e96677c4214" kind="variable"><name>length</name></member>
     <member refid="structQAccelPlot_1_1Internal_1_1LockedRange_1a5592cf5a7eb18ab753d3e2212c7c30c0" kind="variable"><name>ratio</name></member>
+    <member refid="structQAccelPlot_1_1Internal_1_1LockedRange_1a06333e0968773c6e2d556a7d4430111f" kind="variable"><name>limits</name></member>
   </compound>
   <compound refid="structQAccelPlot_1_1Internal_1_1LogGradientMapping" kind="struct"><name>QAccelPlot::Internal::LogGradientMapping</name>
     <member refid="structQAccelPlot_1_1Internal_1_1LogGradientMapping_1a34f1921ee94c074166a76c0cef0539b7" kind="variable"><name>reference</name></member>
@@ -3284,7 +3324,7 @@
     <member refid="classQAccelPlot_1_1PlotView_1af55b4f4e5675b270f27af0fabb1cf722" kind="variable"><name>series_</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1a8bfefb7834533f97ef51d33dc15e9031" kind="variable"><name>aspectLinkStatus_</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1ae388c974d4cfcc88a6f615e6b54afd3d" kind="variable"><name>settingViewportRanges_</name></member>
-    <member refid="classQAccelPlot_1_1PlotView_1ab470fe0628dcf6847c92112d263d1501" kind="variable"><name>aspectContainScheduled_</name></member>
+    <member refid="classQAccelPlot_1_1PlotView_1a56977a4855e7b6eb1755c0e1a1e8a9f2" kind="variable"><name>viewportCheckScheduled_</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1a4fe2f541edd4f282dd7ac7adbc216a4d" kind="variable"><name>pendingAspectAxes_</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1a0c4eaf9026edfbbc8fe68ac800509215" kind="function"><name>PlotView</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1aac4959fa2bce626eaed68ff06b833d80" kind="function"><name>~PlotView</name></member>
@@ -3331,7 +3371,7 @@
     <member refid="classQAccelPlot_1_1PlotView_1add050b534397472c652f56d1d7640d3b" kind="signal"><name>mouseReleased</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1a4f00ad9d26d83146e6b5528f3516e6a8" kind="signal"><name>mouseDoubleClicked</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1ab641c0fda0de53dec4f17a6499393489" kind="signal"><name>mouseMoved</name></member>
-    <member refid="classQAccelPlot_1_1PlotView_1a962e49344f3b0e168ab9fa63bdba84f7" kind="function"><name>isAxisRegistered</name></member>
+    <member refid="classQAccelPlot_1_1PlotView_1a4174f97e69579e95234fbd9cd3e17f23" kind="function"><name>isAxisRegistered</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1ac8ba4ebebbb1cdd0411b2bd5f2a149c2" kind="function"><name>emitMouseMoved</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1a0465e9176f7625d0ec8829b790eac406" kind="function"><name>tryForwardKeyEventToAxis</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1a56d7ec9eabb6628318ceeeecb4c2c349" kind="function"><name>tryZoomAxisAtPosition</name></member>
@@ -3341,7 +3381,6 @@
     <member refid="classQAccelPlot_1_1PlotView_1a49bebf527d09f816faf88eb44e3cbd2b" kind="function"><name>axisDestroyed</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1a901f244781077e9e0f4335742ec6799b" kind="function"><name>connectAxis</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1ac5d7144868e9e5f838d8c8d1b31a97f0" kind="function"><name>disconnectAxis</name></member>
-    <member refid="classQAccelPlot_1_1PlotView_1a719adc0849c74f5885f009bb9b7fe667" kind="function"><name>panAxis</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1af44a4ba96f44b512a13e7f23f3f595b2" kind="function"><name>attachedAxes</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1abf63e95eccff0db2f00b4f550b2d0f6b" kind="function"><name>updateRectangleSelection</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1a38518078e225025577997337a85c2844" kind="function"><name>showRectangleSelection</name></member>
@@ -3350,7 +3389,7 @@
     <member refid="classQAccelPlot_1_1PlotView_1a19d82dd4f05946f306f2fe20bc141006" kind="function"><name>refreshAspectLocks</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1a6b9e97563d010c673d81dc03791b06ae" kind="function"><name>setViewportRanges</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1a4d504c9af9fc966c027396435ae1238d" kind="function"><name>rescaleAxes</name></member>
-    <member refid="classQAccelPlot_1_1PlotView_1a335b1e12145f9f3dbcb39772bdb8a165" kind="function"><name>axisRangeChanged</name></member>
+    <member refid="classQAccelPlot_1_1PlotView_1a1489dfe5f823e8fbdb2058330894d82f" kind="function"><name>scheduleViewportCheck</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1a46dc0e6eac95e7c664eb8ccbe79405d4" kind="function"><name>plotLength</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1a3e5b0e06b0c1c7059a5ee6001051c92b" kind="function"><name>pointer</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1a79ee6f1a5a8f446af29ea7a770ec0cdf" kind="function"><name>registerSeries</name></member>
@@ -4493,12 +4532,14 @@
     <member refid="AspectLock_8hpp_1a951fd0b2a314588e3f4da01836f38234" kind="function"><name>aspectLockGroupOf</name></member>
     <member refid="AspectLock_8hpp_1ac9911e98f8d1ccb214c31be429a146fb" kind="function"><name>containLockedRanges</name></member>
     <member refid="DataFitRange_8hpp_1a843d7ee853096124e892f4ad088cdf11" kind="function"><name>dataFitRange</name></member>
+    <member refid="EffectiveLimits_8hpp_1a818113e6061fc4813d7442ffc4cbfc59" kind="function"><name>areInvertedBounds</name></member>
     <member refid="GlowStyle_8hpp_1a1e767da3cf8613f45a437be4aeb2e078" kind="function"><name>compareGlowStyles</name></member>
     <member refid="Hover_8hpp_1acf39ede3e754279fa4d5e9922fe5276f" kind="function"><name>hoverAllowedByEnvironment</name></member>
     <member refid="ItemFade_8hpp_1a82f8e67f1c7ec939587d6109a23029ee" kind="function"><name>compactedFadeGroup</name></member>
     <member refid="ItemFade_8hpp_1a6b4ef62618706e8707f5f152a0c43131" kind="function"><name>compareItemFades</name></member>
     <member refid="ItemFade_8hpp_1a41951954e524ec178fa5f630b85f904f" kind="function"><name>compareItemTrails</name></member>
     <member refid="MaxTextureSize_8hpp_1aa6ae5dce39f0d0f413c54cf6cf325998" kind="function"><name>maxTextureSize</name></member>
+    <member refid="QueuedOnce_8hpp_1a1476548af7d286ad1a001cfcb52644bc" kind="function"><name>invokeQueuedOnce</name></member>
     <member refid="DataTextureLayout_8hpp_1abd7746c889e72f64bdc8fc77bb61c070" kind="function"><name>dataTextureWidth</name></member>
     <member refid="DataTextureLayout_8hpp_1a4b2a95b9f5f79aa3c00baeb96ffd4017" kind="function"><name>dataTextureHeight</name></member>
     <member refid="DataTextureLayout_8hpp_1aba8c16cdfb80c63b20f2e08de96d0fbf" kind="function"><name>dataTextureItemCapacity</name></member>
@@ -4609,6 +4650,8 @@
   </compound>
   <compound refid="AxisLabel_8hpp" kind="file"><name>AxisLabel.hpp</name>
   </compound>
+  <compound refid="AxisLimits_8hpp" kind="file"><name>AxisLimits.hpp</name>
+  </compound>
   <compound refid="AxisMapping_8hpp" kind="file"><name>AxisMapping.hpp</name>
   </compound>
   <compound refid="AxisTicker_8hpp" kind="file"><name>AxisTicker.hpp</name>
@@ -4705,6 +4748,8 @@
   </compound>
   <compound refid="DataFitRange_8hpp" kind="file"><name>DataFitRange.hpp</name>
   </compound>
+  <compound refid="EffectiveLimits_8hpp" kind="file"><name>EffectiveLimits.hpp</name>
+  </compound>
   <compound refid="GlowStyle_8hpp" kind="file"><name>GlowStyle.hpp</name>
   </compound>
   <compound refid="Hover_8hpp" kind="file"><name>Hover.hpp</name>
@@ -4718,6 +4763,8 @@
   <compound refid="OutlinedRectangle_8hpp" kind="file"><name>OutlinedRectangle.hpp</name>
   </compound>
   <compound refid="PointerTracker_8hpp" kind="file"><name>PointerTracker.hpp</name>
+  </compound>
+  <compound refid="QueuedOnce_8hpp" kind="file"><name>QueuedOnce.hpp</name>
   </compound>
   <compound refid="RectangleZoomOverlay_8hpp" kind="file"><name>RectangleZoomOverlay.hpp</name>
   </compound>

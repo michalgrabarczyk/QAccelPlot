@@ -1,0 +1,227 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classQAccelPlot_1_1Internal_1_1EffectiveLimits" kind="class" language="C++" prot="public">
+    <compoundname>QAccelPlot::Internal::EffectiveLimits</compoundname>
+    <includes local="no">EffectiveLimits.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1aa277272f88ffbaf541fc1d68013fa86a" prot="private" static="no" mutable="no">
+        <type><ref refid="structQAccelPlot_1_1Range" kindref="compound">Range</ref></type>
+        <definition>Range QAccelPlot::Internal::EffectiveLimits::interval_</definition>
+        <argsstring></argsstring>
+        <name>interval_</name>
+        <qualifiedname>QAccelPlot::Internal::EffectiveLimits::interval_</qualifiedname>
+        <initializer>{std::numeric_limits&lt;double&gt;::quiet_NaN(), std::numeric_limits&lt;double&gt;::quiet_NaN()}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" line="59" column="11" bodyfile="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" bodystart="59" bodyend="59"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a1e0f624e05de21105cfdeada6f916fda" prot="private" static="no" mutable="no">
+        <type><ref refid="structQAccelPlot_1_1AxisMapping" kindref="compound">AxisMapping</ref></type>
+        <definition>AxisMapping QAccelPlot::Internal::EffectiveLimits::scale_</definition>
+        <argsstring></argsstring>
+        <name>scale_</name>
+        <qualifiedname>QAccelPlot::Internal::EffectiveLimits::scale_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" line="61" column="17" bodyfile="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" bodystart="61" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1aabb12bef22e82f7d3eadc6a92de6bd2f" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool QAccelPlot::Internal::EffectiveLimits::pinned_</definition>
+        <argsstring></argsstring>
+        <name>pinned_</name>
+        <qualifiedname>QAccelPlot::Internal::EffectiveLimits::pinned_</qualifiedname>
+        <initializer>{false}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" line="62" column="10" bodyfile="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" bodystart="62" bodyend="62"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1ad36e2c8ab7ceb1e39cb992f54acd1aa4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>QAccelPlot::Internal::EffectiveLimits::EffectiveLimits</definition>
+        <argsstring>()=default</argsstring>
+        <name>EffectiveLimits</name>
+        <qualifiedname>QAccelPlot::Internal::EffectiveLimits::EffectiveLimits</qualifiedname>
+        <briefdescription>
+<para>Constructs limits that leave every viewport range unchanged. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" line="31" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a2d2195c301c0d716c4233509d62fbdd0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>QAccelPlot::Internal::EffectiveLimits::EffectiveLimits</definition>
+        <argsstring>(double lowerBound, double upperBound, bool logScale)</argsstring>
+        <name>EffectiveLimits</name>
+        <qualifiedname>QAccelPlot::Internal::EffectiveLimits::EffectiveLimits</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>lowerBound</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>upperBound</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>logScale</declname>
+        </param>
+        <briefdescription>
+<para>Resolves the bounds <emphasis>lowerBound</emphasis> and <emphasis>upperBound</emphasis> of an axis with <emphasis>logScale</emphasis>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" line="33" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1aa041eaf6554eeecb5b1ea098844f935f" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>QAccelPlot::Internal::EffectiveLimits::EffectiveLimits</definition>
+        <argsstring>(const Axis *axis)</argsstring>
+        <name>EffectiveLimits</name>
+        <qualifiedname>QAccelPlot::Internal::EffectiveLimits::EffectiveLimits</qualifiedname>
+        <param>
+          <type>const <ref refid="classQAccelPlot_1_1Axis" kindref="compound">Axis</ref> *</type>
+          <declname>axis</declname>
+        </param>
+        <briefdescription>
+<para>Resolves the <computeroutput>limits</computeroutput> of <emphasis>axis</emphasis> for its scale. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" line="35" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a539d4f274dc328fd793cb1c251f86642" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structQAccelPlot_1_1Range" kindref="compound">Range</ref></type>
+        <definition>Range QAccelPlot::Internal::EffectiveLimits::interval</definition>
+        <argsstring>() const</argsstring>
+        <name>interval</name>
+        <qualifiedname>QAccelPlot::Internal::EffectiveLimits::interval</qualifiedname>
+        <briefdescription>
+<para>Returns the interval the viewport range must stay inside, never reversed; a NaN end is unlimited. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Equal bounds give the range the viewport range is pinned to. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" line="40" column="12"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a7fe3da54fd4a354df69311a5dd6148cd" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>double</type>
+        <definition>double QAccelPlot::Internal::EffectiveLimits::dataLength</definition>
+        <argsstring>() const</argsstring>
+        <name>dataLength</name>
+        <qualifiedname>QAccelPlot::Internal::EffectiveLimits::dataLength</qualifiedname>
+        <briefdescription>
+<para>Returns how many data units <computeroutput><ref refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a539d4f274dc328fd793cb1c251f86642" kindref="member">interval()</ref></computeroutput> spans, or infinity when an end is unlimited. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" line="42" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a2aa9a160437c31121bb6bc201c993803" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structQAccelPlot_1_1Range" kindref="compound">Range</ref></type>
+        <definition>Range QAccelPlot::Internal::EffectiveLimits::limited</definition>
+        <argsstring>(const Range &amp;viewport) const</argsstring>
+        <name>limited</name>
+        <qualifiedname>QAccelPlot::Internal::EffectiveLimits::limited</qualifiedname>
+        <param>
+          <type>const <ref refid="structQAccelPlot_1_1Range" kindref="compound">Range</ref> &amp;</type>
+          <declname>viewport</declname>
+        </param>
+        <briefdescription>
+<para>Returns <emphasis>viewport</emphasis> kept inside the limits, pinned to <computeroutput><ref refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a539d4f274dc328fd793cb1c251f86642" kindref="member">interval()</ref></computeroutput> by equal bounds. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Otherwise as <computeroutput><ref refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a0fbb71e7edd1065dd1df59e33a430459" kindref="member">shiftedInside()</ref></computeroutput>. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" line="47" column="12"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a0fbb71e7edd1065dd1df59e33a430459" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structQAccelPlot_1_1Range" kindref="compound">Range</ref></type>
+        <definition>Range QAccelPlot::Internal::EffectiveLimits::shiftedInside</definition>
+        <argsstring>(const Range &amp;viewport) const</argsstring>
+        <name>shiftedInside</name>
+        <qualifiedname>QAccelPlot::Internal::EffectiveLimits::shiftedInside</qualifiedname>
+        <param>
+          <type>const <ref refid="structQAccelPlot_1_1Range" kindref="compound">Range</ref> &amp;</type>
+          <declname>viewport</declname>
+        </param>
+        <briefdescription>
+<para>Returns <emphasis>viewport</emphasis> kept inside <computeroutput><ref refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a539d4f274dc328fd793cb1c251f86642" kindref="member">interval()</ref></computeroutput>, which equal bounds don&apos;t pin it to. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>A viewport range whose span fits within the interval keeps its span and is shifted inside it; one whose span exceeds the interval becomes the interval. Spans are measured in <computeroutput>log10</computeroutput> space on a log scale. A viewport range that is not finite or, on a log scale, not positive is unchanged. Keeps the direction of a reversed range. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" line="53" column="12"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a41465f0be6672ed44bc4edbb3ee015b9" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool QAccelPlot::Internal::EffectiveLimits::canLimit</definition>
+        <argsstring>(const Range &amp;viewport) const</argsstring>
+        <name>canLimit</name>
+        <qualifiedname>QAccelPlot::Internal::EffectiveLimits::canLimit</qualifiedname>
+        <param>
+          <type>const <ref refid="structQAccelPlot_1_1Range" kindref="compound">Range</ref> &amp;</type>
+          <declname>viewport</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" line="57" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>The limits of an axis as they act on its viewport range, resolved once from the bounds and the scale. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>A bound is ineffective while it is unset (NaN) or, on a log scale, at or below zero. Inverted bounds (see <computeroutput>areInvertedBounds()</computeroutput>) make both ineffective. Equal bounds pin the viewport range to the range <computeroutput>dataFitRange()</computeroutput> fits to that value. </para>
+    </detaileddescription>
+    <location file="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" line="28" column="1" bodyfile="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" bodystart="28" bodyend="63"/>
+    <listofallmembers>
+      <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a41465f0be6672ed44bc4edbb3ee015b9" prot="private" virt="non-virtual"><scope>QAccelPlot::Internal::EffectiveLimits</scope><name>canLimit</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a7fe3da54fd4a354df69311a5dd6148cd" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::EffectiveLimits</scope><name>dataLength</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1ad36e2c8ab7ceb1e39cb992f54acd1aa4" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::EffectiveLimits</scope><name>EffectiveLimits</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a2d2195c301c0d716c4233509d62fbdd0" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::EffectiveLimits</scope><name>EffectiveLimits</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1aa041eaf6554eeecb5b1ea098844f935f" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::EffectiveLimits</scope><name>EffectiveLimits</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a539d4f274dc328fd793cb1c251f86642" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::EffectiveLimits</scope><name>interval</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1aa277272f88ffbaf541fc1d68013fa86a" prot="private" virt="non-virtual"><scope>QAccelPlot::Internal::EffectiveLimits</scope><name>interval_</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a2aa9a160437c31121bb6bc201c993803" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::EffectiveLimits</scope><name>limited</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1aabb12bef22e82f7d3eadc6a92de6bd2f" prot="private" virt="non-virtual"><scope>QAccelPlot::Internal::EffectiveLimits</scope><name>pinned_</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a1e0f624e05de21105cfdeada6f916fda" prot="private" virt="non-virtual"><scope>QAccelPlot::Internal::EffectiveLimits</scope><name>scale_</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a0fbb71e7edd1065dd1df59e33a430459" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::EffectiveLimits</scope><name>shiftedInside</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

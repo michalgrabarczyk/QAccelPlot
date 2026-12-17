@@ -458,6 +458,8 @@
       
         
       
+        
+      
     
     
     
@@ -758,6 +760,34 @@
     
   
     Aspect ratio lock
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../axis-limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Axis limits
   
 
     
@@ -1744,6 +1774,8 @@ axis's viewport range. It takes <code>Interaction</code> flags and defaults to
 <li>Setting ranges from code ignores the flags: <code>viewportMin</code>, <code>viewportMax</code>,
   <code>setViewportRange()</code>, <code>rescaleToData()</code>, <code>rescaleAllAxes()</code>, <code>autoRescale</code>,
   and the aspect lock's widening change every axis.</li>
+<li>The flags don't affect <a href="../axis-limits/">axis limits</a>: every change of a
+  viewport range stays inside its axis' limits.</li>
 <li><code>ColorBar.interactions</code> takes the same flags but defaults to
   <code>Interaction.None</code>; see <a href="../point-clouds/#show-a-color-bar">Show a color bar</a>.</li>
 </ul>

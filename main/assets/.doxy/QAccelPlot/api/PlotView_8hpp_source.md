@@ -151,7 +151,7 @@ private:
     friend class PlotInspector;
 
     enum class DragMode { Idle, Pan, RectangleZoom };
-    bool isAxisRegistered(Axis* axis) const;
+    bool isAxisRegistered(const Axis* axis) const;
     static void appendExtraAxis(QQmlListProperty<Axis>* list, Axis* axis);
     static qsizetype extraAxisCount(QQmlListProperty<Axis>* list);
     static Axis* extraAxis(QQmlListProperty<Axis>* list, qsizetype index);
@@ -168,7 +168,6 @@ private:
     void axisDestroyed(QObject* object);
     void connectAxis(Axis* axis, Axis::Side side);
     void disconnectAxis(Axis* axis);
-    void panAxis(Axis* axis, qreal delta, qreal length);
     QList<Axis*> attachedAxes() const;
     void updateRectangleSelection(const QPointF& pos);
     void showRectangleSelection(Qt::Orientations zoom);
@@ -176,15 +175,17 @@ private:
     void layoutAxes();
     // Checks every aspect lock again, warns once about each newly rejected link, and applies contain.
     void refreshAspectLocks();
-    // Sets each requested viewport range, widened by the contain policy of its locked group, and every other range
-    // contain widens; each axis gets at most one setViewportRange(). Gestures, rectangle zoom, and rescaling pass
-    // all their ranges in one call, so that contain sees them together.
+    // Sets each requested viewport range, fitted by the contain policy of its locked group inside the limits of the
+    // group's axes or kept inside the limits of an unlocked axis, and every other range contain changes; each axis
+    // gets at most one setViewportRange().
+    // Gestures, rectangle zoom, and rescaling pass all their ranges in one call, so that contain sees them together.
     void setViewportRanges(const QList<Internal::ViewportRequest>& requests);
     // Fits axes to their data in one setViewportRanges() call; an axis without data keeps its viewport.
     void rescaleAxes(const QList<Axis*>& axes);
-    // Applies contain once control returns to the event loop after a viewport range changed outside
-    // setViewportRanges(), so that following changes of the other bound or of other axes are seen with it.
-    void axisRangeChanged();
+    // Applies the limits and contain to every attached axis once control returns to the event loop after a viewport
+    // range changed outside setViewportRanges() or a bound of the limits changed, so that following changes of the
+    // other bound or of other axes are seen with it.
+    void scheduleViewportCheck();
     // Returns the pixel length of the plot area along \a axis.
     qreal plotLength(const Axis* axis) const;
     // Returns the pointer over the plot, for PlotInspector.
@@ -228,8 +229,8 @@ private:
     QHash<const Axis*, Internal::AspectLinkStatus> aspectLinkStatus_;
     // True while setViewportRanges() sets the ranges, so that their rangeChanged() does not apply contain again.
     bool settingViewportRanges_{false};
-    // True while a contain queued by axisRangeChanged() waits for the event loop.
-    bool aspectContainScheduled_{false};
+    // True while a check queued by scheduleViewportCheck() waits for the event loop.
+    bool viewportCheckScheduled_{false};
     // The aspectAxis of each pending link, watched so that the link is checked again once the axis is attached.
     QList<QPointer<Axis>> pendingAspectAxes_;
 };

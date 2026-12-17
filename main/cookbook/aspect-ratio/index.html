@@ -16,7 +16,7 @@
         <link rel="prev" href="../multiple-axes/">
       
       
-        <link rel="next" href="../styling/">
+        <link rel="next" href="../axis-limits/">
       
       
         
@@ -458,6 +458,8 @@
       
         
       
+        
+      
     
     
     
@@ -755,6 +757,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../axis-limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Axis limits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -1628,7 +1658,10 @@ circle while zooming. Lock the y axis to the x axis with
 <p>The plot keeps the ratio by widening, never shrinking (<em>contain</em>): whenever
 the plot area's shape and the viewport ranges stop matching, it widens
 whichever range is too short around its center. Everything requested stays
-visible, and the plot area keeps filling the item. Contain runs after:</p>
+visible, and the plot area keeps filling the item. The exception is
+<a href="../axis-limits/#with-the-aspect-ratio-lock">axis limits</a>: with limits, the
+locked group fits inside them, and its ranges shrink only where the limits
+require it. Contain runs after:</p>
 <ul>
 <li>a resize of the plot area;</li>
 <li>a viewport range set from code; ranges declared in any order give the same
@@ -1639,9 +1672,9 @@ visible, and the plot area keeps filling the item. Contain runs after:</p>
   widened to fit, so all of it stays visible;</li>
 <li>a rescale to the data, by <code>rescaleToData()</code>, <code>rescaleAllAxes()</code>, a
   double-click, or <code>autoRescale</code> on either axis;</li>
-<li>a change of <code>aspectAxis</code> or <code>aspectRatio</code>.</li>
+<li>a change of <code>aspectAxis</code>, <code>aspectRatio</code>, or a bound of <code>limits</code>.</li>
 </ul>
-<p>Because contain only widens, narrowing one axis from code can be undone when
+<p>Because contain only widens outside the limits, narrowing one axis from code can be undone when
 the other axis is the wider one. To zoom from code, set both ranges.</p>
 <h2 id="gestures">Gestures<a class="headerlink" href="#gestures" title="Permanent link">&para;</a></h2>
 <ul>
@@ -1716,13 +1749,13 @@ both axes are linear.</p>
         
         
           
-          <a href="../styling/" class="md-footer__link md-footer__link--next" aria-label="Next: Styling and transitions">
+          <a href="../axis-limits/" class="md-footer__link md-footer__link--next" aria-label="Next: Axis limits">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Styling and transitions
+                Axis limits
               </div>
             </div>
             <div class="md-footer__button md-icon">

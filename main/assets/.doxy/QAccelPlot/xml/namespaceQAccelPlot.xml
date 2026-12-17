@@ -5,6 +5,7 @@
     <innerclass refid="classQAccelPlot_1_1DataAnchor" prot="public">QAccelPlot::DataAnchor</innerclass>
     <innerclass refid="classQAccelPlot_1_1Axis" prot="public">QAccelPlot::Axis</innerclass>
     <innerclass refid="classQAccelPlot_1_1AxisLabel" prot="public">QAccelPlot::AxisLabel</innerclass>
+    <innerclass refid="classQAccelPlot_1_1AxisLimits" prot="public">QAccelPlot::AxisLimits</innerclass>
     <innerclass refid="structQAccelPlot_1_1AxisMapping" prot="public">QAccelPlot::AxisMapping</innerclass>
     <innerclass refid="classQAccelPlot_1_1AxisTicker" prot="public">QAccelPlot::AxisTicker</innerclass>
     <innerclass refid="classQAccelPlot_1_1AxisTickPainter" prot="public">QAccelPlot::AxisTickPainter</innerclass>

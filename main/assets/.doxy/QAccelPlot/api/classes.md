@@ -14,6 +14,8 @@
 ([**QAccelPlot**](namespaceQAccelPlot.md))
 * [**AxisLabelLayoutParams**](structQAccelPlot_1_1Internal_1_1AxisLabelLayoutParams.md)
 ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
+* [**AxisLimits**](classQAccelPlot_1_1AxisLimits.md)
+([**QAccelPlot**](namespaceQAccelPlot.md))
 * [**AxisMapping**](structQAccelPlot_1_1AxisMapping.md)
 ([**QAccelPlot**](namespaceQAccelPlot.md))
 * [**AxisTick**](structQAccelPlot_1_1AxisTick.md)
@@ -134,6 +136,8 @@
 ## e
 
 * [**Edges**](structQAccelPlot_1_1HeatmapSeries_1_1Edges.md)
+* [**EffectiveLimits**](classQAccelPlot_1_1Internal_1_1EffectiveLimits.md)
+([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * [**EnterExitTransition**](classQAccelPlot_1_1EnterExitTransition.md)
 ([**QAccelPlot**](namespaceQAccelPlot.md))
 * [**Entry**](structQAccelPlot_1_1Internal_1_1CategoryTable_1_1Entry.md)

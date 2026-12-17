@@ -49,6 +49,7 @@
 | class | [**CategoryTable**](classQAccelPlot_1_1Internal_1_1CategoryTable.md) <br>_A snapshot of the categories of a series, looked up by value or name._  |
 | class | [**CellValues**](classQAccelPlot_1_1Internal_1_1CellValues.md) <br>_Cell values stored as floats or as doubles._  |
 | struct | [**DataTextureUploadTotals**](structQAccelPlot_1_1Internal_1_1DataTextureUploadTotals.md) <br>_How many data textures were uploaded since the last reset, and how many bytes they held._  |
+| class | [**EffectiveLimits**](classQAccelPlot_1_1Internal_1_1EffectiveLimits.md) <br>_The limits of an axis as they act on its viewport range, resolved once from the bounds and the scale._  |
 | class | [**FrontStarts**](classQAccelPlot_1_1Internal_1_1FrontStarts.md) <br>_When an eased reveal front reaches each share of the items._  |
 | struct | [**GlowStyle**](structQAccelPlot_1_1Internal_1_1GlowStyle.md) <br>_How the shaders draw a_ `Glow` _halo; see shaders/glow.glsl._ |
 | struct | [**GlowUniforms**](structQAccelPlot_1_1Internal_1_1GlowUniforms.md) <br>_The std140 uniform members of a_ `Glow` _halo,_`glowColor` _and_`glowParams` _, at a 16-byte aligned offset._ |
@@ -148,6 +149,7 @@
 | Type | Name |
 | ---: | :--- |
 |  void | [**allocateRecordVertices**](#function-allocaterecordvertices) (QSGGeometryNode & node, const [**RecordFrame**](structQAccelPlot_1_1Internal_1_1RecordFrame.md) & frame) <br>_Sizes the vertex buffer of_ _node_ _for_`reservedRecordCount()` _records of__frame_ _._ |
+|  bool | [**areInvertedBounds**](#function-areinvertedbounds) (double lowerBound, double upperBound) <br>_Returns whether_ _lowerBound_ _is above__upperBound_ _, which makes both bounds of limits ineffective._ |
 |  AspectLinkStatus | [**aspectLinkStatus**](#function-aspectlinkstatus) (const [**Axis**](classQAccelPlot_1_1Axis.md) \* axis, const QList&lt; [**Axis**](classQAccelPlot_1_1Axis.md) \* &gt; & attached) <br>_Returns the status of the link from_ _axis_ _to its_`aspectAxis` _among the axes__attached_ _to one plot._ |
 |  const char \* | [**aspectLinkWarning**](#function-aspectlinkwarning) (AspectLinkStatus status) <br>_Returns the warning that explains a rejected_ _status_ _, or_`nullptr` _when__status_ _warns about nothing._ |
 |  [**AspectLockGroup**](structQAccelPlot_1_1Internal_1_1AspectLockGroup.md) | [**aspectLockGroupOf**](#function-aspectlockgroupof) (const QList&lt; [**Axis**](classQAccelPlot_1_1Axis.md) \* &gt; & attached, [**Axis**](classQAccelPlot_1_1Axis.md) \* axis) <br>_Returns the locked group among the axes_ _attached_ _to one plot that__axis_ _anchors or belongs to._ |
@@ -178,6 +180,7 @@
 |  QByteArray | [**imageFormatForPath**](#function-imageformatforpath) (const QString & path) <br>_Returns the lowercase_ `QImageWriter` _format for__path's_ _suffix, or an empty array when none can write it._ |
 |  std::vector&lt; double &gt; | [**interleave**](#function-interleave) (std::initializer\_list&lt; std::reference\_wrapper&lt; const QList&lt; qreal &gt; &gt; &gt; columns) <br>_Interleaves the first values of_ _columns_ _, as many as the shortest column holds, into data points of one value per column._ |
 |  std::vector&lt; double &gt; | [**interleave**](#function-interleave) (std::initializer\_list&lt; std::reference\_wrapper&lt; const std::vector&lt; double &gt; &gt; &gt; columns) <br>`std::vector` _overload of_`interleave` _(__columns_ _)._ |
+|  void | [**invokeQueuedOnce**](#function-invokequeuedonce) (QObject \* context, bool & queued, Function function) <br>_Calls_ _function_ _once control returns to the event loop of__context_ _, unless a call is already queued._ |
 |  [**ItemOpacityUniforms**](structQAccelPlot_1_1Internal_1_1ItemOpacityUniforms.md) | [**itemOpacityUniforms**](#function-itemopacityuniforms) (const [**ItemFade**](structQAccelPlot_1_1Internal_1_1ItemFade.md) & fade, const [**ItemTrail**](structQAccelPlot_1_1Internal_1_1ItemTrail.md) & trail) <br>_Returns the uniforms that fade the items of_ _fade_ _and__trail_ _._ |
 |  [**ItemTiming**](structQAccelPlot_1_1Internal_1_1ItemTiming.md) | [**itemTiming**](#function-itemtiming) (const [**TransitionStep**](structQAccelPlot_1_1Internal_1_1TransitionStep.md) & step, int itemCount) <br>_Returns the timing of a group of_ _itemCount_ _items under__step_ _._ |
 |  bool | [**keptItemsChanged**](#function-keptitemschanged) (const [**TransitionItems**](structQAccelPlot_1_1Internal_1_1TransitionItems.md) & from, const [**TransitionItems**](structQAccelPlot_1_1Internal_1_1TransitionItems.md) & to, int stride) <br>_Returns_ `true` _when an item below both counts of__from_ _and__to_ _,__stride_ _values each, changes._ |
@@ -486,6 +489,28 @@ void QAccelPlot::Internal::allocateRecordVertices (
 
 
 
+### function areInvertedBounds {#function-areinvertedbounds}
+
+_Returns whether_ _lowerBound_ _is above__upperBound_ _, which makes both bounds of limits ineffective._
+```C++
+bool QAccelPlot::Internal::areInvertedBounds (
+    double lowerBound,
+    double upperBound
+) 
+```
+
+
+
+A NaN bound never inverts the limits, and nearly equal bounds pin the viewport range instead. 
+
+
+        
+
+<hr>
+
+
+
+
 ### function aspectLinkStatus {#function-aspectlinkstatus}
 
 _Returns the status of the link from_ _axis_ _to its_`aspectAxis` _among the axes__attached_ _to one plot._
@@ -709,7 +734,7 @@ Range QAccelPlot::Internal::containLockedRanges (
 
 
 
-Widens the shorter of each member's and the _anchor's_ ranges around its center until every member in _members_ has its `ratio` to the anchor, and never shrinks a range. Updates _members_ in place and returns the anchor's range. Keeps the direction of reversed ranges. Leaves every range alone when one is not finite. 
+Widens the shorter of each member's and the _anchor's_ ranges around its center until every member in _members_ has its `ratio` to the anchor. The limits win: when the widened ranges don't fit inside every range's `limits`, all of them shrink around their centers to the largest ranges with the ratios that fit, so the first range to span its limits stops the group. Each range is then shifted inside its limits, keeping its span. Without limits, no range shrinks. Updates _members_ in place and returns the anchor's range. Keeps the direction of reversed ranges. When a range or pixel length is not usable, only shifts each range inside its limits. 
 
 
         
@@ -1050,6 +1075,30 @@ std::vector< double > QAccelPlot::Internal::interleave (
 
 
 
+
+<hr>
+
+
+
+
+### function invokeQueuedOnce {#function-invokequeuedonce}
+
+_Calls_ _function_ _once control returns to the event loop of__context_ _, unless a call is already queued._
+```C++
+template<typename Function>
+void QAccelPlot::Internal::invokeQueuedOnce (
+    QObject * context,
+    bool & queued,
+    Function function
+) 
+```
+
+
+
+_queued_ is true while a call waits; it is cleared before _function_ runs, so _function_ may queue the next call. _queued_ must live as long as _context_, such as a member of it. The call is dropped when _context_ is destroyed first. 
+
+
+        
 
 <hr>
 
