@@ -120,9 +120,9 @@ public:
     /// \brief Rescales all attached axes to their data, as \c Axis::rescaleToData() does, regardless of their
     /// \c interactions.
     ///
-    /// Fits every axis first, keeping it inside its \c limits, then widens the ranges of aspect-locked axes until the
-    /// ratio holds, as far as their \c limits allow (see \c Axis::aspectAxis), so each viewport range is updated
-    /// once.
+    /// Fits every axis to its data. An axis without an aspect lock is then kept inside its \c limits. The ranges of an
+    /// aspect-locked group are widened until the ratio holds and fitted inside the \c limits of its axes in the same
+    /// step (see \c Axis::aspectAxis). Each viewport range is updated once.
     Q_INVOKABLE void rescaleAllAxes();
 
     /// \brief Returns the primary horizontal axis.
