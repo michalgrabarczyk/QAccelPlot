@@ -5,10 +5,12 @@
 qaccelplot_add_example(Performance
     SOURCES
         src/BarSeriesFeed.cpp
+        src/BenchmarkReport.cpp
         src/DataDeliveryMetrics.cpp
         src/DatasetParts.cpp
         src/DisplayController.cpp
         src/DisplayOptions.cpp
+        src/FrameMetricsRecorder.cpp
         src/GalaxyGenerator.cpp
         src/HeatmapSeriesFeed.cpp
         src/Ingestion.cpp

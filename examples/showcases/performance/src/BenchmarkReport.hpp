@@ -1,0 +1,48 @@
+//
+// SPDX-FileCopyrightText: 2026 Michal Grabarczyk
+// SPDX-License-Identifier: MIT
+//
+#pragma once
+
+#include "FrameMetricsRecorder.hpp"
+
+#include <QJsonObject>
+#include <QString>
+
+#include <cstdint>
+#include <vector>
+
+namespace QAccelPlotExample {
+
+/// \brief The settings and environment of one benchmark run.
+struct BenchmarkRun {
+    /// \brief Object name of the page, such as \c lineCurve.
+    QString page;
+    /// \brief Records per series.
+    std::int64_t recordCount{0};
+    /// \brief Number of series on the page.
+    int seriesCount{0};
+    /// \brief Name of the ingestion API, such as \c postDataF.
+    QString ingestion;
+    /// \brief Whether presents waited for vsync.
+    bool vsync{true};
+    /// \brief Seconds run before the first recorded snapshot.
+    double warmUpSeconds{0.0};
+    /// \brief Seconds recorded.
+    double runSeconds{0.0};
+    /// \brief Qt version the lab runs with.
+    QString qtVersion;
+    /// \brief Graphics API of the scene graph, such as \c d3d11.
+    QString graphicsBackend;
+    /// \brief Refresh rate of the window's screen.
+    double refreshRateHz{0.0};
+};
+
+/// \brief Returns the JSON report of \a run with its per-second \a snapshots and a summary of the whole run.
+///
+/// The report holds \c settings, \c qtVersion, \c graphicsBackend, \c refreshRateHz, \c summary,
+/// and \c snapshots. The summary and each snapshot carry the same metric keys. Durations are in
+/// milliseconds with an \c Ms suffix, and a metric without samples is \c null.
+[[nodiscard]] QJsonObject buildBenchmarkReport(const BenchmarkRun& run, const std::vector<FrameMetricsRecorder::Snapshot>& snapshots);
+
+} // namespace QAccelPlotExample

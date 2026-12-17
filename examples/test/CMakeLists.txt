@@ -60,6 +60,16 @@ target_include_directories(tst_display_options PRIVATE
     "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src"
 )
 
+add_qaccelplot_standalone_test(tst_frame_metrics_recorder
+    examples
+    tst_frame_metrics_recorder.cpp
+    "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src/BenchmarkReport.cpp"
+    "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src/FrameMetricsRecorder.cpp"
+)
+target_include_directories(tst_frame_metrics_recorder PRIVATE
+    "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src"
+)
+
 # ── Visual tests (screenshot capture + validation) ────────────────────────────
 if(QACCELPLOT_BUILD_VISUAL_TESTS)
     # Scenario names are described in cmake/QAccelPlotTestHelpers.cmake.
