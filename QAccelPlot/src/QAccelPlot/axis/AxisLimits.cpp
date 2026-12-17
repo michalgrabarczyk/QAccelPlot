@@ -5,6 +5,7 @@
 #include "QAccelPlot/axis/AxisLimits.hpp"
 #include "QAccelPlot/MathUtils.hpp"
 #include "QAccelPlot/QAccelPlotLogging.hpp"
+#include "QAccelPlot/internal/EffectiveLimits.hpp"
 
 #include <cmath>
 #include <limits>
@@ -64,8 +65,7 @@ void AxisLimits::resetUpperBound()
 
 bool AxisLimits::isInverted() const
 {
-    // NaN fails the comparison, so an unset bound never inverts the limits.
-    return lowerBound_ > upperBound_ && !nearlyEqual(lowerBound_, upperBound_);
+    return Internal::areInvertedBounds(lowerBound_, upperBound_);
 }
 
 bool AxisLimits::setBound(qreal& bound, const qreal value, const char* name)

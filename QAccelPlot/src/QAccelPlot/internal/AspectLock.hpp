@@ -5,12 +5,11 @@
 #pragma once
 
 #include "QAccelPlot/Range.hpp"
+#include "QAccelPlot/internal/EffectiveLimits.hpp"
 
 #include <QList>
 #include <QPointer>
 #include <QtGlobal>
-
-#include <limits>
 
 namespace QAccelPlot {
 
@@ -60,11 +59,10 @@ struct ViewportRequest {
 
 /// \brief A viewport range of a locked axis with the pixel length it is drawn on.
 struct LockedRange {
-    Range range;      ///< \brief Viewport range; may be reversed.
-    qreal length;     ///< \brief Pixel length of the axis in the plot area.
-    qreal ratio{1.0}; ///< \brief Pixels per data unit on this axis divided by those on the anchor; unused for the anchor.
-    /// \brief Interval the range must stay inside, never reversed; a NaN end is unlimited.
-    Range limits{std::numeric_limits<double>::quiet_NaN(), std::numeric_limits<double>::quiet_NaN()};
+    Range range;            ///< \brief Viewport range; may be reversed.
+    qreal length;           ///< \brief Pixel length of the axis in the plot area.
+    qreal ratio{1.0};       ///< \brief Pixels per data unit on this axis divided by those on the anchor; unused for the anchor.
+    EffectiveLimits limits; ///< \brief Limits the range must stay inside; unlimited by default.
 };
 
 /// \brief Applies the contain policy to a locked group.

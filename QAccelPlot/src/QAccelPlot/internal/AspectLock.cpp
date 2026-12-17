@@ -5,11 +5,9 @@
 #include "QAccelPlot/internal/AspectLock.hpp"
 #include "QAccelPlot/PlotView.hpp"
 #include "QAccelPlot/axis/Axis.hpp"
-#include "QAccelPlot/internal/ViewportLimits.hpp"
 
 #include <algorithm>
 #include <cmath>
-#include <limits>
 
 namespace QAccelPlot::Internal {
 
@@ -39,20 +37,6 @@ Range widened(const Range& range, const qreal length)
         return range;
     }
     return resized(range, length);
-}
-
-/// \brief Returns how many data units the limits of \a locked span, or infinity when an end is unlimited.
-qreal limitsLength(const LockedRange& locked)
-{
-    const auto length = locked.limits.max - locked.limits.min;
-    return std::isfinite(length) ? length : std::numeric_limits<qreal>::infinity();
-}
-
-/// \brief Returns the range of \a locked shifted inside its limits, keeping its span when it fits.
-Range shiftedInside(const LockedRange& locked)
-{
-    // Locked axes are always linear: a log scale suspends the lock.
-    return limitedRange(locked.range, locked.limits.min, locked.limits.max, false);
 }
 
 /// \brief Returns whether contain can work with \a locked: a finite range on a nonempty pixel length, and a positive finite ratio.
@@ -146,28 +130,27 @@ Range containLockedRanges(const LockedRange& anchor, QList<LockedRange>& members
 {
     if (!isUsable(anchor) || !std::all_of(members.cbegin(), members.cend(), isUsable)) {
         for (auto& member : members) {
-            member.range = shiftedInside(member);
+            member.range = member.limits.shiftedInside(member.range);
         }
-        return shiftedInside(anchor);
+        return anchor.limits.shiftedInside(anchor.range);
     }
     // A member drawn with ratio r needs the anchor to cover r * anchorLength * memberDataLength / memberLength data units.
     const auto anchorLengthFor
         = [&anchor](const LockedRange& member, const qreal memberDataLength) { return member.ratio * anchor.length * memberDataLength / member.length; };
     auto anchorDataLength = dataLength(anchor.range);
-    auto largestAnchorDataLength = limitsLength(anchor);
+    auto largestAnchorDataLength = anchor.limits.dataLength();
     for (const auto& member : std::as_const(members)) {
         anchorDataLength = std::max(anchorDataLength, anchorLengthFor(member, dataLength(member.range)));
-        largestAnchorDataLength = std::min(largestAnchorDataLength, anchorLengthFor(member, limitsLength(member)));
+        largestAnchorDataLength = std::min(largestAnchorDataLength, anchorLengthFor(member, member.limits.dataLength()));
     }
     // The limits win over widening: past the largest length that fits every axis' limits, all ranges shrink to it.
     const auto shrink = anchorDataLength > largestAnchorDataLength;
     anchorDataLength = std::min(anchorDataLength, largestAnchorDataLength);
     const auto fitted = [shrink](const Range& range, const qreal length) { return shrink ? resized(range, length) : widened(range, length); };
     for (auto& member : members) {
-        member.range = shiftedInside(
-            LockedRange{fitted(member.range, member.length * anchorDataLength / (member.ratio * anchor.length)), member.length, member.ratio, member.limits});
+        member.range = member.limits.shiftedInside(fitted(member.range, member.length * anchorDataLength / (member.ratio * anchor.length)));
     }
-    return shiftedInside(LockedRange{fitted(anchor.range, anchorDataLength), anchor.length, anchor.ratio, anchor.limits});
+    return anchor.limits.shiftedInside(fitted(anchor.range, anchorDataLength));
 }
 
 } // namespace QAccelPlot::Internal

@@ -13,10 +13,10 @@
 #include "QAccelPlot/grid/GridNode.hpp"
 #include "QAccelPlot/internal/AspectLock.hpp"
 #include "QAccelPlot/internal/DataFitRange.hpp"
+#include "QAccelPlot/internal/EffectiveLimits.hpp"
 #include "QAccelPlot/internal/PointerTracker.hpp"
 #include "QAccelPlot/internal/QueuedOnce.hpp"
 #include "QAccelPlot/internal/RectangleZoomOverlay.hpp"
-#include "QAccelPlot/internal/ViewportLimits.hpp"
 
 #include <QCoreApplication>
 #include <QHoverEvent>
@@ -1204,7 +1204,7 @@ void PlotView::setViewportRanges(const QList<Internal::ViewportRequest>& request
     const auto containable = plotRect_.width() > kEmptyPlotAreaLength && plotRect_.height() > kEmptyPlotAreaLength;
     for (auto& entry : entries) {
         if (entry.axis && (!containable || !lockedAxes.contains(entry.axis))) {
-            entry.range = Internal::limitedRange(entry.axis, entry.range);
+            entry.range = Internal::EffectiveLimits{entry.axis}.limited(entry.range);
         }
     }
     if (containable) {
@@ -1212,11 +1212,11 @@ void PlotView::setViewportRanges(const QList<Internal::ViewportRequest>& request
             auto members = QList<Internal::LockedRange>{};
             for (auto* member : group.members) {
                 members.append(
-                    Internal::LockedRange{requestedRange(entries, member), plotLength(member), member->aspectRatio(), Internal::effectiveLimits(member)});
+                    Internal::LockedRange{requestedRange(entries, member), plotLength(member), member->aspectRatio(), Internal::EffectiveLimits{member}});
             }
             auto& anchorRange = requestedRange(entries, group.anchor);
             anchorRange = Internal::containLockedRanges(
-                Internal::LockedRange{anchorRange, plotLength(group.anchor), 1.0, Internal::effectiveLimits(group.anchor)}, members);
+                Internal::LockedRange{anchorRange, plotLength(group.anchor), 1.0, Internal::EffectiveLimits{group.anchor}}, members);
             for (auto i = qsizetype{0}; i < members.size(); ++i) {
                 requestedRange(entries, group.members.at(i)) = members.at(i).range;
             }

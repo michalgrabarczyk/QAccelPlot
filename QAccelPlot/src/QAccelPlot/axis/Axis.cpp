@@ -13,9 +13,9 @@
 #include "QAccelPlot/axis/internal/RangeGesture.hpp"
 #include "QAccelPlot/internal/AspectLock.hpp"
 #include "QAccelPlot/internal/DataFitRange.hpp"
+#include "QAccelPlot/internal/EffectiveLimits.hpp"
 #include "QAccelPlot/internal/Hover.hpp"
 #include "QAccelPlot/internal/QueuedOnce.hpp"
-#include "QAccelPlot/internal/ViewportLimits.hpp"
 #include "QAccelPlot/series/PlotSeries.hpp"
 
 #include <algorithm>
@@ -959,7 +959,7 @@ void Axis::setLimitedViewportRange(const Range& range)
         // The plot applies the limits and the aspect lock's contain policy, so the range changes at most once.
         plot->setViewportRanges({Internal::ViewportRequest{this, range}});
     } else {
-        const auto limited = Internal::limitedRange(this, range);
+        const auto limited = Internal::EffectiveLimits{this}.limited(range);
         setViewportRange(limited.min, limited.max);
     }
 }
