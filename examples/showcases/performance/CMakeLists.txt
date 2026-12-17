@@ -29,6 +29,7 @@ qaccelplot_add_example(Performance
         src/ShowcaseController.cpp
         src/SineLookup.cpp
         src/SineWaveGenerator.cpp
+        src/SnapshotMetrics.cpp
         src/SpectrogramGenerator.cpp
         src/main.cpp
     QML_FILES

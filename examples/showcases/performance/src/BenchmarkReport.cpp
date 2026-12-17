@@ -4,6 +4,8 @@
 //
 #include "BenchmarkReport.hpp"
 
+#include "SnapshotMetrics.hpp"
+
 #include <QJsonArray>
 #include <QJsonValue>
 #include <QLatin1String>
@@ -16,45 +18,18 @@ namespace QAccelPlotExample {
 namespace {
 
 // Returns \a value, or null when it is unset.
-QJsonValue jsonValue(const std::optional<double> value)
+QJsonValue jsonValue(const std::optional<double>& value)
 {
     return value ? QJsonValue{*value} : QJsonValue{QJsonValue::Null};
-}
-
-// Returns \a nanoseconds in milliseconds, or null when it is unset.
-QJsonValue milliseconds(const std::optional<std::int64_t> nanoseconds)
-{
-    return nanoseconds ? QJsonValue{static_cast<double>(*nanoseconds) / 1e6} : QJsonValue{QJsonValue::Null};
 }
 
 // Returns the report entry for one snapshot or the summary.
 QJsonObject metricsObject(const FrameMetricsRecorder::Snapshot& metrics)
 {
     auto object = QJsonObject{};
-    object.insert(QLatin1String("seconds"), static_cast<double>(metrics.intervalNanoseconds) / 1e9);
-    object.insert(QLatin1String("fps"), metrics.fps);
-    object.insert(QLatin1String("allPresentsFps"), metrics.allPresentsFps);
-    object.insert(QLatin1String("updateRate"), metrics.updateRate);
-    object.insert(QLatin1String("frameP50Ms"), milliseconds(metrics.frameIntervals.p50Nanoseconds));
-    object.insert(QLatin1String("frameP95Ms"), milliseconds(metrics.frameIntervals.p95Nanoseconds));
-    object.insert(QLatin1String("frameP99Ms"), milliseconds(metrics.frameIntervals.p99Nanoseconds));
-    object.insert(QLatin1String("frameMaxMs"), milliseconds(metrics.frameIntervals.maxNanoseconds));
-    object.insert(QLatin1String("onePercentLowFps"), jsonValue(metrics.frameIntervals.onePercentLowFps));
-    object.insert(QLatin1String("hitchesPerMinute"), jsonValue(metrics.frameIntervals.hitchesPerMinute));
-    object.insert(QLatin1String("missedRefreshesPerSecond"), jsonValue(metrics.missedRefreshesPerSecond));
-    object.insert(QLatin1String("dataToScreenP50Ms"), milliseconds(metrics.dataToScreenP50Nanoseconds));
-    object.insert(QLatin1String("dataToScreenP95Ms"), milliseconds(metrics.dataToScreenP95Nanoseconds));
-    object.insert(QLatin1String("guiMs"), milliseconds(metrics.guiNanoseconds));
-    object.insert(QLatin1String("syncMs"), milliseconds(metrics.syncNanoseconds));
-    object.insert(QLatin1String("renderMs"), milliseconds(metrics.renderNanoseconds));
-    object.insert(QLatin1String("swapMs"), milliseconds(metrics.swapNanoseconds));
-    object.insert(QLatin1String("gpuMs"), milliseconds(metrics.gpuNanoseconds));
-    object.insert(QLatin1String("guiIdle"), jsonValue(metrics.guiIdle));
-    object.insert(QLatin1String("processCpu"), jsonValue(metrics.processCpu));
-    object.insert(QLatin1String("inputToScreenMs"), milliseconds(metrics.inputToScreenNanoseconds));
-    object.insert(QLatin1String("coldCostMs"), milliseconds(metrics.coldCostNanoseconds));
-    object.insert(QLatin1String("dataCopyMs"), milliseconds(metrics.dataCopyNanoseconds));
-    object.insert(QLatin1String("datasetBytes"), metrics.datasetBytes ? QJsonValue{static_cast<double>(*metrics.datasetBytes)} : QJsonValue{QJsonValue::Null});
+    for (const auto& metric : snapshotMetrics()) {
+        object.insert(QLatin1String(metric.key), jsonValue(metric.value(metrics)));
+    }
     return object;
 }
 
@@ -106,19 +81,15 @@ FrameMetricsRecorder::Snapshot summaryMetrics(const std::vector<FrameMetricsReco
     if (snapshots.empty()) {
         return metrics;
     }
-    auto frameIntervals = std::vector<std::int64_t>{};
-    auto dataToScreen = std::vector<std::int64_t>{};
     for (const auto& snapshot : snapshots) {
         metrics.intervalNanoseconds += snapshot.intervalNanoseconds;
-        frameIntervals.insert(frameIntervals.end(), snapshot.frameIntervalSamples.begin(), snapshot.frameIntervalSamples.end());
-        dataToScreen.insert(dataToScreen.end(), snapshot.dataToScreenSamples.begin(), snapshot.dataToScreenSamples.end());
     }
     metrics.fps = weightedMean(snapshots, [](const auto& snapshot) { return snapshot.fps; }).value_or(0.0);
     metrics.allPresentsFps = weightedMean(snapshots, [](const auto& snapshot) { return snapshot.allPresentsFps; }).value_or(0.0);
     metrics.updateRate = weightedMean(snapshots, [](const auto& snapshot) { return snapshot.updateRate; }).value_or(0.0);
-    metrics.frameIntervals = intervalDistribution(std::move(frameIntervals));
+    metrics.frameIntervals = intervalDistribution(gatherSamples(snapshots, &FrameMetricsRecorder::Snapshot::frameIntervalSamples));
     metrics.missedRefreshesPerSecond = weightedMean(snapshots, [](const auto& snapshot) { return snapshot.missedRefreshesPerSecond; });
-    const auto latency = intervalDistribution(std::move(dataToScreen));
+    const auto latency = intervalDistribution(gatherSamples(snapshots, &FrameMetricsRecorder::Snapshot::dataToScreenSamples));
     metrics.dataToScreenP50Nanoseconds = latency.p50Nanoseconds;
     metrics.dataToScreenP95Nanoseconds = latency.p95Nanoseconds;
     metrics.guiNanoseconds = medianOfSnapshots(snapshots, [](const auto& snapshot) { return snapshot.guiNanoseconds; });
@@ -168,7 +139,7 @@ QJsonObject rampStepObject(const BenchmarkRun& run, const CapacityRamp::Step& st
     const auto stepReport = buildBenchmarkReport(stepRun, step.snapshots);
     auto object = QJsonObject{};
     object.insert(QLatin1String("recordCount"), static_cast<double>(step.recordCount));
-    object.insert(QLatin1String("frameP95Ms"), milliseconds(step.frameP95Nanoseconds));
+    object.insert(QLatin1String("frameP95Ms"), jsonValue(toMilliseconds(step.frameP95Nanoseconds)));
     object.insert(QLatin1String("passed"), step.passed);
     object.insert(QLatin1String("summary"), stepReport.value(QLatin1String("summary")));
     object.insert(QLatin1String("snapshots"), stepReport.value(QLatin1String("snapshots")));
@@ -199,7 +170,7 @@ QJsonObject buildRampReport(const BenchmarkRun& run, const CapacityRamp& ramp)
     const auto largest = ramp.largestPassingCount();
 
     auto result = QJsonObject{};
-    result.insert(QLatin1String("refreshPeriodMs"), static_cast<double>(ramp.refreshPeriodNanoseconds()) / 1e6);
+    result.insert(QLatin1String("refreshPeriodMs"), toMilliseconds(ramp.refreshPeriodNanoseconds()));
     result.insert(QLatin1String("largestPassingCount"), largest ? QJsonValue{static_cast<double>(*largest)} : QJsonValue{QJsonValue::Null});
     result.insert(QLatin1String("steps"), steps);
 

@@ -7,6 +7,7 @@
 #include "Clocks.hpp"
 #include "DisplayController.hpp"
 #include "ShowcaseController.hpp"
+#include "SnapshotMetrics.hpp"
 
 #include <QEvent>
 #include <QQmlProperty>
@@ -27,57 +28,26 @@
 namespace QAccelPlotExample {
 namespace {
 
-// Returns nanoseconds as milliseconds, or an invalid QVariant, which QML reads as undefined, when unset.
-QVariant milliseconds(const std::optional<std::int64_t>& nanoseconds)
-{
-    return nanoseconds ? QVariant(static_cast<double>(*nanoseconds) / 1e6) : QVariant();
-}
-
-// Returns value, or an invalid QVariant when unset.
-template <typename T> QVariant optionalValue(const std::optional<T>& value)
-{
-    return value ? QVariant(static_cast<double>(*value)) : QVariant();
-}
-
 // Returns the values the metric panel shows, keyed as in the benchmark report, plus the strip.
+// QML reads an invalid QVariant, for a metric without a sample, as undefined.
 QVariantMap panelValues(const FrameMetricsRecorder::Snapshot& snapshot)
 {
+    auto values = QVariantMap{};
+    for (const auto& metric : snapshotMetrics()) {
+        const auto value = metric.value(snapshot);
+        values.insert(QString::fromLatin1(metric.key), value ? QVariant(*value) : QVariant());
+    }
     auto stripMs = QVariantList{};
     auto stripPacing = QVariantList{};
     stripMs.reserve(static_cast<qsizetype>(snapshot.strip.size()));
     stripPacing.reserve(static_cast<qsizetype>(snapshot.strip.size()));
     for (const auto& interval : snapshot.strip) {
-        stripMs.append(static_cast<double>(interval.nanoseconds) / 1e6);
+        stripMs.append(toMilliseconds(interval.nanoseconds));
         stripPacing.append(static_cast<int>(interval.pacing));
     }
-    const auto& frames = snapshot.frameIntervals;
-    return {
-        {QStringLiteral("fps"), snapshot.fps},
-        {QStringLiteral("allPresentsFps"), snapshot.allPresentsFps},
-        {QStringLiteral("updateRate"), snapshot.updateRate},
-        {QStringLiteral("frameP50Ms"), milliseconds(frames.p50Nanoseconds)},
-        {QStringLiteral("frameP95Ms"), milliseconds(frames.p95Nanoseconds)},
-        {QStringLiteral("frameP99Ms"), milliseconds(frames.p99Nanoseconds)},
-        {QStringLiteral("frameMaxMs"), milliseconds(frames.maxNanoseconds)},
-        {QStringLiteral("onePercentLowFps"), optionalValue(frames.onePercentLowFps)},
-        {QStringLiteral("hitchesPerMinute"), optionalValue(frames.hitchesPerMinute)},
-        {QStringLiteral("missedRefreshesPerSecond"), optionalValue(snapshot.missedRefreshesPerSecond)},
-        {QStringLiteral("dataToScreenP50Ms"), milliseconds(snapshot.dataToScreenP50Nanoseconds)},
-        {QStringLiteral("dataToScreenP95Ms"), milliseconds(snapshot.dataToScreenP95Nanoseconds)},
-        {QStringLiteral("guiMs"), milliseconds(snapshot.guiNanoseconds)},
-        {QStringLiteral("syncMs"), milliseconds(snapshot.syncNanoseconds)},
-        {QStringLiteral("renderMs"), milliseconds(snapshot.renderNanoseconds)},
-        {QStringLiteral("swapMs"), milliseconds(snapshot.swapNanoseconds)},
-        {QStringLiteral("gpuMs"), milliseconds(snapshot.gpuNanoseconds)},
-        {QStringLiteral("guiIdle"), optionalValue(snapshot.guiIdle)},
-        {QStringLiteral("processCpu"), optionalValue(snapshot.processCpu)},
-        {QStringLiteral("inputToScreenMs"), milliseconds(snapshot.inputToScreenNanoseconds)},
-        {QStringLiteral("coldCostMs"), milliseconds(snapshot.coldCostNanoseconds)},
-        {QStringLiteral("dataCopyMs"), milliseconds(snapshot.dataCopyNanoseconds)},
-        {QStringLiteral("datasetBytes"), optionalValue(snapshot.datasetBytes)},
-        {QStringLiteral("stripMs"), stripMs},
-        {QStringLiteral("stripPacing"), stripPacing},
-    };
+    values.insert(QStringLiteral("stripMs"), stripMs);
+    values.insert(QStringLiteral("stripPacing"), stripPacing);
+    return values;
 }
 
 #if QACCELPLOT_LAB_GPU_TIME

@@ -79,6 +79,7 @@ add_qaccelplot_standalone_test(tst_benchmark
     "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src/BenchmarkReport.cpp"
     "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src/CapacityRamp.cpp"
     "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src/FrameMetricsRecorder.cpp"
+    "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src/SnapshotMetrics.cpp"
 )
 target_include_directories(tst_benchmark PRIVATE
     "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src"
@@ -90,6 +91,7 @@ add_qaccelplot_standalone_test(tst_frame_metrics_recorder
     "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src/BenchmarkReport.cpp"
     "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src/CapacityRamp.cpp"
     "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src/FrameMetricsRecorder.cpp"
+    "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src/SnapshotMetrics.cpp"
 )
 target_include_directories(tst_frame_metrics_recorder PRIVATE
     "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src"

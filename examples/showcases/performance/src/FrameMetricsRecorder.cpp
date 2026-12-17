@@ -14,7 +14,6 @@ namespace QAccelPlotExample {
 namespace {
 
 constexpr auto kWindowNanoseconds = std::int64_t{10'000'000'000};
-constexpr auto kStripLength = std::size_t{240};
 constexpr auto kHitchMedians = std::int64_t{3};
 
 // Returns the nearest-rank percentile \a fraction of \a sorted, which must not be empty.
@@ -86,6 +85,11 @@ IntervalDistribution intervalDistribution(std::vector<std::int64_t> intervals)
     const auto coveredNanoseconds = std::accumulate(intervals.begin(), intervals.end(), std::int64_t{0});
     distribution.hitchesPerMinute = static_cast<double>(hitches) * 60e9 / static_cast<double>(coveredNanoseconds);
     return distribution;
+}
+
+std::int64_t refreshesSpanned(const std::int64_t nanoseconds, const std::int64_t refreshPeriodNanoseconds)
+{
+    return std::llround(static_cast<double>(nanoseconds) / static_cast<double>(refreshPeriodNanoseconds));
 }
 
 FrameMetricsRecorder::FrameMetricsRecorder(const std::int64_t startNanoseconds, const std::optional<std::int64_t> processCpuNanoseconds) noexcept
@@ -298,7 +302,7 @@ void FrameMetricsRecorder::recordInterval(const std::int64_t swappedNanoseconds,
     windowIntervals_.push_back({swappedNanoseconds, nanoseconds});
     frameIntervalSamples_.push_back(nanoseconds);
 
-    const auto refreshes = std::llround(static_cast<double>(nanoseconds) / static_cast<double>(refreshPeriodNanoseconds_));
+    const auto refreshes = refreshesSpanned(nanoseconds, refreshPeriodNanoseconds_);
     missedRefreshes_ += std::max<std::int64_t>(refreshes - 1, 0);
     strip_.push_back({nanoseconds, pacingFor(refreshes)});
     if (strip_.size() > kStripLength) {
@@ -339,6 +343,17 @@ void FrameMetricsRecorder::takeMedians(Snapshot& snapshot)
     snapshot.swapNanoseconds = medianOf(std::exchange(swapStages_, {}));
     snapshot.gpuNanoseconds = medianOf(std::exchange(gpuTimes_, {}));
     snapshot.inputToScreenNanoseconds = medianOf(std::exchange(inputToScreen_, {}));
+}
+
+std::vector<std::int64_t> gatherSamples(
+    const std::vector<FrameMetricsRecorder::Snapshot>& snapshots, std::vector<std::int64_t> FrameMetricsRecorder::Snapshot::* const member)
+{
+    auto samples = std::vector<std::int64_t>{};
+    for (const auto& snapshot : snapshots) {
+        const auto& values = snapshot.*member;
+        samples.insert(samples.end(), values.begin(), values.end());
+    }
+    return samples;
 }
 
 } // namespace QAccelPlotExample

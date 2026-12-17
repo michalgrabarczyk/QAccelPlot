@@ -213,7 +213,7 @@ ColumnLayout {
                 Layout.fillWidth: true
 
                 Text {
-                    text: "FRAME INTERVALS \u00B7 LAST 240"
+                    text: "FRAME INTERVALS \u00B7 LAST " + panel.window.stripLength
                     color: panel.colorPalette.textSecondary
                     font.bold: true
                     font.pixelSize: 10
@@ -252,7 +252,7 @@ ColumnLayout {
                     const context = getContext("2d");
                     context.reset();
                     const top = 6 * panel.refreshMs;
-                    const barWidth = width / 240;
+                    const barWidth = width / panel.window.stripLength;
                     const colors = [panel.colorPalette.statusGood, panel.colorPalette.statusWarning, panel.colorPalette.statusError];
                     for (let index = 0; index < intervals.length; ++index) {
                         const barHeight = Math.max(1, height * Math.min(intervals[index], top) / top);

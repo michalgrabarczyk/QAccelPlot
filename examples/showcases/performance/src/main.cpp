@@ -69,7 +69,8 @@ int main(int argc, char* argv[])
     QQmlApplicationEngine engine;
     QAccelPlotExample::setupEngineFailureHandler(app, engine);
 
-    const auto initialProperties = QVariantMap{{QStringLiteral("metricsEnabled"), !screenshotMode}, {QStringLiteral("vsync"), displayOptions.vsync}};
+    const auto initialProperties = QVariantMap{{QStringLiteral("metricsEnabled"), !screenshotMode}, {QStringLiteral("vsync"), displayOptions.vsync},
+        {QStringLiteral("stripLength"), static_cast<int>(QAccelPlotExample::FrameMetricsRecorder::kStripLength)}};
     engine.setInitialProperties(initialProperties);
     engine.load(QUrl(QStringLiteral("qrc:/app/qml/main.qml")));
     auto* root = engine.rootObjects().value(0);

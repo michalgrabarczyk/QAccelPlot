@@ -8,6 +8,7 @@
 #include "DisplayController.hpp"
 #include "ExampleUtils.hpp"
 #include "FrameMetricsReporter.hpp"
+#include "SnapshotMetrics.hpp"
 
 #include <QCoreApplication>
 #include <QDir>
@@ -45,7 +46,7 @@ void printLine(const QString& line)
 // Returns nanoseconds as milliseconds with one decimal, or "n/a" when unset.
 QString millisecondsText(const std::optional<std::int64_t> nanoseconds)
 {
-    return nanoseconds ? QString::number(static_cast<double>(*nanoseconds) / 1e6, 'f', 1) + QStringLiteral(" ms") : QStringLiteral("n/a");
+    return nanoseconds ? QString::number(toMilliseconds(*nanoseconds), 'f', 1) + QStringLiteral(" ms") : QStringLiteral("n/a");
 }
 
 } // namespace

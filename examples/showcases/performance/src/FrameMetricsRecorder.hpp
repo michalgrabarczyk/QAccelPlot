@@ -4,6 +4,7 @@
 //
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 #include <deque>
 #include <mutex>
@@ -31,6 +32,9 @@ struct IntervalDistribution {
 /// \brief Returns the distribution of \a intervals, given in nanoseconds in any order.
 [[nodiscard]] IntervalDistribution intervalDistribution(std::vector<std::int64_t> intervals);
 
+/// \brief Returns how many refreshes of \a refreshPeriodNanoseconds an interval of \a nanoseconds spans, rounded to the nearest whole refresh.
+[[nodiscard]] std::int64_t refreshesSpanned(std::int64_t nanoseconds, std::int64_t refreshPeriodNanoseconds);
+
 /// \brief How many display refreshes a frame interval spans.
 enum class FramePacing {
     OnTime,    ///< One refresh or less.
@@ -57,6 +61,9 @@ struct StripInterval {
 /// window of the last 10 seconds, leaving out intervals that overlap loading.
 class FrameMetricsRecorder final {
 public:
+    /// \brief Number of intervals the frame strip keeps.
+    static constexpr auto kStripLength = std::size_t{240};
+
     /// \brief Metrics for one report interval, plus the rolling window and the most recent values.
     ///
     /// A metric that has no sample is unset, and the report shows it as unavailable.
@@ -73,7 +80,7 @@ public:
         IntervalDistribution frameIntervals;
         /// \brief Refreshes that repeated an old frame, per second; unset without vsync.
         std::optional<double> missedRefreshesPerSecond;
-        /// \brief The last 240 intervals between frames with new data, oldest first.
+        /// \brief The last kStripLength intervals between frames with new data, oldest first.
         std::vector<StripInterval> strip;
         /// \brief Median time from applying a dataset to swapping the first frame showing it, in the rolling window.
         std::optional<std::int64_t> dataToScreenP50Nanoseconds;
@@ -235,5 +242,12 @@ private:
     std::vector<std::int64_t> gpuTimes_;
     std::vector<std::int64_t> inputToScreen_;
 };
+
+/// \brief Returns the samples that \a member holds in each of \a snapshots, oldest first.
+///
+/// For example, gatherSamples(snapshots, &FrameMetricsRecorder::Snapshot::frameIntervalSamples)
+/// returns every interval between frames with new data of a run.
+[[nodiscard]] std::vector<std::int64_t> gatherSamples(
+    const std::vector<FrameMetricsRecorder::Snapshot>& snapshots, std::vector<std::int64_t> FrameMetricsRecorder::Snapshot::* member);
 
 } // namespace QAccelPlotExample

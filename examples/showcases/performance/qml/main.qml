@@ -23,6 +23,8 @@ Window {
     // The latest metric snapshot, set once per second by FrameMetricsReporter; empty before the
     // first one and in screenshot mode.
     property var metrics: ({})
+    // Number of intervals the frame strip shows; set at startup to FrameMetricsRecorder::kStripLength.
+    required property int stripLength
     // The refresh rate of the window's screen, set by FrameMetricsReporter.
     property real refreshRateHz: 60
     // Set while the visible page waits for data generated for its current settings.
