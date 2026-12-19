@@ -10,6 +10,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - `Axis.limits.minSpan` stops zooming in at a smallest span in data units,
   such as a few heatmap cells.
+- `Colormap.invalidColor` draws values a colormap cannot map, such as `NaN`
+  heatmap cells, points, and bars, in a color of their own.
 - `replaceData()` on `LineCurve`, `BandSeries`, `ErrorBarSeries`, and
   `BarSeries` replaces one data point in place, for example to update the
   latest sample of a live feed.
