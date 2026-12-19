@@ -11,23 +11,27 @@ Window {
     id: window
 
     property bool metricsEnabled: true
+    // Whether the window presents in step with the display's refresh. Set at startup from the
+    // command line; DisplayController applies changes to the window.
+    property bool vsync: true
     // Created from components, so resetting a page can replace its settings with a fresh object.
     property QtObject lineCurveSettings: lineCurveDefaults.createObject(window)
     property QtObject pointCloudSettings: pointCloudDefaults.createObject(window)
     property QtObject rectangleSeriesSettings: rectangleSeriesDefaults.createObject(window)
     property QtObject barSeriesSettings: barSeriesDefaults.createObject(window)
     property QtObject heatmapSeriesSettings: heatmapSeriesDefaults.createObject(window)
-    property int fps: 60
-    property real averageFrameTimeMs: 16.7
-    property int updateRate: 60
-    property real longestDataGapMs: 0
-    property real dataCopyMs: 0
+    // The latest metric snapshot, set once per second by FrameMetricsReporter; empty before the
+    // first one and in screenshot mode.
+    property var metrics: ({})
+    // Number of intervals the frame strip shows; set at startup to FrameMetricsRecorder::kStripLength.
+    required property int stripLength
+    // The refresh rate of the window's screen, set by FrameMetricsReporter.
+    property real refreshRateHz: 60
     // Set while the visible page waits for data generated for its current settings.
     property bool loading: true
     readonly property string activePage: pages.currentName
     readonly property QtObject activeSettings: activePage === "pointCloud" ? pointCloudSettings : activePage === "rectangleSeries" ? rectangleSeriesSettings : activePage === "barSeries" ? barSeriesSettings : activePage === "heatmapSeries" ? heatmapSeriesSettings : lineCurveSettings
     readonly property int activeCount: activeSettings.count
-    readonly property real throughputMillions: activeCount * updateRate / 1000000
     readonly property QtObject colorPalette: QAccelPlot.Colors.dark
 
     function resetActiveSettings() {
@@ -54,50 +58,6 @@ Window {
     Material.theme: Material.Dark
     Material.accent: colorPalette.materialAccent
     Material.foreground: colorPalette.text
-
-    component MetricCard: Rectangle {
-        id: card
-
-        required property string label
-        required property string value
-        required property string detail
-
-        // Equal shares of the row, whatever the text widths.
-        Layout.fillWidth: true
-        Layout.preferredWidth: 1
-        Layout.preferredHeight: 70
-        color: QAccelPlot.Colors.dark.control
-        border.color: QAccelPlot.Colors.dark.outline
-        radius: 4
-
-        Column {
-            anchors.centerIn: parent
-            spacing: 2
-
-            Text {
-                anchors.horizontalCenter: parent.horizontalCenter
-                text: card.label
-                color: QAccelPlot.Colors.dark.textSecondary
-                font.bold: true
-                font.pixelSize: 11
-            }
-
-            Text {
-                anchors.horizontalCenter: parent.horizontalCenter
-                text: card.value
-                color: QAccelPlot.Colors.dark.text
-                font.bold: true
-                font.pixelSize: 22
-            }
-
-            Text {
-                anchors.horizontalCenter: parent.horizontalCenter
-                text: card.detail
-                color: QAccelPlot.Colors.dark.textMuted
-                font.pixelSize: 10
-            }
-        }
-    }
 
     Component {
         id: lineCurveDefaults
@@ -158,43 +118,14 @@ Window {
             ExampleHeader {
                 layer.enabled: true
                 title: window.activeCount.toLocaleString(Qt.locale("en_US"), "f", 0) + " live " + window.activeSettings.noun
-                subtitle: "Display FPS counts frames presented to the screen. Data Update Rate shows how many new datasets are applied to the plot each second."
+                subtitle: "FPS counts frames that show new data. Vsync " + (window.vsync ? "on" : "off") + ", " + Math.round(window.refreshRateHz) + " Hz display."
             }
 
-            RowLayout {
-                spacing: 8
+            MetricsPanel {
                 layer.enabled: true
                 Layout.fillWidth: true
-
-                MetricCard {
-                    label: "DISPLAY FPS"
-                    value: window.fps.toString()
-                    detail: "frames presented / second"
-                }
-
-                MetricCard {
-                    label: "DATA UPDATE RATE"
-                    value: window.updateRate.toString() + " Hz"
-                    detail: "peak update gap " + window.longestDataGapMs.toFixed(0) + " ms"
-                }
-
-                MetricCard {
-                    label: "FRAME TIME"
-                    value: window.averageFrameTimeMs.toFixed(1) + " ms"
-                    detail: "between presents"
-                }
-
-                MetricCard {
-                    label: "THROUGHPUT"
-                    value: window.throughputMillions.toFixed(1) + " M"
-                    detail: window.activeSettings.noun + " updated / second"
-                }
-
-                MetricCard {
-                    label: "DATA COPY"
-                    value: window.dataCopyMs.toFixed(1) + " ms"
-                    detail: "worker time per dataset"
-                }
+                window: window
+                colorPalette: window.colorPalette
             }
 
             Item {

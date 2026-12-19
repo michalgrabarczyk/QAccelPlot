@@ -32,8 +32,6 @@
 
 namespace QAccelPlotExample {
 
-namespace {
-
 QString graphicsApiName(const QSGRendererInterface::GraphicsApi api)
 {
     switch (api) {
@@ -59,6 +57,8 @@ QString graphicsApiName(const QSGRendererInterface::GraphicsApi api)
         return QStringLiteral("unsupported-%1").arg(static_cast<int>(api));
     }
 }
+
+namespace {
 
 QString requestedGraphicsApiName()
 {

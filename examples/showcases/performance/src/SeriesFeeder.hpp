@@ -4,7 +4,7 @@
 //
 #pragma once
 
-#include "DataDeliveryMetrics.hpp"
+#include "FrameMetricsRecorder.hpp"
 #include "GenerationWorker.hpp"
 #include "PageScene.hpp"
 
@@ -13,6 +13,7 @@
 #include <algorithm>
 #include <chrono>
 #include <cstddef>
+#include <cstdint>
 #include <memory>
 #include <optional>
 
@@ -32,6 +33,8 @@ public:
     /// Returns \c true when the page's series received new data.
     virtual bool update(double timeSeconds) = 0;
     /// \brief Returns \c true until the series hold data generated for the current settings.
+    ///
+    /// Reads the settings, so a change shows here before the next update().
     virtual bool isLoading() const = 0;
 };
 
@@ -46,13 +49,15 @@ public:
 /// did not take.
 template <typename Feed> class SeriesFeeder final : public PageFeeder {
 public:
-    /// \brief Looks up the page's plot below \a root and reports copy times to \a metrics.
+    /// \brief Looks up the page's plot below \a root and reports copy times and dataset sizes to \a recorder.
     ///
     /// With \a still, the worker replays one frame, so every batch holds the same data.
-    SeriesFeeder(QObject* root, const std::shared_ptr<DataDeliveryMetrics>& metrics, const bool still)
+    SeriesFeeder(QObject* root, const std::shared_ptr<FrameMetricsRecorder>& recorder, const bool still)
         : scene_(root, Feed::kSettingsProperty, QLatin1String(Feed::kPlotName))
     {
-        worker_.setCopyCallback([metrics](const std::chrono::nanoseconds duration) { metrics->batchCopied(duration.count()); });
+        worker_.setCopyCallback([recorder](const std::chrono::nanoseconds duration, const std::size_t bytes) {
+            recorder->datasetCopied(duration.count(), static_cast<std::uint64_t>(bytes));
+        });
         if (still) {
             worker_.setFrameInterval(0.0);
         }
@@ -96,7 +101,7 @@ public:
 
     bool isLoading() const override
     {
-        return !appliedParameters_ || !(*appliedParameters_ == requestedParameters_);
+        return !appliedParameters_ || !(*appliedParameters_ == Feed::parameters(scene_, scene_.commonOptions()));
     }
 
 private:
@@ -111,15 +116,13 @@ private:
 
     void configure(const CommonOptions& options, const double timeSeconds)
     {
-        requestedParameters_ = Feed::parameters(scene_, options);
-        worker_.setParameters(requestedParameters_);
+        worker_.setParameters(Feed::parameters(scene_, options));
         worker_.setTime(timeSeconds);
     }
 
     PageScene scene_;
     GenerationWorker<typename Feed::Generator> worker_;
     Batch batch_;
-    Parameters requestedParameters_;
     std::optional<Parameters> appliedParameters_;
 };
 

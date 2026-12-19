@@ -9,6 +9,7 @@
 #include <atomic>
 #include <chrono>
 #include <condition_variable>
+#include <cstddef>
 #include <functional>
 #include <mutex>
 #include <thread>
@@ -28,8 +29,8 @@ template <typename Generator> class GenerationWorker final {
 public:
     using Batch = typename Generator::Batch;
     using Parameters = typename Generator::Parameters;
-    /// \brief Receives the time the worker spent copying one batch, on the worker thread.
-    using CopyCallback = std::function<void(std::chrono::nanoseconds)>;
+    /// \brief Receives the time the worker spent copying one batch and the batch's byte size, on the worker thread.
+    using CopyCallback = std::function<void(std::chrono::nanoseconds, std::size_t)>;
 
     /// \brief Constructs a stopped worker with default-constructed parameters.
     GenerationWorker() = default;
@@ -108,7 +109,7 @@ public:
         frameIntervalSeconds_ = seconds;
     }
 
-    /// \brief Sets the function told how long each batch took to copy. Call it before \c start().
+    /// \brief Sets the function told how long each batch took to copy, and its size. Call it before \c start().
     void setCopyCallback(CopyCallback callback)
     {
         copyCallback_ = std::move(callback);
@@ -180,7 +181,7 @@ private:
         const auto start = std::chrono::steady_clock::now();
         loop.next(batch);
         if (copyCallback_) {
-            copyCallback_(std::chrono::steady_clock::now() - start);
+            copyCallback_(std::chrono::steady_clock::now() - start, batch.byteSize());
         }
         return true;
     }

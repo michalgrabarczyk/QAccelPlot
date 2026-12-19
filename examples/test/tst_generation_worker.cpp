@@ -79,7 +79,7 @@ bool waitForBatch(Worker& worker, RecordingGenerator::Batch& batch)
 std::shared_ptr<std::atomic<int>> countCopies(Worker& worker)
 {
     auto copies = std::make_shared<std::atomic<int>>(0);
-    worker.setCopyCallback([copies](const std::chrono::nanoseconds duration) {
+    worker.setCopyCallback([copies](const std::chrono::nanoseconds duration, [[maybe_unused]] const std::size_t bytes) {
         if (duration.count() >= 0) {
             copies->fetch_add(1);
         }
@@ -104,6 +104,7 @@ private slots:
     void copiesOneBatchAheadOfThePendingOne();
     void consumingHandsTheBatchStorageBack();
     void reportsTheCopyOfEveryBatch();
+    void reportsTheByteSizeOfTheCopiedBatch();
     void loopFitsTheMemoryBudget();
     void loopPlaysForwardThenBackward();
     void loopWithoutIntervalHoldsOneFrame();
@@ -300,6 +301,21 @@ void GenerationWorkerTest::reportsTheCopyOfEveryBatch()
     worker.stop();
     // Besides the consumed batches, one may be pending and one copied but not yet published.
     QVERIFY2(copies->load() >= 3 && copies->load() <= 5, qPrintable(QString::number(copies->load())));
+}
+
+void GenerationWorkerTest::reportsTheByteSizeOfTheCopiedBatch()
+{
+    auto worker = Worker{};
+    auto parameters = RecordingGenerator::Parameters{};
+    parameters.frameBytes = 12'345;
+    worker.setParameters(parameters);
+    auto bytes = std::make_shared<std::atomic<std::size_t>>(0);
+    worker.setCopyCallback([bytes]([[maybe_unused]] const std::chrono::nanoseconds duration, const std::size_t copied) { bytes->store(copied); });
+    worker.start();
+    auto batch = RecordingGenerator::Batch{};
+    QVERIFY2(waitForBatch(worker, batch), "Timed out waiting for a batch");
+    worker.stop();
+    QCOMPARE(bytes->load(), std::size_t{12'345});
 }
 
 void GenerationWorkerTest::loopFitsTheMemoryBudget()

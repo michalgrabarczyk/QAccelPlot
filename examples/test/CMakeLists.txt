@@ -42,12 +42,58 @@ target_include_directories(tst_performance_generators PRIVATE
     "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src"
 )
 
-add_qaccelplot_standalone_test(tst_data_delivery_metrics
+add_qaccelplot_test(tst_series_feeder
     examples
-    tst_data_delivery_metrics.cpp
-    "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src/DataDeliveryMetrics.cpp"
+    tst_series_feeder.cpp
+    "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src/DatasetParts.cpp"
+    "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src/FrameMetricsRecorder.cpp"
+    "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src/Ingestion.cpp"
+    "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src/PageScene.cpp"
 )
-target_include_directories(tst_data_delivery_metrics PRIVATE
+target_include_directories(tst_series_feeder PRIVATE
+    "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src"
+)
+
+add_qaccelplot_standalone_test(tst_display_options
+    examples
+    tst_display_options.cpp
+    "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src/DisplayOptions.cpp"
+)
+target_include_directories(tst_display_options PRIVATE
+    "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src"
+)
+
+add_qaccelplot_standalone_test(tst_benchmark_options
+    examples
+    tst_benchmark_options.cpp
+    "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src/BenchmarkOptions.cpp"
+)
+target_include_directories(tst_benchmark_options PRIVATE
+    "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src"
+)
+
+add_qaccelplot_standalone_test(tst_benchmark
+    examples
+    tst_benchmark.cpp
+    "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src/BenchmarkCollector.cpp"
+    "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src/BenchmarkReport.cpp"
+    "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src/CapacityRamp.cpp"
+    "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src/FrameMetricsRecorder.cpp"
+    "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src/SnapshotMetrics.cpp"
+)
+target_include_directories(tst_benchmark PRIVATE
+    "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src"
+)
+
+add_qaccelplot_standalone_test(tst_frame_metrics_recorder
+    examples
+    tst_frame_metrics_recorder.cpp
+    "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src/BenchmarkReport.cpp"
+    "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src/CapacityRamp.cpp"
+    "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src/FrameMetricsRecorder.cpp"
+    "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src/SnapshotMetrics.cpp"
+)
+target_include_directories(tst_frame_metrics_recorder PRIVATE
     "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src"
 )
 

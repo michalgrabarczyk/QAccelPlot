@@ -7,6 +7,7 @@
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
 #include <QQuickWindow>
+#include <QSGRendererInterface>
 #include <QString>
 #include <QStringList>
 
@@ -15,6 +16,8 @@
 
 namespace QAccelPlotExample {
 
+/// \brief Returns the lowercase name of a scene graph graphics API, such as \c d3d11 or \c opengl.
+QString graphicsApiName(QSGRendererInterface::GraphicsApi api);
 void configureGraphicsApi();
 void setupEngineFailureHandler(QGuiApplication& app, QQmlApplicationEngine& engine);
 // Handles the visual test options after the QML engine has loaded the example:
