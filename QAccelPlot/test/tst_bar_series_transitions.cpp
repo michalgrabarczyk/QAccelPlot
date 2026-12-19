@@ -4,6 +4,7 @@
 //
 #include "OpacityAnimations.hpp"
 #include "QAccelPlot/axis/Axis.hpp"
+#include "QAccelPlot/series/BarBorder.hpp"
 #include "QAccelPlot/series/BarSeries.hpp"
 #include "QAccelPlot/transitions/DrawTransition.hpp"
 #include "QAccelPlot/transitions/GrowTransition.hpp"

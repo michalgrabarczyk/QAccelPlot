@@ -208,6 +208,8 @@ public:
     void setColorSource(ColorSource source);
 
     /// \brief Returns the grouped outline settings. The object is owned by the series.
+    ///
+    /// Include \c QAccelPlot/series/BarBorder.hpp to use it from C++.
     BarBorder* border() const;
 
     /// \brief Returns the fill color of the hovered bar, or an invalid color while unset.
@@ -486,7 +488,3 @@ private:
 Q_DECLARE_OPERATORS_FOR_FLAGS(BarSeries::Edges)
 
 } // namespace QAccelPlot
-
-// BarBorder needs the complete BarSeries for its edge flags; included here so that users of
-// BarSeries::border() get the complete type from this header.
-#include "QAccelPlot/series/BarBorder.hpp" // IWYU pragma: export

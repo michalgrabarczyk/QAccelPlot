@@ -6,6 +6,7 @@
 #include "QAccelPlot/PlotView.hpp"
 #include "QAccelPlot/axis/Axis.hpp"
 #include "QAccelPlot/effects/Colormap.hpp"
+#include "QAccelPlot/series/BarBorder.hpp"
 #include "QAccelPlot/series/BarSeries.hpp"
 
 #include <QGuiApplication>
@@ -1246,11 +1247,11 @@ void BarSeriesRenderingTest::edgesPickTheStrokedBarEdges_data()
 
 void BarSeriesRenderingTest::edgesPickTheStrokedBarEdges()
 {
-    QFETCH(bool, horizontal);
-    QFETCH(BarSeries::Edges, edges);
-    QFETCH(bool, valueEnd);
-    QFETCH(bool, baseEnd);
-    QFETCH(bool, sides);
+    QFETCH(const bool, horizontal);
+    QFETCH(const BarSeries::Edges, edges);
+    QFETCH(const bool, valueEnd);
+    QFETCH(const bool, baseEnd);
+    QFETCH(const bool, sides);
 
     auto scene = SceneWindow{kEdgesScene};
     if (scene.isSoftware()) {
