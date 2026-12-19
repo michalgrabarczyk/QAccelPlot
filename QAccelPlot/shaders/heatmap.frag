@@ -99,8 +99,7 @@ void main()
         }
     }
 
-    // One case per kind of cell value. Values below and above the range take the ramp ends, as t
-    // is clamped, so they share the ramp case.
+    // Unmappable cells, then mapped ones; values beyond the range take the ramp ends.
     vec4 color;
     if (!mappable) {
         // Unmappable cells stay transparent while the colormap has no invalid color.

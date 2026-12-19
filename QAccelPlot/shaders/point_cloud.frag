@@ -77,8 +77,7 @@ void main() {
     // then pick it only for points with a mappable value.
     vec4 mapped = texture(colorMapSampler, vec2(v_colorT, 0.5));
 
-    // One case per kind of point value. Values below and above the range take the ramp ends, as
-    // v_colorT is clamped, so they share the ramp case.
+    // One case per kind of point value. Values beyond the range take the ramp ends.
     vec4 c;
     if (v_valueKind > kUnmappableValue - 0.5) {
         // Unmappable values keep the uniform color while the colormap has no invalid color.
