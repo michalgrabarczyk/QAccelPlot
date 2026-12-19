@@ -31,6 +31,10 @@ Before opening a pull request:
 
 New source files start with the same SPDX header as existing files.
 
+Commit messages and pull request descriptions credit human authors only: end
+them without a `Co-Authored-By: Claude` trailer or a "Generated with Claude
+Code" line.
+
 ## License
 
 QAccelPlot is licensed under the [MIT License](LICENSE). By submitting a
