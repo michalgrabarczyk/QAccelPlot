@@ -45,10 +45,10 @@ layout(std140, binding = 0) uniform buf {
 
 layout(binding = 1) uniform sampler2D dataSampler;
 
-#include "colormap_colors.glsl"
 #include "data_texture.glsl"
 #include "math_utils.glsl"
 #include "split_precision.glsl"
+#include "point_cloud_values.glsl"
 #include "point_shapes.glsl"
 #include "glow.glsl"
 #include "marker_vertex.glsl"

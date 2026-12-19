@@ -48,6 +48,7 @@ layout(std140, binding = 0) uniform buf {
 layout(binding = 2) uniform sampler2D colorMapSampler;
 
 #include "colormap_colors.glsl"
+#include "point_cloud_values.glsl"
 #include "point_shapes.glsl"
 #include "glow.glsl"
 
