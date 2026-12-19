@@ -2356,6 +2356,11 @@
   <code>interactions: QAccelPlot.Interaction.All</code> for <code>interactive: true</code>.
   <code>hovered</code> is now reported whatever <code>interactions</code> allows, and
   <code>hoverEnabled: false</code> lets hover through to the plot beneath.</li>
+<li>The <code>showcases/performance</code> example counts only frames with new data as
+  FPS, runs with vsync by default behind a <strong>Vsync</strong> switch, and shows frame
+  interval percentiles, data-to-screen latency, and stage costs. <code>--benchmark</code>
+  writes a JSON report, <code>--ramp</code> finds the largest count that keeps up with
+  the refresh rate, and <code>scripts/perf-lab-ab.py</code> compares two builds.</li>
 </ul>
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
 <ul>

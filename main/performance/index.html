@@ -569,6 +569,67 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Performance Lab">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vsync" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vsync
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Metrics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#benchmark-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Benchmark mode
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#capacity-ramp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capacity ramp
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compare-two-builds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compare two builds
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -1780,6 +1841,67 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Performance Lab">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vsync" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vsync
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Metrics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#benchmark-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Benchmark mode
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#capacity-ramp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capacity ramp
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compare-two-builds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compare two builds
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -2008,23 +2130,255 @@ the variable once, when a plot first renders.</p>
 <p><a href="https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/showcases/performance"><code>examples/showcases/performance</code></a>
 streams a <code>LineCurve</code>, a <code>PointCloud</code>, a <code>RectangleSeries</code>, a <code>BarSeries</code>, and
 a <code>HeatmapSeries</code>, one per tab, with options for record and series count,
-ingestion API, hover, and rendering. It presents without vsync, so the
-display's refresh rate does not cap display FPS. Change one option at a time.</p>
+ingestion API, hover, and rendering. Change one option at a time.</p>
 <p>When the settings change, a worker thread generates a loop of up to 1 GB of
 frames. It then plays the loop forward and backward, copying one frame into
-each dataset, so the measurements exclude the cost of computing the data. The
-lab reports:</p>
+each dataset, so the measurements exclude the cost of computing the data.</p>
+<h3 id="vsync">Vsync<a class="headerlink" href="#vsync" title="Permanent link">&para;</a></h3>
+<p>The <strong>Vsync</strong> switch in the <strong>Display</strong> section is on by default and applies
+without reloading the page. <code>--vsync=off</code> turns it off at startup.</p>
 <ul>
-<li><strong>Display FPS</strong> — frames presented to the screen.</li>
-<li><strong>Data Update Rate</strong> (Hz) — new datasets applied to the plot per second.</li>
-<li><strong>Peak update gap</strong> — the longest interval between two dataset applications
-  in the last reporting period.</li>
-<li><strong>Throughput</strong> — points, rectangles, bars, or heatmap cells updated per
-  second.</li>
-<li><strong>Data copy</strong> — worker time to copy one frame into a dataset. The worker
-  copies the next dataset while one waits, so this limits the update rate only
-  when it exceeds the frame time.</li>
+<li><strong>On</strong> shows what users see. Each frame waits for the next refresh, so
+  frame intervals are whole refreshes and FPS comes in steps: 60, 30, or 20 at
+  60 Hz, or a mix such as 40, where intervals of one and two refreshes
+  alternate. A LineCurve of 10M points that runs at 49 FPS with vsync off runs
+  at 40 FPS with it on.</li>
+<li><strong>Off</strong> measures headroom above the refresh rate. A frame presented without
+  vsync may tear or never be displayed.</li>
 </ul>
+<h3 id="metrics">Metrics<a class="headerlink" href="#metrics" title="Permanent link">&para;</a></h3>
+<p>FPS counts only frames that show a dataset not shown before; redraws without
+new data count only in <strong>all presents</strong>. Frame intervals below are between
+frames with new data. The panel updates once per second, and percentiles cover
+the last 10 s. Intervals that overlap loading, after a settings change or tab
+switch, are left out; <strong>cold cost</strong> measures loading instead.</p>
+<table>
+<thead>
+<tr>
+<th>Card</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>FPS</strong></td>
+<td>Frames with new data per second, shown against the refresh rate when vsync is on</td>
+</tr>
+<tr>
+<td><strong>Frame p99</strong></td>
+<td>99th percentile of the frame interval; the target is one refresh period</td>
+</tr>
+<tr>
+<td><strong>GPU</strong></td>
+<td>Median GPU time per frame from Qt's timestamps, against one refresh period. Needs Qt 6.6 or newer, a build with the private Qt API (<code>QACCELPLOT_USE_QT_PRIVATE_API=ON</code>, the default), and a backend that reports timestamps; n/a otherwise</td>
+</tr>
+</tbody>
+</table>
+<p>The strip below the cards shows the last 240 frame intervals, each rounded to
+whole refreshes: one refresh, missed one, or a hitch of three or more.</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Row</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Smoothness</td>
+<td>p50, p95, max</td>
+<td>Frame interval percentiles and the longest interval</td>
+</tr>
+<tr>
+<td></td>
+<td>1% low</td>
+<td>FPS over the slowest 1% of intervals</td>
+</tr>
+<tr>
+<td></td>
+<td>hitches</td>
+<td>Intervals of at least three times the median, per minute</td>
+</tr>
+<tr>
+<td></td>
+<td>missed</td>
+<td>Refreshes missed per second; n/a with vsync off</td>
+</tr>
+<tr>
+<td>Frame cost</td>
+<td>GUI</td>
+<td>GUI thread, from the window's update request, before polish, to the end of animation. Includes applying the dataset and polish. Time blocked waiting for the render thread counts as idle</td>
+</tr>
+<tr>
+<td></td>
+<td>sync</td>
+<td>GUI thread blocked while the scene graph synchronizes</td>
+</tr>
+<tr>
+<td></td>
+<td>render</td>
+<td>Render thread CPU, from the end of sync until the frame's commands are recorded</td>
+</tr>
+<tr>
+<td></td>
+<td>swap</td>
+<td>Render thread, from submitting the frame to the end of the swap. Includes waiting for a free buffer and, with vsync on, for the refresh. On Direct3D 11, Qt issues the recorded commands, data uploads included, only at submit, so their driver cost counts here and render stays small</td>
+</tr>
+<tr>
+<td></td>
+<td>dataset</td>
+<td>Bytes per dataset</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>updates</td>
+<td>Datasets applied per second</td>
+</tr>
+<tr>
+<td></td>
+<td>throughput</td>
+<td>Points, rectangles, bars, or heatmap cells updated per second</td>
+</tr>
+<tr>
+<td></td>
+<td>all presents</td>
+<td>Every swap per second, with or without new data</td>
+</tr>
+<tr>
+<td></td>
+<td>data copy</td>
+<td>Worker time to copy one frame into a dataset. The worker copies the next dataset while one waits, so this limits the update rate only when it exceeds the frame time</td>
+</tr>
+<tr>
+<td></td>
+<td>cold cost</td>
+<td>From the start of loading to the swap of the first frame with data for the new settings</td>
+</tr>
+<tr>
+<td>Headroom</td>
+<td>GUI idle</td>
+<td>Share of time the GUI thread spends outside the GUI and sync stages</td>
+</tr>
+<tr>
+<td></td>
+<td>process CPU</td>
+<td>Process CPU time over wall time; 100% is one busy core</td>
+</tr>
+<tr>
+<td></td>
+<td>latency</td>
+<td>Median and 95th percentile of the time from applying a dataset to the swap of the first frame that shows it. With vsync it is mostly frame queueing: about two refreshes even for a fast page. The swap is a lower bound on when the frame reaches the display</td>
+</tr>
+<tr>
+<td></td>
+<td>input</td>
+<td>Median time from a mouse press, move, or wheel event to the swap of the next frame</td>
+</tr>
+</tbody>
+</table>
+<p>Frame cost rows are medians per frame over the last second. A ▲ marks the
+<strong>GPU</strong> card or a GUI, sync, or render stage more than 10% above one refresh
+period, so a stage at about one refresh does not flicker with timing jitter.
+<strong>Swap</strong> is never marked: with vsync on, it waits for the refresh and reads
+about one refresh even when the GPU is nearly idle. When the GPU falls behind,
+the wait grows here too; compare the <strong>GPU</strong> card for GPU cost.</p>
+<h3 id="benchmark-mode">Benchmark mode<a class="headerlink" href="#benchmark-mode" title="Permanent link">&para;</a></h3>
+<p><code>--benchmark &lt;report.json&gt;</code> runs one page without input, writes a JSON report,
+and exits:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>QAccelPlotExamplePerformance<span class="w"> </span>--page<span class="w"> </span>heatmapSeries<span class="w"> </span>--count<span class="w"> </span><span class="m">10000000</span><span class="w"> </span>--vsync<span class="o">=</span>off<span class="w"> </span>--benchmark<span class="w"> </span>heatmap-10m.json
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--benchmark &lt;path&gt;</code></td>
+<td></td>
+<td>Report path; missing directories are created. Every other benchmark flag requires it</td>
+</tr>
+<tr>
+<td><code>--page &lt;name&gt;</code></td>
+<td><code>lineCurve</code></td>
+<td><code>lineCurve</code>, <code>pointCloud</code>, <code>rectangleSeries</code>, <code>barSeries</code>, or <code>heatmapSeries</code></td>
+</tr>
+<tr>
+<td><code>--count &lt;n&gt;</code></td>
+<td>page default</td>
+<td>Records across the page's series, up to the page's maximum</td>
+</tr>
+<tr>
+<td><code>--series &lt;n&gt;</code></td>
+<td>page default</td>
+<td>Series the records are split across</td>
+</tr>
+<tr>
+<td><code>--ingestion &lt;name&gt;</code></td>
+<td><code>floatMove</code></td>
+<td><code>floatMove</code> (<code>setDataF()</code>, moved), <code>floatCopy</code> (<code>setDataF()</code>, copied), <code>doubleMove</code> (<code>setData()</code>, moved), or <code>floatPost</code> (<code>postDataF()</code>)</td>
+</tr>
+<tr>
+<td><code>--vsync=off</code></td>
+<td>on</td>
+<td>Presents without vsync</td>
+</tr>
+<tr>
+<td><code>--warm-up-seconds &lt;s&gt;</code></td>
+<td>3</td>
+<td>Seconds after loading ends before recording starts</td>
+</tr>
+<tr>
+<td><code>--run-seconds &lt;s&gt;</code></td>
+<td>10</td>
+<td>Seconds recorded</td>
+</tr>
+<tr>
+<td><code>--ramp</code></td>
+<td>off</td>
+<td>Runs the <a href="#capacity-ramp">capacity ramp</a></td>
+</tr>
+</tbody>
+</table>
+<p>The run waits for loading to end, warms up, and records the panel's one-second
+snapshots. If loading starts again, the warm-up and run start over. It prints
+one line to stderr and exits with status 0, or with status 1 when an option is
+invalid, the page is still loading after 60 s, or the report cannot be
+written.</p>
+<p>The report holds the settings, <code>qtVersion</code>, <code>graphicsBackend</code>,
+<code>refreshRateHz</code>, a <code>summary</code> of the run, and the per-second <code>snapshots</code>. Both
+use the same metric keys, such as <code>fps</code>, <code>frameP95Ms</code>, <code>dataToScreenP50Ms</code>,
+and <code>gpuMs</code>, with <code>null</code> where a metric is unavailable. In the summary, rates
+and shares are time-weighted means; percentiles, 1% low, and hitches cover
+every interval of the run; and stage, input, and copy times are medians of the
+per-second values.</p>
+<p>Close other heavy applications: a run measures the whole machine.</p>
+<h3 id="capacity-ramp">Capacity ramp<a class="headerlink" href="#capacity-ramp" title="Permanent link">&para;</a></h3>
+<p><code>--ramp</code> runs each of the page's count presets, smallest first, with the
+warm-up and run time each. It requires vsync on and takes no <code>--count</code>.</p>
+<ul>
+<li>A preset passes when its frame p95, rounded to the nearest whole refresh, is
+  one refresh: below 25 ms at 60 Hz. Swap times jitter by a fraction of a
+  millisecond, so a strict 16.7 ms limit would fail presets where every frame
+  was on time. A p95 that rounds to two refreshes means at least one frame in
+  twenty missed a refresh. A preset without frame intervals fails.</li>
+<li>The ramp stops at the first preset that fails. <code>ramp.largestPassingCount</code>
+  is the largest preset that passed, or <code>null</code>; <code>ramp.steps</code> holds each
+  preset's p95, result, summary, and snapshots.</li>
+</ul>
+<h3 id="compare-two-builds">Compare two builds<a class="headerlink" href="#compare-two-builds" title="Permanent link">&para;</a></h3>
+<p>Single runs drift by about 15%. <code>scripts/perf-lab-ab.py</code> runs two lab builds
+in alternation, swapping which goes first every round, and prints the median
+of each summary metric for both builds and the change from A to B:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>python<span class="w"> </span>scripts/perf-lab-ab.py<span class="w"> </span>build-main/Release/QAccelPlotExamplePerformance.exe<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span>build/Release/QAccelPlotExamplePerformance.exe<span class="w"> </span>--rounds<span class="w"> </span><span class="m">5</span><span class="w"> </span>--<span class="w"> </span>--page<span class="w"> </span>lineCurve<span class="w"> </span>--count<span class="w"> </span><span class="m">2000000</span>
+</code></pre></div>
+<p>Arguments after <code>--</code> go to both builds. <code>--rounds</code> defaults to 5, and
+<code>--output-dir</code> keeps the reports. Both builds need benchmark mode.</p>
 
 
 
