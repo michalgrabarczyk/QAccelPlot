@@ -30,7 +30,8 @@ namespace QAccelPlot {
 /// on a wheel zoom and around its center otherwise, then shifted inside the bounds. It is measured in data units on a
 /// log scale too, where the range widens in \c log10 space. The bounds win: when \c minSpan exceeds the span between
 /// them, or equal bounds pin the viewport range, the viewport range becomes the limits. With an aspect lock, zooming in
-/// stops when the first axis in the locked group reaches its \c minSpan.
+/// stops when the first axis in the locked group reaches its \c minSpan, unless that would cross the bounds of another
+/// axis in the group.
 ///
 /// \sa Axis
 class AxisLimits : public QObject {
