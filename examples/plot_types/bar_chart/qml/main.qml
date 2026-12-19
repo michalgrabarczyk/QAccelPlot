@@ -32,7 +32,8 @@ Window {
     readonly property bool horizontal: horizontalCheck.checked
     readonly property real groupWidth: groupWidthSlider.value
     readonly property var barTransition: [morphTransition, drawTransition, null][transitionBox.currentIndex]
-    readonly property bool valueCaps: profitBorderBox.currentIndex === 2
+    readonly property var profitBorder: profitBorderBox.model[profitBorderBox.currentIndex]
+    readonly property bool valueCaps: profitBorder.caps
 
     width: 1200
     height: 800
@@ -132,7 +133,12 @@ Window {
             }
             ComboBox {
                 id: profitBorderBox
-                model: ["None", "Outline", "Value caps"]
+                textRole: "text"
+                model: [
+                    { text: "None", edges: QAccelPlot.BarSeries.AllEdges, width: 0, caps: false },
+                    { text: "Outline", edges: QAccelPlot.BarSeries.AllEdges, width: 1, caps: false },
+                    { text: "Value caps", edges: QAccelPlot.BarSeries.ValueEdge, width: 3, caps: true }
+                ]
                 currentIndex: 2
                 Layout.preferredWidth: 130
                 Material.background: colorPalette.plotArea
@@ -289,9 +295,9 @@ Window {
                 ]
                 updateTransition: window.barTransition
                 hoverColor: colorPalette.text
+                border.width: window.profitBorder.width
                 // The caps sit on the value end, so they flip ends for bars below the target.
-                border.width: [0, 1, 3][profitBorderBox.currentIndex]
-                border.edges: window.valueCaps ? QAccelPlot.BarSeries.ValueEdge : QAccelPlot.BarSeries.AllEdges
+                border.edges: window.profitBorder.edges
                 border.color: colorPalette.plotArea
 
                 Component.onCompleted: window.updateProfitBars()

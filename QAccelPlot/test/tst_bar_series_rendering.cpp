@@ -1414,6 +1414,12 @@ void BarSeriesRenderingTest::oneStrokedEndKeepsItsWidthOnShortBars()
     QVERIFY(allAre(rowColors(image, 3.0, -3), Qt::white));
     QVERIFY(allAre(rowColors(image, 7.0, -2), Qt::black));
 
+    // The ends are fitted apart from the sides, so stroking the sides too keeps the full cap.
+    setEdges(bars, BarSeries::Edge::ValueEdge | BarSeries::Edge::Sides);
+    image = scene.grab();
+    QVERIFY(allAre(rowColors(image, 3.0, -3), Qt::white));
+    QVERIFY(allAre(rowColors(image, 5.0, 0), Qt::white));
+
     // Stroked at both ends, the outline narrows to keep a pixel of fill.
     setEdges(bars, BarSeries::Edge::ValueEdge | BarSeries::Edge::BaseEdge);
     image = scene.grab();

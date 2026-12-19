@@ -151,7 +151,8 @@ QAccelPlot.BarSeries {
 ```
 
 - The stroke lies inside the bar, so a cap's outer edge is at the value. A bar
-  stroked at one end keeps the full stroke width up to its length.
+  stroked at only one end keeps the full stroke width at that end up to its
+  length, with or without `Sides`.
 - `borderColor` colors only the stroke, also when a colormap fills the bars.
   Assign `undefined` to fall back to `border.color`.
 - `border.width` applies to every category; `hoverColor` recolors the fill

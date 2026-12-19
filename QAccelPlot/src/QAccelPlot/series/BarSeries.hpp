@@ -126,9 +126,8 @@ class BarSeries : public ColormappedSeries {
     /// \brief Outline inside each bar's edges, e.g. <tt>border.width: 1</tt>. Default: black, width 0, all edges.
     ///
     /// \c border.edges picks the edges it strokes, such as only the value end with
-    /// <tt>border.edges: BarSeries.ValueEdge</tt>; see \c BarBorder. On bars too small for two
-    /// outlines along an axis, the outline narrows so at least 1 px of fill stays visible. A bar
-    /// stroked at only one end keeps the full stroke width up to its length.
+    /// <tt>border.edges: BarSeries.ValueEdge</tt>. \c BarBorder describes the edges and how the
+    /// outline fits small bars.
     Q_PROPERTY(BarBorder* border READ border CONSTANT)
     /// \brief Fill color of the bar under the cursor. Unset by default: no highlight.
     ///
@@ -437,9 +436,6 @@ private:
     // Returns bar \a index as data-space edges (x1, y1, x2, y2), all NaN when the bar is not drawn.
     std::array<double, 4> barRect(int index) const;
     bool hasCategories() const;
-    QColor barColor(int index) const;
-    // Returns the border color of bar \a index: its category's, or the series border color.
-    QColor barBorderColor(int index) const;
     // Tests bar \a index against item position \a position in pixels, widened like the shader draws it.
     bool containsInPixels(int index, const QPointF& position) const;
     void setHoveredIndex(int index);

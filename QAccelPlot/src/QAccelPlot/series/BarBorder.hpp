@@ -14,7 +14,9 @@ namespace QAccelPlot {
 /// \brief The \c border grouped property of \c BarSeries: outline color, width, and which bar edges it strokes.
 ///
 /// \c edges names the edges relative to each bar, so one setting fits both orientations and bars
-/// on either side of \c BarSeries::baselineValue:
+/// on either side of \c BarSeries::baselineValue: \c BarSeries.ValueEdge is the top of a vertical
+/// bar above the baseline and the bottom of one below it, and for a horizontal bar the ends lie
+/// along the X axis.
 ///
 /// \code
 /// QAccelPlot.BarSeries {
@@ -22,18 +24,19 @@ namespace QAccelPlot {
 ///     border.edges: QAccelPlot.BarSeries.ValueEdge
 /// }
 /// \endcode
+///
+/// The outline lies inside the bar. Where a bar is too small for the outline at both ends or both
+/// sides, the outline narrows so at least 1 px of fill stays visible. Ends and sides are fitted
+/// separately: a bar stroked at only one end keeps the full stroke width at that end up to the
+/// bar's length, whether or not \c BarSeries.Sides is set.
 class BarBorder : public Border {
     Q_OBJECT
     QML_ANONYMOUS
     /// \brief Bar edges the outline strokes. Default: \c BarSeries.AllEdges.
     ///
     /// \c BarSeries.ValueEdge is the end of each bar at its value, \c BarSeries.BaseEdge the end at
-    /// \c baselineValue, and \c BarSeries.Sides the two edges along the bar. For a vertical bar above
-    /// the baseline, \c ValueEdge is the top; for one below it, the bottom. For a horizontal bar,
-    /// the ends lie along the X axis. Combine flags with \c |, as in
-    /// <tt>BarSeries.ValueEdge | BarSeries.Sides</tt>.
-    ///
-    /// When only one end of a bar is stroked, the stroke keeps its full width up to the bar's length.
+    /// \c baselineValue, and \c BarSeries.Sides the two edges along the bar. Combine flags with
+    /// \c |, as in <tt>BarSeries.ValueEdge | BarSeries.Sides</tt>.
     Q_PROPERTY(BarSeries::Edges edges READ edges WRITE setEdges NOTIFY edgesChanged)
 
 public:

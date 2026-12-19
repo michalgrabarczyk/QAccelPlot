@@ -989,20 +989,6 @@ bool BarSeries::hasCategories() const
     return dataPoints().hasCategories();
 }
 
-QColor BarSeries::barColor(const int index) const
-{
-    const auto category = drawnCategory(index);
-    const auto categoryColor = category ? categories_->table().color(*category) : QColor{};
-    return categoryColor.isValid() ? categoryColor : color_;
-}
-
-QColor BarSeries::barBorderColor(const int index) const
-{
-    const auto category = drawnCategory(index);
-    const auto categoryColor = category ? categories_->table().borderColor(*category) : QColor{};
-    return categoryColor.isValid() ? categoryColor : border_->color();
-}
-
 bool BarSeries::containsInPixels(const int index, const QPointF& position) const
 {
     using Internal::edgePixel;
@@ -1123,7 +1109,7 @@ void BarSeries::buildVertexCache(const int barCount)
 {
     auto colorAt = Internal::RectVertexCache::ColorFunction{};
     if (!drawnCategories().empty()) {
-        colorAt = [this](const int index) { return Internal::RectVertexCache::Colors{barColor(index), barBorderColor(index)}; };
+        colorAt = [this](const int index) { return Internal::categoryColors(categories_->table(), drawnCategory(index), color_, border_->color()); };
     }
     vertexCache_->rebuild(barCount, colorAt);
     vertexCacheHasCategories_ = !drawnCategories().empty();

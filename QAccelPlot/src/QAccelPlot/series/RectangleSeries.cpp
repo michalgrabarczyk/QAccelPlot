@@ -397,20 +397,6 @@ bool RectangleSeries::hasCategories() const
     return dataPoints().hasCategories();
 }
 
-QColor RectangleSeries::rectangleColor(const int index) const
-{
-    const auto category = dataPoints().category(index);
-    const auto categoryColor = category ? categories_->table().color(*category) : QColor{};
-    return categoryColor.isValid() ? categoryColor : color_;
-}
-
-QColor RectangleSeries::rectangleBorderColor(const int index) const
-{
-    const auto category = dataPoints().category(index);
-    const auto categoryColor = category ? categories_->table().borderColor(*category) : QColor{};
-    return categoryColor.isValid() ? categoryColor : border_->color();
-}
-
 bool RectangleSeries::containsInPixels(const int index, const QPointF& position) const
 {
     using Internal::edgePixel;
@@ -618,7 +604,7 @@ void RectangleSeries::buildVertexCache(const int rectCount)
 {
     auto colorAt = Internal::RectVertexCache::ColorFunction{};
     if (hasCategories()) {
-        colorAt = [this](const int index) { return Internal::RectVertexCache::Colors{rectangleColor(index), rectangleBorderColor(index)}; };
+        colorAt = [this](const int index) { return Internal::categoryColors(categories_->table(), dataPoints().category(index), color_, border_->color()); };
     }
     vertexCache_->rebuild(rectCount, colorAt);
     vertexCacheHasCategories_ = hasCategories();

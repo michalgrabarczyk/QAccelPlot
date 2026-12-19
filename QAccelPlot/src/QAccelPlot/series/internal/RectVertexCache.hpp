@@ -7,11 +7,14 @@
 #include <QColor>
 
 #include <functional>
+#include <optional>
 #include <vector>
 
 class QSGGeometry;
 
 namespace QAccelPlot::Internal {
+
+class CategoryTable;
 
 /// \brief Vertices of a series that draws each rectangle as a quad positioned from a data texture.
 ///
@@ -55,15 +58,26 @@ public:
     void copyTo(QSGGeometry& geometry) const;
 
 private:
+    struct Rgba8 {
+        unsigned char r, g, b, a;
+    };
+
     struct Vertex {
         float id;
         float corner;
-        unsigned char r, g, b, a;
-        unsigned char borderR, borderG, borderB, borderA;
+        Rgba8 fill;
+        Rgba8 border;
     };
+
+    // Returns \a color as 8-bit RGBA.
+    static Rgba8 toRgba8(const QColor& color);
 
     std::vector<Vertex> vertices_;
     bool valid_{false};
 };
+
+/// \brief Returns the colors of a rectangle in \a category: the category's fill and border colors
+/// from \a table, falling back to \a seriesFill and \a seriesBorder where the category sets none.
+RectVertexCache::Colors categoryColors(const CategoryTable& table, std::optional<int> category, const QColor& seriesFill, const QColor& seriesBorder);
 
 } // namespace QAccelPlot::Internal

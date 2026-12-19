@@ -69,14 +69,14 @@ public:
 
     /// \brief Returns the fill color, or an invalid color when the series \c color applies.
     QColor color() const;
-    /// \brief Sets the fill color to \a color. An invalid color uses the series \c color.
+    /// \brief Sets the fill color to \a color.
     void setColor(const QColor& color);
     /// \brief Unsets the fill color, so the series \c color applies again.
     void resetColor();
 
     /// \brief Returns the border color, or an invalid color when the series \c border.color applies.
     QColor borderColor() const;
-    /// \brief Sets the border color to \a color. An invalid color uses the series \c border.color.
+    /// \brief Sets the border color to \a color.
     void setBorderColor(const QColor& color);
     /// \brief Unsets the border color, so the series \c border.color applies again.
     void resetBorderColor();
