@@ -18,6 +18,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <cstdlib>
+#include <limits>
 #include <utility>
 #include <vector>
 
@@ -134,8 +135,27 @@ std::vector<Particle> particles()
     return result;
 }
 
+// Sets NaN where the probe lost the surface: a few stretches of consecutive scan lines, each
+// starting and ending at random columns.
+void markFailedPixels(std::vector<float>& values)
+{
+    constexpr auto kDropoutCount = 4;
+    auto state = std::uint64_t{58};
+    for (auto dropout = 0; dropout < kDropoutCount; ++dropout) {
+        const auto firstRow = static_cast<int>((kScanRows - 4) * nextUniform(state));
+        const auto rowCount = 2 + static_cast<int>(3 * nextUniform(state));
+        const auto firstColumn = static_cast<int>((kScanColumns - 120) * nextUniform(state));
+        const auto columnCount = 40 + static_cast<int>(80 * nextUniform(state));
+        for (auto row = firstRow; row < std::min(firstRow + rowCount, kScanRows); ++row) {
+            const auto rowStart = values.begin() + static_cast<std::ptrdiff_t>(row) * kScanColumns;
+            std::fill_n(rowStart + firstColumn, columnCount, std::numeric_limits<float>::quiet_NaN());
+        }
+    }
+}
+
 // Height in nm of a scanning probe image: round particles on a substrate with an atomic step,
-// gentle roughness, a little noise, and an offset per scan line. Row 0 is at y = 0.
+// gentle roughness, a little noise, an offset per scan line, and NaN where a measurement failed.
+// Row 0 is at y = 0.
 std::vector<float> microscopeScan()
 {
     constexpr auto kHalfPi = 1.5707963267948966;
@@ -163,6 +183,7 @@ std::vector<float> microscopeScan()
             values.push_back(static_cast<float>(substrate + 2.0 + particleHeight));
         }
     }
+    markFailedPixels(values);
     return values;
 }
 
