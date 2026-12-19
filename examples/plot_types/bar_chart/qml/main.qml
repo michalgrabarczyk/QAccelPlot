@@ -32,6 +32,7 @@ Window {
     readonly property bool horizontal: horizontalCheck.checked
     readonly property real groupWidth: groupWidthSlider.value
     readonly property var barTransition: [morphTransition, drawTransition, null][transitionBox.currentIndex]
+    readonly property bool valueCaps: profitBorderBox.currentIndex === 2
 
     width: 1200
     height: 800
@@ -41,6 +42,11 @@ Window {
     Material.theme: Material.Dark
     Material.accent: colorPalette.materialAccent
     Material.foreground: colorPalette.text
+
+    // Value caps pair a translucent fill with an opaque cap in the same color.
+    function capFill(color) {
+        return valueCaps ? Qt.rgba(color.r, color.g, color.b, 0.35) : color;
+    }
 
     // The category of a profit bar tells whether it meets the target.
     function profitCategory(value) {
@@ -84,12 +90,12 @@ Window {
 
         ExampleHeader {
             title: "Bar chart"
-            subtitle: "Grouped revenue bars, and profit bars colored against a target."
+            subtitle: "Grouped revenue bars, and profit bars colored and capped against a target."
             interactions: [
                 "Click <b>Show 2025</b> to animate the bars to the other year with the chosen transition",
                 "Hover a profit bar to read it",
                 "Drag <b>Profit target</b> to recolor the profit bars against it",
-                "Check <b>Horizontal</b> or <b>Outlines</b>, or drag <b>Group width</b>"
+                "Pick a <b>Profit border</b>, check <b>Horizontal</b> or <b>Outlines</b>, or drag <b>Group width</b>"
             ]
         }
 
@@ -118,6 +124,18 @@ Window {
             CheckBox {
                 id: outlineCheck
                 text: "Outlines"
+            }
+
+            Label {
+                text: "Profit border"
+                color: colorPalette.text
+            }
+            ComboBox {
+                id: profitBorderBox
+                model: ["None", "Outline", "Value caps"]
+                currentIndex: 2
+                Layout.preferredWidth: 130
+                Material.background: colorPalette.plotArea
             }
 
             Label {
@@ -256,12 +274,24 @@ Window {
                 yAxis: profitPlot.yAxis
                 baselineValue: targetSlider.value
                 categories: [
-                    QAccelPlot.Category { value: 0; name: "Meets target"; color: colorPalette.statusGood },
-                    QAccelPlot.Category { value: 1; name: "Below target"; color: colorPalette.statusError }
+                    QAccelPlot.Category {
+                        value: 0
+                        name: "Meets target"
+                        color: window.capFill(colorPalette.statusGood)
+                        borderColor: window.valueCaps ? colorPalette.statusGood : undefined
+                    },
+                    QAccelPlot.Category {
+                        value: 1
+                        name: "Below target"
+                        color: window.capFill(colorPalette.statusError)
+                        borderColor: window.valueCaps ? colorPalette.statusError : undefined
+                    }
                 ]
                 updateTransition: window.barTransition
                 hoverColor: colorPalette.text
-                border.width: outlineCheck.checked ? 1 : 0
+                // The caps sit on the value end, so they flip ends for bars below the target.
+                border.width: [0, 1, 3][profitBorderBox.currentIndex]
+                border.edges: window.valueCaps ? QAccelPlot.BarSeries.ValueEdge : QAccelPlot.BarSeries.AllEdges
                 border.color: colorPalette.plotArea
 
                 Component.onCompleted: window.updateProfitBars()

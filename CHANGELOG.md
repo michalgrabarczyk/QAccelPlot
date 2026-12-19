@@ -14,6 +14,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   (`underColor`, `overColor`, `underThreshold`, `overThreshold`) and values the
   colormap cannot map, such as `NaN` (`invalidColor`), on heatmaps, point
   clouds, and bars.
+- `BarSeries` `border.edges` strokes only some bar edges, such as the value
+  end; `Category.borderColor` colors each category's bar or rectangle border.
 - `replaceData()` on `LineCurve`, `BandSeries`, `ErrorBarSeries`, and
   `BarSeries` replaces one data point in place, for example to update the
   latest sample of a live feed.
