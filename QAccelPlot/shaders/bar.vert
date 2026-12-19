@@ -85,27 +85,18 @@ bool readBar(int index, out uint startBits, out uint endBits, out uint valueBits
     return isFiniteBits(positionBits) && !isNaNBits(valueBits);
 }
 
-// Colormap position of an infinite value. Finite, so the middle of a ranged bar with one infinite
-// edge stays beyond the colormap end.
+// Bound of an unclamped colormap position, so the middle of two positions stays finite.
 const float kFarColormapPosition = 1.0e30;
 
 // Places the origin-relative float bit pattern `bits` on the colormap, unclamped: 0 at valueMin
-// and 1 at valueMax. Returns false when the normalization cannot place it.
+// and 1 at valueMax. Returns false when the colormap cannot map it, as for a non-finite value.
 bool colormapPosition(uint bits, out float position) {
     position = 0.0;
     bool logScale = ubuf.valueLogScale > 0.5;
     float lo = ubuf.valueMin;
     float hi = ubuf.valueMax;
-    bool negative = (bits & 0x80000000u) != 0u;
-    if (isNaNBits(bits) || (logScale && (lo <= 0.0 || hi <= 0.0))) {
+    if (!isFiniteBits(bits) || (logScale && (lo <= 0.0 || hi <= 0.0))) {
         return false;
-    }
-    if (!isFiniteBits(bits)) {
-        if (logScale && negative) {
-            return false;
-        }
-        position = negative == (hi >= lo) ? -kFarColormapPosition : kFarColormapPosition;
-        return true;
     }
     float value = uintBitsToFloat(bits) + ubuf.valueOrigin;
     if (logScale) {
@@ -150,13 +141,11 @@ vec4 barFillColor(int index) {
         return rectFillColor(index, vertexColor);
     }
     float t;
-    bool mappable = barColormapPosition(index, t);
-    // One case per kind of color source. Sources below and above the range take the ramp ends, as
-    // t is clamped, so they share the ramp case.
-    if (!mappable) {
+    if (!barColormapPosition(index, t)) {
         // Unmappable bars keep the rectangle color while the colormap has no invalid color.
         return colormapColorIsSet(ubuf.invalidColor) ? ubuf.invalidColor : rectFillColor(index, vertexColor);
     }
+    // Sources beyond the range take the ramp ends.
     return textureLod(colorMapSampler, vec2(clamp(t, 0.0, 1.0), 0.5), 0.0);
 }
 

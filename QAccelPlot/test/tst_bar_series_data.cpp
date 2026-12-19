@@ -805,10 +805,10 @@ void BarSeriesDataTest::colorSourceSelectsTheScannedValues()
     QCOMPARE(bars.dataValueMin(), 1.0);
     QCOMPARE(bars.dataValueMax(), 5.0);
 
-    // Ranged bars contribute both edges; the infinite edge has no place in the range.
+    // Ranged bars contribute both edges; a bar with an infinite edge has no place in the range.
     bars.setRangedData(std::vector<double>{2.0, 3.0, 1.0, 3.0, 7.0, 2.0, 8.0, kInf, 3.0}, 3);
     QCOMPARE(bars.dataValueMin(), 2.0);
-    QCOMPARE(bars.dataValueMax(), 8.0);
+    QCOMPARE(bars.dataValueMax(), 7.0);
 }
 
 void BarSeriesDataTest::logColormapRangeSkipsNonPositiveSources()

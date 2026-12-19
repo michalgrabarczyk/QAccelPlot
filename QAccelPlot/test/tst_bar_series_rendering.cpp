@@ -181,7 +181,7 @@ constexpr auto kLogColormapScene = R"(
 }
 )";
 
-// Ranged bars over x 1..29 (value 3) and 2..+Inf (value 8) colored by position under a
+// Ranged bars over x 1..29 (value 3) and 2..1e30 (value 8) colored by position under a
 // blue-to-red colormap from 0 to 10. Both start inside the range and end beyond it.
 constexpr auto kStraddlingColormapScene = R"(
     BarSeries {
@@ -194,7 +194,7 @@ constexpr auto kStraddlingColormapScene = R"(
             max: 10
             stops: [GradientStop { position: 0; color: "blue" }, GradientStop { position: 1; color: "red" }]
         }
-        Component.onCompleted: setData([{ from: 1, to: 29, value: 3 }, { from: 2, to: Infinity, value: 8 }])
+        Component.onCompleted: setData([{ from: 1, to: 29, value: 3 }, { from: 2, to: 1e30, value: 8 }])
     }
 }
 )";
@@ -220,6 +220,28 @@ constexpr auto kInvalidValueScene = R"(
             stops: [GradientStop { position: 0; color: "blue" }, GradientStop { position: 1; color: "red" }]
         }
         Component.onCompleted: setData([{ position: 2, value: 0, category: 0 }, { position: 5, value: -Infinity }, { position: 8, value: 10 }])
+    }
+}
+)";
+
+// Bars from the baseline 5 at x = 2 (value +Inf, yellow category), 5 (value -Inf), and 8 (value 3)
+// colored by value under a blue-to-red colormap from -4 to 10. The colormap cannot map infinite values.
+constexpr auto kInfiniteValueScene = R"(
+    BarSeries {
+        objectName: "infinite"
+        xAxis: plot.xAxis
+        yAxis: plot.yAxis
+        color: "lime"
+        categories: [Category { value: 0; color: "yellow" }]
+        barWidth: 1
+        baselineValue: 5
+        colormap: Colormap {
+            objectName: "colormap"
+            min: -4
+            max: 10
+            stops: [GradientStop { position: 0; color: "blue" }, GradientStop { position: 1; color: "red" }]
+        }
+        Component.onCompleted: setData([{ position: 2, value: Infinity, category: 0 }, { position: 5, value: -Infinity }, { position: 8, value: 3 }])
     }
 }
 )";
@@ -307,6 +329,7 @@ private slots:
     void invalidColorFillsBarsWhoseValueTheColormapCannotMap();
     void invalidColorFillsBarsWhosePositionTheColormapCannotMap();
     void floatAndDoubleValuesTakeTheInvalidColorAlike();
+    void infiniteColorSourcesAreUnmappable();
 };
 
 void BarSeriesRenderingTest::verticalBarsSpanFromBaselineToValue()
@@ -605,7 +628,7 @@ void BarSeriesRenderingTest::rangedBarsWithTheirMiddleBeyondTheRangeTakeItsEnd()
     QVERIFY(QTest::qWaitForWindowExposed(&scene.window()));
 
     const auto image = scene.grab();
-    // The middles 15 and +Inf lie beyond the range, so neither bar takes a color from inside it.
+    // The middles 15 and 5e29 lie beyond the range, so neither bar takes a color from inside it.
     QVERIFY(isColor(image.pixelColor(scene.pixel(1.5, 1.5)), Qt::red));
     QVERIFY(isColor(image.pixelColor(scene.pixel(5.0, 6.0)), Qt::red));
 }
@@ -755,6 +778,42 @@ void BarSeriesRenderingTest::floatAndDoubleValuesTakeTheInvalidColorAlike()
     QVERIFY(isColor(image.pixelColor(scene.pixel(2.0, 3.0)), Qt::magenta));
     QVERIFY(isColor(image.pixelColor(scene.pixel(5.0, 3.0)), Qt::magenta));
     QVERIFY(isColor(image.pixelColor(scene.pixel(8.0, 7.0)), purple));
+}
+
+void BarSeriesRenderingTest::infiniteColorSourcesAreUnmappable()
+{
+    auto scene = SceneWindow{kInfiniteValueScene};
+    if (scene.isSoftware()) {
+        QSKIP("Custom materials require a hardware scene graph backend");
+    }
+    auto* plot = scene.plot();
+    QVERIFY2(plot, qPrintable(scene.error()));
+    QVERIFY(QTest::qWaitForWindowExposed(&scene.window()));
+    auto* bars = qobject_cast<BarSeries*>(plot->findChild<QQuickItem*>(QStringLiteral("infinite")));
+    QVERIFY(bars);
+    auto* colormap = plot->findChild<Colormap*>(QStringLiteral("colormap"));
+    QVERIFY(colormap);
+
+    // While the invalid color is unset, infinite values keep their category color and color.
+    const auto purple = QColor{128, 0, 128};
+    auto image = scene.grab();
+    QVERIFY(isColor(image.pixelColor(scene.pixel(2.0, 7.0)), Qt::yellow));
+    QVERIFY(isColor(image.pixelColor(scene.pixel(5.0, 3.0)), Qt::green));
+    QVERIFY(isColor(image.pixelColor(scene.pixel(8.0, 4.0)), purple));
+
+    colormap->setInvalidColor(Qt::magenta);
+    image = scene.grab();
+    QVERIFY(isColor(image.pixelColor(scene.pixel(2.0, 7.0)), Qt::magenta));
+    QVERIFY(isColor(image.pixelColor(scene.pixel(5.0, 3.0)), Qt::magenta));
+    QVERIFY(isColor(image.pixelColor(scene.pixel(8.0, 4.0)), purple));
+
+    // Ranged bars over x 1..+Inf (above the baseline) and -Inf..9 (below it), whose middles are infinite.
+    constexpr auto kInf = std::numeric_limits<double>::infinity();
+    bars->setProperty("colorSource", static_cast<int>(BarSeries::ColorSource::Position));
+    bars->setRangedData({1.0, kInf, 8.0, -kInf, 9.0, 2.0}, 2);
+    image = scene.grab();
+    QVERIFY(isColor(image.pixelColor(scene.pixel(5.0, 7.5)), Qt::magenta));
+    QVERIFY(isColor(image.pixelColor(scene.pixel(5.0, 2.5)), Qt::magenta));
 }
 
 } // namespace QAccelPlot
