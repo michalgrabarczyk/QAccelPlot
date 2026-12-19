@@ -115,7 +115,8 @@ QAccelPlot.Plot {
 For how the plot keeps the ratio while zooming, resizing, and rescaling, see
 [Aspect ratio lock](aspect-ratio.md). To keep the view on the image, bind the
 axis limits to the grid edges; see
-[Keep the view on a heatmap](axis-limits.md#keep-the-view-on-a-heatmap).
+[Keep the view on a heatmap](axis-limits.md#keep-the-view-on-a-heatmap). To
+stop zooming in at a few cells, see [Stop zooming in](axis-limits.md#stop-zooming-in).
 
 ## Choose the colors
 

@@ -19,7 +19,7 @@ Each recipe links to a complete runnable example.
 | [Axis labels](axis-labels.md) | Label alignment, rotation, padding, and custom label items |
 | [Multiple axes](multiple-axes.md) | Secondary scales and signals with different domains |
 | [Aspect ratio lock](aspect-ratio.md) | Equal units on both axes for images, maps, and trajectories, kept while zooming |
-| [Axis limits](axis-limits.md) | Bounds that panning and zooming out can't pass, fixed or following the data |
+| [Axis limits](axis-limits.md) | Bounds that panning and zooming out can't pass, fixed or following the data, and a smallest span for zooming in |
 | [Styling and transitions](styling.md) | Dashes, markers, gradients, fills, glow, and animated updates |
 | [Annotations and tools](annotations.md) | Data-attached labels, regions, measurement tools, and mouse handling |
 | [Data inspection](data-inspection.md) | Crosshair, tooltip, nearest-data-point queries, region statistics, and selection |

@@ -1,5 +1,5 @@
 ---
-description: "Keep a QAccelPlot axis' viewport range inside limits, so panning and zooming out never show space beyond the data: fixed bounds, binding to heatmap grid edges or to dataMin and dataMax, and the aspect ratio lock."
+description: "Keep a QAccelPlot axis' viewport range inside limits, so panning and zooming out never show space beyond the data, and stop zooming in at a smallest span: fixed bounds, binding to heatmap grid edges or to dataMin and dataMax, minSpan, and the aspect ratio lock."
 ---
 
 <!--
@@ -108,6 +108,44 @@ yAxis: QAccelPlot.Axis {
 - Mix a fixed bound with one that follows the data, such as
   `limits.lowerBound: 0` and `limits.upperBound: yAxis.dataMax`.
 
+## Stop zooming in
+
+[`limits.minSpan`][min-span] is the smallest span, in data units, the
+viewport range may zoom in to:
+
+```qml
+xAxis: QAccelPlot.Axis {
+    // The sensor resolves 0.01 V.
+    limits.minSpan: 0.01
+}
+```
+
+- A viewport range narrower than `minSpan` is widened to it: around the data
+  point under the cursor on a wheel zoom, around the rectangle's center on a
+  rectangle zoom, and around the center of the requested range otherwise. The
+  wheel step that crosses `minSpan` lands on it.
+- It applies to the same changes as the bounds, once control returns to the
+  event loop and again whenever `minSpan` changes.
+- The widened range is then shifted inside the bounds. When `minSpan` exceeds
+  the span between the bounds, or equal bounds pin the view, the view becomes
+  the limits; the bounds win.
+- Unset by default, reading NaN; assign `undefined` to unset it. `0` has no
+  effect. A negative or infinite value is ignored with a warning.
+- On a log axis, `minSpan` is still max minus min in data units, and the range
+  widens around its center in log space. Panning a view at `minSpan` toward
+  smaller values may widen it.
+
+To stop at a few cells of a heatmap, bind `minSpan` to the cell size:
+
+```qml
+xAxis: QAccelPlot.Axis {
+    limits.minSpan: scan.columns > 0 ? 8 * (scan.xMax - scan.xMin) / scan.columns : undefined
+}
+yAxis: QAccelPlot.Axis {
+    limits.minSpan: scan.rows > 0 ? 8 * (scan.yMax - scan.yMin) / scan.rows : undefined
+}
+```
+
 ## With the aspect ratio lock
 
 With an [aspect ratio lock](aspect-ratio.md), the limits win, and the lock
@@ -119,11 +157,16 @@ keeps its ratio:
 - Zooming out stops when the first axis in the group spans its limits. When
   the plot area and the limits have different shapes, the other axis shows
   only part of its limits; pan to see the rest.
+- Zooming in stops when the first axis in the group reaches its `minSpan`,
+  and the data point under the cursor stays put on both axes. Where that would
+  push another axis past its limits, the limits win, and an axis may end
+  narrower than its `minSpan`.
 - Panning stays per axis.
 
 Complete source: [`examples/plot_types/heatmap`](https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/plot_types/heatmap) (Microscope page)
 
 [axis-limits]: ../api/classQAccelPlot_1_1Axis.md#property-limits-12
 [axis-limits-class]: ../api/classQAccelPlot_1_1AxisLimits.md
+[min-span]: ../api/classQAccelPlot_1_1AxisLimits.md#property-minspan-12
 [data-min]: ../api/classQAccelPlot_1_1Axis.md#property-datamin-12
 [data-max]: ../api/classQAccelPlot_1_1Axis.md#property-datamax-12
