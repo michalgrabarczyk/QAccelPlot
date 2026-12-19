@@ -15,6 +15,12 @@ class Axis;
 
 namespace Internal {
 
+/// \brief Position of a range's center along it, 0 at its min and 1 at its max: the value that stays put by default.
+///
+/// Every change of a viewport range widens or resizes around its center, except a wheel zoom, which keeps the value
+/// under the cursor.
+inline constexpr auto kCenterRatio = 0.5;
+
 /// \brief Returns whether \a lowerBound is above \a upperBound, which makes both bounds of limits ineffective.
 ///
 /// A NaN bound never inverts the limits, and nearly equal bounds pin the viewport range instead.
@@ -58,7 +64,7 @@ public:
     /// Otherwise widened to the smallest span around the value at \a fixedRatio along it (see \c widened()), then
     /// shifted inside as \c shiftedInside(). The bounds win: when the smallest span is at least \c dataLength(),
     /// returns \c interval(). On a log scale, a range shifted down to the upper bound is widened again from it.
-    [[nodiscard]] Range limited(const Range& viewport, double fixedRatio = 0.5) const;
+    [[nodiscard]] Range limited(const Range& viewport, double fixedRatio = kCenterRatio) const;
     /// \brief Returns \a viewport widened to the smallest span around the value at \a fixedRatio along it.
     ///
     /// \a fixedRatio is 0 at \c min and 1 at \c max. The span is measured in data units on every scale; on a log

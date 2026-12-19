@@ -55,8 +55,8 @@ struct AspectLockGroup {
 struct ViewportRequest {
     QPointer<Axis> axis; ///< \brief The axis to update; null once it is destroyed.
     Range range;         ///< \brief The requested viewport range; may be reversed.
-    /// \brief Position along \c range, 0 at \c min and 1 at \c max, of the value that stays put when the range is widened.
-    qreal fixedRatio{0.5};
+    /// \brief Position along \c range, 0 at \c min and 1 at \c max, of the value that stays put when the range is widened; the center by default.
+    qreal fixedRatio{kCenterRatio};
 };
 
 /// \brief A viewport range of a locked axis with the pixel length it is drawn on.
@@ -65,8 +65,8 @@ struct LockedRange {
     qreal length;           ///< \brief Pixel length of the axis in the plot area.
     qreal ratio{1.0};       ///< \brief Pixels per data unit on this axis divided by those on the anchor; unused for the anchor.
     EffectiveLimits limits; ///< \brief Limits the range must stay inside; unlimited by default.
-    /// \brief Position along \c range, 0 at \c min and 1 at \c max, of the value that stays put when it is resized.
-    qreal fixedRatio{0.5};
+    /// \brief Position along \c range, 0 at \c min and 1 at \c max, of the value that stays put when it is resized; the center by default.
+    qreal fixedRatio{kCenterRatio};
 };
 
 /// \brief Applies the contain policy to a locked group.

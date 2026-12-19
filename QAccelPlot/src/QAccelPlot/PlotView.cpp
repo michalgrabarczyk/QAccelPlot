@@ -62,9 +62,6 @@ qreal verticalRatio(const QPointF& pos, const QRectF& rect)
     return clampedRatio(1.0 - (pos.y() - rect.y()) / rect.height());
 }
 
-// Position of a range's center along the range, for zooming around it.
-constexpr auto kCenterRatio = qreal{0.5};
-
 // Returns the span multiplier for wheelSteps notches with the zoom scale factor of axis.
 qreal wheelFactor(const Axis* axis, const qreal wheelSteps)
 {
@@ -909,7 +906,7 @@ bool PlotView::tryZoomAxisAtPosition(Axis* axis, const QPointF& pos, const qreal
     const auto factor = wheelFactor(axis, wheelSteps);
     auto requests = QList<Internal::ViewportRequest>{};
     for (auto* zoomed : group.axes()) {
-        requests.append(zoomRequest(zoomed, factor, zoomed == axis ? ratio : kCenterRatio));
+        requests.append(zoomRequest(zoomed, factor, zoomed == axis ? ratio : Internal::kCenterRatio));
     }
     setViewportRanges(requests);
     return true;
