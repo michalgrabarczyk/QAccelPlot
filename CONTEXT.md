@@ -36,7 +36,7 @@ The capped line an error bar series draws at one data point, from its low to its
 _Avoid_: whisker, error range
 
 **Limits**:
-The range an axis' viewport range must stay inside, so that panning and zooming never show space beyond it. Each bound is optional. Distinct from the data range, which the limits may follow through a binding.
+The range an axis' viewport range must stay inside, so that panning and zooming never show space beyond it, and the smallest span it may zoom in to (`minSpan`, in data units). Each bound and the smallest span are optional; the bounds win over the smallest span. Distinct from the data range, which the limits may follow through a binding.
 _Avoid_: clamp range, pan limits, data limits
 
 **OHLC bar**:
