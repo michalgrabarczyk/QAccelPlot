@@ -18,4 +18,7 @@ static_assert(sizeof(ColormapColorUniforms) == 16);
 /// \brief Returns the uniforms that draw unmappable color values in \a invalidColor, or leave them to the series while it is invalid.
 ColormapColorUniforms colormapColorUniforms(const QColor& invalidColor);
 
+/// \brief Orders the invalid colors \a left and \a right of two materials: 0 when they draw alike, otherwise -1 or 1.
+int compareInvalidColors(const QColor& left, const QColor& right);
+
 } // namespace QAccelPlot::Internal

@@ -144,8 +144,7 @@ int PointCloudMaterial::compareExtra(const QSGMaterial* other) const
         compareValues(splitValues, material->splitValues),
         compareValues(hoveredIndex, material->hoveredIndex),
         compareValues(hoverColor.rgba(), material->hoverColor.rgba()),
-        compareValues(invalidColor.rgba64(), material->invalidColor.rgba64()),
-        compareValues(invalidColor.isValid(), material->invalidColor.isValid()),
+        Internal::compareInvalidColors(invalidColor, material->invalidColor),
     };
     for (const auto result : fields) {
         if (result != 0) {

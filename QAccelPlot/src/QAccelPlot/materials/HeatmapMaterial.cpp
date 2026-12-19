@@ -143,8 +143,7 @@ int HeatmapMaterial::compare(const QSGMaterial* other) const
         compareValues(columnMapping, material->columnMapping),
         compareValues(rowMapping, material->rowMapping),
         compareValues(splitValues, material->splitValues),
-        compareValues(invalidColor.rgba64(), material->invalidColor.rgba64()),
-        compareValues(invalidColor.isValid(), material->invalidColor.isValid()),
+        Internal::compareInvalidColors(invalidColor, material->invalidColor),
         compareValues(textureKey(values), textureKey(material->values)),
         compareValues(colorMap.comparisonKey(), material->colorMap.comparisonKey()),
     };

@@ -14,7 +14,6 @@
 
 #include <array>
 #include <cstring>
-#include <utility>
 
 namespace QAccelPlot {
 
@@ -117,10 +116,9 @@ int BarMaterial::compareExtra(const QSGMaterial* other) const
             return mine[i] < theirs[i] ? -1 : 1;
         }
     }
-    const auto invalidKey = std::pair{invalidColor.isValid(), quint64{invalidColor.rgba64()}};
-    const auto otherInvalidKey = std::pair{m->invalidColor.isValid(), quint64{m->invalidColor.rgba64()}};
-    if (invalidKey != otherInvalidKey) {
-        return invalidKey < otherInvalidKey ? -1 : 1;
+    const auto invalidColorResult = Internal::compareInvalidColors(invalidColor, m->invalidColor);
+    if (invalidColorResult != 0) {
+        return invalidColorResult;
     }
     const auto colorMapKey = colorMap.comparisonKey();
     const auto otherColorMapKey = m->colorMap.comparisonKey();

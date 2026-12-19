@@ -4,6 +4,8 @@
 //
 #include "QAccelPlot/materials/internal/ColormapColorUniforms.hpp"
 
+#include <utility>
+
 namespace QAccelPlot::Internal {
 
 ColormapColorUniforms colormapColorUniforms(const QColor& invalidColor)
@@ -18,6 +20,16 @@ ColormapColorUniforms colormapColorUniforms(const QColor& invalidColor)
     uniforms.invalidColor[2] = static_cast<float>(invalidColor.blueF());
     uniforms.invalidColor[3] = static_cast<float>(invalidColor.alphaF());
     return uniforms;
+}
+
+int compareInvalidColors(const QColor& left, const QColor& right)
+{
+    const auto leftKey = std::pair{left.isValid(), quint64{left.rgba64()}};
+    const auto rightKey = std::pair{right.isValid(), quint64{right.rgba64()}};
+    if (leftKey == rightKey) {
+        return 0;
+    }
+    return leftKey < rightKey ? -1 : 1;
 }
 
 } // namespace QAccelPlot::Internal
