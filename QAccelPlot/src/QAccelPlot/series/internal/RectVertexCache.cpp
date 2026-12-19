@@ -12,21 +12,27 @@ namespace QAccelPlot::Internal {
 
 void RectVertexCache::rebuild(const int rectCount, const ColorFunction& colorAt)
 {
-    static_assert(sizeof(Vertex) == 12, "Must match DataTextureMaterial::attributeSet()");
+    static_assert(sizeof(Vertex) == 16, "Must match RectMaterial::attributeSet()");
     static_assert(sizeof(Vertex) * kVerticesPerRect == kBytesPerRect);
     vertices_.resize(static_cast<size_t>(rectCount) * kVerticesPerRect);
     for (auto i = 0; i < rectCount; ++i) {
         const auto base = static_cast<size_t>(i) * kVerticesPerRect;
         const auto id = static_cast<float>(i);
-        const auto rgba = colorAt ? colorAt(i).toRgb() : QColor{Qt::white};
+        const auto colors = colorAt ? colorAt(i) : Colors{Qt::white, Qt::white};
+        const auto fill = colors.fill.toRgb();
+        const auto border = colors.border.toRgb();
         for (auto c = 0; c < kVerticesPerRect; ++c) {
             auto& v = vertices_[base + static_cast<size_t>(c)];
             v.id = id;
             v.corner = static_cast<float>(c);
-            v.r = static_cast<unsigned char>(rgba.red());
-            v.g = static_cast<unsigned char>(rgba.green());
-            v.b = static_cast<unsigned char>(rgba.blue());
-            v.a = static_cast<unsigned char>(rgba.alpha());
+            v.r = static_cast<unsigned char>(fill.red());
+            v.g = static_cast<unsigned char>(fill.green());
+            v.b = static_cast<unsigned char>(fill.blue());
+            v.a = static_cast<unsigned char>(fill.alpha());
+            v.borderR = static_cast<unsigned char>(border.red());
+            v.borderG = static_cast<unsigned char>(border.green());
+            v.borderB = static_cast<unsigned char>(border.blue());
+            v.borderA = static_cast<unsigned char>(border.alpha());
         }
     }
     valid_ = true;

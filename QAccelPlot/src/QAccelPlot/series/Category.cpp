@@ -68,4 +68,23 @@ void Category::resetColor()
     setColor(QColor{});
 }
 
+QColor Category::borderColor() const
+{
+    return borderColor_;
+}
+
+void Category::setBorderColor(const QColor& color)
+{
+    if (borderColor_ == color) {
+        return;
+    }
+    borderColor_ = color;
+    emit borderColorChanged();
+}
+
+void Category::resetBorderColor()
+{
+    setBorderColor(QColor{});
+}
+
 } // namespace QAccelPlot

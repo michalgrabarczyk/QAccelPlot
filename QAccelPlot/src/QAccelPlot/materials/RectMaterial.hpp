@@ -6,6 +6,8 @@
 
 #include "QAccelPlot/materials/DataTextureMaterial.hpp"
 
+#include <QSGGeometry>
+
 namespace QAccelPlot {
 
 /// \brief QSGMaterial for rectangle series rendering, extending DataTextureMaterial with a rect-count uniform.
@@ -18,6 +20,11 @@ public:
     QSGMaterialType* type() const override;
     /// \brief Creates and returns the rectangle shader program.
     QSGMaterialShader* createShader(QSGRendererInterface::RenderMode) const override;
+
+    /// \brief Returns the vertex attribute set: \c {float id, float corner, uchar4 color, uchar4 borderColor} (16 bytes).
+    ///
+    /// The vertex colors apply where \c useVertexColor is set; otherwise \c color and \c borderColor do.
+    static const QSGGeometry::AttributeSet& attributeSet();
 
     float rectCount{0.0f};              ///< \brief Number of rectangles in the data texture (used to index the sampler).
     QVector2D minimumSize{0.0f, 0.0f};  ///< \brief Minimum drawn rectangle width and height in pixels.

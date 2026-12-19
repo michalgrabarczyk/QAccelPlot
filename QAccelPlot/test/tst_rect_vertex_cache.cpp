@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2026 Michal Grabarczyk
 // SPDX-License-Identifier: MIT
 //
-#include "QAccelPlot/materials/DataTextureMaterial.hpp"
+#include "QAccelPlot/materials/RectMaterial.hpp"
 #include "QAccelPlot/series/internal/RectVertexCache.hpp"
 
 #include <QSGGeometry>
@@ -21,7 +21,7 @@ class RectVertexCacheTest : public QObject {
 private slots:
     void valid_beforeRebuild_isFalse();
     void rebuild_withoutColorFunction_writesIdsCornersAndWhite();
-    void rebuild_withColorFunction_writesRectangleColors();
+    void rebuild_withColorFunction_writesFillAndBorderColors();
     void invalidate_keepsVertexCount();
     void copyTo_reallocatesGeometry();
     void rebuild_zeroRectangles_copiesEmptyGeometry();
@@ -33,11 +33,12 @@ struct Vertex {
     float id;
     float corner;
     unsigned char r, g, b, a;
+    unsigned char borderR, borderG, borderB, borderA;
 };
 
 std::unique_ptr<QSGGeometry> copiedGeometry(const RectVertexCache& cache, const int initialVertexCount = 0)
 {
-    auto geometry = std::make_unique<QSGGeometry>(DataTextureMaterial::attributeSet(), initialVertexCount);
+    auto geometry = std::make_unique<QSGGeometry>(RectMaterial::attributeSet(), initialVertexCount);
     cache.copyTo(*geometry);
     return geometry;
 }
@@ -50,6 +51,11 @@ const Vertex& vertexAt(const QSGGeometry& geometry, const int index)
 QColor vertexColor(const Vertex& vertex)
 {
     return QColor{vertex.r, vertex.g, vertex.b, vertex.a};
+}
+
+QColor vertexBorderColor(const Vertex& vertex)
+{
+    return QColor{vertex.borderR, vertex.borderG, vertex.borderB, vertex.borderA};
 }
 
 }
@@ -78,16 +84,21 @@ void RectVertexCacheTest::rebuild_withoutColorFunction_writesIdsCornersAndWhite(
     }
 }
 
-void RectVertexCacheTest::rebuild_withColorFunction_writesRectangleColors()
+void RectVertexCacheTest::rebuild_withColorFunction_writesFillAndBorderColors()
 {
-    const auto colors = std::array<QColor, 2>{QColor{10, 20, 30, 40}, QColor::fromHsv(120, 255, 255)};
+    const auto fills = std::array<QColor, 2>{QColor{10, 20, 30, 40}, QColor::fromHsv(120, 255, 255)};
+    const auto borders = std::array<QColor, 2>{QColor{50, 60, 70, 80}, QColor::fromHsv(240, 255, 255)};
     auto cache = RectVertexCache{};
-    cache.rebuild(2, [&colors](const int index) { return colors[static_cast<size_t>(index)]; });
+    cache.rebuild(2, [&](const int index) {
+        const auto rect = static_cast<size_t>(index);
+        return RectVertexCache::Colors{fills[rect], borders[rect]};
+    });
 
     const auto geometry = copiedGeometry(cache);
     for (auto i = 0; i < cache.vertexCount(); ++i) {
         const auto rect = static_cast<size_t>(i / RectVertexCache::kVerticesPerRect);
-        QCOMPARE(vertexColor(vertexAt(*geometry, i)), colors[rect].toRgb());
+        QCOMPARE(vertexColor(vertexAt(*geometry, i)), fills[rect].toRgb());
+        QCOMPARE(vertexBorderColor(vertexAt(*geometry, i)), borders[rect].toRgb());
     }
 }
 

@@ -126,26 +126,6 @@ void DataTextureMaterial::commitTexture(QSGMaterialShader::RenderState& state, c
     *texture = dataTexture;
 }
 
-const QSGGeometry::AttributeSet& DataTextureMaterial::attributeSet()
-{
-    static constexpr int kVertexStride{12};     // float id (4) + float param (4) + uchar4 rgba (4)
-    static constexpr int kAttrLocationId{0};    // layout(location = 0) in the vertex shader
-    static constexpr int kAttrLocationParam{1}; // layout(location = 1)
-    static constexpr int kAttrLocationColor{2}; // layout(location = 2)
-    static constexpr int kComponentsId{1};      // 1 float
-    static constexpr int kComponentsParam{1};   // 1 float
-    static constexpr int kComponentsColor{4};   // 4 bytes: RGBA
-
-    static const QSGGeometry::Attribute attributes[] = {
-        QSGGeometry::Attribute::create(kAttrLocationId, kComponentsId, QSGGeometry::FloatType),
-        QSGGeometry::Attribute::create(kAttrLocationParam, kComponentsParam, QSGGeometry::FloatType),
-        QSGGeometry::Attribute::createWithAttributeType(kAttrLocationColor, kComponentsColor, QSGGeometry::UnsignedByteType, QSGGeometry::ColorAttribute),
-    };
-
-    static const QSGGeometry::AttributeSet attrSet = {static_cast<int>(std::size(attributes)), kVertexStride, attributes};
-    return attrSet;
-}
-
 const QSGGeometry::AttributeSet& DataTextureMaterial::vertexIndexAttributeSet()
 {
     static constexpr int kVertexStride{4};        // uchar4 placeholder; Metal needs a multiple of 4

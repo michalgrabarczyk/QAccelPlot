@@ -9,7 +9,7 @@
 #include "QAccelPlot/QAccelPlotLogging.hpp"
 #include "QAccelPlot/effects/Glow.hpp"
 #include "QAccelPlot/materials/BarMaterial.hpp"
-#include "QAccelPlot/materials/DataTextureMaterial.hpp"
+#include "QAccelPlot/materials/RectMaterial.hpp"
 #include "QAccelPlot/materials/internal/ColormapExtremeUniforms.hpp"
 #include "QAccelPlot/series/BarBorder.hpp"
 #include "QAccelPlot/series/internal/CategoryList.hpp"
@@ -86,7 +86,13 @@ BarSeries::BarSeries(QQuickItem* parent)
     setAcceptedMouseButtons(Qt::NoButton);
     setLegendSymbol(LegendSymbol::Fill);
     connect(border_, &Border::widthChanged, this, &QQuickItem::update);
-    connect(border_, &Border::colorChanged, this, &QQuickItem::update);
+    connect(border_, &Border::colorChanged, this, [this] {
+        // Bars with categories carry their border color in their vertices.
+        if (!drawnCategories().empty()) {
+            vertexCache_->invalidate();
+        }
+        update();
+    });
     connect(border_, &BarBorder::edgesChanged, this, &QQuickItem::update);
     connect(transition_.get(), &TransitionRunner::frameDue, this, &BarSeries::advanceTransition);
     connect(transition_.get(), &TransitionRunner::interrupted, this, &BarSeries::endTransition);
@@ -529,7 +535,7 @@ QSGNode* BarSeries::updatePaintNode(QSGNode* oldNode, UpdatePaintNodeData*)
     auto* node = static_cast<QSGGeometryNode*>(oldNode);
     const auto nodeRecreated = !node;
     if (!node) {
-        auto* geometry = new QSGGeometry(DataTextureMaterial::attributeSet(), 0);
+        auto* geometry = new QSGGeometry(RectMaterial::attributeSet(), 0);
         geometry->setDrawingMode(QSGGeometry::DrawTriangles);
         node = new QSGGeometryNode;
         node->setGeometry(geometry);
@@ -990,6 +996,13 @@ QColor BarSeries::barColor(const int index) const
     return categoryColor.isValid() ? categoryColor : color_;
 }
 
+QColor BarSeries::barBorderColor(const int index) const
+{
+    const auto category = drawnCategory(index);
+    const auto categoryColor = category ? categories_->table().borderColor(*category) : QColor{};
+    return categoryColor.isValid() ? categoryColor : border_->color();
+}
+
 bool BarSeries::containsInPixels(const int index, const QPointF& position) const
 {
     using Internal::edgePixel;
@@ -1110,7 +1123,7 @@ void BarSeries::buildVertexCache(const int barCount)
 {
     auto colorAt = Internal::RectVertexCache::ColorFunction{};
     if (!drawnCategories().empty()) {
-        colorAt = [this](const int index) { return barColor(index); };
+        colorAt = [this](const int index) { return Internal::RectVertexCache::Colors{barColor(index), barBorderColor(index)}; };
     }
     vertexCache_->rebuild(barCount, colorAt);
     vertexCacheHasCategories_ = !drawnCategories().empty();

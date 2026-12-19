@@ -6,7 +6,6 @@
 #include "QAccelPlot/legend/LegendEntry.hpp"
 
 #include "QAccelPlot/QAccelPlotLogging.hpp"
-#include "QAccelPlot/materials/DataTextureMaterial.hpp"
 #include "QAccelPlot/materials/RectMaterial.hpp"
 #include "QAccelPlot/series/internal/CategoryList.hpp"
 #include "QAccelPlot/series/internal/HoverIndexBudget.hpp"
@@ -67,7 +66,13 @@ RectangleSeries::RectangleSeries(QQuickItem* parent)
     setAcceptedMouseButtons(Qt::NoButton);
     setLegendSymbol(LegendSymbol::Fill);
     connect(border_, &Border::widthChanged, this, &QQuickItem::update);
-    connect(border_, &Border::colorChanged, this, &QQuickItem::update);
+    connect(border_, &Border::colorChanged, this, [this] {
+        // Rectangles with categories carry their border color in their vertices.
+        if (hasCategories()) {
+            vertexCache_->invalidate();
+        }
+        update();
+    });
     connect(this, &RectangleSeries::colorChanged, this, &PlotSeries::legendEntryChanged);
     connect(categories_.get(), &Internal::CategoryList::changed, this, &RectangleSeries::onCategoriesChanged);
 }
@@ -399,6 +404,13 @@ QColor RectangleSeries::rectangleColor(const int index) const
     return categoryColor.isValid() ? categoryColor : color_;
 }
 
+QColor RectangleSeries::rectangleBorderColor(const int index) const
+{
+    const auto category = dataPoints().category(index);
+    const auto categoryColor = category ? categories_->table().borderColor(*category) : QColor{};
+    return categoryColor.isValid() ? categoryColor : border_->color();
+}
+
 bool RectangleSeries::containsInPixels(const int index, const QPointF& position) const
 {
     using Internal::edgePixel;
@@ -470,7 +482,7 @@ QSGNode* RectangleSeries::updatePaintNode(QSGNode* oldNode, UpdatePaintNodeData*
             buildVertexCache(drawnCount);
         }
 
-        auto* geometry = new QSGGeometry(DataTextureMaterial::attributeSet(), 0);
+        auto* geometry = new QSGGeometry(RectMaterial::attributeSet(), 0);
         geometry->setDrawingMode(QSGGeometry::DrawTriangles);
         vertexCache_->copyTo(*geometry);
 
@@ -606,7 +618,7 @@ void RectangleSeries::buildVertexCache(const int rectCount)
 {
     auto colorAt = Internal::RectVertexCache::ColorFunction{};
     if (hasCategories()) {
-        colorAt = [this](const int index) { return rectangleColor(index); };
+        colorAt = [this](const int index) { return Internal::RectVertexCache::Colors{rectangleColor(index), rectangleBorderColor(index)}; };
     }
     vertexCache_->rebuild(rectCount, colorAt);
     vertexCacheHasCategories_ = hasCategories();

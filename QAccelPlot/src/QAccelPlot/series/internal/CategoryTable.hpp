@@ -25,11 +25,12 @@ namespace Internal {
 /// \brief A snapshot of the categories of a series, looked up by value or name.
 class CategoryTable {
 public:
-    /// \brief One category: the value data points carry, an optional name, and an optional color.
+    /// \brief One category: the value data points carry, an optional name, and optional colors.
     struct Entry {
-        int value{0}; ///< \brief Value that data points carry.
-        QString name; ///< \brief Name, or empty.
-        QColor color; ///< \brief Fill color, or invalid to use the series color.
+        int value{0};       ///< \brief Value that data points carry.
+        QString name;       ///< \brief Name, or empty.
+        QColor color;       ///< \brief Fill color, or invalid to use the series color.
+        QColor borderColor; ///< \brief Border color, or invalid to use the series border color.
     };
 
     /// \brief Takes a snapshot of \a categories, skipping null entries.
@@ -47,6 +48,8 @@ public:
 
     /// \brief Returns the color of the category with \a value, or an invalid color when it has none.
     QColor color(int value) const;
+    /// \brief Returns the border color of the category with \a value, or an invalid color when it has none.
+    QColor borderColor(int value) const;
     /// \brief Returns the name of the category with \a value, or an empty string when it has none.
     QString name(int value) const;
 

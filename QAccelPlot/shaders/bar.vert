@@ -8,6 +8,7 @@
 layout(location = 0) in float barId;
 layout(location = 1) in float corner; // 0-5: which vertex of the two-triangle quad
 layout(location = 2) in vec4 vertexColor;
+layout(location = 3) in vec4 vertexBorderColor;
 
 // Same outputs as rect.vert, so bars share rect.frag.
 layout(location = 0) out vec4 v_color;
@@ -182,7 +183,7 @@ vec4 barEdgeMask(float valuePixel, float basePixel) {
 void main() {
     int index = int(barId);
     v_color = barFillColor(index);
-    v_borderColor = ubuf.borderColor;
+    v_borderColor = mix(ubuf.borderColor, vertexBorderColor, ubuf.useVertexColor);
     bool glow = glowActive(ubuf.glowParams.xy);
     v_glowColor = ubuf.glowColor;
     // The bar and its halo fade together.

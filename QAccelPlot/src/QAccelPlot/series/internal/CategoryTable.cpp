@@ -70,7 +70,7 @@ CategoryTable CategoryTable::fromCategories(const QList<Category*>& categories)
                 table.valueByName_.insert(category->name(), category->value());
             }
         }
-        table.entries_.push_back(Entry{category->value(), category->name(), category->color()});
+        table.entries_.push_back(Entry{category->value(), category->name(), category->color(), category->borderColor()});
     }
     table.buildValueIndex();
     return table;
@@ -95,6 +95,12 @@ QColor CategoryTable::color(const int value) const
 {
     const auto* category = find(value);
     return category ? category->color : QColor{};
+}
+
+QColor CategoryTable::borderColor(const int value) const
+{
+    const auto* category = find(value);
+    return category ? category->borderColor : QColor{};
 }
 
 QString CategoryTable::name(const int value) const

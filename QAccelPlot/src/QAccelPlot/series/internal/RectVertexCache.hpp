@@ -15,23 +15,29 @@ namespace QAccelPlot::Internal {
 
 /// \brief Vertices of a series that draws each rectangle as a quad positioned from a data texture.
 ///
-/// Each rectangle has 6 vertices (two triangles) in the \c DataTextureMaterial::attributeSet()
-/// layout: rectangle index, quad corner (0–5), and color. The vertices hold no coordinates, so
-/// only a rectangle count or color change requires a rebuild.
+/// Each rectangle has 6 vertices (two triangles) in the \c RectMaterial::attributeSet() layout:
+/// rectangle index, quad corner (0–5), fill color, and border color. The vertices hold no
+/// coordinates, so only a rectangle count or color change requires a rebuild.
 class RectVertexCache final {
 public:
-    /// \brief Returns the color of rectangle \a index.
-    using ColorFunction = std::function<QColor(int index)>;
+    /// \brief Fill and border color of one rectangle.
+    struct Colors {
+        QColor fill;   ///< \brief Fill color.
+        QColor border; ///< \brief Border color.
+    };
+
+    /// \brief Returns the colors of rectangle \a index.
+    using ColorFunction = std::function<Colors(int index)>;
 
     /// \brief Number of vertices per rectangle.
     static constexpr int kVerticesPerRect{6};
     /// \brief Size of the vertices of one rectangle in bytes.
-    static constexpr int kBytesPerRect{72};
+    static constexpr int kBytesPerRect{96};
 
     /// \brief Rebuilds the vertices of \a rectCount rectangles, keeping the allocation when it fits.
     ///
     /// Vertex colors come from \a colorAt, or are white when it is empty, e.g. when the shader
-    /// uses a uniform color instead.
+    /// uses uniform colors instead.
     void rebuild(int rectCount, const ColorFunction& colorAt);
 
     /// \brief Marks the vertices stale, keeping their allocation for the next rebuild.
@@ -45,7 +51,7 @@ public:
 
     /// \brief Reallocates \a geometry to \c vertexCount vertices and copies the vertices into it.
     ///
-    /// \a geometry must use the \c DataTextureMaterial::attributeSet() layout.
+    /// \a geometry must use the \c RectMaterial::attributeSet() layout.
     void copyTo(QSGGeometry& geometry) const;
 
 private:
@@ -53,6 +59,7 @@ private:
         float id;
         float corner;
         unsigned char r, g, b, a;
+        unsigned char borderR, borderG, borderB, borderA;
     };
 
     std::vector<Vertex> vertices_;

@@ -8,6 +8,7 @@
 layout(location = 0) in float rectId;
 layout(location = 1) in float corner; // 0-5: which vertex of the two-triangle quad
 layout(location = 2) in vec4 vertexColor;
+layout(location = 3) in vec4 vertexBorderColor;
 
 layout(location = 0) out vec4 v_color;
 // Pixel distances to the left, right, top, and bottom edges, for the outline and antialiasing.
@@ -53,7 +54,7 @@ layout(binding = 1) uniform sampler2D dataSampler;
 void main() {
     int index = int(rectId);
     v_color = rectFillColor(index, vertexColor);
-    v_borderColor = ubuf.borderColor;
+    v_borderColor = mix(ubuf.borderColor, vertexBorderColor, ubuf.useVertexColor);
     v_borderWidth = ubuf.borderWidth;
     v_antialiasing = ubuf.antialiasing;
     v_glowColor = vec4(0.0);

@@ -71,6 +71,7 @@ void CategoryList::watch(Category* category) const
     connect(category, &Category::valueChanged, this, &CategoryList::onCategoriesChanged, Qt::UniqueConnection);
     connect(category, &Category::nameChanged, this, &CategoryList::onCategoriesChanged, Qt::UniqueConnection);
     connect(category, &Category::colorChanged, this, &CategoryList::onCategoriesChanged, Qt::UniqueConnection);
+    connect(category, &Category::borderColorChanged, this, &CategoryList::onCategoriesChanged, Qt::UniqueConnection);
     connect(category, &QObject::destroyed, this, &CategoryList::onCategoryDestroyed, Qt::UniqueConnection);
 }
 

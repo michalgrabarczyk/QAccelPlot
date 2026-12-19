@@ -8,6 +8,7 @@
 #include "QAccelPlot/effects/Colormap.hpp"
 #include "QAccelPlot/series/BarBorder.hpp"
 #include "QAccelPlot/series/BarSeries.hpp"
+#include "QAccelPlot/series/Category.hpp"
 
 #include <QGuiApplication>
 #include <QImage>
@@ -117,6 +118,43 @@ constexpr auto kBorderAndHoverScene = R"(
         border.color: "white"
         barWidth: 2
         Component.onCompleted: setData([{ position: 3, value: 8 }, { position: 7, value: 8 }])
+    }
+}
+)";
+
+// Red bars with a 3 px white border at x = 2, 5, and 8. The bar at 2 is in a category with a cyan
+// border, the one at 5 in a category that sets only a blue fill, and the one at 8 in none.
+constexpr auto kCategoryBorderScene = R"(
+    BarSeries {
+        objectName: "bordered"
+        xAxis: plot.xAxis
+        yAxis: plot.yAxis
+        color: "red"
+        border.width: 3
+        border.color: "white"
+        categories: [Category { value: 0; borderColor: "cyan" }, Category { value: 1; color: "blue" }]
+        barWidth: 2
+        Component.onCompleted: setData([{ position: 2, value: 8, category: 0 }, { position: 5, value: 8, category: 1 }, { position: 8, value: 8 }])
+    }
+}
+)";
+
+// A bar at x = 5 with value 10 under a blue-to-red colormap, in a category with a cyan border.
+constexpr auto kColormapCategoryBorderScene = R"(
+    BarSeries {
+        xAxis: plot.xAxis
+        yAxis: plot.yAxis
+        color: "lime"
+        border.width: 3
+        border.color: "white"
+        categories: [Category { value: 0; color: "yellow"; borderColor: "cyan" }]
+        barWidth: 2
+        colormap: Colormap {
+            min: 0
+            max: 10
+            stops: [GradientStop { position: 0; color: "blue" }, GradientStop { position: 1; color: "red" }]
+        }
+        Component.onCompleted: setData([{ position: 5, value: 10, category: 0 }])
     }
 }
 )";
@@ -493,6 +531,8 @@ private slots:
     void narrowBarsKeepMinimumWidthAndCategoriesSelectColors();
     void replacedBarsTakeTheirNewCategoryColor();
     void borderAndHoverColorApplyToBars();
+    void categoryBorderColorsStrokeTheirBars();
+    void categoryBorderColorAppliesUnderAColormap();
     void rangedBarsSpanTheirOwnRange();
     void colormapColorsBarsByValue();
     void colormapColorsBarsByPosition();
@@ -710,6 +750,62 @@ void BarSeriesRenderingTest::borderAndHoverColorApplyToBars()
     image = scene.grab();
     QVERIFY(isColor(image.pixelColor(first), Qt::red));
     QVERIFY(isColor(image.pixelColor(second), Qt::yellow));
+}
+
+void BarSeriesRenderingTest::categoryBorderColorsStrokeTheirBars()
+{
+    auto scene = SceneWindow{kCategoryBorderScene};
+    if (scene.isSoftware()) {
+        QSKIP("Custom materials require a hardware scene graph backend");
+    }
+    auto* plot = scene.plot();
+    QVERIFY2(plot, qPrintable(scene.error()));
+    QVERIFY(QTest::qWaitForWindowExposed(&scene.window()));
+    auto* bars = qobject_cast<BarSeries*>(plot->findChild<QQuickItem*>(QStringLiteral("bordered")));
+    QVERIFY(bars);
+
+    // Pixels just inside the left edge and just below the top edge of the bar at \a position.
+    const auto leftBorder = [&scene](const double position) { return scene.pixel(position - 1.0, 4.0) + QPoint{1, 0}; };
+    const auto topBorder = [&scene](const double position) { return scene.pixel(position, 8.0) + QPoint{0, 1}; };
+    auto image = scene.grab();
+    QVERIFY(isColor(image.pixelColor(scene.pixel(2.0, 4.0)), Qt::red));
+    QVERIFY(isColor(image.pixelColor(leftBorder(2.0)), Qt::cyan));
+    QVERIFY(isColor(image.pixelColor(topBorder(2.0)), Qt::cyan));
+    QVERIFY(isColor(image.pixelColor(scene.pixel(5.0, 4.0)), Qt::blue));
+    QVERIFY(isColor(image.pixelColor(leftBorder(5.0)), Qt::white));
+    QVERIFY(isColor(image.pixelColor(scene.pixel(8.0, 4.0)), Qt::red));
+    QVERIFY(isColor(image.pixelColor(leftBorder(8.0)), Qt::white));
+
+    // Setting and unsetting category border colors, and changing the series one, redraw at once.
+    auto categories = bars->categories();
+    categories.at(&categories, 1)->setBorderColor(Qt::magenta);
+    image = scene.grab();
+    QVERIFY(isColor(image.pixelColor(leftBorder(5.0)), Qt::magenta));
+    QVERIFY(isColor(image.pixelColor(scene.pixel(5.0, 4.0)), Qt::blue));
+    categories.at(&categories, 0)->resetBorderColor();
+    image = scene.grab();
+    QVERIFY(isColor(image.pixelColor(leftBorder(2.0)), Qt::white));
+    bars->border()->setColor(Qt::green);
+    image = scene.grab();
+    QVERIFY(isColor(image.pixelColor(leftBorder(2.0)), Qt::green));
+    QVERIFY(isColor(image.pixelColor(leftBorder(5.0)), Qt::magenta));
+    QVERIFY(isColor(image.pixelColor(leftBorder(8.0)), Qt::green));
+}
+
+void BarSeriesRenderingTest::categoryBorderColorAppliesUnderAColormap()
+{
+    auto scene = SceneWindow{kColormapCategoryBorderScene};
+    if (scene.isSoftware()) {
+        QSKIP("Custom materials require a hardware scene graph backend");
+    }
+    auto* plot = scene.plot();
+    QVERIFY2(plot, qPrintable(scene.error()));
+    QVERIFY(QTest::qWaitForWindowExposed(&scene.window()));
+
+    const auto image = scene.grab();
+    QVERIFY(isColor(image.pixelColor(scene.pixel(5.0, 4.0)), Qt::red));
+    QVERIFY(isColor(image.pixelColor(scene.pixel(4.0, 4.0) + QPoint{1, 0}), Qt::cyan));
+    QVERIFY(isColor(image.pixelColor(scene.pixel(5.0, 10.0) + QPoint{0, 1}), Qt::cyan));
 }
 
 void BarSeriesRenderingTest::rangedBarsSpanTheirOwnRange()

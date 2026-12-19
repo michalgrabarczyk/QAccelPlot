@@ -232,6 +232,8 @@ private:
     double coordinate(int index, int component) const;
     bool hasCategories() const;
     QColor rectangleColor(int index) const;
+    // Returns the border color of rectangle \a index: its category's, or the series border color.
+    QColor rectangleBorderColor(int index) const;
     // Tests rectangle \a index against item position \a position in pixels, widened like the shader draws it.
     bool containsInPixels(int index, const QPointF& position) const;
     void setHoveredIndex(int index);

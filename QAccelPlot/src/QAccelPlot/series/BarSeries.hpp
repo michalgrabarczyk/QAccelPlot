@@ -438,6 +438,8 @@ private:
     std::array<double, 4> barRect(int index) const;
     bool hasCategories() const;
     QColor barColor(int index) const;
+    // Returns the border color of bar \a index: its category's, or the series border color.
+    QColor barBorderColor(int index) const;
     // Tests bar \a index against item position \a position in pixels, widened like the shader draws it.
     bool containsInPixels(int index, const QPointF& position) const;
     void setHoveredIndex(int index);

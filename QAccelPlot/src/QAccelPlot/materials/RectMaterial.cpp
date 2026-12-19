@@ -10,6 +10,7 @@
 #include <QSGMaterialShader>
 
 #include <cstring>
+#include <iterator>
 
 namespace QAccelPlot {
 
@@ -54,6 +55,22 @@ QSGMaterialType* RectMaterial::type() const
 QSGMaterialShader* RectMaterial::createShader(QSGRendererInterface::RenderMode) const
 {
     return new RectShader;
+}
+
+const QSGGeometry::AttributeSet& RectMaterial::attributeSet()
+{
+    static constexpr int kVertexStride{16}; // float id (4) + float corner (4) + uchar4 rgba (4) + uchar4 border rgba (4)
+    static constexpr int kComponentsColor{4};
+
+    static const QSGGeometry::Attribute attributes[] = {
+        QSGGeometry::Attribute::create(0, 1, QSGGeometry::FloatType),
+        QSGGeometry::Attribute::create(1, 1, QSGGeometry::FloatType),
+        QSGGeometry::Attribute::createWithAttributeType(2, kComponentsColor, QSGGeometry::UnsignedByteType, QSGGeometry::ColorAttribute),
+        QSGGeometry::Attribute::createWithAttributeType(3, kComponentsColor, QSGGeometry::UnsignedByteType, QSGGeometry::UnknownAttribute),
+    };
+
+    static const QSGGeometry::AttributeSet attrSet = {static_cast<int>(std::size(attributes)), kVertexStride, attributes};
+    return attrSet;
 }
 
 int RectMaterial::compareExtra(const QSGMaterial* other) const
