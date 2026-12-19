@@ -13,7 +13,13 @@ untracked files. clang-tidy also checks every .cpp that includes a changed heade
 
 The first run configures a compile database in --build-dir (Ninja, clang-cl on Windows,
 clang++ elsewhere); every run builds the generated sources the checks need. On Windows the
-build and clang-tidy run inside the MSVC environment found with vswhere.
+build and clang-tidy run inside an MSVC environment: the one the script was started in, if
+VCINSTALLDIR is set, otherwise the Visual Studio found with vswhere. The STL of Visual Studio 18
+and newer rejects Clang before 22 (error STL1000), so with LLVM 19 vswhere looks for the newest
+Visual Studio 2022 (version [17.0,18.0)) and falls back to the newest installation if there is
+none. Set QACCELPLOT_VS_VERSION to a vswhere -version range, such as [17.0,18.0) or 18, to
+choose the installation yourself. The MSVC tools used are recorded in --build-dir; the script
+stops when they change, and then the directory must be deleted.
 """
 
 import argparse
@@ -36,6 +42,10 @@ WINDOWS_LLVM_DIR = pathlib.Path("C:/Program Files/LLVM/bin")
 INCLUDE_RE = re.compile(r'^\s*#\s*include\s*[<"]([^>"]+)[>"]', re.MULTILINE)
 FORMAT_BATCH_SIZE = 100
 FORMAT_ERROR_RE = re.compile(r"^(.+?):\d+:\d+: (?:error|warning):", re.MULTILINE)
+# Visual Studio 18 (MSVC 14.50) and newer ship an STL that requires this Clang major or newer.
+VS18_MIN_CLANG_MAJOR = 22
+VS_BEFORE_18_RANGE = "[17.0,18.0)"
+VS_STAMP_NAME = "check-changed-vs.txt"
 
 
 def fail(message: str) -> None:
@@ -130,26 +140,48 @@ def checked_tool(base_name: str, llvm_dir) -> str:
     return tool
 
 
-def msvc_environment() -> dict:
+def find_visual_studio(vswhere: pathlib.Path, version_range) -> str:
+    """Returns the newest installation with the x64 C++ tools in version_range (any if None)."""
+    query = [str(vswhere), "-latest", "-products", "*"]
+    if version_range:
+        query += ["-version", version_range]
+    query += ["-requires", "Microsoft.VisualStudio.Component.VC.Tools.x86.x64", "-property", "installationPath"]
+    lines = run(query).stdout.strip().splitlines()
+    return lines[0].strip() if lines else ""
+
+
+def visual_studio_installation(clang_major: int) -> str:
+    """Picks the Visual Studio whose STL accepts clang_major, or the one QACCELPLOT_VS_VERSION names."""
     vswhere = pathlib.Path(os.environ.get("ProgramFiles(x86)", "C:/Program Files (x86)"))
     vswhere = vswhere / "Microsoft Visual Studio/Installer/vswhere.exe"
     if not vswhere.is_file():
         fail(f"vswhere not found at {vswhere}; install Visual Studio with the C++ tools")
-    installation = run(
-        [
-            str(vswhere),
-            "-latest",
-            "-products",
-            "*",
-            "-requires",
-            "Microsoft.VisualStudio.Component.VC.Tools.x86.x64",
-            "-property",
-            "installationPath",
-        ]
-    ).stdout.strip()
-    vcvars = pathlib.Path(installation) / "VC/Auxiliary/Build/vcvars64.bat"
-    if not installation or not vcvars.is_file():
+    override = os.environ.get("QACCELPLOT_VS_VERSION")
+    if override:
+        installation = find_visual_studio(vswhere, override)
+        if not installation:
+            fail(f"no Visual Studio with the x64 C++ tools matches QACCELPLOT_VS_VERSION={override}")
+        return installation
+    if clang_major < VS18_MIN_CLANG_MAJOR:
+        installation = find_visual_studio(vswhere, VS_BEFORE_18_RANGE)
+        if installation:
+            return installation
+        print(
+            f"warning: no Visual Studio {VS_BEFORE_18_RANGE} found; using the newest one, whose STL may"
+            f" reject Clang {clang_major} (STL1000). Install Visual Studio 2022 or set QACCELPLOT_VS_VERSION",
+            file=sys.stderr,
+        )
+    installation = find_visual_studio(vswhere, None)
+    if not installation:
         fail("no Visual Studio installation with the x64 C++ tools found")
+    return installation
+
+
+def msvc_environment(installation: str) -> dict:
+    vcvars = pathlib.Path(installation) / "VC/Auxiliary/Build/vcvars64.bat"
+    if not vcvars.is_file():
+        fail(f"{vcvars} not found")
+    print(f"== Visual Studio: {installation}", flush=True)
     # shell=True runs cmd /c, which strips the outer quotes and keeps the quoted batch path.
     output = subprocess.run(
         f'"{vcvars}" >nul && set',
@@ -168,9 +200,9 @@ def msvc_environment() -> dict:
     return env
 
 
-def tool_environment(llvm_dir) -> dict:
+def tool_environment(llvm_dir, clang_major: int) -> dict:
     if IS_WINDOWS and "VCINSTALLDIR" not in os.environ:
-        env = msvc_environment()
+        env = msvc_environment(visual_studio_installation(clang_major))
     else:
         env = {key.upper() if IS_WINDOWS else key: value for key, value in os.environ.items()}
     if llvm_dir:
@@ -189,9 +221,34 @@ def cxx_compiler(env: dict) -> str:
     fail(f"none of {', '.join(names)} found; pass --llvm-dir")
 
 
+def check_msvc_stamp(build_dir: pathlib.Path, env: dict) -> None:
+    """Records the MSVC tools a build directory uses and stops when they changed since."""
+    tools = env.get("VCTOOLSINSTALLDIR", "").rstrip("\\/")
+    if not IS_WINDOWS or not tools:
+        return
+    stamp = build_dir / VS_STAMP_NAME
+    if stamp.is_file():
+        recorded = stamp.read_text(encoding="utf-8").strip()
+        if os.path.normcase(recorded) != os.path.normcase(tools):
+            fail(
+                f"{build_dir} was configured with the MSVC tools in {recorded}, but this run uses {tools}."
+                f" Delete {build_dir} or pass another --build-dir"
+            )
+        return
+    if (build_dir / "CMakeCache.txt").is_file():
+        print(
+            f"note: {build_dir} has no record of its MSVC tools; if the build fails with STL1000,"
+            " delete it and run again",
+            file=sys.stderr,
+        )
+    build_dir.mkdir(parents=True, exist_ok=True)
+    stamp.write_text(tools + "\n", encoding="utf-8")
+
+
 def prepare_compile_database(args, env: dict) -> pathlib.Path:
     build_dir = (ROOT / args.build_dir).resolve()
     database = build_dir / "compile_commands.json"
+    check_msvc_stamp(build_dir, env)
     if not database.is_file():
         configure = [
             "cmake",
@@ -288,7 +345,7 @@ def check_tidy(clang_tidy: str, database_dir: pathlib.Path, files: list, env: di
 def run_tidy(args, files: list) -> list:
     llvm_dir = pathlib.Path(args.llvm_dir) if args.llvm_dir else None
     clang_tidy = checked_tool("clang-tidy", llvm_dir)
-    env = tool_environment(llvm_dir)
+    env = tool_environment(llvm_dir, tool_major_version(clang_tidy))
     database_dir = prepare_compile_database(args, env)
     known = database_files(database_dir)
     targets = []
