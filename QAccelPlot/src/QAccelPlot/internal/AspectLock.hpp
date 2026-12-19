@@ -55,6 +55,8 @@ struct AspectLockGroup {
 struct ViewportRequest {
     QPointer<Axis> axis; ///< \brief The axis to update; null once it is destroyed.
     Range range;         ///< \brief The requested viewport range; may be reversed.
+    /// \brief Position along \c range, 0 at \c min and 1 at \c max, of the value that stays put when the range is widened.
+    qreal fixedRatio{0.5};
 };
 
 /// \brief A viewport range of a locked axis with the pixel length it is drawn on.
@@ -63,13 +65,15 @@ struct LockedRange {
     qreal length;           ///< \brief Pixel length of the axis in the plot area.
     qreal ratio{1.0};       ///< \brief Pixels per data unit on this axis divided by those on the anchor; unused for the anchor.
     EffectiveLimits limits; ///< \brief Limits the range must stay inside; unlimited by default.
+    /// \brief Position along \c range, 0 at \c min and 1 at \c max, of the value that stays put when it is resized.
+    qreal fixedRatio{0.5};
 };
 
 /// \brief Applies the contain policy to a locked group.
 ///
-/// Widens the shorter of each member's and the \a anchor's ranges around its center until every member in
+/// Widens the shorter of each member's and the \a anchor's ranges around its \c fixedRatio until every member in
 /// \a members has its \c ratio to the anchor. The limits win: when the widened ranges don't fit inside every
-/// range's \c limits, all of them shrink around their centers to the largest ranges with the ratios that fit, so
+/// range's \c limits, all of them shrink around their \c fixedRatio to the largest ranges with the ratios that fit, so
 /// the first range to span its limits stops the group. Each range is then shifted inside its limits, keeping its
 /// span. Without limits, no range shrinks. Updates \a members in place and returns the anchor's range. Keeps the
 /// direction of reversed ranges. When a range or pixel length is not usable, only shifts each range inside its limits.

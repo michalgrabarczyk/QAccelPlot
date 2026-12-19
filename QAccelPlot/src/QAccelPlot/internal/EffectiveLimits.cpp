@@ -16,6 +16,17 @@ namespace QAccelPlot::Internal {
 
 namespace {
 
+// Difference from the current range, relative to the span, that settledRange() treats as rounding.
+constexpr auto kSettleTolerance = 1e-9;
+// Bisection steps that narrow the search for a log-scale widened range to well below double precision.
+constexpr auto kBisectionSteps = 200;
+
+/// \brief Returns how many data units \a range covers, whatever its direction.
+double dataLengthOf(const Range& range)
+{
+    return std::abs(range.max - range.min);
+}
+
 /// \brief Returns whether \a bound limits an axis with \a logScale: it is set and, with \a logScale, positive.
 bool isEffective(const double bound, const bool logScale)
 {
@@ -36,9 +47,22 @@ bool areInvertedBounds(const double lowerBound, const double upperBound)
     return lowerBound > upperBound && !nearlyEqual(lowerBound, upperBound);
 }
 
-EffectiveLimits::EffectiveLimits(const double lowerBound, const double upperBound, const bool logScale)
+Range settledRange(const Range& requested, const Range& result, const Range& current)
+{
+    const auto length = dataLengthOf(result);
+    if (!(dataLengthOf(requested) < length)) {
+        return result;
+    }
+    const auto tolerance = kSettleTolerance * length;
+    return std::abs(result.min - current.min) <= tolerance && std::abs(result.max - current.max) <= tolerance ? current : result;
+}
+
+EffectiveLimits::EffectiveLimits(const double lowerBound, const double upperBound, const double minSpan, const bool logScale)
 {
     scale_.logarithmic = logScale;
+    if (minSpan > 0.0 && std::isfinite(minSpan)) {
+        minSpan_ = minSpan;
+    }
     const auto hasLower = isEffective(lowerBound, logScale);
     const auto hasUpper = isEffective(upperBound, logScale);
     if (hasLower && hasUpper) {
@@ -60,7 +84,7 @@ EffectiveLimits::EffectiveLimits(const double lowerBound, const double upperBoun
 }
 
 EffectiveLimits::EffectiveLimits(const Axis* axis)
-    : EffectiveLimits(axis->limits()->lowerBound(), axis->limits()->upperBound(), axis->logScale())
+    : EffectiveLimits(axis->limits()->lowerBound(), axis->limits()->upperBound(), axis->limits()->minSpan(), axis->logScale())
 {
 }
 
@@ -75,12 +99,36 @@ double EffectiveLimits::dataLength() const
     return std::isfinite(length) ? length : std::numeric_limits<double>::infinity();
 }
 
-Range EffectiveLimits::limited(const Range& viewport) const
+Range EffectiveLimits::limited(const Range& viewport, const double fixedRatio) const
 {
-    if (pinned_ && canLimit(viewport)) {
-        return directed(interval_.min, interval_.max, viewport.min > viewport.max);
+    const auto reversed = viewport.min > viewport.max;
+    if (canLimit(viewport) && (pinned_ || minSpan_ >= dataLength())) {
+        return directed(interval_.min, interval_.max, reversed);
     }
-    return shiftedInside(viewport);
+    const auto shifted = shiftedInside(widened(viewport, fixedRatio));
+    // Shifting down in log10 space shrinks the span in data units, so the range grows again from the upper bound.
+    const auto high = std::max(shifted.min, shifted.max);
+    if (scale_.logarithmic && high == interval_.max && dataLengthOf(shifted) < minSpan_ && high - minSpan_ > 0.0) {
+        return directed(high - minSpan_, high, reversed);
+    }
+    return shifted;
+}
+
+Range EffectiveLimits::widened(const Range& viewport, const double fixedRatio) const
+{
+    if (!(dataLengthOf(viewport) < minSpan_) || !isUsable(viewport)) {
+        return viewport;
+    }
+    const auto reversed = viewport.min > viewport.max;
+    const auto low = std::min(viewport.min, viewport.max);
+    const auto high = std::max(viewport.min, viewport.max);
+    // The fixed value's position measured from low.
+    const auto ratio = std::clamp(reversed ? 1.0 - fixedRatio : fixedRatio, 0.0, 1.0);
+    auto newLow = scale_.logarithmic ? logWidenedLow(low, high, ratio) : low + (high - low) * ratio - minSpan_ * ratio;
+    if (std::isnan(newLow)) {
+        newLow = low;
+    }
+    return directed(newLow, newLow + minSpan_, reversed);
 }
 
 Range EffectiveLimits::shiftedInside(const Range& viewport) const
@@ -112,7 +160,40 @@ bool EffectiveLimits::canLimit(const Range& viewport) const
     if (std::isnan(interval_.min) && std::isnan(interval_.max)) {
         return false;
     }
+    return isUsable(viewport);
+}
+
+bool EffectiveLimits::isUsable(const Range& viewport) const
+{
     return std::isfinite(viewport.min) && std::isfinite(viewport.max) && (!scale_.logarithmic || (viewport.min > 0.0 && viewport.max > 0.0));
+}
+
+double EffectiveLimits::logWidenedLow(const double low, const double high, const double ratio) const
+{
+    const auto logFixed = std::log10(low) + (std::log10(high) - std::log10(low)) * ratio;
+    const auto fixed = std::pow(10.0, logFixed);
+    if (ratio <= 0.0) {
+        return fixed;
+    }
+    if (ratio >= 1.0) {
+        return fixed - minSpan_ > 0.0 ? fixed - minSpan_ : std::numeric_limits<double>::quiet_NaN();
+    }
+    // With the fixed value at ratio in log10 space, the largest value is fixed^(1/ratio) / low^((1-ratio)/ratio), so
+    // the span shrinks as the smallest value grows. Search log10(low) between a value wide enough and the fixed value.
+    const auto highFor = [logFixed, ratio](const double logLow) { return std::pow(10.0, (logFixed - (1.0 - ratio) * logLow) / ratio); };
+    auto wide = (logFixed - ratio * std::log10(fixed + minSpan_)) / (1.0 - ratio);
+    auto narrow = logFixed;
+    if (!(std::pow(10.0, wide) > 0.0) || !std::isfinite(highFor(wide))) {
+        return std::numeric_limits<double>::quiet_NaN();
+    }
+    for (auto step = 0; step < kBisectionSteps && wide < narrow; ++step) {
+        const auto middle = (wide + narrow) / 2.0;
+        if (middle <= wide || middle >= narrow) {
+            break;
+        }
+        (highFor(middle) - std::pow(10.0, middle) >= minSpan_ ? wide : narrow) = middle;
+    }
+    return std::pow(10.0, wide);
 }
 
 } // namespace QAccelPlot::Internal

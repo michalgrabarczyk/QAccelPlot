@@ -26,6 +26,12 @@ namespace QAccelPlot {
 /// aspect lock (\c Axis::aspectAxis), the limits win and the lock keeps its ratio: zooming out stops when the first
 /// axis in the locked group spans its limits.
 ///
+/// \c minSpan stops zooming in: a viewport range narrower than it is widened to it around the value under the cursor
+/// on a wheel zoom and around its center otherwise, then shifted inside the bounds. It is measured in data units on a
+/// log scale too, where the range widens in \c log10 space. The bounds win: when \c minSpan exceeds the span between
+/// them, or equal bounds pin the viewport range, the viewport range becomes the limits. With an aspect lock, zooming in
+/// stops when the first axis in the locked group reaches its \c minSpan.
+///
 /// \sa Axis
 class AxisLimits : public QObject {
     Q_OBJECT
@@ -38,6 +44,11 @@ class AxisLimits : public QObject {
     ///
     /// Reads NaN while unset; assign \c undefined to unset it. Infinite values are rejected.
     Q_PROPERTY(qreal upperBound READ upperBound WRITE setUpperBound RESET resetUpperBound NOTIFY upperBoundChanged)
+    /// \brief Smallest span the viewport range may zoom in to, in data units. Default: unset.
+    ///
+    /// Reads NaN while unset; assign \c undefined to unset it. \c 0 has no effect. Negative and infinite values are
+    /// rejected.
+    Q_PROPERTY(qreal minSpan READ minSpan WRITE setMinSpan RESET resetMinSpan NOTIFY minSpanChanged)
 
 public:
     /// \brief Constructs unset limits owned by \a parent.
@@ -57,6 +68,13 @@ public:
     /// \brief Unsets the upper bound.
     void resetUpperBound();
 
+    /// \brief Returns the smallest span, or NaN while it is unset.
+    qreal minSpan() const;
+    /// \brief Sets the smallest span to \a span; NaN unsets it and a negative or infinite value is rejected with a warning.
+    void setMinSpan(qreal span);
+    /// \brief Unsets the smallest span.
+    void resetMinSpan();
+
     /// \brief Returns whether both bounds are set and \c lowerBound is above \c upperBound, which makes both ineffective.
     bool isInverted() const;
 
@@ -65,6 +83,8 @@ signals:
     void lowerBoundChanged();
     /// \brief Emitted when the upperBound property changes.
     void upperBoundChanged();
+    /// \brief Emitted when the minSpan property changes.
+    void minSpanChanged();
 
 private:
     // Sets bound to value unless value is infinite; returns whether it changed.
@@ -74,6 +94,7 @@ private:
 
     qreal lowerBound_;
     qreal upperBound_;
+    qreal minSpan_;
 };
 
 } // namespace QAccelPlot
