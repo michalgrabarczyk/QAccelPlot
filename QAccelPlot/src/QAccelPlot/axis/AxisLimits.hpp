@@ -77,6 +77,8 @@ public:
 
     /// \brief Returns whether both bounds are set and \c lowerBound is above \c upperBound, which makes both ineffective.
     bool isInverted() const;
+    /// \brief Returns whether a bound is set or \c minSpan is positive, so that the limits may change a viewport range.
+    bool isRestrictive() const;
 
 signals:
     /// \brief Emitted when the lowerBound property changes.

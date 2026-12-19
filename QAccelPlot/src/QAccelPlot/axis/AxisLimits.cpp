@@ -92,6 +92,11 @@ bool AxisLimits::isInverted() const
     return Internal::areInvertedBounds(lowerBound_, upperBound_);
 }
 
+bool AxisLimits::isRestrictive() const
+{
+    return !std::isnan(lowerBound_) || !std::isnan(upperBound_) || minSpan_ > 0.0;
+}
+
 bool AxisLimits::setBound(qreal& bound, const qreal value, const char* name)
 {
     if (std::isinf(value)) {

@@ -16,12 +16,6 @@ namespace {
 // Relative slack below which a range is not widened, so that rounding never changes a range that already fits.
 constexpr auto kWidenTolerance = 1e-12;
 
-/// \brief Returns how many data units \a range covers: the magnitude of its span, whatever its direction.
-qreal dataLength(const Range& range)
-{
-    return std::abs(range.max - range.min);
-}
-
 /// \brief Returns \a range resized to cover \a length data units around the value at \a fixedRatio along it, keeping its direction.
 Range resized(const Range& range, const qreal length, const qreal fixedRatio)
 {
@@ -34,7 +28,7 @@ Range resized(const Range& range, const qreal length, const qreal fixedRatio)
 /// covers as many.
 Range widened(const Range& range, const qreal length, const qreal fixedRatio)
 {
-    if (length <= dataLength(range) * (1.0 + kWidenTolerance)) {
+    if (length <= dataLengthOf(range) * (1.0 + kWidenTolerance)) {
         return range;
     }
     return resized(range, length, fixedRatio);
@@ -138,10 +132,10 @@ Range containLockedRanges(const LockedRange& anchor, QList<LockedRange>& members
     // A member drawn with ratio r needs the anchor to cover r * anchorLength * memberDataLength / memberLength data units.
     const auto anchorLengthFor
         = [&anchor](const LockedRange& member, const qreal memberDataLength) { return member.ratio * anchor.length * memberDataLength / member.length; };
-    auto anchorDataLength = dataLength(anchor.range);
+    auto anchorDataLength = dataLengthOf(anchor.range);
     auto largestAnchorDataLength = anchor.limits.dataLength();
     for (const auto& member : std::as_const(members)) {
-        anchorDataLength = std::max(anchorDataLength, anchorLengthFor(member, dataLength(member.range)));
+        anchorDataLength = std::max(anchorDataLength, anchorLengthFor(member, dataLengthOf(member.range)));
         largestAnchorDataLength = std::min(largestAnchorDataLength, anchorLengthFor(member, member.limits.dataLength()));
     }
     // The limits win over widening: past the largest length that fits every axis' limits, all ranges shrink to it.
