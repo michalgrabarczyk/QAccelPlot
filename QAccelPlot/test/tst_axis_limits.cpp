@@ -271,6 +271,7 @@ private slots:
     void minSpan_axisWithoutPlot_widensItself();
     void minSpan_lockedGroupWheelIn_stopsAtTheFirstAxisMinSpan();
     void minSpan_lockedGroup_boundsWinOverAnotherAxisMinSpan();
+    void minSpan_aspectAxisToggled_holdsTheRatioAtMinSpan();
 };
 
 void TestAxisLimits::bounds_areUnsetByDefault()
@@ -1290,6 +1291,39 @@ void TestAxisLimits::minSpan_lockedGroup_boundsWinOverAnotherAxisMinSpan()
 
     QCOMPARE_RANGE(rig.xAxis, 0.0, 10.0);
     QCOMPARE_RANGE(rig.yAxis, 0.0, 5.0);
+}
+
+void TestAxisLimits::minSpan_aspectAxisToggled_holdsTheRatioAtMinSpan()
+{
+    // The 400 x 200 px plot area shows twice as many x units as y units at ratio 1.
+    auto rig = Rig{};
+    rig.xAxis->limits()->setMinSpan(2.0);
+    rig.yAxis->limits()->setMinSpan(3.0);
+    rig.xAxis->setViewportRange(0.0, 1.0);
+    rig.yAxis->setViewportRange(0.0, 1.0);
+    Rig::settle();
+    QCOMPARE_NEAR(span(rig.xAxis), 2.0);
+    QCOMPARE_NEAR(span(rig.yAxis), 3.0);
+
+    for (auto pass = 0; pass < 2; ++pass) {
+        rig.yAxis->setAspectAxis(rig.xAxis);
+        Rig::settle();
+        QCOMPARE_NEAR(span(rig.yAxis), 3.0);
+        QCOMPARE_NEAR(span(rig.xAxis), 6.0);
+
+        rig.xAxis->setViewportRange(0.0, 1.0);
+        rig.yAxis->setViewportRange(0.0, 0.5);
+        Rig::settle();
+        QCOMPARE_NEAR(span(rig.yAxis), 3.0);
+        QCOMPARE_NEAR(span(rig.xAxis), 6.0);
+
+        rig.yAxis->setAspectAxis(nullptr);
+        rig.xAxis->setViewportRange(0.0, 1.0);
+        rig.yAxis->setViewportRange(0.0, 1.0);
+        Rig::settle();
+        QCOMPARE_NEAR(span(rig.xAxis), 2.0);
+        QCOMPARE_NEAR(span(rig.yAxis), 3.0);
+    }
 }
 
 QTEST_MAIN(TestAxisLimits)
