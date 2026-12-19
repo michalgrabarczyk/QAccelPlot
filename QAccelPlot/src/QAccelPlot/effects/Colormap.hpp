@@ -62,10 +62,11 @@ class Colormap : public QObject, public QQmlParserStatus {
     /// \brief Color of every color value the colormap cannot map: non-finite values, and values at
     /// or below zero under \c logScale. Unset by default: each series keeps its own fallback.
     ///
-    /// While unset, a \c HeatmapSeries leaves such cells transparent. Once set, every series using
-    /// the colormap draws such values in this color; a translucent color blends over what lies
-    /// underneath. Values outside \c min and \c max still take the color at the nearer end of the
-    /// ramp, and unmappable values still do not count toward an unset bound.
+    /// While unset, a \c HeatmapSeries leaves such cells transparent, a \c PointCloud draws such
+    /// points in its \c color, and a \c BarSeries keeps \c color or the bar's category color. Once
+    /// set, every series using the colormap draws such values in this color; a translucent color
+    /// blends over what lies underneath. Values outside \c min and \c max still take the color at
+    /// the nearer end of the ramp, and unmappable values still do not count toward an unset bound.
     ///
     /// Reads an invalid color while unset; assign \c undefined to unset it.
     Q_PROPERTY(QColor invalidColor READ invalidColor WRITE setInvalidColor RESET resetInvalidColor NOTIFY colormapChanged)
