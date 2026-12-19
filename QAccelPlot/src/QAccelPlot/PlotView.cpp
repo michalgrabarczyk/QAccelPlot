@@ -74,15 +74,49 @@ qreal wheelFactor(const Axis* axis, const qreal wheelSteps)
 // Returns the request that zooms axis by factor around the point at centerRatio along its viewport range.
 Internal::ViewportRequest zoomRequest(Axis* axis, const qreal factor, const qreal centerRatio)
 {
-    return Internal::ViewportRequest{axis, Internal::zoomedRange({axis->viewportMin(), axis->viewportMax()}, factor, centerRatio, axis->logScale())};
+    return Internal::ViewportRequest{
+        axis, Internal::zoomedRange({axis->viewportMin(), axis->viewportMax()}, factor, centerRatio, axis->logScale()), centerRatio};
 }
 
-// Returns the range in entries requested for axis, which entries must contain.
-Range& requestedRange(QList<Internal::ViewportRequest>& entries, const Axis* axis)
+// Returns the request in entries for axis, which entries must contain.
+Internal::ViewportRequest& requestFor(QList<Internal::ViewportRequest>& entries, const Axis* axis)
 {
     const auto entry = std::find_if(entries.begin(), entries.end(), [axis](const Internal::ViewportRequest& e) { return e.axis == axis; });
     Q_ASSERT(entry != entries.end());
-    return entry->range;
+    return *entry;
+}
+
+// Returns the request for axis in entries as contain takes it: drawn on length pixels, with aspectRatio pixels per data
+// unit to those of its group's anchor.
+Internal::LockedRange lockedRange(QList<Internal::ViewportRequest>& entries, const Axis* axis, const qreal length, const qreal aspectRatio)
+{
+    const auto& request = requestFor(entries, axis);
+    return Internal::LockedRange{request.range, length, aspectRatio, Internal::EffectiveLimits{axis}, request.fixedRatio};
+}
+
+// Keeps each range in entries inside its axis' limits. An axis in lockedAxes is only widened to its own smallest span,
+// and contain carries the rest of its group.
+void limitRequests(QList<Internal::ViewportRequest>& entries, const QList<Axis*>& lockedAxes)
+{
+    for (auto& entry : entries) {
+        if (!entry.axis) {
+            continue;
+        }
+        const auto limits = Internal::EffectiveLimits{entry.axis};
+        entry.range = lockedAxes.contains(entry.axis) ? limits.widened(entry.range, entry.fixedRatio) : limits.limited(entry.range, entry.fixedRatio);
+    }
+}
+
+// Keeps the viewport range of each axis in entries that the limits and contain would only move by rounding; asRequested
+// holds the entries before them.
+void dropRoundingCreep(QList<Internal::ViewportRequest>& entries, const QList<Internal::ViewportRequest>& asRequested)
+{
+    for (auto i = qsizetype{0}; i < entries.size(); ++i) {
+        auto& entry = entries[i];
+        if (entry.axis) {
+            entry.range = Internal::withoutRoundingCreep(asRequested.at(i).range, entry.range, Range{entry.axis->viewportMin(), entry.axis->viewportMax()});
+        }
+    }
 }
 
 // Returns the request that pans axis by delta pixels along length pixels, or nothing when the axis doesn't pan.
@@ -1202,26 +1236,22 @@ void PlotView::setViewportRanges(const QList<Internal::ViewportRequest>& request
     }
     // Contain needs the pixel lengths of the plot area; without them, locked axes are limited one by one.
     const auto containable = plotRect_.width() > kEmptyPlotAreaLength && plotRect_.height() > kEmptyPlotAreaLength;
-    for (auto& entry : entries) {
-        if (entry.axis && (!containable || !lockedAxes.contains(entry.axis))) {
-            entry.range = Internal::EffectiveLimits{entry.axis}.limited(entry.range);
-        }
-    }
+    const auto asRequested = entries;
+    limitRequests(entries, containable ? lockedAxes : QList<Axis*>{});
     if (containable) {
         for (const auto& group : groups) {
             auto members = QList<Internal::LockedRange>{};
             for (auto* member : group.members) {
-                members.append(
-                    Internal::LockedRange{requestedRange(entries, member), plotLength(member), member->aspectRatio(), Internal::EffectiveLimits{member}});
+                members.append(lockedRange(entries, member, plotLength(member), member->aspectRatio()));
             }
-            auto& anchorRange = requestedRange(entries, group.anchor);
-            anchorRange = Internal::containLockedRanges(
-                Internal::LockedRange{anchorRange, plotLength(group.anchor), 1.0, Internal::EffectiveLimits{group.anchor}}, members);
+            auto& anchorRange = requestFor(entries, group.anchor).range;
+            anchorRange = Internal::containLockedRanges(lockedRange(entries, group.anchor, plotLength(group.anchor), 1.0), members);
             for (auto i = qsizetype{0}; i < members.size(); ++i) {
-                requestedRange(entries, group.members.at(i)) = members.at(i).range;
+                requestFor(entries, group.members.at(i)).range = members.at(i).range;
             }
         }
     }
+    dropRoundingCreep(entries, asRequested);
     const auto guard = QScopedValueRollback{settingViewportRanges_, true};
     for (const auto& entry : std::as_const(entries)) {
         // A rangeChanged() handler may have destroyed an axis set later.

@@ -88,9 +88,10 @@ Axis::Axis(QQuickItem* parent, Side side)
     connectLabel();
     connect(limits_, &AxisLimits::lowerBoundChanged, this, &Axis::scheduleLimitsCheck);
     connect(limits_, &AxisLimits::upperBoundChanged, this, &Axis::scheduleLimitsCheck);
+    connect(limits_, &AxisLimits::minSpanChanged, this, &Axis::scheduleLimitsCheck);
     // An attached plot checks the limits after a range change itself.
     connect(this, &Axis::rangeChanged, this, [this]() {
-        if (!attachedPlot() && (!std::isnan(limits_->lowerBound()) || !std::isnan(limits_->upperBound()))) {
+        if (!attachedPlot() && limits_->isRestrictive()) {
             scheduleLimitsCheck();
         }
     });
@@ -959,7 +960,7 @@ void Axis::setLimitedViewportRange(const Range& range)
         // The plot applies the limits and the aspect lock's contain policy, so the range changes at most once.
         plot->setViewportRanges({Internal::ViewportRequest{this, range}});
     } else {
-        const auto limited = Internal::EffectiveLimits{this}.limited(range);
+        const auto limited = Internal::withoutRoundingCreep(range, Internal::EffectiveLimits{this}.limited(range), {viewportMin_, viewportMax_});
         setViewportRange(limited.min, limited.max);
     }
 }
