@@ -4,6 +4,7 @@
 //
 #include "QAccelPlot/materials/BarMaterial.hpp"
 
+#include "QAccelPlot/materials/internal/ColormapColorUniforms.hpp"
 #include "QAccelPlot/materials/internal/GlowUniforms.hpp"
 #include "QAccelPlot/materials/internal/ItemOpacityUniforms.hpp"
 #include "QAccelPlot/materials/internal/RectUniforms.hpp"
@@ -13,6 +14,7 @@
 
 #include <array>
 #include <cstring>
+#include <utility>
 
 namespace QAccelPlot {
 
@@ -20,23 +22,24 @@ namespace {
 
 // Mirrors the std140 block in bar.vert: the rect.vert block followed by the bar geometry and colormap.
 struct BarUbo {
-    Internal::RectUbo rect;                    // 0–175
-    float barWidth;                            // 176–179
-    float barOffset;                           // 180–183
-    float baseline;                            // 184–187
-    float horizontal;                          // 188–191
-    float ranged;                              // 192–195
-    float colorSource;                         // 196–199
-    float valueMin;                            // 200–203
-    float valueMax;                            // 204–207
-    float valueOrigin;                         // 208–211
-    float valueLogScale;                       // 212–215
-    float padding[2];                          // 216–223
-    Internal::ItemOpacityUniforms itemOpacity; // 224–751
-    Internal::GlowUniforms glow;               // 752–783
+    Internal::RectUbo rect;                         // 0–175
+    float barWidth;                                 // 176–179
+    float barOffset;                                // 180–183
+    float baseline;                                 // 184–187
+    float horizontal;                               // 188–191
+    float ranged;                                   // 192–195
+    float colorSource;                              // 196–199
+    float valueMin;                                 // 200–203
+    float valueMax;                                 // 204–207
+    float valueOrigin;                              // 208–211
+    float valueLogScale;                            // 212–215
+    float padding[2];                               // 216–223
+    Internal::ItemOpacityUniforms itemOpacity;      // 224–751
+    Internal::GlowUniforms glow;                    // 752–783
+    Internal::ColormapColorUniforms colormapColors; // 784–799
 };
 
-static_assert(sizeof(BarUbo) == 784);
+static_assert(sizeof(BarUbo) == 800);
 
 class BarShader : public QSGMaterialShader {
 public:
@@ -68,6 +71,7 @@ public:
         ubo.valueLogScale = mat->valueLogScale;
         ubo.itemOpacity = Internal::itemOpacityUniforms(mat->itemFade, mat->itemTrail);
         ubo.glow = Internal::glowUniforms(mat->glow);
+        ubo.colormapColors = Internal::colormapColorUniforms(mat->invalidColor);
         memcpy(buf->data(), &ubo, sizeof(ubo));
         return true;
     }
@@ -112,6 +116,11 @@ int BarMaterial::compareExtra(const QSGMaterial* other) const
         if (mine[i] != theirs[i]) {
             return mine[i] < theirs[i] ? -1 : 1;
         }
+    }
+    const auto invalidKey = std::pair{invalidColor.isValid(), quint64{invalidColor.rgba64()}};
+    const auto otherInvalidKey = std::pair{m->invalidColor.isValid(), quint64{m->invalidColor.rgba64()}};
+    if (invalidKey != otherInvalidKey) {
+        return invalidKey < otherInvalidKey ? -1 : 1;
     }
     const auto colorMapKey = colorMap.comparisonKey();
     const auto otherColorMapKey = m->colorMap.comparisonKey();

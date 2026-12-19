@@ -309,6 +309,14 @@ void MaterialComparisonTest::barMaterialsCompareRectangleAndBarUniforms()
     antialiased.antialiasing = 1.0f;
     QVERIFY(left.compare(&antialiased) != 0);
     QVERIFY(antialiased.compare(&left) == -left.compare(&antialiased));
+
+    auto magentaInvalid = BarMaterial{};
+    magentaInvalid.invalidColor = Qt::magenta;
+    QVERIFY(left.compare(&magentaInvalid) != 0);
+    QVERIFY(magentaInvalid.compare(&left) == -left.compare(&magentaInvalid));
+    auto grayInvalid = BarMaterial{};
+    grayInvalid.invalidColor = Qt::gray;
+    QVERIFY(magentaInvalid.compare(&grayInvalid) != 0);
 }
 
 void MaterialComparisonTest::errorBarMaterialsCompareAntialiasing()

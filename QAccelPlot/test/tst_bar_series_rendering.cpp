@@ -5,6 +5,7 @@
 #include "HoverEvents.hpp"
 #include "QAccelPlot/PlotView.hpp"
 #include "QAccelPlot/axis/Axis.hpp"
+#include "QAccelPlot/effects/Colormap.hpp"
 #include "QAccelPlot/series/BarSeries.hpp"
 
 #include <QGuiApplication>
@@ -15,6 +16,7 @@
 #include <QSGRendererInterface>
 #include <QtTest/QtTest>
 
+#include <limits>
 #include <memory>
 #include <vector>
 
@@ -197,6 +199,31 @@ constexpr auto kStraddlingColormapScene = R"(
 }
 )";
 
+// Bars from the baseline 5 at x = 2 (value 0, yellow category), 5 (value -Inf), and 8 (value 10)
+// colored by value under a blue-to-red log colormap from 1 to 100. The colormap cannot map the
+// first two values. White marks the hovered bar.
+constexpr auto kInvalidValueScene = R"(
+    BarSeries {
+        objectName: "invalid"
+        xAxis: plot.xAxis
+        yAxis: plot.yAxis
+        color: "lime"
+        categories: [Category { value: 0; color: "yellow" }]
+        hoverColor: "white"
+        barWidth: 1
+        baselineValue: 5
+        colormap: Colormap {
+            objectName: "colormap"
+            min: 1
+            max: 100
+            logScale: true
+            stops: [GradientStop { position: 0; color: "blue" }, GradientStop { position: 1; color: "red" }]
+        }
+        Component.onCompleted: setData([{ position: 2, value: 0, category: 0 }, { position: 5, value: -Infinity }, { position: 8, value: 10 }])
+    }
+}
+)";
+
 // Shows a PlotView built from kScenePrefix and \a sceneBody in a 400 × 300 window.
 class SceneWindow {
 public:
@@ -277,6 +304,9 @@ private slots:
     void logColormapPlacesRangedBarsByTheirMiddle();
     void rangedBarsWithTheirMiddleBeyondTheRangeTakeItsEnd();
     void antialiasingCoversFractionalEdgePixels();
+    void invalidColorFillsBarsWhoseValueTheColormapCannotMap();
+    void invalidColorFillsBarsWhosePositionTheColormapCannotMap();
+    void floatAndDoubleValuesTakeTheInvalidColorAlike();
 };
 
 void BarSeriesRenderingTest::verticalBarsSpanFromBaselineToValue()
@@ -609,6 +639,122 @@ void BarSeriesRenderingTest::antialiasingCoversFractionalEdgePixels()
     const auto covered = image.pixelColor(edge, y).red();
     QVERIFY2(covered > 30 && covered < 110, qPrintable(QStringLiteral("red %1 for a quarter-covered pixel").arg(covered)));
     QVERIFY(isColor(image.pixelColor(edge + 1, y), Qt::red));
+}
+
+void BarSeriesRenderingTest::invalidColorFillsBarsWhoseValueTheColormapCannotMap()
+{
+    auto scene = SceneWindow{kInvalidValueScene};
+    if (scene.isSoftware()) {
+        QSKIP("Custom materials require a hardware scene graph backend");
+    }
+    auto* plot = scene.plot();
+    QVERIFY2(plot, qPrintable(scene.error()));
+    QVERIFY(QTest::qWaitForWindowExposed(&scene.window()));
+    auto* bars = plot->findChild<QQuickItem*>(QStringLiteral("invalid"));
+    QVERIFY(bars);
+    auto* colormap = plot->findChild<Colormap*>(QStringLiteral("colormap"));
+    QVERIFY(colormap);
+
+    // While the invalid color is unset, the bars keep their category color and color.
+    const auto purple = QColor{128, 0, 128};
+    auto image = scene.grab();
+    QVERIFY(isColor(image.pixelColor(scene.pixel(2.0, 3.0)), Qt::yellow));
+    QVERIFY(isColor(image.pixelColor(scene.pixel(5.0, 3.0)), Qt::green));
+    QVERIFY(isColor(image.pixelColor(scene.pixel(8.0, 7.0)), purple));
+
+    colormap->setInvalidColor(Qt::magenta);
+    image = scene.grab();
+    QVERIFY(isColor(image.pixelColor(scene.pixel(2.0, 3.0)), Qt::magenta));
+    QVERIFY(isColor(image.pixelColor(scene.pixel(5.0, 3.0)), Qt::magenta));
+    QVERIFY(isColor(image.pixelColor(scene.pixel(8.0, 7.0)), purple));
+
+    // The hover color wins over the invalid color.
+    const auto position = bars->mapFromScene(scene.pixel(2.0, 3.0));
+    auto event = QAccelPlotTest::hoverEvent(QEvent::HoverEnter, position, position);
+    QCoreApplication::sendEvent(bars, &event);
+    image = scene.grab();
+    QVERIFY(isColor(image.pixelColor(scene.pixel(2.0, 3.0)), Qt::white));
+    QVERIFY(isColor(image.pixelColor(scene.pixel(5.0, 3.0)), Qt::magenta));
+
+    // A translucent invalid color blends over the black plot area.
+    colormap->setInvalidColor(QColor{255, 255, 255, 128});
+    image = scene.grab();
+    QVERIFY(isColor(image.pixelColor(scene.pixel(5.0, 3.0)), QColor{128, 128, 128}));
+
+    // Unsetting it restores the color.
+    colormap->resetInvalidColor();
+    image = scene.grab();
+    QVERIFY(isColor(image.pixelColor(scene.pixel(5.0, 3.0)), Qt::green));
+}
+
+void BarSeriesRenderingTest::invalidColorFillsBarsWhosePositionTheColormapCannotMap()
+{
+    auto scene = SceneWindow{kInvalidValueScene};
+    if (scene.isSoftware()) {
+        QSKIP("Custom materials require a hardware scene graph backend");
+    }
+    auto* plot = scene.plot();
+    QVERIFY2(plot, qPrintable(scene.error()));
+    QVERIFY(QTest::qWaitForWindowExposed(&scene.window()));
+    auto* bars = qobject_cast<BarSeries*>(plot->findChild<QQuickItem*>(QStringLiteral("invalid")));
+    QVERIFY(bars);
+    auto* colormap = plot->findChild<Colormap*>(QStringLiteral("colormap"));
+    QVERIFY(colormap);
+
+    // Ranged bars over x -1..2 (above the baseline) and -Inf..2 (below it), whose edges the log
+    // colormap cannot map, and over x 2..50, whose middle lies at the middle of the log ramp.
+    constexpr auto kInf = std::numeric_limits<double>::infinity();
+    bars->setProperty("colorSource", static_cast<int>(BarSeries::ColorSource::Position));
+    bars->setRangedData({-1.0, 2.0, 8.0, -kInf, 2.0, 2.0, 2.0, 50.0, 8.0}, 3);
+    const auto purple = QColor{128, 0, 128};
+    auto image = scene.grab();
+    QVERIFY(isColor(image.pixelColor(scene.pixel(1.0, 6.5)), Qt::green));
+    QVERIFY(isColor(image.pixelColor(scene.pixel(1.0, 3.5)), Qt::green));
+    QVERIFY(isColor(image.pixelColor(scene.pixel(6.0, 6.5)), purple));
+
+    colormap->setInvalidColor(Qt::magenta);
+    image = scene.grab();
+    QVERIFY(isColor(image.pixelColor(scene.pixel(1.0, 6.5)), Qt::magenta));
+    QVERIFY(isColor(image.pixelColor(scene.pixel(1.0, 3.5)), Qt::magenta));
+    QVERIFY(isColor(image.pixelColor(scene.pixel(6.0, 6.5)), purple));
+
+    // The hover color wins over the invalid color.
+    const auto position = bars->mapFromScene(scene.pixel(1.0, 6.5));
+    auto event = QAccelPlotTest::hoverEvent(QEvent::HoverEnter, position, position);
+    QCoreApplication::sendEvent(bars, &event);
+    image = scene.grab();
+    QVERIFY(isColor(image.pixelColor(scene.pixel(1.0, 6.5)), Qt::white));
+    QVERIFY(isColor(image.pixelColor(scene.pixel(1.0, 3.5)), Qt::magenta));
+}
+
+void BarSeriesRenderingTest::floatAndDoubleValuesTakeTheInvalidColorAlike()
+{
+    auto scene = SceneWindow{kInvalidValueScene};
+    if (scene.isSoftware()) {
+        QSKIP("Custom materials require a hardware scene graph backend");
+    }
+    auto* plot = scene.plot();
+    QVERIFY2(plot, qPrintable(scene.error()));
+    QVERIFY(QTest::qWaitForWindowExposed(&scene.window()));
+    auto* bars = qobject_cast<BarSeries*>(plot->findChild<QQuickItem*>(QStringLiteral("invalid")));
+    QVERIFY(bars);
+    auto* colormap = plot->findChild<Colormap*>(QStringLiteral("colormap"));
+    QVERIFY(colormap);
+    colormap->setInvalidColor(Qt::magenta);
+
+    // Bars at x = 2, 5, and 8 with values 0, -Inf, and 10, as floats and then as doubles.
+    const auto purple = QColor{128, 0, 128};
+    bars->setDataF({2.0f, 0.0f, 5.0f, -std::numeric_limits<float>::infinity(), 8.0f, 10.0f}, 3);
+    auto image = scene.grab();
+    QVERIFY(isColor(image.pixelColor(scene.pixel(2.0, 3.0)), Qt::magenta));
+    QVERIFY(isColor(image.pixelColor(scene.pixel(5.0, 3.0)), Qt::magenta));
+    QVERIFY(isColor(image.pixelColor(scene.pixel(8.0, 7.0)), purple));
+
+    bars->setData({2.0, 0.0, 5.0, -std::numeric_limits<double>::infinity(), 8.0, 10.0}, 3);
+    image = scene.grab();
+    QVERIFY(isColor(image.pixelColor(scene.pixel(2.0, 3.0)), Qt::magenta));
+    QVERIFY(isColor(image.pixelColor(scene.pixel(5.0, 3.0)), Qt::magenta));
+    QVERIFY(isColor(image.pixelColor(scene.pixel(8.0, 7.0)), purple));
 }
 
 } // namespace QAccelPlot

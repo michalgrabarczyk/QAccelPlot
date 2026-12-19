@@ -1063,6 +1063,7 @@ void BarSeries::updateColormapUniforms(BarMaterial& material, QQuickWindow* wind
     material.valueMax = static_cast<float>(dataValueMax() - shift);
     material.valueOrigin = logScale ? static_cast<float>(origin) : 0.0f;
     material.valueLogScale = logScale ? 1.0f : 0.0f;
+    material.invalidColor = mapped ? colormap()->invalidColor() : QColor{};
 }
 
 bool BarSeries::colormapped() const
