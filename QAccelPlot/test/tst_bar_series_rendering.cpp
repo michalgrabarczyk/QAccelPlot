@@ -16,6 +16,7 @@
 #include <QSGRendererInterface>
 #include <QtTest/QtTest>
 
+#include <algorithm>
 #include <cmath>
 #include <initializer_list>
 #include <limits>
@@ -249,6 +250,40 @@ constexpr auto kInfiniteValueScene = R"(
 }
 )";
 
+// Red bars from the baseline 4 with a 4 px white border: at position 3 up to 8, and at position 7
+// down to 1.
+constexpr auto kEdgesScene = R"(
+    BarSeries {
+        objectName: "edged"
+        xAxis: plot.xAxis
+        yAxis: plot.yAxis
+        color: "red"
+        hoverColor: "yellow"
+        baselineValue: 4
+        border.width: 4
+        border.color: "white"
+        barWidth: 2
+        Component.onCompleted: setData([{ position: 3, value: 8 }, { position: 7, value: 1 }])
+    }
+}
+)";
+
+// The bars of kEdgesScene as ranged bars over x 2..4 and 6..8, capped at their value ends.
+constexpr auto kRangedEdgesScene = R"(
+    BarSeries {
+        objectName: "edged"
+        xAxis: plot.xAxis
+        yAxis: plot.yAxis
+        color: "red"
+        baselineValue: 4
+        border.width: 4
+        border.color: "white"
+        border.edges: BarSeries.ValueEdge
+        Component.onCompleted: setData([{ from: 2, to: 4, value: 8 }, { from: 6, to: 8, value: 1 }])
+    }
+}
+)";
+
 // Shows a PlotView built from kScenePrefix and \a sceneBody in a 400 × 300 window.
 class SceneWindow {
 public:
@@ -312,6 +347,50 @@ bool isColor(const QColor& pixel, const QColor& expected)
     constexpr auto kTolerance = 60;
     return std::abs(pixel.red() - expected.red()) < kTolerance && std::abs(pixel.green() - expected.green()) < kTolerance
         && std::abs(pixel.blue() - expected.blue()) < kTolerance;
+}
+
+// Pixels a probe sits inside a bar's edge, within the 4 px border of kEdgesScene.
+constexpr auto kEdgeInset = 2;
+
+// Returns the pixel kEdgeInset pixels from \a edge towards \a inside.
+QPoint insetPixel(const QPoint& edge, const QPoint& inside)
+{
+    const auto step = [](const int from, const int to) {
+        if (to == from) {
+            return 0;
+        }
+        return to > from ? kEdgeInset : -kEdgeInset;
+    };
+    return edge + QPoint{step(edge.x(), inside.x()), step(edge.y(), inside.y())};
+}
+
+// Pixels just inside each edge of one bar, and its middle.
+struct BarProbes {
+    QPoint valueEnd;
+    QPoint baseEnd;
+    QPoint lowerSide;
+    QPoint upperSide;
+    QPoint middle;
+};
+
+// Returns the probes of the bar at \a position, \a halfWidth wide either way, from \a baseline to \a value.
+BarProbes barProbes(const SceneWindow& scene, const bool horizontal, const qreal position, const qreal halfWidth, const qreal baseline, const qreal value)
+{
+    const auto at = [&scene, horizontal](const qreal barPosition, const qreal barValue) {
+        return horizontal ? scene.pixel(barValue, barPosition) : scene.pixel(barPosition, barValue);
+    };
+    const auto mid = 0.5 * (baseline + value);
+    const auto middle = at(position, mid);
+    return {insetPixel(at(position, value), middle), insetPixel(at(position, baseline), middle), insetPixel(at(position - halfWidth, mid), middle),
+        insetPixel(at(position + halfWidth, mid), middle), middle};
+}
+
+// Sets the \c border.edges of \a bars to \a edges.
+void setEdges(QQuickItem* bars, const BarSeries::Edges edges)
+{
+    auto* border = bars->property("border").value<QObject*>();
+    QVERIFY(border);
+    QVERIFY(border->setProperty("edges", QVariant::fromValue(edges)));
 }
 
 } // namespace
@@ -437,6 +516,12 @@ private slots:
     void thresholdsStayPutWhenTheRangeMoves();
     void thresholdsIgnoreReversal();
     void doubleValuesPastTheThresholdsInsideAWideSpread();
+    void edgesPickTheStrokedBarEdges_data();
+    void edgesPickTheStrokedBarEdges();
+    void oneStrokedEndKeepsItsWidthOnShortBars();
+    void rangedBarsCapTheirValueEnds();
+    void zeroBorderWidthStrokesNoEdge();
+    void hoverRecolorsTheFillAndKeepsTheCap();
 };
 
 void BarSeriesRenderingTest::verticalBarsSpanFromBaselineToValue()
@@ -1139,6 +1224,169 @@ void BarSeriesRenderingTest::doubleValuesPastTheThresholdsInsideAWideSpread()
     extremes->setOverColor(kOver);
     extremes->setOverThreshold(1e6 + 1.0);
     scene.verifyBars({kUnder, kUnder, Qt::red, kOver});
+}
+
+void BarSeriesRenderingTest::edgesPickTheStrokedBarEdges_data()
+{
+    QTest::addColumn<bool>("horizontal");
+    QTest::addColumn<BarSeries::Edges>("edges");
+    QTest::addColumn<bool>("valueEnd");
+    QTest::addColumn<bool>("baseEnd");
+    QTest::addColumn<bool>("sides");
+
+    for (const auto horizontal : {false, true}) {
+        const auto* orientation = horizontal ? "horizontal" : "vertical";
+        QTest::addRow("%s value", orientation) << horizontal << BarSeries::Edges{BarSeries::Edge::ValueEdge} << true << false << false;
+        QTest::addRow("%s base", orientation) << horizontal << BarSeries::Edges{BarSeries::Edge::BaseEdge} << false << true << false;
+        QTest::addRow("%s sides", orientation) << horizontal << BarSeries::Edges{BarSeries::Edge::Sides} << false << false << true;
+        QTest::addRow("%s value and sides", orientation) << horizontal << (BarSeries::Edge::ValueEdge | BarSeries::Edge::Sides) << true << false << true;
+        QTest::addRow("%s all", orientation) << horizontal << BarSeries::Edges{BarSeries::Edge::AllEdges} << true << true << true;
+    }
+}
+
+void BarSeriesRenderingTest::edgesPickTheStrokedBarEdges()
+{
+    QFETCH(bool, horizontal);
+    QFETCH(BarSeries::Edges, edges);
+    QFETCH(bool, valueEnd);
+    QFETCH(bool, baseEnd);
+    QFETCH(bool, sides);
+
+    auto scene = SceneWindow{kEdgesScene};
+    if (scene.isSoftware()) {
+        QSKIP("Custom materials require a hardware scene graph backend");
+    }
+    auto* plot = scene.plot();
+    QVERIFY2(plot, qPrintable(scene.error()));
+    QVERIFY(QTest::qWaitForWindowExposed(&scene.window()));
+    auto* bars = plot->findChild<QQuickItem*>(QStringLiteral("edged"));
+    QVERIFY(bars);
+    QCOMPARE(bars->property("border").value<QObject*>()->property("edges").value<BarSeries::Edges>(), BarSeries::Edges{BarSeries::Edge::AllEdges});
+
+    bars->setProperty("orientation", horizontal ? Qt::Horizontal : Qt::Vertical);
+    setEdges(bars, edges);
+    const auto image = scene.grab();
+    const auto expected = [](const bool stroked) { return stroked ? QColor{Qt::white} : QColor{Qt::red}; };
+    // The bar above the baseline and the bar below it.
+    for (const auto& probes : {barProbes(scene, horizontal, 3.0, 1.0, 4.0, 8.0), barProbes(scene, horizontal, 7.0, 1.0, 4.0, 1.0)}) {
+        QVERIFY(isColor(image.pixelColor(probes.middle), Qt::red));
+        QVERIFY(isColor(image.pixelColor(probes.valueEnd), expected(valueEnd)));
+        QVERIFY(isColor(image.pixelColor(probes.baseEnd), expected(baseEnd)));
+        QVERIFY(isColor(image.pixelColor(probes.lowerSide), expected(sides)));
+        QVERIFY(isColor(image.pixelColor(probes.upperSide), expected(sides)));
+    }
+}
+
+void BarSeriesRenderingTest::oneStrokedEndKeepsItsWidthOnShortBars()
+{
+    auto scene = SceneWindow{kEdgesScene};
+    if (scene.isSoftware()) {
+        QSKIP("Custom materials require a hardware scene graph backend");
+    }
+    auto* plot = scene.plot();
+    QVERIFY2(plot, qPrintable(scene.error()));
+    QVERIFY(QTest::qWaitForWindowExposed(&scene.window()));
+    auto* bars = plot->findChild<BarSeries*>(QStringLiteral("edged"));
+    QVERIFY(bars);
+
+    // Bars 3 px long, thinner than the 4 px border, end on pixel boundaries: at x = 3 up from row
+    // `base`, at x = 5 down from it, and at x = 7 a zero-length bar.
+    const auto base = qRound(plot->dataToPixelY(4.0));
+    bars->setBaselineValue(plot->pixelToDataY(base));
+    static_cast<PlotSeries*>(bars)->setData(
+        std::vector<double>{3.0, plot->pixelToDataY(base - 3), 5.0, plot->pixelToDataY(base + 3), 7.0, bars->baselineValue()}, 3);
+    const auto rowColors = [&scene, base](const QImage& image, const qreal position, const int firstRow) {
+        auto colors = QList<QColor>{};
+        for (auto row = firstRow; row < firstRow + 3; ++row) {
+            colors.append(image.pixelColor(scene.pixel(position, 0.0).x(), base + row));
+        }
+        return colors;
+    };
+    const auto allAre = [](const QList<QColor>& colors, const QColor& expected) {
+        return std::all_of(colors.cbegin(), colors.cend(), [&expected](const QColor& color) { return isColor(color, expected); });
+    };
+
+    setEdges(bars, BarSeries::Edge::ValueEdge);
+    auto image = scene.grab();
+    QVERIFY(allAre(rowColors(image, 3.0, -3), Qt::white));
+    QVERIFY(allAre(rowColors(image, 5.0, 0), Qt::white));
+    QVERIFY(allAre(rowColors(image, 7.0, -2), Qt::black));
+
+    setEdges(bars, BarSeries::Edge::BaseEdge);
+    image = scene.grab();
+    QVERIFY(allAre(rowColors(image, 3.0, -3), Qt::white));
+    QVERIFY(allAre(rowColors(image, 7.0, -2), Qt::black));
+
+    // Stroked at both ends, the outline narrows to keep a pixel of fill.
+    setEdges(bars, BarSeries::Edge::ValueEdge | BarSeries::Edge::BaseEdge);
+    image = scene.grab();
+    const auto up = rowColors(image, 3.0, -3);
+    QVERIFY(isColor(up[0], Qt::white));
+    QVERIFY(isColor(up[1], Qt::red));
+    QVERIFY(isColor(up[2], Qt::white));
+}
+
+void BarSeriesRenderingTest::rangedBarsCapTheirValueEnds()
+{
+    auto scene = SceneWindow{kRangedEdgesScene};
+    if (scene.isSoftware()) {
+        QSKIP("Custom materials require a hardware scene graph backend");
+    }
+    QVERIFY2(scene.plot(), qPrintable(scene.error()));
+    QVERIFY(QTest::qWaitForWindowExposed(&scene.window()));
+
+    const auto image = scene.grab();
+    for (const auto& probes : {barProbes(scene, false, 3.0, 1.0, 4.0, 8.0), barProbes(scene, false, 7.0, 1.0, 4.0, 1.0)}) {
+        QVERIFY(isColor(image.pixelColor(probes.valueEnd), Qt::white));
+        QVERIFY(isColor(image.pixelColor(probes.baseEnd), Qt::red));
+        QVERIFY(isColor(image.pixelColor(probes.lowerSide), Qt::red));
+        QVERIFY(isColor(image.pixelColor(probes.upperSide), Qt::red));
+    }
+}
+
+void BarSeriesRenderingTest::zeroBorderWidthStrokesNoEdge()
+{
+    auto scene = SceneWindow{kEdgesScene};
+    if (scene.isSoftware()) {
+        QSKIP("Custom materials require a hardware scene graph backend");
+    }
+    auto* plot = scene.plot();
+    QVERIFY2(plot, qPrintable(scene.error()));
+    QVERIFY(QTest::qWaitForWindowExposed(&scene.window()));
+    auto* bars = plot->findChild<BarSeries*>(QStringLiteral("edged"));
+    QVERIFY(bars);
+
+    setEdges(bars, BarSeries::Edge::ValueEdge);
+    bars->border()->setWidth(0.0);
+    const auto image = scene.grab();
+    const auto probes = barProbes(scene, false, 3.0, 1.0, 4.0, 8.0);
+    QVERIFY(isColor(image.pixelColor(probes.valueEnd), Qt::red));
+    QVERIFY(isColor(image.pixelColor(probes.valueEnd.x(), probes.valueEnd.y() - kEdgeInset + 1), Qt::red));
+}
+
+void BarSeriesRenderingTest::hoverRecolorsTheFillAndKeepsTheCap()
+{
+    auto scene = SceneWindow{kEdgesScene};
+    if (scene.isSoftware()) {
+        QSKIP("Custom materials require a hardware scene graph backend");
+    }
+    auto* plot = scene.plot();
+    QVERIFY2(plot, qPrintable(scene.error()));
+    QVERIFY(QTest::qWaitForWindowExposed(&scene.window()));
+    auto* bars = plot->findChild<BarSeries*>(QStringLiteral("edged"));
+    QVERIFY(bars);
+
+    setEdges(bars, BarSeries::Edge::ValueEdge);
+    const auto probes = barProbes(scene, false, 3.0, 1.0, 4.0, 8.0);
+    // The cap is inside the bar's hover area.
+    const auto position = bars->mapFromScene(probes.valueEnd);
+    auto event = QAccelPlotTest::hoverEvent(QEvent::HoverEnter, position, position);
+    QCoreApplication::sendEvent(bars, &event);
+    QCOMPARE(bars->hoveredIndex(), 0);
+
+    const auto image = scene.grab();
+    QVERIFY(isColor(image.pixelColor(probes.middle), Qt::yellow));
+    QVERIFY(isColor(image.pixelColor(probes.valueEnd), Qt::white));
 }
 
 } // namespace QAccelPlot

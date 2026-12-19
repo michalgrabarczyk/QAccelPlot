@@ -21,6 +21,8 @@ layout(location = 4) flat out float v_antialiasing;
 // The opacity scales the rectangle and its halo together.
 layout(location = 5) flat out vec4 v_glowColor;
 layout(location = 6) flat out vec3 v_glowParams;
+// 1 for each stroked edge: left, right, top, bottom. Rectangles stroke all four.
+layout(location = 7) flat out vec4 v_edgeMask;
 
 // Must match RectUbo in materials/internal/RectUniforms.hpp.
 layout(std140, binding = 0) uniform buf {
@@ -56,6 +58,7 @@ void main() {
     v_antialiasing = ubuf.antialiasing;
     v_glowColor = vec4(0.0);
     v_glowParams = vec3(0.0, 0.0, ubuf.opacity);
+    v_edgeMask = vec4(1.0);
 
     int base = index * 4;
     uint x1Bits = fetchFloatBits(base);

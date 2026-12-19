@@ -123,6 +123,7 @@ private slots:
     void clearDataSkipsTheAnimation();
     void sharedTransitionAnimatesSeriesIndependently();
     void transitionPropertyNotifies();
+    void valueCapFollowsTheAnimatedValue();
 
 private:
     std::unique_ptr<BarSeries> addBars(const QColor& color) const;
@@ -494,6 +495,22 @@ std::unique_ptr<BarSeries> BarSeriesTransitionsTest::addBars(const QColor& color
     bars->setColor(color);
     bars->setBarWidth(1.0);
     return bars;
+}
+
+void BarSeriesTransitionsTest::valueCapFollowsTheAnimatedValue()
+{
+    auto morph = HeldHalfway<MorphTransition>{};
+    scene_.bars->border()->setWidth(4.0);
+    scene_.bars->border()->setColor(Qt::white);
+    scene_.bars->border()->setEdges(BarSeries::Edge::ValueEdge);
+    scene_.bars->setData(std::vector<double>{5.0, 2.0}, 1);
+    scene_.bars->setUpdateTransition(&morph);
+
+    scene_.bars->setData(std::vector<double>{5.0, 8.0}, 1);
+
+    // Halfway from 2 to 8, the 4 px cap (0.2 data units) ends the bar at 5, not at 8.
+    QTRY_VERIFY(shows({{5.0, 4.9, Qt::white}, {5.0, 4.5, Qt::red}, {5.0, 0.1, Qt::red}, {5.0, 5.1, Qt::black}, {5.0, 7.9, Qt::black}}));
+    scene_.bars->setUpdateTransition(nullptr);
 }
 
 void BarSeriesTransitionsTest::fadedEnterStartsTransparent()

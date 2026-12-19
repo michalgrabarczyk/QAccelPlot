@@ -76,6 +76,7 @@ BarSeries::BarSeries(QQuickItem* parent)
     : ColormappedSeries(barLayout(Qt::Vertical, false), DataPointWording{"data bar", "bars", "values", "values"}, parent)
     , color_(ColorPalette::dark().seriesPrimary)
     , categories_(std::make_unique<Internal::CategoryList>("BarSeries"))
+    , border_(new BarBorder{Qt::black, 0.0, this})
     , transition_(std::make_unique<TransitionRunner>(this))
     , vertexCache_(std::make_unique<Internal::RectVertexCache>())
 {
@@ -85,6 +86,7 @@ BarSeries::BarSeries(QQuickItem* parent)
     setLegendSymbol(LegendSymbol::Fill);
     connect(border_, &Border::widthChanged, this, &QQuickItem::update);
     connect(border_, &Border::colorChanged, this, &QQuickItem::update);
+    connect(border_, &BarBorder::edgesChanged, this, &QQuickItem::update);
     connect(transition_.get(), &TransitionRunner::frameDue, this, &BarSeries::advanceTransition);
     connect(transition_.get(), &TransitionRunner::interrupted, this, &BarSeries::endTransition);
     transition_->notifyTransitionChanges(this);
@@ -219,7 +221,7 @@ void BarSeries::setColorSource(const ColorSource source)
     update();
 }
 
-Border* BarSeries::border() const
+BarBorder* BarSeries::border() const
 {
     return border_;
 }
@@ -1043,6 +1045,7 @@ void BarSeries::updateMaterial(BarMaterial& material, const int renderCount) con
     material.minimumSize = horizontal ? QVector2D(0.0f, minimumSize) : QVector2D(minimumSize, 0.0f);
     material.borderWidth = static_cast<float>(border_->width());
     material.borderColor = border_->color();
+    material.edges = static_cast<float>(border_->edges().toInt());
     material.hoverColor = hoverColor_.isValid() ? hoverColor_ : QColor{Qt::transparent};
     material.hoveredIndex = hoverColor_.isValid() ? static_cast<float>(hoveredIndex_) : -1.0f;
     material.antialiasing = antialiasing() ? 1.0f : 0.0f;

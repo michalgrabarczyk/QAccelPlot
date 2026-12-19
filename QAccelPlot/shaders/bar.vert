@@ -19,6 +19,8 @@ layout(location = 4) flat out float v_antialiasing;
 // The opacity scales the rectangle and its halo together.
 layout(location = 5) flat out vec4 v_glowColor;
 layout(location = 6) flat out vec3 v_glowParams;
+// 1 for each stroked edge: left, right, top, bottom.
+layout(location = 7) flat out vec4 v_edgeMask;
 
 // Must match BarUbo in BarMaterial.cpp: the rect.vert block followed by the bar geometry and colormap.
 layout(std140, binding = 0) uniform buf {
@@ -48,6 +50,7 @@ layout(std140, binding = 0) uniform buf {
     float valueMax;       // 204-207: value at colormap position 1
     float valueOrigin;    // 208-211: added to the data before the log normalization
     float valueLogScale;  // 212-215: 1 to normalize in log10
+    float edges;          // 216-219: stroked edges, BarSeries::Edges bits
     vec4 itemFadeGroups[28]; // item opacity, see item_opacity.glsl
     vec4 itemFadeTrail;
     vec4 itemFadeTrailEasing[4];
@@ -159,6 +162,23 @@ vec4 barFillColor(int index) {
     return colormapPositionColor(t, rampColor);
 }
 
+// BarSeries::Edge bits
+const uint kValueEdge = 1u;
+const uint kBaseEdge = 2u;
+const uint kSides = 4u;
+
+// Returns 1 for each edge the border strokes (left, right, top, bottom) of a bar whose value
+// edge lies at pixel `valuePixel` and baseline edge at `basePixel` along its value axis.
+vec4 barEdgeMask(float valuePixel, float basePixel) {
+    uint edges = uint(ubuf.edges + 0.5);
+    float valueEnd = (edges & kValueEdge) != 0u ? 1.0 : 0.0;
+    float baseEnd = (edges & kBaseEdge) != 0u ? 1.0 : 0.0;
+    float sides = (edges & kSides) != 0u ? 1.0 : 0.0;
+    // The ends at the lower and the higher pixel coordinate of the value axis.
+    vec2 ends = valuePixel < basePixel ? vec2(valueEnd, baseEnd) : vec2(baseEnd, valueEnd);
+    return ubuf.horizontal > 0.5 ? vec4(ends, sides, sides) : vec4(sides, sides, ends);
+}
+
 void main() {
     int index = int(barId);
     v_color = barFillColor(index);
@@ -176,9 +196,13 @@ void main() {
     if (!readBar(index, startBits, endBits, valueBits)) {
         gl_Position = kCulledClipPosition;
         v_edgeDistance = vec4(0.0);
+        v_edgeMask = vec4(0.0);
         return;
     }
     uint baselineBits = floatBitsToUint(ubuf.baseline);
+    AxisMapping mapping = axisMapping(ubuf.domainMin, ubuf.domainMax, ubuf.viewportSize, bvec2(ubuf.logScaleX > 0.5, ubuf.logScaleY > 0.5));
+    int valueAxis = ubuf.horizontal > 0.5 ? 0 : 1;
+    v_edgeMask = barEdgeMask(axisPixel(mapping, valueBits, valueAxis), axisPixel(mapping, baselineBits, valueAxis));
 
     vec2 xs;
     vec2 ys;

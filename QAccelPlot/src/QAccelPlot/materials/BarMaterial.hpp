@@ -41,7 +41,9 @@ public:
     float valueLogScale{0.0f}; ///< \brief 1.0 to place values on the colormap in log10.
     Internal::ColormapExtremeSettings
         extremes;              ///< \brief Colormap extremes, thresholds shifted like \c valueMin; an unset invalid color keeps the rectangle colors.
-    GradientTexture colorMap;  ///< \brief Colormap lookup texture sampled at binding 2.
+    /// \brief Stroked bar edges as \c BarSeries::Edges bits: 1 the value end, 2 the baseline end, 4 the sides.
+    float edges{7.0f};
+    GradientTexture colorMap; ///< \brief Colormap lookup texture sampled at binding 2.
 
 protected:
     /// \brief Compares the bar-specific uniforms and the colormap texture after the rectangle uniforms compare equal.
