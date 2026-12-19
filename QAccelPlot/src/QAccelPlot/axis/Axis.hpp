@@ -106,12 +106,12 @@ class Axis : public QQuickPaintedItem {
     /// \c aspectAxis, \c aspectRatio, or \c limits. The \c limits of every axis in the group win: where widening
     /// would cross them, the plot shows the largest viewport ranges with the ratio that fit inside them, centered on
     /// the requested ranges and then shifted inside the limits, so zooming out stops when the first axis spans its
-    /// limits. Without limits, no viewport range shrinks. A viewport range set from code is widened once control returns
-    /// to the event loop, so that setting both bounds separately, in either order, gives the same result as
-    /// \c setViewportRange(). Chains, cycles, and
-    /// links to an axis of the same orientation or of another \c PlotView are ignored with a warning. While either axis
-    /// uses a log scale, the lock is suspended with a warning and takes effect again once both are linear. Clearing the
-    /// property leaves the viewport ranges as they are.
+    /// limits. Without limits, no viewport range shrinks. Zooming in stops at the first \c limits.minSpan in the group
+    /// (see \c AxisLimits). A viewport range set from code is widened once control returns to the event loop, so that
+    /// setting both bounds separately, in either order, gives the same result as \c setViewportRange(). Chains, cycles,
+    /// and links to an axis of the same orientation or of another \c PlotView are ignored with a warning. While either
+    /// axis uses a log scale, the lock is suspended with a warning and takes effect again once both are linear.
+    /// Clearing the property leaves the viewport ranges as they are.
     Q_PROPERTY(Axis* aspectAxis READ aspectAxis WRITE setAspectAxis NOTIFY aspectAxisChanged)
     /// \brief Pixels per data unit on this axis divided by pixels per data unit on \c aspectAxis. Default: 1.
     ///
@@ -129,7 +129,8 @@ class Axis : public QQuickPaintedItem {
     /// the lock may widen any axis in the group, whatever its flags.
     /// Setting the viewport from code is not affected.
     Q_PROPERTY(InteractionNS::Interactions interactions READ interactions WRITE setInteractions NOTIFY interactionsChanged)
-    /// \brief Read-only constant: range the viewport range must stay inside, e.g. <tt>limits.lowerBound: 0</tt>.
+    /// \brief Read-only constant: range the viewport range must stay inside and the smallest span it may zoom in to,
+    /// e.g. <tt>limits.lowerBound: 0</tt>.
     ///
     /// Unset by default, so the viewport range is free. See \c AxisLimits.
     Q_PROPERTY(AxisLimits* limits READ limits CONSTANT)

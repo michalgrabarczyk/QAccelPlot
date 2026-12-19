@@ -22,6 +22,7 @@ AxisLimits::AxisLimits(QObject* parent)
     : QObject(parent)
     , lowerBound_(kUnset)
     , upperBound_(kUnset)
+    , minSpan_(kUnset)
 {
 }
 
@@ -63,9 +64,37 @@ void AxisLimits::resetUpperBound()
     setUpperBound(kUnset);
 }
 
+qreal AxisLimits::minSpan() const
+{
+    return minSpan_;
+}
+
+void AxisLimits::setMinSpan(const qreal span)
+{
+    if (std::isinf(span) || span < 0.0) {
+        qCWarning(lcQAccelPlot).nospace() << "Axis.limits.minSpan must be zero or positive and finite, ignoring " << span;
+        return;
+    }
+    if (nearlyEqualOrBothNaN(minSpan_, span)) {
+        return;
+    }
+    minSpan_ = span;
+    emit minSpanChanged();
+}
+
+void AxisLimits::resetMinSpan()
+{
+    setMinSpan(kUnset);
+}
+
 bool AxisLimits::isInverted() const
 {
     return Internal::areInvertedBounds(lowerBound_, upperBound_);
+}
+
+bool AxisLimits::isRestrictive() const
+{
+    return !std::isnan(lowerBound_) || !std::isnan(upperBound_) || minSpan_ > 0.0;
 }
 
 bool AxisLimits::setBound(qreal& bound, const qreal value, const char* name)

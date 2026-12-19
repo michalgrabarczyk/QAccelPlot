@@ -24,6 +24,8 @@ Item {
             viewportMax: 4
             limits.lowerBound: scan.xMin
             limits.upperBound: scan.xMax
+            // Zooming in stops at 8 pixels of the scan.
+            limits.minSpan: scan.columns > 0 ? 8 * (scan.xMax - scan.xMin) / scan.columns : undefined
             label.text: "x (µm)"
         }
 
@@ -34,6 +36,7 @@ Item {
             aspectAxis: scanPlot.xAxis
             limits.lowerBound: scan.yMin
             limits.upperBound: scan.yMax
+            limits.minSpan: scan.rows > 0 ? 8 * (scan.yMax - scan.yMin) / scan.rows : undefined
             label.text: "y (µm)"
         }
 

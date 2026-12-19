@@ -179,6 +179,18 @@ struct Rig {
     TestableAxis* yAxis{new TestableAxis{&plot}};
 };
 
+// Returns the x value under the item-local position pos in the plot area of rig.
+qreal valueAtX(const Rig& rig, const QPointF& pos)
+{
+    return rig.xAxis->pixelToCoord(pos.x() - rig.plot.plotRect().left(), rig.plot.plotRect().width());
+}
+
+// Returns the y value under the item-local position pos in the plot area of rig.
+qreal valueAtY(const Rig& rig, const QPointF& pos)
+{
+    return rig.yAxis->pixelToCoord(pos.y() - rig.plot.plotRect().top(), rig.plot.plotRect().height());
+}
+
 // Locks the y axis of rig to its x axis at ratio 1 and sets both viewport ranges.
 void lockRig(Rig& rig, const QAccelPlot::Range& x, const QAccelPlot::Range& y)
 {
@@ -236,6 +248,30 @@ private slots:
     void lockedGroupResize_fitsInsideTheLimits();
     void lockedGroupRescale_fitsInsideTheLimits();
     void lockedGroupRectangleZoom_fitsInsideTheLimits();
+    void minSpan_isUnsetByDefault();
+    void minSpan_setResetAndNotify();
+    void minSpan_rejectsNegativeAndInfinity();
+    void minSpan_rangeFromCode_widensAroundItsCenter();
+    void minSpan_wheelIn_stopsAtMinSpanKeepingTheCursorValue();
+    void minSpan_crossingWheelStep_landsOnMinSpan();
+    void minSpan_wheelInAtMinSpan_changesNothing_data();
+    void minSpan_wheelInAtMinSpan_changesNothing();
+    void minSpan_wheelOverAxis_stopsAtMinSpanKeepingTheCursorValue();
+    void minSpan_rectangleZoom_widensAroundTheRectangleCenter();
+    void minSpan_rescaleOfFlatData_widensAroundTheData();
+    void minSpan_rangeAndLimits_sameResultInEitherOrder();
+    void minSpan_change_widensTheViewportRangeAgain();
+    void minSpan_largerThanTheLimits_showsTheLimits();
+    void minSpan_reversedRange_keepsItsDirection();
+    void minSpan_logScale_widensAroundTheCenterInLogSpace();
+    void minSpan_logScalePanTowardSmallerValues_widens();
+    void minSpan_appliesWithInteractionsOff();
+    void minSpan_gestures_updateEachViewportOnce();
+    void minSpan_secondaryAxis_isIndependent();
+    void minSpan_axisWithoutPlot_widensItself();
+    void minSpan_lockedGroupWheelIn_stopsAtTheFirstAxisMinSpan();
+    void minSpan_lockedGroup_boundsWinOverAnotherAxisMinSpan();
+    void minSpan_aspectAxisToggled_holdsTheRatioAtMinSpan();
 };
 
 void TestAxisLimits::bounds_areUnsetByDefault()
@@ -820,6 +856,474 @@ void TestAxisLimits::lockedGroupRectangleZoom_fitsInsideTheLimits()
 
     QCOMPARE_RANGE(rig.xAxis, 0.0, 10.0);
     QCOMPARE_RANGE(rig.yAxis, 0.0, 5.0);
+}
+
+void TestAxisLimits::minSpan_isUnsetByDefault()
+{
+    auto axis = QAccelPlot::Axis{};
+    QVERIFY(std::isnan(axis.limits()->minSpan()));
+}
+
+void TestAxisLimits::minSpan_setResetAndNotify()
+{
+    auto axis = QAccelPlot::Axis{};
+    auto* limits = axis.limits();
+    auto spy = QSignalSpy{limits, &QAccelPlot::AxisLimits::minSpanChanged};
+
+    limits->setMinSpan(2.5);
+    limits->setMinSpan(2.5);
+    QCOMPARE(limits->minSpan(), 2.5);
+    QCOMPARE(spy.count(), 1);
+
+    limits->setMinSpan(0.0);
+    QCOMPARE(limits->minSpan(), 0.0);
+    QCOMPARE(spy.count(), 2);
+
+    const auto* meta = limits->metaObject();
+    const auto property = meta->property(meta->indexOfProperty("minSpan"));
+    QVERIFY(property.isResettable());
+    QVERIFY(property.reset(limits));
+    QVERIFY(std::isnan(limits->minSpan()));
+    QCOMPARE(spy.count(), 3);
+
+    limits->setMinSpan(1.0);
+    limits->setMinSpan(kNaN);
+    QVERIFY(std::isnan(limits->minSpan()));
+    limits->resetMinSpan();
+    QCOMPARE(spy.count(), 5);
+}
+
+void TestAxisLimits::minSpan_rejectsNegativeAndInfinity()
+{
+    auto axis = QAccelPlot::Axis{};
+    auto* limits = axis.limits();
+    limits->setMinSpan(3.0);
+    auto spy = QSignalSpy{limits, &QAccelPlot::AxisLimits::minSpanChanged};
+
+    for (const auto value : {-1.0, kInf, -kInf}) {
+        QTest::ignoreMessage(QtWarningMsg, QRegularExpression{QStringLiteral("minSpan must be zero or positive and finite")});
+        limits->setMinSpan(value);
+    }
+
+    QCOMPARE(limits->minSpan(), 3.0);
+    QCOMPARE(spy.count(), 0);
+}
+
+void TestAxisLimits::minSpan_rangeFromCode_widensAroundItsCenter()
+{
+    auto rig = Rig{};
+    rig.xAxis->limits()->setMinSpan(4.0);
+
+    rig.xAxis->setViewportRange(5.0, 6.0);
+    Rig::settle();
+    QCOMPARE_RANGE(rig.xAxis, 3.5, 7.5);
+
+    // Wide enough already: unchanged.
+    rig.xAxis->setViewportRange(1.0, 6.0);
+    Rig::settle();
+    QCOMPARE_RANGE(rig.xAxis, 1.0, 6.0);
+
+    rig.xAxis->limits()->setMinSpan(0.0);
+    rig.xAxis->setViewportRange(5.0, 5.5);
+    Rig::settle();
+    QCOMPARE_RANGE(rig.xAxis, 5.0, 5.5);
+}
+
+void TestAxisLimits::minSpan_wheelIn_stopsAtMinSpanKeepingTheCursorValue()
+{
+    auto rig = Rig{};
+    rig.xAxis->limits()->setMinSpan(0.7);
+    rig.yAxis->limits()->setMinSpan(1.3);
+    const auto rect = rig.plot.plotRect();
+    const auto cursor = rect.topLeft() + QPointF{rect.width() * 0.3, rect.height() * 0.6};
+    const auto xValue = valueAtX(rig, cursor);
+    const auto yValue = valueAtY(rig, cursor);
+
+    for (auto step = 0; step < 40; ++step) {
+        wheel(rig.plot, cursor, kWheelStep);
+    }
+
+    QCOMPARE_NEAR(span(rig.xAxis), 0.7);
+    QCOMPARE_NEAR(span(rig.yAxis), 1.3);
+    QCOMPARE_NEAR(valueAtX(rig, cursor), xValue);
+    QCOMPARE_NEAR(valueAtY(rig, cursor), yValue);
+}
+
+void TestAxisLimits::minSpan_crossingWheelStep_landsOnMinSpan()
+{
+    auto rig = Rig{};
+    // One step zooms [0, 10] in to a span of 9.
+    rig.xAxis->limits()->setMinSpan(9.5);
+    const auto rect = rig.plot.plotRect();
+    const auto cursor = rect.topLeft() + QPointF{rect.width() * 0.2, rect.height() * 0.5};
+    const auto xValue = valueAtX(rig, cursor);
+
+    wheel(rig.plot, cursor, kWheelStep);
+
+    QCOMPARE_NEAR(span(rig.xAxis), 9.5);
+    QCOMPARE_NEAR(valueAtX(rig, cursor), xValue);
+    QCOMPARE_NEAR(span(rig.yAxis), 9.0);
+}
+
+void TestAxisLimits::minSpan_wheelInAtMinSpan_changesNothing_data()
+{
+    QTest::addColumn<bool>("logScale");
+
+    QTest::newRow("linear") << false;
+    QTest::newRow("log") << true;
+}
+
+void TestAxisLimits::minSpan_wheelInAtMinSpan_changesNothing()
+{
+    QFETCH(const bool, logScale);
+
+    // Far from zero, where rounding in the widening would otherwise move the range a little on each step.
+    auto rig = Rig{};
+    rig.xAxis->setViewportRange(12346.678, 12356.678);
+    rig.xAxis->setLogScale(logScale);
+    rig.yAxis->setViewportRange(-98765.4321, -98755.4321);
+    rig.xAxis->limits()->setMinSpan(0.1518641394);
+    rig.yAxis->limits()->setMinSpan(0.0456);
+    Rig::settle();
+    const auto rect = rig.plot.plotRect();
+    const auto cursor = rect.topLeft() + QPointF{rect.width() * 0.1, rect.height() * 0.71};
+    for (auto step = 0; step < 150; ++step) {
+        wheel(rig.plot, cursor, kWheelStep);
+    }
+    const auto x = QAccelPlot::Range{rig.xAxis->viewportMin(), rig.xAxis->viewportMax()};
+    const auto y = QAccelPlot::Range{rig.yAxis->viewportMin(), rig.yAxis->viewportMax()};
+    const auto xCount = RangeCount{rig.xAxis};
+    const auto yCount = RangeCount{rig.yAxis};
+
+    for (auto step = 0; step < 20; ++step) {
+        wheel(rig.plot, cursor, kWheelStep);
+    }
+    Rig::settle();
+
+    QCOMPARE(rig.xAxis->viewportMin(), x.min);
+    QCOMPARE(rig.xAxis->viewportMax(), x.max);
+    QCOMPARE(rig.yAxis->viewportMin(), y.min);
+    QCOMPARE(rig.yAxis->viewportMax(), y.max);
+    QCOMPARE(xCount.count(), 0);
+    QCOMPARE(yCount.count(), 0);
+}
+
+void TestAxisLimits::minSpan_wheelOverAxis_stopsAtMinSpanKeepingTheCursorValue()
+{
+    auto rig = Rig{};
+    rig.xAxis->limits()->setMinSpan(0.7);
+    const auto cursor = overAxis(rig.xAxis) + QPointF{rig.xAxis->width() * 0.3, 0.0};
+    const auto valueOverAxis = [&rig, &cursor]() { return rig.xAxis->pixelToCoord(cursor.x() - rig.xAxis->x(), rig.xAxis->width()); };
+    const auto xValue = valueOverAxis();
+
+    for (auto step = 0; step < 40; ++step) {
+        wheel(rig.plot, cursor, kWheelStep);
+    }
+
+    QCOMPARE_NEAR(span(rig.xAxis), 0.7);
+    QCOMPARE_NEAR(valueOverAxis(), xValue);
+    QCOMPARE_RANGE(rig.yAxis, 0.0, 10.0);
+}
+
+void TestAxisLimits::minSpan_rectangleZoom_widensAroundTheRectangleCenter()
+{
+    auto rig = Rig{};
+    rig.xAxis->limits()->setMinSpan(3.0);
+    const auto rect = rig.plot.plotRect();
+
+    QVERIFY(rig.plot.zoomToRect(QRectF{QPointF{rig.pixelX(4.0), rect.top()}, QPointF{rig.pixelX(5.0), rect.bottom()}}));
+
+    QCOMPARE_RANGE(rig.xAxis, 3.0, 6.0);
+    QCOMPARE_RANGE(rig.yAxis, 0.0, 10.0);
+}
+
+void TestAxisLimits::minSpan_rescaleOfFlatData_widensAroundTheData()
+{
+    auto rig = Rig{};
+    rig.xAxis->limits()->setMinSpan(4.0);
+    rig.xAxis->setDataRange(5.0, 5.0);
+    rig.yAxis->setDataRange(0.0, 10.0);
+
+    rig.xAxis->rescaleToData();
+    QCOMPARE_RANGE(rig.xAxis, 3.0, 7.0);
+
+    rig.xAxis->setViewportRange(0.0, 10.0);
+    Rig::settle();
+    rig.plot.rescaleAllAxes();
+    QCOMPARE_RANGE(rig.xAxis, 3.0, 7.0);
+
+    rig.xAxis->setViewportRange(0.0, 10.0);
+    Rig::settle();
+    doubleClick(rig.plot, rig.plot.plotRect().center());
+    QCOMPARE_RANGE(rig.xAxis, 3.0, 7.0);
+
+    rig.xAxis->setAutoRescale(true);
+    rig.xAxis->setDataRange(20.0, 21.0);
+    QCOMPARE_RANGE(rig.xAxis, 18.5, 22.5);
+}
+
+void TestAxisLimits::minSpan_rangeAndLimits_sameResultInEitherOrder()
+{
+    // A viewport range narrower than minSpan near the lower bound: widened to [-7, 13], then shifted inside.
+    auto limitsFirst = Rig{};
+    setLimits(limitsFirst.xAxis, 0.0, 100.0);
+    limitsFirst.xAxis->limits()->setMinSpan(20.0);
+    limitsFirst.xAxis->setViewportMin(2.0);
+    limitsFirst.xAxis->setViewportMax(4.0);
+    Rig::settle();
+
+    auto rangeFirst = Rig{};
+    rangeFirst.xAxis->setViewportMin(2.0);
+    rangeFirst.xAxis->setViewportMax(4.0);
+    rangeFirst.xAxis->limits()->setMinSpan(20.0);
+    setLimits(rangeFirst.xAxis, 0.0, 100.0);
+    Rig::settle();
+
+    QCOMPARE_RANGE(limitsFirst.xAxis, 0.0, 20.0);
+    QCOMPARE_RANGE(rangeFirst.xAxis, 0.0, 20.0);
+}
+
+void TestAxisLimits::minSpan_change_widensTheViewportRangeAgain()
+{
+    auto rig = Rig{};
+    rig.xAxis->setViewportRange(4.0, 6.0);
+    Rig::settle();
+    const auto count = RangeCount{rig.xAxis};
+
+    // As a minSpan bound to streaming data grows past the viewport range's span.
+    rig.xAxis->limits()->setMinSpan(1.0);
+    rig.xAxis->limits()->setMinSpan(4.0);
+    Rig::settle();
+    QCOMPARE_RANGE(rig.xAxis, 3.0, 7.0);
+    QCOMPARE(count.count(), 1);
+
+    // Unsetting it frees zooming in again.
+    rig.xAxis->limits()->resetMinSpan();
+    rig.xAxis->setViewportRange(5.0, 5.5);
+    Rig::settle();
+    QCOMPARE_RANGE(rig.xAxis, 5.0, 5.5);
+}
+
+void TestAxisLimits::minSpan_largerThanTheLimits_showsTheLimits()
+{
+    auto rig = Rig{};
+    setLimits(rig.xAxis, 2.0, 5.0);
+    rig.xAxis->limits()->setMinSpan(20.0);
+    Rig::settle();
+    QCOMPARE_RANGE(rig.xAxis, 2.0, 5.0);
+
+    wheel(rig.plot, rig.plot.plotRect().center(), kWheelStep);
+    QCOMPARE_RANGE(rig.xAxis, 2.0, 5.0);
+
+    // Equal bounds keep the pinned range.
+    auto reference = QAccelPlot::Axis{};
+    reference.setDataRange(3.0, 3.0);
+    reference.rescaleToData();
+    setLimits(rig.xAxis, 3.0, 3.0);
+    Rig::settle();
+    QCOMPARE_RANGE(rig.xAxis, reference.viewportMin(), reference.viewportMax());
+
+    // On a log scale too, even where the widened range would fit the limits in log10 space.
+    setLimits(rig.xAxis, 1.0, 10.0);
+    rig.xAxis->setLogScale(true);
+    rig.xAxis->setViewportRange(100.0, 101.0);
+    Rig::settle();
+    QCOMPARE_RANGE(rig.xAxis, 1.0, 10.0);
+}
+
+void TestAxisLimits::minSpan_reversedRange_keepsItsDirection()
+{
+    auto rig = Rig{};
+    rig.yAxis->limits()->setMinSpan(4.0);
+
+    rig.yAxis->setViewportRange(6.0, 5.0);
+    Rig::settle();
+    QCOMPARE_RANGE(rig.yAxis, 7.5, 3.5);
+
+    setLimits(rig.yAxis, 0.0, 100.0);
+    rig.yAxis->setViewportRange(1.0, 0.5);
+    Rig::settle();
+    QCOMPARE_RANGE(rig.yAxis, 4.0, 0.0);
+}
+
+void TestAxisLimits::minSpan_logScale_widensAroundTheCenterInLogSpace()
+{
+    auto rig = Rig{};
+    rig.xAxis->setViewportRange(1.0, 10.0);
+    rig.xAxis->setLogScale(true);
+    rig.xAxis->limits()->setMinSpan(100.0);
+
+    // Max minus min is 100 and the geometric center stays at sqrt(10 * 20).
+    rig.xAxis->setViewportRange(10.0, 20.0);
+    Rig::settle();
+    const auto expectedMin = (-100.0 + std::sqrt(100.0 * 100.0 + 4.0 * 200.0)) / 2.0;
+    QCOMPARE_RANGE(rig.xAxis, expectedMin, expectedMin + 100.0);
+}
+
+void TestAxisLimits::minSpan_logScalePanTowardSmallerValues_widens()
+{
+    auto rig = Rig{};
+    rig.xAxis->setViewportRange(1.0, 10.0);
+    rig.xAxis->setLogScale(true);
+    rig.xAxis->limits()->setMinSpan(10.0);
+    rig.xAxis->setViewportRange(10.0, 20.0);
+    Rig::settle();
+    const auto rect = rig.plot.plotRect();
+
+    // Half a plot width brings smaller values into view; the same range in log10 space spans less than 10.
+    drag(rig.plot, rect.center(), {rect.center() + QPointF{rect.width() / 2.0, 0.0}});
+
+    QVERIFY(rig.xAxis->viewportMin() < 10.0);
+    QVERIFY(rig.xAxis->viewportMin() > 0.0);
+    QCOMPARE_NEAR(span(rig.xAxis), 10.0);
+
+    // Near the upper bound, a range shifted down in log10 space still spans minSpan.
+    setLimits(rig.xAxis, 1.0, 100.0);
+    rig.xAxis->setViewportRange(95.0, 105.0);
+    Rig::settle();
+    QCOMPARE_RANGE(rig.xAxis, 90.0, 100.0);
+}
+
+void TestAxisLimits::minSpan_appliesWithInteractionsOff()
+{
+    auto rig = Rig{};
+    rig.xAxis->setInteractions(QAccelPlot::InteractionNS::Interactions{});
+    rig.xAxis->limits()->setMinSpan(4.0);
+
+    rig.xAxis->setViewportRange(5.0, 6.0);
+    Rig::settle();
+    QCOMPARE_RANGE(rig.xAxis, 3.5, 7.5);
+}
+
+void TestAxisLimits::minSpan_gestures_updateEachViewportOnce()
+{
+    auto rig = Rig{};
+    rig.xAxis->limits()->setMinSpan(9.5);
+    rig.yAxis->limits()->setMinSpan(9.5);
+    const auto rect = rig.plot.plotRect();
+    const auto xCount = RangeCount{rig.xAxis};
+    const auto yCount = RangeCount{rig.yAxis};
+
+    wheel(rig.plot, rect.center() + QPointF{30.0, 20.0}, kWheelStep);
+    QCOMPARE(xCount.count(), 1);
+    QCOMPARE(yCount.count(), 1);
+
+    QVERIFY(rig.plot.zoomToRect(QRectF{rect.topLeft(), rect.size() / 4.0}));
+    QCOMPARE(xCount.count(), 2);
+    QCOMPARE(yCount.count(), 2);
+
+    Rig::settle();
+    QCOMPARE(xCount.count(), 2);
+    QCOMPARE(yCount.count(), 2);
+}
+
+void TestAxisLimits::minSpan_secondaryAxis_isIndependent()
+{
+    auto rig = Rig{};
+    auto* y2Axis = new QAccelPlot::Axis{&rig.plot};
+    y2Axis->setLayoutSize(0.0);
+    rig.plot.setY2Axis(y2Axis);
+    y2Axis->limits()->setMinSpan(6.0);
+
+    rig.yAxis->setViewportRange(5.0, 6.0);
+    y2Axis->setViewportRange(5.0, 6.0);
+    Rig::settle();
+
+    QCOMPARE_RANGE(rig.yAxis, 5.0, 6.0);
+    QCOMPARE_RANGE(y2Axis, 2.5, 8.5);
+}
+
+void TestAxisLimits::minSpan_axisWithoutPlot_widensItself()
+{
+    auto axis = TestableAxis{};
+    axis.setSize({250.0, 50.0});
+    axis.setViewportRange(0.0, 10.0);
+    axis.limits()->setMinSpan(4.0);
+    Rig::settle();
+    const auto count = RangeCount{&axis};
+
+    axis.setViewportRange(5.0, 6.0);
+    QCOMPARE_RANGE(&axis, 5.0, 6.0);
+    Rig::settle();
+    QCOMPARE_RANGE(&axis, 3.5, 7.5);
+    QCOMPARE(count.count(), 2);
+
+    axis.limits()->setMinSpan(6.0);
+    Rig::settle();
+    QCOMPARE_RANGE(&axis, 2.5, 8.5);
+}
+
+void TestAxisLimits::minSpan_lockedGroupWheelIn_stopsAtTheFirstAxisMinSpan()
+{
+    // The 400 x 200 px plot area shows twice as many x units as y units at ratio 1, so y reaches its minSpan first.
+    auto rig = Rig{};
+    lockRig(rig, {0.0, 20.0}, {0.0, 10.0});
+    rig.xAxis->limits()->setMinSpan(2.0);
+    rig.yAxis->limits()->setMinSpan(3.0);
+    Rig::settle();
+    const auto rect = rig.plot.plotRect();
+    const auto cursor = rect.topLeft() + QPointF{rect.width() * 0.3, rect.height() * 0.6};
+    const auto xValue = valueAtX(rig, cursor);
+    const auto yValue = valueAtY(rig, cursor);
+
+    for (auto step = 0; step < 40; ++step) {
+        wheel(rig.plot, cursor, kWheelStep);
+    }
+
+    QCOMPARE_NEAR(span(rig.yAxis), 3.0);
+    QCOMPARE_NEAR(span(rig.xAxis), 6.0);
+    QCOMPARE_NEAR(valueAtX(rig, cursor), xValue);
+    QCOMPARE_NEAR(valueAtY(rig, cursor), yValue);
+
+    const auto count = RangeCount{rig.xAxis};
+    wheel(rig.plot, cursor, kWheelStep);
+    QCOMPARE(count.count(), 0);
+}
+
+void TestAxisLimits::minSpan_lockedGroup_boundsWinOverAnotherAxisMinSpan()
+{
+    auto rig = Rig{};
+    lockRig(rig, {0.0, 10.0}, {0.0, 5.0});
+    setLimits(rig.xAxis, 0.0, 10.0);
+    // y at 8 units would need x at 16, beyond its limits: the group fits them and y stays narrower than minSpan.
+    rig.yAxis->limits()->setMinSpan(8.0);
+    Rig::settle();
+
+    QCOMPARE_RANGE(rig.xAxis, 0.0, 10.0);
+    QCOMPARE_RANGE(rig.yAxis, 0.0, 5.0);
+}
+
+void TestAxisLimits::minSpan_aspectAxisToggled_holdsTheRatioAtMinSpan()
+{
+    // The 400 x 200 px plot area shows twice as many x units as y units at ratio 1.
+    auto rig = Rig{};
+    rig.xAxis->limits()->setMinSpan(2.0);
+    rig.yAxis->limits()->setMinSpan(3.0);
+    rig.xAxis->setViewportRange(0.0, 1.0);
+    rig.yAxis->setViewportRange(0.0, 1.0);
+    Rig::settle();
+    QCOMPARE_NEAR(span(rig.xAxis), 2.0);
+    QCOMPARE_NEAR(span(rig.yAxis), 3.0);
+
+    for (auto pass = 0; pass < 2; ++pass) {
+        rig.yAxis->setAspectAxis(rig.xAxis);
+        Rig::settle();
+        QCOMPARE_NEAR(span(rig.yAxis), 3.0);
+        QCOMPARE_NEAR(span(rig.xAxis), 6.0);
+
+        rig.xAxis->setViewportRange(0.0, 1.0);
+        rig.yAxis->setViewportRange(0.0, 0.5);
+        Rig::settle();
+        QCOMPARE_NEAR(span(rig.yAxis), 3.0);
+        QCOMPARE_NEAR(span(rig.xAxis), 6.0);
+
+        rig.yAxis->setAspectAxis(nullptr);
+        rig.xAxis->setViewportRange(0.0, 1.0);
+        rig.yAxis->setViewportRange(0.0, 1.0);
+        Rig::settle();
+        QCOMPARE_NEAR(span(rig.xAxis), 2.0);
+        QCOMPARE_NEAR(span(rig.yAxis), 3.0);
+    }
 }
 
 QTEST_MAIN(TestAxisLimits)

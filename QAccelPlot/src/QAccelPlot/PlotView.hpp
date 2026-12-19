@@ -114,8 +114,7 @@ public:
     /// orientation that zooms, or ranges that are nonfinite, collapsed, or nonpositive on logarithmic axes. Does not
     /// require enabled. Axes with an aspect lock are widened around the center of the rectangle until the ratio holds,
     /// so the whole rectangle stays visible unless the \c limits stop the widening (see \c Axis::aspectAxis). Each
-    /// viewport range is then kept inside its axis' \c limits: a range that crosses a bound keeps its span and is
-    /// shifted inside. Updates each viewport range once.
+    /// viewport range then follows its axis' \c limits (see \c AxisLimits). Updates each viewport range once.
     Q_INVOKABLE bool zoomToRect(const QRectF& rect);
     /// \brief Rescales all attached axes to their data, as \c Axis::rescaleToData() does, regardless of their
     /// \c interactions.
@@ -273,7 +272,7 @@ private:
     // Fits axes to their data in one setViewportRanges() call; an axis without data keeps its viewport.
     void rescaleAxes(const QList<Axis*>& axes);
     // Applies the limits and contain to every attached axis once control returns to the event loop after a viewport
-    // range changed outside setViewportRanges() or a bound of the limits changed, so that following changes of the
+    // range changed outside setViewportRanges() or the limits changed, so that following changes of the
     // other bound or of other axes are seen with it.
     void scheduleViewportCheck();
     // Returns the pixel length of the plot area along \a axis.
