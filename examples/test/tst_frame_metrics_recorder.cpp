@@ -294,7 +294,7 @@ void FrameMetricsRecorderTest::reportsStageMediansAndGuiIdle()
     QCOMPARE(snapshot.renderNanoseconds, std::optional{2 * kMs});
     QCOMPARE(snapshot.swapNanoseconds, std::optional{7 * kMs});
     QVERIFY(snapshot.guiIdle.has_value());
-    QCOMPARE(*snapshot.guiIdle, 0.82);
+    QCOMPARE(snapshot.guiIdle.value_or(-1.0), 0.82);
 }
 
 void FrameMetricsRecorderTest::guiStageEndsWhereGuiWorkEnds()
@@ -310,7 +310,7 @@ void FrameMetricsRecorderTest::guiStageEndsWhereGuiWorkEnds()
     const auto snapshot = recorder.takeSnapshot(100 * kMs, std::nullopt);
     QCOMPARE(snapshot.guiNanoseconds, std::optional{3 * kMs});
     QVERIFY(snapshot.guiIdle.has_value());
-    QCOMPARE(*snapshot.guiIdle, 0.95);
+    QCOMPARE(snapshot.guiIdle.value_or(-1.0), 0.95);
 }
 
 void FrameMetricsRecorderTest::reportsGpuTimeAsUnavailableUntilReported()
