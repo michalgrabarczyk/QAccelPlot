@@ -69,7 +69,6 @@ ColumnLayout {
         Layout.preferredWidth: 1
         Layout.preferredHeight: 70
         color: panel.colorPalette.control
-        border.color: panel.colorPalette.outline
         radius: 4
 
         Column {
@@ -200,7 +199,6 @@ ColumnLayout {
         Layout.fillWidth: true
         Layout.preferredHeight: box.implicitHeight + 16
         color: panel.colorPalette.control
-        border.color: panel.colorPalette.outline
         radius: 4
 
         ColumnLayout {
