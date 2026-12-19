@@ -7,7 +7,7 @@
 
 layout(location = 0) out vec2 v_uv;        // +-1 is markerSize; the quad extends further with antialiasing
 layout(location = 1) out float v_colorT;   // normalized colormap coordinate
-layout(location = 2) out float v_useValue; // 1.0 when the colormap applies to this point
+layout(location = 2) out float v_valueKind; // see kNoValue, kMappableValue, kUnmappableValue
 layout(location = 3) out float v_itemOpacity;
 layout(location = 4) out float v_hovered;  // 1.0 for the hovered point
 
@@ -39,11 +39,13 @@ layout(std140, binding = 0) uniform buf {
     vec4 glowColor;         // Glow effect, see glow.glsl
     vec4 glowParams;
     vec4  hoverColor;          // 736-751
-    float hoveredIndex;        // 752-755: -1 for none
+    vec4  invalidColor;        // 752-767: not premultiplied; alpha -1 while unset, see colormapColorIsSet()
+    float hoveredIndex;        // 768-771: -1 for none
 } ubuf;
 
 layout(binding = 1) uniform sampler2D dataSampler;
 
+#include "colormap_colors.glsl"
 #include "data_texture.glsl"
 #include "math_utils.glsl"
 #include "split_precision.glsl"
@@ -57,7 +59,7 @@ layout(binding = 1) uniform sampler2D dataSampler;
 void discardPoint() {
     v_uv = vec2(0.0);
     v_colorT = 0.0;
-    v_useValue = 0.0;
+    v_valueKind = kNoValue;
     v_hovered = 0.0;
     gl_Position = kCulledClipPosition;
 }
@@ -71,20 +73,20 @@ void main() {
         return;
     }
 
-    v_useValue = 0.0;
+    v_valueKind = kNoValue;
     v_colorT = 0.0;
     if (ubuf.useVertexColor > 0.5 && strideInt >= 3) {
         uint valueBits = fetchFloatBits(marker.base + 2);
-        if (isFiniteBits(valueBits)) {
+        bool mappable = isFiniteBits(valueBits);
+        if (mappable) {
             vec2 value = vec2(uintBitsToFloat(valueBits), ubuf.splitValues != 0 ? fetchFloat(marker.base + 3) : 0.0);
             if (ubuf.valueLogScale > 0.5) {
-                // Points the log scale cannot map keep the uniform color.
-                v_useValue = splitPrecisionLogPosition(value, ubuf.valueMin, ubuf.valueMax, v_colorT) ? 1.0 : 0.0;
+                mappable = splitPrecisionLogPosition(value, ubuf.valueMin, ubuf.valueMax, v_colorT);
             } else {
                 v_colorT = splitPrecisionPosition(value, ubuf.valueMin, ubuf.valueMax, ubuf.splitPrecisionOne);
-                v_useValue = 1.0;
             }
         }
+        v_valueKind = mappable ? kMappableValue : kUnmappableValue;
     }
 
     v_hovered = int(marker.index) == int(ubuf.hoveredIndex) ? 1.0 : 0.0;

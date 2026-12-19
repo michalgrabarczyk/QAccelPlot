@@ -455,6 +455,7 @@ QSGNode* PointCloud::updatePaintNode(QSGNode* oldNode, [[maybe_unused]] UpdatePa
     material->logScaleY = yAxis()->logScale() ? 1.0f : 0.0f;
     material->useVertexColor = useValueColor ? 1.0f : 0.0f;
     material->valueLogScale = useValueColor && valueColormap->logScale() ? 1.0f : 0.0f;
+    material->invalidColor = useValueColor ? valueColormap->invalidColor() : QColor{};
     material->markerSize = static_cast<float>(marker_->size());
     material->markerFilled = marker_->filled() ? 1.0f : 0.0f;
     material->markerStrokeWidth = static_cast<float>(marker_->strokeWidth());

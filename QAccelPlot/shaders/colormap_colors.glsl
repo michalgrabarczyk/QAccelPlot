@@ -8,3 +8,8 @@
 bool colormapColorIsSet(vec4 color) {
     return color.a >= 0.0;
 }
+
+// Kinds of color value a colormapped series passes from its vertex to its fragment shader.
+const float kNoValue = 0.0;         // the series has no color values: its own color applies
+const float kMappableValue = 1.0;   // the value takes its color from the ramp
+const float kUnmappableValue = 2.0; // the colormap cannot map the value, see colormapColorIsSet()

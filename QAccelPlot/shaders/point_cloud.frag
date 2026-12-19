@@ -7,7 +7,7 @@
 
 layout(location = 0) in vec2 v_uv;     // +-1 is markerSize; the quad extends further with antialiasing
 layout(location = 1) in float v_colorT;
-layout(location = 2) in float v_useValue;
+layout(location = 2) in float v_valueKind;
 layout(location = 3) in float v_itemOpacity;
 layout(location = 4) in float v_hovered;
 
@@ -41,11 +41,13 @@ layout(std140, binding = 0) uniform buf {
     vec4 glowColor;         // Glow effect, see glow.glsl
     vec4 glowParams;
     vec4  hoverColor;
+    vec4  invalidColor;
     float hoveredIndex;
 } ubuf;
 
 layout(binding = 2) uniform sampler2D colorMapSampler;
 
+#include "colormap_colors.glsl"
 #include "point_shapes.glsl"
 #include "glow.glsl"
 
@@ -71,9 +73,20 @@ void main() {
     }
 
     // Sample the colormap unconditionally (keeps the sampler live on every backend),
-    // then pick it only for points that carry a finite value.
+    // then pick it only for points with a mappable value.
     vec4 mapped = texture(colorMapSampler, vec2(v_colorT, 0.5));
-    vec4 c = mix(ubuf.color, mapped, step(0.5, v_useValue));
+
+    // One case per kind of point value. Values below and above the range take the ramp ends, as
+    // v_colorT is clamped, so they share the ramp case.
+    vec4 c;
+    if (v_valueKind > kUnmappableValue - 0.5) {
+        // Unmappable values keep the uniform color while the colormap has no invalid color.
+        c = colormapColorIsSet(ubuf.invalidColor) ? ubuf.invalidColor : ubuf.color;
+    } else if (v_valueKind > kMappableValue - 0.5) {
+        c = mapped;
+    } else {
+        c = ubuf.color;
+    }
     c = mix(c, ubuf.hoverColor, step(0.5, v_hovered));
     float opacity = c.a * ubuf.opacity * v_itemOpacity;
     fragColor = withGlow(vec4(c.rgb * alpha, alpha), distancePx, ubuf.glowColor, glow ? ubuf.glowParams.xy : vec2(0.0), opacity);

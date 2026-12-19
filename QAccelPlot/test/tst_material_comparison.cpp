@@ -271,6 +271,8 @@ void MaterialComparisonTest::pointCloudMaterialsCompareMarkerAndColorUniforms()
     QVERIFY(differsFrom([](PointCloudMaterial& m) { m.domainMax.setX(3.0f); }));
     QVERIFY(differsFrom([](PointCloudMaterial& m) { m.hoveredIndex = 2.0f; }));
     QVERIFY(differsFrom([](PointCloudMaterial& m) { m.hoverColor = Qt::yellow; }));
+    QVERIFY(differsFrom([](PointCloudMaterial& m) { m.invalidColor = Qt::magenta; }));
+    QVERIFY(differsFrom([](PointCloudMaterial& m) { m.invalidColor = Qt::transparent; }));
 }
 
 void MaterialComparisonTest::pointCloudMaterialsCompareDataTextureIdentity()
