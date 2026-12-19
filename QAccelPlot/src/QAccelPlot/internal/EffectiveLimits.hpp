@@ -20,7 +20,13 @@ namespace Internal {
 /// A NaN bound never inverts the limits, and nearly equal bounds pin the viewport range instead.
 [[nodiscard]] bool areInvertedBounds(double lowerBound, double upperBound);
 
-/// \brief The limits of an axis as they act on its viewport range, resolved once from the bounds and the scale.
+/// \brief Returns \a current when \a result widened \a requested and differs from \a current by no more than rounding.
+///
+/// Otherwise returns \a result. Keeps a view at its smallest span from moving by a few ULPs on each zoom-in step.
+[[nodiscard]] Range settledRange(const Range& requested, const Range& result, const Range& current);
+
+/// \brief The limits of an axis as they act on its viewport range, resolved once from the bounds, the smallest span,
+/// and the scale.
 ///
 /// A bound is ineffective while it is unset (NaN) or, on a log scale, at or below zero. Inverted bounds (see
 /// \c areInvertedBounds()) make both ineffective. Equal bounds pin the viewport range to the range
@@ -29,8 +35,9 @@ class EffectiveLimits {
 public:
     /// \brief Constructs limits that leave every viewport range unchanged.
     EffectiveLimits() = default;
-    /// \brief Resolves the bounds \a lowerBound and \a upperBound of an axis with \a logScale.
-    EffectiveLimits(double lowerBound, double upperBound, bool logScale);
+    /// \brief Resolves the bounds \a lowerBound and \a upperBound and the smallest span \a minSpan of an axis with
+    /// \a logScale; a NaN \a minSpan is unset.
+    EffectiveLimits(double lowerBound, double upperBound, double minSpan, bool logScale);
     /// \brief Resolves the \c limits of \a axis for its scale.
     explicit EffectiveLimits(const Axis* axis);
 
@@ -43,8 +50,17 @@ public:
 
     /// \brief Returns \a viewport kept inside the limits, pinned to \c interval() by equal bounds.
     ///
-    /// Otherwise as \c shiftedInside().
-    [[nodiscard]] Range limited(const Range& viewport) const;
+    /// Otherwise widened to the smallest span around the value at \a fixedRatio along it (see \c widened()), then
+    /// shifted inside as \c shiftedInside(). The bounds win: when the smallest span is at least \c dataLength(),
+    /// returns \c interval(). On a log scale, a range shifted down to the upper bound is widened again from it.
+    [[nodiscard]] Range limited(const Range& viewport, double fixedRatio = 0.5) const;
+    /// \brief Returns \a viewport widened to the smallest span around the value at \a fixedRatio along it.
+    ///
+    /// \a fixedRatio is 0 at \c min and 1 at \c max. The span is measured in data units on every scale; on a log
+    /// scale the range grows in \c log10 space, so it stays positive. When no positive range keeps the fixed value at
+    /// \a fixedRatio, the range grows from its smallest value instead. A range already as wide, not finite, or, on a
+    /// log scale, not positive is unchanged. Keeps the direction of a reversed range.
+    [[nodiscard]] Range widened(const Range& viewport, double fixedRatio) const;
     /// \brief Returns \a viewport kept inside \c interval(), which equal bounds don't pin it to.
     ///
     /// A viewport range whose span fits within the interval keeps its span and is shifted inside it; one whose span
@@ -55,10 +71,17 @@ public:
 private:
     // Returns whether viewport can be kept inside the limits: they limit an end and viewport is a usable range.
     bool canLimit(const Range& viewport) const;
+    // Returns whether viewport is finite and, on a log scale, positive.
+    bool isUsable(const Range& viewport) const;
+    // Returns the smallest value of the log-scale range from low to high widened to minSpan_ in log10 space around
+    // the value at ratio along it, or NaN when no positive range keeps that value.
+    double logWidenedLow(double low, double high, double ratio) const;
 
     Range interval_{std::numeric_limits<double>::quiet_NaN(), std::numeric_limits<double>::quiet_NaN()};
     // Maps values to the space spans are measured in; only its logarithmic flag is used.
     AxisMapping scale_;
+    // Smallest span in data units; 0 when unset.
+    double minSpan_{0.0};
     bool pinned_{false};
 };
 

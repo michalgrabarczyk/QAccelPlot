@@ -22,21 +22,22 @@ qreal dataLength(const Range& range)
     return std::abs(range.max - range.min);
 }
 
-/// \brief Returns \a range resized to cover \a length data units around its center, keeping its direction.
-Range resized(const Range& range, const qreal length)
+/// \brief Returns \a range resized to cover \a length data units around the value at \a fixedRatio along it, keeping its direction.
+Range resized(const Range& range, const qreal length, const qreal fixedRatio)
 {
-    const auto center = (range.min + range.max) / 2.0;
-    const auto half = range.max < range.min ? -length / 2.0 : length / 2.0;
-    return Range{center - half, center + half};
+    const auto fixed = range.min + (range.max - range.min) * fixedRatio;
+    const auto directedLength = range.max < range.min ? -length : length;
+    return Range{fixed - directedLength * fixedRatio, fixed + directedLength * (1.0 - fixedRatio)};
 }
 
-/// \brief Returns \a range widened to cover \a length data units around its center, keeping its direction, or \a range when it already covers as many.
-Range widened(const Range& range, const qreal length)
+/// \brief Returns \a range widened to cover \a length data units around the value at \a fixedRatio along it, keeping its direction, or \a range when it already
+/// covers as many.
+Range widened(const Range& range, const qreal length, const qreal fixedRatio)
 {
     if (length <= dataLength(range) * (1.0 + kWidenTolerance)) {
         return range;
     }
-    return resized(range, length);
+    return resized(range, length, fixedRatio);
 }
 
 /// \brief Returns whether contain can work with \a locked: a finite range on a nonempty pixel length, and a positive finite ratio.
@@ -146,11 +147,13 @@ Range containLockedRanges(const LockedRange& anchor, QList<LockedRange>& members
     // The limits win over widening: past the largest length that fits every axis' limits, all ranges shrink to it.
     const auto shrink = anchorDataLength > largestAnchorDataLength;
     anchorDataLength = std::min(anchorDataLength, largestAnchorDataLength);
-    const auto fitted = [shrink](const Range& range, const qreal length) { return shrink ? resized(range, length) : widened(range, length); };
+    const auto fitted = [shrink](const LockedRange& locked, const qreal length) {
+        return shrink ? resized(locked.range, length, locked.fixedRatio) : widened(locked.range, length, locked.fixedRatio);
+    };
     for (auto& member : members) {
-        member.range = member.limits.shiftedInside(fitted(member.range, member.length * anchorDataLength / (member.ratio * anchor.length)));
+        member.range = member.limits.shiftedInside(fitted(member, member.length * anchorDataLength / (member.ratio * anchor.length)));
     }
-    return anchor.limits.shiftedInside(fitted(anchor.range, anchorDataLength));
+    return anchor.limits.shiftedInside(fitted(anchor, anchorDataLength));
 }
 
 } // namespace QAccelPlot::Internal
