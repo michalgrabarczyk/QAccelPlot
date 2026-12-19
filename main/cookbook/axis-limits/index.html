@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Keep a QAccelPlot axis' viewport range inside limits, so panning and zooming out never show space beyond the data: fixed bounds, binding to heatmap grid edges or to dataMin and dataMax, and the aspect ratio lock.">
+        <meta name="description" content="Keep a QAccelPlot axis' viewport range inside limits, so panning and zooming out never show space beyond the data, and stop zooming in at a smallest span: fixed bounds, binding to heatmap grid edges or to dataMin and dataMax, minSpan, and the aspect ratio lock.">
       
       
       
@@ -64,7 +64,7 @@
     
     
 
-<meta property="og:description" content="Keep a QAccelPlot axis' viewport range inside limits, so panning and zooming out never show space beyond the data: fixed bounds, binding to heatmap grid edges or to dataMin and dataMax, and the aspect ratio lock.">
+<meta property="og:description" content="Keep a QAccelPlot axis' viewport range inside limits, so panning and zooming out never show space beyond the data, and stop zooming in at a smallest span: fixed bounds, binding to heatmap grid edges or to dataMin and dataMax, minSpan, and the aspect ratio lock.">
 
 <script type="application/ld+json">
 {
@@ -764,6 +764,17 @@
     <span class="md-ellipsis">
       
         Follow the data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stop-zooming-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stop zooming in
       
     </span>
   </a>
@@ -1586,6 +1597,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#stop-zooming-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stop zooming in
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#with-the-aspect-ratio-lock" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1723,6 +1745,38 @@ to follow the data of every series on the axis:</p>
 <li>Mix a fixed bound with one that follows the data, such as
   <code>limits.lowerBound: 0</code> and <code>limits.upperBound: yAxis.dataMax</code>.</li>
 </ul>
+<h2 id="stop-zooming-in">Stop zooming in<a class="headerlink" href="#stop-zooming-in" title="Permanent link">&para;</a></h2>
+<p><a href="../../api/classQAccelPlot_1_1AxisLimits/#property-minspan-12"><code>limits.minSpan</code></a> is the smallest span, in data units, the
+viewport range may zoom in to:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">xAxis:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Axis</span> <span class="p">{</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="c1">// The sensor resolves 0.01 V.</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="k">limits.minSpan:</span> <span class="mf">0.01</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="p">}</span>
+</code></pre></div>
+<ul>
+<li>A viewport range narrower than <code>minSpan</code> is widened to it: around the data
+  point under the cursor on a wheel zoom, around the rectangle's center on a
+  rectangle zoom, and around the center of the requested range otherwise. The
+  wheel step that crosses <code>minSpan</code> lands on it.</li>
+<li>It applies to the same changes as the bounds, once control returns to the
+  event loop and again whenever <code>minSpan</code> changes.</li>
+<li>The widened range is then shifted inside the bounds. When <code>minSpan</code> exceeds
+  the span between the bounds, or equal bounds pin the view, the view becomes
+  the limits; the bounds win.</li>
+<li>Unset by default, reading NaN; assign <code>undefined</code> to unset it. <code>0</code> has no
+  effect. A negative or infinite value is ignored with a warning.</li>
+<li>On a log axis, <code>minSpan</code> is still max minus min in data units, and the range
+  widens around its center in log space. Panning a view at <code>minSpan</code> toward
+  smaller values may widen it.</li>
+</ul>
+<p>To stop at a few cells of a heatmap, bind <code>minSpan</code> to the cell size:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">xAxis:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Axis</span> <span class="p">{</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="k">limits.minSpan:</span> <span class="nx">scan</span><span class="p">.</span><span class="nx">columns</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="o">?</span> <span class="mi">8</span> <span class="o">*</span> <span class="p">(</span><span class="nx">scan</span><span class="p">.</span><span class="nx">xMax</span> <span class="o">-</span> <span class="nx">scan</span><span class="p">.</span><span class="nx">xMin</span><span class="p">)</span> <span class="o">/</span> <span class="k">scan.columns :</span> <span class="kc">undefined</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="p">}</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="k">yAxis:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Axis</span> <span class="p">{</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    <span class="k">limits.minSpan:</span> <span class="nx">scan</span><span class="p">.</span><span class="nx">rows</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="o">?</span> <span class="mi">8</span> <span class="o">*</span> <span class="p">(</span><span class="nx">scan</span><span class="p">.</span><span class="nx">yMax</span> <span class="o">-</span> <span class="nx">scan</span><span class="p">.</span><span class="nx">yMin</span><span class="p">)</span> <span class="o">/</span> <span class="k">scan.rows :</span> <span class="kc">undefined</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="p">}</span>
+</code></pre></div>
 <h2 id="with-the-aspect-ratio-lock">With the aspect ratio lock<a class="headerlink" href="#with-the-aspect-ratio-lock" title="Permanent link">&para;</a></h2>
 <p>With an <a href="../aspect-ratio/">aspect ratio lock</a>, the limits win, and the lock
 keeps its ratio:</p>
@@ -1733,6 +1787,10 @@ keeps its ratio:</p>
 <li>Zooming out stops when the first axis in the group spans its limits. When
   the plot area and the limits have different shapes, the other axis shows
   only part of its limits; pan to see the rest.</li>
+<li>Zooming in stops when the first axis in the group reaches its <code>minSpan</code>,
+  and the data point under the cursor stays put on both axes. Where that would
+  push another axis past its limits, the limits win, and an axis may end
+  narrower than its <code>minSpan</code>.</li>
 <li>Panning stays per axis.</li>
 </ul>
 <p>Complete source: <a href="https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/plot_types/heatmap"><code>examples/plot_types/heatmap</code></a> (Microscope page)</p>

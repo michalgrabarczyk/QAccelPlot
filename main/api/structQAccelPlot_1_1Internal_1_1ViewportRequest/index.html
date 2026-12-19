@@ -1510,6 +1510,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#variable-fixedratio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable fixedRatio
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#variable-range" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1562,6 +1573,10 @@
 <td style="text-align: left;"><a href="#variable-axis"><strong>axis</strong></a>  <br><em>The axis to update; null once it is destroyed.</em></td>
 </tr>
 <tr>
+<td style="text-align: right;">qreal</td>
+<td style="text-align: left;"><a href="#variable-fixedratio"><strong>fixedRatio</strong></a>   = <code>{kCenterRatio}</code><br><em>Position along</em> <code>range</code> <em>, 0 at</em><code>min</code> <em>and 1 at</em><code>max</code> <em>, of the value that stays put when the range is widened; the center by default.</em></td>
+</tr>
+<tr>
 <td style="text-align: right;"><a href="../structQAccelPlot_1_1Range/"><strong>Range</strong></a></td>
 <td style="text-align: left;"><a href="#variable-range"><strong>range</strong></a>  <br><em>The requested viewport range; may be reversed.</em></td>
 </tr>
@@ -1574,9 +1589,15 @@
 </code></pre></div></p>
 <hr>
 
+<h3 id="variable-fixedratio">variable fixedRatio<a class="headerlink" href="#variable-fixedratio" title="Permanent link">&para;</a></h3>
+<p><em>Position along</em> <code>range</code> <em>, 0 at</em><code>min</code> <em>and 1 at</em><code>max</code> <em>, of the value that stays put when the range is widened; the center by default.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">ViewportRequest</span><span class="o">::</span><span class="n">fixedRatio</span><span class="p">;</span>
+</code></pre></div></p>
+<hr>
+
 <h3 id="variable-range">variable range<a class="headerlink" href="#variable-range" title="Permanent link">&para;</a></h3>
 <p><em>The requested viewport range; may be reversed.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">Range</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">ViewportRequest</span><span class="o">::</span><span class="n">range</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">Range</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">ViewportRequest</span><span class="o">::</span><span class="n">range</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 

@@ -234,8 +234,10 @@
   <compound refid="classQAccelPlot_1_1AxisLimits" kind="class"><name>QAccelPlot::AxisLimits</name>
     <member refid="classQAccelPlot_1_1AxisLimits_1a16f1330c33d66e9f57d7e2304c31085c" kind="property"><name>lowerBound</name></member>
     <member refid="classQAccelPlot_1_1AxisLimits_1af09f86b51b3017eeb031358d3f4c384e" kind="property"><name>upperBound</name></member>
+    <member refid="classQAccelPlot_1_1AxisLimits_1a8778214979635b7c066adeb20b778416" kind="property"><name>minSpan</name></member>
     <member refid="classQAccelPlot_1_1AxisLimits_1ac18bc20c835b18a3a4ff7cfeef9e035b" kind="variable"><name>lowerBound_</name></member>
     <member refid="classQAccelPlot_1_1AxisLimits_1a44cefff1a082e1764149947305d5c70e" kind="variable"><name>upperBound_</name></member>
+    <member refid="classQAccelPlot_1_1AxisLimits_1a2b4995627e573b9488d3e6c595a7c65c" kind="variable"><name>minSpan_</name></member>
     <member refid="classQAccelPlot_1_1AxisLimits_1a1d81dbf2eb0da7aae63683769aa87d98" kind="function"><name>AxisLimits</name></member>
     <member refid="classQAccelPlot_1_1AxisLimits_1aaf4aeb48c1c14993d4a8645e1cbcd5e6" kind="function"><name>lowerBound</name></member>
     <member refid="classQAccelPlot_1_1AxisLimits_1af32305379211049c840d78a9d2c2b435" kind="function"><name>setLowerBound</name></member>
@@ -243,9 +245,14 @@
     <member refid="classQAccelPlot_1_1AxisLimits_1ab451d3074badc6c2298d4e93a1a30915" kind="function"><name>upperBound</name></member>
     <member refid="classQAccelPlot_1_1AxisLimits_1ad9bc139f7dd68b25335bc6632eea210f" kind="function"><name>setUpperBound</name></member>
     <member refid="classQAccelPlot_1_1AxisLimits_1aa22d50ea473c0f5b9562b84176e2a3f3" kind="function"><name>resetUpperBound</name></member>
+    <member refid="classQAccelPlot_1_1AxisLimits_1a40669d0b3cc07fb80f10334db79e6e4a" kind="function"><name>minSpan</name></member>
+    <member refid="classQAccelPlot_1_1AxisLimits_1aea5967305cced68343b1be6d91dc72e6" kind="function"><name>setMinSpan</name></member>
+    <member refid="classQAccelPlot_1_1AxisLimits_1a011e1678864357f36862d642c6f28148" kind="function"><name>resetMinSpan</name></member>
     <member refid="classQAccelPlot_1_1AxisLimits_1a1e284014faccf3359e9153dd91a7f8cd" kind="function"><name>isInverted</name></member>
+    <member refid="classQAccelPlot_1_1AxisLimits_1ad4ccc3dbcc14d914562b0ffbec8c16cf" kind="function"><name>isRestrictive</name></member>
     <member refid="classQAccelPlot_1_1AxisLimits_1a76a31f114dedcb48a15dac4f50f8a26e" kind="signal"><name>lowerBoundChanged</name></member>
     <member refid="classQAccelPlot_1_1AxisLimits_1a82c51f550af6db2e5071476fcfbf9a4f" kind="signal"><name>upperBoundChanged</name></member>
+    <member refid="classQAccelPlot_1_1AxisLimits_1a763cffb586ff75be4f14987ae71b4419" kind="signal"><name>minSpanChanged</name></member>
     <member refid="classQAccelPlot_1_1AxisLimits_1ae1bcd9c196fd3558e611aadd598cf878" kind="function"><name>setBound</name></member>
     <member refid="classQAccelPlot_1_1AxisLimits_1a0932f29671d39c4f94295bb2a9da953c" kind="function"><name>warnIfInverted</name></member>
   </compound>
@@ -1520,15 +1527,19 @@
   <compound refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits" kind="class"><name>QAccelPlot::Internal::EffectiveLimits</name>
     <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1aa277272f88ffbaf541fc1d68013fa86a" kind="variable"><name>interval_</name></member>
     <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a1e0f624e05de21105cfdeada6f916fda" kind="variable"><name>scale_</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1aa54de9764088fab15b33258a22358cb1" kind="variable"><name>minSpan_</name></member>
     <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1aabb12bef22e82f7d3eadc6a92de6bd2f" kind="variable"><name>pinned_</name></member>
     <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1ad36e2c8ab7ceb1e39cb992f54acd1aa4" kind="function"><name>EffectiveLimits</name></member>
-    <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a2d2195c301c0d716c4233509d62fbdd0" kind="function"><name>EffectiveLimits</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1ae93e918013082a09b1919123d47efb2c" kind="function"><name>EffectiveLimits</name></member>
     <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1aa041eaf6554eeecb5b1ea098844f935f" kind="function"><name>EffectiveLimits</name></member>
     <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a539d4f274dc328fd793cb1c251f86642" kind="function"><name>interval</name></member>
     <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a7fe3da54fd4a354df69311a5dd6148cd" kind="function"><name>dataLength</name></member>
-    <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a2aa9a160437c31121bb6bc201c993803" kind="function"><name>limited</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1aa7f9d4099bed065e733ce4c017bf1bb9" kind="function"><name>limited</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1ab27693d06cadd9c020cb009ad47e5bba" kind="function"><name>widened</name></member>
     <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a0fbb71e7edd1065dd1df59e33a430459" kind="function"><name>shiftedInside</name></member>
     <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a41465f0be6672ed44bc4edbb3ee015b9" kind="function"><name>canLimit</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a527a654e8b8177a4bc5001fcc1bac365" kind="function"><name>isUsable</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a5a520eafdaa05b8b62dafb1b2a27f0ee" kind="function"><name>logWidenedLow</name></member>
   </compound>
   <compound refid="classQAccelPlot_1_1EnterExitTransition" kind="class"><name>QAccelPlot::EnterExitTransition</name>
     <member refid="classQAccelPlot_1_1EnterExitTransition_1a5b3ce488e4da9788e531925013c1f93f" kind="friend"><name>DrawTransition</name></member>
@@ -2734,6 +2745,7 @@
     <member refid="structQAccelPlot_1_1Internal_1_1LockedRange_1a5e00f3f0c263c2bb77de7e96677c4214" kind="variable"><name>length</name></member>
     <member refid="structQAccelPlot_1_1Internal_1_1LockedRange_1a5592cf5a7eb18ab753d3e2212c7c30c0" kind="variable"><name>ratio</name></member>
     <member refid="structQAccelPlot_1_1Internal_1_1LockedRange_1a06333e0968773c6e2d556a7d4430111f" kind="variable"><name>limits</name></member>
+    <member refid="structQAccelPlot_1_1Internal_1_1LockedRange_1a76e96a24cef7d28950dfe53c1fdbbc99" kind="variable"><name>fixedRatio</name></member>
   </compound>
   <compound refid="structQAccelPlot_1_1Internal_1_1LogGradientMapping" kind="struct"><name>QAccelPlot::Internal::LogGradientMapping</name>
     <member refid="structQAccelPlot_1_1Internal_1_1LogGradientMapping_1a34f1921ee94c074166a76c0cef0539b7" kind="variable"><name>reference</name></member>
@@ -4431,6 +4443,7 @@
   <compound refid="structQAccelPlot_1_1Internal_1_1ViewportRequest" kind="struct"><name>QAccelPlot::Internal::ViewportRequest</name>
     <member refid="structQAccelPlot_1_1Internal_1_1ViewportRequest_1aaa0188e8a7b25c666d9189110fa8fac0" kind="variable"><name>axis</name></member>
     <member refid="structQAccelPlot_1_1Internal_1_1ViewportRequest_1acfe5ca1b64599b5a676b37e721a11ffb" kind="variable"><name>range</name></member>
+    <member refid="structQAccelPlot_1_1Internal_1_1ViewportRequest_1a62cfdd1394ebc358430005ba22d134ce" kind="variable"><name>fixedRatio</name></member>
   </compound>
   <compound refid="namespaceQAccelPlot" kind="namespace"><name>QAccelPlot</name>
     <member refid="AxisTicker_8hpp_1a3d7a45fc8629651f962c9339645b1a26" kind="typedef"><name>TickPlacement</name></member>
@@ -4490,6 +4503,7 @@
     <member refid="TransitionFrame_8hpp_1a29d17c52eba629733430a9095c1e75dca8c9660e13feab2278a3b528bb4dd8f24" kind="enumvalue"><name>Grow</name></member>
     <member refid="DataFitRange_8hpp_1a7ac3e41481fe1e550b88ac1ab1e32664" kind="variable"><name>kLogScaleMinPositiveValue</name></member>
     <member refid="DataFitRange_8hpp_1a718342e1f2369642b15842b2dabdcc2f" kind="variable"><name>kLogScaleRangeFactor</name></member>
+    <member refid="EffectiveLimits_8hpp_1aa58a8d2847266e897d935084ff19132f" kind="variable"><name>kCenterRatio</name></member>
     <member refid="Hover_8hpp_1a9b8c22745969f32f1783ee51c658ed5b" kind="variable"><name>kDefaultHoverRadius</name></member>
     <member refid="ItemFade_8hpp_1aabf08b838b544720ff7abd3a355330ea" kind="variable"><name>kFadeCurveSamples</name></member>
     <member refid="ItemFade_8hpp_1a0d48c4d14a27d6b91b52cedbe80138a9" kind="variable"><name>kFadeStartSamples</name></member>
@@ -4533,6 +4547,8 @@
     <member refid="AspectLock_8hpp_1ac9911e98f8d1ccb214c31be429a146fb" kind="function"><name>containLockedRanges</name></member>
     <member refid="DataFitRange_8hpp_1a843d7ee853096124e892f4ad088cdf11" kind="function"><name>dataFitRange</name></member>
     <member refid="EffectiveLimits_8hpp_1a818113e6061fc4813d7442ffc4cbfc59" kind="function"><name>areInvertedBounds</name></member>
+    <member refid="EffectiveLimits_8hpp_1a0a8e7a891067c5f2fddfe856f7b0c037" kind="function"><name>dataLengthOf</name></member>
+    <member refid="EffectiveLimits_8hpp_1ae03ea009709f02aa3f3228b9fec6e924" kind="function"><name>withoutRoundingCreep</name></member>
     <member refid="GlowStyle_8hpp_1a1e767da3cf8613f45a437be4aeb2e078" kind="function"><name>compareGlowStyles</name></member>
     <member refid="Hover_8hpp_1acf39ede3e754279fa4d5e9922fe5276f" kind="function"><name>hoverAllowedByEnvironment</name></member>
     <member refid="ItemFade_8hpp_1a82f8e67f1c7ec939587d6109a23029ee" kind="function"><name>compactedFadeGroup</name></member>

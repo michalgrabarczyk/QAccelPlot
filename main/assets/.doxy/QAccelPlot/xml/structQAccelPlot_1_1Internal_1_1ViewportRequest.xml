@@ -34,6 +34,22 @@
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" line="57" column="11" bodyfile="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" bodystart="57" bodyend="-1"/>
       </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1ViewportRequest_1a62cfdd1394ebc358430005ba22d134ce" prot="public" static="no" mutable="no">
+        <type>qreal</type>
+        <definition>qreal QAccelPlot::Internal::ViewportRequest::fixedRatio</definition>
+        <argsstring></argsstring>
+        <name>fixedRatio</name>
+        <qualifiedname>QAccelPlot::Internal::ViewportRequest::fixedRatio</qualifiedname>
+        <initializer>{kCenterRatio}</initializer>
+        <briefdescription>
+<para>Position along <computeroutput>range</computeroutput>, 0 at <computeroutput>min</computeroutput> and 1 at <computeroutput>max</computeroutput>, of the value that stays put when the range is widened; the center by default. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" line="59" column="11" bodyfile="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" bodystart="59" bodyend="59"/>
+      </memberdef>
     </sectiondef>
     <briefdescription>
 <para>A viewport range to set on an axis. </para>
@@ -53,9 +69,10 @@
         <link refid="structQAccelPlot_1_1Range"/>
       </node>
     </collaborationgraph>
-    <location file="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" line="55" column="1" bodyfile="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" bodystart="55" bodyend="58"/>
+    <location file="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" line="55" column="1" bodyfile="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" bodystart="55" bodyend="60"/>
     <listofallmembers>
       <member refid="structQAccelPlot_1_1Internal_1_1ViewportRequest_1aaa0188e8a7b25c666d9189110fa8fac0" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::ViewportRequest</scope><name>axis</name></member>
+      <member refid="structQAccelPlot_1_1Internal_1_1ViewportRequest_1a62cfdd1394ebc358430005ba22d134ce" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::ViewportRequest</scope><name>fixedRatio</name></member>
       <member refid="structQAccelPlot_1_1Internal_1_1ViewportRequest_1acfe5ca1b64599b5a676b37e721a11ffb" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::ViewportRequest</scope><name>range</name></member>
     </listofallmembers>
   </compounddef>

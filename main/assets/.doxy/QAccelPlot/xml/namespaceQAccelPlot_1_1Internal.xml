@@ -267,6 +267,23 @@
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/internal/DataFitRange.hpp" line="14" column="23" bodyfile="QAccelPlot/src/QAccelPlot/internal/DataFitRange.hpp" bodystart="14" bodyend="-1"/>
       </memberdef>
+      <memberdef kind="variable" id="EffectiveLimits_8hpp_1aa58a8d2847266e897d935084ff19132f" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto QAccelPlot::Internal::kCenterRatio</definition>
+        <argsstring></argsstring>
+        <name>kCenterRatio</name>
+        <qualifiedname>QAccelPlot::Internal::kCenterRatio</qualifiedname>
+        <initializer>= 0.5</initializer>
+        <briefdescription>
+<para>Position of a range&apos;s center along it, 0 at its min and 1 at its max: the value that stays put by default. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Every change of a viewport range widens or resizes around its center, except a wheel zoom, which keeps the value under the cursor. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" line="22" column="23" bodyfile="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" bodystart="22" bodyend="-1"/>
+      </memberdef>
       <memberdef kind="variable" id="Hover_8hpp_1a9b8c22745969f32f1783ee51c658ed5b" prot="public" static="no" constexpr="yes" mutable="no">
         <type>auto</type>
         <definition>auto QAccelPlot::Internal::kDefaultHoverRadius</definition>
@@ -1176,11 +1193,11 @@
 <para>Applies the contain policy to a locked group. </para>
         </briefdescription>
         <detaileddescription>
-<para>Widens the shorter of each member&apos;s and the <emphasis>anchor&apos;s</emphasis> ranges around its center until every member in <emphasis>members</emphasis> has its <computeroutput>ratio</computeroutput> to the anchor. The limits win: when the widened ranges don&apos;t fit inside every range&apos;s <computeroutput>limits</computeroutput>, all of them shrink around their centers to the largest ranges with the ratios that fit, so the first range to span its limits stops the group. Each range is then shifted inside its limits, keeping its span. Without limits, no range shrinks. Updates <emphasis>members</emphasis> in place and returns the anchor&apos;s range. Keeps the direction of reversed ranges. When a range or pixel length is not usable, only shifts each range inside its limits. </para>
+<para>Widens the shorter of each member&apos;s and the <emphasis>anchor&apos;s</emphasis> ranges around its <computeroutput>fixedRatio</computeroutput> until every member in <emphasis>members</emphasis> has its <computeroutput>ratio</computeroutput> to the anchor. The limits win: when the widened ranges don&apos;t fit inside every range&apos;s <computeroutput>limits</computeroutput>, all of them shrink around their <computeroutput>fixedRatio</computeroutput> to the largest ranges with the ratios that fit, so the first range to span its limits stops the group. Each range is then shifted inside its limits, keeping its span. Without limits, no range shrinks. Updates <emphasis>members</emphasis> in place and returns the anchor&apos;s range. Keeps the direction of reversed ranges. When a range or pixel length is not usable, only shifts each range inside its limits. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" line="76" column="8" declfile="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" declline="76" declcolumn="8"/>
+        <location file="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" line="80" column="8" declfile="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" declline="80" declcolumn="8"/>
       </memberdef>
       <memberdef kind="function" id="DataFitRange_8hpp_1a843d7ee853096124e892f4ad088cdf11" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="structQAccelPlot_1_1Range" kindref="compound">Range</ref></type>
@@ -1228,7 +1245,54 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" line="21" column="7" declfile="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" declline="21" declcolumn="7"/>
+        <location file="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" line="27" column="7" declfile="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" declline="27" declcolumn="7"/>
+      </memberdef>
+      <memberdef kind="function" id="EffectiveLimits_8hpp_1a0a8e7a891067c5f2fddfe856f7b0c037" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>double</type>
+        <definition>double QAccelPlot::Internal::dataLengthOf</definition>
+        <argsstring>(const Range &amp;range)</argsstring>
+        <name>dataLengthOf</name>
+        <qualifiedname>QAccelPlot::Internal::dataLengthOf</qualifiedname>
+        <param>
+          <type>const <ref refid="structQAccelPlot_1_1Range" kindref="compound">Range</ref> &amp;</type>
+          <declname>range</declname>
+        </param>
+        <briefdescription>
+<para>Returns how many data units <emphasis>range</emphasis> covers, whatever its direction. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" line="30" column="9" declfile="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" declline="30" declcolumn="9"/>
+      </memberdef>
+      <memberdef kind="function" id="EffectiveLimits_8hpp_1ae03ea009709f02aa3f3228b9fec6e924" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structQAccelPlot_1_1Range" kindref="compound">Range</ref></type>
+        <definition>Range QAccelPlot::Internal::withoutRoundingCreep</definition>
+        <argsstring>(const Range &amp;requested, const Range &amp;result, const Range &amp;current)</argsstring>
+        <name>withoutRoundingCreep</name>
+        <qualifiedname>QAccelPlot::Internal::withoutRoundingCreep</qualifiedname>
+        <param>
+          <type>const <ref refid="structQAccelPlot_1_1Range" kindref="compound">Range</ref> &amp;</type>
+          <declname>requested</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structQAccelPlot_1_1Range" kindref="compound">Range</ref> &amp;</type>
+          <declname>result</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structQAccelPlot_1_1Range" kindref="compound">Range</ref> &amp;</type>
+          <declname>current</declname>
+        </param>
+        <briefdescription>
+<para>Returns <emphasis>current</emphasis> when <emphasis>result</emphasis> widened <emphasis>requested</emphasis> and differs from <emphasis>current</emphasis> by no more than rounding. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Otherwise returns <emphasis>result</emphasis>. Keeps a view at its smallest span from moving by a few ULPs on each zoom-in step. Contain widens ranges too, so in an aspect-locked group it also drops a change of a widened range by less than 1e-9 of its span, with or without a smallest span. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" line="37" column="8" declfile="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" declline="37" declcolumn="8"/>
       </memberdef>
       <memberdef kind="function" id="GlowStyle_8hpp_1a1e767da3cf8613f45a437be4aeb2e078" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>int</type>

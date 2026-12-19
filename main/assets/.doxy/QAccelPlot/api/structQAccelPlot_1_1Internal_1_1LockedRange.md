@@ -45,6 +45,7 @@ _A viewport range of a locked axis with the pixel length it is drawn on._
 
 | Type | Name |
 | ---: | :--- |
+|  qreal | [**fixedRatio**](#variable-fixedratio)   = `{kCenterRatio}`<br>_Position along_ `range` _, 0 at_`min` _and 1 at_`max` _, of the value that stays put when it is resized; the center by default._ |
 |  qreal | [**length**](#variable-length)  <br>_Pixel length of the axis in the plot area._  |
 |  [**EffectiveLimits**](classQAccelPlot_1_1Internal_1_1EffectiveLimits.md) | [**limits**](#variable-limits)  <br>_Limits the range must stay inside; unlimited by default._  |
 |  [**Range**](structQAccelPlot_1_1Range.md) | [**range**](#variable-range)  <br>_Viewport range; may be reversed._  |
@@ -95,6 +96,21 @@ _A viewport range of a locked axis with the pixel length it is drawn on._
 
 ## Public Attributes Documentation
 
+
+
+
+
+### variable fixedRatio {#variable-fixedratio}
+
+_Position along_ `range` _, 0 at_`min` _and 1 at_`max` _, of the value that stays put when it is resized; the center by default._
+```C++
+qreal QAccelPlot::Internal::LockedRange::fixedRatio;
+```
+
+
+
+
+<hr>
 
 
 

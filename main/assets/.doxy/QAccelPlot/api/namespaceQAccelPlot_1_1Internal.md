@@ -49,7 +49,7 @@
 | class | [**CategoryTable**](classQAccelPlot_1_1Internal_1_1CategoryTable.md) <br>_A snapshot of the categories of a series, looked up by value or name._  |
 | class | [**CellValues**](classQAccelPlot_1_1Internal_1_1CellValues.md) <br>_Cell values stored as floats or as doubles._  |
 | struct | [**DataTextureUploadTotals**](structQAccelPlot_1_1Internal_1_1DataTextureUploadTotals.md) <br>_How many data textures were uploaded since the last reset, and how many bytes they held._  |
-| class | [**EffectiveLimits**](classQAccelPlot_1_1Internal_1_1EffectiveLimits.md) <br>_The limits of an axis as they act on its viewport range, resolved once from the bounds and the scale._  |
+| class | [**EffectiveLimits**](classQAccelPlot_1_1Internal_1_1EffectiveLimits.md) <br>_The limits of an axis as they act on its viewport range, resolved once from the bounds, the smallest span, and the scale._  |
 | class | [**FrontStarts**](classQAccelPlot_1_1Internal_1_1FrontStarts.md) <br>_When an eased reveal front reaches each share of the items._  |
 | struct | [**GlowStyle**](structQAccelPlot_1_1Internal_1_1GlowStyle.md) <br>_How the shaders draw a_ `Glow` _halo; see shaders/glow.glsl._ |
 | struct | [**GlowUniforms**](structQAccelPlot_1_1Internal_1_1GlowUniforms.md) <br>_The std140 uniform members of a_ `Glow` _halo,_`glowColor` _and_`glowParams` _, at a 16-byte aligned offset._ |
@@ -120,6 +120,7 @@
 
 | Type | Name |
 | ---: | :--- |
+|  auto | [**kCenterRatio**](#variable-kcenterratio)   = `0.5`<br>_Position of a range's center along it, 0 at its min and 1 at its max: the value that stays put by default._  |
 |  auto | [**kDefaultHoverRadius**](#variable-kdefaulthoverradius)   = `qreal{6.0}`<br>_Default_ `hoverRadius` _of the series and annotations that pick marks: pixels beyond the drawn edge._ |
 |  int | [**kFadeCurveSamples**](#variable-kfadecurvesamples)   = `32`<br>_Number of opacity samples over the timeline of an item._  |
 |  int | [**kFadeGroupCount**](#variable-kfadegroupcount)   = `2`<br>_Most transition groups that fade at once: the kept items, and the added or removed ones._  |
@@ -164,6 +165,7 @@
 |  [**Range**](structQAccelPlot_1_1Range.md) | [**containLockedRanges**](#function-containlockedranges) (const [**LockedRange**](structQAccelPlot_1_1Internal_1_1LockedRange.md) & anchor, QList&lt; [**LockedRange**](structQAccelPlot_1_1Internal_1_1LockedRange.md) &gt; & members) <br>_Applies the contain policy to a locked group._  |
 |  QSGGeometryNode \* | [**createRecordNode**](#function-createrecordnode) (const QSGGeometry::AttributeSet & attributes, QSGMaterial \* material) <br>_Returns an empty triangle node of_ _attributes_ _that owns its geometry and__material_ _._ |
 |  [**Range**](structQAccelPlot_1_1Range.md) | [**dataFitRange**](#function-datafitrange) (const [**Range**](structQAccelPlot_1_1Range.md) & dataRange, bool logScale) <br>_Returns the viewport range that fits_ _dataRange_ _on an axis with__logScale_ _._ |
+|  double | [**dataLengthOf**](#function-datalengthof) (const [**Range**](structQAccelPlot_1_1Range.md) & range) <br>_Returns how many data units_ _range_ _covers, whatever its direction._ |
 |  int | [**dataTextureHeight**](#function-datatextureheight) (const int floatCount, const int width) <br>_Returns the number of rows of_ _width_ _floats needed to store__floatCount_ _floats._ |
 |  qint64 | [**dataTextureItemCapacity**](#function-datatextureitemcapacity) (const int maxTextureSize, const int floatsPerItem) <br>_Returns how many items of_ _floatsPerItem_ _floats fit in a data texture on a GPU with texture limit__maxTextureSize_ _._ |
 |  [**DataTextureUploadTotals**](structQAccelPlot_1_1Internal_1_1DataTextureUploadTotals.md) | [**dataTextureUploadTotals**](#function-datatextureuploadtotals) () <br>_Returns the totals since the last reset. Thread-safe._  |
@@ -230,6 +232,7 @@
 |  std::optional&lt; qreal &gt; | [**valueIfSet**](#function-valueifset) (const qreal value) <br>_Returns_ _value_ _, or_`std::nullopt` _when it is NaN, the unset state of an effect property._ |
 |  qreal | [**wheelZoomFactor**](#function-wheelzoomfactor) (qreal zoomScaleFactor, bool zoomingIn, qreal steps=1.0) <br>_Returns the span multiplier for mouse-wheel zoom with a_ _zoomScaleFactor_ _in (0, 1)._ |
 |  std::pair&lt; qreal, qreal &gt; | [**widenedSpan**](#function-widenedspan) (qreal a, qreal b, qreal minimumSize) <br>_Returns the pixel span between edges_ _a_ _and__b_ _, widened around its center to at least__minimumSize_ _._ |
+|  [**Range**](structQAccelPlot_1_1Range.md) | [**withoutRoundingCreep**](#function-withoutroundingcreep) (const [**Range**](structQAccelPlot_1_1Range.md) & requested, const [**Range**](structQAccelPlot_1_1Range.md) & result, const [**Range**](structQAccelPlot_1_1Range.md) & current) <br>_Returns_ _current_ _when__result_ _widened__requested_ _and differs from__current_ _by no more than rounding._ |
 |  QString | [**writeImageFile**](#function-writeimagefile) (const QImage & image, const QString & path, const QByteArray & format, int quality) <br>_Writes_ _image_ _to__path_ _in__format_ _and returns an error message, or an empty string on success._ |
 |  void | [**writeRectUniforms**](#function-writerectuniforms) ([**RectUbo**](structQAccelPlot_1_1Internal_1_1RectUbo.md) & ubo, const QSGMaterialShader::RenderState & state, const [**RectMaterial**](classQAccelPlot_1_1RectMaterial.md) & material) <br>_Fills_ _ubo_ _from__material_ _and the matrix and opacity of the render__state_ _._ |
 |  int | [**writeTransitionFrame**](#function-writetransitionframe) (const [**TransitionFrameInput**](structQAccelPlot_1_1Internal_1_1TransitionFrameInput.md) & input, std::vector&lt; double &gt; & out, [**ItemFade**](structQAccelPlot_1_1Internal_1_1ItemFade.md) & fade) <br>_Writes the frame of_ _input_ _into__out_ _and the items it fades into__fade_ _._ |
@@ -345,6 +348,25 @@ enum QAccelPlot::Internal::TransitionKind {
 <hr>
 ## Public Attributes Documentation
 
+
+
+
+
+### variable kCenterRatio {#variable-kcenterratio}
+
+_Position of a range's center along it, 0 at its min and 1 at its max: the value that stays put by default._ 
+```C++
+auto QAccelPlot::Internal::kCenterRatio;
+```
+
+
+
+Every change of a viewport range widens or resizes around its center, except a wheel zoom, which keeps the value under the cursor. 
+
+
+        
+
+<hr>
 
 
 
@@ -734,7 +756,7 @@ Range QAccelPlot::Internal::containLockedRanges (
 
 
 
-Widens the shorter of each member's and the _anchor's_ ranges around its center until every member in _members_ has its `ratio` to the anchor. The limits win: when the widened ranges don't fit inside every range's `limits`, all of them shrink around their centers to the largest ranges with the ratios that fit, so the first range to span its limits stops the group. Each range is then shifted inside its limits, keeping its span. Without limits, no range shrinks. Updates _members_ in place and returns the anchor's range. Keeps the direction of reversed ranges. When a range or pixel length is not usable, only shifts each range inside its limits. 
+Widens the shorter of each member's and the _anchor's_ ranges around its `fixedRatio` until every member in _members_ has its `ratio` to the anchor. The limits win: when the widened ranges don't fit inside every range's `limits`, all of them shrink around their `fixedRatio` to the largest ranges with the ratios that fit, so the first range to span its limits stops the group. Each range is then shifted inside its limits, keeping its span. Without limits, no range shrinks. Updates _members_ in place and returns the anchor's range. Keeps the direction of reversed ranges. When a range or pixel length is not usable, only shifts each range inside its limits. 
 
 
         
@@ -782,6 +804,23 @@ A log scale raises a bound that is not positive. Flat data, where `min` equals `
 
 
         
+
+<hr>
+
+
+
+
+### function dataLengthOf {#function-datalengthof}
+
+_Returns how many data units_ _range_ _covers, whatever its direction._
+```C++
+double QAccelPlot::Internal::dataLengthOf (
+    const Range & range
+) 
+```
+
+
+
 
 <hr>
 
@@ -2113,6 +2152,29 @@ std::pair< qreal, qreal > QAccelPlot::Internal::widenedSpan (
 
 
 Matches `widenedSpan()` in axis\_pixel.glsl, so hit tests use the drawn size. 
+
+
+        
+
+<hr>
+
+
+
+
+### function withoutRoundingCreep {#function-withoutroundingcreep}
+
+_Returns_ _current_ _when__result_ _widened__requested_ _and differs from__current_ _by no more than rounding._
+```C++
+Range QAccelPlot::Internal::withoutRoundingCreep (
+    const Range & requested,
+    const Range & result,
+    const Range & current
+) 
+```
+
+
+
+Otherwise returns _result_. Keeps a view at its smallest span from moving by a few ULPs on each zoom-in step. Contain widens ranges too, so in an aspect-locked group it also drops a change of a widened range by less than 1e-9 of its span, with or without a smallest span. 
 
 
         

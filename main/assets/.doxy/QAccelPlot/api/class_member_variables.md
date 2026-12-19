@@ -244,6 +244,7 @@
 * **floatCoordinates** ([**QAccelPlot::Internal::InspectionSource**](structQAccelPlot_1_1Internal_1_1InspectionSource.md))
 * **first** ([**QAccelPlot::Internal::ItemFadeGroup**](structQAccelPlot_1_1Internal_1_1ItemFadeGroup.md), [**QAccelPlot::Internal::InspectionIndex::Node**](structQAccelPlot_1_1Internal_1_1InspectionIndex_1_1Node.md))
 * **front** ([**QAccelPlot::Internal::ItemFadeGroup**](structQAccelPlot_1_1Internal_1_1ItemFadeGroup.md), [**QAccelPlot::Internal::ItemTiming**](structQAccelPlot_1_1Internal_1_1ItemTiming.md))
+* **fixedRatio** ([**QAccelPlot::Internal::LockedRange**](structQAccelPlot_1_1Internal_1_1LockedRange.md), [**QAccelPlot::Internal::ViewportRequest**](structQAccelPlot_1_1Internal_1_1ViewportRequest.md))
 * **fill\_** ([**QAccelPlot::Internal::OutlinedRectangle**](classQAccelPlot_1_1Internal_1_1OutlinedRectangle.md))
 * **floatsPerRecord** ([**QAccelPlot::Internal::RecordFrame**](structQAccelPlot_1_1Internal_1_1RecordFrame.md))
 * **fallback\_** ([**QAccelPlot::Internal::ResettableValue**](classQAccelPlot_1_1Internal_1_1ResettableValue.md))
@@ -420,6 +421,7 @@
 
 ## m
 
+* **minSpan\_** ([**QAccelPlot::AxisLimits**](classQAccelPlot_1_1AxisLimits.md), [**QAccelPlot::Internal::EffectiveLimits**](classQAccelPlot_1_1Internal_1_1EffectiveLimits.md))
 * **majorValues** ([**QAccelPlot::AxisTickValues**](structQAccelPlot_1_1AxisTickValues.md))
 * **majorTicks** ([**QAccelPlot::AxisTicks**](structQAccelPlot_1_1AxisTicks.md))
 * **minimumWidth\_** ([**QAccelPlot::BarSeries**](classQAccelPlot_1_1BarSeries.md), [**QAccelPlot::CandlestickSeries**](classQAccelPlot_1_1CandlestickSeries.md), [**QAccelPlot::RectangleSeries**](classQAccelPlot_1_1RectangleSeries.md))

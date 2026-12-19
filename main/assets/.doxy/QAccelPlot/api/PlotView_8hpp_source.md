@@ -183,7 +183,7 @@ private:
     // Fits axes to their data in one setViewportRanges() call; an axis without data keeps its viewport.
     void rescaleAxes(const QList<Axis*>& axes);
     // Applies the limits and contain to every attached axis once control returns to the event loop after a viewport
-    // range changed outside setViewportRanges() or a bound of the limits changed, so that following changes of the
+    // range changed outside setViewportRanges() or the limits changed, so that following changes of the
     // other bound or of other axes are seen with it.
     void scheduleViewportCheck();
     // Returns the pixel length of the plot area along \a axis.

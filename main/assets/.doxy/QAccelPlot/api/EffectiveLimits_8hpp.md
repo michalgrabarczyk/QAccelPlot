@@ -47,7 +47,7 @@
 
 | Type | Name |
 | ---: | :--- |
-| class | [**EffectiveLimits**](classQAccelPlot_1_1Internal_1_1EffectiveLimits.md) <br>_The limits of an axis as they act on its viewport range, resolved once from the bounds and the scale._  |
+| class | [**EffectiveLimits**](classQAccelPlot_1_1Internal_1_1EffectiveLimits.md) <br>_The limits of an axis as they act on its viewport range, resolved once from the bounds, the smallest span, and the scale._  |
 
 
 

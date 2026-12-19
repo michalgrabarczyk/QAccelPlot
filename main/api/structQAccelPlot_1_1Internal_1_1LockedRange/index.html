@@ -1499,6 +1499,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#variable-fixedratio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable fixedRatio
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#variable-length" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1581,6 +1592,10 @@
 <tbody>
 <tr>
 <td style="text-align: right;">qreal</td>
+<td style="text-align: left;"><a href="#variable-fixedratio"><strong>fixedRatio</strong></a>   = <code>{kCenterRatio}</code><br><em>Position along</em> <code>range</code> <em>, 0 at</em><code>min</code> <em>and 1 at</em><code>max</code> <em>, of the value that stays put when it is resized; the center by default.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">qreal</td>
 <td style="text-align: left;"><a href="#variable-length"><strong>length</strong></a>  <br><em>Pixel length of the axis in the plot area.</em></td>
 </tr>
 <tr>
@@ -1598,27 +1613,33 @@
 </tbody>
 </table>
 <h2 id="public-attributes-documentation">Public Attributes Documentation<a class="headerlink" href="#public-attributes-documentation" title="Permanent link">&para;</a></h2>
+<h3 id="variable-fixedratio">variable fixedRatio<a class="headerlink" href="#variable-fixedratio" title="Permanent link">&para;</a></h3>
+<p><em>Position along</em> <code>range</code> <em>, 0 at</em><code>min</code> <em>and 1 at</em><code>max</code> <em>, of the value that stays put when it is resized; the center by default.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">LockedRange</span><span class="o">::</span><span class="n">fixedRatio</span><span class="p">;</span>
+</code></pre></div></p>
+<hr>
+
 <h3 id="variable-length">variable length<a class="headerlink" href="#variable-length" title="Permanent link">&para;</a></h3>
 <p><em>Pixel length of the axis in the plot area.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">LockedRange</span><span class="o">::</span><span class="n">length</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">LockedRange</span><span class="o">::</span><span class="n">length</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="variable-limits">variable limits<a class="headerlink" href="#variable-limits" title="Permanent link">&para;</a></h3>
 <p><em>Limits the range must stay inside; unlimited by default.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">EffectiveLimits</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">LockedRange</span><span class="o">::</span><span class="n">limits</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">EffectiveLimits</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">LockedRange</span><span class="o">::</span><span class="n">limits</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="variable-range">variable range<a class="headerlink" href="#variable-range" title="Permanent link">&para;</a></h3>
 <p><em>Viewport range; may be reversed.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">Range</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">LockedRange</span><span class="o">::</span><span class="n">range</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">Range</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">LockedRange</span><span class="o">::</span><span class="n">range</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="variable-ratio">variable ratio<a class="headerlink" href="#variable-ratio" title="Permanent link">&para;</a></h3>
 <p><em>Pixels per data unit on this axis divided by those on the anchor; unused for the anchor.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">LockedRange</span><span class="o">::</span><span class="n">ratio</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">LockedRange</span><span class="o">::</span><span class="n">ratio</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 

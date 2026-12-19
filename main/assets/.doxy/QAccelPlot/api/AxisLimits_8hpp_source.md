@@ -24,6 +24,7 @@ class AxisLimits : public QObject {
     QML_ANONYMOUS
     Q_PROPERTY(qreal lowerBound READ lowerBound WRITE setLowerBound RESET resetLowerBound NOTIFY lowerBoundChanged)
     Q_PROPERTY(qreal upperBound READ upperBound WRITE setUpperBound RESET resetUpperBound NOTIFY upperBoundChanged)
+    Q_PROPERTY(qreal minSpan READ minSpan WRITE setMinSpan RESET resetMinSpan NOTIFY minSpanChanged)
 
 public:
     explicit AxisLimits(QObject* parent = nullptr);
@@ -36,11 +37,17 @@ public:
     void setUpperBound(qreal bound);
     void resetUpperBound();
 
+    qreal minSpan() const;
+    void setMinSpan(qreal span);
+    void resetMinSpan();
+
     bool isInverted() const;
+    bool isRestrictive() const;
 
 signals:
     void lowerBoundChanged();
     void upperBoundChanged();
+    void minSpanChanged();
 
 private:
     // Sets bound to value unless value is infinite; returns whether it changed.
@@ -50,6 +57,7 @@ private:
 
     qreal lowerBound_;
     qreal upperBound_;
+    qreal minSpan_;
 };
 
 } // namespace QAccelPlot

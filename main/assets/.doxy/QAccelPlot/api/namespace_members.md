@@ -35,6 +35,7 @@
 ## d
 
 * **dataFitRange** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
+* **dataLengthOf** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **dataTextureHeight** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **dataTextureItemCapacity** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **dataTextureUploadTotals** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
@@ -86,6 +87,7 @@
 
 ## k
 
+* **kCenterRatio** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **kDefaultHoverRadius** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **kFadeCurveSamples** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **kFadeGroupCount** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
@@ -203,6 +205,7 @@
 
 * **wheelZoomFactor** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **widenedSpan** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
+* **withoutRoundingCreep** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **writeImageFile** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **writeRectUniforms** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **writeTransitionFrame** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))

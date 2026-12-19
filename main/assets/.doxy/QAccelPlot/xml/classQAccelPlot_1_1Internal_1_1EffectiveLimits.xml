@@ -17,7 +17,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" line="59" column="11" bodyfile="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" bodystart="59" bodyend="59"/>
+        <location file="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" line="91" column="11" bodyfile="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" bodystart="91" bodyend="91"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a1e0f624e05de21105cfdeada6f916fda" prot="private" static="no" mutable="no">
         <type><ref refid="structQAccelPlot_1_1AxisMapping" kindref="compound">AxisMapping</ref></type>
@@ -31,7 +31,22 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" line="61" column="17" bodyfile="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" bodystart="61" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" line="93" column="17" bodyfile="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" bodystart="93" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1aa54de9764088fab15b33258a22358cb1" prot="private" static="no" mutable="no">
+        <type>double</type>
+        <definition>double QAccelPlot::Internal::EffectiveLimits::minSpan_</definition>
+        <argsstring></argsstring>
+        <name>minSpan_</name>
+        <qualifiedname>QAccelPlot::Internal::EffectiveLimits::minSpan_</qualifiedname>
+        <initializer>{0.0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" line="95" column="12" bodyfile="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" bodystart="95" bodyend="95"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1aabb12bef22e82f7d3eadc6a92de6bd2f" prot="private" static="no" mutable="no">
         <type>bool</type>
@@ -46,7 +61,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" line="62" column="10" bodyfile="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" bodystart="62" bodyend="62"/>
+        <location file="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" line="96" column="10" bodyfile="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" bodystart="96" bodyend="96"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -63,12 +78,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" line="31" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" line="48" column="5"/>
       </memberdef>
-      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a2d2195c301c0d716c4233509d62fbdd0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1ae93e918013082a09b1919123d47efb2c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
         <definition>QAccelPlot::Internal::EffectiveLimits::EffectiveLimits</definition>
-        <argsstring>(double lowerBound, double upperBound, bool logScale)</argsstring>
+        <argsstring>(double lowerBound, double upperBound, double minSpan, bool logScale)</argsstring>
         <name>EffectiveLimits</name>
         <qualifiedname>QAccelPlot::Internal::EffectiveLimits::EffectiveLimits</qualifiedname>
         <param>
@@ -80,17 +95,21 @@
           <declname>upperBound</declname>
         </param>
         <param>
+          <type>double</type>
+          <declname>minSpan</declname>
+        </param>
+        <param>
           <type>bool</type>
           <declname>logScale</declname>
         </param>
         <briefdescription>
-<para>Resolves the bounds <emphasis>lowerBound</emphasis> and <emphasis>upperBound</emphasis> of an axis with <emphasis>logScale</emphasis>. </para>
+<para>Resolves the bounds <emphasis>lowerBound</emphasis> and <emphasis>upperBound</emphasis> and the smallest span <emphasis>minSpan</emphasis> of an axis with <emphasis>logScale</emphasis>; a NaN <emphasis>minSpan</emphasis> is unset. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" line="33" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" line="51" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1aa041eaf6554eeecb5b1ea098844f935f" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
         <type></type>
@@ -109,7 +128,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" line="35" column="14"/>
+        <location file="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" line="53" column="14"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a539d4f274dc328fd793cb1c251f86642" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="structQAccelPlot_1_1Range" kindref="compound">Range</ref></type>
@@ -125,7 +144,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" line="40" column="12"/>
+        <location file="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" line="58" column="12"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a7fe3da54fd4a354df69311a5dd6148cd" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>double</type>
@@ -140,27 +159,56 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" line="42" column="13"/>
+        <location file="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" line="60" column="13"/>
       </memberdef>
-      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a2aa9a160437c31121bb6bc201c993803" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1aa7f9d4099bed065e733ce4c017bf1bb9" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="structQAccelPlot_1_1Range" kindref="compound">Range</ref></type>
         <definition>Range QAccelPlot::Internal::EffectiveLimits::limited</definition>
-        <argsstring>(const Range &amp;viewport) const</argsstring>
+        <argsstring>(const Range &amp;viewport, double fixedRatio=kCenterRatio) const</argsstring>
         <name>limited</name>
         <qualifiedname>QAccelPlot::Internal::EffectiveLimits::limited</qualifiedname>
         <param>
           <type>const <ref refid="structQAccelPlot_1_1Range" kindref="compound">Range</ref> &amp;</type>
           <declname>viewport</declname>
         </param>
+        <param>
+          <type>double</type>
+          <declname>fixedRatio</declname>
+          <defval>kCenterRatio</defval>
+        </param>
         <briefdescription>
 <para>Returns <emphasis>viewport</emphasis> kept inside the limits, pinned to <computeroutput><ref refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a539d4f274dc328fd793cb1c251f86642" kindref="member">interval()</ref></computeroutput> by equal bounds. </para>
         </briefdescription>
         <detaileddescription>
-<para>Otherwise as <computeroutput><ref refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a0fbb71e7edd1065dd1df59e33a430459" kindref="member">shiftedInside()</ref></computeroutput>. </para>
+<para>Otherwise widened to the smallest span around the value at <emphasis>fixedRatio</emphasis> along it (see <computeroutput><ref refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1ab27693d06cadd9c020cb009ad47e5bba" kindref="member">widened()</ref></computeroutput>), then shifted inside as <computeroutput><ref refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a0fbb71e7edd1065dd1df59e33a430459" kindref="member">shiftedInside()</ref></computeroutput>. The bounds win: when the smallest span is at least <computeroutput><ref refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a7fe3da54fd4a354df69311a5dd6148cd" kindref="member">dataLength()</ref></computeroutput>, returns <computeroutput><ref refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a539d4f274dc328fd793cb1c251f86642" kindref="member">interval()</ref></computeroutput>. On a log scale, a range shifted down to the upper bound is widened again from it. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" line="47" column="12"/>
+        <location file="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" line="67" column="12"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1ab27693d06cadd9c020cb009ad47e5bba" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structQAccelPlot_1_1Range" kindref="compound">Range</ref></type>
+        <definition>Range QAccelPlot::Internal::EffectiveLimits::widened</definition>
+        <argsstring>(const Range &amp;viewport, double fixedRatio) const</argsstring>
+        <name>widened</name>
+        <qualifiedname>QAccelPlot::Internal::EffectiveLimits::widened</qualifiedname>
+        <param>
+          <type>const <ref refid="structQAccelPlot_1_1Range" kindref="compound">Range</ref> &amp;</type>
+          <declname>viewport</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>fixedRatio</declname>
+        </param>
+        <briefdescription>
+<para>Returns <emphasis>viewport</emphasis> widened to the smallest span around the value at <emphasis>fixedRatio</emphasis> along it. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><emphasis>fixedRatio</emphasis> is 0 at <computeroutput>min</computeroutput> and 1 at <computeroutput>max</computeroutput>. The span is measured in data units on every scale; on a log scale the range grows in <computeroutput>log10</computeroutput> space, so it stays positive. When no positive range keeps the fixed value at <emphasis>fixedRatio</emphasis>, the range grows from its smallest value instead. A range already as wide, not finite, or, on a log scale, not positive is unchanged. Keeps the direction of a reversed range. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" line="74" column="12"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a0fbb71e7edd1065dd1df59e33a430459" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="structQAccelPlot_1_1Range" kindref="compound">Range</ref></type>
@@ -180,7 +228,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" line="53" column="12"/>
+        <location file="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" line="80" column="12"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -200,28 +248,76 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" line="57" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" line="84" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a527a654e8b8177a4bc5001fcc1bac365" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool QAccelPlot::Internal::EffectiveLimits::isUsable</definition>
+        <argsstring>(const Range &amp;viewport) const</argsstring>
+        <name>isUsable</name>
+        <qualifiedname>QAccelPlot::Internal::EffectiveLimits::isUsable</qualifiedname>
+        <param>
+          <type>const <ref refid="structQAccelPlot_1_1Range" kindref="compound">Range</ref> &amp;</type>
+          <declname>viewport</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" line="86" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a5a520eafdaa05b8b62dafb1b2a27f0ee" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>double</type>
+        <definition>double QAccelPlot::Internal::EffectiveLimits::logWidenedLow</definition>
+        <argsstring>(double low, double high, double fixedPosition) const</argsstring>
+        <name>logWidenedLow</name>
+        <qualifiedname>QAccelPlot::Internal::EffectiveLimits::logWidenedLow</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>low</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>high</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>fixedPosition</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" line="89" column="12"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>The limits of an axis as they act on its viewport range, resolved once from the bounds and the scale. </para>
+<para>The limits of an axis as they act on its viewport range, resolved once from the bounds, the smallest span, and the scale. </para>
     </briefdescription>
     <detaileddescription>
 <para>A bound is ineffective while it is unset (NaN) or, on a log scale, at or below zero. Inverted bounds (see <computeroutput>areInvertedBounds()</computeroutput>) make both ineffective. Equal bounds pin the viewport range to the range <computeroutput>dataFitRange()</computeroutput> fits to that value. </para>
     </detaileddescription>
-    <location file="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" line="28" column="1" bodyfile="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" bodystart="28" bodyend="63"/>
+    <location file="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" line="45" column="1" bodyfile="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" bodystart="45" bodyend="97"/>
     <listofallmembers>
       <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a41465f0be6672ed44bc4edbb3ee015b9" prot="private" virt="non-virtual"><scope>QAccelPlot::Internal::EffectiveLimits</scope><name>canLimit</name></member>
       <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a7fe3da54fd4a354df69311a5dd6148cd" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::EffectiveLimits</scope><name>dataLength</name></member>
       <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1ad36e2c8ab7ceb1e39cb992f54acd1aa4" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::EffectiveLimits</scope><name>EffectiveLimits</name></member>
-      <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a2d2195c301c0d716c4233509d62fbdd0" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::EffectiveLimits</scope><name>EffectiveLimits</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1ae93e918013082a09b1919123d47efb2c" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::EffectiveLimits</scope><name>EffectiveLimits</name></member>
       <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1aa041eaf6554eeecb5b1ea098844f935f" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::EffectiveLimits</scope><name>EffectiveLimits</name></member>
       <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a539d4f274dc328fd793cb1c251f86642" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::EffectiveLimits</scope><name>interval</name></member>
       <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1aa277272f88ffbaf541fc1d68013fa86a" prot="private" virt="non-virtual"><scope>QAccelPlot::Internal::EffectiveLimits</scope><name>interval_</name></member>
-      <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a2aa9a160437c31121bb6bc201c993803" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::EffectiveLimits</scope><name>limited</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a527a654e8b8177a4bc5001fcc1bac365" prot="private" virt="non-virtual"><scope>QAccelPlot::Internal::EffectiveLimits</scope><name>isUsable</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1aa7f9d4099bed065e733ce4c017bf1bb9" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::EffectiveLimits</scope><name>limited</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a5a520eafdaa05b8b62dafb1b2a27f0ee" prot="private" virt="non-virtual"><scope>QAccelPlot::Internal::EffectiveLimits</scope><name>logWidenedLow</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1aa54de9764088fab15b33258a22358cb1" prot="private" virt="non-virtual"><scope>QAccelPlot::Internal::EffectiveLimits</scope><name>minSpan_</name></member>
       <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1aabb12bef22e82f7d3eadc6a92de6bd2f" prot="private" virt="non-virtual"><scope>QAccelPlot::Internal::EffectiveLimits</scope><name>pinned_</name></member>
       <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a1e0f624e05de21105cfdeada6f916fda" prot="private" virt="non-virtual"><scope>QAccelPlot::Internal::EffectiveLimits</scope><name>scale_</name></member>
       <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a0fbb71e7edd1065dd1df59e33a430459" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::EffectiveLimits</scope><name>shiftedInside</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1ab27693d06cadd9c020cb009ad47e5bba" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::EffectiveLimits</scope><name>widened</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

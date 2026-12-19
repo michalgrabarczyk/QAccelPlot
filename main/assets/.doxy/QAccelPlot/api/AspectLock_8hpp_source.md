@@ -55,6 +55,7 @@ struct AspectLockGroup {
 struct ViewportRequest {
     QPointer<Axis> axis; 
     Range range;         
+    qreal fixedRatio{kCenterRatio};
 };
 
 struct LockedRange {
@@ -62,6 +63,7 @@ struct LockedRange {
     qreal length;           
     qreal ratio{1.0};       
     EffectiveLimits limits; 
+    qreal fixedRatio{kCenterRatio};
 };
 
 [[nodiscard]] Range containLockedRanges(const LockedRange& anchor, QList<LockedRange>& members);

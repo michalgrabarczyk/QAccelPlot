@@ -2953,7 +2953,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">property <a href="../classQAccelPlot_1_1AxisLimits/"><strong>AxisLimits</strong></a> *</td>
-<td style="text-align: left;"><a href="./#property-limits-12"><strong>limits</strong></a>  <br><em>Read-only constant: range the viewport range must stay inside, e.g.</em> <code>limits.lowerBound: 0</code> <em>.</em></td>
+<td style="text-align: left;"><a href="./#property-limits-12"><strong>limits</strong></a>  <br><em>Read-only constant: range the viewport range must stay inside and the smallest span it may zoom in to, e.g.</em> <code>limits.lowerBound: 0</code> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">property bool</td>
@@ -3387,7 +3387,7 @@
 <p><em>Perpendicular axis of the same plot that this axis is locked to with</em> <code>aspectRatio</code> <em>. Default:</em><code>null</code> <em>, no lock.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">Axis</span><span class="o">*</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Axis</span><span class="o">::</span><span class="n">aspectAxis</span><span class="p">;</span>
 </code></pre></div></p>
-<p>Several axes may lock to the same axis. Whenever the plot area's shape and the viewport ranges stop matching the ratio, the plot widens whichever viewport range is too short around its center: after a resize, a viewport range set from code, a rectangle zoom, a rescale to the data (also through <code>autoRescale</code>), and a change of <code>aspectAxis</code>, <code>aspectRatio</code>, or <code>limits</code>. The <code>limits</code> of every axis in the group win: where widening would cross them, the plot shows the largest viewport ranges with the ratio that fit inside them, centered on the requested ranges and then shifted inside the limits, so zooming out stops when the first axis spans its limits. Without limits, no viewport range shrinks. A viewport range set from code is widened once control returns to the event loop, so that setting both bounds separately, in either order, gives the same result as <code>setViewportRange()</code>. Chains, cycles, and links to an axis of the same orientation or of another <code>PlotView</code> are ignored with a warning. While either axis uses a log scale, the lock is suspended with a warning and takes effect again once both are linear. Clearing the property leaves the viewport ranges as they are. </p>
+<p>Several axes may lock to the same axis. Whenever the plot area's shape and the viewport ranges stop matching the ratio, the plot widens whichever viewport range is too short around its center: after a resize, a viewport range set from code, a rectangle zoom, a rescale to the data (also through <code>autoRescale</code>), and a change of <code>aspectAxis</code>, <code>aspectRatio</code>, or <code>limits</code>. The <code>limits</code> of every axis in the group win: where widening would cross them, the plot shows the largest viewport ranges with the ratio that fit inside them, centered on the requested ranges and then shifted inside the limits, so zooming out stops when the first axis spans its limits. Without limits, no viewport range shrinks. Zooming in stops at the first <code>limits.minSpan</code> in the group (see <code>AxisLimits</code>). A viewport range set from code is widened once control returns to the event loop, so that setting both bounds separately, in either order, gives the same result as <code>setViewportRange()</code>. Chains, cycles, and links to an axis of the same orientation or of another <code>PlotView</code> are ignored with a warning. While either axis uses a log scale, the lock is suspended with a warning and takes effect again once both are linear. Clearing the property leaves the viewport ranges as they are. </p>
 <hr>
 
 <h3 id="property-aspectratio-12">property aspectRatio<a class="headerlink" href="#property-aspectratio-12" title="Permanent link">&para;</a></h3>
@@ -3474,7 +3474,7 @@
 <hr>
 
 <h3 id="property-limits-12">property limits<a class="headerlink" href="#property-limits-12" title="Permanent link">&para;</a></h3>
-<p><em>Read-only constant: range the viewport range must stay inside, e.g.</em> <code>limits.lowerBound: 0</code> <em>.</em>
+<p><em>Read-only constant: range the viewport range must stay inside and the smallest span it may zoom in to, e.g.</em> <code>limits.lowerBound: 0</code> <em>.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">AxisLimits</span><span class="o">*</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Axis</span><span class="o">::</span><span class="n">limits</span><span class="p">;</span>
 </code></pre></div></p>
 <p>Unset by default, so the viewport range is free. See <code>AxisLimits</code>. </p>

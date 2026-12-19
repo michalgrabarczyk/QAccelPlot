@@ -1554,6 +1554,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#property-minspan-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        property minSpan
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#property-upperbound-12" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1586,6 +1597,17 @@
     <span class="md-ellipsis">
       
         signal lowerBoundChanged
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#signal-minspanchanged" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        signal minSpanChanged
       
     </span>
   </a>
@@ -1643,6 +1665,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#function-isrestrictive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function isRestrictive
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#function-lowerbound-22" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1654,10 +1687,32 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#function-minspan-22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function minSpan
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#function-resetlowerbound" class="md-nav__link">
     <span class="md-ellipsis">
       
         function resetLowerBound
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-resetminspan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function resetMinSpan
       
     </span>
   </a>
@@ -1680,6 +1735,17 @@
     <span class="md-ellipsis">
       
         function setLowerBound
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-setminspan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function setMinSpan
       
     </span>
   </a>
@@ -1759,6 +1825,10 @@
 </tr>
 <tr>
 <td style="text-align: right;">property qreal</td>
+<td style="text-align: left;"><a href="./#property-minspan-12"><strong>minSpan</strong></a>  <br><em>Smallest span the viewport range may zoom in to, in data units. Default: unset.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">property qreal</td>
 <td style="text-align: left;"><a href="./#property-upperbound-12"><strong>upperBound</strong></a>  <br><em>Largest value the viewport range may show. Default: unset.</em></td>
 </tr>
 </tbody>
@@ -1775,6 +1845,10 @@
 <tr>
 <td style="text-align: right;">signal void</td>
 <td style="text-align: left;"><a href="./#signal-lowerboundchanged"><strong>lowerBoundChanged</strong></a>  <br><em>Emitted when the lowerBound property changes.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">signal void</td>
+<td style="text-align: left;"><a href="./#signal-minspanchanged"><strong>minSpanChanged</strong></a>  <br><em>Emitted when the minSpan property changes.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">signal void</td>
@@ -1800,12 +1874,24 @@
 <td style="text-align: left;"><a href="#function-isinverted"><strong>isInverted</strong></a> () const<br><em>Returns whether both bounds are set and</em> <code>lowerBound</code> <em>is above</em><code>upperBound</code> <em>, which makes both ineffective.</em></td>
 </tr>
 <tr>
+<td style="text-align: right;">bool</td>
+<td style="text-align: left;"><a href="#function-isrestrictive"><strong>isRestrictive</strong></a> () const<br><em>Returns whether a bound is set or</em> <code>minSpan</code> <em>is positive, so that the limits may change a viewport range.</em></td>
+</tr>
+<tr>
 <td style="text-align: right;">qreal</td>
 <td style="text-align: left;"><a href="#function-lowerbound-22"><strong>lowerBound</strong></a> () const<br><em>Returns the lower bound, or NaN while it is unset.</em></td>
 </tr>
 <tr>
+<td style="text-align: right;">qreal</td>
+<td style="text-align: left;"><a href="#function-minspan-22"><strong>minSpan</strong></a> () const<br><em>Returns the smallest span, or NaN while it is unset.</em></td>
+</tr>
+<tr>
 <td style="text-align: right;">void</td>
 <td style="text-align: left;"><a href="#function-resetlowerbound"><strong>resetLowerBound</strong></a> () <br><em>Unsets the lower bound.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="#function-resetminspan"><strong>resetMinSpan</strong></a> () <br><em>Unsets the smallest span.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
@@ -1814,6 +1900,10 @@
 <tr>
 <td style="text-align: right;">void</td>
 <td style="text-align: left;"><a href="#function-setlowerbound"><strong>setLowerBound</strong></a> (qreal bound) <br><em>Sets the lower bound to</em> <em>bound</em> <em>; NaN unsets it and an infinite value is rejected with a warning.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="#function-setminspan"><strong>setMinSpan</strong></a> (qreal span) <br><em>Sets the smallest span to</em> <em>span</em> <em>; NaN unsets it and a negative or infinite value is rejected with a warning.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
@@ -1828,6 +1918,7 @@
 <h2 id="detailed-description">Detailed Description<a class="headerlink" href="#detailed-description" title="Permanent link">&para;</a></h2>
 <p>Each bound is optional; an unset bound doesn't limit its end. Every change of the viewport range is kept inside the limits: panning stops at a bound keeping the span, and zooming out stops when the viewport range spans the limits. A viewport range whose span fits within the limits keeps its span and is shifted inside them; one whose span exceeds the limits becomes the limits. A viewport range set from code is kept inside the limits once control returns to the event loop, so the order of the assignments doesn't matter, and again whenever a bound changes.</p>
 <p>Bounds limit values whatever the axis direction: a reversed viewport range keeps its direction. Equal bounds pin the viewport range to the range <code>Axis::rescaleToData()</code> shows for that value. A <code>lowerBound</code> above <code>upperBound</code> makes both ineffective, with a warning. While the axis uses a log scale, a bound at or below zero is ignored. To follow the data, bind a bound to a series' grid edges or to the axis' <code>dataMin</code> and <code>dataMax</code>; the latter scans the series' records on each data update unless their data ranges are passed with the data. With an aspect lock (<code>Axis::aspectAxis</code>), the limits win and the lock keeps its ratio: zooming out stops when the first axis in the locked group spans its limits.</p>
+<p><code>minSpan</code> stops zooming in: a viewport range narrower than it is widened to it around the value under the cursor on a wheel zoom and around its center otherwise, then shifted inside the bounds. It is measured in data units on a log scale too, where the range widens in <code>log10</code> space. The bounds win: when <code>minSpan</code> exceeds the span between them, or equal bounds pin the viewport range, the viewport range becomes the limits. With an aspect lock, zooming in stops when the first axis in the locked group reaches its <code>minSpan</code>, unless that would cross the bounds of another axis in the group.</p>
 <p><strong>See also:</strong> <a href="../classQAccelPlot_1_1Axis/"><strong>Axis</strong></a> </p>
 <h2 id="public-properties-documentation">Public Properties Documentation<a class="headerlink" href="#public-properties-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="property-lowerbound-12">property lowerBound<a class="headerlink" href="#property-lowerbound-12" title="Permanent link">&para;</a></h3>
@@ -1837,76 +1928,115 @@
 <p>Reads NaN while unset; assign <code>undefined</code> to unset it. Infinite values are rejected. </p>
 <hr>
 
+<h3 id="property-minspan-12">property minSpan<a class="headerlink" href="#property-minspan-12" title="Permanent link">&para;</a></h3>
+<p><em>Smallest span the viewport range may zoom in to, in data units. Default: unset.</em> 
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisLimits</span><span class="o">::</span><span class="n">minSpan</span><span class="p">;</span>
+</code></pre></div></p>
+<p>Reads NaN while unset; assign <code>undefined</code> to unset it. <code>0</code> has no effect. Negative and infinite values are rejected. </p>
+<hr>
+
 <h3 id="property-upperbound-12">property upperBound<a class="headerlink" href="#property-upperbound-12" title="Permanent link">&para;</a></h3>
 <p><em>Largest value the viewport range may show. Default: unset.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisLimits</span><span class="o">::</span><span class="n">upperBound</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisLimits</span><span class="o">::</span><span class="n">upperBound</span><span class="p">;</span>
 </code></pre></div></p>
 <p>Reads NaN while unset; assign <code>undefined</code> to unset it. Infinite values are rejected. </p>
 <hr>
 <h2 id="public-signals-documentation">Public Signals Documentation<a class="headerlink" href="#public-signals-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="signal-lowerboundchanged">signal lowerBoundChanged<a class="headerlink" href="#signal-lowerboundchanged" title="Permanent link">&para;</a></h3>
 <p><em>Emitted when the lowerBound property changes.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisLimits</span><span class="o">::</span><span class="n">lowerBoundChanged</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisLimits</span><span class="o">::</span><span class="n">lowerBoundChanged</span><span class="p">;</span>
+</code></pre></div></p>
+<hr>
+
+<h3 id="signal-minspanchanged">signal minSpanChanged<a class="headerlink" href="#signal-minspanchanged" title="Permanent link">&para;</a></h3>
+<p><em>Emitted when the minSpan property changes.</em> 
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisLimits</span><span class="o">::</span><span class="n">minSpanChanged</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="signal-upperboundchanged">signal upperBoundChanged<a class="headerlink" href="#signal-upperboundchanged" title="Permanent link">&para;</a></h3>
 <p><em>Emitted when the upperBound property changes.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisLimits</span><span class="o">::</span><span class="n">upperBoundChanged</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisLimits</span><span class="o">::</span><span class="n">upperBoundChanged</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 <h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-axislimits">function AxisLimits<a class="headerlink" href="#function-axislimits" title="Permanent link">&para;</a></h3>
 <p><em>Constructs unset limits owned by</em> <em>parent</em> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">explicit</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisLimits</span><span class="o">::</span><span class="n">AxisLimits</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="n">QObject</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">parent</span><span class="o">=</span><span class="nb">nullptr</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="p">)</span><span class="w"> </span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">explicit</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisLimits</span><span class="o">::</span><span class="n">AxisLimits</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="n">QObject</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">parent</span><span class="o">=</span><span class="nb">nullptr</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-isinverted">function isInverted<a class="headerlink" href="#function-isinverted" title="Permanent link">&para;</a></h3>
 <p><em>Returns whether both bounds are set and</em> <code>lowerBound</code> <em>is above</em><code>upperBound</code> <em>, which makes both ineffective.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisLimits</span><span class="o">::</span><span class="n">isInverted</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisLimits</span><span class="o">::</span><span class="n">isInverted</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+</code></pre></div></p>
+<hr>
+
+<h3 id="function-isrestrictive">function isRestrictive<a class="headerlink" href="#function-isrestrictive" title="Permanent link">&para;</a></h3>
+<p><em>Returns whether a bound is set or</em> <code>minSpan</code> <em>is positive, so that the limits may change a viewport range.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisLimits</span><span class="o">::</span><span class="n">isRestrictive</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-lowerbound-22">function lowerBound<a class="headerlink" href="#function-lowerbound-22" title="Permanent link">&para;</a></h3>
 <p><em>Returns the lower bound, or NaN while it is unset.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisLimits</span><span class="o">::</span><span class="n">lowerBound</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisLimits</span><span class="o">::</span><span class="n">lowerBound</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+</code></pre></div></p>
+<hr>
+
+<h3 id="function-minspan-22">function minSpan<a class="headerlink" href="#function-minspan-22" title="Permanent link">&para;</a></h3>
+<p><em>Returns the smallest span, or NaN while it is unset.</em> 
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisLimits</span><span class="o">::</span><span class="n">minSpan</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-resetlowerbound">function resetLowerBound<a class="headerlink" href="#function-resetlowerbound" title="Permanent link">&para;</a></h3>
 <p><em>Unsets the lower bound.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisLimits</span><span class="o">::</span><span class="n">resetLowerBound</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisLimits</span><span class="o">::</span><span class="n">resetLowerBound</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
+</code></pre></div></p>
+<hr>
+
+<h3 id="function-resetminspan">function resetMinSpan<a class="headerlink" href="#function-resetminspan" title="Permanent link">&para;</a></h3>
+<p><em>Unsets the smallest span.</em> 
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisLimits</span><span class="o">::</span><span class="n">resetMinSpan</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-resetupperbound">function resetUpperBound<a class="headerlink" href="#function-resetupperbound" title="Permanent link">&para;</a></h3>
 <p><em>Unsets the upper bound.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisLimits</span><span class="o">::</span><span class="n">resetUpperBound</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisLimits</span><span class="o">::</span><span class="n">resetUpperBound</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-setlowerbound">function setLowerBound<a class="headerlink" href="#function-setlowerbound" title="Permanent link">&para;</a></h3>
 <p><em>Sets the lower bound to</em> <em>bound</em> <em>; NaN unsets it and an infinite value is rejected with a warning.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisLimits</span><span class="o">::</span><span class="n">setLowerBound</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">bound</span>
-<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="p">)</span><span class="w"> </span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisLimits</span><span class="o">::</span><span class="n">setLowerBound</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">bound</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="p">)</span><span class="w"> </span>
+</code></pre></div></p>
+<hr>
+
+<h3 id="function-setminspan">function setMinSpan<a class="headerlink" href="#function-setminspan" title="Permanent link">&para;</a></h3>
+<p><em>Sets the smallest span to</em> <em>span</em> <em>; NaN unsets it and a negative or infinite value is rejected with a warning.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisLimits</span><span class="o">::</span><span class="n">setMinSpan</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">span</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-setupperbound">function setUpperBound<a class="headerlink" href="#function-setupperbound" title="Permanent link">&para;</a></h3>
 <p><em>Sets the upper bound to</em> <em>bound</em> <em>; NaN unsets it and an infinite value is rejected with a warning.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisLimits</span><span class="o">::</span><span class="n">setUpperBound</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">bound</span>
-<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="p">)</span><span class="w"> </span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisLimits</span><span class="o">::</span><span class="n">setUpperBound</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">bound</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-upperbound-22">function upperBound<a class="headerlink" href="#function-upperbound-22" title="Permanent link">&para;</a></h3>
 <p><em>Returns the upper bound, or NaN while it is unset.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisLimits</span><span class="o">::</span><span class="n">upperBound</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisLimits</span><span class="o">::</span><span class="n">upperBound</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 

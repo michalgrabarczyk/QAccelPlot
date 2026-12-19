@@ -84,7 +84,7 @@ flowchart TB
 | property InteractionNS::Interactions | [**interactions**](classQAccelPlot_1_1Axis.md#property-interactions-12)  <br>_Mouse gestures on the axis that change its viewport range. Default:_ `Interaction.All` _._ |
 | property [**AxisLabel**](classQAccelPlot_1_1AxisLabel.md) \* | [**label**](classQAccelPlot_1_1Axis.md#property-label-12)  <br>_Read-only constant: axis label and its placement, e.g._ `label.text: "Time (s)"` _._ |
 | property qreal | [**layoutSize**](classQAccelPlot_1_1Axis.md#property-layoutsize-12)  <br>_Layout thickness in pixels: width for vertical axes and height for horizontal axes. Default: 50._  |
-| property [**AxisLimits**](classQAccelPlot_1_1AxisLimits.md) \* | [**limits**](classQAccelPlot_1_1Axis.md#property-limits-12)  <br>_Read-only constant: range the viewport range must stay inside, e.g._ `limits.lowerBound: 0` _._ |
+| property [**AxisLimits**](classQAccelPlot_1_1AxisLimits.md) \* | [**limits**](classQAccelPlot_1_1Axis.md#property-limits-12)  <br>_Read-only constant: range the viewport range must stay inside and the smallest span it may zoom in to, e.g._ `limits.lowerBound: 0` _._ |
 | property bool | [**logScale**](classQAccelPlot_1_1Axis.md#property-logscale-12)  <br>_Whether the axis uses a base-10 logarithmic scale. Default:_ `false` _._ |
 | property Qt::Orientation | [**orientation**](classQAccelPlot_1_1Axis.md#property-orientation-12)  <br>[_**Axis**_](classQAccelPlot_1_1Axis.md) _orientation:_`Qt.Horizontal` _or_`Qt.Vertical` _._ |
 | property [**Side**](classQAccelPlot_1_1Axis.md#enum-side) | [**side**](classQAccelPlot_1_1Axis.md#property-side-12)  <br>[_**Side**_](classQAccelPlot_1_1Axis.md#enum-side) _of the plot on which the axis is drawn: Left, Top, Right, or Bottom. Assigned automatically for xAxis, yAxis, x2Axis, and y2Axis; set explicitly for an axis placed in extraAxes._ |
@@ -294,7 +294,7 @@ Axis* QAccelPlot::Axis::aspectAxis;
 
 
 
-Several axes may lock to the same axis. Whenever the plot area's shape and the viewport ranges stop matching the ratio, the plot widens whichever viewport range is too short around its center: after a resize, a viewport range set from code, a rectangle zoom, a rescale to the data (also through `autoRescale`), and a change of `aspectAxis`, `aspectRatio`, or `limits`. The `limits` of every axis in the group win: where widening would cross them, the plot shows the largest viewport ranges with the ratio that fit inside them, centered on the requested ranges and then shifted inside the limits, so zooming out stops when the first axis spans its limits. Without limits, no viewport range shrinks. A viewport range set from code is widened once control returns to the event loop, so that setting both bounds separately, in either order, gives the same result as `setViewportRange()`. Chains, cycles, and links to an axis of the same orientation or of another `PlotView` are ignored with a warning. While either axis uses a log scale, the lock is suspended with a warning and takes effect again once both are linear. Clearing the property leaves the viewport ranges as they are. 
+Several axes may lock to the same axis. Whenever the plot area's shape and the viewport ranges stop matching the ratio, the plot widens whichever viewport range is too short around its center: after a resize, a viewport range set from code, a rectangle zoom, a rescale to the data (also through `autoRescale`), and a change of `aspectAxis`, `aspectRatio`, or `limits`. The `limits` of every axis in the group win: where widening would cross them, the plot shows the largest viewport ranges with the ratio that fit inside them, centered on the requested ranges and then shifted inside the limits, so zooming out stops when the first axis spans its limits. Without limits, no viewport range shrinks. Zooming in stops at the first `limits.minSpan` in the group (see `AxisLimits`). A viewport range set from code is widened once control returns to the event loop, so that setting both bounds separately, in either order, gives the same result as `setViewportRange()`. Chains, cycles, and links to an axis of the same orientation or of another `PlotView` are ignored with a warning. While either axis uses a log scale, the lock is suspended with a warning and takes effect again once both are linear. Clearing the property leaves the viewport ranges as they are. 
 
 
         
@@ -521,7 +521,7 @@ qreal QAccelPlot::Axis::layoutSize;
 
 ### property limits {#property-limits-12}
 
-_Read-only constant: range the viewport range must stay inside, e.g._ `limits.lowerBound: 0` _._
+_Read-only constant: range the viewport range must stay inside and the smallest span it may zoom in to, e.g._ `limits.lowerBound: 0` _._
 ```C++
 AxisLimits* QAccelPlot::Axis::limits;
 ```
