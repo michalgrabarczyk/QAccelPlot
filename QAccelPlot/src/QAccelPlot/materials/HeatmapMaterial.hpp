@@ -7,6 +7,7 @@
 #include "QAccelPlot/materials/DataTexture.hpp"
 #include "QAccelPlot/materials/GradientTexture.hpp"
 
+#include <QColor>
 #include <QSGMaterial>
 #include <QVector2D>
 
@@ -16,7 +17,8 @@ namespace QAccelPlot {
 ///
 /// Item-local pixels map to fractional cell coordinates per dimension, by the formula that
 /// \c columnMapping and \c rowMapping select from \c Internal::HeatmapShaderMapping::Mode. The
-/// fragment shader reads the cell value from \c values and looks up its color in \c colorMap.
+/// fragment shader reads the cell value from \c values and looks up its color in \c colorMap, or
+/// takes \c invalidColor when the colormap cannot map the value.
 class HeatmapMaterial : public QSGMaterial {
 public:
     /// \brief Constructs a HeatmapMaterial with blending enabled and batching disabled.
@@ -41,6 +43,7 @@ public:
     int columnMapping{0};             ///< \brief \c Internal::HeatmapShaderMapping::Mode along X.
     int rowMapping{0};                ///< \brief \c Internal::HeatmapShaderMapping::Mode along Y.
     bool splitValues{false};          ///< \brief True when \c values holds split-precision pairs, false for one float per cell.
+    QColor invalidColor;              ///< \brief Color of cells with an unmappable value; invalid leaves them transparent.
     DataTexture values;               ///< \brief Cell values, row by row, sampled at binding 1; a high and a low texel per cell when \c splitValues.
     GradientTexture colorMap;         ///< \brief Colormap lookup texture sampled at binding 2.
 };

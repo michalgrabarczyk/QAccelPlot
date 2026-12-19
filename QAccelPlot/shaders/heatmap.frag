@@ -26,11 +26,13 @@ layout(std140, binding = 0) uniform buf {
     int   rowMapping;
     int   splitValues; // 1 when each cell takes two texels: the high and low parts of its value
     float splitPrecisionOne; // always 1.0, see splitPrecisionDifference()
+    vec4  invalidColor; // not premultiplied; alpha -1 while unset, see colormapColorIsSet()
 } ubuf;
 
 layout(binding = 1) uniform sampler2D dataSampler;
 layout(binding = 2) uniform sampler2D colorMapSampler;
 
+#include "colormap_colors.glsl"
 #include "data_texture.glsl"
 #include "math_utils.glsl"
 #include "split_precision.glsl"
@@ -86,22 +88,30 @@ void main()
     int cellIndex = int(cell.y) * ubuf.columns + int(cell.x);
     bool splitValues = ubuf.splitValues != 0;
     uint highBits = fetchFloatBits(splitValues ? 2 * cellIndex : cellIndex);
-    if (!isFiniteBits(highBits)) {
-        discard;
+    bool mappable = isFiniteBits(highBits);
+    float t = 0.0;
+    if (mappable) {
+        vec2 value = vec2(uintBitsToFloat(highBits), splitValues ? fetchFloat(2 * cellIndex + 1) : 0.0);
+        if (ubuf.valueLogScale > 0.5) {
+            mappable = splitPrecisionLogPosition(value, ubuf.valueMin, ubuf.valueMax, t);
+        } else {
+            t = splitPrecisionPosition(value, ubuf.valueMin, ubuf.valueMax, ubuf.splitPrecisionOne);
+        }
     }
-    vec2 value = vec2(uintBitsToFloat(highBits), splitValues ? fetchFloat(2 * cellIndex + 1) : 0.0);
 
-    float t;
-    if (ubuf.valueLogScale > 0.5) {
-        // Cells the log scale cannot map stay transparent.
-        if (!splitPrecisionLogPosition(value, ubuf.valueMin, ubuf.valueMax, t)) {
+    // One case per kind of cell value. Values below and above the range take the ramp ends, as t
+    // is clamped, so they share the ramp case.
+    vec4 color;
+    if (!mappable) {
+        // Unmappable cells stay transparent while the colormap has no invalid color.
+        if (!colormapColorIsSet(ubuf.invalidColor)) {
             discard;
         }
+        color = ubuf.invalidColor;
     } else {
-        t = splitPrecisionPosition(value, ubuf.valueMin, ubuf.valueMax, ubuf.splitPrecisionOne);
+        // An explicit level: implicit derivatives are undefined after the discards above.
+        color = textureLod(colorMapSampler, vec2(t, 0.5), 0.0);
     }
-    // An explicit level: implicit derivatives are undefined after the discards above.
-    vec4 color = textureLod(colorMapSampler, vec2(t, 0.5), 0.0);
     float alpha = color.a * ubuf.opacity;
     fragColor = vec4(color.rgb * alpha, alpha);
 }
