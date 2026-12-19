@@ -82,8 +82,8 @@ QAccelPlot.PointCloud {
 data, so series sharing one colormap can resolve different ranges; it reads `NaN`,
 and assigning `undefined` unsets it again.
 `setRange(min, max)` sets both with one update. Set `logScale: true`
-when the values span decades; values at or below zero are then drawn with
-`color` and don't count toward an unset bound.
+when the values span decades; values at or below zero then can't be mapped
+and don't count toward an unset bound.
 
 From QML, call `setValues()` after `setData()` with one value per point. From
 C++, pass values together with the positions:
@@ -98,8 +98,12 @@ colormap as split-precision values (a float high part and a float low part),
 so points such as `1e6 + k * 1e-3` take different colors. A `logScale`
 colormap maps them at float precision.
 
-`dataValueMin` and `dataValueMax` expose the resolved bounds. Points with a
-non-finite value use `color`.
+`dataValueMin` and `dataValueMax` expose the resolved bounds.
+
+Points whose value the colormap cannot map, a non-finite value or one at or
+below zero under `logScale`, use `color`. Set the colormap's `invalidColor`
+to draw them in that color instead, as every series sharing the colormap
+does; see [Show missing values](heatmaps.md#show-missing-values).
 
 ## Show a color bar
 

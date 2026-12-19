@@ -150,8 +150,11 @@ QAccelPlot.BarSeries {
   `dataValueMin` and `dataValueMax` expose the resolved range.
 - Values outside the range take the color at its nearer end.
 - `barOffset` does not move a bar's position on the colormap.
-- Under `logScale: true`, a bar at or below zero keeps `color` or its
-  category color and doesn't count toward an unset bound.
+- A bar whose color source the colormap cannot map, a non-finite value or,
+  under `logScale: true`, one at or below zero, keeps `color` or its category
+  color and doesn't count toward an unset bound. Set the colormap's
+  `invalidColor` to draw such bars in that color instead; see
+  [Show missing values](heatmaps.md#show-missing-values).
 - A [`ColorBar`](point-clouds.md#show-a-color-bar) keys the series. To key a
   heatmap with a histogram of its values instead, see
   [Use a histogram as a color bar](histograms.md#use-a-histogram-as-a-color-bar).

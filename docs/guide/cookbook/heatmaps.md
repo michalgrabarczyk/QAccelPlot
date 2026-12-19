@@ -138,13 +138,31 @@ presets, `reversed`, custom `stops`, fixed or data-resolved `min` and `max`,
 and `logScale`. `dataValueMin` and `dataValueMax` expose the resolved
 range. Nothing is drawn while `colormap` is null.
 
-These cells are transparent:
+### Show missing values
 
-- cells with a non-finite value, such as `NaN` for missing data;
-- under a `logScale` colormap, cells with a value at or below zero.
+A colormap cannot map a non-finite value, such as `NaN` for a failed
+measurement, nor, under `logScale`, a value at or below zero. Such cells are
+transparent, so they look like the plot area around the grid. Set the
+colormap's `invalidColor` to draw them in a color of their own:
 
-Non-finite values do not count toward the value range. Under a `logScale`
-colormap, neither do values at or below zero or subnormal values.
+```qml
+QAccelPlot.HeatmapSeries {
+    colormap: QAccelPlot.Colormap {
+        invalidColor: "magenta"
+    }
+}
+```
+
+- A translucent color blends with what lies under the heatmap.
+- Assigning `undefined` makes these cells transparent again.
+- Every series that shares the colormap draws its unmappable values in
+  `invalidColor`: [point clouds](point-clouds.md#color-points-by-value) and
+  [bar series](bar-charts.md#color-bars-by-value) too, in place of their own
+  colors.
+- Pixels outside the grid stay transparent.
+
+Unmappable values do not count toward the value range. Under a `logScale`
+colormap, neither do subnormal values.
 
 ## Show a color bar
 
