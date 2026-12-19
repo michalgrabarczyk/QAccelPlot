@@ -16,21 +16,28 @@ namespace QAccelPlot::Internal {
 
 namespace {
 
-// Difference from the current range, relative to the span, that settledRange() treats as rounding.
+// Difference from the current range, relative to the span, that withoutRoundingCreep() treats as rounding.
 constexpr auto kSettleTolerance = 1e-9;
 // Bisection steps that narrow the search for a log-scale widened range to well below double precision.
 constexpr auto kBisectionSteps = 200;
-
-/// \brief Returns how many data units \a range covers, whatever its direction.
-double dataLengthOf(const Range& range)
-{
-    return std::abs(range.max - range.min);
-}
 
 /// \brief Returns whether \a bound limits an axis with \a logScale: it is set and, with \a logScale, positive.
 bool isEffective(const double bound, const bool logScale)
 {
     return std::isfinite(bound) && (!logScale || bound > 0.0);
+}
+
+/// \brief The ends of a range in increasing order, with whether the range runs from high to low.
+struct OrderedRange {
+    double low;    ///< \brief The smaller end.
+    double high;   ///< \brief The larger end.
+    bool reversed; ///< \brief Whether \c min is above \c max.
+};
+
+/// \brief Returns the ends of \a range in increasing order.
+OrderedRange ordered(const Range& range)
+{
+    return OrderedRange{std::min(range.min, range.max), std::max(range.min, range.max), range.min > range.max};
 }
 
 /// \brief Returns the range from \a low to \a high, reversed when \a reversed.
@@ -47,7 +54,12 @@ bool areInvertedBounds(const double lowerBound, const double upperBound)
     return lowerBound > upperBound && !nearlyEqual(lowerBound, upperBound);
 }
 
-Range settledRange(const Range& requested, const Range& result, const Range& current)
+double dataLengthOf(const Range& range)
+{
+    return std::abs(range.max - range.min);
+}
+
+Range withoutRoundingCreep(const Range& requested, const Range& result, const Range& current)
 {
     const auto length = dataLengthOf(result);
     if (!(dataLengthOf(requested) < length)) {
@@ -107,7 +119,7 @@ Range EffectiveLimits::limited(const Range& viewport, const double fixedRatio) c
     }
     const auto shifted = shiftedInside(widened(viewport, fixedRatio));
     // Shifting down in log10 space shrinks the span in data units, so the range grows again from the upper bound.
-    const auto high = std::max(shifted.min, shifted.max);
+    const auto high = ordered(shifted).high;
     if (scale_.logarithmic && high == interval_.max && dataLengthOf(shifted) < minSpan_ && high - minSpan_ > 0.0) {
         return directed(high - minSpan_, high, reversed);
     }
@@ -119,12 +131,10 @@ Range EffectiveLimits::widened(const Range& viewport, const double fixedRatio) c
     if (!(dataLengthOf(viewport) < minSpan_) || !isUsable(viewport)) {
         return viewport;
     }
-    const auto reversed = viewport.min > viewport.max;
-    const auto low = std::min(viewport.min, viewport.max);
-    const auto high = std::max(viewport.min, viewport.max);
+    const auto [low, high, reversed] = ordered(viewport);
     // The fixed value's position measured from low.
-    const auto ratio = std::clamp(reversed ? 1.0 - fixedRatio : fixedRatio, 0.0, 1.0);
-    auto newLow = scale_.logarithmic ? logWidenedLow(low, high, ratio) : low + (high - low) * ratio - minSpan_ * ratio;
+    const auto fixedPosition = std::clamp(reversed ? 1.0 - fixedRatio : fixedRatio, 0.0, 1.0);
+    auto newLow = scale_.logarithmic ? logWidenedLow(low, high, fixedPosition) : low + (high - low) * fixedPosition - minSpan_ * fixedPosition;
     if (std::isnan(newLow)) {
         newLow = low;
     }
@@ -138,9 +148,7 @@ Range EffectiveLimits::shiftedInside(const Range& viewport) const
     }
     const auto hasLower = !std::isnan(interval_.min);
     const auto hasUpper = !std::isnan(interval_.max);
-    const auto reversed = viewport.min > viewport.max;
-    auto low = std::min(viewport.min, viewport.max);
-    auto high = std::max(viewport.min, viewport.max);
+    auto [low, high, reversed] = ordered(viewport);
     const auto span = scale_.toMapped(high) - scale_.toMapped(low);
     if (hasLower && hasUpper && span >= scale_.toMapped(interval_.max) - scale_.toMapped(interval_.min)) {
         return directed(interval_.min, interval_.max, reversed);
@@ -168,20 +176,20 @@ bool EffectiveLimits::isUsable(const Range& viewport) const
     return std::isfinite(viewport.min) && std::isfinite(viewport.max) && (!scale_.logarithmic || (viewport.min > 0.0 && viewport.max > 0.0));
 }
 
-double EffectiveLimits::logWidenedLow(const double low, const double high, const double ratio) const
+double EffectiveLimits::logWidenedLow(const double low, const double high, const double fixedPosition) const
 {
-    const auto logFixed = std::log10(low) + (std::log10(high) - std::log10(low)) * ratio;
+    const auto logFixed = std::log10(low) + (std::log10(high) - std::log10(low)) * fixedPosition;
     const auto fixed = std::pow(10.0, logFixed);
-    if (ratio <= 0.0) {
+    if (fixedPosition <= 0.0) {
         return fixed;
     }
-    if (ratio >= 1.0) {
+    if (fixedPosition >= 1.0) {
         return fixed - minSpan_ > 0.0 ? fixed - minSpan_ : std::numeric_limits<double>::quiet_NaN();
     }
-    // With the fixed value at ratio in log10 space, the largest value is fixed^(1/ratio) / low^((1-ratio)/ratio), so
+    // With the fixed value at fixedPosition p in log10 space, the largest value is fixed^(1/p) / low^((1-p)/p), so
     // the span shrinks as the smallest value grows. Search log10(low) between a value wide enough and the fixed value.
-    const auto highFor = [logFixed, ratio](const double logLow) { return std::pow(10.0, (logFixed - (1.0 - ratio) * logLow) / ratio); };
-    auto wide = (logFixed - ratio * std::log10(fixed + minSpan_)) / (1.0 - ratio);
+    const auto highFor = [logFixed, fixedPosition](const double logLow) { return std::pow(10.0, (logFixed - (1.0 - fixedPosition) * logLow) / fixedPosition); };
+    auto wide = (logFixed - fixedPosition * std::log10(fixed + minSpan_)) / (1.0 - fixedPosition);
     auto narrow = logFixed;
     if (!(std::pow(10.0, wide) > 0.0) || !std::isfinite(highFor(wide))) {
         return std::numeric_limits<double>::quiet_NaN();

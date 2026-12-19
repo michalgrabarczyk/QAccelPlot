@@ -20,10 +20,15 @@ namespace Internal {
 /// A NaN bound never inverts the limits, and nearly equal bounds pin the viewport range instead.
 [[nodiscard]] bool areInvertedBounds(double lowerBound, double upperBound);
 
+/// \brief Returns how many data units \a range covers, whatever its direction.
+[[nodiscard]] double dataLengthOf(const Range& range);
+
 /// \brief Returns \a current when \a result widened \a requested and differs from \a current by no more than rounding.
 ///
 /// Otherwise returns \a result. Keeps a view at its smallest span from moving by a few ULPs on each zoom-in step.
-[[nodiscard]] Range settledRange(const Range& requested, const Range& result, const Range& current);
+/// Contain widens ranges too, so in an aspect-locked group it also drops a change of a widened range by less than
+/// 1e-9 of its span, with or without a smallest span.
+[[nodiscard]] Range withoutRoundingCreep(const Range& requested, const Range& result, const Range& current);
 
 /// \brief The limits of an axis as they act on its viewport range, resolved once from the bounds, the smallest span,
 /// and the scale.
@@ -74,8 +79,8 @@ private:
     // Returns whether viewport is finite and, on a log scale, positive.
     bool isUsable(const Range& viewport) const;
     // Returns the smallest value of the log-scale range from low to high widened to minSpan_ in log10 space around
-    // the value at ratio along it, or NaN when no positive range keeps that value.
-    double logWidenedLow(double low, double high, double ratio) const;
+    // the value at fixedPosition along it, 0 at low and 1 at high, or NaN when no positive range keeps that value.
+    double logWidenedLow(double low, double high, double fixedPosition) const;
 
     Range interval_{std::numeric_limits<double>::quiet_NaN(), std::numeric_limits<double>::quiet_NaN()};
     // Maps values to the space spans are measured in; only its logarithmic flag is used.
