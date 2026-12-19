@@ -5,6 +5,7 @@
 #include "QAccelPlot/effects/Colormap.hpp"
 #include "QAccelPlot/effects/GradientFill.hpp"
 #include "QAccelPlot/effects/GradientStroke.hpp"
+#include "QAccelPlot/series/HeatmapSeries.hpp"
 
 #include <QQmlComponent>
 #include <QQmlEngine>
@@ -66,6 +67,8 @@ private slots:
     void qmlReversedFlipsCustomStops();
     void boundsAreUnsetUntilAssigned();
     void setRangeNotifiesOnce();
+    void invalidColorIsUnsetUntilAssigned();
+    void invalidColorLeavesTheResolvedRangeAlone();
     void qmlStopsOverridePreset();
     void qmlNullStopsAreIgnored();
     void qmlNanStopsAreIgnored();
@@ -231,6 +234,42 @@ void ColormapTest::setRangeNotifiesOnce()
     QCOMPARE(spy.count(), 3);
     colormap.setRange(unset, unset);
     QCOMPARE(spy.count(), 3);
+}
+
+void ColormapTest::invalidColorIsUnsetUntilAssigned()
+{
+    auto colormap = Colormap{};
+    QVERIFY(!colormap.invalidColor().isValid());
+
+    auto spy = QSignalSpy{&colormap, &Colormap::colormapChanged};
+    colormap.setInvalidColor(Qt::magenta);
+    QCOMPARE(colormap.invalidColor(), QColor{Qt::magenta});
+    QCOMPARE(spy.count(), 1);
+    colormap.setInvalidColor(Qt::magenta);
+    QCOMPARE(spy.count(), 1);
+
+    // An invalid color unsets it, as resetInvalidColor() does.
+    colormap.setInvalidColor(QColor{});
+    QVERIFY(!colormap.invalidColor().isValid());
+    QCOMPARE(spy.count(), 2);
+    colormap.setInvalidColor(Qt::gray);
+    colormap.resetInvalidColor();
+    QVERIFY(!colormap.invalidColor().isValid());
+    QCOMPARE(spy.count(), 4);
+}
+
+void ColormapTest::invalidColorLeavesTheResolvedRangeAlone()
+{
+    const auto nan = std::numeric_limits<double>::quiet_NaN();
+    auto heatmap = HeatmapSeries{};
+    heatmap.setValues({nan, 2.0, 5.0, -1.0}, 2);
+    heatmap.colormap()->setLogScale(true);
+    QCOMPARE(heatmap.dataValueMin(), 2.0);
+    QCOMPARE(heatmap.dataValueMax(), 5.0);
+
+    heatmap.colormap()->setInvalidColor(Qt::magenta);
+    QCOMPARE(heatmap.dataValueMin(), 2.0);
+    QCOMPARE(heatmap.dataValueMax(), 5.0);
 }
 
 void ColormapTest::qmlStopsOverridePreset()

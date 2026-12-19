@@ -217,6 +217,26 @@ void Colormap::setLogScale(const bool on)
     emit colormapChanged();
 }
 
+QColor Colormap::invalidColor() const
+{
+    return invalidColor_;
+}
+
+void Colormap::setInvalidColor(const QColor& color)
+{
+    const auto unset = !color.isValid();
+    if (unset ? !invalidColor_.isValid() : invalidColor_ == color) {
+        return;
+    }
+    invalidColor_ = unset ? QColor{} : color;
+    emit colormapChanged();
+}
+
+void Colormap::resetInvalidColor()
+{
+    setInvalidColor(QColor{});
+}
+
 const std::vector<GradientStopData>& Colormap::resolvedStops() const
 {
     return resolvedStops_;
