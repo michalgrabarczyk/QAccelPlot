@@ -26,7 +26,7 @@
     </tr>
     <tr>
       <th scope="row">Date:</th>
-      <td>2026-12-20 19:29:34</td>
+      <td>2026-12-20 20:13:11</td>
     </tr>
   </table>
 </div>
@@ -122,9 +122,9 @@
     <tr><td><a href="#l149">QAccelPlot::RectangleSeries::setMinimumHeight(double) (line 149)</a></td><td>called 8 times</td><td>100.0%</td></tr>
     <tr><td><a href="#l135">QAccelPlot::RectangleSeries::setMinimumWidth(double) (line 135)</a></td><td>called 12 times</td><td>100.0%</td></tr>
     <tr><td><a href="#l549">QAccelPlot::RectangleSeries::spatialGridReady() const (line 549)</a></td><td>called 1071 times</td><td>93.0%</td></tr>
-    <tr><td><a href="#l558">QAccelPlot::RectangleSeries::spatialGridReady() const::{lambda()#1}::operator()() const (line 558)</a></td><td>called 16 times</td><td>100.0%</td></tr>
+    <tr><td><a href="#l558">QAccelPlot::RectangleSeries::spatialGridReady() const::{lambda()#1}::operator()() const (line 558)</a></td><td>called 15 times</td><td>100.0%</td></tr>
     <tr><td><a href="#l581">QAccelPlot::RectangleSeries::topmostRectangleAt(QPointF const&amp;) const (line 581)</a></td><td>called 1071 times</td><td>88.0%</td></tr>
-    <tr><td><a href="#l599">QAccelPlot::RectangleSeries::topmostRectangleAt(QPointF const&amp;) const::{lambda()#1}::operator()() const (line 599)</a></td><td>called 30 times</td><td>68.0%</td></tr>
+    <tr><td><a href="#l599">QAccelPlot::RectangleSeries::topmostRectangleAt(QPointF const&amp;) const::{lambda()#1}::operator()() const (line 599)</a></td><td>called 37 times</td><td>68.0%</td></tr>
     <tr><td><a href="#l594">QAccelPlot::RectangleSeries::topmostRectangleAt(QPointF const&amp;) const::{lambda(int)#1}::operator()(int) const (line 594)</a></td><td>called 2771 times</td><td>100.0%</td></tr>
     <tr><td><a href="#l529">QAccelPlot::RectangleSeries::updateMaterial(QAccelPlot::RectMaterial&amp;, int) const (line 529)</a></td><td>called 143 times</td><td>94.0%</td></tr>
     <tr><td><a href="#l426">QAccelPlot::RectangleSeries::updatePaintNode(QSGNode*, QQuickItem::UpdatePaintNodeData*) (line 426)</a></td><td>called 150 times</td><td>63.0%</td></tr>
@@ -5227,8 +5227,8 @@
         <details class="linebranchDetails">
           <summary class="linebranchSummary">2/2</summary>
           <div class="linebranchContents">
-            <div class="takenBranch">&check; Branch 0 taken 1025 times.</div>
-            <div class="takenBranch">&check; Branch 1 taken 46 times.</div>
+            <div class="takenBranch">&check; Branch 0 taken 1019 times.</div>
+            <div class="takenBranch">&check; Branch 1 taken 52 times.</div>
           </div>
         </details>
       </td>
@@ -5239,7 +5239,7 @@
       <td class="lineno"><a id="l552" href="#l552">552</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">1025</td>
+      <td class="linecount coveredLine">1019</td>
       <td class="src coveredLine"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
@@ -5255,12 +5255,12 @@
         <details class="linebranchDetails">
           <summary class="linebranchSummary">1/2</summary>
           <div class="linebranchContents">
-            <div class="takenBranch">&check; Branch 1 taken 46 times.</div>
+            <div class="takenBranch">&check; Branch 1 taken 52 times.</div>
             <div class="notTakenBranch">&cross; Branch 2 not taken.</div>
           </div>
         </details>
       </td>
-      <td class="linecount partialCoveredLine">46</td>
+      <td class="linecount partialCoveredLine">52</td>
       <td class="src partialCoveredLine"><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">rectangles</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dataPoints</span><span class="p">().</span><span class="n">view</span><span class="p">();</span></td>
     </tr>
     <tr class="source-line">
@@ -5269,21 +5269,21 @@
         <details class="linebranchDetails">
           <summary class="linebranchSummary">3/4</summary>
           <div class="linebranchContents">
-            <div class="takenBranch">&check; Branch 2 taken 46 times.</div>
+            <div class="takenBranch">&check; Branch 2 taken 52 times.</div>
             <div class="notTakenBranch">&cross; Branch 3 not taken.</div>
-            <div class="takenBranch">&check; Branch 4 taken 30 times.</div>
-            <div class="takenBranch">&check; Branch 5 taken 16 times.</div>
+            <div class="takenBranch">&check; Branch 4 taken 37 times.</div>
+            <div class="takenBranch">&check; Branch 5 taken 15 times.</div>
           </div>
         </details>
       </td>
-      <td class="linecount partialCoveredLine">46</td>
+      <td class="linecount partialCoveredLine">52</td>
       <td class="src partialCoveredLine"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">spatialGridBudget_</span><span class="o">-&gt;</span><span class="n">buildDue</span><span class="p">(</span><span class="n">rectangles</span><span class="p">.</span><span class="n">count</span><span class="p">))</span><span class="w"> </span><span class="p">{</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l556" href="#l556">556</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">30</td>
+      <td class="linecount coveredLine">37</td>
       <td class="src coveredLine"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
@@ -5299,12 +5299,12 @@
         <details class="linebranchDetails">
           <summary class="linebranchSummary">1/2</summary>
           <div class="linebranchContents">
-            <div class="takenBranch">&check; Branch 2 taken 16 times.</div>
+            <div class="takenBranch">&check; Branch 2 taken 15 times.</div>
             <div class="notTakenBranch">&cross; Branch 3 not taken.</div>
           </div>
         </details>
       </td>
-      <td class="linecount partialCoveredLine">16</td>
+      <td class="linecount partialCoveredLine">15</td>
       <td class="src partialCoveredLine"><span class="w">    </span><span class="n">spatialGridBudget_</span><span class="o">-&gt;</span><span class="n">timeBuild</span><span class="p">(</span><span class="n">rectangles</span><span class="p">.</span><span class="n">count</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="o">&amp;</span><span class="p">]</span><span class="w"> </span><span class="p">{</span></td>
     </tr>
     <tr class="source-line">
@@ -5313,19 +5313,19 @@
         <details class="linebranchDetails">
           <summary class="linebranchSummary">2/2</summary>
           <div class="linebranchContents">
-            <div class="takenBranch">&check; Branch 0 taken 15 times.</div>
+            <div class="takenBranch">&check; Branch 0 taken 14 times.</div>
             <div class="takenBranch">&check; Branch 1 taken 1 times.</div>
           </div>
         </details>
       </td>
-      <td class="linecount coveredLine">16</td>
+      <td class="linecount coveredLine">15</td>
       <td class="src coveredLine"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">rectangles</span><span class="p">.</span><span class="n">doubles</span><span class="p">)</span><span class="w"> </span><span class="p">{</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l560" href="#l560">560</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">15</td>
+      <td class="linecount coveredLine">14</td>
       <td class="src coveredLine"><span class="w">            </span><span class="n">spatialGrid_</span><span class="p">.</span><span class="n">build</span><span class="p">(</span><span class="n">rectangles</span><span class="p">.</span><span class="n">doubles</span><span class="p">,</span><span class="w"> </span><span class="n">rectangles</span><span class="p">.</span><span class="n">count</span><span class="p">);</span></td>
     </tr>
     <tr class="source-line">
@@ -5353,21 +5353,21 @@
       <td class="lineno"><a id="l564" href="#l564">564</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">16</td>
+      <td class="linecount coveredLine">15</td>
       <td class="src coveredLine"><span class="w">    </span><span class="p">});</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l565" href="#l565">565</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">16</td>
+      <td class="linecount coveredLine">15</td>
       <td class="src coveredLine"><span class="w">    </span><span class="n">spatialGridValid_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l566" href="#l566">566</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">16</td>
+      <td class="linecount coveredLine">15</td>
       <td class="src coveredLine"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
@@ -5662,8 +5662,8 @@
           <div class="linebranchContents">
             <div class="takenBranch">&check; Branch 1 taken 1071 times.</div>
             <div class="notTakenBranch">&cross; Branch 2 not taken.</div>
-            <div class="takenBranch">&check; Branch 3 taken 1041 times.</div>
-            <div class="takenBranch">&check; Branch 4 taken 30 times.</div>
+            <div class="takenBranch">&check; Branch 3 taken 1034 times.</div>
+            <div class="takenBranch">&check; Branch 4 taken 37 times.</div>
           </div>
         </details>
       </td>
@@ -5676,14 +5676,14 @@
         <details class="linebranchDetails">
           <summary class="linebranchSummary">2/4</summary>
           <div class="linebranchContents">
-            <div class="takenBranch">&check; Branch 1 taken 1041 times.</div>
+            <div class="takenBranch">&check; Branch 1 taken 1034 times.</div>
             <div class="notTakenBranch">&cross; Branch 2 not taken.</div>
-            <div class="takenBranch">&check; Branch 4 taken 1041 times.</div>
+            <div class="takenBranch">&check; Branch 4 taken 1034 times.</div>
             <div class="notTakenBranch">&cross; Branch 5 not taken.</div>
           </div>
         </details>
       </td>
-      <td class="linecount partialCoveredLine">1041</td>
+      <td class="linecount partialCoveredLine">1034</td>
       <td class="src partialCoveredLine"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">spatialGrid_</span><span class="p">.</span><span class="n">queryTopmost</span><span class="p">(</span><span class="n">minX</span><span class="p">,</span><span class="w"> </span><span class="n">minY</span><span class="p">,</span><span class="w"> </span><span class="n">maxX</span><span class="p">,</span><span class="w"> </span><span class="n">maxY</span><span class="p">,</span><span class="w"> </span><span class="n">accept</span><span class="p">);</span></td>
     </tr>
     <tr class="source-line">
@@ -5699,12 +5699,12 @@
         <details class="linebranchDetails">
           <summary class="linebranchSummary">1/2</summary>
           <div class="linebranchContents">
-            <div class="takenBranch">&check; Branch 1 taken 30 times.</div>
+            <div class="takenBranch">&check; Branch 1 taken 37 times.</div>
             <div class="notTakenBranch">&cross; Branch 2 not taken.</div>
           </div>
         </details>
       </td>
-      <td class="linecount partialCoveredLine">30</td>
+      <td class="linecount partialCoveredLine">37</td>
       <td class="src partialCoveredLine"><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">rectangles</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dataPoints</span><span class="p">().</span><span class="n">view</span><span class="p">();</span></td>
     </tr>
     <tr class="source-line">
@@ -5713,12 +5713,12 @@
         <details class="linebranchDetails">
           <summary class="linebranchSummary">1/2</summary>
           <div class="linebranchContents">
-            <div class="takenBranch">&check; Branch 2 taken 30 times.</div>
+            <div class="takenBranch">&check; Branch 2 taken 37 times.</div>
             <div class="notTakenBranch">&cross; Branch 3 not taken.</div>
           </div>
         </details>
       </td>
-      <td class="linecount partialCoveredLine">60</td>
+      <td class="linecount partialCoveredLine">74</td>
       <td class="src partialCoveredLine"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">spatialGridBudget_</span><span class="o">-&gt;</span><span class="n">timeScan</span><span class="p">([</span><span class="o">&amp;</span><span class="p">]</span><span class="w"> </span><span class="p">{</span></td>
     </tr>
     <tr class="source-line">
@@ -5727,18 +5727,18 @@
         <details class="linebranchDetails">
           <summary class="linebranchSummary">4/8</summary>
           <div class="linebranchContents">
-            <div class="takenBranch">&check; Branch 0 taken 25 times.</div>
+            <div class="takenBranch">&check; Branch 0 taken 32 times.</div>
             <div class="takenBranch">&check; Branch 1 taken 5 times.</div>
-            <div class="takenBranch">&check; Branch 3 taken 25 times.</div>
+            <div class="takenBranch">&check; Branch 3 taken 32 times.</div>
             <div class="notTakenBranch">&cross; Branch 4 not taken.</div>
-            <div class="takenBranch">&check; Branch 6 taken 25 times.</div>
+            <div class="takenBranch">&check; Branch 6 taken 32 times.</div>
             <div class="notTakenBranch">&cross; Branch 7 not taken.</div>
             <div class="notTakenBranch">&cross; Branch 9 not taken.</div>
             <div class="notTakenBranch">&cross; Branch 10 not taken.</div>
           </div>
         </details>
       </td>
-      <td class="linecount partialCoveredLine">60</td>
+      <td class="linecount partialCoveredLine">74</td>
       <td class="src partialCoveredLine"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">rectangles</span><span class="p">.</span><span class="n">doubles</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">SpatialGrid</span><span class="o">::</span><span class="n">scanTopmost</span><span class="p">(</span><span class="n">rectangles</span><span class="p">.</span><span class="n">doubles</span><span class="p">,</span><span class="w"> </span><span class="n">rectangles</span><span class="p">.</span><span class="n">count</span><span class="p">,</span><span class="w"> </span><span class="n">minX</span><span class="p">,</span><span class="w"> </span><span class="n">minY</span><span class="p">,</span><span class="w"> </span><span class="n">maxX</span><span class="p">,</span><span class="w"> </span><span class="n">maxY</span><span class="p">,</span><span class="w"> </span><span class="n">accept</span><span class="p">)</span></td>
     </tr>
     <tr class="source-line">
@@ -5752,22 +5752,22 @@
             <div class="takenBranch">&check; Branch 4 taken 5 times.</div>
             <div class="notTakenBranch">&cross; Branch 5 not taken.</div>
             <div class="takenBranch">&check; Branch 6 taken 5 times.</div>
-            <div class="takenBranch">&check; Branch 7 taken 25 times.</div>
-            <div class="takenBranch">&check; Branch 9 taken 25 times.</div>
+            <div class="takenBranch">&check; Branch 7 taken 32 times.</div>
+            <div class="takenBranch">&check; Branch 9 taken 32 times.</div>
             <div class="takenBranch">&check; Branch 10 taken 5 times.</div>
             <div class="notTakenBranch">&cross; Branch 11 not taken.</div>
             <div class="notTakenBranch">&cross; Branch 12 not taken.</div>
           </div>
         </details>
       </td>
-      <td class="linecount partialCoveredLine">60</td>
+      <td class="linecount partialCoveredLine">74</td>
       <td class="src partialCoveredLine"><span class="w">                                  </span><span class="o">:</span><span class="w"> </span><span class="n">SpatialGrid</span><span class="o">::</span><span class="n">scanTopmostF</span><span class="p">(</span><span class="n">rectangles</span><span class="p">.</span><span class="n">floats</span><span class="p">,</span><span class="w"> </span><span class="n">rectangles</span><span class="p">.</span><span class="n">count</span><span class="p">,</span><span class="w"> </span><span class="n">minX</span><span class="p">,</span><span class="w"> </span><span class="n">minY</span><span class="p">,</span><span class="w"> </span><span class="n">maxX</span><span class="p">,</span><span class="w"> </span><span class="n">maxY</span><span class="p">,</span><span class="w"> </span><span class="n">accept</span><span class="p">);</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l602" href="#l602">602</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">30</td>
+      <td class="linecount coveredLine">37</td>
       <td class="src coveredLine"><span class="w">    </span><span class="p">});</span></td>
     </tr>
     <tr class="source-line">
