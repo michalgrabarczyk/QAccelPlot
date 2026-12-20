@@ -176,6 +176,24 @@ Next to `src/` in `QAccelPlot/`: `qml/` (QML helper types such as `Plot` and
   on `origin/main` right before merging it, never on another pull request's
   branch, so each one branches off the previous merge commit.
 
+## Working style
+
+Adapted from [andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills)
+(MIT). Scale these to the task; a one-line fix needs none of the ceremony.
+
+- **Think before coding.** State your assumptions. When a request has several
+  readings, or a simpler approach exists, say so: in an interactive session, ask
+  before choosing; in an unattended run, record the assumption in the pull request.
+- **Simplicity first.** Write the minimum code the request needs: options someone
+  asked for, abstractions with more than one user, error handling for failures
+  that can actually happen.
+- **Surgical changes.** Every changed line traces to the request. Leave adjacent
+  code as it is and mention unrelated problems instead of fixing them; remove only
+  what your own change orphaned.
+- **Goal-driven execution.** Turn the task into a check you can watch pass (a
+  failing test for a bug, a build or example run for a feature), and give
+  multi-step work a short plan with a check for each step.
+
 ## Common Pitfalls
 
 - **Software Qt Quick backend**: QAccelPlot's custom curve shaders require a
