@@ -29,6 +29,8 @@ layout(std140, binding = 0) uniform buf {
     vec4  invalidColor; // not premultiplied; alpha -1 while unset, see extremeColorIsSet()
     vec4  underColor;   // the same for values past valueMin
     vec4  overColor;    // the same for values past valueMax
+    vec4  underThreshold; // split-precision (high, low, 1 while set, 0), see extremeThresholdIsSet()
+    vec4  overThreshold;  // the same for the over threshold
 } ubuf;
 
 layout(binding = 1) uniform sampler2D dataSampler;
@@ -101,7 +103,7 @@ void main()
         }
     }
 
-    // Unmappable cells, then mapped ones; values past the range take the under and over colors or the ramp ends.
+    // Unmappable cells, then mapped ones; values past the range or a threshold take the under and over colors or the ramp.
     vec4 color;
     if (!mappable) {
         // Unmappable cells stay transparent while the colormap has no invalid color.
@@ -112,7 +114,7 @@ void main()
     } else {
         // An explicit level: implicit derivatives are undefined after the discards above.
         vec4 rampColor = textureLod(colorMapSampler, vec2(clamp(t, 0.0, 1.0), 0.5), 0.0);
-        color = colormapPositionColor(t, rampColor, ubuf.underColor, ubuf.overColor);
+        color = colormapPositionColor(t, rampColor);
     }
     float alpha = color.a * ubuf.opacity;
     fragColor = vec4(color.rgb * alpha, alpha);

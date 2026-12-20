@@ -147,6 +147,10 @@ private slots:
     void resetOverColorRestoresClamping();
     void hoverColorWinsOverOverColor();
     void doubleValuesJustPastTheBoundsInsideAWideSpread();
+    void thresholdsInsideTheRangeTakeOverAndUnder();
+    void thresholdsStayPutWhenTheRangeMoves();
+    void thresholdsIgnoreReversal();
+    void doubleValuesJustPastTheThresholdsInsideAWideSpread();
 
 private:
     // Returns a description of the first point at x = 1, 2, ... not showing its expected color, or an empty string.
@@ -520,6 +524,65 @@ void PointCloudRenderingTest::doubleValuesJustPastTheBoundsInsideAWideSpread()
     grayscale_->extremes()->setUnderColor(Qt::magenta);
     cloud_->setData(pointRow(6), {0.0, 1e6 + 0.0009, 1e6 + 0.001, 1e6 + 0.005, 1e6 + 0.0051, 2e6}, 6);
     verifyRow({Qt::magenta, Qt::magenta, Qt::black, Qt::white, Qt::blue, Qt::blue});
+}
+
+void PointCloudRenderingTest::thresholdsInsideTheRangeTakeOverAndUnder()
+{
+    grayscale_->setRange(0.0, 1.0);
+    grayscale_->extremes()->setUnderColor(Qt::magenta);
+    grayscale_->extremes()->setUnderThreshold(0.25);
+    grayscale_->extremes()->setOverColor(Qt::blue);
+    grayscale_->extremes()->setOverThreshold(0.75);
+    // The values at the thresholds keep the ramp.
+    cloud_->setDataF({1.0f, 5.0f, 2.0f, 5.0f, 3.0f, 5.0f, 4.0f, 5.0f, 5.0f, 5.0f, 6.0f, 5.0f}, {-1.0f, 0.1f, 0.25f, 0.75f, 0.9f, 2.0f}, 6);
+    verifyRow({Qt::magenta, Qt::magenta, grayAt(0.25), grayAt(0.75), Qt::blue, Qt::blue});
+    if (QTest::currentTestFailed()) {
+        return;
+    }
+
+    cloud_->setData(pointRow(6), {-1.0, 0.1, 0.25, 0.75, 0.9, 2.0}, 6);
+    verifyRow({Qt::magenta, Qt::magenta, grayAt(0.25), grayAt(0.75), Qt::blue, Qt::blue});
+}
+
+void PointCloudRenderingTest::thresholdsStayPutWhenTheRangeMoves()
+{
+    grayscale_->setRange(0.0, 1.0);
+    grayscale_->extremes()->setUnderColor(Qt::magenta);
+    grayscale_->extremes()->setUnderThreshold(0.25);
+    grayscale_->extremes()->setOverColor(Qt::blue);
+    grayscale_->extremes()->setOverThreshold(0.75);
+    cloud_->setData(pointRow(3), {0.1, 0.5, 0.9}, 3);
+    verifyRow({Qt::magenta, grayAt(0.5), Qt::blue});
+    if (QTest::currentTestFailed()) {
+        return;
+    }
+
+    grayscale_->setRange(0.0, 2.0);
+    verifyRow({Qt::magenta, grayAt(0.25), Qt::blue});
+}
+
+void PointCloudRenderingTest::thresholdsIgnoreReversal()
+{
+    grayscale_->setRange(1.0, 0.0);
+    grayscale_->setReversed(true);
+    grayscale_->extremes()->setUnderColor(Qt::magenta);
+    grayscale_->extremes()->setUnderThreshold(0.25);
+    grayscale_->extremes()->setOverColor(Qt::blue);
+    grayscale_->extremes()->setOverThreshold(0.75);
+    cloud_->setData(pointRow(3), {0.1, 0.5, 0.9}, 3);
+    verifyRow({Qt::magenta, grayAt(0.5), Qt::blue});
+}
+
+void PointCloudRenderingTest::doubleValuesJustPastTheThresholdsInsideAWideSpread()
+{
+    // Six points spread over 0..2e6, with an unset range and thresholds 4e-3 apart around 1e6. The
+    // second and fifth points lie 1e-4 past them, far below the float spacing of 1e6.
+    grayscale_->extremes()->setUnderColor(Qt::magenta);
+    grayscale_->extremes()->setUnderThreshold(1e6 + 0.001);
+    grayscale_->extremes()->setOverColor(Qt::blue);
+    grayscale_->extremes()->setOverThreshold(1e6 + 0.005);
+    cloud_->setData(pointRow(6), {0.0, 1e6 + 0.0009, 1e6 + 0.001, 1e6 + 0.005, 1e6 + 0.0051, 2e6}, 6);
+    verifyRow({Qt::magenta, Qt::magenta, grayAt(0.5), grayAt(0.5), Qt::blue, Qt::blue});
 }
 
 QString PointCloudRenderingTest::rowMismatch(const std::initializer_list<QColor> expected) const

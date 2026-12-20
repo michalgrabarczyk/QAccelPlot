@@ -16,8 +16,8 @@ namespace QAccelPlot {
 ///
 /// The data texture holds (position, value) pairs, or (from, to, value) triples when \c ranged is set;
 /// the shader turns each into a rectangle. When \c colorSource is set, the vertex shader colors each
-/// bar from \c colorMap, or takes a color of \c extremeColors when the colormap cannot map the
-/// bar's source or it lies past the range.
+/// bar from \c colorMap, or takes a color of \c extremes when the colormap cannot map the
+/// bar's source or it lies past the range or a threshold.
 class BarMaterial : public RectMaterial {
 public:
     /// \brief Constructs a BarMaterial with default uniform values.
@@ -39,8 +39,8 @@ public:
     float valueMax{1.0f};      ///< \brief Value at colormap position 1, shifted like \c valueMin.
     float valueOrigin{0.0f};   ///< \brief Added to the mapped data before a log normalization, which needs the absolute value.
     float valueLogScale{0.0f}; ///< \brief 1.0 to place values on the colormap in log10.
-    Internal::ColormapExtremeColors
-        extremeColors;         ///< \brief Colors of unmappable sources (unset: the rectangle colors) and of sources past the range (unset: the ramp ends).
+    Internal::ColormapExtremeSettings
+        extremes;              ///< \brief Colormap extremes, thresholds shifted like \c valueMin; an unset invalid color keeps the rectangle colors.
     GradientTexture colorMap;  ///< \brief Colormap lookup texture sampled at binding 2.
 
 protected:

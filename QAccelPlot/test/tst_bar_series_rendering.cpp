@@ -433,6 +433,10 @@ private slots:
     void hoverColorWinsOverOverColor();
     void logScaleComparesValuesBeforeTheLogarithm();
     void doubleValuesPastTheBoundsInsideAWideSpread();
+    void thresholdsInsideTheRangeTakeOverAndUnder();
+    void thresholdsStayPutWhenTheRangeMoves();
+    void thresholdsIgnoreReversal();
+    void doubleValuesPastTheThresholdsInsideAWideSpread();
 };
 
 void BarSeriesRenderingTest::verticalBarsSpanFromBaselineToValue()
@@ -1062,6 +1066,78 @@ void BarSeriesRenderingTest::doubleValuesPastTheBoundsInsideAWideSpread()
     scene.colormap()->setRange(1e6, 1e6 + 1.0);
     scene.colormap()->extremes()->setOverColor(kOver);
     scene.colormap()->extremes()->setUnderColor(kUnder);
+    scene.verifyBars({kUnder, kUnder, Qt::red, kOver});
+}
+
+void BarSeriesRenderingTest::thresholdsInsideTheRangeTakeOverAndUnder()
+{
+    auto scene = ExtremesScene{{1.0, 2.0, 8.0, 9.0}};
+    if (scene.isSoftware()) {
+        QSKIP("Custom materials require a hardware scene graph backend");
+    }
+    QVERIFY2(scene.failure().isEmpty(), qPrintable(scene.failure()));
+    auto* extremes = scene.colormap()->extremes();
+    extremes->setUnderColor(kUnder);
+    extremes->setUnderThreshold(2.0);
+    extremes->setOverColor(kOver);
+    extremes->setOverThreshold(8.0);
+    // Inside the range 0..10, the bars at the thresholds keep the ramp.
+    scene.verifyBars({kUnder, QColor{51, 0, 204}, QColor{204, 0, 51}, kOver});
+
+    scene.setValues({1.0, 2.0, 8.0, 9.0}, true);
+    scene.verifyBars({kUnder, QColor{51, 0, 204}, QColor{204, 0, 51}, kOver});
+}
+
+void BarSeriesRenderingTest::thresholdsStayPutWhenTheRangeMoves()
+{
+    auto scene = ExtremesScene{{1.0, 2.0, 8.0, 9.0}};
+    if (scene.isSoftware()) {
+        QSKIP("Custom materials require a hardware scene graph backend");
+    }
+    QVERIFY2(scene.failure().isEmpty(), qPrintable(scene.failure()));
+    auto* extremes = scene.colormap()->extremes();
+    extremes->setUnderColor(kUnder);
+    extremes->setUnderThreshold(2.0);
+    extremes->setOverColor(kOver);
+    extremes->setOverThreshold(8.0);
+    scene.colormap()->setRange(0.0, 20.0);
+    scene.verifyBars({kUnder, QColor{25, 0, 230}, QColor{102, 0, 153}, kOver});
+}
+
+void BarSeriesRenderingTest::thresholdsIgnoreReversal()
+{
+    auto scene = ExtremesScene{{1.0, 5.0, 9.0}};
+    if (scene.isSoftware()) {
+        QSKIP("Custom materials require a hardware scene graph backend");
+    }
+    QVERIFY2(scene.failure().isEmpty(), qPrintable(scene.failure()));
+    scene.colormap()->setRange(10.0, 0.0);
+    scene.colormap()->setReversed(true);
+    auto* extremes = scene.colormap()->extremes();
+    extremes->setUnderColor(kUnder);
+    extremes->setUnderThreshold(2.0);
+    extremes->setOverColor(kOver);
+    extremes->setOverThreshold(8.0);
+    scene.verifyBars({kUnder, QColor{128, 0, 128}, kOver});
+}
+
+void BarSeriesRenderingTest::doubleValuesPastTheThresholdsInsideAWideSpread()
+{
+    // Bars spread over 0..1e6 + 1.25 with an unset range and the thresholds 1e6 and 1e6 + 1. The
+    // second and fourth bars lie 0.25 past them, a few float steps at 1e6: bars upload floats
+    // relative to the first bar.
+    auto scene = ExtremesScene{{0.0, 1e6 - 0.25, 1e6, 1e6 + 1.25}};
+    if (scene.isSoftware()) {
+        QSKIP("Custom materials require a hardware scene graph backend");
+    }
+    QVERIFY2(scene.failure().isEmpty(), qPrintable(scene.failure()));
+    scene.colormap()->resetMin();
+    scene.colormap()->resetMax();
+    auto* extremes = scene.colormap()->extremes();
+    extremes->setUnderColor(kUnder);
+    extremes->setUnderThreshold(1e6);
+    extremes->setOverColor(kOver);
+    extremes->setOverThreshold(1e6 + 1.0);
     scene.verifyBars({kUnder, kUnder, Qt::red, kOver});
 }
 

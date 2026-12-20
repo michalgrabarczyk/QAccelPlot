@@ -18,6 +18,7 @@
 #include <QtTest/QtTest>
 
 #include <atomic>
+#include <initializer_list>
 #include <limits>
 #include <memory>
 #include <vector>
@@ -183,6 +184,23 @@ private:
     static inline QtMessageHandler previousHandler_{nullptr};
 };
 
+// Returns an empty string when the cells of a one-row grid over x 2..8 show the expected colors,
+// otherwise the first mismatch.
+QString cellRowMismatch(SceneWindow& scene, const std::initializer_list<QColor> expected, const int tolerance = 30)
+{
+    const auto image = scene.grab();
+    auto cell = 0;
+    const auto columns = static_cast<double>(expected.size());
+    for (const auto& color : expected) {
+        const auto pixel = image.pixelColor(scene.pixel(2.0 + 6.0 * (cell + 0.5) / columns, 5.0));
+        if (!isColor(pixel, color, tolerance)) {
+            return QStringLiteral("cell %1: %2, expected %3").arg(cell).arg(pixel.name(), color.name());
+        }
+        ++cell;
+    }
+    return {};
+}
+
 } // namespace
 
 class HeatmapSeriesRenderingTest : public QObject {
@@ -214,6 +232,17 @@ private slots:
     void resetOverColorRestoresClamping();
     void doubleValuesJustPastTheBoundsInsideAWideSpread();
     void logScaleDoubleValuesJustPastTheBoundsInsideAWideSpread();
+    void thresholdsInsideTheRangeTakeOverAndUnder_data();
+    void thresholdsInsideTheRangeTakeOverAndUnder();
+    void thresholdsReplaceTheBounds();
+    void thresholdsStayPutWhenTheRangeMoves();
+    void thresholdsIgnoreReversal_data();
+    void thresholdsIgnoreReversal();
+    void thresholdWithoutItsColorKeepsTheRamp();
+    void overlappingThresholdsTakeUnder();
+    void logScaleThresholdsCompareValues();
+    void logScaleThresholdsAtOrBelowZero();
+    void doubleValuesJustPastTheThresholdsInsideAWideSpread();
     void newValuesAndEdgesRedrawTheGrid();
     void linearCellsOnLogAxes();
     void linearCellsClipAtZeroOnLogAxis();
@@ -584,6 +613,174 @@ void HeatmapSeriesRenderingTest::logScaleDoubleValuesJustPastTheBoundsInsideAWid
         QVERIFY2(isColor(pixel, color, 20), qPrintable(QStringLiteral("cell %1: %2, expected %3").arg(cell).arg(pixel.name(), color.name())));
         ++cell;
     }
+}
+
+void HeatmapSeriesRenderingTest::thresholdsInsideTheRangeTakeOverAndUnder_data()
+{
+    QTest::addColumn<bool>("doubles");
+    QTest::newRow("float") << false;
+    QTest::newRow("double") << true;
+}
+
+void HeatmapSeriesRenderingTest::thresholdsInsideTheRangeTakeOverAndUnder()
+{
+    QFETCH(const bool, doubles);
+    auto* heatmap = scene_->heatmap();
+    auto* extremes = heatmap->colormap()->extremes();
+    extremes->setUnderColor(Qt::green);
+    extremes->setUnderThreshold(0.5);
+    extremes->setOverColor(Qt::yellow);
+    extremes->setOverThreshold(1.5);
+    // Inside the range 0..2, the values at the thresholds keep the ramp.
+    if (doubles) {
+        heatmap->setValues({-1.0, 0.25, 0.5, 1.5, 1.75, 3.0}, 6, 1);
+    } else {
+        heatmap->setValuesF({-1.0f, 0.25f, 0.5f, 1.5f, 1.75f, 3.0f}, 6, 1);
+    }
+    const auto mismatch = cellRowMismatch(*scene_, {Qt::green, Qt::green, rampColor(0.25), rampColor(0.75), Qt::yellow, Qt::yellow});
+    QVERIFY2(mismatch.isEmpty(), qPrintable(mismatch));
+}
+
+void HeatmapSeriesRenderingTest::thresholdsReplaceTheBounds()
+{
+    // Past the bounds 0 and 2 but not past the thresholds, values clamp to the ramp ends.
+    auto* heatmap = scene_->heatmap();
+    auto* extremes = heatmap->colormap()->extremes();
+    extremes->setUnderColor(Qt::green);
+    extremes->setUnderThreshold(-1.0);
+    extremes->setOverColor(Qt::yellow);
+    extremes->setOverThreshold(3.0);
+    heatmap->setValues({-2.0, -0.5, 0.0, 2.0, 2.5, 4.0}, 6, 1);
+    const auto mismatch = cellRowMismatch(*scene_, {Qt::green, Qt::red, Qt::red, Qt::blue, Qt::blue, Qt::yellow});
+    QVERIFY2(mismatch.isEmpty(), qPrintable(mismatch));
+}
+
+void HeatmapSeriesRenderingTest::thresholdsStayPutWhenTheRangeMoves()
+{
+    auto* heatmap = scene_->heatmap();
+    auto* colormap = heatmap->colormap();
+    colormap->extremes()->setUnderColor(Qt::green);
+    colormap->extremes()->setUnderThreshold(0.5);
+    colormap->extremes()->setOverColor(Qt::yellow);
+    colormap->extremes()->setOverThreshold(1.5);
+    heatmap->setValues({0.25, 1.0, 1.75}, 3, 1);
+    auto mismatch = cellRowMismatch(*scene_, {Qt::green, rampColor(0.5), Qt::yellow});
+    QVERIFY2(mismatch.isEmpty(), qPrintable(mismatch));
+
+    // As a color bar drag sets it: 1.75 now lies well inside the range but still past the threshold.
+    colormap->setRange(0.0, 4.0);
+    mismatch = cellRowMismatch(*scene_, {Qt::green, rampColor(0.25), Qt::yellow});
+    QVERIFY2(mismatch.isEmpty(), qPrintable(mismatch));
+}
+
+void HeatmapSeriesRenderingTest::thresholdsIgnoreReversal_data()
+{
+    QTest::addColumn<bool>("reversedRange");
+    QTest::addColumn<bool>("reversedRamp");
+    QTest::newRow("reversed range") << true << false;
+    QTest::newRow("reversed ramp") << false << true;
+    QTest::newRow("both") << true << true;
+}
+
+void HeatmapSeriesRenderingTest::thresholdsIgnoreReversal()
+{
+    QFETCH(const bool, reversedRange);
+    QFETCH(const bool, reversedRamp);
+    auto* heatmap = scene_->heatmap();
+    auto* colormap = heatmap->colormap();
+    if (reversedRange) {
+        colormap->setRange(2.0, 0.0);
+    }
+    colormap->setReversed(reversedRamp);
+    colormap->extremes()->setUnderColor(Qt::green);
+    colormap->extremes()->setUnderThreshold(0.5);
+    colormap->extremes()->setOverColor(Qt::yellow);
+    colormap->extremes()->setOverThreshold(1.5);
+    // Numerically below 0.5 takes under and above 1.5 over; 1 sits mid-ramp either way.
+    heatmap->setValues({0.25, 1.0, 1.75}, 3, 1);
+    const auto mismatch = cellRowMismatch(*scene_, {Qt::green, rampColor(0.5), Qt::yellow});
+    QVERIFY2(mismatch.isEmpty(), qPrintable(mismatch));
+}
+
+void HeatmapSeriesRenderingTest::thresholdWithoutItsColorKeepsTheRamp()
+{
+    auto* heatmap = scene_->heatmap();
+    auto* extremes = heatmap->colormap()->extremes();
+    extremes->setOverThreshold(1.5);
+    extremes->setUnderColor(Qt::green);
+    extremes->setUnderThreshold(0.5);
+    heatmap->setValues({0.25, 1.75, 3.0}, 3, 1);
+    const auto mismatch = cellRowMismatch(*scene_, {Qt::green, rampColor(0.875), Qt::blue});
+    QVERIFY2(mismatch.isEmpty(), qPrintable(mismatch));
+}
+
+void HeatmapSeriesRenderingTest::overlappingThresholdsTakeUnder()
+{
+    // 1 lies both below the under threshold and above the over threshold.
+    auto* heatmap = scene_->heatmap();
+    auto* extremes = heatmap->colormap()->extremes();
+    extremes->setUnderColor(Qt::green);
+    extremes->setUnderThreshold(1.5);
+    extremes->setOverColor(Qt::yellow);
+    extremes->setOverThreshold(0.5);
+    heatmap->setValues({0.25, 1.0, 1.75}, 3, 1);
+    const auto mismatch = cellRowMismatch(*scene_, {Qt::green, Qt::green, Qt::yellow});
+    QVERIFY2(mismatch.isEmpty(), qPrintable(mismatch));
+}
+
+void HeatmapSeriesRenderingTest::logScaleThresholdsCompareValues()
+{
+    auto* heatmap = scene_->heatmap();
+    auto* colormap = heatmap->colormap();
+    colormap->setRange(1.0, 100.0);
+    colormap->setLogScale(true);
+    colormap->extremes()->setInvalidColor(Qt::magenta);
+    colormap->extremes()->setUnderColor(Qt::green);
+    colormap->extremes()->setUnderThreshold(2.0);
+    colormap->extremes()->setOverColor(Qt::yellow);
+    colormap->extremes()->setOverThreshold(50.0);
+    // 0 stays unmappable; 2 sits at log10(2) / 2 on the ramp.
+    heatmap->setValues({0.0, 0.5, 1.5, 2.0, 10.0, 60.0}, 6, 1);
+    const auto mismatch = cellRowMismatch(*scene_, {Qt::magenta, Qt::green, Qt::green, rampColor(0.1505), rampColor(0.5), Qt::yellow});
+    QVERIFY2(mismatch.isEmpty(), qPrintable(mismatch));
+}
+
+void HeatmapSeriesRenderingTest::logScaleThresholdsAtOrBelowZero()
+{
+    auto* heatmap = scene_->heatmap();
+    auto* colormap = heatmap->colormap();
+    colormap->setRange(1.0, 100.0);
+    colormap->setLogScale(true);
+    colormap->extremes()->setInvalidColor(Qt::magenta);
+    colormap->extremes()->setUnderColor(Qt::green);
+    colormap->extremes()->setOverColor(Qt::yellow);
+    // No mappable value lies below -1, so 0.5 clamps to the ramp start.
+    colormap->extremes()->setUnderThreshold(-1.0);
+    heatmap->setValues({0.0, 0.5, 10.0, 1000.0}, 4, 1);
+    auto mismatch = cellRowMismatch(*scene_, {Qt::magenta, Qt::red, rampColor(0.5), Qt::yellow});
+    QVERIFY2(mismatch.isEmpty(), qPrintable(mismatch));
+
+    // Every mappable value lies above 0.
+    colormap->extremes()->setOverThreshold(0.0);
+    mismatch = cellRowMismatch(*scene_, {Qt::magenta, Qt::yellow, Qt::yellow, Qt::yellow});
+    QVERIFY2(mismatch.isEmpty(), qPrintable(mismatch));
+}
+
+void HeatmapSeriesRenderingTest::doubleValuesJustPastTheThresholdsInsideAWideSpread()
+{
+    // Six cells spread over 0..2e6, with an unset range and thresholds 4e-3 apart around 1e6. The
+    // second and fifth cells lie 1e-4 past them, far below the float spacing of 1e6.
+    auto* heatmap = scene_->heatmap();
+    auto* colormap = heatmap->colormap();
+    colormap->resetMin();
+    colormap->resetMax();
+    colormap->extremes()->setUnderColor(Qt::green);
+    colormap->extremes()->setUnderThreshold(1e6 + 0.001);
+    colormap->extremes()->setOverColor(Qt::yellow);
+    colormap->extremes()->setOverThreshold(1e6 + 0.005);
+    heatmap->setValues({0.0, 1e6 + 0.0009, 1e6 + 0.001, 1e6 + 0.005, 1e6 + 0.0051, 2e6}, 6, 1);
+    const auto mismatch = cellRowMismatch(*scene_, {Qt::green, Qt::green, rampColor(0.5), rampColor(0.5), Qt::yellow, Qt::yellow}, 20);
+    QVERIFY2(mismatch.isEmpty(), qPrintable(mismatch));
 }
 
 void HeatmapSeriesRenderingTest::newValuesAndEdgesRedrawTheGrid()

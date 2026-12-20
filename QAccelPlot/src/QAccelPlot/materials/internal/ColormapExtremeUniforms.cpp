@@ -6,7 +6,10 @@
 
 #include "QAccelPlot/effects/Colormap.hpp"
 #include "QAccelPlot/effects/ColormapExtremes.hpp"
+#include "QAccelPlot/internal/SplitPrecision.hpp"
 
+#include <cmath>
+#include <tuple>
 #include <utility>
 
 namespace QAccelPlot::Internal {
@@ -26,6 +29,26 @@ void writeColor(float (&uniform)[4], const QColor& color)
     uniform[3] = static_cast<float>(color.alphaF());
 }
 
+// Writes threshold as (high, low, 1, 0), or zeros while it is unset.
+void writeThreshold(float (&uniform)[4], const std::optional<QVector2D>& threshold)
+{
+    if (!threshold) {
+        return;
+    }
+    uniform[0] = threshold->x();
+    uniform[1] = threshold->y();
+    uniform[2] = 1.0f;
+}
+
+// Returns threshold less origin as split-precision uniform, or nothing while it is NaN.
+std::optional<QVector2D> thresholdUniform(const double threshold, const double origin)
+{
+    if (std::isnan(threshold)) {
+        return std::nullopt;
+    }
+    return splitPrecisionUniform(threshold - origin);
+}
+
 // Orders two colors that draw alike when both are invalid.
 int compareColors(const QColor& left, const QColor& right)
 {
@@ -37,29 +60,53 @@ int compareColors(const QColor& left, const QColor& right)
     return leftKey < rightKey ? -1 : 1;
 }
 
+// Orders two thresholds; unset ones draw alike.
+int compareThresholds(const std::optional<QVector2D>& left, const std::optional<QVector2D>& right)
+{
+    const auto key = [](const std::optional<QVector2D>& threshold) {
+        return threshold ? std::tuple{true, threshold->x(), threshold->y()} : std::tuple{false, 0.0f, 0.0f};
+    };
+    const auto leftKey = key(left);
+    const auto rightKey = key(right);
+    if (leftKey == rightKey) {
+        return 0;
+    }
+    return leftKey < rightKey ? -1 : 1;
+}
+
 } // namespace
 
-ColormapExtremeColors colormapExtremeColors(const Colormap* colormap)
+ColormapExtremeSettings colormapExtremeSettings(const Colormap* colormap, const double origin)
 {
     if (colormap == nullptr) {
         return {};
     }
     const auto* extremes = colormap->extremes();
-    return {extremes->invalidColor(), extremes->underColor(), extremes->overColor()};
+    return {extremes->invalidColor(), extremes->underColor(), extremes->overColor(), thresholdUniform(extremes->underThreshold(), origin),
+        thresholdUniform(extremes->overThreshold(), origin)};
 }
 
-ColormapExtremeUniforms colormapExtremeUniforms(const ColormapExtremeColors& colors)
+ColormapExtremeUniforms colormapExtremeUniforms(const ColormapExtremeSettings& settings)
 {
     auto uniforms = ColormapExtremeUniforms{};
-    writeColor(uniforms.invalidColor, colors.invalid);
-    writeColor(uniforms.underColor, colors.under);
-    writeColor(uniforms.overColor, colors.over);
+    writeColor(uniforms.invalidColor, settings.invalidColor);
+    writeColor(uniforms.underColor, settings.underColor);
+    writeColor(uniforms.overColor, settings.overColor);
+    writeThreshold(uniforms.underThreshold, settings.underThreshold);
+    writeThreshold(uniforms.overThreshold, settings.overThreshold);
     return uniforms;
 }
 
-int compareColormapExtremeColors(const ColormapExtremeColors& left, const ColormapExtremeColors& right)
+int compareColormapExtremeSettings(const ColormapExtremeSettings& left, const ColormapExtremeSettings& right)
 {
-    for (const auto result : {compareColors(left.invalid, right.invalid), compareColors(left.under, right.under), compareColors(left.over, right.over)}) {
+    const auto results = {
+        compareColors(left.invalidColor, right.invalidColor),
+        compareColors(left.underColor, right.underColor),
+        compareColors(left.overColor, right.overColor),
+        compareThresholds(left.underThreshold, right.underThreshold),
+        compareThresholds(left.overThreshold, right.overThreshold),
+    };
+    for (const auto result : results) {
         if (result != 0) {
             return result;
         }

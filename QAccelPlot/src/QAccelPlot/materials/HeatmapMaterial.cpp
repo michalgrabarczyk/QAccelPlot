@@ -32,10 +32,10 @@ struct HeatmapUbo {
     int columnMapping;                               // 128–131
     int rowMapping;                                  // 132–135
     Internal::SplitPrecisionUniforms splitPrecision; // 136–143
-    Internal::ColormapExtremeUniforms extremeColors; // 144–191
+    Internal::ColormapExtremeUniforms extremes;      // 144–223
 };
 
-static_assert(sizeof(HeatmapUbo) == 192);
+static_assert(sizeof(HeatmapUbo) == 224);
 
 template <typename T> int compareValues(const T left, const T right)
 {
@@ -85,7 +85,7 @@ public:
         ubo.columnMapping = material->columnMapping;
         ubo.rowMapping = material->rowMapping;
         ubo.splitPrecision = Internal::splitPrecisionUniforms(material->splitValues);
-        ubo.extremeColors = Internal::colormapExtremeUniforms(material->extremeColors);
+        ubo.extremes = Internal::colormapExtremeUniforms(material->extremes);
         std::memcpy(buffer->data(), &ubo, sizeof(ubo));
         return true;
     }
@@ -143,7 +143,7 @@ int HeatmapMaterial::compare(const QSGMaterial* other) const
         compareValues(columnMapping, material->columnMapping),
         compareValues(rowMapping, material->rowMapping),
         compareValues(splitValues, material->splitValues),
-        Internal::compareColormapExtremeColors(extremeColors, material->extremeColors),
+        Internal::compareColormapExtremeSettings(extremes, material->extremes),
         compareValues(textureKey(values), textureKey(material->values)),
         compareValues(colorMap.comparisonKey(), material->colorMap.comparisonKey()),
     };

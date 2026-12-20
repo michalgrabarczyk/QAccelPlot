@@ -29,6 +29,8 @@ layout(std140, binding = 0) uniform buf {
     vec4  invalidColor;
     vec4  underColor;
     vec4  overColor;
+    vec4  underThreshold;
+    vec4  overThreshold;
 } ubuf;
 
 void main()

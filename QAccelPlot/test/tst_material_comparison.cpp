@@ -271,10 +271,12 @@ void MaterialComparisonTest::pointCloudMaterialsCompareMarkerAndColorUniforms()
     QVERIFY(differsFrom([](PointCloudMaterial& m) { m.domainMax.setX(3.0f); }));
     QVERIFY(differsFrom([](PointCloudMaterial& m) { m.hoveredIndex = 2.0f; }));
     QVERIFY(differsFrom([](PointCloudMaterial& m) { m.hoverColor = Qt::yellow; }));
-    QVERIFY(differsFrom([](PointCloudMaterial& m) { m.extremeColors.invalid = Qt::magenta; }));
-    QVERIFY(differsFrom([](PointCloudMaterial& m) { m.extremeColors.invalid = Qt::transparent; }));
-    QVERIFY(differsFrom([](PointCloudMaterial& m) { m.extremeColors.under = Qt::blue; }));
-    QVERIFY(differsFrom([](PointCloudMaterial& m) { m.extremeColors.over = Qt::red; }));
+    QVERIFY(differsFrom([](PointCloudMaterial& m) { m.extremes.invalidColor = Qt::magenta; }));
+    QVERIFY(differsFrom([](PointCloudMaterial& m) { m.extremes.invalidColor = Qt::transparent; }));
+    QVERIFY(differsFrom([](PointCloudMaterial& m) { m.extremes.underColor = Qt::blue; }));
+    QVERIFY(differsFrom([](PointCloudMaterial& m) { m.extremes.overColor = Qt::red; }));
+    QVERIFY(differsFrom([](PointCloudMaterial& m) { m.extremes.underThreshold = QVector2D{1.0f, 0.0f}; }));
+    QVERIFY(differsFrom([](PointCloudMaterial& m) { m.extremes.overThreshold = QVector2D{1.0f, 1e-8f}; }));
 }
 
 void MaterialComparisonTest::pointCloudMaterialsCompareDataTextureIdentity()
@@ -315,19 +317,23 @@ void MaterialComparisonTest::barMaterialsCompareRectangleAndBarUniforms()
     QVERIFY(antialiased.compare(&left) == -left.compare(&antialiased));
 
     auto magentaInvalid = BarMaterial{};
-    magentaInvalid.extremeColors.invalid = Qt::magenta;
+    magentaInvalid.extremes.invalidColor = Qt::magenta;
     QVERIFY(left.compare(&magentaInvalid) != 0);
     QVERIFY(magentaInvalid.compare(&left) == -left.compare(&magentaInvalid));
     auto grayInvalid = BarMaterial{};
-    grayInvalid.extremeColors.invalid = Qt::gray;
+    grayInvalid.extremes.invalidColor = Qt::gray;
     QVERIFY(magentaInvalid.compare(&grayInvalid) != 0);
     auto redOver = BarMaterial{};
-    redOver.extremeColors.over = Qt::red;
+    redOver.extremes.overColor = Qt::red;
     QVERIFY(left.compare(&redOver) != 0);
     auto blueUnder = BarMaterial{};
-    blueUnder.extremeColors.under = Qt::blue;
+    blueUnder.extremes.underColor = Qt::blue;
     QVERIFY(left.compare(&blueUnder) != 0);
     QVERIFY(redOver.compare(&blueUnder) == -blueUnder.compare(&redOver));
+    auto overThreshold = BarMaterial{};
+    overThreshold.extremes.overThreshold = QVector2D{17.0f, 0.0f};
+    QVERIFY(left.compare(&overThreshold) != 0);
+    QVERIFY(overThreshold.compare(&left) == -left.compare(&overThreshold));
 }
 
 void MaterialComparisonTest::errorBarMaterialsCompareAntialiasing()

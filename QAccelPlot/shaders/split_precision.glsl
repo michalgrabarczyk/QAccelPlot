@@ -15,31 +15,39 @@ float splitPrecisionDifference(vec2 a, vec2 b, float one) {
     return difference;
 }
 
-// Returns the ramp position of value between minimum and maximum, as colormapPastBound() and
-// colormapRampPosition() give it. The sides come from exact split-precision differences, so a value
-// just past a bound lies past it. one is the uniform 1.0 of splitPrecisionDifference().
-float splitPrecisionPosition(vec2 value, vec2 minimum, vec2 maximum, float one) {
-    float range = splitPrecisionDifference(maximum, minimum, one);
-    float fromMinimum = splitPrecisionDifference(value, minimum, one);
-    float position;
-    if (colormapPastBound(fromMinimum, splitPrecisionDifference(value, maximum, one), range, position)) {
-        return position;
-    }
-    return colormapRampPosition(fromMinimum, range);
+// Sets position to kUnderPosition or kOverPosition and returns true when value takes underColor or
+// overColor, as colormapExtremePosition() decides from exact split-precision differences to the
+// bounds and the thresholds, so a value just past one lies past it. one is the uniform 1.0 of
+// splitPrecisionDifference().
+bool splitPrecisionExtremePosition(vec2 value, vec2 minimum, vec2 maximum, float one, out float position) {
+    return colormapExtremePosition(splitPrecisionDifference(value, minimum, one),
+                                   splitPrecisionDifference(value, maximum, one),
+                                   splitPrecisionDifference(maximum, minimum, one),
+                                   splitPrecisionDifference(value, ubuf.underThreshold.xy, one),
+                                   splitPrecisionDifference(value, ubuf.overThreshold.xy, one), position);
 }
 
-// Sets t to the logarithmic ramp position of value between minimum and maximum. The sides come
-// from exact split-precision differences, as in splitPrecisionPosition(); the position inside the
-// range uses the high parts only. Returns false, with t at 0, when value or a bound is at or below
-// zero, where the logarithm is undefined.
+// Returns the position of value between minimum and maximum: kUnderPosition or kOverPosition as
+// splitPrecisionExtremePosition() gives it, otherwise its ramp position from split-precision
+// differences.
+float splitPrecisionPosition(vec2 value, vec2 minimum, vec2 maximum, float one) {
+    float position;
+    if (splitPrecisionExtremePosition(value, minimum, maximum, one, position)) {
+        return position;
+    }
+    return colormapRampPosition(splitPrecisionDifference(value, minimum, one), splitPrecisionDifference(maximum, minimum, one));
+}
+
+// Sets t to the logarithmic position of value between minimum and maximum: kUnderPosition or
+// kOverPosition as splitPrecisionExtremePosition() gives it, otherwise its ramp position from the
+// high parts only. Returns false, with t at 0, when value or a bound is at or below zero, where the
+// logarithm is undefined.
 bool splitPrecisionLogPosition(vec2 value, vec2 minimum, vec2 maximum, float one, out float t) {
     t = 0.0;
     if (!(value.x > 0.0 && minimum.x > 0.0 && maximum.x > 0.0)) {
         return false;
     }
-    float fromMinimum = splitPrecisionDifference(value, minimum, one);
-    float fromMaximum = splitPrecisionDifference(value, maximum, one);
-    if (colormapPastBound(fromMinimum, fromMaximum, splitPrecisionDifference(maximum, minimum, one), t)) {
+    if (splitPrecisionExtremePosition(value, minimum, maximum, one, t)) {
         return true;
     }
     float lo = safeLog10(minimum.x);

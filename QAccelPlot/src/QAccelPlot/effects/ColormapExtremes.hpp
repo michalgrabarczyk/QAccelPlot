@@ -41,8 +41,10 @@ namespace QAccelPlot {
 ///
 /// \c Colormap::reversed flips only the ramp's colors and moves neither side. \c HeatmapSeries,
 /// \c PointCloud, and \c BarSeries honor these colors; a hover color still wins over them, and a
-/// translucent color blends with what lies underneath. \c GradientFill and \c GradientStroke ignore
-/// them, and a \c ColorBar doesn't show them.
+/// translucent color blends with what lies underneath. Heatmaps and point clouds compare double
+/// values with the bounds and thresholds exactly; bars compare them at float precision, see
+/// \c BarSeries. \c GradientFill and \c GradientStroke ignore these colors, and a \c ColorBar
+/// doesn't show them.
 ///
 /// \sa Colormap
 class ColormapExtremes : public QObject {

@@ -62,11 +62,11 @@ class HeatmapMaterial;
 ///
 /// \par Invalid cells
 /// Cells with a non-finite value, and cells with a value at or below zero under a log-scale colormap,
-/// take the colormap's \c ColormapExtremes::invalid color, and are transparent while it is unset.
-/// Areas outside the grid stay transparent either way. Cells past the value range take its
-/// \c ColormapExtremes::over or \c ColormapExtremes::under color, or the color at that end of the
-/// ramp while that is unset. Non-finite values do not count toward the value
-/// range. Under a log-scale colormap, neither do values at or below zero or subnormal values.
+/// take the colormap's \c ColormapExtremes::invalidColor, and are transparent while it is unset.
+/// Areas outside the grid stay transparent either way. Cells past the value range or a threshold
+/// take the colormap's \c Colormap::extremes colors, as \c ColormapExtremes describes. Non-finite
+/// values do not count toward the value range. Under a log-scale colormap, neither do values at
+/// or below zero or subnormal values.
 ///
 /// \par Logarithmic axes and spacing
 /// \c xSpacing and \c ySpacing space the cells evenly in data or in log10, independently of the

@@ -13,6 +13,7 @@
 #include "QAccelPlot/effects/Glow.hpp"
 #include "QAccelPlot/internal/Hover.hpp"
 #include "QAccelPlot/internal/MaxTextureSize.hpp"
+#include "QAccelPlot/internal/SplitPrecision.hpp"
 #include "QAccelPlot/materials/PointCloudMaterial.hpp"
 #include "QAccelPlot/materials/internal/ColormapExtremeUniforms.hpp"
 #include "QAccelPlot/materials/internal/DataTextureLayout.hpp"
@@ -20,7 +21,6 @@
 #include "QAccelPlot/series/internal/HoverIndexBudget.hpp"
 #include "QAccelPlot/series/internal/SeriesEffectList.hpp"
 #include "QAccelPlot/series/internal/SeriesSupport.hpp"
-#include "QAccelPlot/internal/SplitPrecision.hpp"
 #include "QAccelPlot/transitions/TransitionRunner.hpp"
 
 #include <QHoverEvent>
@@ -456,7 +456,7 @@ QSGNode* PointCloud::updatePaintNode(QSGNode* oldNode, [[maybe_unused]] UpdatePa
     material->logScaleY = yAxis()->logScale() ? 1.0f : 0.0f;
     material->useVertexColor = useValueColor ? 1.0f : 0.0f;
     material->valueLogScale = useValueColor && valueColormap->logScale() ? 1.0f : 0.0f;
-    material->extremeColors = Internal::colormapExtremeColors(useValueColor ? valueColormap : nullptr);
+    material->extremes = Internal::colormapExtremeSettings(useValueColor ? valueColormap : nullptr);
     material->markerSize = static_cast<float>(marker_->size());
     material->markerFilled = marker_->filled() ? 1.0f : 0.0f;
     material->markerStrokeWidth = static_cast<float>(marker_->strokeWidth());

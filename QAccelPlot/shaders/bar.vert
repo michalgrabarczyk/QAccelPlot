@@ -56,6 +56,8 @@ layout(std140, binding = 0) uniform buf {
     vec4 invalidColor;      // not premultiplied; alpha -1 while unset, see extremeColorIsSet()
     vec4 underColor;        // the same for sources past valueMin
     vec4 overColor;         // the same for sources past valueMax
+    vec4 underThreshold;    // (high, low, 1 while set, 0), shifted like valueMin; see extremeThresholdIsSet()
+    vec4 overThreshold;     // the same for the over threshold
 } ubuf;
 
 layout(binding = 1) uniform sampler2D dataSampler;
@@ -117,8 +119,8 @@ bool barColorValue(int index, out float value) {
     return true;
 }
 
-// Places bar `index` on the colormap: kPastMinimumPosition or kPastMaximumPosition past the value
-// range, otherwise its ramp position. Returns false when the colormap cannot map the source.
+// Places bar `index` on the colormap: kUnderPosition or kOverPosition when it takes the under or
+// over color, otherwise its ramp position. Returns false when the colormap cannot map the source.
 bool barColormapPosition(int index, out float position) {
     position = 0.0;
     float lo = ubuf.valueMin;
@@ -128,7 +130,9 @@ bool barColormapPosition(int index, out float position) {
     if ((logScale && (lo <= 0.0 || hi <= 0.0)) || !barColorValue(index, value)) {
         return false;
     }
-    if (colormapPastBound(value - lo, value - hi, hi - lo, position)) {
+    float fromUnderThreshold = (value - ubuf.underThreshold.x) - ubuf.underThreshold.y;
+    float fromOverThreshold = (value - ubuf.overThreshold.x) - ubuf.overThreshold.y;
+    if (colormapExtremePosition(value - lo, value - hi, hi - lo, fromUnderThreshold, fromOverThreshold, position)) {
         return true;
     }
     if (logScale) {
@@ -150,9 +154,9 @@ vec4 barFillColor(int index) {
         // Unmappable bars keep the rectangle color while the colormap has no invalid color.
         return extremeColorIsSet(ubuf.invalidColor) ? ubuf.invalidColor : rectFillColor(index, vertexColor);
     }
-    // Sources past the range take the under and over colors or the ramp ends.
+    // Sources past the range or a threshold take the under and over colors or the ramp.
     vec4 rampColor = textureLod(colorMapSampler, vec2(clamp(t, 0.0, 1.0), 0.5), 0.0);
-    return colormapPositionColor(t, rampColor, ubuf.underColor, ubuf.overColor);
+    return colormapPositionColor(t, rampColor);
 }
 
 void main() {

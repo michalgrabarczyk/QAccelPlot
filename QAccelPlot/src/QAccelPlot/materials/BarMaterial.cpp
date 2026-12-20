@@ -21,24 +21,24 @@ namespace {
 
 // Mirrors the std140 block in bar.vert: the rect.vert block followed by the bar geometry and colormap.
 struct BarUbo {
-    Internal::RectUbo rect;                          // 0–175
-    float barWidth;                                  // 176–179
-    float barOffset;                                 // 180–183
-    float baseline;                                  // 184–187
-    float horizontal;                                // 188–191
-    float ranged;                                    // 192–195
-    float colorSource;                               // 196–199
-    float valueMin;                                  // 200–203
-    float valueMax;                                  // 204–207
-    float valueOrigin;                               // 208–211
-    float valueLogScale;                             // 212–215
-    float padding[2];                                // 216–223
-    Internal::ItemOpacityUniforms itemOpacity;       // 224–751
-    Internal::GlowUniforms glow;                     // 752–783
-    Internal::ColormapExtremeUniforms extremeColors; // 784–831
+    Internal::RectUbo rect;                     // 0–175
+    float barWidth;                             // 176–179
+    float barOffset;                            // 180–183
+    float baseline;                             // 184–187
+    float horizontal;                           // 188–191
+    float ranged;                               // 192–195
+    float colorSource;                          // 196–199
+    float valueMin;                             // 200–203
+    float valueMax;                             // 204–207
+    float valueOrigin;                          // 208–211
+    float valueLogScale;                        // 212–215
+    float padding[2];                           // 216–223
+    Internal::ItemOpacityUniforms itemOpacity;  // 224–751
+    Internal::GlowUniforms glow;                // 752–783
+    Internal::ColormapExtremeUniforms extremes; // 784–863
 };
 
-static_assert(sizeof(BarUbo) == 832);
+static_assert(sizeof(BarUbo) == 864);
 
 class BarShader : public QSGMaterialShader {
 public:
@@ -70,7 +70,7 @@ public:
         ubo.valueLogScale = mat->valueLogScale;
         ubo.itemOpacity = Internal::itemOpacityUniforms(mat->itemFade, mat->itemTrail);
         ubo.glow = Internal::glowUniforms(mat->glow);
-        ubo.extremeColors = Internal::colormapExtremeUniforms(mat->extremeColors);
+        ubo.extremes = Internal::colormapExtremeUniforms(mat->extremes);
         memcpy(buf->data(), &ubo, sizeof(ubo));
         return true;
     }
@@ -116,9 +116,9 @@ int BarMaterial::compareExtra(const QSGMaterial* other) const
             return mine[i] < theirs[i] ? -1 : 1;
         }
     }
-    const auto extremeColorsResult = Internal::compareColormapExtremeColors(extremeColors, m->extremeColors);
-    if (extremeColorsResult != 0) {
-        return extremeColorsResult;
+    const auto extremesResult = Internal::compareColormapExtremeSettings(extremes, m->extremes);
+    if (extremesResult != 0) {
+        return extremesResult;
     }
     const auto colorMapKey = colorMap.comparisonKey();
     const auto otherColorMapKey = m->colorMap.comparisonKey();
