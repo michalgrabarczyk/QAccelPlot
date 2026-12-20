@@ -24,8 +24,8 @@ namespace {
 constexpr auto kNaN = std::numeric_limits<qreal>::quiet_NaN();
 constexpr auto kStopTrackerName = "_qaccelplot_stopTracker";
 
-// 32 control points sampled at even spacing from the matplotlib ramps of the same name. Linear
-// interpolation between them stays within about one CIELAB unit of the originals.
+// 32 control points sampled at even spacing from the reference ramps of the same name. Linear
+// interpolation between them stays within about one CIELAB unit of the references.
 using RampSamples = std::vector<const char*>;
 
 const RampSamples& rampFor(const Colormap::Preset preset)
