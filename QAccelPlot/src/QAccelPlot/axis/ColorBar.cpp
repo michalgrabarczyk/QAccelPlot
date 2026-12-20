@@ -219,6 +219,9 @@ qreal ColorBar::zoomScaleFactor() const
 
 void ColorBar::setZoomScaleFactor(const qreal factor)
 {
+    if (std::isnan(factor)) {
+        return;
+    }
     const auto clampedFactor = std::clamp(factor, 0.0, 1.0);
     if (nearlyEqual(zoomScaleFactor_, clampedFactor)) {
         return;
