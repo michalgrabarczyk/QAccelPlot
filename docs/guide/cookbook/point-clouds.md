@@ -101,9 +101,12 @@ colormap maps them at float precision.
 `dataValueMin` and `dataValueMax` expose the resolved bounds.
 
 Points whose value the colormap cannot map, a non-finite value or one at or
-below zero under `logScale`, use `color`. Set the colormap's `invalidColor`
-to draw them in that color instead, as every series sharing the colormap
-does; see [Show missing values](heatmaps.md#show-missing-values).
+below zero under `logScale`, use `color`. Set the colormap's
+`extremes.invalid` to draw them in that color instead, as every series sharing
+the colormap does; see [Show missing values](heatmaps.md#show-missing-values).
+Points past a fixed `min` or `max` take the ramp end, or the colormap's
+`extremes.under` and `extremes.over` colors; see
+[Highlight values past the range](heatmaps.md#highlight-values-past-the-range).
 
 ## Show a color bar
 

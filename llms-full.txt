@@ -2670,9 +2670,12 @@ colormap maps them at float precision.
 `dataValueMin` and `dataValueMax` expose the resolved bounds.
 
 Points whose value the colormap cannot map, a non-finite value or one at or
-below zero under `logScale`, use `color`. Set the colormap's `invalidColor`
-to draw them in that color instead, as every series sharing the colormap
-does; see [Show missing values](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/heatmaps/#show-missing-values).
+below zero under `logScale`, use `color`. Set the colormap's
+`extremes.invalid` to draw them in that color instead, as every series sharing
+the colormap does; see [Show missing values](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/heatmaps/#show-missing-values).
+Points past a fixed `min` or `max` take the ramp end, or the colormap's
+`extremes.under` and `extremes.over` colors; see
+[Highlight values past the range](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/heatmaps/#highlight-values-past-the-range).
 
 ## Show a color bar
 
@@ -2944,17 +2947,58 @@ presets, `reversed`, custom `stops`, fixed or data-resolved `min` and `max`,
 and `logScale`. `dataValueMin` and `dataValueMax` expose the resolved
 range. Nothing is drawn while `colormap` is null.
 
+### Highlight values past the range
+
+A value past `max` or `min` takes the color at the nearer end of the ramp, so
+it looks like an ordinary value. To make such values stand out, fix the bound
+and give the colormap's `extremes` an `over` or `under` color, like
+matplotlib's over and under colors. This marks the clipped pixels of a
+microscope image:
+
+```qml
+QAccelPlot.HeatmapSeries {
+    colormap: QAccelPlot.Colormap {
+        preset: QAccelPlot.Colormap.Grayscale
+        min: 200
+        max: 3900
+        extremes { over: "red"; under: "blue" }
+    }
+}
+```
+
+- `over` colors values past `max` and `under` values past `min`. A value
+  exactly at a bound takes the ramp color.
+- Each color is independent: with only `over` set, values past `min` still
+  take the ramp end.
+- An unset bound resolves from the data, so no value lies past it and its
+  color never shows. A fixed `max` alone makes `over` work while `under`
+  never shows.
+- The colors follow the bounds as named: with `min` above `max`, values past
+  `max` still take `over`. `reversed` flips only the ramp's colors and leaves
+  them on the same values.
+- Under `logScale`, `under` covers values between zero and `min`; values at or
+  below zero can't be mapped and take `invalid`, see below.
+- A translucent color blends with what lies under the heatmap.
+- Assigning `undefined` to a color unsets it; it reads back as an invalid color
+  while unset.
+- Every series that shares the colormap uses these colors:
+  [point clouds](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/point-clouds/#color-points-by-value) and
+  [bar series](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/bar-charts/#color-bars-by-value) too, where `hoverColor`
+  still marks the hovered point or bar. `GradientFill` and `GradientStroke`
+  use only the ramp and ignore them, and a `ColorBar` doesn't show them.
+
 ### Show missing values
 
 A colormap cannot map a non-finite value, such as `NaN` for a failed
 measurement, nor, under `logScale`, a value at or below zero. Such cells are
 transparent, so they look like the plot area around the grid. Set the
-colormap's `invalidColor` to draw them in a color of their own:
+colormap's `extremes.invalid` to draw them in a color of their own, like
+matplotlib's bad color:
 
 ```qml
 QAccelPlot.HeatmapSeries {
     colormap: QAccelPlot.Colormap {
-        invalidColor: "magenta"
+        extremes.invalid: "magenta"
     }
 }
 ```
@@ -2962,7 +3006,7 @@ QAccelPlot.HeatmapSeries {
 - A translucent color blends with what lies under the heatmap.
 - Assigning `undefined` makes these cells transparent again.
 - Every series that shares the colormap draws its unmappable values in
-  `invalidColor`: [point clouds](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/point-clouds/#color-points-by-value) and
+  `extremes.invalid`: [point clouds](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/point-clouds/#color-points-by-value) and
   [bar series](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/bar-charts/#color-bars-by-value) too, in place of their own
   colors.
 - Pixels outside the grid stay transparent.
@@ -3249,12 +3293,14 @@ QAccelPlot.BarSeries {
 - `min` and `max` work as for [point clouds](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/point-clouds/#color-points-by-value).
   An unset bound resolves from the data, and ranged bars contribute both edges.
   `dataValueMin` and `dataValueMax` expose the resolved range.
-- Values outside the range take the color at its nearer end.
+- Values outside the range take the color at its nearer end, or the
+  colormap's `extremes.over` and `extremes.under` colors; see
+  [Highlight values past the range](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/heatmaps/#highlight-values-past-the-range).
 - `barOffset` does not move a bar's position on the colormap.
 - A bar whose color source the colormap cannot map, a non-finite value or,
   under `logScale: true`, one at or below zero, keeps `color` or its category
   color and doesn't count toward an unset bound. Set the colormap's
-  `invalidColor` to draw such bars in that color instead; see
+  `extremes.invalid` to draw such bars in that color instead; see
   [Show missing values](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/heatmaps/#show-missing-values).
 - A [`ColorBar`](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/point-clouds/#show-a-color-bar) keys the series. To key a
   heatmap with a histogram of its values instead, see
