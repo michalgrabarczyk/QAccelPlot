@@ -91,10 +91,10 @@ ColumnLayout {
                 min: root.highlightClipping ? root.detectorFloor : 0
                 max: root.highlightClipping ? root.saturationLevel : 20
                 extremes {
-                    under: root.highlightClipping ? root.belowFloorColor : undefined
-                    over: root.highlightClipping ? root.saturatedColor : undefined
+                    underColor: root.highlightClipping ? root.belowFloorColor : undefined
+                    overColor: root.highlightClipping ? root.saturatedColor : undefined
                     // Failed pixels are NaN: show them in magenta, not as holes in the scan.
-                    invalid: root.failedColor
+                    invalidColor: root.failedColor
                 }
             }
         }

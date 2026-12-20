@@ -96,9 +96,11 @@ Colormap::Colormap(QObject* parent)
     , extremes_(new ColormapExtremes(this))
 {
     rebuildStops();
-    connect(extremes_, &ColormapExtremes::overChanged, this, &Colormap::colormapChanged);
-    connect(extremes_, &ColormapExtremes::underChanged, this, &Colormap::colormapChanged);
-    connect(extremes_, &ColormapExtremes::invalidChanged, this, &Colormap::colormapChanged);
+    connect(extremes_, &ColormapExtremes::overColorChanged, this, &Colormap::colormapChanged);
+    connect(extremes_, &ColormapExtremes::overThresholdChanged, this, &Colormap::colormapChanged);
+    connect(extremes_, &ColormapExtremes::underColorChanged, this, &Colormap::colormapChanged);
+    connect(extremes_, &ColormapExtremes::underThresholdChanged, this, &Colormap::colormapChanged);
+    connect(extremes_, &ColormapExtremes::invalidColorChanged, this, &Colormap::colormapChanged);
 }
 
 Colormap::Preset Colormap::preset() const

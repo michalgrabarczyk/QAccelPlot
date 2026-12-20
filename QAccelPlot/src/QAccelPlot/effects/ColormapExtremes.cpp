@@ -4,62 +4,107 @@
 //
 #include "QAccelPlot/effects/ColormapExtremes.hpp"
 
+#include <cmath>
+#include <limits>
+
 namespace QAccelPlot {
+
+namespace {
+
+constexpr auto kNaN = std::numeric_limits<qreal>::quiet_NaN();
+
+} // namespace
 
 ColormapExtremes::ColormapExtremes(QObject* parent)
     : QObject(parent)
+    , overThreshold_(kNaN)
+    , underThreshold_(kNaN)
 {
 }
 
-QColor ColormapExtremes::over() const
+QColor ColormapExtremes::overColor() const
 {
-    return over_;
+    return overColor_;
 }
 
-void ColormapExtremes::setOver(const QColor& color)
+void ColormapExtremes::setOverColor(const QColor& color)
 {
-    if (assign(over_, color)) {
-        emit overChanged();
+    if (assign(overColor_, color)) {
+        emit overColorChanged();
     }
 }
 
-void ColormapExtremes::resetOver()
+void ColormapExtremes::resetOverColor()
 {
-    setOver(QColor{});
+    setOverColor(QColor{});
 }
 
-QColor ColormapExtremes::under() const
+qreal ColormapExtremes::overThreshold() const
 {
-    return under_;
+    return overThreshold_;
 }
 
-void ColormapExtremes::setUnder(const QColor& color)
+void ColormapExtremes::setOverThreshold(const qreal value)
 {
-    if (assign(under_, color)) {
-        emit underChanged();
+    if (assign(overThreshold_, value)) {
+        emit overThresholdChanged();
     }
 }
 
-void ColormapExtremes::resetUnder()
+void ColormapExtremes::resetOverThreshold()
 {
-    setUnder(QColor{});
+    setOverThreshold(kNaN);
 }
 
-QColor ColormapExtremes::invalid() const
+QColor ColormapExtremes::underColor() const
 {
-    return invalid_;
+    return underColor_;
 }
 
-void ColormapExtremes::setInvalid(const QColor& color)
+void ColormapExtremes::setUnderColor(const QColor& color)
 {
-    if (assign(invalid_, color)) {
-        emit invalidChanged();
+    if (assign(underColor_, color)) {
+        emit underColorChanged();
     }
 }
 
-void ColormapExtremes::resetInvalid()
+void ColormapExtremes::resetUnderColor()
 {
-    setInvalid(QColor{});
+    setUnderColor(QColor{});
+}
+
+qreal ColormapExtremes::underThreshold() const
+{
+    return underThreshold_;
+}
+
+void ColormapExtremes::setUnderThreshold(const qreal value)
+{
+    if (assign(underThreshold_, value)) {
+        emit underThresholdChanged();
+    }
+}
+
+void ColormapExtremes::resetUnderThreshold()
+{
+    setUnderThreshold(kNaN);
+}
+
+QColor ColormapExtremes::invalidColor() const
+{
+    return invalidColor_;
+}
+
+void ColormapExtremes::setInvalidColor(const QColor& color)
+{
+    if (assign(invalidColor_, color)) {
+        emit invalidColorChanged();
+    }
+}
+
+void ColormapExtremes::resetInvalidColor()
+{
+    setInvalidColor(QColor{});
 }
 
 bool ColormapExtremes::assign(QColor& stored, const QColor& color)
@@ -69,6 +114,16 @@ bool ColormapExtremes::assign(QColor& stored, const QColor& color)
         return false;
     }
     stored = unset ? QColor{} : color;
+    return true;
+}
+
+bool ColormapExtremes::assign(qreal& stored, const qreal value)
+{
+    const auto unset = std::isnan(value);
+    if (unset ? std::isnan(stored) : stored == value) {
+        return false;
+    }
+    stored = value;
     return true;
 }
 

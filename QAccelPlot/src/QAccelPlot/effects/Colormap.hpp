@@ -60,10 +60,11 @@ class Colormap : public QObject, public QQmlParserStatus {
     ///
     /// Values at or below zero are unmapped. A \c ColorBar showing the colormap gets decade ticks.
     Q_PROPERTY(bool logScale READ logScale WRITE setLogScale NOTIFY colormapChanged)
-    /// \brief Colors that override the ramp: \c over for color values past \c max, \c under for those
-    /// past \c min, and \c invalid for those the colormap cannot map.
+    /// \brief Colors that override the ramp: \c overColor for color values past \c max or
+    /// \c overThreshold, \c underColor for those past \c min or \c underThreshold, and
+    /// \c invalidColor for those the colormap cannot map.
     ///
-    /// Each is unset by default. See \c ColormapExtremes for which value takes which color.
+    /// Each member is unset by default. See \c ColormapExtremes for which value takes which color.
     Q_PROPERTY(ColormapExtremes* extremes READ extremes CONSTANT)
 
 public:
@@ -119,7 +120,7 @@ public:
     /// \brief Sets log-scale placement to \a on.
     void setLogScale(bool on);
 
-    /// \brief Returns the colors that override the ramp, owned by this colormap.
+    /// \brief Returns the colors that override the ramp and their thresholds, owned by this colormap.
     ColormapExtremes* extremes() const;
 
     /// \brief Returns the resolved ramp stops, in position order and covering [0, 1].
@@ -128,7 +129,7 @@ public:
     const std::vector<GradientStopData>& resolvedStops() const;
 
 signals:
-    /// \brief Emitted when the ramp, its bounds, \c logScale, or an \c extremes color changes.
+    /// \brief Emitted when the ramp, its bounds, \c logScale, or a member of \c extremes changes.
     void colormapChanged();
 
 protected:

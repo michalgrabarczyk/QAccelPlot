@@ -137,9 +137,11 @@ void PropertyNotificationsTest::writeNotifiesOnceAndRoundTrips_data()
     row("ColorBar", "hoverEnabled", false);
 
     row("Colormap", "logScale", true);
-    row("ColormapExtremes", "over", QColor{Qt::red});
-    row("ColormapExtremes", "under", QColor{Qt::blue});
-    row("ColormapExtremes", "invalid", QColor{Qt::magenta});
+    row("ColormapExtremes", "overColor", QColor{Qt::red});
+    row("ColormapExtremes", "underColor", QColor{Qt::blue});
+    row("ColormapExtremes", "invalidColor", QColor{Qt::magenta});
+    row("ColormapExtremes", "overThreshold", 17.0);
+    row("ColormapExtremes", "underThreshold", 1.0);
 
     row("DataAnchor", "dataX1", 1.5);
     row("DataAnchor", "dataY1", 2.5);

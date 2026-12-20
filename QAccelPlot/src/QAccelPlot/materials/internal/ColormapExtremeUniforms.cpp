@@ -45,7 +45,7 @@ ColormapExtremeColors colormapExtremeColors(const Colormap* colormap)
         return {};
     }
     const auto* extremes = colormap->extremes();
-    return {extremes->invalid(), extremes->under(), extremes->over()};
+    return {extremes->invalidColor(), extremes->underColor(), extremes->overColor()};
 }
 
 ColormapExtremeUniforms colormapExtremeUniforms(const ColormapExtremeColors& colors)

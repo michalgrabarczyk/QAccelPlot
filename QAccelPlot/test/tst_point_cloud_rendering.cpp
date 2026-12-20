@@ -371,7 +371,7 @@ void PointCloudRenderingTest::invalidColorDrawsUnmappableFloatAndDoubleValues()
 {
     grayscale_->setRange(1.0, 100.0);
     grayscale_->setLogScale(true);
-    grayscale_->extremes()->setInvalid(Qt::blue);
+    grayscale_->extremes()->setInvalidColor(Qt::blue);
     // Non-finite values, and under a log scale values at or below zero, cannot be mapped.
     const auto nanF = std::numeric_limits<float>::quiet_NaN();
     const auto infF = std::numeric_limits<float>::infinity();
@@ -390,14 +390,14 @@ void PointCloudRenderingTest::invalidColorDrawsUnmappableFloatAndDoubleValues()
     }
 
     // An unset invalid color leaves them in the uniform color.
-    grayscale_->extremes()->resetInvalid();
+    grayscale_->extremes()->resetInvalidColor();
     verifyRow({Qt::red, Qt::red, Qt::red, Qt::red, grayAt(0.5)});
 }
 
 void PointCloudRenderingTest::translucentInvalidColorBlends()
 {
     grayscale_->setRange(0.0, 1.0);
-    grayscale_->extremes()->setInvalid(QColor{0, 0, 255, 128});
+    grayscale_->extremes()->setInvalidColor(QColor{0, 0, 255, 128});
     cloud_->setData(pointRow(2), {std::numeric_limits<double>::quiet_NaN(), 1.0}, 2);
     // Half blue over the green background.
     verifyRow({QColor{0, 80, 128}, Qt::white});
@@ -406,7 +406,7 @@ void PointCloudRenderingTest::translucentInvalidColorBlends()
 void PointCloudRenderingTest::hoverColorWinsOverInvalidColor()
 {
     grayscale_->setRange(0.0, 1.0);
-    grayscale_->extremes()->setInvalid(Qt::blue);
+    grayscale_->extremes()->setInvalidColor(Qt::blue);
     const auto nan = std::numeric_limits<float>::quiet_NaN();
     cloud_->setDataF({1.0f, 5.0f, 2.0f, 5.0f, 3.0f, 5.0f}, {nan, nan, 1.0f}, 3);
     cloud_->setHoverColor(Qt::yellow);
@@ -419,8 +419,8 @@ void PointCloudRenderingTest::hoverColorWinsOverInvalidColor()
 void PointCloudRenderingTest::valuesPastTheBoundsTakeOverAndUnder()
 {
     grayscale_->setRange(0.0, 1.0);
-    grayscale_->extremes()->setOver(Qt::blue);
-    grayscale_->extremes()->setUnder(Qt::magenta);
+    grayscale_->extremes()->setOverColor(Qt::blue);
+    grayscale_->extremes()->setUnderColor(Qt::magenta);
     cloud_->setDataF({1.0f, 5.0f, 2.0f, 5.0f, 3.0f, 5.0f, 4.0f, 5.0f}, {-1.0f, 0.0f, 1.0f, 2.0f}, 4);
     verifyRow({Qt::magenta, Qt::black, Qt::white, Qt::blue});
     if (QTest::currentTestFailed()) {
@@ -435,8 +435,8 @@ void PointCloudRenderingTest::reversedValueRangeKeepsOverPastMax()
 {
     // -1 lies past max (0) and 2 past min (1).
     grayscale_->setRange(1.0, 0.0);
-    grayscale_->extremes()->setOver(Qt::blue);
-    grayscale_->extremes()->setUnder(Qt::magenta);
+    grayscale_->extremes()->setOverColor(Qt::blue);
+    grayscale_->extremes()->setUnderColor(Qt::magenta);
     cloud_->setData(pointRow(4), {-1.0, 0.0, 1.0, 2.0}, 4);
     verifyRow({Qt::blue, Qt::white, Qt::black, Qt::magenta});
 }
@@ -445,8 +445,8 @@ void PointCloudRenderingTest::reversedRampKeepsOverAndUnderOnTheSameValues()
 {
     grayscale_->setRange(0.0, 1.0);
     grayscale_->setReversed(true);
-    grayscale_->extremes()->setOver(Qt::blue);
-    grayscale_->extremes()->setUnder(Qt::magenta);
+    grayscale_->extremes()->setOverColor(Qt::blue);
+    grayscale_->extremes()->setUnderColor(Qt::magenta);
     cloud_->setData(pointRow(4), {-1.0, 0.0, 1.0, 2.0}, 4);
     verifyRow({Qt::magenta, Qt::white, Qt::black, Qt::blue});
 }
@@ -455,9 +455,9 @@ void PointCloudRenderingTest::logScaleTakesUnderBelowMinAndInvalidAtZero()
 {
     grayscale_->setRange(1.0, 100.0);
     grayscale_->setLogScale(true);
-    grayscale_->extremes()->setOver(Qt::blue);
-    grayscale_->extremes()->setUnder(Qt::magenta);
-    grayscale_->extremes()->setInvalid(Qt::yellow);
+    grayscale_->extremes()->setOverColor(Qt::blue);
+    grayscale_->extremes()->setUnderColor(Qt::magenta);
+    grayscale_->extremes()->setInvalidColor(Qt::yellow);
     cloud_->setDataF({1.0f, 5.0f, 2.0f, 5.0f, 3.0f, 5.0f, 4.0f, 5.0f}, {0.0f, 0.5f, 1000.0f, 10.0f}, 4);
     verifyRow({Qt::yellow, Qt::magenta, Qt::blue, grayAt(0.5)});
     if (QTest::currentTestFailed()) {
@@ -471,7 +471,7 @@ void PointCloudRenderingTest::logScaleTakesUnderBelowMinAndInvalidAtZero()
 void PointCloudRenderingTest::unsetUnderKeepsClampingBelowMin()
 {
     grayscale_->setRange(0.0, 1.0);
-    grayscale_->extremes()->setOver(Qt::blue);
+    grayscale_->extremes()->setOverColor(Qt::blue);
     cloud_->setData(pointRow(2), {-1.0, 2.0}, 2);
     verifyRow({Qt::black, Qt::blue});
 }
@@ -479,7 +479,7 @@ void PointCloudRenderingTest::unsetUnderKeepsClampingBelowMin()
 void PointCloudRenderingTest::translucentOverColorBlends()
 {
     grayscale_->setRange(0.0, 1.0);
-    grayscale_->extremes()->setOver(QColor{0, 0, 255, 128});
+    grayscale_->extremes()->setOverColor(QColor{0, 0, 255, 128});
     cloud_->setData(pointRow(2), {2.0, 1.0}, 2);
     // Half blue over the green background.
     verifyRow({QColor{0, 80, 128}, Qt::white});
@@ -488,21 +488,21 @@ void PointCloudRenderingTest::translucentOverColorBlends()
 void PointCloudRenderingTest::resetOverColorRestoresClamping()
 {
     grayscale_->setRange(0.0, 1.0);
-    grayscale_->extremes()->setOver(Qt::blue);
+    grayscale_->extremes()->setOverColor(Qt::blue);
     cloud_->setData(pointRow(2), {2.0, 0.0}, 2);
     verifyRow({Qt::blue, Qt::black});
     if (QTest::currentTestFailed()) {
         return;
     }
 
-    grayscale_->extremes()->resetOver();
+    grayscale_->extremes()->resetOverColor();
     verifyRow({Qt::white, Qt::black});
 }
 
 void PointCloudRenderingTest::hoverColorWinsOverOverColor()
 {
     grayscale_->setRange(0.0, 1.0);
-    grayscale_->extremes()->setOver(Qt::blue);
+    grayscale_->extremes()->setOverColor(Qt::blue);
     cloud_->setDataF({1.0f, 5.0f, 2.0f, 5.0f, 3.0f, 5.0f}, {2.0f, 2.0f, 1.0f}, 3);
     cloud_->setHoverColor(Qt::yellow);
     auto hover = QAccelPlotTest::hoverEvent(QEvent::HoverEnter, pixelAt(2.0, 5.0), pixelAt(2.0, 5.0));
@@ -516,8 +516,8 @@ void PointCloudRenderingTest::doubleValuesJustPastTheBoundsInsideAWideSpread()
     // Six points spread over 0..2e6, under a window of 4e-3 around 1e6. The second and fifth
     // points lie 1e-4 past the bounds, far below the float spacing of 1e6.
     grayscale_->setRange(1e6 + 0.001, 1e6 + 0.005);
-    grayscale_->extremes()->setOver(Qt::blue);
-    grayscale_->extremes()->setUnder(Qt::magenta);
+    grayscale_->extremes()->setOverColor(Qt::blue);
+    grayscale_->extremes()->setUnderColor(Qt::magenta);
     cloud_->setData(pointRow(6), {0.0, 1e6 + 0.0009, 1e6 + 0.001, 1e6 + 0.005, 1e6 + 0.0051, 2e6}, 6);
     verifyRow({Qt::magenta, Qt::magenta, Qt::black, Qt::white, Qt::blue, Qt::blue});
 }

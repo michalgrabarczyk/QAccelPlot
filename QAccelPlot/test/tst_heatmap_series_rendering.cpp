@@ -322,7 +322,7 @@ void HeatmapSeriesRenderingTest::invalidColorDrawsNonFiniteCells()
 {
     QFETCH(const bool, doubles);
     auto* heatmap = scene_->heatmap();
-    heatmap->colormap()->extremes()->setInvalid(Qt::green);
+    heatmap->colormap()->extremes()->setInvalidColor(Qt::green);
     // Row 0 (y 2..5) holds 0 and +Inf, row 1 (y 5..8) holds NaN and -Inf.
     const auto infinity = std::numeric_limits<double>::infinity();
     const auto nan = std::numeric_limits<double>::quiet_NaN();
@@ -352,7 +352,7 @@ void HeatmapSeriesRenderingTest::invalidColorDrawsNonPositiveCellsUnderLogScale(
     auto* colormap = heatmap->colormap();
     colormap->setRange(1.0, 2.0);
     colormap->setLogScale(true);
-    colormap->extremes()->setInvalid(Qt::green);
+    colormap->extremes()->setInvalidColor(Qt::green);
     // Row 0 (y 2..5) holds 0 and 2, row 1 (y 5..8) holds -1 and 0.5, below the range.
     if (doubles) {
         heatmap->setValues({0.0, 2.0, -1.0, 0.5}, 2, 2);
@@ -369,7 +369,7 @@ void HeatmapSeriesRenderingTest::invalidColorDrawsNonPositiveCellsUnderLogScale(
 
 void HeatmapSeriesRenderingTest::translucentInvalidColorBlends()
 {
-    scene_->heatmap()->colormap()->extremes()->setInvalid(QColor{0, 255, 0, 128});
+    scene_->heatmap()->colormap()->extremes()->setInvalidColor(QColor{0, 255, 0, 128});
     const auto image = scene_->grab();
     // Half green over the black plot area.
     QVERIFY(isColor(image.pixelColor(scene_->pixel(3.5, 6.5)), QColor{0, 128, 0}, 30));
@@ -378,11 +378,11 @@ void HeatmapSeriesRenderingTest::translucentInvalidColorBlends()
 void HeatmapSeriesRenderingTest::resetInvalidColorLeavesCellsTransparent()
 {
     auto* colormap = scene_->heatmap()->colormap();
-    colormap->extremes()->setInvalid(Qt::green);
+    colormap->extremes()->setInvalidColor(Qt::green);
     auto image = scene_->grab();
     QVERIFY(isColor(image.pixelColor(scene_->pixel(3.5, 6.5)), Qt::green));
 
-    colormap->extremes()->resetInvalid();
+    colormap->extremes()->resetInvalidColor();
     image = scene_->grab();
     QVERIFY(isColor(image.pixelColor(scene_->pixel(3.5, 6.5)), Qt::black));
     QVERIFY(isColor(image.pixelColor(scene_->pixel(6.5, 6.5)), Qt::blue));
@@ -391,7 +391,7 @@ void HeatmapSeriesRenderingTest::resetInvalidColorLeavesCellsTransparent()
 void HeatmapSeriesRenderingTest::invalidColorLeavesAreasOutsideTheGridTransparent()
 {
     auto* heatmap = scene_->heatmap();
-    heatmap->colormap()->extremes()->setInvalid(Qt::green);
+    heatmap->colormap()->extremes()->setInvalidColor(Qt::green);
     auto image = scene_->grab();
     QVERIFY(isColor(image.pixelColor(scene_->pixel(1.5, 3.5)), Qt::black));
     QVERIFY(isColor(image.pixelColor(scene_->pixel(8.5, 6.5)), Qt::black));
@@ -423,8 +423,8 @@ void HeatmapSeriesRenderingTest::valuesPastTheBoundsTakeOverAndUnder()
     QFETCH(const bool, doubles);
     auto* heatmap = scene_->heatmap();
     auto* extremes = heatmap->colormap()->extremes();
-    extremes->setOver(Qt::yellow);
-    extremes->setUnder(Qt::green);
+    extremes->setOverColor(Qt::yellow);
+    extremes->setUnderColor(Qt::green);
     // Row 0 (y 2..5) holds -1 and 3, past the range 0..2; row 1 (y 5..8) holds its bounds 0 and 2.
     if (doubles) {
         heatmap->setValues({-1.0, 3.0, 0.0, 2.0}, 2, 2);
@@ -451,8 +451,8 @@ void HeatmapSeriesRenderingTest::reversedValueRangeKeepsOverPastMax()
     auto* heatmap = scene_->heatmap();
     auto* colormap = heatmap->colormap();
     colormap->setRange(2.0, 0.0);
-    colormap->extremes()->setOver(Qt::yellow);
-    colormap->extremes()->setUnder(Qt::green);
+    colormap->extremes()->setOverColor(Qt::yellow);
+    colormap->extremes()->setUnderColor(Qt::green);
     // -1 lies past max (0), 3 past min (2); the bounds themselves take the ramp.
     if (doubles) {
         heatmap->setValues({-1.0, 3.0, 0.0, 2.0}, 2, 2);
@@ -471,8 +471,8 @@ void HeatmapSeriesRenderingTest::reversedRampKeepsOverAndUnderOnTheSameValues()
     auto* heatmap = scene_->heatmap();
     auto* colormap = heatmap->colormap();
     colormap->setReversed(true);
-    colormap->extremes()->setOver(Qt::yellow);
-    colormap->extremes()->setUnder(Qt::green);
+    colormap->extremes()->setOverColor(Qt::yellow);
+    colormap->extremes()->setUnderColor(Qt::green);
     heatmap->setValuesF({-1.0f, 3.0f, 0.0f, 2.0f}, 2, 2);
     const auto image = scene_->grab();
     QVERIFY(isColor(image.pixelColor(scene_->pixel(3.5, 3.5)), Qt::green));
@@ -495,9 +495,9 @@ void HeatmapSeriesRenderingTest::logScaleTakesUnderBelowMinAndInvalidAtZero()
     auto* colormap = heatmap->colormap();
     colormap->setRange(1.0, 2.0);
     colormap->setLogScale(true);
-    colormap->extremes()->setOver(Qt::yellow);
-    colormap->extremes()->setUnder(Qt::green);
-    colormap->extremes()->setInvalid(Qt::magenta);
+    colormap->extremes()->setOverColor(Qt::yellow);
+    colormap->extremes()->setUnderColor(Qt::green);
+    colormap->extremes()->setInvalidColor(Qt::magenta);
     // Row 0 (y 2..5) holds 0 and 0.5, row 1 (y 5..8) holds 4 and 1.
     if (doubles) {
         heatmap->setValues({0.0, 0.5, 4.0, 1.0}, 2, 2);
@@ -514,7 +514,7 @@ void HeatmapSeriesRenderingTest::logScaleTakesUnderBelowMinAndInvalidAtZero()
 void HeatmapSeriesRenderingTest::unsetUnderKeepsClampingBelowMin()
 {
     auto* heatmap = scene_->heatmap();
-    heatmap->colormap()->extremes()->setOver(Qt::yellow);
+    heatmap->colormap()->extremes()->setOverColor(Qt::yellow);
     heatmap->setValuesF({-1.0f, 3.0f, 0.0f, 2.0f}, 2, 2);
     const auto image = scene_->grab();
     QVERIFY(isColor(image.pixelColor(scene_->pixel(3.5, 3.5)), Qt::red));
@@ -524,7 +524,7 @@ void HeatmapSeriesRenderingTest::unsetUnderKeepsClampingBelowMin()
 void HeatmapSeriesRenderingTest::translucentOverColorBlends()
 {
     auto* heatmap = scene_->heatmap();
-    heatmap->colormap()->extremes()->setOver(QColor{255, 255, 0, 128});
+    heatmap->colormap()->extremes()->setOverColor(QColor{255, 255, 0, 128});
     heatmap->setValuesF({-1.0f, 3.0f, 0.0f, 2.0f}, 2, 2);
     const auto image = scene_->grab();
     // Half yellow over the black plot area.
@@ -535,12 +535,12 @@ void HeatmapSeriesRenderingTest::resetOverColorRestoresClamping()
 {
     auto* heatmap = scene_->heatmap();
     auto* extremes = heatmap->colormap()->extremes();
-    extremes->setOver(Qt::yellow);
+    extremes->setOverColor(Qt::yellow);
     heatmap->setValuesF({-1.0f, 3.0f, 0.0f, 2.0f}, 2, 2);
     auto image = scene_->grab();
     QVERIFY(isColor(image.pixelColor(scene_->pixel(6.5, 3.5)), Qt::yellow));
 
-    extremes->resetOver();
+    extremes->resetOverColor();
     image = scene_->grab();
     QVERIFY(isColor(image.pixelColor(scene_->pixel(6.5, 3.5)), Qt::blue));
 }
@@ -551,8 +551,8 @@ void HeatmapSeriesRenderingTest::doubleValuesJustPastTheBoundsInsideAWideSpread(
     // fifth cells lie 1e-4 past the bounds, far below the float spacing of 1e6.
     auto* heatmap = scene_->heatmap();
     auto* colormap = heatmap->colormap();
-    colormap->extremes()->setOver(Qt::yellow);
-    colormap->extremes()->setUnder(Qt::green);
+    colormap->extremes()->setOverColor(Qt::yellow);
+    colormap->extremes()->setUnderColor(Qt::green);
     heatmap->setValues({0.0, 1e6 + 0.0009, 1e6 + 0.001, 1e6 + 0.005, 1e6 + 0.0051, 2e6}, 6, 1);
     colormap->setRange(1e6 + 0.001, 1e6 + 0.005);
     const auto image = scene_->grab();
@@ -571,8 +571,8 @@ void HeatmapSeriesRenderingTest::logScaleDoubleValuesJustPastTheBoundsInsideAWid
     // cells lie 0.01 past the bounds, within the float spacing of the bounds.
     auto* heatmap = scene_->heatmap();
     auto* colormap = heatmap->colormap();
-    colormap->extremes()->setOver(Qt::yellow);
-    colormap->extremes()->setUnder(Qt::green);
+    colormap->extremes()->setOverColor(Qt::yellow);
+    colormap->extremes()->setUnderColor(Qt::green);
     heatmap->setValues({1.0, 1e6 - 0.01, 1e6, 2e6, 2e6 + 0.01, 4e6}, 6, 1);
     colormap->setRange(1e6, 2e6);
     colormap->setLogScale(true);

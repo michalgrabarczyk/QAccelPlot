@@ -126,9 +126,11 @@ void ResettablePropertiesTest::resetRestoresTheDefault_data()
     row("Category", "color", QColor{Qt::gray});
     row("Colormap", "min", 1.0);
     row("Colormap", "max", 5.0);
-    row("ColormapExtremes", "over", QColor{Qt::red});
-    row("ColormapExtremes", "under", QColor{Qt::blue});
-    row("ColormapExtremes", "invalid", QColor{Qt::magenta});
+    row("ColormapExtremes", "overColor", QColor{Qt::red});
+    row("ColormapExtremes", "underColor", QColor{Qt::blue});
+    row("ColormapExtremes", "invalidColor", QColor{Qt::magenta});
+    row("ColormapExtremes", "overThreshold", 17.0);
+    row("ColormapExtremes", "underThreshold", 1.0);
     row("Glow", "color", QColor{Qt::red});
     row("GradientFill", "valueMin", -2.0);
     row("GradientFill", "valueMax", 8.0);
@@ -365,9 +367,11 @@ void ResettablePropertiesTest::undefinedResetsFromQml()
             QAccelPlot.Colormap {
                 objectName: "colormap"
                 min: root.automatic ? undefined : 2
-                extremes.over: root.automatic ? undefined : "red"
-                extremes.under: root.automatic ? undefined : "blue"
-                extremes.invalid: root.automatic ? undefined : "magenta"
+                extremes.overColor: root.automatic ? undefined : "red"
+                extremes.underColor: root.automatic ? undefined : "blue"
+                extremes.invalidColor: root.automatic ? undefined : "magenta"
+                extremes.overThreshold: root.automatic ? undefined : 17
+                extremes.underThreshold: root.automatic ? undefined : 1
             }
             QAccelPlot.GradientFill {
                 objectName: "fill"
@@ -420,9 +424,11 @@ void ResettablePropertiesTest::undefinedResetsFromQml()
     QCOMPARE(band->edges()->color(), bandEdgeColor);
     QVERIFY(std::isnan(qobject_cast<Colormap*>(find("colormap"))->min()));
     const auto* extremes = qobject_cast<Colormap*>(find("colormap"))->extremes();
-    QVERIFY(!extremes->over().isValid());
-    QVERIFY(!extremes->under().isValid());
-    QVERIFY(!extremes->invalid().isValid());
+    QVERIFY(!extremes->overColor().isValid());
+    QVERIFY(!extremes->underColor().isValid());
+    QVERIFY(!extremes->invalidColor().isValid());
+    QVERIFY(std::isnan(extremes->overThreshold()));
+    QVERIFY(std::isnan(extremes->underThreshold()));
     QVERIFY(std::isnan(qobject_cast<GradientFill*>(find("fill"))->valueMin()));
     QVERIFY(std::isnan(qobject_cast<GradientFill*>(find("fill"))->baselineValue()));
     QVERIFY(!qobject_cast<Category*>(find("category"))->color().isValid());
