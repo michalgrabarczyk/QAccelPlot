@@ -6,9 +6,9 @@
 
 #include "QAccelPlot/Border.hpp"
 #include "QAccelPlot/Interaction.hpp"
+#include "QAccelPlot/axis/AxisLabel.hpp"
 #include "QAccelPlot/axis/AxisTicker.hpp"
 #include "QAccelPlot/axis/AxisTicks.hpp"
-#include "QAccelPlot/axis/TextLabel.hpp"
 #include "QAccelPlot/effects/GradientColorTypes.hpp"
 #include "QAccelPlot/series/ColormappedSeries.hpp"
 #include "QAccelPlot/theme/ColorPalette.hpp"
@@ -34,7 +34,7 @@ namespace QAccelPlot {
 /// changes. Nothing is drawn while the series has no colormap.
 ///
 /// A vertical bar has its minimum at the bottom, with ticks on the right and \c label beside them,
-/// reading top to bottom.
+/// reading top to bottom by default.
 /// A horizontal bar has its minimum on the left, with ticks and \c label below. Position the bar
 /// like any item, for example inside the plot area:
 ///
@@ -66,12 +66,16 @@ class ColorBar : public QQuickPaintedItem {
     Q_PROPERTY(ColormappedSeries* series READ series WRITE setSeries NOTIFY seriesChanged)
     /// \brief Direction of the ramp: \c Qt.Vertical or \c Qt.Horizontal. Default: \c Qt.Vertical.
     Q_PROPERTY(Qt::Orientation orientation READ orientation WRITE setOrientation NOTIFY orientationChanged)
-    /// \brief Axis label drawn beside the tick labels, e.g. <tt>label.text: "Intensity"</tt>. Negative padding counts
-    /// as 0.
+    /// \brief Axis label drawn beside the tick labels, e.g. <tt>label.text: "Intensity"</tt>.
+    ///
+    /// Placed as on \c Axis.label: \c alignment moves it along the strip, flush with the strip's ends (\c Axis.Start
+    /// is the bottom of a vertical bar and the left of a horizontal one), \c rotation defaults to 90 on a vertical bar
+    /// and 0 on a horizontal one, and \c offset shifts it after placement. \c padding is measured from the strip's
+    /// outer edge and may be negative. The label is clipped to the bar, which never grows to fit it.
     ///
     /// With a \c UnitTickLabelFormatter, the axis label includes the prefixed unit from \c label.unitText, such as
     /// "Intensity (mW)".
-    Q_PROPERTY(TextLabel* label READ label CONSTANT)
+    Q_PROPERTY(AxisLabel* label READ label CONSTANT)
     /// \brief Thickness in pixels of the color strip across the ramp direction. Default: 12.
     Q_PROPERTY(qreal barThickness READ barThickness WRITE setBarThickness NOTIFY barThicknessChanged)
     /// \brief Outline inside the strip's edges, e.g. <tt>border.width: 2</tt>. Default: \c Colors.dark.axisLine, width 1.
@@ -132,7 +136,7 @@ public:
     void setOrientation(Qt::Orientation orientation);
 
     /// \brief Returns the axis label settings. The object is owned by the bar.
-    TextLabel* label() const;
+    AxisLabel* label() const;
 
     /// \brief Returns the strip thickness in pixels.
     qreal barThickness() const;
@@ -246,7 +250,6 @@ private:
     struct Layout {
         QRectF strip;
         QRectF tickArea;
-        QRectF title;
         // Column that the tick marks and labels of a vertical bar may paint in.
         QRectF tickClip;
         qreal endInset{0.0};
@@ -269,9 +272,6 @@ private:
     qreal tickLabelThickness() const;
     // Thickness across the ramp of the strip, the outward ticks, and the tick labels.
     qreal tickLabelColumnEnd() const;
-    qreal titlePadding() const;
-    qreal titleThickness() const;
-    qreal titleOffset() const;
     void paintStrip(QPainter* painter) const;
     void paintTicks(QPainter* painter) const;
     void paintTitle(QPainter* painter) const;
@@ -280,7 +280,7 @@ private:
     QList<QMetaObject::Connection> seriesConnections_;
     QMetaObject::Connection colormapConnection_;
     Qt::Orientation orientation_{Qt::Vertical};
-    TextLabel* label_{new TextLabel{ColorPalette::dark().axisLine, 6.0, this}};
+    AxisLabel* label_{new AxisLabel{ColorPalette::dark().axisLine, 31.0, this}};
     qreal barThickness_{12.0};
     Border* border_{new Border{ColorPalette::dark().axisLine, 1.0, this}};
     qreal tickLabelWidth_{16.0};

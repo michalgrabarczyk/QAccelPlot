@@ -8,6 +8,7 @@
 #include "QAccelPlot/Range.hpp"
 #include "QAccelPlot/axis/Axis.hpp"
 #include "QAccelPlot/axis/AxisTickPainter.hpp"
+#include "QAccelPlot/axis/internal/AxisLabelLayout.hpp"
 #include "QAccelPlot/axis/internal/RangeGesture.hpp"
 #include "QAccelPlot/internal/Hover.hpp"
 
@@ -40,6 +41,12 @@ constexpr auto kSmallestPositiveFloat = static_cast<qreal>(std::numeric_limits<f
 // Narrowest range a gesture may produce, relative to its larger bound. Below it, single-precision
 // values no longer resolve into distinct colors.
 constexpr auto kMinRelativeSpan = qreal{1e-6};
+
+qreal defaultLabelRotation(const Qt::Orientation orientation)
+{
+    // A vertical bar's title reads top to bottom, like a right-side axis title.
+    return orientation == Qt::Vertical ? 90.0 : 0.0;
+}
 
 qreal rampPosition(const qreal value, const qreal minimum, const qreal maximum, const bool logScale)
 {
@@ -111,11 +118,17 @@ ColorBar::ColorBar(QQuickItem* parent)
     }
     connect(border_, &Border::colorChanged, this, [this]() { update(); });
     connect(border_, &Border::widthChanged, this, &ColorBar::invalidate);
-    connect(label_, &TextLabel::textChanged, this, &ColorBar::invalidate);
-    connect(label_, &TextLabel::fontChanged, this, &ColorBar::invalidate);
-    connect(label_, &TextLabel::paddingChanged, this, &ColorBar::invalidate);
-    connect(label_, &TextLabel::unitFormatChanged, this, &ColorBar::invalidate);
-    connect(label_, &TextLabel::colorChanged, this, [this]() { update(); });
+    label_->setDefaultRotation(defaultLabelRotation(orientation_));
+    // The label never changes the layout, so its changes only repaint.
+    const auto repaint = [this]() { update(); };
+    connect(label_, &AxisLabel::textChanged, this, repaint);
+    connect(label_, &AxisLabel::fontChanged, this, repaint);
+    connect(label_, &AxisLabel::colorChanged, this, repaint);
+    connect(label_, &AxisLabel::paddingChanged, this, repaint);
+    connect(label_, &AxisLabel::unitFormatChanged, this, repaint);
+    connect(label_, &AxisLabel::alignmentChanged, this, repaint);
+    connect(label_, &AxisLabel::rotationChanged, this, repaint);
+    connect(label_, &AxisLabel::offsetChanged, this, repaint);
     updateImplicitSize();
     invalidate();
 }
@@ -147,12 +160,13 @@ void ColorBar::setOrientation(const Qt::Orientation orientation)
         return;
     }
     orientation_ = orientation;
+    label_->setDefaultRotation(defaultLabelRotation(orientation_));
     emit orientationChanged();
     updateImplicitSize();
     invalidate();
 }
 
-TextLabel* ColorBar::label() const
+AxisLabel* ColorBar::label() const
 {
     return label_;
 }
@@ -538,13 +552,11 @@ ColorBar::Layout ColorBar::computeLayout() const
         const auto length = std::max(qreal{0.0}, height() - 2.0 * layout.endInset);
         layout.strip = QRectF{0.0, layout.endInset, barThickness_, length};
         layout.tickArea = QRectF{0.0, layout.endInset, width(), length};
-        layout.title = QRectF{titleOffset(), layout.endInset, titleThickness(), length};
         layout.tickClip = QRectF{0.0, 0.0, tickLabelColumnEnd(), height()};
     } else {
         const auto length = std::max(qreal{0.0}, width() - 2.0 * layout.endInset);
         layout.strip = QRectF{layout.endInset, 0.0, length, barThickness_};
         layout.tickArea = QRectF{layout.endInset, 0.0, length, height()};
-        layout.title = QRectF{layout.endInset, titleOffset(), length, titleThickness()};
     }
     return layout;
 }
@@ -571,21 +583,6 @@ qreal ColorBar::tickLabelThickness() const
 qreal ColorBar::tickLabelColumnEnd() const
 {
     return barThickness_ + ticker_->tickLengthOut() + ticker_->tickLabelPadding() + tickLabelThickness();
-}
-
-qreal ColorBar::titlePadding() const
-{
-    return std::max(qreal{0.0}, label_->padding());
-}
-
-qreal ColorBar::titleThickness() const
-{
-    return std::ceil(QFontMetricsF{label_->font()}.height());
-}
-
-qreal ColorBar::titleOffset() const
-{
-    return tickLabelColumnEnd() + titlePadding();
 }
 
 void ColorBar::paintStrip(QPainter* painter) const
@@ -649,18 +646,30 @@ void ColorBar::paintTitle(QPainter* painter) const
     if (text.isEmpty()) {
         return;
     }
-    const auto& title = layout_.title;
-    painter->save();
-    painter->setFont(label_->font());
-    painter->setPen(label_->color());
+    const auto font = label_->font();
+    const auto textSize = QFontMetricsF(font, painter->device()).size(0, text);
+    const auto& strip = layout_.strip;
+    auto params = Internal::AxisLabelLayoutParams{};
+    params.dataRect = strip;
     if (orientation_ == Qt::Vertical) {
-        // Reads top to bottom, like a right-side axis title.
-        painter->translate(title.center());
-        painter->rotate(90.0);
-        painter->drawText(QRectF{-title.height() / 2.0, -title.width() / 2.0, title.height(), title.width()}, Qt::AlignCenter, text);
+        params.baseline = strip.right();
+        params.outward = Qt::RightEdge;
     } else {
-        painter->drawText(title, Qt::AlignHCenter | Qt::AlignTop, text);
+        params.baseline = strip.bottom();
+        params.outward = Qt::BottomEdge;
     }
+    params.alongFraction = Internal::alignmentFraction(label_->alignment());
+    params.textSize = textSize;
+    params.rotation = label_->rotation();
+    params.padding = label_->padding();
+    params.offset = label_->offset();
+
+    painter->save();
+    painter->setFont(font);
+    painter->setPen(label_->color());
+    painter->translate(Internal::axisLabelCenter(params));
+    painter->rotate(params.rotation);
+    painter->drawText(QRectF{QPointF{-textSize.width() / 2.0, -textSize.height() / 2.0}, textSize}, Qt::AlignCenter, text);
     painter->restore();
 }
 

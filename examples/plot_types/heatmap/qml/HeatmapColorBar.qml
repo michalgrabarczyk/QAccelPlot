@@ -43,6 +43,7 @@ Item {
             interactions: QAccelPlot.Interaction.All
             label.text: overlay.barLabel
             label.color: colorPalette.axisLabel
+            label.padding: 45
             border.color: hovered ? colorPalette.hover : colorPalette.axisLine
             ticker.tickColor: colorPalette.tick
             ticker.tickLabelColor: colorPalette.axisTickLabel

@@ -5,6 +5,7 @@
 #include "HoverEvents.hpp"
 #include "QAccelPlot/Interaction.hpp"
 #include "QAccelPlot/axis/Axis.hpp"
+#include "QAccelPlot/axis/AxisLabel.hpp"
 #include "QAccelPlot/axis/AxisTickPainter.hpp"
 #include "QAccelPlot/axis/ColorBar.hpp"
 #include "QAccelPlot/effects/Colormap.hpp"
@@ -42,6 +43,8 @@ constexpr auto kStripCenter = 6;
 // Column right of a vertical strip that major ticks (4 px) cross and subticks (2 px) do not.
 constexpr auto kMajorTickColumn = 15;
 constexpr auto kGrayTolerance = 8;
+// Pixels between the edge of a title's text box and its outermost ink.
+constexpr auto kInkTolerance = 3;
 
 constexpr auto kWheelStep = 120;
 constexpr auto kTolerance = 1e-9;
@@ -183,6 +186,42 @@ struct Scene {
         }
         // Half a tick label is kept free at each end.
         return bar.height() - AxisTickPainter::tickLabelSize(QFontMetricsF{bar.ticker()->tickLabelFont()}, QStringLiteral("0")).height();
+    }
+};
+
+/// A scene whose only pure red pixels are the title's, so its ink can be found.
+struct TitleScene : Scene {
+    TitleScene(const Qt::Orientation orientation, const QSize& size)
+        : Scene{orientation, size}
+    {
+        bar.border()->setWidth(0.0);
+        bar.ticker()->setTickColor(Qt::black);
+        bar.ticker()->setTickLabelColor(Qt::black);
+        bar.label()->setColor(Qt::red);
+        bar.label()->setText(QStringLiteral("Value"));
+    }
+
+    /// Renders the scene and returns the bounding box of the title's ink, which is empty without a title.
+    QRect titleInk()
+    {
+        const auto image = render();
+        auto bounds = QRect{};
+        for (auto y = 0; y < image.height(); ++y) {
+            for (auto x = 0; x < image.width(); ++x) {
+                const auto color = image.pixelColor(x, y);
+                if (color.red() > 0 && color.green() == 0 && color.blue() == 0) {
+                    bounds |= QRect{x, y, 1, 1};
+                }
+            }
+        }
+        return bounds;
+    }
+
+    /// Distance in pixels from the item's edge to each end of the strip along the ramp.
+    qreal stripInset() const
+    {
+        const auto length = bar.orientation() == Qt::Vertical ? bar.height() : bar.width();
+        return (length - stripLength()) / 2.0;
     }
 };
 
@@ -361,6 +400,14 @@ private slots:
     void implicitSizeIgnoresLabelAndTickSettings();
     void tickLabelsAreClippedToTickLabelWidth();
     void drawsTitleBesideTickLabels();
+    void alignmentMovesTheTitleAlongTheStrip();
+    void labelRotationFollowsOrientationUntilSet();
+    void rotationTurnsThePaintedTitle();
+    void offsetMovesTheTitleWithoutResizing();
+    void paddingIsMeasuredFromTheStripEdge();
+    void placedLabelKeepsThePrefixedUnit();
+    void titleKeepsItsColorWhileHovered();
+    void qmlLabelTakesAxisLabelPlacement();
     void keepsUnitTextOfLatestTicks();
     void labelUnitTextFollowsTheValueRange();
     void tickLabelsFollowTheSharedPrefix();
@@ -412,7 +459,10 @@ void ColorBarTest::defaults()
     QCOMPARE(bar.orientation(), Qt::Vertical);
     QCOMPARE(bar.barThickness(), 12.0);
     QCOMPARE(bar.border()->width(), 1.0);
-    QCOMPARE(bar.label()->padding(), 6.0);
+    QCOMPARE(bar.label()->padding(), 31.0);
+    QCOMPARE(bar.label()->alignment(), Axis::Center);
+    QCOMPARE(bar.label()->rotation(), 90.0);
+    QCOMPARE(bar.label()->offset(), QPointF{});
     QCOMPARE(bar.tickLabelWidth(), 16.0);
     QCOMPARE(bar.label()->color(), ColorPalette::dark().axisLine);
     QCOMPARE(bar.border()->color(), ColorPalette::dark().axisLine);
@@ -655,18 +705,184 @@ void ColorBarTest::tickLabelsAreClippedToTickLabelWidth()
 
 void ColorBarTest::drawsTitleBesideTickLabels()
 {
-    auto scene = Scene{Qt::Vertical, QSize{100, 200}};
-    scene.bar.border()->setWidth(0.0);
-    // Strip, outward tick, tick label padding, tick label width, and title padding.
-    const auto titleColumn = 12 + 4 + 5 + 16 + 6;
-    const auto titleEnd = titleColumn + static_cast<int>(std::ceil(QFontMetricsF{scene.bar.label()->font()}.height()));
+    // The title column of earlier releases: strip, outward tick, tick label padding, tick label thickness, and a
+    // title padding of 6, holding one line of the title font.
+    const auto titleThickness = static_cast<int>(std::ceil(QFontMetricsF{QFont{}}.height()));
 
-    QVERIFY(!hasContentFrom(scene.render(), titleColumn));
-    scene.bar.label()->setColor(Qt::white);
-    scene.bar.label()->setText(QStringLiteral("Value"));
-    const auto painted = scene.render();
-    QVERIFY(hasContentFrom(painted, titleColumn));
-    QVERIFY(!hasContentFrom(painted, titleEnd));
+    auto vertical = TitleScene{Qt::Vertical, QSize{100, 200}};
+    const auto verticalColumn = 12 + 4 + 5 + 16 + 6;
+    const auto verticalInk = vertical.titleInk();
+    QVERIFY(!verticalInk.isEmpty());
+    QVERIFY(verticalInk.left() >= verticalColumn - 1);
+    QVERIFY(verticalInk.right() < verticalColumn + titleThickness);
+    QVERIFY(std::abs(verticalInk.center().y() - 100) <= kInkTolerance);
+
+    auto horizontal = TitleScene{Qt::Horizontal, QSize{201, 80}};
+    const auto tickLabelHeight = AxisTickPainter::tickLabelSize(QFontMetricsF{horizontal.bar.ticker()->tickLabelFont()}, QStringLiteral("0")).height();
+    const auto horizontalRow = static_cast<int>(12 + 4 + 5 + tickLabelHeight + 6);
+    const auto horizontalInk = horizontal.titleInk();
+    QVERIFY(!horizontalInk.isEmpty());
+    QVERIFY(horizontalInk.top() >= horizontalRow - 1);
+    QVERIFY(horizontalInk.bottom() < horizontalRow + titleThickness);
+    QVERIFY(std::abs(horizontalInk.center().x() - 100) <= kInkTolerance);
+}
+
+void ColorBarTest::alignmentMovesTheTitleAlongTheStrip()
+{
+    auto vertical = TitleScene{Qt::Vertical, QSize{100, 200}};
+    const auto centered = vertical.titleInk();
+    QVERIFY(!centered.isEmpty());
+    const auto verticalInset = vertical.stripInset();
+
+    vertical.bar.label()->setAlignment(Axis::Start);
+    const auto atBottom = vertical.titleInk();
+    QCOMPARE(atBottom.left(), centered.left());
+    QVERIFY(std::abs(atBottom.bottom() + 1 - (200.0 - verticalInset)) <= kInkTolerance);
+
+    vertical.bar.label()->setAlignment(Axis::End);
+    const auto atTop = vertical.titleInk();
+    QCOMPARE(atTop.left(), centered.left());
+    QVERIFY(std::abs(atTop.top() - verticalInset) <= kInkTolerance);
+
+    auto horizontal = TitleScene{Qt::Horizontal, QSize{201, 80}};
+    const auto horizontalCentered = horizontal.titleInk();
+    QVERIFY(!horizontalCentered.isEmpty());
+    const auto horizontalInset = horizontal.stripInset();
+
+    horizontal.bar.label()->setAlignment(Axis::Start);
+    const auto atLeft = horizontal.titleInk();
+    QCOMPARE(atLeft.top(), horizontalCentered.top());
+    QVERIFY(std::abs(atLeft.left() - horizontalInset) <= kInkTolerance);
+
+    horizontal.bar.label()->setAlignment(Axis::End);
+    const auto atRight = horizontal.titleInk();
+    QCOMPARE(atRight.top(), horizontalCentered.top());
+    QVERIFY(std::abs(atRight.right() + 1 - (201.0 - horizontalInset)) <= kInkTolerance);
+}
+
+void ColorBarTest::labelRotationFollowsOrientationUntilSet()
+{
+    auto bar = ColorBar{};
+    auto spy = QSignalSpy{bar.label(), &AxisLabel::rotationChanged};
+    QCOMPARE(bar.label()->rotation(), 90.0);
+
+    bar.setOrientation(Qt::Horizontal);
+    QCOMPARE(bar.label()->rotation(), 0.0);
+    QCOMPARE(spy.count(), 1);
+
+    bar.label()->setRotation(45.0);
+    bar.setOrientation(Qt::Vertical);
+    QCOMPARE(bar.label()->rotation(), 45.0);
+
+    bar.label()->resetRotation();
+    QCOMPARE(bar.label()->rotation(), 90.0);
+    QCOMPARE(spy.count(), 3);
+}
+
+void ColorBarTest::rotationTurnsThePaintedTitle()
+{
+    auto scene = TitleScene{Qt::Vertical, QSize{100, 200}};
+    const auto upright = scene.titleInk();
+    QVERIFY(upright.height() > upright.width());
+
+    scene.bar.label()->setRotation(0.0);
+    const auto level = scene.titleInk();
+    QVERIFY(level.width() > level.height());
+    QVERIFY(std::abs(level.center().y() - 100) <= kInkTolerance);
+
+    scene.bar.label()->setRotation(std::numeric_limits<qreal>::quiet_NaN());
+    QCOMPARE(scene.titleInk(), upright);
+}
+
+void ColorBarTest::offsetMovesTheTitleWithoutResizing()
+{
+    for (const auto orientation : {Qt::Vertical, Qt::Horizontal}) {
+        auto scene = TitleScene{orientation, orientation == Qt::Vertical ? QSize{100, 200} : QSize{201, 80}};
+        const auto placed = scene.titleInk();
+        const auto implicitSize = QSizeF{scene.bar.implicitWidth(), scene.bar.implicitHeight()};
+
+        scene.bar.label()->setOffset(QPointF{5.0, -7.0});
+
+        QCOMPARE(scene.titleInk(), placed.translated(5, -7));
+        QCOMPARE((QSizeF{scene.bar.implicitWidth(), scene.bar.implicitHeight()}), implicitSize);
+    }
+}
+
+void ColorBarTest::paddingIsMeasuredFromTheStripEdge()
+{
+    auto scene = TitleScene{Qt::Vertical, QSize{100, 200}};
+    scene.bar.label()->setRotation(0.0);
+    scene.bar.label()->setPadding(10.0);
+    const auto padded = scene.titleInk();
+    QVERIFY(padded.left() >= 12 + 10);
+    QVERIFY(padded.left() <= 12 + 10 + kInkTolerance);
+
+    scene.bar.label()->setPadding(-8.0);
+    const auto overlapping = scene.titleInk();
+    QVERIFY(overlapping.left() < 12);
+    QCOMPARE(overlapping.top(), padded.top());
+}
+
+void ColorBarTest::placedLabelKeepsThePrefixedUnit()
+{
+    auto formatter = UnitTickLabelFormatter{};
+    formatter.setUnit(QStringLiteral("m"));
+    auto withUnit = TitleScene{Qt::Vertical, QSize{100, 200}};
+    withUnit.bar.ticker()->setTickLabelFormatter(&formatter);
+    auto toMillimeters = ScaledFormatter{1e3};
+    auto reference = TitleScene{Qt::Vertical, QSize{100, 200}};
+    reference.bar.ticker()->setTickLabelFormatter(&toMillimeters);
+    reference.bar.label()->setText(QStringLiteral("Value (mm)"));
+    for (auto* const scene : {&withUnit, &reference}) {
+        scene->bar.label()->setAlignment(Axis::End);
+        scene->bar.label()->setRotation(0.0);
+        scene->bar.label()->setOffset(QPointF{-20.0, 0.0});
+        scene->colormap.setRange(0.0, 0.004);
+    }
+
+    const auto painted = withUnit.render();
+    QVERIFY(!painted.isNull());
+    QCOMPARE(painted, reference.render());
+}
+
+void ColorBarTest::titleKeepsItsColorWhileHovered()
+{
+    auto scene = TitleScene{Qt::Vertical, QSize{100, 200}};
+    const auto idle = scene.render();
+    QVERIFY(!idle.isNull());
+
+    auto event = QHoverEvent{QEvent::HoverEnter, QPointF{50.0, 100.0}, QPointF{50.0, 100.0}, QPointF{}};
+    scene.bar.hoverEnterEvent(&event);
+    QVERIFY(scene.bar.hovered());
+
+    QCOMPARE(scene.render(), idle);
+}
+
+void ColorBarTest::qmlLabelTakesAxisLabelPlacement()
+{
+    auto engine = QQmlEngine{};
+    auto component = QQmlComponent{&engine};
+    component.setData(R"(
+        import QtQuick
+        import QAccelPlot as QAccelPlot
+
+        QAccelPlot.ColorBar {
+            label.text: "Value"
+            label.alignment: QAccelPlot.Axis.End
+            label.rotation: 0
+            label.offset: Qt.point(3, -4)
+            label.padding: -2
+        }
+    )",
+        QUrl{});
+    const auto bar = std::unique_ptr<QObject>{component.create()};
+    QVERIFY2(bar, qPrintable(component.errorString()));
+    AxisLabel* const label = qobject_cast<ColorBar*>(bar.get())->label();
+    QCOMPARE(label->text(), QStringLiteral("Value"));
+    QCOMPARE(label->alignment(), Axis::End);
+    QCOMPARE(label->rotation(), 0.0);
+    QCOMPARE(label->offset(), (QPointF{3.0, -4.0}));
+    QCOMPARE(label->padding(), -2.0);
 }
 
 void ColorBarTest::keepsUnitTextOfLatestTicks()
