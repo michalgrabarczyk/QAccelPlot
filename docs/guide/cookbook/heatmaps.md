@@ -142,8 +142,8 @@ range. Nothing is drawn while `colormap` is null.
 
 A value past `max` or `min` takes the color at that end of the ramp, so it
 looks like an ordinary value. To make such values stand out, fix the bound and
-give the colormap's `extremes` an `over` or `under` color, like matplotlib's
-over and under colors. This marks the clipped pixels of a microscope image:
+give the colormap's `extremes` an `over` or `under` color. This marks the
+clipped pixels of a microscope image:
 
 ```qml
 QAccelPlot.HeatmapSeries {
@@ -172,8 +172,7 @@ ranges, and log scale.
 A colormap cannot map a non-finite value, such as `NaN` for a failed
 measurement, nor, under `logScale`, a value at or below zero. Such cells are
 transparent, so they look like the plot area around the grid. Set the
-colormap's `extremes.invalid` to draw them in a color of their own, like
-matplotlib's bad color:
+colormap's `extremes.invalid` to draw them in a color of their own:
 
 ```qml
 QAccelPlot.HeatmapSeries {

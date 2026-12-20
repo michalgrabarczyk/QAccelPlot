@@ -13,8 +13,7 @@ namespace QAccelPlot {
 /// \brief Colors that override a colormap's ramp, grouped as the Colormap \c extremes property, e.g.
 /// <tt>extremes { over: "red"; under: "blue"; invalid: "gray" }</tt>.
 ///
-/// The names follow matplotlib's over, under, and bad colors. Each color is unset by default and
-/// independent of the others.
+/// Each color is unset by default and independent of the others.
 ///
 /// The ramp position of a color value decides: above 1 (past \c Colormap::max) it takes \c over,
 /// below 0 (past \c Colormap::min) \c under, and exactly at a bound the ramp color. The rule follows
