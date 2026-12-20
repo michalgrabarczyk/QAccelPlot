@@ -121,7 +121,7 @@
 
 | Type | Name |
 | ---: | :--- |
-|  auto | [**kCenterRatio**](#variable-kcenterratio)   = `0.5`<br>_Position of a range's center along it, 0 at its min and 1 at its max: the value that stays put by default._  |
+|  auto | [**kCenterPivot**](#variable-kcenterpivot)   = `0.5`<br>_The pivot at a range's center, 0 being its min and 1 its max: the default pivot._  |
 |  auto | [**kDefaultHoverRadius**](#variable-kdefaulthoverradius)   = `qreal{6.0}`<br>_Default_ `hoverRadius` _of the series and annotations that pick marks: pixels beyond the drawn edge._ |
 |  int | [**kFadeCurveSamples**](#variable-kfadecurvesamples)   = `32`<br>_Number of opacity samples over the timeline of an item._  |
 |  int | [**kFadeGroupCount**](#variable-kfadegroupcount)   = `2`<br>_Most transition groups that fade at once: the kept items, and the added or removed ones._  |
@@ -239,7 +239,7 @@
 |  QString | [**writeImageFile**](#function-writeimagefile) (const QImage & image, const QString & path, const QByteArray & format, int quality) <br>_Writes_ _image_ _to__path_ _in__format_ _and returns an error message, or an empty string on success._ |
 |  void | [**writeRectUniforms**](#function-writerectuniforms) ([**RectUbo**](structQAccelPlot_1_1Internal_1_1RectUbo.md) & ubo, const QSGMaterialShader::RenderState & state, const [**RectMaterial**](classQAccelPlot_1_1RectMaterial.md) & material) <br>_Fills_ _ubo_ _from__material_ _and the matrix and opacity of the render__state_ _._ |
 |  int | [**writeTransitionFrame**](#function-writetransitionframe) (const [**TransitionFrameInput**](structQAccelPlot_1_1Internal_1_1TransitionFrameInput.md) & input, std::vector&lt; double &gt; & out, [**ItemFade**](structQAccelPlot_1_1Internal_1_1ItemFade.md) & fade) <br>_Writes the frame of_ _input_ _into__out_ _and the items it fades into__fade_ _._ |
-|  [**Range**](structQAccelPlot_1_1Range.md) | [**zoomedRange**](#function-zoomedrange) (const [**Range**](structQAccelPlot_1_1Range.md) & range, qreal factor, qreal anchorRatio, bool logarithmic) <br>_Returns_ _range_ _with its span multiplied by__factor_ _, keeping the value at__anchorRatio_ _in place._ |
+|  [**Range**](structQAccelPlot_1_1Range.md) | [**zoomedRange**](#function-zoomedrange) (const [**Range**](structQAccelPlot_1_1Range.md) & range, qreal factor, qreal pivot, bool logarithmic) <br>_Returns_ _range_ _with its span multiplied by__factor_ _, keeping the value at__pivot_ _in place._ |
 
 
 
@@ -355,16 +355,16 @@ enum QAccelPlot::Internal::TransitionKind {
 
 
 
-### variable kCenterRatio {#variable-kcenterratio}
+### variable kCenterPivot {#variable-kcenterpivot}
 
-_Position of a range's center along it, 0 at its min and 1 at its max: the value that stays put by default._ 
+_The pivot at a range's center, 0 being its min and 1 its max: the default pivot._ 
 ```C++
-auto QAccelPlot::Internal::kCenterRatio;
+auto QAccelPlot::Internal::kCenterPivot;
 ```
 
 
 
-Every change of a viewport range widens or resizes around its center, except a wheel zoom, which keeps the value under the cursor. 
+Every change of a viewport range widens or resizes around its center, except a wheel zoom, whose pivot is the value under the cursor. 
 
 
         
@@ -794,7 +794,7 @@ Range QAccelPlot::Internal::containLockedRanges (
 
 
 
-Widens the shorter of each member's and the _anchor's_ ranges around its `fixedRatio` until every member in _members_ has its `ratio` to the anchor. The limits win: when the widened ranges don't fit inside every range's `limits`, all of them shrink around their `fixedRatio` to the largest ranges with the ratios that fit, so the first range to span its limits stops the group. Each range is then shifted inside its limits, keeping its span. Without limits, no range shrinks. Updates _members_ in place and returns the anchor's range. Keeps the direction of reversed ranges. When a range or pixel length is not usable, only shifts each range inside its limits. 
+Widens the shorter of each member's and the _anchor's_ ranges around its `pivot` until every member in _members_ has its `ratio` to the anchor. The limits win: when the widened ranges don't fit inside every range's `limits`, all of them shrink around their `pivot` to the largest ranges with the ratios that fit, so the first range to span its limits stops the group. Each range is then shifted inside its limits, keeping its span. Without limits, no range shrinks. Updates _members_ in place and returns the anchor's range. Keeps the direction of reversed ranges. When a range or pixel length is not usable, only shifts each range inside its limits. 
 
 
         
@@ -2297,19 +2297,19 @@ The number of items in the frame.
 
 ### function zoomedRange {#function-zoomedrange}
 
-_Returns_ _range_ _with its span multiplied by__factor_ _, keeping the value at__anchorRatio_ _in place._
+_Returns_ _range_ _with its span multiplied by__factor_ _, keeping the value at__pivot_ _in place._
 ```C++
 Range QAccelPlot::Internal::zoomedRange (
     const Range & range,
     qreal factor,
-    qreal anchorRatio,
+    qreal pivot,
     bool logarithmic
 ) 
 ```
 
 
 
-_anchorRatio_ is a position inside the range: 0 at `min` and 1 at `max`. With _logarithmic_ set, the span is measured in `log10` space. A range that is not positive is zoomed linearly instead. Returns _range_ unchanged when a bound would leave the range of a double: it would not be finite, or in `log10` space it would reach zero. Also returns _range_ unchanged when a zoom-in would shrink the span below 1e-12 of the larger bound, where double precision would soon collapse the bounds and keep a zoom-out from moving them. 
+_pivot_ is a position inside the range: 0 at `min` and 1 at `max`. With _logarithmic_ set, the span is measured in `log10` space. A range that is not positive is zoomed linearly instead. Returns _range_ unchanged when a bound would leave the range of a double: it would not be finite, or in `log10` space it would reach zero. Also returns _range_ unchanged when a zoom-in would shrink the span below 1e-12 of the larger bound, where double precision would soon collapse the bounds and keep a zoom-out from moving them. 
 
 
         

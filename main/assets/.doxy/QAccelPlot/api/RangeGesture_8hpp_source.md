@@ -22,7 +22,7 @@ namespace QAccelPlot::Internal {
 
 [[nodiscard]] Range pannedRange(const Range& range, qreal fraction, bool logarithmic);
 
-[[nodiscard]] Range zoomedRange(const Range& range, qreal factor, qreal anchorRatio, bool logarithmic);
+[[nodiscard]] Range zoomedRange(const Range& range, qreal factor, qreal pivot, bool logarithmic);
 
 [[nodiscard]] qreal wheelZoomFactor(qreal zoomScaleFactor, bool zoomingIn, qreal steps = 1.0);
 

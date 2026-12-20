@@ -36,7 +36,7 @@
 <codeline lineno="12"><highlight class="normal"></highlight></codeline>
 <codeline lineno="19"><highlight class="normal">[[nodiscard]]<sp/>Range<sp/>pannedRange(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Range&amp;<sp/>range,<sp/>qreal<sp/>fraction,<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>logarithmic);</highlight></codeline>
 <codeline lineno="20"><highlight class="normal"></highlight></codeline>
-<codeline lineno="29"><highlight class="normal">[[nodiscard]]<sp/>Range<sp/>zoomedRange(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Range&amp;<sp/>range,<sp/>qreal<sp/>factor,<sp/>qreal<sp/>anchorRatio,<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>logarithmic);</highlight></codeline>
+<codeline lineno="29"><highlight class="normal">[[nodiscard]]<sp/>Range<sp/>zoomedRange(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Range&amp;<sp/>range,<sp/>qreal<sp/>factor,<sp/>qreal<sp/>pivot,<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>logarithmic);</highlight></codeline>
 <codeline lineno="30"><highlight class="normal"></highlight></codeline>
 <codeline lineno="36"><highlight class="normal">[[nodiscard]]<sp/>qreal<sp/>wheelZoomFactor(qreal<sp/>zoomScaleFactor,<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>zoomingIn,<sp/>qreal<sp/>steps<sp/>=<sp/>1.0);</highlight></codeline>
 <codeline lineno="37"><highlight class="normal"></highlight></codeline>

@@ -25,7 +25,7 @@ class Axis;
 
 namespace Internal {
 
-inline constexpr auto kCenterRatio = 0.5;
+inline constexpr auto kCenterPivot = 0.5;
 
 [[nodiscard]] bool areInvertedBounds(double lowerBound, double upperBound);
 
@@ -42,8 +42,8 @@ public:
     [[nodiscard]] Range interval() const;
     [[nodiscard]] double dataLength() const;
 
-    [[nodiscard]] Range limited(const Range& viewport, double fixedRatio = kCenterRatio) const;
-    [[nodiscard]] Range widened(const Range& viewport, double fixedRatio) const;
+    [[nodiscard]] Range limited(const Range& viewport, double pivot = kCenterPivot) const;
+    [[nodiscard]] Range widened(const Range& viewport, double pivot) const;
     [[nodiscard]] Range shiftedInside(const Range& viewport) const;
 
 private:
@@ -52,8 +52,8 @@ private:
     // Returns whether viewport is finite and, on a log scale, positive.
     bool isUsable(const Range& viewport) const;
     // Returns the smallest value of the log-scale range from low to high widened to minSpan_ in log10 space around
-    // the value at fixedPosition along it, 0 at low and 1 at high, or NaN when no positive range keeps that value.
-    double logWidenedLow(double low, double high, double fixedPosition) const;
+    // pivot, measured from 0 at low to 1 at high, or NaN when no positive range keeps the pivot's value.
+    double logWidenedLow(double low, double high, double pivot) const;
 
     Range interval_{std::numeric_limits<double>::quiet_NaN(), std::numeric_limits<double>::quiet_NaN()};
     // Maps values to the space spans are measured in; only its logarithmic flag is used.

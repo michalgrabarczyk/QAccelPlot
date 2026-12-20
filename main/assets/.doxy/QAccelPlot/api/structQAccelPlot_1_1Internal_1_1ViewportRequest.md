@@ -46,7 +46,7 @@ _A viewport range to set on an axis._
 | Type | Name |
 | ---: | :--- |
 |  QPointer&lt; [**Axis**](classQAccelPlot_1_1Axis.md) &gt; | [**axis**](#variable-axis)  <br>_The axis to update; null once it is destroyed._  |
-|  qreal | [**fixedRatio**](#variable-fixedratio)   = `{kCenterRatio}`<br>_Position along_ `range` _, 0 at_`min` _and 1 at_`max` _, of the value that stays put when the range is widened; the center by default._ |
+|  qreal | [**pivot**](#variable-pivot)   = `{kCenterPivot}`<br>_The pivot: position along_ `range` _, 0 at_`min` _and 1 at_`max` _, of the value that stays put when the range is widened; the center by default._ |
 |  [**Range**](structQAccelPlot_1_1Range.md) | [**range**](#variable-range)  <br>_The requested viewport range; may be reversed._  |
 
 
@@ -113,11 +113,11 @@ QPointer<Axis> QAccelPlot::Internal::ViewportRequest::axis;
 
 
 
-### variable fixedRatio {#variable-fixedratio}
+### variable pivot {#variable-pivot}
 
-_Position along_ `range` _, 0 at_`min` _and 1 at_`max` _, of the value that stays put when the range is widened; the center by default._
+_The pivot: position along_ `range` _, 0 at_`min` _and 1 at_`max` _, of the value that stays put when the range is widened; the center by default._
 ```C++
-qreal QAccelPlot::Internal::ViewportRequest::fixedRatio;
+qreal QAccelPlot::Internal::ViewportRequest::pivot;
 ```
 
 

@@ -1329,10 +1329,10 @@
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" line="247" column="10"/>
       </memberdef>
-      <memberdef kind="function" id="classQAccelPlot_1_1ColorBar_1a30e47724579ee8a511f463669c90f36e" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classQAccelPlot_1_1ColorBar_1ac14db07f49efd6ad89169722cf804b1e" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void QAccelPlot::ColorBar::zoomRange</definition>
-        <argsstring>(qreal factor, qreal anchorRatio)</argsstring>
+        <argsstring>(qreal factor, qreal pivot)</argsstring>
         <name>zoomRange</name>
         <qualifiedname>QAccelPlot::ColorBar::zoomRange</qualifiedname>
         <param>
@@ -1341,7 +1341,7 @@
         </param>
         <param>
           <type>qreal</type>
-          <declname>anchorRatio</declname>
+          <declname>pivot</declname>
         </param>
         <briefdescription>
         </briefdescription>
@@ -1708,7 +1708,7 @@
       <member refid="classQAccelPlot_1_1ColorBar_1abcca2117c8d63913ecde0a912388a7a0" prot="private" virt="non-virtual"><scope>QAccelPlot::ColorBar</scope><name>valueMin_</name></member>
       <member refid="classQAccelPlot_1_1ColorBar_1a6666a1cae7096bf5ef087d93fe94934d" prot="public" virt="non-virtual"><scope>QAccelPlot::ColorBar</scope><name>valueToPixel</name></member>
       <member refid="classQAccelPlot_1_1ColorBar_1a7ef1f76708ef12805ad0e99230802b34" prot="protected" virt="non-virtual"><scope>QAccelPlot::ColorBar</scope><name>wheelEvent</name></member>
-      <member refid="classQAccelPlot_1_1ColorBar_1a30e47724579ee8a511f463669c90f36e" prot="private" virt="non-virtual"><scope>QAccelPlot::ColorBar</scope><name>zoomRange</name></member>
+      <member refid="classQAccelPlot_1_1ColorBar_1ac14db07f49efd6ad89169722cf804b1e" prot="private" virt="non-virtual"><scope>QAccelPlot::ColorBar</scope><name>zoomRange</name></member>
       <member refid="classQAccelPlot_1_1ColorBar_1a01f0b2225c44d59f2e8f17a8cfd56d01" prot="public" virt="non-virtual"><scope>QAccelPlot::ColorBar</scope><name>zoomScaleFactor</name></member>
       <member refid="classQAccelPlot_1_1ColorBar_1a833afc98680d6e85884ffa399e075d6a" prot="public" virt="non-virtual"><scope>QAccelPlot::ColorBar</scope><name>zoomScaleFactor</name></member>
       <member refid="classQAccelPlot_1_1ColorBar_1a50d5e611d12c3d7f53a642dea80095f7" prot="private" virt="non-virtual"><scope>QAccelPlot::ColorBar</scope><name>zoomScaleFactor_</name></member>

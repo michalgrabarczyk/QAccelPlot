@@ -1010,7 +1010,7 @@
     <member refid="classQAccelPlot_1_1ColorBar_1a727e73ab3517ec426d60fea4d305accc" kind="function"><name>consumesGestures</name></member>
     <member refid="classQAccelPlot_1_1ColorBar_1aaafc57769832cba4d6d23be7e2907d08" kind="function"><name>stripLength</name></member>
     <member refid="classQAccelPlot_1_1ColorBar_1aed6b64f14b1b709b3ef560078a148afe" kind="function"><name>panRange</name></member>
-    <member refid="classQAccelPlot_1_1ColorBar_1a30e47724579ee8a511f463669c90f36e" kind="function"><name>zoomRange</name></member>
+    <member refid="classQAccelPlot_1_1ColorBar_1ac14db07f49efd6ad89169722cf804b1e" kind="function"><name>zoomRange</name></member>
     <member refid="classQAccelPlot_1_1ColorBar_1ae5cc539f3170ac101be0fab89f103e78" kind="function"><name>reconnectSeries</name></member>
     <member refid="classQAccelPlot_1_1ColorBar_1a5ebf8a44f01852540bcb91abee5bacdf" kind="function"><name>reconnectColormap</name></member>
     <member refid="classQAccelPlot_1_1ColorBar_1a5cf931d18d5d44de566fe6f3fe41252d" kind="function"><name>invalidate</name></member>
@@ -1543,12 +1543,12 @@
     <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1aa041eaf6554eeecb5b1ea098844f935f" kind="function"><name>EffectiveLimits</name></member>
     <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a539d4f274dc328fd793cb1c251f86642" kind="function"><name>interval</name></member>
     <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a7fe3da54fd4a354df69311a5dd6148cd" kind="function"><name>dataLength</name></member>
-    <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1aa7f9d4099bed065e733ce4c017bf1bb9" kind="function"><name>limited</name></member>
-    <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1ab27693d06cadd9c020cb009ad47e5bba" kind="function"><name>widened</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1accafc08df0469055237ec2ff0bba60b2" kind="function"><name>limited</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1acf2eebd6ef147b3cb57d2216563ce865" kind="function"><name>widened</name></member>
     <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a0fbb71e7edd1065dd1df59e33a430459" kind="function"><name>shiftedInside</name></member>
     <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a41465f0be6672ed44bc4edbb3ee015b9" kind="function"><name>canLimit</name></member>
     <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a527a654e8b8177a4bc5001fcc1bac365" kind="function"><name>isUsable</name></member>
-    <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a5a520eafdaa05b8b62dafb1b2a27f0ee" kind="function"><name>logWidenedLow</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1EffectiveLimits_1a7807ff9167bb0b16eb6cd95015c30e03" kind="function"><name>logWidenedLow</name></member>
   </compound>
   <compound refid="classQAccelPlot_1_1EnterExitTransition" kind="class"><name>QAccelPlot::EnterExitTransition</name>
     <member refid="classQAccelPlot_1_1EnterExitTransition_1a5b3ce488e4da9788e531925013c1f93f" kind="friend"><name>DrawTransition</name></member>
@@ -2755,7 +2755,7 @@
     <member refid="structQAccelPlot_1_1Internal_1_1LockedRange_1a5e00f3f0c263c2bb77de7e96677c4214" kind="variable"><name>length</name></member>
     <member refid="structQAccelPlot_1_1Internal_1_1LockedRange_1a5592cf5a7eb18ab753d3e2212c7c30c0" kind="variable"><name>ratio</name></member>
     <member refid="structQAccelPlot_1_1Internal_1_1LockedRange_1a06333e0968773c6e2d556a7d4430111f" kind="variable"><name>limits</name></member>
-    <member refid="structQAccelPlot_1_1Internal_1_1LockedRange_1a76e96a24cef7d28950dfe53c1fdbbc99" kind="variable"><name>fixedRatio</name></member>
+    <member refid="structQAccelPlot_1_1Internal_1_1LockedRange_1a40f06d4d19884c8117cb168f6094c189" kind="variable"><name>pivot</name></member>
   </compound>
   <compound refid="structQAccelPlot_1_1Internal_1_1LogGradientMapping" kind="struct"><name>QAccelPlot::Internal::LogGradientMapping</name>
     <member refid="structQAccelPlot_1_1Internal_1_1LogGradientMapping_1a34f1921ee94c074166a76c0cef0539b7" kind="variable"><name>reference</name></member>
@@ -4454,7 +4454,7 @@
   <compound refid="structQAccelPlot_1_1Internal_1_1ViewportRequest" kind="struct"><name>QAccelPlot::Internal::ViewportRequest</name>
     <member refid="structQAccelPlot_1_1Internal_1_1ViewportRequest_1aaa0188e8a7b25c666d9189110fa8fac0" kind="variable"><name>axis</name></member>
     <member refid="structQAccelPlot_1_1Internal_1_1ViewportRequest_1acfe5ca1b64599b5a676b37e721a11ffb" kind="variable"><name>range</name></member>
-    <member refid="structQAccelPlot_1_1Internal_1_1ViewportRequest_1a62cfdd1394ebc358430005ba22d134ce" kind="variable"><name>fixedRatio</name></member>
+    <member refid="structQAccelPlot_1_1Internal_1_1ViewportRequest_1aef79e89f435906919acf76d45a902f7f" kind="variable"><name>pivot</name></member>
   </compound>
   <compound refid="namespaceQAccelPlot" kind="namespace"><name>QAccelPlot</name>
     <member refid="AxisTicker_8hpp_1a3d7a45fc8629651f962c9339645b1a26" kind="typedef"><name>TickPlacement</name></member>
@@ -4514,7 +4514,7 @@
     <member refid="TransitionFrame_8hpp_1a29d17c52eba629733430a9095c1e75dca8c9660e13feab2278a3b528bb4dd8f24" kind="enumvalue"><name>Grow</name></member>
     <member refid="DataFitRange_8hpp_1a7ac3e41481fe1e550b88ac1ab1e32664" kind="variable"><name>kLogScaleMinPositiveValue</name></member>
     <member refid="DataFitRange_8hpp_1a718342e1f2369642b15842b2dabdcc2f" kind="variable"><name>kLogScaleRangeFactor</name></member>
-    <member refid="EffectiveLimits_8hpp_1aa58a8d2847266e897d935084ff19132f" kind="variable"><name>kCenterRatio</name></member>
+    <member refid="EffectiveLimits_8hpp_1ae04b6b66411ee17ddafab2a20644992f" kind="variable"><name>kCenterPivot</name></member>
     <member refid="Hover_8hpp_1a9b8c22745969f32f1783ee51c658ed5b" kind="variable"><name>kDefaultHoverRadius</name></member>
     <member refid="ItemFade_8hpp_1aabf08b838b544720ff7abd3a355330ea" kind="variable"><name>kFadeCurveSamples</name></member>
     <member refid="ItemFade_8hpp_1a0d48c4d14a27d6b91b52cedbe80138a9" kind="variable"><name>kFadeStartSamples</name></member>
@@ -4524,7 +4524,7 @@
     <member refid="AxisLabelLayout_8hpp_1ac6ae6229e1ede73a7d80e87c9327b1f0" kind="function"><name>rotatedBoundingSize</name></member>
     <member refid="AxisLabelLayout_8hpp_1a7c86f36107c400ec6ae0a515f41ba259" kind="function"><name>axisLabelCenter</name></member>
     <member refid="RangeGesture_8hpp_1a430aa1e21bf4a7d577b3669dd096e461" kind="function"><name>pannedRange</name></member>
-    <member refid="RangeGesture_8hpp_1a1a0d4eb7e7d585143585b61c10f6cee2" kind="function"><name>zoomedRange</name></member>
+    <member refid="RangeGesture_8hpp_1a66fb9f7658e9d039301efe411989fe1a" kind="function"><name>zoomedRange</name></member>
     <member refid="RangeGesture_8hpp_1aa1295e38cb274d582f872c75a35b71ae" kind="function"><name>wheelZoomFactor</name></member>
     <member refid="GradientCoordinates_8hpp_1a907205ac8db2acffaec9c03653ef6528" kind="function"><name>valueIfSet</name></member>
     <member refid="GradientCoordinates_8hpp_1a3b3bc1ac97af93601982a97032c2e7c8" kind="function"><name>unboundedGradientCoordinate</name></member>

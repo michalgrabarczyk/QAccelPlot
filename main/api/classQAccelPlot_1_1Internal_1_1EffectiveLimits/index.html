@@ -1656,7 +1656,7 @@
 </tr>
 <tr>
 <td style="text-align: right;"><a href="../structQAccelPlot_1_1Range/"><strong>Range</strong></a></td>
-<td style="text-align: left;"><a href="#function-limited"><strong>limited</strong></a> (const <a href="../structQAccelPlot_1_1Range/"><strong>Range</strong></a> &amp; viewport, double fixedRatio=kCenterRatio) const<br><em>Returns</em> <em>viewport</em> <em>kept inside the limits, pinned to</em><code>interval()</code> <em>by equal bounds.</em></td>
+<td style="text-align: left;"><a href="#function-limited"><strong>limited</strong></a> (const <a href="../structQAccelPlot_1_1Range/"><strong>Range</strong></a> &amp; viewport, double pivot=kCenterPivot) const<br><em>Returns</em> <em>viewport</em> <em>kept inside the limits, pinned to</em><code>interval()</code> <em>by equal bounds.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;"><a href="../structQAccelPlot_1_1Range/"><strong>Range</strong></a></td>
@@ -1664,7 +1664,7 @@
 </tr>
 <tr>
 <td style="text-align: right;"><a href="../structQAccelPlot_1_1Range/"><strong>Range</strong></a></td>
-<td style="text-align: left;"><a href="#function-widened"><strong>widened</strong></a> (const <a href="../structQAccelPlot_1_1Range/"><strong>Range</strong></a> &amp; viewport, double fixedRatio) const<br><em>Returns</em> <em>viewport</em> <em>widened to the smallest span around the value at__fixedRatio</em> <em>along it.</em></td>
+<td style="text-align: left;"><a href="#function-widened"><strong>widened</strong></a> (const <a href="../structQAccelPlot_1_1Range/"><strong>Range</strong></a> &amp; viewport, double pivot) const<br><em>Returns</em> <em>viewport</em> <em>widened to the smallest span around__pivot</em> <em>.</em></td>
 </tr>
 </tbody>
 </table>
@@ -1713,10 +1713,10 @@
 <p><em>Returns</em> <em>viewport</em> <em>kept inside the limits, pinned to</em><code>interval()</code> <em>by equal bounds.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">Range</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">EffectiveLimits</span><span class="o">::</span><span class="n">limited</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Range</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">viewport</span><span class="p">,</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">fixedRatio</span><span class="o">=</span><span class="n">kCenterRatio</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">pivot</span><span class="o">=</span><span class="n">kCenterPivot</span>
 <a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
-<p>Otherwise widened to the smallest span around the value at <em>fixedRatio</em> along it (see <code>widened()</code>), then shifted inside as <code>shiftedInside()</code>. The bounds win: when the smallest span is at least <code>dataLength()</code>, returns <code>interval()</code>. On a log scale, a range shifted down to the upper bound is widened again from it. </p>
+<p>Otherwise widened to the smallest span around <em>pivot</em> (see <code>widened()</code>), then shifted inside as <code>shiftedInside()</code>. The bounds win: when the smallest span is at least <code>dataLength()</code>, returns <code>interval()</code>. On a log scale, a range shifted down to the upper bound is widened again from it. </p>
 <hr>
 
 <h3 id="function-shiftedinside">function shiftedInside<a class="headerlink" href="#function-shiftedinside" title="Permanent link">&para;</a></h3>
@@ -1729,13 +1729,13 @@
 <hr>
 
 <h3 id="function-widened">function widened<a class="headerlink" href="#function-widened" title="Permanent link">&para;</a></h3>
-<p><em>Returns</em> <em>viewport</em> <em>widened to the smallest span around the value at__fixedRatio</em> <em>along it.</em>
+<p><em>Returns</em> <em>viewport</em> <em>widened to the smallest span around__pivot</em> <em>.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">Range</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">EffectiveLimits</span><span class="o">::</span><span class="n">widened</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Range</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">viewport</span><span class="p">,</span>
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">fixedRatio</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">pivot</span>
 <a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
-<p><em>fixedRatio</em> is 0 at <code>min</code> and 1 at <code>max</code>. The span is measured in data units on every scale; on a log scale the range grows in <code>log10</code> space, so it stays positive. When no positive range keeps the fixed value at <em>fixedRatio</em>, the range grows from its smallest value instead. A range already as wide, not finite, or, on a log scale, not positive is unchanged. Keeps the direction of a reversed range. </p>
+<p><em>pivot</em> is the position along <em>viewport</em>, 0 at <code>min</code> and 1 at <code>max</code>, of the value that stays put. The span is measured in data units on every scale; on a log scale the range grows in <code>log10</code> space, so it stays positive. When no positive range keeps the pivot's value, the range grows from its smallest value instead. A range already as wide, not finite, or, on a log scale, not positive is unchanged. Keeps the direction of a reversed range. </p>
 <hr>
 
 <hr />
