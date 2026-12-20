@@ -111,13 +111,13 @@ double EffectiveLimits::dataLength() const
     return std::isfinite(length) ? length : std::numeric_limits<double>::infinity();
 }
 
-Range EffectiveLimits::limited(const Range& viewport, const double fixedRatio) const
+Range EffectiveLimits::limited(const Range& viewport, const double pivot) const
 {
     const auto reversed = viewport.min > viewport.max;
     if (canLimit(viewport) && (pinned_ || minSpan_ >= dataLength())) {
         return directed(interval_.min, interval_.max, reversed);
     }
-    const auto shifted = shiftedInside(widened(viewport, fixedRatio));
+    const auto shifted = shiftedInside(widened(viewport, pivot));
     // Shifting down in log10 space shrinks the span in data units, so the range grows again from the upper bound.
     const auto high = ordered(shifted).high;
     if (scale_.logarithmic && high == interval_.max && dataLengthOf(shifted) < minSpan_ && high - minSpan_ > 0.0) {
@@ -126,15 +126,15 @@ Range EffectiveLimits::limited(const Range& viewport, const double fixedRatio) c
     return shifted;
 }
 
-Range EffectiveLimits::widened(const Range& viewport, const double fixedRatio) const
+Range EffectiveLimits::widened(const Range& viewport, const double pivot) const
 {
     if (!(dataLengthOf(viewport) < minSpan_) || !isUsable(viewport)) {
         return viewport;
     }
     const auto [low, high, reversed] = ordered(viewport);
-    // The fixed value's position measured from low.
-    const auto fixedPosition = std::clamp(reversed ? 1.0 - fixedRatio : fixedRatio, 0.0, 1.0);
-    auto newLow = scale_.logarithmic ? logWidenedLow(low, high, fixedPosition) : low + (high - low) * fixedPosition - minSpan_ * fixedPosition;
+    // The pivot measured from low rather than from the viewport's min, clamped to the range.
+    const auto pivotFromLow = std::clamp(reversed ? 1.0 - pivot : pivot, 0.0, 1.0);
+    auto newLow = scale_.logarithmic ? logWidenedLow(low, high, pivotFromLow) : low + (high - low) * pivotFromLow - minSpan_ * pivotFromLow;
     if (std::isnan(newLow)) {
         newLow = low;
     }
@@ -176,21 +176,21 @@ bool EffectiveLimits::isUsable(const Range& viewport) const
     return std::isfinite(viewport.min) && std::isfinite(viewport.max) && (!scale_.logarithmic || (viewport.min > 0.0 && viewport.max > 0.0));
 }
 
-double EffectiveLimits::logWidenedLow(const double low, const double high, const double fixedPosition) const
+double EffectiveLimits::logWidenedLow(const double low, const double high, const double pivot) const
 {
-    const auto logFixed = std::log10(low) + (std::log10(high) - std::log10(low)) * fixedPosition;
-    const auto fixed = std::pow(10.0, logFixed);
-    if (fixedPosition <= 0.0) {
-        return fixed;
+    const auto logPivotValue = std::log10(low) + (std::log10(high) - std::log10(low)) * pivot;
+    const auto pivotValue = std::pow(10.0, logPivotValue);
+    if (pivot <= 0.0) {
+        return pivotValue;
     }
-    if (fixedPosition >= 1.0) {
-        return fixed - minSpan_ > 0.0 ? fixed - minSpan_ : std::numeric_limits<double>::quiet_NaN();
+    if (pivot >= 1.0) {
+        return pivotValue - minSpan_ > 0.0 ? pivotValue - minSpan_ : std::numeric_limits<double>::quiet_NaN();
     }
-    // With the fixed value at fixedPosition p in log10 space, the largest value is fixed^(1/p) / low^((1-p)/p), so
-    // the span shrinks as the smallest value grows. Search log10(low) between a value wide enough and the fixed value.
-    const auto highFor = [logFixed, fixedPosition](const double logLow) { return std::pow(10.0, (logFixed - (1.0 - fixedPosition) * logLow) / fixedPosition); };
-    auto wide = (logFixed - fixedPosition * std::log10(fixed + minSpan_)) / (1.0 - fixedPosition);
-    auto narrow = logFixed;
+    // With the pivot p in log10 space, the largest value is pivotValue^(1/p) / low^((1-p)/p), so the span shrinks as
+    // the smallest value grows. Search log10(low) between a value wide enough and the pivot's value.
+    const auto highFor = [logPivotValue, pivot](const double logLow) { return std::pow(10.0, (logPivotValue - (1.0 - pivot) * logLow) / pivot); };
+    auto wide = (logPivotValue - pivot * std::log10(pivotValue + minSpan_)) / (1.0 - pivot);
+    auto narrow = logPivotValue;
     if (!(std::pow(10.0, wide) > 0.0) || !std::isfinite(highFor(wide))) {
         return std::numeric_limits<double>::quiet_NaN();
     }
