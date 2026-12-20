@@ -356,8 +356,9 @@ private slots:
     void boundPlacementLabelsTheValueRangeEnds();
     void followsColormapChanges();
     void followsReplacedColormap();
-    void implicitSizeFitsContents();
-    void tickLabelWidthFixesImplicitWidth();
+    void layoutSizeSetsImplicitThickness();
+    void explicitSizeOverridesLayoutSize();
+    void implicitSizeIgnoresLabelAndTickSettings();
     void tickLabelsAreClippedToTickLabelWidth();
     void drawsTitleBesideTickLabels();
     void keepsUnitTextOfLatestTicks();
@@ -435,7 +436,10 @@ void ColorBarTest::negativeSizesAreClamped()
     bar.setBarThickness(-3.0);
     bar.border()->setWidth(-1.0);
     bar.setTickLabelWidth(-5.0);
+    bar.setLayoutSize(-4.0);
 
+    QCOMPARE(bar.layoutSize(), 0.0);
+    QCOMPARE(bar.implicitWidth(), 0.0);
     QCOMPARE(bar.barThickness(), 0.0);
     QCOMPARE(bar.border()->width(), 0.0);
     QCOMPARE(bar.tickLabelWidth(), 0.0);
@@ -580,57 +584,56 @@ void ColorBarTest::followsReplacedColormap()
     QCOMPARE(scene.bar.valueToPixel(20.0, 100.0), 50.0);
 }
 
-void ColorBarTest::implicitSizeFitsContents()
+void ColorBarTest::layoutSizeSetsImplicitThickness()
 {
-    auto vertical = Scene{Qt::Vertical, QSize{100, 200}};
-    QVERIFY(!vertical.render().isNull());
-    QCOMPARE(vertical.bar.implicitHeight(), 160.0);
-    // Strip, outward tick, and label padding, plus the reserved tick label width.
-    QCOMPARE(vertical.bar.implicitWidth(), 12.0 + 4.0 + vertical.bar.ticker()->tickLabelPadding() + 16.0);
+    auto vertical = ColorBar{};
+    QCOMPARE(vertical.layoutSize(), 64.0);
+    QCOMPARE(vertical.implicitWidth(), 64.0);
+    QCOMPARE(vertical.implicitHeight(), 160.0);
 
-    const auto withoutTitle = vertical.bar.implicitWidth();
-    vertical.bar.label()->setText(QStringLiteral("Value"));
-    vertical.render();
-    QVERIFY(vertical.bar.implicitWidth() >= withoutTitle + vertical.bar.label()->padding() + QFontMetricsF{vertical.bar.label()->font()}.height());
-    const auto withTitle = vertical.bar.implicitWidth();
-    // Negative title padding counts as 0.
-    vertical.bar.label()->setPadding(-2.0);
-    vertical.render();
-    QCOMPARE(vertical.bar.implicitWidth(), withTitle - 6.0);
+    vertical.setLayoutSize(80.0);
+    QCOMPARE(vertical.implicitWidth(), 80.0);
+    QCOMPARE(vertical.implicitHeight(), 160.0);
 
-    auto horizontal = Scene{Qt::Horizontal, QSize{200, 60}};
-    QVERIFY(!horizontal.render().isNull());
-    QCOMPARE(horizontal.bar.implicitWidth(), 160.0);
-    QVERIFY(horizontal.bar.implicitHeight() > 12.0 + 4.0 + 5.0);
+    auto horizontal = ColorBar{};
+    horizontal.setOrientation(Qt::Horizontal);
+    QCOMPARE(horizontal.implicitWidth(), 160.0);
+    QCOMPARE(horizontal.implicitHeight(), 64.0);
+    horizontal.setLayoutSize(30.0);
+    QCOMPARE(horizontal.implicitHeight(), 30.0);
 }
 
-void ColorBarTest::tickLabelWidthFixesImplicitWidth()
+void ColorBarTest::explicitSizeOverridesLayoutSize()
 {
     auto scene = Scene{Qt::Vertical, QSize{100, 200}};
+    scene.bar.setLayoutSize(40.0);
     QVERIFY(!scene.render().isNull());
-    // Strip, outward tick, and label padding.
-    const auto beforeLabels = 12.0 + 4.0 + scene.bar.ticker()->tickLabelPadding();
-    QCOMPARE(scene.bar.implicitWidth(), beforeLabels + 16.0);
 
-    // Wider labels do not widen the bar.
-    scene.colormap.setRange(-1000.5, 1000.5);
-    scene.render();
-    QCOMPARE(scene.bar.implicitWidth(), beforeLabels + 16.0);
+    QCOMPARE(scene.bar.width(), 100.0);
+    QCOMPARE(scene.bar.height(), 200.0);
+}
 
-    scene.bar.setTickLabelWidth(40.0);
-    scene.render();
-    QCOMPARE(scene.bar.implicitWidth(), beforeLabels + 40.0);
-    scene.bar.setTickLabelWidth(0.0);
-    scene.render();
-    QCOMPARE(scene.bar.implicitWidth(), beforeLabels);
+void ColorBarTest::implicitSizeIgnoresLabelAndTickSettings()
+{
+    for (const auto orientation : {Qt::Vertical, Qt::Horizontal}) {
+        auto scene = Scene{orientation, QSize{100, 200}};
+        QVERIFY(!scene.render().isNull());
+        const auto expected = orientation == Qt::Vertical ? QSizeF{64.0, 160.0} : QSizeF{160.0, 64.0};
+        QCOMPARE((QSizeF{scene.bar.implicitWidth(), scene.bar.implicitHeight()}), expected);
 
-    // The labels of a horizontal bar sit below the strip, so their width is not reserved.
-    scene.bar.setOrientation(Qt::Horizontal);
-    scene.render();
-    const auto height = scene.bar.implicitHeight();
-    scene.bar.setTickLabelWidth(40.0);
-    scene.render();
-    QCOMPARE(scene.bar.implicitHeight(), height);
+        scene.bar.label()->setText(QStringLiteral("Value"));
+        scene.bar.label()->setFont(QFont{QStringLiteral("Arial"), 30});
+        scene.bar.label()->setPadding(20.0);
+        scene.bar.ticker()->setTickLabelFont(QFont{QStringLiteral("Arial"), 25});
+        scene.bar.ticker()->setTickLengthOut(15.0);
+        scene.bar.ticker()->setTickLabelPadding(12.0);
+        scene.bar.setBarThickness(30.0);
+        scene.bar.setTickLabelWidth(50.0);
+        scene.colormap.setRange(-1000.5, 1000.5);
+        QVERIFY(!scene.render().isNull());
+
+        QCOMPARE((QSizeF{scene.bar.implicitWidth(), scene.bar.implicitHeight()}), expected);
+    }
 }
 
 void ColorBarTest::tickLabelsAreClippedToTickLabelWidth()
@@ -654,13 +657,16 @@ void ColorBarTest::drawsTitleBesideTickLabels()
 {
     auto scene = Scene{Qt::Vertical, QSize{100, 200}};
     scene.bar.border()->setWidth(0.0);
-    QVERIFY(!scene.render().isNull());
-    const auto titleColumn = static_cast<int>(scene.bar.implicitWidth());
+    // Strip, outward tick, tick label padding, tick label width, and title padding.
+    const auto titleColumn = 12 + 4 + 5 + 16 + 6;
+    const auto titleEnd = titleColumn + static_cast<int>(std::ceil(QFontMetricsF{scene.bar.label()->font()}.height()));
 
     QVERIFY(!hasContentFrom(scene.render(), titleColumn));
     scene.bar.label()->setColor(Qt::white);
     scene.bar.label()->setText(QStringLiteral("Value"));
-    QVERIFY(hasContentFrom(scene.render(), titleColumn));
+    const auto painted = scene.render();
+    QVERIFY(hasContentFrom(painted, titleColumn));
+    QVERIFY(!hasContentFrom(painted, titleEnd));
 }
 
 void ColorBarTest::keepsUnitTextOfLatestTicks()

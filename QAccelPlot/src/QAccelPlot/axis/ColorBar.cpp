@@ -116,6 +116,7 @@ ColorBar::ColorBar(QQuickItem* parent)
     connect(label_, &TextLabel::paddingChanged, this, &ColorBar::invalidate);
     connect(label_, &TextLabel::unitFormatChanged, this, &ColorBar::invalidate);
     connect(label_, &TextLabel::colorChanged, this, [this]() { update(); });
+    updateImplicitSize();
     invalidate();
 }
 
@@ -147,6 +148,7 @@ void ColorBar::setOrientation(const Qt::Orientation orientation)
     }
     orientation_ = orientation;
     emit orientationChanged();
+    updateImplicitSize();
     invalidate();
 }
 
@@ -190,6 +192,22 @@ void ColorBar::setTickLabelWidth(const qreal width)
     tickLabelWidth_ = clampedWidth;
     emit tickLabelWidthChanged();
     invalidate();
+}
+
+qreal ColorBar::layoutSize() const
+{
+    return layoutSize_;
+}
+
+void ColorBar::setLayoutSize(const qreal size)
+{
+    const auto clampedSize = std::max(qreal{0.0}, size);
+    if (nearlyEqual(layoutSize_, clampedSize)) {
+        return;
+    }
+    layoutSize_ = clampedSize;
+    emit layoutSizeChanged();
+    updateImplicitSize();
 }
 
 InteractionNS::Interactions ColorBar::interactions() const
@@ -395,7 +413,6 @@ void ColorBar::updatePolish()
     captureColormap();
     ticks_ = stops_.empty() ? AxisTicks{} : AxisTickPainter::computeTicks(valueMin_, valueMax_, logScale_, ticker_);
     label_->setUnitText(ticks_.unitText);
-    updateImplicitSize();
     layout_ = computeLayout();
     update();
 }
@@ -506,12 +523,10 @@ void ColorBar::captureColormap()
 
 void ColorBar::updateImplicitSize()
 {
-    const auto titleSpan = label_->paintedText().isEmpty() ? qreal{0.0} : titlePadding() + titleThickness();
-    const auto thickness = std::ceil(titleOffset() - titlePadding() + titleSpan);
     if (orientation_ == Qt::Vertical) {
-        setImplicitSize(thickness, kDefaultLength);
+        setImplicitSize(layoutSize_, kDefaultLength);
     } else {
-        setImplicitSize(kDefaultLength, thickness);
+        setImplicitSize(kDefaultLength, layoutSize_);
     }
 }
 
@@ -524,7 +539,7 @@ ColorBar::Layout ColorBar::computeLayout() const
         layout.strip = QRectF{0.0, layout.endInset, barThickness_, length};
         layout.tickArea = QRectF{0.0, layout.endInset, width(), length};
         layout.title = QRectF{titleOffset(), layout.endInset, titleThickness(), length};
-        layout.tickClip = QRectF{0.0, 0.0, titleOffset() - titlePadding(), height()};
+        layout.tickClip = QRectF{0.0, 0.0, tickLabelColumnEnd(), height()};
     } else {
         const auto length = std::max(qreal{0.0}, width() - 2.0 * layout.endInset);
         layout.strip = QRectF{layout.endInset, 0.0, length, barThickness_};
@@ -553,6 +568,11 @@ qreal ColorBar::tickLabelThickness() const
     return orientation_ == Qt::Vertical ? tickLabelWidth_ : tickLabelHeight();
 }
 
+qreal ColorBar::tickLabelColumnEnd() const
+{
+    return barThickness_ + ticker_->tickLengthOut() + ticker_->tickLabelPadding() + tickLabelThickness();
+}
+
 qreal ColorBar::titlePadding() const
 {
     return std::max(qreal{0.0}, label_->padding());
@@ -565,7 +585,7 @@ qreal ColorBar::titleThickness() const
 
 qreal ColorBar::titleOffset() const
 {
-    return barThickness_ + ticker_->tickLengthOut() + ticker_->tickLabelPadding() + tickLabelThickness() + titlePadding();
+    return tickLabelColumnEnd() + titlePadding();
 }
 
 void ColorBar::paintStrip(QPainter* painter) const
