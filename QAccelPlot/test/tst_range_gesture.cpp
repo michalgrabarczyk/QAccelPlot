@@ -96,7 +96,7 @@ void RangeGestureTest::zeroPanReturnsRangeUnchanged()
 
 void RangeGestureTest::zoomKeepsAnchorInPlace()
 {
-    // The anchor, a quarter into the range, is 20.
+    // The pivot value, a quarter into the range, is 20.
     const auto range = zoomedRange({0.0, 80.0}, 0.5, 0.25, false);
     QCOMPARE_NEAR(range.min, 10.0);
     QCOMPARE_NEAR(range.max, 50.0);
@@ -105,7 +105,7 @@ void RangeGestureTest::zoomKeepsAnchorInPlace()
 
 void RangeGestureTest::zoomInLogSpaceKeepsAnchorInPlace()
 {
-    // The anchor, halfway through four decades, is 100.
+    // The pivot value, halfway through four decades, is 100.
     const auto range = zoomedRange({1.0, 10000.0}, 0.5, 0.5, true);
     QCOMPARE_NEAR(range.min, 10.0);
     QCOMPARE_NEAR(range.max, 1000.0);
@@ -187,7 +187,7 @@ void RangeGestureTest::deepZoomInStaysZoomable_data()
 {
     QTest::addColumn<qreal>("min");
     QTest::addColumn<qreal>("max");
-    QTest::addColumn<qreal>("anchorRatio");
+    QTest::addColumn<qreal>("pivot");
     QTest::addColumn<bool>("logarithmic");
 
     QTest::newRow("linear far from zero") << 1e6 << 1e6 + 1.0 << 0.5 << false;
@@ -202,16 +202,16 @@ void RangeGestureTest::deepZoomInStaysZoomable()
 {
     QFETCH(const qreal, min);
     QFETCH(const qreal, max);
-    QFETCH(const qreal, anchorRatio);
+    QFETCH(const qreal, pivot);
     QFETCH(const bool, logarithmic);
 
     auto range = Range{min, max};
     for (auto step = 0; step < 3000; ++step) {
-        range = zoomedRange(range, wheelZoomFactor(0.5, true), anchorRatio, logarithmic);
+        range = zoomedRange(range, wheelZoomFactor(0.5, true), pivot, logarithmic);
         QVERIFY2(range.min < range.max, qPrintable(QStringLiteral("step %1: [%2, %3]").arg(step).arg(range.min, 0, 'g', 17).arg(range.max, 0, 'g', 17)));
     }
 
-    const auto widened = zoomedRange(range, wheelZoomFactor(0.99, false), anchorRatio, logarithmic);
+    const auto widened = zoomedRange(range, wheelZoomFactor(0.99, false), pivot, logarithmic);
     QVERIFY(widened.max - widened.min > range.max - range.min);
 }
 

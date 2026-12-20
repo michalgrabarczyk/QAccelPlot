@@ -382,9 +382,8 @@ void ColorBar::wheelEvent(QWheelEvent* event)
     const auto& strip = layout_.strip;
     if (interactions_.testFlag(Interaction::Zoom) && steps != 0 && !strip.isEmpty()) {
         const auto position = event->position();
-        const auto anchorRatio
-            = orientation_ == Qt::Horizontal ? (position.x() - strip.left()) / strip.width() : (strip.bottom() - position.y()) / strip.height();
-        zoomRange(Internal::wheelZoomFactor(zoomScaleFactor_, steps > 0, std::abs(steps)), std::clamp(anchorRatio, 0.0, 1.0));
+        const auto pivot = orientation_ == Qt::Horizontal ? (position.x() - strip.left()) / strip.width() : (strip.bottom() - position.y()) / strip.height();
+        zoomRange(Internal::wheelZoomFactor(zoomScaleFactor_, steps > 0, std::abs(steps)), std::clamp(pivot, 0.0, 1.0));
     }
     event->accept();
 }
@@ -443,12 +442,12 @@ void ColorBar::panRange(const qreal fraction)
     }
 }
 
-void ColorBar::zoomRange(const qreal factor, const qreal anchorRatio)
+void ColorBar::zoomRange(const qreal factor, const qreal pivot)
 {
     if (auto* const colormap = seriesColormap()) {
         const auto range = resolvedRange(*series_);
         const auto logSpace = mapsThroughLog(*colormap, range);
-        applyRange(*colormap, Internal::zoomedRange(range, factor, anchorRatio, logSpace), logSpace);
+        applyRange(*colormap, Internal::zoomedRange(range, factor, pivot, logSpace), logSpace);
     }
 }
 
