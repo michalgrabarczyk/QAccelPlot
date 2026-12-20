@@ -4,25 +4,30 @@
 //
 #include "QAccelPlot/materials/internal/ColormapColorUniforms.hpp"
 
+#include "QAccelPlot/effects/Colormap.hpp"
+#include "QAccelPlot/effects/ColormapExtremes.hpp"
+
 #include <utility>
 
 namespace QAccelPlot::Internal {
 
-ColormapColorUniforms colormapColorUniforms(const QColor& invalidColor)
+namespace {
+
+// Writes color, not premultiplied, to uniform; an invalid color writes alpha -1.
+void writeColor(float (&uniform)[4], const QColor& color)
 {
-    auto uniforms = ColormapColorUniforms{};
-    if (!invalidColor.isValid()) {
-        uniforms.invalidColor[3] = -1.0f;
-        return uniforms;
+    if (!color.isValid()) {
+        uniform[3] = -1.0f;
+        return;
     }
-    uniforms.invalidColor[0] = static_cast<float>(invalidColor.redF());
-    uniforms.invalidColor[1] = static_cast<float>(invalidColor.greenF());
-    uniforms.invalidColor[2] = static_cast<float>(invalidColor.blueF());
-    uniforms.invalidColor[3] = static_cast<float>(invalidColor.alphaF());
-    return uniforms;
+    uniform[0] = static_cast<float>(color.redF());
+    uniform[1] = static_cast<float>(color.greenF());
+    uniform[2] = static_cast<float>(color.blueF());
+    uniform[3] = static_cast<float>(color.alphaF());
 }
 
-int compareInvalidColors(const QColor& left, const QColor& right)
+// Orders two colors that draw alike when both are invalid.
+int compareColors(const QColor& left, const QColor& right)
 {
     const auto leftKey = std::pair{left.isValid(), quint64{left.rgba64()}};
     const auto rightKey = std::pair{right.isValid(), quint64{right.rgba64()}};
@@ -30,6 +35,36 @@ int compareInvalidColors(const QColor& left, const QColor& right)
         return 0;
     }
     return leftKey < rightKey ? -1 : 1;
+}
+
+} // namespace
+
+ColormapColors colormapColors(const Colormap* colormap)
+{
+    if (colormap == nullptr) {
+        return {};
+    }
+    const auto* extremes = colormap->extremes();
+    return {extremes->invalid(), extremes->under(), extremes->over()};
+}
+
+ColormapColorUniforms colormapColorUniforms(const ColormapColors& colors)
+{
+    auto uniforms = ColormapColorUniforms{};
+    writeColor(uniforms.invalidColor, colors.invalid);
+    writeColor(uniforms.underColor, colors.under);
+    writeColor(uniforms.overColor, colors.over);
+    return uniforms;
+}
+
+int compareColormapColors(const ColormapColors& left, const ColormapColors& right)
+{
+    for (const auto result : {compareColors(left.invalid, right.invalid), compareColors(left.under, right.under), compareColors(left.over, right.over)}) {
+        if (result != 0) {
+            return result;
+        }
+    }
+    return 0;
 }
 
 } // namespace QAccelPlot::Internal

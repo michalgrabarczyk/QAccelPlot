@@ -42,6 +42,8 @@ layout(std140, binding = 0) uniform buf {
     vec4 glowParams;
     vec4  hoverColor;
     vec4  invalidColor;
+    vec4  underColor;
+    vec4  overColor;
     float hoveredIndex;
 } ubuf;
 
@@ -75,15 +77,15 @@ void main() {
 
     // Sample the colormap unconditionally (keeps the sampler live on every backend),
     // then pick it only for points with a mappable value.
-    vec4 mapped = texture(colorMapSampler, vec2(v_colorT, 0.5));
+    vec4 mapped = texture(colorMapSampler, vec2(clamp(v_colorT, 0.0, 1.0), 0.5));
 
-    // One case per kind of point value. Values beyond the range take the ramp ends.
+    // One case per kind of point value. Values past the range take the under and over colors or the ramp ends.
     vec4 c;
     if (v_valueKind > kUnmappableValue - 0.5) {
         // Unmappable values keep the uniform color while the colormap has no invalid color.
         c = colormapColorIsSet(ubuf.invalidColor) ? ubuf.invalidColor : ubuf.color;
     } else if (v_valueKind > kMappableValue - 0.5) {
-        c = mapped;
+        c = colormapPositionColor(v_colorT, mapped, ubuf.underColor, ubuf.overColor);
     } else {
         c = ubuf.color;
     }

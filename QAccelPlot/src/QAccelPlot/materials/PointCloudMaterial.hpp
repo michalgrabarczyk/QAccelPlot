@@ -6,6 +6,7 @@
 
 #include "QAccelPlot/materials/DataTextureMaterial.hpp"
 #include "QAccelPlot/materials/GradientTexture.hpp"
+#include "QAccelPlot/materials/internal/ColormapColorUniforms.hpp"
 
 namespace QAccelPlot {
 
@@ -14,7 +15,7 @@ namespace QAccelPlot {
 /// Point positions (and optional per-point values) are read from the inherited data texture
 /// with \c stride floats per point. In value-color mode (\c useVertexColor == 1) the vertex
 /// shader places each value on \c colorMap, at split precision when \c splitValues; a value the
-/// colormap cannot map takes \c invalidColor, or the uniform color while that is invalid.
+/// colormap cannot map, or that lies past its range, takes a color of \c colormapColors when set.
 ///
 /// \par UBO layout (std140), after the shared 116-byte prefix
 /// - 116–119 float markerSize
@@ -31,8 +32,8 @@ namespace QAccelPlot {
 /// - 176–703 Internal::ItemOpacityUniforms itemOpacity (item fade groups and trail, see item_opacity.glsl)
 /// - 704–735 Internal::GlowUniforms glow (glowColor, glowParams, see glow.glsl)
 /// - 736–751 vec4  hoverColor
-/// - 752–767 Internal::ColormapColorUniforms colormapColors (invalidColor, see colormap_colors.glsl)
-/// - 768–771 float hoveredIndex
+/// - 752–799 Internal::ColormapColorUniforms colormapColors (invalidColor, underColor, overColor, see colormap_colors.glsl)
+/// - 800–803 float hoveredIndex
 class PointCloudMaterial : public DataTextureMaterial {
 public:
     /// \brief Constructs a PointCloudMaterial with default uniform values.
@@ -55,7 +56,8 @@ public:
     float valueLogScale{0.0f};          ///< \brief 1.0 to place values on the ramp in log10 of their high parts instead of linearly.
     bool splitValues{false};            ///< \brief True when each value takes a high and a low float in the data texture.
     QColor hoverColor{Qt::transparent}; ///< \brief Color of the highlighted point.
-    QColor invalidColor;                ///< \brief Color of points with an unmappable value; invalid leaves them in the uniform color.
+    Internal::ColormapColors
+        colormapColors;                 ///< \brief Colors of unmappable values (unset: the uniform color) and of values past the range (unset: the ramp ends).
     float hoveredIndex{-1.0f};          ///< \brief Index of the highlighted point, or -1 for none.
     GradientTexture colorMap;           ///< \brief Colormap lookup texture sampled at binding 2.
 

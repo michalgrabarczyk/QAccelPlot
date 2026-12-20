@@ -16,8 +16,10 @@
 #include <QSGRendererInterface>
 #include <QtTest/QtTest>
 
+#include <initializer_list>
 #include <limits>
 #include <memory>
+#include <utility>
 #include <vector>
 
 namespace QAccelPlot {
@@ -300,6 +302,10 @@ private:
     PlotView* plot_{nullptr};
 };
 
+// Over and under colors of the extremes tests, apart from the blue-to-red ramp and the lime color.
+const auto kOver = QColor{Qt::magenta};
+const auto kUnder = QColor{Qt::cyan};
+
 bool isColor(const QColor& pixel, const QColor& expected)
 {
     constexpr auto kTolerance = 60;
@@ -308,6 +314,92 @@ bool isColor(const QColor& pixel, const QColor& expected)
 }
 
 } // namespace
+
+// Shows kColormapScene with the value axis over -10..10 and bars at x = 2, 4, 6, and 8 rising
+// from -10 to the given values, colored by the scene's blue-to-red colormap over 0..10.
+class ExtremesScene {
+public:
+    explicit ExtremesScene(const std::vector<double>& values)
+        : scene_(kColormapScene)
+    {
+        if (scene_.isSoftware() || !scene_.plot()) {
+            return;
+        }
+        scene_.plot()->yAxis()->setViewportMin(-10.0);
+        bars_ = qobject_cast<BarSeries*>(scene_.plot()->findChild<QQuickItem*>(QStringLiteral("mapped")));
+        if (bars_) {
+            bars_->setBaselineValue(-10.0);
+            setValues(values);
+        }
+    }
+
+    bool isSoftware() const
+    {
+        return scene_.isSoftware();
+    }
+
+    // Returns an empty string once the scene is shown, otherwise what went wrong.
+    QString failure()
+    {
+        if (!scene_.plot()) {
+            return scene_.error();
+        }
+        if (!bars_) {
+            return QStringLiteral("no bars");
+        }
+        return QTest::qWaitForWindowExposed(&scene_.window()) ? QString{} : QStringLiteral("window not exposed");
+    }
+
+    BarSeries* bars() const
+    {
+        return bars_;
+    }
+
+    Colormap* colormap() const
+    {
+        return bars_->colormap();
+    }
+
+    // Replaces the bar values with values as doubles, or as floats when floats is set.
+    void setValues(const std::vector<double>& values, const bool floats = false)
+    {
+        auto data = std::vector<double>{};
+        for (auto index = std::size_t{0}; index < values.size(); ++index) {
+            data.push_back(2.0 + 2.0 * static_cast<double>(index));
+            data.push_back(values[index]);
+        }
+        const auto count = static_cast<int>(values.size());
+        if (floats) {
+            bars_->setDataF(std::vector<float>(data.begin(), data.end()), count);
+        } else {
+            bars_->setData(std::move(data), count);
+        }
+    }
+
+    // Checks that the bars at x = 2, 4, ... show the expected colors, away from the axis ticks.
+    void verifyBars(const std::initializer_list<QColor> expected)
+    {
+        const auto image = scene_.grab();
+        auto x = 2.0;
+        for (const auto& color : expected) {
+            const auto pixel = image.pixelColor(scene_.pixel(x + 0.25, -5.0));
+            QVERIFY2(isColor(pixel, color), qPrintable(QStringLiteral("bar at x = %1: %2, expected %3").arg(x).arg(pixel.name(), color.name())));
+            x += 2.0;
+        }
+    }
+
+    // Hovers the bar at data position x.
+    void hover(const qreal x)
+    {
+        const auto position = bars_->mapFromScene(scene_.pixel(x + 0.25, -5.0));
+        auto event = QAccelPlotTest::hoverEvent(QEvent::HoverEnter, position, position);
+        QCoreApplication::sendEvent(bars_, &event);
+    }
+
+private:
+    SceneWindow scene_;
+    BarSeries* bars_{nullptr};
+};
 
 class BarSeriesRenderingTest : public QObject {
     Q_OBJECT
@@ -330,6 +422,14 @@ private slots:
     void invalidColorFillsBarsWhosePositionTheColormapCannotMap();
     void floatAndDoubleValuesTakeTheInvalidColorAlike();
     void infiniteColorSourcesAreUnmappable();
+    void barsPastTheBoundsTakeOverAndUnder();
+    void reversedValueRangeKeepsOverPastMax();
+    void reversedRampKeepsOverAndUnderOnTheSameValues();
+    void logScaleTakesUnderBelowMinAndInvalidAtZero();
+    void unsetUnderKeepsClampingBelowMin();
+    void translucentOverColorBlends();
+    void resetOverColorRestoresClamping();
+    void hoverColorWinsOverOverColor();
 };
 
 void BarSeriesRenderingTest::verticalBarsSpanFromBaselineToValue()
@@ -685,7 +785,7 @@ void BarSeriesRenderingTest::invalidColorFillsBarsWhoseValueTheColormapCannotMap
     QVERIFY(isColor(image.pixelColor(scene.pixel(5.0, 3.0)), Qt::green));
     QVERIFY(isColor(image.pixelColor(scene.pixel(8.0, 7.0)), purple));
 
-    colormap->setInvalidColor(Qt::magenta);
+    colormap->extremes()->setInvalid(Qt::magenta);
     image = scene.grab();
     QVERIFY(isColor(image.pixelColor(scene.pixel(2.0, 3.0)), Qt::magenta));
     QVERIFY(isColor(image.pixelColor(scene.pixel(5.0, 3.0)), Qt::magenta));
@@ -700,12 +800,12 @@ void BarSeriesRenderingTest::invalidColorFillsBarsWhoseValueTheColormapCannotMap
     QVERIFY(isColor(image.pixelColor(scene.pixel(5.0, 3.0)), Qt::magenta));
 
     // A translucent invalid color blends over the black plot area.
-    colormap->setInvalidColor(QColor{255, 255, 255, 128});
+    colormap->extremes()->setInvalid(QColor{255, 255, 255, 128});
     image = scene.grab();
     QVERIFY(isColor(image.pixelColor(scene.pixel(5.0, 3.0)), QColor{128, 128, 128}));
 
     // Unsetting it restores the color.
-    colormap->resetInvalidColor();
+    colormap->extremes()->resetInvalid();
     image = scene.grab();
     QVERIFY(isColor(image.pixelColor(scene.pixel(5.0, 3.0)), Qt::green));
 }
@@ -735,7 +835,7 @@ void BarSeriesRenderingTest::invalidColorFillsBarsWhosePositionTheColormapCannot
     QVERIFY(isColor(image.pixelColor(scene.pixel(1.0, 3.5)), Qt::green));
     QVERIFY(isColor(image.pixelColor(scene.pixel(6.0, 6.5)), purple));
 
-    colormap->setInvalidColor(Qt::magenta);
+    colormap->extremes()->setInvalid(Qt::magenta);
     image = scene.grab();
     QVERIFY(isColor(image.pixelColor(scene.pixel(1.0, 6.5)), Qt::magenta));
     QVERIFY(isColor(image.pixelColor(scene.pixel(1.0, 3.5)), Qt::magenta));
@@ -763,7 +863,7 @@ void BarSeriesRenderingTest::floatAndDoubleValuesTakeTheInvalidColorAlike()
     QVERIFY(bars);
     auto* colormap = plot->findChild<Colormap*>(QStringLiteral("colormap"));
     QVERIFY(colormap);
-    colormap->setInvalidColor(Qt::magenta);
+    colormap->extremes()->setInvalid(Qt::magenta);
 
     // Bars at x = 2, 5, and 8 with values 0, -Inf, and 10, as floats and then as doubles.
     const auto purple = QColor{128, 0, 128};
@@ -801,7 +901,7 @@ void BarSeriesRenderingTest::infiniteColorSourcesAreUnmappable()
     QVERIFY(isColor(image.pixelColor(scene.pixel(5.0, 3.0)), Qt::green));
     QVERIFY(isColor(image.pixelColor(scene.pixel(8.0, 4.0)), purple));
 
-    colormap->setInvalidColor(Qt::magenta);
+    colormap->extremes()->setInvalid(Qt::magenta);
     image = scene.grab();
     QVERIFY(isColor(image.pixelColor(scene.pixel(2.0, 7.0)), Qt::magenta));
     QVERIFY(isColor(image.pixelColor(scene.pixel(5.0, 3.0)), Qt::magenta));
@@ -814,6 +914,119 @@ void BarSeriesRenderingTest::infiniteColorSourcesAreUnmappable()
     image = scene.grab();
     QVERIFY(isColor(image.pixelColor(scene.pixel(5.0, 7.5)), Qt::magenta));
     QVERIFY(isColor(image.pixelColor(scene.pixel(5.0, 2.5)), Qt::magenta));
+}
+
+void BarSeriesRenderingTest::barsPastTheBoundsTakeOverAndUnder()
+{
+    auto scene = ExtremesScene{{-2.0, 0.0, 10.0, 12.0}};
+    if (scene.isSoftware()) {
+        QSKIP("Custom materials require a hardware scene graph backend");
+    }
+    QVERIFY2(scene.failure().isEmpty(), qPrintable(scene.failure()));
+    scene.colormap()->extremes()->setOver(kOver);
+    scene.colormap()->extremes()->setUnder(kUnder);
+    scene.verifyBars({kUnder, Qt::blue, Qt::red, kOver});
+
+    scene.setValues({-2.0, 0.0, 10.0, 12.0}, true);
+    scene.verifyBars({kUnder, Qt::blue, Qt::red, kOver});
+
+    // Colored by position, the bars at x = 2 and 8 lie past the range 3..7.
+    scene.colormap()->setRange(3.0, 7.0);
+    scene.bars()->setColorSource(BarSeries::ColorSource::Position);
+    scene.verifyBars({kUnder, QColor{64, 0, 191}, QColor{191, 0, 64}, kOver});
+    scene.colormap()->setRange(2.0, 8.0);
+    scene.verifyBars({Qt::blue, QColor{85, 0, 170}, QColor{170, 0, 85}, Qt::red});
+}
+
+void BarSeriesRenderingTest::reversedValueRangeKeepsOverPastMax()
+{
+    auto scene = ExtremesScene{{-2.0, 0.0, 10.0, 12.0}};
+    if (scene.isSoftware()) {
+        QSKIP("Custom materials require a hardware scene graph backend");
+    }
+    QVERIFY2(scene.failure().isEmpty(), qPrintable(scene.failure()));
+    // -2 lies past max (0) and 12 past min (10).
+    scene.colormap()->setRange(10.0, 0.0);
+    scene.colormap()->extremes()->setOver(kOver);
+    scene.colormap()->extremes()->setUnder(kUnder);
+    scene.verifyBars({kOver, Qt::red, Qt::blue, kUnder});
+}
+
+void BarSeriesRenderingTest::reversedRampKeepsOverAndUnderOnTheSameValues()
+{
+    auto scene = ExtremesScene{{-2.0, 0.0, 10.0, 12.0}};
+    if (scene.isSoftware()) {
+        QSKIP("Custom materials require a hardware scene graph backend");
+    }
+    QVERIFY2(scene.failure().isEmpty(), qPrintable(scene.failure()));
+    scene.colormap()->setReversed(true);
+    scene.colormap()->extremes()->setOver(kOver);
+    scene.colormap()->extremes()->setUnder(kUnder);
+    scene.verifyBars({kUnder, Qt::red, Qt::blue, kOver});
+}
+
+void BarSeriesRenderingTest::logScaleTakesUnderBelowMinAndInvalidAtZero()
+{
+    auto scene = ExtremesScene{{0.0, 0.5, 1000.0, 10.0}};
+    if (scene.isSoftware()) {
+        QSKIP("Custom materials require a hardware scene graph backend");
+    }
+    QVERIFY2(scene.failure().isEmpty(), qPrintable(scene.failure()));
+    scene.colormap()->setRange(1.0, 100.0);
+    scene.colormap()->setLogScale(true);
+    scene.colormap()->extremes()->setOver(kOver);
+    scene.colormap()->extremes()->setUnder(kUnder);
+    scene.colormap()->extremes()->setInvalid(Qt::yellow);
+    const auto purple = QColor{128, 0, 128};
+    scene.verifyBars({Qt::yellow, kUnder, kOver, purple});
+}
+
+void BarSeriesRenderingTest::unsetUnderKeepsClampingBelowMin()
+{
+    auto scene = ExtremesScene{{-2.0, 12.0}};
+    if (scene.isSoftware()) {
+        QSKIP("Custom materials require a hardware scene graph backend");
+    }
+    QVERIFY2(scene.failure().isEmpty(), qPrintable(scene.failure()));
+    scene.colormap()->extremes()->setOver(kOver);
+    scene.verifyBars({Qt::blue, kOver});
+}
+
+void BarSeriesRenderingTest::translucentOverColorBlends()
+{
+    auto scene = ExtremesScene{{12.0}};
+    if (scene.isSoftware()) {
+        QSKIP("Custom materials require a hardware scene graph backend");
+    }
+    QVERIFY2(scene.failure().isEmpty(), qPrintable(scene.failure()));
+    scene.colormap()->extremes()->setOver(QColor{255, 255, 255, 128});
+    // Half white over the black plot area.
+    scene.verifyBars({QColor{128, 128, 128}});
+}
+
+void BarSeriesRenderingTest::resetOverColorRestoresClamping()
+{
+    auto scene = ExtremesScene{{12.0}};
+    if (scene.isSoftware()) {
+        QSKIP("Custom materials require a hardware scene graph backend");
+    }
+    QVERIFY2(scene.failure().isEmpty(), qPrintable(scene.failure()));
+    scene.colormap()->extremes()->setOver(kOver);
+    scene.verifyBars({kOver});
+    scene.colormap()->extremes()->resetOver();
+    scene.verifyBars({Qt::red});
+}
+
+void BarSeriesRenderingTest::hoverColorWinsOverOverColor()
+{
+    auto scene = ExtremesScene{{12.0, 12.0}};
+    if (scene.isSoftware()) {
+        QSKIP("Custom materials require a hardware scene graph backend");
+    }
+    QVERIFY2(scene.failure().isEmpty(), qPrintable(scene.failure()));
+    scene.colormap()->extremes()->setOver(kOver);
+    scene.hover(4.0);
+    scene.verifyBars({kOver, Qt::white});
 }
 
 } // namespace QAccelPlot

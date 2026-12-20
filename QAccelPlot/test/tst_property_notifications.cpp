@@ -11,6 +11,7 @@
 #include "QAccelPlot/axis/ColorBar.hpp"
 #include "QAccelPlot/axis/TextLabel.hpp"
 #include "QAccelPlot/effects/Colormap.hpp"
+#include "QAccelPlot/effects/ColormapExtremes.hpp"
 #include "QAccelPlot/effects/GradientFill.hpp"
 #include "QAccelPlot/effects/GradientStroke.hpp"
 #include "QAccelPlot/formatters/DateTimeTickLabelFormatter.hpp"
@@ -60,6 +61,7 @@ const std::map<QString, Factory>& factories()
         {QStringLiteral("BarSeries"), make<BarSeries>()},
         {QStringLiteral("CandlestickSeries"), make<CandlestickSeries>()},
         {QStringLiteral("Colormap"), make<Colormap>()},
+        {QStringLiteral("ColormapExtremes"), make<ColormapExtremes>()},
         {QStringLiteral("DataAnchor"), make<DataAnchor>()},
         {QStringLiteral("DateTimeTickLabelFormatter"), make<DateTimeTickLabelFormatter>()},
         {QStringLiteral("ErrorBarSeries"), make<ErrorBarSeries>()},
@@ -135,7 +137,9 @@ void PropertyNotificationsTest::writeNotifiesOnceAndRoundTrips_data()
     row("ColorBar", "hoverEnabled", false);
 
     row("Colormap", "logScale", true);
-    row("Colormap", "invalidColor", QColor{Qt::magenta});
+    row("ColormapExtremes", "over", QColor{Qt::red});
+    row("ColormapExtremes", "under", QColor{Qt::blue});
+    row("ColormapExtremes", "invalid", QColor{Qt::magenta});
 
     row("DataAnchor", "dataX1", 1.5);
     row("DataAnchor", "dataY1", 2.5);

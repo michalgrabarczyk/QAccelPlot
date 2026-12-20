@@ -36,16 +36,16 @@ struct PointCloudUboTail {
     Internal::ItemOpacityUniforms itemOpacity;       // 176–703
     Internal::GlowUniforms glow;                     // 704–735
     float hoverColor[4];                             // 736–751
-    Internal::ColormapColorUniforms colormapColors;  // 752–767
-    float hoveredIndex;                              // 768–771
+    Internal::ColormapColorUniforms colormapColors;  // 752–799
+    float hoveredIndex;                              // 800–803
 };
 
 constexpr auto kPointCloudUboSize = kCommonUniformSize + static_cast<int>(sizeof(PointCloudUboTail));
 
-static_assert(sizeof(PointCloudUboTail) == 656);
+static_assert(sizeof(PointCloudUboTail) == 688);
 static_assert(offsetof(PointCloudUboTail, hoverColor) + kCommonUniformSize == 736);
 static_assert(offsetof(PointCloudUboTail, colormapColors) + kCommonUniformSize == 752);
-static_assert(kPointCloudUboSize == 772);
+static_assert(kPointCloudUboSize == 804);
 
 template <typename T> int compareValues(const T left, const T right)
 {
@@ -93,7 +93,7 @@ public:
         tail.hoverColor[1] = static_cast<float>(material->hoverColor.greenF());
         tail.hoverColor[2] = static_cast<float>(material->hoverColor.blueF());
         tail.hoverColor[3] = static_cast<float>(material->hoverColor.alphaF());
-        tail.colormapColors = Internal::colormapColorUniforms(material->invalidColor);
+        tail.colormapColors = Internal::colormapColorUniforms(material->colormapColors);
         tail.hoveredIndex = material->hoveredIndex;
         std::memcpy(buffer->data() + kCommonUniformSize, &tail, sizeof(tail));
         return true;
@@ -144,7 +144,7 @@ int PointCloudMaterial::compareExtra(const QSGMaterial* other) const
         compareValues(splitValues, material->splitValues),
         compareValues(hoveredIndex, material->hoveredIndex),
         compareValues(hoverColor.rgba(), material->hoverColor.rgba()),
-        Internal::compareInvalidColors(invalidColor, material->invalidColor),
+        Internal::compareColormapColors(colormapColors, material->colormapColors),
     };
     for (const auto result : fields) {
         if (result != 0) {

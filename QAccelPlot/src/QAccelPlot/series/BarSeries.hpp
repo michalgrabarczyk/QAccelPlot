@@ -61,11 +61,12 @@ class BarMaterial;
 /// Assign a \c colormap to color each bar by \c colorSource: its \c value, or its \c position. The
 /// position of a ranged bar is the middle of its edges as the colormap places them, and
 /// \c barOffset does not apply. A colormap with at least two stops overrides \c color and the
-/// category colors, and \c hoverColor still marks the hovered bar. Values outside the value range
-/// take the color at its nearer end. A bar whose source the colormap cannot map, such as an
-/// infinite one or a non-positive one under \c Colormap::logScale, takes the colormap's
-/// \c Colormap::invalidColor, and keeps \c color or its category color while it is unset. Such a
-/// bar does not count toward an unset bound of the value range.
+/// category colors, and \c hoverColor still marks the hovered bar. Sources past the value range
+/// take the colormap's \c ColormapExtremes::over or \c ColormapExtremes::under color, or the color
+/// at the nearer end of the range while that is unset. A bar whose source the colormap cannot map,
+/// such as an infinite one or a non-positive one under \c Colormap::logScale, takes the colormap's
+/// \c ColormapExtremes::invalid color, and keeps \c color or its category color while it is unset.
+/// Such a bar does not count toward an unset bound of the value range.
 /// Bars can be histogram bins colored by their bin, with a \c ColorBar or the position axis as the
 /// key:
 ///

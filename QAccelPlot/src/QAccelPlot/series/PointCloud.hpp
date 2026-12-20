@@ -41,8 +41,11 @@ class HoverIndexBudget;
 /// Non-finite coordinates, and non-positive coordinates on a logarithmic axis, are kept in storage
 /// so indices stay stable, but they are not drawn, not hit-tested, and do not contribute to data ranges.
 /// A point with a non-finite value, or a value at or below zero under \c Colormap::logScale, is drawn
-/// in the colormap's \c Colormap::invalidColor, or in the uniform \c color while that is unset, and
-/// does not count toward an unset bound of the value range. \c hoverColor still marks it when hovered.
+/// in the colormap's \c ColormapExtremes::invalid color, or in the uniform \c color while that is
+/// unset, and does not count toward an unset bound of the value range. A point whose value lies past
+/// the value range takes the colormap's \c ColormapExtremes::over or \c ColormapExtremes::under
+/// color, or the color at the nearer end of the range while that is unset. \c hoverColor still
+/// marks either when hovered.
 ///
 /// \par Transitions
 /// \c enterTransition animates added points, \c updateTransition kept points, and \c exitTransition

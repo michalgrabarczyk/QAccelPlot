@@ -93,8 +93,12 @@ Colormap::Colormap(QObject* parent)
     : QObject(parent)
     , min_(kNaN)
     , max_(kNaN)
+    , extremes_(new ColormapExtremes(this))
 {
     rebuildStops();
+    connect(extremes_, &ColormapExtremes::overChanged, this, &Colormap::colormapChanged);
+    connect(extremes_, &ColormapExtremes::underChanged, this, &Colormap::colormapChanged);
+    connect(extremes_, &ColormapExtremes::invalidChanged, this, &Colormap::colormapChanged);
 }
 
 Colormap::Preset Colormap::preset() const
@@ -217,24 +221,9 @@ void Colormap::setLogScale(const bool on)
     emit colormapChanged();
 }
 
-QColor Colormap::invalidColor() const
+ColormapExtremes* Colormap::extremes() const
 {
-    return invalidColor_;
-}
-
-void Colormap::setInvalidColor(const QColor& color)
-{
-    const auto unset = !color.isValid();
-    if (unset ? !invalidColor_.isValid() : invalidColor_ == color) {
-        return;
-    }
-    invalidColor_ = unset ? QColor{} : color;
-    emit colormapChanged();
-}
-
-void Colormap::resetInvalidColor()
-{
-    setInvalidColor(QColor{});
+    return extremes_;
 }
 
 const std::vector<GradientStopData>& Colormap::resolvedStops() const

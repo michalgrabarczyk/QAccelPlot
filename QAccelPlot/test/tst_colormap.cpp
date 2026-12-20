@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT
 //
 #include "QAccelPlot/effects/Colormap.hpp"
+#include "QAccelPlot/effects/ColormapExtremes.hpp"
 #include "QAccelPlot/effects/GradientFill.hpp"
 #include "QAccelPlot/effects/GradientStroke.hpp"
 #include "QAccelPlot/series/HeatmapSeries.hpp"
@@ -67,8 +68,10 @@ private slots:
     void qmlReversedFlipsCustomStops();
     void boundsAreUnsetUntilAssigned();
     void setRangeNotifiesOnce();
-    void invalidColorIsUnsetUntilAssigned();
-    void invalidColorLeavesTheResolvedRangeAlone();
+    void extremeColorsAreUnsetUntilAssigned_data();
+    void extremeColorsAreUnsetUntilAssigned();
+    void extremeColorsLeaveTheResolvedRangeAlone();
+    void qmlExtremesGroupSetsEveryColor();
     void qmlStopsOverridePreset();
     void qmlNullStopsAreIgnored();
     void qmlNanStopsAreIgnored();
@@ -236,29 +239,47 @@ void ColormapTest::setRangeNotifiesOnce()
     QCOMPARE(spy.count(), 3);
 }
 
-void ColormapTest::invalidColorIsUnsetUntilAssigned()
+void ColormapTest::extremeColorsAreUnsetUntilAssigned_data()
 {
-    auto colormap = Colormap{};
-    QVERIFY(!colormap.invalidColor().isValid());
-
-    auto spy = QSignalSpy{&colormap, &Colormap::colormapChanged};
-    colormap.setInvalidColor(Qt::magenta);
-    QCOMPARE(colormap.invalidColor(), QColor{Qt::magenta});
-    QCOMPARE(spy.count(), 1);
-    colormap.setInvalidColor(Qt::magenta);
-    QCOMPARE(spy.count(), 1);
-
-    // An invalid color unsets it, as resetInvalidColor() does.
-    colormap.setInvalidColor(QColor{});
-    QVERIFY(!colormap.invalidColor().isValid());
-    QCOMPARE(spy.count(), 2);
-    colormap.setInvalidColor(Qt::gray);
-    colormap.resetInvalidColor();
-    QVERIFY(!colormap.invalidColor().isValid());
-    QCOMPARE(spy.count(), 4);
+    QTest::addColumn<QByteArray>("property");
+    QTest::newRow("over") << QByteArray{"over"};
+    QTest::newRow("under") << QByteArray{"under"};
+    QTest::newRow("invalid") << QByteArray{"invalid"};
 }
 
-void ColormapTest::invalidColorLeavesTheResolvedRangeAlone()
+void ColormapTest::extremeColorsAreUnsetUntilAssigned()
+{
+    QFETCH(const QByteArray, property);
+    auto colormap = Colormap{};
+    auto* extremes = colormap.extremes();
+    QVERIFY(extremes);
+    const auto* meta = extremes->metaObject();
+    const auto metaProperty = meta->property(meta->indexOfProperty(property.constData()));
+    QVERIFY(metaProperty.isValid());
+    QVERIFY(!metaProperty.read(extremes).value<QColor>().isValid());
+
+    auto colormapSpy = QSignalSpy{&colormap, &Colormap::colormapChanged};
+    auto ownSpy = QSignalSpy{extremes, metaProperty.notifySignal()};
+    QVERIFY(metaProperty.write(extremes, QColor{Qt::magenta}));
+    QCOMPARE(metaProperty.read(extremes).value<QColor>(), QColor{Qt::magenta});
+    QCOMPARE(ownSpy.count(), 1);
+    QCOMPARE(colormapSpy.count(), 1);
+    QVERIFY(metaProperty.write(extremes, QColor{Qt::magenta}));
+    QCOMPARE(colormapSpy.count(), 1);
+
+    // An invalid color unsets it, as the reset does.
+    QVERIFY(metaProperty.write(extremes, QColor{}));
+    QVERIFY(!metaProperty.read(extremes).value<QColor>().isValid());
+    QCOMPARE(ownSpy.count(), 2);
+    QCOMPARE(colormapSpy.count(), 2);
+    QVERIFY(metaProperty.write(extremes, QColor{Qt::gray}));
+    QVERIFY(metaProperty.reset(extremes));
+    QVERIFY(!metaProperty.read(extremes).value<QColor>().isValid());
+    QCOMPARE(ownSpy.count(), 4);
+    QCOMPARE(colormapSpy.count(), 4);
+}
+
+void ColormapTest::extremeColorsLeaveTheResolvedRangeAlone()
 {
     const auto nan = std::numeric_limits<double>::quiet_NaN();
     auto heatmap = HeatmapSeries{};
@@ -267,9 +288,33 @@ void ColormapTest::invalidColorLeavesTheResolvedRangeAlone()
     QCOMPARE(heatmap.dataValueMin(), 2.0);
     QCOMPARE(heatmap.dataValueMax(), 5.0);
 
-    heatmap.colormap()->setInvalidColor(Qt::magenta);
+    auto* extremes = heatmap.colormap()->extremes();
+    extremes->setInvalid(Qt::magenta);
+    extremes->setOver(Qt::red);
+    extremes->setUnder(Qt::blue);
     QCOMPARE(heatmap.dataValueMin(), 2.0);
     QCOMPARE(heatmap.dataValueMax(), 5.0);
+}
+
+void ColormapTest::qmlExtremesGroupSetsEveryColor()
+{
+    auto engine = QQmlEngine{};
+    auto component = QQmlComponent{&engine};
+    auto* root = build(engine, component,
+        "import QtQuick\n"
+        "import QAccelPlot\n"
+        "Colormap {\n"
+        "    min: 0\n"
+        "    max: 120\n"
+        "    extremes { over: \"red\"; under: \"#4060ff\"; invalid: \"gray\" }\n"
+        "}\n");
+    QVERIFY(root);
+    auto* colormap = qobject_cast<Colormap*>(root);
+    QVERIFY(colormap);
+    QCOMPARE(colormap->extremes()->over(), QColor{Qt::red});
+    QCOMPARE(colormap->extremes()->under(), QColor{"#4060ff"});
+    QCOMPARE(colormap->extremes()->invalid(), QColor{"gray"});
+    delete root;
 }
 
 void ColormapTest::qmlStopsOverridePreset()

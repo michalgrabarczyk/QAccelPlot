@@ -271,8 +271,10 @@ void MaterialComparisonTest::pointCloudMaterialsCompareMarkerAndColorUniforms()
     QVERIFY(differsFrom([](PointCloudMaterial& m) { m.domainMax.setX(3.0f); }));
     QVERIFY(differsFrom([](PointCloudMaterial& m) { m.hoveredIndex = 2.0f; }));
     QVERIFY(differsFrom([](PointCloudMaterial& m) { m.hoverColor = Qt::yellow; }));
-    QVERIFY(differsFrom([](PointCloudMaterial& m) { m.invalidColor = Qt::magenta; }));
-    QVERIFY(differsFrom([](PointCloudMaterial& m) { m.invalidColor = Qt::transparent; }));
+    QVERIFY(differsFrom([](PointCloudMaterial& m) { m.colormapColors.invalid = Qt::magenta; }));
+    QVERIFY(differsFrom([](PointCloudMaterial& m) { m.colormapColors.invalid = Qt::transparent; }));
+    QVERIFY(differsFrom([](PointCloudMaterial& m) { m.colormapColors.under = Qt::blue; }));
+    QVERIFY(differsFrom([](PointCloudMaterial& m) { m.colormapColors.over = Qt::red; }));
 }
 
 void MaterialComparisonTest::pointCloudMaterialsCompareDataTextureIdentity()
@@ -313,12 +315,19 @@ void MaterialComparisonTest::barMaterialsCompareRectangleAndBarUniforms()
     QVERIFY(antialiased.compare(&left) == -left.compare(&antialiased));
 
     auto magentaInvalid = BarMaterial{};
-    magentaInvalid.invalidColor = Qt::magenta;
+    magentaInvalid.colormapColors.invalid = Qt::magenta;
     QVERIFY(left.compare(&magentaInvalid) != 0);
     QVERIFY(magentaInvalid.compare(&left) == -left.compare(&magentaInvalid));
     auto grayInvalid = BarMaterial{};
-    grayInvalid.invalidColor = Qt::gray;
+    grayInvalid.colormapColors.invalid = Qt::gray;
     QVERIFY(magentaInvalid.compare(&grayInvalid) != 0);
+    auto redOver = BarMaterial{};
+    redOver.colormapColors.over = Qt::red;
+    QVERIFY(left.compare(&redOver) != 0);
+    auto blueUnder = BarMaterial{};
+    blueUnder.colormapColors.under = Qt::blue;
+    QVERIFY(left.compare(&blueUnder) != 0);
+    QVERIFY(redOver.compare(&blueUnder) == -blueUnder.compare(&redOver));
 }
 
 void MaterialComparisonTest::errorBarMaterialsCompareAntialiasing()

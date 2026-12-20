@@ -14,6 +14,7 @@
 #include "QAccelPlot/internal/Hover.hpp"
 #include "QAccelPlot/internal/MaxTextureSize.hpp"
 #include "QAccelPlot/materials/PointCloudMaterial.hpp"
+#include "QAccelPlot/materials/internal/ColormapColorUniforms.hpp"
 #include "QAccelPlot/materials/internal/DataTextureLayout.hpp"
 #include "QAccelPlot/series/LineCurve.hpp"
 #include "QAccelPlot/series/internal/HoverIndexBudget.hpp"
@@ -455,7 +456,7 @@ QSGNode* PointCloud::updatePaintNode(QSGNode* oldNode, [[maybe_unused]] UpdatePa
     material->logScaleY = yAxis()->logScale() ? 1.0f : 0.0f;
     material->useVertexColor = useValueColor ? 1.0f : 0.0f;
     material->valueLogScale = useValueColor && valueColormap->logScale() ? 1.0f : 0.0f;
-    material->invalidColor = useValueColor ? valueColormap->invalidColor() : QColor{};
+    material->colormapColors = Internal::colormapColors(useValueColor ? valueColormap : nullptr);
     material->markerSize = static_cast<float>(marker_->size());
     material->markerFilled = marker_->filled() ? 1.0f : 0.0f;
     material->markerStrokeWidth = static_cast<float>(marker_->strokeWidth());

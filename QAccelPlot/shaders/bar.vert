@@ -54,6 +54,8 @@ layout(std140, binding = 0) uniform buf {
     vec4 glowColor;         // Glow effect, see glow.glsl
     vec4 glowParams;
     vec4 invalidColor;      // not premultiplied; alpha -1 while unset, see colormapColorIsSet()
+    vec4 underColor;        // the same for sources past valueMin
+    vec4 overColor;         // the same for sources past valueMax
 } ubuf;
 
 layout(binding = 1) uniform sampler2D dataSampler;
@@ -87,9 +89,13 @@ bool readBar(int index, out uint startBits, out uint endBits, out uint valueBits
 
 // Bound of an unclamped colormap position, so the middle of two positions stays finite.
 const float kFarColormapPosition = 1.0e30;
+// Least distance from the ramp of a position past a bound.
+const float kPastBoundPosition = 1.0e-6;
 
 // Places the origin-relative float bit pattern `bits` on the colormap, unclamped: 0 at valueMin
-// and 1 at valueMax. Returns false when the colormap cannot map it, as for a non-finite value.
+// and 1 at valueMax. A value past a bound lies outside [0, 1] and one at a bound inside it,
+// whatever the rounding of the division. Returns false when the colormap cannot map it, as for a
+// non-finite value.
 bool colormapPosition(uint bits, out float position) {
     position = 0.0;
     bool logScale = ubuf.valueLogScale > 0.5;
@@ -110,6 +116,14 @@ bool colormapPosition(uint bits, out float position) {
     float range = hi - lo;
     if (abs(range) > 0.0) {
         position = clamp((value - lo) / range, -kFarColormapPosition, kFarColormapPosition);
+    }
+    float direction = range < 0.0 ? -1.0 : 1.0;
+    if ((value - lo) * direction < 0.0) {
+        position = min(position, -kPastBoundPosition);
+    } else if ((value - hi) * direction > 0.0) {
+        position = max(position, 1.0 + kPastBoundPosition);
+    } else {
+        position = clamp(position, 0.0, 1.0);
     }
     return true;
 }
@@ -145,8 +159,9 @@ vec4 barFillColor(int index) {
         // Unmappable bars keep the rectangle color while the colormap has no invalid color.
         return colormapColorIsSet(ubuf.invalidColor) ? ubuf.invalidColor : rectFillColor(index, vertexColor);
     }
-    // Sources beyond the range take the ramp ends.
-    return textureLod(colorMapSampler, vec2(clamp(t, 0.0, 1.0), 0.5), 0.0);
+    // Sources past the range take the under and over colors or the ramp ends.
+    vec4 rampColor = textureLod(colorMapSampler, vec2(clamp(t, 0.0, 1.0), 0.5), 0.0);
+    return colormapPositionColor(t, rampColor, ubuf.underColor, ubuf.overColor);
 }
 
 void main() {

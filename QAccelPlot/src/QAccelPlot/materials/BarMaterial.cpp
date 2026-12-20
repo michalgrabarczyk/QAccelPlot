@@ -35,10 +35,10 @@ struct BarUbo {
     float padding[2];                               // 216–223
     Internal::ItemOpacityUniforms itemOpacity;      // 224–751
     Internal::GlowUniforms glow;                    // 752–783
-    Internal::ColormapColorUniforms colormapColors; // 784–799
+    Internal::ColormapColorUniforms colormapColors; // 784–831
 };
 
-static_assert(sizeof(BarUbo) == 800);
+static_assert(sizeof(BarUbo) == 832);
 
 class BarShader : public QSGMaterialShader {
 public:
@@ -70,7 +70,7 @@ public:
         ubo.valueLogScale = mat->valueLogScale;
         ubo.itemOpacity = Internal::itemOpacityUniforms(mat->itemFade, mat->itemTrail);
         ubo.glow = Internal::glowUniforms(mat->glow);
-        ubo.colormapColors = Internal::colormapColorUniforms(mat->invalidColor);
+        ubo.colormapColors = Internal::colormapColorUniforms(mat->colormapColors);
         memcpy(buf->data(), &ubo, sizeof(ubo));
         return true;
     }
@@ -116,9 +116,9 @@ int BarMaterial::compareExtra(const QSGMaterial* other) const
             return mine[i] < theirs[i] ? -1 : 1;
         }
     }
-    const auto invalidColorResult = Internal::compareInvalidColors(invalidColor, m->invalidColor);
-    if (invalidColorResult != 0) {
-        return invalidColorResult;
+    const auto colormapColorsResult = Internal::compareColormapColors(colormapColors, m->colormapColors);
+    if (colormapColorsResult != 0) {
+        return colormapColorsResult;
     }
     const auto colorMapKey = colorMap.comparisonKey();
     const auto otherColorMapKey = m->colorMap.comparisonKey();
