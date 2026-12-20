@@ -145,6 +145,21 @@ bool fuzzyEqual(const qreal actual, const qreal expected)
     return std::abs(actual - expected) <= kTolerance * std::max(1.0, std::abs(expected));
 }
 
+/// Returns the bounding box of the pure red pixels in \a image, the ink of a red title.
+QRect redInk(const QImage& image)
+{
+    auto bounds = QRect{};
+    for (auto y = 0; y < image.height(); ++y) {
+        for (auto x = 0; x < image.width(); ++x) {
+            const auto color = image.pixelColor(x, y);
+            if (color.red() > 0 && color.green() == 0 && color.blue() == 0) {
+                bounds |= QRect{x, y, 1, 1};
+            }
+        }
+    }
+    return bounds;
+}
+
 /// A value-colored point cloud keyed by a color bar that fills a black window.
 struct Scene {
     QQuickWindow window;
@@ -204,17 +219,7 @@ struct TitleScene : Scene {
     /// Renders the scene and returns the bounding box of the title's ink, which is empty without a title.
     QRect titleInk()
     {
-        const auto image = render();
-        auto bounds = QRect{};
-        for (auto y = 0; y < image.height(); ++y) {
-            for (auto x = 0; x < image.width(); ++x) {
-                const auto color = image.pixelColor(x, y);
-                if (color.red() > 0 && color.green() == 0 && color.blue() == 0) {
-                    bounds |= QRect{x, y, 1, 1};
-                }
-            }
-        }
-        return bounds;
+        return redInk(render());
     }
 
     /// Distance in pixels from the item's edge to each end of the strip along the ramp.
@@ -408,6 +413,9 @@ private slots:
     void placedLabelKeepsThePrefixedUnit();
     void titleKeepsItsColorWhileHovered();
     void qmlLabelTakesAxisLabelPlacement();
+    void delegateReplacesThePaintedTitle();
+    void delegateWarnsWithoutContextOrItem();
+    void delegateBindsToTheUnitText();
     void keepsUnitTextOfLatestTicks();
     void labelUnitTextFollowsTheValueRange();
     void tickLabelsFollowTheSharedPrefix();
@@ -883,6 +891,131 @@ void ColorBarTest::qmlLabelTakesAxisLabelPlacement()
     QCOMPARE(label->rotation(), 0.0);
     QCOMPARE(label->offset(), (QPointF{3.0, -4.0}));
     QCOMPARE(label->padding(), -2.0);
+}
+
+void ColorBarTest::delegateReplacesThePaintedTitle()
+{
+    auto engine = QQmlEngine{};
+    auto component = QQmlComponent{&engine};
+    component.setData(R"(
+        import QtQuick
+        import QAccelPlot as QAccelPlot
+
+        QAccelPlot.ColorBar {
+            id: bar
+            width: 100; height: 200
+            series: QAccelPlot.PointCloud {
+                colormap: QAccelPlot.Colormap { preset: QAccelPlot.Colormap.Grayscale; min: 0; max: 1 }
+            }
+            border.width: 0
+            ticker.tickColor: "black"
+            ticker.tickLabelColor: "black"
+            label.text: "Value"
+            label.color: "red"
+            label.delegate: first
+            property Component first: Text { objectName: "first"; text: bar.label.text; anchors.top: parent.top }
+            property Component second: Rectangle { objectName: "second"; x: 4; y: 8; width: 500; height: 500 }
+        }
+    )",
+        QUrl{});
+    auto object = std::unique_ptr<QObject>{component.create()};
+    QVERIFY2(object, qPrintable(component.errorString()));
+    auto* const bar = qobject_cast<ColorBar*>(object.get());
+    QVERIFY(bar);
+    auto window = QQuickWindow{};
+    window.setColor(Qt::black);
+    window.resize(100, 200);
+    bar->setParentItem(window.contentItem());
+    window.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
+
+    const auto delegateItem = [bar](const char* name) { return bar->findChild<QQuickItem*>(QString::fromLatin1(name)); };
+    const auto first = QPointer<QQuickItem>{delegateItem("first")};
+    QVERIFY(first);
+    QCOMPARE(first->parentItem(), bar);
+    QCOMPARE(bar->childItems().size(), 1);
+    QCOMPARE(first->property("text").toString(), QStringLiteral("Value"));
+    QCOMPARE(first->y(), 0.0);
+    QVERIFY(redInk(window.grabWindow()).isEmpty());
+
+    QVERIFY(bar->label()->setProperty("delegate", bar->property("second")));
+    QVERIFY(!first->isVisible());
+    QCoreApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
+    QVERIFY(first.isNull());
+    const auto second = QPointer<QQuickItem>{delegateItem("second")};
+    QVERIFY(second);
+    QCOMPARE(second->parentItem(), bar);
+    QCOMPARE(second->position(), QPointF(4.0, 8.0));
+    QCOMPARE(bar->implicitWidth(), 64.0);
+    QCOMPARE(bar->implicitHeight(), 160.0);
+    QVERIFY(redInk(window.grabWindow()).isEmpty());
+
+    QVERIFY(bar->label()->setProperty("delegate", QVariant::fromValue<QQmlComponent*>(nullptr)));
+    QCoreApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
+    QVERIFY(second.isNull());
+    QVERIFY(!redInk(window.grabWindow()).isEmpty());
+}
+
+void ColorBarTest::delegateWarnsWithoutContextOrItem()
+{
+    auto engine = QQmlEngine{};
+    auto delegate = QQmlComponent{&engine};
+    delegate.setData("import QtQuick\nItem {}", QUrl{});
+    auto contextless = ColorBar{};
+    QTest::ignoreMessage(QtWarningMsg, "ColorBar label.delegate needs a QML context");
+    contextless.label()->setDelegate(&delegate);
+    QVERIFY(contextless.childItems().isEmpty());
+
+    auto component = QQmlComponent{&engine};
+    component.setData(R"(
+        import QtQuick
+        import QAccelPlot as QAccelPlot
+        QAccelPlot.ColorBar { label.delegate: QtObject {} }
+    )",
+        QUrl{});
+    // QML also warns that a QtObject has no parent property to initialize.
+    QTest::ignoreMessage(QtWarningMsg, QRegularExpression{QStringLiteral("Setting initial properties failed")});
+    QTest::ignoreMessage(QtWarningMsg, QRegularExpression{QStringLiteral("^ColorBar label.delegate must create an Item")});
+    const auto bar = std::unique_ptr<QObject>{component.create()};
+    QVERIFY2(bar, qPrintable(component.errorString()));
+    QVERIFY(qobject_cast<QQuickItem*>(bar.get())->childItems().isEmpty());
+}
+
+void ColorBarTest::delegateBindsToTheUnitText()
+{
+    auto engine = QQmlEngine{};
+    auto component = QQmlComponent{&engine};
+    component.setData(R"(
+        import QtQuick
+        import QAccelPlot as QAccelPlot
+
+        QAccelPlot.ColorBar {
+            width: 64; height: 200
+            series: QAccelPlot.PointCloud {
+                colormap: QAccelPlot.Colormap { objectName: "colormap"; min: 0; max: 0.004 }
+            }
+            ticker.tickLabelFormatter: QAccelPlot.UnitTickLabelFormatter { unit: "m" }
+            label.delegate: Text { objectName: "title"; text: "Distance in " + parent.label.unitText }
+        }
+    )",
+        QUrl{});
+    auto object = std::unique_ptr<QObject>{component.create()};
+    QVERIFY2(object, qPrintable(component.errorString()));
+    auto* const bar = qobject_cast<ColorBar*>(object.get());
+    auto window = QQuickWindow{};
+    bar->setParentItem(window.contentItem());
+    window.resize(64, 200);
+    window.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
+    const auto* title = bar->findChild<QQuickItem*>(QStringLiteral("title"));
+    QVERIFY(title);
+    QTRY_COMPARE(title->property("text").toString(), QStringLiteral("Distance in mm"));
+
+    auto* const colormap = bar->findChild<Colormap*>(QStringLiteral("colormap"));
+    QVERIFY(colormap);
+    colormap->setMax(4e-6);
+
+    QTRY_COMPARE(title->property("text").toString(), QStringLiteral("Distance in \u00B5m"));
 }
 
 void ColorBarTest::keepsUnitTextOfLatestTicks()

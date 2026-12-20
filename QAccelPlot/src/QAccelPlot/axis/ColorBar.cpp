@@ -129,6 +129,12 @@ ColorBar::ColorBar(QQuickItem* parent)
     connect(label_, &AxisLabel::alignmentChanged, this, repaint);
     connect(label_, &AxisLabel::rotationChanged, this, repaint);
     connect(label_, &AxisLabel::offsetChanged, this, repaint);
+    connect(label_, &AxisLabel::delegateChanged, this, [this]() {
+        if (isComponentComplete()) {
+            labelItem_.recreate(label_->delegate(), this, "ColorBar");
+        }
+        update();
+    });
     updateImplicitSize();
     invalidate();
 }
@@ -420,6 +426,12 @@ void ColorBar::wheelEvent(QWheelEvent* event)
     event->accept();
 }
 
+void ColorBar::componentComplete()
+{
+    QQuickPaintedItem::componentComplete();
+    labelItem_.recreate(label_->delegate(), this, "ColorBar");
+}
+
 void ColorBar::updatePolish()
 {
     // Tick labels are formatted here rather than in paint(), because a formatter's tickLabel JS
@@ -643,7 +655,7 @@ void ColorBar::paintTicks(QPainter* painter) const
 void ColorBar::paintTitle(QPainter* painter) const
 {
     const auto text = label_->paintedText();
-    if (text.isEmpty()) {
+    if (text.isEmpty() || labelItem_.item()) {
         return;
     }
     const auto font = label_->font();

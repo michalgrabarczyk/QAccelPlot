@@ -9,6 +9,7 @@
 #include "QAccelPlot/axis/AxisLabel.hpp"
 #include "QAccelPlot/axis/AxisTicker.hpp"
 #include "QAccelPlot/axis/AxisTicks.hpp"
+#include "QAccelPlot/axis/internal/LabelDelegateItem.hpp"
 #include "QAccelPlot/effects/GradientColorTypes.hpp"
 #include "QAccelPlot/series/ColormappedSeries.hpp"
 #include "QAccelPlot/theme/ColorPalette.hpp"
@@ -72,6 +73,9 @@ class ColorBar : public QQuickPaintedItem {
     /// is the bottom of a vertical bar and the left of a horizontal one), \c rotation defaults to 90 on a vertical bar
     /// and 0 on a horizontal one, and \c offset shifts it after placement. \c padding is measured from the strip's
     /// outer edge and may be negative. The label is clipped to the bar, which never grows to fit it.
+    ///
+    /// \c label.delegate replaces the painted label with a QML item whose \c parent is the bar. The instance may
+    /// extend beyond the bar and doesn't change its size.
     ///
     /// With a \c UnitTickLabelFormatter, the axis label includes the prefixed unit from \c label.unitText, such as
     /// "Intensity (mW)".
@@ -241,6 +245,8 @@ protected:
     /// \brief Consumes the wheel while \c interactions is not \c Interaction.None, and zooms the value range around the
     /// value under the cursor when it includes \c Interaction.Zoom.
     void wheelEvent(QWheelEvent* event) override;
+    /// \brief Creates the \c label.delegate instance once QML has set the properties.
+    void componentComplete() override;
     /// \brief Captures the colormap, formats tick labels, and lays out the bar on the GUI thread, ahead of \c paint().
     void updatePolish() override;
     /// \brief Schedules a new layout when the item is resized.
@@ -281,6 +287,8 @@ private:
     QMetaObject::Connection colormapConnection_;
     Qt::Orientation orientation_{Qt::Vertical};
     AxisLabel* label_{new AxisLabel{ColorPalette::dark().axisLine, 31.0, this}};
+    // Instance of the label delegate, if one is set.
+    Internal::LabelDelegateItem labelItem_;
     qreal barThickness_{12.0};
     Border* border_{new Border{ColorPalette::dark().axisLine, 1.0, this}};
     qreal tickLabelWidth_{16.0};
