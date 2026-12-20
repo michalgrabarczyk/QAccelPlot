@@ -14,24 +14,19 @@ namespace QAccelPlot {
 /// <tt>extremes { over: "red"; under: "blue"; invalid: "gray" }</tt>.
 ///
 /// The names follow matplotlib's over, under, and bad colors. Each color is unset by default and
-/// independent of the others: an unset \c over or \c under keeps the color at the nearer end of the
-/// ramp on its side, and an unset \c invalid keeps each series' own fallback.
+/// independent of the others.
 ///
-/// The ramp position of a color value decides which color it takes: above 1 (past \c Colormap::max)
-/// it takes \c over, below 0 (past \c Colormap::min) it takes \c under. A value exactly at a bound
-/// takes the ramp color, so the bounds belong to the value range. The rule follows the bounds as
-/// named, so with \c min above \c max, values above \c min take \c under and values below \c max take
-/// \c over. \c Colormap::reversed flips only the ramp's colors and leaves this rule alone. Under
-/// \c Colormap::logScale, \c under covers the positive values below \c min, and values at or below
-/// zero take \c invalid.
+/// The ramp position of a color value decides: above 1 (past \c Colormap::max) it takes \c over,
+/// below 0 (past \c Colormap::min) \c under, and exactly at a bound the ramp color. The rule follows
+/// the bounds as named, so with \c min above \c max, values above \c min take \c under.
+/// \c Colormap::reversed flips only the ramp's colors and moves neither.
 ///
 /// An unset bound resolves from the data, so no color value lies past it and its color never shows:
 /// to color values above a threshold, fix \c Colormap::max at the threshold and set \c over.
 ///
 /// \c HeatmapSeries, \c PointCloud, and \c BarSeries honor these colors; a hover color still wins over
-/// them. Colors are drawn as given, and a translucent color blends with what lies underneath.
-/// \c GradientFill and \c GradientStroke use only the ramp and ignore them. A \c ColorBar doesn't
-/// show them.
+/// them, and a translucent color blends with what lies underneath. \c GradientFill and
+/// \c GradientStroke ignore them, and a \c ColorBar doesn't show them.
 ///
 /// \sa Colormap
 class ColormapExtremes : public QObject {

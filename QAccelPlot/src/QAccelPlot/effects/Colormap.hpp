@@ -60,14 +60,10 @@ class Colormap : public QObject, public QQmlParserStatus {
     ///
     /// Values at or below zero are unmapped. A \c ColorBar showing the colormap gets decade ticks.
     Q_PROPERTY(bool logScale READ logScale WRITE setLogScale NOTIFY colormapChanged)
-    /// \brief Colors that override the ramp, e.g. <tt>extremes { over: "red"; under: "blue" }</tt>:
-    /// \c over for color values past \c max, \c under for those past \c min, and \c invalid for those
-    /// the colormap cannot map.
+    /// \brief Colors that override the ramp: \c over for color values past \c max, \c under for those
+    /// past \c min, and \c invalid for those the colormap cannot map.
     ///
-    /// Each color is unset by default, which keeps values past a bound at the nearer end of the
-    /// ramp. A value exactly at a bound takes the ramp color. An unset bound resolves from the data,
-    /// so its color never shows: fix \c max to use \c over, and \c min to use \c under. \c reversed
-    /// leaves them on the same values. See \c ColormapExtremes for the full rules.
+    /// Each is unset by default. See \c ColormapExtremes for which value takes which color.
     Q_PROPERTY(ColormapExtremes* extremes READ extremes CONSTANT)
 
 public:

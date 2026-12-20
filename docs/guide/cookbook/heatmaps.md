@@ -140,11 +140,10 @@ range. Nothing is drawn while `colormap` is null.
 
 ### Highlight values past the range
 
-A value past `max` or `min` takes the color at the nearer end of the ramp, so
-it looks like an ordinary value. To make such values stand out, fix the bound
-and give the colormap's `extremes` an `over` or `under` color, like
-matplotlib's over and under colors. This marks the clipped pixels of a
-microscope image:
+A value past `max` or `min` takes the color at that end of the ramp, so it
+looks like an ordinary value. To make such values stand out, fix the bound and
+give the colormap's `extremes` an `over` or `under` color, like matplotlib's
+over and under colors. This marks the clipped pixels of a microscope image:
 
 ```qml
 QAccelPlot.HeatmapSeries {
@@ -157,26 +156,16 @@ QAccelPlot.HeatmapSeries {
 }
 ```
 
-- `over` colors values past `max` and `under` values past `min`. A value
-  exactly at a bound takes the ramp color.
-- Each color is independent: with only `over` set, values past `min` still
-  take the ramp end.
-- An unset bound resolves from the data, so no value lies past it and its
-  color never shows. A fixed `max` alone makes `over` work while `under`
-  never shows.
-- The colors follow the bounds as named: with `min` above `max`, values past
-  `max` still take `over`. `reversed` flips only the ramp's colors and leaves
-  them on the same values.
-- Under `logScale`, `under` covers values between zero and `min`; values at or
-  below zero can't be mapped and take `invalid`, see below.
-- A translucent color blends with what lies under the heatmap.
-- Assigning `undefined` to a color unsets it; it reads back as an invalid color
-  while unset.
-- Every series that shares the colormap uses these colors:
-  [point clouds](point-clouds.md#color-points-by-value) and
-  [bar series](bar-charts.md#color-bars-by-value) too, where `hoverColor`
-  still marks the hovered point or bar. `GradientFill` and `GradientStroke`
-  use only the ramp and ignore them, and a `ColorBar` doesn't show them.
+- An unset bound resolves from the data, so its color never shows.
+- Each color is independent; assigning `undefined` unsets it.
+- [Point clouds](point-clouds.md#color-points-by-value) and
+  [bar series](bar-charts.md#color-bars-by-value) sharing the colormap use
+  these colors too.
+
+[`ColormapExtremes`][colormap-extremes] gives the rules for bounds, reversed
+ranges, and log scale.
+
+[colormap-extremes]: ../api/classQAccelPlot_1_1ColormapExtremes.md
 
 ### Show missing values
 
