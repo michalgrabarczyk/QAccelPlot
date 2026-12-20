@@ -14,7 +14,7 @@
 #include "QAccelPlot/materials/internal/DataTextureLayout.hpp"
 #include "QAccelPlot/series/internal/HeatmapGrid.hpp"
 #include "QAccelPlot/series/internal/SeriesSupport.hpp"
-#include "QAccelPlot/series/internal/SplitPrecision.hpp"
+#include "QAccelPlot/internal/SplitPrecision.hpp"
 
 #include <QLineF>
 #include <QQuickWindow>

@@ -20,7 +20,7 @@
 #include "QAccelPlot/series/internal/HoverIndexBudget.hpp"
 #include "QAccelPlot/series/internal/SeriesEffectList.hpp"
 #include "QAccelPlot/series/internal/SeriesSupport.hpp"
-#include "QAccelPlot/series/internal/SplitPrecision.hpp"
+#include "QAccelPlot/internal/SplitPrecision.hpp"
 #include "QAccelPlot/transitions/TransitionRunner.hpp"
 
 #include <QHoverEvent>
