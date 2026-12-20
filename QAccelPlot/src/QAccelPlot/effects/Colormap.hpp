@@ -6,6 +6,7 @@
 
 #include "QAccelPlot/effects/GradientColorTypes.hpp"
 
+#include <QColor>
 #include <QObject>
 #include <QQmlListProperty>
 #include <QQmlParserStatus>
@@ -58,6 +59,17 @@ class Colormap : public QObject, public QQmlParserStatus {
     ///
     /// Values at or below zero are unmapped. A \c ColorBar showing the colormap gets decade ticks.
     Q_PROPERTY(bool logScale READ logScale WRITE setLogScale NOTIFY colormapChanged)
+    /// \brief Color of every color value the colormap cannot map: non-finite values, and values at
+    /// or below zero under \c logScale. Unset by default: each series keeps its own fallback.
+    ///
+    /// While unset, a \c HeatmapSeries leaves such cells transparent, a \c PointCloud draws such
+    /// points in its \c color, and a \c BarSeries keeps \c color or the bar's category color. Once
+    /// set, every series using the colormap draws such values in this color; a translucent color
+    /// blends over what lies underneath. Values outside \c min and \c max still take the color at
+    /// the nearer end of the ramp, and unmappable values still do not count toward an unset bound.
+    ///
+    /// Reads an invalid color while unset; assign \c undefined to unset it.
+    Q_PROPERTY(QColor invalidColor READ invalidColor WRITE setInvalidColor RESET resetInvalidColor NOTIFY colormapChanged)
 
 public:
     /// \brief Built-in color ramps.
@@ -112,13 +124,20 @@ public:
     /// \brief Sets log-scale placement to \a on.
     void setLogScale(bool on);
 
+    /// \brief Returns the color of unmappable values, or an invalid color while unset.
+    QColor invalidColor() const;
+    /// \brief Sets the color of unmappable values to \a color. An invalid color unsets it.
+    void setInvalidColor(const QColor& color);
+    /// \brief Unsets the color of unmappable values, so each series uses its own fallback again.
+    void resetInvalidColor();
+
     /// \brief Returns the resolved ramp stops, in position order and covering [0, 1].
     ///
     /// Custom \c stops when set, otherwise the \c preset ramp, flipped when \c reversed is set.
     const std::vector<GradientStopData>& resolvedStops() const;
 
 signals:
-    /// \brief Emitted when the ramp, its bounds, or \c logScale changes.
+    /// \brief Emitted when the ramp, its bounds, \c logScale, or \c invalidColor changes.
     void colormapChanged();
 
 protected:
@@ -151,6 +170,7 @@ private:
     qreal min_;
     qreal max_;
     bool logScale_{false};
+    QColor invalidColor_;
 };
 
 } // namespace QAccelPlot

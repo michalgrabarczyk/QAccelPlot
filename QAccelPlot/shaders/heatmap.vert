@@ -26,6 +26,7 @@ layout(std140, binding = 0) uniform buf {
     int   rowMapping;
     int   splitValues;
     float splitPrecisionOne;
+    vec4  invalidColor;
 } ubuf;
 
 void main()

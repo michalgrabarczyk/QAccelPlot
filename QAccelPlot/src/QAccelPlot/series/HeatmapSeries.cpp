@@ -585,6 +585,7 @@ void HeatmapSeries::updateMaterial(HeatmapMaterial& material, QQuickWindow* wind
     material.valueMin = Internal::splitPrecisionUniform(dataValueMin());
     material.valueMax = Internal::splitPrecisionUniform(dataValueMax());
     material.valueLogScale = colormap()->logScale() ? 1.0f : 0.0f;
+    material.invalidColor = colormap()->invalidColor();
     material.columns = columns_;
     material.rows = rows_;
 }

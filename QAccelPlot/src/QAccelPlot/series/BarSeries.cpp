@@ -768,9 +768,16 @@ void BarSeries::collectColorValues(ColorValueRange& range) const
             range.include(value(i));
             continue;
         }
-        range.include(component(i, 0));
-        if (ranged) {
-            range.include(component(i, 1));
+        if (!ranged) {
+            range.include(component(i, 0));
+            continue;
+        }
+        // The colormap cannot map the middle of an infinite edge, so the bar adds neither edge.
+        const auto from = component(i, 0);
+        const auto to = component(i, 1);
+        if (std::isfinite(from) && std::isfinite(to)) {
+            range.include(from);
+            range.include(to);
         }
     }
 }
@@ -1063,6 +1070,7 @@ void BarSeries::updateColormapUniforms(BarMaterial& material, QQuickWindow* wind
     material.valueMax = static_cast<float>(dataValueMax() - shift);
     material.valueOrigin = logScale ? static_cast<float>(origin) : 0.0f;
     material.valueLogScale = logScale ? 1.0f : 0.0f;
+    material.invalidColor = mapped ? colormap()->invalidColor() : QColor{};
 }
 
 bool BarSeries::colormapped() const

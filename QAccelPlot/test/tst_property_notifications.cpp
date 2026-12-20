@@ -135,6 +135,7 @@ void PropertyNotificationsTest::writeNotifiesOnceAndRoundTrips_data()
     row("ColorBar", "hoverEnabled", false);
 
     row("Colormap", "logScale", true);
+    row("Colormap", "invalidColor", QColor{Qt::magenta});
 
     row("DataAnchor", "dataX1", 1.5);
     row("DataAnchor", "dataY1", 2.5);

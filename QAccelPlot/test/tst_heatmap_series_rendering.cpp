@@ -195,6 +195,13 @@ private slots:
     void colormapChangesRecolorTheCells();
     void logNormLeavesNonPositiveCellsTransparent();
     void logNormResolvesUnsetBoundsFromPositiveCells();
+    void invalidColorDrawsNonFiniteCells_data();
+    void invalidColorDrawsNonFiniteCells();
+    void invalidColorDrawsNonPositiveCellsUnderLogScale_data();
+    void invalidColorDrawsNonPositiveCellsUnderLogScale();
+    void translucentInvalidColorBlends();
+    void resetInvalidColorLeavesCellsTransparent();
+    void invalidColorLeavesAreasOutsideTheGridTransparent();
     void newValuesAndEdgesRedrawTheGrid();
     void linearCellsOnLogAxes();
     void linearCellsClipAtZeroOnLogAxis();
@@ -290,6 +297,106 @@ void HeatmapSeriesRenderingTest::logNormResolvesUnsetBoundsFromPositiveCells()
     QVERIFY(isColor(image.pixelColor(scene_->pixel(6.5, 3.5)), Qt::red));
     QVERIFY(isColor(image.pixelColor(scene_->pixel(3.5, 6.5)), QColor{128, 0, 128}));
     QVERIFY(isColor(image.pixelColor(scene_->pixel(6.5, 6.5)), Qt::blue));
+}
+
+void HeatmapSeriesRenderingTest::invalidColorDrawsNonFiniteCells_data()
+{
+    QTest::addColumn<bool>("doubles");
+    QTest::newRow("float") << false;
+    QTest::newRow("double") << true;
+}
+
+void HeatmapSeriesRenderingTest::invalidColorDrawsNonFiniteCells()
+{
+    QFETCH(const bool, doubles);
+    auto* heatmap = scene_->heatmap();
+    heatmap->colormap()->setInvalidColor(Qt::green);
+    // Row 0 (y 2..5) holds 0 and +Inf, row 1 (y 5..8) holds NaN and -Inf.
+    const auto infinity = std::numeric_limits<double>::infinity();
+    const auto nan = std::numeric_limits<double>::quiet_NaN();
+    if (doubles) {
+        heatmap->setValues({0.0, infinity, nan, -infinity}, 2, 2);
+    } else {
+        heatmap->setValuesF({0.0f, static_cast<float>(infinity), static_cast<float>(nan), static_cast<float>(-infinity)}, 2, 2);
+    }
+    const auto image = scene_->grab();
+    QVERIFY(isColor(image.pixelColor(scene_->pixel(3.5, 3.5)), Qt::red));
+    QVERIFY(isColor(image.pixelColor(scene_->pixel(6.5, 3.5)), Qt::green));
+    QVERIFY(isColor(image.pixelColor(scene_->pixel(3.5, 6.5)), Qt::green));
+    QVERIFY(isColor(image.pixelColor(scene_->pixel(6.5, 6.5)), Qt::green));
+}
+
+void HeatmapSeriesRenderingTest::invalidColorDrawsNonPositiveCellsUnderLogScale_data()
+{
+    QTest::addColumn<bool>("doubles");
+    QTest::newRow("float") << false;
+    QTest::newRow("double") << true;
+}
+
+void HeatmapSeriesRenderingTest::invalidColorDrawsNonPositiveCellsUnderLogScale()
+{
+    QFETCH(const bool, doubles);
+    auto* heatmap = scene_->heatmap();
+    auto* colormap = heatmap->colormap();
+    colormap->setRange(1.0, 2.0);
+    colormap->setLogScale(true);
+    colormap->setInvalidColor(Qt::green);
+    // Row 0 (y 2..5) holds 0 and 2, row 1 (y 5..8) holds -1 and 0.5, below the range.
+    if (doubles) {
+        heatmap->setValues({0.0, 2.0, -1.0, 0.5}, 2, 2);
+    } else {
+        heatmap->setValuesF({0.0f, 2.0f, -1.0f, 0.5f}, 2, 2);
+    }
+    const auto image = scene_->grab();
+    QVERIFY(isColor(image.pixelColor(scene_->pixel(3.5, 3.5)), Qt::green));
+    QVERIFY(isColor(image.pixelColor(scene_->pixel(6.5, 3.5)), Qt::blue));
+    QVERIFY(isColor(image.pixelColor(scene_->pixel(3.5, 6.5)), Qt::green));
+    // A positive value below the range takes the ramp end, not the invalid color.
+    QVERIFY(isColor(image.pixelColor(scene_->pixel(6.5, 6.5)), Qt::red));
+}
+
+void HeatmapSeriesRenderingTest::translucentInvalidColorBlends()
+{
+    scene_->heatmap()->colormap()->setInvalidColor(QColor{0, 255, 0, 128});
+    const auto image = scene_->grab();
+    // Half green over the black plot area.
+    QVERIFY(isColor(image.pixelColor(scene_->pixel(3.5, 6.5)), QColor{0, 128, 0}, 30));
+}
+
+void HeatmapSeriesRenderingTest::resetInvalidColorLeavesCellsTransparent()
+{
+    auto* colormap = scene_->heatmap()->colormap();
+    colormap->setInvalidColor(Qt::green);
+    auto image = scene_->grab();
+    QVERIFY(isColor(image.pixelColor(scene_->pixel(3.5, 6.5)), Qt::green));
+
+    colormap->resetInvalidColor();
+    image = scene_->grab();
+    QVERIFY(isColor(image.pixelColor(scene_->pixel(3.5, 6.5)), Qt::black));
+    QVERIFY(isColor(image.pixelColor(scene_->pixel(6.5, 6.5)), Qt::blue));
+}
+
+void HeatmapSeriesRenderingTest::invalidColorLeavesAreasOutsideTheGridTransparent()
+{
+    auto* heatmap = scene_->heatmap();
+    heatmap->colormap()->setInvalidColor(Qt::green);
+    auto image = scene_->grab();
+    QVERIFY(isColor(image.pixelColor(scene_->pixel(1.5, 3.5)), Qt::black));
+    QVERIFY(isColor(image.pixelColor(scene_->pixel(8.5, 6.5)), Qt::black));
+    QVERIFY(isColor(image.pixelColor(scene_->pixel(3.5, 1.5)), Qt::black));
+    QVERIFY(isColor(image.pixelColor(scene_->pixel(6.5, 8.5)), Qt::black));
+
+    // Log-spaced cells place nothing at or below zero.
+    heatmap->setXSpacing(HeatmapSeries::Spacing::Log);
+    heatmap->setXMin(1.0);
+    heatmap->setXMax(100.0);
+    auto* plot = scene_->plot();
+    plot->xAxis()->setViewportMin(-50.0);
+    plot->xAxis()->setViewportMax(200.0);
+    image = scene_->grab();
+    QVERIFY(isColor(image.pixelColor(scene_->pixel(5.0, 6.5)), Qt::green));
+    QVERIFY(isColor(image.pixelColor(scene_->pixel(-20.0, 6.5)), Qt::black));
+    QVERIFY(isColor(image.pixelColor(scene_->pixel(0.5, 6.5)), Qt::black));
 }
 
 void HeatmapSeriesRenderingTest::newValuesAndEdgesRedrawTheGrid()

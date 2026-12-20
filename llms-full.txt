@@ -2651,8 +2651,8 @@ QAccelPlot.PointCloud {
 data, so series sharing one colormap can resolve different ranges; it reads `NaN`,
 and assigning `undefined` unsets it again.
 `setRange(min, max)` sets both with one update. Set `logScale: true`
-when the values span decades; values at or below zero are then drawn with
-`color` and don't count toward an unset bound.
+when the values span decades; values at or below zero then can't be mapped
+and don't count toward an unset bound.
 
 From QML, call `setValues()` after `setData()` with one value per point. From
 C++, pass values together with the positions:
@@ -2667,8 +2667,12 @@ colormap as split-precision values (a float high part and a float low part),
 so points such as `1e6 + k * 1e-3` take different colors. A `logScale`
 colormap maps them at float precision.
 
-`dataValueMin` and `dataValueMax` expose the resolved bounds. Points with a
-non-finite value use `color`.
+`dataValueMin` and `dataValueMax` expose the resolved bounds.
+
+Points whose value the colormap cannot map, a non-finite value or one at or
+below zero under `logScale`, use `color`. Set the colormap's `invalidColor`
+to draw them in that color instead, as every series sharing the colormap
+does; see [Show missing values](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/heatmaps/#show-missing-values).
 
 ## Show a color bar
 
@@ -2940,13 +2944,31 @@ presets, `reversed`, custom `stops`, fixed or data-resolved `min` and `max`,
 and `logScale`. `dataValueMin` and `dataValueMax` expose the resolved
 range. Nothing is drawn while `colormap` is null.
 
-These cells are transparent:
+### Show missing values
 
-- cells with a non-finite value, such as `NaN` for missing data;
-- under a `logScale` colormap, cells with a value at or below zero.
+A colormap cannot map a non-finite value, such as `NaN` for a failed
+measurement, nor, under `logScale`, a value at or below zero. Such cells are
+transparent, so they look like the plot area around the grid. Set the
+colormap's `invalidColor` to draw them in a color of their own:
 
-Non-finite values do not count toward the value range. Under a `logScale`
-colormap, neither do values at or below zero or subnormal values.
+```qml
+QAccelPlot.HeatmapSeries {
+    colormap: QAccelPlot.Colormap {
+        invalidColor: "magenta"
+    }
+}
+```
+
+- A translucent color blends with what lies under the heatmap.
+- Assigning `undefined` makes these cells transparent again.
+- Every series that shares the colormap draws its unmappable values in
+  `invalidColor`: [point clouds](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/point-clouds/#color-points-by-value) and
+  [bar series](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/bar-charts/#color-bars-by-value) too, in place of their own
+  colors.
+- Pixels outside the grid stay transparent.
+
+Unmappable values do not count toward the value range. Under a `logScale`
+colormap, neither do subnormal values.
 
 ## Show a color bar
 
@@ -3229,8 +3251,11 @@ QAccelPlot.BarSeries {
   `dataValueMin` and `dataValueMax` expose the resolved range.
 - Values outside the range take the color at its nearer end.
 - `barOffset` does not move a bar's position on the colormap.
-- Under `logScale: true`, a bar at or below zero keeps `color` or its
-  category color and doesn't count toward an unset bound.
+- A bar whose color source the colormap cannot map, a non-finite value or,
+  under `logScale: true`, one at or below zero, keeps `color` or its category
+  color and doesn't count toward an unset bound. Set the colormap's
+  `invalidColor` to draw such bars in that color instead; see
+  [Show missing values](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/heatmaps/#show-missing-values).
 - A [`ColorBar`](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/point-clouds/#show-a-color-bar) keys the series. To key a
   heatmap with a histogram of its values instead, see
   [Use a histogram as a color bar](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/histograms/#use-a-histogram-as-a-color-bar).

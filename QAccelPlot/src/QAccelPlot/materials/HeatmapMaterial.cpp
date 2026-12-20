@@ -5,6 +5,7 @@
 #include "QAccelPlot/materials/HeatmapMaterial.hpp"
 
 #include "QAccelPlot/materials/DataTextureMaterial.hpp"
+#include "QAccelPlot/materials/internal/ColormapColorUniforms.hpp"
 #include "QAccelPlot/materials/internal/SplitValueRangeUniforms.hpp"
 
 #include <QByteArray>
@@ -31,9 +32,10 @@ struct HeatmapUbo {
     int columnMapping;                               // 128–131
     int rowMapping;                                  // 132–135
     Internal::SplitPrecisionUniforms splitPrecision; // 136–143
+    Internal::ColormapColorUniforms colormapColors;  // 144–159
 };
 
-static_assert(sizeof(HeatmapUbo) == 144);
+static_assert(sizeof(HeatmapUbo) == 160);
 
 template <typename T> int compareValues(const T left, const T right)
 {
@@ -83,6 +85,7 @@ public:
         ubo.columnMapping = material->columnMapping;
         ubo.rowMapping = material->rowMapping;
         ubo.splitPrecision = Internal::splitPrecisionUniforms(material->splitValues);
+        ubo.colormapColors = Internal::colormapColorUniforms(material->invalidColor);
         std::memcpy(buffer->data(), &ubo, sizeof(ubo));
         return true;
     }
@@ -140,6 +143,7 @@ int HeatmapMaterial::compare(const QSGMaterial* other) const
         compareValues(columnMapping, material->columnMapping),
         compareValues(rowMapping, material->rowMapping),
         compareValues(splitValues, material->splitValues),
+        Internal::compareInvalidColors(invalidColor, material->invalidColor),
         compareValues(textureKey(values), textureKey(material->values)),
         compareValues(colorMap.comparisonKey(), material->colorMap.comparisonKey()),
     };

@@ -18,6 +18,7 @@
 #include <cmath>
 #include <cstdlib>
 #include <initializer_list>
+#include <limits>
 #include <memory>
 #include <vector>
 
@@ -134,6 +135,9 @@ private slots:
     void doubleValuesTakeTwiceTheTextureOfFloatValues();
     void animatedFloatValuesKeepTheFloatTextureLimit();
     void hoverColorDrawsTheHoveredPoint();
+    void invalidColorDrawsUnmappableFloatAndDoubleValues();
+    void translucentInvalidColorBlends();
+    void hoverColorWinsOverInvalidColor();
 
 private:
     // Returns a description of the first point at x = 1, 2, ... not showing its expected color, or an empty string.
@@ -352,6 +356,55 @@ void PointCloudRenderingTest::hoverColorDrawsTheHoveredPoint()
     cloud_->resetHoverColor();
     QVERIFY(!cloud_->hoverColor().isValid());
     verifyRow({Qt::black, Qt::white, Qt::white});
+}
+
+void PointCloudRenderingTest::invalidColorDrawsUnmappableFloatAndDoubleValues()
+{
+    grayscale_->setRange(1.0, 100.0);
+    grayscale_->setLogScale(true);
+    grayscale_->setInvalidColor(Qt::blue);
+    // Non-finite values, and under a log scale values at or below zero, cannot be mapped.
+    const auto nanF = std::numeric_limits<float>::quiet_NaN();
+    const auto infF = std::numeric_limits<float>::infinity();
+    cloud_->setDataF({1.0f, 5.0f, 2.0f, 5.0f, 3.0f, 5.0f, 4.0f, 5.0f, 5.0f, 5.0f}, {nanF, infF, 0.0f, -1.0f, 10.0f}, 5);
+    verifyRow({Qt::blue, Qt::blue, Qt::blue, Qt::blue, grayAt(0.5)});
+    if (QTest::currentTestFailed()) {
+        return;
+    }
+
+    const auto nan = std::numeric_limits<double>::quiet_NaN();
+    const auto inf = std::numeric_limits<double>::infinity();
+    cloud_->setData(pointRow(5), {nan, inf, 0.0, -1.0, 10.0}, 5);
+    verifyRow({Qt::blue, Qt::blue, Qt::blue, Qt::blue, grayAt(0.5)});
+    if (QTest::currentTestFailed()) {
+        return;
+    }
+
+    // An unset invalid color leaves them in the uniform color.
+    grayscale_->resetInvalidColor();
+    verifyRow({Qt::red, Qt::red, Qt::red, Qt::red, grayAt(0.5)});
+}
+
+void PointCloudRenderingTest::translucentInvalidColorBlends()
+{
+    grayscale_->setRange(0.0, 1.0);
+    grayscale_->setInvalidColor(QColor{0, 0, 255, 128});
+    cloud_->setData(pointRow(2), {std::numeric_limits<double>::quiet_NaN(), 1.0}, 2);
+    // Half blue over the green background.
+    verifyRow({QColor{0, 80, 128}, Qt::white});
+}
+
+void PointCloudRenderingTest::hoverColorWinsOverInvalidColor()
+{
+    grayscale_->setRange(0.0, 1.0);
+    grayscale_->setInvalidColor(Qt::blue);
+    const auto nan = std::numeric_limits<float>::quiet_NaN();
+    cloud_->setDataF({1.0f, 5.0f, 2.0f, 5.0f, 3.0f, 5.0f}, {nan, nan, 1.0f}, 3);
+    cloud_->setHoverColor(Qt::yellow);
+    auto hover = QAccelPlotTest::hoverEvent(QEvent::HoverEnter, pixelAt(2.0, 5.0), pixelAt(2.0, 5.0));
+    QCoreApplication::sendEvent(cloud_.get(), &hover);
+    QCOMPARE(cloud_->hoveredIndex(), 1);
+    verifyRow({Qt::blue, Qt::yellow, Qt::white});
 }
 
 QString PointCloudRenderingTest::rowMismatch(const std::initializer_list<QColor> expected) const

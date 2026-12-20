@@ -56,6 +56,8 @@ Item {
                 reversed: root.reversed
                 min: 0
                 max: 20
+                // Failed pixels are NaN: show them in magenta, not as holes in the scan.
+                invalidColor: "magenta"
             }
         }
 
