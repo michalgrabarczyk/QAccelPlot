@@ -42,8 +42,7 @@ Window {
                 "Hover a cell to read its value",
                 "Drag or wheel the color bar or the histogram to change the color range",
                 "Switch to <b>Log-spaced bins</b> for rows of equal frequency ratio on a log axis",
-                "Pan or zoom on <b>Microscope</b>: pixels stay square and the view stays on the scan",
-                "Check <b>Highlight clipping</b> on <b>Microscope</b> to color pixels below the detector floor blue and saturated ones red"
+                "Pan or zoom on <b>Microscope</b>, or check <b>Highlight clipping</b> to mark clipped pixels"
             ]
 
             Label {

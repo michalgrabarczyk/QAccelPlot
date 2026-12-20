@@ -44,7 +44,7 @@ class HoverIndexBudget;
 /// in the colormap's \c ColormapExtremes::invalid color, or in the uniform \c color while that is
 /// unset, and does not count toward an unset bound of the value range. A point whose value lies past
 /// the value range takes the colormap's \c ColormapExtremes::over or \c ColormapExtremes::under
-/// color, or the color at the nearer end of the range while that is unset. \c hoverColor still
+/// color, or the color at that end of the ramp while that is unset. \c hoverColor still
 /// marks either when hovered.
 ///
 /// \par Transitions
