@@ -30,6 +30,7 @@
 
 | Type | Name |
 | ---: | :--- |
+| file | [**ColormapColorUniforms.hpp**](ColormapColorUniforms_8hpp.md) <br> |
 | file | [**DataTextureLayout.hpp**](DataTextureLayout_8hpp.md) <br> |
 | file | [**DataTextureUpload.hpp**](DataTextureUpload_8hpp.md) <br> |
 | file | [**DataTextureUploadTotals.hpp**](DataTextureUploadTotals_8hpp.md) <br> |

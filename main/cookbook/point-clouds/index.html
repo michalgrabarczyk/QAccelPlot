@@ -1786,8 +1786,8 @@ their <code>position</code> and <code>color</code>:</p>
 data, so series sharing one colormap can resolve different ranges; it reads <code>NaN</code>,
 and assigning <code>undefined</code> unsets it again.
 <code>setRange(min, max)</code> sets both with one update. Set <code>logScale: true</code>
-when the values span decades; values at or below zero are then drawn with
-<code>color</code> and don't count toward an unset bound.</p>
+when the values span decades; values at or below zero then can't be mapped
+and don't count toward an unset bound.</p>
 <p>From QML, call <code>setValues()</code> after <code>setData()</code> with one value per point. From
 C++, pass values together with the positions:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">cloud</span><span class="o">-&gt;</span><span class="n">setDataF</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">xyInterleaved</span><span class="p">),</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">values</span><span class="p">),</span><span class="w"> </span><span class="n">pointCount</span><span class="p">);</span>
@@ -1797,8 +1797,11 @@ from <code>setData()</code> or QML <code>setValues()</code>, are read back exact
 colormap as split-precision values (a float high part and a float low part),
 so points such as <code>1e6 + k * 1e-3</code> take different colors. A <code>logScale</code>
 colormap maps them at float precision.</p>
-<p><code>dataValueMin</code> and <code>dataValueMax</code> expose the resolved bounds. Points with a
-non-finite value use <code>color</code>.</p>
+<p><code>dataValueMin</code> and <code>dataValueMax</code> expose the resolved bounds.</p>
+<p>Points whose value the colormap cannot map, a non-finite value or one at or
+below zero under <code>logScale</code>, use <code>color</code>. Set the colormap's <code>invalidColor</code>
+to draw them in that color instead, as every series sharing the colormap
+does; see <a href="../heatmaps/#show-missing-values">Show missing values</a>.</p>
 <h2 id="show-a-color-bar">Show a color bar<a class="headerlink" href="#show-a-color-bar" title="Permanent link">&para;</a></h2>
 <p><a href="../../api/classQAccelPlot_1_1ColorBar/"><code>QAccelPlot.ColorBar</code></a> draws the series' colormap with ticks for
 the resolved value range:</p>

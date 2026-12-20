@@ -17,6 +17,8 @@
 #include "QAccelPlot/materials/GradientTexture.hpp"
 #include "QAccelPlot/materials/RectMaterial.hpp"
 
+#include <QColor>
+
 namespace QAccelPlot {
 
 class BarMaterial : public RectMaterial {
@@ -36,6 +38,7 @@ public:
     float valueMax{1.0f};      
     float valueOrigin{0.0f};   
     float valueLogScale{0.0f}; 
+    QColor invalidColor;       
     GradientTexture colorMap;  
 
 protected:

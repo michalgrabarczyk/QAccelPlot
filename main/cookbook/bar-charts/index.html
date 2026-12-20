@@ -1907,8 +1907,11 @@ are ranged. <a href="../histograms/">Histograms</a> are drawn this way.</p>
   <code>dataValueMin</code> and <code>dataValueMax</code> expose the resolved range.</li>
 <li>Values outside the range take the color at its nearer end.</li>
 <li><code>barOffset</code> does not move a bar's position on the colormap.</li>
-<li>Under <code>logScale: true</code>, a bar at or below zero keeps <code>color</code> or its
-  category color and doesn't count toward an unset bound.</li>
+<li>A bar whose color source the colormap cannot map, a non-finite value or,
+  under <code>logScale: true</code>, one at or below zero, keeps <code>color</code> or its category
+  color and doesn't count toward an unset bound. Set the colormap's
+  <code>invalidColor</code> to draw such bars in that color instead; see
+  <a href="../heatmaps/#show-missing-values">Show missing values</a>.</li>
 <li>A <a href="../point-clouds/#show-a-color-bar"><code>ColorBar</code></a> keys the series. To key a
   heatmap with a histogram of its values instead, see
   <a href="../histograms/#use-a-histogram-as-a-color-bar">Use a histogram as a color bar</a>.</li>

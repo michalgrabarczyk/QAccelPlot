@@ -16,6 +16,7 @@
 
 #include "QAccelPlot/effects/GradientColorTypes.hpp"
 
+#include <QColor>
 #include <QObject>
 #include <QQmlListProperty>
 #include <QQmlParserStatus>
@@ -37,6 +38,7 @@ class Colormap : public QObject, public QQmlParserStatus {
     Q_PROPERTY(qreal min READ min WRITE setMin RESET resetMin NOTIFY colormapChanged)
     Q_PROPERTY(qreal max READ max WRITE setMax RESET resetMax NOTIFY colormapChanged)
     Q_PROPERTY(bool logScale READ logScale WRITE setLogScale NOTIFY colormapChanged)
+    Q_PROPERTY(QColor invalidColor READ invalidColor WRITE setInvalidColor RESET resetInvalidColor NOTIFY colormapChanged)
 
 public:
     enum class Preset {
@@ -73,6 +75,10 @@ public:
     bool logScale() const;
     void setLogScale(bool on);
 
+    QColor invalidColor() const;
+    void setInvalidColor(const QColor& color);
+    void resetInvalidColor();
+
     const std::vector<GradientStopData>& resolvedStops() const;
 
 signals:
@@ -106,6 +112,7 @@ private:
     qreal min_;
     qreal max_;
     bool logScale_{false};
+    QColor invalidColor_;
 };
 
 } // namespace QAccelPlot

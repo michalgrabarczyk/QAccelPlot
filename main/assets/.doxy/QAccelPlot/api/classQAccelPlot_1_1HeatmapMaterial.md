@@ -63,6 +63,7 @@ flowchart TB
 |  [**GradientTexture**](classQAccelPlot_1_1GradientTexture.md) | [**colorMap**](#variable-colormap)  <br>[_**Colormap**_](classQAccelPlot_1_1Colormap.md) _lookup texture sampled at binding 2._ |
 |  int | [**columnMapping**](#variable-columnmapping)   = `{0}`<br>`Internal::HeatmapShaderMapping::Mode` _along X._ |
 |  int | [**columns**](#variable-columns)   = `{0}`<br>_Cells per row._  |
+|  QColor | [**invalidColor**](#variable-invalidcolor)  <br>_Color of cells with an unmappable value; invalid leaves them transparent._  |
 |  int | [**rowMapping**](#variable-rowmapping)   = `{0}`<br>`Internal::HeatmapShaderMapping::Mode` _along Y._ |
 |  int | [**rows**](#variable-rows)   = `{0}`<br>_Number of rows._  |
 |  bool | [**splitValues**](#variable-splitvalues)   = `{false}`<br>_True when_ `values` _holds split-precision pairs, false for one float per cell._ |
@@ -125,7 +126,7 @@ flowchart TB
 ## Detailed Description
 
 
-Item-local pixels map to fractional cell coordinates per dimension, by the formula that `columnMapping` and `rowMapping` select from `Internal::HeatmapShaderMapping::Mode`. The fragment shader reads the cell value from `values` and looks up its color in `colorMap`. 
+Item-local pixels map to fractional cell coordinates per dimension, by the formula that `columnMapping` and `rowMapping` select from `Internal::HeatmapShaderMapping::Mode`. The fragment shader reads the cell value from `values` and looks up its color in `colorMap`, or takes `invalidColor` when the colormap cannot map the value. 
 
 
     
@@ -230,6 +231,21 @@ int QAccelPlot::HeatmapMaterial::columnMapping;
 _Cells per row._ 
 ```C++
 int QAccelPlot::HeatmapMaterial::columns;
+```
+
+
+
+
+<hr>
+
+
+
+
+### variable invalidColor {#variable-invalidcolor}
+
+_Color of cells with an unmappable value; invalid leaves them transparent._ 
+```C++
+QColor QAccelPlot::HeatmapMaterial::invalidColor;
 ```
 
 

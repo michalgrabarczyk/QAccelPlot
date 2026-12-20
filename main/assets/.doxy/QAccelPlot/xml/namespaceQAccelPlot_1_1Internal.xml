@@ -31,6 +31,7 @@
     <innerclass refid="classQAccelPlot_1_1Internal_1_1PointerTracker" prot="public">QAccelPlot::Internal::PointerTracker</innerclass>
     <innerclass refid="classQAccelPlot_1_1Internal_1_1RectangleZoomOverlay" prot="public">QAccelPlot::Internal::RectangleZoomOverlay</innerclass>
     <innerclass refid="classQAccelPlot_1_1Internal_1_1ResettableValue" prot="public">QAccelPlot::Internal::ResettableValue</innerclass>
+    <innerclass refid="structQAccelPlot_1_1Internal_1_1ColormapColorUniforms" prot="public">QAccelPlot::Internal::ColormapColorUniforms</innerclass>
     <innerclass refid="structQAccelPlot_1_1Internal_1_1DataTextureUploadTotals" prot="public">QAccelPlot::Internal::DataTextureUploadTotals</innerclass>
     <innerclass refid="structQAccelPlot_1_1Internal_1_1GlowUniforms" prot="public">QAccelPlot::Internal::GlowUniforms</innerclass>
     <innerclass refid="structQAccelPlot_1_1Internal_1_1ItemFadeGroupUniforms" prot="public">QAccelPlot::Internal::ItemFadeGroupUniforms</innerclass>
@@ -1458,6 +1459,48 @@
         <inbodydescription>
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/internal/QueuedOnce.hpp" line="19" column="18" bodyfile="QAccelPlot/src/QAccelPlot/internal/QueuedOnce.hpp" bodystart="19" bodyend="31"/>
+      </memberdef>
+      <memberdef kind="function" id="ColormapColorUniforms_8hpp_1a4094204e7bc596dcf009de121767e2ae" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structQAccelPlot_1_1Internal_1_1ColormapColorUniforms" kindref="compound">ColormapColorUniforms</ref></type>
+        <definition>ColormapColorUniforms QAccelPlot::Internal::colormapColorUniforms</definition>
+        <argsstring>(const QColor &amp;invalidColor)</argsstring>
+        <name>colormapColorUniforms</name>
+        <qualifiedname>QAccelPlot::Internal::colormapColorUniforms</qualifiedname>
+        <param>
+          <type>const QColor &amp;</type>
+          <declname>invalidColor</declname>
+        </param>
+        <briefdescription>
+<para>Returns the uniforms that draw unmappable color values in <emphasis>invalidColor</emphasis>, or leave them to the series while it is invalid. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/materials/internal/ColormapColorUniforms.hpp" line="19" column="23" declfile="QAccelPlot/src/QAccelPlot/materials/internal/ColormapColorUniforms.hpp" declline="19" declcolumn="23"/>
+      </memberdef>
+      <memberdef kind="function" id="ColormapColorUniforms_8hpp_1af995a11437275125444d239e2246cadc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int QAccelPlot::Internal::compareInvalidColors</definition>
+        <argsstring>(const QColor &amp;left, const QColor &amp;right)</argsstring>
+        <name>compareInvalidColors</name>
+        <qualifiedname>QAccelPlot::Internal::compareInvalidColors</qualifiedname>
+        <param>
+          <type>const QColor &amp;</type>
+          <declname>left</declname>
+        </param>
+        <param>
+          <type>const QColor &amp;</type>
+          <declname>right</declname>
+        </param>
+        <briefdescription>
+<para>Orders the invalid colors <emphasis>left</emphasis> and <emphasis>right</emphasis> of two materials: 0 when they draw alike, otherwise -1 or 1. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/materials/internal/ColormapColorUniforms.hpp" line="22" column="5" declfile="QAccelPlot/src/QAccelPlot/materials/internal/ColormapColorUniforms.hpp" declline="22" declcolumn="5"/>
       </memberdef>
       <memberdef kind="function" id="DataTextureLayout_8hpp_1abd7746c889e72f64bdc8fc77bb61c070" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>int</type>

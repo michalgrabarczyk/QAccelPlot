@@ -78,6 +78,7 @@ flowchart TB
 |  [**GradientTexture**](classQAccelPlot_1_1GradientTexture.md) | [**colorMap**](#variable-colormap)  <br>[_**Colormap**_](classQAccelPlot_1_1Colormap.md) _lookup texture sampled at binding 2._ |
 |  float | [**colorSource**](#variable-colorsource)   = `{0.0f}`<br>_What_ `colorMap` _maps: 0 nothing (the rectangle colors apply), 1 the value, 2 the position._ |
 |  float | [**horizontal**](#variable-horizontal)   = `{0.0f}`<br>_1.0 when positions lie on the Y axis (float for std140 UBO compatibility)._  |
+|  QColor | [**invalidColor**](#variable-invalidcolor)  <br>_Color of bars with an unmappable source; invalid keeps the rectangle colors._  |
 |  float | [**ranged**](#variable-ranged)   = `{0.0f}`<br>_1.0 when each bar holds its own range along the position axis._  |
 |  float | [**valueLogScale**](#variable-valuelogscale)   = `{0.0f}`<br>_1.0 to place values on the colormap in log10._  |
 |  float | [**valueMax**](#variable-valuemax)   = `{1.0f}`<br>_Value at colormap position 1, shifted like_ `valueMin` _._ |
@@ -304,7 +305,7 @@ See [QAccelPlot::DataTextureMaterial](classQAccelPlot_1_1DataTextureMaterial.md)
 ## Detailed Description
 
 
-The data texture holds (position, value) pairs, or (from, to, value) triples when `ranged` is set; the shader turns each into a rectangle. When `colorSource` is set, the vertex shader colors each bar from `colorMap`. 
+The data texture holds (position, value) pairs, or (from, to, value) triples when `ranged` is set; the shader turns each into a rectangle. When `colorSource` is set, the vertex shader colors each bar from `colorMap`, or takes `invalidColor` when the colormap cannot map the bar's source. 
 
 
     
@@ -394,6 +395,21 @@ float QAccelPlot::BarMaterial::colorSource;
 _1.0 when positions lie on the Y axis (float for std140 UBO compatibility)._ 
 ```C++
 float QAccelPlot::BarMaterial::horizontal;
+```
+
+
+
+
+<hr>
+
+
+
+
+### variable invalidColor {#variable-invalidcolor}
+
+_Color of bars with an unmappable source; invalid keeps the rectangle colors._ 
+```C++
+QColor QAccelPlot::BarMaterial::invalidColor;
 ```
 
 

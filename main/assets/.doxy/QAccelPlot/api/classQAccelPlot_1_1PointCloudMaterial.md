@@ -69,6 +69,7 @@ flowchart TB
 |  [**GradientTexture**](classQAccelPlot_1_1GradientTexture.md) | [**colorMap**](#variable-colormap)  <br>[_**Colormap**_](classQAccelPlot_1_1Colormap.md) _lookup texture sampled at binding 2._ |
 |  QColor | [**hoverColor**](#variable-hovercolor)   = `{Qt::transparent}`<br>_Color of the highlighted point._  |
 |  float | [**hoveredIndex**](#variable-hoveredindex)   = `{-1.0f}`<br>_Index of the highlighted point, or -1 for none._  |
+|  QColor | [**invalidColor**](#variable-invalidcolor)  <br>_Color of points with an unmappable value; invalid leaves them in the uniform color._  |
 |  float | [**markerFilled**](#variable-markerfilled)   = `{1.0f}`<br>_1.0 for filled markers, 0.0 for hollow outlines._  |
 |  float | [**markerSize**](#variable-markersize)   = `{3.0f}`<br>_Marker radius in pixels._  |
 |  float | [**markerStrokeWidth**](#variable-markerstrokewidth)   = `{1.0f}`<br>_Outline width in pixels for hollow markers._  |
@@ -226,7 +227,7 @@ See [QAccelPlot::DataTextureMaterial](classQAccelPlot_1_1DataTextureMaterial.md)
 ## Detailed Description
 
 
-Point positions (and optional per-point values) are read from the inherited data texture with `stride` floats per point. In value-color mode (`useVertexColor` == 1) the vertex shader places each value on `colorMap`, at split precision when `splitValues`.
+Point positions (and optional per-point values) are read from the inherited data texture with `stride` floats per point. In value-color mode (`useVertexColor` == 1) the vertex shader places each value on `colorMap`, at split precision when `splitValues`; a value the colormap cannot map takes `invalidColor`, or the uniform color while that is invalid.
 
 
 
@@ -249,7 +250,8 @@ Point positions (and optional per-point values) are read from the inherited data
 * 176–703 [**Internal::ItemOpacityUniforms**](structQAccelPlot_1_1Internal_1_1ItemOpacityUniforms.md) itemOpacity (item fade groups and trail, see item\_opacity.glsl)
 * 704–735 [**Internal::GlowUniforms**](structQAccelPlot_1_1Internal_1_1GlowUniforms.md) glow (glowColor, glowParams, see glow.glsl)
 * 736–751 vec4 hoverColor
-* 752–755 float hoveredIndex 
+* 752–767 [**Internal::ColormapColorUniforms**](structQAccelPlot_1_1Internal_1_1ColormapColorUniforms.md) colormapColors (invalidColor, see colormap\_colors.glsl)
+* 768–771 float hoveredIndex 
 
 
 
@@ -329,6 +331,21 @@ QColor QAccelPlot::PointCloudMaterial::hoverColor;
 _Index of the highlighted point, or -1 for none._ 
 ```C++
 float QAccelPlot::PointCloudMaterial::hoveredIndex;
+```
+
+
+
+
+<hr>
+
+
+
+
+### variable invalidColor {#variable-invalidcolor}
+
+_Color of points with an unmappable value; invalid leaves them in the uniform color._ 
+```C++
+QColor QAccelPlot::PointCloudMaterial::invalidColor;
 ```
 
 

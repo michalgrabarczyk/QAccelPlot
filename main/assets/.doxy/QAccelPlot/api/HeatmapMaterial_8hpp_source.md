@@ -17,6 +17,7 @@
 #include "QAccelPlot/materials/DataTexture.hpp"
 #include "QAccelPlot/materials/GradientTexture.hpp"
 
+#include <QColor>
 #include <QSGMaterial>
 #include <QVector2D>
 
@@ -42,6 +43,7 @@ public:
     int columnMapping{0};             
     int rowMapping{0};                
     bool splitValues{false};          
+    QColor invalidColor;              
     DataTexture values;               
     GradientTexture colorMap;         
 };

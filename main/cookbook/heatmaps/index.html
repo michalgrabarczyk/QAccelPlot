@@ -930,6 +930,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Choose the colors">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#show-missing-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Show missing values
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1660,6 +1677,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Choose the colors">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#show-missing-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Show missing values
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1860,21 +1894,36 @@ resolved from the data. Change it in place, or assign a shared one:</p>
 presets, <code>reversed</code>, custom <code>stops</code>, fixed or data-resolved <code>min</code> and <code>max</code>,
 and <code>logScale</code>. <code>dataValueMin</code> and <code>dataValueMax</code> expose the resolved
 range. Nothing is drawn while <code>colormap</code> is null.</p>
-<p>These cells are transparent:</p>
+<h3 id="show-missing-values">Show missing values<a class="headerlink" href="#show-missing-values" title="Permanent link">&para;</a></h3>
+<p>A colormap cannot map a non-finite value, such as <code>NaN</code> for a failed
+measurement, nor, under <code>logScale</code>, a value at or below zero. Such cells are
+transparent, so they look like the plot area around the grid. Set the
+colormap's <code>invalidColor</code> to draw them in a color of their own:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">HeatmapSeries</span> <span class="p">{</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="k">colormap:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Colormap</span> <span class="p">{</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>        <span class="k">invalidColor:</span> <span class="s2">"magenta"</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="p">}</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="p">}</span>
+</code></pre></div>
 <ul>
-<li>cells with a non-finite value, such as <code>NaN</code> for missing data;</li>
-<li>under a <code>logScale</code> colormap, cells with a value at or below zero.</li>
+<li>A translucent color blends with what lies under the heatmap.</li>
+<li>Assigning <code>undefined</code> makes these cells transparent again.</li>
+<li>Every series that shares the colormap draws its unmappable values in
+  <code>invalidColor</code>: <a href="../point-clouds/#color-points-by-value">point clouds</a> and
+  <a href="../bar-charts/#color-bars-by-value">bar series</a> too, in place of their own
+  colors.</li>
+<li>Pixels outside the grid stay transparent.</li>
 </ul>
-<p>Non-finite values do not count toward the value range. Under a <code>logScale</code>
-colormap, neither do values at or below zero or subnormal values.</p>
+<p>Unmappable values do not count toward the value range. Under a <code>logScale</code>
+colormap, neither do subnormal values.</p>
 <h2 id="show-a-color-bar">Show a color bar<a class="headerlink" href="#show-a-color-bar" title="Permanent link">&para;</a></h2>
 <p>A <a href="../../api/classQAccelPlot_1_1ColorBar/"><code>ColorBar</code></a> keys a heatmap as it keys a point cloud; see
 <a href="../point-clouds/#show-a-color-bar">Show a color bar</a>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">ColorBar</span> <span class="p">{</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="k">series:</span> <span class="nx">heatmap</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="k">label.text:</span> <span class="s2">"Amplitude"</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="k">interactions:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Interaction</span><span class="p">.</span><span class="nx">All</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">ColorBar</span> <span class="p">{</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="k">series:</span> <span class="nx">heatmap</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    <span class="k">label.text:</span> <span class="s2">"Amplitude"</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="k">interactions:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Interaction</span><span class="p">.</span><span class="nx">All</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="p">}</span>
 </code></pre></div>
 <p>A heatmap has no legend entry: the color bar is its key. A histogram of the
 values can key it instead; see
@@ -1885,11 +1934,11 @@ cursor in every mode. Its row has the cell center (geometric under <code>Log</co
 spacing) as <code>dataPointX</code> and <code>dataPointY</code>, the value as <code>dataPointValue</code> and
 <code>valueText</code>, and <code>row * columns + column</code> as <code>dataPointIndex</code>.
 <code>InspectionTooltip</code> shows the center and the value:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">PlotInspector</span> <span class="p">{</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="k">plot:</span> <span class="nx">plot</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">InspectionTooltip</span> <span class="p">{}</span>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">PlotInspector</span> <span class="p">{</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="k">plot:</span> <span class="nx">plot</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">InspectionTooltip</span> <span class="p">{}</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="p">}</span>
 </code></pre></div>
 <p>A cell with a non-finite value is still a match. In code,
 <code>inspection.dataPointAtPosition()</code> returns the same data point for a
@@ -1901,8 +1950,8 @@ cell's record, whose <code>fields</code> are <code>x</code> and <code>y</code> (
 matches a cell.</p>
 <h2 id="set-data-from-c">Set data from C++<a class="headerlink" href="#set-data-from-c" title="Permanent link">&para;</a></h2>
 <p><code>setValues()</code> replaces the values and the shape together:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1">// columns * rows doubles, row by row.</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">heatmap</span><span class="o">-&gt;</span><span class="n">setValues</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">values</span><span class="p">),</span><span class="w"> </span><span class="n">columns</span><span class="p">,</span><span class="w"> </span><span class="n">rows</span><span class="p">);</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1">// columns * rows doubles, row by row.</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="n">heatmap</span><span class="o">-&gt;</span><span class="n">setValues</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">values</span><span class="p">),</span><span class="w"> </span><span class="n">columns</span><span class="p">,</span><span class="w"> </span><span class="n">rows</span><span class="p">);</span>
 </code></pre></div>
 <p><code>setValuesF()</code> takes a <code>std::vector&lt;float&gt;</code> instead. From a worker thread,
 <code>postValues()</code> and <code>postValuesF()</code> take the same arguments and queue the

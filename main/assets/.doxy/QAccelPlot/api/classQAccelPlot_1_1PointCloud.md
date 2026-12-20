@@ -478,7 +478,7 @@ Positions and values are uploaded as a single data texture; the vertex buffer de
 **
 **
 
-Non-finite coordinates, and non-positive coordinates on a logarithmic axis, are kept in storage so indices stay stable, but they are not drawn, not hit-tested, and do not contribute to data ranges. A point with a non-finite value, or a value at or below zero under `Colormap::logScale`, is drawn with the uniform `color` and does not count toward an unset bound of the value range.
+Non-finite coordinates, and non-positive coordinates on a logarithmic axis, are kept in storage so indices stay stable, but they are not drawn, not hit-tested, and do not contribute to data ranges. A point with a non-finite value, or a value at or below zero under `Colormap::logScale`, is drawn in the colormap's `Colormap::invalidColor`, or in the uniform `color` while that is unset, and does not count toward an unset bound of the value range. `hoverColor` still marks it when hovered.
 
 
 

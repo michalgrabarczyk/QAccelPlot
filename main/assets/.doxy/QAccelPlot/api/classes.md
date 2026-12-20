@@ -74,6 +74,8 @@
 ([**QAccelPlot**](namespaceQAccelPlot.md))
 * [**Colormap**](classQAccelPlot_1_1Colormap.md)
 ([**QAccelPlot**](namespaceQAccelPlot.md))
+* [**ColormapColorUniforms**](structQAccelPlot_1_1Internal_1_1ColormapColorUniforms.md)
+([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * [**ColormappedSeries**](classQAccelPlot_1_1ColormappedSeries.md)
 ([**QAccelPlot**](namespaceQAccelPlot.md))
 * [**ColorPalette**](classQAccelPlot_1_1ColorPalette.md)

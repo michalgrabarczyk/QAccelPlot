@@ -38,6 +38,7 @@ public:
     float valueLogScale{0.0f};          
     bool splitValues{false};            
     QColor hoverColor{Qt::transparent}; 
+    QColor invalidColor;                
     float hoveredIndex{-1.0f};          
     GradientTexture colorMap;           
 

@@ -71,6 +71,7 @@ flowchart TB
 
 | Type | Name |
 | ---: | :--- |
+| property QColor | [**invalidColor**](classQAccelPlot_1_1Colormap.md#property-invalidcolor-12)  <br>_Color of every color value the colormap cannot map: non-finite values, and values at or below zero under_ `logScale` _. Unset by default: each series keeps its own fallback._ |
 | property bool | [**logScale**](classQAccelPlot_1_1Colormap.md#property-logscale-12)  <br>_Whether values are placed on the ramp in log10 instead of linearly. Default:_ `false` _._ |
 | property qreal | [**max**](classQAccelPlot_1_1Colormap.md#property-max-12)  <br>_Value at ramp position 1. Unset by default: each series resolves it from its data._  |
 | property qreal | [**min**](classQAccelPlot_1_1Colormap.md#property-min-12)  <br>_Value at ramp position 0. Unset by default: each series resolves it from its data._  |
@@ -85,7 +86,7 @@ flowchart TB
 
 | Type | Name |
 | ---: | :--- |
-| signal void | [**colormapChanged**](classQAccelPlot_1_1Colormap.md#signal-colormapchanged)  <br>_Emitted when the ramp, its bounds, or_ `logScale` _changes._ |
+| signal void | [**colormapChanged**](classQAccelPlot_1_1Colormap.md#signal-colormapchanged)  <br>_Emitted when the ramp, its bounds,_ `logScale` _, or_`invalidColor` _changes._ |
 
 
 
@@ -95,14 +96,17 @@ flowchart TB
 | Type | Name |
 | ---: | :--- |
 |   | [**Colormap**](#function-colormap) (QObject \* parent=nullptr) <br>_Constructs a_ [_**Colormap**_](classQAccelPlot_1_1Colormap.md) _with the given__parent_ _._ |
+|  QColor | [**invalidColor**](#function-invalidcolor-22) () const<br>_Returns the color of unmappable values, or an invalid color while unset._  |
 |  bool | [**logScale**](#function-logscale-22) () const<br>_Returns_ `true` _when values are placed on the ramp in log10._ |
 |  qreal | [**max**](#function-max-22) () const<br>_Returns the fixed upper bound, or NaN when it is resolved from the data._  |
 |  qreal | [**min**](#function-min-22) () const<br>_Returns the fixed lower bound, or NaN when it is resolved from the data._  |
 |  [**Preset**](classQAccelPlot_1_1Colormap.md#enum-preset) | [**preset**](#function-preset-22) () const<br>_Returns the built-in ramp._  |
+|  void | [**resetInvalidColor**](#function-resetinvalidcolor) () <br>_Unsets the color of unmappable values, so each series uses its own fallback again._  |
 |  void | [**resetMax**](#function-resetmax) () <br>_Unsets the upper bound, so it is resolved from the data again._  |
 |  void | [**resetMin**](#function-resetmin) () <br>_Unsets the lower bound, so it is resolved from the data again._  |
 |  const std::vector&lt; [**GradientStopData**](structQAccelPlot_1_1GradientStopData.md) &gt; & | [**resolvedStops**](#function-resolvedstops) () const<br>_Returns the resolved ramp stops, in position order and covering [0, 1]._  |
 |  bool | [**reversed**](#function-reversed-22) () const<br>_Returns whether the ramp is reversed._  |
+|  void | [**setInvalidColor**](#function-setinvalidcolor) (const QColor & color) <br>_Sets the color of unmappable values to_ _color_ _. An invalid color unsets it._ |
 |  void | [**setLogScale**](#function-setlogscale) (bool on) <br>_Sets log-scale placement to_ _on_ _._ |
 |  void | [**setMax**](#function-setmax) (qreal value) <br>_Sets the fixed upper bound to_ _value_ _. NaN resolves it from the data._ |
 |  void | [**setMin**](#function-setmin) (qreal value) <br>_Sets the fixed lower bound to_ _value_ _. NaN resolves it from the data._ |
@@ -190,6 +194,28 @@ The perceptually uniform ramps are sampled from the matplotlib originals. Prefer
 <hr>
 ## Public Properties Documentation
 
+
+
+
+
+### property invalidColor {#property-invalidcolor-12}
+
+_Color of every color value the colormap cannot map: non-finite values, and values at or below zero under_ `logScale` _. Unset by default: each series keeps its own fallback._
+```C++
+QColor QAccelPlot::Colormap::invalidColor;
+```
+
+
+
+While unset, a `HeatmapSeries` leaves such cells transparent, a `PointCloud` draws such points in its `color`, and a `BarSeries` keeps `color` or the bar's category color. Once set, every series using the colormap draws such values in this color; a translucent color blends over what lies underneath. Values outside `min` and `max` still take the color at the nearer end of the ramp, and unmappable values still do not count toward an unset bound.
+
+
+Reads an invalid color while unset; assign `undefined` to unset it. 
+
+
+        
+
+<hr>
 
 
 
@@ -300,7 +326,7 @@ QQmlListProperty<QObject> QAccelPlot::Colormap::stops;
 
 ### signal colormapChanged {#signal-colormapchanged}
 
-_Emitted when the ramp, its bounds, or_ `logScale` _changes._
+_Emitted when the ramp, its bounds,_ `logScale` _, or_`invalidColor` _changes._
 ```C++
 void QAccelPlot::Colormap::colormapChanged;
 ```
@@ -322,6 +348,21 @@ _Constructs a_ [_**Colormap**_](classQAccelPlot_1_1Colormap.md) _with the given_
 explicit QAccelPlot::Colormap::Colormap (
     QObject * parent=nullptr
 ) 
+```
+
+
+
+
+<hr>
+
+
+
+
+### function invalidColor {#function-invalidcolor-22}
+
+_Returns the color of unmappable values, or an invalid color while unset._ 
+```C++
+QColor QAccelPlot::Colormap::invalidColor () const
 ```
 
 
@@ -392,6 +433,21 @@ Preset QAccelPlot::Colormap::preset () const
 
 
 
+### function resetInvalidColor {#function-resetinvalidcolor}
+
+_Unsets the color of unmappable values, so each series uses its own fallback again._ 
+```C++
+void QAccelPlot::Colormap::resetInvalidColor () 
+```
+
+
+
+
+<hr>
+
+
+
+
 ### function resetMax {#function-resetmax}
 
 _Unsets the upper bound, so it is resolved from the data again._ 
@@ -446,6 +502,23 @@ Custom `stops` when set, otherwise the `preset` ramp, flipped when `reversed` is
 _Returns whether the ramp is reversed._ 
 ```C++
 bool QAccelPlot::Colormap::reversed () const
+```
+
+
+
+
+<hr>
+
+
+
+
+### function setInvalidColor {#function-setinvalidcolor}
+
+_Sets the color of unmappable values to_ _color_ _. An invalid color unsets it._
+```C++
+void QAccelPlot::Colormap::setInvalidColor (
+    const QColor & color
+) 
 ```
 
 

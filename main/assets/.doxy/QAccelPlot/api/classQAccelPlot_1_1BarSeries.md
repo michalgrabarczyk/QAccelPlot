@@ -527,7 +527,7 @@ Set `antialiasing` to smooth edges that fall between pixels. It is off by defaul
 **
 **
 
-Assign a `colormap` to color each bar by `colorSource:` its `value`, or its `position`. The position of a ranged bar is the middle of its edges as the colormap places them, and `barOffset` does not apply. A colormap with at least two stops overrides `color` and the category colors, and `hoverColor` still marks the hovered bar. Values outside the value range take the color at its nearer end. A bar whose source the colormap cannot map, such as a non-positive one under `Colormap::logScale`, keeps `color` or its category color, and does not count toward an unset bound of the value range. Bars can be histogram bins colored by their bin, with a `ColorBar` or the position axis as the key:
+Assign a `colormap` to color each bar by `colorSource:` its `value`, or its `position`. The position of a ranged bar is the middle of its edges as the colormap places them, and `barOffset` does not apply. A colormap with at least two stops overrides `color` and the category colors, and `hoverColor` still marks the hovered bar. Values outside the value range take the color at its nearer end. A bar whose source the colormap cannot map, such as an infinite one or a non-positive one under `Colormap::logScale`, takes the colormap's `Colormap::invalidColor`, and keeps `color` or its category color while it is unset. Such a bar does not count toward an unset bound of the value range. Bars can be histogram bins colored by their bin, with a `ColorBar` or the position axis as the key:
 
 
 

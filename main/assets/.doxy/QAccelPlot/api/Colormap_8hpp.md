@@ -18,6 +18,7 @@
 
 
 * `#include "QAccelPlot/effects/GradientColorTypes.hpp"`
+* `#include <QColor>`
 * `#include <QObject>`
 * `#include <QQmlListProperty>`
 * `#include <QQmlParserStatus>`
