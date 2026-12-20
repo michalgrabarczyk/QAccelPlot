@@ -1642,7 +1642,7 @@
           <declname>factor</declname>
         </param>
         <briefdescription>
-<para>Sets the zoom scale factor to <emphasis>factor</emphasis> (clamped to the range (0, 1)). </para>
+<para>Sets the zoom scale factor to <emphasis>factor</emphasis> (clamped to the range (0, 1)); NaN is ignored. </para>
         </briefdescription>
         <detaileddescription>
 <para>Smaller values (e.g. 0.5) produce faster zooming; values closer to 1.0 (e.g. 0.95) produce slower zooming. </para>

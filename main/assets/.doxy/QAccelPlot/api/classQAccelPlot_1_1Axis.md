@@ -176,7 +176,7 @@ flowchart TB
 |  void | [**setViewportMax**](#function-setviewportmax) (qreal m) <br>_Sets the upper bound of the visible range to_ _m_ _._ |
 |  void | [**setViewportMin**](#function-setviewportmin) (qreal m) <br>_Sets the lower bound of the visible range to_ _m_ _._ |
 |  Q\_INVOKABLE void | [**setViewportRange**](#function-setviewportrange) (qreal min, qreal max) <br>_Sets the visible range to [_ _min_ _,__max_ _] and emits_`rangeChanged()` _once._ |
-|  void | [**setZoomScaleFactor**](#function-setzoomscalefactor) (qreal factor) <br>_Sets the zoom scale factor to_ _factor_ _(clamped to the range (0, 1))._ |
+|  void | [**setZoomScaleFactor**](#function-setzoomscalefactor) (qreal factor) <br>_Sets the zoom scale factor to_ _factor_ _(clamped to the range (0, 1)); NaN is ignored._ |
 |  [**Side**](classQAccelPlot_1_1Axis.md#enum-side) | [**side**](#function-side-22) () const<br>_Returns the axis side._  |
 |  [**AxisTicker**](classQAccelPlot_1_1AxisTicker.md) \* | [**ticker**](#function-ticker-22) () const<br>_Returns the tick configuration object._  |
 |  Q\_INVOKABLE void | [**toggleLogScale**](#function-togglelogscale) () <br>_Toggles the log-scale mode on or off._  |
@@ -1757,7 +1757,7 @@ Unlike `setViewportMin()` followed by `setViewportMax()`, handlers never see one
 
 ### function setZoomScaleFactor {#function-setzoomscalefactor}
 
-_Sets the zoom scale factor to_ _factor_ _(clamped to the range (0, 1))._
+_Sets the zoom scale factor to_ _factor_ _(clamped to the range (0, 1)); NaN is ignored._
 ```C++
 void QAccelPlot::Axis::setZoomScaleFactor (
     qreal factor

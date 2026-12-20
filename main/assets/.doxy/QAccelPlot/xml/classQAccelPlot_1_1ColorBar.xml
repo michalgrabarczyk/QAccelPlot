@@ -768,7 +768,7 @@
           <declname>factor</declname>
         </param>
         <briefdescription>
-<para>Sets the zoom scale factor to <emphasis>factor</emphasis> (clamped to the range (0, 1)). </para>
+<para>Sets the zoom scale factor to <emphasis>factor</emphasis> (clamped to the range (0, 1)); NaN is ignored. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
