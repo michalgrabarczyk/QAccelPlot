@@ -149,13 +149,14 @@ QAccelPlot.BarSeries {
   An unset bound resolves from the data, and ranged bars contribute both edges.
   `dataValueMin` and `dataValueMax` expose the resolved range.
 - Values outside the range take the color at its nearer end, or the
-  colormap's `extremes.over` and `extremes.under` colors; see
-  [Highlight values past the range](heatmaps.md#highlight-values-past-the-range).
+  colormap's `extremes.overColor` and `extremes.underColor`, which can also
+  apply past thresholds of their own; see
+  [Highlight clipped values](heatmaps.md#highlight-clipped-values).
 - `barOffset` does not move a bar's position on the colormap.
 - A bar whose color source the colormap cannot map, a non-finite value or,
   under `logScale: true`, one at or below zero, keeps `color` or its category
   color and doesn't count toward an unset bound. Set the colormap's
-  `extremes.invalid` to draw such bars in that color instead; see
+  `extremes.invalidColor` to draw such bars in that color instead; see
   [Show missing values](heatmaps.md#show-missing-values).
 - A [`ColorBar`](point-clouds.md#show-a-color-bar) keys the series. To key a
   heatmap with a histogram of its values instead, see

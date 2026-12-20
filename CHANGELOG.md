@@ -10,8 +10,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - `Axis.limits.minSpan` stops zooming in at a smallest span in data units,
   such as a few heatmap cells.
-- `Colormap.extremes` colors values past `max` and `min` (`over`, `under`) and
-  values the colormap cannot map, such as `NaN` (`invalid`), on heatmaps, point
+- `Colormap.extremes` colors values past `min` and `max` or past thresholds
+  (`underColor`, `overColor`, `underThreshold`, `overThreshold`) and values the
+  colormap cannot map, such as `NaN` (`invalidColor`), on heatmaps, point
   clouds, and bars.
 - `replaceData()` on `LineCurve`, `BandSeries`, `ErrorBarSeries`, and
   `BarSeries` replaces one data point in place, for example to update the

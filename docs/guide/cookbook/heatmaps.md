@@ -138,32 +138,40 @@ presets, `reversed`, custom `stops`, fixed or data-resolved `min` and `max`,
 and `logScale`. `dataValueMin` and `dataValueMax` expose the resolved
 range. Nothing is drawn while `colormap` is null.
 
-### Highlight values past the range
+### Highlight clipped values
 
 A value past `max` or `min` takes the color at that end of the ramp, so it
-looks like an ordinary value. To make such values stand out, fix the bound and
-give the colormap's `extremes` an `over` or `under` color. This marks the
-clipped pixels of a microscope image:
+looks like an ordinary value. To make values past a limit stand out, give the
+colormap's `extremes` a threshold and a color for that side. This marks the
+clipped pixels of a microscope image, while a color bar can still pan and zoom
+`min` and `max`:
 
 ```qml
 QAccelPlot.HeatmapSeries {
     colormap: QAccelPlot.Colormap {
         preset: QAccelPlot.Colormap.Grayscale
-        min: 200
-        max: 3900
-        extremes { over: "red"; under: "blue" }
+        min: 0
+        max: 4095
+        extremes {
+            underColor: "blue"; underThreshold: 200
+            overColor: "red"; overThreshold: 3900
+        }
     }
 }
 ```
 
-- An unset bound resolves from the data, so its color never shows.
-- Each color is independent; assigning `undefined` unsets it.
+- Values strictly above `overThreshold` take `overColor`, and values strictly
+  below `underThreshold` take `underColor`, even inside the range.
+- Without its threshold, a color applies past the bound on its side: `max`
+  for `overColor`, `min` for `underColor`. An unset bound resolves from the
+  data, so its color then never shows.
+- Each member is independent; assigning `undefined` unsets it.
 - [Point clouds](point-clouds.md#color-points-by-value) and
   [bar series](bar-charts.md#color-bars-by-value) sharing the colormap use
   these colors too.
 
-[`ColormapExtremes`][colormap-extremes] gives the rules for bounds, reversed
-ranges, and log scale.
+[`ColormapExtremes`][colormap-extremes] gives the rules for reversed ranges,
+overlapping thresholds, and log scale.
 
 [colormap-extremes]: ../api/classQAccelPlot_1_1ColormapExtremes.md
 
@@ -172,12 +180,12 @@ ranges, and log scale.
 A colormap cannot map a non-finite value, such as `NaN` for a failed
 measurement, nor, under `logScale`, a value at or below zero. Such cells are
 transparent, so they look like the plot area around the grid. Set the
-colormap's `extremes.invalid` to draw them in a color of their own:
+colormap's `extremes.invalidColor` to draw them in a color of their own:
 
 ```qml
 QAccelPlot.HeatmapSeries {
     colormap: QAccelPlot.Colormap {
-        extremes.invalid: "magenta"
+        extremes.invalidColor: "magenta"
     }
 }
 ```
@@ -185,7 +193,7 @@ QAccelPlot.HeatmapSeries {
 - A translucent color blends with what lies under the heatmap.
 - Assigning `undefined` makes these cells transparent again.
 - Every series that shares the colormap draws its unmappable values in
-  `extremes.invalid`: [point clouds](point-clouds.md#color-points-by-value) and
+  `extremes.invalidColor`: [point clouds](point-clouds.md#color-points-by-value) and
   [bar series](bar-charts.md#color-bars-by-value) too, in place of their own
   colors.
 - Pixels outside the grid stay transparent.
