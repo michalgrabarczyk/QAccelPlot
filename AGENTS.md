@@ -101,48 +101,8 @@ Next to `src/` in `QAccelPlot/`: `qml/` (QML helper types such as `Plot` and
 - `scripts/` — Build and CI helper scripts
 - `cmake/` — CMake modules
 
-## C++ Conventions
+## Checks
 
-- Trailing `_` for all private member variables (e.g., `xAxis_`, `color_`).
-- Declare Qt properties with the full
-  `Q_PROPERTY(Type name READ getter WRITE setter NOTIFY signal)` pattern.
-- Register QML elements with `QML_NAMED_ELEMENT(ClassName)` in the class body.
-- Give a property whose default is computed or automatic a `RESET` function,
-  so assigning `undefined` restores the default:
-  - When the object knows the value in effect, the getter returns it and the
-    change signal fires when it changes, as for `AxisLabel.rotation`. Use
-    `Internal::ResettableValue` for the storage.
-  - When it differs per consumer (a shared `Colormap`, an effect or
-    transition used by several series) or reading it would force a data scan,
-    the getter returns NaN, an invalid color, or `null` while unset. Document
-    that readback.
-  - Setters keep accepting NaN (not ±Inf), an invalid color, or `null` as a
-    reset. `Q_PROPERTY` docs name only `undefined` as the reset; C++ setter
-    docs may name the NaN, invalid-color, or `nullptr` reset.
-- Inside `namespace QAccelPlot`, write library types unqualified, including in
-  `Q_PROPERTY`, `Q_INVOKABLE`, and signal signatures (`Axis*`,
-  `InspectionNS::Status`); moc and QML resolve them. Don't name a class
-  `QAccelPlot`: it would hide the namespace and force `::QAccelPlot::` prefixes.
-- Keep `.hpp` / `.cpp` pairs for every class; headers organized in
-  subdirectories under `src/QAccelPlot/`. Define functions in the `.cpp` in
-  the order the `.hpp` declares them. Include library headers with the
-  `QAccelPlot/` prefix: `"QAccelPlot/series/LineCurve.hpp"` inside `QAccelPlot/`,
-  `<QAccelPlot/series/LineCurve.hpp>` in examples.
-- Put library-only helpers in `QAccelPlot::Internal`. A helper used by one
-  folder lives in that folder's `internal/`; a helper shared across folders
-  lives in the top-level `src/QAccelPlot/internal/`.
-- Follow Qt's signal/slot naming: `fooChanged()` signal paired with
-  `setFoo()` setter.
-- Give a user-facing function that sets, posts, appends, or builds from float
-  data buffers an `F` suffix (the series `setDataF()` and `postDataF()`,
-  `Histogram::fromSamplesF()`); the unsuffixed name takes doubles. Never tell
-  float from double input by overload alone.
-- Give every public C++ member a `/// \brief` documentation comment.
-- When defining a variable in `.cpp`, prefer `auto v = double{};` over
-  `double v{};`.
-- Mark an unused parameter `[[maybe_unused]]` and keep its name; don't comment
-  the name out or use `Q_UNUSED`. Remove the parameter instead when no
-  override, signal, or shared signature requires it.
 - Always run `clang-format` after making changes to `.cpp` or `.hpp` files.
   The Static analysis CI workflow checks them with clang-format 19.
 - Write string and character literals in ASCII, with `\u` escapes for other
@@ -154,12 +114,6 @@ Next to `src/` in `QAccelPlot/`: `qml/` (QML helper types such as `Plot` and
 - Before pushing, run
   `py scripts/check-changed.py origin/main --qt-dir <Qt kit>`. It runs
   clang-format and clang-tidy on the sources changed since `origin/main`.
-
-## QML Conventions
-
-- The library uses a namespaced import pattern:
-  `import QAccelPlot as QAccelPlot`. This keeps generic type names (like
-  `Colors`) out of the application's unqualified namespace.
 
 ## Language & Git
 
@@ -218,8 +172,8 @@ Adapted from [andrej-karpathy-skills](https://github.com/forrestchang/andrej-kar
 
 ## Where to read more
 
-- Before reviewing a change, writing documentation or `///` comments, or adding
-  or changing an example, read `CODING_STANDARDS.md`.
+- Before writing or reviewing C++ or QML code, documentation or `///` comments,
+  or examples, read `CODING_STANDARDS.md`.
 - Before tagging a release, read `docs/agents/releases.md`.
 - Before opening a pull request, read `CONTRIBUTING.md`.
 
