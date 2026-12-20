@@ -63,6 +63,8 @@ Window {
                 id: clippingBox
                 text: "Highlight clipping"
                 visible: pages.currentName === "microscope"
+                ToolTip.visible: hovered
+                ToolTip.text: "Color heights below the detector floor blue and saturated heights red"
             }
         }
 
