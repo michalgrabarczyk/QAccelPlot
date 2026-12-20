@@ -18,6 +18,10 @@ source text, qmllint) are not repeated here.
   namespace. Reuse a value already named elsewhere, including in default
   member initializers; when another file needs it, move it to the narrowest
   shared `Internal` header as `inline constexpr`.
+- Keep the per-item memory of a series fixed: a change that grows its GPU or
+  CPU bytes per vertex, or vertices or texels per data point, is a finding
+  unless the spec asks for it, above all when series without the feature pay
+  for it too. The size `static_assert`s on vertex structs show such growth.
 
 ## QML
 
