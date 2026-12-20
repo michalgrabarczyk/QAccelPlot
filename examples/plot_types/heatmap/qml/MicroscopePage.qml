@@ -11,6 +11,7 @@ Item {
     required property var colorPalette
     required property int preset
     required property bool reversed
+    required property bool highlightClipping
 
     QAccelPlot.Plot {
         id: scanPlot
@@ -54,10 +55,16 @@ Item {
             colormap: QAccelPlot.Colormap {
                 preset: root.preset
                 reversed: root.reversed
-                min: 0
-                max: 20
-                // Failed pixels are NaN: show them in magenta, not as holes in the scan.
-                invalidColor: "magenta"
+                // Highlighting clipping fixes the range at the detector floor and saturation level
+                // and colors the pixels past them blue and red, as the microscopy HiLo table does.
+                min: root.highlightClipping ? 1 : 0
+                max: root.highlightClipping ? 17 : 20
+                extremes {
+                    under: root.highlightClipping ? "blue" : undefined
+                    over: root.highlightClipping ? "red" : undefined
+                    // Failed pixels are NaN: show them in magenta, not as holes in the scan.
+                    invalid: "magenta"
+                }
             }
         }
 

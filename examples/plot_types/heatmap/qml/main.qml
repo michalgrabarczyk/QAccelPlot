@@ -42,7 +42,8 @@ Window {
                 "Hover a cell to read its value",
                 "Drag or wheel the color bar or the histogram to change the color range",
                 "Switch to <b>Log-spaced bins</b> for rows of equal frequency ratio on a log axis",
-                "Pan or zoom on <b>Microscope</b>: pixels stay square and the view stays on the scan"
+                "Pan or zoom on <b>Microscope</b>: pixels stay square and the view stays on the scan",
+                "Check <b>Highlight clipping</b> on <b>Microscope</b> to color pixels below the detector floor blue and saturated ones red"
             ]
 
             Label {
@@ -59,9 +60,15 @@ Window {
                 id: reversedBox
                 text: "Reversed"
             }
+            CheckBox {
+                id: clippingBox
+                text: "Highlight clipping"
+                visible: pages.currentName === "microscope"
+            }
         }
 
         ExamplePages {
+            id: pages
             tabs: [
                 { name: "interference", title: "Interference" },
                 { name: "logBins", title: "Log-spaced bins" },
@@ -82,6 +89,7 @@ Window {
                 colorPalette: window.colorPalette
                 preset: window.presets[presetBox.currentIndex].preset
                 reversed: reversedBox.checked
+                highlightClipping: clippingBox.checked
             }
         }
     }
