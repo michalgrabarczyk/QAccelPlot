@@ -6,7 +6,7 @@
 
 #include "QAccelPlot/materials/DataTexture.hpp"
 #include "QAccelPlot/materials/GradientTexture.hpp"
-#include "QAccelPlot/materials/internal/ColormapColorUniforms.hpp"
+#include "QAccelPlot/materials/internal/ColormapExtremeUniforms.hpp"
 
 #include <QColor>
 #include <QSGMaterial>
@@ -19,7 +19,7 @@ namespace QAccelPlot {
 /// Item-local pixels map to fractional cell coordinates per dimension, by the formula that
 /// \c columnMapping and \c rowMapping select from \c Internal::HeatmapShaderMapping::Mode. The
 /// fragment shader reads the cell value from \c values and looks up its color in \c colorMap, or
-/// takes a color of \c colormapColors when the colormap cannot map the value or it lies past the range.
+/// takes a color of \c extremeColors when the colormap cannot map the value or it lies past the range.
 class HeatmapMaterial : public QSGMaterial {
 public:
     /// \brief Constructs a HeatmapMaterial with blending enabled and batching disabled.
@@ -32,21 +32,22 @@ public:
     /// \brief Compares the uniforms and the texture identities.
     int compare(const QSGMaterial* other) const override;
 
-    QVector2D cellScale{1.0f, 1.0f};         ///< \brief Factor of the cell mapping along X and Y.
-    QVector2D cellOffset{0.0f, 0.0f};        ///< \brief Offset of the cell mapping along X and Y.
-    QVector2D cellRate{0.0f, 0.0f};          ///< \brief Per-pixel rate of the non-affine cell mappings along X and Y.
-    QVector2D cellShift{0.0f, 0.0f};         ///< \brief \c log1p argument at pixel 0 of the logarithmic cell mappings along X and Y.
-    QVector2D valueMin{0.0f, 0.0f};          ///< \brief Split-precision (high, low) value mapped to colormap position 0.
-    QVector2D valueMax{1.0f, 0.0f};          ///< \brief Split-precision (high, low) value mapped to colormap position 1.
-    float valueLogScale{0.0f};               ///< \brief 1.0 to place values on the ramp in log10 of their high parts instead of linearly.
-    int columns{0};                          ///< \brief Cells per row.
-    int rows{0};                             ///< \brief Number of rows.
-    int columnMapping{0};                    ///< \brief \c Internal::HeatmapShaderMapping::Mode along X.
-    int rowMapping{0};                       ///< \brief \c Internal::HeatmapShaderMapping::Mode along Y.
-    bool splitValues{false};                 ///< \brief True when \c values holds split-precision pairs, false for one float per cell.
-    Internal::ColormapColors colormapColors; ///< \brief Colors of unmappable values (unset: transparent) and of values past the range (unset: the ramp ends).
-    DataTexture values;                      ///< \brief Cell values, row by row, sampled at binding 1; a high and a low texel per cell when \c splitValues.
-    GradientTexture colorMap;                ///< \brief Colormap lookup texture sampled at binding 2.
+    QVector2D cellScale{1.0f, 1.0f};  ///< \brief Factor of the cell mapping along X and Y.
+    QVector2D cellOffset{0.0f, 0.0f}; ///< \brief Offset of the cell mapping along X and Y.
+    QVector2D cellRate{0.0f, 0.0f};   ///< \brief Per-pixel rate of the non-affine cell mappings along X and Y.
+    QVector2D cellShift{0.0f, 0.0f};  ///< \brief \c log1p argument at pixel 0 of the logarithmic cell mappings along X and Y.
+    QVector2D valueMin{0.0f, 0.0f};   ///< \brief Split-precision (high, low) value mapped to colormap position 0.
+    QVector2D valueMax{1.0f, 0.0f};   ///< \brief Split-precision (high, low) value mapped to colormap position 1.
+    float valueLogScale{0.0f};        ///< \brief 1.0 to place values on the ramp in log10 of their high parts instead of linearly.
+    int columns{0};                   ///< \brief Cells per row.
+    int rows{0};                      ///< \brief Number of rows.
+    int columnMapping{0};             ///< \brief \c Internal::HeatmapShaderMapping::Mode along X.
+    int rowMapping{0};                ///< \brief \c Internal::HeatmapShaderMapping::Mode along Y.
+    bool splitValues{false};          ///< \brief True when \c values holds split-precision pairs, false for one float per cell.
+    Internal::ColormapExtremeColors
+        extremeColors;                ///< \brief Colors of unmappable values (unset: transparent) and of values past the range (unset: the ramp ends).
+    DataTexture values;               ///< \brief Cell values, row by row, sampled at binding 1; a high and a low texel per cell when \c splitValues.
+    GradientTexture colorMap;         ///< \brief Colormap lookup texture sampled at binding 2.
 };
 
 } // namespace QAccelPlot

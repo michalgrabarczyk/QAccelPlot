@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2026 Michal Grabarczyk
 // SPDX-License-Identifier: MIT
 //
-#include "QAccelPlot/materials/internal/ColormapColorUniforms.hpp"
+#include "QAccelPlot/materials/internal/ColormapExtremeUniforms.hpp"
 
 #include "QAccelPlot/effects/Colormap.hpp"
 #include "QAccelPlot/effects/ColormapExtremes.hpp"
@@ -39,7 +39,7 @@ int compareColors(const QColor& left, const QColor& right)
 
 } // namespace
 
-ColormapColors colormapColors(const Colormap* colormap)
+ColormapExtremeColors colormapExtremeColors(const Colormap* colormap)
 {
     if (colormap == nullptr) {
         return {};
@@ -48,16 +48,16 @@ ColormapColors colormapColors(const Colormap* colormap)
     return {extremes->invalid(), extremes->under(), extremes->over()};
 }
 
-ColormapColorUniforms colormapColorUniforms(const ColormapColors& colors)
+ColormapExtremeUniforms colormapExtremeUniforms(const ColormapExtremeColors& colors)
 {
-    auto uniforms = ColormapColorUniforms{};
+    auto uniforms = ColormapExtremeUniforms{};
     writeColor(uniforms.invalidColor, colors.invalid);
     writeColor(uniforms.underColor, colors.under);
     writeColor(uniforms.overColor, colors.over);
     return uniforms;
 }
 
-int compareColormapColors(const ColormapColors& left, const ColormapColors& right)
+int compareColormapExtremeColors(const ColormapExtremeColors& left, const ColormapExtremeColors& right)
 {
     for (const auto result : {compareColors(left.invalid, right.invalid), compareColors(left.under, right.under), compareColors(left.over, right.over)}) {
         if (result != 0) {

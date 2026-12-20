@@ -10,7 +10,7 @@
 #include "QAccelPlot/effects/Glow.hpp"
 #include "QAccelPlot/materials/BarMaterial.hpp"
 #include "QAccelPlot/materials/DataTextureMaterial.hpp"
-#include "QAccelPlot/materials/internal/ColormapColorUniforms.hpp"
+#include "QAccelPlot/materials/internal/ColormapExtremeUniforms.hpp"
 #include "QAccelPlot/series/internal/CategoryList.hpp"
 #include "QAccelPlot/series/internal/RectGeometry.hpp"
 #include "QAccelPlot/series/internal/RectVertexCache.hpp"
@@ -1071,7 +1071,7 @@ void BarSeries::updateColormapUniforms(BarMaterial& material, QQuickWindow* wind
     material.valueMax = static_cast<float>(dataValueMax() - shift);
     material.valueOrigin = logScale ? static_cast<float>(origin) : 0.0f;
     material.valueLogScale = logScale ? 1.0f : 0.0f;
-    material.colormapColors = Internal::colormapColors(mapped ? colormap() : nullptr);
+    material.extremeColors = Internal::colormapExtremeColors(mapped ? colormap() : nullptr);
 }
 
 bool BarSeries::colormapped() const

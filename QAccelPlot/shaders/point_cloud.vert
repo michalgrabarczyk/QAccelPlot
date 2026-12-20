@@ -39,7 +39,7 @@ layout(std140, binding = 0) uniform buf {
     vec4 glowColor;         // Glow effect, see glow.glsl
     vec4 glowParams;
     vec4  hoverColor;          // 736-751
-    vec4  invalidColor;        // 752-767: not premultiplied; alpha -1 while unset, see colormapColorIsSet()
+    vec4  invalidColor;        // 752-767: not premultiplied; alpha -1 while unset, see extremeColorIsSet()
     vec4  underColor;          // 768-783: the same for values past valueMin
     vec4  overColor;           // 784-799: the same for values past valueMax
     float hoveredIndex;        // 800-803: -1 for none

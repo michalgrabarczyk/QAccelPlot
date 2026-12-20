@@ -53,7 +53,7 @@ layout(std140, binding = 0) uniform buf {
     vec4 itemFadeTrailEasing[4];
     vec4 glowColor;         // Glow effect, see glow.glsl
     vec4 glowParams;
-    vec4 invalidColor;      // not premultiplied; alpha -1 while unset, see colormapColorIsSet()
+    vec4 invalidColor;      // not premultiplied; alpha -1 while unset, see extremeColorIsSet()
     vec4 underColor;        // the same for sources past valueMin
     vec4 overColor;         // the same for sources past valueMax
 } ubuf;
@@ -61,7 +61,7 @@ layout(std140, binding = 0) uniform buf {
 layout(binding = 1) uniform sampler2D dataSampler;
 layout(binding = 2) uniform sampler2D colorMapSampler;
 
-#include "colormap_colors.glsl"
+#include "colormap_extremes.glsl"
 #include "data_texture.glsl"
 #include "math_utils.glsl"
 #include "rect_geometry.glsl"
@@ -157,7 +157,7 @@ vec4 barFillColor(int index) {
     float t;
     if (!barColormapPosition(index, t)) {
         // Unmappable bars keep the rectangle color while the colormap has no invalid color.
-        return colormapColorIsSet(ubuf.invalidColor) ? ubuf.invalidColor : rectFillColor(index, vertexColor);
+        return extremeColorIsSet(ubuf.invalidColor) ? ubuf.invalidColor : rectFillColor(index, vertexColor);
     }
     // Sources past the range take the under and over colors or the ramp ends.
     vec4 rampColor = textureLod(colorMapSampler, vec2(clamp(t, 0.0, 1.0), 0.5), 0.0);

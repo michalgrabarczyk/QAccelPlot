@@ -26,7 +26,7 @@ layout(std140, binding = 0) uniform buf {
     int   rowMapping;
     int   splitValues; // 1 when each cell takes two texels: the high and low parts of its value
     float splitPrecisionOne; // always 1.0, see splitPrecisionDifference()
-    vec4  invalidColor; // not premultiplied; alpha -1 while unset, see colormapColorIsSet()
+    vec4  invalidColor; // not premultiplied; alpha -1 while unset, see extremeColorIsSet()
     vec4  underColor;   // the same for values past valueMin
     vec4  overColor;    // the same for values past valueMax
 } ubuf;
@@ -34,7 +34,7 @@ layout(std140, binding = 0) uniform buf {
 layout(binding = 1) uniform sampler2D dataSampler;
 layout(binding = 2) uniform sampler2D colorMapSampler;
 
-#include "colormap_colors.glsl"
+#include "colormap_extremes.glsl"
 #include "data_texture.glsl"
 #include "math_utils.glsl"
 #include "split_precision.glsl"
@@ -105,7 +105,7 @@ void main()
     vec4 color;
     if (!mappable) {
         // Unmappable cells stay transparent while the colormap has no invalid color.
-        if (!colormapColorIsSet(ubuf.invalidColor)) {
+        if (!extremeColorIsSet(ubuf.invalidColor)) {
             discard;
         }
         color = ubuf.invalidColor;

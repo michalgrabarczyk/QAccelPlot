@@ -10,7 +10,7 @@
 #include "QAccelPlot/axis/AxisMapping.hpp"
 #include "QAccelPlot/internal/MaxTextureSize.hpp"
 #include "QAccelPlot/materials/HeatmapMaterial.hpp"
-#include "QAccelPlot/materials/internal/ColormapColorUniforms.hpp"
+#include "QAccelPlot/materials/internal/ColormapExtremeUniforms.hpp"
 #include "QAccelPlot/materials/internal/DataTextureLayout.hpp"
 #include "QAccelPlot/series/internal/HeatmapGrid.hpp"
 #include "QAccelPlot/series/internal/SeriesSupport.hpp"
@@ -586,7 +586,7 @@ void HeatmapSeries::updateMaterial(HeatmapMaterial& material, QQuickWindow* wind
     material.valueMin = Internal::splitPrecisionUniform(dataValueMin());
     material.valueMax = Internal::splitPrecisionUniform(dataValueMax());
     material.valueLogScale = colormap()->logScale() ? 1.0f : 0.0f;
-    material.colormapColors = Internal::colormapColors(colormap());
+    material.extremeColors = Internal::colormapExtremeColors(colormap());
     material.columns = columns_;
     material.rows = rows_;
 }
