@@ -4,10 +4,9 @@
 //
 #pragma once
 
-#include <QColor>
+#include "QAccelPlot/materials/internal/CategoryColorTexture.hpp"
 
 #include <functional>
-#include <optional>
 #include <vector>
 
 class QSGGeometry;
@@ -19,29 +18,22 @@ class CategoryTable;
 /// \brief Vertices of a series that draws each rectangle as a quad positioned from a data texture.
 ///
 /// Each rectangle has 6 vertices (two triangles) in the \c RectMaterial::attributeSet() layout:
-/// rectangle index, quad corner (0–5), fill color, and border color. The vertices hold no
-/// coordinates, so only a rectangle count or color change requires a rebuild.
+/// rectangle index, quad corner (0–5), and category slot. The vertices hold no coordinates or
+/// colors, so only a change of the rectangle count or of a rectangle's slot requires a rebuild.
 class RectVertexCache final {
 public:
-    /// \brief Fill and border color of one rectangle.
-    struct Colors {
-        QColor fill;   ///< \brief Fill color.
-        QColor border; ///< \brief Border color.
-    };
-
-    /// \brief Returns the colors of rectangle \a index.
-    using ColorFunction = std::function<Colors(int index)>;
+    /// \brief Returns the category slot of rectangle \a index, see \c CategoryTable::slot().
+    using SlotFunction = std::function<int(int index)>;
 
     /// \brief Number of vertices per rectangle.
     static constexpr int kVerticesPerRect{6};
     /// \brief Size of the vertices of one rectangle in bytes.
-    static constexpr int kBytesPerRect{96};
+    static constexpr int kBytesPerRect{72};
 
     /// \brief Rebuilds the vertices of \a rectCount rectangles, keeping the allocation when it fits.
     ///
-    /// Vertex colors come from \a colorAt, or are white when it is empty, e.g. when the shader
-    /// uses uniform colors instead.
-    void rebuild(int rectCount, const ColorFunction& colorAt);
+    /// Category slots come from \a slotAt, or are 0 (the series colors) when it is empty.
+    void rebuild(int rectCount, const SlotFunction& slotAt);
 
     /// \brief Marks the vertices stale, keeping their allocation for the next rebuild.
     void invalidate() noexcept;
@@ -58,26 +50,19 @@ public:
     void copyTo(QSGGeometry& geometry) const;
 
 private:
-    struct Rgba8 {
-        unsigned char r, g, b, a;
-    };
-
     struct Vertex {
         float id;
         float corner;
-        Rgba8 fill;
-        Rgba8 border;
+        float slot;
     };
-
-    // Returns \a color as 8-bit RGBA.
-    static Rgba8 toRgba8(const QColor& color);
 
     std::vector<Vertex> vertices_;
     bool valid_{false};
 };
 
-/// \brief Returns the colors of a rectangle in \a category: the category's fill and border colors
-/// from \a table, falling back to \a seriesFill and \a seriesBorder where the category sets none.
-RectVertexCache::Colors categoryColors(const CategoryTable& table, std::optional<int> category, const QColor& seriesFill, const QColor& seriesBorder);
+/// \brief Returns the colors of every slot of \a table, see \c CategoryTable::slot(): slot 0 in
+/// \a seriesFill and \a seriesBorder, and each category in its colors, falling back to the series
+/// colors where it sets none.
+std::vector<CategoryColorTexture::SlotColors> categorySlotColors(const CategoryTable& table, const QColor& seriesFill, const QColor& seriesBorder);
 
 } // namespace QAccelPlot::Internal

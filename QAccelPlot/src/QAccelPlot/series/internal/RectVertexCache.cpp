@@ -12,19 +12,17 @@
 
 namespace QAccelPlot::Internal {
 
-void RectVertexCache::rebuild(const int rectCount, const ColorFunction& colorAt)
+void RectVertexCache::rebuild(const int rectCount, const SlotFunction& slotAt)
 {
-    static_assert(sizeof(Vertex) == 16, "Must match RectMaterial::attributeSet()");
+    static_assert(sizeof(Vertex) == 12, "Must match RectMaterial::attributeSet()");
     static_assert(sizeof(Vertex) * kVerticesPerRect == kBytesPerRect);
     vertices_.resize(static_cast<size_t>(rectCount) * kVerticesPerRect);
     for (auto i = 0; i < rectCount; ++i) {
         const auto base = static_cast<size_t>(i) * kVerticesPerRect;
         const auto id = static_cast<float>(i);
-        const auto colors = colorAt ? colorAt(i) : Colors{Qt::white, Qt::white};
-        const auto fill = toRgba8(colors.fill);
-        const auto border = toRgba8(colors.border);
+        const auto slot = static_cast<float>(slotAt ? slotAt(i) : 0);
         for (auto c = 0; c < kVerticesPerRect; ++c) {
-            vertices_[base + static_cast<size_t>(c)] = Vertex{id, static_cast<float>(c), fill, border};
+            vertices_[base + static_cast<size_t>(c)] = Vertex{id, static_cast<float>(c), slot};
         }
     }
     valid_ = true;
@@ -54,21 +52,14 @@ void RectVertexCache::copyTo(QSGGeometry& geometry) const
     }
 }
 
-RectVertexCache::Rgba8 RectVertexCache::toRgba8(const QColor& color)
+std::vector<CategoryColorTexture::SlotColors> categorySlotColors(const CategoryTable& table, const QColor& seriesFill, const QColor& seriesBorder)
 {
-    const auto rgb = color.toRgb();
-    return Rgba8{static_cast<unsigned char>(rgb.red()), static_cast<unsigned char>(rgb.green()), static_cast<unsigned char>(rgb.blue()),
-        static_cast<unsigned char>(rgb.alpha())};
-}
-
-RectVertexCache::Colors categoryColors(const CategoryTable& table, const std::optional<int> category, const QColor& seriesFill, const QColor& seriesBorder)
-{
-    if (!category) {
-        return RectVertexCache::Colors{seriesFill, seriesBorder};
+    auto slotColors = std::vector<CategoryColorTexture::SlotColors>{{seriesFill, seriesBorder}};
+    slotColors.reserve(static_cast<std::size_t>(table.slotCount()));
+    for (const auto& category : table.entries()) {
+        slotColors.push_back({category.color.isValid() ? category.color : seriesFill, category.borderColor.isValid() ? category.borderColor : seriesBorder});
     }
-    const auto fill = table.color(*category);
-    const auto border = table.borderColor(*category);
-    return RectVertexCache::Colors{fill.isValid() ? fill : seriesFill, border.isValid() ? border : seriesBorder};
+    return slotColors;
 }
 
 } // namespace QAccelPlot::Internal

@@ -533,6 +533,7 @@ private slots:
     void borderAndHoverColorApplyToBars();
     void categoryBorderColorsStrokeTheirBars();
     void categoryBorderColorAppliesUnderAColormap();
+    void categoryColorsBeyondOneTextureRowApply();
     void rangedBarsSpanTheirOwnRange();
     void colormapColorsBarsByValue();
     void colormapColorsBarsByPosition();
@@ -790,6 +791,42 @@ void BarSeriesRenderingTest::categoryBorderColorsStrokeTheirBars()
     QVERIFY(isColor(image.pixelColor(leftBorder(2.0)), Qt::green));
     QVERIFY(isColor(image.pixelColor(leftBorder(5.0)), Qt::magenta));
     QVERIFY(isColor(image.pixelColor(leftBorder(8.0)), Qt::green));
+}
+
+void BarSeriesRenderingTest::categoryColorsBeyondOneTextureRowApply()
+{
+    auto scene = SceneWindow{kCategoryBorderScene};
+    if (scene.isSoftware()) {
+        QSKIP("Custom materials require a hardware scene graph backend");
+    }
+    auto* plot = scene.plot();
+    QVERIFY2(plot, qPrintable(scene.error()));
+    QVERIFY(QTest::qWaitForWindowExposed(&scene.window()));
+    auto* bars = qobject_cast<BarSeries*>(plot->findChild<QQuickItem*>(QStringLiteral("bordered")));
+    QVERIFY(bars);
+
+    // More categories than one row of the color lookup texture holds; the last one is lime with a
+    // cyan border, the others gray with a blue border.
+    constexpr auto kCategoryCount = 10000;
+    auto owner = QObject{};
+    auto categories = QList<Category*>{};
+    for (auto value = 0; value < kCategoryCount; ++value) {
+        const auto last = value == kCategoryCount - 1;
+        auto* category = new Category{value, QString{}, last ? QColor{Qt::green} : QColor{Qt::gray}, &owner};
+        category->setBorderColor(last ? Qt::cyan : Qt::blue);
+        categories.append(category);
+    }
+    bars->setCategories(categories);
+    bars->replaceData(0, 2.0, 8.0, kCategoryCount - 1);
+
+    const auto leftBorder = [&scene](const double position) { return scene.pixel(position - 1.0, 4.0) + QPoint{1, 0}; };
+    auto image = scene.grab();
+    QVERIFY(isColor(image.pixelColor(scene.pixel(2.0, 4.0)), Qt::green));
+    QVERIFY(isColor(image.pixelColor(leftBorder(2.0)), Qt::cyan));
+    QVERIFY(isColor(image.pixelColor(scene.pixel(5.0, 4.0)), Qt::gray));
+    QVERIFY(isColor(image.pixelColor(leftBorder(5.0)), Qt::blue));
+    QVERIFY(isColor(image.pixelColor(scene.pixel(8.0, 4.0)), Qt::red));
+    QVERIFY(isColor(image.pixelColor(leftBorder(8.0)), Qt::white));
 }
 
 void BarSeriesRenderingTest::categoryBorderColorAppliesUnderAColormap()

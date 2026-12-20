@@ -96,10 +96,15 @@ void CategoryList::onCategoriesChanged()
     for (const auto& category : std::as_const(categories_)) {
         live.append(category.data());
     }
-    table_ = CategoryTable::fromCategories(live);
+    auto table = CategoryTable::fromCategories(live);
+    const auto slotsMoved = !table.sameSlots(table_);
+    table_ = std::move(table);
     if (!table_.problems().isEmpty() && !reportQueued_) {
         reportQueued_ = true;
         QMetaObject::invokeMethod(this, &CategoryList::reportProblems, Qt::QueuedConnection);
+    }
+    if (slotsMoved) {
+        emit slotsChanged();
     }
     emit changed();
 }

@@ -84,6 +84,8 @@ public:
             DataTextureMaterial::commitTexture(state, binding, texture, mat->dataTexture.get());
         } else if (binding == 2) {
             mat->colorMap.commit(state, texture);
+        } else if (binding == 3) {
+            mat->categoryColors.commit(state, texture);
         }
     }
 };

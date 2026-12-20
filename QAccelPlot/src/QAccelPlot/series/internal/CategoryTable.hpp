@@ -53,6 +53,16 @@ public:
     /// \brief Returns the name of the category with \a value, or an empty string when it has none.
     QString name(int value) const;
 
+    /// \brief Returns the lookup slot of \a category: its position in the list plus one, or 0 when
+    /// it is \c std::nullopt or not listed.
+    ///
+    /// Renderers draw slot 0 in the series colors and look up the colors of every other slot.
+    int slot(std::optional<int> category) const;
+    /// \brief Returns the number of slots, slot 0 included.
+    int slotCount() const;
+    /// \brief Returns whether every category has the same slot in \a other.
+    bool sameSlots(const CategoryTable& other) const;
+
     /// \brief Returns the category in \a value, the \c category of the QML data point at \a index.
     ///
     /// A number must be a whole number; a string is a category name. Returns \c std::nullopt for a

@@ -109,6 +109,23 @@ QString CategoryTable::name(const int value) const
     return category ? category->name : QString{};
 }
 
+int CategoryTable::slot(const std::optional<int> category) const
+{
+    const auto* entry = category ? find(*category) : nullptr;
+    return entry ? static_cast<int>(entry - entries_.data()) + 1 : 0;
+}
+
+int CategoryTable::slotCount() const
+{
+    return static_cast<int>(entries_.size()) + 1;
+}
+
+bool CategoryTable::sameSlots(const CategoryTable& other) const
+{
+    return std::equal(entries_.cbegin(), entries_.cend(), other.entries_.cbegin(), other.entries_.cend(),
+        [](const Entry& left, const Entry& right) { return left.value == right.value; });
+}
+
 std::optional<int> CategoryTable::dataPointCategory(const QVariant& value, const char* seriesName, const qsizetype index) const
 {
     if (!isSet(value)) {

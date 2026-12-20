@@ -28,6 +28,8 @@ private slots:
     void tableKeepsTheFirstOfSharedValuesAndNames();
     void tableResolvesDataPointValuesAndNames();
     void tableGivesOneLegendEntryPerCategory();
+    void tableGivesEachListedCategoryASlot();
+    void listSignalsSlotChangesButNotColorEdits();
     void listFollowsEditsAndDestruction();
     void listReportsProblemsOnceBindingsSettle();
 };
@@ -156,6 +158,46 @@ void CategoriesTest::tableGivesOneLegendEntryPerCategory()
     QCOMPARE(entries[0].symbol, PlotSeries::LegendSymbol::Fill);
     QCOMPARE(entries[1].name, QStringLiteral("9"));
     QCOMPARE(entries[1].color, QColor{Qt::gray});
+}
+
+void CategoriesTest::tableGivesEachListedCategoryASlot()
+{
+    auto first = Category{7, QString{}, Qt::red};
+    auto duplicate = Category{7, QString{}, Qt::blue};
+    auto second = Category{-3, QString{}, QColor{}};
+    const auto table = CategoryTable::fromCategories({&first, nullptr, &duplicate, &second});
+
+    QCOMPARE(table.slotCount(), 3);
+    QCOMPARE(table.slot(std::nullopt), 0);
+    QCOMPARE(table.slot(7), 1);
+    QCOMPARE(table.slot(-3), 2);
+    QCOMPARE(table.slot(4), 0);
+    QCOMPARE(CategoryTable{}.slotCount(), 1);
+}
+
+void CategoriesTest::listSignalsSlotChangesButNotColorEdits()
+{
+    auto list = CategoryList{"Series"};
+    auto slotsChanged = QSignalSpy{&list, &CategoryList::slotsChanged};
+    auto changed = QSignalSpy{&list, &CategoryList::changed};
+    auto run = Category{0, QStringLiteral("Run"), Qt::green};
+    auto stop = Category{1, QStringLiteral("Stop"), Qt::red};
+
+    list.setCategories({&run, &stop});
+    QCOMPARE(slotsChanged.count(), 1);
+
+    run.setColor(Qt::yellow);
+    run.setBorderColor(Qt::blue);
+    run.setName(QStringLiteral("Go"));
+    QCOMPARE(changed.count(), 4);
+    QCOMPARE(slotsChanged.count(), 1);
+
+    stop.setValue(5);
+    QCOMPARE(slotsChanged.count(), 2);
+    list.setCategories({&stop, &run});
+    QCOMPARE(slotsChanged.count(), 3);
+    list.setCategories({});
+    QCOMPARE(slotsChanged.count(), 4);
 }
 
 void CategoriesTest::listFollowsEditsAndDestruction()

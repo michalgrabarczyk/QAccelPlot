@@ -7,8 +7,7 @@
 
 layout(location = 0) in float rectId;
 layout(location = 1) in float corner; // 0-5: which vertex of the two-triangle quad
-layout(location = 2) in vec4 vertexColor;
-layout(location = 3) in vec4 vertexBorderColor;
+layout(location = 2) in float categorySlot; // CategoryTable::slot(), 0 for the series colors
 
 layout(location = 0) out vec4 v_color;
 // Pixel distances to the left, right, top, and bottom edges, for the outline and antialiasing.
@@ -37,7 +36,7 @@ layout(std140, binding = 0) uniform buf {
     vec2 minimumSize;     // 136-143: minimum drawn width and height in pixels
     float logScaleX;      // 144-147
     float logScaleY;      // 148-151
-    float useVertexColor; // 152-155
+    float useVertexColor; // 152-155: 1 when category slots take colors from categoryColorSampler
     float rectCount;      // 156-159
     float opacity;        // 160-163: inherited item opacity
     float borderWidth;    // 164-167: outline width in pixels
@@ -46,6 +45,7 @@ layout(std140, binding = 0) uniform buf {
 } ubuf;
 
 layout(binding = 1) uniform sampler2D dataSampler;
+layout(binding = 2) uniform sampler2D categoryColorSampler;
 
 #include "data_texture.glsl"
 #include "math_utils.glsl"
@@ -53,8 +53,9 @@ layout(binding = 1) uniform sampler2D dataSampler;
 
 void main() {
     int index = int(rectId);
-    v_color = rectFillColor(index, vertexColor);
-    v_borderColor = mix(ubuf.borderColor, vertexBorderColor, ubuf.useVertexColor);
+    int slot = int(categorySlot);
+    v_color = rectFillColor(index, slot);
+    v_borderColor = rectBorderColor(slot);
     v_borderWidth = ubuf.borderWidth;
     v_antialiasing = ubuf.antialiasing;
     v_glowColor = vec4(0.0);

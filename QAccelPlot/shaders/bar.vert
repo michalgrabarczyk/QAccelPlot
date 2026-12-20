@@ -7,8 +7,7 @@
 
 layout(location = 0) in float barId;
 layout(location = 1) in float corner; // 0-5: which vertex of the two-triangle quad
-layout(location = 2) in vec4 vertexColor;
-layout(location = 3) in vec4 vertexBorderColor;
+layout(location = 2) in float categorySlot; // CategoryTable::slot(), 0 for the series colors
 
 // Same outputs as rect.vert, so bars share rect.frag.
 layout(location = 0) out vec4 v_color;
@@ -35,7 +34,7 @@ layout(std140, binding = 0) uniform buf {
     vec2 minimumSize;     // 136-143: minimum drawn width and height in pixels
     float logScaleX;      // 144-147
     float logScaleY;      // 148-151
-    float useVertexColor; // 152-155
+    float useVertexColor; // 152-155: 1 when category slots take colors from categoryColorSampler
     float rectCount;      // 156-159
     float opacity;        // 160-163: inherited item opacity
     float borderWidth;    // 164-167: outline width in pixels
@@ -66,6 +65,7 @@ layout(std140, binding = 0) uniform buf {
 
 layout(binding = 1) uniform sampler2D dataSampler;
 layout(binding = 2) uniform sampler2D colorMapSampler;
+layout(binding = 3) uniform sampler2D categoryColorSampler;
 
 #include "colormap_extremes.glsl"
 #include "data_texture.glsl"
@@ -149,14 +149,14 @@ bool barColormapPosition(int index, out float position) {
 }
 
 // Returns the fill color of bar `index`: the hover color, its colormap color, or the rectangle color.
-vec4 barFillColor(int index) {
+vec4 barFillColor(int index, int slot) {
     if (index == int(ubuf.hoveredIndex) || ubuf.colorSource < 0.5) {
-        return rectFillColor(index, vertexColor);
+        return rectFillColor(index, slot);
     }
     float t;
     if (!barColormapPosition(index, t)) {
         // Unmappable bars keep the rectangle color while the colormap has no invalid color.
-        return extremeColorIsSet(ubuf.invalidColor) ? ubuf.invalidColor : rectFillColor(index, vertexColor);
+        return extremeColorIsSet(ubuf.invalidColor) ? ubuf.invalidColor : rectFillColor(index, slot);
     }
     // Sources past the range or a threshold take the under and over colors or the ramp.
     vec4 rampColor = textureLod(colorMapSampler, vec2(clamp(t, 0.0, 1.0), 0.5), 0.0);
@@ -182,8 +182,9 @@ vec4 barEdgeMask(float valuePixel, float basePixel) {
 
 void main() {
     int index = int(barId);
-    v_color = barFillColor(index);
-    v_borderColor = mix(ubuf.borderColor, vertexBorderColor, ubuf.useVertexColor);
+    int slot = int(categorySlot);
+    v_color = barFillColor(index, slot);
+    v_borderColor = rectBorderColor(slot);
     bool glow = glowActive(ubuf.glowParams.xy);
     v_glowColor = ubuf.glowColor;
     // The bar and its halo fade together.

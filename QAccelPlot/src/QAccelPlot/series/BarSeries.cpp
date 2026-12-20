@@ -86,13 +86,7 @@ BarSeries::BarSeries(QQuickItem* parent)
     setAcceptedMouseButtons(Qt::NoButton);
     setLegendSymbol(LegendSymbol::Fill);
     connect(border_, &Border::widthChanged, this, &QQuickItem::update);
-    connect(border_, &Border::colorChanged, this, [this] {
-        // Bars with categories carry their border color in their vertices.
-        if (!drawnCategories().empty()) {
-            vertexCache_->invalidate();
-        }
-        update();
-    });
+    connect(border_, &Border::colorChanged, this, &QQuickItem::update);
     connect(border_, &BarBorder::edgesChanged, this, &QQuickItem::update);
     connect(transition_.get(), &TransitionRunner::frameDue, this, &BarSeries::advanceTransition);
     connect(transition_.get(), &TransitionRunner::interrupted, this, &BarSeries::endTransition);
@@ -101,6 +95,12 @@ BarSeries::BarSeries(QQuickItem* parent)
     connect(this, &BarSeries::colorChanged, this, &PlotSeries::legendEntryChanged);
     // A colormap replaces the per-category legend entries.
     connect(this, &ColormappedSeries::colormapChanged, this, &PlotSeries::legendEntryChanged);
+    // The vertices carry category slots; the colors of the slots live in the material.
+    connect(categories_.get(), &Internal::CategoryList::slotsChanged, this, [this] {
+        if (!drawnCategories().empty()) {
+            vertexCache_->invalidate();
+        }
+    });
     connect(categories_.get(), &Internal::CategoryList::changed, this, &BarSeries::onCategoriesChanged);
 }
 
@@ -195,9 +195,6 @@ void BarSeries::setColor(const QColor& color)
         return;
     }
     color_ = color;
-    if (!drawnCategories().empty()) {
-        vertexCache_->invalidate();
-    }
     emit colorChanged();
     update();
 }
@@ -546,7 +543,7 @@ QSGNode* BarSeries::updatePaintNode(QSGNode* oldNode, UpdatePaintNodeData*)
 
     const auto renderCount = std::min(drawnCount, capacity);
 
-    // Vertices hold only ids and category colors, so coordinate changes don't rebuild them.
+    // Vertices hold only ids and category slots, so coordinate and color changes don't rebuild them.
     const auto rebuildVertices = !vertexCache_->valid() || vertexCache_->vertexCount() != renderCount * Internal::RectVertexCache::kVerticesPerRect;
     if (rebuildVertices) {
         buildVertexCache(renderCount);
@@ -563,6 +560,9 @@ QSGNode* BarSeries::updatePaintNode(QSGNode* oldNode, UpdatePaintNodeData*)
     }
 
     updateMaterial(*material, renderCount);
+    material->categoryColors.upload(window,
+        drawnCategories().empty() ? std::vector<Internal::CategoryColorTexture::SlotColors>{}
+                                  : Internal::categorySlotColors(categories_->table(), color_, border_->color()));
     updateColormapUniforms(*material, window);
     node->markDirty(QSGNode::DirtyMaterial);
     return node;
@@ -642,9 +642,6 @@ void BarSeries::setBarCategory(const int index, const std::optional<int> categor
 
 void BarSeries::onCategoriesChanged()
 {
-    if (!drawnCategories().empty()) {
-        vertexCache_->invalidate();
-    }
     if (hasCategories()) {
         inspectionDataChanged();
     }
@@ -750,7 +747,7 @@ bool BarSeries::supportsEffect(const SeriesEffect& effect) const
 
 void BarSeries::onDataPointsChanged(const DataUpdate& dataUpdate)
 {
-    // Vertex colors depend on the categories, but not on the coordinates. Of the data changes, only
+    // Vertex category slots depend on the categories, but not on the coordinates. Of the data changes, only
     // replacing all bars changes the categories.
     const auto categoriesMayChange = dataUpdate.change == DataChange::Replaced && (vertexCacheHasCategories_ || hasCategories());
     if (count() != dataUpdate.previousCount || categoriesMayChange) {
@@ -1107,11 +1104,11 @@ void BarSeries::ensureSpatialGrid() const
 
 void BarSeries::buildVertexCache(const int barCount)
 {
-    auto colorAt = Internal::RectVertexCache::ColorFunction{};
+    auto slotAt = Internal::RectVertexCache::SlotFunction{};
     if (!drawnCategories().empty()) {
-        colorAt = [this](const int index) { return Internal::categoryColors(categories_->table(), drawnCategory(index), color_, border_->color()); };
+        slotAt = [this](const int index) { return categories_->table().slot(drawnCategory(index)); };
     }
-    vertexCache_->rebuild(barCount, colorAt);
+    vertexCache_->rebuild(barCount, slotAt);
     vertexCacheHasCategories_ = !drawnCategories().empty();
 }
 
