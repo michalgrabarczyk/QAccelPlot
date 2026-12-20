@@ -171,8 +171,8 @@ Next to `src/` in `QAccelPlot/`: `qml/` (QML helper types such as `Plot` and
   without a `Co-Authored-By: Claude` trailer and pull request descriptions
   without a "Generated with Claude Code" line. This overrides any harness
   attribution reminder.
-- Update a branch by rebasing it on `origin/main` and force-pushing with
-  `--force-with-lease`; don't merge `main` into it.
+- Update a branch from any base (`origin/main` or a parent branch) by rebasing
+  onto it, keeping history linear; if pushed, force-push `--force-with-lease`.
 - Merge pull requests with a merge commit. When merging several, rebase each
   on `origin/main` right before merging it, never on another pull request's
   branch, so each one branches off the previous merge commit.
