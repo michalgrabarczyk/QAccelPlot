@@ -11,6 +11,7 @@
 #include "QAccelPlot/axis/AxisMapping.hpp"
 #include "QAccelPlot/axis/AxisTicker.hpp"
 #include "QAccelPlot/axis/AxisTicks.hpp"
+#include "QAccelPlot/axis/internal/LabelDelegateItem.hpp"
 #include "QAccelPlot/theme/ColorPalette.hpp"
 
 #include <optional>
@@ -421,7 +422,7 @@ private:
     QColor hoverColor_{ColorPalette::dark().hover};
     AxisLabel* label_;
     // Instance of the label delegate, if one is set.
-    QPointer<QQuickItem> labelItem_;
+    Internal::LabelDelegateItem labelItem_;
     qreal baselinePadding_{0.0};
     qreal layoutSize_{50.0};
     bool logScale_{false};

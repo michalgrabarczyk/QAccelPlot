@@ -838,7 +838,7 @@ qreal Axis::defaultLabelRotation() const
 void Axis::paintLabel(QPainter* painter, const QRectF& r, const qreal axisX, const qreal axisY) const
 {
     const auto text = label_->paintedText();
-    if (text.isEmpty() || labelItem_) {
+    if (text.isEmpty() || labelItem_.item()) {
         return;
     }
     const auto font = label_->font();
@@ -870,34 +870,7 @@ void Axis::paintLabel(QPainter* painter, const QRectF& r, const qreal axisX, con
 
 void Axis::createLabelItem()
 {
-    if (labelItem_) {
-        // Unparenting would re-evaluate the delegate's parent bindings against null.
-        labelItem_->setVisible(false);
-        labelItem_->deleteLater();
-        labelItem_ = nullptr;
-    }
-    auto* delegate = label_->delegate();
-    if (!delegate) {
-        return;
-    }
-    auto* context = delegate->creationContext();
-    if (!context) {
-        context = qmlContext(this);
-    }
-    if (!context) {
-        qCWarning(lcQAccelPlot) << "Axis label.delegate needs a QML context";
-        return;
-    }
-    // Passing the parent up front lets the delegate's anchors and bindings see it on first evaluation.
-    auto* object = delegate->createWithInitialProperties({{QStringLiteral("parent"), QVariant::fromValue<QObject*>(this)}}, context);
-    auto* item = qobject_cast<QQuickItem*>(object);
-    if (!item) {
-        qCWarning(lcQAccelPlot) << "Axis label.delegate must create an Item:" << delegate->errorString();
-        delete object;
-        return;
-    }
-    item->setParent(this);
-    labelItem_ = item;
+    labelItem_.recreate(label_->delegate(), this, "Axis");
 }
 
 void Axis::connectLabel()
