@@ -87,64 +87,55 @@ bool readBar(int index, out uint startBits, out uint endBits, out uint valueBits
     return isFiniteBits(positionBits) && !isNaNBits(valueBits);
 }
 
-// Bound of an unclamped colormap position, so the middle of two positions stays finite.
-const float kFarColormapPosition = 1.0e30;
-// Least distance from the ramp of a position past a bound.
-const float kPastBoundPosition = 1.0e-6;
-
-// Places the origin-relative float bit pattern `bits` on the colormap, unclamped: 0 at valueMin
-// and 1 at valueMax. A value past a bound lies outside [0, 1] and one at a bound inside it,
-// whatever the rounding of the division. Returns false when the colormap cannot map it, as for a
-// non-finite value.
-bool colormapPosition(uint bits, out float position) {
-    position = 0.0;
-    bool logScale = ubuf.valueLogScale > 0.5;
-    float lo = ubuf.valueMin;
-    float hi = ubuf.valueMax;
-    if (!isFiniteBits(bits) || (logScale && (lo <= 0.0 || hi <= 0.0))) {
-        return false;
-    }
-    float value = uintBitsToFloat(bits) + ubuf.valueOrigin;
-    if (logScale) {
-        if (value <= 0.0) {
-            return false;
-        }
-        value = safeLog10(value);
-        lo = safeLog10(lo);
-        hi = safeLog10(hi);
-    }
-    float range = hi - lo;
-    if (abs(range) > 0.0) {
-        position = clamp((value - lo) / range, -kFarColormapPosition, kFarColormapPosition);
-    }
-    float direction = range < 0.0 ? -1.0 : 1.0;
-    if ((value - lo) * direction < 0.0) {
-        position = min(position, -kPastBoundPosition);
-    } else if ((value - hi) * direction > 0.0) {
-        position = max(position, 1.0 + kPastBoundPosition);
-    } else {
-        position = clamp(position, 0.0, 1.0);
-    }
-    return true;
+// Reads the origin-relative float bit pattern `bits` as a color value. Returns false when the
+// colormap cannot map it: a non-finite value, or under log scale one at or below zero.
+bool colorValue(uint bits, out float value) {
+    value = uintBitsToFloat(bits) + ubuf.valueOrigin;
+    return isFiniteBits(bits) && (ubuf.valueLogScale < 0.5 || value > 0.0);
 }
 
-// Places bar `index` on the colormap by its color source, unclamped. A ranged bar's position is
-// the middle of its edges on the colormap. Returns false when the colormap cannot map the source.
-bool barColormapPosition(int index, out float position) {
+// Reads the color value of bar `index` by its color source. A ranged bar's position is the middle
+// of its edges as the colormap places them: geometric under log scale. Returns false when the
+// colormap cannot map the source.
+bool barColorValue(int index, out float value) {
     int stride = ubuf.ranged > 0.5 ? 3 : 2;
     int base = index * stride;
     if (ubuf.colorSource < 1.5) {
-        return colormapPosition(fetchFloatBits(base + stride - 1), position);
+        return colorValue(fetchFloatBits(base + stride - 1), value);
     }
-    if (!colormapPosition(fetchFloatBits(base), position)) {
+    if (!colorValue(fetchFloatBits(base), value)) {
         return false;
     }
     if (ubuf.ranged > 0.5) {
         float end;
-        if (!colormapPosition(fetchFloatBits(base + 1), end)) {
+        if (!colorValue(fetchFloatBits(base + 1), end)) {
             return false;
         }
-        position = 0.5 * (position + end);
+        // Halves and roots first, so the middle of two large edges stays finite.
+        value = ubuf.valueLogScale > 0.5 ? sqrt(value) * sqrt(end) : 0.5 * value + 0.5 * end;
+    }
+    return true;
+}
+
+// Places bar `index` on the colormap: kPastMinimumPosition or kPastMaximumPosition past the value
+// range, otherwise its ramp position. Returns false when the colormap cannot map the source.
+bool barColormapPosition(int index, out float position) {
+    position = 0.0;
+    float lo = ubuf.valueMin;
+    float hi = ubuf.valueMax;
+    bool logScale = ubuf.valueLogScale > 0.5;
+    float value;
+    if ((logScale && (lo <= 0.0 || hi <= 0.0)) || !barColorValue(index, value)) {
+        return false;
+    }
+    if (colormapPastBound(value - lo, value - hi, hi - lo, position)) {
+        return true;
+    }
+    if (logScale) {
+        float logLo = safeLog10(lo);
+        position = colormapRampPosition(safeLog10(value) - logLo, safeLog10(hi) - logLo);
+    } else {
+        position = colormapRampPosition(value - lo, hi - lo);
     }
     return true;
 }

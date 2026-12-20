@@ -95,7 +95,7 @@ void main()
     if (mappable) {
         vec2 value = vec2(uintBitsToFloat(highBits), splitValues ? fetchFloat(2 * cellIndex + 1) : 0.0);
         if (ubuf.valueLogScale > 0.5) {
-            mappable = splitPrecisionLogPosition(value, ubuf.valueMin, ubuf.valueMax, t);
+            mappable = splitPrecisionLogPosition(value, ubuf.valueMin, ubuf.valueMax, ubuf.splitPrecisionOne, t);
         } else {
             t = splitPrecisionPosition(value, ubuf.valueMin, ubuf.valueMax, ubuf.splitPrecisionOne);
         }

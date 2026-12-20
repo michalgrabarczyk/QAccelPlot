@@ -6,7 +6,7 @@
 #extension GL_GOOGLE_include_directive : require
 
 layout(location = 0) out vec2 v_uv;        // +-1 is markerSize; the quad extends further with antialiasing
-layout(location = 1) out float v_colorT;   // colormap position, below 0 or above 1 past the range, see splitPrecisionPosition()
+layout(location = 1) out float v_colorT;   // ramp position, kPastMinimumPosition or kPastMaximumPosition past the range
 layout(location = 2) out float v_valueKind; // see kNoValue, kMappableValue, kUnmappableValue
 layout(location = 3) out float v_itemOpacity;
 layout(location = 4) out float v_hovered;  // 1.0 for the hovered point
@@ -47,6 +47,7 @@ layout(std140, binding = 0) uniform buf {
 
 layout(binding = 1) uniform sampler2D dataSampler;
 
+#include "colormap_extremes.glsl"
 #include "data_texture.glsl"
 #include "math_utils.glsl"
 #include "split_precision.glsl"
@@ -83,7 +84,7 @@ void main() {
         if (mappable) {
             vec2 value = vec2(uintBitsToFloat(valueBits), ubuf.splitValues != 0 ? fetchFloat(marker.base + 3) : 0.0);
             if (ubuf.valueLogScale > 0.5) {
-                mappable = splitPrecisionLogPosition(value, ubuf.valueMin, ubuf.valueMax, v_colorT);
+                mappable = splitPrecisionLogPosition(value, ubuf.valueMin, ubuf.valueMax, ubuf.splitPrecisionOne, v_colorT);
             } else {
                 v_colorT = splitPrecisionPosition(value, ubuf.valueMin, ubuf.valueMax, ubuf.splitPrecisionOne);
             }
