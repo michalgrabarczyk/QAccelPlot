@@ -43,6 +43,7 @@
 | file | [**QueuedOnce.hpp**](QueuedOnce_8hpp.md) <br> |
 | file | [**RectangleZoomOverlay.hpp**](RectangleZoomOverlay_8hpp.md) <br> |
 | file | [**ResettableValue.hpp**](ResettableValue_8hpp.md) <br> |
+| file | [**SplitPrecision.hpp**](SplitPrecision_8hpp.md) <br> |
 
 
 

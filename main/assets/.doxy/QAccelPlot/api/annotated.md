@@ -32,6 +32,7 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
     * **class** [**ColorBar**](classQAccelPlot_1_1ColorBar.md) _A continuous key that shows how a series'_ `Colormap` _maps values to colors._    
     * **class** [**ColorPalette**](classQAccelPlot_1_1ColorPalette.md) _A named set of theme colors shared by QML (via the_ `Colors` _singleton) and C++ defaults._    
     * **class** [**Colormap**](classQAccelPlot_1_1Colormap.md) _Maps data values to colors: a color ramp plus the rule that places a value on it._     
+    * **class** [**ColormapExtremes**](classQAccelPlot_1_1ColormapExtremes.md) [_**Colors**_](classQAccelPlot_1_1Colors.md) _that override a colormap's ramp, and the thresholds that select them, grouped as the_[_**Colormap**_](classQAccelPlot_1_1Colormap.md) __`extremes` _property, e.g._`extremes {  overColor : "red"; overThreshold : 17; underColor : "blue"; invalidColor : "gray" }` _._    
     * **class** [**ColormappedSeries**](classQAccelPlot_1_1ColormappedSeries.md) _Base class for series that color their data points by value through a_ `Colormap` _._    
         * **class** [**ColorValueRange**](classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange.md) _Smallest and largest color value the colormap can map, which unset bounds resolve to._     
     * **class** [**Colors**](classQAccelPlot_1_1Colors.md) _QML singleton exposing QAccelPlot's built-in color palettes._     
@@ -91,7 +92,8 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
         * **class** [**CategoryTable**](classQAccelPlot_1_1Internal_1_1CategoryTable.md) _A snapshot of the categories of a series, looked up by value or name._     
             * **struct** [**Entry**](structQAccelPlot_1_1Internal_1_1CategoryTable_1_1Entry.md) _One category: the value data points carry, an optional name, and an optional color._     
         * **class** [**CellValues**](classQAccelPlot_1_1Internal_1_1CellValues.md) _Cell values stored as floats or as doubles._     
-        * **struct** [**ColormapColorUniforms**](structQAccelPlot_1_1Internal_1_1ColormapColorUniforms.md) _The std140 uniform member_ `invalidColor` _that colormap\_colors.glsl reads, at a 16-byte aligned offset._    
+        * **struct** [**ColormapExtremeSettings**](structQAccelPlot_1_1Internal_1_1ColormapExtremeSettings.md) _The colors a colormap gives besides its ramp and their thresholds, as a material keeps them._     
+        * **struct** [**ColormapExtremeUniforms**](structQAccelPlot_1_1Internal_1_1ColormapExtremeUniforms.md) _The std140 uniform members that colormap\_extremes.glsl reads, at a 16-byte aligned offset._     
         * **struct** [**DataTextureUploadTotals**](structQAccelPlot_1_1Internal_1_1DataTextureUploadTotals.md) _How many data textures were uploaded since the last reset, and how many bytes they held._     
         * **class** [**EffectiveLimits**](classQAccelPlot_1_1Internal_1_1EffectiveLimits.md) _The limits of an axis as they act on its viewport range, resolved once from the bounds, the smallest span, and the scale._     
         * **class** [**FrontStarts**](classQAccelPlot_1_1Internal_1_1FrontStarts.md) _When an eased reveal front reaches each share of the items._     

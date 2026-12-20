@@ -16,6 +16,7 @@
 
 #include "QAccelPlot/materials/DataTexture.hpp"
 #include "QAccelPlot/materials/GradientTexture.hpp"
+#include "QAccelPlot/materials/internal/ColormapExtremeUniforms.hpp"
 
 #include <QColor>
 #include <QSGMaterial>
@@ -31,21 +32,21 @@ public:
     QSGMaterialShader* createShader(QSGRendererInterface::RenderMode) const override;
     int compare(const QSGMaterial* other) const override;
 
-    QVector2D cellScale{1.0f, 1.0f};  
-    QVector2D cellOffset{0.0f, 0.0f}; 
-    QVector2D cellRate{0.0f, 0.0f};   
-    QVector2D cellShift{0.0f, 0.0f};  
-    QVector2D valueMin{0.0f, 0.0f};   
-    QVector2D valueMax{1.0f, 0.0f};   
-    float valueLogScale{0.0f};        
-    int columns{0};                   
-    int rows{0};                      
-    int columnMapping{0};             
-    int rowMapping{0};                
-    bool splitValues{false};          
-    QColor invalidColor;              
-    DataTexture values;               
-    GradientTexture colorMap;         
+    QVector2D cellScale{1.0f, 1.0f};            
+    QVector2D cellOffset{0.0f, 0.0f};           
+    QVector2D cellRate{0.0f, 0.0f};             
+    QVector2D cellShift{0.0f, 0.0f};            
+    QVector2D valueMin{0.0f, 0.0f};             
+    QVector2D valueMax{1.0f, 0.0f};             
+    float valueLogScale{0.0f};                  
+    int columns{0};                             
+    int rows{0};                                
+    int columnMapping{0};                       
+    int rowMapping{0};                          
+    bool splitValues{false};                    
+    Internal::ColormapExtremeSettings extremes; 
+    DataTexture values;                         
+    GradientTexture colorMap;                   
 };
 
 } // namespace QAccelPlot

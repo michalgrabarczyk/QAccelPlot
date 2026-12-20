@@ -1609,10 +1609,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#variable-invalidcolor" class="md-nav__link">
+  <a href="#variable-extremes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        variable invalidColor
+        variable extremes
       
     </span>
   </a>
@@ -1831,8 +1831,8 @@
 <td style="text-align: left;"><a href="#variable-columns"><strong>columns</strong></a>   = <code>{0}</code><br><em>Cells per row.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">QColor</td>
-<td style="text-align: left;"><a href="#variable-invalidcolor"><strong>invalidColor</strong></a>  <br><em>Color of cells with an unmappable value; invalid leaves them transparent.</em></td>
+<td style="text-align: right;"><a href="../structQAccelPlot_1_1Internal_1_1ColormapExtremeSettings/"><strong>Internal::ColormapExtremeSettings</strong></a></td>
+<td style="text-align: left;"><a href="#variable-extremes"><strong>extremes</strong></a>  <br><a href="../classQAccelPlot_1_1Colormap/"><em><strong>Colormap</strong></em></a> <em>extremes; an unset invalid color leaves unmappable cells transparent.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">int</td>
@@ -1892,7 +1892,7 @@
 </tbody>
 </table>
 <h2 id="detailed-description">Detailed Description<a class="headerlink" href="#detailed-description" title="Permanent link">&para;</a></h2>
-<p>Item-local pixels map to fractional cell coordinates per dimension, by the formula that <code>columnMapping</code> and <code>rowMapping</code> select from <code>Internal::HeatmapShaderMapping::Mode</code>. The fragment shader reads the cell value from <code>values</code> and looks up its color in <code>colorMap</code>, or takes <code>invalidColor</code> when the colormap cannot map the value. </p>
+<p>Item-local pixels map to fractional cell coordinates per dimension, by the formula that <code>columnMapping</code> and <code>rowMapping</code> select from <code>Internal::HeatmapShaderMapping::Mode</code>. The fragment shader reads the cell value from <code>values</code> and looks up its color in <code>colorMap</code>, or takes a color of <code>extremes</code> when the colormap cannot map the value or it lies past the range or a threshold. </p>
 <h2 id="public-attributes-documentation">Public Attributes Documentation<a class="headerlink" href="#public-attributes-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="variable-celloffset">variable cellOffset<a class="headerlink" href="#variable-celloffset" title="Permanent link">&para;</a></h3>
 <p><em>Offset of the cell mapping along X and Y.</em> 
@@ -1936,9 +1936,9 @@
 </code></pre></div></p>
 <hr>
 
-<h3 id="variable-invalidcolor">variable invalidColor<a class="headerlink" href="#variable-invalidcolor" title="Permanent link">&para;</a></h3>
-<p><em>Color of cells with an unmappable value; invalid leaves them transparent.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">QColor</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">HeatmapMaterial</span><span class="o">::</span><span class="n">invalidColor</span><span class="p">;</span>
+<h3 id="variable-extremes">variable extremes<a class="headerlink" href="#variable-extremes" title="Permanent link">&para;</a></h3>
+<p><a href="../classQAccelPlot_1_1Colormap/"><em><strong>Colormap</strong></em></a> <em>extremes; an unset invalid color leaves unmappable cells transparent.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">Internal</span><span class="o">::</span><span class="n">ColormapExtremeSettings</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">HeatmapMaterial</span><span class="o">::</span><span class="n">extremes</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 

@@ -1535,6 +1535,7 @@
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1ColorBar/"><strong>ColorBar</strong></a> <em>A continuous key that shows how a series'</em> <code>Colormap</code> <em>maps values to colors.</em>    </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1ColorPalette/"><strong>ColorPalette</strong></a> <em>A named set of theme colors shared by QML (via the</em> <code>Colors</code> <em>singleton) and C++ defaults.</em>    </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1Colormap/"><strong>Colormap</strong></a> <em>Maps data values to colors: a color ramp plus the rule that places a value on it.</em>     </li>
+<li><strong>class</strong> <a href="../classQAccelPlot_1_1ColormapExtremes/"><strong>ColormapExtremes</strong></a> <a href="../classQAccelPlot_1_1Colors/"><em><strong>Colors</strong></em></a> <em>that override a colormap's ramp, and the thresholds that select them, grouped as the</em><a href="../classQAccelPlot_1_1Colormap/"><em><strong>Colormap</strong></em></a> __<code>extremes</code> <em>property, e.g.</em><code>extremes {  overColor : "red"; overThreshold : 17; underColor : "blue"; invalidColor : "gray" }</code> <em>.</em>    </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1ColormappedSeries/"><strong>ColormappedSeries</strong></a> <em>Base class for series that color their data points by value through a</em> <code>Colormap</code> <em>.</em>    <ul>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange/"><strong>ColorValueRange</strong></a> <em>Smallest and largest color value the colormap can map, which unset bounds resolve to.</em>     </li>
 </ul>
@@ -1602,7 +1603,8 @@
 </ul>
 </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1Internal_1_1CellValues/"><strong>CellValues</strong></a> <em>Cell values stored as floats or as doubles.</em>     </li>
-<li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1ColormapColorUniforms/"><strong>ColormapColorUniforms</strong></a> <em>The std140 uniform member</em> <code>invalidColor</code> <em>that colormap_colors.glsl reads, at a 16-byte aligned offset.</em>    </li>
+<li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1ColormapExtremeSettings/"><strong>ColormapExtremeSettings</strong></a> <em>The colors a colormap gives besides its ramp and their thresholds, as a material keeps them.</em>     </li>
+<li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1ColormapExtremeUniforms/"><strong>ColormapExtremeUniforms</strong></a> <em>The std140 uniform members that colormap_extremes.glsl reads, at a 16-byte aligned offset.</em>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1DataTextureUploadTotals/"><strong>DataTextureUploadTotals</strong></a> <em>How many data textures were uploaded since the last reset, and how many bytes they held.</em>     </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1Internal_1_1EffectiveLimits/"><strong>EffectiveLimits</strong></a> <em>The limits of an axis as they act on its viewport range, resolved once from the bounds, the smallest span, and the scale.</em>     </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1Internal_1_1FrontStarts/"><strong>FrontStarts</strong></a> <em>When an eased reveal front reaches each share of the items.</em>     </li>

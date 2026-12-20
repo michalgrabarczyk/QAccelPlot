@@ -75,6 +75,7 @@
 | class | [**ColorBar**](classQAccelPlot_1_1ColorBar.md) <br>_A continuous key that shows how a series'_ `Colormap` _maps values to colors._ |
 | class | [**ColorPalette**](classQAccelPlot_1_1ColorPalette.md) <br>_A named set of theme colors shared by QML (via the_ `Colors` _singleton) and C++ defaults._ |
 | class | [**Colormap**](classQAccelPlot_1_1Colormap.md) <br>_Maps data values to colors: a color ramp plus the rule that places a value on it._  |
+| class | [**ColormapExtremes**](classQAccelPlot_1_1ColormapExtremes.md) <br>[_**Colors**_](classQAccelPlot_1_1Colors.md) _that override a colormap's ramp, and the thresholds that select them, grouped as the_[_**Colormap**_](classQAccelPlot_1_1Colormap.md) __`extremes` _property, e.g._`extremes {  overColor : "red"; overThreshold : 17; underColor : "blue"; invalidColor : "gray" }` _._ |
 | class | [**ColormappedSeries**](classQAccelPlot_1_1ColormappedSeries.md) <br>_Base class for series that color their data points by value through a_ `Colormap` _._ |
 | class | [**Colors**](classQAccelPlot_1_1Colors.md) <br>_QML singleton exposing QAccelPlot's built-in color palettes._  |
 | struct | [**CurveChunk**](structQAccelPlot_1_1CurveChunk.md) <br>_Axis-aligned bounding box (AABB) for a contiguous block of curve points, used for hit-test culling._  |

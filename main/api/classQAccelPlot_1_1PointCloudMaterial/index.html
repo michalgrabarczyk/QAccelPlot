@@ -1620,6 +1620,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#variable-extremes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable extremes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#variable-hovercolor" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1635,17 +1646,6 @@
     <span class="md-ellipsis">
       
         variable hoveredIndex
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#variable-invalidcolor" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        variable invalidColor
       
     </span>
   </a>
@@ -1891,16 +1891,16 @@
 <td style="text-align: left;"><a href="#variable-colormap"><strong>colorMap</strong></a>  <br><a href="../classQAccelPlot_1_1Colormap/"><em><strong>Colormap</strong></em></a> <em>lookup texture sampled at binding 2.</em></td>
 </tr>
 <tr>
+<td style="text-align: right;"><a href="../structQAccelPlot_1_1Internal_1_1ColormapExtremeSettings/"><strong>Internal::ColormapExtremeSettings</strong></a></td>
+<td style="text-align: left;"><a href="#variable-extremes"><strong>extremes</strong></a>  <br><a href="../classQAccelPlot_1_1Colormap/"><em><strong>Colormap</strong></em></a> <em>extremes; an unset invalid color leaves unmappable points in the uniform color.</em></td>
+</tr>
+<tr>
 <td style="text-align: right;">QColor</td>
 <td style="text-align: left;"><a href="#variable-hovercolor"><strong>hoverColor</strong></a>   = <code>{Qt::transparent}</code><br><em>Color of the highlighted point.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">float</td>
 <td style="text-align: left;"><a href="#variable-hoveredindex"><strong>hoveredIndex</strong></a>   = <code>{-1.0f}</code><br><em>Index of the highlighted point, or -1 for none.</em></td>
-</tr>
-<tr>
-<td style="text-align: right;">QColor</td>
-<td style="text-align: left;"><a href="#variable-invalidcolor"><strong>invalidColor</strong></a>  <br><em>Color of points with an unmappable value; invalid leaves them in the uniform color.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">float</td>
@@ -2111,7 +2111,7 @@
 </tbody>
 </table>
 <h2 id="detailed-description">Detailed Description<a class="headerlink" href="#detailed-description" title="Permanent link">&para;</a></h2>
-<p>Point positions (and optional per-point values) are read from the inherited data texture with <code>stride</code> floats per point. In value-color mode (<code>useVertexColor</code> == 1) the vertex shader places each value on <code>colorMap</code>, at split precision when <code>splitValues</code>; a value the colormap cannot map takes <code>invalidColor</code>, or the uniform color while that is invalid.</p>
+<p>Point positions (and optional per-point values) are read from the inherited data texture with <code>stride</code> floats per point. In value-color mode (<code>useVertexColor</code> == 1) the vertex shader places each value on <code>colorMap</code>, at split precision when <code>splitValues</code>; a value the colormap cannot map, or that lies past its range or a threshold, takes a color of <code>extremes</code> when set.</p>
 <p>**
 **</p>
 <ul>
@@ -2129,8 +2129,8 @@
 <li>176–703 <a href="../structQAccelPlot_1_1Internal_1_1ItemOpacityUniforms/"><strong>Internal::ItemOpacityUniforms</strong></a> itemOpacity (item fade groups and trail, see item_opacity.glsl)</li>
 <li>704–735 <a href="../structQAccelPlot_1_1Internal_1_1GlowUniforms/"><strong>Internal::GlowUniforms</strong></a> glow (glowColor, glowParams, see glow.glsl)</li>
 <li>736–751 vec4 hoverColor</li>
-<li>752–767 <a href="../structQAccelPlot_1_1Internal_1_1ColormapColorUniforms/"><strong>Internal::ColormapColorUniforms</strong></a> colormapColors (invalidColor, see colormap_colors.glsl)</li>
-<li>768–771 float hoveredIndex </li>
+<li>752–831 <a href="../structQAccelPlot_1_1Internal_1_1ColormapExtremeUniforms/"><strong>Internal::ColormapExtremeUniforms</strong></a> extremes (colors and thresholds, see colormap_extremes.glsl)</li>
+<li>832–835 float hoveredIndex </li>
 </ul>
 <h2 id="public-attributes-documentation">Public Attributes Documentation<a class="headerlink" href="#public-attributes-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="variable-antialiasingenabled">variable antialiasingEnabled<a class="headerlink" href="#variable-antialiasingenabled" title="Permanent link">&para;</a></h3>
@@ -2151,21 +2151,21 @@
 </code></pre></div></p>
 <hr>
 
+<h3 id="variable-extremes">variable extremes<a class="headerlink" href="#variable-extremes" title="Permanent link">&para;</a></h3>
+<p><a href="../classQAccelPlot_1_1Colormap/"><em><strong>Colormap</strong></em></a> <em>extremes; an unset invalid color leaves unmappable points in the uniform color.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">Internal</span><span class="o">::</span><span class="n">ColormapExtremeSettings</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloudMaterial</span><span class="o">::</span><span class="n">extremes</span><span class="p">;</span>
+</code></pre></div></p>
+<hr>
+
 <h3 id="variable-hovercolor">variable hoverColor<a class="headerlink" href="#variable-hovercolor" title="Permanent link">&para;</a></h3>
 <p><em>Color of the highlighted point.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">QColor</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloudMaterial</span><span class="o">::</span><span class="n">hoverColor</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">QColor</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloudMaterial</span><span class="o">::</span><span class="n">hoverColor</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="variable-hoveredindex">variable hoveredIndex<a class="headerlink" href="#variable-hoveredindex" title="Permanent link">&para;</a></h3>
 <p><em>Index of the highlighted point, or -1 for none.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kt">float</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloudMaterial</span><span class="o">::</span><span class="n">hoveredIndex</span><span class="p">;</span>
-</code></pre></div></p>
-<hr>
-
-<h3 id="variable-invalidcolor">variable invalidColor<a class="headerlink" href="#variable-invalidcolor" title="Permanent link">&para;</a></h3>
-<p><em>Color of points with an unmappable value; invalid leaves them in the uniform color.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">QColor</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloudMaterial</span><span class="o">::</span><span class="n">invalidColor</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kt">float</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointCloudMaterial</span><span class="o">::</span><span class="n">hoveredIndex</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 

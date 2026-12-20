@@ -19,6 +19,7 @@
 
 * `#include "QAccelPlot/materials/GradientTexture.hpp"`
 * `#include "QAccelPlot/materials/RectMaterial.hpp"`
+* `#include "QAccelPlot/materials/internal/ColormapExtremeUniforms.hpp"`
 * `#include <QColor>`
 
 

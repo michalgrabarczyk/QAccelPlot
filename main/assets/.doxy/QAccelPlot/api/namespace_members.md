@@ -23,10 +23,11 @@
 
 * **collect** ([**QAccelPlot::Internal::InspectionScan**](namespaceQAccelPlot_1_1Internal_1_1InspectionScan.md))
 * **clampAntialiasingFeather** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
-* **colormapColorUniforms** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
+* **colormapExtremeSettings** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
+* **colormapExtremeUniforms** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **compactedFadeGroup** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
+* **compareColormapExtremeSettings** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **compareGlowStyles** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
-* **compareInvalidColors** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **compareItemFades** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **compareItemTrails** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **containLockedRanges** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))

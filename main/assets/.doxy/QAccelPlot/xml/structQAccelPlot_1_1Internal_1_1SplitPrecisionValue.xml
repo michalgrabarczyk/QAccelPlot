@@ -18,7 +18,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/internal/SplitPrecision.hpp" line="19" column="11" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/SplitPrecision.hpp" bodystart="19" bodyend="19"/>
+        <location file="QAccelPlot/src/QAccelPlot/internal/SplitPrecision.hpp" line="19" column="11" bodyfile="QAccelPlot/src/QAccelPlot/internal/SplitPrecision.hpp" bodystart="19" bodyend="19"/>
       </memberdef>
       <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1SplitPrecisionValue_1ae000e907a9b8073d9b48580c044260d4" prot="public" static="no" mutable="no">
         <type>float</type>
@@ -34,7 +34,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/internal/SplitPrecision.hpp" line="20" column="11" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/SplitPrecision.hpp" bodystart="20" bodyend="20"/>
+        <location file="QAccelPlot/src/QAccelPlot/internal/SplitPrecision.hpp" line="20" column="11" bodyfile="QAccelPlot/src/QAccelPlot/internal/SplitPrecision.hpp" bodystart="20" bodyend="20"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -43,7 +43,7 @@
     <detaileddescription>
 <para>shaders/split_precision.glsl subtracts two of them part by part, which resolves differences far below the float spacing of <computeroutput>high</computeroutput>. </para>
     </detaileddescription>
-    <location file="QAccelPlot/src/QAccelPlot/series/internal/SplitPrecision.hpp" line="18" column="1" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/SplitPrecision.hpp" bodystart="18" bodyend="21"/>
+    <location file="QAccelPlot/src/QAccelPlot/internal/SplitPrecision.hpp" line="18" column="1" bodyfile="QAccelPlot/src/QAccelPlot/internal/SplitPrecision.hpp" bodystart="18" bodyend="21"/>
     <listofallmembers>
       <member refid="structQAccelPlot_1_1Internal_1_1SplitPrecisionValue_1a1c4a1d75f9c211c518e0f2e77e7ee33d" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::SplitPrecisionValue</scope><name>high</name></member>
       <member refid="structQAccelPlot_1_1Internal_1_1SplitPrecisionValue_1ae000e907a9b8073d9b48580c044260d4" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::SplitPrecisionValue</scope><name>low</name></member>

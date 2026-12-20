@@ -1675,10 +1675,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#variable-horizontal" class="md-nav__link">
+  <a href="#variable-extremes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        variable horizontal
+        variable extremes
       
     </span>
   </a>
@@ -1686,10 +1686,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#variable-invalidcolor" class="md-nav__link">
+  <a href="#variable-horizontal" class="md-nav__link">
     <span class="md-ellipsis">
       
-        variable invalidColor
+        variable horizontal
       
     </span>
   </a>
@@ -1903,12 +1903,12 @@
 <td style="text-align: left;"><a href="#variable-colorsource"><strong>colorSource</strong></a>   = <code>{0.0f}</code><br><em>What</em> <code>colorMap</code> <em>maps: 0 nothing (the rectangle colors apply), 1 the value, 2 the position.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">float</td>
-<td style="text-align: left;"><a href="#variable-horizontal"><strong>horizontal</strong></a>   = <code>{0.0f}</code><br><em>1.0 when positions lie on the Y axis (float for std140 UBO compatibility).</em></td>
+<td style="text-align: right;"><a href="../structQAccelPlot_1_1Internal_1_1ColormapExtremeSettings/"><strong>Internal::ColormapExtremeSettings</strong></a></td>
+<td style="text-align: left;"><a href="#variable-extremes"><strong>extremes</strong></a>  <br><a href="../classQAccelPlot_1_1Colormap/"><em><strong>Colormap</strong></em></a> <em>extremes, thresholds shifted like</em><code>valueMin</code> <em>; an unset invalid color keeps the rectangle colors.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">QColor</td>
-<td style="text-align: left;"><a href="#variable-invalidcolor"><strong>invalidColor</strong></a>  <br><em>Color of bars with an unmappable source; invalid keeps the rectangle colors.</em></td>
+<td style="text-align: right;">float</td>
+<td style="text-align: left;"><a href="#variable-horizontal"><strong>horizontal</strong></a>   = <code>{0.0f}</code><br><em>1.0 when positions lie on the Y axis (float for std140 UBO compatibility).</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">float</td>
@@ -2183,7 +2183,7 @@
 </tbody>
 </table>
 <h2 id="detailed-description">Detailed Description<a class="headerlink" href="#detailed-description" title="Permanent link">&para;</a></h2>
-<p>The data texture holds (position, value) pairs, or (from, to, value) triples when <code>ranged</code> is set; the shader turns each into a rectangle. When <code>colorSource</code> is set, the vertex shader colors each bar from <code>colorMap</code>, or takes <code>invalidColor</code> when the colormap cannot map the bar's source. </p>
+<p>The data texture holds (position, value) pairs, or (from, to, value) triples when <code>ranged</code> is set; the shader turns each into a rectangle. When <code>colorSource</code> is set, the vertex shader colors each bar from <code>colorMap</code>, or takes a color of <code>extremes</code> when the colormap cannot map the bar's source or it lies past the range or a threshold. </p>
 <h2 id="public-attributes-documentation">Public Attributes Documentation<a class="headerlink" href="#public-attributes-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="variable-baroffset">variable barOffset<a class="headerlink" href="#variable-baroffset" title="Permanent link">&para;</a></h3>
 <p><em>Shift of every bar along the position axis in data units.</em> 
@@ -2215,15 +2215,15 @@
 </code></pre></div></p>
 <hr>
 
-<h3 id="variable-horizontal">variable horizontal<a class="headerlink" href="#variable-horizontal" title="Permanent link">&para;</a></h3>
-<p><em>1.0 when positions lie on the Y axis (float for std140 UBO compatibility).</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kt">float</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">BarMaterial</span><span class="o">::</span><span class="n">horizontal</span><span class="p">;</span>
+<h3 id="variable-extremes">variable extremes<a class="headerlink" href="#variable-extremes" title="Permanent link">&para;</a></h3>
+<p><a href="../classQAccelPlot_1_1Colormap/"><em><strong>Colormap</strong></em></a> <em>extremes, thresholds shifted like</em><code>valueMin</code> <em>; an unset invalid color keeps the rectangle colors.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">Internal</span><span class="o">::</span><span class="n">ColormapExtremeSettings</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">BarMaterial</span><span class="o">::</span><span class="n">extremes</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
-<h3 id="variable-invalidcolor">variable invalidColor<a class="headerlink" href="#variable-invalidcolor" title="Permanent link">&para;</a></h3>
-<p><em>Color of bars with an unmappable source; invalid keeps the rectangle colors.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">QColor</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">BarMaterial</span><span class="o">::</span><span class="n">invalidColor</span><span class="p">;</span>
+<h3 id="variable-horizontal">variable horizontal<a class="headerlink" href="#variable-horizontal" title="Permanent link">&para;</a></h3>
+<p><em>1.0 when positions lie on the Y axis (float for std140 UBO compatibility).</em> 
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kt">float</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">BarMaterial</span><span class="o">::</span><span class="n">horizontal</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 

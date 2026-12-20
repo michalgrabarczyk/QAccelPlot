@@ -48,7 +48,8 @@
 | class | [**CategoryList**](classQAccelPlot_1_1Internal_1_1CategoryList.md) <br>_The_ `categories` _list of a series: the_`Category` _objects and a lookup table that follows their edits._ |
 | class | [**CategoryTable**](classQAccelPlot_1_1Internal_1_1CategoryTable.md) <br>_A snapshot of the categories of a series, looked up by value or name._  |
 | class | [**CellValues**](classQAccelPlot_1_1Internal_1_1CellValues.md) <br>_Cell values stored as floats or as doubles._  |
-| struct | [**ColormapColorUniforms**](structQAccelPlot_1_1Internal_1_1ColormapColorUniforms.md) <br>_The std140 uniform member_ `invalidColor` _that colormap\_colors.glsl reads, at a 16-byte aligned offset._ |
+| struct | [**ColormapExtremeSettings**](structQAccelPlot_1_1Internal_1_1ColormapExtremeSettings.md) <br>_The colors a colormap gives besides its ramp and their thresholds, as a material keeps them._  |
+| struct | [**ColormapExtremeUniforms**](structQAccelPlot_1_1Internal_1_1ColormapExtremeUniforms.md) <br>_The std140 uniform members that colormap\_extremes.glsl reads, at a 16-byte aligned offset._  |
 | struct | [**DataTextureUploadTotals**](structQAccelPlot_1_1Internal_1_1DataTextureUploadTotals.md) <br>_How many data textures were uploaded since the last reset, and how many bytes they held._  |
 | class | [**EffectiveLimits**](classQAccelPlot_1_1Internal_1_1EffectiveLimits.md) <br>_The limits of an axis as they act on its viewport range, resolved once from the bounds, the smallest span, and the scale._  |
 | class | [**FrontStarts**](classQAccelPlot_1_1Internal_1_1FrontStarts.md) <br>_When an eased reveal front reaches each share of the items._  |
@@ -159,10 +160,11 @@
 |  bool | [**assignNonNegative**](#function-assignnonnegative) (qreal & member, qreal requested) <br>_Stores_ _requested_ _, clamped to 0 or more, in__member_ _and returns_`true` _when that changes it._ |
 |  QPointF | [**axisLabelCenter**](#function-axislabelcenter) (const [**AxisLabelLayoutParams**](structQAccelPlot_1_1Internal_1_1AxisLabelLayoutParams.md) & params) <br>_Returns the center of the axis label described by_ _params_ _, in item coordinates._ |
 |  qreal | [**clampAntialiasingFeather**](#function-clampantialiasingfeather) (qreal feather) <br>_Returns_ _feather_ _clamped to the [0, 10] pixel range of the series'_`antialiasingFeather` _properties._ |
-|  [**ColormapColorUniforms**](structQAccelPlot_1_1Internal_1_1ColormapColorUniforms.md) | [**colormapColorUniforms**](#function-colormapcoloruniforms) (const QColor & invalidColor) <br>_Returns the uniforms that draw unmappable color values in_ _invalidColor_ _, or leave them to the series while it is invalid._ |
+|  [**ColormapExtremeSettings**](structQAccelPlot_1_1Internal_1_1ColormapExtremeSettings.md) | [**colormapExtremeSettings**](#function-colormapextremesettings) (const [**Colormap**](classQAccelPlot_1_1Colormap.md) \* colormap, double origin=0.0) <br>_Returns the extreme settings of_ _colormap_ _, with its thresholds less__origin_ _, or unset settings when__colormap_ _is null._ |
+|  [**ColormapExtremeUniforms**](structQAccelPlot_1_1Internal_1_1ColormapExtremeUniforms.md) | [**colormapExtremeUniforms**](#function-colormapextremeuniforms) (const [**ColormapExtremeSettings**](structQAccelPlot_1_1Internal_1_1ColormapExtremeSettings.md) & settings) <br>_Returns the uniforms that draw color values by_ _settings_ _._ |
 |  [**ItemFadeGroup**](structQAccelPlot_1_1Internal_1_1ItemFadeGroup.md) | [**compactedFadeGroup**](#function-compactedfadegroup) (const [**ItemFadeGroup**](structQAccelPlot_1_1Internal_1_1ItemFadeGroup.md) & group, int first, const std::vector&lt; int &gt; & kept) <br>_Returns_ _group_ _after some of its items are left out of the drawn items; it starts at drawn index__first_ _._ |
+|  int | [**compareColormapExtremeSettings**](#function-comparecolormapextremesettings) (const [**ColormapExtremeSettings**](structQAccelPlot_1_1Internal_1_1ColormapExtremeSettings.md) & left, const [**ColormapExtremeSettings**](structQAccelPlot_1_1Internal_1_1ColormapExtremeSettings.md) & right) <br>_Orders the extreme settings_ _left_ _and__right_ _of two materials: 0 when they draw alike, otherwise -1 or 1._ |
 |  int | [**compareGlowStyles**](#function-compareglowstyles) (const [**GlowStyle**](structQAccelPlot_1_1Internal_1_1GlowStyle.md) & left, const [**GlowStyle**](structQAccelPlot_1_1Internal_1_1GlowStyle.md) & right) noexcept<br>_Orders_ _left_ _and__right_ _for_`QSGMaterial::compare()` _: negative, 0, or positive._ |
-|  int | [**compareInvalidColors**](#function-compareinvalidcolors) (const QColor & left, const QColor & right) <br>_Orders the invalid colors_ _left_ _and__right_ _of two materials: 0 when they draw alike, otherwise -1 or 1._ |
 |  int | [**compareItemFades**](#function-compareitemfades) (const [**ItemFade**](structQAccelPlot_1_1Internal_1_1ItemFade.md) & left, const [**ItemFade**](structQAccelPlot_1_1Internal_1_1ItemFade.md) & right) noexcept<br>_Orders_ _left_ _and__right_ _for_`QSGMaterial::compare()` _: negative, 0, or positive._ |
 |  int | [**compareItemTrails**](#function-compareitemtrails) (const [**ItemTrail**](structQAccelPlot_1_1Internal_1_1ItemTrail.md) & left, const [**ItemTrail**](structQAccelPlot_1_1Internal_1_1ItemTrail.md) & right) noexcept<br>_Orders_ _left_ _and__right_ _for_`QSGMaterial::compare()` _: negative, 0, or positive._ |
 |  [**Range**](structQAccelPlot_1_1Range.md) | [**containLockedRanges**](#function-containlockedranges) (const [**LockedRange**](structQAccelPlot_1_1Internal_1_1LockedRange.md) & anchor, QList&lt; [**LockedRange**](structQAccelPlot_1_1Internal_1_1LockedRange.md) &gt; & members) <br>_Applies the contain policy to a locked group._  |
@@ -670,12 +672,30 @@ qreal QAccelPlot::Internal::clampAntialiasingFeather (
 
 
 
-### function colormapColorUniforms {#function-colormapcoloruniforms}
+### function colormapExtremeSettings {#function-colormapextremesettings}
 
-_Returns the uniforms that draw unmappable color values in_ _invalidColor_ _, or leave them to the series while it is invalid._
+_Returns the extreme settings of_ _colormap_ _, with its thresholds less__origin_ _, or unset settings when__colormap_ _is null._
 ```C++
-ColormapColorUniforms QAccelPlot::Internal::colormapColorUniforms (
-    const QColor & invalidColor
+ColormapExtremeSettings QAccelPlot::Internal::colormapExtremeSettings (
+    const Colormap * colormap,
+    double origin=0.0
+) 
+```
+
+
+
+
+<hr>
+
+
+
+
+### function colormapExtremeUniforms {#function-colormapextremeuniforms}
+
+_Returns the uniforms that draw color values by_ _settings_ _._
+```C++
+ColormapExtremeUniforms QAccelPlot::Internal::colormapExtremeUniforms (
+    const ColormapExtremeSettings & settings
 ) 
 ```
 
@@ -710,14 +730,14 @@ _kept_ lists, in order, the positions in _group_ of the remaining items. They ke
 
 
 
-### function compareGlowStyles {#function-compareglowstyles}
+### function compareColormapExtremeSettings {#function-comparecolormapextremesettings}
 
-_Orders_ _left_ _and__right_ _for_`QSGMaterial::compare()` _: negative, 0, or positive._
+_Orders the extreme settings_ _left_ _and__right_ _of two materials: 0 when they draw alike, otherwise -1 or 1._
 ```C++
-int QAccelPlot::Internal::compareGlowStyles (
-    const GlowStyle & left,
-    const GlowStyle & right
-) noexcept
+int QAccelPlot::Internal::compareColormapExtremeSettings (
+    const ColormapExtremeSettings & left,
+    const ColormapExtremeSettings & right
+) 
 ```
 
 
@@ -728,14 +748,14 @@ int QAccelPlot::Internal::compareGlowStyles (
 
 
 
-### function compareInvalidColors {#function-compareinvalidcolors}
+### function compareGlowStyles {#function-compareglowstyles}
 
-_Orders the invalid colors_ _left_ _and__right_ _of two materials: 0 when they draw alike, otherwise -1 or 1._
+_Orders_ _left_ _and__right_ _for_`QSGMaterial::compare()` _: negative, 0, or positive._
 ```C++
-int QAccelPlot::Internal::compareInvalidColors (
-    const QColor & left,
-    const QColor & right
-) 
+int QAccelPlot::Internal::compareGlowStyles (
+    const GlowStyle & left,
+    const GlowStyle & right
+) noexcept
 ```
 
 

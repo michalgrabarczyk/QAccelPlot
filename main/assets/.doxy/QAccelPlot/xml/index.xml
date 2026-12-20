@@ -511,7 +511,7 @@
     <member refid="classQAccelPlot_1_1BarMaterial_1a9676a83453eb3a6ae614b4340d9aa1c0" kind="variable"><name>valueMax</name></member>
     <member refid="classQAccelPlot_1_1BarMaterial_1a9b549cafa145961f9f07711b269641f2" kind="variable"><name>valueOrigin</name></member>
     <member refid="classQAccelPlot_1_1BarMaterial_1a147cf39a158b46fcf93d6ac69c6fc275" kind="variable"><name>valueLogScale</name></member>
-    <member refid="classQAccelPlot_1_1BarMaterial_1a9c75a67de8e4398958ae2b6e9db7cc25" kind="variable"><name>invalidColor</name></member>
+    <member refid="classQAccelPlot_1_1BarMaterial_1a925721920be01c0026ef34c5f4f76020" kind="variable"><name>extremes</name></member>
     <member refid="classQAccelPlot_1_1BarMaterial_1a7e5f690a435bfe63c1dc73a45c582ccf" kind="variable"><name>colorMap</name></member>
     <member refid="classQAccelPlot_1_1BarMaterial_1a2e8cd8df600845fba83ac90208d61215" kind="function"><name>BarMaterial</name></member>
     <member refid="classQAccelPlot_1_1BarMaterial_1ac841bd6baca46d3aac94cd25eb40ec12" kind="function"><name>type</name></member>
@@ -1041,7 +1041,7 @@
     <member refid="classQAccelPlot_1_1Colormap_1ad2faff816266d69fb598cad7c7c3c626" kind="property"><name>min</name></member>
     <member refid="classQAccelPlot_1_1Colormap_1a1e42c41384869c79a017a49ee22c9fea" kind="property"><name>max</name></member>
     <member refid="classQAccelPlot_1_1Colormap_1a827094e553427880c4490e3ee7cd1687" kind="property"><name>logScale</name></member>
-    <member refid="classQAccelPlot_1_1Colormap_1a488f07773fb4e39519f0f65368c8ada9" kind="property"><name>invalidColor</name></member>
+    <member refid="classQAccelPlot_1_1Colormap_1a1c5e88e95bdd4d93f92a723729c49d03" kind="property"><name>extremes</name></member>
     <member refid="classQAccelPlot_1_1Colormap_1a94ccb9533269d56f736a32ff0fb8465e" kind="variable"><name>preset_</name></member>
     <member refid="classQAccelPlot_1_1Colormap_1a6f49f5565aec94244870a2a6dff0ebac" kind="variable"><name>stopObjects_</name></member>
     <member refid="classQAccelPlot_1_1Colormap_1a2f309f69815df4079075f60a80c32cef" kind="variable"><name>reversed_</name></member>
@@ -1049,7 +1049,7 @@
     <member refid="classQAccelPlot_1_1Colormap_1a28c4a72711e298351ab2e43202aa2e7f" kind="variable"><name>min_</name></member>
     <member refid="classQAccelPlot_1_1Colormap_1a0cb6749919ddcb7831941bc1f21ebcf5" kind="variable"><name>max_</name></member>
     <member refid="classQAccelPlot_1_1Colormap_1ac6e355d854ec1aaa67b570090b0afbf4" kind="variable"><name>logScale_</name></member>
-    <member refid="classQAccelPlot_1_1Colormap_1a0051d7a6a933326fbbcb474a23be041d" kind="variable"><name>invalidColor_</name></member>
+    <member refid="classQAccelPlot_1_1Colormap_1ac064499de80c513d1b401db4bdf0bfbb" kind="variable"><name>extremes_</name></member>
     <member refid="classQAccelPlot_1_1Colormap_1ae7c1783f5a837e0b68219cec77c5e0df" kind="function"><name>Colormap</name></member>
     <member refid="classQAccelPlot_1_1Colormap_1af589ac4b82e4e5dfab6314cae86f1d1e" kind="function"><name>preset</name></member>
     <member refid="classQAccelPlot_1_1Colormap_1a6d890738d894bf61e553d1f782ddfbe7" kind="function"><name>setPreset</name></member>
@@ -1065,9 +1065,7 @@
     <member refid="classQAccelPlot_1_1Colormap_1a447e9e6f49975b27dbef202df100f4fe" kind="function"><name>setRange</name></member>
     <member refid="classQAccelPlot_1_1Colormap_1abab08f950fca92f0896e665710f97a6c" kind="function"><name>logScale</name></member>
     <member refid="classQAccelPlot_1_1Colormap_1a5a8a85ce07dc9797d6910e54c3f97206" kind="function"><name>setLogScale</name></member>
-    <member refid="classQAccelPlot_1_1Colormap_1adccfa6a93c88ceb00972b0637a88a9e0" kind="function"><name>invalidColor</name></member>
-    <member refid="classQAccelPlot_1_1Colormap_1aaca0c7481290d79533d8c61e3fede5f1" kind="function"><name>setInvalidColor</name></member>
-    <member refid="classQAccelPlot_1_1Colormap_1a19b06972a029c09a6bf30ae43367bbab" kind="function"><name>resetInvalidColor</name></member>
+    <member refid="classQAccelPlot_1_1Colormap_1a4220925bbca7a7f5dbe447ab0b0ff1b7" kind="function"><name>extremes</name></member>
     <member refid="classQAccelPlot_1_1Colormap_1a9aefa3bd8e5a7fca6e52ce493a4652e2" kind="function"><name>resolvedStops</name></member>
     <member refid="classQAccelPlot_1_1Colormap_1adb30844fc484d5c9fc331388c6b80a71" kind="signal"><name>colormapChanged</name></member>
     <member refid="classQAccelPlot_1_1Colormap_1aa8c199188a72ec620ab8712d29587f0a" kind="function"><name>classBegin</name></member>
@@ -1085,8 +1083,54 @@
     <member refid="classQAccelPlot_1_1Colormap_1a9f79d1cbbee08dd069b309dcac337bfa" kind="function"><name>stopAt</name></member>
     <member refid="classQAccelPlot_1_1Colormap_1a7b5b36297c68cbbcc2175c1429594db5" kind="function"><name>clearStops</name></member>
   </compound>
-  <compound refid="structQAccelPlot_1_1Internal_1_1ColormapColorUniforms" kind="struct"><name>QAccelPlot::Internal::ColormapColorUniforms</name>
-    <member refid="structQAccelPlot_1_1Internal_1_1ColormapColorUniforms_1a878cb334aef373a2c38918aef8681cf5" kind="variable"><name>invalidColor</name></member>
+  <compound refid="classQAccelPlot_1_1ColormapExtremes" kind="class"><name>QAccelPlot::ColormapExtremes</name>
+    <member refid="classQAccelPlot_1_1ColormapExtremes_1abcf018626b3c18c328590018b3f10c2b" kind="property"><name>overColor</name></member>
+    <member refid="classQAccelPlot_1_1ColormapExtremes_1a7ff42327660571605d4568ddebaba2b7" kind="property"><name>overThreshold</name></member>
+    <member refid="classQAccelPlot_1_1ColormapExtremes_1a776d8eb411a7a14422a076cdce150fe1" kind="property"><name>underColor</name></member>
+    <member refid="classQAccelPlot_1_1ColormapExtremes_1aa05099c41623ab2930e6cd977eabfcc2" kind="property"><name>underThreshold</name></member>
+    <member refid="classQAccelPlot_1_1ColormapExtremes_1a9cb7977fbeddbf2dda592ce13089e416" kind="property"><name>invalidColor</name></member>
+    <member refid="classQAccelPlot_1_1ColormapExtremes_1acd03fa7746539ebd85928b7eae884479" kind="variable"><name>overColor_</name></member>
+    <member refid="classQAccelPlot_1_1ColormapExtremes_1a5e53a05b0b98a9453055c8223f0aff82" kind="variable"><name>overThreshold_</name></member>
+    <member refid="classQAccelPlot_1_1ColormapExtremes_1ac8431c211c3395ceadb88cc9d6d68132" kind="variable"><name>underColor_</name></member>
+    <member refid="classQAccelPlot_1_1ColormapExtremes_1ab14309a14f4940278cbb2c63d080438d" kind="variable"><name>underThreshold_</name></member>
+    <member refid="classQAccelPlot_1_1ColormapExtremes_1af2e511617a00072ee45813bb71cbe4b9" kind="variable"><name>invalidColor_</name></member>
+    <member refid="classQAccelPlot_1_1ColormapExtremes_1ab532a59ac2733548b0ee5aa7aab9bb2c" kind="function"><name>ColormapExtremes</name></member>
+    <member refid="classQAccelPlot_1_1ColormapExtremes_1aff4ddca6dcbc0cf40353b8e3b6d22645" kind="function"><name>overColor</name></member>
+    <member refid="classQAccelPlot_1_1ColormapExtremes_1a70d45c39ad95f7fca70a6c7b3159f30e" kind="function"><name>setOverColor</name></member>
+    <member refid="classQAccelPlot_1_1ColormapExtremes_1a6784a6b817345f2e148cf7124cda1d17" kind="function"><name>resetOverColor</name></member>
+    <member refid="classQAccelPlot_1_1ColormapExtremes_1a1bb13b77fe1c77a49ff692eef12390a2" kind="function"><name>overThreshold</name></member>
+    <member refid="classQAccelPlot_1_1ColormapExtremes_1a657621ab585c33b1564f4a088074ab2d" kind="function"><name>setOverThreshold</name></member>
+    <member refid="classQAccelPlot_1_1ColormapExtremes_1a22e6934cd33255f580b8ae24b2b0aa67" kind="function"><name>resetOverThreshold</name></member>
+    <member refid="classQAccelPlot_1_1ColormapExtremes_1ad90c485a5791fd86765929a127d5814f" kind="function"><name>underColor</name></member>
+    <member refid="classQAccelPlot_1_1ColormapExtremes_1ab74cf283d976f04b82ebe7927e10081d" kind="function"><name>setUnderColor</name></member>
+    <member refid="classQAccelPlot_1_1ColormapExtremes_1a611f1f19a491b9654ddf9b5068ae4bc5" kind="function"><name>resetUnderColor</name></member>
+    <member refid="classQAccelPlot_1_1ColormapExtremes_1afb4268f7b10dcfa9be346af494af1dea" kind="function"><name>underThreshold</name></member>
+    <member refid="classQAccelPlot_1_1ColormapExtremes_1a5ee7fcb16e37a649db059ba10990a08c" kind="function"><name>setUnderThreshold</name></member>
+    <member refid="classQAccelPlot_1_1ColormapExtremes_1aa2a1f18d847e5989f51ec53ceabfe7bf" kind="function"><name>resetUnderThreshold</name></member>
+    <member refid="classQAccelPlot_1_1ColormapExtremes_1aa8ec02d531e0b29e8cc1c7795ccb534f" kind="function"><name>invalidColor</name></member>
+    <member refid="classQAccelPlot_1_1ColormapExtremes_1a20b8a2fc8c612697e2f1aa3c74d9ec69" kind="function"><name>setInvalidColor</name></member>
+    <member refid="classQAccelPlot_1_1ColormapExtremes_1aedfdd91f417a05c640d1faeced9c16be" kind="function"><name>resetInvalidColor</name></member>
+    <member refid="classQAccelPlot_1_1ColormapExtremes_1a5452c3e62019b9e094d734c8c46c5a5d" kind="signal"><name>overColorChanged</name></member>
+    <member refid="classQAccelPlot_1_1ColormapExtremes_1ace0fc6ea73d57ccc24251f2557363a8a" kind="signal"><name>overThresholdChanged</name></member>
+    <member refid="classQAccelPlot_1_1ColormapExtremes_1abf8156e8355ef1d05f140fab6db5f96b" kind="signal"><name>underColorChanged</name></member>
+    <member refid="classQAccelPlot_1_1ColormapExtremes_1aa38c62fb5b60d0d9a74544f0ae5d71ed" kind="signal"><name>underThresholdChanged</name></member>
+    <member refid="classQAccelPlot_1_1ColormapExtremes_1a331b7ed9c2e3190b014013ba128fae0d" kind="signal"><name>invalidColorChanged</name></member>
+    <member refid="classQAccelPlot_1_1ColormapExtremes_1ad8932696a419db86abac501b45f0aefc" kind="function"><name>assign</name></member>
+    <member refid="classQAccelPlot_1_1ColormapExtremes_1ae8e9bec1ef4dac19bbb8dca437286c8a" kind="function"><name>assign</name></member>
+  </compound>
+  <compound refid="structQAccelPlot_1_1Internal_1_1ColormapExtremeSettings" kind="struct"><name>QAccelPlot::Internal::ColormapExtremeSettings</name>
+    <member refid="structQAccelPlot_1_1Internal_1_1ColormapExtremeSettings_1a1064face6f7c99de6b0c68776694709e" kind="variable"><name>invalidColor</name></member>
+    <member refid="structQAccelPlot_1_1Internal_1_1ColormapExtremeSettings_1af42049a82b30b51cc69591016dfc0c1a" kind="variable"><name>underColor</name></member>
+    <member refid="structQAccelPlot_1_1Internal_1_1ColormapExtremeSettings_1a3d6d7e387e074a3fa2450902319735fe" kind="variable"><name>overColor</name></member>
+    <member refid="structQAccelPlot_1_1Internal_1_1ColormapExtremeSettings_1aabc905c758786ce5ad14469e6738d43e" kind="variable"><name>underThreshold</name></member>
+    <member refid="structQAccelPlot_1_1Internal_1_1ColormapExtremeSettings_1adc36f8cd5746731770a4f7adec5d3e3e" kind="variable"><name>overThreshold</name></member>
+  </compound>
+  <compound refid="structQAccelPlot_1_1Internal_1_1ColormapExtremeUniforms" kind="struct"><name>QAccelPlot::Internal::ColormapExtremeUniforms</name>
+    <member refid="structQAccelPlot_1_1Internal_1_1ColormapExtremeUniforms_1ad855f7b2c8c2e1fb8d5872a902be8c89" kind="variable"><name>invalidColor</name></member>
+    <member refid="structQAccelPlot_1_1Internal_1_1ColormapExtremeUniforms_1af83c37a249f08b3d9ffa4bb58b1d0b2e" kind="variable"><name>underColor</name></member>
+    <member refid="structQAccelPlot_1_1Internal_1_1ColormapExtremeUniforms_1a66e1c4bcc416ffdb45c07aba5b25a5fd" kind="variable"><name>overColor</name></member>
+    <member refid="structQAccelPlot_1_1Internal_1_1ColormapExtremeUniforms_1a3c441fffb50dfde42f643f7dabdc78e5" kind="variable"><name>underThreshold</name></member>
+    <member refid="structQAccelPlot_1_1Internal_1_1ColormapExtremeUniforms_1ac2815dd487e3881f9aa09b83cdda2cd1" kind="variable"><name>overThreshold</name></member>
   </compound>
   <compound refid="classQAccelPlot_1_1ColormappedSeries" kind="class"><name>QAccelPlot::ColormappedSeries</name>
     <member refid="classQAccelPlot_1_1ColormappedSeries_1a6ef2f6fdd71790de760e68a0dde19725" kind="property"><name>colormap</name></member>
@@ -2004,7 +2048,7 @@
     <member refid="classQAccelPlot_1_1HeatmapMaterial_1aebbf5453f9e5de5d8be6514cab88e5d7" kind="variable"><name>columnMapping</name></member>
     <member refid="classQAccelPlot_1_1HeatmapMaterial_1aab910227c65ac68b5abb996e07481df7" kind="variable"><name>rowMapping</name></member>
     <member refid="classQAccelPlot_1_1HeatmapMaterial_1a01d1dd23560a328e7743b30d93bc1687" kind="variable"><name>splitValues</name></member>
-    <member refid="classQAccelPlot_1_1HeatmapMaterial_1ac63700ee2f0ed808f695bd32cdff3734" kind="variable"><name>invalidColor</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapMaterial_1a4fc8d7ab34405a14ea4e399dac5b3e40" kind="variable"><name>extremes</name></member>
     <member refid="classQAccelPlot_1_1HeatmapMaterial_1a4c5955547d7fb2648e2d8a00765fbcff" kind="variable"><name>values</name></member>
     <member refid="classQAccelPlot_1_1HeatmapMaterial_1aca7bfc7c938b89cb9fff5e91276ff05e" kind="variable"><name>colorMap</name></member>
     <member refid="classQAccelPlot_1_1HeatmapMaterial_1ad8456b96f6c0b847c73c480be569572c" kind="function"><name>HeatmapMaterial</name></member>
@@ -3539,7 +3583,7 @@
     <member refid="classQAccelPlot_1_1PointCloudMaterial_1a2c9598be1ee977f055183e700ed1aa48" kind="variable"><name>valueLogScale</name></member>
     <member refid="classQAccelPlot_1_1PointCloudMaterial_1a3ad2b9ff40792637a183ad4a5d3f75f3" kind="variable"><name>splitValues</name></member>
     <member refid="classQAccelPlot_1_1PointCloudMaterial_1a1a6d4c163a3d8508fc016a58bd2d075a" kind="variable"><name>hoverColor</name></member>
-    <member refid="classQAccelPlot_1_1PointCloudMaterial_1ad9dca3c2c2844ae8d2b092f1098d1c6e" kind="variable"><name>invalidColor</name></member>
+    <member refid="classQAccelPlot_1_1PointCloudMaterial_1acd251808f15b055c42974404905767f0" kind="variable"><name>extremes</name></member>
     <member refid="classQAccelPlot_1_1PointCloudMaterial_1ab73857a46b085401eba895ff34d179bf" kind="variable"><name>hoveredIndex</name></member>
     <member refid="classQAccelPlot_1_1PointCloudMaterial_1a056cfad85f4560b7323f0cc1d0649379" kind="variable"><name>colorMap</name></member>
     <member refid="classQAccelPlot_1_1PointCloudMaterial_1a38d6f5a149938f173b26694846c7fc7b" kind="function"><name>PointCloudMaterial</name></member>
@@ -4567,8 +4611,12 @@
     <member refid="ItemFade_8hpp_1a41951954e524ec178fa5f630b85f904f" kind="function"><name>compareItemTrails</name></member>
     <member refid="MaxTextureSize_8hpp_1aa6ae5dce39f0d0f413c54cf6cf325998" kind="function"><name>maxTextureSize</name></member>
     <member refid="QueuedOnce_8hpp_1a1476548af7d286ad1a001cfcb52644bc" kind="function"><name>invokeQueuedOnce</name></member>
-    <member refid="ColormapColorUniforms_8hpp_1a4094204e7bc596dcf009de121767e2ae" kind="function"><name>colormapColorUniforms</name></member>
-    <member refid="ColormapColorUniforms_8hpp_1af995a11437275125444d239e2246cadc" kind="function"><name>compareInvalidColors</name></member>
+    <member refid="SplitPrecision_8hpp_1ab408b21f8093ac124e75ece5487282fa" kind="function"><name>splitPrecision</name></member>
+    <member refid="SplitPrecision_8hpp_1a2423d0e2c2ca0f98e94aef13a6f3b255" kind="function"><name>splitPrecisionUniform</name></member>
+    <member refid="SplitPrecision_8hpp_1aee9441c5c094e3b1469e0ad44d4b1b68" kind="function"><name>splitPrecisionValues</name></member>
+    <member refid="ColormapExtremeUniforms_8hpp_1ac149fe2d8b0ba0b483ffd0849c99d4df" kind="function"><name>colormapExtremeSettings</name></member>
+    <member refid="ColormapExtremeUniforms_8hpp_1ad159da86fd9bfca0394ecb0386a2954e" kind="function"><name>colormapExtremeUniforms</name></member>
+    <member refid="ColormapExtremeUniforms_8hpp_1a668aac7b54d159a271c67a442fa68cb1" kind="function"><name>compareColormapExtremeSettings</name></member>
     <member refid="DataTextureLayout_8hpp_1abd7746c889e72f64bdc8fc77bb61c070" kind="function"><name>dataTextureWidth</name></member>
     <member refid="DataTextureLayout_8hpp_1a4b2a95b9f5f79aa3c00baeb96ffd4017" kind="function"><name>dataTextureHeight</name></member>
     <member refid="DataTextureLayout_8hpp_1aba8c16cdfb80c63b20f2e08de96d0fbf" kind="function"><name>dataTextureItemCapacity</name></member>
@@ -4599,9 +4647,6 @@
     <member refid="SeriesSupport_8hpp_1a0dc34270b91cbc5c5a63d964fcd721dc" kind="function"><name>assignNonNegative</name></member>
     <member refid="SeriesSupport_8hpp_1a92ef4b729e607389356b8505ee1e88b5" kind="function"><name>growRange</name></member>
     <member refid="SeriesSupport_8hpp_1a4415b1f9588a64676a5ce8c4726806d0" kind="function"><name>growBaseline</name></member>
-    <member refid="SplitPrecision_8hpp_1ab408b21f8093ac124e75ece5487282fa" kind="function"><name>splitPrecision</name></member>
-    <member refid="SplitPrecision_8hpp_1a2423d0e2c2ca0f98e94aef13a6f3b255" kind="function"><name>splitPrecisionUniform</name></member>
-    <member refid="SplitPrecision_8hpp_1aee9441c5c094e3b1469e0ad44d4b1b68" kind="function"><name>splitPrecisionValues</name></member>
     <member refid="StepPath_8hpp_1a6f2f7ff4a80785b5d31e9313e7434119" kind="function"><name>stepCornerCount</name></member>
     <member refid="StepPath_8hpp_1ac74d04114ac7b3ee265f24b21ffc3e94" kind="function"><name>stepCorner</name></member>
     <member refid="StepPath_8hpp_1ac63eb0e7a6e4ca78c809a994ee3a8b92" kind="function"><name>linePathPoint</name></member>
@@ -4705,6 +4750,8 @@
   </compound>
   <compound refid="Colormap_8hpp" kind="file"><name>Colormap.hpp</name>
   </compound>
+  <compound refid="ColormapExtremes_8hpp" kind="file"><name>ColormapExtremes.hpp</name>
+  </compound>
   <compound refid="FadeTrail_8hpp" kind="file"><name>FadeTrail.hpp</name>
   </compound>
   <compound refid="Glow_8hpp" kind="file"><name>Glow.hpp</name>
@@ -4799,6 +4846,8 @@
   </compound>
   <compound refid="ResettableValue_8hpp" kind="file"><name>ResettableValue.hpp</name>
   </compound>
+  <compound refid="SplitPrecision_8hpp" kind="file"><name>SplitPrecision.hpp</name>
+  </compound>
   <compound refid="LegendEntry_8hpp" kind="file"><name>LegendEntry.hpp</name>
   </compound>
   <compound refid="LegendModel_8hpp" kind="file"><name>LegendModel.hpp</name>
@@ -4833,7 +4882,7 @@
   </compound>
   <compound refid="HeatmapMaterial_8hpp" kind="file"><name>HeatmapMaterial.hpp</name>
   </compound>
-  <compound refid="ColormapColorUniforms_8hpp" kind="file"><name>ColormapColorUniforms.hpp</name>
+  <compound refid="ColormapExtremeUniforms_8hpp" kind="file"><name>ColormapExtremeUniforms.hpp</name>
   </compound>
   <compound refid="DataTextureLayout_8hpp" kind="file"><name>DataTextureLayout.hpp</name>
   </compound>
@@ -4922,8 +4971,6 @@
   <compound refid="SeriesEffectList_8hpp" kind="file"><name>SeriesEffectList.hpp</name>
   </compound>
   <compound refid="SeriesSupport_8hpp" kind="file"><name>SeriesSupport.hpp</name>
-  </compound>
-  <compound refid="SplitPrecision_8hpp" kind="file"><name>SplitPrecision.hpp</name>
   </compound>
   <compound refid="StepPath_8hpp" kind="file"><name>StepPath.hpp</name>
   </compound>

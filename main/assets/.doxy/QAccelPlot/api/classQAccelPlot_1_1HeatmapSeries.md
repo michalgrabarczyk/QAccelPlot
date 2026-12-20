@@ -502,7 +502,7 @@ Double values map onto the colormap as split-precision values, a float high part
 **
 **
 
-Cells with a non-finite value, and cells with a value at or below zero under a log-scale colormap, take the colormap's `Colormap::invalidColor`, and are transparent while it is unset. Areas outside the grid stay transparent either way. Non-finite values do not count toward the value range. Under a log-scale colormap, neither do values at or below zero or subnormal values.
+Cells with a non-finite value, and cells with a value at or below zero under a log-scale colormap, take the colormap's `ColormapExtremes::invalidColor`, and are transparent while it is unset. Areas outside the grid stay transparent either way. Cells past the value range or a threshold take the colormap's `Colormap::extremes` colors, as `ColormapExtremes` describes. Non-finite values do not count toward the value range. Under a log-scale colormap, neither do values at or below zero or subnormal values.
 
 
 

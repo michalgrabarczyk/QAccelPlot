@@ -2,7 +2,7 @@
 
 # File SplitPrecision.hpp
 
-[**File List**](files.md) **>** [**internal**](dir_70e6e0d61970c92b37b608a046280901.md) **>** [**SplitPrecision.hpp**](SplitPrecision_8hpp.md)
+[**File List**](files.md) **>** [**internal**](dir_78f1acf6f1aae410b1e370fefb18a5f4.md) **>** [**SplitPrecision.hpp**](SplitPrecision_8hpp.md)
 
 [Go to the documentation of this file](SplitPrecision_8hpp.md)
 

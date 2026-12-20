@@ -31,7 +31,9 @@
     <innerclass refid="classQAccelPlot_1_1Internal_1_1PointerTracker" prot="public">QAccelPlot::Internal::PointerTracker</innerclass>
     <innerclass refid="classQAccelPlot_1_1Internal_1_1RectangleZoomOverlay" prot="public">QAccelPlot::Internal::RectangleZoomOverlay</innerclass>
     <innerclass refid="classQAccelPlot_1_1Internal_1_1ResettableValue" prot="public">QAccelPlot::Internal::ResettableValue</innerclass>
-    <innerclass refid="structQAccelPlot_1_1Internal_1_1ColormapColorUniforms" prot="public">QAccelPlot::Internal::ColormapColorUniforms</innerclass>
+    <innerclass refid="structQAccelPlot_1_1Internal_1_1SplitPrecisionValue" prot="public">QAccelPlot::Internal::SplitPrecisionValue</innerclass>
+    <innerclass refid="structQAccelPlot_1_1Internal_1_1ColormapExtremeSettings" prot="public">QAccelPlot::Internal::ColormapExtremeSettings</innerclass>
+    <innerclass refid="structQAccelPlot_1_1Internal_1_1ColormapExtremeUniforms" prot="public">QAccelPlot::Internal::ColormapExtremeUniforms</innerclass>
     <innerclass refid="structQAccelPlot_1_1Internal_1_1DataTextureUploadTotals" prot="public">QAccelPlot::Internal::DataTextureUploadTotals</innerclass>
     <innerclass refid="structQAccelPlot_1_1Internal_1_1GlowUniforms" prot="public">QAccelPlot::Internal::GlowUniforms</innerclass>
     <innerclass refid="structQAccelPlot_1_1Internal_1_1ItemFadeGroupUniforms" prot="public">QAccelPlot::Internal::ItemFadeGroupUniforms</innerclass>
@@ -49,7 +51,6 @@
     <innerclass refid="structQAccelPlot_1_1Internal_1_1RecordFrame" prot="public">QAccelPlot::Internal::RecordFrame</innerclass>
     <innerclass refid="classQAccelPlot_1_1Internal_1_1RectVertexCache" prot="public">QAccelPlot::Internal::RectVertexCache</innerclass>
     <innerclass refid="classQAccelPlot_1_1Internal_1_1SeriesEffectList" prot="public">QAccelPlot::Internal::SeriesEffectList</innerclass>
-    <innerclass refid="structQAccelPlot_1_1Internal_1_1SplitPrecisionValue" prot="public">QAccelPlot::Internal::SplitPrecisionValue</innerclass>
     <innerclass refid="classQAccelPlot_1_1Internal_1_1StoreTransition" prot="public">QAccelPlot::Internal::StoreTransition</innerclass>
     <innerclass refid="structQAccelPlot_1_1Internal_1_1OpacitySegment" prot="public">QAccelPlot::Internal::OpacitySegment</innerclass>
     <innerclass refid="classQAccelPlot_1_1Internal_1_1OpacityTimeline" prot="public">QAccelPlot::Internal::OpacityTimeline</innerclass>
@@ -1460,47 +1461,133 @@
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/internal/QueuedOnce.hpp" line="19" column="18" bodyfile="QAccelPlot/src/QAccelPlot/internal/QueuedOnce.hpp" bodystart="19" bodyend="31"/>
       </memberdef>
-      <memberdef kind="function" id="ColormapColorUniforms_8hpp_1a4094204e7bc596dcf009de121767e2ae" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="structQAccelPlot_1_1Internal_1_1ColormapColorUniforms" kindref="compound">ColormapColorUniforms</ref></type>
-        <definition>ColormapColorUniforms QAccelPlot::Internal::colormapColorUniforms</definition>
-        <argsstring>(const QColor &amp;invalidColor)</argsstring>
-        <name>colormapColorUniforms</name>
-        <qualifiedname>QAccelPlot::Internal::colormapColorUniforms</qualifiedname>
+      <memberdef kind="function" id="SplitPrecision_8hpp_1ab408b21f8093ac124e75ece5487282fa" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structQAccelPlot_1_1Internal_1_1SplitPrecisionValue" kindref="compound">SplitPrecisionValue</ref></type>
+        <definition>SplitPrecisionValue QAccelPlot::Internal::splitPrecision</definition>
+        <argsstring>(double value)</argsstring>
+        <name>splitPrecision</name>
+        <qualifiedname>QAccelPlot::Internal::splitPrecision</qualifiedname>
         <param>
-          <type>const QColor &amp;</type>
-          <declname>invalidColor</declname>
+          <type>double</type>
+          <declname>value</declname>
         </param>
         <briefdescription>
-<para>Returns the uniforms that draw unmappable color values in <emphasis>invalidColor</emphasis>, or leave them to the series while it is invalid. </para>
+<para>Returns <emphasis>value</emphasis> split into a float high part and the float remainder. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>A value that is not finite as a float (NaN, infinite, or beyond the float range) keeps that high part and a zero low part. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/internal/SplitPrecision.hpp" line="27" column="21" declfile="QAccelPlot/src/QAccelPlot/internal/SplitPrecision.hpp" declline="27" declcolumn="21"/>
+      </memberdef>
+      <memberdef kind="function" id="SplitPrecision_8hpp_1a2423d0e2c2ca0f98e94aef13a6f3b255" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>QVector2D</type>
+        <definition>QVector2D QAccelPlot::Internal::splitPrecisionUniform</definition>
+        <argsstring>(double value)</argsstring>
+        <name>splitPrecisionUniform</name>
+        <qualifiedname>QAccelPlot::Internal::splitPrecisionUniform</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Returns <emphasis>value</emphasis> split by <computeroutput>splitPrecision()</computeroutput> as the (high, low) pair of a shader uniform. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/materials/internal/ColormapColorUniforms.hpp" line="19" column="23" declfile="QAccelPlot/src/QAccelPlot/materials/internal/ColormapColorUniforms.hpp" declline="19" declcolumn="23"/>
+        <location file="QAccelPlot/src/QAccelPlot/internal/SplitPrecision.hpp" line="30" column="11" declfile="QAccelPlot/src/QAccelPlot/internal/SplitPrecision.hpp" declline="30" declcolumn="11"/>
       </memberdef>
-      <memberdef kind="function" id="ColormapColorUniforms_8hpp_1af995a11437275125444d239e2246cadc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>int</type>
-        <definition>int QAccelPlot::Internal::compareInvalidColors</definition>
-        <argsstring>(const QColor &amp;left, const QColor &amp;right)</argsstring>
-        <name>compareInvalidColors</name>
-        <qualifiedname>QAccelPlot::Internal::compareInvalidColors</qualifiedname>
+      <memberdef kind="function" id="SplitPrecision_8hpp_1aee9441c5c094e3b1469e0ad44d4b1b68" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::vector&lt; float &gt;</type>
+        <definition>std::vector&lt; float &gt; QAccelPlot::Internal::splitPrecisionValues</definition>
+        <argsstring>(const double *values, std::size_t count)</argsstring>
+        <name>splitPrecisionValues</name>
+        <qualifiedname>QAccelPlot::Internal::splitPrecisionValues</qualifiedname>
         <param>
-          <type>const QColor &amp;</type>
+          <type>const double *</type>
+          <declname>values</declname>
+        </param>
+        <param>
+          <type>std::size_t</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+<para>Returns <emphasis>count</emphasis> values from <emphasis>values</emphasis> split by <computeroutput>splitPrecision()</computeroutput>, interleaved as high, low. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/internal/SplitPrecision.hpp" line="33" column="13" declfile="QAccelPlot/src/QAccelPlot/internal/SplitPrecision.hpp" declline="33" declcolumn="13"/>
+      </memberdef>
+      <memberdef kind="function" id="ColormapExtremeUniforms_8hpp_1ac149fe2d8b0ba0b483ffd0849c99d4df" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structQAccelPlot_1_1Internal_1_1ColormapExtremeSettings" kindref="compound">ColormapExtremeSettings</ref></type>
+        <definition>ColormapExtremeSettings QAccelPlot::Internal::colormapExtremeSettings</definition>
+        <argsstring>(const Colormap *colormap, double origin=0.0)</argsstring>
+        <name>colormapExtremeSettings</name>
+        <qualifiedname>QAccelPlot::Internal::colormapExtremeSettings</qualifiedname>
+        <param>
+          <type>const <ref refid="classQAccelPlot_1_1Colormap" kindref="compound">Colormap</ref> *</type>
+          <declname>colormap</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>origin</declname>
+          <defval>0.0</defval>
+        </param>
+        <briefdescription>
+<para>Returns the extreme settings of <emphasis>colormap</emphasis>, with its thresholds less <emphasis>origin</emphasis>, or unset settings when <emphasis>colormap</emphasis> is null. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/materials/internal/ColormapExtremeUniforms.hpp" line="31" column="25" declfile="QAccelPlot/src/QAccelPlot/materials/internal/ColormapExtremeUniforms.hpp" declline="31" declcolumn="25"/>
+      </memberdef>
+      <memberdef kind="function" id="ColormapExtremeUniforms_8hpp_1ad159da86fd9bfca0394ecb0386a2954e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structQAccelPlot_1_1Internal_1_1ColormapExtremeUniforms" kindref="compound">ColormapExtremeUniforms</ref></type>
+        <definition>ColormapExtremeUniforms QAccelPlot::Internal::colormapExtremeUniforms</definition>
+        <argsstring>(const ColormapExtremeSettings &amp;settings)</argsstring>
+        <name>colormapExtremeUniforms</name>
+        <qualifiedname>QAccelPlot::Internal::colormapExtremeUniforms</qualifiedname>
+        <param>
+          <type>const <ref refid="structQAccelPlot_1_1Internal_1_1ColormapExtremeSettings" kindref="compound">ColormapExtremeSettings</ref> &amp;</type>
+          <declname>settings</declname>
+        </param>
+        <briefdescription>
+<para>Returns the uniforms that draw color values by <emphasis>settings</emphasis>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/materials/internal/ColormapExtremeUniforms.hpp" line="45" column="25" declfile="QAccelPlot/src/QAccelPlot/materials/internal/ColormapExtremeUniforms.hpp" declline="45" declcolumn="25"/>
+      </memberdef>
+      <memberdef kind="function" id="ColormapExtremeUniforms_8hpp_1a668aac7b54d159a271c67a442fa68cb1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int QAccelPlot::Internal::compareColormapExtremeSettings</definition>
+        <argsstring>(const ColormapExtremeSettings &amp;left, const ColormapExtremeSettings &amp;right)</argsstring>
+        <name>compareColormapExtremeSettings</name>
+        <qualifiedname>QAccelPlot::Internal::compareColormapExtremeSettings</qualifiedname>
+        <param>
+          <type>const <ref refid="structQAccelPlot_1_1Internal_1_1ColormapExtremeSettings" kindref="compound">ColormapExtremeSettings</ref> &amp;</type>
           <declname>left</declname>
         </param>
         <param>
-          <type>const QColor &amp;</type>
+          <type>const <ref refid="structQAccelPlot_1_1Internal_1_1ColormapExtremeSettings" kindref="compound">ColormapExtremeSettings</ref> &amp;</type>
           <declname>right</declname>
         </param>
         <briefdescription>
-<para>Orders the invalid colors <emphasis>left</emphasis> and <emphasis>right</emphasis> of two materials: 0 when they draw alike, otherwise -1 or 1. </para>
+<para>Orders the extreme settings <emphasis>left</emphasis> and <emphasis>right</emphasis> of two materials: 0 when they draw alike, otherwise -1 or 1. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/materials/internal/ColormapColorUniforms.hpp" line="22" column="5" declfile="QAccelPlot/src/QAccelPlot/materials/internal/ColormapColorUniforms.hpp" declline="22" declcolumn="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/materials/internal/ColormapExtremeUniforms.hpp" line="48" column="5" declfile="QAccelPlot/src/QAccelPlot/materials/internal/ColormapExtremeUniforms.hpp" declline="48" declcolumn="5"/>
       </memberdef>
       <memberdef kind="function" id="DataTextureLayout_8hpp_1abd7746c889e72f64bdc8fc77bb61c070" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>int</type>
@@ -2208,68 +2295,6 @@
         <inbodydescription>
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/series/internal/SeriesSupport.hpp" line="45" column="8" declfile="QAccelPlot/src/QAccelPlot/series/internal/SeriesSupport.hpp" declline="45" declcolumn="8"/>
-      </memberdef>
-      <memberdef kind="function" id="SplitPrecision_8hpp_1ab408b21f8093ac124e75ece5487282fa" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="structQAccelPlot_1_1Internal_1_1SplitPrecisionValue" kindref="compound">SplitPrecisionValue</ref></type>
-        <definition>SplitPrecisionValue QAccelPlot::Internal::splitPrecision</definition>
-        <argsstring>(double value)</argsstring>
-        <name>splitPrecision</name>
-        <qualifiedname>QAccelPlot::Internal::splitPrecision</qualifiedname>
-        <param>
-          <type>double</type>
-          <declname>value</declname>
-        </param>
-        <briefdescription>
-<para>Returns <emphasis>value</emphasis> split into a float high part and the float remainder. </para>
-        </briefdescription>
-        <detaileddescription>
-<para>A value that is not finite as a float (NaN, infinite, or beyond the float range) keeps that high part and a zero low part. </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/internal/SplitPrecision.hpp" line="27" column="21" declfile="QAccelPlot/src/QAccelPlot/series/internal/SplitPrecision.hpp" declline="27" declcolumn="21"/>
-      </memberdef>
-      <memberdef kind="function" id="SplitPrecision_8hpp_1a2423d0e2c2ca0f98e94aef13a6f3b255" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>QVector2D</type>
-        <definition>QVector2D QAccelPlot::Internal::splitPrecisionUniform</definition>
-        <argsstring>(double value)</argsstring>
-        <name>splitPrecisionUniform</name>
-        <qualifiedname>QAccelPlot::Internal::splitPrecisionUniform</qualifiedname>
-        <param>
-          <type>double</type>
-          <declname>value</declname>
-        </param>
-        <briefdescription>
-<para>Returns <emphasis>value</emphasis> split by <computeroutput>splitPrecision()</computeroutput> as the (high, low) pair of a shader uniform. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/internal/SplitPrecision.hpp" line="30" column="11" declfile="QAccelPlot/src/QAccelPlot/series/internal/SplitPrecision.hpp" declline="30" declcolumn="11"/>
-      </memberdef>
-      <memberdef kind="function" id="SplitPrecision_8hpp_1aee9441c5c094e3b1469e0ad44d4b1b68" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>std::vector&lt; float &gt;</type>
-        <definition>std::vector&lt; float &gt; QAccelPlot::Internal::splitPrecisionValues</definition>
-        <argsstring>(const double *values, std::size_t count)</argsstring>
-        <name>splitPrecisionValues</name>
-        <qualifiedname>QAccelPlot::Internal::splitPrecisionValues</qualifiedname>
-        <param>
-          <type>const double *</type>
-          <declname>values</declname>
-        </param>
-        <param>
-          <type>std::size_t</type>
-          <declname>count</declname>
-        </param>
-        <briefdescription>
-<para>Returns <emphasis>count</emphasis> values from <emphasis>values</emphasis> split by <computeroutput>splitPrecision()</computeroutput>, interleaved as high, low. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/internal/SplitPrecision.hpp" line="33" column="13" declfile="QAccelPlot/src/QAccelPlot/series/internal/SplitPrecision.hpp" declline="33" declcolumn="13"/>
       </memberdef>
       <memberdef kind="function" id="StepPath_8hpp_1a6f2f7ff4a80785b5d31e9313e7434119" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>int</type>

@@ -16,6 +16,7 @@
 
 #include "QAccelPlot/materials/GradientTexture.hpp"
 #include "QAccelPlot/materials/RectMaterial.hpp"
+#include "QAccelPlot/materials/internal/ColormapExtremeUniforms.hpp"
 
 #include <QColor>
 
@@ -38,7 +39,8 @@ public:
     float valueMax{1.0f};      
     float valueOrigin{0.0f};   
     float valueLogScale{0.0f}; 
-    QColor invalidColor;       
+    Internal::ColormapExtremeSettings
+        extremes;              
     GradientTexture colorMap;  
 
 protected:

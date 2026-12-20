@@ -18,6 +18,7 @@
     <innerclass refid="classQAccelPlot_1_1Histogram" prot="public">QAccelPlot::Histogram</innerclass>
     <innerclass refid="classQAccelPlot_1_1HistogramFactory" prot="public">QAccelPlot::HistogramFactory</innerclass>
     <innerclass refid="classQAccelPlot_1_1Colormap" prot="public">QAccelPlot::Colormap</innerclass>
+    <innerclass refid="classQAccelPlot_1_1ColormapExtremes" prot="public">QAccelPlot::ColormapExtremes</innerclass>
     <innerclass refid="classQAccelPlot_1_1FadeTrail" prot="public">QAccelPlot::FadeTrail</innerclass>
     <innerclass refid="classQAccelPlot_1_1Glow" prot="public">QAccelPlot::Glow</innerclass>
     <innerclass refid="structQAccelPlot_1_1GradientStopData" prot="public">QAccelPlot::GradientStopData</innerclass>

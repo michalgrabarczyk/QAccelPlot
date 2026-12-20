@@ -1799,9 +1799,13 @@ so points such as <code>1e6 + k * 1e-3</code> take different colors. A <code>log
 colormap maps them at float precision.</p>
 <p><code>dataValueMin</code> and <code>dataValueMax</code> expose the resolved bounds.</p>
 <p>Points whose value the colormap cannot map, a non-finite value or one at or
-below zero under <code>logScale</code>, use <code>color</code>. Set the colormap's <code>invalidColor</code>
-to draw them in that color instead, as every series sharing the colormap
-does; see <a href="../heatmaps/#show-missing-values">Show missing values</a>.</p>
+below zero under <code>logScale</code>, use <code>color</code>. Set the colormap's
+<code>extremes.invalidColor</code> to draw them in that color instead, as every series sharing
+the colormap does; see <a href="../heatmaps/#show-missing-values">Show missing values</a>.
+Points past a fixed <code>min</code> or <code>max</code> take the ramp end, or the colormap's
+<code>extremes.underColor</code> and <code>extremes.overColor</code>, which can also apply past
+thresholds of their own; see
+<a href="../heatmaps/#highlight-clipped-values">Highlight clipped values</a>.</p>
 <h2 id="show-a-color-bar">Show a color bar<a class="headerlink" href="#show-a-color-bar" title="Permanent link">&para;</a></h2>
 <p><a href="../../api/classQAccelPlot_1_1ColorBar/"><code>QAccelPlot.ColorBar</code></a> draws the series' colormap with ticks for
 the resolved value range:</p>

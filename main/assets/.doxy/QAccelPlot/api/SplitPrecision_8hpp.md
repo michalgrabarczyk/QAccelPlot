@@ -11,7 +11,7 @@
 
 
 
-[**FileList**](files.md) **>** [**internal**](dir_70e6e0d61970c92b37b608a046280901.md) **>** [**SplitPrecision.hpp**](SplitPrecision_8hpp.md)
+[**FileList**](files.md) **>** [**internal**](dir_78f1acf6f1aae410b1e370fefb18a5f4.md) **>** [**SplitPrecision.hpp**](SplitPrecision_8hpp.md)
 
 [Go to the source code of this file](SplitPrecision_8hpp_source.md)
 
@@ -100,5 +100,5 @@
 
 
 ------------------------------
-The documentation for this class was generated from the following file `QAccelPlot/src/QAccelPlot/series/internal/SplitPrecision.hpp`
+The documentation for this class was generated from the following file `QAccelPlot/src/QAccelPlot/internal/SplitPrecision.hpp`
 

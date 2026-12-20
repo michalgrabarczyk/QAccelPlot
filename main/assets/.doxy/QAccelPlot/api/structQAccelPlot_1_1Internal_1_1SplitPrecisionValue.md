@@ -132,5 +132,5 @@ float QAccelPlot::Internal::SplitPrecisionValue::low;
 <hr>
 
 ------------------------------
-The documentation for this class was generated from the following file `QAccelPlot/src/QAccelPlot/series/internal/SplitPrecision.hpp`
+The documentation for this class was generated from the following file `QAccelPlot/src/QAccelPlot/internal/SplitPrecision.hpp`
 

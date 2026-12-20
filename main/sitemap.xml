@@ -245,6 +245,10 @@
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>
+         <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/classQAccelPlot_1_1ColormapExtremes/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
          <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/classQAccelPlot_1_1ColormappedSeries/</loc>
          <lastmod>2026-12-20</lastmod>
     </url>
@@ -481,7 +485,11 @@
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>
-         <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/structQAccelPlot_1_1Internal_1_1ColormapColorUniforms/</loc>
+         <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/structQAccelPlot_1_1Internal_1_1ColormapExtremeSettings/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/structQAccelPlot_1_1Internal_1_1ColormapExtremeUniforms/</loc>
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>
@@ -1273,6 +1281,14 @@
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>
+         <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/ColormapExtremes_8hpp/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/ColormapExtremes_8hpp_source/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
          <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/FadeTrail_8hpp/</loc>
          <lastmod>2026-12-20</lastmod>
     </url>
@@ -1677,6 +1693,14 @@
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>
+         <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/SplitPrecision_8hpp/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/SplitPrecision_8hpp_source/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
          <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/dir_5fa9a39c33e751e7d5879623bc62e73e/</loc>
          <lastmod>2026-12-20</lastmod>
     </url>
@@ -1853,11 +1877,11 @@
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>
-         <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/ColormapColorUniforms_8hpp/</loc>
+         <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/ColormapExtremeUniforms_8hpp/</loc>
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>
-         <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/ColormapColorUniforms_8hpp_source/</loc>
+         <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/ColormapExtremeUniforms_8hpp_source/</loc>
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>
@@ -2206,14 +2230,6 @@
     </url>
     <url>
          <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/SeriesSupport_8hpp_source/</loc>
-         <lastmod>2026-12-20</lastmod>
-    </url>
-    <url>
-         <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/SplitPrecision_8hpp/</loc>
-         <lastmod>2026-12-20</lastmod>
-    </url>
-    <url>
-         <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/SplitPrecision_8hpp_source/</loc>
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>

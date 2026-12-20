@@ -15,6 +15,7 @@
     <innerfile refid="QueuedOnce_8hpp">QueuedOnce.hpp</innerfile>
     <innerfile refid="RectangleZoomOverlay_8hpp">RectangleZoomOverlay.hpp</innerfile>
     <innerfile refid="ResettableValue_8hpp">ResettableValue.hpp</innerfile>
+    <innerfile refid="SplitPrecision_8hpp">SplitPrecision.hpp</innerfile>
     <briefdescription>
     </briefdescription>
     <detaileddescription>

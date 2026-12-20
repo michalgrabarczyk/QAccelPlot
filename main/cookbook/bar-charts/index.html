@@ -1905,12 +1905,15 @@ are ranged. <a href="../histograms/">Histograms</a> are drawn this way.</p>
 <li><code>min</code> and <code>max</code> work as for <a href="../point-clouds/#color-points-by-value">point clouds</a>.
   An unset bound resolves from the data, and ranged bars contribute both edges.
   <code>dataValueMin</code> and <code>dataValueMax</code> expose the resolved range.</li>
-<li>Values outside the range take the color at its nearer end.</li>
+<li>Values outside the range take the color at its nearer end, or the
+  colormap's <code>extremes.overColor</code> and <code>extremes.underColor</code>, which can also
+  apply past thresholds of their own; see
+  <a href="../heatmaps/#highlight-clipped-values">Highlight clipped values</a>.</li>
 <li><code>barOffset</code> does not move a bar's position on the colormap.</li>
 <li>A bar whose color source the colormap cannot map, a non-finite value or,
   under <code>logScale: true</code>, one at or below zero, keeps <code>color</code> or its category
   color and doesn't count toward an unset bound. Set the colormap's
-  <code>invalidColor</code> to draw such bars in that color instead; see
+  <code>extremes.invalidColor</code> to draw such bars in that color instead; see
   <a href="../heatmaps/#show-missing-values">Show missing values</a>.</li>
 <li>A <a href="../point-clouds/#show-a-color-bar"><code>ColorBar</code></a> keys the series. To key a
   heatmap with a histogram of its values instead, see
