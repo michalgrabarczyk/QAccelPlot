@@ -10,6 +10,19 @@
 
 namespace QAccelPlot::Internal {
 
+qreal alignmentFraction(const Axis::LabelAlignment alignment)
+{
+    switch (alignment) {
+    case Axis::Start:
+        return 0.0;
+    case Axis::End:
+        return 1.0;
+    case Axis::Center:
+        break;
+    }
+    return 0.5;
+}
+
 QSizeF rotatedBoundingSize(const QSizeF& size, const qreal degrees)
 {
     const auto radians = qDegreesToRadians(degrees);

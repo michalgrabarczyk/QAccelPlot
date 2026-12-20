@@ -41,20 +41,6 @@ constexpr auto kFallbackDataMax = 1.0;
 constexpr auto kHorizontalLabelOverflow = 25.0;
 constexpr auto kVerticalLabelOverflow = 10.0;
 
-/// \brief Returns the position along the axis for \a alignment: 0 at the minimum-value end, 1 at the maximum-value end.
-qreal alignmentFraction(const Axis::LabelAlignment alignment)
-{
-    switch (alignment) {
-    case Axis::Start:
-        return 0.0;
-    case Axis::End:
-        return 1.0;
-    case Axis::Center:
-        break;
-    }
-    return 0.5;
-}
-
 }
 
 Axis::Axis(QQuickItem* parent, Side side)
@@ -866,7 +852,7 @@ void Axis::paintLabel(QPainter* painter, const QRectF& r, const qreal axisX, con
         params.baseline = axisX;
         params.outward = side_ == Left ? Qt::LeftEdge : Qt::RightEdge;
     }
-    params.alongFraction = alignmentFraction(label_->alignment());
+    params.alongFraction = Internal::alignmentFraction(label_->alignment());
     params.textSize = textSize;
     params.rotation = label_->rotation();
     params.padding = label_->padding();
