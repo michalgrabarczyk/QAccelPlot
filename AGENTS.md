@@ -117,7 +117,8 @@ Next to `src/` in `QAccelPlot/`: `qml/` (QML helper types such as `Plot` and
     the getter returns NaN, an invalid color, or `null` while unset. Document
     that readback.
   - Setters keep accepting NaN (not ±Inf), an invalid color, or `null` as a
-    reset. Document only `undefined`.
+    reset. `Q_PROPERTY` docs name only `undefined` as the reset; C++ setter
+    docs may name the NaN, invalid-color, or `nullptr` reset.
 - Inside `namespace QAccelPlot`, write library types unqualified, including in
   `Q_PROPERTY`, `Q_INVOKABLE`, and signal signatures (`Axis*`,
   `InspectionNS::Status`); moc and QML resolve them. Don't name a class
