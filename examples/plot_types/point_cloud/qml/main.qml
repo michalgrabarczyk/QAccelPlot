@@ -156,6 +156,7 @@ Window {
                         x: 10
                         y: 8
                         height: 260
+                        layoutSize: 71
                         barThickness: 24
                         series: cloud
                         interactions: QAccelPlot.Interaction.All

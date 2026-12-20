@@ -36,6 +36,7 @@ Item {
             x: 10
             y: 8
             height: 260
+            layoutSize: 85
             barThickness: 24
             tickLabelWidth: 30
             series: overlay.heatmap

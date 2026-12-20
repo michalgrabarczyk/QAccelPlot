@@ -71,6 +71,7 @@ QAccelPlot.Plot {
             x: 10
             y: 8
             height: 200
+            layoutSize: 79
             barThickness: 18
             tickLabelWidth: 30
             series: plot.keySeries
