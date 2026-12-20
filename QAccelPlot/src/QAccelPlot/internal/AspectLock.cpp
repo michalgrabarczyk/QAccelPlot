@@ -16,22 +16,21 @@ namespace {
 // Relative slack below which a range is not widened, so that rounding never changes a range that already fits.
 constexpr auto kWidenTolerance = 1e-12;
 
-/// \brief Returns \a range resized to cover \a length data units around the value at \a fixedRatio along it, keeping its direction.
-Range resized(const Range& range, const qreal length, const qreal fixedRatio)
+/// \brief Returns \a range resized to cover \a length data units around \a pivot, keeping its direction.
+Range resized(const Range& range, const qreal length, const qreal pivot)
 {
-    const auto fixed = range.min + (range.max - range.min) * fixedRatio;
+    const auto pivotValue = range.min + (range.max - range.min) * pivot;
     const auto directedLength = range.max < range.min ? -length : length;
-    return Range{fixed - directedLength * fixedRatio, fixed + directedLength * (1.0 - fixedRatio)};
+    return Range{pivotValue - directedLength * pivot, pivotValue + directedLength * (1.0 - pivot)};
 }
 
-/// \brief Returns \a range widened to cover \a length data units around the value at \a fixedRatio along it, keeping its direction, or \a range when it already
-/// covers as many.
-Range widened(const Range& range, const qreal length, const qreal fixedRatio)
+/// \brief Returns \a range widened to cover \a length data units around \a pivot, keeping its direction, or \a range when it already covers as many.
+Range widened(const Range& range, const qreal length, const qreal pivot)
 {
     if (length <= dataLengthOf(range) * (1.0 + kWidenTolerance)) {
         return range;
     }
-    return resized(range, length, fixedRatio);
+    return resized(range, length, pivot);
 }
 
 /// \brief Returns whether contain can work with \a locked: a finite range on a nonempty pixel length, and a positive finite ratio.
@@ -142,7 +141,7 @@ Range containLockedRanges(const LockedRange& anchor, QList<LockedRange>& members
     const auto shrink = anchorDataLength > largestAnchorDataLength;
     anchorDataLength = std::min(anchorDataLength, largestAnchorDataLength);
     const auto fitted = [shrink](const LockedRange& locked, const qreal length) {
-        return shrink ? resized(locked.range, length, locked.fixedRatio) : widened(locked.range, length, locked.fixedRatio);
+        return shrink ? resized(locked.range, length, locked.pivot) : widened(locked.range, length, locked.pivot);
     };
     for (auto& member : members) {
         member.range = member.limits.shiftedInside(fitted(member, member.length * anchorDataLength / (member.ratio * anchor.length)));

@@ -13,6 +13,11 @@ source text, qmllint) are not repeated here.
 - Comment only what the code can't say: an unintuitive change or the reason
   behind it. The `///` API documentation comments are always required.
 - In a class or struct, declare member functions before data members.
+- Give a literal whose meaning its line doesn't show a `k`-named constant,
+  such as `constexpr auto kCenterRatio = qreal{0.5};` in the `.cpp`'s unnamed
+  namespace. Reuse a value already named elsewhere, including in default
+  member initializers; when another file needs it, move it to the narrowest
+  shared `Internal` header as `inline constexpr`.
 
 ## QML
 

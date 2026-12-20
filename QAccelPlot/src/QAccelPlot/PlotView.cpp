@@ -68,11 +68,10 @@ qreal wheelFactor(const Axis* axis, const qreal wheelSteps)
     return Internal::wheelZoomFactor(axis->zoomScaleFactor(), wheelSteps > 0, std::abs(wheelSteps));
 }
 
-// Returns the request that zooms axis by factor around the point at centerRatio along its viewport range.
-Internal::ViewportRequest zoomRequest(Axis* axis, const qreal factor, const qreal centerRatio)
+// Returns the request that zooms axis by factor around pivot, a position along its viewport range.
+Internal::ViewportRequest zoomRequest(Axis* axis, const qreal factor, const qreal pivot)
 {
-    return Internal::ViewportRequest{
-        axis, Internal::zoomedRange({axis->viewportMin(), axis->viewportMax()}, factor, centerRatio, axis->logScale()), centerRatio};
+    return Internal::ViewportRequest{axis, Internal::zoomedRange({axis->viewportMin(), axis->viewportMax()}, factor, pivot, axis->logScale()), pivot};
 }
 
 // Returns the request in entries for axis, which entries must contain.
@@ -88,7 +87,7 @@ Internal::ViewportRequest& requestFor(QList<Internal::ViewportRequest>& entries,
 Internal::LockedRange lockedRange(QList<Internal::ViewportRequest>& entries, const Axis* axis, const qreal length, const qreal aspectRatio)
 {
     const auto& request = requestFor(entries, axis);
-    return Internal::LockedRange{request.range, length, aspectRatio, Internal::EffectiveLimits{axis}, request.fixedRatio};
+    return Internal::LockedRange{request.range, length, aspectRatio, Internal::EffectiveLimits{axis}, request.pivot};
 }
 
 // Keeps each range in entries inside its axis' limits. An axis in lockedAxes is only widened to its own smallest span,
@@ -100,7 +99,7 @@ void limitRequests(QList<Internal::ViewportRequest>& entries, const QList<Axis*>
             continue;
         }
         const auto limits = Internal::EffectiveLimits{entry.axis};
-        entry.range = lockedAxes.contains(entry.axis) ? limits.widened(entry.range, entry.fixedRatio) : limits.limited(entry.range, entry.fixedRatio);
+        entry.range = lockedAxes.contains(entry.axis) ? limits.widened(entry.range, entry.pivot) : limits.limited(entry.range, entry.pivot);
     }
 }
 
@@ -901,12 +900,12 @@ bool PlotView::tryZoomAxisAtPosition(Axis* axis, const QPointF& pos, const qreal
     if (!groupAllowsZoom(group)) {
         return true;
     }
-    const auto ratio = (axis->orientation() == Qt::Horizontal) ? horizontalRatio(pos, rect) : verticalRatio(pos, rect);
+    const auto cursorPivot = (axis->orientation() == Qt::Horizontal) ? horizontalRatio(pos, rect) : verticalRatio(pos, rect);
     // The rest of the axis' locked group zooms by the same factor around its centers.
     const auto factor = wheelFactor(axis, wheelSteps);
     auto requests = QList<Internal::ViewportRequest>{};
     for (auto* zoomed : group.axes()) {
-        requests.append(zoomRequest(zoomed, factor, zoomed == axis ? ratio : Internal::kCenterRatio));
+        requests.append(zoomRequest(zoomed, factor, zoomed == axis ? cursorPivot : Internal::kCenterPivot));
     }
     setViewportRanges(requests);
     return true;
@@ -914,13 +913,13 @@ bool PlotView::tryZoomAxisAtPosition(Axis* axis, const QPointF& pos, const qreal
 
 void PlotView::zoomPlotAreaAtPosition(const QPointF& pos, const qreal wheelSteps)
 {
-    const auto xRatio = horizontalRatio(pos, plotRect_);
-    const auto yRatio = verticalRatio(pos, plotRect_);
+    const auto xPivot = horizontalRatio(pos, plotRect_);
+    const auto yPivot = verticalRatio(pos, plotRect_);
     const auto axes = attachedAxes();
     auto requests = QList<Internal::ViewportRequest>{};
     for (auto* axis : zoomableAxes(axes)) {
         const auto factor = wheelFactor(Internal::aspectLockGroupOf(axes, axis).anchor, wheelSteps);
-        requests.append(zoomRequest(axis, factor, axis->orientation() == Qt::Horizontal ? xRatio : yRatio));
+        requests.append(zoomRequest(axis, factor, axis->orientation() == Qt::Horizontal ? xPivot : yPivot));
     }
     setViewportRanges(requests);
 }

@@ -245,7 +245,7 @@ private:
     bool consumesGestures() const;
     qreal stripLength() const;
     void panRange(qreal fraction);
-    void zoomRange(qreal factor, qreal anchorRatio);
+    void zoomRange(qreal factor, qreal pivot);
     void reconnectSeries();
     void reconnectColormap();
     void invalidate();

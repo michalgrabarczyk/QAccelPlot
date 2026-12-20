@@ -43,6 +43,10 @@ _Avoid_: clamp range, pan limits, data limits
 A candle in the OHLC style: a line from its low to its high, with the open as a tick to the left and the close as a tick to the right.
 _Avoid_: bar (alone)
 
+**Pivot**:
+The value along a range that stays put when the range is zoomed, widened, or resized, given as a position from 0 at the range's min to 1 at its max. It is the range's center by default, and the value under the cursor for a wheel zoom. Distinct from the aspect ratio, and from the anchor axis of an aspect lock.
+_Avoid_: anchor, fixed point, fixed ratio, center ratio, zoom center, ratio (for this position)
+
 **Range**:
 An interval of values along one dimension, from its min to its max, such as a data range, a viewport range, or a colormap's value range. Call every such interval a range, and several of them ranges, in identifiers, comments, and docs. A range whose min is above its max is reversed: a viewport range is reversed on a reversed axis, and a colormap's value range can be too; a data range never is. One end of a range is a bound, and max minus min is its span, negative for a reversed range.
 _Avoid_: extent, bounds, limits, interval (for a range); extent (for a span)

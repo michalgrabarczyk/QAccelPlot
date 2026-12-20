@@ -15,11 +15,11 @@ class Axis;
 
 namespace Internal {
 
-/// \brief Position of a range's center along it, 0 at its min and 1 at its max: the value that stays put by default.
+/// \brief The pivot at a range's center, 0 being its min and 1 its max: the default pivot.
 ///
-/// Every change of a viewport range widens or resizes around its center, except a wheel zoom, which keeps the value
-/// under the cursor.
-inline constexpr auto kCenterRatio = 0.5;
+/// Every change of a viewport range widens or resizes around its center, except a wheel zoom, whose pivot is the
+/// value under the cursor.
+inline constexpr auto kCenterPivot = 0.5;
 
 /// \brief Returns whether \a lowerBound is above \a upperBound, which makes both bounds of limits ineffective.
 ///
@@ -61,17 +61,18 @@ public:
 
     /// \brief Returns \a viewport kept inside the limits, pinned to \c interval() by equal bounds.
     ///
-    /// Otherwise widened to the smallest span around the value at \a fixedRatio along it (see \c widened()), then
+    /// Otherwise widened to the smallest span around \a pivot (see \c widened()), then
     /// shifted inside as \c shiftedInside(). The bounds win: when the smallest span is at least \c dataLength(),
     /// returns \c interval(). On a log scale, a range shifted down to the upper bound is widened again from it.
-    [[nodiscard]] Range limited(const Range& viewport, double fixedRatio = kCenterRatio) const;
-    /// \brief Returns \a viewport widened to the smallest span around the value at \a fixedRatio along it.
+    [[nodiscard]] Range limited(const Range& viewport, double pivot = kCenterPivot) const;
+    /// \brief Returns \a viewport widened to the smallest span around \a pivot.
     ///
-    /// \a fixedRatio is 0 at \c min and 1 at \c max. The span is measured in data units on every scale; on a log
-    /// scale the range grows in \c log10 space, so it stays positive. When no positive range keeps the fixed value at
-    /// \a fixedRatio, the range grows from its smallest value instead. A range already as wide, not finite, or, on a
-    /// log scale, not positive is unchanged. Keeps the direction of a reversed range.
-    [[nodiscard]] Range widened(const Range& viewport, double fixedRatio) const;
+    /// \a pivot is the position along \a viewport, 0 at \c min and 1 at \c max, of the value that stays put. The span
+    /// is measured in data units on every scale; on a log scale the range grows in \c log10 space, so it stays
+    /// positive. When no positive range keeps the pivot's value, the range grows from its smallest value instead. A
+    /// range already as wide, not finite, or, on a log scale, not positive is unchanged. Keeps the direction of a
+    /// reversed range.
+    [[nodiscard]] Range widened(const Range& viewport, double pivot) const;
     /// \brief Returns \a viewport kept inside \c interval(), which equal bounds don't pin it to.
     ///
     /// A viewport range whose span fits within the interval keeps its span and is shifted inside it; one whose span
@@ -85,8 +86,8 @@ private:
     // Returns whether viewport is finite and, on a log scale, positive.
     bool isUsable(const Range& viewport) const;
     // Returns the smallest value of the log-scale range from low to high widened to minSpan_ in log10 space around
-    // the value at fixedPosition along it, 0 at low and 1 at high, or NaN when no positive range keeps that value.
-    double logWidenedLow(double low, double high, double fixedPosition) const;
+    // pivot, measured from 0 at low to 1 at high, or NaN when no positive range keeps the pivot's value.
+    double logWidenedLow(double low, double high, double pivot) const;
 
     Range interval_{std::numeric_limits<double>::quiet_NaN(), std::numeric_limits<double>::quiet_NaN()};
     // Maps values to the space spans are measured in; only its logarithmic flag is used.

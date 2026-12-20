@@ -18,15 +18,15 @@ namespace QAccelPlot::Internal {
 /// the range of a double or both bounds would round to the same value.
 [[nodiscard]] Range pannedRange(const Range& range, qreal fraction, bool logarithmic);
 
-/// \brief Returns \a range with its span multiplied by \a factor, keeping the value at \a anchorRatio in place.
+/// \brief Returns \a range with its span multiplied by \a factor, keeping the value at \a pivot in place.
 ///
-/// \a anchorRatio is a position inside the range: 0 at \c min and 1 at \c max. With \a logarithmic
+/// \a pivot is a position inside the range: 0 at \c min and 1 at \c max. With \a logarithmic
 /// set, the span is measured in \c log10 space. A range that is not positive is zoomed linearly
 /// instead. Returns \a range unchanged when a bound would leave the range of a double: it would not
 /// be finite, or in \c log10 space it would reach zero. Also returns \a range unchanged when a
 /// zoom-in would shrink the span below 1e-12 of the larger bound, where double precision would
 /// soon collapse the bounds and keep a zoom-out from moving them.
-[[nodiscard]] Range zoomedRange(const Range& range, qreal factor, qreal anchorRatio, bool logarithmic);
+[[nodiscard]] Range zoomedRange(const Range& range, qreal factor, qreal pivot, bool logarithmic);
 
 /// \brief Returns the span multiplier for mouse-wheel zoom with a \a zoomScaleFactor in (0, 1).
 ///

@@ -76,20 +76,20 @@ Range pannedRange(const Range& range, const qreal fraction, const bool logarithm
     return usableOr({range.min + shift, range.max + shift}, range, false);
 }
 
-Range zoomedRange(const Range& range, const qreal factor, const qreal anchorRatio, const bool logarithmic)
+Range zoomedRange(const Range& range, const qreal factor, const qreal pivot, const bool logarithmic)
 {
     if (usesLogSpace(range, logarithmic)) {
         const auto logMin = std::log10(range.min);
         const auto logSpan = std::log10(range.max) - logMin;
-        const auto logAnchor = logMin + logSpan * anchorRatio;
+        const auto logPivotValue = logMin + logSpan * pivot;
         const auto newLogSpan = logSpan * factor;
         return zoomResultOr(
-            {std::pow(10.0, logAnchor - newLogSpan * anchorRatio), std::pow(10.0, logAnchor + newLogSpan * (1.0 - anchorRatio))}, range, factor, true);
+            {std::pow(10.0, logPivotValue - newLogSpan * pivot), std::pow(10.0, logPivotValue + newLogSpan * (1.0 - pivot))}, range, factor, true);
     }
     const auto span = range.max - range.min;
-    const auto anchor = range.min + span * anchorRatio;
+    const auto pivotValue = range.min + span * pivot;
     const auto newSpan = span * factor;
-    return zoomResultOr({anchor - newSpan * anchorRatio, anchor + newSpan * (1.0 - anchorRatio)}, range, factor, false);
+    return zoomResultOr({pivotValue - newSpan * pivot, pivotValue + newSpan * (1.0 - pivot)}, range, factor, false);
 }
 
 qreal wheelZoomFactor(const qreal zoomScaleFactor, const bool zoomingIn, const qreal steps)
