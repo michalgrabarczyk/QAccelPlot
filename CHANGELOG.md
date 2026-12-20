@@ -13,8 +13,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   outline and fill. Shown in the Heatmap example.
 - `ColorBar.layoutSize` sets a color bar's thickness across the ramp, as
   `Axis.layoutSize` does for an axis.
-- `ColorBar.label` takes `alignment`, `rotation`, and `offset`, as on
-  `Axis.label`.
+- `ColorBar.label` takes `alignment`, `rotation`, `offset`, and `delegate`, as
+  on `Axis.label`.
 - `Axis.limits.minSpan` stops zooming in at a smallest span in data units,
   such as a few heatmap cells.
 - `Colormap.extremes` colors values past `min` and `max` or past thresholds

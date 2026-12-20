@@ -142,9 +142,9 @@ QAccelPlot.Plot {
 - Set `height` on a vertical bar, or `width` on a horizontal one, to change its
   length. Raise `tickLabelWidth` when the labels of a vertical bar are clipped.
 - `ticker` configures the ticks, as on `Axis.ticker`.
-- `label` takes `alignment`, `rotation`, `offset`, and `padding` as on
-  [`Axis.label`](axis-labels.md). `padding` is measured from the strip's outer
-  edge.
+- `label` takes `alignment`, `rotation`, `offset`, `padding`, and `delegate`
+  as on [`Axis.label`](axis-labels.md). `padding` is measured from the strip's
+  outer edge, and the delegate's `parent` is the bar.
 - `interactions: QAccelPlot.Interaction.All` lets the user pan the range with
   a left drag (`Interaction.Pan`), zoom it with the wheel (`Interaction.Zoom`),
   and resolve it from the data again with a double-click

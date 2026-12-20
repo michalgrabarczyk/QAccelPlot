@@ -18,7 +18,7 @@ namespace QAccelPlot {
 /// <tt>label.text: "Time (s)"</tt>.
 ///
 /// The axis label is painted inside its owner and clipped to it. On a ColorBar it is placed against the color strip
-/// instead of an axis line. \c delegate replaces the label of an Axis with a QML item.
+/// instead of an axis line. \c delegate replaces the label of an Axis or a ColorBar with a QML item.
 ///
 /// \sa Axis, ColorBar
 class AxisLabel : public TextLabel {
@@ -35,9 +35,9 @@ class AxisLabel : public TextLabel {
     Q_PROPERTY(QPointF offset READ offset WRITE setOffset NOTIFY offsetChanged)
     /// \brief Optional component that replaces the painted axis label. Default: \c null.
     ///
-    /// The axis creates one instance as its child item, so \c parent is the axis and anchors, \c x,
-    /// \c y, and \c rotation position it. The instance may extend beyond the axis. While a delegate
-    /// is set, the axis paints no axis label and ignores \c alignment, \c rotation, \c offset, and \c padding.
+    /// The owning Axis or ColorBar creates one instance as its child item, so \c parent is the owner and anchors,
+    /// \c x, \c y, and \c rotation position it. The instance may extend beyond the owner. While a delegate is set,
+    /// the owner paints no axis label and ignores \c alignment, \c rotation, \c offset, and \c padding.
     Q_PROPERTY(QQmlComponent* delegate READ delegate WRITE setDelegate NOTIFY delegateChanged)
 
 public:
