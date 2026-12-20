@@ -213,6 +213,7 @@ private slots:
     void translucentOverColorBlends();
     void resetOverColorRestoresClamping();
     void doubleValuesJustPastTheBoundsInsideAWideSpread();
+    void logScaleDoubleValuesJustPastTheBoundsInsideAWideSpread();
     void newValuesAndEdgesRedrawTheGrid();
     void linearCellsOnLogAxes();
     void linearCellsClipAtZeroOnLogAxis();
@@ -554,6 +555,27 @@ void HeatmapSeriesRenderingTest::doubleValuesJustPastTheBoundsInsideAWideSpread(
     colormap->extremes()->setUnder(Qt::green);
     heatmap->setValues({0.0, 1e6 + 0.0009, 1e6 + 0.001, 1e6 + 0.005, 1e6 + 0.0051, 2e6}, 6, 1);
     colormap->setRange(1e6 + 0.001, 1e6 + 0.005);
+    const auto image = scene_->grab();
+    const auto expected = {QColor{Qt::green}, QColor{Qt::green}, QColor{Qt::red}, QColor{Qt::blue}, QColor{Qt::yellow}, QColor{Qt::yellow}};
+    auto cell = 0;
+    for (const auto& color : expected) {
+        const auto pixel = image.pixelColor(scene_->pixel(2.5 + cell, 5.0));
+        QVERIFY2(isColor(pixel, color, 20), qPrintable(QStringLiteral("cell %1: %2, expected %3").arg(cell).arg(pixel.name(), color.name())));
+        ++cell;
+    }
+}
+
+void HeatmapSeriesRenderingTest::logScaleDoubleValuesJustPastTheBoundsInsideAWideSpread()
+{
+    // Six cells over x 2..8 spread over 1..4e6, under the log range 1e6..2e6. The second and fifth
+    // cells lie 0.01 past the bounds, within the float spacing of the bounds.
+    auto* heatmap = scene_->heatmap();
+    auto* colormap = heatmap->colormap();
+    colormap->extremes()->setOver(Qt::yellow);
+    colormap->extremes()->setUnder(Qt::green);
+    heatmap->setValues({1.0, 1e6 - 0.01, 1e6, 2e6, 2e6 + 0.01, 4e6}, 6, 1);
+    colormap->setRange(1e6, 2e6);
+    colormap->setLogScale(true);
     const auto image = scene_->grab();
     const auto expected = {QColor{Qt::green}, QColor{Qt::green}, QColor{Qt::red}, QColor{Qt::blue}, QColor{Qt::yellow}, QColor{Qt::yellow}};
     auto cell = 0;

@@ -16,6 +16,7 @@
 #include <QSGRendererInterface>
 #include <QtTest/QtTest>
 
+#include <cmath>
 #include <initializer_list>
 #include <limits>
 #include <memory>
@@ -430,6 +431,7 @@ private slots:
     void translucentOverColorBlends();
     void resetOverColorRestoresClamping();
     void hoverColorWinsOverOverColor();
+    void logScaleComparesValuesBeforeTheLogarithm();
 };
 
 void BarSeriesRenderingTest::verticalBarsSpanFromBaselineToValue()
@@ -1027,6 +1029,24 @@ void BarSeriesRenderingTest::hoverColorWinsOverOverColor()
     scene.colormap()->extremes()->setOver(kOver);
     scene.hover(4.0);
     scene.verifyBars({kOver, Qt::white});
+}
+
+void BarSeriesRenderingTest::logScaleComparesValuesBeforeTheLogarithm()
+{
+    // The first and last bars lie one float step past the bounds 1000 and 1e5, too close for their
+    // float logarithms to differ from those of the bounds.
+    const auto belowMin = static_cast<double>(std::nextafter(1000.0f, 0.0f));
+    const auto aboveMax = static_cast<double>(std::nextafter(1e5f, 1e6f));
+    auto scene = ExtremesScene{{belowMin, 1000.0, 1e5, aboveMax}};
+    if (scene.isSoftware()) {
+        QSKIP("Custom materials require a hardware scene graph backend");
+    }
+    QVERIFY2(scene.failure().isEmpty(), qPrintable(scene.failure()));
+    scene.colormap()->setRange(1000.0, 1e5);
+    scene.colormap()->setLogScale(true);
+    scene.colormap()->extremes()->setOver(kOver);
+    scene.colormap()->extremes()->setUnder(kUnder);
+    scene.verifyBars({kUnder, Qt::blue, Qt::red, kOver});
 }
 
 } // namespace QAccelPlot
