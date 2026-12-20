@@ -53,13 +53,17 @@ layout(std140, binding = 0) uniform buf {
     vec4 itemFadeTrailEasing[4];
     vec4 glowColor;         // Glow effect, see glow.glsl
     vec4 glowParams;
-    vec4 invalidColor;      // not premultiplied; alpha -1 while unset, see colormapColorIsSet()
+    vec4 invalidColor;      // not premultiplied; alpha -1 while unset, see extremeColorIsSet()
+    vec4 underColor;        // the same for sources past valueMin
+    vec4 overColor;         // the same for sources past valueMax
+    vec4 underThreshold;    // (high, low, 1 while set, 0), shifted like valueMin; see extremeThresholdIsSet()
+    vec4 overThreshold;     // the same for the over threshold
 } ubuf;
 
 layout(binding = 1) uniform sampler2D dataSampler;
 layout(binding = 2) uniform sampler2D colorMapSampler;
 
-#include "colormap_colors.glsl"
+#include "colormap_extremes.glsl"
 #include "data_texture.glsl"
 #include "math_utils.glsl"
 #include "rect_geometry.glsl"
@@ -85,52 +89,57 @@ bool readBar(int index, out uint startBits, out uint endBits, out uint valueBits
     return isFiniteBits(positionBits) && !isNaNBits(valueBits);
 }
 
-// Bound of an unclamped colormap position, so the middle of two positions stays finite.
-const float kFarColormapPosition = 1.0e30;
-
-// Places the origin-relative float bit pattern `bits` on the colormap, unclamped: 0 at valueMin
-// and 1 at valueMax. Returns false when the colormap cannot map it, as for a non-finite value.
-bool colormapPosition(uint bits, out float position) {
-    position = 0.0;
-    bool logScale = ubuf.valueLogScale > 0.5;
-    float lo = ubuf.valueMin;
-    float hi = ubuf.valueMax;
-    if (!isFiniteBits(bits) || (logScale && (lo <= 0.0 || hi <= 0.0))) {
-        return false;
-    }
-    float value = uintBitsToFloat(bits) + ubuf.valueOrigin;
-    if (logScale) {
-        if (value <= 0.0) {
-            return false;
-        }
-        value = safeLog10(value);
-        lo = safeLog10(lo);
-        hi = safeLog10(hi);
-    }
-    float range = hi - lo;
-    if (abs(range) > 0.0) {
-        position = clamp((value - lo) / range, -kFarColormapPosition, kFarColormapPosition);
-    }
-    return true;
+// Reads the origin-relative float bit pattern `bits` as a color value. Returns false when the
+// colormap cannot map it: a non-finite value, or under log scale one at or below zero.
+bool colorValue(uint bits, out float value) {
+    value = uintBitsToFloat(bits) + ubuf.valueOrigin;
+    return isFiniteBits(bits) && (ubuf.valueLogScale < 0.5 || value > 0.0);
 }
 
-// Places bar `index` on the colormap by its color source, unclamped. A ranged bar's position is
-// the middle of its edges on the colormap. Returns false when the colormap cannot map the source.
-bool barColormapPosition(int index, out float position) {
+// Reads the color value of bar `index` by its color source. A ranged bar's position is the middle
+// of its edges as the colormap places them: geometric under log scale. Returns false when the
+// colormap cannot map the source.
+bool barColorValue(int index, out float value) {
     int stride = ubuf.ranged > 0.5 ? 3 : 2;
     int base = index * stride;
     if (ubuf.colorSource < 1.5) {
-        return colormapPosition(fetchFloatBits(base + stride - 1), position);
+        return colorValue(fetchFloatBits(base + stride - 1), value);
     }
-    if (!colormapPosition(fetchFloatBits(base), position)) {
+    if (!colorValue(fetchFloatBits(base), value)) {
         return false;
     }
     if (ubuf.ranged > 0.5) {
         float end;
-        if (!colormapPosition(fetchFloatBits(base + 1), end)) {
+        if (!colorValue(fetchFloatBits(base + 1), end)) {
             return false;
         }
-        position = 0.5 * (position + end);
+        // Halves and roots first, so the middle of two large edges stays finite.
+        value = ubuf.valueLogScale > 0.5 ? sqrt(value) * sqrt(end) : 0.5 * value + 0.5 * end;
+    }
+    return true;
+}
+
+// Places bar `index` on the colormap: kUnderPosition or kOverPosition when it takes the under or
+// over color, otherwise its ramp position. Returns false when the colormap cannot map the source.
+bool barColormapPosition(int index, out float position) {
+    position = 0.0;
+    float lo = ubuf.valueMin;
+    float hi = ubuf.valueMax;
+    bool logScale = ubuf.valueLogScale > 0.5;
+    float value;
+    if ((logScale && (lo <= 0.0 || hi <= 0.0)) || !barColorValue(index, value)) {
+        return false;
+    }
+    float fromUnderThreshold = (value - ubuf.underThreshold.x) - ubuf.underThreshold.y;
+    float fromOverThreshold = (value - ubuf.overThreshold.x) - ubuf.overThreshold.y;
+    if (colormapExtremePosition(value - lo, value - hi, hi - lo, fromUnderThreshold, fromOverThreshold, position)) {
+        return true;
+    }
+    if (logScale) {
+        float logLo = safeLog10(lo);
+        position = colormapRampPosition(safeLog10(value) - logLo, safeLog10(hi) - logLo);
+    } else {
+        position = colormapRampPosition(value - lo, hi - lo);
     }
     return true;
 }
@@ -143,10 +152,11 @@ vec4 barFillColor(int index) {
     float t;
     if (!barColormapPosition(index, t)) {
         // Unmappable bars keep the rectangle color while the colormap has no invalid color.
-        return colormapColorIsSet(ubuf.invalidColor) ? ubuf.invalidColor : rectFillColor(index, vertexColor);
+        return extremeColorIsSet(ubuf.invalidColor) ? ubuf.invalidColor : rectFillColor(index, vertexColor);
     }
-    // Sources beyond the range take the ramp ends.
-    return textureLod(colorMapSampler, vec2(clamp(t, 0.0, 1.0), 0.5), 0.0);
+    // Sources past the range or a threshold take the under and over colors or the ramp.
+    vec4 rampColor = textureLod(colorMapSampler, vec2(clamp(t, 0.0, 1.0), 0.5), 0.0);
+    return colormapPositionColor(t, rampColor);
 }
 
 void main() {

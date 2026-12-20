@@ -324,7 +324,7 @@ void PointCloudTransitionsTest::removedValuesApplyAtOnce()
 void PointCloudTransitionsTest::unmappableValuesTakeTheInvalidColorAtOnce()
 {
     auto morph = HeldHalfway<MorphTransition>{};
-    scene_.grayscale->setInvalidColor(Qt::blue);
+    scene_.grayscale->extremes()->setInvalidColor(Qt::blue);
     scene_.cloud->setColormap(scene_.grayscale.get());
     const auto nan = std::numeric_limits<double>::quiet_NaN();
     scene_.cloud->setData(std::vector<double>{2.0, 2.0, 2.0, 8.0}, std::vector<double>{1.0, nan}, 2);
@@ -337,7 +337,7 @@ void PointCloudTransitionsTest::unmappableValuesTakeTheInvalidColorAtOnce()
     QTRY_VERIFY(shows({{5.0, 2.0, Qt::blue}, {5.0, 8.0, Qt::white}, {8.0, 2.0, Qt::black}, {8.0, 8.0, Qt::black}}));
 
     // An unset invalid color leaves the uniform color in its place.
-    scene_.grayscale->resetInvalidColor();
+    scene_.grayscale->extremes()->resetInvalidColor();
     QTRY_VERIFY(shows({{5.0, 2.0, Qt::red}, {5.0, 8.0, Qt::white}}));
     scene_.cloud->setUpdateTransition(nullptr);
 }

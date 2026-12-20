@@ -6,4 +6,4 @@
 
 const float kNoValue = 0.0;         // the points have no color values: the uniform color applies
 const float kMappableValue = 1.0;   // the value takes its color from the ramp
-const float kUnmappableValue = 2.0; // the colormap cannot map the value, see colormapColorIsSet()
+const float kUnmappableValue = 2.0; // the colormap cannot map the value, see extremeColorIsSet()

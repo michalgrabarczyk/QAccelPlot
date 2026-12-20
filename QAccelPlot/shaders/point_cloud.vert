@@ -6,7 +6,7 @@
 #extension GL_GOOGLE_include_directive : require
 
 layout(location = 0) out vec2 v_uv;        // +-1 is markerSize; the quad extends further with antialiasing
-layout(location = 1) out float v_colorT;   // normalized colormap coordinate
+layout(location = 1) out float v_colorT;   // ramp position, or kUnderPosition or kOverPosition, see colormapExtremePosition()
 layout(location = 2) out float v_valueKind; // see kNoValue, kMappableValue, kUnmappableValue
 layout(location = 3) out float v_itemOpacity;
 layout(location = 4) out float v_hovered;  // 1.0 for the hovered point
@@ -39,12 +39,17 @@ layout(std140, binding = 0) uniform buf {
     vec4 glowColor;         // Glow effect, see glow.glsl
     vec4 glowParams;
     vec4  hoverColor;          // 736-751
-    vec4  invalidColor;        // 752-767: not premultiplied; alpha -1 while unset, see colormapColorIsSet()
-    float hoveredIndex;        // 768-771: -1 for none
+    vec4  invalidColor;        // 752-767: not premultiplied; alpha -1 while unset, see extremeColorIsSet()
+    vec4  underColor;          // 768-783: the same for values past valueMin
+    vec4  overColor;           // 784-799: the same for values past valueMax
+    vec4  underThreshold;      // 800-815: split-precision (high, low, 1 while set, 0), see extremeThresholdIsSet()
+    vec4  overThreshold;       // 816-831: the same for the over threshold
+    float hoveredIndex;        // 832-835: -1 for none
 } ubuf;
 
 layout(binding = 1) uniform sampler2D dataSampler;
 
+#include "colormap_extremes.glsl"
 #include "data_texture.glsl"
 #include "math_utils.glsl"
 #include "split_precision.glsl"
@@ -81,7 +86,7 @@ void main() {
         if (mappable) {
             vec2 value = vec2(uintBitsToFloat(valueBits), ubuf.splitValues != 0 ? fetchFloat(marker.base + 3) : 0.0);
             if (ubuf.valueLogScale > 0.5) {
-                mappable = splitPrecisionLogPosition(value, ubuf.valueMin, ubuf.valueMax, v_colorT);
+                mappable = splitPrecisionLogPosition(value, ubuf.valueMin, ubuf.valueMax, ubuf.splitPrecisionOne, v_colorT);
             } else {
                 v_colorT = splitPrecisionPosition(value, ubuf.valueMin, ubuf.valueMax, ubuf.splitPrecisionOne);
             }

@@ -5,7 +5,7 @@
 #include "QAccelPlot/series/DataPointStore.hpp"
 
 #include "QAccelPlot/MathUtils.hpp"
-#include "QAccelPlot/series/internal/SplitPrecision.hpp"
+#include "QAccelPlot/internal/SplitPrecision.hpp"
 
 #include <algorithm>
 #include <array>

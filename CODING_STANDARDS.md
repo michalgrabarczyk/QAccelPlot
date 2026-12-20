@@ -38,6 +38,8 @@ README, CHANGELOG, and example descriptions.
 - Keep `\brief` descriptions to one sentence. Add details only when they
   convey behavior, units, ranges, threading, or ownership that the signature
   does not.
+- Don't refer to other plotting libraries, not even to explain a feature by
+  the name it has there.
 - Document only what exists. Don't describe planned features or speculate
   about future behavior.
 - When updating docs, edit the existing text rather than appending new

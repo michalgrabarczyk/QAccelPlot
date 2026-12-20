@@ -24,8 +24,8 @@ namespace {
 constexpr auto kNaN = std::numeric_limits<qreal>::quiet_NaN();
 constexpr auto kStopTrackerName = "_qaccelplot_stopTracker";
 
-// 32 control points sampled at even spacing from the matplotlib ramps of the same name. Linear
-// interpolation between them stays within about one CIELAB unit of the originals.
+// 32 control points sampled at even spacing from the reference ramps of the same name. Linear
+// interpolation between them stays within about one CIELAB unit of the references.
 using RampSamples = std::vector<const char*>;
 
 const RampSamples& rampFor(const Colormap::Preset preset)
@@ -93,8 +93,14 @@ Colormap::Colormap(QObject* parent)
     : QObject(parent)
     , min_(kNaN)
     , max_(kNaN)
+    , extremes_(new ColormapExtremes(this))
 {
     rebuildStops();
+    connect(extremes_, &ColormapExtremes::overColorChanged, this, &Colormap::colormapChanged);
+    connect(extremes_, &ColormapExtremes::overThresholdChanged, this, &Colormap::colormapChanged);
+    connect(extremes_, &ColormapExtremes::underColorChanged, this, &Colormap::colormapChanged);
+    connect(extremes_, &ColormapExtremes::underThresholdChanged, this, &Colormap::colormapChanged);
+    connect(extremes_, &ColormapExtremes::invalidColorChanged, this, &Colormap::colormapChanged);
 }
 
 Colormap::Preset Colormap::preset() const
@@ -217,24 +223,9 @@ void Colormap::setLogScale(const bool on)
     emit colormapChanged();
 }
 
-QColor Colormap::invalidColor() const
+ColormapExtremes* Colormap::extremes() const
 {
-    return invalidColor_;
-}
-
-void Colormap::setInvalidColor(const QColor& color)
-{
-    const auto unset = !color.isValid();
-    if (unset ? !invalidColor_.isValid() : invalidColor_ == color) {
-        return;
-    }
-    invalidColor_ = unset ? QColor{} : color;
-    emit colormapChanged();
-}
-
-void Colormap::resetInvalidColor()
-{
-    setInvalidColor(QColor{});
+    return extremes_;
 }
 
 const std::vector<GradientStopData>& Colormap::resolvedStops() const

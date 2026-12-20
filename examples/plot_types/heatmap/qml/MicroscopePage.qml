@@ -3,18 +3,50 @@
 // SPDX-License-Identifier: MIT
 //
 import QtQuick
+import QtQuick.Controls
+import QtQuick.Layouts
 import QAccelPlot as QAccelPlot
 
-Item {
+ColumnLayout {
     id: root
 
     required property var colorPalette
     required property int preset
     required property bool reversed
+    required property bool showExtremes
+
+    // Heights below the floor or above the saturation level count as clipped while showExtremes is on.
+    readonly property real detectorFloor: 1
+    readonly property real saturationLevel: 17
+    readonly property color failedColor: "magenta"
+    readonly property color belowFloorColor: "blue"
+    readonly property color saturatedColor: "red"
+
+    spacing: 6
+
+    // A swatch and a caption for a color that the color bar does not show.
+    component ColorKey: RowLayout {
+        property alias color: swatch.color
+        property alias text: caption.text
+
+        spacing: 6
+
+        Rectangle {
+            id: swatch
+            implicitWidth: 12
+            implicitHeight: 12
+            border.color: root.colorPalette.plotBorder
+        }
+        Label {
+            id: caption
+            color: root.colorPalette.textSecondary
+        }
+    }
 
     QAccelPlot.Plot {
         id: scanPlot
-        anchors.fill: parent
+        Layout.fillWidth: true
+        Layout.fillHeight: true
         border.color: colorPalette.plotBorder
         border.width: 2
         legendVisible: false
@@ -56,8 +88,17 @@ Item {
                 reversed: root.reversed
                 min: 0
                 max: 20
-                // Failed pixels are NaN: show them in magenta, not as holes in the scan.
-                invalidColor: "magenta"
+                extremes {
+                    // The extreme colors mark the pixels below the detector floor blue and
+                    // those above the saturation level red, as the microscopy HiLo table does. The
+                    // thresholds don't move the range, so the color bar still pans and zooms it.
+                    underColor: root.showExtremes ? root.belowFloorColor : undefined
+                    underThreshold: root.showExtremes ? root.detectorFloor : undefined
+                    overColor: root.showExtremes ? root.saturatedColor : undefined
+                    overThreshold: root.showExtremes ? root.saturationLevel : undefined
+                    // Failed pixels are NaN: show them in magenta, not as holes in the scan.
+                    invalidColor: root.failedColor
+                }
             }
         }
 
@@ -75,6 +116,26 @@ Item {
             enabled: !colorBar.barHovered
 
             QAccelPlot.InspectionTooltip {}
+        }
+    }
+
+    RowLayout {
+        spacing: 16
+        Layout.alignment: Qt.AlignHCenter
+
+        ColorKey {
+            color: root.failedColor
+            text: "Failed pixel (NaN): the probe lost the surface"
+        }
+        ColorKey {
+            visible: root.showExtremes
+            color: root.belowFloorColor
+            text: "Below the " + root.detectorFloor + " nm detector floor"
+        }
+        ColorKey {
+            visible: root.showExtremes
+            color: root.saturatedColor
+            text: "Saturated above " + root.saturationLevel + " nm"
         }
     }
 }

@@ -4,6 +4,7 @@
 //
 #pragma once
 
+#include "QAccelPlot/effects/ColormapExtremes.hpp"
 #include "QAccelPlot/effects/GradientColorTypes.hpp"
 
 #include <QColor>
@@ -59,23 +60,18 @@ class Colormap : public QObject, public QQmlParserStatus {
     ///
     /// Values at or below zero are unmapped. A \c ColorBar showing the colormap gets decade ticks.
     Q_PROPERTY(bool logScale READ logScale WRITE setLogScale NOTIFY colormapChanged)
-    /// \brief Color of every color value the colormap cannot map: non-finite values, and values at
-    /// or below zero under \c logScale. Unset by default: each series keeps its own fallback.
+    /// \brief Colors that override the ramp: \c overColor for color values past \c max or
+    /// \c overThreshold, \c underColor for those past \c min or \c underThreshold, and
+    /// \c invalidColor for those the colormap cannot map.
     ///
-    /// While unset, a \c HeatmapSeries leaves such cells transparent, a \c PointCloud draws such
-    /// points in its \c color, and a \c BarSeries keeps \c color or the bar's category color. Once
-    /// set, every series using the colormap draws such values in this color; a translucent color
-    /// blends over what lies underneath. Values outside \c min and \c max still take the color at
-    /// the nearer end of the ramp, and unmappable values still do not count toward an unset bound.
-    ///
-    /// Reads an invalid color while unset; assign \c undefined to unset it.
-    Q_PROPERTY(QColor invalidColor READ invalidColor WRITE setInvalidColor RESET resetInvalidColor NOTIFY colormapChanged)
+    /// Each member is unset by default. See \c ColormapExtremes for which value takes which color.
+    Q_PROPERTY(ColormapExtremes* extremes READ extremes CONSTANT)
 
 public:
     /// \brief Built-in color ramps.
     ///
-    /// The perceptually uniform ramps are sampled from the matplotlib originals. Prefer them over
-    /// \c Rainbow, whose uneven lightness invents boundaries that are not in the data.
+    /// Prefer the perceptually uniform ramps over \c Rainbow, whose uneven lightness invents
+    /// boundaries that are not in the data.
     enum class Preset {
         Viridis,   ///< \brief Perceptually uniform, dark blue to yellow.
         Plasma,    ///< \brief Perceptually uniform, dark blue to yellow through magenta.
@@ -124,12 +120,8 @@ public:
     /// \brief Sets log-scale placement to \a on.
     void setLogScale(bool on);
 
-    /// \brief Returns the color of unmappable values, or an invalid color while unset.
-    QColor invalidColor() const;
-    /// \brief Sets the color of unmappable values to \a color. An invalid color unsets it.
-    void setInvalidColor(const QColor& color);
-    /// \brief Unsets the color of unmappable values, so each series uses its own fallback again.
-    void resetInvalidColor();
+    /// \brief Returns the colors that override the ramp and their thresholds, owned by this colormap.
+    ColormapExtremes* extremes() const;
 
     /// \brief Returns the resolved ramp stops, in position order and covering [0, 1].
     ///
@@ -137,7 +129,7 @@ public:
     const std::vector<GradientStopData>& resolvedStops() const;
 
 signals:
-    /// \brief Emitted when the ramp, its bounds, \c logScale, or \c invalidColor changes.
+    /// \brief Emitted when the ramp, its bounds, \c logScale, or a member of \c extremes changes.
     void colormapChanged();
 
 protected:
@@ -170,7 +162,7 @@ private:
     qreal min_;
     qreal max_;
     bool logScale_{false};
-    QColor invalidColor_;
+    ColormapExtremes* extremes_;
 };
 
 } // namespace QAccelPlot

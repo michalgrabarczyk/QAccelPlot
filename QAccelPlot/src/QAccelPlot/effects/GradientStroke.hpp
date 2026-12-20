@@ -34,8 +34,8 @@ class GradientStroke : public SeriesEffect {
     Q_PROPERTY(QObject* gradient READ gradient WRITE setGradient NOTIFY gradientChanged)
     /// \brief Colormap supplying the color stops. Overrides \c gradient when set.
     ///
-    /// Only the ramp is used. \c Colormap::min, \c Colormap::max, and \c Colormap::logScale are ignored;
-    /// \c valueMin and \c valueMax place the ramp instead.
+    /// Only the ramp is used. \c Colormap::min, \c Colormap::max, \c Colormap::logScale, and
+    /// \c Colormap::extremes are ignored; \c valueMin and \c valueMax place the ramp instead.
     Q_PROPERTY(Colormap* colormap READ colormap WRITE setColormap NOTIFY colormapChanged)
     /// \brief Data value at gradient position 0. Unset by default: the smallest value of each series
     /// along \c direction, or of its axis data range when the series has no valid data point.
