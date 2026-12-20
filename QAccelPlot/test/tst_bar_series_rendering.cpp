@@ -432,6 +432,7 @@ private slots:
     void resetOverColorRestoresClamping();
     void hoverColorWinsOverOverColor();
     void logScaleComparesValuesBeforeTheLogarithm();
+    void doubleValuesPastTheBoundsInsideAWideSpread();
 };
 
 void BarSeriesRenderingTest::verticalBarsSpanFromBaselineToValue()
@@ -1047,6 +1048,21 @@ void BarSeriesRenderingTest::logScaleComparesValuesBeforeTheLogarithm()
     scene.colormap()->extremes()->setOver(kOver);
     scene.colormap()->extremes()->setUnder(kUnder);
     scene.verifyBars({kUnder, Qt::blue, Qt::red, kOver});
+}
+
+void BarSeriesRenderingTest::doubleValuesPastTheBoundsInsideAWideSpread()
+{
+    // Bars spread over 0..1e6 + 1.25, under the range 1e6..1e6 + 1. The second and fourth bars lie
+    // 0.25 past the bounds, a few float steps at 1e6: bars upload floats relative to the first bar.
+    auto scene = ExtremesScene{{0.0, 1e6 - 0.25, 1e6 + 1.0, 1e6 + 1.25}};
+    if (scene.isSoftware()) {
+        QSKIP("Custom materials require a hardware scene graph backend");
+    }
+    QVERIFY2(scene.failure().isEmpty(), qPrintable(scene.failure()));
+    scene.colormap()->setRange(1e6, 1e6 + 1.0);
+    scene.colormap()->extremes()->setOver(kOver);
+    scene.colormap()->extremes()->setUnder(kUnder);
+    scene.verifyBars({kUnder, kUnder, Qt::red, kOver});
 }
 
 } // namespace QAccelPlot

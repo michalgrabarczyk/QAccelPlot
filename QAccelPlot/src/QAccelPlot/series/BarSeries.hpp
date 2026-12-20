@@ -67,6 +67,9 @@ class BarMaterial;
 /// such as an infinite one or a non-positive one under \c Colormap::logScale, takes the colormap's
 /// \c ColormapExtremes::invalid color, and keeps \c color or its category color while it is unset.
 /// Such a bar does not count toward an unset bound of the value range.
+/// Sources reach the colormap as the origin-relative floats the bars upload, so a source closer to
+/// a bound than their float spacing, such as 1e-4 past a bound near 1e6 in data that starts at 0,
+/// may take the ramp color.
 /// Bars can be histogram bins colored by their bin, with a \c ColorBar or the position axis as the
 /// key:
 ///
