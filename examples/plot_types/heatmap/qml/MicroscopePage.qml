@@ -15,7 +15,7 @@ ColumnLayout {
     required property bool reversed
     required property bool highlightClipping
 
-    // Heights past these levels count as clipped while highlightClipping is on.
+    // Heights below the floor or above the saturation level count as clipped while highlightClipping is on.
     readonly property real detectorFloor: 1
     readonly property real saturationLevel: 17
     readonly property color failedColor: "magenta"
@@ -86,13 +86,16 @@ ColumnLayout {
             colormap: QAccelPlot.Colormap {
                 preset: root.preset
                 reversed: root.reversed
-                // Highlighting clipping fixes the range at the detector floor and saturation level
-                // and colors the pixels past them blue and red, as the microscopy HiLo table does.
-                min: root.highlightClipping ? root.detectorFloor : 0
-                max: root.highlightClipping ? root.saturationLevel : 20
+                min: 0
+                max: 20
                 extremes {
+                    // Highlighting clipping colors the pixels below the detector floor blue and
+                    // those above the saturation level red, as the microscopy HiLo table does. The
+                    // thresholds don't move the range, so the color bar still pans and zooms it.
                     underColor: root.highlightClipping ? root.belowFloorColor : undefined
+                    underThreshold: root.highlightClipping ? root.detectorFloor : undefined
                     overColor: root.highlightClipping ? root.saturatedColor : undefined
+                    overThreshold: root.highlightClipping ? root.saturationLevel : undefined
                     // Failed pixels are NaN: show them in magenta, not as holes in the scan.
                     invalidColor: root.failedColor
                 }
