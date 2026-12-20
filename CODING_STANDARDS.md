@@ -62,3 +62,6 @@ Each example describes itself with `ExampleHeader`:
   when a bullet applies to one tab only. Leave out default pan, zoom, and reset
   unless they behave differently; leave out the list when there is nothing
   else to do.
+
+When an example's default look changes, regenerate its gallery image:
+`py scripts/update-gallery-images.py build <example> --qt-dir <Qt kit>`.
