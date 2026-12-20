@@ -1,6 +1,6 @@
 # Candle width is a fraction of the candle spacing
 
-`CandlestickSeries.candleWidth` is a fraction of `spacing`, not a width in data units like `BarSeries.barWidth`. `spacing` defaults to the smallest positive gap between consecutive x values, can be pinned in x data units, and goes back to automatic when assigned `undefined` (QML `RESET`); reading it returns the spacing in effect. Financial x values are usually epoch timestamps, so a width in data units would have no sensible default and would change with every timeframe and time unit. Highcharts (`pointRange`) and Plotly also derive candle width from the closest x distance.
+`CandlestickSeries.candleWidth` is a fraction of `spacing`, not a width in data units like `BarSeries.barWidth`. `spacing` defaults to the smallest positive gap between consecutive x values, can be pinned in x data units, and goes back to automatic when assigned `undefined` (QML `RESET`); reading it returns the spacing in effect. Financial x values are usually epoch timestamps, so a width in data units would have no sensible default and would change with every timeframe and time unit.
 
 ## Considered Options
 
