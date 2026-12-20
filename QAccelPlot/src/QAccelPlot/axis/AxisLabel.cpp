@@ -15,7 +15,12 @@ constexpr auto kDefaultAxisLabelPadding = qreal{30.0};
 }
 
 AxisLabel::AxisLabel(QObject* parent)
-    : TextLabel({}, kDefaultAxisLabelPadding, parent)
+    : AxisLabel({}, kDefaultAxisLabelPadding, parent)
+{
+}
+
+AxisLabel::AxisLabel(const QColor& color, const qreal padding, QObject* parent)
+    : TextLabel(color, padding, parent)
 {
 }
 
