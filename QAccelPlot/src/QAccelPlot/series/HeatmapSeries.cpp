@@ -8,6 +8,7 @@
 #include "QAccelPlot/QAccelPlotLogging.hpp"
 #include "QAccelPlot/axis/Axis.hpp"
 #include "QAccelPlot/axis/AxisMapping.hpp"
+#include "QAccelPlot/inspection/HeatmapCellSelection.hpp"
 #include "QAccelPlot/internal/MaxTextureSize.hpp"
 #include "QAccelPlot/internal/SplitPrecision.hpp"
 #include "QAccelPlot/materials/HeatmapMaterial.hpp"
@@ -280,7 +281,9 @@ QSGNode* HeatmapSeries::updatePaintNode(QSGNode* oldNode, [[maybe_unused]] Updat
     if (setQuad(node->geometry(), plotArea.size(), !oldNode)) {
         node->markDirty(QSGNode::DirtyGeometry);
     }
-    updateMaterial(*static_cast<HeatmapMaterial*>(node->material()), window, !oldNode);
+    auto& material = *static_cast<HeatmapMaterial*>(node->material());
+    updateMaterial(material, window, !oldNode);
+    updateSelection(material, window, !oldNode);
     node->markDirty(QSGNode::DirtyMaterial);
     return node;
 }
@@ -589,6 +592,30 @@ void HeatmapSeries::updateMaterial(HeatmapMaterial& material, QQuickWindow* wind
     material.extremes = Internal::colormapExtremeSettings(colormap());
     material.columns = columns_;
     material.rows = rows_;
+}
+
+void HeatmapSeries::updateSelection(HeatmapMaterial& material, QQuickWindow* window, const bool newNode)
+{
+    const auto* mask = cellSelection_ ? &cellSelection_->mask() : nullptr;
+    const auto hasSelection = mask && !mask->empty() && mask->size() == static_cast<std::size_t>(cellCount());
+    if (uploadedSelectionRevision_ != selectionRevision_ || newNode) {
+        if (hasSelection) {
+            material.selection.uploadBytes(window, mask->data(), cellCount());
+        } else if (!material.selection.texture()) {
+            // The shader samples the mask even while nothing is selected, so it needs a texture bound.
+            const auto unselected = std::uint8_t{0};
+            material.selection.uploadBytes(window, &unselected, 1);
+        }
+        uploadedSelectionRevision_ = selectionRevision_;
+    }
+    material.hasSelection = hasSelection;
+    material.selectionFillColor = cellSelection_ ? cellSelection_->fillColor() : QColor{};
+}
+
+void HeatmapSeries::cellSelectionChanged()
+{
+    ++selectionRevision_;
+    update();
 }
 
 } // namespace QAccelPlot

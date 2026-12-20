@@ -5,6 +5,7 @@
 #include "QAccelPlot/PlotView.hpp"
 #include "QAccelPlot/axis/Axis.hpp"
 #include "QAccelPlot/effects/Colormap.hpp"
+#include "QAccelPlot/inspection/HeatmapCellSelection.hpp"
 #include "QAccelPlot/series/HeatmapSeries.hpp"
 
 #include <QGuiApplication>
@@ -256,6 +257,11 @@ private slots:
     void logNormMapsDoubleValues();
     void oversizedDoubleGridDrawsNothing();
     void qmlReadsCellRecords();
+    void selectedCellsTakeTheFillColor();
+    void translucentFillBlendsOverTheCell();
+    void fillCoversSelectedInvalidCells();
+    void fillColorChangesRedraw();
+    void emptyOrDetachedSelectionDrawsLikeNone();
 
 private:
     std::unique_ptr<SceneWindow> scene_;
@@ -1047,6 +1053,80 @@ void HeatmapSeriesRenderingTest::qmlReadsCellRecords()
         qmlContext(heatmap), heatmap, QStringLiteral("inspection.recordAtPosition(Qt.point(%1, %2)).fields.value").arg(position.x()).arg(position.y())};
     QCOMPARE(expression.evaluate().toDouble(), 2.0);
     QVERIFY(!expression.hasError());
+}
+
+void HeatmapSeriesRenderingTest::selectedCellsTakeTheFillColor()
+{
+    auto selection = HeatmapCellSelection{};
+    selection.setFillColor(Qt::green);
+    selection.setSeries(scene_->heatmap());
+    selection.select(0, 0);
+    const auto image = scene_->grab();
+    QVERIFY(isColor(image.pixelColor(scene_->pixel(3.5, 3.5)), Qt::green));
+    QVERIFY(isColor(image.pixelColor(scene_->pixel(6.5, 3.5)), Qt::blue));
+    QVERIFY(isColor(image.pixelColor(scene_->pixel(6.5, 6.5)), Qt::blue));
+    QVERIFY(isColor(image.pixelColor(scene_->pixel(3.5, 6.5)), Qt::black));
+    QVERIFY(isColor(image.pixelColor(scene_->pixel(1.0, 1.0)), Qt::black));
+}
+
+void HeatmapSeriesRenderingTest::translucentFillBlendsOverTheCell()
+{
+    auto selection = HeatmapCellSelection{};
+    selection.setFillColor(QColor{255, 255, 255, 128});
+    selection.setSeries(scene_->heatmap());
+    selection.select(0, 1);
+    const auto image = scene_->grab();
+    // Half white over the blue cell.
+    QVERIFY(isColor(image.pixelColor(scene_->pixel(6.5, 3.5)), QColor{128, 128, 255}, 30));
+    QVERIFY(isColor(image.pixelColor(scene_->pixel(3.5, 3.5)), Qt::red));
+}
+
+void HeatmapSeriesRenderingTest::fillCoversSelectedInvalidCells()
+{
+    auto selection = HeatmapCellSelection{};
+    selection.setFillColor(QColor{0, 255, 0, 128});
+    selection.setSeries(scene_->heatmap());
+    selection.select(1, 0);
+    const auto image = scene_->grab();
+    // Half green over the black plot area behind the transparent NaN cell.
+    QVERIFY(isColor(image.pixelColor(scene_->pixel(3.5, 6.5)), QColor{0, 128, 0}, 30));
+}
+
+void HeatmapSeriesRenderingTest::fillColorChangesRedraw()
+{
+    auto selection = HeatmapCellSelection{};
+    selection.setFillColor(Qt::green);
+    selection.setSeries(scene_->heatmap());
+    selection.select(0, 0);
+    QVERIFY(isColor(scene_->grab().pixelColor(scene_->pixel(3.5, 3.5)), Qt::green));
+
+    selection.setFillColor(Qt::yellow);
+    QVERIFY(isColor(scene_->grab().pixelColor(scene_->pixel(3.5, 3.5)), Qt::yellow));
+
+    selection.deselect(0, 0);
+    selection.select(1, 1);
+    const auto image = scene_->grab();
+    QVERIFY(isColor(image.pixelColor(scene_->pixel(3.5, 3.5)), Qt::red));
+    QVERIFY(isColor(image.pixelColor(scene_->pixel(6.5, 6.5)), Qt::yellow));
+}
+
+void HeatmapSeriesRenderingTest::emptyOrDetachedSelectionDrawsLikeNone()
+{
+    const auto reference = scene_->grab();
+    auto selection = HeatmapCellSelection{};
+    selection.setFillColor(Qt::green);
+    selection.setSeries(scene_->heatmap());
+    QCOMPARE(scene_->grab(), reference);
+
+    selection.selectBlock(0, 0, 1, 1);
+    QVERIFY(scene_->grab() != reference);
+    selection.clearSelection();
+    QCOMPARE(scene_->grab(), reference);
+
+    selection.selectBlock(0, 0, 1, 1);
+    QVERIFY(scene_->grab() != reference);
+    selection.setSeries(nullptr);
+    QCOMPARE(scene_->grab(), reference);
 }
 
 } // namespace QAccelPlot

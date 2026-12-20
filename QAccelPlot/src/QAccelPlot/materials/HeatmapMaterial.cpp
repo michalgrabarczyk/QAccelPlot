@@ -33,9 +33,15 @@ struct HeatmapUbo {
     int rowMapping;                                  // 132–135
     Internal::SplitPrecisionUniforms splitPrecision; // 136–143
     Internal::ColormapExtremeUniforms extremes;      // 144–223
+    float selectionFillColor[4];                     // 224–239
+    int hasSelection;                                // 240–243
 };
 
-static_assert(sizeof(HeatmapUbo) == 224);
+static_assert(sizeof(HeatmapUbo) == 244);
+
+constexpr auto kValuesBinding = 1;
+constexpr auto kColorMapBinding = 2;
+constexpr auto kSelectionBinding = 3;
 
 template <typename T> int compareValues(const T left, const T right)
 {
@@ -49,6 +55,23 @@ qint64 textureKey(const DataTexture& texture)
 {
     const auto* sampled = texture.texture();
     return sampled ? sampled->comparisonKey() : qint64{};
+}
+
+// Commits the pending upload of \a data and binds it; leaves \a texture unchanged before the first upload.
+void commitDataTexture(QSGMaterialShader::RenderState& state, QSGTexture** texture, const DataTexture& data)
+{
+    auto* sampled = data.texture();
+    if (!sampled) {
+        return;
+    }
+    auto* rhi = state.rhi();
+    auto* resourceUpdateBatch = state.resourceUpdateBatch();
+    if (!rhi || !resourceUpdateBatch) {
+        *texture = nullptr;
+        return;
+    }
+    sampled->commitTextureOperations(rhi, resourceUpdateBatch);
+    *texture = sampled;
 }
 
 class HeatmapShader : public QSGMaterialShader {
@@ -86,6 +109,11 @@ public:
         ubo.rowMapping = material->rowMapping;
         ubo.splitPrecision = Internal::splitPrecisionUniforms(material->splitValues);
         ubo.extremes = Internal::colormapExtremeUniforms(material->extremes);
+        ubo.selectionFillColor[0] = material->selectionFillColor.redF();
+        ubo.selectionFillColor[1] = material->selectionFillColor.greenF();
+        ubo.selectionFillColor[2] = material->selectionFillColor.blueF();
+        ubo.selectionFillColor[3] = material->selectionFillColor.alphaF();
+        ubo.hasSelection = material->hasSelection ? 1 : 0;
         std::memcpy(buffer->data(), &ubo, sizeof(ubo));
         return true;
     }
@@ -94,10 +122,12 @@ public:
         RenderState& state, const int binding, QSGTexture** texture, QSGMaterial* newMaterial, [[maybe_unused]] QSGMaterial* oldMaterial) override
     {
         auto* material = static_cast<HeatmapMaterial*>(newMaterial);
-        if (binding == 1) {
+        if (binding == kValuesBinding) {
             DataTextureMaterial::commitTexture(state, binding, texture, &material->values);
-        } else if (binding == 2) {
+        } else if (binding == kColorMapBinding) {
             material->colorMap.commit(state, texture);
+        } else if (binding == kSelectionBinding) {
+            commitDataTexture(state, texture, material->selection);
         }
     }
 };
@@ -143,9 +173,12 @@ int HeatmapMaterial::compare(const QSGMaterial* other) const
         compareValues(columnMapping, material->columnMapping),
         compareValues(rowMapping, material->rowMapping),
         compareValues(splitValues, material->splitValues),
+        compareValues(hasSelection, material->hasSelection),
+        compareValues(selectionFillColor.rgba64(), material->selectionFillColor.rgba64()),
         Internal::compareColormapExtremeSettings(extremes, material->extremes),
         compareValues(textureKey(values), textureKey(material->values)),
         compareValues(colorMap.comparisonKey(), material->colorMap.comparisonKey()),
+        compareValues(textureKey(selection), textureKey(material->selection)),
     };
     for (const auto result : fields) {
         if (result != 0) {

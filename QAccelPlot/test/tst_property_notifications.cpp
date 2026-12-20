@@ -17,6 +17,7 @@
 #include "QAccelPlot/formatters/DateTimeTickLabelFormatter.hpp"
 #include "QAccelPlot/formatters/TextTickLabelFormatter.hpp"
 #include "QAccelPlot/grid/Grid.hpp"
+#include "QAccelPlot/inspection/HeatmapCellSelection.hpp"
 #include "QAccelPlot/series/BandSeries.hpp"
 #include "QAccelPlot/series/BarSeries.hpp"
 #include "QAccelPlot/series/CandlestickSeries.hpp"
@@ -68,6 +69,7 @@ const std::map<QString, Factory>& factories()
         {QStringLiteral("GradientFill"), make<GradientFill>()},
         {QStringLiteral("GradientStroke"), make<GradientStroke>()},
         {QStringLiteral("Grid"), make<Grid>()},
+        {QStringLiteral("HeatmapCellSelection"), make<HeatmapCellSelection>()},
         {QStringLiteral("LineCurve"), make<LineCurve>()},
         {QStringLiteral("MorphTransition"), make<MorphTransition>()},
         {QStringLiteral("PlotView"), make<PlotView>()},
@@ -142,6 +144,8 @@ void PropertyNotificationsTest::writeNotifiesOnceAndRoundTrips_data()
     row("ColormapExtremes", "invalidColor", QColor{Qt::magenta});
     row("ColormapExtremes", "overThreshold", 17.0);
     row("ColormapExtremes", "underThreshold", 1.0);
+
+    row("HeatmapCellSelection", "fillColor", QColor{Qt::green});
 
     row("DataAnchor", "dataX1", 1.5);
     row("DataAnchor", "dataY1", 2.5);

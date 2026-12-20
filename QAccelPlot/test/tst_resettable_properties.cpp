@@ -15,6 +15,7 @@
 #include "QAccelPlot/effects/GradientStroke.hpp"
 #include "QAccelPlot/export/PlotExporter.hpp"
 #include "QAccelPlot/formatters/TextTickLabelFormatter.hpp"
+#include "QAccelPlot/inspection/HeatmapCellSelection.hpp"
 #include "QAccelPlot/inspection/SelectionTool.hpp"
 #include "QAccelPlot/series/BandSeries.hpp"
 #include "QAccelPlot/series/BarSeries.hpp"
@@ -66,6 +67,7 @@ const std::map<QString, Factory>& factories()
         {QStringLiteral("GradientFill"), make<GradientFill>()},
         {QStringLiteral("GradientStroke"), make<GradientStroke>()},
         {QStringLiteral("GrowTransition"), make<GrowTransition>()},
+        {QStringLiteral("HeatmapCellSelection"), make<HeatmapCellSelection>()},
         {QStringLiteral("HeatmapSeries"), make<HeatmapSeries>()},
         {QStringLiteral("LineCurve"), make<LineCurve>()},
         {QStringLiteral("PointCloud"), make<PointCloud>()},
@@ -138,6 +140,7 @@ void ResettablePropertiesTest::resetRestoresTheDefault_data()
     row("GradientStroke", "valueMin", -2.0);
     row("GradientStroke", "valueMax", 8.0);
     row("GrowTransition", "baseline", 3.0);
+    row("HeatmapCellSelection", "fillColor", QColor{Qt::red});
     row("HeatmapSeries", "xMin", -1.0);
     row("HeatmapSeries", "xMax", 4.0);
     row("HeatmapSeries", "yMin", -1.0);

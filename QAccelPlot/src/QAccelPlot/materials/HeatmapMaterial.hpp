@@ -20,6 +20,7 @@ namespace QAccelPlot {
 /// \c columnMapping and \c rowMapping select from \c Internal::HeatmapShaderMapping::Mode. The
 /// fragment shader reads the cell value from \c values and looks up its color in \c colorMap, or
 /// takes a color of \c extremes when the colormap cannot map the value or it lies past the range or a threshold.
+/// While \c hasSelection is true, it mixes \c selectionFillColor over the cells that \c selection marks.
 class HeatmapMaterial : public QSGMaterial {
 public:
     /// \brief Constructs a HeatmapMaterial with blending enabled and batching disabled.
@@ -44,9 +45,12 @@ public:
     int columnMapping{0};                       ///< \brief \c Internal::HeatmapShaderMapping::Mode along X.
     int rowMapping{0};                          ///< \brief \c Internal::HeatmapShaderMapping::Mode along Y.
     bool splitValues{false};                    ///< \brief True when \c values holds split-precision pairs, false for one float per cell.
+    bool hasSelection{false};                   ///< \brief True when \c selection marks at least one cell; false skips the selection style.
+    QColor selectionFillColor;                  ///< \brief Color mixed over the selected cells.
     Internal::ColormapExtremeSettings extremes; ///< \brief Colormap extremes; an unset invalid color leaves unmappable cells transparent.
     DataTexture values;                         ///< \brief Cell values, row by row, sampled at binding 1; a high and a low texel per cell when \c splitValues.
     GradientTexture colorMap;                   ///< \brief Colormap lookup texture sampled at binding 2.
+    DataTexture selection;                      ///< \brief Selection mask sampled at binding 3: one byte per cell, row by row, nonzero where selected.
 };
 
 } // namespace QAccelPlot

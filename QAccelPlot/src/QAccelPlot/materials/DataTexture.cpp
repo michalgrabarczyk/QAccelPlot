@@ -23,16 +23,38 @@ DataTexture::DataTexture(std::unique_ptr<QSGTexture> texture)
 
 void DataTexture::upload(QQuickWindow* window, const float* data, const int floatCount)
 {
-    if (!window || floatCount <= 0) {
+    if (floatCount <= 0) {
+        return;
+    }
+    uploadTexels(window, data, static_cast<std::size_t>(floatCount) * sizeof(float));
+}
+
+void DataTexture::uploadBytes(QQuickWindow* window, const std::uint8_t* data, const int byteCount)
+{
+    if (byteCount <= 0) {
+        return;
+    }
+    uploadTexels(window, data, static_cast<std::size_t>(byteCount));
+}
+
+QSGTexture* DataTexture::texture() const
+{
+    return texture_.get();
+}
+
+void DataTexture::uploadTexels(QQuickWindow* window, const void* data, const std::size_t byteCount)
+{
+    if (!window) {
         return;
     }
 
+    const auto texelCount = static_cast<int>((byteCount + sizeof(float) - 1) / sizeof(float));
     const auto maxSize = Internal::maxTextureSize(window);
     const auto texWidth = Internal::dataTextureWidth(maxSize);
-    const auto texHeight = Internal::dataTextureHeight(floatCount, texWidth);
+    const auto texHeight = Internal::dataTextureHeight(texelCount, texWidth);
     if (texHeight > maxSize && !warnedAboutTextureSize_) {
         warnedAboutTextureSize_ = true;
-        qCWarning(lcQAccelPlot) << "DataTexture: data texture height" << texHeight << "(for" << floatCount << "floats) exceeds the GPU limit of" << maxSize
+        qCWarning(lcQAccelPlot) << "DataTexture: data texture height" << texHeight << "(for" << texelCount << "texels) exceeds the GPU limit of" << maxSize
                                 << "; the series may render incorrectly. Reduce the number of points or rectangles.";
     }
 
@@ -49,23 +71,17 @@ void DataTexture::upload(QQuickWindow* window, const float* data, const int floa
         return;
     }
 
-    const auto dataBytes = static_cast<size_t>(floatCount) * sizeof(float);
-    memcpy(imageBuffer_.bits(), data, dataBytes);
+    memcpy(imageBuffer_.bits(), data, byteCount);
 
     if (dimensionsChanged) {
-        const auto tailBytes = imageBuffer_.sizeInBytes() - static_cast<qsizetype>(dataBytes);
+        const auto tailBytes = imageBuffer_.sizeInBytes() - static_cast<qsizetype>(byteCount);
         if (tailBytes > 0) {
-            memset(imageBuffer_.bits() + dataBytes, 0, static_cast<size_t>(tailBytes));
+            memset(imageBuffer_.bits() + byteCount, 0, static_cast<size_t>(tailBytes));
         }
     }
 
     Internal::uploadDataTexture(texture_, window, imageBuffer_);
-    Internal::recordDataTextureUpload(static_cast<std::int64_t>(dataBytes));
-}
-
-QSGTexture* DataTexture::texture() const
-{
-    return texture_.get();
+    Internal::recordDataTextureUpload(static_cast<std::int64_t>(byteCount));
 }
 
 } // namespace QAccelPlot

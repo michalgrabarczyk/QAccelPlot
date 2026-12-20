@@ -9,6 +9,7 @@
 
 #include <QList>
 #include <QPointF>
+#include <QPointer>
 
 #include <cstdint>
 #include <optional>
@@ -22,6 +23,7 @@ namespace QAccelPlot {
 namespace Internal {
 struct HeatmapGridDimension;
 }
+class HeatmapCellSelection;
 class HeatmapMaterial;
 
 /// \brief A hardware-accelerated QML item that draws a grid of values as colored cells.
@@ -90,7 +92,7 @@ class HeatmapMaterial;
 /// than 16,777,216 (2^24) columns or rows, or of more cells than the GPU data texture holds, about 67 million float
 /// or 33 million double cells for an 8192-pixel texture limit, draws nothing and logs a warning.
 ///
-/// \sa ColormappedSeries, Colormap, ColorBar, PlotSeries
+/// \sa ColormappedSeries, Colormap, ColorBar, HeatmapCellSelection, PlotSeries
 class HeatmapSeries : public ColormappedSeries {
     Q_OBJECT
     QML_NAMED_ELEMENT(HeatmapSeries)
@@ -242,6 +244,8 @@ protected:
     void collectColorValues(ColorValueRange& range) const override;
 
 private:
+    friend class HeatmapCellSelection;
+
     /// \brief Grid edges. In \c edges_ an unset edge is NaN; \c resolvedEdges() resolves it to index space.
     struct Edges {
         qreal xMin;
@@ -276,6 +280,10 @@ private:
     bool canDraw(QQuickWindow* window);
     /// \brief Writes the cell mapping, value range, and textures for the next frame into \a material.
     void updateMaterial(HeatmapMaterial& material, QQuickWindow* window, bool newNode);
+    /// \brief Writes the selection mask and style for the next frame into \a material.
+    void updateSelection(HeatmapMaterial& material, QQuickWindow* window, bool newNode);
+    /// \brief Redraws the selection after \c cellSelection_ or its cells change.
+    void cellSelectionChanged();
 
     Internal::CellValues values_;
     int columns_{0};
@@ -286,6 +294,11 @@ private:
     // Incremented by every value change; the GPU texture holds the values of uploadedRevision_.
     std::uint64_t valuesRevision_{1};
     std::uint64_t uploadedRevision_{0};
+    // Set by HeatmapCellSelection while it is attached.
+    QPointer<HeatmapCellSelection> cellSelection_;
+    // Incremented by every selection change; the GPU mask holds the selection of uploadedSelectionRevision_.
+    std::uint64_t selectionRevision_{1};
+    std::uint64_t uploadedSelectionRevision_{0};
     bool invalidLogSpacing_{false};
     bool overPrecision_{false};
 };

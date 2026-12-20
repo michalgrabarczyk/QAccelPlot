@@ -184,6 +184,10 @@ add_qaccelplot_test(tst_plot_inspector     core tst_plot_inspector.cpp Inspectio
 target_link_libraries(tst_plot_inspector PRIVATE QAccelPlot::QAccelPlot)
 qt_import_qml_plugins(tst_plot_inspector)
 add_qaccelplot_test(tst_selection_tool     core tst_selection_tool.cpp InspectionPlotRig.cpp)
+add_qaccelplot_test(tst_heatmap_cell_selection core tst_heatmap_cell_selection.cpp)
+# Reads the selection from QML, so it needs the QML module plugin.
+target_link_libraries(tst_heatmap_cell_selection PRIVATE QAccelPlot::QAccelPlot)
+qt_import_qml_plugins(tst_heatmap_cell_selection)
 add_qaccelplot_test(tst_inspection_qml     core tst_inspection_qml.cpp)
 # Loads a QML scene, so it needs the QML module plugin.
 target_link_libraries(tst_inspection_qml PRIVATE QAccelPlot::QAccelPlot)
