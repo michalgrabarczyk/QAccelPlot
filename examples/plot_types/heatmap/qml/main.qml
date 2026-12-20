@@ -42,7 +42,7 @@ Window {
                 "Hover a cell to read its value",
                 "Drag or wheel the color bar or the histogram to change the color range",
                 "Switch to <b>Log-spaced bins</b> for rows of equal frequency ratio on a log axis",
-                "Pan or zoom on <b>Microscope</b>, or check <b>Highlight clipping</b> to mark clipped pixels"
+                "Pan or zoom on <b>Microscope</b>, or check <b>Mark extremes</b> to color clipped pixels"
             ]
 
             Label {
@@ -60,8 +60,8 @@ Window {
                 text: "Reversed"
             }
             CheckBox {
-                id: clippingBox
-                text: "Highlight clipping"
+                id: extremesBox
+                text: "Mark extremes"
                 visible: pages.currentName === "microscope"
                 ToolTip.visible: hovered
                 ToolTip.text: "Color heights below the detector floor blue and saturated heights red"
@@ -90,7 +90,7 @@ Window {
                 colorPalette: window.colorPalette
                 preset: window.presets[presetBox.currentIndex].preset
                 reversed: reversedBox.checked
-                highlightClipping: clippingBox.checked
+                showExtremes: extremesBox.checked
             }
         }
     }

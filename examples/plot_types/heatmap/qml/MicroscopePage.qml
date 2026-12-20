@@ -13,9 +13,9 @@ ColumnLayout {
     required property var colorPalette
     required property int preset
     required property bool reversed
-    required property bool highlightClipping
+    required property bool showExtremes
 
-    // Heights below the floor or above the saturation level count as clipped while highlightClipping is on.
+    // Heights below the floor or above the saturation level count as clipped while showExtremes is on.
     readonly property real detectorFloor: 1
     readonly property real saturationLevel: 17
     readonly property color failedColor: "magenta"
@@ -89,13 +89,13 @@ ColumnLayout {
                 min: 0
                 max: 20
                 extremes {
-                    // Highlighting clipping colors the pixels below the detector floor blue and
+                    // The extreme colors mark the pixels below the detector floor blue and
                     // those above the saturation level red, as the microscopy HiLo table does. The
                     // thresholds don't move the range, so the color bar still pans and zooms it.
-                    underColor: root.highlightClipping ? root.belowFloorColor : undefined
-                    underThreshold: root.highlightClipping ? root.detectorFloor : undefined
-                    overColor: root.highlightClipping ? root.saturatedColor : undefined
-                    overThreshold: root.highlightClipping ? root.saturationLevel : undefined
+                    underColor: root.showExtremes ? root.belowFloorColor : undefined
+                    underThreshold: root.showExtremes ? root.detectorFloor : undefined
+                    overColor: root.showExtremes ? root.saturatedColor : undefined
+                    overThreshold: root.showExtremes ? root.saturationLevel : undefined
                     // Failed pixels are NaN: show them in magenta, not as holes in the scan.
                     invalidColor: root.failedColor
                 }
@@ -128,12 +128,12 @@ ColumnLayout {
             text: "Failed pixel (NaN): the probe lost the surface"
         }
         ColorKey {
-            visible: root.highlightClipping
+            visible: root.showExtremes
             color: root.belowFloorColor
             text: "Below the " + root.detectorFloor + " nm detector floor"
         }
         ColorKey {
-            visible: root.highlightClipping
+            visible: root.showExtremes
             color: root.saturatedColor
             text: "Saturated above " + root.saturationLevel + " nm"
         }
