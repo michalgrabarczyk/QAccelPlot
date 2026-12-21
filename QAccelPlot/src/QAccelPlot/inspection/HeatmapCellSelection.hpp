@@ -184,8 +184,6 @@ signals:
     void unselectedFillColorChanged();
 
 private:
-    friend class HeatmapSeries;
-
     // A gesture between press and release.
     enum class Gesture { None, Click, Toggle, Drag };
     using Cell = std::pair<int, int>;
@@ -197,11 +195,13 @@ private:
     int cellIndex(int row, int column) const;
     // Sets the selected state of one cell; returns whether it changed.
     bool setCell(int index, bool selected);
-    // Tells the series to redraw and emits selectionChanged().
+    // Passes the selection to the series and emits selectionChanged().
     void finishChange();
     void detachSeries();
-    // Redraws the series after a style change.
-    void updateSeries();
+    // Passes the style to the series.
+    void updateSeriesStyle();
+    // Passes the mask the series draws: the drag preview while selecting, otherwise the selection.
+    void updateSeriesMask();
     // Follows the plot hosting the series, whose mouse events drive the gestures.
     void reconnectPlot();
     void press(PlotMouseEvent* event);
@@ -214,8 +214,6 @@ private:
     void cancelGesture();
     // Returns the cell at the plot-local position of \a event; with \a clampToGrid the nearest one outside the grid.
     std::optional<Cell> cellAt(const PlotMouseEvent& event, bool clampToGrid) const;
-    // Returns the mask the series draws: the drag preview while selecting, otherwise the selection.
-    const std::vector<std::uint8_t>& drawnMask() const;
 
     QPointer<HeatmapSeries> series_;
     // Empty while no cell is selected, otherwise rows * columns bytes of the series' shape.

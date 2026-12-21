@@ -7,6 +7,7 @@
 #include "QAccelPlot/series/ColormappedSeries.hpp"
 #include "QAccelPlot/series/internal/CellValues.hpp"
 
+#include <QColor>
 #include <QList>
 #include <QPointF>
 #include <QPointer>
@@ -259,6 +260,14 @@ private:
         bool isFinite() const;
     };
 
+    /// \brief Colors and outline the series draws over its cells while any cell is selected.
+    struct SelectionStyle {
+        QColor fillColor;
+        QColor unselectedFillColor;
+        QColor borderColor;
+        qreal borderWidth{0.0};
+    };
+
     Edges resolvedEdges() const;
     /// \brief Returns the columns of the grid.
     Internal::HeatmapGridDimension xDimension() const;
@@ -286,8 +295,10 @@ private:
     void updateMaterial(HeatmapMaterial& material, QQuickWindow* window, bool newNode);
     /// \brief Writes the selection mask and style for the next frame into \a material.
     void updateSelection(HeatmapMaterial& material, QQuickWindow* window, bool newNode);
-    /// \brief Redraws the selection after \c cellSelection_ or its cells change.
-    void cellSelectionChanged();
+    /// \brief Replaces the selection mask the series draws, one byte per cell, row by row; empty draws none.
+    void setDrawnSelection(const std::vector<std::uint8_t>& mask);
+    /// \brief Replaces the style the series draws the selection in.
+    void setSelectionStyle(const SelectionStyle& style);
 
     Internal::CellValues values_;
     int columns_{0};
@@ -300,6 +311,9 @@ private:
     std::uint64_t uploadedRevision_{0};
     // Set by HeatmapCellSelection while it is attached.
     QPointer<HeatmapCellSelection> cellSelection_;
+    // Set by the attached HeatmapCellSelection: the mask it shows and the style it is drawn in.
+    std::vector<std::uint8_t> drawnSelection_;
+    SelectionStyle selectionStyle_;
     // Incremented by every selection change; the GPU mask holds the selection of uploadedSelectionRevision_.
     std::uint64_t selectionRevision_{1};
     std::uint64_t uploadedSelectionRevision_{0};

@@ -23,8 +23,8 @@ HeatmapCellSelection::HeatmapCellSelection(QObject* parent)
     : QObject(parent)
     , fillColor_(ColorPalette::dark().selectionFill)
 {
-    connect(border_, &Border::colorChanged, this, &HeatmapCellSelection::updateSeries);
-    connect(border_, &Border::widthChanged, this, &HeatmapCellSelection::updateSeries);
+    connect(border_, &Border::colorChanged, this, &HeatmapCellSelection::updateSeriesStyle);
+    connect(border_, &Border::widthChanged, this, &HeatmapCellSelection::updateSeriesStyle);
 }
 
 HeatmapCellSelection::~HeatmapCellSelection()
@@ -51,7 +51,7 @@ void HeatmapCellSelection::setSeries(HeatmapSeries* series)
     series_ = series;
     if (series_) {
         series_->cellSelection_ = this;
-        series_->cellSelectionChanged();
+        updateSeriesStyle();
         // Cell indexes are meaningless in another shape.
         const auto shapeChanged = [this] {
             cancelGesture();
@@ -165,7 +165,7 @@ void HeatmapCellSelection::setFillColor(const QColor& color)
         return;
     }
     if (fillColor_.set(color)) {
-        updateSeries();
+        updateSeriesStyle();
         emit fillColorChanged();
     }
 }
@@ -173,7 +173,7 @@ void HeatmapCellSelection::setFillColor(const QColor& color)
 void HeatmapCellSelection::resetFillColor()
 {
     if (fillColor_.reset()) {
-        updateSeries();
+        updateSeriesStyle();
         emit fillColorChanged();
     }
 }
@@ -195,7 +195,7 @@ void HeatmapCellSelection::setUnselectedFillColor(const QColor& color)
         return;
     }
     if (unselectedFillColor_.set(color)) {
-        updateSeries();
+        updateSeriesStyle();
         emit unselectedFillColorChanged();
     }
 }
@@ -203,7 +203,7 @@ void HeatmapCellSelection::setUnselectedFillColor(const QColor& color)
 void HeatmapCellSelection::resetUnselectedFillColor()
 {
     if (unselectedFillColor_.reset()) {
-        updateSeries();
+        updateSeriesStyle();
         emit unselectedFillColorChanged();
     }
 }
@@ -332,9 +332,7 @@ bool HeatmapCellSelection::setCell(const int index, const bool selected)
 
 void HeatmapCellSelection::finishChange()
 {
-    if (series_) {
-        series_->cellSelectionChanged();
-    }
+    updateSeriesMask();
     emit selectionChanged();
 }
 
@@ -346,14 +344,21 @@ void HeatmapCellSelection::detachSeries()
     connections_.clear();
     if (series_) {
         series_->cellSelection_ = nullptr;
-        series_->cellSelectionChanged();
+        series_->setDrawnSelection({});
     }
 }
 
-void HeatmapCellSelection::updateSeries()
+void HeatmapCellSelection::updateSeriesStyle()
 {
     if (series_) {
-        series_->update();
+        series_->setSelectionStyle({fillColor_.value(), unselectedFillColor_.value(), border_->color(), border_->width()});
+    }
+}
+
+void HeatmapCellSelection::updateSeriesMask()
+{
+    if (series_) {
+        series_->setDrawnSelection(gesture_ == Gesture::Drag ? preview_ : mask_);
     }
 }
 
@@ -438,8 +443,8 @@ void HeatmapCellSelection::release(PlotMouseEvent* event)
     auto mask = std::move(preview_);
     preview_.clear();
     gesture_ = Gesture::None;
-    // Redraws the selection even when the preview equals it.
-    series_->cellSelectionChanged();
+    // Draws the selection even when the preview equals it.
+    updateSeriesMask();
     setMask(std::move(mask));
     emit selectingChanged();
 }
@@ -486,7 +491,7 @@ void HeatmapCellSelection::dragTo(PlotMouseEvent* event)
         const auto rowStart = preview_.begin() + cellIndex(row, 0);
         std::fill(rowStart + firstColumn, rowStart + lastColumn + 1, std::uint8_t{1});
     }
-    series_->cellSelectionChanged();
+    updateSeriesMask();
 }
 
 void HeatmapCellSelection::cancelGesture()
@@ -497,9 +502,7 @@ void HeatmapCellSelection::cancelGesture()
         return;
     }
     preview_.clear();
-    if (series_) {
-        series_->cellSelectionChanged();
-    }
+    updateSeriesMask();
     emit selectingChanged();
 }
 
@@ -509,11 +512,6 @@ std::optional<HeatmapCellSelection::Cell> HeatmapCellSelection::cellAt(const Plo
         return std::nullopt;
     }
     return series_->cellAt(series_->mapFromItem(plot_, QPointF{event.x(), event.y()}), clampToGrid);
-}
-
-const std::vector<std::uint8_t>& HeatmapCellSelection::drawnMask() const
-{
-    return gesture_ == Gesture::Drag ? preview_ : mask_;
 }
 
 } // namespace QAccelPlot

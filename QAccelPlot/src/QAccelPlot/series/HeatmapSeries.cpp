@@ -608,11 +608,10 @@ void HeatmapSeries::updateMaterial(HeatmapMaterial& material, QQuickWindow* wind
 
 void HeatmapSeries::updateSelection(HeatmapMaterial& material, QQuickWindow* window, const bool newNode)
 {
-    const auto* mask = cellSelection_ ? &cellSelection_->drawnMask() : nullptr;
-    const auto hasSelection = mask && !mask->empty() && mask->size() == static_cast<std::size_t>(cellCount());
+    const auto hasSelection = !drawnSelection_.empty() && drawnSelection_.size() == static_cast<std::size_t>(cellCount());
     if (uploadedSelectionRevision_ != selectionRevision_ || newNode) {
         if (hasSelection) {
-            material.selection.uploadBytes(window, mask->data(), cellCount());
+            material.selection.uploadBytes(window, drawnSelection_.data(), cellCount());
         } else if (!material.selection.texture()) {
             // The shader samples the mask even while nothing is selected, so it needs a texture bound.
             const auto unselected = std::uint8_t{0};
@@ -625,15 +624,22 @@ void HeatmapSeries::updateSelection(HeatmapMaterial& material, QQuickWindow* win
         // The shader ignores the style while nothing is selected.
         return;
     }
-    material.selectionFillColor = cellSelection_->fillColor();
-    material.unselectedFillColor = cellSelection_->unselectedFillColor();
-    material.selectionBorderColor = cellSelection_->border()->color();
-    material.selectionBorderWidth = cellSelection_->border()->width();
+    material.selectionFillColor = selectionStyle_.fillColor;
+    material.unselectedFillColor = selectionStyle_.unselectedFillColor;
+    material.selectionBorderColor = selectionStyle_.borderColor;
+    material.selectionBorderWidth = selectionStyle_.borderWidth;
 }
 
-void HeatmapSeries::cellSelectionChanged()
+void HeatmapSeries::setDrawnSelection(const std::vector<std::uint8_t>& mask)
 {
+    drawnSelection_ = mask;
     ++selectionRevision_;
+    update();
+}
+
+void HeatmapSeries::setSelectionStyle(const SelectionStyle& style)
+{
+    selectionStyle_ = style;
     update();
 }
 
