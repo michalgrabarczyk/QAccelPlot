@@ -26,7 +26,7 @@
     </tr>
     <tr>
       <th scope="row">Date:</th>
-      <td>2026-12-21 16:25:19</td>
+      <td>2026-12-21 21:28:28</td>
     </tr>
   </table>
 </div>
@@ -74,10 +74,10 @@
     <tr><td><a href="#l64">QAccelPlot::Internal::(anonymous namespace)::compareThresholds(std::optional&lt;QVector2D&gt; const&amp;, std::optional&lt;QVector2D&gt; const&amp;) (line 64)</a></td><td>called 164 times</td><td>100.0%</td></tr>
     <tr><td><a href="#l66">QAccelPlot::Internal::(anonymous namespace)::compareThresholds(std::optional&lt;QVector2D&gt; const&amp;, std::optional&lt;QVector2D&gt; const&amp;)::{lambda(std::optional&lt;QVector2D&gt; const&amp;)#1}::operator()(std::optional&lt;QVector2D&gt; const&amp;) const (line 66)</a></td><td>called 328 times</td><td>100.0%</td></tr>
     <tr><td><a href="#l44">QAccelPlot::Internal::(anonymous namespace)::thresholdUniform(double, double) (line 44)</a></td><td>called 580 times</td><td>92.0%</td></tr>
-    <tr><td><a href="#l20">QAccelPlot::Internal::(anonymous namespace)::writeColor(float (&amp;) [4], QColor const&amp;) (line 20)</a></td><td>called 4449 times</td><td>100.0%</td></tr>
-    <tr><td><a href="#l33">QAccelPlot::Internal::(anonymous namespace)::writeThreshold(float (&amp;) [4], std::optional&lt;QVector2D&gt; const&amp;) (line 33)</a></td><td>called 2966 times</td><td>100.0%</td></tr>
+    <tr><td><a href="#l20">QAccelPlot::Internal::(anonymous namespace)::writeColor(float (&amp;) [4], QColor const&amp;) (line 20)</a></td><td>called 4452 times</td><td>100.0%</td></tr>
+    <tr><td><a href="#l33">QAccelPlot::Internal::(anonymous namespace)::writeThreshold(float (&amp;) [4], std::optional&lt;QVector2D&gt; const&amp;) (line 33)</a></td><td>called 2968 times</td><td>100.0%</td></tr>
     <tr><td><a href="#l79">QAccelPlot::Internal::colormapExtremeSettings(QAccelPlot::Colormap const*, double) (line 79)</a></td><td>called 769 times</td><td>100.0%</td></tr>
-    <tr><td><a href="#l89">QAccelPlot::Internal::colormapExtremeUniforms(QAccelPlot::Internal::ColormapExtremeSettings const&amp;) (line 89)</a></td><td>called 1483 times</td><td>100.0%</td></tr>
+    <tr><td><a href="#l89">QAccelPlot::Internal::colormapExtremeUniforms(QAccelPlot::Internal::ColormapExtremeSettings const&amp;) (line 89)</a></td><td>called 1484 times</td><td>100.0%</td></tr>
     <tr><td><a href="#l100">QAccelPlot::Internal::compareColormapExtremeSettings(QAccelPlot::Internal::ColormapExtremeSettings const&amp;, QAccelPlot::Internal::ColormapExtremeSettings const&amp;) (line 100)</a></td><td>called 82 times</td><td>100.0%</td></tr>
   </table>
 </details>
@@ -229,7 +229,7 @@
       <td class="lineno"><a id="l20" href="#l20">20</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">4449</td>
+      <td class="linecount coveredLine">4452</td>
       <td class="src coveredLine"><span class="kt">void</span><span class="w"> </span><span class="nf">writeColor</span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="p">(</span><span class="o">&amp;</span><span class="n">uniform</span><span class="p">)[</span><span class="mi">4</span><span class="p">],</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">QColor</span><span class="o">&amp;</span><span class="w"> </span><span class="n">color</span><span class="p">)</span></td>
     </tr>
     <tr class="source-line">
@@ -245,26 +245,26 @@
         <details class="linebranchDetails">
           <summary class="linebranchSummary">2/2</summary>
           <div class="linebranchContents">
-            <div class="takenBranch">&check; Branch 1 taken 4300 times.</div>
+            <div class="takenBranch">&check; Branch 1 taken 4303 times.</div>
             <div class="takenBranch">&check; Branch 2 taken 149 times.</div>
           </div>
         </details>
       </td>
-      <td class="linecount coveredLine">4449</td>
+      <td class="linecount coveredLine">4452</td>
       <td class="src coveredLine"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">color</span><span class="p">.</span><span class="n">isValid</span><span class="p">())</span><span class="w"> </span><span class="p">{</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l23" href="#l23">23</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">4300</td>
+      <td class="linecount coveredLine">4303</td>
       <td class="src coveredLine"><span class="w">        </span><span class="n">uniform</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">-1.0f</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l24" href="#l24">24</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">4300</td>
+      <td class="linecount coveredLine">4303</td>
       <td class="src coveredLine"><span class="w">        </span><span class="k">return</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
@@ -327,7 +327,7 @@
       <td class="lineno"><a id="l33" href="#l33">33</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">2966</td>
+      <td class="linecount coveredLine">2968</td>
       <td class="src coveredLine"><span class="kt">void</span><span class="w"> </span><span class="nf">writeThreshold</span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="p">(</span><span class="o">&amp;</span><span class="n">uniform</span><span class="p">)[</span><span class="mi">4</span><span class="p">],</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="n">QVector2D</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">threshold</span><span class="p">)</span></td>
     </tr>
     <tr class="source-line">
@@ -343,19 +343,19 @@
         <details class="linebranchDetails">
           <summary class="linebranchSummary">2/2</summary>
           <div class="linebranchContents">
-            <div class="takenBranch">&check; Branch 1 taken 2917 times.</div>
+            <div class="takenBranch">&check; Branch 1 taken 2919 times.</div>
             <div class="takenBranch">&check; Branch 2 taken 49 times.</div>
           </div>
         </details>
       </td>
-      <td class="linecount coveredLine">2966</td>
+      <td class="linecount coveredLine">2968</td>
       <td class="src coveredLine"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">threshold</span><span class="p">)</span><span class="w"> </span><span class="p">{</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l36" href="#l36">36</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">2917</td>
+      <td class="linecount coveredLine">2919</td>
       <td class="src coveredLine"><span class="w">        </span><span class="k">return</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
@@ -800,7 +800,7 @@
       <td class="lineno"><a id="l89" href="#l89">89</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">1483</td>
+      <td class="linecount coveredLine">1484</td>
       <td class="src coveredLine"><span class="n">ColormapExtremeUniforms</span><span class="w"> </span><span class="n">colormapExtremeUniforms</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">ColormapExtremeSettings</span><span class="o">&amp;</span><span class="w"> </span><span class="n">settings</span><span class="p">)</span></td>
     </tr>
     <tr class="source-line">
@@ -814,49 +814,49 @@
       <td class="lineno"><a id="l91" href="#l91">91</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">1483</td>
+      <td class="linecount coveredLine">1484</td>
       <td class="src coveredLine"><span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="n">uniforms</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ColormapExtremeUniforms</span><span class="p">{};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l92" href="#l92">92</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">1483</td>
+      <td class="linecount coveredLine">1484</td>
       <td class="src coveredLine"><span class="w">    </span><span class="n">writeColor</span><span class="p">(</span><span class="n">uniforms</span><span class="p">.</span><span class="n">invalidColor</span><span class="p">,</span><span class="w"> </span><span class="n">settings</span><span class="p">.</span><span class="n">invalidColor</span><span class="p">);</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l93" href="#l93">93</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">1483</td>
+      <td class="linecount coveredLine">1484</td>
       <td class="src coveredLine"><span class="w">    </span><span class="n">writeColor</span><span class="p">(</span><span class="n">uniforms</span><span class="p">.</span><span class="n">underColor</span><span class="p">,</span><span class="w"> </span><span class="n">settings</span><span class="p">.</span><span class="n">underColor</span><span class="p">);</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l94" href="#l94">94</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">1483</td>
+      <td class="linecount coveredLine">1484</td>
       <td class="src coveredLine"><span class="w">    </span><span class="n">writeColor</span><span class="p">(</span><span class="n">uniforms</span><span class="p">.</span><span class="n">overColor</span><span class="p">,</span><span class="w"> </span><span class="n">settings</span><span class="p">.</span><span class="n">overColor</span><span class="p">);</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l95" href="#l95">95</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">1483</td>
+      <td class="linecount coveredLine">1484</td>
       <td class="src coveredLine"><span class="w">    </span><span class="n">writeThreshold</span><span class="p">(</span><span class="n">uniforms</span><span class="p">.</span><span class="n">underThreshold</span><span class="p">,</span><span class="w"> </span><span class="n">settings</span><span class="p">.</span><span class="n">underThreshold</span><span class="p">);</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l96" href="#l96">96</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">1483</td>
+      <td class="linecount coveredLine">1484</td>
       <td class="src coveredLine"><span class="w">    </span><span class="n">writeThreshold</span><span class="p">(</span><span class="n">uniforms</span><span class="p">.</span><span class="n">overThreshold</span><span class="p">,</span><span class="w"> </span><span class="n">settings</span><span class="p">.</span><span class="n">overThreshold</span><span class="p">);</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l97" href="#l97">97</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">1483</td>
+      <td class="linecount coveredLine">1484</td>
       <td class="src coveredLine"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">uniforms</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
