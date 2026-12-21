@@ -28,10 +28,14 @@
 #include <QtTest/QtTest>
 
 #include <algorithm>
+#include <atomic>
 #include <cmath>
 #include <cstdlib>
+#include <functional>
+#include <initializer_list>
 #include <limits>
 #include <memory>
+#include <utility>
 #include <vector>
 
 namespace QAccelPlot {
@@ -48,6 +52,20 @@ constexpr auto kInkTolerance = 3;
 
 constexpr auto kWheelStep = 120;
 constexpr auto kTolerance = 1e-9;
+
+// Counts the scene graph syncs that rebuild the bar's painted content.
+class RepaintCountingColorBar final : public ColorBar {
+public:
+    using ColorBar::ColorBar;
+    std::atomic_int paintNodeUpdates{0};
+
+protected:
+    QSGNode* updatePaintNode(QSGNode* node, UpdatePaintNodeData* data) override
+    {
+        ++paintNodeUpdates;
+        return ColorBar::updatePaintNode(node, data);
+    }
+};
 
 class TestableColorBar final : public ColorBar {
 public:
@@ -410,6 +428,8 @@ private slots:
     void rotationTurnsThePaintedTitle();
     void offsetMovesTheTitleWithoutResizing();
     void paddingIsMeasuredFromTheStripEdge();
+    void negativePaddingMovesAHorizontalTitleOntoTheStrip();
+    void labelChangesRepaintTheBar();
     void placedLabelKeepsThePrefixedUnit();
     void titleKeepsItsColorWhileHovered();
     void qmlLabelTakesAxisLabelPlacement();
@@ -430,6 +450,7 @@ private slots:
     void eachInteractionEnablesOnlyItsGesture();
     void clearingPanEndsDrag();
     void hoverIsReportedWithoutInteractions();
+    void gesturesWorkOverTheTitle();
     void qmlBorderColorFollowsHovered();
     void horizontalDragPansRange();
     void verticalDragIsInverted();
@@ -829,6 +850,50 @@ void ColorBarTest::paddingIsMeasuredFromTheStripEdge()
     const auto overlapping = scene.titleInk();
     QVERIFY(overlapping.left() < 12);
     QCOMPARE(overlapping.top(), padded.top());
+}
+
+void ColorBarTest::negativePaddingMovesAHorizontalTitleOntoTheStrip()
+{
+    auto scene = TitleScene{Qt::Horizontal, QSize{201, 80}};
+    scene.bar.label()->setPadding(10.0);
+    const auto padded = scene.titleInk();
+    QVERIFY(padded.top() >= 12 + 10);
+
+    scene.bar.label()->setPadding(-8.0);
+    const auto overlapping = scene.titleInk();
+    QCOMPARE(overlapping.top(), padded.top() - 18);
+    QVERIFY(overlapping.top() < 12);
+}
+
+void ColorBarTest::labelChangesRepaintTheBar()
+{
+    auto window = QQuickWindow{};
+    window.resize(100, 200);
+    auto bar = RepaintCountingColorBar{window.contentItem()};
+    bar.setSize(QSizeF{100.0, 200.0});
+    bar.label()->setText(QStringLiteral("Value"));
+    window.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
+    QVERIFY(!window.grabWindow().isNull());
+
+    auto* const label = bar.label();
+    const auto changes = std::initializer_list<std::pair<const char*, std::function<void()>>>{
+        {"text", [label]() { label->setText(QStringLiteral("Other")); }},
+        {"font", [label]() { label->setFont(QFont{QStringLiteral("Arial"), 20}); }},
+        {"color", [label]() { label->setColor(Qt::red); }},
+        {"unitFormat", [label]() { label->setUnitFormat(QStringLiteral("[%1]")); }},
+        {"alignment", [label]() { label->setAlignment(Axis::End); }},
+        {"rotation", [label]() { label->setRotation(45.0); }},
+        {"offset", [label]() { label->setOffset(QPointF{3.0, 4.0}); }},
+        {"padding", [label]() { label->setPadding(12.0); }},
+    };
+    for (const auto& [property, change] : changes) {
+        const auto before = bar.paintNodeUpdates.load();
+        change();
+        // Grabbing syncs only the items that scheduled a repaint.
+        QVERIFY(!window.grabWindow().isNull());
+        QVERIFY2(bar.paintNodeUpdates.load() > before, property);
+    }
 }
 
 void ColorBarTest::placedLabelKeepsThePrefixedUnit()
@@ -1334,6 +1399,27 @@ void ColorBarTest::hoverIsReportedWithoutInteractions()
     scene.bar.hoverLeaveEvent(&leave);
     QVERIFY(!scene.bar.hovered());
     QCOMPARE(spy.count(), 2);
+}
+
+void ColorBarTest::gesturesWorkOverTheTitle()
+{
+    auto scene = TitleScene{Qt::Vertical, QSize{100, 200}};
+    scene.bar.setInteractions(Interaction::All);
+    const auto title = scene.titleInk();
+    QVERIFY(!title.isEmpty());
+    const auto overTitle = QPointF{title.center()};
+
+    scene.colormap.setRange(10.0, 30.0);
+    drag(scene.bar, overTitle, overTitle + QPointF{0.0, scene.stripLength() / 4.0});
+    QVERIFY(scene.colormap.min() != 10.0);
+
+    scene.colormap.setRange(10.0, 30.0);
+    QVERIFY(wheel(scene.bar, overTitle, kWheelStep));
+    QVERIFY(scene.colormap.max() - scene.colormap.min() < 20.0);
+
+    auto enter = QAccelPlotTest::hoverEvent(QEvent::HoverEnter, overTitle, overTitle);
+    scene.bar.hoverEnterEvent(&enter);
+    QVERIFY(scene.bar.hovered());
 }
 
 void ColorBarTest::qmlBorderColorFollowsHovered()
