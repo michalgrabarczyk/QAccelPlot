@@ -2274,6 +2274,10 @@
 <li>Heatmap cell selection via <code>HeatmapCellSelection</code>: click, Ctrl+click, and
   Shift+drag select cells, read as <code>selectedCells</code>, drawn with a theme-colored
   outline and fill. Shown in the Heatmap example.</li>
+<li><code>ColorBar.layoutSize</code> sets a color bar's thickness across the ramp, as
+  <code>Axis.layoutSize</code> does for an axis.</li>
+<li><code>ColorBar.label</code> takes <code>alignment</code>, <code>rotation</code>, <code>offset</code>, and <code>delegate</code>, as
+  on <code>Axis.label</code>.</li>
 <li><code>Axis.limits.minSpan</code> stops zooming in at a smallest span in data units,
   such as a few heatmap cells.</li>
 <li><code>Colormap.extremes</code> colors values past <code>min</code> and <code>max</code> or past thresholds
@@ -2318,6 +2322,15 @@
 </ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
+<li>A <code>ColorBar</code> is a fixed 64 pixels thick by default (<code>layoutSize</code>), whatever
+  its label, fonts, and tick settings. A bar without a label is about 23 pixels
+  thicker than before; set <code>layoutSize</code> or <code>width</code>/<code>height</code> to change it.</li>
+<li><code>ColorBar::label()</code> returns an <code>AxisLabel*</code>.</li>
+<li><code>ColorBar.label.padding</code> is measured from the strip's outer edge instead of
+  the tick labels, defaults to 30, and may be negative. On a default vertical
+  bar, add 25 to a custom padding to keep the title in place. On a horizontal
+  bar, the title sits a fixed padding below the strip and no longer moves down
+  for a larger tick-label font.</li>
 <li>Hover highlighting is opt-in: an unset <code>hoverColor</code> draws no highlight on
   every series. <code>ErrorBarSeries</code> no longer highlights in <code>Colors.dark.hover</code>,
   and a hovered <code>LineCurve</code> is no longer drawn lighter. Set <code>hoverColor</code> to

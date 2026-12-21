@@ -1,0 +1,79 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classQAccelPlot_1_1Internal_1_1LabelDelegateItem" kind="class" language="C++" prot="public">
+    <compoundname>QAccelPlot::Internal::LabelDelegateItem</compoundname>
+    <includes local="no">LabelDelegateItem.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classQAccelPlot_1_1Internal_1_1LabelDelegateItem_1af0a7bafa5b61005bafdd2c1bb2eb06c6" prot="private" static="no" mutable="no">
+        <type>QPointer&lt; QQuickItem &gt;</type>
+        <definition>QPointer&lt;QQuickItem&gt; QAccelPlot::Internal::LabelDelegateItem::item_</definition>
+        <argsstring></argsstring>
+        <name>item_</name>
+        <qualifiedname>QAccelPlot::Internal::LabelDelegateItem::item_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/axis/internal/LabelDelegateItem.hpp" line="28" column="14" bodyfile="QAccelPlot/src/QAccelPlot/axis/internal/LabelDelegateItem.hpp" bodystart="28" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1LabelDelegateItem_1ace08aedaffa2a3d13c539aff7f6af3b8" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>QQuickItem *</type>
+        <definition>QQuickItem * QAccelPlot::Internal::LabelDelegateItem::item</definition>
+        <argsstring>() const</argsstring>
+        <name>item</name>
+        <qualifiedname>QAccelPlot::Internal::LabelDelegateItem::item</qualifiedname>
+        <briefdescription>
+<para>Returns the current instance, or <computeroutput>nullptr</computeroutput> when there is none. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/axis/internal/LabelDelegateItem.hpp" line="17" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1LabelDelegateItem_1af874271d2b54eb30eb5f3c328fa2eb7c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::Internal::LabelDelegateItem::recreate</definition>
+        <argsstring>(QQmlComponent *delegate, QQuickItem *owner, const char *ownerType)</argsstring>
+        <name>recreate</name>
+        <qualifiedname>QAccelPlot::Internal::LabelDelegateItem::recreate</qualifiedname>
+        <param>
+          <type>QQmlComponent *</type>
+          <declname>delegate</declname>
+        </param>
+        <param>
+          <type>QQuickItem *</type>
+          <declname>owner</declname>
+        </param>
+        <param>
+          <type>const char *</type>
+          <declname>ownerType</declname>
+        </param>
+        <briefdescription>
+<para>Replaces the instance with one created from <emphasis>delegate</emphasis> as a child item of <emphasis>owner</emphasis>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The previous instance is hidden and deleted later. <computeroutput>parent</computeroutput> is passed to the new instance as an initial property, so its anchors and bindings see <emphasis>owner</emphasis> on first evaluation. A <computeroutput>nullptr</computeroutput> <emphasis>delegate</emphasis> leaves no instance. Warns, naming <emphasis>ownerType</emphasis>, and leaves no instance when there is no QML context or <emphasis>delegate</emphasis> doesn&apos;t create an Item. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/axis/internal/LabelDelegateItem.hpp" line="25" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>The instance of a <computeroutput>label.delegate</computeroutput>, owned by the item whose label it replaces. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="QAccelPlot/src/QAccelPlot/axis/internal/LabelDelegateItem.hpp" line="14" column="1" bodyfile="QAccelPlot/src/QAccelPlot/axis/internal/LabelDelegateItem.hpp" bodystart="14" bodyend="29"/>
+    <listofallmembers>
+      <member refid="classQAccelPlot_1_1Internal_1_1LabelDelegateItem_1ace08aedaffa2a3d13c539aff7f6af3b8" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::LabelDelegateItem</scope><name>item</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1LabelDelegateItem_1af0a7bafa5b61005bafdd2c1bb2eb06c6" prot="private" virt="non-virtual"><scope>QAccelPlot::Internal::LabelDelegateItem</scope><name>item_</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1LabelDelegateItem_1af874271d2b54eb30eb5f3c328fa2eb7c" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::LabelDelegateItem</scope><name>recreate</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

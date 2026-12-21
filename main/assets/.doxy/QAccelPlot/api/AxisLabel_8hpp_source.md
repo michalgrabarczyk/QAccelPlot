@@ -34,6 +34,7 @@ class AxisLabel : public TextLabel {
 
 public:
     explicit AxisLabel(QObject* parent = nullptr);
+    AxisLabel(const QColor& color, qreal padding, QObject* parent = nullptr);
 
     Axis::LabelAlignment alignment() const;
     void setAlignment(Axis::LabelAlignment alignment);

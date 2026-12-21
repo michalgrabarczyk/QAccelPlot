@@ -6,7 +6,7 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
 
 * **namespace** [**QAccelPlot**](namespaceQAccelPlot.md)     
     * **class** [**Axis**](classQAccelPlot_1_1Axis.md) _A visual axis item that maps a data-space range to pixel coordinates and renders tick marks and labels._     
-    * **class** [**AxisLabel**](classQAccelPlot_1_1AxisLabel.md) [_**Axis**_](classQAccelPlot_1_1Axis.md) _label and its placement, grouped as the_[_**Axis**_](classQAccelPlot_1_1Axis.md) __`label` _property, e.g._`label.text: "Time (s)"` _._    
+    * **class** [**AxisLabel**](classQAccelPlot_1_1AxisLabel.md) [_**Axis**_](classQAccelPlot_1_1Axis.md) _label and its placement, grouped as the_`label` _property of an_[_**Axis**_](classQAccelPlot_1_1Axis.md) _or a_[_**ColorBar**_](classQAccelPlot_1_1ColorBar.md) _, e.g._`label.text: "Time (s)"` _._    
     * **class** [**AxisLimits**](classQAccelPlot_1_1AxisLimits.md) [_**Range**_](structQAccelPlot_1_1Range.md) _an axis' viewport range must stay inside, grouped as the_[_**Axis**_](classQAccelPlot_1_1Axis.md) __`limits` _property, e.g._`limits.lowerBound: 0` _._    
     * **struct** [**AxisMapping**](structQAccelPlot_1_1AxisMapping.md) _Snapshot of an axis viewport that maps between data values and pixel positions._     
     * **struct** [**AxisTick**](structQAccelPlot_1_1AxisTick.md) _A single major tick: its data-space value and its formatted label._     
@@ -125,6 +125,7 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
         * **struct** [**ItemOpacityUniforms**](structQAccelPlot_1_1Internal_1_1ItemOpacityUniforms.md) _The std140 uniform members that shaders/item\_opacity.glsl reads, at a 16-byte aligned offset._     
         * **struct** [**ItemTiming**](structQAccelPlot_1_1Internal_1_1ItemTiming.md) _The timing of the items of one group, as shares of the transition duration._     
         * **struct** [**ItemTrail**](structQAccelPlot_1_1Internal_1_1ItemTrail.md) _How the shaders fade the oldest items under a_ `FadeTrail` _effect._    
+        * **class** [**LabelDelegateItem**](classQAccelPlot_1_1Internal_1_1LabelDelegateItem.md) _The instance of a_ `label.delegate` _, owned by the item whose label it replaces._    
         * **struct** [**LockedRange**](structQAccelPlot_1_1Internal_1_1LockedRange.md) _A viewport range of a locked axis with the pixel length it is drawn on._     
         * **struct** [**LogGradientMapping**](structQAccelPlot_1_1Internal_1_1LogGradientMapping.md) _Converts an interpolated x = log10(value / reference) to the palette coordinate scale \* (10^x - 1) + offset._     
         * **struct** [**NumberView**](structQAccelPlot_1_1Internal_1_1NumberView.md) _Read-only strided view over numbers stored as doubles or as floats; at most one pointer is set._     

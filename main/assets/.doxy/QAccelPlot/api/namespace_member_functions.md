@@ -116,6 +116,7 @@
 
 ## p
 
+* **paintAxisLabel** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **pannedRange** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **placeGrowBaseline** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **plannedSlots** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))

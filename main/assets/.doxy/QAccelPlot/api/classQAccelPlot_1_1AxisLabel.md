@@ -15,7 +15,7 @@
 
 
 
-[_**Axis**_](classQAccelPlot_1_1Axis.md) _label and its placement, grouped as the_[_**Axis**_](classQAccelPlot_1_1Axis.md) __`label` _property, e.g._`label.text: "Time (s)"` _._[More...](#detailed-description)
+[_**Axis**_](classQAccelPlot_1_1Axis.md) _label and its placement, grouped as the_`label` _property of an_[_**Axis**_](classQAccelPlot_1_1Axis.md) _or a_[_**ColorBar**_](classQAccelPlot_1_1ColorBar.md) _, e.g._`label.text: "Time (s)"` _._[More...](#detailed-description)
 
 * `#include <AxisLabel.hpp>`
 
@@ -80,7 +80,7 @@ flowchart TB
 
 | Type | Name |
 | ---: | :--- |
-| property QML\_ANONYMOUSAxis::LabelAlignment | [**alignment**](classQAccelPlot_1_1AxisLabel.md#property-alignment-12)  <br>_Position of the axis label along the axis. Default:_ `Axis.Center` _._ |
+| property QML\_ANONYMOUSAxis::LabelAlignment | [**alignment**](classQAccelPlot_1_1AxisLabel.md#property-alignment-12)  <br>_Position of the axis label along the axis or color strip. Default:_ `Axis.Center` _._ |
 | property QQmlComponent \* | [**delegate**](classQAccelPlot_1_1AxisLabel.md#property-delegate-12)  <br>_Optional component that replaces the painted axis label. Default:_ `null` _._ |
 | property QPointF | [**offset**](classQAccelPlot_1_1AxisLabel.md#property-offset-12)  <br>_Pixel offset added to the axis label position after alignment and padding. Default: (0, 0)._  |
 | property qreal | [**rotation**](classQAccelPlot_1_1AxisLabel.md#property-rotation-12)  <br>_Clockwise rotation of the axis label in degrees._  |
@@ -94,7 +94,7 @@ See [QAccelPlot::TextLabel](classQAccelPlot_1_1TextLabel.md)
 | ---: | :--- |
 | property QColor | [**color**](classQAccelPlot_1_1TextLabel.md#property-color-12)  <br>[_**Axis**_](classQAccelPlot_1_1Axis.md) _label color. Default:_`Colors.dark.axisLine` _on a_[_**ColorBar**_](classQAccelPlot_1_1ColorBar.md) _, the axis_`baselineColor` _on an_[_**Axis**_](classQAccelPlot_1_1Axis.md) _. Assign_`undefined` _to return to it._ |
 | property QFont | [**font**](classQAccelPlot_1_1TextLabel.md#property-font-12)  <br>[_**Axis**_](classQAccelPlot_1_1Axis.md) _label font. Default: application default font._ |
-| property qreal | [**padding**](classQAccelPlot_1_1TextLabel.md#property-padding-12)  <br>_Gap in pixels between the axis label and the axis or color strip. Default: 30 on an_ [_**Axis**_](classQAccelPlot_1_1Axis.md) _, 6 on a_[_**ColorBar**_](classQAccelPlot_1_1ColorBar.md) _._ |
+| property qreal | [**padding**](classQAccelPlot_1_1TextLabel.md#property-padding-12)  <br>_Gap in pixels between the axis label and the axis line or the color strip's outer edge. Default: 30._  |
 | property QML\_ANONYMOUSQString | [**text**](classQAccelPlot_1_1TextLabel.md#property-text-12)  <br>[_**Axis**_](classQAccelPlot_1_1Axis.md) _label text. Default: empty, which draws_`unitText` _alone, or no axis label without unit text._ |
 | property QString | [**unitFormat**](classQAccelPlot_1_1TextLabel.md#property-unitformat-12)  <br>_How the painted axis label combines_ `text` _(_`%1` _) and_`unitText` _(_`%2` _). Default: "%1 (%2)"._ |
 | property QString | [**unitText**](classQAccelPlot_1_1TextLabel.md#property-unittext-12)  <br>_Prefixed unit the tick label formatter chose for the current ticks, such as "mm". Read-only._  |
@@ -136,7 +136,8 @@ See [QAccelPlot::TextLabel](classQAccelPlot_1_1TextLabel.md)
 
 | Type | Name |
 | ---: | :--- |
-|   | [**AxisLabel**](#function-axislabel) (QObject \* parent=nullptr) <br>_Constructs an axis label owned by_ _parent_ _._ |
+|   | [**AxisLabel**](#function-axislabel-12) (QObject \* parent=nullptr) <br>_Constructs an axis label owned by_ _parent_ _._ |
+|   | [**AxisLabel**](#function-axislabel-22) (const QColor & color, qreal padding, QObject \* parent=nullptr) <br>_Constructs an axis label with the owner's default_ _color_ _and__padding_ _, owned by__parent_ _._ |
 |  [**Axis::LabelAlignment**](classQAccelPlot_1_1Axis.md#enum-labelalignment) | [**alignment**](#function-alignment-22) () const<br>_Returns the position of the axis label along the axis._  |
 |  QQmlComponent \* | [**delegate**](#function-delegate-22) () const<br>_Returns the component that replaces the painted axis label, or_ `nullptr` _._ |
 |  QPointF | [**offset**](#function-offset-22) () const<br>_Returns the pixel offset of the axis label._  |
@@ -229,12 +230,12 @@ See [QAccelPlot::TextLabel](classQAccelPlot_1_1TextLabel.md)
 ## Detailed Description
 
 
-The axis label is painted inside the axis item and clipped to it. `delegate` replaces it with a QML item.
+The axis label is painted inside its owner and clipped to it. On a [**ColorBar**](classQAccelPlot_1_1ColorBar.md) it is placed against the color strip instead of an axis line. `delegate` replaces the label of an [**Axis**](classQAccelPlot_1_1Axis.md) or a [**ColorBar**](classQAccelPlot_1_1ColorBar.md) with a QML item.
 
 
 
 
-**See also:** [**Axis**](classQAccelPlot_1_1Axis.md) 
+**See also:** [**Axis**](classQAccelPlot_1_1Axis.md), [**ColorBar**](classQAccelPlot_1_1ColorBar.md) 
 
 
 
@@ -247,7 +248,7 @@ The axis label is painted inside the axis item and clipped to it. `delegate` rep
 
 ### property alignment {#property-alignment-12}
 
-_Position of the axis label along the axis. Default:_ `Axis.Center` _._
+_Position of the axis label along the axis or color strip. Default:_ `Axis.Center` _._
 ```C++
 QML_ANONYMOUSAxis::LabelAlignment QAccelPlot::AxisLabel::alignment;
 ```
@@ -269,7 +270,7 @@ QQmlComponent* QAccelPlot::AxisLabel::delegate;
 
 
 
-The axis creates one instance as its child item, so `parent` is the axis and anchors, `x`, `y`, and `rotation` position it. The instance may extend beyond the axis. While a delegate is set, the axis paints no axis label and ignores `alignment`, `rotation`, `offset`, and `padding`. 
+The owning [**Axis**](classQAccelPlot_1_1Axis.md) or [**ColorBar**](classQAccelPlot_1_1ColorBar.md) creates one instance as its child item, so `parent` is the owner and anchors, `x`, `y`, and `rotation` position it. The instance may extend beyond the owner. While a delegate is set, the owner paints no axis label and ignores `alignment`, `rotation`, `offset`, and `padding`. 
 
 
         
@@ -303,7 +304,7 @@ qreal QAccelPlot::AxisLabel::rotation;
 
 
 
-Defaults to the side's rotation: 0 on horizontal axes, -90 on the left, and 90 on the right. Assign `undefined` to return to it. 
+Defaults to the owner's rotation: 0 on horizontal axes and color bars, -90 on a left axis, and 90 on a right axis and a vertical color bar. Assign `undefined` to return to it. 
 
 
         
@@ -377,11 +378,30 @@ void QAccelPlot::AxisLabel::rotationChanged;
 
 
 
-### function AxisLabel {#function-axislabel}
+### function AxisLabel {#function-axislabel-12}
 
 _Constructs an axis label owned by_ _parent_ _._
 ```C++
 explicit QAccelPlot::AxisLabel::AxisLabel (
+    QObject * parent=nullptr
+) 
+```
+
+
+
+
+<hr>
+
+
+
+
+### function AxisLabel {#function-axislabel-22}
+
+_Constructs an axis label with the owner's default_ _color_ _and__padding_ _, owned by__parent_ _._
+```C++
+QAccelPlot::AxisLabel::AxisLabel (
+    const QColor & color,
+    qreal padding,
     QObject * parent=nullptr
 ) 
 ```

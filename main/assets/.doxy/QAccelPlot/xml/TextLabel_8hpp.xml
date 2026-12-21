@@ -9,7 +9,6 @@
     <includes local="no">QString</includes>
     <includes local="no">QtQml/qqmlregistration.h</includes>
     <includedby refid="AxisLabel_8hpp" local="yes">QAccelPlot/src/QAccelPlot/axis/AxisLabel.hpp</includedby>
-    <includedby refid="ColorBar_8hpp" local="yes">QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp</includedby>
     <incdepgraph>
       <node id="1">
         <label>QAccelPlot/src/QAccelPlot/axis/TextLabel.hpp</label>

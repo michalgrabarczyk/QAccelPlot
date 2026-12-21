@@ -16,9 +16,10 @@
 
 #include "QAccelPlot/Border.hpp"
 #include "QAccelPlot/Interaction.hpp"
+#include "QAccelPlot/axis/AxisLabel.hpp"
 #include "QAccelPlot/axis/AxisTicker.hpp"
 #include "QAccelPlot/axis/AxisTicks.hpp"
-#include "QAccelPlot/axis/TextLabel.hpp"
+#include "QAccelPlot/axis/internal/LabelDelegateItem.hpp"
 #include "QAccelPlot/effects/GradientColorTypes.hpp"
 #include "QAccelPlot/series/ColormappedSeries.hpp"
 #include "QAccelPlot/theme/ColorPalette.hpp"
@@ -42,10 +43,11 @@ class ColorBar : public QQuickPaintedItem {
     
     Q_PROPERTY(ColormappedSeries* series READ series WRITE setSeries NOTIFY seriesChanged)
     Q_PROPERTY(Qt::Orientation orientation READ orientation WRITE setOrientation NOTIFY orientationChanged)
-    Q_PROPERTY(TextLabel* label READ label CONSTANT)
+    Q_PROPERTY(AxisLabel* label READ label CONSTANT)
     Q_PROPERTY(qreal barThickness READ barThickness WRITE setBarThickness NOTIFY barThicknessChanged)
     Q_PROPERTY(Border* border READ border CONSTANT)
     Q_PROPERTY(qreal tickLabelWidth READ tickLabelWidth WRITE setTickLabelWidth NOTIFY tickLabelWidthChanged)
+    Q_PROPERTY(qreal layoutSize READ layoutSize WRITE setLayoutSize NOTIFY layoutSizeChanged)
     Q_PROPERTY(InteractionNS::Interactions interactions READ interactions WRITE setInteractions NOTIFY interactionsChanged)
     Q_PROPERTY(qreal zoomScaleFactor READ zoomScaleFactor WRITE setZoomScaleFactor NOTIFY zoomScaleFactorChanged)
     Q_PROPERTY(bool hoverEnabled READ hoverEnabled WRITE setHoverEnabled NOTIFY hoverEnabledChanged)
@@ -61,7 +63,7 @@ public:
     Qt::Orientation orientation() const;
     void setOrientation(Qt::Orientation orientation);
 
-    TextLabel* label() const;
+    AxisLabel* label() const;
 
     qreal barThickness() const;
     void setBarThickness(qreal thickness);
@@ -70,6 +72,9 @@ public:
 
     qreal tickLabelWidth() const;
     void setTickLabelWidth(qreal width);
+
+    qreal layoutSize() const;
+    void setLayoutSize(qreal size);
 
     InteractionNS::Interactions interactions() const;
     void setInteractions(InteractionNS::Interactions interactions);
@@ -98,6 +103,7 @@ signals:
     void orientationChanged();
     void barThicknessChanged();
     void tickLabelWidthChanged();
+    void layoutSizeChanged();
     void interactionsChanged();
     void zoomScaleFactorChanged();
     void hoverEnabledChanged();
@@ -112,6 +118,7 @@ protected:
     void mouseDoubleClickEvent(QMouseEvent* event) override;
     void mouseUngrabEvent() override;
     void wheelEvent(QWheelEvent* event) override;
+    void componentComplete() override;
     void updatePolish() override;
     void geometryChange(const QRectF& newGeometry, const QRectF& oldGeometry) override;
 
@@ -119,8 +126,7 @@ private:
     struct Layout {
         QRectF strip;
         QRectF tickArea;
-        QRectF title;
-        // Area that the tick marks and labels of a vertical bar may paint in.
+        // Column that the tick marks and labels of a vertical bar may paint in.
         QRectF tickClip;
         qreal endInset{0.0};
     };
@@ -140,9 +146,8 @@ private:
     qreal endInset() const;
     qreal tickLabelHeight() const;
     qreal tickLabelThickness() const;
-    qreal titlePadding() const;
-    qreal titleThickness() const;
-    qreal titleOffset() const;
+    // Thickness across the ramp of the strip, the outward ticks, and the tick labels.
+    qreal tickLabelColumnEnd() const;
     void paintStrip(QPainter* painter) const;
     void paintTicks(QPainter* painter) const;
     void paintTitle(QPainter* painter) const;
@@ -151,10 +156,16 @@ private:
     QList<QMetaObject::Connection> seriesConnections_;
     QMetaObject::Connection colormapConnection_;
     Qt::Orientation orientation_{Qt::Vertical};
-    TextLabel* label_{new TextLabel{ColorPalette::dark().axisLine, 6.0, this}};
+    // Same as an Axis label. Measured from the strip's outer edge, it clears the default tick labels
+    // (tickLengthOut 4, tickLabelPadding 5, tickLabelWidth 16) by 5 pixels.
+    static constexpr auto kDefaultLabelPadding = qreal{30.0};
+    AxisLabel* label_{new AxisLabel{ColorPalette::dark().axisLine, kDefaultLabelPadding, this}};
+    // Instance of the label delegate, if one is set.
+    Internal::LabelDelegateItem labelItem_;
     qreal barThickness_{12.0};
     Border* border_{new Border{ColorPalette::dark().axisLine, 1.0, this}};
     qreal tickLabelWidth_{16.0};
+    qreal layoutSize_{64.0};
     InteractionNS::Interactions interactions_{Interaction::None};
     qreal zoomScaleFactor_{0.9};
     bool hoverEnabled_{true};

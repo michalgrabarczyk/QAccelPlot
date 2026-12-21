@@ -102,6 +102,7 @@
 * **kMaxDataTextureWidth** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **kRectangleZoomMinimumSize** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **kTrailEasingSamples** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
+* **kVerticalLabelRotation** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **keptItemsChanged** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **kMaxDashPatternSize** ([**QAccelPlot**](namespaceQAccelPlot.md))
 * **kNearlyEqualEpsilon** ([**QAccelPlot**](namespaceQAccelPlot.md))
@@ -138,6 +139,7 @@
 
 ## p
 
+* **paintAxisLabel** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **pannedRange** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **placeGrowBaseline** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **plannedSlots** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))

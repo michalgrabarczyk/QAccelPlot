@@ -1836,6 +1836,9 @@ the resolved value range:</p>
 <li>Set <code>height</code> on a vertical bar, or <code>width</code> on a horizontal one, to change its
   length. Raise <code>tickLabelWidth</code> when the labels of a vertical bar are clipped.</li>
 <li><code>ticker</code> configures the ticks, as on <code>Axis.ticker</code>.</li>
+<li><code>label</code> takes <code>alignment</code>, <code>rotation</code>, <code>offset</code>, <code>padding</code>, and <code>delegate</code>
+  as on <a href="../axis-labels/"><code>Axis.label</code></a>. <code>padding</code> is measured from the strip's
+  outer edge, and the delegate's <code>parent</code> is the bar.</li>
 <li><code>interactions: QAccelPlot.Interaction.All</code> lets the user pan the range with
   a left drag (<code>Interaction.Pan</code>), zoom it with the wheel (<code>Interaction.Zoom</code>),
   and resolve it from the data again with a double-click

@@ -3,6 +3,7 @@
   <compounddef id="namespaceQAccelPlot_1_1Internal" kind="namespace" language="C++">
     <compoundname>QAccelPlot::Internal</compoundname>
     <innerclass refid="structQAccelPlot_1_1Internal_1_1AxisLabelLayoutParams" prot="public">QAccelPlot::Internal::AxisLabelLayoutParams</innerclass>
+    <innerclass refid="classQAccelPlot_1_1Internal_1_1LabelDelegateItem" prot="public">QAccelPlot::Internal::LabelDelegateItem</innerclass>
     <innerclass refid="structQAccelPlot_1_1Internal_1_1LogGradientMapping" prot="public">QAccelPlot::Internal::LogGradientMapping</innerclass>
     <innerclass refid="structQAccelPlot_1_1Internal_1_1GrabSize" prot="public">QAccelPlot::Internal::GrabSize</innerclass>
     <innerclass refid="classQAccelPlot_1_1Internal_1_1ScopedPaintedItemTextures" prot="public">QAccelPlot::Internal::ScopedPaintedItemTextures</innerclass>
@@ -238,6 +239,22 @@
       </memberdef>
     </sectiondef>
     <sectiondef kind="var">
+      <memberdef kind="variable" id="AxisLabelLayout_8hpp_1aacbe9304d6f63dc7eb2f0f926cdfaf53" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto QAccelPlot::Internal::kVerticalLabelRotation</definition>
+        <argsstring></argsstring>
+        <name>kVerticalLabelRotation</name>
+        <qualifiedname>QAccelPlot::Internal::kVerticalLabelRotation</qualifiedname>
+        <initializer>= qreal{90.0}</initializer>
+        <briefdescription>
+<para>Default rotation in degrees of a label beside a vertical axis or color strip, reading top to bottom. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/axis/internal/AxisLabelLayout.hpp" line="15" column="23" bodyfile="QAccelPlot/src/QAccelPlot/axis/internal/AxisLabelLayout.hpp" bodystart="15" bodyend="15"/>
+      </memberdef>
       <memberdef kind="variable" id="DataFitRange_8hpp_1a7ac3e41481fe1e550b88ac1ab1e32664" prot="public" static="no" constexpr="yes" mutable="no">
         <type>auto</type>
         <definition>auto QAccelPlot::Internal::kLogScaleMinPositiveValue</definition>
@@ -439,7 +456,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/internal/AxisLabelLayout.hpp" line="27" column="9" declfile="QAccelPlot/src/QAccelPlot/axis/internal/AxisLabelLayout.hpp" declline="27" declcolumn="9"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/internal/AxisLabelLayout.hpp" line="30" column="9" declfile="QAccelPlot/src/QAccelPlot/axis/internal/AxisLabelLayout.hpp" declline="30" declcolumn="9"/>
       </memberdef>
       <memberdef kind="function" id="AxisLabelLayout_8hpp_1a7c86f36107c400ec6ae0a515f41ba259" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>QPointF</type>
@@ -459,7 +476,47 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/internal/AxisLabelLayout.hpp" line="33" column="10" declfile="QAccelPlot/src/QAccelPlot/axis/internal/AxisLabelLayout.hpp" declline="33" declcolumn="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/internal/AxisLabelLayout.hpp" line="36" column="10" declfile="QAccelPlot/src/QAccelPlot/axis/internal/AxisLabelLayout.hpp" declline="36" declcolumn="10"/>
+      </memberdef>
+      <memberdef kind="function" id="AxisLabelPainter_8hpp_1a5b5e3ccf99a7b7d4f8072f06d91af26a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::Internal::paintAxisLabel</definition>
+        <argsstring>(QPainter *painter, const AxisLabel &amp;label, const QRectF &amp;dataRect, qreal baseline, Qt::Edge outward, const QColor &amp;color)</argsstring>
+        <name>paintAxisLabel</name>
+        <qualifiedname>QAccelPlot::Internal::paintAxisLabel</qualifiedname>
+        <param>
+          <type>QPainter *</type>
+          <declname>painter</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classQAccelPlot_1_1AxisLabel" kindref="compound">AxisLabel</ref> &amp;</type>
+          <declname>label</declname>
+        </param>
+        <param>
+          <type>const QRectF &amp;</type>
+          <declname>dataRect</declname>
+        </param>
+        <param>
+          <type>qreal</type>
+          <declname>baseline</declname>
+        </param>
+        <param>
+          <type>Qt::Edge</type>
+          <declname>outward</declname>
+        </param>
+        <param>
+          <type>const QColor &amp;</type>
+          <declname>color</declname>
+        </param>
+        <briefdescription>
+<para>Paints the text of <emphasis>label</emphasis> in <emphasis>color</emphasis>, placed by its alignment, rotation, padding, and offset. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The label is aligned along <emphasis>dataRect</emphasis>, and its padding is measured from <emphasis>baseline</emphasis> toward <emphasis>outward</emphasis>. Paints nothing when the label has no text. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/axis/internal/AxisLabelPainter.hpp" line="23" column="6" declfile="QAccelPlot/src/QAccelPlot/axis/internal/AxisLabelPainter.hpp" declline="23" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="RangeGesture_8hpp_1a430aa1e21bf4a7d577b3669dd096e461" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="structQAccelPlot_1_1Range" kindref="compound">Range</ref></type>

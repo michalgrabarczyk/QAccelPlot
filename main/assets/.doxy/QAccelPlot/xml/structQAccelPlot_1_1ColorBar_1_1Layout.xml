@@ -15,7 +15,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" line="235" column="16" bodyfile="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" bodystart="235" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" line="257" column="16" bodyfile="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" bodystart="257" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structQAccelPlot_1_1ColorBar_1_1Layout_1a4f7bb2d24aa34c7f6cb19782b15961ab" prot="public" static="no" mutable="no">
         <type>QRectF</type>
@@ -29,21 +29,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" line="236" column="16" bodyfile="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" bodystart="236" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="structQAccelPlot_1_1ColorBar_1_1Layout_1a74398e2db31982974a2e35405e9fb2de" prot="public" static="no" mutable="no">
-        <type>QRectF</type>
-        <definition>QRectF QAccelPlot::ColorBar::Layout::title</definition>
-        <argsstring></argsstring>
-        <name>title</name>
-        <qualifiedname>QAccelPlot::ColorBar::Layout::title</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" line="237" column="16" bodyfile="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" bodystart="237" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" line="258" column="16" bodyfile="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" bodystart="258" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structQAccelPlot_1_1ColorBar_1_1Layout_1aefbe3c4a253b4373777af59390854449" prot="public" static="no" mutable="no">
         <type>QRectF</type>
@@ -57,7 +43,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" line="239" column="16" bodyfile="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" bodystart="239" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" line="260" column="16" bodyfile="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" bodystart="260" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structQAccelPlot_1_1ColorBar_1_1Layout_1a70e16cf58be02709954857bac91a8829" prot="public" static="no" mutable="no">
         <type>qreal</type>
@@ -72,20 +58,19 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" line="240" column="15" bodyfile="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" bodystart="240" bodyend="240"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" line="261" column="15" bodyfile="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" bodystart="261" bodyend="261"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" line="234" column="5" bodyfile="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" bodystart="234" bodyend="241"/>
+    <location file="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" line="256" column="5" bodyfile="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" bodystart="256" bodyend="262"/>
     <listofallmembers>
       <member refid="structQAccelPlot_1_1ColorBar_1_1Layout_1a70e16cf58be02709954857bac91a8829" prot="public" virt="non-virtual"><scope>QAccelPlot::ColorBar::Layout</scope><name>endInset</name></member>
       <member refid="structQAccelPlot_1_1ColorBar_1_1Layout_1a3251f25c5b71f4cfead675e955eb7263" prot="public" virt="non-virtual"><scope>QAccelPlot::ColorBar::Layout</scope><name>strip</name></member>
       <member refid="structQAccelPlot_1_1ColorBar_1_1Layout_1a4f7bb2d24aa34c7f6cb19782b15961ab" prot="public" virt="non-virtual"><scope>QAccelPlot::ColorBar::Layout</scope><name>tickArea</name></member>
       <member refid="structQAccelPlot_1_1ColorBar_1_1Layout_1aefbe3c4a253b4373777af59390854449" prot="public" virt="non-virtual"><scope>QAccelPlot::ColorBar::Layout</scope><name>tickClip</name></member>
-      <member refid="structQAccelPlot_1_1ColorBar_1_1Layout_1a74398e2db31982974a2e35405e9fb2de" prot="public" virt="non-virtual"><scope>QAccelPlot::ColorBar::Layout</scope><name>title</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

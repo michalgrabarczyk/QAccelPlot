@@ -66,7 +66,7 @@
         <read>padding</read>
         <write>setPadding</write>
         <briefdescription>
-<para>Gap in pixels between the axis label and the axis or color strip. Default: 30 on an <ref refid="classQAccelPlot_1_1Axis" kindref="compound">Axis</ref>, 6 on a <ref refid="classQAccelPlot_1_1ColorBar" kindref="compound">ColorBar</ref>. </para>
+<para>Gap in pixels between the axis label and the axis line or the color strip&apos;s outer edge. Default: 30. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>

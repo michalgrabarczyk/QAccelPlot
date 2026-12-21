@@ -285,6 +285,8 @@
 
 ## l
 
+* [**LabelDelegateItem**](classQAccelPlot_1_1Internal_1_1LabelDelegateItem.md)
+([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * [**Layout**](structQAccelPlot_1_1DataPointStore_1_1Layout.md)
 ([**QAccelPlot::DataPointStore**](classQAccelPlot_1_1DataPointStore.md))
 * [**Layout**](structQAccelPlot_1_1ColorBar_1_1Layout.md)

@@ -16,6 +16,7 @@
 * **kMaxDataTextureWidth** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **kRectangleZoomMinimumSize** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **kTrailEasingSamples** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
+* **kVerticalLabelRotation** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **kMaxDashPatternSize** ([**QAccelPlot**](namespaceQAccelPlot.md))
 * **kNearlyEqualEpsilon** ([**QAccelPlot**](namespaceQAccelPlot.md))
 

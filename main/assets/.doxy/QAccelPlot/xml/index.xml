@@ -74,7 +74,7 @@
     <member refid="classQAccelPlot_1_1Axis_1abe4c0dde962c15029d020a438192aa01" kind="variable"><name>baselineWidth_</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a19be585746339b50deb6df0c8c3ee1a2" kind="variable"><name>hoverColor_</name></member>
     <member refid="classQAccelPlot_1_1Axis_1afbe08dd890183f75dfed1f4453e3cf7f" kind="variable"><name>label_</name></member>
-    <member refid="classQAccelPlot_1_1Axis_1adf956addb58f9b3681645f3ce25899ca" kind="variable"><name>labelItem_</name></member>
+    <member refid="classQAccelPlot_1_1Axis_1ad88a85cfeb1b292353611498613326b8" kind="variable"><name>labelItem_</name></member>
     <member refid="classQAccelPlot_1_1Axis_1abc94b04ba6c4e6a95cf89ff38a4f725c" kind="variable"><name>baselinePadding_</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a0ee957337ccb7f3ed3ac51fda3c4145e" kind="variable"><name>layoutSize_</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a0ef1ac26f84ff9d0e2ac2d25410ffa2a" kind="variable"><name>logScale_</name></member>
@@ -206,6 +206,7 @@
     <member refid="classQAccelPlot_1_1AxisLabel_1a0358cd035bed209185ac2ab0fd18aab9" kind="variable"><name>offset_</name></member>
     <member refid="classQAccelPlot_1_1AxisLabel_1a91491e33a69cb17556116d50dc874242" kind="variable"><name>delegate_</name></member>
     <member refid="classQAccelPlot_1_1AxisLabel_1ad0cc9761bfae498bb793c7d6eccfe39c" kind="function"><name>AxisLabel</name></member>
+    <member refid="classQAccelPlot_1_1AxisLabel_1a36bec798ed7b14c0ea4927433b1348fe" kind="function"><name>AxisLabel</name></member>
     <member refid="classQAccelPlot_1_1AxisLabel_1a202669c35e2e617cad38cea5b52e8cb5" kind="function"><name>alignment</name></member>
     <member refid="classQAccelPlot_1_1AxisLabel_1ae69f1c599372e67352602fcf6410e2cb" kind="function"><name>setAlignment</name></member>
     <member refid="classQAccelPlot_1_1AxisLabel_1adbc448c57dcf09fb43c707dd94aabc28" kind="function"><name>rotation</name></member>
@@ -967,10 +968,11 @@
   <compound refid="classQAccelPlot_1_1ColorBar" kind="class"><name>QAccelPlot::ColorBar</name>
     <member refid="classQAccelPlot_1_1ColorBar_1abeecf557895378319ac465dabd4a5776" kind="property"><name>series</name></member>
     <member refid="classQAccelPlot_1_1ColorBar_1a90834e8602c8225b5ba5384dfafc05ee" kind="property"><name>orientation</name></member>
-    <member refid="classQAccelPlot_1_1ColorBar_1a3a3c3e6bdbcd0032736861d1179fcab6" kind="property"><name>label</name></member>
+    <member refid="classQAccelPlot_1_1ColorBar_1a9d82f473142101387f51e8de3fbb6c15" kind="property"><name>label</name></member>
     <member refid="classQAccelPlot_1_1ColorBar_1ad1d28fc9a4461b123a94e8ee791948c4" kind="property"><name>barThickness</name></member>
     <member refid="classQAccelPlot_1_1ColorBar_1abd5b2aae5ef686f471fce542955e373b" kind="property"><name>border</name></member>
     <member refid="classQAccelPlot_1_1ColorBar_1a4f2c021e8bc038938fa3340a5df30e95" kind="property"><name>tickLabelWidth</name></member>
+    <member refid="classQAccelPlot_1_1ColorBar_1a445ed1f3ad2276a0c814c45556770587" kind="property"><name>layoutSize</name></member>
     <member refid="classQAccelPlot_1_1ColorBar_1a7babbd59f35f2f3dc052a5a431c97b0d" kind="property"><name>interactions</name></member>
     <member refid="classQAccelPlot_1_1ColorBar_1a01f0b2225c44d59f2e8f17a8cfd56d01" kind="property"><name>zoomScaleFactor</name></member>
     <member refid="classQAccelPlot_1_1ColorBar_1a4cbc0d16370a0df6345c5038b7d606bf" kind="property"><name>hoverEnabled</name></member>
@@ -980,10 +982,12 @@
     <member refid="classQAccelPlot_1_1ColorBar_1ac05528ed26a421c1401d290629e0888f" kind="variable"><name>seriesConnections_</name></member>
     <member refid="classQAccelPlot_1_1ColorBar_1a70e69eca7d8adc85a719d971fc92805e" kind="variable"><name>colormapConnection_</name></member>
     <member refid="classQAccelPlot_1_1ColorBar_1a676a109e8703819bfeed05a8c4f8eaf0" kind="variable"><name>orientation_</name></member>
-    <member refid="classQAccelPlot_1_1ColorBar_1ac8cef9c2acfcf8ad022bf3c894a9148e" kind="variable"><name>label_</name></member>
+    <member refid="classQAccelPlot_1_1ColorBar_1a5bf55daf84be78d596cb577bd8f511c6" kind="variable"><name>label_</name></member>
+    <member refid="classQAccelPlot_1_1ColorBar_1acb31cb6f29d7d3f1854fed691847c4c0" kind="variable"><name>labelItem_</name></member>
     <member refid="classQAccelPlot_1_1ColorBar_1a38e0cb089ebfa2e2ddbe644ae761a2b2" kind="variable"><name>barThickness_</name></member>
     <member refid="classQAccelPlot_1_1ColorBar_1aba6fd69350b78cffcd3075cca2a35aba" kind="variable"><name>border_</name></member>
     <member refid="classQAccelPlot_1_1ColorBar_1a4eef2723e6e98d4d989a4fbcee3f0d5f" kind="variable"><name>tickLabelWidth_</name></member>
+    <member refid="classQAccelPlot_1_1ColorBar_1ab3d677592f06b08c2d24f4e59faf3b0e" kind="variable"><name>layoutSize_</name></member>
     <member refid="classQAccelPlot_1_1ColorBar_1a297c257c6c660330cda0bae4a7dc1881" kind="variable"><name>interactions_</name></member>
     <member refid="classQAccelPlot_1_1ColorBar_1a50d5e611d12c3d7f53a642dea80095f7" kind="variable"><name>zoomScaleFactor_</name></member>
     <member refid="classQAccelPlot_1_1ColorBar_1a9abbfd4caa3e47fe6f30ff94201c0126" kind="variable"><name>hoverEnabled_</name></member>
@@ -998,17 +1002,20 @@
     <member refid="classQAccelPlot_1_1ColorBar_1af1423dbdf8e66a3dd125a06fb629dc63" kind="variable"><name>logScale_</name></member>
     <member refid="classQAccelPlot_1_1ColorBar_1aad2f54b099b14dc09b9c02212ee8195b" kind="variable"><name>ticks_</name></member>
     <member refid="classQAccelPlot_1_1ColorBar_1a2352959ad1605f096f4b90dd4980f03d" kind="variable"><name>layout_</name></member>
+    <member refid="classQAccelPlot_1_1ColorBar_1a6858cd119032dd84ad4a66b63d357583" kind="variable"><name>kDefaultLabelPadding</name></member>
     <member refid="classQAccelPlot_1_1ColorBar_1a8c9cbcd87aa5c6af687ce0073f2c7c41" kind="function"><name>ColorBar</name></member>
     <member refid="classQAccelPlot_1_1ColorBar_1a56c60e2092db4bfb0f8de860803d0248" kind="function"><name>series</name></member>
     <member refid="classQAccelPlot_1_1ColorBar_1a297436f183f2d5cc48cbde535661822f" kind="function"><name>setSeries</name></member>
     <member refid="classQAccelPlot_1_1ColorBar_1aab19efae0a326279ef171c81bb22406a" kind="function"><name>orientation</name></member>
     <member refid="classQAccelPlot_1_1ColorBar_1a3848e694b7c42dcc05fc32af308168ec" kind="function"><name>setOrientation</name></member>
-    <member refid="classQAccelPlot_1_1ColorBar_1ab8e363e0535dc3eca41a18c938cbe1bc" kind="function"><name>label</name></member>
+    <member refid="classQAccelPlot_1_1ColorBar_1a05029fb542c51a74b45c3678d68e3451" kind="function"><name>label</name></member>
     <member refid="classQAccelPlot_1_1ColorBar_1ad2580d791678ad1f83f19c0321f9b124" kind="function"><name>barThickness</name></member>
     <member refid="classQAccelPlot_1_1ColorBar_1af230a2b76f61ae160ff51f92bfb6f2e9" kind="function"><name>setBarThickness</name></member>
     <member refid="classQAccelPlot_1_1ColorBar_1a9322ff7fc837959e94d7cf610ec85aaf" kind="function"><name>border</name></member>
     <member refid="classQAccelPlot_1_1ColorBar_1a123e6a16196a46835aabdcc29c6a500b" kind="function"><name>tickLabelWidth</name></member>
     <member refid="classQAccelPlot_1_1ColorBar_1aadc3f3dcec1597f8ea38741cc590e2f4" kind="function"><name>setTickLabelWidth</name></member>
+    <member refid="classQAccelPlot_1_1ColorBar_1abc9be0fcba76d7c5c55145d47045b28e" kind="function"><name>layoutSize</name></member>
+    <member refid="classQAccelPlot_1_1ColorBar_1a42aaa55acd8e9e7fb76d8a7882fc561e" kind="function"><name>setLayoutSize</name></member>
     <member refid="classQAccelPlot_1_1ColorBar_1a6350724505e48d5ab80254060af42360" kind="function"><name>interactions</name></member>
     <member refid="classQAccelPlot_1_1ColorBar_1a874c6ab93a25b13a10c0050da819b389" kind="function"><name>setInteractions</name></member>
     <member refid="classQAccelPlot_1_1ColorBar_1a833afc98680d6e85884ffa399e075d6a" kind="function"><name>zoomScaleFactor</name></member>
@@ -1026,6 +1033,7 @@
     <member refid="classQAccelPlot_1_1ColorBar_1aac3a4fecb9eaadb002404ca4da95401a" kind="signal"><name>orientationChanged</name></member>
     <member refid="classQAccelPlot_1_1ColorBar_1a201a86776adb21902dd50056eeae5931" kind="signal"><name>barThicknessChanged</name></member>
     <member refid="classQAccelPlot_1_1ColorBar_1ab763ba56c7da41b3c7e6551a01a8ea23" kind="signal"><name>tickLabelWidthChanged</name></member>
+    <member refid="classQAccelPlot_1_1ColorBar_1a34b5b27a21b8fd47b27776407057ff2c" kind="signal"><name>layoutSizeChanged</name></member>
     <member refid="classQAccelPlot_1_1ColorBar_1af0416648429e1f4a813deb5231e3d8bd" kind="signal"><name>interactionsChanged</name></member>
     <member refid="classQAccelPlot_1_1ColorBar_1afededb0b917ee1f0e1c4be0eba3ce380" kind="signal"><name>zoomScaleFactorChanged</name></member>
     <member refid="classQAccelPlot_1_1ColorBar_1a797616595f81827906293abb3ebf3f1d" kind="signal"><name>hoverEnabledChanged</name></member>
@@ -1038,6 +1046,7 @@
     <member refid="classQAccelPlot_1_1ColorBar_1ac4577069a1d7fb6700da973d64745c5a" kind="function"><name>mouseDoubleClickEvent</name></member>
     <member refid="classQAccelPlot_1_1ColorBar_1a55585db197cf34f9047f019a4091df66" kind="function"><name>mouseUngrabEvent</name></member>
     <member refid="classQAccelPlot_1_1ColorBar_1a7ef1f76708ef12805ad0e99230802b34" kind="function"><name>wheelEvent</name></member>
+    <member refid="classQAccelPlot_1_1ColorBar_1a91d2dd06f4aea276d2206d5a135d6367" kind="function"><name>componentComplete</name></member>
     <member refid="classQAccelPlot_1_1ColorBar_1af6cba329303aa0ce2ec9c696ce6f6cbf" kind="function"><name>updatePolish</name></member>
     <member refid="classQAccelPlot_1_1ColorBar_1aba897979e781edf34478894b2e4ea0d6" kind="function"><name>geometryChange</name></member>
     <member refid="classQAccelPlot_1_1ColorBar_1accdadfc26233d1f112d51411bb93beea" kind="function"><name>setHovered</name></member>
@@ -1055,9 +1064,7 @@
     <member refid="classQAccelPlot_1_1ColorBar_1a70fd4230fdb60af367a3cff394a84157" kind="function"><name>endInset</name></member>
     <member refid="classQAccelPlot_1_1ColorBar_1a9c206cf126e70e8f7a658973bda689d9" kind="function"><name>tickLabelHeight</name></member>
     <member refid="classQAccelPlot_1_1ColorBar_1a15a2ab4f5ad6952a74734ab393e9fee7" kind="function"><name>tickLabelThickness</name></member>
-    <member refid="classQAccelPlot_1_1ColorBar_1a6160c39c1b7a77f0761e262b7267a6ac" kind="function"><name>titlePadding</name></member>
-    <member refid="classQAccelPlot_1_1ColorBar_1a9f647de5ff65a1ac32e31a6774b499e4" kind="function"><name>titleThickness</name></member>
-    <member refid="classQAccelPlot_1_1ColorBar_1a6cf2757918dabf983a1f1f36d95a5f10" kind="function"><name>titleOffset</name></member>
+    <member refid="classQAccelPlot_1_1ColorBar_1a97a0e4ec243f573325fc2f3cc761f5c4" kind="function"><name>tickLabelColumnEnd</name></member>
     <member refid="classQAccelPlot_1_1ColorBar_1aec0e081953e5c5189d5b146f6b3a767e" kind="function"><name>paintStrip</name></member>
     <member refid="classQAccelPlot_1_1ColorBar_1a6bde2ed387ebb8706d7a5f78306c0882" kind="function"><name>paintTicks</name></member>
     <member refid="classQAccelPlot_1_1ColorBar_1ad445331b51651a8c1c7ea773108e5732" kind="function"><name>paintTitle</name></member>
@@ -2661,10 +2668,14 @@
     <member refid="structQAccelPlot_1_1Internal_1_1InspectionCache_1_1Job_1a5e4873cb13fd449106d74389df475361" kind="variable"><name>generation</name></member>
     <member refid="structQAccelPlot_1_1Internal_1_1InspectionCache_1_1Job_1af301e2435be686a886fd016bd2c4db08" kind="variable"><name>index</name></member>
   </compound>
+  <compound refid="classQAccelPlot_1_1Internal_1_1LabelDelegateItem" kind="class"><name>QAccelPlot::Internal::LabelDelegateItem</name>
+    <member refid="classQAccelPlot_1_1Internal_1_1LabelDelegateItem_1af0a7bafa5b61005bafdd2c1bb2eb06c6" kind="variable"><name>item_</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1LabelDelegateItem_1ace08aedaffa2a3d13c539aff7f6af3b8" kind="function"><name>item</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1LabelDelegateItem_1af874271d2b54eb30eb5f3c328fa2eb7c" kind="function"><name>recreate</name></member>
+  </compound>
   <compound refid="structQAccelPlot_1_1ColorBar_1_1Layout" kind="struct"><name>QAccelPlot::ColorBar::Layout</name>
     <member refid="structQAccelPlot_1_1ColorBar_1_1Layout_1a3251f25c5b71f4cfead675e955eb7263" kind="variable"><name>strip</name></member>
     <member refid="structQAccelPlot_1_1ColorBar_1_1Layout_1a4f7bb2d24aa34c7f6cb19782b15961ab" kind="variable"><name>tickArea</name></member>
-    <member refid="structQAccelPlot_1_1ColorBar_1_1Layout_1a74398e2db31982974a2e35405e9fb2de" kind="variable"><name>title</name></member>
     <member refid="structQAccelPlot_1_1ColorBar_1_1Layout_1aefbe3c4a253b4373777af59390854449" kind="variable"><name>tickClip</name></member>
     <member refid="structQAccelPlot_1_1ColorBar_1_1Layout_1a70e16cf58be02709954857bac91a8829" kind="variable"><name>endInset</name></member>
   </compound>
@@ -4709,6 +4720,7 @@
     <member refid="TransitionFrame_8hpp_1a29d17c52eba629733430a9095c1e75dcaab58c3d23f25832de807772cb54f5627" kind="enumvalue"><name>Morph</name></member>
     <member refid="TransitionFrame_8hpp_1a29d17c52eba629733430a9095c1e75dca2d03c2d5a7ec65ef4619e0582c272ec2" kind="enumvalue"><name>Draw</name></member>
     <member refid="TransitionFrame_8hpp_1a29d17c52eba629733430a9095c1e75dca8c9660e13feab2278a3b528bb4dd8f24" kind="enumvalue"><name>Grow</name></member>
+    <member refid="AxisLabelLayout_8hpp_1aacbe9304d6f63dc7eb2f0f926cdfaf53" kind="variable"><name>kVerticalLabelRotation</name></member>
     <member refid="DataFitRange_8hpp_1a7ac3e41481fe1e550b88ac1ab1e32664" kind="variable"><name>kLogScaleMinPositiveValue</name></member>
     <member refid="DataFitRange_8hpp_1a718342e1f2369642b15842b2dabdcc2f" kind="variable"><name>kLogScaleRangeFactor</name></member>
     <member refid="EffectiveLimits_8hpp_1ae04b6b66411ee17ddafab2a20644992f" kind="variable"><name>kCenterPivot</name></member>
@@ -4722,6 +4734,7 @@
     <member refid="DataTextureLayout_8hpp_1aa523d61bb71183dac60ba026fba1fcad" kind="variable"><name>kMaxDataTextureWidth</name></member>
     <member refid="AxisLabelLayout_8hpp_1ac6ae6229e1ede73a7d80e87c9327b1f0" kind="function"><name>rotatedBoundingSize</name></member>
     <member refid="AxisLabelLayout_8hpp_1a7c86f36107c400ec6ae0a515f41ba259" kind="function"><name>axisLabelCenter</name></member>
+    <member refid="AxisLabelPainter_8hpp_1a5b5e3ccf99a7b7d4f8072f06d91af26a" kind="function"><name>paintAxisLabel</name></member>
     <member refid="RangeGesture_8hpp_1a430aa1e21bf4a7d577b3669dd096e461" kind="function"><name>pannedRange</name></member>
     <member refid="RangeGesture_8hpp_1a66fb9f7658e9d039301efe411989fe1a" kind="function"><name>zoomedRange</name></member>
     <member refid="RangeGesture_8hpp_1aa1295e38cb274d582f872c75a35b71ae" kind="function"><name>wheelZoomFactor</name></member>
@@ -4893,6 +4906,10 @@
   <compound refid="ColorBar_8hpp" kind="file"><name>ColorBar.hpp</name>
   </compound>
   <compound refid="AxisLabelLayout_8hpp" kind="file"><name>AxisLabelLayout.hpp</name>
+  </compound>
+  <compound refid="AxisLabelPainter_8hpp" kind="file"><name>AxisLabelPainter.hpp</name>
+  </compound>
+  <compound refid="LabelDelegateItem_8hpp" kind="file"><name>LabelDelegateItem.hpp</name>
   </compound>
   <compound refid="RangeGesture_8hpp" kind="file"><name>RangeGesture.hpp</name>
   </compound>

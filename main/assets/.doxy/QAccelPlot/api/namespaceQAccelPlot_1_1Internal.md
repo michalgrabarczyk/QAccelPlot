@@ -75,6 +75,7 @@
 | struct | [**ItemOpacityUniforms**](structQAccelPlot_1_1Internal_1_1ItemOpacityUniforms.md) <br>_The std140 uniform members that shaders/item\_opacity.glsl reads, at a 16-byte aligned offset._  |
 | struct | [**ItemTiming**](structQAccelPlot_1_1Internal_1_1ItemTiming.md) <br>_The timing of the items of one group, as shares of the transition duration._  |
 | struct | [**ItemTrail**](structQAccelPlot_1_1Internal_1_1ItemTrail.md) <br>_How the shaders fade the oldest items under a_ `FadeTrail` _effect._ |
+| class | [**LabelDelegateItem**](classQAccelPlot_1_1Internal_1_1LabelDelegateItem.md) <br>_The instance of a_ `label.delegate` _, owned by the item whose label it replaces._ |
 | struct | [**LockedRange**](structQAccelPlot_1_1Internal_1_1LockedRange.md) <br>_A viewport range of a locked axis with the pixel length it is drawn on._  |
 | struct | [**LogGradientMapping**](structQAccelPlot_1_1Internal_1_1LogGradientMapping.md) <br>_Converts an interpolated x = log10(value / reference) to the palette coordinate scale \* (10^x - 1) + offset._  |
 | struct | [**NumberView**](structQAccelPlot_1_1Internal_1_1NumberView.md) <br>_Read-only strided view over numbers stored as doubles or as floats; at most one pointer is set._  |
@@ -134,6 +135,7 @@
 |  int | [**kMaxDataTextureWidth**](#variable-kmaxdatatexturewidth)   = `{8192}`<br>_Largest number of floats stored per data texture row, one float per RGBA8 texel._  |
 |  auto | [**kRectangleZoomMinimumSize**](#variable-krectanglezoomminimumsize)   = `qreal{6.0}`<br>_Default_ `PlotRectangleZoom::minimumSize` _, in logical pixels._ |
 |  int | [**kTrailEasingSamples**](#variable-ktraileasingsamples)   = `16`<br>_Number of samples of the_ `FadeTrail` _easing curve._ |
+|  auto | [**kVerticalLabelRotation**](#variable-kverticallabelrotation)   = `qreal{90.0}`<br>_Default rotation in degrees of a label beside a vertical axis or color strip, reading top to bottom._  |
 
 
 
@@ -204,6 +206,7 @@
 |  qreal | [**maxImageResolution**](#function-maximageresolution) () <br>_Returns the largest resolution in dots per inch that_ `setImageResolution()` _can store._ |
 |  int | [**maxTextureSize**](#function-maxtexturesize) (QQuickWindow \* window) <br>_Returns the largest texture width and height, in pixels, that_ _window's_ _GPU supports._ |
 |  QString | [**numericLabel**](#function-numericlabel) (qreal value, qreal tickStep, int decimals=-1) <br>_Returns_ _value_ _with__decimals_ _decimal places, or, while__decimals_ _is negative, with the decimal places needed to write__tickStep_ _exactly._ |
+|  void | [**paintAxisLabel**](#function-paintaxislabel) (QPainter \* painter, const [**AxisLabel**](classQAccelPlot_1_1AxisLabel.md) & label, const QRectF & dataRect, qreal baseline, Qt::Edge outward, const QColor & color) <br>_Paints the text of_ _label_ _in__color_ _, placed by its alignment, rotation, padding, and offset._ |
 |  [**Range**](structQAccelPlot_1_1Range.md) | [**pannedRange**](#function-pannedrange) (const [**Range**](structQAccelPlot_1_1Range.md) & range, qreal fraction, bool logarithmic) <br>_Returns_ _range_ _shifted by__fraction_ _of its span; a positive__fraction_ _moves it toward_`max` _._ |
 |  double | [**placeGrowBaseline**](#function-placegrowbaseline) (double baseline, const [**GrowRange**](structQAccelPlot_1_1Internal_1_1GrowRange.md) & growRange) <br>_Returns the value that items drawn from_ _baseline_ _grow from in__growRange_ _._ |
 |  [**TransitionSlots**](structQAccelPlot_1_1Internal_1_1TransitionSlots.md) | [**plannedSlots**](#function-plannedslots) (int fromCount, int toCount, bool keptChanged, std::optional&lt; TransitionKind &gt; enter, std::optional&lt; TransitionKind &gt; update, std::optional&lt; TransitionKind &gt; exit) <br>_Returns the slots that animate a change from_ _fromCount_ _to__toCount_ _items._ |
@@ -524,6 +527,21 @@ auto QAccelPlot::Internal::kRectangleZoomMinimumSize;
 _Number of samples of the_ `FadeTrail` _easing curve._
 ```C++
 int QAccelPlot::Internal::kTrailEasingSamples;
+```
+
+
+
+
+<hr>
+
+
+
+
+### variable kVerticalLabelRotation {#variable-kverticallabelrotation}
+
+_Default rotation in degrees of a label beside a vertical axis or color strip, reading top to bottom._ 
+```C++
+auto QAccelPlot::Internal::kVerticalLabelRotation;
 ```
 
 
@@ -1496,6 +1514,32 @@ QString QAccelPlot::Internal::numericLabel (
 
 
 Steps 1, 2, 5, and 10 get no decimals, 0.5 and 0.1 get one, 0.25 and 0.05 get two. A non-finite or non-positive step gets one. A value that rounds to zero is written without a minus sign. 
+
+
+        
+
+<hr>
+
+
+
+
+### function paintAxisLabel {#function-paintaxislabel}
+
+_Paints the text of_ _label_ _in__color_ _, placed by its alignment, rotation, padding, and offset._
+```C++
+void QAccelPlot::Internal::paintAxisLabel (
+    QPainter * painter,
+    const AxisLabel & label,
+    const QRectF & dataRect,
+    qreal baseline,
+    Qt::Edge outward,
+    const QColor & color
+) 
+```
+
+
+
+The label is aligned along _dataRect_, and its padding is measured from _baseline_ toward _outward_. Paints nothing when the label has no text. 
 
 
         

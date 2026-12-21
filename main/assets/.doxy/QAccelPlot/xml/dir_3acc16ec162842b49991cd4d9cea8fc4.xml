@@ -3,6 +3,8 @@
   <compounddef id="dir_3acc16ec162842b49991cd4d9cea8fc4" kind="dir">
     <compoundname>QAccelPlot/src/QAccelPlot/axis/internal</compoundname>
     <innerfile refid="AxisLabelLayout_8hpp">AxisLabelLayout.hpp</innerfile>
+    <innerfile refid="AxisLabelPainter_8hpp">AxisLabelPainter.hpp</innerfile>
+    <innerfile refid="LabelDelegateItem_8hpp">LabelDelegateItem.hpp</innerfile>
     <innerfile refid="RangeGesture_8hpp">RangeGesture.hpp</innerfile>
     <briefdescription>
     </briefdescription>

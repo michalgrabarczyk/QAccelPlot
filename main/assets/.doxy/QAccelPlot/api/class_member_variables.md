@@ -350,6 +350,7 @@
 * **index\_** ([**QAccelPlot::Internal::InspectionCache**](classQAccelPlot_1_1Internal_1_1InspectionCache.md))
 * **index** ([**QAccelPlot::Internal::InspectionHit**](structQAccelPlot_1_1Internal_1_1InspectionHit.md), [**QAccelPlot::Internal::InspectionIndex::Point**](structQAccelPlot_1_1Internal_1_1InspectionIndex_1_1Point.md), [**QAccelPlot::PlotSeries::DataUpdate**](structQAccelPlot_1_1PlotSeries_1_1DataUpdate.md), [**QAccelPlot::Internal::InspectionCache::Job**](structQAccelPlot_1_1Internal_1_1InspectionCache_1_1Job.md), [**QAccelPlot::PlotInspector::PinnedDataPoint**](structQAccelPlot_1_1PlotInspector_1_1PinnedDataPoint.md))
 * **itemCount** ([**QAccelPlot::Internal::ItemTrail**](structQAccelPlot_1_1Internal_1_1ItemTrail.md))
+* **item\_** ([**QAccelPlot::Internal::LabelDelegateItem**](classQAccelPlot_1_1Internal_1_1LabelDelegateItem.md))
 * **included\_** ([**QAccelPlot::PlotInspector**](classQAccelPlot_1_1PlotInspector.md))
 * **interpolate\_** ([**QAccelPlot::PlotInspector**](classQAccelPlot_1_1PlotInspector.md))
 * **isDouble** ([**QAccelPlot::PlotSeries::DataPointInput**](structQAccelPlot_1_1PlotSeries_1_1DataPointInput.md))
@@ -370,6 +371,7 @@
 * **kMaximumSubtickCount** ([**QAccelPlot::AxisTickPainter**](classQAccelPlot_1_1AxisTickPainter.md))
 * **kMaximumTickCount** ([**QAccelPlot::AxisTickPainter**](classQAccelPlot_1_1AxisTickPainter.md))
 * **kVerticesPerCandle** ([**QAccelPlot::CandlestickMaterial**](classQAccelPlot_1_1CandlestickMaterial.md))
+* **kDefaultLabelPadding** ([**QAccelPlot::ColorBar**](classQAccelPlot_1_1ColorBar.md))
 * **kVerticesPerErrorBar** ([**QAccelPlot::ErrorBarMaterial**](classQAccelPlot_1_1ErrorBarMaterial.md))
 * **kSamples** ([**QAccelPlot::Internal::FrontStarts**](classQAccelPlot_1_1Internal_1_1FrontStarts.md))
 * **kBytesPerRect** ([**QAccelPlot::Internal::RectVertexCache**](classQAccelPlot_1_1Internal_1_1RectVertexCache.md))
@@ -384,10 +386,10 @@
 
 ## l
 
-* **labelItem\_** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
+* **labelItem\_** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md), [**QAccelPlot::ColorBar**](classQAccelPlot_1_1ColorBar.md))
 * **label\_** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md), [**QAccelPlot::ColorBar**](classQAccelPlot_1_1ColorBar.md))
 * **lastMousePos\_** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md), [**QAccelPlot::ColorBar**](classQAccelPlot_1_1ColorBar.md), [**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
-* **layoutSize\_** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
+* **layoutSize\_** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md), [**QAccelPlot::ColorBar**](classQAccelPlot_1_1ColorBar.md))
 * **limitsCheckScheduled\_** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **limits\_** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **logScale\_** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md), [**QAccelPlot::ColorBar**](classQAccelPlot_1_1ColorBar.md), [**QAccelPlot::Colormap**](classQAccelPlot_1_1Colormap.md))
@@ -762,7 +764,6 @@
 * **top** ([**QAccelPlot::CandlestickSeries::PixelBox**](structQAccelPlot_1_1CandlestickSeries_1_1PixelBox.md))
 * **tickArea** ([**QAccelPlot::ColorBar::Layout**](structQAccelPlot_1_1ColorBar_1_1Layout.md))
 * **tickClip** ([**QAccelPlot::ColorBar::Layout**](structQAccelPlot_1_1ColorBar_1_1Layout.md))
-* **title** ([**QAccelPlot::ColorBar::Layout**](structQAccelPlot_1_1ColorBar_1_1Layout.md))
 * **textureSize** ([**QAccelPlot::Internal::ScopedPaintedItemTextures::SavedTexture**](structQAccelPlot_1_1Internal_1_1ScopedPaintedItemTextures_1_1SavedTexture.md))
 
 

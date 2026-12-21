@@ -48,7 +48,6 @@
 |  QRectF | [**strip**](#variable-strip)  <br> |
 |  QRectF | [**tickArea**](#variable-tickarea)  <br> |
 |  QRectF | [**tickClip**](#variable-tickclip)  <br> |
-|  QRectF | [**title**](#variable-title)  <br> |
 
 
 
@@ -145,20 +144,6 @@ QRectF QAccelPlot::ColorBar::Layout::tickArea;
 
 ```C++
 QRectF QAccelPlot::ColorBar::Layout::tickClip;
-```
-
-
-
-
-<hr>
-
-
-
-
-### variable title {#variable-title}
-
-```C++
-QRectF QAccelPlot::ColorBar::Layout::title;
 ```
 
 

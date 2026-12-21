@@ -1520,6 +1520,7 @@
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1Internal_1_1InspectionCache_1_1Host/"><strong>QAccelPlot::Internal::InspectionCache::Host</strong></a> <em>Series-side callbacks; all are invoked on the series' thread.</em> </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1Internal_1_1InspectionIndex/"><strong>QAccelPlot::Internal::InspectionIndex</strong></a> <em>Immutable k-d tree over the valid data points of a series, with their order along each axis.</em> </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1Internal_1_1ItemClock/"><strong>QAccelPlot::Internal::ItemClock</strong></a> <em>The start time and movement of each item of one group at the frame.</em> </li>
+<li><strong>class</strong> <a href="../classQAccelPlot_1_1Internal_1_1LabelDelegateItem/"><strong>QAccelPlot::Internal::LabelDelegateItem</strong></a> <em>The instance of a</em> <code>label.delegate</code> <em>, owned by the item whose label it replaces.</em></li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1Internal_1_1OpacityTimeline/"><strong>QAccelPlot::Internal::OpacityTimeline</strong></a> <em>The opacity of an item over the time since it started, built from opacity animations.</em> </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1Internal_1_1OverlayChildren/"><strong>QAccelPlot::Internal::OverlayChildren</strong></a> <em>Objects declared inside an inspection tool in QML.</em> </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1Internal_1_1RecordHitIndex/"><strong>QAccelPlot::Internal::RecordHitIndex</strong></a> <em>Finds the drawn record nearest to a pixel position, for series that draw one record per data point.</em> </li>
@@ -1659,7 +1660,7 @@
 </li>
 <li><strong>class</strong> <strong>QObject</strong>    <ul>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1TextLabel/"><strong>QAccelPlot::TextLabel</strong></a> <em>Text, font, color, and padding of an axis label, grouped as the</em> <code>label</code> <em>property of</em><a href="../classQAccelPlot_1_1ColorBar/"><em><strong>ColorBar</strong></em></a> <em>and</em><a href="../classQAccelPlot_1_1Axis/"><em><strong>Axis</strong></em></a> <em>.</em>    <ul>
-<li><strong>class</strong> <a href="../classQAccelPlot_1_1AxisLabel/"><strong>QAccelPlot::AxisLabel</strong></a> <a href="../classQAccelPlot_1_1Axis/"><em><strong>Axis</strong></em></a> <em>label and its placement, grouped as the</em><a href="../classQAccelPlot_1_1Axis/"><em><strong>Axis</strong></em></a> __<code>label</code> <em>property, e.g.</em><code>label.text: "Time (s)"</code> <em>.</em></li>
+<li><strong>class</strong> <a href="../classQAccelPlot_1_1AxisLabel/"><strong>QAccelPlot::AxisLabel</strong></a> <a href="../classQAccelPlot_1_1Axis/"><em><strong>Axis</strong></em></a> <em>label and its placement, grouped as the</em><code>label</code> <em>property of an</em><a href="../classQAccelPlot_1_1Axis/"><em><strong>Axis</strong></em></a> <em>or a</em><a href="../classQAccelPlot_1_1ColorBar/"><em><strong>ColorBar</strong></em></a> <em>, e.g.</em><code>label.text: "Time (s)"</code> <em>.</em></li>
 </ul>
 </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1AxisLimits/"><strong>QAccelPlot::AxisLimits</strong></a> <a href="../structQAccelPlot_1_1Range/"><em><strong>Range</strong></em></a> <em>an axis' viewport range must stay inside, grouped as the</em><a href="../classQAccelPlot_1_1Axis/"><em><strong>Axis</strong></em></a> __<code>limits</code> <em>property, e.g.</em><code>limits.lowerBound: 0</code> <em>.</em></li>
@@ -1812,7 +1813,7 @@
 </ul>
 </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1TextLabel/"><strong>QAccelPlot::TextLabel</strong></a> <em>Text, font, color, and padding of an axis label, grouped as the</em> <code>label</code> <em>property of</em><a href="../classQAccelPlot_1_1ColorBar/"><em><strong>ColorBar</strong></em></a> <em>and</em><a href="../classQAccelPlot_1_1Axis/"><em><strong>Axis</strong></em></a> <em>.</em>    <ul>
-<li><strong>class</strong> <a href="../classQAccelPlot_1_1AxisLabel/"><strong>QAccelPlot::AxisLabel</strong></a> <a href="../classQAccelPlot_1_1Axis/"><em><strong>Axis</strong></em></a> <em>label and its placement, grouped as the</em><a href="../classQAccelPlot_1_1Axis/"><em><strong>Axis</strong></em></a> __<code>label</code> <em>property, e.g.</em><code>label.text: "Time (s)"</code> <em>.</em></li>
+<li><strong>class</strong> <a href="../classQAccelPlot_1_1AxisLabel/"><strong>QAccelPlot::AxisLabel</strong></a> <a href="../classQAccelPlot_1_1Axis/"><em><strong>Axis</strong></em></a> <em>label and its placement, grouped as the</em><code>label</code> <em>property of an</em><a href="../classQAccelPlot_1_1Axis/"><em><strong>Axis</strong></em></a> <em>or a</em><a href="../classQAccelPlot_1_1ColorBar/"><em><strong>ColorBar</strong></em></a> <em>, e.g.</em><code>label.text: "Time (s)"</code> <em>.</em></li>
 </ul>
 </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1TickLabelFormatter/"><strong>QAccelPlot::TickLabelFormatter</strong></a> <em>Abstract base class for tick label formatters.</em>     <ul>

@@ -27,6 +27,8 @@ Here is a list of all files with brief descriptions:
                 * **file** [**ColorBar.hpp**](ColorBar_8hpp.md)     
                 * **dir** [**internal**](dir_3acc16ec162842b49991cd4d9cea8fc4.md)     
                     * **file** [**AxisLabelLayout.hpp**](AxisLabelLayout_8hpp.md)     
+                    * **file** [**AxisLabelPainter.hpp**](AxisLabelPainter_8hpp.md)     
+                    * **file** [**LabelDelegateItem.hpp**](LabelDelegateItem_8hpp.md)     
                     * **file** [**RangeGesture.hpp**](RangeGesture_8hpp.md)     
                 * **file** [**TextLabel.hpp**](TextLabel_8hpp.md)     
             * **dir** [**data**](dir_d2fb866f403cfee1d904f16ed73cc0a7.md)     
