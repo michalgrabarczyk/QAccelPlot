@@ -68,12 +68,6 @@ qreal wheelFactor(const Axis* axis, const qreal wheelSteps)
     return Internal::wheelZoomFactor(axis->zoomScaleFactor(), wheelSteps > 0, std::abs(wheelSteps));
 }
 
-// Returns the request that zooms axis by factor around pivot, a position along its viewport range.
-Internal::ViewportRequest zoomRequest(Axis* axis, const qreal factor, const qreal pivot)
-{
-    return Internal::ViewportRequest{axis, Internal::zoomedRange({axis->viewportMin(), axis->viewportMax()}, factor, pivot, axis->logScale()), pivot};
-}
-
 // Returns the request in entries for axis, which entries must contain.
 Internal::ViewportRequest& requestFor(QList<Internal::ViewportRequest>& entries, const Axis* axis)
 {
@@ -308,6 +302,10 @@ bool PlotView::zoomToRect(const QRectF& rect)
     cancelRectangleSelection();
     auto requests = QList<Internal::ViewportRequest>{};
     for (const auto& axisRange : ranges) {
+        if (axisRange.axis) {
+            axisRange.axis->pauseAutoScroll();
+        }
+        // A pausedChanged() handler may have destroyed the axis.
         if (axisRange.axis) {
             requests.append(Internal::ViewportRequest{axisRange.axis, axisRange.range});
         }
@@ -619,10 +617,21 @@ void PlotView::mouseMoveEvent(QMouseEvent* event)
         const auto ph = plotRect_.height() > 0 ? plotRect_.height() : height();
 
         auto requests = QList<Internal::ViewportRequest>{};
+        auto panned = QList<QPointer<Axis>>{};
         for (auto* axis : attachedAxes()) {
             const auto horizontal = axis->orientation() == Qt::Horizontal;
-            if (const auto request = panRequest(axis, horizontal ? -delta.x() : delta.y(), horizontal ? pw : ph)) {
+            const auto axisDelta = horizontal ? -delta.x() : delta.y();
+            if (const auto request = panRequest(axis, axisDelta, horizontal ? pw : ph)) {
                 requests.append(*request);
+                if (axisDelta != 0.0) {
+                    panned.append(axis);
+                }
+            }
+        }
+        for (const auto& axis : std::as_const(panned)) {
+            // A pausedChanged() handler may have destroyed an axis paused later.
+            if (axis) {
+                axis->pauseAutoScroll();
             }
         }
         setViewportRanges(requests);
@@ -685,9 +694,9 @@ void PlotView::mouseDoubleClickEvent(QMouseEvent* event)
     }
     if (event->button() == Qt::LeftButton) {
         // Unlike rescaleAllAxes(), the gesture skips axes that don't allow Rescale.
-        auto rescaled = attachedAxes();
-        rescaled.removeIf([](const Axis* axis) { return !axis->allows(Interaction::Rescale); });
-        rescaleAxes(rescaled);
+        auto reset = attachedAxes();
+        reset.removeIf([](const Axis* axis) { return !axis->allows(Interaction::Rescale); });
+        resetAxesByDoubleClick(reset);
         event->accept();
     } else {
         QQuickItem::mouseDoubleClickEvent(event);
@@ -905,10 +914,24 @@ bool PlotView::tryZoomAxisAtPosition(Axis* axis, const QPointF& pos, const qreal
     const auto factor = wheelFactor(axis, wheelSteps);
     auto requests = QList<Internal::ViewportRequest>{};
     for (auto* zoomed : group.axes()) {
-        requests.append(zoomRequest(zoomed, factor, zoomed == axis ? cursorPivot : Internal::kCenterPivot));
+        requests.append(zoomed->zoomRequest(factor, zoomed == axis ? cursorPivot : Internal::kCenterPivot));
     }
-    setViewportRanges(requests);
+    applyWheelZoom(requests, wheelSteps);
     return true;
+}
+
+void PlotView::applyWheelZoom(const QList<Internal::ViewportRequest>& requests, const qreal wheelSteps)
+{
+    setViewportRanges(requests);
+    // A sideways wheel event has no steps and keeps the span.
+    if (wheelSteps == 0.0) {
+        return;
+    }
+    for (const auto& request : requests) {
+        if (request.axis) {
+            request.axis->keepZoomedSpan(wheelSteps > 0.0);
+        }
+    }
 }
 
 void PlotView::zoomPlotAreaAtPosition(const QPointF& pos, const qreal wheelSteps)
@@ -919,9 +942,9 @@ void PlotView::zoomPlotAreaAtPosition(const QPointF& pos, const qreal wheelSteps
     auto requests = QList<Internal::ViewportRequest>{};
     for (auto* axis : zoomableAxes(axes)) {
         const auto factor = wheelFactor(Internal::aspectLockGroupOf(axes, axis).anchor, wheelSteps);
-        requests.append(zoomRequest(axis, factor, axis->orientation() == Qt::Horizontal ? xPivot : yPivot));
+        requests.append(axis->zoomRequest(factor, axis->orientation() == Qt::Horizontal ? xPivot : yPivot));
     }
-    setViewportRanges(requests);
+    applyWheelZoom(requests, wheelSteps);
 }
 
 void PlotView::connectAxisSignals(Axis* axis)
@@ -1057,7 +1080,21 @@ void PlotView::cancelRectangleSelection()
         dragMode_ = DragMode::Idle;
         zoomDrag_.end();
         rectangleZoom_->setSelection(false, {});
+        // Catch up on the scrolling that waited for the selection, unless the zoom that ends it pauses the axis.
+        QMetaObject::invokeMethod(
+            this,
+            [this]() {
+                for (auto* axis : attachedAxes()) {
+                    axis->scrollToNewest();
+                }
+            },
+            Qt::QueuedConnection);
     }
+}
+
+bool PlotView::isSelectingRectangle() const
+{
+    return dragMode_ == DragMode::RectangleZoom;
 }
 
 void PlotView::layoutAxes()
@@ -1222,7 +1259,7 @@ void PlotView::setViewportRanges(const QList<Internal::ViewportRequest>& request
     for (const auto& group : groups) {
         for (auto* axis : group.axes()) {
             if (std::none_of(entries.cbegin(), entries.cend(), [axis](const Internal::ViewportRequest& e) { return e.axis == axis; })) {
-                entries.append(Internal::ViewportRequest{axis, Range{axis->viewportMin(), axis->viewportMax()}});
+                entries.append(axis->currentViewportRequest());
             }
         }
     }
@@ -1269,6 +1306,26 @@ void PlotView::rescaleAxes(const QList<Axis*>& axes)
     setViewportRanges(requests);
 }
 
+void PlotView::resetAxesByDoubleClick(const QList<Axis*>& axes)
+{
+    auto requests = QList<Internal::ViewportRequest>{};
+    auto reset = QList<QPointer<Axis>>{};
+    for (auto* axis : axes) {
+        reset.append(axis);
+        // An axis without data keeps its viewport, as in rescaleAxes().
+        if (axis->hasDataRange()) {
+            requests.append(axis->doubleClickRequest());
+        }
+    }
+    setViewportRanges(requests);
+    for (const auto& axis : std::as_const(reset)) {
+        // A rangeChanged() or pausedChanged() handler may have destroyed an axis.
+        if (axis) {
+            axis->resumeAutoScroll();
+        }
+    }
+}
+
 void PlotView::scheduleViewportCheck()
 {
     if (settingViewportRanges_) {
@@ -1279,7 +1336,7 @@ void PlotView::scheduleViewportCheck()
     Internal::invokeQueuedOnce(this, viewportCheckScheduled_, [this]() {
         auto current = QList<Internal::ViewportRequest>{};
         for (auto* axis : attachedAxes()) {
-            current.append(Internal::ViewportRequest{axis, Range{axis->viewportMin(), axis->viewportMax()}});
+            current.append(axis->currentViewportRequest());
         }
         setViewportRanges(current);
     });

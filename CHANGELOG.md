@@ -18,6 +18,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `LineCurve` appends batches of data points with `appendData()` and
   `appendDataF()`, or from a worker thread with `postAppendData()` and
   `postAppendDataF()`. Most appends upload only the new data points.
+- `Axis.autoScroll.span` keeps a fixed span of the newest data in view.
+  Panning pauses it (`autoScroll.paused`); a double-click resumes it.
 - `Axis.limits.minSpan` stops zooming in at a smallest span in data units,
   such as a few heatmap cells.
 - `Colormap.extremes` colors values past `min` and `max` or past thresholds

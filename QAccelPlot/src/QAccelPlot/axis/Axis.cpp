@@ -48,6 +48,7 @@ Axis::Axis(QQuickItem* parent, Side side)
     : QQuickPaintedItem(parent)
     , label_(new AxisLabel(this))
     , limits_(new AxisLimits(this))
+    , autoScroll_(new AxisAutoScroll(this))
     , ticker_(new AxisTicker(this))
 {
     label_->setDefaultColor(baselineColor_);
@@ -76,6 +77,12 @@ Axis::Axis(QQuickItem* parent, Side side)
     connect(limits_, &AxisLimits::lowerBoundChanged, this, &Axis::scheduleLimitsCheck);
     connect(limits_, &AxisLimits::upperBoundChanged, this, &Axis::scheduleLimitsCheck);
     connect(limits_, &AxisLimits::minSpanChanged, this, &Axis::scheduleLimitsCheck);
+    connect(autoScroll_, &AxisAutoScroll::spanChanged, this, [this]() {
+        scrollSpan_ = autoScroll_->span();
+        checkAutoScrollConflicts();
+        followData();
+    });
+    connect(autoScroll_, &AxisAutoScroll::pausedChanged, this, &Axis::scrollToNewest);
     // An attached plot checks the limits after a range change itself.
     connect(this, &Axis::rangeChanged, this, [this]() {
         if (!attachedPlot() && limits_->isRestrictive()) {
@@ -152,7 +159,7 @@ void Axis::setDataMin(const qreal m)
     }
     dataMin_ = m;
     emit dataMinChanged();
-    autoRescaleToData();
+    followData();
 }
 
 qreal Axis::dataMax() const
@@ -170,7 +177,7 @@ void Axis::setDataMax(const qreal m)
     }
     dataMax_ = m;
     emit dataMaxChanged();
-    autoRescaleToData();
+    followData();
 }
 
 void Axis::setDataRange(const qreal min, const qreal max)
@@ -178,7 +185,7 @@ void Axis::setDataRange(const qreal min, const qreal max)
     dataRangeStale_ = false;
     markApplicationDataRange();
     setDataRangeValues(min, max);
-    autoRescaleToData();
+    followData();
 }
 
 bool Axis::hasDataRange() const
@@ -361,6 +368,10 @@ void Axis::setLogScale(const bool on)
     emit logScaleChanged();
     emit rangeChanged(); // force curves to rebuild
     invalidateTicks();
+    if (!std::isnan(autoScroll_->span())) {
+        checkAutoScrollConflicts();
+        followData();
+    }
 }
 
 qreal Axis::zoomScaleFactor() const
@@ -393,7 +404,8 @@ void Axis::setAutoRescale(const bool on)
     }
     autoRescale_ = on;
     emit autoRescaleChanged();
-    autoRescaleToData();
+    checkAutoScrollConflicts();
+    followData();
 }
 
 Axis* Axis::aspectAxis() const
@@ -452,6 +464,11 @@ AxisLimits* Axis::limits() const
     return limits_;
 }
 
+AxisAutoScroll* Axis::autoScroll() const
+{
+    return autoScroll_;
+}
+
 void Axis::toggleLogScale()
 {
     setLogScale(!logScale_);
@@ -462,7 +479,7 @@ void Axis::rescaleToData()
     if (!hasDataRange()) {
         return;
     }
-    setLimitedViewportRange(Internal::dataFitRange({dataMin(), dataMax()}, logScale_));
+    setLimitedViewportRange({this, Internal::dataFitRange({dataMin(), dataMax()}, logScale_)});
 }
 
 void Axis::paint(QPainter* painter)
@@ -623,7 +640,8 @@ void Axis::removeDataRangeSource(const PlotSeries* series, const Qt::Orientation
 
 void Axis::invalidateDataRange()
 {
-    if (!autoRescale_) {
+    const auto followsData = autoScrollInEffect() ? !autoScroll_->paused() : autoRescale_;
+    if (!followsData) {
         if (!std::exchange(dataRangeStale_, true)) {
             // The new range is not computed until it is read, so this only announces that it may differ.
             emit dataMinChanged();
@@ -644,7 +662,7 @@ void Axis::invalidateDataRange()
     }
     // Without series data the viewport is kept, whether the data range is the application's or the fallback.
     if (dataRangeOrigin_ == DataRangeOrigin::Series) {
-        rescaleToData();
+        followData();
     }
 }
 
@@ -692,11 +710,118 @@ void Axis::markApplicationDataRange()
     }
 }
 
-void Axis::autoRescaleToData()
+void Axis::followData()
 {
-    if (autoRescale_) {
+    if (autoScrollInEffect()) {
+        scrollToNewest();
+    } else if (autoRescale_) {
         rescaleToData();
     }
+}
+
+bool Axis::autoScrollInEffect() const
+{
+    return !std::isnan(autoScroll_->span()) && !logScale_;
+}
+
+void Axis::checkAutoScrollConflicts()
+{
+    // Properties that QML has not assigned yet may still resolve the conflict.
+    if (!isComponentComplete()) {
+        return;
+    }
+    const auto spanSet = !std::isnan(autoScroll_->span());
+    const auto logScaleConflict = spanSet && logScale_;
+    const auto autoRescaleConflict = spanSet && !logScale_ && autoRescale_;
+    if (!std::exchange(logScaleConflict_, logScaleConflict) && logScaleConflict) {
+        qCWarning(lcQAccelPlot) << "Axis.autoScroll has no effect on a log scale";
+    }
+    if (!std::exchange(autoRescaleConflict_, autoRescaleConflict) && autoRescaleConflict) {
+        qCWarning(lcQAccelPlot) << "Axis.autoScroll replaces autoRescale on the same axis";
+    }
+}
+
+bool Axis::isScrolling() const
+{
+    return autoScrollInEffect() && !autoScroll_->paused() && hasDataRange();
+}
+
+Internal::ViewportRequest Axis::scrollRequest(const qreal span)
+{
+    const auto newest = dataMax();
+    const auto oldest = newest - span;
+    // Rounding may swallow a span that is tiny next to the newest value.
+    if (!std::isfinite(oldest) || nearlyEqual(oldest, newest)) {
+        return {this, {viewportMin_, viewportMax_}};
+    }
+    const auto range = viewportMin_ > viewportMax_ ? Range{newest, oldest} : Range{oldest, newest};
+    return {this, range, newestPivot()};
+}
+
+void Axis::scrollToNewest()
+{
+    // QML assigns the declared viewport, which holds the direction, in no guaranteed order.
+    if (!isComponentComplete() || !isScrolling()) {
+        return;
+    }
+    // A changed range would cancel the selection. The plot scrolls again when the selection ends.
+    const auto* plot = attachedPlot();
+    if (!plot || !plot->isSelectingRectangle()) {
+        setLimitedViewportRange(scrollRequest(scrollSpan_));
+    }
+}
+
+qreal Axis::newestPivot() const
+{
+    return viewportMin_ > viewportMax_ ? 0.0 : 1.0;
+}
+
+Internal::ViewportRequest Axis::currentViewportRequest()
+{
+    return {this, {viewportMin_, viewportMax_}, isScrolling() ? newestPivot() : Internal::kCenterPivot};
+}
+
+Internal::ViewportRequest Axis::zoomRequest(const qreal factor, const qreal pivot)
+{
+    const auto zoomed = Internal::zoomedRange({viewportMin_, viewportMax_}, factor, pivot, logScale_);
+    if (isScrolling()) {
+        return scrollRequest(Internal::dataLengthOf(zoomed));
+    }
+    return {this, zoomed, pivot};
+}
+
+Internal::ViewportRequest Axis::doubleClickRequest()
+{
+    if (autoScrollInEffect()) {
+        return scrollRequest(autoScroll_->span());
+    }
+    return {this, Internal::dataFitRange({dataMin(), dataMax()}, logScale_)};
+}
+
+void Axis::keepZoomedSpan(const bool zoomingIn)
+{
+    if (!isScrolling()) {
+        return;
+    }
+    const auto visible = Internal::dataLengthOf({viewportMin_, viewportMax_});
+    // The limits may clip the viewport range, so zooming out never gives up a wider span.
+    scrollSpan_ = zoomingIn ? visible : std::max(scrollSpan_, visible);
+}
+
+void Axis::pauseAutoScroll()
+{
+    if (autoScrollInEffect()) {
+        autoScroll_->setPaused(true);
+    }
+}
+
+void Axis::resumeAutoScroll()
+{
+    if (!autoScrollInEffect()) {
+        return;
+    }
+    scrollSpan_ = autoScroll_->span();
+    autoScroll_->setPaused(false);
 }
 
 void Axis::hoverEnterEvent(QHoverEvent* event)
@@ -741,7 +866,10 @@ void Axis::mouseMoveEvent(QMouseEvent* event)
         // The content follows the cursor. Dragging right brings lower values into view. Dragging down
         // brings higher ones, because values grow upward while pixel y grows downward.
         const auto fraction = (orientation_ == Qt::Horizontal) ? -delta.x() / dataLength : delta.y() / dataLength;
-        setLimitedViewportRange(Internal::pannedRange({viewportMin_, viewportMax_}, fraction, logScale_));
+        if (fraction != 0.0) {
+            pauseAutoScroll();
+        }
+        setLimitedViewportRange({this, Internal::pannedRange({viewportMin_, viewportMax_}, fraction, logScale_)});
         event->accept();
     } else {
         QQuickPaintedItem::mouseMoveEvent(event);
@@ -766,9 +894,9 @@ void Axis::mouseDoubleClickEvent(QMouseEvent* event)
     }
     doubleClickEvent_.reset(*event);
     emit doubleClicked(&doubleClickEvent_);
-    const auto* plot = qobject_cast<PlotView*>(parentItem());
-    if (!doubleClickEvent_.isAccepted() && allows(Interaction::Rescale) && plot && plot->isAxisRegistered(this)) {
-        rescaleToData();
+    auto* plot = attachedPlot();
+    if (!doubleClickEvent_.isAccepted() && allows(Interaction::Rescale) && plot) {
+        plot->resetAxesByDoubleClick({this});
     }
     // Consumed even when a handler accepted it or Rescale is off, so the plot does not rescale all axes.
     event->accept();
@@ -796,8 +924,9 @@ void Axis::updatePolish()
 void Axis::componentComplete()
 {
     QQuickPaintedItem::componentComplete();
-    // QML assigns autoRescale and the declared ranges in no guaranteed order; fit once all are set.
-    autoRescaleToData();
+    checkAutoScrollConflicts();
+    // QML assigns autoRescale, autoScroll, and the declared ranges in no guaranteed order; follow once all are set.
+    followData();
     createLabelItem();
 }
 
@@ -896,13 +1025,14 @@ PlotView* Axis::attachedPlot() const
     return plot && plot->isAxisRegistered(this) ? plot : nullptr;
 }
 
-void Axis::setLimitedViewportRange(const Range& range)
+void Axis::setLimitedViewportRange(const Internal::ViewportRequest& request)
 {
     if (auto* plot = attachedPlot()) {
         // The plot applies the limits and the aspect lock's contain policy, so the range changes at most once.
-        plot->setViewportRanges({Internal::ViewportRequest{this, range}});
+        plot->setViewportRanges({request});
     } else {
-        const auto limited = Internal::withoutRoundingCreep(range, Internal::EffectiveLimits{this}.limited(range), {viewportMin_, viewportMax_});
+        const auto limited = Internal::withoutRoundingCreep(
+            request.range, Internal::EffectiveLimits{this}.limited(request.range, request.pivot), {viewportMin_, viewportMax_});
         setViewportRange(limited.min, limited.max);
     }
 }
@@ -915,7 +1045,7 @@ void Axis::scheduleLimitsCheck()
     }
     Internal::invokeQueuedOnce(this, limitsCheckScheduled_, [this]() {
         // The axis may have been attached to a plot meanwhile.
-        setLimitedViewportRange({viewportMin_, viewportMax_});
+        setLimitedViewportRange(currentViewportRequest());
     });
 }
 
