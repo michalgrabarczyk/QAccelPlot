@@ -6,7 +6,6 @@
 #include "QAccelPlot/legend/LegendEntry.hpp"
 
 #include "QAccelPlot/QAccelPlotLogging.hpp"
-#include "QAccelPlot/materials/DataTextureMaterial.hpp"
 #include "QAccelPlot/materials/RectMaterial.hpp"
 #include "QAccelPlot/series/internal/CategoryList.hpp"
 #include "QAccelPlot/series/internal/HoverIndexBudget.hpp"
@@ -69,6 +68,12 @@ RectangleSeries::RectangleSeries(QQuickItem* parent)
     connect(border_, &Border::widthChanged, this, &QQuickItem::update);
     connect(border_, &Border::colorChanged, this, &QQuickItem::update);
     connect(this, &RectangleSeries::colorChanged, this, &PlotSeries::legendEntryChanged);
+    // The vertices carry category slots; the colors of the slots live in the material.
+    connect(categories_.get(), &Internal::CategoryList::slotsChanged, this, [this] {
+        if (hasCategories()) {
+            vertexCache_->invalidate();
+        }
+    });
     connect(categories_.get(), &Internal::CategoryList::changed, this, &RectangleSeries::onCategoriesChanged);
 }
 
@@ -85,9 +90,6 @@ void RectangleSeries::setColor(const QColor& color)
         return;
     }
     color_ = color;
-    if (hasCategories()) {
-        vertexCache_->invalidate();
-    }
     emit colorChanged();
     update();
 }
@@ -335,7 +337,6 @@ InspectionRecord RectangleSeries::inspectionRecordAt(const QPointF& position) co
 void RectangleSeries::onCategoriesChanged()
 {
     if (hasCategories()) {
-        vertexCache_->invalidate();
         inspectionDataChanged();
     }
     emit categoriesChanged();
@@ -370,7 +371,7 @@ void RectangleSeries::applyFloatData(std::vector<float>&& data, std::vector<int>
 
 void RectangleSeries::onDataPointsChanged(const DataUpdate& dataUpdate)
 {
-    // Vertex colors depend on the categories, but not on the coordinates.
+    // Vertex category slots depend on the categories, but not on the coordinates.
     if (count() != dataUpdate.previousCount || vertexCacheHasCategories_ || hasCategories()) {
         vertexCache_->invalidate();
     }
@@ -390,13 +391,6 @@ double RectangleSeries::coordinate(const int index, const int component) const
 bool RectangleSeries::hasCategories() const
 {
     return dataPoints().hasCategories();
-}
-
-QColor RectangleSeries::rectangleColor(const int index) const
-{
-    const auto category = dataPoints().category(index);
-    const auto categoryColor = category ? categories_->table().color(*category) : QColor{};
-    return categoryColor.isValid() ? categoryColor : color_;
 }
 
 bool RectangleSeries::containsInPixels(const int index, const QPointF& position) const
@@ -470,7 +464,7 @@ QSGNode* RectangleSeries::updatePaintNode(QSGNode* oldNode, UpdatePaintNodeData*
             buildVertexCache(drawnCount);
         }
 
-        auto* geometry = new QSGGeometry(DataTextureMaterial::attributeSet(), 0);
+        auto* geometry = new QSGGeometry(RectMaterial::attributeSet(), 0);
         geometry->setDrawingMode(QSGGeometry::DrawTriangles);
         vertexCache_->copyTo(*geometry);
 
@@ -484,7 +478,7 @@ QSGNode* RectangleSeries::updatePaintNode(QSGNode* oldNode, UpdatePaintNodeData*
     } else {
         material = static_cast<RectMaterial*>(node->material());
 
-        // Vertices hold only ids and category colors, so coordinate changes don't rebuild them.
+        // Vertices hold only ids and category slots, so coordinate and color changes don't rebuild them.
         if (!vertexCache_->valid()) {
             buildVertexCache(drawnCount);
             vertexCache_->copyTo(*node->geometry());
@@ -498,6 +492,9 @@ QSGNode* RectangleSeries::updatePaintNode(QSGNode* oldNode, UpdatePaintNodeData*
     }
 
     updateMaterial(*material, drawnCount);
+    material->categoryColors.upload(window,
+        hasCategories() ? Internal::categorySlotColors(categories_->table(), color_, border_->color())
+                        : std::vector<Internal::CategoryColorTexture::SlotColors>{});
     node->markDirty(QSGNode::DirtyMaterial);
 
     return node;
@@ -604,11 +601,11 @@ int RectangleSeries::topmostRectangleAt(const QPointF& position) const
 
 void RectangleSeries::buildVertexCache(const int rectCount)
 {
-    auto colorAt = Internal::RectVertexCache::ColorFunction{};
+    auto slotAt = Internal::RectVertexCache::SlotFunction{};
     if (hasCategories()) {
-        colorAt = [this](const int index) { return rectangleColor(index); };
+        slotAt = [this](const int index) { return categories_->table().slot(dataPoints().category(index)); };
     }
-    vertexCache_->rebuild(rectCount, colorAt);
+    vertexCache_->rebuild(rectCount, slotAt);
     vertexCacheHasCategories_ = hasCategories();
 }
 

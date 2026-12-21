@@ -10,6 +10,7 @@
 #include <QSGMaterialShader>
 
 #include <cstring>
+#include <iterator>
 
 namespace QAccelPlot {
 
@@ -36,9 +37,11 @@ public:
 
     void updateSampledImage(RenderState& state, int binding, QSGTexture** texture, QSGMaterial* newMaterial, [[maybe_unused]] QSGMaterial* oldMaterial) override
     {
+        auto* mat = static_cast<RectMaterial*>(newMaterial);
         if (binding == 1) {
-            auto* mat = static_cast<RectMaterial*>(newMaterial);
             DataTextureMaterial::commitTexture(state, binding, texture, mat->dataTexture.get());
+        } else if (binding == 2) {
+            mat->categoryColors.commit(state, texture);
         }
     }
 };
@@ -54,6 +57,20 @@ QSGMaterialType* RectMaterial::type() const
 QSGMaterialShader* RectMaterial::createShader(QSGRendererInterface::RenderMode) const
 {
     return new RectShader;
+}
+
+const QSGGeometry::AttributeSet& RectMaterial::attributeSet()
+{
+    static constexpr int kVertexStride{12}; // float id (4) + float corner (4) + float category slot (4)
+
+    static const QSGGeometry::Attribute attributes[] = {
+        QSGGeometry::Attribute::create(0, 1, QSGGeometry::FloatType),
+        QSGGeometry::Attribute::create(1, 1, QSGGeometry::FloatType),
+        QSGGeometry::Attribute::create(2, 1, QSGGeometry::FloatType),
+    };
+
+    static const QSGGeometry::AttributeSet attrSet = {static_cast<int>(std::size(attributes)), kVertexStride, attributes};
+    return attrSet;
 }
 
 int RectMaterial::compareExtra(const QSGMaterial* other) const
@@ -81,6 +98,11 @@ int RectMaterial::compareExtra(const QSGMaterial* other) const
     }
     if (antialiasing != m->antialiasing) {
         return antialiasing < m->antialiasing ? -1 : 1;
+    }
+    const auto categoryColorsKey = categoryColors.comparisonKey();
+    const auto otherCategoryColorsKey = m->categoryColors.comparisonKey();
+    if (categoryColorsKey != otherCategoryColorsKey) {
+        return categoryColorsKey < otherCategoryColorsKey ? -1 : 1;
     }
     return 0;
 }

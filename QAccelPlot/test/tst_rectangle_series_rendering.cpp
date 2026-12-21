@@ -115,6 +115,26 @@ constexpr auto kBorderScene = R"(
 }
 )";
 
+// Red rectangles with a 3 px white outline: one in a category with a cyan border, one in a
+// category that sets only a blue fill, and one in none.
+constexpr auto kCategoryBorderScene = R"(
+    RectangleSeries {
+        objectName: "outlined"
+        xAxis: plot.xAxis
+        yAxis: plot.yAxis
+        color: "red"
+        border.width: 3
+        border.color: "white"
+        categories: [Category { value: 0; borderColor: "cyan" }, Category { value: 1; color: "blue" }]
+        Component.onCompleted: setData([
+            { x1: 1, y1: 2, x2: 3, y2: 8, category: 0 },
+            { x1: 4, y1: 2, x2: 6, y2: 8, category: 1 },
+            { x1: 7, y1: 2, x2: 9, y2: 8 }
+        ])
+    }
+}
+)";
+
 // Two red spans that turn yellow while hovered.
 constexpr auto kHoverScene = R"(
     RectangleSeries {
@@ -242,6 +262,7 @@ private slots:
     void narrowRectanglesKeepMinimumSize();
     void categoriesSelectFillColors();
     void borderOutlinesEachRectangle();
+    void categoryBorderColorsOutlineTheirRectangles();
     void hoverColorHighlightsHoveredRectangle();
     void rectanglesBeyondFirstTextureRowsAreDrawn();
     void antialiasingCoversFractionalEdgePixels();
@@ -421,6 +442,37 @@ void RectangleSeriesRenderingTest::borderOutlinesEachRectangle()
     rectangles->property("border").value<QObject*>()->setProperty("width", 0.0);
     image = scene.grab();
     QVERIFY(isColor(image.pixelColor(leftEdge.x() + 1, leftEdge.y()), Qt::red));
+}
+
+void RectangleSeriesRenderingTest::categoryBorderColorsOutlineTheirRectangles()
+{
+    auto scene = SceneWindow{kCategoryBorderScene};
+    if (scene.isSoftware()) {
+        QSKIP("Custom materials require a hardware scene graph backend");
+    }
+    auto* plot = scene.plot();
+    QVERIFY2(plot, qPrintable(scene.error()));
+    QVERIFY(QTest::qWaitForWindowExposed(&scene.window()));
+
+    // Pixels just inside the left and the top edge of the rectangle starting at x = \a left.
+    const auto leftBorder = [&scene](const double left) { return scene.pixel(left, 5.0) + QPoint{1, 0}; };
+    const auto topBorder = [&scene](const double left) { return scene.pixel(left + 1.0, 8.0) + QPoint{0, 1}; };
+    auto image = scene.grab();
+    QVERIFY(isColor(image.pixelColor(scene.pixel(2.0, 5.0)), Qt::red));
+    QVERIFY(isColor(image.pixelColor(leftBorder(1.0)), Qt::cyan));
+    QVERIFY(isColor(image.pixelColor(topBorder(1.0)), Qt::cyan));
+    QVERIFY(isColor(image.pixelColor(scene.pixel(5.0, 5.0)), Qt::blue));
+    QVERIFY(isColor(image.pixelColor(leftBorder(4.0)), Qt::white));
+    QVERIFY(isColor(image.pixelColor(leftBorder(7.0)), Qt::white));
+
+    // The series border color still applies to rectangles whose category sets none.
+    auto* rectangles = plot->findChild<QQuickItem*>(QStringLiteral("outlined"));
+    QVERIFY(rectangles);
+    rectangles->property("border").value<QObject*>()->setProperty("color", QColor{Qt::green});
+    image = scene.grab();
+    QVERIFY(isColor(image.pixelColor(leftBorder(1.0)), Qt::cyan));
+    QVERIFY(isColor(image.pixelColor(leftBorder(4.0)), Qt::green));
+    QVERIFY(isColor(image.pixelColor(leftBorder(7.0)), Qt::green));
 }
 
 void RectangleSeriesRenderingTest::hoverColorHighlightsHoveredRectangle()

@@ -70,7 +70,7 @@ CategoryTable CategoryTable::fromCategories(const QList<Category*>& categories)
                 table.valueByName_.insert(category->name(), category->value());
             }
         }
-        table.entries_.push_back(Entry{category->value(), category->name(), category->color()});
+        table.entries_.push_back(Entry{category->value(), category->name(), category->color(), category->borderColor()});
     }
     table.buildValueIndex();
     return table;
@@ -97,10 +97,33 @@ QColor CategoryTable::color(const int value) const
     return category ? category->color : QColor{};
 }
 
+QColor CategoryTable::borderColor(const int value) const
+{
+    const auto* category = find(value);
+    return category ? category->borderColor : QColor{};
+}
+
 QString CategoryTable::name(const int value) const
 {
     const auto* category = find(value);
     return category ? category->name : QString{};
+}
+
+int CategoryTable::slot(const std::optional<int> category) const
+{
+    const auto* entry = category ? find(*category) : nullptr;
+    return entry ? static_cast<int>(entry - entries_.data()) + 1 : 0;
+}
+
+int CategoryTable::slotCount() const
+{
+    return static_cast<int>(entries_.size()) + 1;
+}
+
+bool CategoryTable::sameSlots(const CategoryTable& other) const
+{
+    return std::equal(entries_.cbegin(), entries_.cend(), other.entries_.cbegin(), other.entries_.cend(),
+        [](const Entry& left, const Entry& right) { return left.value == right.value; });
 }
 
 std::optional<int> CategoryTable::dataPointCategory(const QVariant& value, const char* seriesName, const qsizetype index) const

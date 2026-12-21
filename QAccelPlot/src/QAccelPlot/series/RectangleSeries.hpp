@@ -231,7 +231,6 @@ private:
     // Returns edge \a component (0 = x1, 1 = y1, 2 = x2, 3 = y2) of rectangle \a index.
     double coordinate(int index, int component) const;
     bool hasCategories() const;
-    QColor rectangleColor(int index) const;
     // Tests rectangle \a index against item position \a position in pixels, widened like the shader draws it.
     bool containsInPixels(int index, const QPointF& position) const;
     void setHoveredIndex(int index);

@@ -7,7 +7,7 @@
 
 layout(location = 0) in float barId;
 layout(location = 1) in float corner; // 0-5: which vertex of the two-triangle quad
-layout(location = 2) in vec4 vertexColor;
+layout(location = 2) in float categorySlot; // CategoryTable::slot(), 0 for the series colors
 
 // Same outputs as rect.vert, so bars share rect.frag.
 layout(location = 0) out vec4 v_color;
@@ -19,6 +19,8 @@ layout(location = 4) flat out float v_antialiasing;
 // The opacity scales the rectangle and its halo together.
 layout(location = 5) flat out vec4 v_glowColor;
 layout(location = 6) flat out vec3 v_glowParams;
+// 1 for each stroked edge: left, right, top, bottom.
+layout(location = 7) flat out vec4 v_edgeMask;
 
 // Must match BarUbo in BarMaterial.cpp: the rect.vert block followed by the bar geometry and colormap.
 layout(std140, binding = 0) uniform buf {
@@ -32,7 +34,7 @@ layout(std140, binding = 0) uniform buf {
     vec2 minimumSize;     // 136-143: minimum drawn width and height in pixels
     float logScaleX;      // 144-147
     float logScaleY;      // 148-151
-    float useVertexColor; // 152-155
+    float useVertexColor; // 152-155: 1 when category slots take colors from categoryColorSampler
     float rectCount;      // 156-159
     float opacity;        // 160-163: inherited item opacity
     float borderWidth;    // 164-167: outline width in pixels
@@ -48,6 +50,7 @@ layout(std140, binding = 0) uniform buf {
     float valueMax;       // 204-207: value at colormap position 1
     float valueOrigin;    // 208-211: added to the data before the log normalization
     float valueLogScale;  // 212-215: 1 to normalize in log10
+    float edges;          // 216-219: stroked edges, BarSeries::Edges bits
     vec4 itemFadeGroups[28]; // item opacity, see item_opacity.glsl
     vec4 itemFadeTrail;
     vec4 itemFadeTrailEasing[4];
@@ -62,6 +65,7 @@ layout(std140, binding = 0) uniform buf {
 
 layout(binding = 1) uniform sampler2D dataSampler;
 layout(binding = 2) uniform sampler2D colorMapSampler;
+layout(binding = 3) uniform sampler2D categoryColorSampler;
 
 #include "colormap_extremes.glsl"
 #include "data_texture.glsl"
@@ -145,24 +149,42 @@ bool barColormapPosition(int index, out float position) {
 }
 
 // Returns the fill color of bar `index`: the hover color, its colormap color, or the rectangle color.
-vec4 barFillColor(int index) {
+vec4 barFillColor(int index, int slot) {
     if (index == int(ubuf.hoveredIndex) || ubuf.colorSource < 0.5) {
-        return rectFillColor(index, vertexColor);
+        return rectFillColor(index, slot);
     }
     float t;
     if (!barColormapPosition(index, t)) {
         // Unmappable bars keep the rectangle color while the colormap has no invalid color.
-        return extremeColorIsSet(ubuf.invalidColor) ? ubuf.invalidColor : rectFillColor(index, vertexColor);
+        return extremeColorIsSet(ubuf.invalidColor) ? ubuf.invalidColor : rectFillColor(index, slot);
     }
     // Sources past the range or a threshold take the under and over colors or the ramp.
     vec4 rampColor = textureLod(colorMapSampler, vec2(clamp(t, 0.0, 1.0), 0.5), 0.0);
     return colormapPositionColor(t, rampColor);
 }
 
+// BarSeries::Edge bits
+const uint kValueEdge = 1u;
+const uint kBaseEdge = 2u;
+const uint kSides = 4u;
+
+// Returns 1 for each edge the border strokes (left, right, top, bottom) of a bar whose value
+// edge lies at pixel `valuePixel` and baseline edge at `basePixel` along its value axis.
+vec4 barEdgeMask(float valuePixel, float basePixel) {
+    uint edges = uint(ubuf.edges + 0.5);
+    float valueEnd = (edges & kValueEdge) != 0u ? 1.0 : 0.0;
+    float baseEnd = (edges & kBaseEdge) != 0u ? 1.0 : 0.0;
+    float sides = (edges & kSides) != 0u ? 1.0 : 0.0;
+    // The ends at the lower and the higher pixel coordinate of the value axis.
+    vec2 ends = valuePixel < basePixel ? vec2(valueEnd, baseEnd) : vec2(baseEnd, valueEnd);
+    return ubuf.horizontal > 0.5 ? vec4(ends, sides, sides) : vec4(sides, sides, ends);
+}
+
 void main() {
     int index = int(barId);
-    v_color = barFillColor(index);
-    v_borderColor = ubuf.borderColor;
+    int slot = int(categorySlot);
+    v_color = barFillColor(index, slot);
+    v_borderColor = rectBorderColor(slot);
     bool glow = glowActive(ubuf.glowParams.xy);
     v_glowColor = ubuf.glowColor;
     // The bar and its halo fade together.
@@ -176,9 +198,13 @@ void main() {
     if (!readBar(index, startBits, endBits, valueBits)) {
         gl_Position = kCulledClipPosition;
         v_edgeDistance = vec4(0.0);
+        v_edgeMask = vec4(0.0);
         return;
     }
     uint baselineBits = floatBitsToUint(ubuf.baseline);
+    AxisMapping mapping = axisMapping(ubuf.domainMin, ubuf.domainMax, ubuf.viewportSize, bvec2(ubuf.logScaleX > 0.5, ubuf.logScaleY > 0.5));
+    int valueAxis = ubuf.horizontal > 0.5 ? 0 : 1;
+    v_edgeMask = barEdgeMask(axisPixel(mapping, valueBits, valueAxis), axisPixel(mapping, baselineBits, valueAxis));
 
     vec2 xs;
     vec2 ys;

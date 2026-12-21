@@ -9,8 +9,9 @@
 #include "QAccelPlot/QAccelPlotLogging.hpp"
 #include "QAccelPlot/effects/Glow.hpp"
 #include "QAccelPlot/materials/BarMaterial.hpp"
-#include "QAccelPlot/materials/DataTextureMaterial.hpp"
+#include "QAccelPlot/materials/RectMaterial.hpp"
 #include "QAccelPlot/materials/internal/ColormapExtremeUniforms.hpp"
+#include "QAccelPlot/series/BarBorder.hpp"
 #include "QAccelPlot/series/internal/CategoryList.hpp"
 #include "QAccelPlot/series/internal/RectGeometry.hpp"
 #include "QAccelPlot/series/internal/RectVertexCache.hpp"
@@ -76,6 +77,7 @@ BarSeries::BarSeries(QQuickItem* parent)
     : ColormappedSeries(barLayout(Qt::Vertical, false), DataPointWording{"data bar", "bars", "values", "values"}, parent)
     , color_(ColorPalette::dark().seriesPrimary)
     , categories_(std::make_unique<Internal::CategoryList>("BarSeries"))
+    , border_(new BarBorder{Qt::black, 0.0, this})
     , transition_(std::make_unique<TransitionRunner>(this))
     , vertexCache_(std::make_unique<Internal::RectVertexCache>())
 {
@@ -85,6 +87,7 @@ BarSeries::BarSeries(QQuickItem* parent)
     setLegendSymbol(LegendSymbol::Fill);
     connect(border_, &Border::widthChanged, this, &QQuickItem::update);
     connect(border_, &Border::colorChanged, this, &QQuickItem::update);
+    connect(border_, &BarBorder::edgesChanged, this, &QQuickItem::update);
     connect(transition_.get(), &TransitionRunner::frameDue, this, &BarSeries::advanceTransition);
     connect(transition_.get(), &TransitionRunner::interrupted, this, &BarSeries::endTransition);
     transition_->notifyTransitionChanges(this);
@@ -92,6 +95,12 @@ BarSeries::BarSeries(QQuickItem* parent)
     connect(this, &BarSeries::colorChanged, this, &PlotSeries::legendEntryChanged);
     // A colormap replaces the per-category legend entries.
     connect(this, &ColormappedSeries::colormapChanged, this, &PlotSeries::legendEntryChanged);
+    // The vertices carry category slots; the colors of the slots live in the material.
+    connect(categories_.get(), &Internal::CategoryList::slotsChanged, this, [this] {
+        if (!drawnCategories().empty()) {
+            vertexCache_->invalidate();
+        }
+    });
     connect(categories_.get(), &Internal::CategoryList::changed, this, &BarSeries::onCategoriesChanged);
 }
 
@@ -186,9 +195,6 @@ void BarSeries::setColor(const QColor& color)
         return;
     }
     color_ = color;
-    if (!drawnCategories().empty()) {
-        vertexCache_->invalidate();
-    }
     emit colorChanged();
     update();
 }
@@ -219,7 +225,7 @@ void BarSeries::setColorSource(const ColorSource source)
     update();
 }
 
-Border* BarSeries::border() const
+BarBorder* BarSeries::border() const
 {
     return border_;
 }
@@ -526,7 +532,7 @@ QSGNode* BarSeries::updatePaintNode(QSGNode* oldNode, UpdatePaintNodeData*)
     auto* node = static_cast<QSGGeometryNode*>(oldNode);
     const auto nodeRecreated = !node;
     if (!node) {
-        auto* geometry = new QSGGeometry(DataTextureMaterial::attributeSet(), 0);
+        auto* geometry = new QSGGeometry(RectMaterial::attributeSet(), 0);
         geometry->setDrawingMode(QSGGeometry::DrawTriangles);
         node = new QSGGeometryNode;
         node->setGeometry(geometry);
@@ -537,7 +543,7 @@ QSGNode* BarSeries::updatePaintNode(QSGNode* oldNode, UpdatePaintNodeData*)
 
     const auto renderCount = std::min(drawnCount, capacity);
 
-    // Vertices hold only ids and category colors, so coordinate changes don't rebuild them.
+    // Vertices hold only ids and category slots, so coordinate and color changes don't rebuild them.
     const auto rebuildVertices = !vertexCache_->valid() || vertexCache_->vertexCount() != renderCount * Internal::RectVertexCache::kVerticesPerRect;
     if (rebuildVertices) {
         buildVertexCache(renderCount);
@@ -554,6 +560,9 @@ QSGNode* BarSeries::updatePaintNode(QSGNode* oldNode, UpdatePaintNodeData*)
     }
 
     updateMaterial(*material, renderCount);
+    material->categoryColors.upload(window,
+        drawnCategories().empty() ? std::vector<Internal::CategoryColorTexture::SlotColors>{}
+                                  : Internal::categorySlotColors(categories_->table(), color_, border_->color()));
     updateColormapUniforms(*material, window);
     node->markDirty(QSGNode::DirtyMaterial);
     return node;
@@ -633,9 +642,6 @@ void BarSeries::setBarCategory(const int index, const std::optional<int> categor
 
 void BarSeries::onCategoriesChanged()
 {
-    if (!drawnCategories().empty()) {
-        vertexCache_->invalidate();
-    }
     if (hasCategories()) {
         inspectionDataChanged();
     }
@@ -741,7 +747,7 @@ bool BarSeries::supportsEffect(const SeriesEffect& effect) const
 
 void BarSeries::onDataPointsChanged(const DataUpdate& dataUpdate)
 {
-    // Vertex colors depend on the categories, but not on the coordinates. Of the data changes, only
+    // Vertex category slots depend on the categories, but not on the coordinates. Of the data changes, only
     // replacing all bars changes the categories.
     const auto categoriesMayChange = dataUpdate.change == DataChange::Replaced && (vertexCacheHasCategories_ || hasCategories());
     if (count() != dataUpdate.previousCount || categoriesMayChange) {
@@ -980,13 +986,6 @@ bool BarSeries::hasCategories() const
     return dataPoints().hasCategories();
 }
 
-QColor BarSeries::barColor(const int index) const
-{
-    const auto category = drawnCategory(index);
-    const auto categoryColor = category ? categories_->table().color(*category) : QColor{};
-    return categoryColor.isValid() ? categoryColor : color_;
-}
-
 bool BarSeries::containsInPixels(const int index, const QPointF& position) const
 {
     using Internal::edgePixel;
@@ -1043,6 +1042,7 @@ void BarSeries::updateMaterial(BarMaterial& material, const int renderCount) con
     material.minimumSize = horizontal ? QVector2D(0.0f, minimumSize) : QVector2D(minimumSize, 0.0f);
     material.borderWidth = static_cast<float>(border_->width());
     material.borderColor = border_->color();
+    material.edges = static_cast<float>(border_->edges().toInt());
     material.hoverColor = hoverColor_.isValid() ? hoverColor_ : QColor{Qt::transparent};
     material.hoveredIndex = hoverColor_.isValid() ? static_cast<float>(hoveredIndex_) : -1.0f;
     material.antialiasing = antialiasing() ? 1.0f : 0.0f;
@@ -1104,11 +1104,11 @@ void BarSeries::ensureSpatialGrid() const
 
 void BarSeries::buildVertexCache(const int barCount)
 {
-    auto colorAt = Internal::RectVertexCache::ColorFunction{};
+    auto slotAt = Internal::RectVertexCache::SlotFunction{};
     if (!drawnCategories().empty()) {
-        colorAt = [this](const int index) { return barColor(index); };
+        slotAt = [this](const int index) { return categories_->table().slot(drawnCategory(index)); };
     }
-    vertexCache_->rebuild(barCount, colorAt);
+    vertexCache_->rebuild(barCount, slotAt);
     vertexCacheHasCategories_ = !drawnCategories().empty();
 }
 

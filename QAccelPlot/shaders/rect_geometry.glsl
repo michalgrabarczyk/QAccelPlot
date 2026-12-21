@@ -3,9 +3,10 @@
 // SPDX-License-Identifier: MIT
 //
 // Shared quad geometry for vertex shaders that draw one rectangle per data item.
-// Requires: a `ubuf` uniform block with color, hoverColor, domainMin, domainMax,
+// Requires: a `ubuf` uniform block with color, borderColor, hoverColor, domainMin, domainMax,
 // viewportSize, minimumSize, logScaleX, logScaleY, useVertexColor, opacity, hoveredIndex and
-// antialiasing members, followed by an include of math_utils.glsl.
+// antialiasing members, a `categoryColorSampler` holding CategoryColorTexture, followed by an
+// include of math_utils.glsl.
 
 // Corner UVs for 2-triangle quad (CCW winding):
 //   Triangle 1: (0,0), (1,0), (0,1)
@@ -22,9 +23,26 @@ vec2 cornerUV(int c) {
 
 #include "axis_pixel.glsl"
 
-// Returns the fill color of rectangle `index`, without the item opacity.
-vec4 rectFillColor(int index, vec4 vertexColor) {
-    return index == int(ubuf.hoveredIndex) ? ubuf.hoverColor : mix(ubuf.color, vertexColor, ubuf.useVertexColor);
+// Returns color `which` (0 the fill, 1 the border) of category slot `slot` from
+// categoryColorSampler, see CategoryColorTexture.hpp. Slot 0, a slot the texture lacks, and every
+// slot while useVertexColor is unset take `seriesColor`.
+vec4 categoryColor(int slot, int which, vec4 seriesColor) {
+    ivec2 size = textureSize(categoryColorSampler, 0);
+    int texel = 2 * slot + which;
+    if (ubuf.useVertexColor < 0.5 || slot <= 0 || texel >= size.x * size.y) {
+        return seriesColor;
+    }
+    return texelFetch(categoryColorSampler, ivec2(texel % size.x, texel / size.x), 0);
+}
+
+// Returns the fill color of rectangle `index` in category slot `slot`, without the item opacity.
+vec4 rectFillColor(int index, int slot) {
+    return index == int(ubuf.hoveredIndex) ? ubuf.hoverColor : categoryColor(slot, 0, ubuf.color);
+}
+
+// Returns the border color of a rectangle in category slot `slot`.
+vec4 rectBorderColor(int slot) {
+    return categoryColor(slot, 1, ubuf.borderColor);
 }
 
 // Maps the edges of a rectangle, given as float bit patterns, to item-local pixel spans with

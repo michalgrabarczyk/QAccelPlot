@@ -55,8 +55,8 @@ Each executable is named after its example, for example
 
     **[Bar Chart](https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/plot_types/bar_chart)**
 
-    Grouped monthly revenue with a horizontal toggle, profit bars colored against a target
-    baseline, and animated updates. Recipe: [Bar charts](cookbook/bar-charts.md).
+    Grouped monthly revenue with a horizontal toggle, profit bars colored and capped against a
+    target baseline, and animated updates. Recipe: [Bar charts](cookbook/bar-charts.md).
 
 -   ![Histogram](assets/examples/histogram.webp)
 

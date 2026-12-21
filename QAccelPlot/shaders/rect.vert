@@ -7,7 +7,7 @@
 
 layout(location = 0) in float rectId;
 layout(location = 1) in float corner; // 0-5: which vertex of the two-triangle quad
-layout(location = 2) in vec4 vertexColor;
+layout(location = 2) in float categorySlot; // CategoryTable::slot(), 0 for the series colors
 
 layout(location = 0) out vec4 v_color;
 // Pixel distances to the left, right, top, and bottom edges, for the outline and antialiasing.
@@ -21,6 +21,8 @@ layout(location = 4) flat out float v_antialiasing;
 // The opacity scales the rectangle and its halo together.
 layout(location = 5) flat out vec4 v_glowColor;
 layout(location = 6) flat out vec3 v_glowParams;
+// 1 for each stroked edge: left, right, top, bottom. Rectangles stroke all four.
+layout(location = 7) flat out vec4 v_edgeMask;
 
 // Must match RectUbo in materials/internal/RectUniforms.hpp.
 layout(std140, binding = 0) uniform buf {
@@ -34,7 +36,7 @@ layout(std140, binding = 0) uniform buf {
     vec2 minimumSize;     // 136-143: minimum drawn width and height in pixels
     float logScaleX;      // 144-147
     float logScaleY;      // 148-151
-    float useVertexColor; // 152-155
+    float useVertexColor; // 152-155: 1 when category slots take colors from categoryColorSampler
     float rectCount;      // 156-159
     float opacity;        // 160-163: inherited item opacity
     float borderWidth;    // 164-167: outline width in pixels
@@ -43,6 +45,7 @@ layout(std140, binding = 0) uniform buf {
 } ubuf;
 
 layout(binding = 1) uniform sampler2D dataSampler;
+layout(binding = 2) uniform sampler2D categoryColorSampler;
 
 #include "data_texture.glsl"
 #include "math_utils.glsl"
@@ -50,12 +53,14 @@ layout(binding = 1) uniform sampler2D dataSampler;
 
 void main() {
     int index = int(rectId);
-    v_color = rectFillColor(index, vertexColor);
-    v_borderColor = ubuf.borderColor;
+    int slot = int(categorySlot);
+    v_color = rectFillColor(index, slot);
+    v_borderColor = rectBorderColor(slot);
     v_borderWidth = ubuf.borderWidth;
     v_antialiasing = ubuf.antialiasing;
     v_glowColor = vec4(0.0);
     v_glowParams = vec3(0.0, 0.0, ubuf.opacity);
+    v_edgeMask = vec4(1.0);
 
     int base = index * 4;
     uint x1Bits = fetchFloatBits(base);

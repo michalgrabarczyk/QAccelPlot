@@ -36,6 +36,8 @@ public:
 signals:
     /// \brief Emitted when a category is added, removed, or edited.
     void changed();
+    /// \brief Emitted before \c changed() when a category's \c CategoryTable::slot() changed.
+    void slotsChanged();
 
 private:
     void append(Category* category);

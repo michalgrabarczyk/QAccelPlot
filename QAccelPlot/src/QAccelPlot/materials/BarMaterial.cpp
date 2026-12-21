@@ -32,7 +32,8 @@ struct BarUbo {
     float valueMax;                             // 204–207
     float valueOrigin;                          // 208–211
     float valueLogScale;                        // 212–215
-    float padding[2];                           // 216–223
+    float edges;                                // 216–219
+    float padding;                              // 220–223
     Internal::ItemOpacityUniforms itemOpacity;  // 224–751
     Internal::GlowUniforms glow;                // 752–783
     Internal::ColormapExtremeUniforms extremes; // 784–863
@@ -68,6 +69,7 @@ public:
         ubo.valueMax = mat->valueMax;
         ubo.valueOrigin = mat->valueOrigin;
         ubo.valueLogScale = mat->valueLogScale;
+        ubo.edges = mat->edges;
         ubo.itemOpacity = Internal::itemOpacityUniforms(mat->itemFade, mat->itemTrail);
         ubo.glow = Internal::glowUniforms(mat->glow);
         ubo.extremes = Internal::colormapExtremeUniforms(mat->extremes);
@@ -82,6 +84,8 @@ public:
             DataTextureMaterial::commitTexture(state, binding, texture, mat->dataTexture.get());
         } else if (binding == 2) {
             mat->colorMap.commit(state, texture);
+        } else if (binding == 3) {
+            mat->categoryColors.commit(state, texture);
         }
     }
 };
@@ -108,9 +112,10 @@ int BarMaterial::compareExtra(const QSGMaterial* other) const
         return rectResult;
     }
     const auto* m = static_cast<const BarMaterial*>(other);
-    const auto mine = std::array<float, 10>{barWidth, barOffset, baseline, horizontal, ranged, colorSource, valueMin, valueMax, valueOrigin, valueLogScale};
-    const auto theirs = std::array<float, 10>{
-        m->barWidth, m->barOffset, m->baseline, m->horizontal, m->ranged, m->colorSource, m->valueMin, m->valueMax, m->valueOrigin, m->valueLogScale};
+    const auto mine
+        = std::array<float, 11>{barWidth, barOffset, baseline, horizontal, ranged, colorSource, valueMin, valueMax, valueOrigin, valueLogScale, edges};
+    const auto theirs = std::array<float, 11>{
+        m->barWidth, m->barOffset, m->baseline, m->horizontal, m->ranged, m->colorSource, m->valueMin, m->valueMax, m->valueOrigin, m->valueLogScale, m->edges};
     for (size_t i = 0; i < mine.size(); ++i) {
         if (mine[i] != theirs[i]) {
             return mine[i] < theirs[i] ? -1 : 1;

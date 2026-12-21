@@ -16,7 +16,7 @@
 
 namespace QAccelPlot {
 
-/// \brief One category of a \c BarSeries or \c RectangleSeries: a value, a name, and a fill color.
+/// \brief One category of a \c BarSeries or \c RectangleSeries: a value, a name, a fill color, and a border color.
 ///
 /// Data points carry the category \c value as their \c category. The \c name labels the category
 /// in the legend and in \c barAt() / \c rectangleAt(), and QML data can use it instead of the value.
@@ -43,6 +43,13 @@ class Category : public QObject {
     ///
     /// Reads an invalid color while unset; assign \c undefined to unset it.
     Q_PROPERTY(QColor color READ color WRITE setColor RESET resetColor NOTIFY colorChanged)
+    /// \brief Border color of the category's bars or rectangles. Unset by default: the series \c border.color applies.
+    ///
+    /// Colors only the border, never the fill, so it also applies to bars a \c colormap fills. The
+    /// series \c border.width sets the border width of every category.
+    ///
+    /// Reads an invalid color while unset; assign \c undefined to unset it.
+    Q_PROPERTY(QColor borderColor READ borderColor WRITE setBorderColor RESET resetBorderColor NOTIFY borderColorChanged)
 
 public:
     /// \brief Constructs a category with value 0, no name, and no color, owned by \a parent.
@@ -67,6 +74,13 @@ public:
     /// \brief Unsets the fill color, so the series \c color applies again.
     void resetColor();
 
+    /// \brief Returns the border color, or an invalid color when the series \c border.color applies.
+    QColor borderColor() const;
+    /// \brief Sets the border color to \a color. An invalid color uses the series \c border.color.
+    void setBorderColor(const QColor& color);
+    /// \brief Unsets the border color, so the series \c border.color applies again.
+    void resetBorderColor();
+
 signals:
     /// \brief Emitted when the value property changes.
     void valueChanged();
@@ -74,11 +88,14 @@ signals:
     void nameChanged();
     /// \brief Emitted when the color property changes.
     void colorChanged();
+    /// \brief Emitted when the borderColor property changes.
+    void borderColorChanged();
 
 private:
     int value_{0};
     QString name_;
     QColor color_;
+    QColor borderColor_;
 };
 
 } // namespace QAccelPlot

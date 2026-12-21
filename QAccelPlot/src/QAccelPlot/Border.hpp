@@ -12,8 +12,8 @@ namespace QAccelPlot {
 
 /// \brief Outline color and width, exposed as a \c border grouped property, for example <tt>border.width: 1</tt>.
 ///
-/// Used by \c PlotView, \c RectangleSeries, \c BarSeries, \c PlotView.rectangleZoom, \c SelectionTool, and
-/// \c ColorBar. Each owner documents its defaults and where the outline is drawn.
+/// Used by \c PlotView, \c RectangleSeries, \c PlotView.rectangleZoom, \c SelectionTool, and
+/// \c ColorBar; \c BarSeries uses the \c BarBorder subclass. Each owner documents its defaults and where the outline is drawn.
 class Border : public QObject {
     Q_OBJECT
     QML_ANONYMOUS

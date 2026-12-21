@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2026 Michal Grabarczyk
 // SPDX-License-Identifier: MIT
 //
-#include "QAccelPlot/materials/DataTextureMaterial.hpp"
+#include "QAccelPlot/materials/RectMaterial.hpp"
 #include "QAccelPlot/series/internal/RectVertexCache.hpp"
 
 #include <QSGGeometry>
@@ -19,9 +19,10 @@ class RectVertexCacheTest : public QObject {
     Q_OBJECT
 
 private slots:
+    void rectangle_takes72Bytes();
     void valid_beforeRebuild_isFalse();
-    void rebuild_withoutColorFunction_writesIdsCornersAndWhite();
-    void rebuild_withColorFunction_writesRectangleColors();
+    void rebuild_withoutSlotFunction_writesIdsCornersAndSlotZero();
+    void rebuild_withSlotFunction_writesCategorySlots();
     void invalidate_keepsVertexCount();
     void copyTo_reallocatesGeometry();
     void rebuild_zeroRectangles_copiesEmptyGeometry();
@@ -32,12 +33,12 @@ namespace {
 struct Vertex {
     float id;
     float corner;
-    unsigned char r, g, b, a;
+    float slot;
 };
 
 std::unique_ptr<QSGGeometry> copiedGeometry(const RectVertexCache& cache, const int initialVertexCount = 0)
 {
-    auto geometry = std::make_unique<QSGGeometry>(DataTextureMaterial::attributeSet(), initialVertexCount);
+    auto geometry = std::make_unique<QSGGeometry>(RectMaterial::attributeSet(), initialVertexCount);
     cache.copyTo(*geometry);
     return geometry;
 }
@@ -47,11 +48,15 @@ const Vertex& vertexAt(const QSGGeometry& geometry, const int index)
     return static_cast<const Vertex*>(geometry.vertexData())[index];
 }
 
-QColor vertexColor(const Vertex& vertex)
-{
-    return QColor{vertex.r, vertex.g, vertex.b, vertex.a};
 }
 
+void RectVertexCacheTest::rectangle_takes72Bytes()
+{
+    QCOMPARE(RectMaterial::attributeSet().stride, 12);
+    QCOMPARE(RectVertexCache::kBytesPerRect, 72);
+    auto cache = RectVertexCache{};
+    cache.rebuild(1, {});
+    QCOMPARE(copiedGeometry(cache)->sizeOfVertex() * cache.vertexCount(), 72);
 }
 
 void RectVertexCacheTest::valid_beforeRebuild_isFalse()
@@ -61,7 +66,7 @@ void RectVertexCacheTest::valid_beforeRebuild_isFalse()
     QCOMPARE(cache.vertexCount(), 0);
 }
 
-void RectVertexCacheTest::rebuild_withoutColorFunction_writesIdsCornersAndWhite()
+void RectVertexCacheTest::rebuild_withoutSlotFunction_writesIdsCornersAndSlotZero()
 {
     auto cache = RectVertexCache{};
     cache.rebuild(2, {});
@@ -74,20 +79,19 @@ void RectVertexCacheTest::rebuild_withoutColorFunction_writesIdsCornersAndWhite(
         const auto rectIndex = i / RectVertexCache::kVerticesPerRect;
         QCOMPARE(vertex.id, static_cast<float>(rectIndex));
         QCOMPARE(vertex.corner, static_cast<float>(i % RectVertexCache::kVerticesPerRect));
-        QCOMPARE(vertexColor(vertex), QColor{Qt::white});
+        QCOMPARE(vertex.slot, 0.0f);
     }
 }
 
-void RectVertexCacheTest::rebuild_withColorFunction_writesRectangleColors()
+void RectVertexCacheTest::rebuild_withSlotFunction_writesCategorySlots()
 {
-    const auto colors = std::array<QColor, 2>{QColor{10, 20, 30, 40}, QColor::fromHsv(120, 255, 255)};
     auto cache = RectVertexCache{};
-    cache.rebuild(2, [&colors](const int index) { return colors[static_cast<size_t>(index)]; });
+    cache.rebuild(3, [](const int index) { return index == 1 ? 0 : 5 + index; });
 
     const auto geometry = copiedGeometry(cache);
+    const auto expected = std::array<float, 3>{5.0f, 0.0f, 7.0f};
     for (auto i = 0; i < cache.vertexCount(); ++i) {
-        const auto rect = static_cast<size_t>(i / RectVertexCache::kVerticesPerRect);
-        QCOMPARE(vertexColor(vertexAt(*geometry, i)), colors[rect].toRgb());
+        QCOMPARE(vertexAt(*geometry, i).slot, expected[static_cast<size_t>(i / RectVertexCache::kVerticesPerRect)]);
     }
 }
 

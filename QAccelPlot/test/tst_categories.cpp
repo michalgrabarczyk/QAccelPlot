@@ -22,11 +22,14 @@ class CategoriesTest : public QObject {
 
 private slots:
     void categoryNotifiesItsProperties();
+    void categoryBorderColorIsUnsetUntilAssigned();
     void tableLooksUpColorsAndNamesByValue();
     void tableFindsValuesFarApart();
     void tableKeepsTheFirstOfSharedValuesAndNames();
     void tableResolvesDataPointValuesAndNames();
     void tableGivesOneLegendEntryPerCategory();
+    void tableGivesEachListedCategoryASlot();
+    void listSignalsSlotChangesButNotColorEdits();
     void listFollowsEditsAndDestruction();
     void listReportsProblemsOnceBindingsSettle();
 };
@@ -50,6 +53,27 @@ void CategoriesTest::categoryNotifiesItsProperties()
     QCOMPARE(colorSpy.count(), 1);
 }
 
+void CategoriesTest::categoryBorderColorIsUnsetUntilAssigned()
+{
+    auto category = Category{};
+    QVERIFY(!category.borderColor().isValid());
+
+    auto spy = QSignalSpy{&category, &Category::borderColorChanged};
+    category.setBorderColor(Qt::red);
+    category.setBorderColor(Qt::red);
+    QCOMPARE(category.borderColor(), QColor{Qt::red});
+    QCOMPARE(spy.count(), 1);
+    QVERIFY(!category.color().isValid());
+
+    category.resetBorderColor();
+    QVERIFY(!category.borderColor().isValid());
+    QCOMPARE(spy.count(), 2);
+    category.setBorderColor(Qt::blue);
+    category.setBorderColor(QColor{});
+    QVERIFY(!category.borderColor().isValid());
+    QCOMPARE(spy.count(), 4);
+}
+
 void CategoriesTest::tableLooksUpColorsAndNamesByValue()
 {
     auto idle = Category{3, QStringLiteral("Idle"), Qt::gray};
@@ -63,6 +87,7 @@ void CategoriesTest::tableLooksUpColorsAndNamesByValue()
     QCOMPARE(table.name(3), QStringLiteral("Idle"));
     QCOMPARE(table.color(-2), QColor{Qt::red});
     QVERIFY(table.name(-2).isEmpty());
+    QVERIFY(!table.borderColor(3).isValid());
     QVERIFY(!table.color(0).isValid());
     QVERIFY(CategoryTable{}.empty());
     QVERIFY(!CategoryTable{}.color(0).isValid());
@@ -135,6 +160,46 @@ void CategoriesTest::tableGivesOneLegendEntryPerCategory()
     QCOMPARE(entries[1].color, QColor{Qt::gray});
 }
 
+void CategoriesTest::tableGivesEachListedCategoryASlot()
+{
+    auto first = Category{7, QString{}, Qt::red};
+    auto duplicate = Category{7, QString{}, Qt::blue};
+    auto second = Category{-3, QString{}, QColor{}};
+    const auto table = CategoryTable::fromCategories({&first, nullptr, &duplicate, &second});
+
+    QCOMPARE(table.slotCount(), 3);
+    QCOMPARE(table.slot(std::nullopt), 0);
+    QCOMPARE(table.slot(7), 1);
+    QCOMPARE(table.slot(-3), 2);
+    QCOMPARE(table.slot(4), 0);
+    QCOMPARE(CategoryTable{}.slotCount(), 1);
+}
+
+void CategoriesTest::listSignalsSlotChangesButNotColorEdits()
+{
+    auto list = CategoryList{"Series"};
+    auto slotsChanged = QSignalSpy{&list, &CategoryList::slotsChanged};
+    auto changed = QSignalSpy{&list, &CategoryList::changed};
+    auto run = Category{0, QStringLiteral("Run"), Qt::green};
+    auto stop = Category{1, QStringLiteral("Stop"), Qt::red};
+
+    list.setCategories({&run, &stop});
+    QCOMPARE(slotsChanged.count(), 1);
+
+    run.setColor(Qt::yellow);
+    run.setBorderColor(Qt::blue);
+    run.setName(QStringLiteral("Go"));
+    QCOMPARE(changed.count(), 4);
+    QCOMPARE(slotsChanged.count(), 1);
+
+    stop.setValue(5);
+    QCOMPARE(slotsChanged.count(), 2);
+    list.setCategories({&stop, &run});
+    QCOMPARE(slotsChanged.count(), 3);
+    list.setCategories({});
+    QCOMPARE(slotsChanged.count(), 4);
+}
+
 void CategoriesTest::listFollowsEditsAndDestruction()
 {
     auto list = CategoryList{"Series"};
@@ -152,20 +217,24 @@ void CategoriesTest::listFollowsEditsAndDestruction()
     kept.setColor(Qt::yellow);
     QCOMPARE(list.table().color(0), QColor{Qt::yellow});
     QCOMPARE(changed.count(), 3);
+    kept.setBorderColor(Qt::blue);
+    QCOMPARE(list.table().borderColor(0), QColor{Qt::blue});
+    QCOMPARE(list.table().color(0), QColor{Qt::yellow});
+    QCOMPARE(changed.count(), 4);
 
     removed.reset();
     QCOMPARE(property.count(&property), 1);
     QVERIFY(!list.table().color(1).isValid());
-    QCOMPARE(changed.count(), 4);
+    QCOMPARE(changed.count(), 5);
 
     property.clear(&property);
     QVERIFY(list.table().empty());
     kept.setValue(4);
-    QCOMPARE(changed.count(), 5);
+    QCOMPARE(changed.count(), 6);
 
     list.setCategories({&kept});
     QCOMPARE(list.table().name(4), QStringLiteral("Run"));
-    QCOMPARE(changed.count(), 6);
+    QCOMPARE(changed.count(), 7);
 }
 
 void CategoriesTest::listReportsProblemsOnceBindingsSettle()

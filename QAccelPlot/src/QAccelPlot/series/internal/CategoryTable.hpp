@@ -25,11 +25,12 @@ namespace Internal {
 /// \brief A snapshot of the categories of a series, looked up by value or name.
 class CategoryTable {
 public:
-    /// \brief One category: the value data points carry, an optional name, and an optional color.
+    /// \brief One category: the value data points carry, an optional name, and optional colors.
     struct Entry {
-        int value{0}; ///< \brief Value that data points carry.
-        QString name; ///< \brief Name, or empty.
-        QColor color; ///< \brief Fill color, or invalid to use the series color.
+        int value{0};       ///< \brief Value that data points carry.
+        QString name;       ///< \brief Name, or empty.
+        QColor color;       ///< \brief Fill color, or invalid to use the series color.
+        QColor borderColor; ///< \brief Border color, or invalid to use the series border color.
     };
 
     /// \brief Takes a snapshot of \a categories, skipping null entries.
@@ -47,8 +48,20 @@ public:
 
     /// \brief Returns the color of the category with \a value, or an invalid color when it has none.
     QColor color(int value) const;
+    /// \brief Returns the border color of the category with \a value, or an invalid color when it has none.
+    QColor borderColor(int value) const;
     /// \brief Returns the name of the category with \a value, or an empty string when it has none.
     QString name(int value) const;
+
+    /// \brief Returns the lookup slot of \a category: its position in the list plus one, or 0 when
+    /// it is \c std::nullopt or not listed.
+    ///
+    /// Renderers draw slot 0 in the series colors and look up the colors of every other slot.
+    int slot(std::optional<int> category) const;
+    /// \brief Returns the number of slots, slot 0 included.
+    int slotCount() const;
+    /// \brief Returns whether every category has the same slot in \a other.
+    bool sameSlots(const CategoryTable& other) const;
 
     /// \brief Returns the category in \a value, the \c category of the QML data point at \a index.
     ///

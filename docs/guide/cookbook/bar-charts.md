@@ -112,7 +112,8 @@ QAccelPlot.BarSeries {
 }
 ```
 
-- Each `Category` has an integer `value` and an optional `name` and `color`.
+- Each `Category` has an integer `value` and an optional `name`, `color`, and
+  [`borderColor`](#outline-bars).
 - A bar's `category` is a `value` or, in QML, a `name`. Names resolve when the
   data is set; an unknown name or a non-whole number is ignored with a warning.
 - Bars without a category, or whose category has no color or is not listed,
@@ -121,7 +122,41 @@ QAccelPlot.BarSeries {
   the data.
 - The legend shows one row per category.
 
-Outlines are set with `border.width` and `border.color`.
+## Outline bars
+
+`border.width` and `border.color` outline the bars. `border.edges` picks the
+edges to stroke, named relative to each bar so they fit both orientations and
+bars on either side of `baselineValue`:
+
+| `border.edges` | Strokes |
+| --- | --- |
+| `BarSeries.AllEdges` (default) | Every edge |
+| `BarSeries.ValueEdge` | The end at the bar's value: the top of a vertical bar above `baselineValue`, the bottom of one below it |
+| `BarSeries.BaseEdge` | The end at `baselineValue` |
+| `BarSeries.Sides` | The two edges along the bar |
+
+Combine flags with `|`, as in `BarSeries.ValueEdge | BarSeries.Sides`. A
+category's `borderColor` replaces `border.color` for its bars, so one series
+can draw translucent bars with an opaque cap at each value:
+
+```qml
+QAccelPlot.BarSeries {
+    border.width: 3
+    border.edges: QAccelPlot.BarSeries.ValueEdge
+    categories: [
+        QAccelPlot.Category { value: 0; name: "Profit"; color: Qt.rgba(0.29, 0.87, 0.5, 0.35); borderColor: "#4ade80" },
+        QAccelPlot.Category { value: 1; name: "Loss"; color: Qt.rgba(0.97, 0.44, 0.44, 0.35); borderColor: "#f87171" }
+    ]
+}
+```
+
+- The stroke lies inside the bar, so a cap's outer edge is at the value. A bar
+  stroked at only one end keeps the full stroke width at that end up to its
+  length, with or without `Sides`.
+- `borderColor` colors only the stroke, also when a colormap fills the bars.
+  Assign `undefined` to fall back to `border.color`.
+- `border.width` applies to every category; `hoverColor` recolors the fill
+  only.
 
 ## Color bars by value
 

@@ -108,9 +108,10 @@ QAccelPlot.RectangleSeries {
 }
 ```
 
-- Each `Category` has an integer `value` and an optional `name` and `color`.
-  Values need not be consecutive, so they can be C++ enum values. Edits to a
-  `Category`, such as a theme color, apply at once.
+- Each `Category` has an integer `value` and an optional `name`, `color`, and
+  `borderColor`, which replaces `border.color`. Values need not be
+  consecutive, so they can be C++ enum values. Edits to a `Category`, such as
+  a theme color, apply at once.
 - In QML data, `category` is a `value` or a `name`. Names resolve when the data
   is set; an unknown name or a non-whole number is ignored with a warning.
 - Rectangles without a category, or whose category has no color or is not

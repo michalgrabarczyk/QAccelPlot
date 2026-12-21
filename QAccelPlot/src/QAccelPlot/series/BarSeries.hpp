@@ -4,7 +4,6 @@
 //
 #pragma once
 
-#include "QAccelPlot/Border.hpp"
 #include "QAccelPlot/series/Category.hpp"
 #include "QAccelPlot/series/ColormappedSeries.hpp"
 #include "QAccelPlot/series/SpatialGrid.hpp"
@@ -31,6 +30,7 @@ class CategoryList;
 class RectVertexCache;
 }
 class BarMaterial;
+class BarBorder;
 
 /// \brief A hardware-accelerated QML item that renders a bar chart.
 ///
@@ -100,6 +100,7 @@ class BarMaterial;
 class BarSeries : public ColormappedSeries {
     Q_OBJECT
     QML_NAMED_ELEMENT(BarSeries)
+    Q_MOC_INCLUDE("QAccelPlot/series/BarBorder.hpp")
 
     /// \brief Direction the bars grow in. Default: \c Qt.Vertical, positions on the X axis and values on the Y axis.
     Q_PROPERTY(Qt::Orientation orientation READ orientation WRITE setOrientation NOTIFY orientationChanged)
@@ -122,10 +123,12 @@ class BarSeries : public ColormappedSeries {
     Q_PROPERTY(QQmlListProperty<Category> categories READ categories NOTIFY categoriesChanged)
     /// \brief What the \c colormap maps to a bar's color. Default: \c Value.
     Q_PROPERTY(ColorSource colorSource READ colorSource WRITE setColorSource NOTIFY colorSourceChanged)
-    /// \brief Outline inside each bar's edges, e.g. <tt>border.width: 1</tt>. Default: black, width 0.
+    /// \brief Outline inside each bar's edges, e.g. <tt>border.width: 1</tt>. Default: black, width 0, all edges.
     ///
-    /// On bars too small for two outlines, the outline narrows so at least 1 px of fill stays visible.
-    Q_PROPERTY(Border* border READ border CONSTANT)
+    /// \c border.edges picks the edges it strokes, such as only the value end with
+    /// <tt>border.edges: BarSeries.ValueEdge</tt>. \c BarBorder describes the edges and how the
+    /// outline fits small bars.
+    Q_PROPERTY(BarBorder* border READ border CONSTANT)
     /// \brief Fill color of the bar under the cursor. Unset by default: no highlight.
     ///
     /// Reads an invalid color while unset; assign \c undefined to remove the highlight.
@@ -146,6 +149,17 @@ public:
         Position ///< \brief The bar's position, or the middle of a ranged bar's edges.
     };
     Q_ENUM(ColorSource)
+
+    /// \brief An edge of a bar that \c border.edges can stroke, named relative to the bar.
+    enum class Edge {
+        ValueEdge = 0x1,                         ///< \brief The end of the bar at its value.
+        BaseEdge = 0x2,                          ///< \brief The end of the bar at \c baselineValue.
+        Sides = 0x4,                             ///< \brief Both edges along the bar.
+        AllEdges = ValueEdge | BaseEdge | Sides, ///< \brief Every edge: \c ValueEdge, \c BaseEdge, and \c Sides.
+    };
+    /// \brief A combination of \c Edge values.
+    Q_DECLARE_FLAGS(Edges, Edge)
+    Q_FLAG(Edges)
 
     /// \brief Constructs a BarSeries with the given \a parent.
     explicit BarSeries(QQuickItem* parent = nullptr);
@@ -193,7 +207,9 @@ public:
     void setColorSource(ColorSource source);
 
     /// \brief Returns the grouped outline settings. The object is owned by the series.
-    Border* border() const;
+    ///
+    /// Include \c QAccelPlot/series/BarBorder.hpp to use it from C++.
+    BarBorder* border() const;
 
     /// \brief Returns the fill color of the hovered bar, or an invalid color while unset.
     QColor hoverColor() const;
@@ -420,7 +436,6 @@ private:
     // Returns bar \a index as data-space edges (x1, y1, x2, y2), all NaN when the bar is not drawn.
     std::array<double, 4> barRect(int index) const;
     bool hasCategories() const;
-    QColor barColor(int index) const;
     // Tests bar \a index against item position \a position in pixels, widened like the shader draws it.
     bool containsInPixels(int index, const QPointF& position) const;
     void setHoveredIndex(int index);
@@ -445,7 +460,7 @@ private:
     QColor color_;
     std::unique_ptr<Internal::CategoryList> categories_;
     ColorSource colorSource_{ColorSource::Value};
-    Border* border_{new Border{Qt::black, 0.0, this}};
+    BarBorder* border_;
     QColor hoverColor_;
     int hoveredIndex_{-1};
     std::unique_ptr<TransitionRunner> transition_;
@@ -467,5 +482,7 @@ private:
     mutable SpatialGrid spatialGrid_;
     mutable bool spatialGridValid_{false};
 };
+
+Q_DECLARE_OPERATORS_FOR_FLAGS(BarSeries::Edges)
 
 } // namespace QAccelPlot

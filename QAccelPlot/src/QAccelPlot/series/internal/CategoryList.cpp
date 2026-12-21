@@ -71,6 +71,7 @@ void CategoryList::watch(Category* category) const
     connect(category, &Category::valueChanged, this, &CategoryList::onCategoriesChanged, Qt::UniqueConnection);
     connect(category, &Category::nameChanged, this, &CategoryList::onCategoriesChanged, Qt::UniqueConnection);
     connect(category, &Category::colorChanged, this, &CategoryList::onCategoriesChanged, Qt::UniqueConnection);
+    connect(category, &Category::borderColorChanged, this, &CategoryList::onCategoriesChanged, Qt::UniqueConnection);
     connect(category, &QObject::destroyed, this, &CategoryList::onCategoryDestroyed, Qt::UniqueConnection);
 }
 
@@ -95,10 +96,15 @@ void CategoryList::onCategoriesChanged()
     for (const auto& category : std::as_const(categories_)) {
         live.append(category.data());
     }
-    table_ = CategoryTable::fromCategories(live);
+    auto table = CategoryTable::fromCategories(live);
+    const auto slotsMoved = !table.sameSlots(table_);
+    table_ = std::move(table);
     if (!table_.problems().isEmpty() && !reportQueued_) {
         reportQueued_ = true;
         QMetaObject::invokeMethod(this, &CategoryList::reportProblems, Qt::QueuedConnection);
+    }
+    if (slotsMoved) {
+        emit slotsChanged();
     }
     emit changed();
 }
