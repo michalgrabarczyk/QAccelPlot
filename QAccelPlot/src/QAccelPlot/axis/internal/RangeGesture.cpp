@@ -25,6 +25,18 @@ bool usesLogSpace(const Range& range, const bool logarithmic)
     return logarithmic && range.min > 0.0 && range.max > 0.0;
 }
 
+// True when \a range has finite bounds whose span exceeds the largest double.
+bool spanOverflows(const Range& range)
+{
+    return std::isfinite(range.min) && std::isfinite(range.max) && !std::isfinite(range.max - range.min);
+}
+
+// Returns \a range with both bounds multiplied by \a factor. Halving and doubling bounds this large is exact.
+Range scaled(const Range& range, const qreal factor)
+{
+    return {range.min * factor, range.max * factor};
+}
+
 // Returns \a result, or \a range when a bound of \a result left the range of a double: it is not
 // finite, or in log space it reached zero. Also returns \a range when the bounds rounded together.
 Range usableOr(const Range& result, const Range& range, const bool logSpace)
@@ -72,6 +84,10 @@ Range pannedRange(const Range& range, const qreal fraction, const bool logarithm
         const auto logShift = fraction * (logMax - logMin);
         return usableOr({std::pow(10.0, logMin + logShift), std::pow(10.0, logMax + logShift)}, range, true);
     }
+    if (spanOverflows(range)) {
+        // Shift the half range, whose span is finite, and scale the result back.
+        return usableOr(scaled(pannedRange(scaled(range, 0.5), fraction, false), 2.0), range, false);
+    }
     const auto shift = fraction * (range.max - range.min);
     return usableOr({range.min + shift, range.max + shift}, range, false);
 }
@@ -85,6 +101,10 @@ Range zoomedRange(const Range& range, const qreal factor, const qreal pivot, con
         const auto newLogSpan = logSpan * factor;
         return zoomResultOr(
             {std::pow(10.0, logPivotValue - newLogSpan * pivot), std::pow(10.0, logPivotValue + newLogSpan * (1.0 - pivot))}, range, factor, true);
+    }
+    if (spanOverflows(range)) {
+        // Zoom the half range, whose span is finite, and scale the result back.
+        return zoomResultOr(scaled(zoomedRange(scaled(range, 0.5), factor, pivot, false), 2.0), range, factor, false);
     }
     const auto span = range.max - range.min;
     const auto pivotValue = range.min + span * pivot;
