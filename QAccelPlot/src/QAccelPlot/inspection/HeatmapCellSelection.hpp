@@ -222,9 +222,7 @@ private:
     Internal::ResettableValue<QColor> fillColor_;
     Internal::ResettableValue<QColor> unselectedFillColor_{QColor{Qt::transparent}};
     Border* border_{new Border{ColorPalette::dark().selectionBorder, 1.0, this}};
-    QList<QMetaObject::Connection> connections_;
     QPointer<PlotView> plot_;
-    QList<QMetaObject::Connection> plotConnections_;
     bool enabled_{true};
     Qt::MouseButton button_{Qt::LeftButton};
     Qt::KeyboardModifiers toggleModifiers_{Qt::ControlModifier};

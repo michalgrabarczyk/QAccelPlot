@@ -57,9 +57,9 @@ void HeatmapCellSelection::setSeries(HeatmapSeries* series)
             cancelGesture();
             clearSelection();
         };
-        connections_.push_back(connect(series_, &HeatmapSeries::columnsChanged, this, shapeChanged));
-        connections_.push_back(connect(series_, &HeatmapSeries::rowsChanged, this, shapeChanged));
-        connections_.push_back(connect(series_, &QQuickItem::parentChanged, this, &HeatmapCellSelection::reconnectPlot));
+        connect(series_, &HeatmapSeries::columnsChanged, this, shapeChanged);
+        connect(series_, &HeatmapSeries::rowsChanged, this, shapeChanged);
+        connect(series_, &QQuickItem::parentChanged, this, &HeatmapCellSelection::reconnectPlot);
     }
     reconnectPlot();
     emit seriesChanged();
@@ -338,11 +338,8 @@ void HeatmapCellSelection::finishChange()
 
 void HeatmapCellSelection::detachSeries()
 {
-    for (const auto& connection : std::as_const(connections_)) {
-        disconnect(connection);
-    }
-    connections_.clear();
     if (series_) {
+        disconnect(series_, nullptr, this, nullptr);
         series_->cellSelection_ = nullptr;
         series_->setDrawnSelection({});
     }
@@ -365,18 +362,17 @@ void HeatmapCellSelection::updateSeriesMask()
 void HeatmapCellSelection::reconnectPlot()
 {
     cancelGesture();
-    for (const auto& connection : std::as_const(plotConnections_)) {
-        disconnect(connection);
+    if (plot_) {
+        disconnect(plot_, nullptr, this, nullptr);
     }
-    plotConnections_.clear();
     plot_ = series_ ? qobject_cast<PlotView*>(series_->parentItem()) : nullptr;
     if (!plot_) {
         return;
     }
-    plotConnections_.push_back(connect(plot_, &PlotView::mousePressed, this, &HeatmapCellSelection::press));
-    plotConnections_.push_back(connect(plot_, &PlotView::mouseMoved, this, &HeatmapCellSelection::move));
-    plotConnections_.push_back(connect(plot_, &PlotView::mouseReleased, this, &HeatmapCellSelection::release));
-    plotConnections_.push_back(connect(plot_, &PlotView::pointerGrabLost, this, &HeatmapCellSelection::cancelGesture));
+    connect(plot_, &PlotView::mousePressed, this, &HeatmapCellSelection::press);
+    connect(plot_, &PlotView::mouseMoved, this, &HeatmapCellSelection::move);
+    connect(plot_, &PlotView::mouseReleased, this, &HeatmapCellSelection::release);
+    connect(plot_, &PlotView::pointerGrabLost, this, &HeatmapCellSelection::cancelGesture);
 }
 
 void HeatmapCellSelection::press(PlotMouseEvent* event)
