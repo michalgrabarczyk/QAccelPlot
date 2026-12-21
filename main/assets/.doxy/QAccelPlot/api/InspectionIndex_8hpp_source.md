@@ -77,6 +77,8 @@ private:
     std::vector<Node> nodes_;
 };
 
+static_assert(sizeof(InspectionIndex::Point) == 24);
+
 } // namespace QAccelPlot::Internal
 ```
 

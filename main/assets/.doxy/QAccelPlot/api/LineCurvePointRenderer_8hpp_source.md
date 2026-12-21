@@ -63,6 +63,8 @@ struct PointVertex {
     unsigned char padding[4]; 
 };
 
+static_assert(sizeof(PointVertex) == 4);
+
 class LineCurvePointRenderer {
 public:
     static constexpr int kVerticesPerPoint{6};
