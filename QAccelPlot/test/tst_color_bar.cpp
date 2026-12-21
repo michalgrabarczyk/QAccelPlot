@@ -488,7 +488,7 @@ void ColorBarTest::defaults()
     QCOMPARE(bar.orientation(), Qt::Vertical);
     QCOMPARE(bar.barThickness(), 12.0);
     QCOMPARE(bar.border()->width(), 1.0);
-    QCOMPARE(bar.label()->padding(), 31.0);
+    QCOMPARE(bar.label()->padding(), 30.0);
     QCOMPARE(bar.label()->alignment(), Axis::Center);
     QCOMPARE(bar.label()->rotation(), 90.0);
     QCOMPARE(bar.label()->offset(), QPointF{});
@@ -734,12 +734,11 @@ void ColorBarTest::tickLabelsAreClippedToTickLabelWidth()
 
 void ColorBarTest::drawsTitleBesideTickLabels()
 {
-    // The title column of earlier releases: strip, outward tick, tick label padding, tick label thickness, and a
-    // title padding of 6, holding one line of the title font.
+    // The title column starts the default padding of 30 beyond the strip and holds one line of the title font.
     const auto titleThickness = static_cast<int>(std::ceil(QFontMetricsF{QFont{}}.height()));
 
     auto vertical = TitleScene{Qt::Vertical, QSize{100, 200}};
-    const auto verticalColumn = 12 + 4 + 5 + 16 + 6;
+    const auto verticalColumn = 12 + 30;
     const auto verticalInk = vertical.titleInk();
     QVERIFY(!verticalInk.isEmpty());
     QVERIFY(verticalInk.left() >= verticalColumn - 1);
@@ -747,8 +746,7 @@ void ColorBarTest::drawsTitleBesideTickLabels()
     QVERIFY(std::abs(verticalInk.center().y() - 100) <= kInkTolerance);
 
     auto horizontal = TitleScene{Qt::Horizontal, QSize{201, 80}};
-    const auto tickLabelHeight = AxisTickPainter::tickLabelSize(QFontMetricsF{horizontal.bar.ticker()->tickLabelFont()}, QStringLiteral("0")).height();
-    const auto horizontalRow = static_cast<int>(12 + 4 + 5 + tickLabelHeight + 6);
+    const auto horizontalRow = 12 + 30;
     const auto horizontalInk = horizontal.titleInk();
     QVERIFY(!horizontalInk.isEmpty());
     QVERIFY(horizontalInk.top() >= horizontalRow - 1);

@@ -286,9 +286,9 @@ private:
     QList<QMetaObject::Connection> seriesConnections_;
     QMetaObject::Connection colormapConnection_;
     Qt::Orientation orientation_{Qt::Vertical};
-    // Reproduces the title position of earlier releases, measured from the strip's outer edge: tickLengthOut 4,
-    // tickLabelPadding 5, tickLabelWidth 16, and the old title padding of 6 beyond the tick labels.
-    static constexpr auto kDefaultLabelPadding = qreal{4.0 + 5.0 + 16.0 + 6.0};
+    // Same as an Axis label. Measured from the strip's outer edge, it clears the default tick labels
+    // (tickLengthOut 4, tickLabelPadding 5, tickLabelWidth 16) by 5 pixels.
+    static constexpr auto kDefaultLabelPadding = qreal{30.0};
     AxisLabel* label_{new AxisLabel{ColorPalette::dark().axisLine, kDefaultLabelPadding, this}};
     // Instance of the label delegate, if one is set.
     Internal::LabelDelegateItem labelItem_;

@@ -27,8 +27,7 @@ class TextLabel : public QObject {
     /// \brief Axis label color. Default: \c Colors.dark.axisLine on a ColorBar, the axis \c baselineColor on an Axis.
     /// Assign \c undefined to return to it.
     Q_PROPERTY(QColor color READ color WRITE setColor RESET resetColor NOTIFY colorChanged)
-    /// \brief Gap in pixels between the axis label and the axis line or the color strip's outer edge. Default: 30 on an
-    /// Axis, 31 on a ColorBar.
+    /// \brief Gap in pixels between the axis label and the axis line or the color strip's outer edge. Default: 30.
     Q_PROPERTY(qreal padding READ padding WRITE setPadding NOTIFY paddingChanged)
     /// \brief Prefixed unit the tick label formatter chose for the current ticks, such as "mm". Read-only.
     ///

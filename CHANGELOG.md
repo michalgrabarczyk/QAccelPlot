@@ -64,7 +64,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   thicker than before; set `layoutSize` or `width`/`height` to change it.
 - `ColorBar::label()` returns an `AxisLabel*`.
 - `ColorBar.label.padding` is measured from the strip's outer edge instead of
-  the tick labels, defaults to 31, and may be negative. On a default vertical
+  the tick labels, defaults to 30, and may be negative. On a default vertical
   bar, add 25 to a custom padding to keep the title in place. On a horizontal
   bar, the title sits a fixed padding below the strip and no longer moves down
   for a larger tick-label font.
