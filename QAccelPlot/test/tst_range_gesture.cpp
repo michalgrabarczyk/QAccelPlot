@@ -45,6 +45,9 @@ private slots:
     void zoomPastTheRangeOfADoubleReturnsRangeUnchanged();
     void panPastTheRangeOfADoubleReturnsRangeUnchanged_data();
     void panPastTheRangeOfADoubleReturnsRangeUnchanged();
+    void zoomOfRangeWiderThanTheLargestDouble_data();
+    void zoomOfRangeWiderThanTheLargestDouble();
+    void panOfRangeWiderThanTheLargestDouble();
     void repeatedLogZoomOutStaysUsable();
     void deepZoomInStaysZoomable_data();
     void deepZoomInStaysZoomable();
@@ -165,6 +168,42 @@ void RangeGestureTest::panPastTheRangeOfADoubleReturnsRangeUnchanged()
     const auto range = pannedRange({min, max}, fraction, logarithmic);
     QVERIFY(range.min == min);
     QVERIFY(range.max == max);
+}
+
+void RangeGestureTest::zoomOfRangeWiderThanTheLargestDouble_data()
+{
+    QTest::addColumn<qreal>("min");
+    QTest::addColumn<qreal>("max");
+    QTest::addColumn<qreal>("pivot");
+    QTest::addColumn<qreal>("expectedMin");
+    QTest::addColumn<qreal>("expectedMax");
+
+    // The span, 2e308, exceeds the largest double, but the zoomed bounds are finite. Halving the
+    // span keeps the pivot value in place: 0 at the center, -5e307 a quarter into the range.
+    QTest::newRow("center") << -1e308 << 1e308 << 0.5 << -5e307 << 5e307;
+    QTest::newRow("off center") << -1e308 << 1e308 << 0.25 << -7.5e307 << 2.5e307;
+    QTest::newRow("reversed") << 1e308 << -1e308 << 0.5 << 5e307 << -5e307;
+}
+
+void RangeGestureTest::zoomOfRangeWiderThanTheLargestDouble()
+{
+    QFETCH(const qreal, min);
+    QFETCH(const qreal, max);
+    QFETCH(const qreal, pivot);
+    QFETCH(const qreal, expectedMin);
+    QFETCH(const qreal, expectedMax);
+
+    const auto range = zoomedRange({min, max}, 0.5, pivot, false);
+    QCOMPARE_NEAR(range.min, expectedMin);
+    QCOMPARE_NEAR(range.max, expectedMax);
+}
+
+void RangeGestureTest::panOfRangeWiderThanTheLargestDouble()
+{
+    // A quarter of the 2e308 span is 5e307; both shifted bounds are finite.
+    const auto range = pannedRange({-1e308, 1e308}, -0.25, false);
+    QCOMPARE_NEAR(range.min, -1.5e308);
+    QCOMPARE_NEAR(range.max, 5e307);
 }
 
 void RangeGestureTest::repeatedLogZoomOutStaysUsable()
