@@ -10,7 +10,10 @@
 
 #include "QAccelPlot/PlotView.hpp"
 #include "QAccelPlot/axis/Axis.hpp"
+#include "QAccelPlot/materials/internal/DataTextureLayout.hpp"
+#include "QAccelPlot/materials/internal/DataTextureUpload.hpp"
 #include "QAccelPlot/materials/internal/DataTextureUploadTotals.hpp"
+#include "QAccelPlot/series/LineCurve.hpp"
 #include "QAccelPlot/series/PlotSeries.hpp"
 
 #include <QGuiApplication>
@@ -271,6 +274,25 @@ public:
         }
     }
 
+    // Appends \a count data points in [0, 1] to each series, which must be line curves.
+    void appendData(const int count, const bool doubles)
+    {
+        const auto data = records(Layout::XY, count, 0.5F);
+        for (auto* series : series_) {
+            auto* curve = qobject_cast<LineCurve*>(series);
+            if (doubles) {
+                curve->appendData(std::vector<double>(data.cbegin(), data.cend()), count);
+            } else {
+                curve->appendDataF(data, count);
+            }
+        }
+    }
+
+    int recordCount() const
+    {
+        return series_.front()->count();
+    }
+
     void pan(const double offset)
     {
         plot_->xAxis()->setViewportMin(offset);
@@ -339,6 +361,9 @@ private slots:
     void postedDataUploadsItOnce_data();
     void postedDataUploadsItOnce();
     void replacingDataOfSeveralCurvesUploadsEachOnce();
+    void appendingUploadsOnlyTheChangedRows_data();
+    void appendingUploadsOnlyTheChangedRows();
+    void growingCurveSeldomUploadsAllData();
 
 private:
     enum class DataApi { Copied, Posted };
@@ -477,6 +502,78 @@ void FrameWorkTest::replacingDataOfSeveralCurvesUploadsEachOnce()
     QCOMPARE(work.fullRebuilds, 0);
     QCOMPARE(work.dataTextureUploads, kCurveCount * kMeasuredFrames);
     QCOMPARE(work.dataTextureBytes, std::int64_t{kCurveCount} * kMeasuredFrames * kSmallCount * 2 * std::int64_t{sizeof(float)});
+}
+
+void FrameWorkTest::appendingUploadsOnlyTheChangedRows_data()
+{
+    QTest::addColumn<QString>("properties");
+    QTest::addColumn<bool>("doubles");
+
+    const auto rows = [](const char* name, const QString& properties) {
+        QTest::addRow("%s, floats", name) << properties << false;
+        QTest::addRow("%s, doubles", name) << properties << true;
+    };
+    rows("solid", {});
+    rows("steps", QStringLiteral("stepMode: StepMode.Center"));
+    rows("line and markers", QStringLiteral("marker.shape: MarkerShape.Circle"));
+    rows("markers", QStringLiteral("lineStyle: NoLine {} marker.shape: MarkerShape.Circle"));
+    rows("gradient stroke", QStringLiteral("effects: GradientStroke { colormap: Colormap {} }"));
+    rows("glow", QStringLiteral("effects: Glow {}"));
+    rows("fade trail", QStringLiteral("effects: FadeTrail {}"));
+}
+
+void FrameWorkTest::appendingUploadsOnlyTheChangedRows()
+{
+    constexpr auto kBatch = 10;
+    constexpr auto kCount = 100'000;
+    constexpr auto kRowBytes = std::int64_t{Internal::kMaxDataTextureWidth} * std::int64_t{sizeof(float)};
+    QFETCH(const QString, properties);
+    QFETCH(const bool, doubles);
+    auto scene = PlotScene{{QStringLiteral("LineCurve"), properties, Layout::XY}, 1, kCount};
+    scene.show();
+    // The first append makes room for more.
+    scene.appendData(kBatch, doubles);
+
+    const auto work = measure(scene, [&](int) { scene.appendData(kBatch, doubles); });
+
+    QCOMPARE(scene.recordCount(), kCount + kBatch * (1 + kMeasuredFrames));
+    QCOMPARE(work.fullRebuilds, 0);
+    QCOMPARE(work.vertexBytes, std::int64_t{0});
+    QCOMPARE(work.dataTextureUploads, kMeasuredFrames);
+    if (Internal::partialDataTextureUploads()) {
+        QCOMPARE(work.dataTextureBytes, kMeasuredFrames * kRowBytes);
+    } else {
+        QVERIFY(work.dataTextureBytes > std::int64_t{kMeasuredFrames} * kCount * 2 * std::int64_t{sizeof(float)});
+    }
+}
+
+void FrameWorkTest::growingCurveSeldomUploadsAllData()
+{
+    constexpr auto kFrames = 300;
+    constexpr auto kBatch = 100;
+    constexpr auto kRowBytes = std::int64_t{Internal::kMaxDataTextureWidth} * std::int64_t{sizeof(float)};
+    if (!Internal::partialDataTextureUploads()) {
+        QSKIP("Partial uploads require the private Qt API");
+    }
+    auto scene = PlotScene{{QStringLiteral("LineCurve"), {}, Layout::XY}, 1, kSmallCount};
+    scene.show();
+    scene.renderFrame();
+    (void)log_->take();
+
+    auto largeUploads = 0;
+    auto vertexUploads = 0;
+    for (auto frame = 0; frame < kFrames; ++frame) {
+        scene.appendData(kBatch, false);
+        scene.renderFrame();
+        const auto work = log_->take();
+        QCOMPARE(work.dataTextureUploads, 1);
+        // A batch can end one texture row and start the next.
+        largeUploads += work.dataTextureBytes > 2 * kRowBytes ? 1 : 0;
+        vertexUploads += work.vertexBytes > 0 ? 1 : 0;
+    }
+
+    QVERIFY(largeUploads <= 5);
+    QVERIFY(vertexUploads <= 5);
 }
 
 } // namespace QAccelPlot

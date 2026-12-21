@@ -24,6 +24,7 @@ public:
     /// \brief Creates and returns the point shader program.
     QSGMaterialShader* createShader(QSGRendererInterface::RenderMode) const override;
 
+    int pointCount{0};               ///< \brief Number of markers drawn; the vertices of further markers are culled.
     float markerSize{4.0f};          ///< \brief Marker radius in pixels.
     float antialiasingEnabled{1.0f}; ///< \brief 1.0 when GPU anti-aliasing is active.
     float antialiasingFeather{1.0f}; ///< \brief Anti-aliasing feather width in pixels.

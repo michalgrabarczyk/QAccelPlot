@@ -100,12 +100,16 @@ bool DataTextureMaterial::writeCommonUniforms(char* buf, const int bufSize, cons
     return true;
 }
 
-void DataTextureMaterial::uploadTexture(QQuickWindow* window, const float* data, const int floatCount)
+void DataTextureMaterial::uploadTexture(
+    QQuickWindow* window, const float* data, const int floatCount, const int firstChangedFloat, const int reservedFloatCount)
 {
     if (!dataTexture) {
         dataTexture = std::make_shared<DataTexture>();
     }
-    dataTexture->upload(window, data, floatCount);
+    if (firstChangedFloat > 0 && dataTexture->write(window, firstChangedFloat, data + firstChangedFloat, floatCount - firstChangedFloat)) {
+        return;
+    }
+    dataTexture->upload(window, data, floatCount, reservedFloatCount);
 }
 
 void DataTextureMaterial::commitTexture(QSGMaterialShader::RenderState& state, const int binding, QSGTexture** texture, const DataTexture* data)

@@ -47,7 +47,10 @@ public:
     static bool writeCommonUniforms(char* buf, int bufSize, const QMatrix4x4& matrix, const DataTextureMaterial* mat);
 
     /// \brief Uploads \a floatCount raw floats from \a data into \c dataTexture, creating it when it is \c nullptr.
-    void uploadTexture(QQuickWindow* window, const float* data, int floatCount);
+    ///
+    /// Floats before \a firstChangedFloat are unchanged since the last upload and are skipped when possible.
+    /// An upload of all data makes room for \a reservedFloatCount floats, see \c DataTexture::upload().
+    void uploadTexture(QQuickWindow* window, const float* data, int floatCount, int firstChangedFloat = 0, int reservedFloatCount = 0);
 
     /// \brief Commits the texture of \a data to sampler \a binding (call from \c updateSampledImage). Does nothing before an upload.
     static void commitTexture(QSGMaterialShader::RenderState& state, int binding, QSGTexture** texture, const DataTexture* data);

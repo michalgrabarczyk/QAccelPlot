@@ -28,6 +28,7 @@ layout(std140, binding = 0) uniform buf {
     float gradientValueMin;    // 144-147
     float gradientValueMax;    // 148-151
     float opacity;             // 152-155: inherited item opacity
+    int   pointCount;          // 156-159
     vec4 itemFadeGroups[28]; // item opacity, see item_opacity.glsl
     vec4 itemFadeTrail;
     vec4 itemFadeTrailEasing[4];
@@ -45,6 +46,14 @@ layout(binding = 1) uniform sampler2D dataSampler;
 #include "item_opacity.glsl"
 
 void main() {
+    // Vertices past the last point are reserved for appended points, which the data texture may not hold yet.
+    if (gl_VertexIndex / 6 >= ubuf.pointCount) {
+        v_uv = vec2(0.0);
+        v_gradientCoordinate = 0.0;
+        v_itemOpacity = 0.0;
+        gl_Position = kCulledClipPosition;
+        return;
+    }
     MarkerVertex marker = computeMarkerVertex(2);
     v_itemOpacity = itemOpacity(marker.index);
     v_uv = marker.uv;

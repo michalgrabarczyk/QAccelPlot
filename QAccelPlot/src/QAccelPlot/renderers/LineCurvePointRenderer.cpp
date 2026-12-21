@@ -46,6 +46,7 @@ void writePointVertices(QSGGeometry* geometry, const std::vector<char>* vertexCa
 void updatePointMaterial(PointMaterial& material, const PointCurveRenderParams& params)
 {
     material.color = params.color;
+    material.pointCount = params.pointCount;
     material.markerSize = static_cast<float>(params.markerSize);
     material.domainMin = params.domainMin;
     material.domainMax = params.domainMax;
@@ -122,7 +123,7 @@ bool LineCurvePointRenderer::contains(const QPointF& point, const CurveHitTestPa
 QSGNode* LineCurvePointRenderer::paint(QSGNode* oldNode, const PointCurveRenderParams& params) const
 {
     auto* node = oldNode ? static_cast<QSGGeometryNode*>(oldNode) : createPointNode();
-    const auto vertexCount = params.pointCount * kVerticesPerPoint;
+    const auto vertexCount = std::max(params.pointCount, params.reservedPointCount) * kVerticesPerPoint;
     if (node->geometry()->vertexCount() != vertexCount) {
         node->geometry()->allocate(vertexCount);
         writePointVertices(node->geometry(), params.vertexCache);
@@ -134,7 +135,7 @@ QSGNode* LineCurvePointRenderer::paint(QSGNode* oldNode, const PointCurveRenderP
         material->dataTexture = params.dataTexture;
     } else if (params.dataChanged || !oldNode || !material->dataTexture) {
         // A freshly created node owns a new material, so it always needs the data texture.
-        material->uploadTexture(params.window, params.data.data(), params.pointCount * 2);
+        material->uploadTexture(params.window, params.data.data(), params.pointCount * 2, params.firstChangedPoint * 2, params.reservedPointCount * 2);
     }
     updatePointMaterial(*material, params);
 

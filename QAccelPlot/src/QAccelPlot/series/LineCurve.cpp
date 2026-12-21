@@ -110,6 +110,18 @@ int pointCapacity(QQuickWindow* window, const bool hasLine, const bool hasPoints
     return capacity;
 }
 
+// Number of points to make room for on the GPU as a curve of \a drawnCount points grows, within \a capacity.
+// Doubling the room keeps the number of reallocations low.
+int reservedPointCount(const int drawnCount, const int capacity)
+{
+    constexpr auto kMinReserved = 256;
+    auto reserved = kMinReserved;
+    while (reserved < drawnCount) {
+        reserved *= 2;
+    }
+    return std::min(reserved, capacity);
+}
+
 }
 
 LineCurve::LineCurve(QQuickItem* parent)
@@ -473,6 +485,9 @@ QSGNode* LineCurve::updatePaintNode(QSGNode* oldNode, [[maybe_unused]] UpdatePai
         vertexCache_.invalidate();
     }
     const auto dataChanged = dataChanged_ || revision != uploadedRevision_;
+    const auto onlyAppended = !dataChanged_ && dataPoints().onlyAppendedSince(uploadedRevision_);
+    const auto firstChangedPoint = onlyAppended ? std::min(uploadedPointCount_, drawnPointCount) : 0;
+    const auto reservedCount = growing_ ? reservedPointCount(drawnPointCount, capacity) : drawnPointCount;
 
     const auto pr = resolvePlotRect();
     const auto originX = dataPoints().renderOrigin(DataPointStore::Dimension::X);
@@ -526,17 +541,17 @@ QSGNode* LineCurve::updatePaintNode(QSGNode* oldNode, [[maybe_unused]] UpdatePai
     if (hasLine) {
         const auto lineParams = LineCurveRenderParams{window(), renderData(), sourceDataView(), drawnPointCount, dataChanged, drawnColor, lineWidth_, domainMin,
             domainMax, viewportSize, xAxis(), yAxis(), xAxis()->logScale(), yAxis()->logScale(), antialiasing(), antialiasingFeather_, renderGradientPayload,
-            gradientFillPayload, hasPoints ? nullptr : cache, lineStyle_, stepMode_, fade, trail, glow};
+            gradientFillPayload, hasPoints ? nullptr : cache, lineStyle_, stepMode_, fade, trail, glow, firstChangedPoint, reservedCount};
         lineNode = lineRenderer_.paint(lineOldNode, lineParams);
     }
 
     if (hasPoints) {
         const auto shapeType = static_cast<int>(marker_->shape()) - 1;
         // Markers draw the points the line already uploaded.
-        const auto pointParams
-            = PointCurveRenderParams{window(), renderData(), drawnPointCount, dataChanged, hasLine ? LineCurveLineRenderer::dataTexture(lineNode) : nullptr,
-                drawnColor, marker_->size(), domainMin, domainMax, viewportSize, xAxis()->logScale(), yAxis()->logScale(), antialiasing(), antialiasingFeather_,
-                renderGradientPayload, hasLine ? nullptr : cache, shapeType, marker_->strokeWidth(), marker_->filled(), fade, trail, glow};
+        const auto pointParams = PointCurveRenderParams{window(), renderData(), drawnPointCount, dataChanged,
+            hasLine ? LineCurveLineRenderer::dataTexture(lineNode) : nullptr, drawnColor, marker_->size(), domainMin, domainMax, viewportSize,
+            xAxis()->logScale(), yAxis()->logScale(), antialiasing(), antialiasingFeather_, renderGradientPayload, hasLine ? nullptr : cache, shapeType,
+            marker_->strokeWidth(), marker_->filled(), fade, trail, glow, firstChangedPoint, reservedCount};
         pointNode = pointRenderer_.paint(pointOldNode, pointParams);
     }
 
@@ -566,6 +581,7 @@ QSGNode* LineCurve::updatePaintNode(QSGNode* oldNode, [[maybe_unused]] UpdatePai
 
     dataChanged_ = false;
     uploadedRevision_ = revision;
+    uploadedPointCount_ = drawnPointCount;
     return node;
 }
 
@@ -657,14 +673,16 @@ void LineCurve::onAxisScaleChanged()
 void LineCurve::onDataPointsChanged(const DataUpdate& dataUpdate)
 {
     if (dataUpdate.change == DataChange::Appended) {
-        invalidateData();
+        growing_ = true;
+        chunksValid_ = false;
         return;
     }
+    growing_ = growing_ && dataUpdate.change == DataChange::Modified;
     dataChanged_ = true;
     refreshVertexCacheForDataChange();
     // The first hit test after the change rebuilds the chunk AABBs, so streamed data costs no
     // scan while the pointer is away from the curve.
-    chunksValid_ = false;
+    clearChunks();
 }
 
 void LineCurve::onLineStyleChanged()
@@ -862,18 +880,17 @@ void LineCurve::updateVertexCache()
 
 void LineCurve::rebuildChunks() const
 {
-    chunks_.clear();
     const auto pointCount = renderPointCount();
-    if (pointCount == 0) {
-        chunksValid_ = true;
-        return;
+    // Points appended after the last chunk can add to it, but no other chunk reaches past it.
+    if (!chunks_.empty()) {
+        chunks_.pop_back();
     }
 
     constexpr static auto kChunkSize = int{512};
     const auto logX = logScaleX();
     const auto logY = logScaleY();
     chunks_.reserve(static_cast<std::size_t>((pointCount + kChunkSize - 1) / kChunkSize));
-    for (auto start = int{0}; start < pointCount; start += kChunkSize) {
+    for (auto start = static_cast<int>(chunks_.size()) * kChunkSize; start < pointCount; start += kChunkSize) {
         const auto count = std::min(kChunkSize, pointCount - start);
         // Extend AABB one point beyond the chunk boundary on each side so that
         // line segments bridging adjacent chunks are fully covered. Invalid coordinates
@@ -888,6 +905,12 @@ void LineCurve::rebuildChunks() const
     chunksValid_ = true;
 }
 
+void LineCurve::clearChunks()
+{
+    chunks_.clear();
+    chunksValid_ = false;
+}
+
 void LineCurve::invalidateVertices()
 {
     dataChanged_ = true;
@@ -898,7 +921,7 @@ void LineCurve::invalidateData()
 {
     dataChanged_ = true;
     vertexCache_.invalidate();
-    chunksValid_ = false;
+    clearChunks();
 }
 
 void LineCurve::cancelRunningTransition()

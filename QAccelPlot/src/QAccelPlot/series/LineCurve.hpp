@@ -255,7 +255,10 @@ private:
     void refreshVertexCacheForDataChange();
     // Sizes vertexCache_ for the render points, writing only the points it does not hold yet.
     void updateVertexCache();
+    // Brings chunks_ up to date; chunks before the last one it holds are kept.
     void rebuildChunks() const;
+    // Drops the chunks after a change of more than appended data points.
+    void clearChunks();
     void invalidateVertices();
     void invalidateData();
     void cancelRunningTransition();
@@ -290,6 +293,10 @@ private:
     bool dataChanged_{true};
     // Render revision of the points last uploaded to the GPU.
     std::uint64_t uploadedRevision_{0};
+    // Number of points last uploaded to the GPU.
+    int uploadedPointCount_{0};
+    // Whether the points were last appended to, so more are expected and the GPU buffers get room for them.
+    bool growing_{false};
     // Render revision of the points the vertex cache was built from.
     std::uint64_t vertexCacheRevision_{0};
 
@@ -299,7 +306,7 @@ private:
 
     // Data-space bounding boxes per chunk of kChunkSize points, extended to
     // adjacent boundary points to cover bridging segments between chunks.
-    // Rebuilt lazily when chunksValid_ is false. Marked mutable for lazy init
+    // Brought up to date lazily when chunksValid_ is false. Marked mutable for lazy init
     // from the const contains() path.
     mutable std::vector<CurveChunk> chunks_;
     mutable bool chunksValid_{false};

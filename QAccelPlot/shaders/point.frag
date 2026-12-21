@@ -30,6 +30,7 @@ layout(std140, binding = 0) uniform buf {
     float gradientValueMin;
     float gradientValueMax;
     float opacity;
+    int   pointCount;
     vec4 itemFadeGroups[28]; // item opacity, see item_opacity.glsl
     vec4 itemFadeTrail;
     vec4 itemFadeTrailEasing[4];

@@ -57,6 +57,8 @@ struct LineCurveRenderParams {
     Internal::ItemFade itemFade{};                  ///< \brief Points a running transition fades, as indices into \c data.
     Internal::ItemTrail itemTrail{};                ///< \brief Oldest points a \c FadeTrail fades.
     Internal::GlowStyle glow{};                     ///< \brief Halo of a \c Glow effect around the line.
+    int firstChangedPoint{0};                       ///< \brief First point changed since the last frame; only read when \c dataChanged is set.
+    int reservedPointCount{0};                      ///< \brief Number of points to make room for when more than \c pointCount, as the curve grows.
 };
 
 /// \brief Outline of a gradient fill in data space: one group of points per run of valid data points, broken at gaps.
@@ -116,6 +118,7 @@ private:
     void updateLineMaterial(LineMaterial* material, const LineCurveRenderParams& params, const DashParameters& dashParams) const;
     std::vector<float> computeArcLengths(const LineCurveRenderParams& params, const DashParameters& dashParams) const;
     // Writes the vertices of geometry, in its solid or dashed layout; arcLengths are those of a dashed line.
+    // Vertices past the point count, reserved for appended points, collapse onto the last point.
     void updateLineVertices(QSGGeometry* geometry, const LineCurveRenderParams& params, const std::vector<float>& arcLengths) const;
 
     // Render-thread state touched only by paint(); workers that call buildVertexCache() never read it.
