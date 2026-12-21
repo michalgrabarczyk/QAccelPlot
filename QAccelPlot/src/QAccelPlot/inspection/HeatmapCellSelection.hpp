@@ -198,6 +198,8 @@ private:
     // Passes the selection to the series and emits selectionChanged().
     void finishChange();
     void detachSeries();
+    // Clears the selection, as cell indexes are meaningless in another shape.
+    void onShapeChanged();
     // Passes the style to the series.
     void updateSeriesStyle();
     // Passes the mask the series draws: the drag preview while selecting, otherwise the selection.

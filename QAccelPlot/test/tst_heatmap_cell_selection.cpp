@@ -2,6 +2,7 @@
 // SPDX-FileCopyrightText: 2026 Michal Grabarczyk
 // SPDX-License-Identifier: MIT
 //
+#include "QAccelPlot/PlotView.hpp"
 #include "QAccelPlot/inspection/HeatmapCellSelection.hpp"
 #include "QAccelPlot/series/HeatmapSeries.hpp"
 
@@ -59,6 +60,7 @@ private slots:
     void shapeChangeClearsTheSelection();
     void clearDataClearsTheSelection();
     void seriesChangeClearsTheSelection();
+    void replacedSeriesKeepsOnlyApplicationConnections();
     void destroyingTheSeriesDetachesAndClears();
     void secondSelectionOnASeriesIsIgnored();
     void destroyedSelectionFreesTheSeries();
@@ -240,6 +242,30 @@ void HeatmapCellSelectionTest::seriesChangeClearsTheSelection()
     QCOMPARE(seriesChanges.count(), 2);
     QCOMPARE(changes.count(), 1);
     rig.selection.select(0, 0);
+    QCOMPARE(rig.selection.count(), 0);
+}
+
+void HeatmapCellSelectionTest::replacedSeriesKeepsOnlyApplicationConnections()
+{
+    auto plot = PlotView{};
+    auto rig = SelectedHeatmap{};
+    auto other = HeatmapSeries{};
+    other.setValuesF(std::vector<float>(12, 1.0f), 4, 3);
+    rig.heatmap.setParentItem(&plot);
+    other.setParentItem(&plot);
+    connect(&rig.heatmap, &HeatmapSeries::nameChanged, &rig.selection, &HeatmapCellSelection::clearSelection);
+    connect(&plot, &PlotView::plotRectChanged, &rig.selection, &HeatmapCellSelection::clearSelection);
+
+    rig.selection.setSeries(&other);
+    rig.selection.select(0, 1);
+    rig.heatmap.setValuesF(std::vector<float>(18, 1.0f), 6, 3);
+    QCOMPARE(rig.selection.count(), 1);
+
+    rig.heatmap.setName(QStringLiteral("replaced"));
+    QCOMPARE(rig.selection.count(), 0);
+
+    rig.selection.select(0, 1);
+    emit plot.plotRectChanged();
     QCOMPARE(rig.selection.count(), 0);
 }
 

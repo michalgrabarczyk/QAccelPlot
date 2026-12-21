@@ -52,13 +52,8 @@ void HeatmapCellSelection::setSeries(HeatmapSeries* series)
     if (series_) {
         series_->cellSelection_ = this;
         updateSeriesStyle();
-        // Cell indexes are meaningless in another shape.
-        const auto shapeChanged = [this] {
-            cancelGesture();
-            clearSelection();
-        };
-        connect(series_, &HeatmapSeries::columnsChanged, this, shapeChanged);
-        connect(series_, &HeatmapSeries::rowsChanged, this, shapeChanged);
+        connect(series_, &HeatmapSeries::columnsChanged, this, &HeatmapCellSelection::onShapeChanged);
+        connect(series_, &HeatmapSeries::rowsChanged, this, &HeatmapCellSelection::onShapeChanged);
         connect(series_, &QQuickItem::parentChanged, this, &HeatmapCellSelection::reconnectPlot);
     }
     reconnectPlot();
@@ -339,10 +334,18 @@ void HeatmapCellSelection::finishChange()
 void HeatmapCellSelection::detachSeries()
 {
     if (series_) {
-        disconnect(series_, nullptr, this, nullptr);
+        disconnect(series_, &HeatmapSeries::columnsChanged, this, &HeatmapCellSelection::onShapeChanged);
+        disconnect(series_, &HeatmapSeries::rowsChanged, this, &HeatmapCellSelection::onShapeChanged);
+        disconnect(series_, &QQuickItem::parentChanged, this, &HeatmapCellSelection::reconnectPlot);
         series_->cellSelection_ = nullptr;
         series_->setDrawnSelection({});
     }
+}
+
+void HeatmapCellSelection::onShapeChanged()
+{
+    cancelGesture();
+    clearSelection();
 }
 
 void HeatmapCellSelection::updateSeriesStyle()
@@ -363,7 +366,10 @@ void HeatmapCellSelection::reconnectPlot()
 {
     cancelGesture();
     if (plot_) {
-        disconnect(plot_, nullptr, this, nullptr);
+        disconnect(plot_, &PlotView::mousePressed, this, &HeatmapCellSelection::press);
+        disconnect(plot_, &PlotView::mouseMoved, this, &HeatmapCellSelection::move);
+        disconnect(plot_, &PlotView::mouseReleased, this, &HeatmapCellSelection::release);
+        disconnect(plot_, &PlotView::pointerGrabLost, this, &HeatmapCellSelection::cancelGesture);
     }
     plot_ = series_ ? qobject_cast<PlotView*>(series_->parentItem()) : nullptr;
     if (!plot_) {
