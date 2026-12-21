@@ -39,7 +39,7 @@ struct HeatmapGridDimension {
 
     /// \brief Returns whether both edges are finite, and positive under log spacing.
     bool isValid() const;
-    /// \brief Returns the fractional cell coordinate of data \a value, or NaN when no cell can contain it.
+    /// \brief Returns the fractional cell coordinate of data \a value; infinite for a value at or below zero under log spacing.
     double cellCoordinate(double value) const;
     /// \brief Returns the center of cell \a index: arithmetic under linear spacing, geometric under log spacing.
     double cellCenter(int index) const;

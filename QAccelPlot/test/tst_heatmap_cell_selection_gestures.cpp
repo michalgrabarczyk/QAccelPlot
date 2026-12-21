@@ -180,6 +180,8 @@ private slots:
     void modifiersAreConfigurable();
     void reversedAxisMapsClicksToCells();
     void logSpacingMapsClicksToCells();
+    void logSpacingDragOnALinearAxisClampsPastZero();
+    void dragOnALogAxisSelectsTheBlock();
 };
 
 void HeatmapCellSelectionGesturesTest::clickReplacesTheSelectionWithTheCell()
@@ -387,6 +389,40 @@ void HeatmapCellSelectionGesturesTest::logSpacingMapsClicksToCells()
 
     rig.click(rig.at(std::pow(10.0, 2.5), 1.5));
     QCOMPARE(selectedCells(*rig.selection), (Cells{{1, 2}}));
+}
+
+void HeatmapCellSelectionGesturesTest::logSpacingDragOnALinearAxisClampsPastZero()
+{
+    auto rig = SelectionWindow{};
+    REQUIRE_WINDOW(rig);
+    // Column c spans [10^c, 10^(c + 1)] on a linear axis that also shows x <= 0.
+    rig.heatmap->setXMin(1.0);
+    rig.heatmap->setXMax(10000.0);
+    rig.heatmap->setXSpacing(HeatmapSeries::Spacing::Log);
+    rig.xAxis->setViewportRange(-2000.0, 12000.0);
+
+    rig.drag(rig.at(5000.0, 1.5), {rig.at(-1000.0, 1.5)});
+    QCOMPARE(selectedCells(*rig.selection), (Cells{{1, 0}, {1, 1}, {1, 2}, {1, 3}}));
+
+    rig.drag(rig.at(-1000.0, 0.5), {rig.at(500.0, 2.5)});
+    QCOMPARE(selectedCells(*rig.selection), (Cells{{0, 0}, {0, 1}, {0, 2}, {1, 0}, {1, 1}, {1, 2}, {2, 0}, {2, 1}, {2, 2}}));
+}
+
+void HeatmapCellSelectionGesturesTest::dragOnALogAxisSelectsTheBlock()
+{
+    auto rig = SelectionWindow{};
+    REQUIRE_WINDOW(rig);
+    // Column c spans [c + 1, c + 2].
+    rig.heatmap->setXMin(1.0);
+    rig.heatmap->setXMax(5.0);
+    rig.xAxis->setLogScale(true);
+    rig.xAxis->setViewportRange(0.5, 10.0);
+
+    rig.drag(rig.at(2.5, 0.5), {rig.at(4.5, 1.5)});
+    QCOMPARE(selectedCells(*rig.selection), (Cells{{0, 1}, {0, 2}, {0, 3}, {1, 1}, {1, 2}, {1, 3}}));
+
+    rig.drag(rig.at(2.5, 1.5), {rig.at(0.7, 0.5)});
+    QCOMPARE(selectedCells(*rig.selection), (Cells{{0, 0}, {0, 1}, {1, 0}, {1, 1}}));
 }
 
 } // namespace QAccelPlot
