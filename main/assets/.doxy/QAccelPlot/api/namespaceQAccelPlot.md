@@ -110,6 +110,7 @@
 | class | [**Grid**](classQAccelPlot_1_1Grid.md) <br>_Configuration object that controls the appearance of the plot grid._  |
 | class | [**GridNode**](classQAccelPlot_1_1GridNode.md) <br>_Internal QSGNode responsible for rendering the plot grid into the scene graph._  |
 | class | [**GrowTransition**](classQAccelPlot_1_1GrowTransition.md) <br>_A transition that grows item values from a baseline._  |
+| class | [**HeatmapCellSelection**](classQAccelPlot_1_1HeatmapCellSelection.md) <br>_A selection of cells of one_ `HeatmapSeries` _, which the series draws._ |
 | class | [**HeatmapMaterial**](classQAccelPlot_1_1HeatmapMaterial.md) <br>_Material that colors each fragment by the value of the heatmap cell under it._  |
 | class | [**HeatmapSeries**](classQAccelPlot_1_1HeatmapSeries.md) <br>_A hardware-accelerated QML item that draws a grid of values as colored cells._  |
 | class | [**Histogram**](classQAccelPlot_1_1Histogram.md) <br>_Samples counted into bins, convertible to_ `BarSeries` _data._ |

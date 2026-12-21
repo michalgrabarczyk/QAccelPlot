@@ -33,6 +33,7 @@
 | file | [**AspectLock.hpp**](AspectLock_8hpp.md) <br> |
 | file | [**DataFitRange.hpp**](DataFitRange_8hpp.md) <br> |
 | file | [**EffectiveLimits.hpp**](EffectiveLimits_8hpp.md) <br> |
+| file | [**GestureDistances.hpp**](GestureDistances_8hpp.md) <br> |
 | file | [**GlowStyle.hpp**](GlowStyle_8hpp.md) <br> |
 | file | [**Hover.hpp**](Hover_8hpp.md) <br> |
 | file | [**ItemFade.hpp**](ItemFade_8hpp.md) <br> |

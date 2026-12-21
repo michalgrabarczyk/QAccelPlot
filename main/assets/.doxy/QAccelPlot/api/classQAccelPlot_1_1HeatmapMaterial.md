@@ -64,9 +64,15 @@ flowchart TB
 |  int | [**columnMapping**](#variable-columnmapping)   = `{0}`<br>`Internal::HeatmapShaderMapping::Mode` _along X._ |
 |  int | [**columns**](#variable-columns)   = `{0}`<br>_Cells per row._  |
 |  [**Internal::ColormapExtremeSettings**](structQAccelPlot_1_1Internal_1_1ColormapExtremeSettings.md) | [**extremes**](#variable-extremes)  <br>[_**Colormap**_](classQAccelPlot_1_1Colormap.md) _extremes; an unset invalid color leaves unmappable cells transparent._ |
+|  bool | [**hasSelection**](#variable-hasselection)   = `{false}`<br>_True when_ `selection` _marks at least one cell; false skips the selection style._ |
 |  int | [**rowMapping**](#variable-rowmapping)   = `{0}`<br>`Internal::HeatmapShaderMapping::Mode` _along Y._ |
 |  int | [**rows**](#variable-rows)   = `{0}`<br>_Number of rows._  |
+|  [**DataTexture**](classQAccelPlot_1_1DataTexture.md) | [**selection**](#variable-selection)  <br>_Selection mask sampled at binding 3: one byte per cell, row by row, nonzero where selected._  |
+|  QColor | [**selectionBorderColor**](#variable-selectionbordercolor)  <br>_Color of the selected region's outline._  |
+|  qreal | [**selectionBorderWidth**](#variable-selectionborderwidth)   = `{0.0}`<br>_Width of the selected region's outline in item pixels; 0 draws none._  |
+|  QColor | [**selectionFillColor**](#variable-selectionfillcolor)  <br>_Color mixed over the selected cells._  |
 |  bool | [**splitValues**](#variable-splitvalues)   = `{false}`<br>_True when_ `values` _holds split-precision pairs, false for one float per cell._ |
+|  QColor | [**unselectedFillColor**](#variable-unselectedfillcolor)  <br>_Color mixed over the unselected cells._  |
 |  float | [**valueLogScale**](#variable-valuelogscale)   = `{0.0f}`<br>_1.0 to place values on the ramp in log10 of their high parts instead of linearly._  |
 |  QVector2D | [**valueMax**](#variable-valuemax)   = `{1.0f, 0.0f}`<br>_Split-precision (high, low) value mapped to colormap position 1._  |
 |  QVector2D | [**valueMin**](#variable-valuemin)   = `{0.0f, 0.0f}`<br>_Split-precision (high, low) value mapped to colormap position 0._  |
@@ -126,7 +132,7 @@ flowchart TB
 ## Detailed Description
 
 
-Item-local pixels map to fractional cell coordinates per dimension, by the formula that `columnMapping` and `rowMapping` select from `Internal::HeatmapShaderMapping::Mode`. The fragment shader reads the cell value from `values` and looks up its color in `colorMap`, or takes a color of `extremes` when the colormap cannot map the value or it lies past the range or a threshold. 
+Item-local pixels map to fractional cell coordinates per dimension, by the formula that `columnMapping` and `rowMapping` select from `Internal::HeatmapShaderMapping::Mode`. The fragment shader reads the cell value from `values` and looks up its color in `colorMap`, or takes a color of `extremes` when the colormap cannot map the value or it lies past the range or a threshold. While `hasSelection` is true, it mixes `selectionFillColor` over the cells that `selection` marks and `unselectedFillColor` over the others, and draws a `selectionBorderWidth` wide outline in `selectionBorderColor` inside the selected cells along the boundary of the selected region. 
 
 
     
@@ -256,6 +262,21 @@ Internal::ColormapExtremeSettings QAccelPlot::HeatmapMaterial::extremes;
 
 
 
+### variable hasSelection {#variable-hasselection}
+
+_True when_ `selection` _marks at least one cell; false skips the selection style._
+```C++
+bool QAccelPlot::HeatmapMaterial::hasSelection;
+```
+
+
+
+
+<hr>
+
+
+
+
 ### variable rowMapping {#variable-rowmapping}
 
 `Internal::HeatmapShaderMapping::Mode` _along Y._
@@ -286,11 +307,86 @@ int QAccelPlot::HeatmapMaterial::rows;
 
 
 
+### variable selection {#variable-selection}
+
+_Selection mask sampled at binding 3: one byte per cell, row by row, nonzero where selected._ 
+```C++
+DataTexture QAccelPlot::HeatmapMaterial::selection;
+```
+
+
+
+
+<hr>
+
+
+
+
+### variable selectionBorderColor {#variable-selectionbordercolor}
+
+_Color of the selected region's outline._ 
+```C++
+QColor QAccelPlot::HeatmapMaterial::selectionBorderColor;
+```
+
+
+
+
+<hr>
+
+
+
+
+### variable selectionBorderWidth {#variable-selectionborderwidth}
+
+_Width of the selected region's outline in item pixels; 0 draws none._ 
+```C++
+qreal QAccelPlot::HeatmapMaterial::selectionBorderWidth;
+```
+
+
+
+
+<hr>
+
+
+
+
+### variable selectionFillColor {#variable-selectionfillcolor}
+
+_Color mixed over the selected cells._ 
+```C++
+QColor QAccelPlot::HeatmapMaterial::selectionFillColor;
+```
+
+
+
+
+<hr>
+
+
+
+
 ### variable splitValues {#variable-splitvalues}
 
 _True when_ `values` _holds split-precision pairs, false for one float per cell._
 ```C++
 bool QAccelPlot::HeatmapMaterial::splitValues;
+```
+
+
+
+
+<hr>
+
+
+
+
+### variable unselectedFillColor {#variable-unselectedfillcolor}
+
+_Color mixed over the unselected cells._ 
+```C++
+QColor QAccelPlot::HeatmapMaterial::unselectedFillColor;
 ```
 
 

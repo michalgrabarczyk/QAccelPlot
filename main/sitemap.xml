@@ -409,6 +409,10 @@
          <lastmod>2026-12-21</lastmod>
     </url>
     <url>
+         <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/classQAccelPlot_1_1HeatmapCellSelection/</loc>
+         <lastmod>2026-12-21</lastmod>
+    </url>
+    <url>
          <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/classQAccelPlot_1_1HeatmapMaterial/</loc>
          <lastmod>2026-12-21</lastmod>
     </url>
@@ -1025,6 +1029,10 @@
          <lastmod>2026-12-21</lastmod>
     </url>
     <url>
+         <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/structQAccelPlot_1_1HeatmapSeries_1_1SelectionStyle/</loc>
+         <lastmod>2026-12-21</lastmod>
+    </url>
+    <url>
          <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/structQAccelPlot_1_1Internal_1_1InspectionCache_1_1Job/</loc>
          <lastmod>2026-12-21</lastmod>
     </url>
@@ -1505,6 +1513,14 @@
          <lastmod>2026-12-21</lastmod>
     </url>
     <url>
+         <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/HeatmapCellSelection_8hpp/</loc>
+         <lastmod>2026-12-21</lastmod>
+    </url>
+    <url>
+         <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/HeatmapCellSelection_8hpp_source/</loc>
+         <lastmod>2026-12-21</lastmod>
+    </url>
+    <url>
          <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/InspectionResult_8hpp/</loc>
          <lastmod>2026-12-21</lastmod>
     </url>
@@ -1622,6 +1638,14 @@
     </url>
     <url>
          <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/EffectiveLimits_8hpp_source/</loc>
+         <lastmod>2026-12-21</lastmod>
+    </url>
+    <url>
+         <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/GestureDistances_8hpp/</loc>
+         <lastmod>2026-12-21</lastmod>
+    </url>
+    <url>
+         <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/GestureDistances_8hpp_source/</loc>
          <lastmod>2026-12-21</lastmod>
     </url>
     <url>

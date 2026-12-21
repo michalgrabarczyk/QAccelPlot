@@ -1695,7 +1695,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">double</td>
-<td style="text-align: left;"><a href="#function-cellcoordinate"><strong>cellCoordinate</strong></a> (double value) const<br><em>Returns the fractional cell coordinate of data</em> <em>value</em> <em>, or NaN when no cell can contain it.</em></td>
+<td style="text-align: left;"><a href="#function-cellcoordinate"><strong>cellCoordinate</strong></a> (double value) const<br><em>Returns the fractional cell coordinate of data</em> <em>value</em> <em>; infinite for a value at or below zero under log spacing.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">std::optional&lt; <a href="../structQAccelPlot_1_1Range/"><strong>Range</strong></a> &gt;</td>
@@ -1745,7 +1745,7 @@
 <hr>
 
 <h3 id="function-cellcoordinate">function cellCoordinate<a class="headerlink" href="#function-cellcoordinate" title="Permanent link">&para;</a></h3>
-<p><em>Returns the fractional cell coordinate of data</em> <em>value</em> <em>, or NaN when no cell can contain it.</em>
+<p><em>Returns the fractional cell coordinate of data</em> <em>value</em> <em>; infinite for a value at or below zero under log spacing.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kt">double</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">HeatmapGridDimension</span><span class="o">::</span><span class="n">cellCoordinate</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">value</span>
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>

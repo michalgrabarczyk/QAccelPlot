@@ -23,6 +23,11 @@
 * **Edge** ([**QAccelPlot::BandEdgeMaterial**](classQAccelPlot_1_1BandEdgeMaterial.md), [**QAccelPlot::BarSeries**](classQAccelPlot_1_1BarSeries.md))
 
 
+## g
+
+* **Gesture** ([**QAccelPlot::HeatmapCellSelection**](classQAccelPlot_1_1HeatmapCellSelection.md))
+
+
 ## l
 
 * **LabelAlignment** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))

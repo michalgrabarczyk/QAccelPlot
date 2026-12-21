@@ -44,9 +44,15 @@ public:
     int columnMapping{0};                       
     int rowMapping{0};                          
     bool splitValues{false};                    
+    bool hasSelection{false};                   
+    QColor selectionFillColor;                  
+    QColor unselectedFillColor;                 
+    QColor selectionBorderColor;                
+    qreal selectionBorderWidth{0.0};            
     Internal::ColormapExtremeSettings extremes; 
     DataTexture values;                         
     GradientTexture colorMap;                   
+    DataTexture selection;                      
 };
 
 } // namespace QAccelPlot

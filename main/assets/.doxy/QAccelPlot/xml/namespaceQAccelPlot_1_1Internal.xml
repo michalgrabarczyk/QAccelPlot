@@ -287,6 +287,39 @@
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" line="22" column="23" bodyfile="QAccelPlot/src/QAccelPlot/internal/EffectiveLimits.hpp" bodystart="22" bodyend="-1"/>
       </memberdef>
+      <memberdef kind="variable" id="GestureDistances_8hpp_1a6e9907f8aa1e1594b41e22ea940fa36a" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto QAccelPlot::Internal::kRectangleZoomMinimumSize</definition>
+        <argsstring></argsstring>
+        <name>kRectangleZoomMinimumSize</name>
+        <qualifiedname>QAccelPlot::Internal::kRectangleZoomMinimumSize</qualifiedname>
+        <initializer>= qreal{6.0}</initializer>
+        <briefdescription>
+<para>Default <computeroutput><ref refid="classQAccelPlot_1_1PlotRectangleZoom_1ac8cda5a803b1131ed3dda89bd7757d9c" kindref="member">PlotRectangleZoom::minimumSize</ref></computeroutput>, in logical pixels. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/internal/GestureDistances.hpp" line="12" column="16" bodyfile="QAccelPlot/src/QAccelPlot/internal/GestureDistances.hpp" bodystart="12" bodyend="12"/>
+      </memberdef>
+      <memberdef kind="variable" id="GestureDistances_8hpp_1a3a9e445dc5b0a93807b32a81567ccf62" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto QAccelPlot::Internal::kCellClickDistance</definition>
+        <argsstring></argsstring>
+        <name>kCellClickDistance</name>
+        <qualifiedname>QAccelPlot::Internal::kCellClickDistance</qualifiedname>
+        <initializer>= qreal{4.0}</initializer>
+        <briefdescription>
+<para>Farthest a click on a heatmap cell may move, in logical pixels. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Below <computeroutput>kRectangleZoomMinimumSize</computeroutput>, so a toggle click doesn&apos;t zoom. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/internal/GestureDistances.hpp" line="17" column="16" bodyfile="QAccelPlot/src/QAccelPlot/internal/GestureDistances.hpp" bodystart="17" bodyend="17"/>
+      </memberdef>
       <memberdef kind="variable" id="Hover_8hpp_1a9b8c22745969f32f1783ee51c658ed5b" prot="public" static="no" constexpr="yes" mutable="no">
         <type>auto</type>
         <definition>auto QAccelPlot::Internal::kDefaultHoverRadius</definition>

@@ -73,6 +73,7 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
     * **class** [**Grid**](classQAccelPlot_1_1Grid.md) _Configuration object that controls the appearance of the plot grid._     
     * **class** [**GridNode**](classQAccelPlot_1_1GridNode.md) _Internal QSGNode responsible for rendering the plot grid into the scene graph._     
     * **class** [**GrowTransition**](classQAccelPlot_1_1GrowTransition.md) _A transition that grows item values from a baseline._     
+    * **class** [**HeatmapCellSelection**](classQAccelPlot_1_1HeatmapCellSelection.md) _A selection of cells of one_ `HeatmapSeries` _, which the series draws._    
     * **class** [**HeatmapMaterial**](classQAccelPlot_1_1HeatmapMaterial.md) _Material that colors each fragment by the value of the heatmap cell under it._     
     * **class** [**HeatmapSeries**](classQAccelPlot_1_1HeatmapSeries.md) _A hardware-accelerated QML item that draws a grid of values as colored cells._     
     * **class** [**Histogram**](classQAccelPlot_1_1Histogram.md) _Samples counted into bins, convertible to_ `BarSeries` _data._    
@@ -227,6 +228,7 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
 * **struct** [**DataBar**](structQAccelPlot_1_1ErrorBarSeries_1_1DataBar.md)     
 * **struct** [**GridLineCollectionParams**](structQAccelPlot_1_1GridNode_1_1GridLineCollectionParams.md)     
 * **struct** [**Edges**](structQAccelPlot_1_1HeatmapSeries_1_1Edges.md) [_**Grid**_](classQAccelPlot_1_1Grid.md) _edges. In_`edges_` _an unset edge is NaN;_`resolvedEdges()` _resolves it to index space._    
+* **struct** [**SelectionStyle**](structQAccelPlot_1_1HeatmapSeries_1_1SelectionStyle.md) [_**Colors**_](classQAccelPlot_1_1Colors.md) _and outline the series draws over its cells while any cell is selected._    
 * **struct** [**Job**](structQAccelPlot_1_1Internal_1_1InspectionCache_1_1Job.md)     
 * **struct** [**Node**](structQAccelPlot_1_1Internal_1_1InspectionIndex_1_1Node.md)     
 * **struct** [**Resolved**](structQAccelPlot_1_1Internal_1_1OpacityTimeline_1_1Resolved.md) _A segment with its start opacity resolved._     

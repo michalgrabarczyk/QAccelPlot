@@ -17,6 +17,8 @@
 #include <QImage>
 #include <QSGTexture>
 
+#include <cstddef>
+#include <cstdint>
 #include <memory>
 
 QT_FORWARD_DECLARE_CLASS(QQuickWindow)
@@ -29,10 +31,14 @@ public:
     explicit DataTexture(std::unique_ptr<QSGTexture> texture);
 
     void upload(QQuickWindow* window, const float* data, int floatCount);
+    void uploadBytes(QQuickWindow* window, const std::uint8_t* data, int byteCount);
 
     QSGTexture* texture() const;
 
 private:
+    // Uploads byteCount bytes from data into texels of four bytes each.
+    void uploadTexels(QQuickWindow* window, const void* data, std::size_t byteCount);
+
     std::unique_ptr<QSGTexture> texture_;
     QImage imageBuffer_;
     bool warnedAboutTextureSize_{false};

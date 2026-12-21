@@ -208,6 +208,8 @@
 
 ## h
 
+* [**HeatmapCellSelection**](classQAccelPlot_1_1HeatmapCellSelection.md)
+([**QAccelPlot**](namespaceQAccelPlot.md))
 * [**HeatmapGridDimension**](structQAccelPlot_1_1Internal_1_1HeatmapGridDimension.md)
 ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * [**HeatmapMaterial**](classQAccelPlot_1_1HeatmapMaterial.md)
@@ -432,6 +434,7 @@
 ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * [**SelectionRectangle**](classQAccelPlot_1_1Internal_1_1SelectionRectangle.md)
 ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
+* [**SelectionStyle**](structQAccelPlot_1_1HeatmapSeries_1_1SelectionStyle.md)
 * [**SelectionTool**](classQAccelPlot_1_1SelectionTool.md)
 ([**QAccelPlot**](namespaceQAccelPlot.md))
 * [**SeriesEffect**](classQAccelPlot_1_1SeriesEffect.md)

@@ -17,8 +17,10 @@
 #include "QAccelPlot/series/ColormappedSeries.hpp"
 #include "QAccelPlot/series/internal/CellValues.hpp"
 
+#include <QColor>
 #include <QList>
 #include <QPointF>
+#include <QPointer>
 
 #include <cstdint>
 #include <optional>
@@ -32,6 +34,7 @@ namespace QAccelPlot {
 namespace Internal {
 struct HeatmapGridDimension;
 }
+class HeatmapCellSelection;
 class HeatmapMaterial;
 
 class HeatmapSeries : public ColormappedSeries {
@@ -57,6 +60,7 @@ public:
 
     
     explicit HeatmapSeries(QQuickItem* parent = nullptr);
+    ~HeatmapSeries() override;
 
     int columns() const;
     void setColumns(int columns);
@@ -119,6 +123,8 @@ protected:
     void collectColorValues(ColorValueRange& range) const override;
 
 private:
+    friend class HeatmapCellSelection;
+
     struct Edges {
         qreal xMin;
         qreal xMax;
@@ -126,6 +132,13 @@ private:
         qreal yMax;
 
         bool isFinite() const;
+    };
+
+    struct SelectionStyle {
+        QColor fillColor;
+        QColor unselectedFillColor;
+        QColor borderColor;
+        qreal borderWidth{0.0};
     };
 
     Edges resolvedEdges() const;
@@ -138,10 +151,13 @@ private:
     void applyShape(int columns);
     void setBound(qreal Edges::* edge, qreal value, void (HeatmapSeries::*changed)());
     void setSpacing(Spacing& current, Spacing spacing, void (HeatmapSeries::*changed)());
-    std::optional<std::pair<int, int>> cellAt(const QPointF& position) const;
+    std::optional<std::pair<int, int>> cellAt(const QPointF& position, bool clampToGrid = false) const;
     QPointF cellCenter(int row, int column) const;
     bool canDraw(QQuickWindow* window);
     void updateMaterial(HeatmapMaterial& material, QQuickWindow* window, bool newNode);
+    void updateSelection(HeatmapMaterial& material, QQuickWindow* window, bool newNode);
+    void setDrawnSelection(const std::vector<std::uint8_t>& mask);
+    void setSelectionStyle(const SelectionStyle& style);
 
     Internal::CellValues values_;
     int columns_{0};
@@ -152,6 +168,14 @@ private:
     // Incremented by every value change; the GPU texture holds the values of uploadedRevision_.
     std::uint64_t valuesRevision_{1};
     std::uint64_t uploadedRevision_{0};
+    // Set by HeatmapCellSelection while it is attached.
+    QPointer<HeatmapCellSelection> cellSelection_;
+    // Set by the attached HeatmapCellSelection: the mask it shows and the style it is drawn in.
+    std::vector<std::uint8_t> drawnSelection_;
+    SelectionStyle selectionStyle_;
+    // Incremented by every selection change; the GPU mask holds the selection of uploadedSelectionRevision_.
+    std::uint64_t selectionRevision_{1};
+    std::uint64_t uploadedSelectionRevision_{0};
     bool invalidLogSpacing_{false};
     bool overPrecision_{false};
 };

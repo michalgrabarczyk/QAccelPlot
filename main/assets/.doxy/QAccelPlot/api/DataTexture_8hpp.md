@@ -19,6 +19,8 @@
 
 * `#include <QImage>`
 * `#include <QSGTexture>`
+* `#include <cstddef>`
+* `#include <cstdint>`
 * `#include <memory>`
 
 

@@ -1553,6 +1553,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#function-uploadbytes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function uploadBytes
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1606,6 +1617,10 @@
 <td style="text-align: right;">void</td>
 <td style="text-align: left;"><a href="#function-upload"><strong>upload</strong></a> (QQuickWindow * window, const float * data, int floatCount) <br><em>Uploads</em> <em>floatCount</em> <em>raw floats from__data</em> <em>, reusing GPU and CPU buffers where possible.</em></td>
 </tr>
+<tr>
+<td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="#function-uploadbytes"><strong>uploadBytes</strong></a> (QQuickWindow * window, const std::uint8_t * data, int byteCount) <br><em>Uploads</em> <em>byteCount</em> <em>bytes from__data</em> <em>, four per texel, in the layout of</em><code>upload()</code> <em>.</em></td>
+</tr>
 </tbody>
 </table>
 <h2 id="detailed-description">Detailed Description<a class="headerlink" href="#detailed-description" title="Permanent link">&para;</a></h2>
@@ -1640,6 +1655,17 @@
 <a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
 <p>Does nothing when <em>window</em> is <code>nullptr</code> or <em>floatCount</em> is not positive. </p>
+<hr>
+
+<h3 id="function-uploadbytes">function uploadBytes<a class="headerlink" href="#function-uploadbytes" title="Permanent link">&para;</a></h3>
+<p><em>Uploads</em> <em>byteCount</em> <em>bytes from__data</em> <em>, four per texel, in the layout of</em><code>upload()</code> <em>.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataTexture</span><span class="o">::</span><span class="n">uploadBytes</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="n">QQuickWindow</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">window</span><span class="p">,</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">data</span><span class="p">,</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">byteCount</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="p">)</span><span class="w"> </span>
+</code></pre></div></p>
+<p>Does nothing when <em>window</em> is <code>nullptr</code> or <em>byteCount</em> is not positive. </p>
 <hr>
 
 <hr />

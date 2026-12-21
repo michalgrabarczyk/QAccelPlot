@@ -70,7 +70,7 @@ _One dimension of a heatmap grid:_ `count` _cells between the edges_`from` _and_
 | Type | Name |
 | ---: | :--- |
 |  double | [**cellCenter**](#function-cellcenter) (int index) const<br>_Returns the center of cell_ _index:_ _arithmetic under linear spacing, geometric under log spacing._ |
-|  double | [**cellCoordinate**](#function-cellcoordinate) (double value) const<br>_Returns the fractional cell coordinate of data_ _value_ _, or NaN when no cell can contain it._ |
+|  double | [**cellCoordinate**](#function-cellcoordinate) (double value) const<br>_Returns the fractional cell coordinate of data_ _value_ _; infinite for a value at or below zero under log spacing._ |
 |  std::optional&lt; [**Range**](structQAccelPlot_1_1Range.md) &gt; | [**dataRange**](#function-datarange) (bool logAxis) const<br>_Returns the ordered range of the grid on an axis that is logarithmic when_ _logAxis_ _is set._ |
 |  bool | [**isValid**](#function-isvalid) () const<br>_Returns whether both edges are finite, and positive under log spacing._  |
 |  [**HeatmapShaderMapping**](structQAccelPlot_1_1Internal_1_1HeatmapShaderMapping.md) | [**shaderMapping**](#function-shadermapping) (const [**AxisMapping**](structQAccelPlot_1_1AxisMapping.md) & axis, double length) const<br>_Returns the mapping from pixels along an axis of_ _length_ _pixels, mapped by__axis_ _, to cell coordinates._ |
@@ -189,7 +189,7 @@ double QAccelPlot::Internal::HeatmapGridDimension::cellCenter (
 
 ### function cellCoordinate {#function-cellcoordinate}
 
-_Returns the fractional cell coordinate of data_ _value_ _, or NaN when no cell can contain it._
+_Returns the fractional cell coordinate of data_ _value_ _; infinite for a value at or below zero under log spacing._
 ```C++
 double QAccelPlot::Internal::HeatmapGridDimension::cellCoordinate (
     double value

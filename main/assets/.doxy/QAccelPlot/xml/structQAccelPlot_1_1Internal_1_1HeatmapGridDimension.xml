@@ -92,7 +92,7 @@
           <declname>value</declname>
         </param>
         <briefdescription>
-<para>Returns the fractional cell coordinate of data <emphasis>value</emphasis>, or NaN when no cell can contain it. </para>
+<para>Returns the fractional cell coordinate of data <emphasis>value</emphasis>; infinite for a value at or below zero under log spacing. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>

@@ -9,6 +9,7 @@
     <includedby refid="AxisLabel_8hpp" local="yes">QAccelPlot/src/QAccelPlot/axis/AxisLabel.hpp</includedby>
     <includedby refid="AxisTicker_8hpp" local="yes">QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp</includedby>
     <includedby refid="TextLabel_8hpp" local="yes">QAccelPlot/src/QAccelPlot/axis/TextLabel.hpp</includedby>
+    <includedby refid="HeatmapCellSelection_8hpp" local="yes">QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp</includedby>
     <includedby refid="BandEdges_8hpp" local="yes">QAccelPlot/src/QAccelPlot/series/BandEdges.hpp</includedby>
     <incdepgraph>
       <node id="1">

@@ -1506,7 +1506,9 @@
     <member refid="classQAccelPlot_1_1DataTexture_1a928ff1dc3f058b4dc76aa14b6ea31f47" kind="function"><name>DataTexture</name></member>
     <member refid="classQAccelPlot_1_1DataTexture_1a7b6ff3e399503d5b998fd6d35eaba925" kind="function"><name>DataTexture</name></member>
     <member refid="classQAccelPlot_1_1DataTexture_1af162df395ddeb281846b4f58b3f697a0" kind="function"><name>upload</name></member>
+    <member refid="classQAccelPlot_1_1DataTexture_1a7ea9d2c41bbd8aa8ca9991027f26f76d" kind="function"><name>uploadBytes</name></member>
     <member refid="classQAccelPlot_1_1DataTexture_1a40545c6de7b580e759a4d6384045b7c5" kind="function"><name>texture</name></member>
+    <member refid="classQAccelPlot_1_1DataTexture_1a6a0a68ce7831a82cb3c5028ed3ef522b" kind="function"><name>uploadTexels</name></member>
   </compound>
   <compound refid="classQAccelPlot_1_1DataTextureMaterial" kind="class"><name>QAccelPlot::DataTextureMaterial</name>
     <member refid="classQAccelPlot_1_1DataTextureMaterial_1a121c04af7cb73165e87449c986e03d83" kind="variable"><name>color</name></member>
@@ -2059,6 +2061,98 @@
     <member refid="classQAccelPlot_1_1GrowTransition_1a0b2ff01d237c2f341b584a6583ff0d54" kind="function"><name>resetBaseline</name></member>
     <member refid="classQAccelPlot_1_1GrowTransition_1afd2b0394f389be6617237e7753347948" kind="signal"><name>baselineChanged</name></member>
   </compound>
+  <compound refid="classQAccelPlot_1_1HeatmapCellSelection" kind="class"><name>QAccelPlot::HeatmapCellSelection</name>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a5adabe6bf4bca5ccc1ed9bbce0836431" kind="enum"><name>Gesture</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a5adabe6bf4bca5ccc1ed9bbce0836431a6adf97f83acf6453d4a6a4b1070f3754" kind="enumvalue"><name>None</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a5adabe6bf4bca5ccc1ed9bbce0836431a316853cc3718335f11c048e33b9be98a" kind="enumvalue"><name>Click</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a5adabe6bf4bca5ccc1ed9bbce0836431aa8875bbe4272c0bdd786cfaaedf77921" kind="enumvalue"><name>Toggle</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a5adabe6bf4bca5ccc1ed9bbce0836431ab8a4d4c7e6bb7b5534b856ce7a9ccde0" kind="enumvalue"><name>Drag</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a8af1de74430950d71631ebaa35863594" kind="typedef"><name>Cell</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1aaa851353882f6550aca7757a0b07dd7f" kind="property"><name>series</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1acf7e85119ba19ac24d92ca2d8554d35b" kind="property"><name>enabled</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a761d9a41786ff158062b5475c179d5ff" kind="property"><name>button</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a61d048089396ea31cc18e4273c74c146" kind="property"><name>toggleModifiers</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1ac01702c7d4e2d54f37bc5467034721b2" kind="property"><name>dragModifiers</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1ac8098bdc436e76a6fcee88e3223270bc" kind="property"><name>selecting</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a683ad4c2a2676ea2bef4d37b127e54ab" kind="property"><name>count</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1ae94f5567dcb3599ea9295fc33ed2567f" kind="property"><name>selectedCells</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a44c2b9e1e40cbde27aedc492a38f93d2" kind="property"><name>fillColor</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a942a3edd2ee0bb2fa47e73f1994cc7d0" kind="property"><name>border</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1af26862ac7089e059dace8088377c8f39" kind="property"><name>unselectedFillColor</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a7dec251a9c097c9eac5df89ffcd53f82" kind="variable"><name>series_</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a537e4ace9429e7fdc8fb6ab84aa8d5f1" kind="variable"><name>mask_</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a85b3c6deaf4f5e78c4bebcce5b89c7c3" kind="variable"><name>count_</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a964c5c7a0a690a071b63777849c362bd" kind="variable"><name>fillColor_</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1acb1c3cd884be69cc3be2be52741a4da3" kind="variable"><name>unselectedFillColor_</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a1172252bee2020be8319db574a358a4e" kind="variable"><name>border_</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a230dd1cd5b39bcd2379e41b6071f7ccd" kind="variable"><name>plot_</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1afbb1a77e0e711eea71e5000e793ff9e3" kind="variable"><name>enabled_</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1afcdada9efe4c2c4f874153b0bd987a99" kind="variable"><name>button_</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a4c8b13f58ca34a5ce5f18cb1f9c60ad0" kind="variable"><name>toggleModifiers_</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a279a3e247898a81f4ffa973474fa4505" kind="variable"><name>dragModifiers_</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1ab60211830cd2c49d171064d38e857bc3" kind="variable"><name>gesture_</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1ab1af99cdb8551d1892bc258630e7121d" kind="variable"><name>pressPosition_</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1aaca0deb794e30518bf9bde42b18f284c" kind="variable"><name>dragAnchor_</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a44e514d48b77118ccc421cb4c712d059" kind="variable"><name>dragCell_</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1af49addeac4fb824f73dd06c0b1e816d7" kind="variable"><name>dragAdds_</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a26fe3478b69fd29d5e9c3feec81d012b" kind="variable"><name>preview_</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1abc2e255d654b18a26e9fc57683941fac" kind="function"><name>HeatmapCellSelection</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a426c39ef9fe3df80b8d940a172e9f220" kind="function"><name>~HeatmapCellSelection</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1aa948a25c3d6bbb949b02757665c6a201" kind="function"><name>series</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1af5d8af0554181bb78adb5b579c55604d" kind="function"><name>setSeries</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a03f3a211638173c8346d58c05314d1d4" kind="function"><name>enabled</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a0527b7969f6cd5d15e4e773aeac71eb4" kind="function"><name>setEnabled</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a45c9d85f49dc10454b6edfb1a66fc826" kind="function"><name>button</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1ae42c38857ceac4ce5b24810048e70a8d" kind="function"><name>setButton</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a5d72f3913fa43f8a125f3d8a74fdb958" kind="function"><name>toggleModifiers</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a7404d1142ca2d3c4339c3b3cb88692da" kind="function"><name>setToggleModifiers</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1ab764a83f1d573b65d5715aed7d300d2c" kind="function"><name>dragModifiers</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a7a19acfeb20f1aa4f16c2f841c5b6de5" kind="function"><name>setDragModifiers</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a520da20c2eddfba535bcc729f2c2a51a" kind="function"><name>selecting</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a5f1a65a6516e7835de4c56d098991927" kind="function"><name>count</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a5ba97a0b31c9d2d549f121644bfa7a2e" kind="function"><name>selectedCells</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1aeb80ed7ff8b8c1d940c6b61b18fd09b3" kind="function"><name>fillColor</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a5760740205d578839e992e76603bb2de" kind="function"><name>setFillColor</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a31232ebda14c44d08a54bee5c73dda1e" kind="function"><name>resetFillColor</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1aba0536bd419e864769fd3fcea80d73e7" kind="function"><name>border</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1aa8ba89a4c93982d102cc32c08b91f4c5" kind="function"><name>unselectedFillColor</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1ae0e0021df44b091b663248aaa2a2ac3a" kind="function"><name>setUnselectedFillColor</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1ae31dd1fed23631f88383a0c39d947144" kind="function"><name>resetUnselectedFillColor</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1aa3424a96d0c58927b517a0e361bb334f" kind="function"><name>mask</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1ae834130f1c71235a4b0e8b8f3c9d8e0c" kind="function"><name>setMask</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a6af665a38c2dd90f21eae742a9f6e3b2" kind="function"><name>isSelected</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a2c2d4504221245bbf000692451cd6f11" kind="function"><name>select</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a1b3691a9afde0ab629e9b9d52771d195" kind="function"><name>deselect</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a6a73220d1ab25a94e5247c80726437a3" kind="function"><name>selectBlock</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1ad86c6ade560d1d593da52e3e7d706ac3" kind="function"><name>clearSelection</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a65357f46b72717bbc609ca708e948cef" kind="signal"><name>seriesChanged</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a8754a1b4519988011fb8530f93dc4579" kind="signal"><name>selectionChanged</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1ad56e6fe4db2561e9add9a197449b3847" kind="signal"><name>enabledChanged</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a51a26e41da6c7279095d104000023485" kind="signal"><name>buttonChanged</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a95e028164383a45f2c66917d300e9b8f" kind="signal"><name>toggleModifiersChanged</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1ae3bc894accff8cc672cb36d7914ff75a" kind="signal"><name>dragModifiersChanged</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1ae0953e5171abe6707c4cbd5c1dd72626" kind="signal"><name>selectingChanged</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a4de95c34409f0333a05546361a6a58dd" kind="signal"><name>fillColorChanged</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a3599f36190b78e404661eb8e8207857d" kind="signal"><name>unselectedFillColorChanged</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1acc376f5d572df1283827b4285c2d1f8a" kind="function"><name>columns</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a8e3f54606f8c66ad75047ff72026213b" kind="function"><name>rows</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a9e803ff4747bc989cedd411c0b12e5de" kind="function"><name>cellCount</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a711fe8ed23e00a0237464fcd43b95ec1" kind="function"><name>cellIndex</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a099acd6d00eefa519612c2751c1786fb" kind="function"><name>setCell</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a8b746ba8d0511cbec00fe2c7f835a62f" kind="function"><name>finishChange</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1ac72f2503b113a6b22715c8d91e279720" kind="function"><name>detachSeries</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a3b3c0e1d0f6b2c894554865373c936be" kind="function"><name>onShapeChanged</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1af3db235ed382e4bda3da54d390f755dd" kind="function"><name>updateSeriesStyle</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1aac3d206a5ebd921ca34a4a2919be6e57" kind="function"><name>updateSeriesMask</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1af39811cbd0456e80c22dccdb06330c52" kind="function"><name>reconnectPlot</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1ae1cd8673a6527e537f65bd7b8c9fb123" kind="function"><name>press</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a3c6cedd2be7912878e0ba43e9d408759" kind="function"><name>move</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a582b8048567118745d5fb7e50549aa7d" kind="function"><name>release</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1abaf084f5df44c05ecb91eb7a7d2e7a8a" kind="function"><name>click</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a83cbee89e083f634a0586ecfb927625d" kind="function"><name>dragTo</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1ad3f2a194226f27572569c4ca9c997131" kind="function"><name>cancelGesture</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapCellSelection_1aeead52cee32dd4d5673fc0d11e8e3437" kind="function"><name>cellAt</name></member>
+  </compound>
   <compound refid="structQAccelPlot_1_1Internal_1_1HeatmapGridDimension" kind="struct"><name>QAccelPlot::Internal::HeatmapGridDimension</name>
     <member refid="structQAccelPlot_1_1Internal_1_1HeatmapGridDimension_1a4b9c33c299e2c03bae44879eacef32a2" kind="variable"><name>from</name></member>
     <member refid="structQAccelPlot_1_1Internal_1_1HeatmapGridDimension_1ace5b71ed8bd0fed108676a047717ccf2" kind="variable"><name>to</name></member>
@@ -2083,9 +2177,15 @@
     <member refid="classQAccelPlot_1_1HeatmapMaterial_1aebbf5453f9e5de5d8be6514cab88e5d7" kind="variable"><name>columnMapping</name></member>
     <member refid="classQAccelPlot_1_1HeatmapMaterial_1aab910227c65ac68b5abb996e07481df7" kind="variable"><name>rowMapping</name></member>
     <member refid="classQAccelPlot_1_1HeatmapMaterial_1a01d1dd23560a328e7743b30d93bc1687" kind="variable"><name>splitValues</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapMaterial_1adcaa4d1a210fd71058dea8bc3819b8a5" kind="variable"><name>hasSelection</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapMaterial_1a05d36cf9dbdb7ce1d5ed42e957b52ca2" kind="variable"><name>selectionFillColor</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapMaterial_1a02ae4647303bdc0c81834a924ce1370a" kind="variable"><name>unselectedFillColor</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapMaterial_1a276c9e01626375b5f1488f05f080bb67" kind="variable"><name>selectionBorderColor</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapMaterial_1ae3bedf3be7a126deb829f54e6d38f8df" kind="variable"><name>selectionBorderWidth</name></member>
     <member refid="classQAccelPlot_1_1HeatmapMaterial_1a4fc8d7ab34405a14ea4e399dac5b3e40" kind="variable"><name>extremes</name></member>
     <member refid="classQAccelPlot_1_1HeatmapMaterial_1a4c5955547d7fb2648e2d8a00765fbcff" kind="variable"><name>values</name></member>
     <member refid="classQAccelPlot_1_1HeatmapMaterial_1aca7bfc7c938b89cb9fff5e91276ff05e" kind="variable"><name>colorMap</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapMaterial_1a5c70f9b892ec11dbf3385e6877faee72" kind="variable"><name>selection</name></member>
     <member refid="classQAccelPlot_1_1HeatmapMaterial_1ad8456b96f6c0b847c73c480be569572c" kind="function"><name>HeatmapMaterial</name></member>
     <member refid="classQAccelPlot_1_1HeatmapMaterial_1a0567dfc2a667672588c25bf10362a8a7" kind="function"><name>type</name></member>
     <member refid="classQAccelPlot_1_1HeatmapMaterial_1ad7032ab3bd89a96d12293fc8f1dd1e9b" kind="function"><name>createShader</name></member>
@@ -2103,6 +2203,7 @@
     <member refid="classQAccelPlot_1_1HeatmapSeries_1ae1070888c648f16ec93653089719509b" kind="property"><name>yMax</name></member>
     <member refid="classQAccelPlot_1_1HeatmapSeries_1afbfcd7450ee10bb1b717959d269511d9" kind="property"><name>xSpacing</name></member>
     <member refid="classQAccelPlot_1_1HeatmapSeries_1a9d66a82df9631ef3718f537161d4909c" kind="property"><name>ySpacing</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapSeries_1af9e117c99f1c0718a63da5097a88693f" kind="friend"><name>HeatmapCellSelection</name></member>
     <member refid="classQAccelPlot_1_1HeatmapSeries_1a9173b569b7ce45a4cc2e60319c531e8e" kind="variable"><name>values_</name></member>
     <member refid="classQAccelPlot_1_1HeatmapSeries_1af17462fe21889e0d5ea09a34df1757e3" kind="variable"><name>columns_</name></member>
     <member refid="classQAccelPlot_1_1HeatmapSeries_1abd31148506feeb574ed49ee6a4ba9d28" kind="variable"><name>rows_</name></member>
@@ -2111,9 +2212,15 @@
     <member refid="classQAccelPlot_1_1HeatmapSeries_1a47a4a64ffbc010f041a1accf3a739925" kind="variable"><name>ySpacing_</name></member>
     <member refid="classQAccelPlot_1_1HeatmapSeries_1ade0e99065750e16887b44f87f996b2d2" kind="variable"><name>valuesRevision_</name></member>
     <member refid="classQAccelPlot_1_1HeatmapSeries_1a23b144662c05309361bfec37bac5b53b" kind="variable"><name>uploadedRevision_</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapSeries_1a7a15d5afe4cb1c97c4a699078d03607d" kind="variable"><name>cellSelection_</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapSeries_1ada6d546286fcd3ad33c7cfc8dfa6acfe" kind="variable"><name>drawnSelection_</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapSeries_1a78f39bce7fd71e541a6e094879979711" kind="variable"><name>selectionStyle_</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapSeries_1a8886e38e34f5802c3250284be14f1bcb" kind="variable"><name>selectionRevision_</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapSeries_1acc76458fd37be8d0ef8d46bc66b92e83" kind="variable"><name>uploadedSelectionRevision_</name></member>
     <member refid="classQAccelPlot_1_1HeatmapSeries_1adda020aaff0061b27d8ea62c2e296f3b" kind="variable"><name>invalidLogSpacing_</name></member>
     <member refid="classQAccelPlot_1_1HeatmapSeries_1a683a41c321284ff45c680ae27a260621" kind="variable"><name>overPrecision_</name></member>
     <member refid="classQAccelPlot_1_1HeatmapSeries_1ac69f6745d57d131950997321358eeffb" kind="function"><name>HeatmapSeries</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapSeries_1a245c2d0d4e793f1ce83e177e4f6f31e4" kind="function"><name>~HeatmapSeries</name></member>
     <member refid="classQAccelPlot_1_1HeatmapSeries_1a2d869e9e2de1775edb98f12c1f39449a" kind="function"><name>columns</name></member>
     <member refid="classQAccelPlot_1_1HeatmapSeries_1a4928893ab6bacf06fced8472d1304ebe" kind="function"><name>setColumns</name></member>
     <member refid="classQAccelPlot_1_1HeatmapSeries_1a5ed95a47bfd0952bbf49444b75279f6c" kind="function"><name>rows</name></member>
@@ -2169,10 +2276,13 @@
     <member refid="classQAccelPlot_1_1HeatmapSeries_1ab723973d62db058b184666120e15fa5d" kind="function"><name>applyShape</name></member>
     <member refid="classQAccelPlot_1_1HeatmapSeries_1a58e9f8ee5b3c0871feee365789932960" kind="function"><name>setBound</name></member>
     <member refid="classQAccelPlot_1_1HeatmapSeries_1adfa6d81fe85e847c91f3f6016a64a2a7" kind="function"><name>setSpacing</name></member>
-    <member refid="classQAccelPlot_1_1HeatmapSeries_1a5efe488b647d08ebe3f19ebc2f049bcd" kind="function"><name>cellAt</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapSeries_1a0894d08238695c1c46d2e77374538603" kind="function"><name>cellAt</name></member>
     <member refid="classQAccelPlot_1_1HeatmapSeries_1aa2cdaaa22e541bbd429d0b94a7424b5a" kind="function"><name>cellCenter</name></member>
     <member refid="classQAccelPlot_1_1HeatmapSeries_1a52ca4b850ee5371babd5f4f379ea2675" kind="function"><name>canDraw</name></member>
     <member refid="classQAccelPlot_1_1HeatmapSeries_1a5df095037766d7a4ef2adf70186c402b" kind="function"><name>updateMaterial</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapSeries_1a25693745bf494ac2448ed7703135d49a" kind="function"><name>updateSelection</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapSeries_1a70b1d7b18c07f47f7e9f9265904ad957" kind="function"><name>setDrawnSelection</name></member>
+    <member refid="classQAccelPlot_1_1HeatmapSeries_1a472b338e0ce5fe80187edec697bb8bf8" kind="function"><name>setSelectionStyle</name></member>
   </compound>
   <compound refid="structQAccelPlot_1_1Internal_1_1HeatmapShaderMapping" kind="struct"><name>QAccelPlot::Internal::HeatmapShaderMapping</name>
     <member refid="structQAccelPlot_1_1Internal_1_1HeatmapShaderMapping_1acef8c6e21dcb32492e2b3612bb7c6cb2" kind="enum"><name>Mode</name></member>
@@ -3968,6 +4078,12 @@
     <member refid="classQAccelPlot_1_1Internal_1_1SelectionRectangle_1ad40182d44ab31fe84816f941f577eace" kind="function"><name>attach</name></member>
     <member refid="classQAccelPlot_1_1Internal_1_1SelectionRectangle_1aa8611c880990bd9ca38a4e2d65c88e29" kind="function"><name>sync</name></member>
   </compound>
+  <compound refid="structQAccelPlot_1_1HeatmapSeries_1_1SelectionStyle" kind="struct"><name>QAccelPlot::HeatmapSeries::SelectionStyle</name>
+    <member refid="structQAccelPlot_1_1HeatmapSeries_1_1SelectionStyle_1ac65e1d861b948298fb99256fbb010a4c" kind="variable"><name>fillColor</name></member>
+    <member refid="structQAccelPlot_1_1HeatmapSeries_1_1SelectionStyle_1a20e89adec636268199591e52be1500ce" kind="variable"><name>unselectedFillColor</name></member>
+    <member refid="structQAccelPlot_1_1HeatmapSeries_1_1SelectionStyle_1ac4dc983c23655c1dfd69d1d997bb6a8c" kind="variable"><name>borderColor</name></member>
+    <member refid="structQAccelPlot_1_1HeatmapSeries_1_1SelectionStyle_1a15a892e900495060ecf06eecf8c744f1" kind="variable"><name>borderWidth</name></member>
+  </compound>
   <compound refid="classQAccelPlot_1_1SelectionTool" kind="class"><name>QAccelPlot::SelectionTool</name>
     <member refid="classQAccelPlot_1_1SelectionTool_1a2dda320d5bf84b04d53e4db8494db210" kind="enum"><name>Mode</name></member>
     <member refid="classQAccelPlot_1_1SelectionTool_1a2dda320d5bf84b04d53e4db8494db210a3498513b91f73b69e8a91a07d73589f3" kind="enumvalue"><name>Box</name></member>
@@ -4596,6 +4712,8 @@
     <member refid="DataFitRange_8hpp_1a7ac3e41481fe1e550b88ac1ab1e32664" kind="variable"><name>kLogScaleMinPositiveValue</name></member>
     <member refid="DataFitRange_8hpp_1a718342e1f2369642b15842b2dabdcc2f" kind="variable"><name>kLogScaleRangeFactor</name></member>
     <member refid="EffectiveLimits_8hpp_1ae04b6b66411ee17ddafab2a20644992f" kind="variable"><name>kCenterPivot</name></member>
+    <member refid="GestureDistances_8hpp_1a6e9907f8aa1e1594b41e22ea940fa36a" kind="variable"><name>kRectangleZoomMinimumSize</name></member>
+    <member refid="GestureDistances_8hpp_1a3a9e445dc5b0a93807b32a81567ccf62" kind="variable"><name>kCellClickDistance</name></member>
     <member refid="Hover_8hpp_1a9b8c22745969f32f1783ee51c658ed5b" kind="variable"><name>kDefaultHoverRadius</name></member>
     <member refid="ItemFade_8hpp_1aabf08b838b544720ff7abd3a355330ea" kind="variable"><name>kFadeCurveSamples</name></member>
     <member refid="ItemFade_8hpp_1a0d48c4d14a27d6b91b52cedbe80138a9" kind="variable"><name>kFadeStartSamples</name></member>
@@ -4834,6 +4952,8 @@
   </compound>
   <compound refid="GridNode_8hpp" kind="file"><name>GridNode.hpp</name>
   </compound>
+  <compound refid="HeatmapCellSelection_8hpp" kind="file"><name>HeatmapCellSelection.hpp</name>
+  </compound>
   <compound refid="InspectionResult_8hpp" kind="file"><name>InspectionResult.hpp</name>
   </compound>
   <compound refid="InspectionRowModel_8hpp" kind="file"><name>InspectionRowModel.hpp</name>
@@ -4863,6 +4983,8 @@
   <compound refid="DataFitRange_8hpp" kind="file"><name>DataFitRange.hpp</name>
   </compound>
   <compound refid="EffectiveLimits_8hpp" kind="file"><name>EffectiveLimits.hpp</name>
+  </compound>
+  <compound refid="GestureDistances_8hpp" kind="file"><name>GestureDistances.hpp</name>
   </compound>
   <compound refid="GlowStyle_8hpp" kind="file"><name>GlowStyle.hpp</name>
   </compound>

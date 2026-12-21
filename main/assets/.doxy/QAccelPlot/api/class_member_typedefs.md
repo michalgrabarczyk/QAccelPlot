@@ -5,6 +5,7 @@
 
 ## c
 
+* **Cell** ([**QAccelPlot::HeatmapCellSelection**](classQAccelPlot_1_1HeatmapCellSelection.md))
 * **CostPerRecord** ([**QAccelPlot::Internal::HoverIndexBudget**](classQAccelPlot_1_1Internal_1_1HoverIndexBudget.md))
 
 

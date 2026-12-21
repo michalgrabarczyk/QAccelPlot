@@ -236,6 +236,7 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 |  qreal | [**yMax**](#function-ymax-22) () const<br>_Returns the top grid edge in effect._  |
 |  qreal | [**yMin**](#function-ymin-22) () const<br>_Returns the bottom grid edge in effect._  |
 |  [**Spacing**](classQAccelPlot_1_1HeatmapSeries.md#enum-spacing) | [**ySpacing**](#function-yspacing-22) () const<br>_Returns how the rows are spaced._  |
+|   | [**~HeatmapSeries**](#function-heatmapseries) () override<br>_Destroys the series, detaching its cell selection._  |
 
 
 ## Public Functions inherited from QAccelPlot::ColormappedSeries
@@ -531,7 +532,7 @@ Each pixel takes the color of the cell under its center, without interpolation, 
 
 
 
-**See also:** [**ColormappedSeries**](classQAccelPlot_1_1ColormappedSeries.md), [**Colormap**](classQAccelPlot_1_1Colormap.md), [**ColorBar**](classQAccelPlot_1_1ColorBar.md), [**PlotSeries**](classQAccelPlot_1_1PlotSeries.md) 
+**See also:** [**ColormappedSeries**](classQAccelPlot_1_1ColormappedSeries.md), [**Colormap**](classQAccelPlot_1_1Colormap.md), [**ColorBar**](classQAccelPlot_1_1ColorBar.md), [**HeatmapCellSelection**](classQAccelPlot_1_1HeatmapCellSelection.md), [**PlotSeries**](classQAccelPlot_1_1PlotSeries.md) 
 
 
 
@@ -1270,6 +1271,21 @@ qreal QAccelPlot::HeatmapSeries::yMin () const
 _Returns how the rows are spaced._ 
 ```C++
 Spacing QAccelPlot::HeatmapSeries::ySpacing () const
+```
+
+
+
+
+<hr>
+
+
+
+
+### function ~HeatmapSeries {#function-heatmapseries}
+
+_Destroys the series, detaching its cell selection._ 
+```C++
+QAccelPlot::HeatmapSeries::~HeatmapSeries () override
 ```
 
 

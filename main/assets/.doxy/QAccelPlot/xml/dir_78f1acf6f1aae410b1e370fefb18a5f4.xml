@@ -5,6 +5,7 @@
     <innerfile refid="AspectLock_8hpp">AspectLock.hpp</innerfile>
     <innerfile refid="DataFitRange_8hpp">DataFitRange.hpp</innerfile>
     <innerfile refid="EffectiveLimits_8hpp">EffectiveLimits.hpp</innerfile>
+    <innerfile refid="GestureDistances_8hpp">GestureDistances.hpp</innerfile>
     <innerfile refid="GlowStyle_8hpp">GlowStyle.hpp</innerfile>
     <innerfile refid="Hover_8hpp">Hover.hpp</innerfile>
     <innerfile refid="ItemFade_8hpp">ItemFade.hpp</innerfile>
