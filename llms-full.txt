@@ -569,6 +569,8 @@ The table shows `LineCurve`. Every series has `setData()`,
 
 A `LineCurve` builds its own vertex buffer. Updates with the same point count
 reuse it, and a growing point count writes vertices only for the added points.
+A curve grown with `appendData()` or `appendDataF()` reserves room on the GPU, so
+most appends upload only the new data points. Dashed lines still rewrite all vertices.
 
 ## Data ranges are computed on demand
 
@@ -823,7 +825,7 @@ Arguments after `--` go to both builds. `--rounds` defaults to 5, and
 [set-data-moved]: api/classQAccelPlot_1_1LineCurve.md#function-setdata-48
 [set-data-f-copy]: api/classQAccelPlot_1_1LineCurve.md#function-setdataf-16
 [set-data-f-moved]: api/classQAccelPlot_1_1LineCurve.md#function-setdataf-26
-[append-data]: api/classQAccelPlot_1_1LineCurve.md#function-appenddata
+[append-data]: api/classQAccelPlot_1_1LineCurve.md#function-appenddata-12
 [rescale-to-data]: api/classQAccelPlot_1_1Axis.md#function-rescaletodata
 [auto-rescale]: api/classQAccelPlot_1_1Axis.md#property-autorescale-12
 [post-data-f]: api/classQAccelPlot_1_1LineCurve.md#function-postdataf
@@ -1186,7 +1188,7 @@ Complete sources:
 
 [set-data-f]: ../api/classQAccelPlot_1_1LineCurve.md#function-setdataf-26
 [auto-rescale]: ../api/classQAccelPlot_1_1Axis.md#property-autorescale-12
-[append-data]: ../api/classQAccelPlot_1_1LineCurve.md#function-appenddata
+[append-data]: ../api/classQAccelPlot_1_1LineCurve.md#function-appenddata-12
 [rescale-to-data]: ../api/classQAccelPlot_1_1Axis.md#function-rescaletodata
 
 

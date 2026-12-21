@@ -108,5 +108,5 @@ Complete sources:
 
 [set-data-f]: ../api/classQAccelPlot_1_1LineCurve.md#function-setdataf-26
 [auto-rescale]: ../api/classQAccelPlot_1_1Axis.md#property-autorescale-12
-[append-data]: ../api/classQAccelPlot_1_1LineCurve.md#function-appenddata
+[append-data]: ../api/classQAccelPlot_1_1LineCurve.md#function-appenddata-12
 [rescale-to-data]: ../api/classQAccelPlot_1_1Axis.md#function-rescaletodata

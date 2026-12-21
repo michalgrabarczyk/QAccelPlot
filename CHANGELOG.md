@@ -15,6 +15,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `Axis.layoutSize` does for an axis.
 - `ColorBar.label` takes `alignment`, `rotation`, `offset`, and `delegate`, as
   on `Axis.label`.
+- `LineCurve` appends batches of data points with `appendData()` and
+  `appendDataF()`, or from a worker thread with `postAppendData()` and
+  `postAppendDataF()`. Most appends upload only the new data points.
 - `Axis.limits.minSpan` stops zooming in at a smallest span in data units,
   such as a few heatmap cells.
 - `Colormap.extremes` colors values past `min` and `max` or past thresholds
