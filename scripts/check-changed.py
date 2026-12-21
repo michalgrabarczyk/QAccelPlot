@@ -3,9 +3,12 @@
 # SPDX-FileCopyrightText: 2026 Michal Grabarczyk
 # SPDX-License-Identifier: MIT
 #
-"""Runs the Static analysis CI checks (clang-format and clang-tidy 19) on changed sources.
+"""Runs the Static analysis CI checks (source text, llms-full.txt, clang-format and clang-tidy 19) on changed sources.
 
     py scripts/check-changed.py origin/main --qt-dir C:/Qt/6.7.3/msvc2022_64
+
+The source text check (scripts/check-source-text.py) covers the changed sources; the llms-full.txt
+check (scripts/generate-llms-full.py --check) always runs, since any guide page can make it stale.
 
 Changed sources are the .cpp and .hpp files under QAccelPlot/src/, QAccelPlot/test/, and
 examples/ that differ from the merge base with the given base, including uncommitted and
@@ -308,6 +311,11 @@ def timed(label: str, action):
     return result
 
 
+def run_script(name: str, *args) -> bool:
+    """Runs scripts/<name> with this Python and returns whether it failed."""
+    return subprocess.run([sys.executable, str(ROOT / "scripts" / name), *args], cwd=ROOT).returncode != 0
+
+
 def check_format(clang_format: str, files: list) -> list:
     failed = []
     for start in range(0, len(files), FORMAT_BATCH_SIZE):
@@ -387,6 +395,11 @@ def main() -> None:
     scope = "all" if args.all else f"changed since {args.base}"
     print(f"{len(changed)} sources ({scope})", flush=True)
 
+    text_failed = bool(changed) and timed(
+        f"source text ({len(changed)} files)", lambda: run_script("check-source-text.py", *changed)
+    )
+    llms_failed = timed("llms-full.txt", lambda: run_script("generate-llms-full.py", "--check"))
+
     format_failures = []
     if not args.no_format and changed:
         llvm_dir = pathlib.Path(args.llvm_dir) if args.llvm_dir else None
@@ -400,14 +413,18 @@ def main() -> None:
             tidy_failures = run_tidy(args, targets)
 
     print()
-    if not format_failures and not tidy_failures:
+    if not text_failed and not llms_failed and not format_failures and not tidy_failures:
         print("check-changed: all checks passed")
         return
+    if text_failed:
+        print("source text:  see the problems above")
+    if llms_failed:
+        print("llms-full.txt: out of date; run py scripts/generate-llms-full.py")
     for path in format_failures:
         print(f"clang-format: {path}")
     for path in tidy_failures:
         print(f"clang-tidy:   {path}")
-    print(f"check-changed: {len(format_failures)} format and {len(tidy_failures)} clang-tidy failures")
+    print("check-changed: checks failed")
     raise SystemExit(1)
 
 
