@@ -58,6 +58,8 @@ struct PointVertex {
     unsigned char padding[4]; ///< \brief Ignored; written as zero.
 };
 
+static_assert(sizeof(PointVertex) == 4);
+
 /// \brief Internal renderer responsible for building and updating QSGNode marker geometry for a LineCurve.
 ///
 /// Renders per-point markers as two triangles per point. The vertex buffer depends only on the
