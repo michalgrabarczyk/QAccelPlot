@@ -927,7 +927,7 @@ void ColorBarTest::titleKeepsItsColorWhileHovered()
     const auto idle = scene.render();
     QVERIFY(!idle.isNull());
 
-    auto event = QHoverEvent{QEvent::HoverEnter, QPointF{50.0, 100.0}, QPointF{50.0, 100.0}, QPointF{}};
+    auto event = QAccelPlotTest::hoverEvent(QEvent::HoverEnter, QPointF{50.0, 100.0}, QPointF{});
     scene.bar.hoverEnterEvent(&event);
     QVERIFY(scene.bar.hovered());
 
