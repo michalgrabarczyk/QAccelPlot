@@ -147,6 +147,10 @@ void PropertyNotificationsTest::writeNotifiesOnceAndRoundTrips_data()
 
     row("HeatmapCellSelection", "fillColor", QColor{Qt::green});
     row("HeatmapCellSelection", "unselectedFillColor", QColor{Qt::green});
+    row("HeatmapCellSelection", "enabled", false);
+    row("HeatmapCellSelection", "button", QVariant::fromValue(Qt::RightButton));
+    row("HeatmapCellSelection", "toggleModifiers", QVariant::fromValue(Qt::KeyboardModifiers{Qt::AltModifier}));
+    row("HeatmapCellSelection", "dragModifiers", QVariant::fromValue(Qt::KeyboardModifiers{Qt::AltModifier}));
 
     row("DataAnchor", "dataX1", 1.5);
     row("DataAnchor", "dataY1", 2.5);

@@ -4,15 +4,26 @@
 //
 #include "QAccelPlot/inspection/HeatmapCellSelection.hpp"
 
+#include "QAccelPlot/PlotDragRect.hpp"
+#include "QAccelPlot/PlotMouseEvent.hpp"
+#include "QAccelPlot/PlotView.hpp"
 #include "QAccelPlot/QAccelPlotLogging.hpp"
 #include "QAccelPlot/theme/ColorPalette.hpp"
 
+#include <QLineF>
 #include <QVariantMap>
 
 #include <algorithm>
 #include <utility>
 
 namespace QAccelPlot {
+namespace {
+
+// Farthest a click may move, in logical pixels: below rectangle zoom's default minimum size, so a toggle click
+// doesn't zoom.
+constexpr auto kClickDistance = qreal{4.0};
+
+} // namespace
 
 HeatmapCellSelection::HeatmapCellSelection(QObject* parent)
     : QObject(parent)
@@ -41,22 +52,96 @@ void HeatmapCellSelection::setSeries(HeatmapSeries* series)
         qCWarning(lcQAccelPlot) << "HeatmapCellSelection: the series already has a selection; this one is not attached.";
         return;
     }
+    cancelGesture();
     detachSeries();
     series_ = series;
     if (series_) {
         series_->cellSelection_ = this;
         series_->cellSelectionChanged();
         // Cell indexes are meaningless in another shape.
-        connections_.push_back(connect(series_, &HeatmapSeries::columnsChanged, this, &HeatmapCellSelection::clearSelection));
-        connections_.push_back(connect(series_, &HeatmapSeries::rowsChanged, this, &HeatmapCellSelection::clearSelection));
+        const auto shapeChanged = [this] {
+            cancelGesture();
+            clearSelection();
+        };
+        connections_.push_back(connect(series_, &HeatmapSeries::columnsChanged, this, shapeChanged));
+        connections_.push_back(connect(series_, &HeatmapSeries::rowsChanged, this, shapeChanged));
+        connections_.push_back(connect(series_, &QQuickItem::parentChanged, this, &HeatmapCellSelection::reconnectPlot));
         connections_.push_back(connect(series_, &QObject::destroyed, this, [this] {
+            // Cleared first: the series is no longer a HeatmapSeries here.
             series_ = nullptr;
+            reconnectPlot();
             emit seriesChanged();
             clearSelection();
         }));
     }
+    reconnectPlot();
     emit seriesChanged();
     clearSelection();
+}
+
+bool HeatmapCellSelection::enabled() const
+{
+    return enabled_;
+}
+
+void HeatmapCellSelection::setEnabled(const bool enabled)
+{
+    if (enabled_ == enabled) {
+        return;
+    }
+    enabled_ = enabled;
+    if (!enabled) {
+        cancelGesture();
+    }
+    emit enabledChanged();
+}
+
+Qt::MouseButton HeatmapCellSelection::button() const
+{
+    return button_;
+}
+
+void HeatmapCellSelection::setButton(const Qt::MouseButton button)
+{
+    if (button_ == button) {
+        return;
+    }
+    cancelGesture();
+    button_ = button;
+    emit buttonChanged();
+}
+
+Qt::KeyboardModifiers HeatmapCellSelection::toggleModifiers() const
+{
+    return toggleModifiers_;
+}
+
+void HeatmapCellSelection::setToggleModifiers(const Qt::KeyboardModifiers modifiers)
+{
+    if (toggleModifiers_ == modifiers) {
+        return;
+    }
+    toggleModifiers_ = modifiers;
+    emit toggleModifiersChanged();
+}
+
+Qt::KeyboardModifiers HeatmapCellSelection::dragModifiers() const
+{
+    return dragModifiers_;
+}
+
+void HeatmapCellSelection::setDragModifiers(const Qt::KeyboardModifiers modifiers)
+{
+    if (dragModifiers_ == modifiers) {
+        return;
+    }
+    dragModifiers_ = modifiers;
+    emit dragModifiersChanged();
+}
+
+bool HeatmapCellSelection::selecting() const
+{
+    return gesture_ == Gesture::Drag;
 }
 
 int HeatmapCellSelection::count() const
@@ -278,6 +363,165 @@ void HeatmapCellSelection::updateSeries()
     if (series_) {
         series_->update();
     }
+}
+
+void HeatmapCellSelection::reconnectPlot()
+{
+    cancelGesture();
+    for (const auto& connection : std::as_const(plotConnections_)) {
+        disconnect(connection);
+    }
+    plotConnections_.clear();
+    plot_ = series_ ? qobject_cast<PlotView*>(series_->parentItem()) : nullptr;
+    if (!plot_) {
+        return;
+    }
+    plotConnections_.push_back(connect(plot_, &PlotView::mousePressed, this, &HeatmapCellSelection::press));
+    plotConnections_.push_back(connect(plot_, &PlotView::mouseMoved, this, &HeatmapCellSelection::move));
+    plotConnections_.push_back(connect(plot_, &PlotView::mouseReleased, this, &HeatmapCellSelection::release));
+    plotConnections_.push_back(connect(plot_, &PlotView::pointerGrabLost, this, &HeatmapCellSelection::cancelGesture));
+}
+
+void HeatmapCellSelection::press(PlotMouseEvent* event)
+{
+    cancelGesture();
+    if (event->isAccepted() || !enabled_ || !plot_ || event->button() != button_ || !plot_->isInsidePlotArea(event->x(), event->y())) {
+        return;
+    }
+    const auto modifiers = event->modifiers();
+    const auto replacingDrag = PlotDragRect::modifiersMatch(modifiers, dragModifiers_);
+    if (replacingDrag || PlotDragRect::modifiersMatch(modifiers, dragModifiers_ | toggleModifiers_)) {
+        const auto cell = cellAt(*event, true);
+        if (!cell) {
+            return;
+        }
+        gesture_ = Gesture::Drag;
+        dragAnchor_ = *cell;
+        dragAdds_ = !replacingDrag;
+        preview_.clear();
+        dragTo(event);
+        event->accept();
+        emit selectingChanged();
+        return;
+    }
+    if (PlotDragRect::modifiersMatch(modifiers, toggleModifiers_)) {
+        gesture_ = Gesture::Toggle;
+    } else if (PlotDragRect::modifiersMatch(modifiers, Qt::NoModifier)) {
+        gesture_ = Gesture::Click;
+    } else {
+        return;
+    }
+    pressPosition_ = {event->x(), event->y()};
+    // The plot handles only left presses and ignores the others, which would leave the release undelivered.
+    if (button_ != Qt::LeftButton) {
+        event->accept();
+    }
+}
+
+void HeatmapCellSelection::move(PlotMouseEvent* event)
+{
+    if (gesture_ == Gesture::Drag) {
+        dragTo(event);
+        event->accept();
+    } else if (gesture_ != Gesture::None && QLineF{pressPosition_, {event->x(), event->y()}}.length() > kClickDistance) {
+        // Left to panning or rectangle zoom.
+        gesture_ = Gesture::None;
+    }
+}
+
+void HeatmapCellSelection::release(PlotMouseEvent* event)
+{
+    if (gesture_ == Gesture::None || event->button() != button_) {
+        return;
+    }
+    if (gesture_ != Gesture::Drag) {
+        if (!event->isAccepted() && QLineF{pressPosition_, {event->x(), event->y()}}.length() <= kClickDistance) {
+            click(event);
+        }
+        gesture_ = Gesture::None;
+        return;
+    }
+    dragTo(event);
+    event->accept();
+    auto mask = std::move(preview_);
+    preview_.clear();
+    gesture_ = Gesture::None;
+    // Redraws the selection even when the preview equals it.
+    series_->cellSelectionChanged();
+    setMask(std::move(mask));
+    emit selectingChanged();
+}
+
+void HeatmapCellSelection::click(PlotMouseEvent* event)
+{
+    const auto cell = cellAt(*event, false);
+    if (gesture_ == Gesture::Toggle) {
+        if (cell) {
+            // Accepting it keeps rectangle zoom from zooming into the click.
+            event->accept();
+            if (isSelected(cell->first, cell->second)) {
+                deselect(cell->first, cell->second);
+            } else {
+                select(cell->first, cell->second);
+            }
+        }
+        return;
+    }
+    if (!cell) {
+        clearSelection();
+        return;
+    }
+    auto mask = std::vector<std::uint8_t>(static_cast<std::size_t>(rows()) * static_cast<std::size_t>(columns()), 0);
+    mask[static_cast<std::size_t>(cellIndex(cell->first, cell->second))] = 1;
+    setMask(std::move(mask));
+}
+
+void HeatmapCellSelection::dragTo(PlotMouseEvent* event)
+{
+    const auto cell = cellAt(*event, true);
+    if (!cell || (!preview_.empty() && *cell == dragCell_)) {
+        return;
+    }
+    dragCell_ = *cell;
+    if (dragAdds_ && !mask_.empty()) {
+        preview_ = mask_;
+    } else {
+        preview_.assign(static_cast<std::size_t>(rows()) * static_cast<std::size_t>(columns()), 0);
+    }
+    const auto [firstRow, lastRow] = std::minmax(dragAnchor_.first, dragCell_.first);
+    const auto [firstColumn, lastColumn] = std::minmax(dragAnchor_.second, dragCell_.second);
+    for (auto row = firstRow; row <= lastRow; ++row) {
+        const auto rowStart = preview_.begin() + cellIndex(row, 0);
+        std::fill(rowStart + firstColumn, rowStart + lastColumn + 1, std::uint8_t{1});
+    }
+    series_->cellSelectionChanged();
+}
+
+void HeatmapCellSelection::cancelGesture()
+{
+    const auto dragging = gesture_ == Gesture::Drag;
+    gesture_ = Gesture::None;
+    if (!dragging) {
+        return;
+    }
+    preview_.clear();
+    if (series_) {
+        series_->cellSelectionChanged();
+    }
+    emit selectingChanged();
+}
+
+std::optional<HeatmapCellSelection::Cell> HeatmapCellSelection::cellAt(const PlotMouseEvent& event, const bool clampToGrid) const
+{
+    if (!series_ || !plot_) {
+        return std::nullopt;
+    }
+    return series_->cellAt(series_->mapFromItem(plot_, QPointF{event.x(), event.y()}), clampToGrid);
+}
+
+const std::vector<std::uint8_t>& HeatmapCellSelection::drawnMask() const
+{
+    return gesture_ == Gesture::Drag ? preview_ : mask_;
 }
 
 } // namespace QAccelPlot

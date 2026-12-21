@@ -507,7 +507,7 @@ void HeatmapSeries::setSpacing(Spacing& current, const Spacing spacing, void (He
     update();
 }
 
-std::optional<std::pair<int, int>> HeatmapSeries::cellAt(const QPointF& position) const
+std::optional<std::pair<int, int>> HeatmapSeries::cellAt(const QPointF& position, const bool clampToGrid) const
 {
     if (cellCount() <= 0 || !xAxis() || !yAxis() || !xAxis()->mapping().valid || !yAxis()->mapping().valid || width() <= 0.0 || height() <= 0.0) {
         return std::nullopt;
@@ -517,8 +517,12 @@ std::optional<std::pair<int, int>> HeatmapSeries::cellAt(const QPointF& position
     if (!columns.isValid() || !rows.isValid()) {
         return std::nullopt;
     }
-    const auto column = std::floor(columns.cellCoordinate(xAxis()->pixelToCoord(position.x(), width())));
-    const auto row = std::floor(rows.cellCoordinate(yAxis()->pixelToCoord(position.y(), height())));
+    auto column = std::floor(columns.cellCoordinate(xAxis()->pixelToCoord(position.x(), width())));
+    auto row = std::floor(rows.cellCoordinate(yAxis()->pixelToCoord(position.y(), height())));
+    if (clampToGrid) {
+        column = std::clamp(column, 0.0, static_cast<double>(columns_ - 1));
+        row = std::clamp(row, 0.0, static_cast<double>(rows_ - 1));
+    }
     // Equal edges give NaN or infinity.
     if (!std::isfinite(column) || !std::isfinite(row) || column < 0.0 || column >= columns_ || row < 0.0 || row >= rows_) {
         return std::nullopt;
@@ -596,7 +600,7 @@ void HeatmapSeries::updateMaterial(HeatmapMaterial& material, QQuickWindow* wind
 
 void HeatmapSeries::updateSelection(HeatmapMaterial& material, QQuickWindow* window, const bool newNode)
 {
-    const auto* mask = cellSelection_ ? &cellSelection_->mask() : nullptr;
+    const auto* mask = cellSelection_ ? &cellSelection_->drawnMask() : nullptr;
     const auto hasSelection = mask && !mask->empty() && mask->size() == static_cast<std::size_t>(cellCount());
     if (uploadedSelectionRevision_ != selectionRevision_ || newNode) {
         if (hasSelection) {

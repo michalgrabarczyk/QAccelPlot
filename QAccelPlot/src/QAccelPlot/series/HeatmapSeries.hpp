@@ -273,7 +273,9 @@ private:
     void setBound(qreal Edges::* edge, qreal value, void (HeatmapSeries::*changed)());
     void setSpacing(Spacing& current, Spacing spacing, void (HeatmapSeries::*changed)());
     /// \brief Returns the cell at series-local \a position as (row, column), or \c std::nullopt outside the grid.
-    std::optional<std::pair<int, int>> cellAt(const QPointF& position) const;
+    ///
+    /// With \a clampToGrid, a position outside the grid returns the nearest cell instead.
+    std::optional<std::pair<int, int>> cellAt(const QPointF& position, bool clampToGrid = false) const;
     /// \brief Returns the center of the cell at \a row and \a column in data coordinates; geometric under \c Log spacing.
     QPointF cellCenter(int row, int column) const;
     /// \brief Returns whether the grid can be drawn into a window of \a window; warns once per reason it cannot.

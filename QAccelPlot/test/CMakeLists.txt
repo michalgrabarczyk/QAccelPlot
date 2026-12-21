@@ -188,6 +188,10 @@ add_qaccelplot_test(tst_heatmap_cell_selection core tst_heatmap_cell_selection.c
 # Reads the selection from QML, so it needs the QML module plugin.
 target_link_libraries(tst_heatmap_cell_selection PRIVATE QAccelPlot::QAccelPlot)
 qt_import_qml_plugins(tst_heatmap_cell_selection)
+add_qaccelplot_test(tst_heatmap_cell_selection_gestures core tst_heatmap_cell_selection_gestures.cpp)
+# Drives a QML plot in a window, so it needs the QML module plugin.
+target_link_libraries(tst_heatmap_cell_selection_gestures PRIVATE QAccelPlot::QAccelPlot)
+qt_import_qml_plugins(tst_heatmap_cell_selection_gestures)
 add_qaccelplot_test(tst_inspection_qml     core tst_inspection_qml.cpp)
 # Loads a QML scene, so it needs the QML module plugin.
 target_link_libraries(tst_inspection_qml PRIVATE QAccelPlot::QAccelPlot)
