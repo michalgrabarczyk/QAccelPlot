@@ -61,6 +61,10 @@ class PlotView;
 /// \c fillColor over the selected cells and \c unselectedFillColor over the others, and draws
 /// \c border on the boundary of the selected region, inside the selected cells.
 ///
+/// \par Limits
+/// Where cells are narrower on screen than the border width, the outline can miss an unselected cell
+/// between selected ones.
+///
 /// \sa HeatmapSeries
 class HeatmapCellSelection : public QObject {
     Q_OBJECT
