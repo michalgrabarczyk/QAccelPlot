@@ -263,7 +263,7 @@ it detached. Assign `null` to `series` to detach it.
 | Gesture | Effect |
 |---|---|
 | Click a cell | Selects just that cell |
-| Click the plot area outside the grid | Clears the selection |
+| Click the only selected cell, or the plot area outside the grid | Clears the selection |
 | Ctrl+click a cell | Adds the cell or removes it |
 | Shift+drag | Selects the block of cells between the pressed and the current cell, replacing the selection |
 | Shift+Ctrl+drag | Adds the block to the selection |

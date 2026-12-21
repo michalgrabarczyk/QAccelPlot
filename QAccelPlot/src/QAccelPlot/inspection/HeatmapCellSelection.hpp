@@ -46,8 +46,8 @@ class PlotView;
 ///
 /// Gestures on the series' plot change the selection, each with one \c selectionChanged():
 ///
-/// - A click with \c button on a cell selects just that cell; a click on the plot area outside the grid clears
-///   the selection. A press that moves further is left to panning.
+/// - A click with \c button on a cell selects just that cell; a click on the only selected cell, or on the plot
+///   area outside the grid, clears the selection. A press that moves further is left to panning.
 /// - A click with exactly \c toggleModifiers held adds the cell or removes it.
 /// - A drag with exactly \c dragModifiers held selects the block of cells between the pressed and the current
 ///   cell, replacing the selection; with \c toggleModifiers also held it adds the block. The series draws the

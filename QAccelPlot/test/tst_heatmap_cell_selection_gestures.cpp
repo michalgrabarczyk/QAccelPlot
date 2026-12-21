@@ -168,6 +168,7 @@ class HeatmapCellSelectionGesturesTest : public QObject {
 private slots:
     void clickReplacesTheSelectionWithTheCell();
     void clickOutsideTheGridClearsTheSelection();
+    void clickOnTheSoleSelectedCellClearsTheSelection();
     void plainDragPansAndKeepsTheSelection();
     void toggleClickAddsAndRemovesACellWithoutZooming();
     void controlDragStillZooms();
@@ -208,6 +209,21 @@ void HeatmapCellSelectionGesturesTest::clickOutsideTheGridClearsTheSelection()
     rig.click(rig.at(-0.5, -0.5));
     QCOMPARE(rig.selection->count(), 0);
     QCOMPARE(changes.count(), 1);
+}
+
+void HeatmapCellSelectionGesturesTest::clickOnTheSoleSelectedCellClearsTheSelection()
+{
+    auto rig = SelectionWindow{};
+    REQUIRE_WINDOW(rig);
+    rig.selection->selectBlock(0, 0, 1, 1);
+    auto changes = QSignalSpy{rig.selection, &HeatmapCellSelection::selectionChanged};
+
+    // A selected cell of a larger selection becomes the whole selection.
+    rig.click(rig.cell(1, 1));
+    QCOMPARE(selectedCells(*rig.selection), (Cells{{1, 1}}));
+    rig.click(rig.cell(1, 1));
+    QCOMPARE(rig.selection->count(), 0);
+    QCOMPARE(changes.count(), 2);
 }
 
 void HeatmapCellSelectionGesturesTest::plainDragPansAndKeepsTheSelection()

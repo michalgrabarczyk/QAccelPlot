@@ -459,7 +459,7 @@ void HeatmapCellSelection::click(PlotMouseEvent* event)
         }
         return;
     }
-    if (!cell) {
+    if (!cell || (count_ == 1 && isSelected(cell->first, cell->second))) {
         clearSelection();
         return;
     }
