@@ -99,11 +99,6 @@ public:
     /// \brief Detaches from the series.
     ~HeatmapCellSelection() override;
 
-    HeatmapCellSelection(const HeatmapCellSelection&) = delete;
-    HeatmapCellSelection& operator=(const HeatmapCellSelection&) = delete;
-    HeatmapCellSelection(HeatmapCellSelection&&) = delete;
-    HeatmapCellSelection& operator=(HeatmapCellSelection&&) = delete;
-
     /// \brief Returns the attached heatmap.
     HeatmapSeries* series() const;
     /// \brief Attaches to \a series and clears the selection; null detaches.
