@@ -35,9 +35,13 @@ struct HeatmapUbo {
     Internal::ColormapExtremeUniforms extremes;      // 144–223
     float selectionFillColor[4];                     // 224–239
     int hasSelection;                                // 240–243
+    float selectionBorderWidth;                      // 244–247
+    float padding[2];                                // 248–255
+    float selectionBorderColor[4];                   // 256–271
+    float unselectedFillColor[4];                    // 272–287
 };
 
-static_assert(sizeof(HeatmapUbo) == 244);
+static_assert(sizeof(HeatmapUbo) == 288);
 
 constexpr auto kValuesBinding = 1;
 constexpr auto kColorMapBinding = 2;
@@ -72,6 +76,15 @@ void commitDataTexture(QSGMaterialShader::RenderState& state, QSGTexture** textu
     }
     sampled->commitTextureOperations(rhi, resourceUpdateBatch);
     *texture = sampled;
+}
+
+// Writes \a color, not premultiplied, to the four floats of \a uniform.
+void copyColor(const QColor& color, float (&uniform)[4])
+{
+    uniform[0] = color.redF();
+    uniform[1] = color.greenF();
+    uniform[2] = color.blueF();
+    uniform[3] = color.alphaF();
 }
 
 class HeatmapShader : public QSGMaterialShader {
@@ -109,11 +122,11 @@ public:
         ubo.rowMapping = material->rowMapping;
         ubo.splitPrecision = Internal::splitPrecisionUniforms(material->splitValues);
         ubo.extremes = Internal::colormapExtremeUniforms(material->extremes);
-        ubo.selectionFillColor[0] = material->selectionFillColor.redF();
-        ubo.selectionFillColor[1] = material->selectionFillColor.greenF();
-        ubo.selectionFillColor[2] = material->selectionFillColor.blueF();
-        ubo.selectionFillColor[3] = material->selectionFillColor.alphaF();
+        copyColor(material->selectionFillColor, ubo.selectionFillColor);
         ubo.hasSelection = material->hasSelection ? 1 : 0;
+        ubo.selectionBorderWidth = static_cast<float>(material->selectionBorderWidth);
+        copyColor(material->selectionBorderColor, ubo.selectionBorderColor);
+        copyColor(material->unselectedFillColor, ubo.unselectedFillColor);
         std::memcpy(buffer->data(), &ubo, sizeof(ubo));
         return true;
     }
@@ -175,6 +188,9 @@ int HeatmapMaterial::compare(const QSGMaterial* other) const
         compareValues(splitValues, material->splitValues),
         compareValues(hasSelection, material->hasSelection),
         compareValues(selectionFillColor.rgba64(), material->selectionFillColor.rgba64()),
+        compareValues(selectionBorderWidth, material->selectionBorderWidth),
+        compareValues(selectionBorderColor.rgba64(), material->selectionBorderColor.rgba64()),
+        compareValues(unselectedFillColor.rgba64(), material->unselectedFillColor.rgba64()),
         Internal::compareColormapExtremeSettings(extremes, material->extremes),
         compareValues(textureKey(values), textureKey(material->values)),
         compareValues(colorMap.comparisonKey(), material->colorMap.comparisonKey()),

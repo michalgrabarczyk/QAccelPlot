@@ -18,6 +18,8 @@ HeatmapCellSelection::HeatmapCellSelection(QObject* parent)
     : QObject(parent)
     , fillColor_(ColorPalette::dark().selectionFill)
 {
+    connect(border_, &Border::colorChanged, this, &HeatmapCellSelection::updateSeries);
+    connect(border_, &Border::widthChanged, this, &HeatmapCellSelection::updateSeries);
 }
 
 HeatmapCellSelection::~HeatmapCellSelection()
@@ -91,9 +93,7 @@ void HeatmapCellSelection::setFillColor(const QColor& color)
         return;
     }
     if (fillColor_.set(color)) {
-        if (series_) {
-            series_->update();
-        }
+        updateSeries();
         emit fillColorChanged();
     }
 }
@@ -101,10 +101,38 @@ void HeatmapCellSelection::setFillColor(const QColor& color)
 void HeatmapCellSelection::resetFillColor()
 {
     if (fillColor_.reset()) {
-        if (series_) {
-            series_->update();
-        }
+        updateSeries();
         emit fillColorChanged();
+    }
+}
+
+Border* HeatmapCellSelection::border() const
+{
+    return border_;
+}
+
+QColor HeatmapCellSelection::unselectedFillColor() const
+{
+    return unselectedFillColor_.value();
+}
+
+void HeatmapCellSelection::setUnselectedFillColor(const QColor& color)
+{
+    if (!color.isValid()) {
+        resetUnselectedFillColor();
+        return;
+    }
+    if (unselectedFillColor_.set(color)) {
+        updateSeries();
+        emit unselectedFillColorChanged();
+    }
+}
+
+void HeatmapCellSelection::resetUnselectedFillColor()
+{
+    if (unselectedFillColor_.reset()) {
+        updateSeries();
+        emit unselectedFillColorChanged();
     }
 }
 
@@ -242,6 +270,13 @@ void HeatmapCellSelection::detachSeries()
     if (series_) {
         series_->cellSelection_ = nullptr;
         series_->cellSelectionChanged();
+    }
+}
+
+void HeatmapCellSelection::updateSeries()
+{
+    if (series_) {
+        series_->update();
     }
 }
 

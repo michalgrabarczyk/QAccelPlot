@@ -610,6 +610,9 @@ void HeatmapSeries::updateSelection(HeatmapMaterial& material, QQuickWindow* win
     }
     material.hasSelection = hasSelection;
     material.selectionFillColor = cellSelection_ ? cellSelection_->fillColor() : QColor{};
+    material.unselectedFillColor = cellSelection_ ? cellSelection_->unselectedFillColor() : QColor{};
+    material.selectionBorderColor = cellSelection_ ? cellSelection_->border()->color() : QColor{};
+    material.selectionBorderWidth = cellSelection_ ? cellSelection_->border()->width() : 0.0;
 }
 
 void HeatmapSeries::cellSelectionChanged()

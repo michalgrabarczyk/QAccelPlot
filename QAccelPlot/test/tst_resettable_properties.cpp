@@ -141,6 +141,7 @@ void ResettablePropertiesTest::resetRestoresTheDefault_data()
     row("GradientStroke", "valueMax", 8.0);
     row("GrowTransition", "baseline", 3.0);
     row("HeatmapCellSelection", "fillColor", QColor{Qt::red});
+    row("HeatmapCellSelection", "unselectedFillColor", QColor{Qt::red});
     row("HeatmapSeries", "xMin", -1.0);
     row("HeatmapSeries", "xMax", 4.0);
     row("HeatmapSeries", "yMin", -1.0);

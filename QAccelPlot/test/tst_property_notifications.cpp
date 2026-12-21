@@ -146,6 +146,7 @@ void PropertyNotificationsTest::writeNotifiesOnceAndRoundTrips_data()
     row("ColormapExtremes", "underThreshold", 1.0);
 
     row("HeatmapCellSelection", "fillColor", QColor{Qt::green});
+    row("HeatmapCellSelection", "unselectedFillColor", QColor{Qt::green});
 
     row("DataAnchor", "dataX1", 1.5);
     row("DataAnchor", "dataY1", 2.5);

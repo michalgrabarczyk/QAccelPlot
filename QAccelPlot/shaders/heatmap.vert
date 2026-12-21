@@ -33,6 +33,9 @@ layout(std140, binding = 0) uniform buf {
     vec4  overThreshold;
     vec4  selectionFillColor;
     int   hasSelection;
+    float selectionBorderWidth;
+    vec4  selectionBorderColor;
+    vec4  unselectedFillColor;
 } ubuf;
 
 void main()

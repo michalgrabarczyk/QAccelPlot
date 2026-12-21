@@ -4,8 +4,10 @@
 //
 #pragma once
 
+#include "QAccelPlot/Border.hpp"
 #include "QAccelPlot/internal/ResettableValue.hpp"
 #include "QAccelPlot/series/HeatmapSeries.hpp"
+#include "QAccelPlot/theme/ColorPalette.hpp"
 
 #include <QColor>
 #include <QObject>
@@ -37,7 +39,9 @@ namespace QAccelPlot {
 ///
 /// The selection survives value updates that keep \c columns and \c rows, and changes of the grid
 /// edges and spacing. A change of the shape, \c HeatmapSeries::clearData(), a change of \c series,
-/// and the destruction of the series clear it. The series mixes \c fillColor over the selected cells.
+/// and the destruction of the series clear it. While any cell is selected, the series mixes
+/// \c fillColor over the selected cells and \c unselectedFillColor over the others, and draws
+/// \c border on the boundary of the selected region, inside the selected cells.
 ///
 /// \sa HeatmapSeries
 class HeatmapCellSelection : public QObject {
@@ -51,6 +55,11 @@ class HeatmapCellSelection : public QObject {
     Q_PROPERTY(QVariantList selectedCells READ selectedCells NOTIFY selectionChanged)
     /// \brief Color mixed over the selected cells. Default: \c Colors.dark.selectionFill. Assign \c undefined to return to it.
     Q_PROPERTY(QColor fillColor READ fillColor WRITE setFillColor RESET resetFillColor NOTIFY fillColorChanged)
+    /// \brief Outline of the selected region, inside its boundary cells. Default: \c Colors.dark.selectionBorder, width 1.
+    Q_PROPERTY(Border* border READ border CONSTANT)
+    /// \brief Color mixed over the unselected cells while any cell is selected. Default: transparent. Assign \c undefined to return to it.
+    Q_PROPERTY(
+        QColor unselectedFillColor READ unselectedFillColor WRITE setUnselectedFillColor RESET resetUnselectedFillColor NOTIFY unselectedFillColorChanged)
 
 public:
     /// \brief Constructs a selection without a series.
@@ -79,6 +88,14 @@ public:
     void setFillColor(const QColor& color);
     /// \brief Restores the default fill color, \c Colors.dark.selectionFill.
     void resetFillColor();
+    /// \brief Returns the outline of the selected region.
+    Border* border() const;
+    /// \brief Returns the color mixed over the unselected cells while any cell is selected.
+    QColor unselectedFillColor() const;
+    /// \brief Sets the color mixed over the unselected cells to \a color; an invalid color restores the default.
+    void setUnselectedFillColor(const QColor& color);
+    /// \brief Restores the default unselected fill color, transparent.
+    void resetUnselectedFillColor();
 
     /// \brief Returns the selection as one byte per cell, row by row, nonzero where selected; empty while none is.
     const std::vector<std::uint8_t>& mask() const;
@@ -108,6 +125,8 @@ signals:
     void selectionChanged();
     /// \brief Emitted when the fillColor property changes.
     void fillColorChanged();
+    /// \brief Emitted when the unselectedFillColor property changes.
+    void unselectedFillColorChanged();
 
 private:
     int columns() const;
@@ -118,12 +137,16 @@ private:
     // Tells the series to redraw and emits selectionChanged().
     void finishChange();
     void detachSeries();
+    // Redraws the series after a style change.
+    void updateSeries();
 
     QPointer<HeatmapSeries> series_;
     // Empty while no cell is selected, otherwise rows * columns bytes of the series' shape.
     std::vector<std::uint8_t> mask_;
     int count_{0};
     Internal::ResettableValue<QColor> fillColor_;
+    Internal::ResettableValue<QColor> unselectedFillColor_{QColor{Qt::transparent}};
+    Border* border_{new Border{ColorPalette::dark().selectionBorder, 1.0, this}};
     QList<QMetaObject::Connection> connections_;
 };
 
