@@ -5,6 +5,7 @@
 #pragma once
 
 #include "QAccelPlot/Border.hpp"
+#include "QAccelPlot/internal/GestureDistances.hpp"
 #include "QAccelPlot/theme/ColorPalette.hpp"
 
 #include <QColor>
@@ -107,7 +108,7 @@ private:
 
     bool enabled_{false};
     Qt::KeyboardModifiers modifiers_{Qt::ControlModifier};
-    qreal minimumSize_{6.0};
+    qreal minimumSize_{Internal::kRectangleZoomMinimumSize};
     QColor fillColor_{ColorPalette::dark().rectangleZoomFill};
     Border* border_{new Border{ColorPalette::dark().rectangleZoomBorder, 1.0, this}};
     bool visible_{true};

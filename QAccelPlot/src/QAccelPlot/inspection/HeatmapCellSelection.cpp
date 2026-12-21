@@ -8,6 +8,7 @@
 #include "QAccelPlot/PlotMouseEvent.hpp"
 #include "QAccelPlot/PlotView.hpp"
 #include "QAccelPlot/QAccelPlotLogging.hpp"
+#include "QAccelPlot/internal/GestureDistances.hpp"
 #include "QAccelPlot/theme/ColorPalette.hpp"
 
 #include <QLineF>
@@ -17,13 +18,6 @@
 #include <utility>
 
 namespace QAccelPlot {
-namespace {
-
-// Farthest a click may move, in logical pixels: below rectangle zoom's default minimum size, so a toggle click
-// doesn't zoom.
-constexpr auto kClickDistance = qreal{4.0};
-
-} // namespace
 
 HeatmapCellSelection::HeatmapCellSelection(QObject* parent)
     : QObject(parent)
@@ -221,7 +215,7 @@ const std::vector<std::uint8_t>& HeatmapCellSelection::mask() const
 
 void HeatmapCellSelection::setMask(std::vector<std::uint8_t> mask)
 {
-    if (!mask.empty() && mask.size() != static_cast<std::size_t>(rows()) * static_cast<std::size_t>(columns())) {
+    if (!mask.empty() && mask.size() != cellCount()) {
         qCWarning(lcQAccelPlot) << "HeatmapCellSelection received a mask of" << mask.size() << "bytes for" << columns() << "x" << rows() << "cells";
         return;
     }
@@ -302,6 +296,11 @@ int HeatmapCellSelection::rows() const
     return series_ ? series_->rows() : 0;
 }
 
+std::size_t HeatmapCellSelection::cellCount() const
+{
+    return static_cast<std::size_t>(rows()) * static_cast<std::size_t>(columns());
+}
+
 int HeatmapCellSelection::cellIndex(const int row, const int column) const
 {
     if (row < 0 || row >= rows() || column < 0 || column >= columns()) {
@@ -316,7 +315,7 @@ bool HeatmapCellSelection::setCell(const int index, const bool selected)
         return false;
     }
     if (mask_.empty()) {
-        mask_.assign(static_cast<std::size_t>(rows()) * static_cast<std::size_t>(columns()), 0);
+        mask_.assign(cellCount(), 0);
     }
     auto& cell = mask_[static_cast<std::size_t>(index)];
     const auto value = std::uint8_t{selected ? std::uint8_t{1} : std::uint8_t{0}};
@@ -416,7 +415,7 @@ void HeatmapCellSelection::move(PlotMouseEvent* event)
     if (gesture_ == Gesture::Drag) {
         dragTo(event);
         event->accept();
-    } else if (gesture_ != Gesture::None && QLineF{pressPosition_, {event->x(), event->y()}}.length() > kClickDistance) {
+    } else if (gesture_ != Gesture::None && QLineF{pressPosition_, {event->x(), event->y()}}.length() > Internal::kCellClickDistance) {
         // Left to panning or rectangle zoom.
         gesture_ = Gesture::None;
     }
@@ -428,7 +427,7 @@ void HeatmapCellSelection::release(PlotMouseEvent* event)
         return;
     }
     if (gesture_ != Gesture::Drag) {
-        if (!event->isAccepted() && QLineF{pressPosition_, {event->x(), event->y()}}.length() <= kClickDistance) {
+        if (!event->isAccepted() && QLineF{pressPosition_, {event->x(), event->y()}}.length() <= Internal::kCellClickDistance) {
             click(event);
         }
         gesture_ = Gesture::None;
@@ -464,7 +463,7 @@ void HeatmapCellSelection::click(PlotMouseEvent* event)
         clearSelection();
         return;
     }
-    auto mask = std::vector<std::uint8_t>(static_cast<std::size_t>(rows()) * static_cast<std::size_t>(columns()), 0);
+    auto mask = std::vector<std::uint8_t>(cellCount(), 0);
     mask[static_cast<std::size_t>(cellIndex(cell->first, cell->second))] = 1;
     setMask(std::move(mask));
 }
@@ -479,7 +478,7 @@ void HeatmapCellSelection::dragTo(PlotMouseEvent* event)
     if (dragAdds_ && !mask_.empty()) {
         preview_ = mask_;
     } else {
-        preview_.assign(static_cast<std::size_t>(rows()) * static_cast<std::size_t>(columns()), 0);
+        preview_.assign(cellCount(), 0);
     }
     const auto [firstRow, lastRow] = std::minmax(dragAnchor_.first, dragCell_.first);
     const auto [firstColumn, lastColumn] = std::minmax(dragAnchor_.second, dragCell_.second);

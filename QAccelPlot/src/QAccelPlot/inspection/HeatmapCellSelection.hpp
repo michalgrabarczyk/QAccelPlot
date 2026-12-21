@@ -20,6 +20,7 @@
 #include <QtQml/qqmlregistration.h>
 #endif
 
+#include <cstddef>
 #include <cstdint>
 #include <optional>
 #include <utility>
@@ -192,6 +193,8 @@ private:
 
     int columns() const;
     int rows() const;
+    // Returns rows * columns of the series.
+    std::size_t cellCount() const;
     int cellIndex(int row, int column) const;
     // Sets the selected state of one cell; returns whether it changed.
     bool setCell(int index, bool selected);

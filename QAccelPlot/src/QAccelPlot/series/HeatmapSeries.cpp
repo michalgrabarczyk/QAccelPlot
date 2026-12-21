@@ -621,10 +621,14 @@ void HeatmapSeries::updateSelection(HeatmapMaterial& material, QQuickWindow* win
         uploadedSelectionRevision_ = selectionRevision_;
     }
     material.hasSelection = hasSelection;
-    material.selectionFillColor = cellSelection_ ? cellSelection_->fillColor() : QColor{};
-    material.unselectedFillColor = cellSelection_ ? cellSelection_->unselectedFillColor() : QColor{};
-    material.selectionBorderColor = cellSelection_ ? cellSelection_->border()->color() : QColor{};
-    material.selectionBorderWidth = cellSelection_ ? cellSelection_->border()->width() : 0.0;
+    if (!hasSelection) {
+        // The shader ignores the style while nothing is selected.
+        return;
+    }
+    material.selectionFillColor = cellSelection_->fillColor();
+    material.unselectedFillColor = cellSelection_->unselectedFillColor();
+    material.selectionBorderColor = cellSelection_->border()->color();
+    material.selectionBorderWidth = cellSelection_->border()->width();
 }
 
 void HeatmapSeries::cellSelectionChanged()
