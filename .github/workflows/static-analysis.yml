@@ -50,6 +50,18 @@ jobs:
       - name: Check source text
         run: python3 scripts/check-source-text.py
 
+  # llms-full.txt is generated from docs/guide/ and committed; it must match the guide.
+  llms-full:
+    name: llms-full.txt
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Check llms-full.txt is up to date
+        run: python3 scripts/generate-llms-full.py --check
+
   # .qmllint.ini selects the categories; the ones that need the QAccelPlot types are off.
   qmllint:
     name: qmllint

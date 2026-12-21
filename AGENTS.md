@@ -106,14 +106,12 @@ Next to `src/` in `QAccelPlot/`: `qml/` (QML helper types such as `Plot` and
 - Always run `clang-format` after making changes to `.cpp` or `.hpp` files.
   The Static analysis CI workflow checks them with clang-format 19.
 - Write string and character literals in ASCII, with `\u` escapes for other
-  characters (`QStringLiteral("\u00B5m")`); `scripts/check-source-text.py`
-  enforces this in CI.
-- Library, test, and example sources must pass `clang-tidy` with the
-  repository `.clang-tidy` (nested configs in `QAccelPlot/test/` and
-  `examples/`), enforced by the Static analysis CI workflow.
+  characters (`QStringLiteral("\u00B5m")`).
 - Before pushing, run
-  `py scripts/check-changed.py origin/main --qt-dir <Qt kit>`. It runs
-  clang-format and clang-tidy on the sources changed since `origin/main`.
+  `py scripts/check-changed.py origin/main --qt-dir <Qt kit>`. It runs the
+  Static analysis CI checks locally: source text, `llms-full.txt` against
+  `docs/guide/`, clang-format, and clang-tidy (repository `.clang-tidy`) on the
+  sources changed since `origin/main`.
 
 ## Language & Git
 

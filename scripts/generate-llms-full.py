@@ -8,6 +8,7 @@
 #
 # Usage:
 #   python scripts/generate-llms-full.py
+#   python scripts/generate-llms-full.py --check   (fail if llms-full.txt is stale)
 #
 # Output:
 #   llms-full.txt in the repository root (or build/site/llms-full.txt when
@@ -103,6 +104,11 @@ def main() -> None:
         default=REPO_ROOT / "llms-full.txt",
         help="Output file path (default: repo root llms-full.txt)",
     )
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="Fail instead of writing when the output file is not up to date",
+    )
     args = parser.parse_args()
 
     parts: list[str] = []
@@ -129,8 +135,17 @@ def main() -> None:
         parts.append(f"\n---\n\n<!-- source: docs/guide/{rel} -->\n\n{content}\n")
 
     output = "\n".join(parts)
+    if args.check:
+        current = args.output.read_text(encoding="utf-8") if args.output.exists() else None
+        if current != output:
+            print(f"{args.output} is out of date; run python scripts/generate-llms-full.py")
+            raise SystemExit(1)
+        print(f"{args.output} is up to date")
+        return
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(output, encoding="utf-8")
+    # LF on every platform, matching .gitattributes.
+    with args.output.open("w", encoding="utf-8", newline="\n") as file:
+        file.write(output)
     print(f"Generated {args.output} ({len(output):,} bytes)")
 
 
