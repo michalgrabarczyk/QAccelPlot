@@ -163,14 +163,19 @@ bool fuzzyEqual(const qreal actual, const qreal expected)
     return std::abs(actual - expected) <= kTolerance * std::max(1.0, std::abs(expected));
 }
 
-/// Returns the bounding box of the pure red pixels in \a image, the ink of a red title.
+/// How much redder than green and blue a pixel must be to count as title ink: red at half coverage or more over
+/// any gray, which excludes the colored fringes of antialiased black text.
+constexpr auto kMinRedTint = 128;
+
+/// Returns the bounding box of the red-tinted pixels in \a image, the ink of a red title over the black background
+/// or the gray strip.
 QRect redInk(const QImage& image)
 {
     auto bounds = QRect{};
     for (auto y = 0; y < image.height(); ++y) {
         for (auto x = 0; x < image.width(); ++x) {
             const auto color = image.pixelColor(x, y);
-            if (color.red() > 0 && color.green() == 0 && color.blue() == 0) {
+            if (color.red() - color.green() >= kMinRedTint && color.green() == color.blue()) {
                 bounds |= QRect{x, y, 1, 1};
             }
         }
@@ -222,7 +227,7 @@ struct Scene {
     }
 };
 
-/// A scene whose only pure red pixels are the title's, so its ink can be found.
+/// A scene whose only red-tinted pixels are the title's, so its ink can be found.
 struct TitleScene : Scene {
     TitleScene(const Qt::Orientation orientation, const QSize& size)
         : Scene{orientation, size}
