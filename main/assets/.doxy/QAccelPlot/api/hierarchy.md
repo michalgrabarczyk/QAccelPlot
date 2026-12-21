@@ -12,6 +12,7 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
 * **class** [**QAccelPlot::DataTransition::Run**](classQAccelPlot_1_1DataTransition_1_1Run.md) _One animation of a transition on one series._ 
 * **class** [**QAccelPlot::GradientTexture**](classQAccelPlot_1_1GradientTexture.md) _Cached one-dimensional texture used by gradient materials._ 
 * **class** [**QAccelPlot::Histogram**](classQAccelPlot_1_1Histogram.md) _Samples counted into bins, convertible to_ `BarSeries` _data._
+* **class** [**QAccelPlot::Internal::CategoryColorTexture**](classQAccelPlot_1_1Internal_1_1CategoryColorTexture.md) _Lookup texture of the fill and border color of each category slot, see_ `CategoryTable::slot()` _._
 * **class** [**QAccelPlot::Internal::CategoryTable**](classQAccelPlot_1_1Internal_1_1CategoryTable.md) _A snapshot of the categories of a series, looked up by value or name._ 
 * **class** [**QAccelPlot::Internal::CellValues**](classQAccelPlot_1_1Internal_1_1CellValues.md) _Cell values stored as floats or as doubles._ 
 * **class** [**QAccelPlot::Internal::EffectiveLimits**](classQAccelPlot_1_1Internal_1_1EffectiveLimits.md) _The limits of an axis as they act on its viewport range, resolved once from the bounds, the smallest span, and the scale._ 
@@ -65,7 +66,8 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
 * **struct** [**QAccelPlot::InspectionSummary**](structQAccelPlot_1_1InspectionSummary.md) _Data-point-weighted Y statistics over the valid data points inside a region._ 
 * **struct** [**QAccelPlot::Internal::AspectLockGroup**](structQAccelPlot_1_1Internal_1_1AspectLockGroup.md) _An anchor axis and the perpendicular axes locked to it._ 
 * **struct** [**QAccelPlot::Internal::AxisLabelLayoutParams**](structQAccelPlot_1_1Internal_1_1AxisLabelLayoutParams.md) _Inputs that place an axis label relative to the axis baseline._ 
-* **struct** [**QAccelPlot::Internal::CategoryTable::Entry**](structQAccelPlot_1_1Internal_1_1CategoryTable_1_1Entry.md) _One category: the value data points carry, an optional name, and an optional color._ 
+* **struct** [**QAccelPlot::Internal::CategoryColorTexture::SlotColors**](structQAccelPlot_1_1Internal_1_1CategoryColorTexture_1_1SlotColors.md) _Fill and border color of one slot._ 
+* **struct** [**QAccelPlot::Internal::CategoryTable::Entry**](structQAccelPlot_1_1Internal_1_1CategoryTable_1_1Entry.md) _One category: the value data points carry, an optional name, and optional colors._ 
 * **struct** [**QAccelPlot::Internal::ColormapExtremeSettings**](structQAccelPlot_1_1Internal_1_1ColormapExtremeSettings.md) _The colors a colormap gives besides its ramp and their thresholds, as a material keeps them._ 
 * **struct** [**QAccelPlot::Internal::ColormapExtremeUniforms**](structQAccelPlot_1_1Internal_1_1ColormapExtremeUniforms.md) _The std140 uniform members that colormap\_extremes.glsl reads, at a 16-byte aligned offset._ 
 * **struct** [**QAccelPlot::Internal::DataTextureUploadTotals**](structQAccelPlot_1_1Internal_1_1DataTextureUploadTotals.md) _How many data textures were uploaded since the last reset, and how many bytes they held._ 
@@ -159,8 +161,11 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
     * **class** [**QAccelPlot::AxisLimits**](classQAccelPlot_1_1AxisLimits.md) [_**Range**_](structQAccelPlot_1_1Range.md) _an axis' viewport range must stay inside, grouped as the_[_**Axis**_](classQAccelPlot_1_1Axis.md) __`limits` _property, e.g._`limits.lowerBound: 0` _._
     * **class** [**QAccelPlot::AxisTicker**](classQAccelPlot_1_1AxisTicker.md) _Controls the visual appearance of ticks, sub-ticks, and tick labels on an_ `Axis` _._
     * **class** [**QAccelPlot::BandEdges**](classQAccelPlot_1_1BandEdges.md) _Controls the lines a_ `BandSeries` _draws along its lower and upper edges._
-    * **class** [**QAccelPlot::Border**](classQAccelPlot_1_1Border.md) _Outline color and width, exposed as a_ `border` _grouped property, for example_`border.width: 1` _._
-    * **class** [**QAccelPlot::Category**](classQAccelPlot_1_1Category.md) _One category of a_ `BarSeries` _or_`RectangleSeries :` _a value, a name, and a fill color._
+    * **class** [**QAccelPlot::Border**](classQAccelPlot_1_1Border.md) _Outline color and width, exposed as a_ `border` _grouped property, for example_`border.width: 1` _._    
+        * **class** [**QAccelPlot::BarBorder**](classQAccelPlot_1_1BarBorder.md) _The_ `border` _grouped property of_`BarSeries :` _outline color, width, and which bar edges it strokes._
+    * **class** [**QAccelPlot::Border**](classQAccelPlot_1_1Border.md) _Outline color and width, exposed as a_ `border` _grouped property, for example_`border.width: 1` _._    
+        * **class** [**QAccelPlot::BarBorder**](classQAccelPlot_1_1BarBorder.md) _The_ `border` _grouped property of_`BarSeries :` _outline color, width, and which bar edges it strokes._
+    * **class** [**QAccelPlot::Category**](classQAccelPlot_1_1Category.md) _One category of a_ `BarSeries` _or_`RectangleSeries :` _a value, a name, a fill color, and a border color._
     * **class** [**QAccelPlot::ColorPalette**](classQAccelPlot_1_1ColorPalette.md) _A named set of theme colors shared by QML (via the_ `Colors` _singleton) and C++ defaults._
     * **class** [**QAccelPlot::Colormap**](classQAccelPlot_1_1Colormap.md) _Maps data values to colors: a color ramp plus the rule that places a value on it._ 
     * **class** [**QAccelPlot::ColormapExtremes**](classQAccelPlot_1_1ColormapExtremes.md) [_**Colors**_](classQAccelPlot_1_1Colors.md) _that override a colormap's ramp, and the thresholds that select them, grouped as the_[_**Colormap**_](classQAccelPlot_1_1Colormap.md) __`extremes` _property, e.g._`extremes {  overColor : "red"; overThreshold : 17; underColor : "blue"; invalidColor : "gray" }` _._

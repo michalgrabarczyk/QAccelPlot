@@ -72,6 +72,7 @@ flowchart TB
 |  float | [**antialiasing**](#variable-antialiasing)   = `{0.0f}`<br>_1.0 to smooth the rectangle and outline edges._  |
 |  QColor | [**borderColor**](#variable-bordercolor)   = `{Qt::black}`<br>_Outline color._  |
 |  float | [**borderWidth**](#variable-borderwidth)   = `{0.0f}`<br>_Outline width in pixels, drawn inside each rectangle._  |
+|  [**Internal::CategoryColorTexture**](classQAccelPlot_1_1Internal_1_1CategoryColorTexture.md) | [**categoryColors**](#variable-categorycolors)  <br>_Fill and border color of each category slot, sampled at binding 2 (binding 3 in_ `BarMaterial` _)._ |
 |  QColor | [**hoverColor**](#variable-hovercolor)   = `{Qt::transparent}`<br>_Fill color of the highlighted rectangle._  |
 |  float | [**hoveredIndex**](#variable-hoveredindex)   = `{-1.0f}`<br>_Index of the highlighted rectangle, or -1 for none._  |
 |  QVector2D | [**minimumSize**](#variable-minimumsize)   = `{0.0f, 0.0f}`<br>_Minimum drawn rectangle width and height in pixels._  |
@@ -147,6 +148,11 @@ See [QAccelPlot::DataTextureMaterial](classQAccelPlot_1_1DataTextureMaterial.md)
 |   | [**~DataTextureMaterial**](classQAccelPlot_1_1DataTextureMaterial.md#function-datatexturematerial) () override<br> |
 
 
+## Public Static Functions
+
+| Type | Name |
+| ---: | :--- |
+|  const QSGGeometry::AttributeSet & | [**attributeSet**](#function-attributeset) () <br>_Returns the vertex attribute set:_ `{float` _id, float corner, float categorySlot} (12 bytes)._ |
 
 
 ## Public Static Functions inherited from QAccelPlot::DataTextureMaterial
@@ -155,7 +161,6 @@ See [QAccelPlot::DataTextureMaterial](classQAccelPlot_1_1DataTextureMaterial.md)
 
 | Type | Name |
 | ---: | :--- |
-|  const QSGGeometry::AttributeSet & | [**attributeSet**](classQAccelPlot_1_1DataTextureMaterial.md#function-attributeset) () <br>_Returns the shared vertex attribute set:_ `{float` _id, float param, uchar4 color} (12 bytes)._ |
 |  void | [**commitTexture**](classQAccelPlot_1_1DataTextureMaterial.md#function-committexture) (QSGMaterialShader::RenderState & state, int binding, QSGTexture \*\* texture, const [**DataTexture**](classQAccelPlot_1_1DataTexture.md) \* data) <br>_Commits the texture of_ _data_ _to sampler__binding_ _(call from_`updateSampledImage` _). Does nothing before an upload._ |
 |  const QSGGeometry::AttributeSet & | [**vertexIndexAttributeSet**](classQAccelPlot_1_1DataTextureMaterial.md#function-vertexindexattributeset) () <br>_Returns the attribute set of marker quads: one ignored_ `uchar4` _placeholder (4 bytes)._ |
 |  bool | [**writeCommonUniforms**](classQAccelPlot_1_1DataTextureMaterial.md#function-writecommonuniforms) (char \* buf, int bufSize, const QMatrix4x4 & matrix, const [**DataTextureMaterial**](classQAccelPlot_1_1DataTextureMaterial.md#function-datatexturematerial) \* mat) <br>_Writes the shared UBO prefix (transform + color + domain + flags) into_ _buf_ _._ |
@@ -272,6 +277,21 @@ float QAccelPlot::RectMaterial::borderWidth;
 
 
 
+### variable categoryColors {#variable-categorycolors}
+
+_Fill and border color of each category slot, sampled at binding 2 (binding 3 in_ `BarMaterial` _)._
+```C++
+Internal::CategoryColorTexture QAccelPlot::RectMaterial::categoryColors;
+```
+
+
+
+
+<hr>
+
+
+
+
 ### variable hoverColor {#variable-hovercolor}
 
 _Fill color of the highlighted rectangle._ 
@@ -375,6 +395,27 @@ QSGMaterialType * QAccelPlot::RectMaterial::type () override const
 
 
 
+
+<hr>
+## Public Static Functions Documentation
+
+
+
+
+
+### function attributeSet {#function-attributeset}
+
+_Returns the vertex attribute set:_ `{float` _id, float corner, float categorySlot} (12 bytes)._
+```C++
+static const QSGGeometry::AttributeSet & QAccelPlot::RectMaterial::attributeSet () 
+```
+
+
+
+Where `useVertexColor` is set, a rectangle with a nonzero category slot takes its colors from `categoryColors`; otherwise `color` and `borderColor` apply. 
+
+
+        
 
 <hr>
 ## Protected Functions Documentation

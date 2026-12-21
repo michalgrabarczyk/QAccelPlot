@@ -61,6 +61,7 @@ flowchart TB
 | Type | Name |
 | ---: | :--- |
 | enum  | [**ColorSource**](#enum-colorsource)  <br>_The part of a bar that the_ `colormap` _maps to its color._ |
+| enum  | [**Edge**](#enum-edge)  <br>_An edge of a bar that_ `border.edges` _can stroke, named relative to the bar._ |
 
 
 
@@ -111,7 +112,7 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 | property qreal | [**barOffset**](classQAccelPlot_1_1BarSeries.md#property-baroffset-12)  <br>_Shift of every bar along the position axis in data units, e.g. for grouped bars. Default: 0._  |
 | property qreal | [**barWidth**](classQAccelPlot_1_1BarSeries.md#property-barwidth-12)  <br>_Bar width in position-axis data units. Default: 0.8. Clamped to at least 0._  |
 | property qreal | [**baselineValue**](classQAccelPlot_1_1BarSeries.md#property-baselinevalue-12)  <br>_Value the bars start from. Default: 0._  |
-| property [**Border**](classQAccelPlot_1_1Border.md) \* | [**border**](classQAccelPlot_1_1BarSeries.md#property-border-12)  <br>_Outline inside each bar's edges, e.g._ `border.width: 1` _. Default: black, width 0._ |
+| property [**BarBorder**](classQAccelPlot_1_1BarBorder.md) \* | [**border**](classQAccelPlot_1_1BarSeries.md#property-border-12)  <br>_Outline inside each bar's edges, e.g._ `border.width: 1` _. Default: black, width 0, all edges._ |
 | property QQmlListProperty&lt; [**Category**](classQAccelPlot_1_1Category.md) &gt; | [**categories**](classQAccelPlot_1_1BarSeries.md#property-categories-12)  <br>_The bars' categories. Default: empty._  |
 | property QColor | [**color**](classQAccelPlot_1_1BarSeries.md#property-color-12)  <br>_Fill color of bars without a category color. Default:_ `Colors.dark.seriesPrimary` _._ |
 | property [**ColorSource**](classQAccelPlot_1_1BarSeries.md#enum-colorsource) | [**colorSource**](classQAccelPlot_1_1BarSeries.md#property-colorsource-12)  <br>_What the_ `colormap` _maps to a bar's color. Default:_`Value` _._ |
@@ -219,13 +220,13 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 
 | Type | Name |
 | ---: | :--- |
-|   | [**BarSeries**](#function-barseries) (QQuickItem \* parent=nullptr) <br>_Constructs a_ [_**BarSeries**_](classQAccelPlot_1_1BarSeries.md) _with the given__parent_ _._ |
+|   | [**BarSeries**](#function-barseries) (QQuickItem \* parent=nullptr) <br>_A combination of_ `Edge` _values._ |
 |  Q\_INVOKABLE QVariantMap | [**barAt**](#function-barat) (int index) const<br>_Returns bar_ _index_ _as an object with_`position` _and_`value` _, or_`from` _,_`to` _, and_`value` _for a ranged bar._ |
 |  Q\_INVOKABLE int | [**barIndexAt**](#function-barindexat) (const QPointF & position) const<br>_Returns the index of the topmost bar under item position_ _position_ _, or -1._ |
 |  qreal | [**barOffset**](#function-baroffset-22) () const<br>_Returns the shift of every bar along the position axis in data units._  |
 |  qreal | [**barWidth**](#function-barwidth-22) () const<br>_Returns the bar width in position-axis data units._  |
 |  qreal | [**baselineValue**](#function-baselinevalue-22) () const<br>_Returns the value the bars start from._  |
-|  [**Border**](classQAccelPlot_1_1Border.md) \* | [**border**](#function-border-22) () const<br>_Returns the grouped outline settings. The object is owned by the series._  |
+|  [**BarBorder**](classQAccelPlot_1_1BarBorder.md) \* | [**border**](#function-border-22) () const<br>_Returns the grouped outline settings. The object is owned by the series._  |
 |  QQmlListProperty&lt; [**Category**](classQAccelPlot_1_1Category.md) &gt; | [**categories**](#function-categories-22) () <br>_Returns the categories as a QML list._  |
 | virtual Q\_INVOKABLE void | [**clearData**](#function-cleardata) () override<br>_Removes all bars._  |
 |  QColor | [**color**](#function-color-22) () const<br>_Returns the bar fill color._  |
@@ -587,6 +588,26 @@ enum QAccelPlot::BarSeries::ColorSource {
 
 
 <hr>
+
+
+
+
+### enum Edge {#enum-edge}
+
+_An edge of a bar that_ `border.edges` _can stroke, named relative to the bar._
+```C++
+enum QAccelPlot::BarSeries::Edge {
+    ValueEdge = 0x1,
+    BaseEdge = 0x2,
+    Sides = 0x4,
+    AllEdges = ValueEdge | BaseEdge | Sides
+};
+```
+
+
+
+
+<hr>
 ## Public Properties Documentation
 
 
@@ -644,14 +665,14 @@ qreal QAccelPlot::BarSeries::baselineValue;
 
 ### property border {#property-border-12}
 
-_Outline inside each bar's edges, e.g._ `border.width: 1` _. Default: black, width 0._
+_Outline inside each bar's edges, e.g._ `border.width: 1` _. Default: black, width 0, all edges._
 ```C++
-Border* QAccelPlot::BarSeries::border;
+BarBorder* QAccelPlot::BarSeries::border;
 ```
 
 
 
-On bars too small for two outlines, the outline narrows so at least 1 px of fill stays visible. 
+`border.edges` picks the edges it strokes, such as only the value end with `border.edges:  BarSeries.ValueEdge`. `BarBorder` describes the edges and how the outline fits small bars. 
 
 
         
@@ -1020,7 +1041,7 @@ void QAccelPlot::BarSeries::updateTransitionChanged;
 
 ### function BarSeries {#function-barseries}
 
-_Constructs a_ [_**BarSeries**_](classQAccelPlot_1_1BarSeries.md) _with the given__parent_ _._
+_A combination of_ `Edge` _values._
 ```C++
 explicit QAccelPlot::BarSeries::BarSeries (
     QQuickItem * parent=nullptr
@@ -1029,6 +1050,10 @@ explicit QAccelPlot::BarSeries::BarSeries (
 
 
 
+Constructs a [**BarSeries**](classQAccelPlot_1_1BarSeries.md) with the given _parent_. 
+
+
+        
 
 <hr>
 
@@ -1122,11 +1147,15 @@ qreal QAccelPlot::BarSeries::baselineValue () const
 
 _Returns the grouped outline settings. The object is owned by the series._ 
 ```C++
-Border * QAccelPlot::BarSeries::border () const
+BarBorder * QAccelPlot::BarSeries::border () const
 ```
 
 
 
+Include `QAccelPlot/series/BarBorder.hpp` to use it from C++. 
+
+
+        
 
 <hr>
 

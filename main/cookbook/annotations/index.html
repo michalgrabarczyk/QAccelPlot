@@ -1730,9 +1730,10 @@ rectangle bounds. An omitted or infinite edge reaches the plot edge, so
 <a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="p">}</span>
 </code></pre></div>
 <ul>
-<li>Each <code>Category</code> has an integer <code>value</code> and an optional <code>name</code> and <code>color</code>.
-  Values need not be consecutive, so they can be C++ enum values. Edits to a
-  <code>Category</code>, such as a theme color, apply at once.</li>
+<li>Each <code>Category</code> has an integer <code>value</code> and an optional <code>name</code>, <code>color</code>, and
+  <code>borderColor</code>, which replaces <code>border.color</code>. Values need not be
+  consecutive, so they can be C++ enum values. Edits to a <code>Category</code>, such as
+  a theme color, apply at once.</li>
 <li>In QML data, <code>category</code> is a <code>value</code> or a <code>name</code>. Names resolve when the data
   is set; an unknown name or a non-whole number is ignored with a warning.</li>
 <li>Rectangles without a category, or whose category has no color or is not

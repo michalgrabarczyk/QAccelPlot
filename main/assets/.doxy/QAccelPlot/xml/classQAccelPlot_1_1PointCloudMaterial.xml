@@ -416,7 +416,6 @@
     <listofallmembers>
       <member refid="classQAccelPlot_1_1PointCloudMaterial_1a6ef92452410570cdcb7dfcdfb25ccc34" prot="public" virt="non-virtual"><scope>QAccelPlot::PointCloudMaterial</scope><name>antialiasingEnabled</name></member>
       <member refid="classQAccelPlot_1_1PointCloudMaterial_1a664f8c63a2491241e09ecc07c8661e64" prot="public" virt="non-virtual"><scope>QAccelPlot::PointCloudMaterial</scope><name>antialiasingFeather</name></member>
-      <member refid="classQAccelPlot_1_1DataTextureMaterial_1ac078fe555ea028d1a7aa0d2b3d5d4a25" prot="public" virt="non-virtual"><scope>QAccelPlot::PointCloudMaterial</scope><name>attributeSet</name></member>
       <member refid="classQAccelPlot_1_1DataTextureMaterial_1a121c04af7cb73165e87449c986e03d83" prot="public" virt="non-virtual"><scope>QAccelPlot::PointCloudMaterial</scope><name>color</name></member>
       <member refid="classQAccelPlot_1_1PointCloudMaterial_1a056cfad85f4560b7323f0cc1d0649379" prot="public" virt="non-virtual"><scope>QAccelPlot::PointCloudMaterial</scope><name>colorMap</name></member>
       <member refid="classQAccelPlot_1_1DataTextureMaterial_1ab9ea2c6bb472ce5d1f3ed968c4dfb68f" prot="public" virt="non-virtual"><scope>QAccelPlot::PointCloudMaterial</scope><name>commitTexture</name></member>

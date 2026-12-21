@@ -42,8 +42,6 @@ public:
 
     static void commitTexture(QSGMaterialShader::RenderState& state, int binding, QSGTexture** texture, const DataTexture* data);
 
-    static const QSGGeometry::AttributeSet& attributeSet();
-
     static const QSGGeometry::AttributeSet& vertexIndexAttributeSet();
 
     QSGTexture* sampledTexture() const;

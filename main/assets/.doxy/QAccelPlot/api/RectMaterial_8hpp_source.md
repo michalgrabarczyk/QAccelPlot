@@ -15,6 +15,9 @@
 #pragma once
 
 #include "QAccelPlot/materials/DataTextureMaterial.hpp"
+#include "QAccelPlot/materials/internal/CategoryColorTexture.hpp"
+
+#include <QSGGeometry>
 
 namespace QAccelPlot {
 
@@ -25,6 +28,8 @@ public:
     QSGMaterialType* type() const override;
     QSGMaterialShader* createShader(QSGRendererInterface::RenderMode) const override;
 
+    static const QSGGeometry::AttributeSet& attributeSet();
+
     float rectCount{0.0f};              
     QVector2D minimumSize{0.0f, 0.0f};  
     float borderWidth{0.0f};            
@@ -32,6 +37,7 @@ public:
     QColor hoverColor{Qt::transparent}; 
     float hoveredIndex{-1.0f};          
     float antialiasing{0.0f};           
+    Internal::CategoryColorTexture categoryColors;
 
 protected:
     int compareExtra(const QSGMaterial* other) const override;

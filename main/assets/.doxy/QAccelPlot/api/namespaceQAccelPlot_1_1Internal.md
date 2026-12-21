@@ -45,6 +45,7 @@
 | ---: | :--- |
 | struct | [**AspectLockGroup**](structQAccelPlot_1_1Internal_1_1AspectLockGroup.md) <br>_An anchor axis and the perpendicular axes locked to it._  |
 | struct | [**AxisLabelLayoutParams**](structQAccelPlot_1_1Internal_1_1AxisLabelLayoutParams.md) <br>_Inputs that place an axis label relative to the axis baseline._  |
+| class | [**CategoryColorTexture**](classQAccelPlot_1_1Internal_1_1CategoryColorTexture.md) <br>_Lookup texture of the fill and border color of each category slot, see_ `CategoryTable::slot()` _._ |
 | class | [**CategoryList**](classQAccelPlot_1_1Internal_1_1CategoryList.md) <br>_The_ `categories` _list of a series: the_`Category` _objects and a lookup table that follows their edits._ |
 | class | [**CategoryTable**](classQAccelPlot_1_1Internal_1_1CategoryTable.md) <br>_A snapshot of the categories of a series, looked up by value or name._  |
 | class | [**CellValues**](classQAccelPlot_1_1Internal_1_1CellValues.md) <br>_Cell values stored as floats or as doubles._  |
@@ -159,6 +160,7 @@
 |  QList&lt; [**AspectLockGroup**](structQAccelPlot_1_1Internal_1_1AspectLockGroup.md) &gt; | [**aspectLockGroups**](#function-aspectlockgroups) (const QList&lt; [**Axis**](classQAccelPlot_1_1Axis.md) \* &gt; & attached) <br>_Returns the locked groups formed by the active links among the axes_ _attached_ _to one plot._ |
 |  bool | [**assignNonNegative**](#function-assignnonnegative) (qreal & member, qreal requested) <br>_Stores_ _requested_ _, clamped to 0 or more, in__member_ _and returns_`true` _when that changes it._ |
 |  QPointF | [**axisLabelCenter**](#function-axislabelcenter) (const [**AxisLabelLayoutParams**](structQAccelPlot_1_1Internal_1_1AxisLabelLayoutParams.md) & params) <br>_Returns the center of the axis label described by_ _params_ _, in item coordinates._ |
+|  std::vector&lt; [**CategoryColorTexture::SlotColors**](structQAccelPlot_1_1Internal_1_1CategoryColorTexture_1_1SlotColors.md) &gt; | [**categorySlotColors**](#function-categoryslotcolors) (const [**CategoryTable**](classQAccelPlot_1_1Internal_1_1CategoryTable.md) & table, const QColor & seriesFill, const QColor & seriesBorder) <br>_Returns the colors of every slot of_ _table_ _, see_`CategoryTable::slot()` _: slot 0 in__seriesFill_ _and__seriesBorder_ _, and each category in its colors, falling back to the series colors where it sets none._ |
 |  qreal | [**clampAntialiasingFeather**](#function-clampantialiasingfeather) (qreal feather) <br>_Returns_ _feather_ _clamped to the [0, 10] pixel range of the series'_`antialiasingFeather` _properties._ |
 |  [**ColormapExtremeSettings**](structQAccelPlot_1_1Internal_1_1ColormapExtremeSettings.md) | [**colormapExtremeSettings**](#function-colormapextremesettings) (const [**Colormap**](classQAccelPlot_1_1Colormap.md) \* colormap, double origin=0.0) <br>_Returns the extreme settings of_ _colormap_ _, with its thresholds less__origin_ _, or unset settings when__colormap_ _is null._ |
 |  [**ColormapExtremeUniforms**](structQAccelPlot_1_1Internal_1_1ColormapExtremeUniforms.md) | [**colormapExtremeUniforms**](#function-colormapextremeuniforms) (const [**ColormapExtremeSettings**](structQAccelPlot_1_1Internal_1_1ColormapExtremeSettings.md) & settings) <br>_Returns the uniforms that draw color values by_ _settings_ _._ |
@@ -649,6 +651,25 @@ The rotated text box is kept flush with the axis ends: at fraction 0 or 1 its ed
 
 
         
+
+<hr>
+
+
+
+
+### function categorySlotColors {#function-categoryslotcolors}
+
+_Returns the colors of every slot of_ _table_ _, see_`CategoryTable::slot()` _: slot 0 in__seriesFill_ _and__seriesBorder_ _, and each category in its colors, falling back to the series colors where it sets none._
+```C++
+std::vector< CategoryColorTexture::SlotColors > QAccelPlot::Internal::categorySlotColors (
+    const CategoryTable & table,
+    const QColor & seriesFill,
+    const QColor & seriesBorder
+) 
+```
+
+
+
 
 <hr>
 

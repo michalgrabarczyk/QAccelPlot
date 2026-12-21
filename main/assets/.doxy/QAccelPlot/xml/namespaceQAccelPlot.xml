@@ -91,6 +91,7 @@
     <innerclass refid="structQAccelPlot_1_1DashedLineVertex" prot="public">QAccelPlot::DashedLineVertex</innerclass>
     <innerclass refid="classQAccelPlot_1_1BandEdges" prot="public">QAccelPlot::BandEdges</innerclass>
     <innerclass refid="classQAccelPlot_1_1BandSeries" prot="public">QAccelPlot::BandSeries</innerclass>
+    <innerclass refid="classQAccelPlot_1_1BarBorder" prot="public">QAccelPlot::BarBorder</innerclass>
     <innerclass refid="classQAccelPlot_1_1BarSeries" prot="public">QAccelPlot::BarSeries</innerclass>
     <innerclass refid="classQAccelPlot_1_1CandlestickSeries" prot="public">QAccelPlot::CandlestickSeries</innerclass>
     <innerclass refid="classQAccelPlot_1_1Category" prot="public">QAccelPlot::Category</innerclass>

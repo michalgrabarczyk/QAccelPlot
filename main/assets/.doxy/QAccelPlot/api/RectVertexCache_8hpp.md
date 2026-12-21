@@ -17,7 +17,7 @@
 
 
 
-* `#include <QColor>`
+* `#include "QAccelPlot/materials/internal/CategoryColorTexture.hpp"`
 * `#include <functional>`
 * `#include <vector>`
 

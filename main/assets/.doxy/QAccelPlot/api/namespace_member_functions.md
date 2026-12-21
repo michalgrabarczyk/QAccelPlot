@@ -21,6 +21,7 @@
 ## c
 
 * **collect** ([**QAccelPlot::Internal::InspectionScan**](namespaceQAccelPlot_1_1Internal_1_1InspectionScan.md))
+* **categorySlotColors** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **clampAntialiasingFeather** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **colormapExtremeSettings** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **colormapExtremeUniforms** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))

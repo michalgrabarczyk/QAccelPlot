@@ -14,7 +14,6 @@
 //
 #pragma once
 
-#include "QAccelPlot/Border.hpp"
 #include "QAccelPlot/series/Category.hpp"
 #include "QAccelPlot/series/ColormappedSeries.hpp"
 #include "QAccelPlot/series/SpatialGrid.hpp"
@@ -41,10 +40,12 @@ class CategoryList;
 class RectVertexCache;
 }
 class BarMaterial;
+class BarBorder;
 
 class BarSeries : public ColormappedSeries {
     Q_OBJECT
     QML_NAMED_ELEMENT(BarSeries)
+    Q_MOC_INCLUDE("QAccelPlot/series/BarBorder.hpp")
 
     
     Q_PROPERTY(Qt::Orientation orientation READ orientation WRITE setOrientation NOTIFY orientationChanged)
@@ -55,7 +56,7 @@ class BarSeries : public ColormappedSeries {
     Q_PROPERTY(QColor color READ color WRITE setColor NOTIFY colorChanged)
     Q_PROPERTY(QQmlListProperty<Category> categories READ categories NOTIFY categoriesChanged)
     Q_PROPERTY(ColorSource colorSource READ colorSource WRITE setColorSource NOTIFY colorSourceChanged)
-    Q_PROPERTY(Border* border READ border CONSTANT)
+    Q_PROPERTY(BarBorder* border READ border CONSTANT)
     Q_PROPERTY(QColor hoverColor READ hoverColor WRITE setHoverColor RESET resetHoverColor NOTIFY hoverColorChanged)
     Q_PROPERTY(EnterExitTransition* enterTransition READ enterTransition WRITE setEnterTransition NOTIFY enterTransitionChanged)
     Q_PROPERTY(DataTransition* updateTransition READ updateTransition WRITE setUpdateTransition NOTIFY updateTransitionChanged)
@@ -68,6 +69,16 @@ public:
         Position 
     };
     Q_ENUM(ColorSource)
+
+    
+    enum class Edge {
+        ValueEdge = 0x1,                         
+        BaseEdge = 0x2,                          
+        Sides = 0x4,                             
+        AllEdges = ValueEdge | BaseEdge | Sides, 
+    };
+    Q_DECLARE_FLAGS(Edges, Edge)
+    Q_FLAG(Edges)
 
     
     explicit BarSeries(QQuickItem* parent = nullptr);
@@ -97,7 +108,7 @@ public:
     ColorSource colorSource() const;
     void setColorSource(ColorSource source);
 
-    Border* border() const;
+    BarBorder* border() const;
 
     QColor hoverColor() const;
     void setHoverColor(const QColor& color);
@@ -251,7 +262,6 @@ private:
     // Returns bar \a index as data-space edges (x1, y1, x2, y2), all NaN when the bar is not drawn.
     std::array<double, 4> barRect(int index) const;
     bool hasCategories() const;
-    QColor barColor(int index) const;
     // Tests bar \a index against item position \a position in pixels, widened like the shader draws it.
     bool containsInPixels(int index, const QPointF& position) const;
     void setHoveredIndex(int index);
@@ -276,7 +286,7 @@ private:
     QColor color_;
     std::unique_ptr<Internal::CategoryList> categories_;
     ColorSource colorSource_{ColorSource::Value};
-    Border* border_{new Border{Qt::black, 0.0, this}};
+    BarBorder* border_;
     QColor hoverColor_;
     int hoveredIndex_{-1};
     std::unique_ptr<TransitionRunner> transition_;
@@ -298,6 +308,8 @@ private:
     mutable SpatialGrid spatialGrid_;
     mutable bool spatialGridValid_{false};
 };
+
+Q_DECLARE_OPERATORS_FOR_FLAGS(BarSeries::Edges)
 
 } // namespace QAccelPlot
 ```

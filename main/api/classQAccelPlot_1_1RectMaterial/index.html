@@ -1531,6 +1531,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#public-static-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Public Static Functions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#public-static-functions-inherited-from-qaccelplotdatatexturematerial" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1602,6 +1613,17 @@
     <span class="md-ellipsis">
       
         variable borderWidth
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#variable-categorycolors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable categoryColors
       
     </span>
   </a>
@@ -1708,6 +1730,34 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#public-static-functions-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Public Static Functions Documentation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Public Static Functions Documentation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#function-attributeset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function attributeSet
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#protected-functions-documentation" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1795,6 +1845,10 @@
 <tr>
 <td style="text-align: right;">float</td>
 <td style="text-align: left;"><a href="#variable-borderwidth"><strong>borderWidth</strong></a>   = <code>{0.0f}</code><br><em>Outline width in pixels, drawn inside each rectangle.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="../classQAccelPlot_1_1Internal_1_1CategoryColorTexture/"><strong>Internal::CategoryColorTexture</strong></a></td>
+<td style="text-align: left;"><a href="#variable-categorycolors"><strong>categoryColors</strong></a>  <br><em>Fill and border color of each category slot, sampled at binding 2 (binding 3 in</em> <code>BarMaterial</code> <em>).</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">QColor</td>
@@ -1925,8 +1979,7 @@
 </tr>
 </tbody>
 </table>
-<h2 id="public-static-functions-inherited-from-qaccelplotdatatexturematerial">Public Static Functions inherited from QAccelPlot::DataTextureMaterial<a class="headerlink" href="#public-static-functions-inherited-from-qaccelplotdatatexturematerial" title="Permanent link">&para;</a></h2>
-<p>See <a href="../classQAccelPlot_1_1DataTextureMaterial/">QAccelPlot::DataTextureMaterial</a></p>
+<h2 id="public-static-functions">Public Static Functions<a class="headerlink" href="#public-static-functions" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -1937,8 +1990,20 @@
 <tbody>
 <tr>
 <td style="text-align: right;">const QSGGeometry::AttributeSet &amp;</td>
-<td style="text-align: left;"><a href="../classQAccelPlot_1_1DataTextureMaterial/#function-attributeset"><strong>attributeSet</strong></a> () <br><em>Returns the shared vertex attribute set:</em> <code>{float</code> <em>id, float param, uchar4 color} (12 bytes).</em></td>
+<td style="text-align: left;"><a href="#function-attributeset"><strong>attributeSet</strong></a> () <br><em>Returns the vertex attribute set:</em> <code>{float</code> <em>id, float corner, float categorySlot} (12 bytes).</em></td>
 </tr>
+</tbody>
+</table>
+<h2 id="public-static-functions-inherited-from-qaccelplotdatatexturematerial">Public Static Functions inherited from QAccelPlot::DataTextureMaterial<a class="headerlink" href="#public-static-functions-inherited-from-qaccelplotdatatexturematerial" title="Permanent link">&para;</a></h2>
+<p>See <a href="../classQAccelPlot_1_1DataTextureMaterial/">QAccelPlot::DataTextureMaterial</a></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Type</th>
+<th style="text-align: left;">Name</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td style="text-align: right;">void</td>
 <td style="text-align: left;"><a href="../classQAccelPlot_1_1DataTextureMaterial/#function-committexture"><strong>commitTexture</strong></a> (QSGMaterialShader::RenderState &amp; state, int binding, QSGTexture ** texture, const <a href="../classQAccelPlot_1_1DataTexture/"><strong>DataTexture</strong></a> * data) <br><em>Commits the texture of</em> <em>data</em> <em>to sampler__binding</em> <em>(call from</em><code>updateSampledImage</code> <em>). Does nothing before an upload.</em></td>
@@ -2003,55 +2068,68 @@
 </code></pre></div></p>
 <hr>
 
+<h3 id="variable-categorycolors">variable categoryColors<a class="headerlink" href="#variable-categorycolors" title="Permanent link">&para;</a></h3>
+<p><em>Fill and border color of each category slot, sampled at binding 2 (binding 3 in</em> <code>BarMaterial</code> <em>).</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">Internal</span><span class="o">::</span><span class="n">CategoryColorTexture</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">RectMaterial</span><span class="o">::</span><span class="n">categoryColors</span><span class="p">;</span>
+</code></pre></div></p>
+<hr>
+
 <h3 id="variable-hovercolor">variable hoverColor<a class="headerlink" href="#variable-hovercolor" title="Permanent link">&para;</a></h3>
 <p><em>Fill color of the highlighted rectangle.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">QColor</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">RectMaterial</span><span class="o">::</span><span class="n">hoverColor</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">QColor</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">RectMaterial</span><span class="o">::</span><span class="n">hoverColor</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="variable-hoveredindex">variable hoveredIndex<a class="headerlink" href="#variable-hoveredindex" title="Permanent link">&para;</a></h3>
 <p><em>Index of the highlighted rectangle, or -1 for none.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kt">float</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">RectMaterial</span><span class="o">::</span><span class="n">hoveredIndex</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kt">float</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">RectMaterial</span><span class="o">::</span><span class="n">hoveredIndex</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="variable-minimumsize">variable minimumSize<a class="headerlink" href="#variable-minimumsize" title="Permanent link">&para;</a></h3>
 <p><em>Minimum drawn rectangle width and height in pixels.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">QVector2D</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">RectMaterial</span><span class="o">::</span><span class="n">minimumSize</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">QVector2D</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">RectMaterial</span><span class="o">::</span><span class="n">minimumSize</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="variable-rectcount">variable rectCount<a class="headerlink" href="#variable-rectcount" title="Permanent link">&para;</a></h3>
 <p><em>Number of rectangles in the data texture (used to index the sampler).</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kt">float</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">RectMaterial</span><span class="o">::</span><span class="n">rectCount</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kt">float</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">RectMaterial</span><span class="o">::</span><span class="n">rectCount</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 <h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-rectmaterial">function RectMaterial<a class="headerlink" href="#function-rectmaterial" title="Permanent link">&para;</a></h3>
 <p><em>Constructs a</em> <a href="./"><em><strong>RectMaterial</strong></em></a> <em>with default uniform values.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">RectMaterial</span><span class="o">::</span><span class="n">RectMaterial</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">RectMaterial</span><span class="o">::</span><span class="n">RectMaterial</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-createshader">function createShader<a class="headerlink" href="#function-createshader" title="Permanent link">&para;</a></h3>
 <p><em>Creates and returns the rectangle shader program.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">QSGMaterialShader</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">RectMaterial</span><span class="o">::</span><span class="n">createShader</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span><span class="n">QSGRendererInterface</span><span class="o">::</span><span class="n">RenderMode</span>
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">QSGMaterialShader</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">RectMaterial</span><span class="o">::</span><span class="n">createShader</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">    </span><span class="n">QSGRendererInterface</span><span class="o">::</span><span class="n">RenderMode</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-type">function type<a class="headerlink" href="#function-type" title="Permanent link">&para;</a></h3>
 <p><em>Returns the unique material type identifier for this class.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">QSGMaterialType</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">RectMaterial</span><span class="o">::</span><span class="n">type</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">QSGMaterialType</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">RectMaterial</span><span class="o">::</span><span class="n">type</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
+<hr>
+<h2 id="public-static-functions-documentation">Public Static Functions Documentation<a class="headerlink" href="#public-static-functions-documentation" title="Permanent link">&para;</a></h2>
+<h3 id="function-attributeset">function attributeSet<a class="headerlink" href="#function-attributeset" title="Permanent link">&para;</a></h3>
+<p><em>Returns the vertex attribute set:</em> <code>{float</code> <em>id, float corner, float categorySlot} (12 bytes).</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">QSGGeometry</span><span class="o">::</span><span class="n">AttributeSet</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">RectMaterial</span><span class="o">::</span><span class="n">attributeSet</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
+</code></pre></div></p>
+<p>Where <code>useVertexColor</code> is set, a rectangle with a nonzero category slot takes its colors from <code>categoryColors</code>; otherwise <code>color</code> and <code>borderColor</code> apply. </p>
 <hr>
 <h2 id="protected-functions-documentation">Protected Functions Documentation<a class="headerlink" href="#protected-functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-compareextra">function compareExtra<a class="headerlink" href="#function-compareextra" title="Permanent link">&para;</a></h3>
 <p><em>Compares the rectangle-specific uniforms after the base-class comparison succeeds.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">RectMaterial</span><span class="o">::</span><span class="n">compareExtra</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QSGMaterial</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">other</span>
-<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">RectMaterial</span><span class="o">::</span><span class="n">compareExtra</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QSGMaterial</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">other</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <p>Implements <a href="../classQAccelPlot_1_1DataTextureMaterial/#function-compareextra"><em>QAccelPlot::DataTextureMaterial::compareExtra</em></a></p>
 <hr>

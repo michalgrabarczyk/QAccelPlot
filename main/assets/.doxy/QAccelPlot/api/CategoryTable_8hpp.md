@@ -54,7 +54,7 @@
 | Type | Name |
 | ---: | :--- |
 | class | [**CategoryTable**](classQAccelPlot_1_1Internal_1_1CategoryTable.md) <br>_A snapshot of the categories of a series, looked up by value or name._  |
-| struct | [**Entry**](structQAccelPlot_1_1Internal_1_1CategoryTable_1_1Entry.md) <br>_One category: the value data points carry, an optional name, and an optional color._  |
+| struct | [**Entry**](structQAccelPlot_1_1Internal_1_1CategoryTable_1_1Entry.md) <br>_One category: the value data points carry, an optional name, and optional colors._  |
 
 
 

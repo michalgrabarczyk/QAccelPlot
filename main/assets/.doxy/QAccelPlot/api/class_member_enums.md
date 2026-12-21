@@ -20,7 +20,7 @@
 
 ## e
 
-* **Edge** ([**QAccelPlot::BandEdgeMaterial**](classQAccelPlot_1_1BandEdgeMaterial.md))
+* **Edge** ([**QAccelPlot::BandEdgeMaterial**](classQAccelPlot_1_1BandEdgeMaterial.md), [**QAccelPlot::BarSeries**](classQAccelPlot_1_1BarSeries.md))
 
 
 ## l

@@ -989,6 +989,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#outline-bars" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Outline bars
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#color-bars-by-value" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1674,6 +1685,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#outline-bars" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Outline bars
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#color-bars-by-value" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1860,7 +1882,8 @@ are ranged. <a href="../histograms/">Histograms</a> are drawn this way.</p>
 <a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="p">}</span>
 </code></pre></div>
 <ul>
-<li>Each <code>Category</code> has an integer <code>value</code> and an optional <code>name</code> and <code>color</code>.</li>
+<li>Each <code>Category</code> has an integer <code>value</code> and an optional <code>name</code>, <code>color</code>, and
+  <a href="#outline-bars"><code>borderColor</code></a>.</li>
 <li>A bar's <code>category</code> is a <code>value</code> or, in QML, a <code>name</code>. Names resolve when the
   data is set; an unknown name or a non-whole number is ignored with a warning.</li>
 <li>Bars without a category, or whose category has no color or is not listed,
@@ -1869,17 +1892,67 @@ are ranged. <a href="../histograms/">Histograms</a> are drawn this way.</p>
   the data.</li>
 <li>The legend shows one row per category.</li>
 </ul>
-<p>Outlines are set with <code>border.width</code> and <code>border.color</code>.</p>
+<h2 id="outline-bars">Outline bars<a class="headerlink" href="#outline-bars" title="Permanent link">&para;</a></h2>
+<p><code>border.width</code> and <code>border.color</code> outline the bars. <code>border.edges</code> picks the
+edges to stroke, named relative to each bar so they fit both orientations and
+bars on either side of <code>baselineValue</code>:</p>
+<table>
+<thead>
+<tr>
+<th><code>border.edges</code></th>
+<th>Strokes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BarSeries.AllEdges</code> (default)</td>
+<td>Every edge</td>
+</tr>
+<tr>
+<td><code>BarSeries.ValueEdge</code></td>
+<td>The end at the bar's value: the top of a vertical bar above <code>baselineValue</code>, the bottom of one below it</td>
+</tr>
+<tr>
+<td><code>BarSeries.BaseEdge</code></td>
+<td>The end at <code>baselineValue</code></td>
+</tr>
+<tr>
+<td><code>BarSeries.Sides</code></td>
+<td>The two edges along the bar</td>
+</tr>
+</tbody>
+</table>
+<p>Combine flags with <code>|</code>, as in <code>BarSeries.ValueEdge | BarSeries.Sides</code>. A
+category's <code>borderColor</code> replaces <code>border.color</code> for its bars, so one series
+can draw translucent bars with an opaque cap at each value:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">BarSeries</span> <span class="p">{</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="k">border.width:</span> <span class="mi">3</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    <span class="k">border.edges:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">BarSeries</span><span class="p">.</span><span class="nx">ValueEdge</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="k">categories:</span> <span class="p">[</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>        <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Category</span> <span class="p">{</span> <span class="k">value:</span> <span class="mi">0</span><span class="p">;</span> <span class="k">name:</span> <span class="s2">"Profit"</span><span class="p">;</span> <span class="k">color:</span> <span class="nx">Qt</span><span class="p">.</span><span class="nx">rgba</span><span class="p">(</span><span class="mf">0.29</span><span class="p">,</span> <span class="mf">0.87</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.35</span><span class="p">);</span> <span class="k">borderColor:</span> <span class="s2">"#4ade80"</span> <span class="p">},</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>        <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Category</span> <span class="p">{</span> <span class="k">value:</span> <span class="mi">1</span><span class="p">;</span> <span class="k">name:</span> <span class="s2">"Loss"</span><span class="p">;</span> <span class="k">color:</span> <span class="nx">Qt</span><span class="p">.</span><span class="nx">rgba</span><span class="p">(</span><span class="mf">0.97</span><span class="p">,</span> <span class="mf">0.44</span><span class="p">,</span> <span class="mf">0.44</span><span class="p">,</span> <span class="mf">0.35</span><span class="p">);</span> <span class="k">borderColor:</span> <span class="s2">"#f87171"</span> <span class="p">}</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>    <span class="p">]</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="p">}</span>
+</code></pre></div>
+<ul>
+<li>The stroke lies inside the bar, so a cap's outer edge is at the value. A bar
+  stroked at only one end keeps the full stroke width at that end up to its
+  length, with or without <code>Sides</code>.</li>
+<li><code>borderColor</code> colors only the stroke, also when a colormap fills the bars.
+  Assign <code>undefined</code> to fall back to <code>border.color</code>.</li>
+<li><code>border.width</code> applies to every category; <code>hoverColor</code> recolors the fill
+  only.</li>
+</ul>
 <h2 id="color-bars-by-value">Color bars by value<a class="headerlink" href="#color-bars-by-value" title="Permanent link">&para;</a></h2>
 <p>Assign a <a href="../../api/classQAccelPlot_1_1Colormap/"><code>Colormap</code></a> to color each bar from <code>colorSource</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">BarSeries</span> <span class="p">{</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="k">colorSource:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">BarSeries</span><span class="p">.</span><span class="nx">Position</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    <span class="k">colormap:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Colormap</span> <span class="p">{</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>        <span class="k">preset:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Colormap</span><span class="p">.</span><span class="nx">Viridis</span>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>        <span class="k">min:</span> <span class="mi">0</span>
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>        <span class="k">max:</span> <span class="mi">10</span>
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>    <span class="p">}</span>
-<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">BarSeries</span> <span class="p">{</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="k">colorSource:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">BarSeries</span><span class="p">.</span><span class="nx">Position</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    <span class="k">colormap:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Colormap</span> <span class="p">{</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>        <span class="k">preset:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Colormap</span><span class="p">.</span><span class="nx">Viridis</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>        <span class="k">min:</span> <span class="mi">0</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>        <span class="k">max:</span> <span class="mi">10</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    <span class="p">}</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="p">}</span>
 </code></pre></div>
 <table>
 <thead>
@@ -1945,9 +2018,9 @@ as a click, or -1.</p>
 </ul>
 <h2 id="feed-data-from-c">Feed data from C++<a class="headerlink" href="#feed-data-from-c" title="Permanent link">&para;</a></h2>
 <p>Pass a vector of interleaved <code>(position, value)</code> pairs to <code>setData()</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1">// Three bars: 4 at position 0, 7 at position 1, 5 at position 2.</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="k">auto</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="p">{</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">4.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">7.0</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0</span><span class="p">,</span><span class="w"> </span><span class="mf">5.0</span><span class="p">};</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">bars</span><span class="o">-&gt;</span><span class="n">setData</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">data</span><span class="p">),</span><span class="w"> </span><span class="mi">3</span><span class="p">);</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1">// Three bars: 4 at position 0, 7 at position 1, 5 at position 2.</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="k">auto</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="p">{</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">4.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">7.0</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0</span><span class="p">,</span><span class="w"> </span><span class="mf">5.0</span><span class="p">};</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="n">bars</span><span class="o">-&gt;</span><span class="n">setData</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">data</span><span class="p">),</span><span class="w"> </span><span class="mi">3</span><span class="p">);</span>
 </code></pre></div>
 <p><code>setData()</code> keeps doubles and uploads them relative to an origin near the
 data, so large positions such as epoch timestamps stay precise.</p>

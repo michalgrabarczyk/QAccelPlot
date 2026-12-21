@@ -32,6 +32,7 @@
     <innerclass refid="classQAccelPlot_1_1Internal_1_1RectangleZoomOverlay" prot="public">QAccelPlot::Internal::RectangleZoomOverlay</innerclass>
     <innerclass refid="classQAccelPlot_1_1Internal_1_1ResettableValue" prot="public">QAccelPlot::Internal::ResettableValue</innerclass>
     <innerclass refid="structQAccelPlot_1_1Internal_1_1SplitPrecisionValue" prot="public">QAccelPlot::Internal::SplitPrecisionValue</innerclass>
+    <innerclass refid="classQAccelPlot_1_1Internal_1_1CategoryColorTexture" prot="public">QAccelPlot::Internal::CategoryColorTexture</innerclass>
     <innerclass refid="structQAccelPlot_1_1Internal_1_1ColormapExtremeSettings" prot="public">QAccelPlot::Internal::ColormapExtremeSettings</innerclass>
     <innerclass refid="structQAccelPlot_1_1Internal_1_1ColormapExtremeUniforms" prot="public">QAccelPlot::Internal::ColormapExtremeUniforms</innerclass>
     <innerclass refid="structQAccelPlot_1_1Internal_1_1DataTextureUploadTotals" prot="public">QAccelPlot::Internal::DataTextureUploadTotals</innerclass>
@@ -2162,6 +2163,33 @@
         <inbodydescription>
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/series/internal/RectGeometry.hpp" line="29" column="7" declfile="QAccelPlot/src/QAccelPlot/series/internal/RectGeometry.hpp" declline="29" declcolumn="7"/>
+      </memberdef>
+      <memberdef kind="function" id="RectVertexCache_8hpp_1ad55b8b1ad0cb19ca0cdeadd56d1d4189" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::vector&lt; <ref refid="structQAccelPlot_1_1Internal_1_1CategoryColorTexture_1_1SlotColors" kindref="compound">CategoryColorTexture::SlotColors</ref> &gt;</type>
+        <definition>std::vector&lt; CategoryColorTexture::SlotColors &gt; QAccelPlot::Internal::categorySlotColors</definition>
+        <argsstring>(const CategoryTable &amp;table, const QColor &amp;seriesFill, const QColor &amp;seriesBorder)</argsstring>
+        <name>categorySlotColors</name>
+        <qualifiedname>QAccelPlot::Internal::categorySlotColors</qualifiedname>
+        <param>
+          <type>const <ref refid="classQAccelPlot_1_1Internal_1_1CategoryTable" kindref="compound">CategoryTable</ref> &amp;</type>
+          <declname>table</declname>
+        </param>
+        <param>
+          <type>const QColor &amp;</type>
+          <declname>seriesFill</declname>
+        </param>
+        <param>
+          <type>const QColor &amp;</type>
+          <declname>seriesBorder</declname>
+        </param>
+        <briefdescription>
+<para>Returns the colors of every slot of <emphasis>table</emphasis>, see <computeroutput><ref refid="classQAccelPlot_1_1Internal_1_1CategoryTable_1a692afd4d5badbf40562414430ab3095d" kindref="member">CategoryTable::slot()</ref></computeroutput>: slot 0 in <emphasis>seriesFill</emphasis> and <emphasis>seriesBorder</emphasis>, and each category in its colors, falling back to the series colors where it sets none. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/RectVertexCache.hpp" line="66" column="13" declfile="QAccelPlot/src/QAccelPlot/series/internal/RectVertexCache.hpp" declline="66" declcolumn="13"/>
       </memberdef>
       <memberdef kind="function" id="SeriesSupport_8hpp_1ac34e08413bb3b53ff8e1154bf2c494dc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>

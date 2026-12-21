@@ -75,8 +75,9 @@ flowchart TB
 |  float | [**barOffset**](#variable-baroffset)   = `{0.0f}`<br>_Shift of every bar along the position axis in data units._  |
 |  float | [**barWidth**](#variable-barwidth)   = `{0.8f}`<br>_Bar width in position-axis data units._  |
 |  float | [**baseline**](#variable-baseline)   = `{0.0f}`<br>_Value the bars start from, relative to the value-axis render origin._  |
-|  [**GradientTexture**](classQAccelPlot_1_1GradientTexture.md) | [**colorMap**](#variable-colormap)  <br>[_**Colormap**_](classQAccelPlot_1_1Colormap.md) _lookup texture sampled at binding 2._ |
+|  [**GradientTexture**](classQAccelPlot_1_1GradientTexture.md) | [**colorMap**](#variable-colormap)  <br>[_**Colormap**_](classQAccelPlot_1_1Colormap.md) _lookup texture sampled at binding 2;_`categoryColors` _is at binding 3._ |
 |  float | [**colorSource**](#variable-colorsource)   = `{0.0f}`<br>_What_ `colorMap` _maps: 0 nothing (the rectangle colors apply), 1 the value, 2 the position._ |
+|  float | [**edges**](#variable-edges)   = `{static\_cast&lt;float&gt;(BarSeries::Edge::AllEdges)}`<br>_Stroked bar edges as_ `BarSeries::Edges` _bits: 1 the value end, 2 the baseline end, 4 the sides._ |
 |  [**Internal::ColormapExtremeSettings**](structQAccelPlot_1_1Internal_1_1ColormapExtremeSettings.md) | [**extremes**](#variable-extremes)  <br>[_**Colormap**_](classQAccelPlot_1_1Colormap.md) _extremes, thresholds shifted like_`valueMin` _; an unset invalid color keeps the rectangle colors._ |
 |  float | [**horizontal**](#variable-horizontal)   = `{0.0f}`<br>_1.0 when positions lie on the Y axis (float for std140 UBO compatibility)._  |
 |  float | [**ranged**](#variable-ranged)   = `{0.0f}`<br>_1.0 when each bar holds its own range along the position axis._  |
@@ -95,6 +96,7 @@ See [QAccelPlot::RectMaterial](classQAccelPlot_1_1RectMaterial.md)
 |  float | [**antialiasing**](classQAccelPlot_1_1RectMaterial.md#variable-antialiasing)   = `{0.0f}`<br>_1.0 to smooth the rectangle and outline edges._  |
 |  QColor | [**borderColor**](classQAccelPlot_1_1RectMaterial.md#variable-bordercolor)   = `{Qt::black}`<br>_Outline color._  |
 |  float | [**borderWidth**](classQAccelPlot_1_1RectMaterial.md#variable-borderwidth)   = `{0.0f}`<br>_Outline width in pixels, drawn inside each rectangle._  |
+|  [**Internal::CategoryColorTexture**](classQAccelPlot_1_1Internal_1_1CategoryColorTexture.md) | [**categoryColors**](classQAccelPlot_1_1RectMaterial.md#variable-categorycolors)  <br>_Fill and border color of each category slot, sampled at binding 2 (binding 3 in_ `BarMaterial` _)._ |
 |  QColor | [**hoverColor**](classQAccelPlot_1_1RectMaterial.md#variable-hovercolor)   = `{Qt::transparent}`<br>_Fill color of the highlighted rectangle._  |
 |  float | [**hoveredIndex**](classQAccelPlot_1_1RectMaterial.md#variable-hoveredindex)   = `{-1.0f}`<br>_Index of the highlighted rectangle, or -1 for none._  |
 |  QVector2D | [**minimumSize**](classQAccelPlot_1_1RectMaterial.md#variable-minimumsize)   = `{0.0f, 0.0f}`<br>_Minimum drawn rectangle width and height in pixels._  |
@@ -197,6 +199,13 @@ See [QAccelPlot::DataTextureMaterial](classQAccelPlot_1_1DataTextureMaterial.md)
 
 
 
+## Public Static Functions inherited from QAccelPlot::RectMaterial
+
+See [QAccelPlot::RectMaterial](classQAccelPlot_1_1RectMaterial.md)
+
+| Type | Name |
+| ---: | :--- |
+|  const QSGGeometry::AttributeSet & | [**attributeSet**](classQAccelPlot_1_1RectMaterial.md#function-attributeset) () <br>_Returns the vertex attribute set:_ `{float` _id, float corner, float categorySlot} (12 bytes)._ |
 
 
 ## Public Static Functions inherited from QAccelPlot::DataTextureMaterial
@@ -205,7 +214,6 @@ See [QAccelPlot::DataTextureMaterial](classQAccelPlot_1_1DataTextureMaterial.md)
 
 | Type | Name |
 | ---: | :--- |
-|  const QSGGeometry::AttributeSet & | [**attributeSet**](classQAccelPlot_1_1DataTextureMaterial.md#function-attributeset) () <br>_Returns the shared vertex attribute set:_ `{float` _id, float param, uchar4 color} (12 bytes)._ |
 |  void | [**commitTexture**](classQAccelPlot_1_1DataTextureMaterial.md#function-committexture) (QSGMaterialShader::RenderState & state, int binding, QSGTexture \*\* texture, const [**DataTexture**](classQAccelPlot_1_1DataTexture.md) \* data) <br>_Commits the texture of_ _data_ _to sampler__binding_ _(call from_`updateSampledImage` _). Does nothing before an upload._ |
 |  const QSGGeometry::AttributeSet & | [**vertexIndexAttributeSet**](classQAccelPlot_1_1DataTextureMaterial.md#function-vertexindexattributeset) () <br>_Returns the attribute set of marker quads: one ignored_ `uchar4` _placeholder (4 bytes)._ |
 |  bool | [**writeCommonUniforms**](classQAccelPlot_1_1DataTextureMaterial.md#function-writecommonuniforms) (char \* buf, int bufSize, const QMatrix4x4 & matrix, const [**DataTextureMaterial**](classQAccelPlot_1_1DataTextureMaterial.md#function-datatexturematerial) \* mat) <br>_Writes the shared UBO prefix (transform + color + domain + flags) into_ _buf_ _._ |
@@ -362,7 +370,7 @@ float QAccelPlot::BarMaterial::baseline;
 
 ### variable colorMap {#variable-colormap}
 
-[_**Colormap**_](classQAccelPlot_1_1Colormap.md) _lookup texture sampled at binding 2._
+[_**Colormap**_](classQAccelPlot_1_1Colormap.md) _lookup texture sampled at binding 2;_`categoryColors` _is at binding 3._
 ```C++
 GradientTexture QAccelPlot::BarMaterial::colorMap;
 ```
@@ -380,6 +388,21 @@ GradientTexture QAccelPlot::BarMaterial::colorMap;
 _What_ `colorMap` _maps: 0 nothing (the rectangle colors apply), 1 the value, 2 the position._
 ```C++
 float QAccelPlot::BarMaterial::colorSource;
+```
+
+
+
+
+<hr>
+
+
+
+
+### variable edges {#variable-edges}
+
+_Stroked bar edges as_ `BarSeries::Edges` _bits: 1 the value end, 2 the baseline end, 4 the sides._
+```C++
+float QAccelPlot::BarMaterial::edges;
 ```
 
 

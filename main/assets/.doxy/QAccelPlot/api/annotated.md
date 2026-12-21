@@ -23,12 +23,13 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
     * **class** [**BandMaterial**](classQAccelPlot_1_1BandMaterial.md) _QSGMaterial that fills a band between the low and high values of_ `(x, low, high)` _data points._    
         * **struct** [**Vertex**](structQAccelPlot_1_1BandMaterial_1_1Vertex.md) [_**Vertex**_](structQAccelPlot_1_1BandMaterial_1_1Vertex.md) _layout of the band triangle strip: two vertices per data point._    
     * **class** [**BandSeries**](classQAccelPlot_1_1BandSeries.md) _A hardware-accelerated QML item that fills the area between a low and a high value at each X._     
+    * **class** [**BarBorder**](classQAccelPlot_1_1BarBorder.md) _The_ `border` _grouped property of_`BarSeries :` _outline color, width, and which bar edges it strokes._    
     * **class** [**BarMaterial**](classQAccelPlot_1_1BarMaterial.md) _QSGMaterial for bar series rendering, extending_ [_**RectMaterial**_](classQAccelPlot_1_1RectMaterial.md) _with the bar geometry and colormap uniforms._    
     * **class** [**BarSeries**](classQAccelPlot_1_1BarSeries.md) _A hardware-accelerated QML item that renders a bar chart._     
     * **class** [**Border**](classQAccelPlot_1_1Border.md) _Outline color and width, exposed as a_ `border` _grouped property, for example_`border.width: 1` _._    
     * **class** [**CandlestickMaterial**](classQAccelPlot_1_1CandlestickMaterial.md) _Material that draws candles from (x, open, high, low, close) data points in a data texture._     
     * **class** [**CandlestickSeries**](classQAccelPlot_1_1CandlestickSeries.md) _A hardware-accelerated QML item that draws candles: the open, high, low, and close of each data point._     
-    * **class** [**Category**](classQAccelPlot_1_1Category.md) _One category of a_ `BarSeries` _or_`RectangleSeries :` _a value, a name, and a fill color._    
+    * **class** [**Category**](classQAccelPlot_1_1Category.md) _One category of a_ `BarSeries` _or_`RectangleSeries :` _a value, a name, a fill color, and a border color._    
     * **class** [**ColorBar**](classQAccelPlot_1_1ColorBar.md) _A continuous key that shows how a series'_ `Colormap` _maps values to colors._    
     * **class** [**ColorPalette**](classQAccelPlot_1_1ColorPalette.md) _A named set of theme colors shared by QML (via the_ `Colors` _singleton) and C++ defaults._    
     * **class** [**Colormap**](classQAccelPlot_1_1Colormap.md) _Maps data values to colors: a color ramp plus the rule that places a value on it._     
@@ -88,9 +89,11 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
     * **namespace** [**Internal**](namespaceQAccelPlot_1_1Internal.md)     
         * **struct** [**AspectLockGroup**](structQAccelPlot_1_1Internal_1_1AspectLockGroup.md) _An anchor axis and the perpendicular axes locked to it._     
         * **struct** [**AxisLabelLayoutParams**](structQAccelPlot_1_1Internal_1_1AxisLabelLayoutParams.md) _Inputs that place an axis label relative to the axis baseline._     
+        * **class** [**CategoryColorTexture**](classQAccelPlot_1_1Internal_1_1CategoryColorTexture.md) _Lookup texture of the fill and border color of each category slot, see_ `CategoryTable::slot()` _._    
+            * **struct** [**SlotColors**](structQAccelPlot_1_1Internal_1_1CategoryColorTexture_1_1SlotColors.md) _Fill and border color of one slot._     
         * **class** [**CategoryList**](classQAccelPlot_1_1Internal_1_1CategoryList.md) _The_ `categories` _list of a series: the_`Category` _objects and a lookup table that follows their edits._    
         * **class** [**CategoryTable**](classQAccelPlot_1_1Internal_1_1CategoryTable.md) _A snapshot of the categories of a series, looked up by value or name._     
-            * **struct** [**Entry**](structQAccelPlot_1_1Internal_1_1CategoryTable_1_1Entry.md) _One category: the value data points carry, an optional name, and an optional color._     
+            * **struct** [**Entry**](structQAccelPlot_1_1Internal_1_1CategoryTable_1_1Entry.md) _One category: the value data points carry, an optional name, and optional colors._     
         * **class** [**CellValues**](classQAccelPlot_1_1Internal_1_1CellValues.md) _Cell values stored as floats or as doubles._     
         * **struct** [**ColormapExtremeSettings**](structQAccelPlot_1_1Internal_1_1ColormapExtremeSettings.md) _The colors a colormap gives besides its ramp and their thresholds, as a material keeps them._     
         * **struct** [**ColormapExtremeUniforms**](structQAccelPlot_1_1Internal_1_1ColormapExtremeUniforms.md) _The std140 uniform members that colormap\_extremes.glsl reads, at a 16-byte aligned offset._     

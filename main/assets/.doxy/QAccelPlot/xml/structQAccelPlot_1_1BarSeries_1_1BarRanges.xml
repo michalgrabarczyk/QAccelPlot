@@ -15,7 +15,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="362" column="23" bodyfile="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" bodystart="362" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="378" column="23" bodyfile="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" bodystart="378" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structQAccelPlot_1_1BarSeries_1_1BarRanges_1a51645a2a63dc6fbcd20c15ee6014a0a3" prot="public" static="no" mutable="no">
         <type>std::optional&lt; <ref refid="structQAccelPlot_1_1Range" kindref="compound">Range</ref> &gt;</type>
@@ -29,14 +29,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="363" column="23" bodyfile="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" bodystart="363" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="379" column="23" bodyfile="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" bodystart="379" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="361" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" bodystart="361" bodyend="364"/>
+    <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="377" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" bodystart="377" bodyend="380"/>
     <listofallmembers>
       <member refid="structQAccelPlot_1_1BarSeries_1_1BarRanges_1a5f18ba732ed3ab4224bbe2f510d6a794" prot="public" virt="non-virtual"><scope>QAccelPlot::BarSeries::BarRanges</scope><name>position</name></member>
       <member refid="structQAccelPlot_1_1BarSeries_1_1BarRanges_1a51645a2a63dc6fbcd20c15ee6014a0a3" prot="public" virt="non-virtual"><scope>QAccelPlot::BarSeries::BarRanges</scope><name>value</name></member>

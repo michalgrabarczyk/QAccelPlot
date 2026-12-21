@@ -1553,6 +1553,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#public-static-functions-inherited-from-qaccelplotrectmaterial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Public Static Functions inherited from QAccelPlot::RectMaterial
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#public-static-functions-inherited-from-qaccelplotdatatexturematerial" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1668,6 +1679,17 @@
     <span class="md-ellipsis">
       
         variable colorSource
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#variable-edges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable edges
       
     </span>
   </a>
@@ -1896,11 +1918,15 @@
 </tr>
 <tr>
 <td style="text-align: right;"><a href="../classQAccelPlot_1_1GradientTexture/"><strong>GradientTexture</strong></a></td>
-<td style="text-align: left;"><a href="#variable-colormap"><strong>colorMap</strong></a>  <br><a href="../classQAccelPlot_1_1Colormap/"><em><strong>Colormap</strong></em></a> <em>lookup texture sampled at binding 2.</em></td>
+<td style="text-align: left;"><a href="#variable-colormap"><strong>colorMap</strong></a>  <br><a href="../classQAccelPlot_1_1Colormap/"><em><strong>Colormap</strong></em></a> <em>lookup texture sampled at binding 2;</em><code>categoryColors</code> <em>is at binding 3.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">float</td>
 <td style="text-align: left;"><a href="#variable-colorsource"><strong>colorSource</strong></a>   = <code>{0.0f}</code><br><em>What</em> <code>colorMap</code> <em>maps: 0 nothing (the rectangle colors apply), 1 the value, 2 the position.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">float</td>
+<td style="text-align: left;"><a href="#variable-edges"><strong>edges</strong></a>   = <code>{static\_cast&amp;lt;float&amp;gt;(BarSeries::Edge::AllEdges)}</code><br><em>Stroked bar edges as</em> <code>BarSeries::Edges</code> <em>bits: 1 the value end, 2 the baseline end, 4 the sides.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;"><a href="../structQAccelPlot_1_1Internal_1_1ColormapExtremeSettings/"><strong>Internal::ColormapExtremeSettings</strong></a></td>
@@ -1953,6 +1979,10 @@
 <tr>
 <td style="text-align: right;">float</td>
 <td style="text-align: left;"><a href="../classQAccelPlot_1_1RectMaterial/#variable-borderwidth"><strong>borderWidth</strong></a>   = <code>{0.0f}</code><br><em>Outline width in pixels, drawn inside each rectangle.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="../classQAccelPlot_1_1Internal_1_1CategoryColorTexture/"><strong>Internal::CategoryColorTexture</strong></a></td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1RectMaterial/#variable-categorycolors"><strong>categoryColors</strong></a>  <br><em>Fill and border color of each category slot, sampled at binding 2 (binding 3 in</em> <code>BarMaterial</code> <em>).</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">QColor</td>
@@ -2107,8 +2137,8 @@
 </tr>
 </tbody>
 </table>
-<h2 id="public-static-functions-inherited-from-qaccelplotdatatexturematerial">Public Static Functions inherited from QAccelPlot::DataTextureMaterial<a class="headerlink" href="#public-static-functions-inherited-from-qaccelplotdatatexturematerial" title="Permanent link">&para;</a></h2>
-<p>See <a href="../classQAccelPlot_1_1DataTextureMaterial/">QAccelPlot::DataTextureMaterial</a></p>
+<h2 id="public-static-functions-inherited-from-qaccelplotrectmaterial">Public Static Functions inherited from QAccelPlot::RectMaterial<a class="headerlink" href="#public-static-functions-inherited-from-qaccelplotrectmaterial" title="Permanent link">&para;</a></h2>
+<p>See <a href="../classQAccelPlot_1_1RectMaterial/">QAccelPlot::RectMaterial</a></p>
 <table>
 <thead>
 <tr>
@@ -2119,8 +2149,20 @@
 <tbody>
 <tr>
 <td style="text-align: right;">const QSGGeometry::AttributeSet &amp;</td>
-<td style="text-align: left;"><a href="../classQAccelPlot_1_1DataTextureMaterial/#function-attributeset"><strong>attributeSet</strong></a> () <br><em>Returns the shared vertex attribute set:</em> <code>{float</code> <em>id, float param, uchar4 color} (12 bytes).</em></td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1RectMaterial/#function-attributeset"><strong>attributeSet</strong></a> () <br><em>Returns the vertex attribute set:</em> <code>{float</code> <em>id, float corner, float categorySlot} (12 bytes).</em></td>
 </tr>
+</tbody>
+</table>
+<h2 id="public-static-functions-inherited-from-qaccelplotdatatexturematerial">Public Static Functions inherited from QAccelPlot::DataTextureMaterial<a class="headerlink" href="#public-static-functions-inherited-from-qaccelplotdatatexturematerial" title="Permanent link">&para;</a></h2>
+<p>See <a href="../classQAccelPlot_1_1DataTextureMaterial/">QAccelPlot::DataTextureMaterial</a></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Type</th>
+<th style="text-align: left;">Name</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td style="text-align: right;">void</td>
 <td style="text-align: left;"><a href="../classQAccelPlot_1_1DataTextureMaterial/#function-committexture"><strong>commitTexture</strong></a> (QSGMaterialShader::RenderState &amp; state, int binding, QSGTexture ** texture, const <a href="../classQAccelPlot_1_1DataTexture/"><strong>DataTexture</strong></a> * data) <br><em>Commits the texture of</em> <em>data</em> <em>to sampler__binding</em> <em>(call from</em><code>updateSampledImage</code> <em>). Does nothing before an upload.</em></td>
@@ -2204,7 +2246,7 @@
 <hr>
 
 <h3 id="variable-colormap">variable colorMap<a class="headerlink" href="#variable-colormap" title="Permanent link">&para;</a></h3>
-<p><a href="../classQAccelPlot_1_1Colormap/"><em><strong>Colormap</strong></em></a> <em>lookup texture sampled at binding 2.</em>
+<p><a href="../classQAccelPlot_1_1Colormap/"><em><strong>Colormap</strong></em></a> <em>lookup texture sampled at binding 2;</em><code>categoryColors</code> <em>is at binding 3.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">GradientTexture</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">BarMaterial</span><span class="o">::</span><span class="n">colorMap</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
@@ -2215,73 +2257,79 @@
 </code></pre></div></p>
 <hr>
 
+<h3 id="variable-edges">variable edges<a class="headerlink" href="#variable-edges" title="Permanent link">&para;</a></h3>
+<p><em>Stroked bar edges as</em> <code>BarSeries::Edges</code> <em>bits: 1 the value end, 2 the baseline end, 4 the sides.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kt">float</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">BarMaterial</span><span class="o">::</span><span class="n">edges</span><span class="p">;</span>
+</code></pre></div></p>
+<hr>
+
 <h3 id="variable-extremes">variable extremes<a class="headerlink" href="#variable-extremes" title="Permanent link">&para;</a></h3>
 <p><a href="../classQAccelPlot_1_1Colormap/"><em><strong>Colormap</strong></em></a> <em>extremes, thresholds shifted like</em><code>valueMin</code> <em>; an unset invalid color keeps the rectangle colors.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">Internal</span><span class="o">::</span><span class="n">ColormapExtremeSettings</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">BarMaterial</span><span class="o">::</span><span class="n">extremes</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">Internal</span><span class="o">::</span><span class="n">ColormapExtremeSettings</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">BarMaterial</span><span class="o">::</span><span class="n">extremes</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="variable-horizontal">variable horizontal<a class="headerlink" href="#variable-horizontal" title="Permanent link">&para;</a></h3>
 <p><em>1.0 when positions lie on the Y axis (float for std140 UBO compatibility).</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kt">float</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">BarMaterial</span><span class="o">::</span><span class="n">horizontal</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kt">float</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">BarMaterial</span><span class="o">::</span><span class="n">horizontal</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="variable-ranged">variable ranged<a class="headerlink" href="#variable-ranged" title="Permanent link">&para;</a></h3>
 <p><em>1.0 when each bar holds its own range along the position axis.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kt">float</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">BarMaterial</span><span class="o">::</span><span class="n">ranged</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kt">float</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">BarMaterial</span><span class="o">::</span><span class="n">ranged</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="variable-valuelogscale">variable valueLogScale<a class="headerlink" href="#variable-valuelogscale" title="Permanent link">&para;</a></h3>
 <p><em>1.0 to place values on the colormap in log10.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kt">float</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">BarMaterial</span><span class="o">::</span><span class="n">valueLogScale</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kt">float</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">BarMaterial</span><span class="o">::</span><span class="n">valueLogScale</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="variable-valuemax">variable valueMax<a class="headerlink" href="#variable-valuemax" title="Permanent link">&para;</a></h3>
 <p><em>Value at colormap position 1, shifted like</em> <code>valueMin</code> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kt">float</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">BarMaterial</span><span class="o">::</span><span class="n">valueMax</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kt">float</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">BarMaterial</span><span class="o">::</span><span class="n">valueMax</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="variable-valuemin">variable valueMin<a class="headerlink" href="#variable-valuemin" title="Permanent link">&para;</a></h3>
 <p><em>Value at colormap position 0, shifted like the data unless</em> <code>valueLogScale</code> <em>is set.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kt">float</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">BarMaterial</span><span class="o">::</span><span class="n">valueMin</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kt">float</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">BarMaterial</span><span class="o">::</span><span class="n">valueMin</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="variable-valueorigin">variable valueOrigin<a class="headerlink" href="#variable-valueorigin" title="Permanent link">&para;</a></h3>
 <p><em>Added to the mapped data before a log normalization, which needs the absolute value.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kt">float</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">BarMaterial</span><span class="o">::</span><span class="n">valueOrigin</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kt">float</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">BarMaterial</span><span class="o">::</span><span class="n">valueOrigin</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 <h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-barmaterial">function BarMaterial<a class="headerlink" href="#function-barmaterial" title="Permanent link">&para;</a></h3>
 <p><em>Constructs a</em> <a href="./"><em><strong>BarMaterial</strong></em></a> <em>with default uniform values.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">BarMaterial</span><span class="o">::</span><span class="n">BarMaterial</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">BarMaterial</span><span class="o">::</span><span class="n">BarMaterial</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-createshader">function createShader<a class="headerlink" href="#function-createshader" title="Permanent link">&para;</a></h3>
 <p><em>Creates and returns the bar shader program.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">QSGMaterialShader</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">BarMaterial</span><span class="o">::</span><span class="n">createShader</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">    </span><span class="n">QSGRendererInterface</span><span class="o">::</span><span class="n">RenderMode</span>
-<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">QSGMaterialShader</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">BarMaterial</span><span class="o">::</span><span class="n">createShader</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">    </span><span class="n">QSGRendererInterface</span><span class="o">::</span><span class="n">RenderMode</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-type">function type<a class="headerlink" href="#function-type" title="Permanent link">&para;</a></h3>
 <p><em>Returns the unique material type identifier for this class.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">QSGMaterialType</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">BarMaterial</span><span class="o">::</span><span class="n">type</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">QSGMaterialType</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">BarMaterial</span><span class="o">::</span><span class="n">type</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 <h2 id="protected-functions-documentation">Protected Functions Documentation<a class="headerlink" href="#protected-functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-compareextra">function compareExtra<a class="headerlink" href="#function-compareextra" title="Permanent link">&para;</a></h3>
 <p><em>Compares the bar-specific uniforms and the colormap texture after the rectangle uniforms compare equal.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">BarMaterial</span><span class="o">::</span><span class="n">compareExtra</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QSGMaterial</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">other</span>
-<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">BarMaterial</span><span class="o">::</span><span class="n">compareExtra</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QSGMaterial</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">other</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <p>Implements <a href="../classQAccelPlot_1_1DataTextureMaterial/#function-compareextra"><em>QAccelPlot::DataTextureMaterial::compareExtra</em></a></p>
 <hr>

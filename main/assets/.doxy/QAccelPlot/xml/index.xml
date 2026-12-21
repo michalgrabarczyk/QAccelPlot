@@ -500,6 +500,14 @@
     <member refid="classQAccelPlot_1_1BandSeries_1ab79d15f0ef9274611e6a40427ca7d906" kind="function"><name>updateFillNode</name></member>
     <member refid="classQAccelPlot_1_1BandSeries_1a5ddcd606a643f4d38bb2c28c2a4a7077" kind="function"><name>paintEdge</name></member>
   </compound>
+  <compound refid="classQAccelPlot_1_1BarBorder" kind="class"><name>QAccelPlot::BarBorder</name>
+    <member refid="classQAccelPlot_1_1BarBorder_1a593d206f8bf91c75a60052178624db42" kind="property"><name>edges</name></member>
+    <member refid="classQAccelPlot_1_1BarBorder_1a121fe9e4d82bfc845a135fd2a595d3e5" kind="variable"><name>edges_</name></member>
+    <member refid="classQAccelPlot_1_1BarBorder_1aeb8379e7805814ea134aedc1ab8cdeba" kind="function"><name>BarBorder</name></member>
+    <member refid="classQAccelPlot_1_1BarBorder_1afa0a03804e3d9dd93b6efd54b4cfbea9" kind="function"><name>edges</name></member>
+    <member refid="classQAccelPlot_1_1BarBorder_1aeedd444bc85a7d9c812e5f7ed9f20acd" kind="function"><name>setEdges</name></member>
+    <member refid="classQAccelPlot_1_1BarBorder_1ad10d8c9ab9c9ef65e260d0bb8148a812" kind="signal"><name>edgesChanged</name></member>
+  </compound>
   <compound refid="classQAccelPlot_1_1BarMaterial" kind="class"><name>QAccelPlot::BarMaterial</name>
     <member refid="classQAccelPlot_1_1BarMaterial_1a8ceede5339db3e84f3805629b2b529bd" kind="variable"><name>barWidth</name></member>
     <member refid="classQAccelPlot_1_1BarMaterial_1ac1665b6c3fef246ae264c342729b6c85" kind="variable"><name>barOffset</name></member>
@@ -512,6 +520,7 @@
     <member refid="classQAccelPlot_1_1BarMaterial_1a9b549cafa145961f9f07711b269641f2" kind="variable"><name>valueOrigin</name></member>
     <member refid="classQAccelPlot_1_1BarMaterial_1a147cf39a158b46fcf93d6ac69c6fc275" kind="variable"><name>valueLogScale</name></member>
     <member refid="classQAccelPlot_1_1BarMaterial_1a925721920be01c0026ef34c5f4f76020" kind="variable"><name>extremes</name></member>
+    <member refid="classQAccelPlot_1_1BarMaterial_1ab83997e0f3aa9e4c175be9b5c1131584" kind="variable"><name>edges</name></member>
     <member refid="classQAccelPlot_1_1BarMaterial_1a7e5f690a435bfe63c1dc73a45c582ccf" kind="variable"><name>colorMap</name></member>
     <member refid="classQAccelPlot_1_1BarMaterial_1a2e8cd8df600845fba83ac90208d61215" kind="function"><name>BarMaterial</name></member>
     <member refid="classQAccelPlot_1_1BarMaterial_1ac841bd6baca46d3aac94cd25eb40ec12" kind="function"><name>type</name></member>
@@ -533,6 +542,11 @@
     <member refid="classQAccelPlot_1_1BarSeries_1a38d41b31564b97fbce19301120330a64" kind="enum"><name>ColorSource</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a38d41b31564b97fbce19301120330a64a689202409e48743b914713f96d93947c" kind="enumvalue"><name>Value</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a38d41b31564b97fbce19301120330a64a52f5e0bc3859bc5f5e25130b6c7e8881" kind="enumvalue"><name>Position</name></member>
+    <member refid="classQAccelPlot_1_1BarSeries_1ad206f20c2a566d3d0622b40ec02e8016" kind="enum"><name>Edge</name></member>
+    <member refid="classQAccelPlot_1_1BarSeries_1ad206f20c2a566d3d0622b40ec02e8016a18396b44460be10cfad4293a5f6c39e3" kind="enumvalue"><name>ValueEdge</name></member>
+    <member refid="classQAccelPlot_1_1BarSeries_1ad206f20c2a566d3d0622b40ec02e8016ac4f0a5452cd4be9160bd97bf25c0dbbb" kind="enumvalue"><name>BaseEdge</name></member>
+    <member refid="classQAccelPlot_1_1BarSeries_1ad206f20c2a566d3d0622b40ec02e8016a23cacdef82dcc2b928a439e224c75d3f" kind="enumvalue"><name>Sides</name></member>
+    <member refid="classQAccelPlot_1_1BarSeries_1ad206f20c2a566d3d0622b40ec02e8016a49989b4245f61e9b17e5b86c6a91c1ca" kind="enumvalue"><name>AllEdges</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1adc6e6e2b190b9cd218abfff9900d04bc" kind="property"><name>orientation</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a2012547ed40ba35ddc226af476675e93" kind="property"><name>barWidth</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a6dceb6e0a8ceae14b9529a3006974bdb" kind="property"><name>barOffset</name></member>
@@ -541,7 +555,7 @@
     <member refid="classQAccelPlot_1_1BarSeries_1aa92f945a6369f21179c3f6a1fbc73d0c" kind="property"><name>color</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1ae728069dc8cceeea2cb9bb28e5c0cec8" kind="property"><name>categories</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a2543bb0e40b4d05a0179999a2ac3aa9c" kind="property"><name>colorSource</name></member>
-    <member refid="classQAccelPlot_1_1BarSeries_1ad544cd7d6b47535dfd3e426fadd2f045" kind="property"><name>border</name></member>
+    <member refid="classQAccelPlot_1_1BarSeries_1aecb80a9ce9121d51e494f011ea2be102" kind="property"><name>border</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1adfb933c4c3acfed2fa348463ffe5a1e5" kind="property"><name>hoverColor</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1afe94bbb9d5cfed7fbcd3e59e9d04c4f7" kind="property"><name>enterTransition</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a46857e6b1203da0310c309054242aadf" kind="property"><name>updateTransition</name></member>
@@ -555,7 +569,7 @@
     <member refid="classQAccelPlot_1_1BarSeries_1aec3ca2366e2a0c1897b765abc96a3b2b" kind="variable"><name>color_</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a5cf81d1f1263af6503bf7f42ff2b3b11" kind="variable"><name>categories_</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a9666d7aee12c710b787220b9c119e0c3" kind="variable"><name>colorSource_</name></member>
-    <member refid="classQAccelPlot_1_1BarSeries_1ac8922ef9a7afa12e7b3e025b7eb30dfe" kind="variable"><name>border_</name></member>
+    <member refid="classQAccelPlot_1_1BarSeries_1a309b6a04cb427b08c8c70dd5dfef92b7" kind="variable"><name>border_</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a3ed90cb99cb820f2d9bafc6720d92001" kind="variable"><name>hoverColor_</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a146e6150c522b94f1718b8cf18dd2cf2" kind="variable"><name>hoveredIndex_</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1ab4543c3cb209771760905822a3ef6136" kind="variable"><name>transition_</name></member>
@@ -586,7 +600,7 @@
     <member refid="classQAccelPlot_1_1BarSeries_1a513a0e3d710cbcbf7166354fabc417b4" kind="function"><name>setCategories</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1ac94d677fbcdc832df2b01f1b0f5ca596" kind="function"><name>colorSource</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a7fce8da648a88f9ff7e60c2a38a52d0b" kind="function"><name>setColorSource</name></member>
-    <member refid="classQAccelPlot_1_1BarSeries_1a06f0a953222d24b884bce42e4fe3ef24" kind="function"><name>border</name></member>
+    <member refid="classQAccelPlot_1_1BarSeries_1afd0f9f19638cb67c5a5112dcaf47ee11" kind="function"><name>border</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1af7a8e9ab2e8164c3592b176ac1b2c94a" kind="function"><name>hoverColor</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a2c62b11276103a0cd84a835d691f6675" kind="function"><name>setHoverColor</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a24b06e99cfa641fb62ee211df0969088" kind="function"><name>resetHoverColor</name></member>
@@ -686,7 +700,6 @@
     <member refid="classQAccelPlot_1_1BarSeries_1a5ff2b6cc1189c653bffa5b43b3acb8d3" kind="function"><name>positionSpan</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1ae25d406b21746e24e33992f69ead69cc" kind="function"><name>barRect</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a133f70d1cddae6e1bce06b52e1ca3775" kind="function"><name>hasCategories</name></member>
-    <member refid="classQAccelPlot_1_1BarSeries_1a6654456525bd5e0b6595cb78f5bd6a1e" kind="function"><name>barColor</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a95c2e050bccb016b0a1fc5b38eebddc1" kind="function"><name>containsInPixels</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a3cac581398609e2438dfec724e185afc" kind="function"><name>setHoveredIndex</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a28284e00725a1beb6c6bf29e3250d184" kind="function"><name>releaseNode</name></member>
@@ -858,9 +871,11 @@
     <member refid="classQAccelPlot_1_1Category_1a329a65e65b0664c36242deb554fb8074" kind="property"><name>value</name></member>
     <member refid="classQAccelPlot_1_1Category_1aa56e800e6c107c219839466c90566d81" kind="property"><name>name</name></member>
     <member refid="classQAccelPlot_1_1Category_1a69e1147a12652e9c347ea27378598ba9" kind="property"><name>color</name></member>
+    <member refid="classQAccelPlot_1_1Category_1a38c65848dc0221c565ed70463c26261c" kind="property"><name>borderColor</name></member>
     <member refid="classQAccelPlot_1_1Category_1a4d362b90dd12f297046c9eda95c6a1d8" kind="variable"><name>value_</name></member>
     <member refid="classQAccelPlot_1_1Category_1a5098dcd3ede01e04871d5c79b7204cec" kind="variable"><name>name_</name></member>
     <member refid="classQAccelPlot_1_1Category_1a82ac2929464e14e4f86391985efa51d9" kind="variable"><name>color_</name></member>
+    <member refid="classQAccelPlot_1_1Category_1a6003b47ce535481ca8cad432b4961c5b" kind="variable"><name>borderColor_</name></member>
     <member refid="classQAccelPlot_1_1Category_1a706a31512d9efc476527152d697b8783" kind="function"><name>Category</name></member>
     <member refid="classQAccelPlot_1_1Category_1aa0a8e1b5196a6324768167c0206e47b6" kind="function"><name>Category</name></member>
     <member refid="classQAccelPlot_1_1Category_1a7431b05cd9391cb3372fa07b9d57ce35" kind="function"><name>value</name></member>
@@ -870,9 +885,24 @@
     <member refid="classQAccelPlot_1_1Category_1ab23f2fc1b3259de523b8c8bacef21535" kind="function"><name>color</name></member>
     <member refid="classQAccelPlot_1_1Category_1a09109d8f212b9c3f878ef58df953f4ee" kind="function"><name>setColor</name></member>
     <member refid="classQAccelPlot_1_1Category_1a9cc0489c600a7cda0ff6fe31c92aba51" kind="function"><name>resetColor</name></member>
+    <member refid="classQAccelPlot_1_1Category_1ac7440f0212088fe2e0759a41d9f721c9" kind="function"><name>borderColor</name></member>
+    <member refid="classQAccelPlot_1_1Category_1a6dd93365b82f7a534e20678b0ecb66ba" kind="function"><name>setBorderColor</name></member>
+    <member refid="classQAccelPlot_1_1Category_1abfdab0729db72d3522fdab6dec18ee34" kind="function"><name>resetBorderColor</name></member>
     <member refid="classQAccelPlot_1_1Category_1a5a09039d768e38c456142817ef1a5350" kind="signal"><name>valueChanged</name></member>
     <member refid="classQAccelPlot_1_1Category_1a272bdf9ea40c4b631b6a5061a24f5d40" kind="signal"><name>nameChanged</name></member>
     <member refid="classQAccelPlot_1_1Category_1a67dbd18a0fce0c61f44d2679ecdc13e7" kind="signal"><name>colorChanged</name></member>
+    <member refid="classQAccelPlot_1_1Category_1a5a086ef90ec10b130d2c19e8c19856bc" kind="signal"><name>borderColorChanged</name></member>
+  </compound>
+  <compound refid="classQAccelPlot_1_1Internal_1_1CategoryColorTexture" kind="class"><name>QAccelPlot::Internal::CategoryColorTexture</name>
+    <member refid="classQAccelPlot_1_1Internal_1_1CategoryColorTexture_1a38076a9c29918a6c1f54fa858b90265b" kind="variable"><name>texture_</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1CategoryColorTexture_1a925d23e55067f7743df5a8df3f3acdc2" kind="variable"><name>texels_</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1CategoryColorTexture_1ad128881f34ece42b53495b2447bba3f9" kind="function"><name>CategoryColorTexture</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1CategoryColorTexture_1a798090c94392f2e7820c5a5bdddab264" kind="function"><name>~CategoryColorTexture</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1CategoryColorTexture_1aa5e3bb219516846dd8d990381c95dac7" kind="function"><name>CategoryColorTexture</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1CategoryColorTexture_1a96b485a2e413b57d2ef26f6e9fce34dd" kind="function"><name>operator=</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1CategoryColorTexture_1a29e92ec492e525f2e30b91ed5405948d" kind="function"><name>upload</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1CategoryColorTexture_1a18c20639238cfc86df8bdde587cdc4a1" kind="function"><name>commit</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1CategoryColorTexture_1afba552e6ac354ce3858f2d5f84b98202" kind="function"><name>comparisonKey</name></member>
   </compound>
   <compound refid="classQAccelPlot_1_1Internal_1_1CategoryList" kind="class"><name>QAccelPlot::Internal::CategoryList</name>
     <member refid="classQAccelPlot_1_1Internal_1_1CategoryList_1a4eec82dc6360fefe840793ff1ed8af98" kind="variable"><name>seriesName_</name></member>
@@ -884,6 +914,7 @@
     <member refid="classQAccelPlot_1_1Internal_1_1CategoryList_1ab506e9b57a469d52131d6e449e9a2516" kind="function"><name>setCategories</name></member>
     <member refid="classQAccelPlot_1_1Internal_1_1CategoryList_1ae2ab217cbd70ec4e114417b4bb448c18" kind="function"><name>table</name></member>
     <member refid="classQAccelPlot_1_1Internal_1_1CategoryList_1a3d68dc0a183f28b3d1f82115aacc33c5" kind="signal"><name>changed</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1CategoryList_1a4f50deb298c5be3d0d21962cb1fb6d51" kind="signal"><name>slotsChanged</name></member>
     <member refid="classQAccelPlot_1_1Internal_1_1CategoryList_1a8a0d9745d754a85ab1563cd859bc6064" kind="function"><name>append</name></member>
     <member refid="classQAccelPlot_1_1Internal_1_1CategoryList_1a8ea2c0ea2310cb7a26801014fe1dc71b" kind="function"><name>clear</name></member>
     <member refid="classQAccelPlot_1_1Internal_1_1CategoryList_1a201fd460195d165d36dcf9f59db964ed" kind="function"><name>watch</name></member>
@@ -908,7 +939,11 @@
     <member refid="classQAccelPlot_1_1Internal_1_1CategoryTable_1ae0e15268d1dfca8b74311087e2127b8f" kind="function"><name>entries</name></member>
     <member refid="classQAccelPlot_1_1Internal_1_1CategoryTable_1a5aa652478c18e0a653da59797d514575" kind="function"><name>problems</name></member>
     <member refid="classQAccelPlot_1_1Internal_1_1CategoryTable_1a2eb0a38bacbf87c7ca6f09b991b7baca" kind="function"><name>color</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1CategoryTable_1a3acb16e06128d2880b3f2fe65c7db978" kind="function"><name>borderColor</name></member>
     <member refid="classQAccelPlot_1_1Internal_1_1CategoryTable_1a8c7ba6d2b9708c79d72e6de8d46480a5" kind="function"><name>name</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1CategoryTable_1a692afd4d5badbf40562414430ab3095d" kind="function"><name>slot</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1CategoryTable_1acbe5836eaa71f3e45f03e867deca9464" kind="function"><name>slotCount</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1CategoryTable_1a93ed05ae08b6d35e08efcafb09a9e3fb" kind="function"><name>sameSlots</name></member>
     <member refid="classQAccelPlot_1_1Internal_1_1CategoryTable_1ae06a2101d24693bc0434181eba65eb29" kind="function"><name>dataPointCategory</name></member>
     <member refid="classQAccelPlot_1_1Internal_1_1CategoryTable_1ab8bcf723d65e6865154cadd20f8d90bd" kind="function"><name>legendEntries</name></member>
     <member refid="classQAccelPlot_1_1Internal_1_1CategoryTable_1a07d95585188fa85fa233eb286b00726b" kind="function"><name>find</name></member>
@@ -1492,7 +1527,6 @@
     <member refid="classQAccelPlot_1_1DataTextureMaterial_1a4fa0d843ec56ae5d4e6a541f26752d9b" kind="function"><name>sampledTexture</name></member>
     <member refid="classQAccelPlot_1_1DataTextureMaterial_1a3c4115d0b9f08938db44fd529c10f24b" kind="function"><name>writeCommonUniforms</name></member>
     <member refid="classQAccelPlot_1_1DataTextureMaterial_1ab9ea2c6bb472ce5d1f3ed968c4dfb68f" kind="function"><name>commitTexture</name></member>
-    <member refid="classQAccelPlot_1_1DataTextureMaterial_1ac078fe555ea028d1a7aa0d2b3d5d4a25" kind="function"><name>attributeSet</name></member>
     <member refid="classQAccelPlot_1_1DataTextureMaterial_1ab3956754bb359cdee269e210cff6c157" kind="function"><name>vertexIndexAttributeSet</name></member>
     <member refid="classQAccelPlot_1_1DataTextureMaterial_1a7cd48b95da2721520a594dae33147990" kind="function"><name>compareExtra</name></member>
   </compound>
@@ -1603,6 +1637,7 @@
     <member refid="structQAccelPlot_1_1Internal_1_1CategoryTable_1_1Entry_1aa37e8485073a45eff5651a95266d6784" kind="variable"><name>value</name></member>
     <member refid="structQAccelPlot_1_1Internal_1_1CategoryTable_1_1Entry_1a3640a4bb6ccfcfb02decdc7cb325d790" kind="variable"><name>name</name></member>
     <member refid="structQAccelPlot_1_1Internal_1_1CategoryTable_1_1Entry_1ae7026e925102230644ad8ab121999bfb" kind="variable"><name>color</name></member>
+    <member refid="structQAccelPlot_1_1Internal_1_1CategoryTable_1_1Entry_1ada1adb0848b4054a707d0a9494855aee" kind="variable"><name>borderColor</name></member>
   </compound>
   <compound refid="classQAccelPlot_1_1ErrorBarMaterial" kind="class"><name>QAccelPlot::ErrorBarMaterial</name>
     <member refid="classQAccelPlot_1_1ErrorBarMaterial_1a2071780cf36fb120fd0ca15e3e4c13b4" kind="variable"><name>kVerticesPerErrorBar</name></member>
@@ -3805,7 +3840,6 @@
     <member refid="classQAccelPlot_1_1RectangleSeries_1aa8c89087d5b2b1fbd47108ccc7d6ac13" kind="function"><name>applyFloatData</name></member>
     <member refid="classQAccelPlot_1_1RectangleSeries_1a0dbf7052bfc63c018f626be84a77f5f3" kind="function"><name>coordinate</name></member>
     <member refid="classQAccelPlot_1_1RectangleSeries_1a506a462b18ba098653bf8522881683e6" kind="function"><name>hasCategories</name></member>
-    <member refid="classQAccelPlot_1_1RectangleSeries_1ab3c6ff5f438e199474d3f9a1824c29d5" kind="function"><name>rectangleColor</name></member>
     <member refid="classQAccelPlot_1_1RectangleSeries_1a121a8e144786b7e5b23c2aa7e1262c16" kind="function"><name>containsInPixels</name></member>
     <member refid="classQAccelPlot_1_1RectangleSeries_1a897665d9d5bb4cb2470bb0e81e5d4cde" kind="function"><name>setHoveredIndex</name></member>
     <member refid="classQAccelPlot_1_1RectangleSeries_1a839dc3701b3dc14ea7ad922f8e32222e" kind="function"><name>updateMaterial</name></member>
@@ -3828,9 +3862,11 @@
     <member refid="classQAccelPlot_1_1RectMaterial_1a46fdd9051d09e02072a939850ed20fc9" kind="variable"><name>hoverColor</name></member>
     <member refid="classQAccelPlot_1_1RectMaterial_1a2a9af79ebb07f92579bcbb2b5273e64f" kind="variable"><name>hoveredIndex</name></member>
     <member refid="classQAccelPlot_1_1RectMaterial_1acdaa7365d37a6a3b62745156c550d04f" kind="variable"><name>antialiasing</name></member>
+    <member refid="classQAccelPlot_1_1RectMaterial_1ab2ea747fe8b2c864b7f3a57ad60424ef" kind="variable"><name>categoryColors</name></member>
     <member refid="classQAccelPlot_1_1RectMaterial_1ad5f9dd17a7fb8c372266245f8107b100" kind="function"><name>RectMaterial</name></member>
     <member refid="classQAccelPlot_1_1RectMaterial_1aeef85727a0e90c51a98c9c35fe408cf0" kind="function"><name>type</name></member>
     <member refid="classQAccelPlot_1_1RectMaterial_1a3121b3a11e312b4e7d1bfcb5956e8c6d" kind="function"><name>createShader</name></member>
+    <member refid="classQAccelPlot_1_1RectMaterial_1a2450069a8c9cc31f3746330119a1ae3f" kind="function"><name>attributeSet</name></member>
     <member refid="classQAccelPlot_1_1RectMaterial_1a2abf002186c8d1e59811d645bc2e2d62" kind="function"><name>compareExtra</name></member>
   </compound>
   <compound refid="structQAccelPlot_1_1Internal_1_1RectUbo" kind="struct"><name>QAccelPlot::Internal::RectUbo</name>
@@ -3852,12 +3888,12 @@
     <member refid="structQAccelPlot_1_1Internal_1_1RectUbo_1adf4d4efab1620dddffaa7096157ba5a7" kind="variable"><name>antialiasing</name></member>
   </compound>
   <compound refid="classQAccelPlot_1_1Internal_1_1RectVertexCache" kind="class"><name>QAccelPlot::Internal::RectVertexCache</name>
-    <member refid="classQAccelPlot_1_1Internal_1_1RectVertexCache_1a4ed646d17c24bbbf5f0515767e6ff01d" kind="typedef"><name>ColorFunction</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1RectVertexCache_1a374d4a677a457912d7509868c0945450" kind="typedef"><name>SlotFunction</name></member>
     <member refid="classQAccelPlot_1_1Internal_1_1RectVertexCache_1a35c27fa76eca2ac2378399070a8f73d4" kind="variable"><name>kVerticesPerRect</name></member>
     <member refid="classQAccelPlot_1_1Internal_1_1RectVertexCache_1a2154209ab99cb93e6bb43cd0fb7f9b45" kind="variable"><name>kBytesPerRect</name></member>
     <member refid="classQAccelPlot_1_1Internal_1_1RectVertexCache_1a7fb8d531b5eca2bde962a0e3bd75b938" kind="variable"><name>vertices_</name></member>
     <member refid="classQAccelPlot_1_1Internal_1_1RectVertexCache_1a01a8f7f39fb1d7a1b596996e23659548" kind="variable"><name>valid_</name></member>
-    <member refid="classQAccelPlot_1_1Internal_1_1RectVertexCache_1a813c0c358b7e4bfdebe56ef309739461" kind="function"><name>rebuild</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1RectVertexCache_1a97fe8fc0927a5dfe58568f978a5fa334" kind="function"><name>rebuild</name></member>
     <member refid="classQAccelPlot_1_1Internal_1_1RectVertexCache_1aad649205080d7fba0a755e44ec5ad0be" kind="function"><name>invalidate</name></member>
     <member refid="classQAccelPlot_1_1Internal_1_1RectVertexCache_1ab34d5f7589be16cbad1bab022a71ce4c" kind="function"><name>valid</name></member>
     <member refid="classQAccelPlot_1_1Internal_1_1RectVertexCache_1af49c999cddfab0319c06b81b929cdfad" kind="function"><name>vertexCount</name></member>
@@ -4136,6 +4172,10 @@
     <member refid="classQAccelPlot_1_1SeriesMarker_1a25b7f4333251a158a7e7ceaa54ecfb5b" kind="signal"><name>sizeChanged</name></member>
     <member refid="classQAccelPlot_1_1SeriesMarker_1a12dd2303e6e8a7fc896d80ce9afe0abe" kind="signal"><name>filledChanged</name></member>
     <member refid="classQAccelPlot_1_1SeriesMarker_1a7cf160223a9c210ce367708466e2059c" kind="signal"><name>strokeWidthChanged</name></member>
+  </compound>
+  <compound refid="structQAccelPlot_1_1Internal_1_1CategoryColorTexture_1_1SlotColors" kind="struct"><name>QAccelPlot::Internal::CategoryColorTexture::SlotColors</name>
+    <member refid="structQAccelPlot_1_1Internal_1_1CategoryColorTexture_1_1SlotColors_1ae3d1b2cd8bc2249d7cd6176cfedf5567" kind="variable"><name>fill</name></member>
+    <member refid="structQAccelPlot_1_1Internal_1_1CategoryColorTexture_1_1SlotColors_1a6426576b708d63381effd5a9f586810d" kind="variable"><name>border</name></member>
   </compound>
   <compound refid="classQAccelPlot_1_1SolidLine" kind="class"><name>QAccelPlot::SolidLine</name>
     <member refid="classQAccelPlot_1_1SolidLine_1a5306af86ef8b98866248d6fee6c7cac7" kind="function"><name>SolidLine</name></member>
@@ -4483,10 +4523,7 @@
   <compound refid="structQAccelPlot_1_1Internal_1_1RectVertexCache_1_1Vertex" kind="struct"><name>QAccelPlot::Internal::RectVertexCache::Vertex</name>
     <member refid="structQAccelPlot_1_1Internal_1_1RectVertexCache_1_1Vertex_1a072f0841a7e7c166c17a88134dd6498f" kind="variable"><name>id</name></member>
     <member refid="structQAccelPlot_1_1Internal_1_1RectVertexCache_1_1Vertex_1a672a305fdf409d2b7665e95dab29a725" kind="variable"><name>corner</name></member>
-    <member refid="structQAccelPlot_1_1Internal_1_1RectVertexCache_1_1Vertex_1a8d89ea226732a2d555aae86444afac14" kind="variable"><name>r</name></member>
-    <member refid="structQAccelPlot_1_1Internal_1_1RectVertexCache_1_1Vertex_1aa5aca57a3e4b88ee096ac398a7b9d4bb" kind="variable"><name>g</name></member>
-    <member refid="structQAccelPlot_1_1Internal_1_1RectVertexCache_1_1Vertex_1a1e654321d7944eea8bab96e4f8874362" kind="variable"><name>b</name></member>
-    <member refid="structQAccelPlot_1_1Internal_1_1RectVertexCache_1_1Vertex_1ae08a8b06213678f73eb83ea297f035c4" kind="variable"><name>a</name></member>
+    <member refid="structQAccelPlot_1_1Internal_1_1RectVertexCache_1_1Vertex_1a6cf1629285a3950e5d8577bb3c8b2e11" kind="variable"><name>slot</name></member>
   </compound>
   <compound refid="structQAccelPlot_1_1DataPointStore_1_1View" kind="struct"><name>QAccelPlot::DataPointStore::View</name>
     <member refid="structQAccelPlot_1_1DataPointStore_1_1View_1aaeefb0887418f66183da313b21e7f665" kind="variable"><name>doubles</name></member>
@@ -4641,6 +4678,7 @@
     <member refid="RectGeometry_8hpp_1afd040a5c9d2313b9e7f773a54bcf9c5b" kind="function"><name>edgePixel</name></member>
     <member refid="RectGeometry_8hpp_1a8afc11e4c2e9ed57eaef244241915d44" kind="function"><name>widenedSpan</name></member>
     <member refid="RectGeometry_8hpp_1a7417b8e192c478fef96635a5d4bef01c" kind="function"><name>distanceToBox</name></member>
+    <member refid="RectVertexCache_8hpp_1ad55b8b1ad0cb19ca0cdeadd56d1d4189" kind="function"><name>categorySlotColors</name></member>
     <member refid="SeriesSupport_8hpp_1ac34e08413bb3b53ff8e1154bf2c494dc" kind="function"><name>supportsCustomShaderRendering</name></member>
     <member refid="SeriesSupport_8hpp_1a1115a2b55eeca9e9b1f936432726572f" kind="function"><name>recordCapacity</name></member>
     <member refid="SeriesSupport_8hpp_1a4d22277096776b7ab88ec04d5a44ae88" kind="function"><name>clampAntialiasingFeather</name></member>
@@ -4882,6 +4920,8 @@
   </compound>
   <compound refid="HeatmapMaterial_8hpp" kind="file"><name>HeatmapMaterial.hpp</name>
   </compound>
+  <compound refid="CategoryColorTexture_8hpp" kind="file"><name>CategoryColorTexture.hpp</name>
+  </compound>
   <compound refid="ColormapExtremeUniforms_8hpp" kind="file"><name>ColormapExtremeUniforms.hpp</name>
   </compound>
   <compound refid="DataTextureLayout_8hpp" kind="file"><name>DataTextureLayout.hpp</name>
@@ -4933,6 +4973,8 @@
   <compound refid="BandEdges_8hpp" kind="file"><name>BandEdges.hpp</name>
   </compound>
   <compound refid="BandSeries_8hpp" kind="file"><name>BandSeries.hpp</name>
+  </compound>
+  <compound refid="BarBorder_8hpp" kind="file"><name>BarBorder.hpp</name>
   </compound>
   <compound refid="BarSeries_8hpp" kind="file"><name>BarSeries.hpp</name>
   </compound>

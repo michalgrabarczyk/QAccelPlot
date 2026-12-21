@@ -34,6 +34,7 @@ class Category : public QObject {
     Q_PROPERTY(int value READ value WRITE setValue NOTIFY valueChanged)
     Q_PROPERTY(QString name READ name WRITE setName NOTIFY nameChanged)
     Q_PROPERTY(QColor color READ color WRITE setColor RESET resetColor NOTIFY colorChanged)
+    Q_PROPERTY(QColor borderColor READ borderColor WRITE setBorderColor RESET resetBorderColor NOTIFY borderColorChanged)
 
 public:
     explicit Category(QObject* parent = nullptr);
@@ -49,15 +50,21 @@ public:
     void setColor(const QColor& color);
     void resetColor();
 
+    QColor borderColor() const;
+    void setBorderColor(const QColor& color);
+    void resetBorderColor();
+
 signals:
     void valueChanged();
     void nameChanged();
     void colorChanged();
+    void borderColorChanged();
 
 private:
     int value_{0};
     QString name_;
     QColor color_;
+    QColor borderColor_;
 };
 
 } // namespace QAccelPlot

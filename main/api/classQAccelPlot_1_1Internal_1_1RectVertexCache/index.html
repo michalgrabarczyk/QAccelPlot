@@ -1532,10 +1532,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#typedef-colorfunction" class="md-nav__link">
+  <a href="#typedef-slotfunction" class="md-nav__link">
     <span class="md-ellipsis">
       
-        typedef ColorFunction
+        typedef SlotFunction
       
     </span>
   </a>
@@ -1691,8 +1691,8 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: right;">typedef std::function&lt; QColor(int index)&gt;</td>
-<td style="text-align: left;"><a href="#typedef-colorfunction"><strong>ColorFunction</strong></a>  <br><em>Returns the color of rectangle</em> <em>index</em> <em>.</em></td>
+<td style="text-align: right;">typedef std::function&lt; int(int index)&gt;</td>
+<td style="text-align: left;"><a href="#typedef-slotfunction"><strong>SlotFunction</strong></a>  <br><em>Returns the category slot of rectangle</em> <em>index</em> <em>, see</em><code>CategoryTable::slot()</code> <em>.</em></td>
 </tr>
 </tbody>
 </table>
@@ -1734,7 +1734,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-rebuild"><strong>rebuild</strong></a> (int rectCount, const <a href="./#typedef-colorfunction"><strong>ColorFunction</strong></a> &amp; colorAt) <br><em>Rebuilds the vertices of</em> <em>rectCount</em> <em>rectangles, keeping the allocation when it fits.</em></td>
+<td style="text-align: left;"><a href="#function-rebuild"><strong>rebuild</strong></a> (int rectCount, const <a href="./#typedef-slotfunction"><strong>SlotFunction</strong></a> &amp; slotAt) <br><em>Rebuilds the vertices of</em> <em>rectCount</em> <em>rectangles, keeping the allocation when it fits.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">bool</td>
@@ -1747,11 +1747,11 @@
 </tbody>
 </table>
 <h2 id="detailed-description">Detailed Description<a class="headerlink" href="#detailed-description" title="Permanent link">&para;</a></h2>
-<p>Each rectangle has 6 vertices (two triangles) in the <code>DataTextureMaterial::attributeSet()</code> layout: rectangle index, quad corner (0–5), and color. The vertices hold no coordinates, so only a rectangle count or color change requires a rebuild. </p>
+<p>Each rectangle has 6 vertices (two triangles) in the <code>RectMaterial::attributeSet()</code> layout: rectangle index, quad corner (0–5), and category slot. The vertices hold no coordinates or colors, so only a change of the rectangle count or of a rectangle's slot requires a rebuild. </p>
 <h2 id="public-types-documentation">Public Types Documentation<a class="headerlink" href="#public-types-documentation" title="Permanent link">&para;</a></h2>
-<h3 id="typedef-colorfunction">typedef ColorFunction<a class="headerlink" href="#typedef-colorfunction" title="Permanent link">&para;</a></h3>
-<p><em>Returns the color of rectangle</em> <em>index</em> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">using</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">RectVertexCache</span><span class="o">::</span><span class="n">ColorFunction</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="n">QColor</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">index</span><span class="p">)</span><span class="o">&gt;</span><span class="p">;</span>
+<h3 id="typedef-slotfunction">typedef SlotFunction<a class="headerlink" href="#typedef-slotfunction" title="Permanent link">&para;</a></h3>
+<p><em>Returns the category slot of rectangle</em> <em>index</em> <em>, see</em><code>CategoryTable::slot()</code> <em>.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">using</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">RectVertexCache</span><span class="o">::</span><span class="n">SlotFunction</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">index</span><span class="p">)</span><span class="o">&gt;</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 <h2 id="public-static-attributes-documentation">Public Static Attributes Documentation<a class="headerlink" href="#public-static-attributes-documentation" title="Permanent link">&para;</a></h2>
@@ -1773,7 +1773,7 @@
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="n">QSGGeometry</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">geometry</span>
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
-<p><em>geometry</em> must use the <code>DataTextureMaterial::attributeSet()</code> layout. </p>
+<p><em>geometry</em> must use the <code>RectMaterial::attributeSet()</code> layout. </p>
 <hr>
 
 <h3 id="function-invalidate">function invalidate<a class="headerlink" href="#function-invalidate" title="Permanent link">&para;</a></h3>
@@ -1786,10 +1786,10 @@
 <p><em>Rebuilds the vertices of</em> <em>rectCount</em> <em>rectangles, keeping the allocation when it fits.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">RectVertexCache</span><span class="o">::</span><span class="n">rebuild</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">rectCount</span><span class="p">,</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ColorFunction</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">colorAt</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">SlotFunction</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">slotAt</span>
 <a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
-<p>Vertex colors come from <em>colorAt</em>, or are white when it is empty, e.g. when the shader uses a uniform color instead. </p>
+<p><a href="../classQAccelPlot_1_1Category/"><strong>Category</strong></a> slots come from <em>slotAt</em>, or are 0 (the series colors) when it is empty. </p>
 <hr>
 
 <h3 id="function-valid">function valid<a class="headerlink" href="#function-valid" title="Permanent link">&para;</a></h3>

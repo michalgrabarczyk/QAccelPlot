@@ -19,7 +19,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" line="31" column="11" bodyfile="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" bodystart="31" bodyend="31"/>
+        <location file="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" line="32" column="11" bodyfile="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" bodystart="32" bodyend="32"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1BarMaterial_1ac1665b6c3fef246ae264c342729b6c85" prot="public" static="no" mutable="no">
         <type>float</type>
@@ -35,7 +35,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" line="32" column="11" bodyfile="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" bodystart="32" bodyend="32"/>
+        <location file="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" line="33" column="11" bodyfile="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" bodystart="33" bodyend="33"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1BarMaterial_1ae78350297198212525029d71a35f890a" prot="public" static="no" mutable="no">
         <type>float</type>
@@ -51,7 +51,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" line="33" column="11" bodyfile="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" bodystart="33" bodyend="33"/>
+        <location file="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" line="34" column="11" bodyfile="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" bodystart="34" bodyend="34"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1BarMaterial_1a67e221e8b0c735e95905dfdb7d041c33" prot="public" static="no" mutable="no">
         <type>float</type>
@@ -67,7 +67,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" line="34" column="11" bodyfile="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" bodystart="34" bodyend="34"/>
+        <location file="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" line="35" column="11" bodyfile="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" bodystart="35" bodyend="35"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1BarMaterial_1aebde3872c93695ff6b9b14658ae45639" prot="public" static="no" mutable="no">
         <type>float</type>
@@ -83,7 +83,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" line="35" column="11" bodyfile="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" bodystart="35" bodyend="35"/>
+        <location file="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" line="36" column="11" bodyfile="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" bodystart="36" bodyend="36"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1BarMaterial_1a09710fd1bf4f22eef3104361e1ea619b" prot="public" static="no" mutable="no">
         <type>float</type>
@@ -99,7 +99,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" line="37" column="11" bodyfile="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" bodystart="37" bodyend="37"/>
+        <location file="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" line="38" column="11" bodyfile="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" bodystart="38" bodyend="38"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1BarMaterial_1ad84906e9ead98061adf746b3f487eab5" prot="public" static="no" mutable="no">
         <type>float</type>
@@ -115,7 +115,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" line="38" column="11" bodyfile="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" bodystart="38" bodyend="38"/>
+        <location file="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" line="39" column="11" bodyfile="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" bodystart="39" bodyend="39"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1BarMaterial_1a9676a83453eb3a6ae614b4340d9aa1c0" prot="public" static="no" mutable="no">
         <type>float</type>
@@ -131,7 +131,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" line="39" column="11" bodyfile="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" bodystart="39" bodyend="39"/>
+        <location file="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" line="40" column="11" bodyfile="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" bodystart="40" bodyend="40"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1BarMaterial_1a9b549cafa145961f9f07711b269641f2" prot="public" static="no" mutable="no">
         <type>float</type>
@@ -147,7 +147,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" line="40" column="11" bodyfile="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" bodystart="40" bodyend="40"/>
+        <location file="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" line="41" column="11" bodyfile="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" bodystart="41" bodyend="41"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1BarMaterial_1a147cf39a158b46fcf93d6ac69c6fc275" prot="public" static="no" mutable="no">
         <type>float</type>
@@ -163,7 +163,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" line="41" column="11" bodyfile="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" bodystart="41" bodyend="41"/>
+        <location file="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" line="42" column="11" bodyfile="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" bodystart="42" bodyend="42"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1BarMaterial_1a925721920be01c0026ef34c5f4f76020" prot="public" static="no" mutable="no">
         <type><ref refid="structQAccelPlot_1_1Internal_1_1ColormapExtremeSettings" kindref="compound">Internal::ColormapExtremeSettings</ref></type>
@@ -178,7 +178,23 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" line="43" column="9" bodyfile="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" bodystart="43" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" line="44" column="9" bodyfile="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" bodystart="44" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1BarMaterial_1ab83997e0f3aa9e4c175be9b5c1131584" prot="public" static="no" mutable="no">
+        <type>float</type>
+        <definition>float QAccelPlot::BarMaterial::edges</definition>
+        <argsstring></argsstring>
+        <name>edges</name>
+        <qualifiedname>QAccelPlot::BarMaterial::edges</qualifiedname>
+        <initializer>{static_cast&lt;float&gt;(<ref refid="classQAccelPlot_1_1BarSeries_1ad206f20c2a566d3d0622b40ec02e8016a49989b4245f61e9b17e5b86c6a91c1ca" kindref="member">BarSeries::Edge::AllEdges</ref>)}</initializer>
+        <briefdescription>
+<para>Stroked bar edges as <computeroutput>BarSeries::Edges</computeroutput> bits: 1 the value end, 2 the baseline end, 4 the sides. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" line="46" column="11" bodyfile="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" bodystart="46" bodyend="46"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1BarMaterial_1a7e5f690a435bfe63c1dc73a45c582ccf" prot="public" static="no" mutable="no">
         <type><ref refid="classQAccelPlot_1_1GradientTexture" kindref="compound">GradientTexture</ref></type>
@@ -187,13 +203,13 @@
         <name>colorMap</name>
         <qualifiedname>QAccelPlot::BarMaterial::colorMap</qualifiedname>
         <briefdescription>
-<para><ref refid="classQAccelPlot_1_1Colormap" kindref="compound">Colormap</ref> lookup texture sampled at binding 2. </para>
+<para><ref refid="classQAccelPlot_1_1Colormap" kindref="compound">Colormap</ref> lookup texture sampled at binding 2; <computeroutput>categoryColors</computeroutput> is at binding 3. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" line="44" column="21" bodyfile="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" bodystart="44" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" line="47" column="21" bodyfile="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" bodystart="47" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -210,7 +226,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" line="24" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" line="25" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarMaterial_1ac841bd6baca46d3aac94cd25eb40ec12" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>QSGMaterialType *</type>
@@ -225,7 +241,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" line="27" column="21"/>
+        <location file="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" line="28" column="21"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BarMaterial_1a613588ce765d5bfa2f6f1c4cda5e6bb5" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>QSGMaterialShader *</type>
@@ -243,7 +259,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" line="29" column="23"/>
+        <location file="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" line="30" column="23"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="protected-func">
@@ -265,7 +281,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" line="48" column="9"/>
+        <location file="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" line="51" column="9"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -303,10 +319,10 @@
         <link refid="classQAccelPlot_1_1BarMaterial"/>
         <childnode refid="2" relation="public-inheritance">
         </childnode>
-        <childnode refid="8" relation="usage">
+        <childnode refid="9" relation="usage">
           <edgelabel>extremes</edgelabel>
         </childnode>
-        <childnode refid="9" relation="usage">
+        <childnode refid="10" relation="usage">
           <edgelabel>colorMap</edgelabel>
         </childnode>
       </node>
@@ -325,11 +341,15 @@
           <edgelabel>glow</edgelabel>
         </childnode>
       </node>
-      <node id="9">
+      <node id="10">
         <label>QAccelPlot::GradientTexture</label>
         <link refid="classQAccelPlot_1_1GradientTexture"/>
       </node>
       <node id="8">
+        <label>QAccelPlot::Internal::CategoryColorTexture</label>
+        <link refid="classQAccelPlot_1_1Internal_1_1CategoryColorTexture"/>
+      </node>
+      <node id="9">
         <label>QAccelPlot::Internal::ColormapExtremeSettings</label>
         <link refid="structQAccelPlot_1_1Internal_1_1ColormapExtremeSettings"/>
       </node>
@@ -350,21 +370,25 @@
         <link refid="classQAccelPlot_1_1RectMaterial"/>
         <childnode refid="3" relation="public-inheritance">
         </childnode>
+        <childnode refid="8" relation="usage">
+          <edgelabel>categoryColors</edgelabel>
+        </childnode>
       </node>
       <node id="4">
         <label>QSGMaterial</label>
       </node>
     </collaborationgraph>
-    <location file="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" line="21" column="1" bodyfile="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" bodystart="21" bodyend="49"/>
+    <location file="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" line="22" column="1" bodyfile="QAccelPlot/src/QAccelPlot/materials/BarMaterial.hpp" bodystart="22" bodyend="52"/>
     <listofallmembers>
       <member refid="classQAccelPlot_1_1RectMaterial_1acdaa7365d37a6a3b62745156c550d04f" prot="public" virt="non-virtual"><scope>QAccelPlot::BarMaterial</scope><name>antialiasing</name></member>
-      <member refid="classQAccelPlot_1_1DataTextureMaterial_1ac078fe555ea028d1a7aa0d2b3d5d4a25" prot="public" virt="non-virtual"><scope>QAccelPlot::BarMaterial</scope><name>attributeSet</name></member>
+      <member refid="classQAccelPlot_1_1RectMaterial_1a2450069a8c9cc31f3746330119a1ae3f" prot="public" virt="non-virtual"><scope>QAccelPlot::BarMaterial</scope><name>attributeSet</name></member>
       <member refid="classQAccelPlot_1_1BarMaterial_1a2e8cd8df600845fba83ac90208d61215" prot="public" virt="non-virtual"><scope>QAccelPlot::BarMaterial</scope><name>BarMaterial</name></member>
       <member refid="classQAccelPlot_1_1BarMaterial_1ac1665b6c3fef246ae264c342729b6c85" prot="public" virt="non-virtual"><scope>QAccelPlot::BarMaterial</scope><name>barOffset</name></member>
       <member refid="classQAccelPlot_1_1BarMaterial_1a8ceede5339db3e84f3805629b2b529bd" prot="public" virt="non-virtual"><scope>QAccelPlot::BarMaterial</scope><name>barWidth</name></member>
       <member refid="classQAccelPlot_1_1BarMaterial_1ae78350297198212525029d71a35f890a" prot="public" virt="non-virtual"><scope>QAccelPlot::BarMaterial</scope><name>baseline</name></member>
       <member refid="classQAccelPlot_1_1RectMaterial_1aded43fc5644be7a0210f2d54a1513de1" prot="public" virt="non-virtual"><scope>QAccelPlot::BarMaterial</scope><name>borderColor</name></member>
       <member refid="classQAccelPlot_1_1RectMaterial_1a7d1b3c0ec82e4851ccc53fc0547f3152" prot="public" virt="non-virtual"><scope>QAccelPlot::BarMaterial</scope><name>borderWidth</name></member>
+      <member refid="classQAccelPlot_1_1RectMaterial_1ab2ea747fe8b2c864b7f3a57ad60424ef" prot="public" virt="non-virtual"><scope>QAccelPlot::BarMaterial</scope><name>categoryColors</name></member>
       <member refid="classQAccelPlot_1_1DataTextureMaterial_1a121c04af7cb73165e87449c986e03d83" prot="public" virt="non-virtual"><scope>QAccelPlot::BarMaterial</scope><name>color</name></member>
       <member refid="classQAccelPlot_1_1BarMaterial_1a7e5f690a435bfe63c1dc73a45c582ccf" prot="public" virt="non-virtual"><scope>QAccelPlot::BarMaterial</scope><name>colorMap</name></member>
       <member refid="classQAccelPlot_1_1BarMaterial_1a09710fd1bf4f22eef3104361e1ea619b" prot="public" virt="non-virtual"><scope>QAccelPlot::BarMaterial</scope><name>colorSource</name></member>
@@ -376,6 +400,7 @@
       <member refid="classQAccelPlot_1_1DataTextureMaterial_1a74a19db442fff0944f5a6ac191afc859" prot="public" virt="non-virtual"><scope>QAccelPlot::BarMaterial</scope><name>DataTextureMaterial</name></member>
       <member refid="classQAccelPlot_1_1DataTextureMaterial_1ae34fecdef9a4b3c338dcf272d81f1eb1" prot="public" virt="non-virtual"><scope>QAccelPlot::BarMaterial</scope><name>domainMax</name></member>
       <member refid="classQAccelPlot_1_1DataTextureMaterial_1a21b112871373c779d09d5692744b10d9" prot="public" virt="non-virtual"><scope>QAccelPlot::BarMaterial</scope><name>domainMin</name></member>
+      <member refid="classQAccelPlot_1_1BarMaterial_1ab83997e0f3aa9e4c175be9b5c1131584" prot="public" virt="non-virtual"><scope>QAccelPlot::BarMaterial</scope><name>edges</name></member>
       <member refid="classQAccelPlot_1_1BarMaterial_1a925721920be01c0026ef34c5f4f76020" prot="public" virt="non-virtual"><scope>QAccelPlot::BarMaterial</scope><name>extremes</name></member>
       <member refid="classQAccelPlot_1_1DataTextureMaterial_1a49dda439c65b3f84a6a84f6a287adb7a" prot="public" virt="non-virtual"><scope>QAccelPlot::BarMaterial</scope><name>glow</name></member>
       <member refid="classQAccelPlot_1_1BarMaterial_1a67e221e8b0c735e95905dfdb7d041c33" prot="public" virt="non-virtual"><scope>QAccelPlot::BarMaterial</scope><name>horizontal</name></member>

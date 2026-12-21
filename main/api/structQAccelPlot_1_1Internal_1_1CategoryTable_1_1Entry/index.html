@@ -1499,6 +1499,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#variable-bordercolor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable borderColor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#variable-color" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1555,7 +1566,7 @@
 
 <h1 id="struct-qaccelplotinternalcategorytableentry">Struct QAccelPlot::Internal::CategoryTable::Entry<a class="headerlink" href="#struct-qaccelplotinternalcategorytableentry" title="Permanent link">&para;</a></h1>
 <p><a href="../annotated/"><strong>ClassList</strong></a> <strong>&gt;</strong> <a href="../namespaceQAccelPlot/"><strong>QAccelPlot</strong></a> <strong>&gt;</strong> <a href="../namespaceQAccelPlot_1_1Internal/"><strong>Internal</strong></a> <strong>&gt;</strong> <a href="../classQAccelPlot_1_1Internal_1_1CategoryTable/"><strong>CategoryTable</strong></a> <strong>&gt;</strong> <a href="./"><strong>Entry</strong></a></p>
-<p><em>One category: the value data points carry, an optional name, and an optional color.</em> </p>
+<p><em>One category: the value data points carry, an optional name, and optional colors.</em> </p>
 <ul>
 <li><code>#include &lt;CategoryTable.hpp&gt;</code></li>
 </ul>
@@ -1568,6 +1579,10 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td style="text-align: right;">QColor</td>
+<td style="text-align: left;"><a href="#variable-bordercolor"><strong>borderColor</strong></a>  <br><a href="../classQAccelPlot_1_1Border/"><em><strong>Border</strong></em></a> <em>color, or invalid to use the series border color.</em></td>
+</tr>
 <tr>
 <td style="text-align: right;">QColor</td>
 <td style="text-align: left;"><a href="#variable-color"><strong>color</strong></a>  <br><em>Fill color, or invalid to use the series color.</em></td>
@@ -1583,21 +1598,27 @@
 </tbody>
 </table>
 <h2 id="public-attributes-documentation">Public Attributes Documentation<a class="headerlink" href="#public-attributes-documentation" title="Permanent link">&para;</a></h2>
+<h3 id="variable-bordercolor">variable borderColor<a class="headerlink" href="#variable-bordercolor" title="Permanent link">&para;</a></h3>
+<p><a href="../classQAccelPlot_1_1Border/"><em><strong>Border</strong></em></a> <em>color, or invalid to use the series border color.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">QColor</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">CategoryTable</span><span class="o">::</span><span class="n">Entry</span><span class="o">::</span><span class="n">borderColor</span><span class="p">;</span>
+</code></pre></div></p>
+<hr>
+
 <h3 id="variable-color">variable color<a class="headerlink" href="#variable-color" title="Permanent link">&para;</a></h3>
 <p><em>Fill color, or invalid to use the series color.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">QColor</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">CategoryTable</span><span class="o">::</span><span class="n">Entry</span><span class="o">::</span><span class="n">color</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">QColor</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">CategoryTable</span><span class="o">::</span><span class="n">Entry</span><span class="o">::</span><span class="n">color</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="variable-name">variable name<a class="headerlink" href="#variable-name" title="Permanent link">&para;</a></h3>
 <p><em>Name, or empty.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">QString</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">CategoryTable</span><span class="o">::</span><span class="n">Entry</span><span class="o">::</span><span class="n">name</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">QString</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">CategoryTable</span><span class="o">::</span><span class="n">Entry</span><span class="o">::</span><span class="n">name</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="variable-value">variable value<a class="headerlink" href="#variable-value" title="Permanent link">&para;</a></h3>
 <p><em>Value that data points carry.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">CategoryTable</span><span class="o">::</span><span class="n">Entry</span><span class="o">::</span><span class="n">value</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">CategoryTable</span><span class="o">::</span><span class="n">Entry</span><span class="o">::</span><span class="n">value</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 

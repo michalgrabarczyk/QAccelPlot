@@ -9,7 +9,7 @@
     <includedby refid="PlotView_8hpp" local="yes">QAccelPlot/src/QAccelPlot/PlotView.hpp</includedby>
     <includedby refid="ColorBar_8hpp" local="yes">QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp</includedby>
     <includedby refid="SelectionTool_8hpp" local="yes">QAccelPlot/src/QAccelPlot/inspection/SelectionTool.hpp</includedby>
-    <includedby refid="BarSeries_8hpp" local="yes">QAccelPlot/src/QAccelPlot/series/BarSeries.hpp</includedby>
+    <includedby refid="BarBorder_8hpp" local="yes">QAccelPlot/src/QAccelPlot/series/BarBorder.hpp</includedby>
     <includedby refid="RectangleSeries_8hpp" local="yes">QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp</includedby>
     <incdepgraph>
       <node id="1">

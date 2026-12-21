@@ -1526,12 +1526,13 @@
 </ul>
 </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1BandSeries/"><strong>BandSeries</strong></a> <em>A hardware-accelerated QML item that fills the area between a low and a high value at each X.</em>     </li>
+<li><strong>class</strong> <a href="../classQAccelPlot_1_1BarBorder/"><strong>BarBorder</strong></a> <em>The</em> <code>border</code> <em>grouped property of</em><code>BarSeries :</code> <em>outline color, width, and which bar edges it strokes.</em>    </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1BarMaterial/"><strong>BarMaterial</strong></a> <em>QSGMaterial for bar series rendering, extending</em> <a href="../classQAccelPlot_1_1RectMaterial/"><em><strong>RectMaterial</strong></em></a> <em>with the bar geometry and colormap uniforms.</em>    </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1BarSeries/"><strong>BarSeries</strong></a> <em>A hardware-accelerated QML item that renders a bar chart.</em>     </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1Border/"><strong>Border</strong></a> <em>Outline color and width, exposed as a</em> <code>border</code> <em>grouped property, for example</em><code>border.width: 1</code> <em>.</em>    </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1CandlestickMaterial/"><strong>CandlestickMaterial</strong></a> <em>Material that draws candles from (x, open, high, low, close) data points in a data texture.</em>     </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1CandlestickSeries/"><strong>CandlestickSeries</strong></a> <em>A hardware-accelerated QML item that draws candles: the open, high, low, and close of each data point.</em>     </li>
-<li><strong>class</strong> <a href="../classQAccelPlot_1_1Category/"><strong>Category</strong></a> <em>One category of a</em> <code>BarSeries</code> <em>or</em><code>RectangleSeries :</code> <em>a value, a name, and a fill color.</em>    </li>
+<li><strong>class</strong> <a href="../classQAccelPlot_1_1Category/"><strong>Category</strong></a> <em>One category of a</em> <code>BarSeries</code> <em>or</em><code>RectangleSeries :</code> <em>a value, a name, a fill color, and a border color.</em>    </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1ColorBar/"><strong>ColorBar</strong></a> <em>A continuous key that shows how a series'</em> <code>Colormap</code> <em>maps values to colors.</em>    </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1ColorPalette/"><strong>ColorPalette</strong></a> <em>A named set of theme colors shared by QML (via the</em> <code>Colors</code> <em>singleton) and C++ defaults.</em>    </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1Colormap/"><strong>Colormap</strong></a> <em>Maps data values to colors: a color ramp plus the rule that places a value on it.</em>     </li>
@@ -1597,9 +1598,13 @@
 <li><strong>namespace</strong> <a href="../namespaceQAccelPlot_1_1Internal/"><strong>Internal</strong></a>     <ul>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1AspectLockGroup/"><strong>AspectLockGroup</strong></a> <em>An anchor axis and the perpendicular axes locked to it.</em>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1AxisLabelLayoutParams/"><strong>AxisLabelLayoutParams</strong></a> <em>Inputs that place an axis label relative to the axis baseline.</em>     </li>
+<li><strong>class</strong> <a href="../classQAccelPlot_1_1Internal_1_1CategoryColorTexture/"><strong>CategoryColorTexture</strong></a> <em>Lookup texture of the fill and border color of each category slot, see</em> <code>CategoryTable::slot()</code> <em>.</em>    <ul>
+<li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1CategoryColorTexture_1_1SlotColors/"><strong>SlotColors</strong></a> <em>Fill and border color of one slot.</em>     </li>
+</ul>
+</li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1Internal_1_1CategoryList/"><strong>CategoryList</strong></a> <em>The</em> <code>categories</code> <em>list of a series: the</em><code>Category</code> <em>objects and a lookup table that follows their edits.</em>    </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1Internal_1_1CategoryTable/"><strong>CategoryTable</strong></a> <em>A snapshot of the categories of a series, looked up by value or name.</em>     <ul>
-<li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1CategoryTable_1_1Entry/"><strong>Entry</strong></a> <em>One category: the value data points carry, an optional name, and an optional color.</em>     </li>
+<li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1CategoryTable_1_1Entry/"><strong>Entry</strong></a> <em>One category: the value data points carry, an optional name, and optional colors.</em>     </li>
 </ul>
 </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1Internal_1_1CellValues/"><strong>CellValues</strong></a> <em>Cell values stored as floats or as doubles.</em>     </li>

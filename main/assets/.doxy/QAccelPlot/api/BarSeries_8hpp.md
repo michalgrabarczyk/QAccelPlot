@@ -17,7 +17,6 @@
 
 
 
-* `#include "QAccelPlot/Border.hpp"`
 * `#include "QAccelPlot/series/Category.hpp"`
 * `#include "QAccelPlot/series/ColormappedSeries.hpp"`
 * `#include "QAccelPlot/series/SpatialGrid.hpp"`

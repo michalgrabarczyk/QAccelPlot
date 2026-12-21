@@ -24,6 +24,7 @@ _Outline color and width, exposed as a_ `border` _grouped property, for example_
 Inherits the following classes: QObject
 
 
+Inherited by the following classes: [QAccelPlot::BarBorder](classQAccelPlot_1_1BarBorder.md)
 
 
 ## Inheritance diagram
@@ -34,6 +35,10 @@ flowchart TB
 
   external_base_classQAccelPlot_1_1Border_1["QObject"]
   external_base_classQAccelPlot_1_1Border_1 --> classQAccelPlot_1_1Border
+
+  classQAccelPlot_1_1BarBorder["QAccelPlot::BarBorder"]
+  classQAccelPlot_1_1Border --> classQAccelPlot_1_1BarBorder
+  click classQAccelPlot_1_1BarBorder "../classQAccelPlot_1_1BarBorder/" "Open QAccelPlot::BarBorder"
 
 ```
 
@@ -120,7 +125,7 @@ flowchart TB
 ## Detailed Description
 
 
-Used by `PlotView`, `RectangleSeries`, `BarSeries`, `PlotView.rectangleZoom`, `SelectionTool`, and `ColorBar`. Each owner documents its defaults and where the outline is drawn. 
+Used by `PlotView`, `RectangleSeries`, `PlotView.rectangleZoom`, `SelectionTool`, and `ColorBar`; `BarSeries` uses the `BarBorder` subclass. Each owner documents its defaults and where the outline is drawn. 
 
 
     

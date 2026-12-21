@@ -1,0 +1,183 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classQAccelPlot_1_1Internal_1_1CategoryColorTexture" kind="class" language="C++" prot="public">
+    <compoundname>QAccelPlot::Internal::CategoryColorTexture</compoundname>
+    <includes local="no">CategoryColorTexture.hpp</includes>
+    <innerclass refid="structQAccelPlot_1_1Internal_1_1CategoryColorTexture_1_1SlotColors" prot="public">QAccelPlot::Internal::CategoryColorTexture::SlotColors</innerclass>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classQAccelPlot_1_1Internal_1_1CategoryColorTexture_1a38076a9c29918a6c1f54fa858b90265b" prot="private" static="no" mutable="no">
+        <type>QSGTexture *</type>
+        <definition>QSGTexture* QAccelPlot::Internal::CategoryColorTexture::texture_</definition>
+        <argsstring></argsstring>
+        <name>texture_</name>
+        <qualifiedname>QAccelPlot::Internal::CategoryColorTexture::texture_</qualifiedname>
+        <initializer>{nullptr}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/materials/internal/CategoryColorTexture.hpp" line="47" column="16" bodyfile="QAccelPlot/src/QAccelPlot/materials/internal/CategoryColorTexture.hpp" bodystart="47" bodyend="47"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1Internal_1_1CategoryColorTexture_1a925d23e55067f7743df5a8df3f3acdc2" prot="private" static="no" mutable="no">
+        <type>std::vector&lt; QRgb &gt;</type>
+        <definition>std::vector&lt;QRgb&gt; QAccelPlot::Internal::CategoryColorTexture::texels_</definition>
+        <argsstring></argsstring>
+        <name>texels_</name>
+        <qualifiedname>QAccelPlot::Internal::CategoryColorTexture::texels_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/materials/internal/CategoryColorTexture.hpp" line="49" column="17" bodyfile="QAccelPlot/src/QAccelPlot/materials/internal/CategoryColorTexture.hpp" bodystart="49" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1CategoryColorTexture_1ad128881f34ece42b53495b2447bba3f9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>QAccelPlot::Internal::CategoryColorTexture::CategoryColorTexture</definition>
+        <argsstring>()=default</argsstring>
+        <name>CategoryColorTexture</name>
+        <qualifiedname>QAccelPlot::Internal::CategoryColorTexture::CategoryColorTexture</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/materials/internal/CategoryColorTexture.hpp" line="30" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1CategoryColorTexture_1a798090c94392f2e7820c5a5bdddab264" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>QAccelPlot::Internal::CategoryColorTexture::~CategoryColorTexture</definition>
+        <argsstring>()</argsstring>
+        <name>~CategoryColorTexture</name>
+        <qualifiedname>QAccelPlot::Internal::CategoryColorTexture::~CategoryColorTexture</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/materials/internal/CategoryColorTexture.hpp" line="31" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1CategoryColorTexture_1aa5e3bb219516846dd8d990381c95dac7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>QAccelPlot::Internal::CategoryColorTexture::CategoryColorTexture</definition>
+        <argsstring>(const CategoryColorTexture &amp;)=delete</argsstring>
+        <name>CategoryColorTexture</name>
+        <qualifiedname>QAccelPlot::Internal::CategoryColorTexture::CategoryColorTexture</qualifiedname>
+        <param>
+          <type>const CategoryColorTexture &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/materials/internal/CategoryColorTexture.hpp" line="33" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1CategoryColorTexture_1a96b485a2e413b57d2ef26f6e9fce34dd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>CategoryColorTexture &amp;</type>
+        <definition>CategoryColorTexture &amp; QAccelPlot::Internal::CategoryColorTexture::operator=</definition>
+        <argsstring>(const CategoryColorTexture &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>QAccelPlot::Internal::CategoryColorTexture::operator=</qualifiedname>
+        <param>
+          <type>const CategoryColorTexture &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/materials/internal/CategoryColorTexture.hpp" line="34" column="26"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1CategoryColorTexture_1a29e92ec492e525f2e30b91ed5405948d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::Internal::CategoryColorTexture::upload</definition>
+        <argsstring>(QQuickWindow *window, const std::vector&lt; SlotColors &gt; &amp;slotColors)</argsstring>
+        <name>upload</name>
+        <qualifiedname>QAccelPlot::Internal::CategoryColorTexture::upload</qualifiedname>
+        <param>
+          <type>QQuickWindow *</type>
+          <declname>window</declname>
+        </param>
+        <param>
+          <type>const std::vector&lt; <ref refid="structQAccelPlot_1_1Internal_1_1CategoryColorTexture_1_1SlotColors" kindref="compound">SlotColors</ref> &gt; &amp;</type>
+          <declname>slotColors</declname>
+        </param>
+        <briefdescription>
+<para>Replaces the texture when <emphasis>slotColors</emphasis>, the colors of slots 0 onward, changed. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>An empty <emphasis>slotColors</emphasis> uploads slot 0 alone in white, which keeps the sampler valid. Slots beyond the GPU texture limit are dropped; the shader draws them in the series colors. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/materials/internal/CategoryColorTexture.hpp" line="40" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1CategoryColorTexture_1a18c20639238cfc86df8bdde587cdc4a1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::Internal::CategoryColorTexture::commit</definition>
+        <argsstring>(QSGMaterialShader::RenderState &amp;state, QSGTexture **texture)</argsstring>
+        <name>commit</name>
+        <qualifiedname>QAccelPlot::Internal::CategoryColorTexture::commit</qualifiedname>
+        <param>
+          <type>QSGMaterialShader::RenderState &amp;</type>
+          <declname>state</declname>
+        </param>
+        <param>
+          <type>QSGTexture **</type>
+          <declname>texture</declname>
+        </param>
+        <briefdescription>
+<para>Commits the texture for the sampler being updated. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/materials/internal/CategoryColorTexture.hpp" line="42" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1CategoryColorTexture_1afba552e6ac354ce3858f2d5f84b98202" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>qint64</type>
+        <definition>qint64 QAccelPlot::Internal::CategoryColorTexture::comparisonKey</definition>
+        <argsstring>() const</argsstring>
+        <name>comparisonKey</name>
+        <qualifiedname>QAccelPlot::Internal::CategoryColorTexture::comparisonKey</qualifiedname>
+        <briefdescription>
+<para>Returns the scene-graph comparison key for the uploaded texture, or zero when no texture exists. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/materials/internal/CategoryColorTexture.hpp" line="44" column="12"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Lookup texture of the fill and border color of each category slot, see <computeroutput><ref refid="classQAccelPlot_1_1Internal_1_1CategoryTable_1a692afd4d5badbf40562414430ab3095d" kindref="member">CategoryTable::slot()</ref></computeroutput>. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Slot <computeroutput>s</computeroutput> holds its fill color in texel <computeroutput>2s</computeroutput> and its border color in texel <computeroutput>2s+1</computeroutput>, in rows as wide as the GPU allows; rect_geometry.glsl reads it. Changing the colors replaces only this texture, never the vertices that carry the slots. </para>
+    </detaileddescription>
+    <location file="QAccelPlot/src/QAccelPlot/materials/internal/CategoryColorTexture.hpp" line="22" column="1" bodyfile="QAccelPlot/src/QAccelPlot/materials/internal/CategoryColorTexture.hpp" bodystart="22" bodyend="50"/>
+    <listofallmembers>
+      <member refid="classQAccelPlot_1_1Internal_1_1CategoryColorTexture_1ad128881f34ece42b53495b2447bba3f9" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::CategoryColorTexture</scope><name>CategoryColorTexture</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1CategoryColorTexture_1aa5e3bb219516846dd8d990381c95dac7" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::CategoryColorTexture</scope><name>CategoryColorTexture</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1CategoryColorTexture_1a18c20639238cfc86df8bdde587cdc4a1" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::CategoryColorTexture</scope><name>commit</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1CategoryColorTexture_1afba552e6ac354ce3858f2d5f84b98202" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::CategoryColorTexture</scope><name>comparisonKey</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1CategoryColorTexture_1a96b485a2e413b57d2ef26f6e9fce34dd" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::CategoryColorTexture</scope><name>operator=</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1CategoryColorTexture_1a925d23e55067f7743df5a8df3f3acdc2" prot="private" virt="non-virtual"><scope>QAccelPlot::Internal::CategoryColorTexture</scope><name>texels_</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1CategoryColorTexture_1a38076a9c29918a6c1f54fa858b90265b" prot="private" virt="non-virtual"><scope>QAccelPlot::Internal::CategoryColorTexture</scope><name>texture_</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1CategoryColorTexture_1a29e92ec492e525f2e30b91ed5405948d" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::CategoryColorTexture</scope><name>upload</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1CategoryColorTexture_1a798090c94392f2e7820c5a5bdddab264" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::CategoryColorTexture</scope><name>~CategoryColorTexture</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1704,12 +1704,17 @@
 <li><code>#include &lt;Border.hpp&gt;</code></li>
 </ul>
 <p>Inherits the following classes: QObject</p>
+<p>Inherited by the following classes: <a href="../classQAccelPlot_1_1BarBorder/">QAccelPlot::BarBorder</a></p>
 <h2 id="inheritance-diagram">Inheritance diagram<a class="headerlink" href="#inheritance-diagram" title="Permanent link">&para;</a></h2>
 <pre class="mermaid"><code>flowchart TB
   classQAccelPlot_1_1Border["QAccelPlot::Border"]
 
   external_base_classQAccelPlot_1_1Border_1["QObject"]
   external_base_classQAccelPlot_1_1Border_1 --&gt; classQAccelPlot_1_1Border
+
+  classQAccelPlot_1_1BarBorder["QAccelPlot::BarBorder"]
+  classQAccelPlot_1_1Border --&gt; classQAccelPlot_1_1BarBorder
+  click classQAccelPlot_1_1BarBorder "../classQAccelPlot_1_1BarBorder/" "Open QAccelPlot::BarBorder"
 </code></pre>
 <h2 id="public-properties">Public Properties<a class="headerlink" href="#public-properties" title="Permanent link">&para;</a></h2>
 <table>
@@ -1781,7 +1786,7 @@
 </tbody>
 </table>
 <h2 id="detailed-description">Detailed Description<a class="headerlink" href="#detailed-description" title="Permanent link">&para;</a></h2>
-<p>Used by <code>PlotView</code>, <code>RectangleSeries</code>, <code>BarSeries</code>, <code>PlotView.rectangleZoom</code>, <code>SelectionTool</code>, and <code>ColorBar</code>. Each owner documents its defaults and where the outline is drawn. </p>
+<p>Used by <code>PlotView</code>, <code>RectangleSeries</code>, <code>PlotView.rectangleZoom</code>, <code>SelectionTool</code>, and <code>ColorBar</code>; <code>BarSeries</code> uses the <code>BarBorder</code> subclass. Each owner documents its defaults and where the outline is drawn. </p>
 <h2 id="public-properties-documentation">Public Properties Documentation<a class="headerlink" href="#public-properties-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="property-color-12">property color<a class="headerlink" href="#property-color-12" title="Permanent link">&para;</a></h3>
 <p><em>Outline color.</em> 
