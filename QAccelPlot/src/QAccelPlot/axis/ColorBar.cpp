@@ -9,6 +9,7 @@
 #include "QAccelPlot/axis/Axis.hpp"
 #include "QAccelPlot/axis/AxisTickPainter.hpp"
 #include "QAccelPlot/axis/internal/AxisLabelLayout.hpp"
+#include "QAccelPlot/axis/internal/AxisLabelPainter.hpp"
 #include "QAccelPlot/axis/internal/RangeGesture.hpp"
 #include "QAccelPlot/internal/Hover.hpp"
 
@@ -45,7 +46,7 @@ constexpr auto kMinRelativeSpan = qreal{1e-6};
 qreal defaultLabelRotation(const Qt::Orientation orientation)
 {
     // A vertical bar's title reads top to bottom, like a right-side axis title.
-    return orientation == Qt::Vertical ? 90.0 : 0.0;
+    return orientation == Qt::Vertical ? Internal::kVerticalLabelRotation : 0.0;
 }
 
 qreal rampPosition(const qreal value, const qreal minimum, const qreal maximum, const bool logScale)
@@ -654,35 +655,15 @@ void ColorBar::paintTicks(QPainter* painter) const
 
 void ColorBar::paintTitle(QPainter* painter) const
 {
-    const auto text = label_->paintedText();
-    if (text.isEmpty() || labelItem_.item()) {
+    if (labelItem_.item()) {
         return;
     }
-    const auto font = label_->font();
-    const auto textSize = QFontMetricsF(font, painter->device()).size(0, text);
     const auto& strip = layout_.strip;
-    auto params = Internal::AxisLabelLayoutParams{};
-    params.dataRect = strip;
     if (orientation_ == Qt::Vertical) {
-        params.baseline = strip.right();
-        params.outward = Qt::RightEdge;
+        Internal::paintAxisLabel(painter, *label_, strip, strip.right(), Qt::RightEdge, label_->color());
     } else {
-        params.baseline = strip.bottom();
-        params.outward = Qt::BottomEdge;
+        Internal::paintAxisLabel(painter, *label_, strip, strip.bottom(), Qt::BottomEdge, label_->color());
     }
-    params.alongFraction = Internal::alignmentFraction(label_->alignment());
-    params.textSize = textSize;
-    params.rotation = label_->rotation();
-    params.padding = label_->padding();
-    params.offset = label_->offset();
-
-    painter->save();
-    painter->setFont(font);
-    painter->setPen(label_->color());
-    painter->translate(Internal::axisLabelCenter(params));
-    painter->rotate(params.rotation);
-    painter->drawText(QRectF{QPointF{-textSize.width() / 2.0, -textSize.height() / 2.0}, textSize}, Qt::AlignCenter, text);
-    painter->restore();
 }
 
 } // namespace QAccelPlot

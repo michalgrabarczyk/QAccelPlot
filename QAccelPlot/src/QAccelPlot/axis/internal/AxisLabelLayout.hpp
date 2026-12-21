@@ -4,14 +4,15 @@
 //
 #pragma once
 
-#include "QAccelPlot/axis/Axis.hpp"
-
 #include <QPointF>
 #include <QRectF>
 #include <QSizeF>
 #include <Qt>
 
 namespace QAccelPlot::Internal {
+
+/// \brief Default rotation in degrees of a label beside a vertical axis or color strip, reading top to bottom.
+inline constexpr auto kVerticalLabelRotation = qreal{90.0};
 
 /// \brief Inputs that place an axis label relative to the axis baseline.
 struct AxisLabelLayoutParams {
@@ -24,9 +25,6 @@ struct AxisLabelLayoutParams {
     qreal padding{0.0};               ///< \brief Gap between the baseline and the near edge of the rotated text.
     QPointF offset;                   ///< \brief Pixel offset applied after alignment and padding.
 };
-
-/// \brief Returns the position along the axis for \a alignment: 0 at the minimum-value end, 1 at the maximum-value end.
-[[nodiscard]] qreal alignmentFraction(Axis::LabelAlignment alignment);
 
 /// \brief Returns the size of the box that holds \a size rotated by \a degrees.
 [[nodiscard]] QSizeF rotatedBoundingSize(const QSizeF& size, qreal degrees);
