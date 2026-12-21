@@ -11,6 +11,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Heatmap cell selection via `HeatmapCellSelection`: click, Ctrl+click, and
   Shift+drag select cells, read as `selectedCells`, drawn with a theme-colored
   outline and fill. Shown in the Heatmap example.
+- `ColorBar.layoutSize` sets a color bar's thickness across the ramp, as
+  `Axis.layoutSize` does for an axis.
+- `ColorBar.label` takes `alignment`, `rotation`, `offset`, and `delegate`, as
+  on `Axis.label`.
 - `Axis.limits.minSpan` stops zooming in at a smallest span in data units,
   such as a few heatmap cells.
 - `Colormap.extremes` colors values past `min` and `max` or past thresholds
@@ -55,6 +59,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- A `ColorBar` is a fixed 64 pixels thick by default (`layoutSize`), whatever
+  its label, fonts, and tick settings. A bar without a label is about 23 pixels
+  thicker than before; set `layoutSize` or `width`/`height` to change it.
+- `ColorBar::label()` returns an `AxisLabel*`.
+- `ColorBar.label.padding` is measured from the strip's outer edge instead of
+  the tick labels, defaults to 30, and may be negative. On a default vertical
+  bar, add 25 to a custom padding to keep the title in place. On a horizontal
+  bar, the title sits a fixed padding below the strip and no longer moves down
+  for a larger tick-label font.
 - Hover highlighting is opt-in: an unset `hoverColor` draws no highlight on
   every series. `ErrorBarSeries` no longer highlights in `Colors.dark.hover`,
   and a hovered `LineCurve` is no longer drawn lighter. Set `hoverColor` to

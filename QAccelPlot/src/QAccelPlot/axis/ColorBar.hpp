@@ -6,9 +6,10 @@
 
 #include "QAccelPlot/Border.hpp"
 #include "QAccelPlot/Interaction.hpp"
+#include "QAccelPlot/axis/AxisLabel.hpp"
 #include "QAccelPlot/axis/AxisTicker.hpp"
 #include "QAccelPlot/axis/AxisTicks.hpp"
-#include "QAccelPlot/axis/TextLabel.hpp"
+#include "QAccelPlot/axis/internal/LabelDelegateItem.hpp"
 #include "QAccelPlot/effects/GradientColorTypes.hpp"
 #include "QAccelPlot/series/ColormappedSeries.hpp"
 #include "QAccelPlot/theme/ColorPalette.hpp"
@@ -34,7 +35,7 @@ namespace QAccelPlot {
 /// changes. Nothing is drawn while the series has no colormap.
 ///
 /// A vertical bar has its minimum at the bottom, with ticks on the right and \c label beside them,
-/// reading top to bottom.
+/// reading top to bottom by default.
 /// A horizontal bar has its minimum on the left, with ticks and \c label below. Position the bar
 /// like any item, for example inside the plot area:
 ///
@@ -47,8 +48,9 @@ namespace QAccelPlot {
 /// }
 /// \endcode
 ///
-/// The implicit size fits the strip, ticks, tick labels, and \c label, with a length of 160 pixels
-/// along the ramp. A vertical bar gives its tick labels the fixed \c tickLabelWidth and clips wider
+/// The implicit size is a fixed \c layoutSize across the ramp, 64 pixels by default, and 160 pixels
+/// along it. Label text, fonts, and tick settings don't change it, so raise \c layoutSize when a larger
+/// label doesn't fit. A vertical bar gives its tick labels the fixed \c tickLabelWidth and clips wider
 /// ones. Tick labels at the ends are kept inside the item.
 ///
 /// With <tt>interactions: QAccelPlot.Interaction.All</tt>, a left drag along the ramp pans the colormap's value
@@ -65,21 +67,32 @@ class ColorBar : public QQuickPaintedItem {
     Q_PROPERTY(ColormappedSeries* series READ series WRITE setSeries NOTIFY seriesChanged)
     /// \brief Direction of the ramp: \c Qt.Vertical or \c Qt.Horizontal. Default: \c Qt.Vertical.
     Q_PROPERTY(Qt::Orientation orientation READ orientation WRITE setOrientation NOTIFY orientationChanged)
-    /// \brief Axis label drawn beside the tick labels, e.g. <tt>label.text: "Intensity"</tt>. Negative padding counts
-    /// as 0.
+    /// \brief Axis label drawn beside the tick labels, e.g. <tt>label.text: "Intensity"</tt>.
+    ///
+    /// Placed as on \c Axis.label: \c alignment moves it along the strip, flush with the strip's ends (\c Axis.Start
+    /// is the bottom of a vertical bar and the left of a horizontal one), \c rotation defaults to 90 on a vertical bar
+    /// and 0 on a horizontal one, and \c offset shifts it after placement. \c padding is measured from the strip's
+    /// outer edge and may be negative. The label is clipped to the bar, which never grows to fit it.
+    ///
+    /// \c label.delegate replaces the painted label with a QML item whose \c parent is the bar. The instance may
+    /// extend beyond the bar and doesn't change its size.
     ///
     /// With a \c UnitTickLabelFormatter, the axis label includes the prefixed unit from \c label.unitText, such as
     /// "Intensity (mW)".
-    Q_PROPERTY(TextLabel* label READ label CONSTANT)
+    Q_PROPERTY(AxisLabel* label READ label CONSTANT)
     /// \brief Thickness in pixels of the color strip across the ramp direction. Default: 12.
     Q_PROPERTY(qreal barThickness READ barThickness WRITE setBarThickness NOTIFY barThicknessChanged)
     /// \brief Outline inside the strip's edges, e.g. <tt>border.width: 2</tt>. Default: \c Colors.dark.axisLine, width 1.
     Q_PROPERTY(Border* border READ border CONSTANT)
     /// \brief Width in pixels reserved for the tick labels of a vertical bar. Default: 16.
     ///
-    /// The width is fixed, so the implicit width and the axis label stay in place while the labels
-    /// change. Labels wider than it are clipped. Ignored by horizontal bars.
+    /// The width is fixed, so the axis label stays in place while the labels change. Labels wider than
+    /// it are clipped. Ignored by horizontal bars.
     Q_PROPERTY(qreal tickLabelWidth READ tickLabelWidth WRITE setTickLabelWidth NOTIFY tickLabelWidthChanged)
+    /// \brief Layout thickness in pixels: width for a vertical bar and height for a horizontal bar. Default: 64.
+    ///
+    /// Sets the implicit size across the ramp. The label, fonts, and tick settings don't change it.
+    Q_PROPERTY(qreal layoutSize READ layoutSize WRITE setLayoutSize NOTIFY layoutSizeChanged)
     /// \brief Mouse gestures on the bar that change the colormap's value range. Default: \c Interaction.None.
     ///
     /// A drag along the ramp follows \c Interaction.Pan, the wheel follows \c Interaction.Zoom, and a double-click
@@ -127,7 +140,7 @@ public:
     void setOrientation(Qt::Orientation orientation);
 
     /// \brief Returns the axis label settings. The object is owned by the bar.
-    TextLabel* label() const;
+    AxisLabel* label() const;
 
     /// \brief Returns the strip thickness in pixels.
     qreal barThickness() const;
@@ -141,6 +154,11 @@ public:
     qreal tickLabelWidth() const;
     /// \brief Sets the width reserved for tick labels to \a width pixels. Negative values are clamped to 0.
     void setTickLabelWidth(qreal width);
+
+    /// \brief Returns the layout thickness in pixels.
+    qreal layoutSize() const;
+    /// \brief Sets the layout thickness to \a size pixels. Negative values are clamped to 0.
+    void setLayoutSize(qreal size);
 
     /// \brief Returns the mouse gestures that change the colormap's value range.
     InteractionNS::Interactions interactions() const;
@@ -196,6 +214,8 @@ signals:
     void barThicknessChanged();
     /// \brief Emitted when the tickLabelWidth property changes.
     void tickLabelWidthChanged();
+    /// \brief Emitted when the layoutSize property changes.
+    void layoutSizeChanged();
     /// \brief Emitted when the interactions property changes.
     void interactionsChanged();
     /// \brief Emitted when the zoomScaleFactor property changes.
@@ -225,6 +245,8 @@ protected:
     /// \brief Consumes the wheel while \c interactions is not \c Interaction.None, and zooms the value range around the
     /// value under the cursor when it includes \c Interaction.Zoom.
     void wheelEvent(QWheelEvent* event) override;
+    /// \brief Creates the \c label.delegate instance once QML has set the properties.
+    void componentComplete() override;
     /// \brief Captures the colormap, formats tick labels, and lays out the bar on the GUI thread, ahead of \c paint().
     void updatePolish() override;
     /// \brief Schedules a new layout when the item is resized.
@@ -234,8 +256,7 @@ private:
     struct Layout {
         QRectF strip;
         QRectF tickArea;
-        QRectF title;
-        // Area that the tick marks and labels of a vertical bar may paint in.
+        // Column that the tick marks and labels of a vertical bar may paint in.
         QRectF tickClip;
         qreal endInset{0.0};
     };
@@ -255,9 +276,8 @@ private:
     qreal endInset() const;
     qreal tickLabelHeight() const;
     qreal tickLabelThickness() const;
-    qreal titlePadding() const;
-    qreal titleThickness() const;
-    qreal titleOffset() const;
+    // Thickness across the ramp of the strip, the outward ticks, and the tick labels.
+    qreal tickLabelColumnEnd() const;
     void paintStrip(QPainter* painter) const;
     void paintTicks(QPainter* painter) const;
     void paintTitle(QPainter* painter) const;
@@ -266,10 +286,16 @@ private:
     QList<QMetaObject::Connection> seriesConnections_;
     QMetaObject::Connection colormapConnection_;
     Qt::Orientation orientation_{Qt::Vertical};
-    TextLabel* label_{new TextLabel{ColorPalette::dark().axisLine, 6.0, this}};
+    // Same as an Axis label. Measured from the strip's outer edge, it clears the default tick labels
+    // (tickLengthOut 4, tickLabelPadding 5, tickLabelWidth 16) by 5 pixels.
+    static constexpr auto kDefaultLabelPadding = qreal{30.0};
+    AxisLabel* label_{new AxisLabel{ColorPalette::dark().axisLine, kDefaultLabelPadding, this}};
+    // Instance of the label delegate, if one is set.
+    Internal::LabelDelegateItem labelItem_;
     qreal barThickness_{12.0};
     Border* border_{new Border{ColorPalette::dark().axisLine, 1.0, this}};
     qreal tickLabelWidth_{16.0};
+    qreal layoutSize_{64.0};
     InteractionNS::Interactions interactions_{Interaction::None};
     qreal zoomScaleFactor_{0.9};
     bool hoverEnabled_{true};

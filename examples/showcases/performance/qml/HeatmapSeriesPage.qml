@@ -71,6 +71,7 @@ QAccelPlot.Plot {
             x: 10
             y: 8
             height: 200
+            layoutSize: 79
             barThickness: 18
             tickLabelWidth: 30
             series: plot.keySeries
@@ -78,6 +79,7 @@ QAccelPlot.Plot {
             interactions: QAccelPlot.Interaction.All
             label.text: "level"
             label.color: QAccelPlot.Colors.dark.axisLabel
+            label.padding: 45
             border.color: hovered ? QAccelPlot.Colors.dark.hover : QAccelPlot.Colors.dark.axisLine
             ticker.tickColor: QAccelPlot.Colors.dark.tick
             ticker.tickLabelColor: QAccelPlot.Colors.dark.axisTickLabel

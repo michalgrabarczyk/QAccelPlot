@@ -36,12 +36,14 @@ Item {
             x: 10
             y: 8
             height: 260
+            layoutSize: 85
             barThickness: 24
             tickLabelWidth: 30
             series: overlay.heatmap
             interactions: QAccelPlot.Interaction.All
             label.text: overlay.barLabel
             label.color: colorPalette.axisLabel
+            label.padding: 45
             border.color: hovered ? colorPalette.hover : colorPalette.axisLine
             ticker.tickColor: colorPalette.tick
             ticker.tickLabelColor: colorPalette.axisTickLabel

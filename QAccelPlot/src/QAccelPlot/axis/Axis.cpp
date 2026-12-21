@@ -10,6 +10,7 @@
 #include "QAccelPlot/axis/AxisLabel.hpp"
 #include "QAccelPlot/axis/AxisTickPainter.hpp"
 #include "QAccelPlot/axis/internal/AxisLabelLayout.hpp"
+#include "QAccelPlot/axis/internal/AxisLabelPainter.hpp"
 #include "QAccelPlot/axis/internal/RangeGesture.hpp"
 #include "QAccelPlot/internal/AspectLock.hpp"
 #include "QAccelPlot/internal/DataFitRange.hpp"
@@ -40,20 +41,6 @@ constexpr auto kFallbackDataMin = 0.0;
 constexpr auto kFallbackDataMax = 1.0;
 constexpr auto kHorizontalLabelOverflow = 25.0;
 constexpr auto kVerticalLabelOverflow = 10.0;
-
-/// \brief Returns the position along the axis for \a alignment: 0 at the minimum-value end, 1 at the maximum-value end.
-qreal alignmentFraction(const Axis::LabelAlignment alignment)
-{
-    switch (alignment) {
-    case Axis::Start:
-        return 0.0;
-    case Axis::End:
-        return 1.0;
-    case Axis::Center:
-        break;
-    }
-    return 0.5;
-}
 
 }
 
@@ -842,76 +829,28 @@ TickSetFormat Axis::valueFormat() const
 
 qreal Axis::defaultLabelRotation() const
 {
-    constexpr auto kVerticalLabelRotation = qreal{90.0};
     if (orientation_ == Qt::Horizontal) {
         return 0.0;
     }
-    return side_ == Left ? -kVerticalLabelRotation : kVerticalLabelRotation;
+    return side_ == Left ? -Internal::kVerticalLabelRotation : Internal::kVerticalLabelRotation;
 }
 
 void Axis::paintLabel(QPainter* painter, const QRectF& r, const qreal axisX, const qreal axisY) const
 {
-    const auto text = label_->paintedText();
-    if (text.isEmpty() || labelItem_) {
+    if (labelItem_.item()) {
         return;
     }
-    const auto font = label_->font();
-    const auto textSize = QFontMetricsF(font, painter->device()).size(0, text);
-    auto params = Internal::AxisLabelLayoutParams{};
-    params.dataRect = r;
+    const auto color = hovered_ ? hoverColor_ : label_->color();
     if (orientation_ == Qt::Horizontal) {
-        params.baseline = axisY;
-        params.outward = side_ == Bottom ? Qt::BottomEdge : Qt::TopEdge;
+        Internal::paintAxisLabel(painter, *label_, r, axisY, side_ == Bottom ? Qt::BottomEdge : Qt::TopEdge, color);
     } else {
-        params.baseline = axisX;
-        params.outward = side_ == Left ? Qt::LeftEdge : Qt::RightEdge;
+        Internal::paintAxisLabel(painter, *label_, r, axisX, side_ == Left ? Qt::LeftEdge : Qt::RightEdge, color);
     }
-    params.alongFraction = alignmentFraction(label_->alignment());
-    params.textSize = textSize;
-    params.rotation = label_->rotation();
-    params.padding = label_->padding();
-    params.offset = label_->offset();
-
-    painter->save();
-    painter->setFont(font);
-    painter->setPen(hovered_ ? hoverColor_ : label_->color());
-    painter->translate(Internal::axisLabelCenter(params));
-    painter->rotate(params.rotation);
-    const auto textRect = QRectF(QPointF{-textSize.width() / 2.0, -textSize.height() / 2.0}, textSize);
-    painter->drawText(textRect, Qt::AlignCenter, text);
-    painter->restore();
 }
 
 void Axis::createLabelItem()
 {
-    if (labelItem_) {
-        // Unparenting would re-evaluate the delegate's parent bindings against null.
-        labelItem_->setVisible(false);
-        labelItem_->deleteLater();
-        labelItem_ = nullptr;
-    }
-    auto* delegate = label_->delegate();
-    if (!delegate) {
-        return;
-    }
-    auto* context = delegate->creationContext();
-    if (!context) {
-        context = qmlContext(this);
-    }
-    if (!context) {
-        qCWarning(lcQAccelPlot) << "Axis label.delegate needs a QML context";
-        return;
-    }
-    // Passing the parent up front lets the delegate's anchors and bindings see it on first evaluation.
-    auto* object = delegate->createWithInitialProperties({{QStringLiteral("parent"), QVariant::fromValue<QObject*>(this)}}, context);
-    auto* item = qobject_cast<QQuickItem*>(object);
-    if (!item) {
-        qCWarning(lcQAccelPlot) << "Axis label.delegate must create an Item:" << delegate->errorString();
-        delete object;
-        return;
-    }
-    item->setParent(this);
-    labelItem_ = item;
+    labelItem_.recreate(label_->delegate(), this, "Axis");
 }
 
 void Axis::connectLabel()

@@ -366,6 +366,7 @@ void ResettablePropertiesTest::undefinedResetsFromQml()
                 ticker.tickLabelColor: root.automatic ? undefined : "red"
                 ticker.tickLabelFormatter.decimals: root.automatic ? undefined : 2
             }
+            QAccelPlot.ColorBar { objectName: "colorBar"; label.rotation: root.automatic ? undefined : 45 }
             QAccelPlot.HeatmapSeries { objectName: "heatmap"; xMax: root.automatic ? undefined : 7 }
             QAccelPlot.BandSeries { objectName: "band"; edges.color: root.automatic ? undefined : "red" }
             QAccelPlot.Colormap {
@@ -410,7 +411,9 @@ void ResettablePropertiesTest::undefinedResetsFromQml()
     auto* axis = qobject_cast<Axis*>(find("axis"));
     auto* heatmap = qobject_cast<HeatmapSeries*>(find("heatmap"));
     auto* band = qobject_cast<BandSeries*>(find("band"));
-    QVERIFY(axis && heatmap && band);
+    auto* colorBar = qobject_cast<ColorBar*>(find("colorBar"));
+    QVERIFY(axis && heatmap && band && colorBar);
+    QCOMPARE(colorBar->label()->rotation(), 45.0);
     QCOMPARE(axis->label()->color(), QColor{Qt::red});
     QCOMPARE(heatmap->xMax(), 7.0);
     QCOMPARE(axis->ticker()->tickLabelFormatter()->decimals(), 2);
@@ -419,6 +422,7 @@ void ResettablePropertiesTest::undefinedResetsFromQml()
     root->setProperty("automatic", true);
     QCOMPARE(axis->label()->color(), axis->baselineColor());
     QCOMPARE(axis->label()->rotation(), 0.0);
+    QCOMPARE(colorBar->label()->rotation(), 90.0);
     QVERIFY(std::isnan(axis->limits()->lowerBound()));
     QCOMPARE(axis->ticker()->tickLabelColor(), axis->ticker()->tickColor());
     QCOMPARE(axis->ticker()->tickLabelFormatter()->decimals(), -1);

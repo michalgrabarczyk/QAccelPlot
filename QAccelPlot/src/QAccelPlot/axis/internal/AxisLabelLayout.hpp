@@ -11,6 +11,9 @@
 
 namespace QAccelPlot::Internal {
 
+/// \brief Default rotation in degrees of a label beside a vertical axis or color strip, reading top to bottom.
+inline constexpr auto kVerticalLabelRotation = qreal{90.0};
+
 /// \brief Inputs that place an axis label relative to the axis baseline.
 struct AxisLabelLayoutParams {
     QRectF dataRect;                  ///< \brief Axis span the label is aligned along, in item coordinates.
