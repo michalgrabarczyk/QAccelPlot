@@ -66,13 +66,6 @@ void HeatmapCellSelection::setSeries(HeatmapSeries* series)
         connections_.push_back(connect(series_, &HeatmapSeries::columnsChanged, this, shapeChanged));
         connections_.push_back(connect(series_, &HeatmapSeries::rowsChanged, this, shapeChanged));
         connections_.push_back(connect(series_, &QQuickItem::parentChanged, this, &HeatmapCellSelection::reconnectPlot));
-        connections_.push_back(connect(series_, &QObject::destroyed, this, [this] {
-            // Cleared first: the series is no longer a HeatmapSeries here.
-            series_ = nullptr;
-            reconnectPlot();
-            emit seriesChanged();
-            clearSelection();
-        }));
     }
     reconnectPlot();
     emit seriesChanged();

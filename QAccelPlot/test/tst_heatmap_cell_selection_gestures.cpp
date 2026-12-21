@@ -182,6 +182,7 @@ private slots:
     void logSpacingMapsClicksToCells();
     void logSpacingDragOnALinearAxisClampsPastZero();
     void dragOnALogAxisSelectsTheBlock();
+    void destroyingTheSeriesEndsADrag();
 };
 
 void HeatmapCellSelectionGesturesTest::clickReplacesTheSelectionWithTheCell()
@@ -423,6 +424,24 @@ void HeatmapCellSelectionGesturesTest::dragOnALogAxisSelectsTheBlock()
 
     rig.drag(rig.at(2.5, 1.5), {rig.at(0.7, 0.5)});
     QCOMPARE(selectedCells(*rig.selection), (Cells{{0, 0}, {0, 1}, {1, 0}, {1, 1}}));
+}
+
+void HeatmapCellSelectionGesturesTest::destroyingTheSeriesEndsADrag()
+{
+    auto rig = SelectionWindow{};
+    REQUIRE_WINDOW(rig);
+    auto selecting = QSignalSpy{rig.selection, &HeatmapCellSelection::selectingChanged};
+
+    const auto end = rig.cell(1, 1);
+    QTest::mousePress(&rig.window, Qt::LeftButton, Qt::ShiftModifier, rig.cell(0, 0));
+    rig.mouseMove(end);
+    QVERIFY(rig.selection->selecting());
+    delete rig.heatmap;
+    QVERIFY(!rig.selection->selecting());
+    QCOMPARE(selecting.count(), 2);
+    QCOMPARE(rig.selection->series(), nullptr);
+    QCOMPARE(rig.selection->count(), 0);
+    QTest::mouseRelease(&rig.window, Qt::LeftButton, Qt::ShiftModifier, end);
 }
 
 } // namespace QAccelPlot

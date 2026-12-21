@@ -128,6 +128,8 @@ public:
 
     /// \brief Constructs a HeatmapSeries with the given \a parent.
     explicit HeatmapSeries(QQuickItem* parent = nullptr);
+    /// \brief Destroys the series, detaching its cell selection.
+    ~HeatmapSeries() override;
 
     /// \brief Returns the number of cells per row.
     int columns() const;

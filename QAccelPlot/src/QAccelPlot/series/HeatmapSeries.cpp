@@ -91,6 +91,14 @@ HeatmapSeries::HeatmapSeries(QQuickItem* parent)
     setColormap(new Colormap(this));
 }
 
+HeatmapSeries::~HeatmapSeries()
+{
+    // Detached while the series is whole: the QQuickItem destructor reparents it, which the selection follows.
+    if (cellSelection_) {
+        cellSelection_->setSeries(nullptr);
+    }
+}
+
 int HeatmapSeries::columns() const
 {
     return columns_;
