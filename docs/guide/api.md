@@ -57,6 +57,8 @@ SPDX-License-Identifier: MIT
   one model row per series for crosshairs and tooltips.
 - [`SelectionTool`](api/classQAccelPlot_1_1SelectionTool.md) — data-space box
   and range selection with per-series statistics.
+- [`HeatmapCellSelection`](api/classQAccelPlot_1_1HeatmapCellSelection.md) — selection
+  of heatmap cells by click and drag, drawn by the series.
 
 See [Data inspection](cookbook/data-inspection.md) for usage and readiness.
 

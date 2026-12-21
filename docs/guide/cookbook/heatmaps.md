@@ -1,5 +1,5 @@
 ---
-description: "Draw a grid of values as colored cells in QAccelPlot with HeatmapSeries: grid shape and placement, square pixels, colormaps and color bars, reading cells under the pointer, and streaming grids from worker threads."
+description: "Draw a grid of values as colored cells in QAccelPlot with HeatmapSeries: grid shape and placement, square pixels, colormaps and color bars, reading cells under the pointer, selecting cells, and streaming grids from worker threads."
 ---
 
 <!--
@@ -243,6 +243,108 @@ cell's record, whose `fields` are `x` and `y` (the cell center), `value`,
 `Log` spacing, `recordAt()` returns `Inspection.Unavailable` and no position
 matches a cell.
 
+## Select cells
+
+Attach a [`HeatmapCellSelection`][cell-selection] to a heatmap through
+`series`:
+
+```qml
+QAccelPlot.HeatmapCellSelection {
+    series: heatmap
+    onSelectionChanged: console.log(count, "cells selected")
+}
+```
+
+A series takes one selection; attaching a second one logs a warning and leaves
+it detached. Assign `null` to `series` to detach it.
+
+### Gestures
+
+| Gesture | Effect |
+|---|---|
+| Click a cell | Selects just that cell |
+| Click the plot area outside the grid | Clears the selection |
+| Ctrl+click a cell | Adds the cell or removes it |
+| Shift+drag | Selects the block of cells between the pressed and the current cell, replacing the selection |
+| Shift+Ctrl+drag | Adds the block to the selection |
+
+- `button` sets the mouse button, `toggleModifiers` the click modifiers
+  (default `Qt.ControlModifier`), and `dragModifiers` the drag modifiers
+  (default `Qt.ShiftModifier`). The modifiers must match exactly; a drag with
+  both sets held adds the block.
+- A plain press that moves more than a few pixels pans the plot, and
+  Ctrl+drag still zooms to a rectangle; see [Rectangle zoom](rectangle-zoom.md).
+- A block snaps to cell edges. The series draws it while dragging; the
+  selection changes on release. `selecting` is true during the drag.
+- `enabled: false` turns the gestures off, cancels a drag in progress, and
+  keeps the selection.
+- A [`SelectionTool`](data-inspection.md#selection) on the same button and
+  modifiers competes for the gesture. Give one of them other modifiers.
+- Cells are found as for hover, so log axes, `Log` spacing, and reversed axes
+  work.
+
+### Read and change the selection
+
+Cells are addressed as `(row, column)`, the order of `valueAt()`:
+
+- `selectedCells` lists the selected cells, row by row, as objects with `row`
+  and `column` fields. `count` is their number.
+- `isSelected(row, column)` checks one cell.
+- `select(row, column)` and `deselect(row, column)` change one cell.
+  `selectBlock(row0, column0, row1, column1)` adds a block; the corners may
+  come in any order and are clamped to the grid.
+- `clearSelection()` deselects all cells.
+- In C++, `setMask()` replaces the selection with one byte per cell, row by
+  row, nonzero where selected, and `mask()` reads it.
+
+`selectionChanged()` is emitted once per gesture or call that changes the
+selection, never for one that does not.
+
+```qml
+QAccelPlot.HeatmapCellSelection {
+    id: selection
+    series: heatmap
+}
+
+Label {
+    // The mean value of the selected cells.
+    text: {
+        let sum = 0;
+        for (const cell of selection.selectedCells)
+            sum += heatmap.valueAt(cell.row, cell.column);
+        return selection.count > 0 ? (sum / selection.count).toFixed(2) : "";
+    }
+}
+```
+
+The selection survives value updates that keep `columns` and `rows`,
+including posted ones, and changes of the grid edges and spacing. A change of
+the shape, `clearData()`, a change of `series`, and the destruction of the
+series clear it.
+
+### Style the selection
+
+While any cell is selected, the series draws:
+
+| Property | Default | Drawn |
+|---|---|---|
+| `border.color`, `border.width` | `Colors.dark.selectionBorder`, 1 | Outline of the selected region, inside its boundary cells |
+| `fillColor` | `Colors.dark.selectionFill` | Mixed over the selected cells |
+| `unselectedFillColor` | transparent | Mixed over the other cells, for example to dim them |
+
+```qml
+QAccelPlot.HeatmapCellSelection {
+    series: heatmap
+    border.color: "white"
+    border.width: 2
+    unselectedFillColor: Qt.rgba(0, 0, 0, 0.4)
+}
+```
+
+Assigning `undefined` to `fillColor` or `unselectedFillColor` restores its
+default. `border` is a grouped [`Border`](../api/classQAccelPlot_1_1Border.md):
+set its `color` and `width` back explicitly.
+
 ## Set data from C++
 
 `setValues()` replaces the values and the shape together:
@@ -282,4 +384,5 @@ Complete source: [`examples/plot_types/heatmap`](https://github.com/michalgrabar
 [heatmap-series]: ../api/classQAccelPlot_1_1HeatmapSeries.md
 [colormap]: ../api/classQAccelPlot_1_1Colormap.md
 [color-bar]: ../api/classQAccelPlot_1_1ColorBar.md
+[cell-selection]: ../api/classQAccelPlot_1_1HeatmapCellSelection.md
 [aspect-axis]: ../api/classQAccelPlot_1_1Axis.md#property-aspectaxis-12

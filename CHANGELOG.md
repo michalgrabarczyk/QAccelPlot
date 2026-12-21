@@ -8,6 +8,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Heatmap cell selection via `HeatmapCellSelection`: click, Ctrl+click, and
+  Shift+drag select cells, read as `selectedCells`, drawn with a theme-colored
+  outline and fill. Shown in the Heatmap example.
 - `Axis.limits.minSpan` stops zooming in at a smallest span in data units,
   such as a few heatmap cells.
 - `Colormap.extremes` colors values past `min` and `max` or past thresholds
