@@ -175,7 +175,7 @@ QRect redInk(const QImage& image)
     for (auto y = 0; y < image.height(); ++y) {
         for (auto x = 0; x < image.width(); ++x) {
             const auto color = image.pixelColor(x, y);
-            if (color.red() - color.green() >= kMinRedTint && color.green() == color.blue()) {
+            if (color.red() - std::max(color.green(), color.blue()) >= kMinRedTint) {
                 bounds |= QRect{x, y, 1, 1};
             }
         }
@@ -1041,12 +1041,18 @@ void ColorBarTest::delegateWarnsWithoutContextOrItem()
         QAccelPlot.ColorBar { label.delegate: QtObject {} }
     )",
         QUrl{});
-    // QML also warns that a QtObject has no parent property to initialize.
-    QTest::ignoreMessage(QtWarningMsg, QRegularExpression{QStringLiteral("Setting initial properties failed")});
-    QTest::ignoreMessage(QtWarningMsg, QRegularExpression{QStringLiteral("^ColorBar label.delegate must create an Item")});
+    // Newer Qt versions also warn separately that a QtObject has no parent property to initialize; Qt 6.2 only
+    // reports it in the component's error string, so the warnings are collected instead of expected one by one.
+    static auto warnings = QStringList{};
+    warnings.clear();
+    const auto previousHandler = qInstallMessageHandler([](QtMsgType, const QMessageLogContext&, const QString& message) { warnings.append(message); });
     const auto bar = std::unique_ptr<QObject>{component.create()};
+    qInstallMessageHandler(previousHandler);
     QVERIFY2(bar, qPrintable(component.errorString()));
     QVERIFY(qobject_cast<QQuickItem*>(bar.get())->childItems().isEmpty());
+    QVERIFY2(std::any_of(warnings.cbegin(), warnings.cend(),
+                 [](const QString& warning) { return warning.contains(QStringLiteral("ColorBar label.delegate must create an Item")); }),
+        qPrintable(warnings.join(QLatin1Char('\n'))));
 }
 
 void ColorBarTest::delegateBindsToTheUnitText()
