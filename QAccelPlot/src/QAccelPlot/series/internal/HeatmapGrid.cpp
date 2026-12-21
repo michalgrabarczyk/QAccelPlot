@@ -30,11 +30,13 @@ double HeatmapGridDimension::cellCoordinate(const double value) const
     if (!logSpacing) {
         return (value - from) / (to - from) * count;
     }
-    if (!(value > 0.0)) {
-        return std::numeric_limits<double>::quiet_NaN();
+    if (std::isnan(value)) {
+        return value;
     }
+    // Zero and negative values lie past the edge nearest zero, at log10(0).
+    const auto logValue = value > 0.0 ? std::log10(value) : -std::numeric_limits<double>::infinity();
     const auto logFrom = std::log10(from);
-    return (std::log10(value) - logFrom) / (std::log10(to) - logFrom) * count;
+    return (logValue - logFrom) / (std::log10(to) - logFrom) * count;
 }
 
 double HeatmapGridDimension::cellCenter(const int index) const

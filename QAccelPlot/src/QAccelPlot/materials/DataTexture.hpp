@@ -7,6 +7,8 @@
 #include <QImage>
 #include <QSGTexture>
 
+#include <cstddef>
+#include <cstdint>
 #include <memory>
 
 QT_FORWARD_DECLARE_CLASS(QQuickWindow)
@@ -28,11 +30,18 @@ public:
     ///
     /// Does nothing when \a window is \c nullptr or \a floatCount is not positive.
     void upload(QQuickWindow* window, const float* data, int floatCount);
+    /// \brief Uploads \a byteCount bytes from \a data, four per texel, in the layout of \c upload().
+    ///
+    /// Does nothing when \a window is \c nullptr or \a byteCount is not positive.
+    void uploadBytes(QQuickWindow* window, const std::uint8_t* data, int byteCount);
 
     /// \brief Returns the texture the shaders sample, or \c nullptr before the first successful upload.
     QSGTexture* texture() const;
 
 private:
+    // Uploads byteCount bytes from data into texels of four bytes each.
+    void uploadTexels(QQuickWindow* window, const void* data, std::size_t byteCount);
+
     std::unique_ptr<QSGTexture> texture_;
     QImage imageBuffer_;
     bool warnedAboutTextureSize_{false};

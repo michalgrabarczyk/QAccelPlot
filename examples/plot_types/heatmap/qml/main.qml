@@ -39,7 +39,7 @@ Window {
             title: "Heatmap"
             subtitle: "HeatmapSeries colors a grid of values: two-wave interference, a frequency sweep in log-spaced rows, and a microscope scan with square pixels."
             interactions: [
-                "Hover a cell to read its value",
+                "Hover a cell to read its value; on <b>Interference</b>, click, <b>Ctrl</b>+click, or <b>Shift</b>+drag to select cells",
                 "Drag or wheel the color bar or the histogram to change the color range",
                 "Switch to <b>Log-spaced bins</b> for rows of equal frequency ratio on a log axis",
                 "Pan or zoom on <b>Microscope</b>, or check <b>Mark extremes</b> to color clipped pixels"

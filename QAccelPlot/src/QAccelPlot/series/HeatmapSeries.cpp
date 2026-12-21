@@ -8,6 +8,7 @@
 #include "QAccelPlot/QAccelPlotLogging.hpp"
 #include "QAccelPlot/axis/Axis.hpp"
 #include "QAccelPlot/axis/AxisMapping.hpp"
+#include "QAccelPlot/inspection/HeatmapCellSelection.hpp"
 #include "QAccelPlot/internal/MaxTextureSize.hpp"
 #include "QAccelPlot/internal/SplitPrecision.hpp"
 #include "QAccelPlot/materials/HeatmapMaterial.hpp"
@@ -88,6 +89,14 @@ HeatmapSeries::HeatmapSeries(QQuickItem* parent)
     setAcceptedMouseButtons(Qt::NoButton);
     // Owned by the series, so it renders without setup; a shared colormap replaces it.
     setColormap(new Colormap(this));
+}
+
+HeatmapSeries::~HeatmapSeries()
+{
+    // Detached while the series is whole: the QQuickItem destructor reparents it, which the selection follows.
+    if (cellSelection_) {
+        cellSelection_->setSeries(nullptr);
+    }
 }
 
 int HeatmapSeries::columns() const
@@ -280,7 +289,9 @@ QSGNode* HeatmapSeries::updatePaintNode(QSGNode* oldNode, [[maybe_unused]] Updat
     if (setQuad(node->geometry(), plotArea.size(), !oldNode)) {
         node->markDirty(QSGNode::DirtyGeometry);
     }
-    updateMaterial(*static_cast<HeatmapMaterial*>(node->material()), window, !oldNode);
+    auto& material = *static_cast<HeatmapMaterial*>(node->material());
+    updateMaterial(material, window, !oldNode);
+    updateSelection(material, window, !oldNode);
     node->markDirty(QSGNode::DirtyMaterial);
     return node;
 }
@@ -504,7 +515,7 @@ void HeatmapSeries::setSpacing(Spacing& current, const Spacing spacing, void (He
     update();
 }
 
-std::optional<std::pair<int, int>> HeatmapSeries::cellAt(const QPointF& position) const
+std::optional<std::pair<int, int>> HeatmapSeries::cellAt(const QPointF& position, const bool clampToGrid) const
 {
     if (cellCount() <= 0 || !xAxis() || !yAxis() || !xAxis()->mapping().valid || !yAxis()->mapping().valid || width() <= 0.0 || height() <= 0.0) {
         return std::nullopt;
@@ -514,8 +525,12 @@ std::optional<std::pair<int, int>> HeatmapSeries::cellAt(const QPointF& position
     if (!columns.isValid() || !rows.isValid()) {
         return std::nullopt;
     }
-    const auto column = std::floor(columns.cellCoordinate(xAxis()->pixelToCoord(position.x(), width())));
-    const auto row = std::floor(rows.cellCoordinate(yAxis()->pixelToCoord(position.y(), height())));
+    auto column = std::floor(columns.cellCoordinate(xAxis()->pixelToCoord(position.x(), width())));
+    auto row = std::floor(rows.cellCoordinate(yAxis()->pixelToCoord(position.y(), height())));
+    if (clampToGrid) {
+        column = std::clamp(column, 0.0, static_cast<double>(columns_ - 1));
+        row = std::clamp(row, 0.0, static_cast<double>(rows_ - 1));
+    }
     // Equal edges give NaN or infinity.
     if (!std::isfinite(column) || !std::isfinite(row) || column < 0.0 || column >= columns_ || row < 0.0 || row >= rows_) {
         return std::nullopt;
@@ -589,6 +604,43 @@ void HeatmapSeries::updateMaterial(HeatmapMaterial& material, QQuickWindow* wind
     material.extremes = Internal::colormapExtremeSettings(colormap());
     material.columns = columns_;
     material.rows = rows_;
+}
+
+void HeatmapSeries::updateSelection(HeatmapMaterial& material, QQuickWindow* window, const bool newNode)
+{
+    const auto hasSelection = !drawnSelection_.empty() && drawnSelection_.size() == static_cast<std::size_t>(cellCount());
+    if (uploadedSelectionRevision_ != selectionRevision_ || newNode) {
+        if (hasSelection) {
+            material.selection.uploadBytes(window, drawnSelection_.data(), cellCount());
+        } else if (!material.selection.texture()) {
+            // The shader samples the mask even while nothing is selected, so it needs a texture bound.
+            const auto unselected = std::uint8_t{0};
+            material.selection.uploadBytes(window, &unselected, 1);
+        }
+        uploadedSelectionRevision_ = selectionRevision_;
+    }
+    material.hasSelection = hasSelection;
+    if (!hasSelection) {
+        // The shader ignores the style while nothing is selected.
+        return;
+    }
+    material.selectionFillColor = selectionStyle_.fillColor;
+    material.unselectedFillColor = selectionStyle_.unselectedFillColor;
+    material.selectionBorderColor = selectionStyle_.borderColor;
+    material.selectionBorderWidth = selectionStyle_.borderWidth;
+}
+
+void HeatmapSeries::setDrawnSelection(const std::vector<std::uint8_t>& mask)
+{
+    drawnSelection_ = mask;
+    ++selectionRevision_;
+    update();
+}
+
+void HeatmapSeries::setSelectionStyle(const SelectionStyle& style)
+{
+    selectionStyle_ = style;
+    update();
 }
 
 } // namespace QAccelPlot

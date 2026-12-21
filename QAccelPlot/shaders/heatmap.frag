@@ -31,10 +31,16 @@ layout(std140, binding = 0) uniform buf {
     vec4  overColor;    // the same for values past valueMax
     vec4  underThreshold; // split-precision (high, low, 1 while set, 0), see extremeThresholdIsSet()
     vec4  overThreshold;  // the same for the over threshold
+    vec4  selectionFillColor; // not premultiplied
+    int   hasSelection;       // 1 when selectionSampler marks at least one cell
+    float selectionBorderWidth; // item-local pixels; 0 draws no outline
+    vec4  selectionBorderColor; // not premultiplied
+    vec4  unselectedFillColor;  // not premultiplied
 } ubuf;
 
 layout(binding = 1) uniform sampler2D dataSampler;
 layout(binding = 2) uniform sampler2D colorMapSampler;
+layout(binding = 3) uniform sampler2D selectionSampler;
 
 #include "colormap_extremes.glsl"
 #include "data_texture.glsl"
@@ -76,20 +82,84 @@ float cellCoordinate(int mapping, float affineCell, float p, float scale, float 
     return affineCell;
 }
 
-void main()
-{
-    vec2 fractionalCell = vec2(
-        cellCoordinate(ubuf.columnMapping, v_cell.x, v_position.x, ubuf.cellScale.x, ubuf.cellOffset.x, ubuf.cellRate.x, ubuf.cellShift.x),
-        cellCoordinate(ubuf.rowMapping, v_cell.y, v_position.y, ubuf.cellScale.y, ubuf.cellOffset.y, ubuf.cellRate.y, ubuf.cellShift.y));
+// Returns whether the cell at cellIndex is selected. The mask holds one byte per cell, four per RGBA8 texel.
+bool cellIsSelected(int cellIndex) {
+    int texelIndex = cellIndex / 4;
+    int w = textureSize(selectionSampler, 0).x;
+    vec4 texel = texelFetch(selectionSampler, ivec2(texelIndex % w, texelIndex / w), 0);
+    return texel[cellIndex % 4] > 0.5 / 255.0;
+}
+
+// Returns a not premultiplied color premultiplied.
+vec4 premultiplied(vec4 color) {
+    return vec4(color.rgb * color.a, color.a);
+}
+
+// Returns the fractional cell coordinates at item-local pixel position, where the affine mappings give affineCell.
+vec2 fractionalCellAt(vec2 position, vec2 affineCell) {
+    return vec2(
+        cellCoordinate(ubuf.columnMapping, affineCell.x, position.x, ubuf.cellScale.x, ubuf.cellOffset.x, ubuf.cellRate.x, ubuf.cellShift.x),
+        cellCoordinate(ubuf.rowMapping, affineCell.y, position.y, ubuf.cellScale.y, ubuf.cellOffset.y, ubuf.cellRate.y, ubuf.cellShift.y));
+}
+
+// Returns the row-by-row index of the cell at fractionalCell, or -1 outside the grid.
+int cellIndexAt(vec2 fractionalCell) {
     if (!floatIsFinite(fractionalCell.x) || !floatIsFinite(fractionalCell.y)) {
-        discard;
+        return -1;
     }
     vec2 cell = floor(fractionalCell);
     if (cell.x < 0.0 || cell.y < 0.0 || cell.x >= float(ubuf.columns) || cell.y >= float(ubuf.rows)) {
+        return -1;
+    }
+    return int(cell.y) * ubuf.columns + int(cell.x);
+}
+
+// Returns whether the fragment of the selected cell at cellIndex lies within the outline width of an
+// unselected cell or the grid edge. Looks the width away in the eight pixel directions, so the outline
+// stays inside the selected cells and fills the corners on any axis direction or spacing.
+bool onSelectionOutline(int cellIndex) {
+    float width = ubuf.selectionBorderWidth;
+    if (width <= 0.0) {
+        return false;
+    }
+    for (int dy = -1; dy <= 1; ++dy) {
+        for (int dx = -1; dx <= 1; ++dx) {
+            if (dx == 0 && dy == 0) {
+                continue;
+            }
+            vec2 offset = vec2(float(dx), float(dy)) * width;
+            int neighbor = cellIndexAt(fractionalCellAt(v_position + offset, v_cell + offset * ubuf.cellScale));
+            if (neighbor != cellIndex && (neighbor < 0 || !cellIsSelected(neighbor))) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+// Composites the selection style over the premultiplied cell color: fillColor over a selected
+// cell, unselectedFillColor over the others, and the outline over both. Leaves color as it is
+// while nothing is selected.
+vec4 applySelectionStyle(vec4 color, bool selected, bool outlined) {
+    if (ubuf.hasSelection == 0) {
+        return color;
+    }
+    vec4 fill = premultiplied(selected ? ubuf.selectionFillColor : ubuf.unselectedFillColor);
+    color = fill + color * (1.0 - fill.a);
+    if (outlined) {
+        vec4 border = premultiplied(ubuf.selectionBorderColor);
+        color = border + color * (1.0 - border.a);
+    }
+    return color;
+}
+
+void main()
+{
+    int cellIndex = cellIndexAt(fractionalCellAt(v_position, v_cell));
+    if (cellIndex < 0) {
         discard;
     }
 
-    int cellIndex = int(cell.y) * ubuf.columns + int(cell.x);
     bool splitValues = ubuf.splitValues != 0;
     uint highBits = fetchFloatBits(splitValues ? 2 * cellIndex : cellIndex);
     bool mappable = isFiniteBits(highBits);
@@ -103,19 +173,24 @@ void main()
         }
     }
 
+    bool selected = ubuf.hasSelection != 0 && cellIsSelected(cellIndex);
     // Unmappable cells, then mapped ones; values past the range or a threshold take the under and over colors or the ramp.
     vec4 color;
     if (!mappable) {
         // Unmappable cells stay transparent while the colormap has no invalid color.
-        if (!extremeColorIsSet(ubuf.invalidColor)) {
+        if (extremeColorIsSet(ubuf.invalidColor)) {
+            color = ubuf.invalidColor;
+        } else if (selected || (ubuf.hasSelection != 0 && ubuf.unselectedFillColor.a > 0.0)) {
+            // The selection style still covers the cell.
+            color = vec4(0.0);
+        } else {
             discard;
         }
-        color = ubuf.invalidColor;
     } else {
         // An explicit level: implicit derivatives are undefined after the discards above.
         vec4 rampColor = textureLod(colorMapSampler, vec2(clamp(t, 0.0, 1.0), 0.5), 0.0);
         color = colormapPositionColor(t, rampColor);
     }
-    float alpha = color.a * ubuf.opacity;
-    fragColor = vec4(color.rgb * alpha, alpha);
+    bool outlined = selected && onSelectionOutline(cellIndex);
+    fragColor = applySelectionStyle(premultiplied(color), selected, outlined) * ubuf.opacity;
 }

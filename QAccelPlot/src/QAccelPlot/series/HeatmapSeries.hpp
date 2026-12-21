@@ -7,8 +7,10 @@
 #include "QAccelPlot/series/ColormappedSeries.hpp"
 #include "QAccelPlot/series/internal/CellValues.hpp"
 
+#include <QColor>
 #include <QList>
 #include <QPointF>
+#include <QPointer>
 
 #include <cstdint>
 #include <optional>
@@ -22,6 +24,7 @@ namespace QAccelPlot {
 namespace Internal {
 struct HeatmapGridDimension;
 }
+class HeatmapCellSelection;
 class HeatmapMaterial;
 
 /// \brief A hardware-accelerated QML item that draws a grid of values as colored cells.
@@ -90,7 +93,7 @@ class HeatmapMaterial;
 /// than 16,777,216 (2^24) columns or rows, or of more cells than the GPU data texture holds, about 67 million float
 /// or 33 million double cells for an 8192-pixel texture limit, draws nothing and logs a warning.
 ///
-/// \sa ColormappedSeries, Colormap, ColorBar, PlotSeries
+/// \sa ColormappedSeries, Colormap, ColorBar, HeatmapCellSelection, PlotSeries
 class HeatmapSeries : public ColormappedSeries {
     Q_OBJECT
     QML_NAMED_ELEMENT(HeatmapSeries)
@@ -126,6 +129,8 @@ public:
 
     /// \brief Constructs a HeatmapSeries with the given \a parent.
     explicit HeatmapSeries(QQuickItem* parent = nullptr);
+    /// \brief Destroys the series, detaching its cell selection.
+    ~HeatmapSeries() override;
 
     /// \brief Returns the number of cells per row.
     int columns() const;
@@ -242,6 +247,8 @@ protected:
     void collectColorValues(ColorValueRange& range) const override;
 
 private:
+    friend class HeatmapCellSelection;
+
     /// \brief Grid edges. In \c edges_ an unset edge is NaN; \c resolvedEdges() resolves it to index space.
     struct Edges {
         qreal xMin;
@@ -251,6 +258,14 @@ private:
 
         /// \brief Returns whether all four edges are finite.
         bool isFinite() const;
+    };
+
+    /// \brief Colors and outline the series draws over its cells while any cell is selected.
+    struct SelectionStyle {
+        QColor fillColor;
+        QColor unselectedFillColor;
+        QColor borderColor;
+        qreal borderWidth{0.0};
     };
 
     Edges resolvedEdges() const;
@@ -269,13 +284,21 @@ private:
     void setBound(qreal Edges::* edge, qreal value, void (HeatmapSeries::*changed)());
     void setSpacing(Spacing& current, Spacing spacing, void (HeatmapSeries::*changed)());
     /// \brief Returns the cell at series-local \a position as (row, column), or \c std::nullopt outside the grid.
-    std::optional<std::pair<int, int>> cellAt(const QPointF& position) const;
+    ///
+    /// With \a clampToGrid, a position outside the grid returns the nearest cell instead.
+    std::optional<std::pair<int, int>> cellAt(const QPointF& position, bool clampToGrid = false) const;
     /// \brief Returns the center of the cell at \a row and \a column in data coordinates; geometric under \c Log spacing.
     QPointF cellCenter(int row, int column) const;
     /// \brief Returns whether the grid can be drawn into a window of \a window; warns once per reason it cannot.
     bool canDraw(QQuickWindow* window);
     /// \brief Writes the cell mapping, value range, and textures for the next frame into \a material.
     void updateMaterial(HeatmapMaterial& material, QQuickWindow* window, bool newNode);
+    /// \brief Writes the selection mask and style for the next frame into \a material.
+    void updateSelection(HeatmapMaterial& material, QQuickWindow* window, bool newNode);
+    /// \brief Replaces the selection mask the series draws, one byte per cell, row by row; empty draws none.
+    void setDrawnSelection(const std::vector<std::uint8_t>& mask);
+    /// \brief Replaces the style the series draws the selection in.
+    void setSelectionStyle(const SelectionStyle& style);
 
     Internal::CellValues values_;
     int columns_{0};
@@ -286,6 +309,14 @@ private:
     // Incremented by every value change; the GPU texture holds the values of uploadedRevision_.
     std::uint64_t valuesRevision_{1};
     std::uint64_t uploadedRevision_{0};
+    // Set by HeatmapCellSelection while it is attached.
+    QPointer<HeatmapCellSelection> cellSelection_;
+    // Set by the attached HeatmapCellSelection: the mask it shows and the style it is drawn in.
+    std::vector<std::uint8_t> drawnSelection_;
+    SelectionStyle selectionStyle_;
+    // Incremented by every selection change; the GPU mask holds the selection of uploadedSelectionRevision_.
+    std::uint64_t selectionRevision_{1};
+    std::uint64_t uploadedSelectionRevision_{0};
     bool invalidLogSpacing_{false};
     bool overPrecision_{false};
 };
