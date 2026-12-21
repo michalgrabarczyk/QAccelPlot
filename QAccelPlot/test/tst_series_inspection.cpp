@@ -114,6 +114,7 @@ private slots:
     void coincidentPoints();
     void zeroRadiusMapping();
     void appendedRecords();
+    void appendedBatches();
     void replacedRecords();
     void replacedRecordsInIndex();
     void replacedRecordsInBlocks();
@@ -510,6 +511,40 @@ void TestSeriesInspection::appendedRecords()
     QCOMPARE(inspection->summarizeRange(0, 1).status, InspectionStatus::Preparing);
     QTRY_COMPARE(inspection->status(), InspectionStatus::Ready);
     QCOMPARE(inspection->summarizeRange(0, 1).count, 3);
+}
+
+void TestSeriesInspection::appendedBatches()
+{
+    auto curve = LineCurve{};
+    auto x = Axis{};
+    auto y = Axis{};
+    const auto count = 5000;
+    bind(curve, x, y, {QPointF{0, -10}, QPointF{3.0 * count, 10}}, {1000, 200});
+    // Data points at x in [first, first + count), with a peak of the given height at the first one.
+    const auto batch = [](const int first, const double peak) {
+        auto data = std::vector<double>{};
+        for (auto i = 0; i < count; ++i) {
+            data.insert(data.end(), {static_cast<double>(first + i), i == 0 ? peak : 0.0});
+        }
+        return data;
+    };
+    curve.setData(batch(0, 1.0), count);
+    auto* inspection = curve.inspection();
+    QCOMPARE(inspection->summarizeRange(-kInfinity, kInfinity).maximum, 1.0);
+
+    // The peak lies in the block of cached statistics that the previous data points filled only partly.
+    curve.appendData(batch(count, 2.0), count);
+    QCOMPARE(inspection->status(), InspectionStatus::Ready);
+    const auto summary = inspection->summarizeRange(-kInfinity, kInfinity);
+    QCOMPARE(summary.count, 2 * count);
+    QCOMPARE(summary.maximum, 2.0);
+    QCOMPARE(summary.maximumIndex, count);
+
+    // The break of the order lies inside the batch, so its last data points are in order.
+    auto unordered = batch(2 * count, 3.0);
+    unordered[2000] = 0.5;
+    curve.appendData(unordered, count);
+    QTRY_COMPARE(inspection->summarizeRange(0.4, 0.6).count, 1);
 }
 
 void TestSeriesInspection::replacedRecords()

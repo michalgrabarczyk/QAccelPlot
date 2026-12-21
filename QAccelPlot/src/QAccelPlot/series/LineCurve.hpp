@@ -159,6 +159,18 @@ public:
 
     /// \brief Appends a single data point (\a x, \a y) to the curve. Triggers a redraw.
     Q_INVOKABLE void appendData(qreal x, qreal y);
+    /// \brief Appends \a count data points of interleaved XY doubles, <tt>[x0, y0, x1, y1, ...]</tt>.
+    ///
+    /// The batch updates the data ranges, notifies, and repaints once. It appears at once, ending a running
+    /// transition. A curve that stores floats converts them to doubles; an empty one takes the precision of
+    /// the batch. Data of another size than twice \a count logs a warning and changes nothing.
+    void appendData(const std::vector<double>& data, int count);
+    /// \brief Appends \a count data points of interleaved XY floats, like \c appendData(). A curve that stores doubles keeps doubles.
+    void appendDataF(const std::vector<float>& data, int count);
+    /// \brief Queues a moved double buffer for \c appendData() on the curve's thread. Thread-safe.
+    void postAppendData(std::vector<double>&& data, int count);
+    /// \brief Queues a moved float buffer for \c appendDataF() on the curve's thread. Thread-safe.
+    void postAppendDataF(std::vector<float>&& data, int count);
     /// \brief Replaces data point \a index with (\a x, \a y). Triggers a redraw.
     ///
     /// An \a index out of range logs a warning and changes nothing.

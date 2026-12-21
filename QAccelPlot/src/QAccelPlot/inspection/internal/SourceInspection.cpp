@@ -128,13 +128,14 @@ void SourceInspection::reset()
     blocks_.clear();
 }
 
-void SourceInspection::appended(const int count)
+void SourceInspection::appended(const int first, const int count)
 {
-    if (blocks_.empty() || count <= 0) {
+    if (blocks_.empty() || first >= count) {
         return;
     }
     syncBlocks(count);
-    blocks_[static_cast<std::size_t>((count - 1) / kBlockSize)].computed = false;
+    // Only the block that was partly filled has outdated statistics; the added blocks have none yet.
+    blocks_[static_cast<std::size_t>(first / kBlockSize)].computed = false;
 }
 
 void SourceInspection::modified(const int index)

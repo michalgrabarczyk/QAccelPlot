@@ -319,6 +319,35 @@ void LineCurve::appendData(const qreal x, const qreal y)
     appendDataPoint(point.data());
 }
 
+void LineCurve::appendData(const std::vector<double>& data, const int count)
+{
+    if (!validateDataSize(data.size(), count, false) || count == 0) {
+        return;
+    }
+    finishTransition();
+    appendDataPoints(data.data(), count);
+}
+
+void LineCurve::appendDataF(const std::vector<float>& data, const int count)
+{
+    if (!validateDataSize(data.size(), count, true) || count == 0) {
+        return;
+    }
+    finishTransition();
+    appendDataPointsF(data.data(), count);
+}
+
+void LineCurve::postAppendData(std::vector<double>&& data, const int count)
+{
+    // The curve is the context object, so Qt drops the call if the curve is destroyed first.
+    QMetaObject::invokeMethod(this, [this, batch = std::move(data), count] { appendData(batch, count); }, Qt::QueuedConnection);
+}
+
+void LineCurve::postAppendDataF(std::vector<float>&& data, const int count)
+{
+    QMetaObject::invokeMethod(this, [this, batch = std::move(data), count] { appendDataF(batch, count); }, Qt::QueuedConnection);
+}
+
 void LineCurve::replaceData(const int index, const qreal x, const qreal y)
 {
     if (!validateDataPointIndex(index)) {

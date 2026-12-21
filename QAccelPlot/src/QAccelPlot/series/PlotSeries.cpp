@@ -491,8 +491,20 @@ bool PlotSeries::validateDataSize(const std::size_t valueCount, const int count,
 
 void PlotSeries::appendDataPoint(const double* coordinates)
 {
+    appendDataPoints(coordinates, 1);
+}
+
+void PlotSeries::appendDataPoints(const double* coordinates, const int count)
+{
     const auto previousCount = dataPoints_.count();
-    dataPoints_.append(coordinates);
+    dataPoints_.append(coordinates, count);
+    finishDataChange({DataChange::Appended, previousCount, previousCount});
+}
+
+void PlotSeries::appendDataPointsF(const float* coordinates, const int count)
+{
+    const auto previousCount = dataPoints_.count();
+    dataPoints_.appendFloats(coordinates, count);
     finishDataChange({DataChange::Appended, previousCount, previousCount});
 }
 
@@ -510,7 +522,7 @@ bool PlotSeries::validateDataPointIndex(const int index) const
 void PlotSeries::replaceDataPoint(const int index, const double* coordinates)
 {
     Q_ASSERT(index >= 0 && index < dataPoints_.count());
-    const auto previousRanges = dataPointRanges(index);
+    const auto previousRanges = dataPointRanges(index, index + 1);
     auto previousCoordinates = QVarLengthArray<double, 8>(dataPoints_.columnCount());
     for (auto column = 0; column < previousCoordinates.size(); ++column) {
         previousCoordinates[column] = dataPoints_.value(index, column);
@@ -519,9 +531,9 @@ void PlotSeries::replaceDataPoint(const int index, const double* coordinates)
     finishDataChange({DataChange::Modified, dataPoints_.count(), index, previousCoordinates.constData()}, previousRanges);
 }
 
-DataPointStore::Ranges PlotSeries::dataPointRanges(const int index) const
+DataPointStore::Ranges PlotSeries::dataPointRanges(const int first, const int last) const
 {
-    return dataPoints_.ranges(logScaleX(), logScaleY(), index, index + 1);
+    return dataPoints_.ranges(logScaleX(), logScaleY(), first, last);
 }
 
 void PlotSeries::notifyDataPointsReplaced(const int previousCount)
@@ -543,8 +555,10 @@ void PlotSeries::inspectionDataChanged(const DataChange change, const int index)
     ++dataRevision_;
     if (inspection_ && change == DataChange::Modified) {
         inspection_->sourceModified(index);
+    } else if (inspection_ && change == DataChange::Appended) {
+        inspection_->sourceAppended(index);
     } else if (inspection_) {
-        inspection_->sourceChanged(change == DataChange::Appended);
+        inspection_->sourceInvalidated();
     }
     emit dataRevisionChanged();
 }
@@ -815,8 +829,9 @@ void PlotSeries::finishDataChange(const DataUpdate& dataUpdate, const DataPointS
     if (otherRangesMoved || dataUpdate.change == DataChange::Replaced) {
         invalidateDataRanges();
     } else {
-        // One data point changed, so its ranges update the data ranges in O(1) instead of a rescan.
-        const auto ranges = dataPointRanges(dataUpdate.index);
+        // The ranges of the changed data points update the data ranges without a rescan of the others.
+        const auto last = dataUpdate.change == DataChange::Appended ? dataPoints_.count() : dataUpdate.index + 1;
+        const auto ranges = dataPointRanges(dataUpdate.index, last);
         if (replacementMayShrinkDataRanges(previousRanges, ranges)) {
             invalidateDataRanges();
         } else {

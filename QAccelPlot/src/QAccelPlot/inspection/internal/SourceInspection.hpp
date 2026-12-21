@@ -25,8 +25,8 @@ public:
 
     /// \brief Discards cached statistics after the records were replaced or their validity changed.
     void reset();
-    /// \brief Updates cached statistics after one record was appended, giving \a count records.
-    void appended(int count);
+    /// \brief Updates cached statistics after the records from \a first on were appended, giving \a count records.
+    void appended(int first, int count);
     /// \brief Updates cached statistics after record \a index was replaced in place.
     void modified(int index);
     /// \brief Returns the bytes held by cached statistics.

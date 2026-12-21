@@ -1142,26 +1142,25 @@ BarSeries::BarRanges BarSeries::barRanges(const int index, const bool logPositio
 
 PlotSeries::DataRanges BarSeries::computeDataRanges() const
 {
+    const auto ranges = dataPointRanges(0, count());
+    return {ranges.x, ranges.y};
+}
+
+DataPointStore::Ranges BarSeries::dataPointRanges(const int first, const int last) const
+{
     const auto horizontal = isHorizontal();
     const auto logPosition = horizontal ? logScaleY() : logScaleX();
     const auto logValue = horizontal ? logScaleX() : logScaleY();
     auto positions = RangeAccumulator{};
     auto values = RangeAccumulator{};
-    for (auto i = 0; i < count(); ++i) {
+    for (auto i = first; i < last; ++i) {
         const auto ranges = barRanges(i, logPosition, logValue);
         positions.include(ranges.position);
         values.include(ranges.value);
     }
     const auto positionRange = positions.range();
     const auto valueRange = values.range();
-    return horizontal ? DataRanges{valueRange, positionRange} : DataRanges{positionRange, valueRange};
-}
-
-DataPointStore::Ranges BarSeries::dataPointRanges(const int index) const
-{
-    const auto horizontal = isHorizontal();
-    const auto ranges = barRanges(index, horizontal ? logScaleY() : logScaleX(), horizontal ? logScaleX() : logScaleY());
-    return horizontal ? DataPointStore::Ranges{ranges.value, ranges.position} : DataPointStore::Ranges{ranges.position, ranges.value};
+    return horizontal ? DataPointStore::Ranges{valueRange, positionRange} : DataPointStore::Ranges{positionRange, valueRange};
 }
 
 } // namespace QAccelPlot

@@ -117,10 +117,14 @@ public:
     void setCategory(int index, int category);
     /// \brief Leaves data point \a index without a category.
     void clearCategory(int index);
-    /// \brief Appends one double data point of \c columnCount() coordinates; promotes float data first.
+    /// \brief Appends \a count double data points of \c columnCount() coordinates each; promotes float data first.
     ///
     /// The render data grows in place when nothing else it depends on has changed.
-    void append(const double* coordinates);
+    void append(const double* coordinates, int count = 1);
+    /// \brief Appends \a count float data points of \c columnCount() coordinates each.
+    ///
+    /// An empty store then holds floats. Stored doubles stay doubles.
+    void appendFloats(const float* coordinates, int count);
     /// \brief Replaces the coordinates of data point \a index with \c columnCount() doubles; promotes float data first.
     ///
     /// Attributes and categories are kept. The render data is updated in place when nothing else it
@@ -224,6 +228,8 @@ public:
     [[nodiscard]] double renderOrigin(Dimension dimension) const;
     /// \brief Returns a number that changes whenever the render data changes.
     [[nodiscard]] std::uint64_t renderRevision() const noexcept;
+    /// \brief Returns whether the render data only grew at its end since \c renderRevision() was \a revision.
+    [[nodiscard]] bool onlyAppendedSince(std::uint64_t revision) const noexcept;
 
 private:
     struct Origin {
@@ -250,6 +256,10 @@ private:
     [[nodiscard]] bool renderDataWritableInPlace() const noexcept;
     [[nodiscard]] float renderCoordinate(int column, double value) const noexcept;
     void storeFloatCoordinates(std::vector<float>&& coordinates, std::vector<float>&& attributes);
+    // Appends the coordinates to the stored doubles, and to the render data when it can grow in place.
+    template <typename T> void appendToDoubles(const T* coordinates, int count);
+    // Gives count appended data points NaN attributes and no category, when the stored ones have them.
+    void appendUnsetAttributes(int count);
     void dataPointsChanged();
     void invalidateRender();
     void ensureCompacted() const;
@@ -285,6 +295,8 @@ private:
     mutable std::vector<float> renderData_;
     mutable bool renderValid_{false};
     std::uint64_t renderRevision_{0};
+    // Revision of the last change of the render data other than an append in place.
+    std::uint64_t rebuiltRevision_{0};
 };
 
 } // namespace QAccelPlot

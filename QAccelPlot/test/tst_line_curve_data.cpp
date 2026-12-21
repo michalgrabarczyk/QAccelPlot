@@ -18,6 +18,7 @@
 #include <algorithm>
 #include <cstddef>
 #include <limits>
+#include <thread>
 #include <vector>
 
 namespace QAccelPlot {
@@ -68,6 +69,12 @@ private slots:
     void appendDataAfterClearRebuildsRangeFromScratch();
     void appendDataIgnoresNonFiniteCoordinates();
     void countTracksStoredPoints();
+    void appendedBatchUpdatesOnce();
+    void appendedBatchKeepsDoublePrecision();
+    void appendedBatchOfWrongSizeIsRejected();
+    void emptyBatchChangesNothing();
+    void postedBatchesAreAppendedInOrder();
+    void hitTestFollowsAppendedBatches();
 };
 
 namespace {
@@ -819,6 +826,137 @@ void LineCurveDataTest::countTracksStoredPoints()
     curve.clearData();
     QCOMPARE(curve.count(), 0);
     QCOMPARE(countSpy.count(), 3);
+}
+
+void LineCurveDataTest::appendedBatchUpdatesOnce()
+{
+    auto xAxis = Axis{};
+    auto yAxis = Axis{};
+    auto curve = LineCurve{};
+    curve.setXAxis(&xAxis);
+    curve.setYAxis(&yAxis);
+    curve.setDataF(std::vector<float>{0.0F, 1.0F}, 1);
+    QCOMPARE(xAxis.dataMax(), 0.0);
+    auto dataSpy = QSignalSpy{&curve, &PlotSeries::dataRevisionChanged};
+    auto countSpy = QSignalSpy{&curve, &PlotSeries::countChanged};
+
+    // The extremes lie inside the batch, not at its last data point.
+    curve.appendDataF({1.0F, -4.0F, 9.0F, std::numeric_limits<float>::quiet_NaN(), 2.0F, 7.0F, 3.0F, 5.0F}, 4);
+
+    QCOMPARE(curve.count(), 5);
+    QCOMPARE(dataSpy.count(), 1);
+    QCOMPARE(countSpy.count(), 1);
+    QCOMPARE(xAxis.dataMin(), 0.0);
+    QCOMPARE(xAxis.dataMax(), 9.0);
+    QCOMPARE(yAxis.dataMin(), -4.0);
+    QCOMPARE(yAxis.dataMax(), 7.0);
+}
+
+void LineCurveDataTest::appendedBatchKeepsDoublePrecision()
+{
+    constexpr auto kEpochMs = 1'789'032'600'000.0;
+    auto curve = LineCurve{};
+
+    curve.appendDataF({1.0F, 0.5F}, 1);
+    curve.appendData(std::vector<double>{kEpochMs, 0.1, kEpochMs + 0.5, 0.7}, 2);
+    curve.appendDataF({2.0F, 0.25F}, 1);
+
+    QCOMPARE(curve.count(), 4);
+    QCOMPARE(curve.xDataRange()->min, 1.0);
+    QCOMPARE(curve.xDataRange()->max, kEpochMs + 0.5);
+    QCOMPARE(curve.yDataRange()->min, 0.1);
+    QCOMPARE(curve.yDataRange()->max, 0.7);
+}
+
+void LineCurveDataTest::appendedBatchOfWrongSizeIsRejected()
+{
+    auto curve = LineCurve{};
+    curve.setDataF(std::vector<float>{0.0F, 1.0F}, 1);
+    auto dataSpy = QSignalSpy{&curve, &PlotSeries::dataRevisionChanged};
+
+    QTest::ignoreMessage(QtWarningMsg, "LineCurve received 3 doubles for 2 points; expected 4");
+    curve.appendData(std::vector<double>{1.0, 2.0, 3.0}, 2);
+    QTest::ignoreMessage(QtWarningMsg, "LineCurve received 4 floats for 1 points; expected 2");
+    curve.appendDataF({1.0F, 2.0F, 3.0F, 4.0F}, 1);
+    QTest::ignoreMessage(QtWarningMsg, "LineCurve data point count cannot be negative: -1");
+    curve.appendDataF({}, -1);
+
+    QCOMPARE(curve.count(), 1);
+    QCOMPARE(dataSpy.count(), 0);
+}
+
+void LineCurveDataTest::emptyBatchChangesNothing()
+{
+    auto curve = LineCurve{};
+    curve.setDataF(std::vector<float>{0.0F, 1.0F}, 1);
+    auto dataSpy = QSignalSpy{&curve, &PlotSeries::dataRevisionChanged};
+
+    curve.appendData(std::vector<double>{}, 0);
+    curve.appendDataF({}, 0);
+
+    QCOMPARE(curve.count(), 1);
+    QCOMPARE(dataSpy.count(), 0);
+}
+
+void LineCurveDataTest::postedBatchesAreAppendedInOrder()
+{
+    auto curve = LineCurve{};
+    auto dataSpy = QSignalSpy{&curve, &PlotSeries::dataRevisionChanged};
+
+    auto worker = std::thread{[&curve] {
+        curve.postAppendDataF({0.0F, 1.0F, 1.0F, 2.0F}, 2);
+        curve.postAppendData({2.0, 0.1, 3.0, 4.0}, 2);
+    }};
+    worker.join();
+    QCOMPARE(curve.count(), 0);
+
+    QTRY_COMPARE(dataSpy.count(), 2);
+    QCOMPARE(curve.count(), 4);
+    QCOMPARE(curve.inspection()->dataPointAt(1).y, 2.0);
+    QCOMPARE(curve.inspection()->dataPointAt(2).y, 0.1);
+    QCOMPARE(curve.xDataRange()->max, 3.0);
+}
+
+void LineCurveDataTest::hitTestFollowsAppendedBatches()
+{
+    // Longer than several hit-test chunks. The curve is flat at 0.5 except for a peak at the end of each batch.
+    constexpr auto kCount = 3000;
+    const auto batch = [](const int first, const int last) {
+        auto data = std::vector<float>{};
+        for (auto i = first; i < last; ++i) {
+            data.insert(data.end(), {static_cast<float>(i) / kCount, i == last - 1 ? 0.9F : 0.5F});
+        }
+        return data;
+    };
+    auto xAxis = Axis{};
+    xAxis.setOrientation(Qt::Horizontal);
+    auto yAxis = Axis{};
+    yAxis.setOrientation(Qt::Vertical);
+    auto curve = LineCurve{};
+    curve.setXAxis(&xAxis);
+    curve.setYAxis(&yAxis);
+    curve.setPlotRect({0, 0, kCount, 100});
+    curve.setHoverRadius(1.0);
+    const auto& item = static_cast<const QQuickItem&>(curve);
+
+    // Batch ends on both sides of a chunk border, with a hit test after each, which refreshes the chunks.
+    auto previous = 0;
+    for (const auto last : {511, 512, 513, 1024, 1700, kCount}) {
+        curve.appendDataF(batch(previous, last), last - previous);
+        QVERIFY(item.contains({last - 1.0, 10.0}));
+        QVERIFY(item.contains({100.0, 50.0}));
+        QVERIFY(!item.contains({last + 20.0, 50.0}));
+        previous = last;
+    }
+    // The data points joining two batches, and the first peak.
+    for (const auto x : {510.0, 510.5, 511.5, 512.0, 1023.0, 1023.5}) {
+        QVERIFY(item.contains({x, 10.0}) || item.contains({x, 30.0}));
+    }
+
+    // Replaced data leaves nothing of the appended data behind.
+    curve.setDataF(std::vector<float>{0.5F, 0.5F, 1.0F, 0.5F}, 2);
+    QVERIFY(!item.contains({100.0, 50.0}));
+    QVERIFY(item.contains({2000.0, 50.0}));
 }
 
 } // namespace QAccelPlot

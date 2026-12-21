@@ -496,23 +496,24 @@ void CandlestickSeries::onDataPointsChanged([[maybe_unused]] const DataUpdate& d
 
 PlotSeries::DataRanges CandlestickSeries::computeDataRanges() const
 {
+    const auto ranges = dataPointRanges(0, dataPoints().count());
+    return {ranges.x, ranges.y};
+}
+
+DataPointStore::Ranges CandlestickSeries::dataPointRanges(const int first, const int last) const
+{
     const auto view = dataPoints().view();
     const auto logX = logScaleX();
     const auto logY = logScaleY();
     const auto halfWidth = halfCandleWidth();
     auto xs = RangeAccumulator{};
     auto ys = RangeAccumulator{};
-    for (auto i = 0; i < view.count; ++i) {
+    for (auto i = first; i < last; ++i) {
         const auto candle = candleRanges(view, i, logX, logY, halfWidth);
         xs.include(candle.x);
         ys.include(candle.y);
     }
     return {xs.range(), ys.range()};
-}
-
-DataPointStore::Ranges CandlestickSeries::dataPointRanges(const int index) const
-{
-    return candleRanges(dataPoints().view(), index, logScaleX(), logScaleY(), halfCandleWidth());
 }
 
 void CandlestickSeries::AutoSpacing::include(const double x)

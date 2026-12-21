@@ -282,7 +282,7 @@ protected:
     /// \brief How the records changed in a data update.
     enum class DataChange {
         Replaced, ///< \brief Any record may have changed.
-        Appended, ///< \brief One record was added at the end; all others are unchanged.
+        Appended, ///< \brief Records were added at the end; all others are unchanged.
         Modified, ///< \brief One record changed in place; the count and all other records are unchanged.
     };
 
@@ -290,7 +290,7 @@ protected:
     struct DataUpdate {
         DataChange change{DataChange::Replaced}; ///< \brief How the data points changed.
         int previousCount{0};                    ///< \brief The data point count before the change.
-        int index{-1};                           ///< \brief The appended or modified data point; -1 for \c DataChange::Replaced.
+        int index{-1};                           ///< \brief The modified or the first appended data point; -1 for \c DataChange::Replaced.
         /// \brief The \c columnCount() coordinates the modified data point had; \c nullptr unless \c DataChange::Modified.
         ///
         /// Only valid until \c onDataPointsChanged() returns.
@@ -317,6 +317,10 @@ protected:
     /// whose other data points' ranges also change, such as with the data point count, returns \c true
     /// from \c updateDataRangeInputs().
     void appendDataPoint(const double* coordinates);
+    /// \brief Appends \a count interleaved double data points in one change, like \c appendDataPoint().
+    void appendDataPoints(const double* coordinates, int count);
+    /// \brief Appends \a count interleaved float data points in one change. Stored doubles stay doubles.
+    void appendDataPointsF(const float* coordinates, int count);
     /// \brief Returns whether \a index is the index of a stored data point; warns otherwise.
     bool validateDataPointIndex(int index) const;
     /// \brief Replaces stored data point \a index with the double \a coordinates.
@@ -326,11 +330,11 @@ protected:
     /// longer reaches. Assumes the data ranges are the union of \c dataPointRanges() over every data
     /// point, as \c appendDataPoint() does.
     void replaceDataPoint(int index, const double* coordinates);
-    /// \brief Returns the ranges stored data point \a index adds to the data ranges.
+    /// \brief Returns the ranges stored data points [\a first, \a last) add to the data ranges.
     ///
-    /// The default is its valid coordinates under the layout's range rule. A series that overrides
-    /// \c computeDataRanges() and appends or replaces single data points overrides it to match.
-    virtual DataPointStore::Ranges dataPointRanges(int index) const;
+    /// The default is their valid coordinates under the layout's range rule. A series that overrides
+    /// \c computeDataRanges() and appends or replaces data points overrides it to match.
+    virtual DataPointStore::Ranges dataPointRanges(int first, int last) const;
     /// \brief Finishes replacing all data points, after a series stored the new ones.
     ///
     /// Runs \c updateDataRangeInputs(), invalidates the data ranges, then runs \c onDataPointsChanged(),
@@ -341,14 +345,14 @@ protected:
     ///
     /// Runs before the data ranges are widened or rescanned; a bound axis with \c autoRescale reads them
     /// right after. Returns \c true when the change moved the ranges of data points other than
-    /// \c DataUpdate::index, so the data ranges are rescanned. The default does nothing and returns \c false.
+    /// the modified or appended ones, so the data ranges are rescanned. The default does nothing and returns \c false.
     virtual bool updateDataRangeInputs(const DataUpdate& dataUpdate);
     /// \brief Called after the data ranges reflect a change of the data points, before the data queries are refreshed. The default does nothing.
     virtual void onDataPointsChanged(const DataUpdate& dataUpdate);
 
     /// \brief Advances the data revision and refreshes the data queries. Call after every accepted record change.
     ///
-    /// \a index is the modified record of a \c DataChange::Modified change, which the queries update in place.
+    /// \a index is the modified or the first appended record, from which the queries update in place.
     void inspectionDataChanged(DataChange change = DataChange::Replaced, int index = -1);
     /// \brief Refreshes the data queries after record validity changed without a data change, such as an axis scale switch.
     void invalidateInspection();
