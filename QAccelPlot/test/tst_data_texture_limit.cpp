@@ -5,6 +5,8 @@
 #include "QAccelPlot/axis/Axis.hpp"
 #include "QAccelPlot/materials/DataTexture.hpp"
 #include "QAccelPlot/materials/internal/DataTextureLayout.hpp"
+#include "QAccelPlot/materials/internal/DataTextureUpload.hpp"
+#include "QAccelPlot/materials/internal/DataTextureUploadTotals.hpp"
 #include "QAccelPlot/series/CandlestickSeries.hpp"
 #include "QAccelPlot/series/ErrorBarSeries.hpp"
 #include "QAccelPlot/series/PointCloud.hpp"
@@ -15,8 +17,14 @@
 #include <QQuickWindow>
 #include <QSGNode>
 #include <QSGRendererInterface>
+#include <QSGSimpleTextureNode>
 #include <QtTest/QtTest>
 
+#include <cstddef>
+#include <cstdint>
+#include <cstring>
+#include <functional>
+#include <utility>
 #include <vector>
 
 namespace QAccelPlot {
@@ -57,6 +65,69 @@ protected:
         return node;
     }
 };
+
+constexpr auto kRed = std::uint32_t{0xFF0000FF};
+constexpr auto kGreen = std::uint32_t{0xFF00FF00};
+
+// Floats whose bytes are the RGBA \a color, so that drawing the data texture as an image shows it.
+std::vector<float> colorFloats(const std::uint32_t color, const int count)
+{
+    auto value = 0.0f;
+    std::memcpy(&value, &color, sizeof(value));
+    return std::vector<float>(static_cast<std::size_t>(count), value);
+}
+
+struct TextureImageNode : QSGSimpleTextureNode {
+    DataTexture data;
+};
+
+// Draws the first kSize texels of the first kSize rows of a data texture, one texel per pixel.
+class TextureImage : public QQuickItem {
+public:
+    using Update = std::function<void(DataTexture&, QQuickWindow*)>;
+
+    explicit TextureImage(QQuickWindow& window)
+    {
+        setFlag(ItemHasContents);
+        setSize({kSize, kSize});
+        setParentItem(window.contentItem());
+    }
+
+    // Applies \a change to the data texture in the next frame.
+    void change(Update change)
+    {
+        change_ = std::move(change);
+        update();
+    }
+
+protected:
+    QSGNode* updatePaintNode(QSGNode* oldNode, UpdatePaintNodeData*) override
+    {
+        auto* node = oldNode ? static_cast<TextureImageNode*>(oldNode) : new TextureImageNode;
+        change_(node->data, window());
+        node->setTexture(node->data.texture());
+        node->setFiltering(QSGTexture::Nearest);
+        node->setSourceRect(0, 0, kSize, kSize);
+        node->setRect(0, 0, kSize, kSize);
+        node->markDirty(QSGNode::DirtyMaterial);
+        return node;
+    }
+
+private:
+    Update change_;
+};
+
+// The rows of \a image whose first pixel is green.
+std::vector<int> greenRows(const QImage& image)
+{
+    auto rows = std::vector<int>{};
+    for (auto y = 0; y < image.height(); ++y) {
+        if (image.pixelColor(0, y) == QColor{0, 255, 0}) {
+            rows.push_back(y);
+        }
+    }
+    return rows;
+}
 
 // Whether \a series draws its last record, the only one in view, in a hidden window.
 bool drawsLastRecord(PlotSeries& series, std::vector<float>&& data, const int count)
@@ -99,6 +170,8 @@ private slots:
     void capacityFitsTextureLimit();
     void uploadFitsTextureLimit();
     void recordsPastFirstRowsAreDrawn();
+    void writeUploadsTheRowsItTouches();
+    void writeOutsideTheTextureIsRefused();
 };
 
 void DataTextureLimitTest::capacityFitsTextureLimit_data()
@@ -158,6 +231,71 @@ void DataTextureLimitTest::recordsPastFirstRowsAreDrawn()
     candles.setUpColor(Qt::white);
     candles.setCandleWidth(0.4);
     QVERIFY(drawsLastRecord(candles, recordsEndingWith(kCount, 5, {0.5f, 0.3f, 0.8f, 0.2f, 0.7f}), kCount));
+}
+
+void DataTextureLimitTest::writeUploadsTheRowsItTouches()
+{
+    auto window = QQuickWindow{};
+    if (window.rendererInterface()->graphicsApi() == QSGRendererInterface::Software) {
+        QSKIP("Data textures require a hardware scene graph backend");
+    }
+    if (!Internal::partialDataTextureUploads()) {
+        QSKIP("Partial uploads require the private Qt API");
+    }
+    window.setColor(Qt::black);
+    window.resize(kSize, kSize);
+    auto item = TextureImage{window};
+    constexpr auto kRowBytes = std::int64_t{kTextureLimit} * 4;
+
+    item.change([](DataTexture& texture, QQuickWindow* target) {
+        const auto red = colorFloats(kRed, kTextureLimit * kSize);
+        texture.upload(target, red.data(), static_cast<int>(red.size()));
+    });
+    // Only a shown window keeps its scene graph from one frame to the next.
+    window.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
+    const auto before = window.grabWindow();
+    QCOMPARE(before.pixelColor(0, 0), QColor(255, 0, 0));
+    QCOMPARE(greenRows(before), std::vector<int>{});
+
+    // Two writes in one frame, as at both ends of a ring: one inside row 7, one from the last texels of row 20 to row 22.
+    Internal::resetDataTextureUploadTotals();
+    item.change([](DataTexture& texture, QQuickWindow* target) {
+        const auto green = colorFloats(kGreen, kTextureLimit + 60);
+        QVERIFY(texture.write(target, 7 * kTextureLimit, green.data(), 10));
+        QVERIFY(texture.write(target, 21 * kTextureLimit - 30, green.data(), kTextureLimit + 60));
+    });
+    const auto after = window.grabWindow();
+    QCOMPARE(greenRows(after), (std::vector<int>{7, 21, 22}));
+    QCOMPARE(after.pixelColor(9, 7), QColor(0, 255, 0));
+    QCOMPARE(after.pixelColor(10, 7), QColor(255, 0, 0));
+    QCOMPARE(after.pixelColor(29, 22), QColor(0, 255, 0));
+    QCOMPARE(after.pixelColor(30, 22), QColor(255, 0, 0));
+    QCOMPARE(Internal::dataTextureUploadTotals().bytes, 4 * kRowBytes);
+    item.setParentItem(nullptr);
+}
+
+void DataTextureLimitTest::writeOutsideTheTextureIsRefused()
+{
+    auto window = QQuickWindow{};
+    if (window.rendererInterface()->graphicsApi() == QSGRendererInterface::Software) {
+        QSKIP("Data textures require a hardware scene graph backend");
+    }
+    window.resize(kSize, kSize);
+    auto item = TextureImage{window};
+    auto accepted = std::vector<bool>{};
+
+    item.change([&accepted](DataTexture& texture, QQuickWindow* target) {
+        const auto data = std::vector<float>(kTextureLimit, 1.0f);
+        accepted.push_back(texture.write(target, 0, data.data(), 1));
+        texture.upload(target, data.data(), kTextureLimit, 2 * kTextureLimit);
+        accepted.push_back(texture.write(target, kTextureLimit, data.data(), kTextureLimit));
+        accepted.push_back(texture.write(target, kTextureLimit + 1, data.data(), kTextureLimit));
+    });
+    window.grabWindow();
+
+    QCOMPARE(accepted, (std::vector<bool>{false, Internal::partialDataTextureUploads(), false}));
+    item.setParentItem(nullptr);
 }
 
 } // namespace QAccelPlot

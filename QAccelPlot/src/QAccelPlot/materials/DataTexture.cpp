@@ -11,6 +11,9 @@
 
 #include <QColorSpace>
 
+#include <algorithm>
+#include <cstddef>
+#include <cstdint>
 #include <cstring>
 #include <utility>
 
@@ -21,12 +24,12 @@ DataTexture::DataTexture(std::unique_ptr<QSGTexture> texture)
 {
 }
 
-void DataTexture::upload(QQuickWindow* window, const float* data, const int floatCount)
+void DataTexture::upload(QQuickWindow* window, const float* data, const int floatCount, const int reservedFloatCount)
 {
     if (floatCount <= 0) {
         return;
     }
-    uploadTexels(window, data, static_cast<std::size_t>(floatCount) * sizeof(float));
+    uploadTexels(window, data, static_cast<std::size_t>(floatCount) * sizeof(float), reservedFloatCount);
 }
 
 void DataTexture::uploadBytes(QQuickWindow* window, const std::uint8_t* data, const int byteCount)
@@ -34,7 +37,7 @@ void DataTexture::uploadBytes(QQuickWindow* window, const std::uint8_t* data, co
     if (byteCount <= 0) {
         return;
     }
-    uploadTexels(window, data, static_cast<std::size_t>(byteCount));
+    uploadTexels(window, data, static_cast<std::size_t>(byteCount), 0);
 }
 
 QSGTexture* DataTexture::texture() const
@@ -42,7 +45,7 @@ QSGTexture* DataTexture::texture() const
     return texture_.get();
 }
 
-void DataTexture::uploadTexels(QQuickWindow* window, const void* data, const std::size_t byteCount)
+void DataTexture::uploadTexels(QQuickWindow* window, const void* data, const std::size_t byteCount, const int reservedTexelCount)
 {
     if (!window) {
         return;
@@ -51,7 +54,9 @@ void DataTexture::uploadTexels(QQuickWindow* window, const void* data, const std
     const auto texelCount = static_cast<int>((byteCount + sizeof(float) - 1) / sizeof(float));
     const auto maxSize = Internal::maxTextureSize(window);
     const auto texWidth = Internal::dataTextureWidth(maxSize);
-    const auto texHeight = Internal::dataTextureHeight(texelCount, texWidth);
+    const auto dataRows = Internal::dataTextureHeight(texelCount, texWidth);
+    const auto reservedRows = Internal::partialDataTextureUploads() ? Internal::dataTextureHeight(reservedTexelCount, texWidth) : 0;
+    const auto texHeight = std::max(dataRows, std::min(reservedRows, maxSize));
     if (texHeight > maxSize && !warnedAboutTextureSize_) {
         warnedAboutTextureSize_ = true;
         qCWarning(lcQAccelPlot) << "DataTexture: data texture height" << texHeight << "(for" << texelCount << "texels) exceeds the GPU limit of" << maxSize
@@ -80,8 +85,28 @@ void DataTexture::uploadTexels(QQuickWindow* window, const void* data, const std
         }
     }
 
-    Internal::uploadDataTexture(texture_, window, imageBuffer_);
+    Internal::uploadDataTexture(texture_, window, imageBuffer_, 0, dataRows);
     Internal::recordDataTextureUpload(static_cast<std::int64_t>(byteCount));
+}
+
+bool DataTexture::write(QQuickWindow* window, const int firstFloat, const float* data, const int floatCount)
+{
+    const auto width = imageBuffer_.width();
+    const auto capacity = static_cast<qint64>(width) * imageBuffer_.height();
+    if (!window || !texture_ || !Internal::partialDataTextureUploads() || firstFloat < 0 || floatCount < 0
+        || static_cast<qint64>(firstFloat) + floatCount > capacity) {
+        return false;
+    }
+    if (floatCount == 0) {
+        return true;
+    }
+
+    memcpy(imageBuffer_.bits() + static_cast<std::size_t>(firstFloat) * sizeof(float), data, static_cast<std::size_t>(floatCount) * sizeof(float));
+    const auto firstRow = firstFloat / width;
+    const auto rowCount = (firstFloat + floatCount - 1) / width - firstRow + 1;
+    Internal::uploadDataTexture(texture_, window, imageBuffer_, firstRow, rowCount);
+    Internal::recordDataTextureUpload(static_cast<std::int64_t>(rowCount) * imageBuffer_.bytesPerLine());
+    return true;
 }
 
 } // namespace QAccelPlot
