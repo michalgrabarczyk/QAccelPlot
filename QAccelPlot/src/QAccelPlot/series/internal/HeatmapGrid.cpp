@@ -95,4 +95,9 @@ HeatmapShaderMapping HeatmapGridDimension::shaderMapping(const AxisMapping& axis
     return {Mode::Logarithmic, cellsPerUnit, cellsPerUnit * std::log(reference / from), mappedPerPixel / reference, (mappedStart - reference) / reference};
 }
 
+double HeatmapScroll::edge(const qint64 cell, const double cellSpan) const
+{
+    return anchor + static_cast<double>(cell - anchorCell) * cellSpan;
+}
+
 } // namespace QAccelPlot::Internal

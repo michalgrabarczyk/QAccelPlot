@@ -149,6 +149,7 @@ void ResettablePropertiesTest::resetRestoresTheDefault_data()
     row("HeatmapSeries", "xMax", 4.0);
     row("HeatmapSeries", "yMin", -1.0);
     row("HeatmapSeries", "yMax", 4.0);
+    row("HeatmapSeries", "cellSpan", 0.5);
     row("PlotExporter", "scale", 2.0);
     row("PlotExporter", "quality", 50);
     row("PlotExporter", "dpi", 300.0);

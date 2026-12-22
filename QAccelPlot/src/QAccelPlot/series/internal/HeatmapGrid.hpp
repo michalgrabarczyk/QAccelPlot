@@ -6,6 +6,9 @@
 
 #include "QAccelPlot/series/DataPointStore.hpp"
 
+#include <Qt>
+#include <QtGlobal>
+
 #include <optional>
 
 namespace QAccelPlot {
@@ -53,6 +56,18 @@ struct HeatmapGridDimension {
     /// Computed in double precision relative to pixel 0, so that the single-precision shader only works
     /// with cell coordinates near the visible cells.
     HeatmapShaderMapping shaderMapping(const AxisMapping& axis, double length) const;
+};
+
+/// \brief Edges of a heatmap grid that scrolls: it moves by whole cells as rows or columns are appended and dropped.
+///
+/// Every edge is computed from one fixed edge and a number of cells, so rounding errors don't add up over a long stream.
+struct HeatmapScroll {
+    Qt::Orientation direction{Qt::Horizontal}; ///< \brief \c Qt::Horizontal for appended columns, \c Qt::Vertical for appended rows.
+    double anchor{0.0};                        ///< \brief Position of the outer edge of cell \c anchorCell.
+    qint64 anchorCell{0};                      ///< \brief Number of the cell at \c anchor.
+
+    /// \brief Returns the position of the edge at which cell number \a cell starts, with cells of \a cellSpan.
+    double edge(qint64 cell, double cellSpan) const;
 };
 
 } // namespace QAccelPlot::Internal

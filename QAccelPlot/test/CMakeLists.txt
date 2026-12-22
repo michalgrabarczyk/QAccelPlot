@@ -112,6 +112,8 @@ target_link_libraries(tst_opacity_animations PRIVATE QAccelPlot::QAccelPlot)
 qt_import_qml_plugins(tst_opacity_animations)
 add_qaccelplot_test(tst_heatmap_series_data  core tst_heatmap_series_data.cpp)
 add_qaccelplot_test(tst_heatmap_series_rendering core tst_heatmap_series_rendering.cpp)
+add_qaccelplot_test(tst_heatmap_append       core tst_heatmap_append.cpp)
+add_qaccelplot_test(tst_heatmap_append_rendering core tst_heatmap_append_rendering.cpp)
 add_qaccelplot_test(tst_legend_model         core tst_legend_model.cpp)
 add_qaccelplot_test(tst_line_styles          core tst_line_styles.cpp)
 add_qaccelplot_test(tst_dash_line_rendering  core tst_dash_line_rendering.cpp)
@@ -178,6 +180,9 @@ qt_import_qml_plugins(tst_line_curve_steps)
 # Renders a QML scene, so it needs the QML module plugin.
 target_link_libraries(tst_heatmap_series_rendering PRIVATE QAccelPlot::QAccelPlot)
 qt_import_qml_plugins(tst_heatmap_series_rendering)
+# Loads a QML object, so it needs the QML module plugin.
+target_link_libraries(tst_heatmap_append PRIVATE QAccelPlot::QAccelPlot)
+qt_import_qml_plugins(tst_heatmap_append)
 # Loads Plot.qml and its legend, so it needs the QML module plugin.
 target_link_libraries(tst_legend_model PRIVATE QAccelPlot::QAccelPlot)
 qt_import_qml_plugins(tst_legend_model)

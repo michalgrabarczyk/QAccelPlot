@@ -4,8 +4,10 @@
 //
 #pragma once
 
+#include "QAccelPlot/internal/ResettableValue.hpp"
 #include "QAccelPlot/series/ColormappedSeries.hpp"
-#include "QAccelPlot/series/internal/CellValues.hpp"
+#include "QAccelPlot/series/internal/BlockRanges.hpp"
+#include "QAccelPlot/series/internal/HeatmapCells.hpp"
 
 #include <QColor>
 #include <QList>
@@ -13,6 +15,7 @@
 #include <QPointer>
 
 #include <cstdint>
+#include <memory>
 #include <optional>
 #include <utility>
 #include <vector>
@@ -23,6 +26,7 @@ namespace QAccelPlot {
 
 namespace Internal {
 struct HeatmapGridDimension;
+struct HeatmapScroll;
 }
 class HeatmapCellSelection;
 class HeatmapMaterial;
@@ -52,11 +56,37 @@ class HeatmapMaterial;
 /// \c setValues() replaces the values and the shape together. The \c PlotSeries setters take one
 /// value per cell and keep \c columns, so their count must be a multiple of it. \c DataBounds
 /// passed to them replace the grid edges as the data range until the values, the shape, or an edge
-/// next changes. Double input (\c setValues(), \c postValues(), \c setData(), and QML
+/// next changes, which includes appending. Double input (\c setValues(), \c postValues(), \c setData(), and QML
 /// \c setValues()) is stored as doubles and read back exactly by \c valueAt(), \c dataValueMin,
 /// \c dataValueMax, and inspection. Float input (\c setValuesF(), \c postValuesF(), and
 /// \c setDataF()) is stored as floats. \c postValues(), \c postValuesF(), \c postData(), and
 /// \c postDataF() may be called from any thread.
+///
+/// \par Appending rows or columns
+/// \c appendRows() and \c appendColumns() add cells after \c yMax or \c xMax and scroll the grid in that
+/// direction: once it holds \c capacity rows or columns, the oldest are dropped. Index 0 is always the oldest
+/// row or column kept, and the edges in the scroll direction move by \c cellSpan per cell, so cells stay at
+/// their position. Set the start edge, \c xMin or \c yMin, once.
+///
+/// \code
+/// QAccelPlot.HeatmapSeries {
+///     xMin: 0; cellSpan: 0.05 // Each column covers 0.05 s.
+///     yMin: 0; yMax: 1000
+///     capacity: 400
+/// }
+/// \endcode
+///
+/// From the first append on, the grid in the scroll direction is laid out from its start edge by \c cellSpan:
+/// - Setting either edge moves the whole grid. While it is empty, setting an edge ends the scrolling instead,
+///   so that the edges and cells of a new grid apply as usual.
+/// - Setting other values or \c columns keeps the start edge and \c cellSpan. Of more rows or columns than
+///   \c capacity, the newest are kept, and the dropped ones move the start edge.
+/// - \c clearData() drops all cells: the next ones start where the last ones ended.
+/// - Appending in the other direction leaves the edges of the previous one where they are.
+///
+/// Usually, only the appended cells are uploaded to the GPU, rounded up to rows of its data texture, and only
+/// they are scanned for unset bounds of the colormap. The first append in a direction uploads all cells, as does
+/// one that outgrows the texture, and every append in a build without the private Qt API.
 ///
 /// \par Precision
 /// Double values map onto the colormap as split-precision values, a float high part plus a float
@@ -118,6 +148,19 @@ class HeatmapSeries : public ColormappedSeries {
     Q_PROPERTY(Spacing xSpacing READ xSpacing WRITE setXSpacing NOTIFY xSpacingChanged)
     /// \brief How the rows are spaced between \c yMin and \c yMax. Default: \c Linear.
     Q_PROPERTY(Spacing ySpacing READ ySpacing WRITE setYSpacing NOTIFY ySpacingChanged)
+    /// \brief Largest number of rows or columns kept in the scroll direction, or 0 for no limit. Default: 0. Negative values are clamped to 0.
+    ///
+    /// It limits the rows once rows were appended, or the columns once columns were; a grid to which nothing was
+    /// appended yet keeps all its cells. Lowering the capacity drops the oldest rows or columns at once.
+    Q_PROPERTY(int capacity READ capacity WRITE setCapacity NOTIFY capacityChanged)
+    /// \brief Span of one cell in the scroll direction, in data units. Assign \c undefined to return to the default.
+    ///
+    /// Default: the span that the cells had between their edges when the first row or column was appended to a
+    /// filled grid, or 1 if the grid was empty. A grid emptied by \c clearData() keeps its span. It has no effect before that append. Set it for a long stream:
+    /// it is exact, while a span derived from the edges carries their rounding error. Setting it keeps the
+    /// start edge. A negative span makes the grid run toward smaller values. 0 and infinite values are ignored
+    /// with a warning.
+    Q_PROPERTY(qreal cellSpan READ cellSpan WRITE setCellSpan RESET resetCellSpan NOTIFY cellSpanChanged)
 
 public:
     /// \brief How the cells of one dimension are spaced between its grid edges.
@@ -180,6 +223,18 @@ public:
     /// \brief Sets how the rows are spaced to \a spacing.
     void setYSpacing(Spacing spacing);
 
+    /// \brief Returns the largest number of rows or columns kept in the scroll direction, or 0 without a limit.
+    int capacity() const;
+    /// \brief Limits the grid to its newest \a capacity rows or columns in the scroll direction; 0 or less removes the limit.
+    void setCapacity(int capacity);
+
+    /// \brief Returns the cell span in effect.
+    qreal cellSpan() const;
+    /// \brief Sets the cell span to \a value. NaN restores the default.
+    void setCellSpan(qreal value);
+    /// \brief Restores the default cell span.
+    void resetCellSpan();
+
     /// \brief Replaces the grid with \a values, row by row, \a columns per row.
     ///
     /// The number of values must be a multiple of \a columns. An empty list clears the values and
@@ -197,6 +252,30 @@ public:
     void postValues(std::vector<double>&& values, int columns, int rows);
     /// \brief Thread-safe: queues \c setValuesF(\a values, \a columns, \a rows) to the item's thread.
     void postValuesF(std::vector<float>&& values, int columns, int rows);
+    /// \brief Appends \a rows rows of double \a values, row by row, above the last row, in one change.
+    ///
+    /// The values must hold \c columns cells per row, or any number of them when the heatmap is empty. A batch
+    /// that doesn't match, or that is appended while \c ySpacing is \c Log, is rejected with a warning. A
+    /// heatmap that stores floats converts them to doubles once; an empty one takes the precision of its first batch.
+    void appendRows(const std::vector<double>& values, int rows);
+    /// \brief Appends \a rows rows of float \a values, like \c appendRows(). A heatmap that stores doubles keeps doubles.
+    void appendRowsF(const std::vector<float>& values, int rows);
+    /// \brief Queues moved double values for \c appendRows() on the heatmap's thread. Thread-safe.
+    void postAppendRows(std::vector<double>&& values, int rows);
+    /// \brief Queues moved float values for \c appendRowsF() on the heatmap's thread. Thread-safe.
+    void postAppendRowsF(std::vector<float>&& values, int rows);
+    /// \brief Appends \a columns columns of double \a values after the last column, in one change.
+    ///
+    /// The values are ordered column by column, each from row 0 up, unlike those of \c setValues(). They must hold
+    /// \c rows cells per column, or any number of them when the heatmap is empty. Batches are rejected and
+    /// converted as by \c appendRows(), with \c xSpacing in place of \c ySpacing.
+    void appendColumns(const std::vector<double>& values, int columns);
+    /// \brief Appends \a columns columns of float \a values, like \c appendColumns(). A heatmap that stores doubles keeps doubles.
+    void appendColumnsF(const std::vector<float>& values, int columns);
+    /// \brief Queues moved double values for \c appendColumns() on the heatmap's thread. Thread-safe.
+    void postAppendColumns(std::vector<double>&& values, int columns);
+    /// \brief Queues moved float values for \c appendColumnsF() on the heatmap's thread. Thread-safe.
+    void postAppendColumnsF(std::vector<float>&& values, int columns);
     /// \brief Returns the value of the cell at \a row and \a column, or NaN when it is outside the grid.
     Q_INVOKABLE qreal valueAt(int row, int column) const;
     /// \brief Removes all values and keeps \c columns.
@@ -219,6 +298,10 @@ signals:
     void xSpacingChanged();
     /// \brief Emitted when the ySpacing property changes.
     void ySpacingChanged();
+    /// \brief Emitted when the capacity property changes.
+    void capacityChanged();
+    /// \brief Emitted when the cellSpan property changes.
+    void cellSpanChanged();
 
 protected:
     /// \cond INTERNAL
@@ -249,7 +332,7 @@ protected:
 private:
     friend class HeatmapCellSelection;
 
-    /// \brief Grid edges. In \c edges_ an unset edge is NaN; \c resolvedEdges() resolves it to index space.
+    /// \brief Grid edges. In \c edges_ an unset edge is NaN; \c resolvedEdges() resolves it.
     struct Edges {
         qreal xMin;
         qreal xMax;
@@ -268,20 +351,59 @@ private:
         qreal borderWidth{0.0};
     };
 
+    /// \brief One of the four grid edges.
+    struct EdgeRole {
+        qreal Edges::* position;     ///< \brief The edge.
+        Qt::Orientation orientation; ///< \brief The dimension it bounds.
+        bool isStart;                ///< \brief Whether cell 0 starts at it.
+    };
+
+    /// \brief The properties that a change of the cells or edges can affect.
+    struct GridState {
+        int columns;
+        int rows;
+        int count;
+        Edges edges;
+        qreal cellSpan;
+    };
+
+    /// \brief Values the GPU texture holds, as a ring of strips.
+    struct UploadedStrips {
+        std::uint64_t revision{0}; ///< \brief The cells' revision; 0 before the first upload.
+        qint64 first{0};           ///< \brief Number of the strip at the start of the texture.
+        qint64 end{0};             ///< \brief Number after the last strip uploaded.
+        int ringSize{1};           ///< \brief Strips the ring holds.
+    };
+
+    /// \brief Returns the edges in effect: moved by the scrolling, set, or in index space.
     Edges resolvedEdges() const;
+    /// \brief Returns the edges in effect without scrolling.
+    Edges fixedEdges() const;
     /// \brief Returns the columns of the grid.
     Internal::HeatmapGridDimension xDimension() const;
     /// \brief Returns the rows of the grid.
     Internal::HeatmapGridDimension yDimension() const;
     int cellCount() const;
+    /// \brief Returns whether the grid scrolls in the dimension of \a orientation.
+    bool scrollsAlong(Qt::Orientation orientation) const;
     bool validateShape(std::size_t valueCount, int columns, int rows) const;
-    /// \brief Replaces the values with float \a values of \a columns per row and finishes the change.
-    void storeValues(std::vector<float>&& values, int columns);
-    /// \brief Replaces the values with double \a values of \a columns per row and finishes the change.
-    void storeValues(std::vector<double>&& values, int columns);
-    /// \brief Sets the shape to \a columns per row and finishes the change of the cells.
-    void applyShape(int columns);
-    void setBound(qreal Edges::* edge, qreal value, void (HeatmapSeries::*changed)());
+    /// \brief Returns whether \a valueCount values can be appended as \a count rows or columns along \a direction; warns otherwise.
+    bool validateAppend(std::size_t valueCount, int count, Qt::Orientation direction) const;
+    /// \brief Replaces the values with \a values of \a columns per row and finishes the change.
+    template <typename T> void storeValues(std::vector<T>&& values, int columns);
+    /// \brief Appends \a count rows or columns along \a direction and finishes the change.
+    template <typename T> void appendCells(const std::vector<T>& values, int count, Qt::Orientation direction);
+    /// \brief Makes the grid scroll along \a direction from its current start edge on.
+    void startScrolling(Qt::Orientation direction);
+    /// \brief Drops the oldest rows or columns beyond the capacity of a scrolling grid.
+    void applyCapacity();
+    GridState gridState() const;
+    /// \brief Brings everything that depends on the cells up to date and emits the changes since \a previous.
+    void finishCellChange(const GridState& previous);
+    /// \brief Brings everything that depends on the edges up to date and emits the changes since \a previous.
+    void finishEdgeChange(const GridState& previous);
+    void emitGridChanges(const GridState& previous);
+    void setBound(const EdgeRole& edge, qreal value);
     void setSpacing(Spacing& current, Spacing spacing, void (HeatmapSeries::*changed)());
     /// \brief Returns the cell at series-local \a position as (row, column), or \c std::nullopt outside the grid.
     ///
@@ -293,6 +415,12 @@ private:
     bool canDraw(QQuickWindow* window);
     /// \brief Writes the cell mapping, value range, and textures for the next frame into \a material.
     void updateMaterial(HeatmapMaterial& material, QQuickWindow* window, bool newNode);
+    /// \brief Brings the texture of \a material up to date with the cells.
+    void uploadCells(HeatmapMaterial& material, QQuickWindow* window, bool newNode);
+    /// \brief Uploads only the strips appended since the last upload. Returns false when all cells must be uploaded.
+    bool uploadAppendedStrips(HeatmapMaterial& material, QQuickWindow* window);
+    /// \brief Returns the number of strips to make room for in the texture.
+    int reservedStripCount() const;
     /// \brief Writes the selection mask and style for the next frame into \a material.
     void updateSelection(HeatmapMaterial& material, QQuickWindow* window, bool newNode);
     /// \brief Replaces the selection mask the series draws, one byte per cell, row by row; empty draws none.
@@ -300,15 +428,19 @@ private:
     /// \brief Replaces the style the series draws the selection in.
     void setSelectionStyle(const SelectionStyle& style);
 
-    Internal::CellValues values_;
-    int columns_{0};
-    int rows_{0};
+    Internal::HeatmapCells cells_;
     Edges edges_;
     Spacing xSpacing_{Spacing::Linear};
     Spacing ySpacing_{Spacing::Linear};
-    // Incremented by every value change; the GPU texture holds the values of uploadedRevision_.
-    std::uint64_t valuesRevision_{1};
-    std::uint64_t uploadedRevision_{0};
+    int capacity_{0};
+    Internal::ResettableValue<qreal> cellSpan_{1.0};
+    // Null until the first append.
+    std::unique_ptr<Internal::HeatmapScroll> scroll_;
+    // Ranges of the color values per block, for the cells and the kind of colormap they were scanned for.
+    mutable Internal::BlockRanges valueBlocks_;
+    mutable std::uint64_t valueBlocksRevision_{0};
+    mutable bool valueBlocksLogScale_{false};
+    UploadedStrips uploaded_;
     // Set by HeatmapCellSelection while it is attached.
     QPointer<HeatmapCellSelection> cellSelection_;
     // Set by the attached HeatmapCellSelection: the mask it shows and the style it is drawn in.

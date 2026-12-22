@@ -33,6 +33,7 @@ constexpr auto kNaN = std::numeric_limits<qreal>::quiet_NaN();
 constexpr auto kQuadVertexCount = 4;
 // The fragment shader locates cells in single precision, which counts exactly up to 2^24.
 constexpr auto kMaxShaderCellsPerDimension = 1 << 24;
+constexpr auto kDefaultCellSpan = 1.0;
 
 QSGGeometryNode* createHeatmapNode()
 {
@@ -101,21 +102,24 @@ HeatmapSeries::~HeatmapSeries()
 
 int HeatmapSeries::columns() const
 {
-    return columns_;
+    return cells_.columns();
 }
 
 void HeatmapSeries::setColumns(const int columns)
 {
     const auto clamped = std::max(columns, 0);
-    if (columns_ == clamped) {
+    if (cells_.columns() == clamped) {
         return;
     }
-    applyShape(clamped);
+    const auto previous = gridState();
+    cells_.setColumns(clamped);
+    applyCapacity();
+    finishCellChange(previous);
 }
 
 int HeatmapSeries::rows() const
 {
-    return rows_;
+    return cells_.rows();
 }
 
 int HeatmapSeries::count() const
@@ -130,7 +134,7 @@ qreal HeatmapSeries::xMin() const
 
 void HeatmapSeries::setXMin(const qreal value)
 {
-    setBound(&Edges::xMin, value, &HeatmapSeries::xMinChanged);
+    setBound({&Edges::xMin, Qt::Horizontal, true}, value);
 }
 
 void HeatmapSeries::resetXMin()
@@ -145,7 +149,7 @@ qreal HeatmapSeries::xMax() const
 
 void HeatmapSeries::setXMax(const qreal value)
 {
-    setBound(&Edges::xMax, value, &HeatmapSeries::xMaxChanged);
+    setBound({&Edges::xMax, Qt::Horizontal, false}, value);
 }
 
 void HeatmapSeries::resetXMax()
@@ -160,7 +164,7 @@ qreal HeatmapSeries::yMin() const
 
 void HeatmapSeries::setYMin(const qreal value)
 {
-    setBound(&Edges::yMin, value, &HeatmapSeries::yMinChanged);
+    setBound({&Edges::yMin, Qt::Vertical, true}, value);
 }
 
 void HeatmapSeries::resetYMin()
@@ -175,7 +179,7 @@ qreal HeatmapSeries::yMax() const
 
 void HeatmapSeries::setYMax(const qreal value)
 {
-    setBound(&Edges::yMax, value, &HeatmapSeries::yMaxChanged);
+    setBound({&Edges::yMax, Qt::Vertical, false}, value);
 }
 
 void HeatmapSeries::resetYMax()
@@ -201,6 +205,58 @@ HeatmapSeries::Spacing HeatmapSeries::ySpacing() const
 void HeatmapSeries::setYSpacing(const Spacing spacing)
 {
     setSpacing(ySpacing_, spacing, &HeatmapSeries::ySpacingChanged);
+}
+
+int HeatmapSeries::capacity() const
+{
+    return capacity_;
+}
+
+void HeatmapSeries::setCapacity(const int capacity)
+{
+    const auto limit = std::max(capacity, 0);
+    if (capacity_ == limit) {
+        return;
+    }
+    const auto previous = gridState();
+    capacity_ = limit;
+    applyCapacity();
+    if (cellCount() != previous.count) {
+        finishCellChange(previous);
+    }
+    emit capacityChanged();
+}
+
+qreal HeatmapSeries::cellSpan() const
+{
+    return cellSpan_.value();
+}
+
+void HeatmapSeries::setCellSpan(const qreal value)
+{
+    if (std::isinf(value) || value == 0.0) {
+        qCWarning(lcQAccelPlot) << "HeatmapSeries ignores a cellSpan of" << value << "; it must be finite and not zero.";
+        return;
+    }
+    const auto previous = gridState();
+    if (scroll_) {
+        // The start edge stays put.
+        scroll_->anchor = scroll_->edge(cells_.firstStrip(), cellSpan_.value());
+        scroll_->anchorCell = cells_.firstStrip();
+    }
+    if (!(std::isnan(value) ? cellSpan_.reset() : cellSpan_.set(value))) {
+        return;
+    }
+    if (scroll_) {
+        finishEdgeChange(previous);
+    } else {
+        emit cellSpanChanged();
+    }
+}
+
+void HeatmapSeries::resetCellSpan()
+{
+    setCellSpan(kNaN);
 }
 
 void HeatmapSeries::setValues(const QList<qreal>& values, const int columns)
@@ -249,18 +305,57 @@ void HeatmapSeries::postValuesF(std::vector<float>&& values, const int columns, 
         this, [this, cellValues = std::move(values), columns, rows]() mutable { setValuesF(std::move(cellValues), columns, rows); }, Qt::QueuedConnection);
 }
 
+void HeatmapSeries::appendRows(const std::vector<double>& values, const int rows)
+{
+    appendCells(values, rows, Qt::Vertical);
+}
+
+void HeatmapSeries::appendRowsF(const std::vector<float>& values, const int rows)
+{
+    appendCells(values, rows, Qt::Vertical);
+}
+
+void HeatmapSeries::postAppendRows(std::vector<double>&& values, const int rows)
+{
+    QMetaObject::invokeMethod(this, [this, batch = std::move(values), rows] { appendRows(batch, rows); }, Qt::QueuedConnection);
+}
+
+void HeatmapSeries::postAppendRowsF(std::vector<float>&& values, const int rows)
+{
+    QMetaObject::invokeMethod(this, [this, batch = std::move(values), rows] { appendRowsF(batch, rows); }, Qt::QueuedConnection);
+}
+
+void HeatmapSeries::appendColumns(const std::vector<double>& values, const int columns)
+{
+    appendCells(values, columns, Qt::Horizontal);
+}
+
+void HeatmapSeries::appendColumnsF(const std::vector<float>& values, const int columns)
+{
+    appendCells(values, columns, Qt::Horizontal);
+}
+
+void HeatmapSeries::postAppendColumns(std::vector<double>&& values, const int columns)
+{
+    QMetaObject::invokeMethod(this, [this, batch = std::move(values), columns] { appendColumns(batch, columns); }, Qt::QueuedConnection);
+}
+
+void HeatmapSeries::postAppendColumnsF(std::vector<float>&& values, const int columns)
+{
+    QMetaObject::invokeMethod(this, [this, batch = std::move(values), columns] { appendColumnsF(batch, columns); }, Qt::QueuedConnection);
+}
+
 qreal HeatmapSeries::valueAt(const int row, const int column) const
 {
-    if (row < 0 || row >= rows_ || column < 0 || column >= columns_) {
+    if (row < 0 || row >= cells_.rows() || column < 0 || column >= cells_.columns()) {
         return kNaN;
     }
-    const auto index = static_cast<std::size_t>(row) * static_cast<std::size_t>(columns_) + static_cast<std::size_t>(column);
-    return values_.at(index);
+    return cells_.at(row, column);
 }
 
 void HeatmapSeries::clearData()
 {
-    storeValues(std::vector<float>{}, columns_);
+    storeValues(std::vector<float>{}, cells_.columns());
 }
 
 QSGNode* HeatmapSeries::updatePaintNode(QSGNode* oldNode, [[maybe_unused]] UpdatePaintNodeData* updatePaintNodeData)
@@ -299,16 +394,17 @@ QSGNode* HeatmapSeries::updatePaintNode(QSGNode* oldNode, [[maybe_unused]] Updat
 void HeatmapSeries::applyDataPoints(DataPointInput&& input)
 {
     const auto count = input.count;
-    if (count > 0 && (columns_ <= 0 || count % columns_ != 0)) {
-        qCWarning(lcQAccelPlot) << "HeatmapSeries received" << count << "values, which is not a whole number of rows of" << columns_ << "columns";
+    const auto columns = cells_.columns();
+    if (count > 0 && (columns <= 0 || count % columns != 0)) {
+        qCWarning(lcQAccelPlot) << "HeatmapSeries received" << count << "values, which is not a whole number of rows of" << columns << "columns";
         return;
     }
     if (input.floatArray) {
-        storeValues(std::vector<float>(input.floatArray, input.floatArray + static_cast<std::size_t>(count)), columns_);
+        storeValues(std::vector<float>(input.floatArray, input.floatArray + static_cast<std::size_t>(count)), columns);
     } else if (!input.isDouble) {
-        storeValues(std::move(input.floats), columns_);
+        storeValues(std::move(input.floats), columns);
     } else {
-        storeValues(std::move(input).toDoubles(), columns_);
+        storeValues(std::move(input).toDoubles(), columns);
     }
 }
 
@@ -333,8 +429,8 @@ InspectionRecord HeatmapSeries::inspectionRecord(const int index) const
         result.status = InspectionStatus::Unavailable;
         return result;
     }
-    const auto row = index / columns_;
-    const auto column = index % columns_;
+    const auto row = index / cells_.columns();
+    const auto column = index % cells_.columns();
     const auto center = cellCenter(row, column);
     result.index = index;
     result.fields = QVariantMap{
@@ -351,7 +447,7 @@ InspectionRecord HeatmapSeries::inspectionRecord(const int index) const
 InspectionRecord HeatmapSeries::inspectionRecordAt(const QPointF& position) const
 {
     const auto cell = cellAt(position);
-    return cell ? inspectionRecord(cell->first * columns_ + cell->second) : InspectionRecord{};
+    return cell ? inspectionRecord(cell->first * cells_.columns() + cell->second) : InspectionRecord{};
 }
 
 bool HeatmapSeries::positionInspectionSupported() const
@@ -369,7 +465,7 @@ InspectionDataPoint HeatmapSeries::inspectionDataPointAt(const QPointF& position
     const auto [row, column] = *cell;
     const auto center = cellCenter(row, column);
     result.status = InspectionStatus::Ready;
-    result.index = row * columns_ + column;
+    result.index = row * cells_.columns() + column;
     result.x = center.x();
     result.y = center.y();
     result.value = valueAt(row, column);
@@ -397,7 +493,30 @@ void HeatmapSeries::onAxisScaleChanged()
 
 void HeatmapSeries::collectColorValues(ColorValueRange& range) const
 {
-    range.include(values_.view(), static_cast<std::size_t>(cellCount()));
+    const auto logScale = colormap() && colormap()->logScale();
+    if (valueBlocksRevision_ != cells_.revision() || valueBlocksLogScale_ != logScale) {
+        valueBlocks_.clear();
+        valueBlocksRevision_ = cells_.revision();
+        valueBlocksLogScale_ = logScale;
+    }
+    // Cells are numbered like the strips, so blocks of them keep their numbers while old cells are dropped.
+    const auto first = cells_.firstStrip() * cells_.stripSize();
+    const auto ranges = valueBlocks_.ranges(first, first + cellCount(), [this, logScale, first](const qint64 begin, const qint64 end) {
+        const auto& values = cells_.values();
+        const auto offset = begin - first;
+        auto block = ColorValueRange{logScale};
+        if (const auto* doubles = values.doubles()) {
+            block.include(doubles + offset, static_cast<std::size_t>(end - begin));
+        } else {
+            block.include(values.floats() + offset, static_cast<std::size_t>(end - begin));
+        }
+        // Blocks hold one range per coordinate of a data point; a cell has only its value.
+        return Internal::BlockRanges::Ranges{block.range(), std::nullopt};
+    });
+    if (ranges.x) {
+        range.include(ranges.x->min);
+        range.include(ranges.x->max);
+    }
 }
 
 bool HeatmapSeries::Edges::isFinite() const
@@ -407,25 +526,48 @@ bool HeatmapSeries::Edges::isFinite() const
 
 HeatmapSeries::Edges HeatmapSeries::resolvedEdges() const
 {
+    auto edges = fixedEdges();
+    if (scroll_) {
+        const auto first = cells_.firstStrip();
+        const auto start = scroll_->edge(first, cellSpan_.value());
+        const auto end = scroll_->edge(first + cells_.countAlong(scroll_->direction), cellSpan_.value());
+        if (scroll_->direction == Qt::Horizontal) {
+            edges.xMin = start;
+            edges.xMax = end;
+        } else {
+            edges.yMin = start;
+            edges.yMax = end;
+        }
+    }
+    return edges;
+}
+
+HeatmapSeries::Edges HeatmapSeries::fixedEdges() const
+{
     const auto resolve = [](const qreal edge, const qreal fallback) { return std::isnan(edge) ? fallback : edge; };
-    return {resolve(edges_.xMin, 0.0), resolve(edges_.xMax, columns_), resolve(edges_.yMin, 0.0), resolve(edges_.yMax, rows_)};
+    return {resolve(edges_.xMin, 0.0), resolve(edges_.xMax, cells_.columns()), resolve(edges_.yMin, 0.0), resolve(edges_.yMax, cells_.rows())};
 }
 
 Internal::HeatmapGridDimension HeatmapSeries::xDimension() const
 {
     const auto edges = resolvedEdges();
-    return {edges.xMin, edges.xMax, columns_, xSpacing_ == Spacing::Log};
+    return {edges.xMin, edges.xMax, cells_.columns(), xSpacing_ == Spacing::Log};
 }
 
 Internal::HeatmapGridDimension HeatmapSeries::yDimension() const
 {
     const auto edges = resolvedEdges();
-    return {edges.yMin, edges.yMax, rows_, ySpacing_ == Spacing::Log};
+    return {edges.yMin, edges.yMax, cells_.rows(), ySpacing_ == Spacing::Log};
 }
 
 int HeatmapSeries::cellCount() const
 {
-    return columns_ * rows_;
+    return cells_.count();
+}
+
+bool HeatmapSeries::scrollsAlong(const Qt::Orientation orientation) const
+{
+    return scroll_ && scroll_->direction == orientation;
 }
 
 bool HeatmapSeries::validateShape(const std::size_t valueCount, const int columns, const int rows) const
@@ -446,61 +588,181 @@ bool HeatmapSeries::validateShape(const std::size_t valueCount, const int column
     return true;
 }
 
-void HeatmapSeries::storeValues(std::vector<float>&& values, const int columns)
+bool HeatmapSeries::validateAppend(const std::size_t valueCount, const int count, const Qt::Orientation direction) const
 {
-    values_.assign(std::move(values));
-    applyShape(columns);
+    const auto appendsRows = direction == Qt::Vertical;
+    const auto* appended = appendsRows ? "rows" : "columns";
+    if ((appendsRows ? ySpacing_ : xSpacing_) == Spacing::Log) {
+        qCWarning(lcQAccelPlot) << "HeatmapSeries cannot append" << appended << "with Log spacing in that dimension.";
+        return false;
+    }
+    // Without cells, the batch decides the size of the other dimension.
+    const auto fitsCount = count > 0 ? valueCount > 0 && valueCount % static_cast<std::size_t>(count) == 0 : count == 0 && valueCount == 0;
+    if (!fitsCount) {
+        qCWarning(lcQAccelPlot) << "HeatmapSeries received" << valueCount << "values for" << count << "appended" << appended;
+        return false;
+    }
+    if (count == 0) {
+        return true;
+    }
+    const auto cellsEach = valueCount / static_cast<std::size_t>(count);
+    const auto gridSize = appendsRows ? cells_.columns() : cells_.rows();
+    if (cellCount() > 0 && cellsEach != static_cast<std::size_t>(gridSize)) {
+        qCWarning(lcQAccelPlot) << "HeatmapSeries received" << cellsEach << "values for each of" << count << "appended" << appended << "; the grid has"
+                                << gridSize << "cells in each";
+        return false;
+    }
+    const auto keptCount = std::min(qint64{cells_.countAlong(direction)} + count, capacity_ > 0 ? qint64{capacity_} : std::numeric_limits<qint64>::max());
+    if (cellsEach > static_cast<std::size_t>(std::numeric_limits<int>::max() / keptCount)) {
+        qCWarning(lcQAccelPlot) << "HeatmapSeries grid of" << keptCount << appended << "of" << cellsEach << "cells exceeds" << std::numeric_limits<int>::max()
+                                << "cells; set a capacity.";
+        return false;
+    }
+    return true;
 }
 
-void HeatmapSeries::storeValues(std::vector<double>&& values, const int columns)
+template <typename T> void HeatmapSeries::storeValues(std::vector<T>&& values, const int columns)
 {
-    values_.assign(std::move(values));
-    applyShape(columns);
+    const auto previous = gridState();
+    cells_.assign(std::move(values), columns);
+    if (scroll_) {
+        // The grid keeps its start edge. A grid that was emptied continues where its last cells ended.
+        const auto horizontal = scroll_->direction == Qt::Horizontal;
+        const auto start = horizontal ? previous.edges.xMin : previous.edges.yMin;
+        const auto end = horizontal ? previous.edges.xMax : previous.edges.yMax;
+        scroll_->anchor = cellCount() > 0 ? start : end;
+        scroll_->anchorCell = cells_.firstStrip();
+        applyCapacity();
+    }
+    finishCellChange(previous);
 }
 
-void HeatmapSeries::applyShape(const int columns)
+template <typename T> void HeatmapSeries::appendCells(const std::vector<T>& values, const int count, const Qt::Orientation direction)
 {
-    const auto previousCount = cellCount();
-    const auto previousColumns = std::exchange(columns_, columns);
-    const auto rows = columns_ > 0 ? static_cast<int>(values_.size() / static_cast<std::size_t>(columns_)) : 0;
-    const auto previousRows = std::exchange(rows_, rows);
-    ++valuesRevision_;
-    updateValueRange();
-    invalidateDataRanges();
-    inspectionDataChanged();
-    if (columns_ != previousColumns) {
-        emit columnsChanged();
-        if (std::isnan(edges_.xMax)) {
-            emit xMaxChanged();
-        }
-    }
-    if (rows_ != previousRows) {
-        emit rowsChanged();
-        if (std::isnan(edges_.yMax)) {
-            emit yMaxChanged();
-        }
-    }
-    if (cellCount() != previousCount) {
-        emit countChanged();
-    }
-    update();
-}
-
-void HeatmapSeries::setBound(qreal Edges::* edge, const qreal value, void (HeatmapSeries::*changed)())
-{
-    auto& bound = edges_.*edge;
-    if ((std::isnan(bound) && std::isnan(value)) || bound == value) {
+    if (!validateAppend(values.size(), count, direction) || count == 0) {
         return;
     }
-    const auto previous = resolvedEdges().*edge;
-    bound = value;
-    invalidateDataRanges();
-    // The cell centers the records report moved.
-    inspectionDataChanged();
-    if (resolvedEdges().*edge != previous) {
-        emit(this->*changed)();
+    const auto previous = gridState();
+    startScrolling(direction);
+    cells_.append(values, count, direction, capacity_);
+    finishCellChange(previous);
+}
+
+void HeatmapSeries::startScrolling(const Qt::Orientation direction)
+{
+    if (scrollsAlong(direction)) {
+        return;
     }
+    const auto edges = resolvedEdges();
+    if (scroll_ && cellCount() > 0) {
+        // The edges of the previous direction stay where they are.
+        const auto fixed = fixedEdges();
+        for (const auto edge : {&Edges::xMin, &Edges::xMax, &Edges::yMin, &Edges::yMax}) {
+            if (edges.*edge != fixed.*edge) {
+                edges_.*edge = edges.*edge;
+            }
+        }
+    }
+
+    const auto start = direction == Qt::Horizontal ? edges.xMin : edges.yMin;
+    const auto end = direction == Qt::Horizontal ? edges.xMax : edges.yMax;
+    if (const auto count = cells_.countAlong(direction); count > 0) {
+        const auto span = (end - start) / count;
+        cellSpan_.setFallback(std::isfinite(span) && span != 0.0 ? span : kDefaultCellSpan);
+    } else if (scroll_) {
+        // The span followed from the other dimension.
+        cellSpan_.setFallback(kDefaultCellSpan);
+    }
+    scroll_ = std::make_unique<Internal::HeatmapScroll>(Internal::HeatmapScroll{direction, start, cells_.firstStrip()});
+}
+
+void HeatmapSeries::applyCapacity()
+{
+    if (!scroll_ || capacity_ == 0) {
+        return;
+    }
+    const auto excess = cells_.countAlong(scroll_->direction) - capacity_;
+    if (excess > 0) {
+        cells_.dropOldest(excess, scroll_->direction);
+    }
+}
+
+HeatmapSeries::GridState HeatmapSeries::gridState() const
+{
+    return {cells_.columns(), cells_.rows(), cellCount(), resolvedEdges(), cellSpan_.value()};
+}
+
+void HeatmapSeries::finishCellChange(const GridState& previous)
+{
+    updateValueRange();
+    finishEdgeChange(previous);
+}
+
+void HeatmapSeries::finishEdgeChange(const GridState& previous)
+{
+    invalidateDataRanges();
+    // The records report cell centers, which move with the edges.
+    inspectionDataChanged();
+    emitGridChanges(previous);
     update();
+}
+
+void HeatmapSeries::emitGridChanges(const GridState& previous)
+{
+    const auto current = gridState();
+    if (current.columns != previous.columns) {
+        emit columnsChanged();
+    }
+    if (current.rows != previous.rows) {
+        emit rowsChanged();
+    }
+    if (current.cellSpan != previous.cellSpan) {
+        emit cellSpanChanged();
+    }
+    if (current.edges.xMin != previous.edges.xMin) {
+        emit xMinChanged();
+    }
+    if (current.edges.xMax != previous.edges.xMax) {
+        emit xMaxChanged();
+    }
+    if (current.edges.yMin != previous.edges.yMin) {
+        emit yMinChanged();
+    }
+    if (current.edges.yMax != previous.edges.yMax) {
+        emit yMaxChanged();
+    }
+    if (current.count != previous.count) {
+        emit countChanged();
+    }
+}
+
+void HeatmapSeries::setBound(const EdgeRole& edge, const qreal value)
+{
+    const auto previous = gridState();
+    auto& bound = edges_.*edge.position;
+    if (!scrollsAlong(edge.orientation)) {
+        if ((std::isnan(bound) && std::isnan(value)) || bound == value) {
+            return;
+        }
+        bound = value;
+        finishEdgeChange(previous);
+        return;
+    }
+
+    bound = value;
+    if (cellCount() == 0) {
+        // The application places a new grid.
+        scroll_.reset();
+        finishEdgeChange(previous);
+        return;
+    }
+    if (previous.edges.*edge.position == value || (std::isnan(value) && !edge.isStart)) {
+        // An unset end edge follows from the start edge.
+        return;
+    }
+    scroll_->anchor = std::isnan(value) ? 0.0 : value;
+    scroll_->anchorCell = cells_.firstStrip() + (edge.isStart ? 0 : cells_.countAlong(edge.orientation));
+    finishEdgeChange(previous);
 }
 
 void HeatmapSeries::setSpacing(Spacing& current, const Spacing spacing, void (HeatmapSeries::*changed)())
@@ -528,11 +790,11 @@ std::optional<std::pair<int, int>> HeatmapSeries::cellAt(const QPointF& position
     auto column = std::floor(columns.cellCoordinate(xAxis()->pixelToCoord(position.x(), width())));
     auto row = std::floor(rows.cellCoordinate(yAxis()->pixelToCoord(position.y(), height())));
     if (clampToGrid) {
-        column = std::clamp(column, 0.0, static_cast<double>(columns_ - 1));
-        row = std::clamp(row, 0.0, static_cast<double>(rows_ - 1));
+        column = std::clamp(column, 0.0, static_cast<double>(cells_.columns() - 1));
+        row = std::clamp(row, 0.0, static_cast<double>(cells_.rows() - 1));
     }
     // Equal edges give NaN or infinity.
-    if (!std::isfinite(column) || !std::isfinite(row) || column < 0.0 || column >= columns_ || row < 0.0 || row >= rows_) {
+    if (!std::isfinite(column) || !std::isfinite(row) || column < 0.0 || column >= cells_.columns() || row < 0.0 || row >= cells_.rows()) {
         return std::nullopt;
     }
     return std::pair<int, int>{static_cast<int>(row), static_cast<int>(column)};
@@ -554,9 +816,9 @@ bool HeatmapSeries::canDraw(QQuickWindow* window)
         return false;
     }
 
-    const auto overPrecision = columns_ > kMaxShaderCellsPerDimension || rows_ > kMaxShaderCellsPerDimension;
+    const auto overPrecision = cells_.columns() > kMaxShaderCellsPerDimension || cells_.rows() > kMaxShaderCellsPerDimension;
     if (overPrecision && !overPrecision_) {
-        qCWarning(lcQAccelPlot) << "HeatmapSeries has" << columns_ << "x" << rows_ << "cells; grids of more than" << kMaxShaderCellsPerDimension
+        qCWarning(lcQAccelPlot) << "HeatmapSeries has" << cells_.columns() << "x" << cells_.rows() << "cells; grids of more than" << kMaxShaderCellsPerDimension
                                 << "columns or rows are not drawn.";
     }
     overPrecision_ = overPrecision;
@@ -564,7 +826,7 @@ bool HeatmapSeries::canDraw(QQuickWindow* window)
         return false;
     }
 
-    const auto floatsPerCell = values_.floatsPerValue();
+    const auto floatsPerCell = cells_.values().floatsPerValue();
     const auto capacity = std::min(Internal::dataTextureItemCapacity(Internal::maxTextureSize(window), floatsPerCell), qint64{std::numeric_limits<int>::max()});
     updateRenderCapacity(static_cast<int>(capacity), cellCount(), CapacityOverflow::DropsAll);
     return !overRenderCapacity_;
@@ -572,15 +834,7 @@ bool HeatmapSeries::canDraw(QQuickWindow* window)
 
 void HeatmapSeries::updateMaterial(HeatmapMaterial& material, QQuickWindow* window, const bool newNode)
 {
-    if (uploadedRevision_ != valuesRevision_ || newNode) {
-        if (const auto* doubles = values_.doubles()) {
-            const auto split = Internal::splitPrecisionValues(doubles, static_cast<std::size_t>(cellCount()));
-            material.values.upload(window, split.data(), static_cast<int>(split.size()));
-        } else {
-            material.values.upload(window, values_.floats(), cellCount());
-        }
-        uploadedRevision_ = valuesRevision_;
-    }
+    uploadCells(material, window, newNode);
     material.colorMap.upload(window, colorStops());
 
     const auto plotArea = resolvePlotRect();
@@ -597,13 +851,79 @@ void HeatmapSeries::updateMaterial(HeatmapMaterial& material, QQuickWindow* wind
     material.cellShift = QVector2D(static_cast<float>(columns.shift), static_cast<float>(rows.shift));
     material.columnMapping = static_cast<int>(columns.mode);
     material.rowMapping = static_cast<int>(rows.mode);
-    material.splitValues = values_.isDouble();
+    material.splitValues = cells_.values().isDouble();
     material.valueMin = Internal::splitPrecisionUniform(dataValueMin());
     material.valueMax = Internal::splitPrecisionUniform(dataValueMax());
     material.valueLogScale = colormap()->logScale() ? 1.0f : 0.0f;
     material.extremes = Internal::colormapExtremeSettings(colormap());
-    material.columns = columns_;
-    material.rows = rows_;
+    material.columns = cells_.columns();
+    material.rows = cells_.rows();
+}
+
+void HeatmapSeries::uploadCells(HeatmapMaterial& material, QQuickWindow* window, const bool newNode)
+{
+    if (newNode || uploaded_.revision != cells_.revision() || !uploadAppendedStrips(material, window)) {
+        const auto& values = cells_.values();
+        const auto ringSize = reservedStripCount();
+        const auto reservedFloats = ringSize * cells_.stripSize() * values.floatsPerValue();
+        if (const auto* doubles = values.doubles()) {
+            const auto split = Internal::splitPrecisionValues(doubles, static_cast<std::size_t>(cellCount()));
+            material.values.upload(window, split.data(), static_cast<int>(split.size()), reservedFloats);
+        } else {
+            material.values.upload(window, values.floats(), cellCount(), reservedFloats);
+        }
+        uploaded_ = {cells_.revision(), cells_.firstStrip(), cells_.firstStrip() + cells_.stripCount(), ringSize};
+    }
+    material.storesColumns = cells_.order() == Qt::Horizontal;
+    material.ringStart = static_cast<int>((cells_.firstStrip() - uploaded_.first) % uploaded_.ringSize);
+    material.ringSize = uploaded_.ringSize;
+}
+
+bool HeatmapSeries::uploadAppendedStrips(HeatmapMaterial& material, QQuickWindow* window)
+{
+    if (cells_.stripCount() > uploaded_.ringSize) {
+        return false;
+    }
+    const auto& values = cells_.values();
+    const auto stripSize = cells_.stripSize();
+    const auto end = cells_.firstStrip() + cells_.stripCount();
+    auto strip = std::max(uploaded_.end, cells_.firstStrip());
+    // Two writes when the appended strips continue at the start of the ring.
+    while (strip < end) {
+        const auto slot = static_cast<int>((strip - uploaded_.first) % uploaded_.ringSize);
+        const auto count = static_cast<int>(std::min(end - strip, qint64{uploaded_.ringSize - slot}));
+        const auto firstCell = (strip - cells_.firstStrip()) * stripSize;
+        const auto firstFloat = slot * stripSize * values.floatsPerValue();
+        auto written = false;
+        if (const auto* doubles = values.doubles()) {
+            const auto split = Internal::splitPrecisionValues(doubles + firstCell, static_cast<std::size_t>(count) * static_cast<std::size_t>(stripSize));
+            written = material.values.write(window, firstFloat, split.data(), static_cast<int>(split.size()));
+        } else {
+            written = material.values.write(window, firstFloat, values.floats() + firstCell, count * stripSize);
+        }
+        if (!written) {
+            return false;
+        }
+        strip += count;
+    }
+    uploaded_.end = end;
+    return true;
+}
+
+int HeatmapSeries::reservedStripCount() const
+{
+    const auto count = cells_.stripCount();
+    if (!scroll_ || scroll_->direction != cells_.order()) {
+        return count;
+    }
+    const auto drawable = renderCapacity_ / cells_.stripSize();
+    const auto limit = capacity_ > 0 ? std::min(capacity_, drawable) : drawable;
+    // Doubling the room keeps the number of reallocations low.
+    auto reserved = qint64{1};
+    while (reserved < count) {
+        reserved *= 2;
+    }
+    return static_cast<int>(std::max(qint64{count}, std::min(reserved, qint64{limit})));
 }
 
 void HeatmapSeries::updateSelection(HeatmapMaterial& material, QQuickWindow* window, const bool newNode)

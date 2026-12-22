@@ -31,11 +31,14 @@ layout(std140, binding = 0) uniform buf {
     vec4  overColor;
     vec4  underThreshold;
     vec4  overThreshold;
-    vec4  selectionFillColor;
+    int   storesColumns;
+    int   ringStart;
+    int   ringSize;
     int   hasSelection;
-    float selectionBorderWidth;
+    vec4  selectionFillColor;
     vec4  selectionBorderColor;
     vec4  unselectedFillColor;
+    float selectionBorderWidth;
 } ubuf;
 
 void main()

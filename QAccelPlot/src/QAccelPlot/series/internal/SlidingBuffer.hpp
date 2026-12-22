@@ -72,6 +72,13 @@ public:
         resetSize(left);
     }
 
+    /// \brief Removes the elements after the first \a count.
+    void truncate(const std::size_t count)
+    {
+        Q_ASSERT(count <= size());
+        values_.resize(first_ + count);
+    }
+
     /// \brief Returns a pointer to the first element.
     [[nodiscard]] T* data() noexcept
     {
