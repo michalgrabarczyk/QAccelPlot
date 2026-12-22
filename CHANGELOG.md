@@ -20,6 +20,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `postAppendDataF()`. Most appends upload only the new data points.
 - `LineCurve.capacity` keeps only the newest data points and drops the oldest as
   new ones are appended.
+- `HeatmapSeries` scrolls by appending rows or columns with `appendRows()` and
+  `appendColumns()`, their float versions, or, from a worker thread, their
+  `post` versions. `capacity` drops the oldest, and the grid edges move by
+  `cellSpan` per cell. Most appends upload only the new cells.
 - `Axis.autoScroll.span` keeps a fixed span of the newest data in view.
   Panning pauses it (`autoScroll.paused`); a double-click resumes it.
 - `Axis.limits.minSpan` stops zooming in at a smallest span in data units,
