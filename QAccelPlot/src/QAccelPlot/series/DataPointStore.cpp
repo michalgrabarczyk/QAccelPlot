@@ -318,14 +318,7 @@ void DataPointStore::appendFloats(const float* coordinates, const int count)
         appendToDoubles(coordinates, count);
         return;
     }
-    const auto kept = keptCount(count);
-    const auto columns = static_cast<std::size_t>(columnCount());
-    dropOldest(droppedByAppending(count));
-    std::copy_n(coordinates + static_cast<std::size_t>(count - kept) * columns, static_cast<std::size_t>(kept) * columns,
-        floats_.extend(static_cast<std::size_t>(kept) * columns));
-    appendUnsetAttributes(kept);
-    count_ += kept;
-    compacted_.valid = false;
+    appendCoordinates(coordinates, count, floats_);
     if (hasDrawn_ || skipInvalid_) {
         invalidateRender();
         return;
@@ -743,30 +736,34 @@ void DataPointStore::dropExcess()
     dropOldest(count_ - keptCount(count_));
 }
 
-template <typename T> void DataPointStore::appendToDoubles(const T* coordinates, const int count)
+template <typename T, typename Stored> void DataPointStore::appendCoordinates(const T* coordinates, const int count, Internal::SlidingBuffer<Stored>& stored)
 {
-    const auto columns = columnCount();
-    const auto extendInPlace = renderDataWritableInPlace();
+    const auto columns = static_cast<std::size_t>(columnCount());
     const auto kept = keptCount(count);
-    const auto dropped = droppedByAppending(count);
-    const auto addedValues = static_cast<std::size_t>(kept) * static_cast<std::size_t>(columns);
-    const auto* added = coordinates + static_cast<std::size_t>(count - kept) * static_cast<std::size_t>(columns);
-
-    dropOldest(dropped);
-    std::copy_n(added, addedValues, doubles_.extend(addedValues));
+    const auto keptValues = static_cast<std::size_t>(kept) * columns;
+    dropOldest(droppedByAppending(count));
+    std::copy_n(coordinates + static_cast<std::size_t>(count - kept) * columns, keptValues, stored.extend(keptValues));
     appendUnsetAttributes(kept);
     count_ += kept;
     compacted_.valid = false;
+}
 
+template <typename T> void DataPointStore::appendToDoubles(const T* coordinates, const int count)
+{
+    const auto extendInPlace = renderDataWritableInPlace();
+    const auto dropped = droppedByAppending(count);
+    appendCoordinates(coordinates, count, doubles_);
     if (!extendInPlace) {
         invalidateRender();
         return;
     }
+    const auto columns = columnCount();
+    const auto kept = keptCount(count);
     renderData_.dropFront(static_cast<std::size_t>(dropped) * static_cast<std::size_t>(columns));
-    auto* out = renderData_.extend(addedValues);
-    for (auto i = 0; i < kept; ++i) {
+    auto* out = renderData_.extend(static_cast<std::size_t>(kept) * static_cast<std::size_t>(columns));
+    for (auto i = count_ - kept; i < count_; ++i) {
         for (auto column = 0; column < columns; ++column) {
-            *out++ = renderCoordinate(column, static_cast<double>(*added++));
+            *out++ = renderCoordinate(column, value(i, column));
         }
     }
     ++renderRevision_;

@@ -85,6 +85,7 @@ qreal cellCenterPixel(const Axis& axis, const Internal::HeatmapGridDimension& di
 HeatmapSeries::HeatmapSeries(QQuickItem* parent)
     : ColormappedSeries(DataPointStore::Layout{}, DataPointWording{"cell", "cells", "values", "values"}, parent)
     , edges_{kNaN, kNaN, kNaN, kNaN}
+    , cellSpan_(kDefaultCellSpan)
 {
     setFlag(ItemHasContents, true);
     setAcceptedMouseButtons(Qt::NoButton);
@@ -523,6 +524,16 @@ bool HeatmapSeries::Edges::isFinite() const
     return std::isfinite(xMin) && std::isfinite(xMax) && std::isfinite(yMin) && std::isfinite(yMax);
 }
 
+qreal HeatmapSeries::Edges::start(const Qt::Orientation orientation) const
+{
+    return orientation == Qt::Horizontal ? xMin : yMin;
+}
+
+qreal HeatmapSeries::Edges::end(const Qt::Orientation orientation) const
+{
+    return orientation == Qt::Horizontal ? xMax : yMax;
+}
+
 HeatmapSeries::Edges HeatmapSeries::resolvedEdges() const
 {
     auto edges = fixedEdges();
@@ -626,10 +637,7 @@ template <typename T> void HeatmapSeries::storeValues(std::vector<T>&& values, c
     cells_.assign(std::move(values), columns);
     if (scroll_) {
         // The grid keeps its start edge. A grid that was emptied continues where its last cells ended.
-        const auto horizontal = scroll_->direction == Qt::Horizontal;
-        const auto start = horizontal ? previous.edges.xMin : previous.edges.yMin;
-        const auto end = horizontal ? previous.edges.xMax : previous.edges.yMax;
-        scroll_->anchor = cellCount() > 0 ? start : end;
+        scroll_->anchor = cellCount() > 0 ? previous.edges.start(scroll_->direction) : previous.edges.end(scroll_->direction);
         scroll_->anchorCell = cells_.firstStrip();
         if (applyCapacity() > 0) {
             discardDataBounds();
@@ -665,10 +673,9 @@ void HeatmapSeries::startScrolling(const Qt::Orientation direction)
         }
     }
 
-    const auto start = direction == Qt::Horizontal ? edges.xMin : edges.yMin;
-    const auto end = direction == Qt::Horizontal ? edges.xMax : edges.yMax;
+    const auto start = edges.start(direction);
     if (const auto count = cells_.countAlong(direction); count > 0) {
-        const auto span = (end - start) / count;
+        const auto span = (edges.end(direction) - start) / count;
         cellSpan_.setFallback(std::isfinite(span) && span != 0.0 ? span : kDefaultCellSpan);
     } else if (scroll_) {
         // The span followed from the other dimension.
@@ -938,12 +945,7 @@ int HeatmapSeries::reservedStripCount() const
     }
     const auto drawable = renderCapacity_ / cells_.stripSize();
     const auto limit = capacity_ > 0 ? std::min(capacity_, drawable) : drawable;
-    // Doubling the room keeps the number of reallocations low.
-    auto reserved = qint64{1};
-    while (reserved < count) {
-        reserved *= 2;
-    }
-    return static_cast<int>(std::max(qint64{count}, std::min(reserved, qint64{limit})));
+    return Internal::reservedItemCount(count, limit);
 }
 
 void HeatmapSeries::updateSelection(HeatmapMaterial& material, QQuickWindow* window, const bool newNode)

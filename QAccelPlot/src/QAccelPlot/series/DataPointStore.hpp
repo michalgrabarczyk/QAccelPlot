@@ -276,6 +276,8 @@ private:
     void dropOldest(int count);
     // Drops the data points beyond the capacity.
     void dropExcess();
+    // Appends the newest of the coordinates to stored and drops the oldest data points to make room for them.
+    template <typename T, typename Stored> void appendCoordinates(const T* coordinates, int count, Internal::SlidingBuffer<Stored>& stored);
     // Appends the coordinates to the stored doubles, and to the render data when it can grow in place.
     template <typename T> void appendToDoubles(const T* coordinates, int count);
     // Gives count appended data points NaN attributes and no category, when the stored ones have them.

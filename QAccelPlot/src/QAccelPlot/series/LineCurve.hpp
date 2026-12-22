@@ -266,6 +266,8 @@ private:
     // when NanGapMode::Connect has removed invalid data points.
     int renderPointCount() const;
     void refreshVertexCacheForDataChange();
+    // Returns how the data texture takes the points for a frame that draws \a drawnPointCount of them, with room for up to \a capacity.
+    Internal::DataTextureStream dataTextureStream(int drawnPointCount, int capacity) const;
     // Returns the first of drawnPointCount render points that the data texture does not hold yet, or 0 when all must be uploaded.
     int firstChangedPoint(int drawnPointCount) const;
     // Sizes vertexCache_ for the render points, writing only the points it does not hold yet.

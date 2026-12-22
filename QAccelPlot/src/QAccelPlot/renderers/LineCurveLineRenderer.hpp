@@ -9,6 +9,7 @@
 #include "QAccelPlot/internal/GlowStyle.hpp"
 #include "QAccelPlot/internal/ItemFade.hpp"
 #include "QAccelPlot/linestyles/LineStyle.hpp"
+#include "QAccelPlot/materials/internal/DataTextureStream.hpp"
 #include "QAccelPlot/renderers/CurveRendererParams.hpp"
 #include "QAccelPlot/renderers/LineStroke.hpp"
 #include "QAccelPlot/series/LineCurveGapFilter.hpp"
@@ -57,9 +58,8 @@ struct LineCurveRenderParams {
     Internal::ItemFade itemFade{};                  ///< \brief Points a running transition fades, as indices into \c data.
     Internal::ItemTrail itemTrail{};                ///< \brief Oldest points a \c FadeTrail fades.
     Internal::GlowStyle glow{};                     ///< \brief Halo of a \c Glow effect around the line.
-    int firstChangedPoint{0};                       ///< \brief First point changed since the last frame; only read when \c dataChanged is set.
-    int reservedPointCount{0};                      ///< \brief Number of points to make room for when more than \c pointCount, as the curve grows.
-    int ringStart{0};                               ///< \brief Record of the first point in the data texture, whose \c pointCount records form a ring.
+    /// \brief How the data texture takes \c data, counted in points; the first changed one is only read when \c dataChanged is set.
+    Internal::DataTextureStream stream{};
 };
 
 /// \brief Outline of a gradient fill in data space: one group of points per run of valid data points, broken at gaps.

@@ -40,6 +40,26 @@ void DataTexture::uploadBytes(QQuickWindow* window, const std::uint8_t* data, co
     uploadTexels(window, data, static_cast<std::size_t>(byteCount), 0, 0);
 }
 
+bool DataTexture::write(QQuickWindow* window, const int firstFloat, const float* data, const int floatCount)
+{
+    const auto width = imageBuffer_.width();
+    const auto capacity = static_cast<qint64>(width) * imageBuffer_.height();
+    if (!window || !texture_ || !Internal::partialDataTextureUploads() || firstFloat < 0 || floatCount < 0
+        || static_cast<qint64>(firstFloat) + floatCount > capacity) {
+        return false;
+    }
+    if (floatCount == 0) {
+        return true;
+    }
+
+    memcpy(imageBuffer_.bits() + static_cast<std::size_t>(firstFloat) * sizeof(float), data, static_cast<std::size_t>(floatCount) * sizeof(float));
+    const auto firstRow = firstFloat / width;
+    const auto rowCount = (firstFloat + floatCount - 1) / width - firstRow + 1;
+    Internal::uploadDataTexture(texture_, window, imageBuffer_, firstRow, rowCount);
+    Internal::recordDataTextureUpload(static_cast<std::int64_t>(rowCount) * imageBuffer_.bytesPerLine());
+    return true;
+}
+
 QSGTexture* DataTexture::texture() const
 {
     return texture_.get();
@@ -90,26 +110,6 @@ void DataTexture::uploadTexels(QQuickWindow* window, const void* data, const std
 
     Internal::uploadDataTexture(texture_, window, imageBuffer_, 0, dataRows);
     Internal::recordDataTextureUpload(static_cast<std::int64_t>(byteCount));
-}
-
-bool DataTexture::write(QQuickWindow* window, const int firstFloat, const float* data, const int floatCount)
-{
-    const auto width = imageBuffer_.width();
-    const auto capacity = static_cast<qint64>(width) * imageBuffer_.height();
-    if (!window || !texture_ || !Internal::partialDataTextureUploads() || firstFloat < 0 || floatCount < 0
-        || static_cast<qint64>(firstFloat) + floatCount > capacity) {
-        return false;
-    }
-    if (floatCount == 0) {
-        return true;
-    }
-
-    memcpy(imageBuffer_.bits() + static_cast<std::size_t>(firstFloat) * sizeof(float), data, static_cast<std::size_t>(floatCount) * sizeof(float));
-    const auto firstRow = firstFloat / width;
-    const auto rowCount = (firstFloat + floatCount - 1) / width - firstRow + 1;
-    Internal::uploadDataTexture(texture_, window, imageBuffer_, firstRow, rowCount);
-    Internal::recordDataTextureUpload(static_cast<std::int64_t>(rowCount) * imageBuffer_.bytesPerLine());
-    return true;
 }
 
 } // namespace QAccelPlot

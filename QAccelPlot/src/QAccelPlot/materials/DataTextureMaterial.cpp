@@ -101,16 +101,15 @@ bool DataTextureMaterial::writeCommonUniforms(char* buf, const int bufSize, cons
     return true;
 }
 
-void DataTextureMaterial::uploadTexture(
-    QQuickWindow* window, const float* data, const int floatCount, const int firstChangedFloat, const int reservedFloatCount, const int ringStart)
+void DataTextureMaterial::uploadTexture(QQuickWindow* window, const float* data, const int floatCount, const Internal::DataTextureStream& stream)
 {
     if (!dataTexture) {
         dataTexture = std::make_shared<DataTexture>();
     }
-    if (firstChangedFloat > 0 && writeChangedFloats(window, data, floatCount, firstChangedFloat, ringStart)) {
+    if (stream.firstChanged > 0 && writeChangedFloats(window, data, floatCount, stream)) {
         return;
     }
-    dataTexture->upload(window, data, floatCount, reservedFloatCount, ringStart);
+    dataTexture->upload(window, data, floatCount, stream.reserved, stream.ringStart);
 }
 
 void DataTextureMaterial::commitTexture(QSGMaterialShader::RenderState& state, const int binding, QSGTexture** texture, const DataTexture* data)
@@ -131,19 +130,6 @@ void DataTextureMaterial::commitTexture(QSGMaterialShader::RenderState& state, c
     *texture = dataTexture;
 }
 
-bool DataTextureMaterial::writeChangedFloats(
-    QQuickWindow* window, const float* data, const int floatCount, const int firstChangedFloat, const int ringStart) const
-{
-    const auto changed = data + firstChangedFloat;
-    const auto changedCount = floatCount - firstChangedFloat;
-    const auto unchangedAtEnd = floatCount - ringStart;
-    // Texel of the first changed float; changed floats past the end of the ring continue at its start.
-    const auto texel = firstChangedFloat < unchangedAtEnd ? ringStart + firstChangedFloat : firstChangedFloat - unchangedAtEnd;
-    const auto beforeEnd = std::min(changedCount, floatCount - texel);
-    // The second write lies before the first one, so it fits too.
-    return dataTexture->write(window, texel, changed, beforeEnd) && dataTexture->write(window, 0, changed + beforeEnd, changedCount - beforeEnd);
-}
-
 const QSGGeometry::AttributeSet& DataTextureMaterial::vertexIndexAttributeSet()
 {
     static constexpr int kVertexStride{4};        // uchar4 placeholder; Metal needs a multiple of 4
@@ -159,6 +145,19 @@ const QSGGeometry::AttributeSet& DataTextureMaterial::vertexIndexAttributeSet()
 QSGTexture* DataTextureMaterial::sampledTexture() const
 {
     return dataTexture ? dataTexture->texture() : nullptr;
+}
+
+bool DataTextureMaterial::writeChangedFloats(QQuickWindow* window, const float* data, const int floatCount, const Internal::DataTextureStream& stream) const
+{
+    const auto firstChangedFloat = stream.firstChanged;
+    const auto changed = data + firstChangedFloat;
+    const auto changedCount = floatCount - firstChangedFloat;
+    const auto unchangedAtEnd = floatCount - stream.ringStart;
+    // Texel of the first changed float; changed floats past the end of the ring continue at its start.
+    const auto texel = firstChangedFloat < unchangedAtEnd ? stream.ringStart + firstChangedFloat : firstChangedFloat - unchangedAtEnd;
+    const auto beforeEnd = std::min(changedCount, floatCount - texel);
+    // The second write lies before the first one, so it fits too.
+    return dataTexture->write(window, texel, changed, beforeEnd) && dataTexture->write(window, 0, changed + beforeEnd, changedCount - beforeEnd);
 }
 
 int DataTextureMaterial::compareExtra([[maybe_unused]] const QSGMaterial* other) const

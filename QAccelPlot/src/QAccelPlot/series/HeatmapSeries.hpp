@@ -341,6 +341,10 @@ private:
 
         /// \brief Returns whether all four edges are finite.
         bool isFinite() const;
+        /// \brief Returns the edge at which cell 0 along \a orientation starts.
+        qreal start(Qt::Orientation orientation) const;
+        /// \brief Returns the edge at which the last cell along \a orientation ends.
+        qreal end(Qt::Orientation orientation) const;
     };
 
     /// \brief Colors and outline the series draws over its cells while any cell is selected.
@@ -438,7 +442,7 @@ private:
     Spacing xSpacing_{Spacing::Linear};
     Spacing ySpacing_{Spacing::Linear};
     int capacity_{0};
-    Internal::ResettableValue<qreal> cellSpan_{1.0};
+    Internal::ResettableValue<qreal> cellSpan_;
     // Null until the first append.
     std::unique_ptr<Internal::HeatmapScroll> scroll_;
     // Ranges of the color values per block, for the cells and the kind of colormap they were scanned for.

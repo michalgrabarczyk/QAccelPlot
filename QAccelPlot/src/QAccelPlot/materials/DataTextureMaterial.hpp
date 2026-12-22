@@ -7,6 +7,7 @@
 #include "QAccelPlot/internal/GlowStyle.hpp"
 #include "QAccelPlot/internal/ItemFade.hpp"
 #include "QAccelPlot/materials/DataTexture.hpp"
+#include "QAccelPlot/materials/internal/DataTextureStream.hpp"
 
 #include <QColor>
 #include <QMatrix4x4>
@@ -48,10 +49,8 @@ public:
 
     /// \brief Uploads \a floatCount raw floats from \a data into \c dataTexture, creating it when it is \c nullptr.
     ///
-    /// Floats before \a firstChangedFloat are unchanged since the last upload and are skipped when possible.
-    /// An upload of all data makes room for \a reservedFloatCount floats, and the texture holds the data as a
-    /// ring that starts at texel \a ringStart, see \c DataTexture::upload().
-    void uploadTexture(QQuickWindow* window, const float* data, int floatCount, int firstChangedFloat = 0, int reservedFloatCount = 0, int ringStart = 0);
+    /// \a stream, counted in floats, limits the upload to the changed ones when possible; see also \c DataTexture::upload().
+    void uploadTexture(QQuickWindow* window, const float* data, int floatCount, const Internal::DataTextureStream& stream = {});
 
     /// \brief Commits the texture of \a data to sampler \a binding (call from \c updateSampledImage). Does nothing before an upload.
     static void commitTexture(QSGMaterialShader::RenderState& state, int binding, QSGTexture** texture, const DataTexture* data);
@@ -65,8 +64,8 @@ public:
     QSGTexture* sampledTexture() const;
 
 private:
-    // Uploads the floats from firstChangedFloat on into the ring. Returns false when all data must be uploaded.
-    bool writeChangedFloats(QQuickWindow* window, const float* data, int floatCount, int firstChangedFloat, int ringStart) const;
+    // Uploads the changed floats of stream into the ring. Returns false when all data must be uploaded.
+    bool writeChangedFloats(QQuickWindow* window, const float* data, int floatCount, const Internal::DataTextureStream& stream) const;
 
 protected:
     /// \brief Subclass hook for \c compare() — called after the shared fields compare equal.
