@@ -135,7 +135,7 @@ QSGNode* LineCurvePointRenderer::paint(QSGNode* oldNode, const PointCurveRenderP
         material->dataTexture = params.dataTexture;
     } else if (params.dataChanged || !oldNode || !material->dataTexture) {
         // A freshly created node owns a new material, so it always needs the data texture.
-        material->uploadTexture(params.window, params.data.data(), params.pointCount * 2, params.firstChangedPoint * 2, params.reservedPointCount * 2);
+        material->uploadTexture(params.window, params.data, params.pointCount * 2, params.firstChangedPoint * 2, params.reservedPointCount * 2);
     }
     updatePointMaterial(*material, params);
 

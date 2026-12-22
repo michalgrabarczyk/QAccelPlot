@@ -27,7 +27,7 @@ class DataTexture;
 /// \brief Input parameters for LineCurvePointRenderer::paint(), assembled on the main thread.
 struct PointCurveRenderParams {
     QQuickWindow* window;                        ///< \brief Window providing the texture upload context.
-    const std::vector<float>& data;              ///< \brief GPU-ready interleaved XY float data.
+    const float* data;                           ///< \brief GPU-ready interleaved XY float data.
     int pointCount;                              ///< \brief Number of points in \c data.
     bool dataChanged;                            ///< \brief Whether data has changed since the last frame.
     std::shared_ptr<DataTexture> dataTexture;    ///< \brief Texture that already holds \c data, or \c nullptr to upload \c data.

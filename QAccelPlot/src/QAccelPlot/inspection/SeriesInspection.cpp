@@ -125,6 +125,7 @@ struct SeriesInspection::Private : Internal::InspectionCache::Host {
             sortedX = Internal::SourceInspection::isSorted(source, Internal::InspectionAxis::X);
             sortedY = Internal::SourceInspection::isSorted(source, Internal::InspectionAxis::Y);
             classified = true;
+            droppedSinceClassified = 0;
         }
     }
 
@@ -234,6 +235,7 @@ struct SeriesInspection::Private : Internal::InspectionCache::Host {
     bool classified{false};
     bool sortedX{false};
     bool sortedY{false};
+    qint64 droppedSinceClassified{0};
     Internal::SourceInspection sorted;
     Internal::InspectionCache cache{*this};
 };
@@ -425,7 +427,7 @@ Internal::InspectionMatching SeriesInspection::matching() const
     return series_.positionInspectionSupported() ? Internal::InspectionMatching::Containing : Internal::InspectionMatching::None;
 }
 
-void SeriesInspection::sourceAppended(const int first)
+void SeriesInspection::sourceAppended(const int first, const int droppedCount)
 {
     const auto source = series_.inspectionSource();
     if (!d_->classified || source.count == 0) {
@@ -435,7 +437,13 @@ void SeriesInspection::sourceAppended(const int first)
     d_->cache.invalidate();
     d_->sortedX = d_->sortedX && appendKeepsOrder(source, Internal::InspectionAxis::X, first);
     d_->sortedY = d_->sortedY && appendKeepsOrder(source, Internal::InspectionAxis::Y, first);
+    d_->sorted.dropped(droppedCount);
     d_->sorted.appended(first, source.count);
+    d_->droppedSinceClassified += droppedCount;
+    if (!(d_->sortedX && d_->sortedY) && d_->droppedSinceClassified >= source.count) {
+        // The records that broke the order may all be gone.
+        d_->classified = false;
+    }
     emit statusChanged();
 }
 

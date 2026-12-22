@@ -56,8 +56,8 @@ struct AxesFixture {
 LineCurveRenderParams renderParams(const std::vector<float>& data, AxesFixture& axes, const StepMode mode, const GradientColorPayload& gradient,
     const GradientFillPayload& fill, const LineStyle* lineStyle)
 {
-    return LineCurveRenderParams{nullptr, data, {data.data(), nullptr}, static_cast<int>(data.size() / 2), true, Qt::red, 1, {0, 0}, {10, 10}, {1000, 100},
-        &axes.xAxis, &axes.yAxis, false, false, true, 1, gradient, fill, nullptr, lineStyle, mode};
+    return LineCurveRenderParams{nullptr, data.data(), {data.data(), nullptr}, static_cast<int>(data.size() / 2), true, Qt::red, 1, {0, 0}, {10, 10},
+        {1000, 100}, &axes.xAxis, &axes.yAxis, false, false, true, 1, gradient, fill, nullptr, lineStyle, mode};
 }
 
 QPointF corner(const std::vector<double>& data, const int from, const int corner, const StepMode mode, const bool logScaleX = false)

@@ -39,7 +39,8 @@ DataPointStore::DimensionState logarithmic(const double min, const double max)
 
 std::vector<float> renderValues(DataPointStore& store)
 {
-    return store.renderData();
+    const auto& data = store.renderData();
+    return {data.data(), data.data() + data.size()};
 }
 
 } // namespace

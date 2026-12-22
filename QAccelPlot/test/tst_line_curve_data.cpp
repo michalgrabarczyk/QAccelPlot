@@ -16,6 +16,7 @@
 #include <QtTest/QtTest>
 
 #include <algorithm>
+#include <cmath>
 #include <cstddef>
 #include <limits>
 #include <thread>
@@ -75,6 +76,17 @@ private slots:
     void emptyBatchChangesNothing();
     void postedBatchesAreAppendedInOrder();
     void hitTestFollowsAppendedBatches();
+    void capacityIsUnlimitedByDefault();
+    void fullCurveDropsItsOldestDataPoints_data();
+    void fullCurveDropsItsOldestDataPoints();
+    void batchLargerThanCapacityKeepsItsNewestDataPoints();
+    void setDataKeepsTheNewestDataPoints();
+    void changedCapacityKeepsTheNewestDataPoints();
+    void transitionAnimatesToTheKeptDataPoints();
+    void dataRangesShrinkWithDroppedDataPoints();
+    void rangesOfAFullCurveMatchItsDataPoints_data();
+    void rangesOfAFullCurveMatchItsDataPoints();
+    void hitTestFollowsDroppedDataPoints();
 };
 
 namespace {
@@ -109,6 +121,17 @@ struct RecordingWriter {
         };
     }
 };
+
+// Returns the data points of \a curve as interleaved XY values.
+std::vector<double> storedData(const LineCurve& curve)
+{
+    auto data = std::vector<double>{};
+    for (auto i = 0; i < curve.count(); ++i) {
+        const auto point = curve.inspection()->dataPointAt(i);
+        data.insert(data.end(), {point.x, point.y});
+    }
+    return data;
+}
 
 } // namespace
 
@@ -957,6 +980,301 @@ void LineCurveDataTest::hitTestFollowsAppendedBatches()
     curve.setDataF(std::vector<float>{0.5F, 0.5F, 1.0F, 0.5F}, 2);
     QVERIFY(!item.contains({100.0, 50.0}));
     QVERIFY(item.contains({2000.0, 50.0}));
+}
+
+void LineCurveDataTest::capacityIsUnlimitedByDefault()
+{
+    auto curve = LineCurve{};
+    auto spy = QSignalSpy{&curve, &LineCurve::capacityChanged};
+    QCOMPARE(curve.capacity(), 0);
+    curve.setDataF(makeData(5000), 5000);
+    curve.appendData(5000.0, 1.0);
+    QCOMPARE(curve.count(), 5001);
+
+    curve.setCapacity(-3);
+    QCOMPARE(curve.capacity(), 0);
+    QCOMPARE(spy.count(), 0);
+    curve.setCapacity(9000);
+    curve.setCapacity(9000);
+    QCOMPARE(spy.count(), 1);
+    QCOMPARE(curve.count(), 5001);
+}
+
+void LineCurveDataTest::fullCurveDropsItsOldestDataPoints_data()
+{
+    QTest::addColumn<bool>("doubles");
+    QTest::newRow("floats") << false;
+    QTest::newRow("doubles") << true;
+}
+
+void LineCurveDataTest::fullCurveDropsItsOldestDataPoints()
+{
+    QFETCH(const bool, doubles);
+    auto curve = LineCurve{};
+    curve.setCapacity(3);
+    auto countSpy = QSignalSpy{&curve, &PlotSeries::countChanged};
+    auto dataSpy = QSignalSpy{&curve, &PlotSeries::dataRevisionChanged};
+    const auto append = [&](const std::vector<float>& data) {
+        const auto count = static_cast<int>(data.size() / 2);
+        if (doubles) {
+            curve.appendData(std::vector<double>(data.cbegin(), data.cend()), count);
+        } else {
+            curve.appendDataF(data, count);
+        }
+    };
+
+    append({1, 10, 2, 20});
+    append({3, 30, 4, 40});
+    QCOMPARE(storedData(curve), (std::vector<double>{2, 20, 3, 30, 4, 40}));
+    QCOMPARE(countSpy.count(), 2);
+    QCOMPARE(dataSpy.count(), 2);
+
+    // Many times around the ring; the count stays the same.
+    for (auto x = 5.0F; x <= 50.0F; ++x) {
+        append({x, x * 10});
+    }
+    QCOMPARE(storedData(curve), (std::vector<double>{48, 480, 49, 490, 50, 500}));
+    QCOMPARE(countSpy.count(), 2);
+    QCOMPARE(dataSpy.count(), 48);
+
+    // Index 0 is the oldest data point kept.
+    curve.replaceData(0, 48.5, -1);
+    QCOMPARE(storedData(curve), (std::vector<double>{48.5, -1, 49, 490, 50, 500}));
+    curve.appendData(51, 510);
+    QCOMPARE(storedData(curve), (std::vector<double>{49, 490, 50, 500, 51, 510}));
+    QTest::ignoreMessage(QtWarningMsg, "LineCurve data point index 3 is out of range for 3 points");
+    curve.replaceData(3, 0, 0);
+
+    curve.clearData();
+    append({7, 70});
+    QCOMPARE(storedData(curve), (std::vector<double>{7, 70}));
+}
+
+void LineCurveDataTest::batchLargerThanCapacityKeepsItsNewestDataPoints()
+{
+    auto curve = LineCurve{};
+    curve.setCapacity(2);
+    curve.appendDataF({1, 10, 2, 20, 3, 30}, 3);
+    QCOMPARE(storedData(curve), (std::vector<double>{2, 20, 3, 30}));
+
+    // The batch replaces every data point, but the curve still holds doubles.
+    curve.appendData(4, 0.1);
+    curve.appendDataF({5, 50, 6, 60, 7, 70, 8, 80, 9, 90}, 5);
+    QCOMPARE(storedData(curve), (std::vector<double>{8, 80, 9, 90}));
+    curve.appendData(10, 0.1);
+    QCOMPARE(storedData(curve), (std::vector<double>{9, 90, 10, 0.1}));
+}
+
+void LineCurveDataTest::setDataKeepsTheNewestDataPoints()
+{
+    const auto expected = std::vector<double>{2, 20, 3, 30};
+    const auto floats = std::vector<float>{1, 10, 2, 20, 3, 30};
+    const auto doubles = std::vector<double>(floats.cbegin(), floats.cend());
+    auto curve = LineCurve{};
+    curve.setCapacity(2);
+    const auto check = [&](const auto& set) {
+        curve.clearData();
+        set();
+        QCOMPARE(storedData(curve), expected);
+        QCOMPARE(curve.xDataRange()->min, 2.0);
+        curve.appendData(4, 40);
+        QCOMPARE(storedData(curve), (std::vector<double>{3, 30, 4, 40}));
+    };
+
+    check([&] { curve.setDataF(floats.data(), 3); });
+    check([&] { curve.setDataF(std::vector<float>(floats), 3); });
+    check([&] { curve.setData(doubles.data(), 3); });
+    check([&] { curve.setData(std::vector<double>(doubles), 3); });
+    check([&] { curve.setData(QList<QPointF>{{1, 10}, {2, 20}, {3, 30}}); });
+    check([&] { curve.setData(std::vector<double>{1, 2, 3}, std::vector<double>{10, 20, 30}); });
+}
+
+void LineCurveDataTest::changedCapacityKeepsTheNewestDataPoints()
+{
+    auto curve = LineCurve{};
+    for (auto x = 1; x <= 5; ++x) {
+        curve.appendData(x, x * 10);
+    }
+    auto countSpy = QSignalSpy{&curve, &PlotSeries::countChanged};
+    auto dataSpy = QSignalSpy{&curve, &PlotSeries::dataRevisionChanged};
+
+    curve.setCapacity(5);
+    QCOMPARE(dataSpy.count(), 0);
+    curve.setCapacity(3);
+    QCOMPARE(storedData(curve), (std::vector<double>{3, 30, 4, 40, 5, 50}));
+    QCOMPARE(curve.xDataRange()->min, 3.0);
+    QCOMPARE(countSpy.count(), 1);
+    QCOMPARE(dataSpy.count(), 1);
+
+    // Changed on a wrapped curve, in both directions.
+    curve.appendData(6, 60);
+    curve.setCapacity(4);
+    QCOMPARE(dataSpy.count(), 2);
+    curve.appendData(7, 70);
+    curve.appendData(8, 80);
+    QCOMPARE(storedData(curve), (std::vector<double>{5, 50, 6, 60, 7, 70, 8, 80}));
+    curve.setCapacity(1);
+    QCOMPARE(storedData(curve), (std::vector<double>{8, 80}));
+    curve.setCapacity(0);
+    curve.appendData(9, 90);
+    curve.appendData(10, 100);
+    QCOMPARE(storedData(curve), (std::vector<double>{8, 80, 9, 90, 10, 100}));
+}
+
+void LineCurveDataTest::transitionAnimatesToTheKeptDataPoints()
+{
+    auto curve = LineCurve{};
+    curve.setCapacity(2);
+    auto transition = MorphTransition{&curve};
+    curve.setDataF(makeData(2), 2);
+    curve.setUpdateTransition(&transition);
+
+    curve.setDataF(makeData(4), 4);
+    QVERIFY(transition.running());
+    QCOMPARE(curve.count(), 2);
+
+    // Dropping data points ends the animation.
+    curve.setCapacity(1);
+    QVERIFY(!transition.running());
+    QCOMPARE(storedData(curve), (std::vector<double>{3, 3}));
+}
+
+void LineCurveDataTest::dataRangesShrinkWithDroppedDataPoints()
+{
+    auto xAxis = Axis{};
+    auto yAxis = Axis{};
+    xAxis.setAutoRescale(true);
+    yAxis.setAutoRescale(true);
+    auto curve = LineCurve{};
+    curve.setXAxis(&xAxis);
+    curve.setYAxis(&yAxis);
+    curve.setCapacity(3);
+
+    curve.appendDataF({0, 100, 1, 2, 2, -50}, 3);
+    QCOMPARE(yAxis.viewportMax(), 100.0);
+    curve.appendData(3, 4);
+    QCOMPARE(xAxis.viewportMin(), 1.0);
+    QCOMPARE(xAxis.viewportMax(), 3.0);
+    QCOMPARE(yAxis.viewportMin(), -50.0);
+    QCOMPARE(yAxis.viewportMax(), 4.0);
+
+    curve.appendDataF({4, 3, 5, 3.5F}, 2);
+    QCOMPARE(yAxis.viewportMin(), 3.0);
+    // Data points without a valid coordinate leave a range too.
+    const auto nan = std::numeric_limits<float>::quiet_NaN();
+    curve.appendDataF({nan, nan, nan, nan}, 2);
+    QCOMPARE(curve.yDataRange()->max, 3.5);
+    QCOMPARE(curve.xDataRange()->min, 5.0);
+}
+
+void LineCurveDataTest::rangesOfAFullCurveMatchItsDataPoints_data()
+{
+    QTest::addColumn<bool>("doubles");
+    QTest::addColumn<bool>("logY");
+    QTest::newRow("floats") << false << false;
+    QTest::newRow("doubles") << true << false;
+    QTest::newRow("log scale") << false << true;
+}
+
+// Compares every range with one of a curve given the kept data points at once.
+void LineCurveDataTest::rangesOfAFullCurveMatchItsDataPoints()
+{
+    constexpr auto kCapacity = 5000;
+    QFETCH(const bool, doubles);
+    QFETCH(const bool, logY);
+    auto xAxis = Axis{};
+    auto yAxis = Axis{};
+    yAxis.setLogScale(logY);
+    auto curve = LineCurve{};
+    curve.setXAxis(&xAxis);
+    curve.setYAxis(&yAxis);
+    curve.setCapacity(kCapacity);
+
+    auto all = std::vector<double>{};
+    auto value = 1U;
+    const auto next = [&value](const double magnitude) {
+        value = value * 1103515245U + 12345U;
+        return static_cast<double>((value >> 16U) % 1000U) / 1000.0 * magnitude;
+    };
+    const auto batchSizes = std::vector<int>{1, 700, 3, 1024, 2048, 40, 4999, 13, 1500, 7000, 5000, 333};
+    for (auto round = 0; round < 60; ++round) {
+        const auto count = batchSizes[static_cast<std::size_t>(round) % batchSizes.size()];
+        // Batches of differing magnitude, so that the extremes come and go.
+        const auto magnitude = std::pow(10.0, round % 7);
+        auto batch = std::vector<double>{};
+        for (auto i = 0; i < count; ++i) {
+            batch.insert(batch.end(), {next(magnitude), i % 50 == 7 ? std::numeric_limits<double>::quiet_NaN() : next(magnitude) - magnitude * 0.3});
+        }
+        all.insert(all.end(), batch.cbegin(), batch.cend());
+        if (doubles) {
+            curve.appendData(batch, count);
+        } else {
+            curve.appendDataF(std::vector<float>(batch.cbegin(), batch.cend()), count);
+        }
+        if (round % 5 == 4) {
+            const auto index = curve.count() / 3;
+            curve.replaceData(index, 2e7, 3e7);
+            const auto stored = all.size() - (static_cast<std::size_t>(curve.count()) - static_cast<std::size_t>(index)) * 2;
+            all[stored] = 2e7;
+            all[stored + 1] = 3e7;
+        }
+
+        auto expected = LineCurve{};
+        expected.setYAxis(&yAxis);
+        const auto kept = std::min(all.size() / 2, std::size_t{kCapacity});
+        const auto* first = all.data() + all.size() - kept * 2;
+        if (doubles) {
+            expected.setData(first, static_cast<int>(kept));
+        } else {
+            expected.setDataF(std::vector<float>(first, first + kept * 2), static_cast<int>(kept));
+        }
+        QCOMPARE(curve.count(), expected.count());
+        QCOMPARE(curve.xDataRange()->min, expected.xDataRange()->min);
+        QCOMPARE(curve.xDataRange()->max, expected.xDataRange()->max);
+        QCOMPARE(curve.yDataRange()->min, expected.yDataRange()->min);
+        QCOMPARE(curve.yDataRange()->max, expected.yDataRange()->max);
+    }
+}
+
+void LineCurveDataTest::hitTestFollowsDroppedDataPoints()
+{
+    // One pixel per data point; the viewport follows the data points kept.
+    constexpr auto kCapacity = 2000;
+    auto xAxis = Axis{};
+    xAxis.setOrientation(Qt::Horizontal);
+    auto yAxis = Axis{};
+    yAxis.setOrientation(Qt::Vertical);
+    auto curve = LineCurve{};
+    curve.setXAxis(&xAxis);
+    curve.setYAxis(&yAxis);
+    curve.setPlotRect({0, 0, kCapacity, 100});
+    curve.setHoverRadius(1.0);
+    curve.setCapacity(kCapacity);
+    const auto& item = static_cast<const QQuickItem&>(curve);
+    // Flat at 0.5 with a peak every 100 data points.
+    const auto y = [](const int i) { return i % 100 == 0 ? 0.9F : 0.5F; };
+
+    auto count = 0;
+    for (const auto batch : {1500, 700, 1, 511, 1, 1000, 512, 5000, 1300}) {
+        auto data = std::vector<float>{};
+        for (auto i = 0; i < batch; ++i, ++count) {
+            data.insert(data.end(), {static_cast<float>(count), y(count)});
+        }
+        curve.appendDataF(data, batch);
+        const auto oldest = std::max(0, count - kCapacity);
+        xAxis.setViewportMin(oldest);
+        xAxis.setViewportMax(oldest + kCapacity);
+        for (auto i = oldest + 5; i < count - 5; i += 37) {
+            QVERIFY(item.contains({static_cast<qreal>(i - oldest), 100.0 * (1.0 - static_cast<qreal>(y(i)))}));
+        }
+        const auto peak = (oldest / 100 + 1) * 100;
+        QVERIFY(item.contains({static_cast<qreal>(peak - oldest), 10.0}));
+        QVERIFY(!item.contains({static_cast<qreal>(peak - oldest) + 50.0, 10.0}));
+        // The dropped data points left the viewport to the left.
+        xAxis.setViewportMin(oldest - 1000);
+        xAxis.setViewportMax(oldest - 1000 + kCapacity);
+        QVERIFY(oldest < 1000 || !item.contains({900.0, 50.0}));
+    }
 }
 
 } // namespace QAccelPlot

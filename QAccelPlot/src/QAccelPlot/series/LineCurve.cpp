@@ -324,6 +324,28 @@ void LineCurve::setStepMode(const StepMode mode)
     update();
 }
 
+int LineCurve::capacity() const
+{
+    return dataPoints().capacity();
+}
+
+void LineCurve::setCapacity(const int capacity)
+{
+    const auto limit = std::max(capacity, 0);
+    if (dataPoints().capacity() == limit) {
+        return;
+    }
+    const auto previousCount = dataPoints().count();
+    if (limit > 0 && previousCount > limit) {
+        finishTransition();
+    }
+    dataPoints().setCapacity(limit);
+    if (dataPoints().count() != previousCount) {
+        notifyDataPointsReplaced(previousCount);
+    }
+    emit capacityChanged();
+}
+
 void LineCurve::appendData(const qreal x, const qreal y)
 {
     finishTransition();
@@ -485,7 +507,7 @@ QSGNode* LineCurve::updatePaintNode(QSGNode* oldNode, [[maybe_unused]] UpdatePai
         vertexCache_.invalidate();
     }
     const auto dataChanged = dataChanged_ || revision != uploadedRevision_;
-    const auto onlyAppended = !dataChanged_ && dataPoints().onlyAppendedSince(uploadedRevision_);
+    const auto onlyAppended = !dataChanged_ && dataPoints().onlyAppendedSince(uploadedRevision_) && dataPoints().renderDroppedCount() == 0;
     const auto firstChangedPoint = onlyAppended ? std::min(uploadedPointCount_, drawnPointCount) : 0;
     const auto reservedCount = growing_ ? reservedPointCount(drawnPointCount, capacity) : drawnPointCount;
 
@@ -675,6 +697,7 @@ void LineCurve::onDataPointsChanged(const DataUpdate& dataUpdate)
     if (dataUpdate.change == DataChange::Appended) {
         growing_ = true;
         chunksValid_ = false;
+        chunksDroppedCount_ += dataUpdate.droppedCount;
         return;
     }
     growing_ = growing_ && dataUpdate.change == DataChange::Modified;
@@ -772,7 +795,7 @@ Internal::ItemFade LineCurve::renderedFade() const
 
 void LineCurve::applyNewData(std::vector<float>&& newData, const int newPointCount)
 {
-    if (transition_->animates(dataPoints().count(), newPointCount)) {
+    if (transition_->animates(dataPoints().count(), dataPoints().keptCount(newPointCount))) {
         // Transitions animate doubles.
         applyNewData(std::vector<double>(newData.begin(), newData.end()), newPointCount);
         return;
@@ -786,7 +809,7 @@ void LineCurve::applyNewData(std::vector<float>&& newData, const int newPointCou
 void LineCurve::applyNewData(std::vector<double>&& newData, const int newPointCount)
 {
     const auto previousCount = dataPoints().count();
-    if (!transition_->animates(dataPoints().count(), newPointCount)) {
+    if (!transition_->animates(dataPoints().count(), dataPoints().keptCount(newPointCount))) {
         cancelRunningTransition();
         dataPoints().setDouble(std::move(newData), newPointCount);
         notifyDataPointsReplaced(previousCount);
@@ -806,7 +829,7 @@ void LineCurve::applyNewData(std::vector<double>&& newData, const int newPointCo
 
 void LineCurve::applyFloatArray(const float* xyInterleaved, const int pointCount)
 {
-    if (transition_->animates(dataPoints().count(), pointCount)) {
+    if (transition_->animates(dataPoints().count(), dataPoints().keptCount(pointCount))) {
         // Transitions animate doubles.
         applyNewData(std::vector<double>(xyInterleaved, xyInterleaved + static_cast<std::size_t>(pointCount) * 2), pointCount);
         return;
@@ -818,9 +841,9 @@ void LineCurve::applyFloatArray(const float* xyInterleaved, const int pointCount
     notifyDataPointsReplaced(previousCount);
 }
 
-const std::vector<float>& LineCurve::renderData() const
+const float* LineCurve::renderData() const
 {
-    return dataPoints().renderData();
+    return dataPoints().renderData().data();
 }
 
 CurveDataView LineCurve::sourceDataView() const
@@ -881,6 +904,7 @@ void LineCurve::updateVertexCache()
 void LineCurve::rebuildChunks() const
 {
     const auto pointCount = renderPointCount();
+    slideChunks();
     // Points appended after the last chunk can add to it, but no other chunk reaches past it.
     if (!chunks_.empty()) {
         chunks_.pop_back();
@@ -889,8 +913,8 @@ void LineCurve::rebuildChunks() const
     constexpr static auto kChunkSize = int{512};
     const auto logX = logScaleX();
     const auto logY = logScaleY();
-    chunks_.reserve(static_cast<std::size_t>((pointCount + kChunkSize - 1) / kChunkSize));
-    for (auto start = static_cast<int>(chunks_.size()) * kChunkSize; start < pointCount; start += kChunkSize) {
+    const auto firstStart = chunks_.empty() ? 0 : chunks_.back().start + chunks_.back().count;
+    for (auto start = firstStart; start < pointCount; start += kChunkSize) {
         const auto count = std::min(kChunkSize, pointCount - start);
         // Extend AABB one point beyond the chunk boundary on each side so that
         // line segments bridging adjacent chunks are fully covered. Invalid coordinates
@@ -905,9 +929,31 @@ void LineCurve::rebuildChunks() const
     chunksValid_ = true;
 }
 
+void LineCurve::slideChunks() const
+{
+    const auto dropped = std::exchange(chunksDroppedCount_, 0);
+    if (dropped == 0) {
+        return;
+    }
+    if (dataPoints().skipInvalid()) {
+        // The chunks index the valid data points, and how many of those were dropped is not known.
+        chunks_.clear();
+        return;
+    }
+    const auto kept = std::find_if(chunks_.cbegin(), chunks_.cend(), [dropped](const CurveChunk& chunk) { return chunk.start + chunk.count > dropped; });
+    chunks_.erase(chunks_.cbegin(), kept);
+    for (auto& chunk : chunks_) {
+        // The box of a partly dropped chunk may be larger than needed, which is safe for culling.
+        const auto end = static_cast<int>(chunk.start + chunk.count - dropped);
+        chunk.start = static_cast<int>(std::max(qint64{0}, chunk.start - dropped));
+        chunk.count = end - chunk.start;
+    }
+}
+
 void LineCurve::clearChunks()
 {
     chunks_.clear();
+    chunksDroppedCount_ = 0;
     chunksValid_ = false;
 }
 

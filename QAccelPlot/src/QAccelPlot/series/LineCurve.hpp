@@ -94,6 +94,12 @@ class LineCurve : public PlotSeries {
     Q_PROPERTY(SeriesMarker* marker READ marker CONSTANT)
     /// \brief How the line joins consecutive data points. Default: \c StepMode.None.
     Q_PROPERTY(StepMode stepMode READ stepMode WRITE setStepMode NOTIFY stepModeChanged)
+    /// \brief Largest number of data points kept, or 0 for no limit. Default: 0. Negative values are clamped to 0.
+    ///
+    /// A full curve drops its oldest data points as new ones are appended, so index 0 is always the oldest
+    /// data point kept. Lowering the capacity drops them at once, and \c setData() with more data points than
+    /// fit keeps the newest. The data ranges shrink with the dropped data points.
+    Q_PROPERTY(int capacity READ capacity WRITE setCapacity NOTIFY capacityChanged)
 
 public:
     /// \brief Constructs a LineCurve with the given \a parent.
@@ -156,6 +162,11 @@ public:
     StepMode stepMode() const;
     /// \brief Sets how the line joins consecutive data points to \a mode.
     void setStepMode(StepMode mode);
+
+    /// \brief Returns the largest number of data points kept, or 0 for no limit.
+    int capacity() const;
+    /// \brief Limits the curve to its newest \a capacity data points, dropping the others at once; 0 or less removes the limit.
+    void setCapacity(int capacity);
 
     /// \brief Appends a single data point (\a x, \a y) to the curve. Triggers a redraw.
     Q_INVOKABLE void appendData(qreal x, qreal y);
@@ -228,6 +239,8 @@ signals:
     void antialiasingFeatherChanged();
     /// \brief Emitted when the stepMode property changes.
     void stepModeChanged();
+    /// \brief Emitted when the capacity property changes.
+    void capacityChanged();
 
 private:
     void onLineStyleChanged();
@@ -247,7 +260,7 @@ private:
     void applyNewData(std::vector<double>&& newData, int newPointCount);
     // Replaces the points with float data copied from \a xyInterleaved, without a transition.
     void applyFloatArray(const float* xyInterleaved, int pointCount);
-    const std::vector<float>& renderData() const;
+    const float* renderData() const;
     CurveDataView sourceDataView() const;
     // Number of data points in renderData() / sourceDataView(); smaller than the point count
     // when NanGapMode::Connect has removed invalid data points.
@@ -257,6 +270,8 @@ private:
     void updateVertexCache();
     // Brings chunks_ up to date; chunks before the last one it holds are kept.
     void rebuildChunks() const;
+    // Moves chunks_ past the data points dropped since they were brought up to date.
+    void slideChunks() const;
     // Drops the chunks after a change of more than appended data points.
     void clearChunks();
     void invalidateVertices();
@@ -310,6 +325,8 @@ private:
     // from the const contains() path.
     mutable std::vector<CurveChunk> chunks_;
     mutable bool chunksValid_{false};
+    // Data points dropped since the chunks were last brought up to date.
+    mutable qint64 chunksDroppedCount_{0};
 };
 
 } // namespace QAccelPlot

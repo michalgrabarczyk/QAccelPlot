@@ -282,7 +282,7 @@ protected:
     /// \brief How the records changed in a data update.
     enum class DataChange {
         Replaced, ///< \brief Any record may have changed.
-        Appended, ///< \brief Records were added at the end; all others are unchanged.
+        Appended, ///< \brief Records were added at the end, dropping the oldest ones of a full series; all others are unchanged.
         Modified, ///< \brief One record changed in place; the count and all other records are unchanged.
     };
 
@@ -295,6 +295,7 @@ protected:
         ///
         /// Only valid until \c onDataPointsChanged() returns.
         const double* previousCoordinates{nullptr};
+        int droppedCount{0}; ///< \brief The oldest data points dropped to append others; those left moved to lower indices.
     };
 
     /// \brief Returns the data points of the series.
@@ -316,6 +317,9 @@ protected:
     /// Assumes the data ranges are the union of \c dataPointRanges() over every data point. A series
     /// whose other data points' ranges also change, such as with the data point count, returns \c true
     /// from \c updateDataRangeInputs().
+    ///
+    /// In a store with a capacity, the oldest data points are dropped. The data ranges are marked for a
+    /// rescan only when a dropped data point reached an edge of them that the new ones do not reach.
     void appendDataPoint(const double* coordinates);
     /// \brief Appends \a count interleaved double data points in one change, like \c appendDataPoint().
     void appendDataPoints(const double* coordinates, int count);
@@ -353,7 +357,8 @@ protected:
     /// \brief Advances the data revision and refreshes the data queries. Call after every accepted record change.
     ///
     /// \a index is the modified or the first appended record, from which the queries update in place.
-    void inspectionDataChanged(DataChange change = DataChange::Replaced, int index = -1);
+    /// \a droppedCount is the number of oldest records dropped to append others.
+    void inspectionDataChanged(DataChange change = DataChange::Replaced, int index = -1, int droppedCount = 0);
     /// \brief Refreshes the data queries after record validity changed without a data change, such as an axis scale switch.
     void invalidateInspection();
     /// \brief Returns a view of the XY records that data point queries search. The default has none.
@@ -457,11 +462,13 @@ private:
     // Returns whether the scale of a dimension changed.
     bool syncDataPointDimensions();
     void ensureDataRanges() const;
-    // Returns whether replacing a data point of ranges \a previous with one of ranges \a replaced could shrink the data ranges.
+    // Returns whether replacing data points of ranges \a previous with ones of ranges \a replaced could shrink the data ranges.
     bool replacementMayShrinkDataRanges(const DataPointStore::Ranges& previous, const DataPointStore::Ranges& replaced) const;
     // Brings everything that depends on the data points up to date after dataUpdate, in one fixed order.
-    // previousRanges are the dataPointRanges() a modified data point had.
+    // previousRanges are the dataPointRanges() that a modified data point or the dropped ones had.
     void finishDataChange(const DataUpdate& dataUpdate, const DataPointStore::Ranges& previousRanges = {});
+    // Appends count data points by calling append and finishes the change.
+    template <typename Append> void appendInOneChange(int count, const Append& append);
     void widenDataRanges(const DataPointStore::Ranges& ranges);
     void reportDataRangesChanged() const;
     void deliverTopmostHover(QHoverEvent* event);

@@ -6,6 +6,8 @@
 
 #include "QAccelPlot/Range.hpp"
 #include "QAccelPlot/internal/NumberView.hpp"
+#include "QAccelPlot/series/internal/BlockRanges.hpp"
+#include "QAccelPlot/series/internal/SlidingBuffer.hpp"
 
 #include <QtGlobal>
 
@@ -28,7 +30,8 @@ namespace QAccelPlot {
 ///   uploaded as split-precision values, a float high part and the float remainder.
 ///
 /// Render data is rebuilt lazily, the first time it is read after something it depends on changed,
-/// so even its const readers may rebuild it. The store is not thread-safe: use it from the series'
+/// so even its const readers may rebuild it. With a capacity, the store keeps only the newest data
+/// points; index 0 is always the oldest one kept. The store is not thread-safe: use it from the series'
 /// thread, or from \c updatePaintNode() while that thread is blocked.
 class DataPointStore {
 public:
@@ -58,10 +61,7 @@ public:
     };
 
     /// \brief Ranges in both dimensions; a dimension without a valid coordinate has none.
-    struct Ranges {
-        std::optional<Range> x; ///< \brief Range of the X columns.
-        std::optional<Range> y; ///< \brief Range of the Y columns.
-    };
+    using Ranges = Internal::BlockRanges::Ranges;
 
     /// \brief Read-only view over interleaved data points stored as doubles or as floats.
     ///
@@ -89,6 +89,18 @@ public:
     [[nodiscard]] int columnCount() const noexcept;
     /// \brief Returns the values per stored or drawn data point: its coordinates, then its attributes.
     [[nodiscard]] int dataPointStride() const noexcept;
+
+    /// \brief Limits the store to its newest \a capacity data points, or removes the limit when it is 0.
+    ///
+    /// Older data points are dropped now, and whenever data points are set or appended. Only for data
+    /// points without attributes and categories.
+    void setCapacity(int capacity);
+    /// \brief Returns the largest number of data points kept, or 0 without a limit.
+    [[nodiscard]] int capacity() const noexcept;
+    /// \brief Returns how many of \a count data points set or appended at once are kept.
+    [[nodiscard]] int keptCount(int count) const noexcept;
+    /// \brief Returns how many of the stored data points, the oldest ones, are dropped when \a count are appended.
+    [[nodiscard]] int droppedByAppending(int count) const noexcept;
 
     /// \brief Replaces the data points with \a count double data points moved from \a coordinates.
     ///
@@ -213,7 +225,7 @@ public:
     ///
     /// Each data point is its coordinates relative to \c renderOrigin(), then its attributes: narrowed to
     /// float, or as a high and a low float each when \c splitsAttributes().
-    [[nodiscard]] const std::vector<float>& renderData() const;
+    [[nodiscard]] const Internal::SlidingBuffer<float>& renderData() const;
     /// \brief Returns the floats per data point in the render data.
     [[nodiscard]] int renderStride() const noexcept;
     /// \brief Returns whether the render data holds each attribute as a split-precision high and low float.
@@ -228,8 +240,12 @@ public:
     [[nodiscard]] double renderOrigin(Dimension dimension) const;
     /// \brief Returns a number that changes whenever the render data changes.
     [[nodiscard]] std::uint64_t renderRevision() const noexcept;
-    /// \brief Returns whether the render data only grew at its end since \c renderRevision() was \a revision.
+    /// \brief Returns whether the render data only grew at its end, and lost data points at its front, since \c renderRevision() was \a revision.
     [[nodiscard]] bool onlyAppendedSince(std::uint64_t revision) const noexcept;
+    /// \brief Returns how many data points the render data lost at its front since it was last rebuilt.
+    ///
+    /// Not 0 only while the store is filled to its capacity.
+    [[nodiscard]] qint64 renderDroppedCount() const noexcept;
 
 private:
     struct Origin {
@@ -240,7 +256,7 @@ private:
     // Valid data points of the drawn or stored ones, kept only while some are invalid.
     struct Compacted {
         std::vector<double> doubles;
-        std::vector<float> floats;
+        Internal::SlidingBuffer<float> floats;
         std::vector<double> attributes;
         int count{0};
         bool active{false};
@@ -256,6 +272,10 @@ private:
     [[nodiscard]] bool renderDataWritableInPlace() const noexcept;
     [[nodiscard]] float renderCoordinate(int column, double value) const noexcept;
     void storeFloatCoordinates(std::vector<float>&& coordinates, std::vector<float>&& attributes);
+    // Drops the oldest count data points, leaving the derived data as it is.
+    void dropOldest(int count);
+    // Drops the data points beyond the capacity.
+    void dropExcess();
     // Appends the coordinates to the stored doubles, and to the render data when it can grow in place.
     template <typename T> void appendToDoubles(const T* coordinates, int count);
     // Gives count appended data points NaN attributes and no category, when the stored ones have them.
@@ -271,9 +291,12 @@ private:
     int count_{0};
     bool isDouble_{false};
     bool hasAttributes_{false};
-    std::vector<double> doubles_;    // columnCount() doubles per data point
-    std::vector<float> floats_;      // dataPointStride() floats per data point; the render data of float input
-    std::vector<double> attributes_; // attributeCount doubles per data point of double input
+    int capacity_{0};
+    // Data points dropped since all were last replaced. Together with an index, it numbers a data point for good.
+    qint64 droppedCount_{0};
+    Internal::SlidingBuffer<double> doubles_; // columnCount() doubles per data point
+    Internal::SlidingBuffer<float> floats_;   // dataPointStride() floats per data point; the render data of float input
+    std::vector<double> attributes_;          // attributeCount doubles per data point of double input
     std::vector<int> categories_;
     // Every int is a valid category, so data points without one are flagged here. Empty when none is.
     std::vector<bool> uncategorized_;
@@ -286,14 +309,21 @@ private:
     // Lazily derived from the members above, also by const readers.
     mutable Compacted compacted_;
 
+    // Ranges on the scales below, used once data points were dropped.
+    mutable Internal::BlockRanges blockRanges_;
+    mutable bool blockLogScaleX_{false};
+    mutable bool blockLogScaleY_{false};
+
     DimensionState x_;
     DimensionState y_;
     mutable Origin originX_;
     mutable Origin originY_;
     mutable bool renderLogScaleX_{false};
     mutable bool renderLogScaleY_{false};
-    mutable std::vector<float> renderData_;
+    mutable Internal::SlidingBuffer<float> renderData_;
     mutable bool renderValid_{false};
+    // The dropped count when the render data was last rebuilt.
+    qint64 renderFirstNumber_{0};
     std::uint64_t renderRevision_{0};
     // Revision of the last change of the render data other than an append in place.
     std::uint64_t rebuiltRevision_{0};

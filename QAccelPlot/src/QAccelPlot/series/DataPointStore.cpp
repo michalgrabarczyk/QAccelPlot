@@ -143,6 +143,7 @@ void DataPointStore::remapColumns(std::vector<Dimension> columns)
 {
     Q_ASSERT(columns.size() == layout_.columns.size());
     layout_.columns = std::move(columns);
+    blockRanges_.clear();
     compacted_.valid = false;
     invalidateRender();
 }
@@ -157,30 +158,57 @@ int DataPointStore::dataPointStride() const noexcept
     return columnCount() + (hasAttributes_ ? layout_.attributeCount : 0);
 }
 
+void DataPointStore::setCapacity(const int capacity)
+{
+    Q_ASSERT(capacity >= 0);
+    capacity_ = capacity;
+    dropExcess();
+    renderData_ = {};
+    compacted_.valid = false;
+    invalidateRender();
+}
+
+int DataPointStore::capacity() const noexcept
+{
+    return capacity_;
+}
+
+int DataPointStore::keptCount(const int count) const noexcept
+{
+    return capacity_ > 0 ? std::min(count, capacity_) : count;
+}
+
+int DataPointStore::droppedByAppending(const int count) const noexcept
+{
+    return capacity_ > 0 ? static_cast<int>(std::clamp(qint64{count_} + count - capacity_, qint64{0}, qint64{count_})) : 0;
+}
+
 void DataPointStore::setDouble(std::vector<double>&& coordinates, const int count, std::vector<double>&& attributes)
 {
     Q_ASSERT(coordinates.size() == static_cast<std::size_t>(count) * static_cast<std::size_t>(columnCount()));
     Q_ASSERT(attributes.empty() || attributes.size() == static_cast<std::size_t>(count) * static_cast<std::size_t>(layout_.attributeCount));
-    doubles_ = std::move(coordinates);
+    doubles_.assign(std::move(coordinates));
     attributes_ = std::move(attributes);
     floats_.clear();
     count_ = count;
     isDouble_ = true;
     hasAttributes_ = !attributes_.empty() && layout_.attributeCount > 0;
     categories_.clear();
+    dropExcess();
     dataPointsChanged();
 }
 
 void DataPointStore::assignDouble(const double* coordinates, const int count)
 {
-    const auto size = static_cast<std::size_t>(count) * static_cast<std::size_t>(columnCount());
-    doubles_.resize(size);
+    const auto kept = keptCount(count);
+    const auto size = static_cast<std::size_t>(kept) * static_cast<std::size_t>(columnCount());
+    doubles_.resetSize(size);
     if (size > 0) {
-        std::memcpy(doubles_.data(), coordinates, size * sizeof(double));
+        std::memcpy(doubles_.data(), coordinates + static_cast<std::size_t>(count - kept) * static_cast<std::size_t>(columnCount()), size * sizeof(double));
     }
     attributes_.clear();
     floats_.clear();
-    count_ = count;
+    count_ = kept;
     isDouble_ = true;
     hasAttributes_ = false;
     categories_.clear();
@@ -194,19 +222,21 @@ void DataPointStore::setFloat(std::vector<float>&& coordinates, const int count,
     count_ = count;
     storeFloatCoordinates(std::move(coordinates), std::move(attributes));
     categories_.clear();
+    dropExcess();
     dataPointsChanged();
 }
 
 void DataPointStore::assignFloat(const float* coordinates, const int count)
 {
-    const auto size = static_cast<std::size_t>(count) * static_cast<std::size_t>(columnCount());
-    floats_.resize(size);
+    const auto kept = keptCount(count);
+    const auto size = static_cast<std::size_t>(kept) * static_cast<std::size_t>(columnCount());
+    floats_.resetSize(size);
     if (size > 0) {
-        std::memcpy(floats_.data(), coordinates, size * sizeof(float));
+        std::memcpy(floats_.data(), coordinates + static_cast<std::size_t>(count - kept) * static_cast<std::size_t>(columnCount()), size * sizeof(float));
     }
     doubles_.clear();
     attributes_.clear();
-    count_ = count;
+    count_ = kept;
     isDouble_ = false;
     hasAttributes_ = false;
     categories_.clear();
@@ -288,9 +318,13 @@ void DataPointStore::appendFloats(const float* coordinates, const int count)
         appendToDoubles(coordinates, count);
         return;
     }
-    floats_.insert(floats_.end(), coordinates, coordinates + static_cast<std::size_t>(count) * static_cast<std::size_t>(columnCount()));
-    appendUnsetAttributes(count);
-    count_ += count;
+    const auto kept = keptCount(count);
+    const auto columns = static_cast<std::size_t>(columnCount());
+    dropOldest(droppedByAppending(count));
+    std::copy_n(coordinates + static_cast<std::size_t>(count - kept) * columns, static_cast<std::size_t>(kept) * columns,
+        floats_.extend(static_cast<std::size_t>(kept) * columns));
+    appendUnsetAttributes(kept);
+    count_ += kept;
     compacted_.valid = false;
     if (hasDrawn_ || skipInvalid_) {
         invalidateRender();
@@ -305,7 +339,8 @@ void DataPointStore::replace(const int index, const double* coordinates)
     promoteToDouble();
     const auto columns = static_cast<std::size_t>(columnCount());
     const auto first = static_cast<std::size_t>(index) * columns;
-    std::copy_n(coordinates, columns, doubles_.begin() + static_cast<std::ptrdiff_t>(first));
+    std::copy_n(coordinates, columns, doubles_.data() + first);
+    blockRanges_.changed(droppedCount_ + index);
     compacted_.valid = false;
 
     if (!renderDataWritableInPlace()) {
@@ -313,7 +348,7 @@ void DataPointStore::replace(const int index, const double* coordinates)
         return;
     }
     for (auto column = std::size_t{0}; column < columns; ++column) {
-        renderData_[first + column] = renderCoordinate(static_cast<int>(column), coordinates[column]);
+        renderData_.data()[first + column] = renderCoordinate(static_cast<int>(column), coordinates[column]);
     }
     rebuiltRevision_ = ++renderRevision_;
 }
@@ -325,7 +360,7 @@ void DataPointStore::promoteToDouble()
     }
     const auto columns = static_cast<std::size_t>(columnCount());
     const auto stride = static_cast<std::size_t>(dataPointStride());
-    doubles_.resize(static_cast<std::size_t>(count_) * columns);
+    doubles_.resetSize(static_cast<std::size_t>(count_) * columns);
     if (hasAttributes_) {
         attributes_.resize(static_cast<std::size_t>(count_) * static_cast<std::size_t>(layout_.attributeCount));
     }
@@ -426,7 +461,17 @@ std::optional<int> DataPointStore::category(const int index) const noexcept
 
 DataPointStore::Ranges DataPointStore::ranges(const bool logScaleX, const bool logScaleY, const int first, const int last) const
 {
-    return scanRanges(view(), layout_, logScaleX, logScaleY, first, last);
+    if (first > 0 || last >= 0 || droppedCount_ == 0) {
+        return scanRanges(view(), layout_, logScaleX, logScaleY, first, last);
+    }
+    if (blockLogScaleX_ != logScaleX || blockLogScaleY_ != logScaleY) {
+        blockRanges_.clear();
+        blockLogScaleX_ = logScaleX;
+        blockLogScaleY_ = logScaleY;
+    }
+    return blockRanges_.ranges(droppedCount_, droppedCount_ + count_, [&](const qint64 firstNumber, const qint64 lastNumber) {
+        return scanRanges(view(), layout_, logScaleX, logScaleY, static_cast<int>(firstNumber - droppedCount_), static_cast<int>(lastNumber - droppedCount_));
+    });
 }
 
 DataPointStore::Ranges DataPointStore::renderedRanges(const bool logScaleX, const bool logScaleY, const int first, const int last) const
@@ -541,7 +586,7 @@ const DataPointStore::DimensionState& DataPointStore::dimensionState(const Dimen
     return dimension == Dimension::X ? x_ : y_;
 }
 
-const std::vector<float>& DataPointStore::renderData() const
+const Internal::SlidingBuffer<float>& DataPointStore::renderData() const
 {
     ensureCompacted();
     if (!usesOrigin()) {
@@ -588,6 +633,11 @@ std::uint64_t DataPointStore::renderRevision() const noexcept
 bool DataPointStore::onlyAppendedSince(const std::uint64_t revision) const noexcept
 {
     return revision >= rebuiltRevision_;
+}
+
+qint64 DataPointStore::renderDroppedCount() const noexcept
+{
+    return droppedCount_ - renderFirstNumber_;
 }
 
 DataPointStore::View DataPointStore::sourceView() const noexcept
@@ -642,14 +692,14 @@ void DataPointStore::storeFloatCoordinates(std::vector<float>&& coordinates, std
     isDouble_ = false;
     hasAttributes_ = !attributes.empty() && layout_.attributeCount > 0;
     if (!hasAttributes_) {
-        floats_ = std::move(coordinates);
+        floats_.assign(std::move(coordinates));
         return;
     }
     const auto columns = static_cast<std::size_t>(columnCount());
     const auto attributeCount = static_cast<std::size_t>(layout_.attributeCount);
     const auto stride = columns + attributeCount;
     // Interleaves into the existing buffer, whose capacity is reused across same-sized updates.
-    floats_.resize(static_cast<std::size_t>(count_) * stride);
+    floats_.resetSize(static_cast<std::size_t>(count_) * stride);
     const auto* coordinate = coordinates.data();
     const auto* attribute = attributes.data();
     auto* out = floats_.data();
@@ -672,23 +722,51 @@ void DataPointStore::storeFloatCoordinates(std::vector<float>&& coordinates, std
     }
 }
 
+void DataPointStore::dropOldest(const int count)
+{
+    if (count == 0) {
+        return;
+    }
+    Q_ASSERT(!hasAttributes_ && categories_.empty());
+    const auto values = static_cast<std::size_t>(count) * static_cast<std::size_t>(columnCount());
+    if (isDouble_) {
+        doubles_.dropFront(values);
+    } else {
+        floats_.dropFront(values);
+    }
+    count_ -= count;
+    droppedCount_ += count;
+}
+
+void DataPointStore::dropExcess()
+{
+    dropOldest(count_ - keptCount(count_));
+}
+
 template <typename T> void DataPointStore::appendToDoubles(const T* coordinates, const int count)
 {
     const auto columns = columnCount();
     const auto extendInPlace = renderDataWritableInPlace();
+    const auto kept = keptCount(count);
+    const auto dropped = droppedByAppending(count);
+    const auto addedValues = static_cast<std::size_t>(kept) * static_cast<std::size_t>(columns);
+    const auto* added = coordinates + static_cast<std::size_t>(count - kept) * static_cast<std::size_t>(columns);
 
-    doubles_.insert(doubles_.end(), coordinates, coordinates + static_cast<std::size_t>(count) * static_cast<std::size_t>(columns));
-    appendUnsetAttributes(count);
-    count_ += count;
+    dropOldest(dropped);
+    std::copy_n(added, addedValues, doubles_.extend(addedValues));
+    appendUnsetAttributes(kept);
+    count_ += kept;
     compacted_.valid = false;
 
     if (!extendInPlace) {
         invalidateRender();
         return;
     }
-    for (auto i = 0; i < count; ++i) {
+    renderData_.dropFront(static_cast<std::size_t>(dropped) * static_cast<std::size_t>(columns));
+    auto* out = renderData_.extend(addedValues);
+    for (auto i = 0; i < kept; ++i) {
         for (auto column = 0; column < columns; ++column) {
-            renderData_.push_back(renderCoordinate(column, static_cast<double>(*coordinates++)));
+            *out++ = renderCoordinate(column, static_cast<double>(*added++));
         }
     }
     ++renderRevision_;
@@ -722,6 +800,8 @@ void DataPointStore::dataPointsChanged()
         drawnCount_ = 0;
         hasDrawn_ = false;
     }
+    droppedCount_ = 0;
+    blockRanges_.clear();
     compacted_.valid = false;
     invalidateRender();
 }
@@ -729,6 +809,7 @@ void DataPointStore::dataPointsChanged()
 void DataPointStore::invalidateRender()
 {
     renderValid_ = false;
+    renderFirstNumber_ = droppedCount_;
     rebuiltRevision_ = ++renderRevision_;
 }
 
@@ -762,8 +843,9 @@ void DataPointStore::ensureCompacted() const
     if (source.doubles) {
         compacted_.doubles.reserve(static_cast<std::size_t>(compacted_.count) * stride);
     } else {
-        compacted_.floats.reserve(static_cast<std::size_t>(compacted_.count) * stride);
+        compacted_.floats.resetSize(static_cast<std::size_t>(compacted_.count) * stride);
     }
+    auto* floats = compacted_.floats.data();
     for (auto i = 0; i < source.count; ++i) {
         if (!dataPointValid(source, i)) {
             continue;
@@ -772,7 +854,7 @@ void DataPointStore::ensureCompacted() const
         if (source.doubles) {
             compacted_.doubles.insert(compacted_.doubles.end(), source.doubles + offset, source.doubles + offset + stride);
         } else {
-            compacted_.floats.insert(compacted_.floats.end(), source.floats + offset, source.floats + offset + stride);
+            floats = std::copy_n(source.floats + offset, stride, floats);
         }
         if (storedAttributes) {
             const auto* first = attributes_.data() + static_cast<std::size_t>(i) * attributeCount;
@@ -831,7 +913,7 @@ void DataPointStore::writeRenderData(const View& source, const double* attribute
     for (auto column = 0; column < columns; ++column) {
         columnOrigins[column] = originValue(layout_.columns[static_cast<std::size_t>(column)]);
     }
-    renderData_.resize(static_cast<std::size_t>(source.count) * static_cast<std::size_t>(renderStride()));
+    renderData_.resetSize(static_cast<std::size_t>(source.count) * static_cast<std::size_t>(renderStride()));
     auto* out = renderData_.data();
     for (auto i = 0; i < source.count; ++i) {
         for (auto column = 0; column < columns; ++column) {

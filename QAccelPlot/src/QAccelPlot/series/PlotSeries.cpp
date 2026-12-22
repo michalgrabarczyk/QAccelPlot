@@ -496,16 +496,12 @@ void PlotSeries::appendDataPoint(const double* coordinates)
 
 void PlotSeries::appendDataPoints(const double* coordinates, const int count)
 {
-    const auto previousCount = dataPoints_.count();
-    dataPoints_.append(coordinates, count);
-    finishDataChange({DataChange::Appended, previousCount, previousCount});
+    appendInOneChange(count, [&] { dataPoints_.append(coordinates, count); });
 }
 
 void PlotSeries::appendDataPointsF(const float* coordinates, const int count)
 {
-    const auto previousCount = dataPoints_.count();
-    dataPoints_.appendFloats(coordinates, count);
-    finishDataChange({DataChange::Appended, previousCount, previousCount});
+    appendInOneChange(count, [&] { dataPoints_.appendFloats(coordinates, count); });
 }
 
 bool PlotSeries::validateDataPointIndex(const int index) const
@@ -550,13 +546,13 @@ void PlotSeries::onDataPointsChanged([[maybe_unused]] const DataUpdate& dataUpda
 {
 }
 
-void PlotSeries::inspectionDataChanged(const DataChange change, const int index)
+void PlotSeries::inspectionDataChanged(const DataChange change, const int index, const int droppedCount)
 {
     ++dataRevision_;
     if (inspection_ && change == DataChange::Modified) {
         inspection_->sourceModified(index);
     } else if (inspection_ && change == DataChange::Appended) {
-        inspection_->sourceAppended(index);
+        inspection_->sourceAppended(index, droppedCount);
     } else if (inspection_) {
         inspection_->sourceInvalidated();
     }
@@ -811,7 +807,7 @@ bool PlotSeries::replacementMayShrinkDataRanges(const DataPointStore::Ranges& pr
     if (dataRangesStale_) {
         return false;
     }
-    // An edge the previous data point reached can only move inward when the replacement no longer reaches it.
+    // An edge the previous data points reached can only move inward when the replacement no longer reaches it.
     const auto leavesEdge = [](const std::optional<Range>& before, const std::optional<Range>& after, const std::optional<Range>& range) {
         if (!before || !range) {
             return false;
@@ -842,8 +838,17 @@ void PlotSeries::finishDataChange(const DataUpdate& dataUpdate, const DataPointS
     if (dataPoints_.count() != dataUpdate.previousCount) {
         emit countChanged();
     }
-    inspectionDataChanged(dataUpdate.change, dataUpdate.index);
+    inspectionDataChanged(dataUpdate.change, dataUpdate.index, dataUpdate.droppedCount);
     update();
+}
+
+template <typename Append> void PlotSeries::appendInOneChange(const int count, const Append& append)
+{
+    const auto previousCount = dataPoints_.count();
+    const auto dropped = dataPoints_.droppedByAppending(count);
+    const auto droppedRanges = dropped > 0 ? dataPointRanges(0, dropped) : DataPointStore::Ranges{};
+    append();
+    finishDataChange({DataChange::Appended, previousCount, previousCount - dropped, nullptr, dropped}, droppedRanges);
 }
 
 void PlotSeries::widenDataRanges(const DataPointStore::Ranges& ranges)

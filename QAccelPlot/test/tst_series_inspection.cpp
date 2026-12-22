@@ -115,6 +115,8 @@ private slots:
     void zeroRadiusMapping();
     void appendedRecords();
     void appendedBatches();
+    void fullCurve();
+    void orderRestoredByDroppedRecords();
     void replacedRecords();
     void replacedRecordsInIndex();
     void replacedRecordsInBlocks();
@@ -545,6 +547,80 @@ void TestSeriesInspection::appendedBatches()
     unordered[2000] = 0.5;
     curve.appendData(unordered, count);
     QTRY_COMPARE(inspection->summarizeRange(0.4, 0.6).count, 1);
+}
+
+// Compares the queries on a full curve with those on one given the kept data points at once.
+void TestSeriesInspection::fullCurve()
+{
+    constexpr auto kCapacity = 3000;
+    auto curve = LineCurve{};
+    auto expected = LineCurve{};
+    auto x = Axis{};
+    auto y = Axis{};
+    bind(curve, x, y, {QPointF{0, -2}, QPointF{kCapacity, 2}}, {1000, 200});
+    bind(expected, x, y, {QPointF{0, -2}, QPointF{kCapacity, 2}}, {1000, 200});
+    curve.setCapacity(kCapacity);
+    auto* inspection = curve.inspection();
+    auto* reference = expected.inspection();
+
+    auto all = std::vector<double>{};
+    auto total = 0;
+    for (const auto batch : {2500, 700, 1, 511, 1, 512, 1024, 100, 5000, 7, 2999, 3000, 300}) {
+        auto data = std::vector<double>{};
+        for (auto i = 0; i < batch; ++i, ++total) {
+            data.insert(data.end(), {static_cast<double>(total), total % 83 == 0 ? kNaN : std::sin(total * 0.01) + 0.001 * (total % 7)});
+        }
+        all.insert(all.end(), data.cbegin(), data.cend());
+        curve.appendData(data, batch);
+        const auto kept = std::min(total, kCapacity);
+        expected.setData(all.data() + (static_cast<std::size_t>(total - kept) * 2), kept);
+        const auto oldest = static_cast<double>(total - kept);
+        x.setViewportMin(oldest);
+        x.setViewportMax(oldest + kCapacity);
+
+        QCOMPARE(inspection->status(), InspectionStatus::Ready);
+        for (const auto& [from, to] : {std::pair{-kInfinity, kInfinity}, std::pair{oldest + 100, oldest + 2400}, std::pair{oldest, oldest + 513}}) {
+            const auto actual = inspection->summarizeRange(from, to);
+            const auto wanted = reference->summarizeRange(from, to);
+            QCOMPARE(actual.count, wanted.count);
+            QCOMPARE(actual.minimum, wanted.minimum);
+            QCOMPARE(actual.maximum, wanted.maximum);
+            QCOMPARE(actual.minimumIndex, wanted.minimumIndex);
+            QCOMPARE(actual.maximumIndex, wanted.maximumIndex);
+            QCOMPARE(inspection->indices(from, to, 0, 1, 700, 50).indices, reference->indices(from, to, 0, 1, 700, 50).indices);
+        }
+        for (auto pixel = 0.0; pixel < 1000.0; pixel += 90.0) {
+            QCOMPARE(inspection->nearest({pixel, 60.0}, 500).index, reference->nearest({pixel, 60.0}, 500).index);
+            QCOMPARE(inspection->nearestByX(pixel).index, reference->nearestByX(pixel).index);
+        }
+    }
+}
+
+void TestSeriesInspection::orderRestoredByDroppedRecords()
+{
+    constexpr auto kCapacity = 30000;
+    auto curve = LineCurve{};
+    auto x = Axis{};
+    auto y = Axis{};
+    bind(curve, x, y, {QPointF{0, -2}, QPointF{kCapacity, 2}}, {1000, 200});
+    curve.setCapacity(kCapacity);
+    const auto append = [&curve](const int first, const int count) {
+        auto data = std::vector<double>{};
+        for (auto i = first; i < first + count; ++i) {
+            data.insert(data.end(), {static_cast<double>(i), std::sin(i * 0.01)});
+        }
+        curve.appendData(data, count);
+    };
+    append(1, kCapacity);
+    auto* inspection = curve.inspection();
+    QCOMPARE(inspection->status(), InspectionStatus::Ready);
+    curve.appendData(0, 0);
+    QCOMPARE(inspection->status(), InspectionStatus::Idle);
+
+    for (auto i = 0; i < 4; ++i) {
+        append(kCapacity * (i + 1), kCapacity / 2);
+    }
+    QCOMPARE(inspection->status(), InspectionStatus::Ready);
 }
 
 void TestSeriesInspection::replacedRecords()
