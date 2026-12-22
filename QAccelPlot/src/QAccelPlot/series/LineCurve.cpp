@@ -679,6 +679,9 @@ bool LineCurve::supportsEffect(const SeriesEffect& effect) const
 
 void LineCurve::applyDataPoints(DataPointInput&& input)
 {
+    if (dataPoints().keptCount(input.count) < input.count) {
+        discardDataBounds();
+    }
     if (input.floatArray) {
         applyFloatArray(input.floatArray, input.count);
     } else if (!input.isDouble) {

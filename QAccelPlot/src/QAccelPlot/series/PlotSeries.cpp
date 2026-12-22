@@ -66,14 +66,14 @@ std::optional<Range> validRange(const std::optional<Range>& range)
     return std::nullopt;
 }
 
-// Widens range to include coordinate. Returns false when it already did, leaving range unchanged.
-bool widen(std::optional<Range>& range, const qreal coordinate)
+// Widens range to include added. Returns false when it already did, leaving range unchanged.
+bool widen(std::optional<Range>& range, const Range& added)
 {
-    if (range && coordinate >= range->min && coordinate <= range->max) {
+    if (range && added.min >= range->min && added.max <= range->max) {
         return false;
     }
     auto widened = RangeAccumulator{range};
-    widened.include(coordinate);
+    widened.include(added);
     range = widened.range();
     return true;
 }
@@ -615,7 +615,8 @@ PlotSeries::DataRanges PlotSeries::computeDataRanges() const
 
 void PlotSeries::invalidateDataRanges()
 {
-    if (updateBounds_) {
+    dataRangesGiven_ = updateBounds_.has_value();
+    if (dataRangesGiven_) {
         xDataRange_ = validRange(Range{updateBounds_->xMin, updateBounds_->xMax});
         yDataRange_ = validRange(Range{updateBounds_->yMin, updateBounds_->yMax});
         dataRangesStale_ = false;
@@ -625,31 +626,19 @@ void PlotSeries::invalidateDataRanges()
     reportDataRangesChanged();
 }
 
+void PlotSeries::discardDataBounds()
+{
+    updateBounds_.reset();
+}
+
 void PlotSeries::extendXDataRange(const qreal x)
 {
-    if (!std::isfinite(x)) {
-        return;
-    }
-    // Stale ranges stay stale: the next reader scans the records, including this one.
-    if (!dataRangesStale_ && !widen(xDataRange_, x)) {
-        return;
-    }
-    if (xAxis_) {
-        xAxis_->invalidateDataRange();
-    }
+    widenDataRanges({Range{x, x}, std::nullopt});
 }
 
 void PlotSeries::extendYDataRange(const qreal y)
 {
-    if (!std::isfinite(y)) {
-        return;
-    }
-    if (!dataRangesStale_ && !widen(yDataRange_, y)) {
-        return;
-    }
-    if (yAxis_) {
-        yAxis_->invalidateDataRange();
-    }
+    widenDataRanges({std::nullopt, Range{y, y}});
 }
 
 void PlotSeries::onAxisScaleChanged()
@@ -822,7 +811,9 @@ bool PlotSeries::replacementMayShrinkDataRanges(const DataPointStore::Ranges& pr
 void PlotSeries::finishDataChange(const DataUpdate& dataUpdate, const DataPointStore::Ranges& previousRanges)
 {
     const auto otherRangesMoved = updateDataRangeInputs(dataUpdate);
-    if (otherRangesMoved || dataUpdate.change == DataChange::Replaced) {
+    // Given bounds don't tell which data points reach them, so they can't shrink with the dropped ones.
+    const auto boundsOutdated = dataRangesGiven_ && dataUpdate.droppedCount > 0;
+    if (otherRangesMoved || boundsOutdated || dataUpdate.change == DataChange::Replaced) {
         invalidateDataRanges();
     } else {
         // The ranges of the changed data points update the data ranges without a rescan of the others.
@@ -853,13 +844,17 @@ template <typename Append> void PlotSeries::appendInOneChange(const int count, c
 
 void PlotSeries::widenDataRanges(const DataPointStore::Ranges& ranges)
 {
-    if (ranges.x) {
-        extendXDataRange(ranges.x->min);
-        extendXDataRange(ranges.x->max);
+    // Stale ranges stay stale: the next reader scans the records, including the new ones.
+    const auto widened
+        = [this](std::optional<Range>& current, const std::optional<Range>& added) { return added && (dataRangesStale_ || widen(current, *added)); };
+    // Both ranges are up to date before an axis is notified, and each axis only once.
+    const auto xWidened = widened(xDataRange_, validRange(ranges.x));
+    const auto yWidened = widened(yDataRange_, validRange(ranges.y));
+    if (xWidened && xAxis_) {
+        xAxis_->invalidateDataRange();
     }
-    if (ranges.y) {
-        extendYDataRange(ranges.y->min);
-        extendYDataRange(ranges.y->max);
+    if (yWidened && yAxis_) {
+        yAxis_->invalidateDataRange();
     }
 }
 

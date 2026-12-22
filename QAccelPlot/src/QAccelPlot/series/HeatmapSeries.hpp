@@ -395,8 +395,8 @@ private:
     template <typename T> void appendCells(const std::vector<T>& values, int count, Qt::Orientation direction);
     /// \brief Makes the grid scroll along \a direction from its current start edge on.
     void startScrolling(Qt::Orientation direction);
-    /// \brief Drops the oldest rows or columns beyond the capacity of a scrolling grid.
-    void applyCapacity();
+    /// \brief Drops the oldest rows or columns beyond the capacity of a scrolling grid and returns their number.
+    int applyCapacity();
     GridState gridState() const;
     /// \brief Brings everything that depends on the cells up to date and emits the changes since \a previous.
     void finishCellChange(const GridState& previous);

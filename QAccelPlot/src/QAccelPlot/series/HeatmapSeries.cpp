@@ -632,7 +632,9 @@ template <typename T> void HeatmapSeries::storeValues(std::vector<T>&& values, c
         const auto end = horizontal ? previous.edges.xMax : previous.edges.yMax;
         scroll_->anchor = cellCount() > 0 ? start : end;
         scroll_->anchorCell = cells_.firstStrip();
-        applyCapacity();
+        if (applyCapacity() > 0) {
+            discardDataBounds();
+        }
     }
     finishCellChange(previous);
 }
@@ -676,15 +678,16 @@ void HeatmapSeries::startScrolling(const Qt::Orientation direction)
     scroll_ = std::make_unique<Internal::HeatmapScroll>(Internal::HeatmapScroll{direction, start, cells_.firstStrip()});
 }
 
-void HeatmapSeries::applyCapacity()
+int HeatmapSeries::applyCapacity()
 {
     if (!scroll_ || capacity_ == 0) {
-        return;
+        return 0;
     }
-    const auto excess = cells_.countAlong(scroll_->direction) - capacity_;
+    const auto excess = std::max(cells_.countAlong(scroll_->direction) - capacity_, 0);
     if (excess > 0) {
         cells_.dropOldest(excess, scroll_->direction);
     }
+    return excess;
 }
 
 HeatmapSeries::GridState HeatmapSeries::gridState() const

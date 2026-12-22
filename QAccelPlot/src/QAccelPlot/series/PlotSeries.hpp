@@ -131,7 +131,8 @@ public:
     /// \brief Ranges of a data update that the caller already knows.
     ///
     /// Passed with the data, they are reported to the axes in place of a scan over the records.
-    /// A dimension whose min and max are not finite or not ordered reports no range.
+    /// A dimension whose min and max are not finite or not ordered reports no range. A series with a
+    /// \c capacity discards them once it drops a part of the data.
     struct DataBounds {
         qreal xMin; ///< \brief Smallest value on the horizontal axis.
         qreal xMax; ///< \brief Largest value on the horizontal axis.
@@ -393,6 +394,10 @@ protected:
     ///
     /// Call after every change of the records, or of anything else \c computeDataRanges() depends on.
     void invalidateDataRanges();
+    /// \brief Discards the \c DataBounds of the data update in progress, so that its records are scanned.
+    ///
+    /// Call before \c invalidateDataRanges() when the series keeps only a part of the new records.
+    void discardDataBounds();
     /// \brief Widens the X range to include \a x and notifies the bound axes.
     ///
     /// Lets an append-style ingestion path keep computed ranges current in O(1) instead of
@@ -494,6 +499,8 @@ private:
     mutable std::optional<Range> xDataRange_;
     mutable std::optional<Range> yDataRange_;
     mutable bool dataRangesStale_{false};
+    // Whether the ranges started from given bounds instead of a scan.
+    bool dataRangesGiven_{false};
     // Bounds given with the data update in progress; they replace its scan.
     std::optional<DataBounds> updateBounds_;
     DataPointStore dataPoints_;

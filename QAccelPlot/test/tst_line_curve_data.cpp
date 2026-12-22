@@ -19,6 +19,8 @@
 #include <cmath>
 #include <cstddef>
 #include <limits>
+#include <memory>
+#include <optional>
 #include <thread>
 #include <vector>
 
@@ -71,6 +73,7 @@ private slots:
     void appendDataIgnoresNonFiniteCoordinates();
     void countTracksStoredPoints();
     void appendedBatchUpdatesOnce();
+    void appendedBatchNotifiesEachAxisOnce();
     void appendedBatchKeepsDoublePrecision();
     void appendedBatchOfWrongSizeIsRejected();
     void emptyBatchChangesNothing();
@@ -84,6 +87,8 @@ private slots:
     void changedCapacityKeepsTheNewestDataPoints();
     void transitionAnimatesToTheKeptDataPoints();
     void dataRangesShrinkWithDroppedDataPoints();
+    void trimmedDataDiscardsItsBounds();
+    void droppedDataPointsDiscardTheBounds();
     void rangesOfAFullCurveMatchItsDataPoints_data();
     void rangesOfAFullCurveMatchItsDataPoints();
     void hitTestFollowsDroppedDataPoints();
@@ -875,6 +880,41 @@ void LineCurveDataTest::appendedBatchUpdatesOnce()
     QCOMPARE(yAxis.dataMax(), 7.0);
 }
 
+// The batch widens both ends of both ranges.
+void LineCurveDataTest::appendedBatchNotifiesEachAxisOnce()
+{
+    auto xAxis = Axis{};
+    auto yAxis = Axis{};
+    xAxis.setAutoRescale(true);
+    yAxis.setAutoRescale(true);
+    auto curve = LineCurve{};
+    curve.setXAxis(&xAxis);
+    curve.setYAxis(&yAxis);
+    curve.setDataF(std::vector<float>{0.0F, 0.0F, 1.0F, 1.0F}, 2);
+    auto spies = std::vector<std::unique_ptr<QSignalSpy>>{};
+    for (auto* axis : {&xAxis, &yAxis}) {
+        for (const auto signal : {&Axis::rangeChanged, &Axis::viewportMinChanged, &Axis::viewportMaxChanged, &Axis::dataMinChanged, &Axis::dataMaxChanged}) {
+            spies.push_back(std::make_unique<QSignalSpy>(axis, signal));
+        }
+    }
+    // Whoever hears of the first range already reads the final second one.
+    auto yRangeSeen = std::optional<Range>{};
+    connect(&xAxis, &Axis::rangeChanged, this, [&] { yRangeSeen = curve.yDataRange(); });
+
+    curve.appendDataF({-5.0F, -6.0F, 7.0F, 8.0F}, 2);
+
+    for (const auto& spy : spies) {
+        QCOMPARE(spy->count(), 1);
+    }
+    QCOMPARE(xAxis.viewportMin(), -5.0);
+    QCOMPARE(xAxis.viewportMax(), 7.0);
+    QCOMPARE(yAxis.viewportMin(), -6.0);
+    QCOMPARE(yAxis.viewportMax(), 8.0);
+    QVERIFY(yRangeSeen);
+    QCOMPARE(yRangeSeen->min, -6.0);
+    QCOMPARE(yRangeSeen->max, 8.0);
+}
+
 void LineCurveDataTest::appendedBatchKeepsDoublePrecision()
 {
     constexpr auto kEpochMs = 1'789'032'600'000.0;
@@ -1165,6 +1205,56 @@ void LineCurveDataTest::dataRangesShrinkWithDroppedDataPoints()
     curve.appendDataF({nan, nan, nan, nan}, 2);
     QCOMPARE(curve.yDataRange()->max, 3.5);
     QCOMPARE(curve.xDataRange()->min, 5.0);
+}
+
+void LineCurveDataTest::trimmedDataDiscardsItsBounds()
+{
+    constexpr auto kCount = 1000;
+    constexpr auto kBounds = PlotSeries::DataBounds{0.0, 999.0, 0.0, 999.0};
+    const auto floats = makeData(kCount);
+    const auto doubles = std::vector<double>(floats.cbegin(), floats.cend());
+    auto axis = Axis{};
+    auto curve = LineCurve{};
+    curve.setXAxis(&axis);
+    curve.setCapacity(100);
+    const auto check = [&](const auto& set) {
+        curve.clearData();
+        set();
+        QCOMPARE(axis.dataMin(), 900.0);
+        QCOMPARE(axis.dataMax(), 999.0);
+        QCOMPARE(curve.yDataRange()->min, 900.0);
+    };
+    check([&] { curve.setDataF(floats.data(), kCount, kBounds); });
+    check([&] { curve.setDataF(std::vector<float>(floats), kCount, kBounds); });
+    check([&] { curve.setData(doubles.data(), kCount, kBounds); });
+    check([&] { curve.setData(std::vector<double>(doubles), kCount, kBounds); });
+
+    // Bounds of data that fits are used as they are, until a lower capacity drops a part of it.
+    curve.setCapacity(kCount);
+    curve.setDataF(floats.data(), kCount, {-1.0, 2000.0, -1.0, 2000.0});
+    QCOMPARE(axis.dataMin(), -1.0);
+    curve.setCapacity(200);
+    QCOMPARE(axis.dataMin(), 800.0);
+    QCOMPARE(axis.dataMax(), 999.0);
+}
+
+// The bounds are wider than the data, so no data point reaches their edges.
+void LineCurveDataTest::droppedDataPointsDiscardTheBounds()
+{
+    auto axis = Axis{};
+    auto curve = LineCurve{};
+    curve.setXAxis(&axis);
+    curve.setCapacity(5);
+    curve.setDataF(makeData(4), 4, {-10.0, 100.0, -10.0, 100.0});
+
+    curve.appendDataF({4.0F, 4.0F}, 1);
+    QCOMPARE(axis.dataMin(), -10.0);
+    QCOMPARE(axis.dataMax(), 100.0);
+
+    curve.appendDataF({5.0F, 5.0F}, 1);
+    QCOMPARE(axis.dataMin(), 1.0);
+    QCOMPARE(axis.dataMax(), 5.0);
+    QCOMPARE(curve.yDataRange()->max, 5.0);
 }
 
 void LineCurveDataTest::rangesOfAFullCurveMatchItsDataPoints_data()

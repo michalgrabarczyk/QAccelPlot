@@ -645,7 +645,8 @@ curve->setDataF(std::move(points), pointCount, bounds);
 ```
 
 The given ranges describe that update only. A change that affects which values are
-valid, such as switching an axis to a logarithmic scale, discards them.
+valid, such as switching an axis to a logarithmic scale, discards them. So does
+dropping data points at the `capacity` of a series.
 
 ## Build buffers efficiently
 

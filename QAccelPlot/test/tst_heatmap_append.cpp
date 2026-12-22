@@ -77,6 +77,7 @@ private slots:
     void changingTheDirectionKeepsTheOtherEdges();
     void changingColumnsReshapesAppendedColumns();
     void appendingDiscardsDataBounds();
+    void trimmedValuesDiscardDataBounds();
     void precisionFollowsTheFirstBatch();
     void postedBatchesAreAppendedInOrder();
     void oneChangePerBatch();
@@ -489,6 +490,19 @@ void HeatmapAppendTest::appendingDiscardsDataBounds()
     QCOMPARE(heatmap.xDataRange()->min, 0.0);
     QCOMPARE(heatmap.xDataRange()->max, 3.0);
     QCOMPARE(heatmap.yDataRange()->max, 1.0);
+}
+
+void HeatmapAppendTest::trimmedValuesDiscardDataBounds()
+{
+    auto heatmap = HeatmapSeries{};
+    heatmap.setCapacity(2);
+    heatmap.appendRows({1.0, 2.0}, 1);
+    heatmap.setData(Values{1.0, 2.0, 3.0, 4.0}, 4, {-5.0, 5.0, -6.0, 6.0});
+    QCOMPARE(heatmap.yDataRange()->min, -6.0);
+    heatmap.setData(Values{1.0, 2.0, 3.0, 4.0, 5.0, 6.0}, 6, {-5.0, 5.0, -6.0, 6.0});
+    QCOMPARE(heatmap.rows(), 2);
+    QCOMPARE(heatmap.yDataRange()->min, heatmap.yMin());
+    QCOMPARE(heatmap.yDataRange()->max, heatmap.yMax());
 }
 
 void HeatmapAppendTest::precisionFollowsTheFirstBatch()
