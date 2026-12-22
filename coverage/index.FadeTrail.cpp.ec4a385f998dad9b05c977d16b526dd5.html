@@ -26,7 +26,7 @@
     </tr>
     <tr>
       <th scope="row">Date:</th>
-      <td>2026-12-21 23:08:04</td>
+      <td>2026-12-22 23:42:20</td>
     </tr>
   </table>
 </div>
@@ -70,14 +70,14 @@
       <th>Call count</th>
       <th>Block coverage</th>
     </tr>
-    <tr><td><a href="#l15">QAccelPlot::FadeTrail::FadeTrail(QObject*) (line 15)</a></td><td>called 8 times</td><td>80.0%</td></tr>
+    <tr><td><a href="#l15">QAccelPlot::FadeTrail::FadeTrail(QObject*) (line 15)</a></td><td>called 20 times</td><td>80.0%</td></tr>
     <tr><td><a href="#l58">QAccelPlot::FadeTrail::easing() const (line 58)</a></td><td>called 1 time</td><td>100.0%</td></tr>
     <tr><td><a href="#l20">QAccelPlot::FadeTrail::length() const (line 20)</a></td><td>called 3 times</td><td>100.0%</td></tr>
     <tr><td><a href="#l39">QAccelPlot::FadeTrail::minOpacity() const (line 39)</a></td><td>called 3 times</td><td>100.0%</td></tr>
     <tr><td><a href="#l63">QAccelPlot::FadeTrail::setEasing(QEasingCurve const&amp;) (line 63)</a></td><td>called 2 times</td><td>86.0%</td></tr>
     <tr><td><a href="#l25">QAccelPlot::FadeTrail::setLength(double) (line 25)</a></td><td>called 8 times</td><td>91.0%</td></tr>
     <tr><td><a href="#l44">QAccelPlot::FadeTrail::setMinOpacity(double) (line 44)</a></td><td>called 4 times</td><td>91.0%</td></tr>
-    <tr><td><a href="#l73">QAccelPlot::FadeTrail::trail(int) const (line 73)</a></td><td>called 5 times</td><td>87.0%</td></tr>
+    <tr><td><a href="#l73">QAccelPlot::FadeTrail::trail(int) const (line 73)</a></td><td>called 267 times</td><td>87.0%</td></tr>
   </table>
 </details>
 
@@ -193,7 +193,7 @@
       <td class="lineno"><a id="l15" href="#l15">15</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">8</td>
+      <td class="linecount coveredLine">20</td>
       <td class="src coveredLine"><span class="n">FadeTrail</span><span class="o">::</span><span class="n">FadeTrail</span><span class="p">(</span><span class="n">QObject</span><span class="o">*</span><span class="w"> </span><span class="n">parent</span><span class="p">)</span></td>
     </tr>
     <tr class="source-line">
@@ -202,12 +202,12 @@
         <details class="linebranchDetails">
           <summary class="linebranchSummary">1/2</summary>
           <div class="linebranchContents">
-            <div class="takenBranch">&check; Branch 2 taken 8 times.</div>
+            <div class="takenBranch">&check; Branch 2 taken 20 times.</div>
             <div class="notTakenBranch">&cross; Branch 3 not taken.</div>
           </div>
         </details>
       </td>
-      <td class="linecount partialCoveredLine">8</td>
+      <td class="linecount partialCoveredLine">20</td>
       <td class="src partialCoveredLine"><span class="w">    </span><span class="o">:</span><span class="w"> </span><span class="n">SeriesEffect</span><span class="p">(</span><span class="n">parent</span><span class="p">)</span></td>
     </tr>
     <tr class="source-line">
@@ -221,7 +221,7 @@
       <td class="lineno"><a id="l18" href="#l18">18</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">8</td>
+      <td class="linecount coveredLine">20</td>
       <td class="src coveredLine"><span class="p">}</span></td>
     </tr>
     <tr class="source-line">
@@ -655,7 +655,7 @@
       <td class="lineno"><a id="l73" href="#l73">73</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">5</td>
+      <td class="linecount coveredLine">267</td>
       <td class="src coveredLine"><span class="n">Internal</span><span class="o">::</span><span class="n">ItemTrail</span><span class="w"> </span><span class="nf">FadeTrail::trail</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">itemCount</span><span class="p">)</span><span class="w"> </span><span class="k">const</span></td>
     </tr>
     <tr class="source-line">
@@ -669,7 +669,7 @@
       <td class="lineno"><a id="l75" href="#l75">75</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">5</td>
+      <td class="linecount coveredLine">267</td>
       <td class="src coveredLine"><span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="n">trail</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Internal</span><span class="o">::</span><span class="n">ItemTrail</span><span class="p">{</span><span class="k">static_cast</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;</span><span class="p">(</span><span class="n">length_</span><span class="p">),</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;</span><span class="p">(</span><span class="n">minOpacity_</span><span class="p">),</span><span class="w"> </span><span class="n">itemCount</span><span class="p">};</span></td>
     </tr>
     <tr class="source-line">
@@ -678,19 +678,19 @@
         <details class="linebranchDetails">
           <summary class="linebranchSummary">2/2</summary>
           <div class="linebranchContents">
-            <div class="takenBranch">&check; Branch 0 taken 80 times.</div>
-            <div class="takenBranch">&check; Branch 1 taken 5 times.</div>
+            <div class="takenBranch">&check; Branch 0 taken 4272 times.</div>
+            <div class="takenBranch">&check; Branch 1 taken 267 times.</div>
           </div>
         </details>
       </td>
-      <td class="linecount coveredLine">90</td>
+      <td class="linecount coveredLine">4806</td>
       <td class="src coveredLine"><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="k">auto</span><span class="w"> </span><span class="n">index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="p">{</span><span class="mi">0</span><span class="p">};</span><span class="w"> </span><span class="n">index</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">trail</span><span class="p">.</span><span class="n">easing</span><span class="p">.</span><span class="n">size</span><span class="p">();</span><span class="w"> </span><span class="o">++</span><span class="n">index</span><span class="p">)</span><span class="w"> </span><span class="p">{</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l77" href="#l77">77</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">80</td>
+      <td class="linecount coveredLine">4272</td>
       <td class="src coveredLine"><span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">progress</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">qreal</span><span class="o">&gt;</span><span class="p">(</span><span class="n">index</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">qreal</span><span class="o">&gt;</span><span class="p">(</span><span class="n">trail</span><span class="p">.</span><span class="n">easing</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span></td>
     </tr>
     <tr class="source-line">
@@ -699,14 +699,14 @@
         <details class="linebranchDetails">
           <summary class="linebranchSummary">2/4</summary>
           <div class="linebranchContents">
-            <div class="takenBranch">&check; Branch 1 taken 80 times.</div>
+            <div class="takenBranch">&check; Branch 1 taken 4272 times.</div>
             <div class="notTakenBranch">&cross; Branch 2 not taken.</div>
-            <div class="takenBranch">&check; Branch 4 taken 80 times.</div>
+            <div class="takenBranch">&check; Branch 4 taken 4272 times.</div>
             <div class="notTakenBranch">&cross; Branch 5 not taken.</div>
           </div>
         </details>
       </td>
-      <td class="linecount partialCoveredLine">80</td>
+      <td class="linecount partialCoveredLine">4272</td>
       <td class="src partialCoveredLine"><span class="w">        </span><span class="n">trail</span><span class="p">.</span><span class="n">easing</span><span class="p">[</span><span class="n">index</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">clamp</span><span class="p">(</span><span class="n">easing_</span><span class="p">.</span><span class="n">valueForProgress</span><span class="p">(</span><span class="n">progress</span><span class="p">),</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="p">));</span></td>
     </tr>
     <tr class="source-line">
@@ -720,7 +720,7 @@
       <td class="lineno"><a id="l80" href="#l80">80</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">5</td>
+      <td class="linecount coveredLine">267</td>
       <td class="src coveredLine"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">trail</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
