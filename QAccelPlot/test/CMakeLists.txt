@@ -74,6 +74,7 @@ add_qaccelplot_test(tst_line_curve_line_renderer core tst_line_curve_line_render
 add_qaccelplot_test(tst_line_curve_steps     core tst_line_curve_steps.cpp)
 add_qaccelplot_test(tst_line_curve_joins     core tst_line_curve_joins.cpp)
 add_qaccelplot_test(tst_line_curve_append    core tst_line_curve_append.cpp)
+add_qaccelplot_test(tst_lock_free_queue      core tst_lock_free_queue.cpp)
 add_qaccelplot_test(tst_marker_shapes        core tst_marker_shapes.cpp)
 add_qaccelplot_test(tst_rectangle_series_data  core tst_rectangle_series_data.cpp)
 add_qaccelplot_test(tst_rectangle_hover      core tst_rectangle_hover.cpp)
