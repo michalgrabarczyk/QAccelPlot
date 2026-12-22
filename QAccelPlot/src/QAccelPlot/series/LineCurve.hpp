@@ -266,6 +266,8 @@ private:
     // when NanGapMode::Connect has removed invalid data points.
     int renderPointCount() const;
     void refreshVertexCacheForDataChange();
+    // Returns the first of drawnPointCount render points that the data texture does not hold yet, or 0 when all must be uploaded.
+    int firstChangedPoint(int drawnPointCount) const;
     // Sizes vertexCache_ for the render points, writing only the points it does not hold yet.
     void updateVertexCache();
     // Brings chunks_ up to date; chunks before the last one it holds are kept.
@@ -308,8 +310,9 @@ private:
     bool dataChanged_{true};
     // Render revision of the points last uploaded to the GPU.
     std::uint64_t uploadedRevision_{0};
-    // Number of points last uploaded to the GPU.
+    // Number of points last uploaded to the GPU, and how many the render data had dropped before them.
     int uploadedPointCount_{0};
+    qint64 uploadedDroppedCount_{0};
     // Whether the points were last appended to, so more are expected and the GPU buffers get room for them.
     bool growing_{false};
     // Render revision of the points the vertex cache was built from.

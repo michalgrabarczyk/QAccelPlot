@@ -2,7 +2,8 @@
 // SPDX-FileCopyrightText: 2026 Michal Grabarczyk
 // SPDX-License-Identifier: MIT
 //
-// Compares the image of a LineCurve built by appending batches with one given the same data at once.
+// Compares the image of a LineCurve built by appending batches with one given the same data at once,
+// with and without a capacity.
 //
 #include "WindowPlacement.hpp"
 
@@ -25,6 +26,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstdlib>
 #include <functional>
 #include <limits>
 #include <utility>
@@ -139,12 +141,19 @@ std::vector<float> toFloats(const std::vector<double>& data)
     return {data.cbegin(), data.cend()};
 }
 
-int differingPixels(const QImage& left, const QImage& right)
+// Largest difference of a color channel between two curves whose doubles are uploaded relative to different
+// origins, and so are rounded differently.
+constexpr auto kOriginTolerance = 2;
+
+int differingPixels(const QImage& left, const QImage& right, const int tolerance = 0)
 {
+    const auto differs = [tolerance](const QRgb a, const QRgb b) {
+        return std::abs(qRed(a) - qRed(b)) > tolerance || std::abs(qGreen(a) - qGreen(b)) > tolerance || std::abs(qBlue(a) - qBlue(b)) > tolerance;
+    };
     auto count = 0;
     for (auto y = 0; y < left.height(); ++y) {
         for (auto x = 0; x < left.width(); ++x) {
-            count += left.pixel(x, y) != right.pixel(x, y) ? 1 : 0;
+            count += differs(left.pixel(x, y), right.pixel(x, y)) ? 1 : 0;
         }
     }
     return count;
@@ -174,6 +183,10 @@ private slots:
     void appendedCurveLooksLikeReplacedCurve();
     void curveAppendedBeforeItsFirstFrameIsDrawn();
     void mixedChangesBetweenFramesAreDrawn();
+    void fullCurveLooksLikeReplacedCurve_data();
+    void fullCurveLooksLikeReplacedCurve();
+    void changesOfAWrappedCurveAreDrawn_data();
+    void changesOfAWrappedCurveAreDrawn();
 };
 
 void LineCurveAppendTest::initTestCase()
@@ -183,7 +196,9 @@ void LineCurveAppendTest::initTestCase()
     }
 }
 
-void LineCurveAppendTest::appendedCurveLooksLikeReplacedCurve_data()
+namespace {
+
+void addSetupRows()
 {
     QTest::addColumn<Setup>("setup");
     QTest::addColumn<bool>("gaps");
@@ -228,6 +243,13 @@ void LineCurveAppendTest::appendedCurveLooksLikeReplacedCurve_data()
         curve.marker()->setShape(MarkerShape::Circle);
         addEffect(curve, new FadeTrail(&curve));
     });
+}
+
+} // namespace
+
+void LineCurveAppendTest::appendedCurveLooksLikeReplacedCurve_data()
+{
+    addSetupRows();
 }
 
 void LineCurveAppendTest::appendedCurveLooksLikeReplacedCurve()
@@ -335,6 +357,172 @@ void LineCurveAppendTest::mixedChangesBetweenFramesAreDrawn()
     const auto expected = replaced.render();
     QVERIFY(drawnPixels(expected) > 50);
     QCOMPARE(differingPixels(changed.render(), expected), 0);
+}
+
+void LineCurveAppendTest::fullCurveLooksLikeReplacedCurve_data()
+{
+    addSetupRows();
+}
+
+void LineCurveAppendTest::fullCurveLooksLikeReplacedCurve()
+{
+    // Ends inside a texture row, which holds 4096 data points.
+    constexpr auto kCapacity = 5000;
+    QFETCH(const Setup, setup);
+    QFETCH(const bool, gaps);
+    QFETCH(const bool, logY);
+    QFETCH(const bool, doubles);
+    const auto xOffset = doubles ? kEpochMs : 0.0;
+    auto streamed = CurveScene{setup, xOffset, logY};
+    auto replaced = CurveScene{setup, xOffset, logY};
+    QVERIFY(streamed.show());
+    QVERIFY(replaced.show());
+    streamed.curve().setCapacity(kCapacity);
+
+    // Before the curve is full, when it is exactly full, and after wrapping several times. The last batch
+    // is larger than the capacity.
+    const auto checkpoints = std::vector<int>{3000, kCapacity, 5001, 9100, 10'000, 23'456, 30'000};
+    const auto batchSizes = std::vector<int>{1, 90, 755, 1, 2039, 7, 900};
+    auto count = 0;
+    auto batch = std::size_t{0};
+    for (const auto checkpoint : checkpoints) {
+        while (count < checkpoint) {
+            const auto size = checkpoint == checkpoints.back() ? checkpoint - count : batchSizes[batch % batchSizes.size()];
+            const auto last = std::min(checkpoint, count + size);
+            const auto data = dataPoints(count, last, xOffset, gaps);
+            if (doubles) {
+                streamed.curve().appendData(data, last - count);
+            } else {
+                streamed.curve().appendDataF(toFloats(data), last - count);
+            }
+            count = last;
+            if (++batch % 5 != 0) {
+                streamed.showDataPoints(std::max(0, count - kCapacity), count);
+                (void)streamed.render();
+            }
+        }
+
+        const auto oldest = std::max(0, count - kCapacity);
+        const auto data = dataPoints(oldest, count, xOffset, gaps);
+        if (doubles) {
+            replaced.curve().setData(data.data(), count - oldest);
+        } else {
+            replaced.curve().setDataF(toFloats(data), count - oldest);
+        }
+        // All data points, the oldest and the newest ones, and those around the end of the ring.
+        const auto ringEnd = count / kCapacity * kCapacity;
+        const auto views
+            = std::vector<std::pair<int, int>>{{oldest, count}, {oldest - 10, oldest + 50}, {count - 50, count + 10}, {ringEnd - 30, ringEnd + 30}};
+        for (const auto& [first, last] : views) {
+            streamed.showDataPoints(first, last);
+            replaced.showDataPoints(first, last);
+            const auto actual = streamed.render();
+            const auto expected = replaced.render();
+            // The other views may show nothing but a gap.
+            QVERIFY(first != oldest || drawnPixels(expected) > 50);
+            QCOMPARE(differingPixels(actual, expected, doubles ? kOriginTolerance : 0), 0);
+        }
+    }
+}
+
+void LineCurveAppendTest::changesOfAWrappedCurveAreDrawn_data()
+{
+    QTest::addColumn<bool>("doubles");
+    QTest::newRow("floats") << false;
+    QTest::newRow("doubles") << true;
+}
+
+void LineCurveAppendTest::changesOfAWrappedCurveAreDrawn()
+{
+    QFETCH(const bool, doubles);
+    const auto setup = Setup{[](LineCurve& curve) { curve.marker()->setShape(MarkerShape::Circle); }};
+    auto streamed = CurveScene{setup, 0.0, false};
+    auto replaced = CurveScene{setup, 0.0, false};
+    QVERIFY(streamed.show());
+    QVERIFY(replaced.show());
+
+    auto all = std::vector<double>{};
+    const auto count = [&all] { return static_cast<int>(all.size() / 2); };
+    const auto append = [&](const int added) {
+        const auto batch = dataPoints(count(), count() + added, 0.0, false);
+        all.insert(all.end(), batch.cbegin(), batch.cend());
+        if (doubles) {
+            streamed.curve().appendData(batch, added);
+        } else {
+            streamed.curve().appendDataF(toFloats(batch), added);
+        }
+    };
+    const auto check = [&](const int kept) {
+        QCOMPARE(streamed.curve().count(), kept);
+        const auto* first = all.data() + all.size() - static_cast<std::size_t>(kept) * 2;
+        replaced.curve().setData(first, kept);
+        streamed.showDataPoints(count() - 60, count());
+        replaced.showDataPoints(count() - 60, count());
+        const auto expected = replaced.render();
+        QVERIFY(drawnPixels(expected) > 50);
+        QCOMPARE(differingPixels(streamed.render(), expected, kOriginTolerance), 0);
+    };
+
+    streamed.curve().setCapacity(50);
+    append(40);
+    check(40);
+    append(25);
+    check(50);
+    append(33);
+    check(50);
+
+    // A replaced data point, also together with an append.
+    streamed.curve().replaceData(20, count() - 30, 1.2);
+    all[all.size() - 59] = 1.2;
+    check(50);
+    append(3);
+    streamed.curve().replaceData(1, count() - 49, -1.2);
+    all[all.size() - 97] = -1.2;
+    append(4);
+    check(50);
+
+    // The capacity in both directions, also together with an append.
+    streamed.curve().setCapacity(30);
+    check(30);
+    append(17);
+    check(30);
+    streamed.curve().setCapacity(55);
+    check(30);
+    append(10);
+    check(40);
+    append(22);
+    check(55);
+    append(7);
+    streamed.curve().setCapacity(45);
+    append(7);
+    check(45);
+    streamed.curve().setCapacity(0);
+    append(5);
+    check(50);
+    append(500);
+    check(550);
+    streamed.curve().setCapacity(50);
+    append(20);
+    check(50);
+
+    // Changes of the scene graph nodes.
+    append(7);
+    streamed.curve().setLineStyle(new NoLine(&streamed.curve()));
+    replaced.curve().setLineStyle(new NoLine(&replaced.curve()));
+    append(7);
+    check(50);
+    append(7);
+    streamed.curve().setLineStyle(new SolidLine(&streamed.curve()));
+    replaced.curve().setLineStyle(new SolidLine(&replaced.curve()));
+    check(50);
+    streamed.curve().gaps()->setNanMode(NanGapMode::Connect);
+    append(7);
+    check(50);
+    streamed.curve().gaps()->setNanMode(NanGapMode::Break);
+    append(7);
+    check(50);
+    append(7);
+    check(50);
 }
 
 } // namespace QAccelPlot

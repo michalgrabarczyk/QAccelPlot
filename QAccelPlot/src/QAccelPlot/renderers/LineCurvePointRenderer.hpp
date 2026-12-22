@@ -50,6 +50,7 @@ struct PointCurveRenderParams {
     Internal::GlowStyle glow{};                  ///< \brief Halo of a \c Glow effect around the markers.
     int firstChangedPoint{0};                    ///< \brief First point changed since the last frame; only read when \c dataChanged is set.
     int reservedPointCount{0};                   ///< \brief Number of points to make room for when more than \c pointCount, as the curve grows.
+    int ringStart{0};                            ///< \brief Record of the first point in the data texture, whose \c pointCount records form a ring.
 };
 
 /// \brief Placeholder vertex of a marker quad, shared with the main thread for vertex caches.

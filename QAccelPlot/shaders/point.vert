@@ -29,6 +29,7 @@ layout(std140, binding = 0) uniform buf {
     float gradientValueMax;    // 148-151
     float opacity;             // 152-155: inherited item opacity
     int   pointCount;          // 156-159
+    int   ringStart;           // 160-163
     vec4 itemFadeGroups[28]; // item opacity, see item_opacity.glsl
     vec4 itemFadeTrail;
     vec4 itemFadeTrailEasing[4];
@@ -42,6 +43,7 @@ layout(binding = 1) uniform sampler2D dataSampler;
 #include "math_utils.glsl"
 #include "point_shapes.glsl"
 #include "glow.glsl"
+#define MARKER_RECORD(index) ringRecord(index, ubuf.ringStart, ubuf.pointCount)
 #include "marker_vertex.glsl"
 #include "item_opacity.glsl"
 

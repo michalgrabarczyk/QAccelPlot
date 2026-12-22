@@ -6,6 +6,7 @@
 
 #include <QSGGeometry>
 
+#include <algorithm>
 #include <cstring>
 #include <iterator>
 
@@ -101,15 +102,15 @@ bool DataTextureMaterial::writeCommonUniforms(char* buf, const int bufSize, cons
 }
 
 void DataTextureMaterial::uploadTexture(
-    QQuickWindow* window, const float* data, const int floatCount, const int firstChangedFloat, const int reservedFloatCount)
+    QQuickWindow* window, const float* data, const int floatCount, const int firstChangedFloat, const int reservedFloatCount, const int ringStart)
 {
     if (!dataTexture) {
         dataTexture = std::make_shared<DataTexture>();
     }
-    if (firstChangedFloat > 0 && dataTexture->write(window, firstChangedFloat, data + firstChangedFloat, floatCount - firstChangedFloat)) {
+    if (firstChangedFloat > 0 && writeChangedFloats(window, data, floatCount, firstChangedFloat, ringStart)) {
         return;
     }
-    dataTexture->upload(window, data, floatCount, reservedFloatCount);
+    dataTexture->upload(window, data, floatCount, reservedFloatCount, ringStart);
 }
 
 void DataTextureMaterial::commitTexture(QSGMaterialShader::RenderState& state, const int binding, QSGTexture** texture, const DataTexture* data)
@@ -128,6 +129,19 @@ void DataTextureMaterial::commitTexture(QSGMaterialShader::RenderState& state, c
 
     dataTexture->commitTextureOperations(rhi, resourceUpdateBatch);
     *texture = dataTexture;
+}
+
+bool DataTextureMaterial::writeChangedFloats(
+    QQuickWindow* window, const float* data, const int floatCount, const int firstChangedFloat, const int ringStart) const
+{
+    const auto changed = data + firstChangedFloat;
+    const auto changedCount = floatCount - firstChangedFloat;
+    const auto unchangedAtEnd = floatCount - ringStart;
+    // Texel of the first changed float; changed floats past the end of the ring continue at its start.
+    const auto texel = firstChangedFloat < unchangedAtEnd ? ringStart + firstChangedFloat : firstChangedFloat - unchangedAtEnd;
+    const auto beforeEnd = std::min(changedCount, floatCount - texel);
+    // The second write lies before the first one, so it fits too.
+    return dataTexture->write(window, texel, changed, beforeEnd) && dataTexture->write(window, 0, changed + beforeEnd, changedCount - beforeEnd);
 }
 
 const QSGGeometry::AttributeSet& DataTextureMaterial::vertexIndexAttributeSet()

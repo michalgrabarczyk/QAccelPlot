@@ -21,3 +21,9 @@ uint fetchFloatBits(int floatIndex) {
 float fetchFloat(int floatIndex) {
     return uintBitsToFloat(fetchFloatBits(floatIndex));
 }
+
+// Returns the record of item `index` in a ring of `count` records that starts at record `start`.
+int ringRecord(int index, int start, int count) {
+    int record = start + index;
+    return record < count ? record : record - count;
+}

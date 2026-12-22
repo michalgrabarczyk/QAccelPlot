@@ -38,7 +38,8 @@ struct LineUbo {
     float dashPattern[8];                      // 144–175
     float opacity;                             // 176–179
     float stepMode;                            // 180–183
-    float padding[2];                          // 184–191
+    float ringStart;                           // 184–187
+    float padding;                             // 188–191
     Internal::ItemOpacityUniforms itemOpacity; // 192–719
     Internal::GlowUniforms glow;               // 720–751
 };
@@ -88,6 +89,7 @@ public:
         memcpy(ubo.dashPattern, mat->dashPattern, sizeof(ubo.dashPattern));
         ubo.opacity = state.opacity();
         ubo.stepMode = mat->stepMode;
+        ubo.ringStart = mat->ringStart;
         ubo.itemOpacity = Internal::itemOpacityUniforms(mat->itemFade, mat->itemTrail);
         ubo.glow = Internal::glowUniforms(mat->glow);
         memcpy(buf->data(), &ubo, sizeof(ubo));
@@ -156,6 +158,9 @@ int LineMaterial::compareExtra(const QSGMaterial* other) const
     }
     if (stepMode != m->stepMode) {
         return stepMode < m->stepMode ? -1 : 1;
+    }
+    if (ringStart != m->ringStart) {
+        return ringStart < m->ringStart ? -1 : 1;
     }
     const auto activePatternSize = std::clamp(dashPatternSize, 0, 8);
     for (auto index = int{0}; index < activePatternSize; ++index) {

@@ -24,12 +24,12 @@ DataTexture::DataTexture(std::unique_ptr<QSGTexture> texture)
 {
 }
 
-void DataTexture::upload(QQuickWindow* window, const float* data, const int floatCount, const int reservedFloatCount)
+void DataTexture::upload(QQuickWindow* window, const float* data, const int floatCount, const int reservedFloatCount, const int ringStart)
 {
     if (floatCount <= 0) {
         return;
     }
-    uploadTexels(window, data, static_cast<std::size_t>(floatCount) * sizeof(float), reservedFloatCount);
+    uploadTexels(window, data, static_cast<std::size_t>(floatCount) * sizeof(float), reservedFloatCount, ringStart);
 }
 
 void DataTexture::uploadBytes(QQuickWindow* window, const std::uint8_t* data, const int byteCount)
@@ -37,7 +37,7 @@ void DataTexture::uploadBytes(QQuickWindow* window, const std::uint8_t* data, co
     if (byteCount <= 0) {
         return;
     }
-    uploadTexels(window, data, static_cast<std::size_t>(byteCount), 0);
+    uploadTexels(window, data, static_cast<std::size_t>(byteCount), 0, 0);
 }
 
 QSGTexture* DataTexture::texture() const
@@ -45,7 +45,7 @@ QSGTexture* DataTexture::texture() const
     return texture_.get();
 }
 
-void DataTexture::uploadTexels(QQuickWindow* window, const void* data, const std::size_t byteCount, const int reservedTexelCount)
+void DataTexture::uploadTexels(QQuickWindow* window, const void* data, const std::size_t byteCount, const int reservedTexelCount, const int ringStart)
 {
     if (!window) {
         return;
@@ -76,7 +76,10 @@ void DataTexture::uploadTexels(QQuickWindow* window, const void* data, const std
         return;
     }
 
-    memcpy(imageBuffer_.bits(), data, byteCount);
+    const auto* bytes = static_cast<const std::uint8_t*>(data);
+    const auto wrappedBytes = static_cast<std::size_t>(ringStart) * sizeof(float);
+    memcpy(imageBuffer_.bits() + wrappedBytes, bytes, byteCount - wrappedBytes);
+    memcpy(imageBuffer_.bits(), bytes + (byteCount - wrappedBytes), wrappedBytes);
 
     if (dimensionsChanged) {
         const auto tailBytes = imageBuffer_.sizeInBytes() - static_cast<qsizetype>(byteCount);

@@ -507,8 +507,11 @@ QSGNode* LineCurve::updatePaintNode(QSGNode* oldNode, [[maybe_unused]] UpdatePai
         vertexCache_.invalidate();
     }
     const auto dataChanged = dataChanged_ || revision != uploadedRevision_;
-    const auto onlyAppended = !dataChanged_ && dataPoints().onlyAppendedSince(uploadedRevision_) && dataPoints().renderDroppedCount() == 0;
-    const auto firstChangedPoint = onlyAppended ? std::min(uploadedPointCount_, drawnPointCount) : 0;
+    const auto firstChanged = firstChangedPoint(drawnPointCount);
+    // Appended points overwrite the dropped ones in the data texture. Points are dropped only from a full curve, so the
+    // drawn ones then fill the ring.
+    const auto droppedCount = dataPoints().renderDroppedCount();
+    const auto ringStart = static_cast<int>(droppedCount % drawnPointCount);
     const auto reservedCount = growing_ ? reservedPointCount(drawnPointCount, capacity) : drawnPointCount;
 
     const auto pr = resolvePlotRect();
@@ -563,7 +566,7 @@ QSGNode* LineCurve::updatePaintNode(QSGNode* oldNode, [[maybe_unused]] UpdatePai
     if (hasLine) {
         const auto lineParams = LineCurveRenderParams{window(), renderData(), sourceDataView(), drawnPointCount, dataChanged, drawnColor, lineWidth_, domainMin,
             domainMax, viewportSize, xAxis(), yAxis(), xAxis()->logScale(), yAxis()->logScale(), antialiasing(), antialiasingFeather_, renderGradientPayload,
-            gradientFillPayload, hasPoints ? nullptr : cache, lineStyle_, stepMode_, fade, trail, glow, firstChangedPoint, reservedCount};
+            gradientFillPayload, hasPoints ? nullptr : cache, lineStyle_, stepMode_, fade, trail, glow, firstChanged, reservedCount, ringStart};
         lineNode = lineRenderer_.paint(lineOldNode, lineParams);
     }
 
@@ -573,7 +576,7 @@ QSGNode* LineCurve::updatePaintNode(QSGNode* oldNode, [[maybe_unused]] UpdatePai
         const auto pointParams = PointCurveRenderParams{window(), renderData(), drawnPointCount, dataChanged,
             hasLine ? LineCurveLineRenderer::dataTexture(lineNode) : nullptr, drawnColor, marker_->size(), domainMin, domainMax, viewportSize,
             xAxis()->logScale(), yAxis()->logScale(), antialiasing(), antialiasingFeather_, renderGradientPayload, hasLine ? nullptr : cache, shapeType,
-            marker_->strokeWidth(), marker_->filled(), fade, trail, glow, firstChangedPoint, reservedCount};
+            marker_->strokeWidth(), marker_->filled(), fade, trail, glow, firstChanged, reservedCount, ringStart};
         pointNode = pointRenderer_.paint(pointOldNode, pointParams);
     }
 
@@ -604,6 +607,7 @@ QSGNode* LineCurve::updatePaintNode(QSGNode* oldNode, [[maybe_unused]] UpdatePai
     dataChanged_ = false;
     uploadedRevision_ = revision;
     uploadedPointCount_ = drawnPointCount;
+    uploadedDroppedCount_ = droppedCount;
     return node;
 }
 
@@ -876,6 +880,20 @@ void LineCurve::refreshVertexCacheForDataChange()
     }
 
     updateVertexCache();
+}
+
+int LineCurve::firstChangedPoint(const int drawnPointCount) const
+{
+    if (dataChanged_ || !dataPoints().onlyAppendedSince(uploadedRevision_)) {
+        return 0;
+    }
+    const auto droppedCount = dataPoints().renderDroppedCount();
+    const auto uploadedEnd = uploadedDroppedCount_ + uploadedPointCount_;
+    // A ring of another size holds the points in other records, unless they had not wrapped around yet.
+    if (droppedCount > 0 && uploadedPointCount_ != drawnPointCount && uploadedEnd > drawnPointCount) {
+        return 0;
+    }
+    return static_cast<int>(std::clamp(uploadedEnd - droppedCount, qint64{0}, qint64{drawnPointCount}));
 }
 
 void LineCurve::updateVertexCache()

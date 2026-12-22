@@ -7,6 +7,12 @@
 // Requires dataSampler, data_texture.glsl, math_utils.glsl, point_shapes.glsl, glow.glsl, and a
 // ubuf with matrix, domainMin, domainMax, viewportSize, logScaleX, logScaleY,
 // markerSize, shapeType, antialiasingEnabled, and antialiasingFeather.
+// MARKER_RECORD(index) returns the data texture record of point `index`. Define it before
+// including this file when the records are not in point order.
+
+#ifndef MARKER_RECORD
+#define MARKER_RECORD(index) (index)
+#endif
 
 // The point index and quad corner come from gl_VertexIndex. The scene graph requires at least
 // one vertex attribute, so the vertex buffer holds this placeholder; its content is ignored. It is
@@ -40,7 +46,7 @@ MarkerVertex computeMarkerVertex(int floatsPerPoint) {
     int vertexIndex = gl_VertexIndex + int(vertexPadding.x * 0.0);
 
     MarkerVertex result;
-    result.base = (vertexIndex / 6) * floatsPerPoint;
+    result.base = MARKER_RECORD(vertexIndex / 6) * floatsPerPoint;
     result.index = float(vertexIndex / 6);
     result.valid = false;
     result.dataPosition = vec2(0.0);

@@ -36,7 +36,11 @@ public:
     int dashPatternSize{0}; ///< \brief Number of valid entries in \c dashPattern.
     float dashPattern[8]{}; ///< \brief Alternating dash/gap lengths (up to 8 entries).
 
-    float stepMode{0.0f};   ///< \brief \c StepMode of the line, as a float (std140 offset 180 in the UBO).
+    /// \brief Data texture record of the first data point (std140 offset 184 in the UBO).
+    ///
+    /// The \c pointCount records form a ring: the data points continue at record 0 after the last one.
+    float ringStart{0.0f};
+    float stepMode{0.0f}; ///< \brief \c StepMode of the line, as a float (std140 offset 180 in the UBO).
 
 protected:
     /// \brief Returns the line shader program with vertex stage \a vertexShaderFileName and the line fragment stage.

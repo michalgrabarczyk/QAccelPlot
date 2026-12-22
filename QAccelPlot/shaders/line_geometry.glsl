@@ -5,7 +5,7 @@
 // Shared ribbon geometry for line vertex shaders.
 // Requires: a `ubuf` uniform block with matrix, domainMin, domainMax,
 // viewportSize, lineWidth, logScaleX, logScaleY, pointCount,
-// antialiasingEnabled, antialiasingFeather, stepMode and glowParams members,
+// antialiasingEnabled, antialiasingFeather, stepMode, ringStart and glowParams members,
 // followed by includes of data_texture.glsl and math_utils.glsl.
 //
 // Samples are read as LINE_SAMPLE_STRIDE floats each, X first. LINE_Y_BITS(base)
@@ -46,12 +46,17 @@ float lineRibbonHalfExtent() {
     return max(ubuf.lineWidth, 1.0) * 0.5 + ubuf.antialiasingFeather * 0.5 + glow;
 }
 
+// Returns the first float of sample `index`, clamped to the data range.
+int sampleBase(int index) {
+    int count = int(ubuf.pointCount);
+    return ringRecord(clamp(index, 0, count - 1), int(ubuf.ringStart), count) * LINE_SAMPLE_STRIDE;
+}
+
 // Fetches sample `index` (clamped to the data range) and returns whether it is
 // valid: both coordinates finite and strictly positive on log-scale dimensions.
 // Log-scale dimensions are never origin-shifted, so the sign test is exact.
 bool fetchSample(int index, out vec2 position) {
-    index = clamp(index, 0, int(ubuf.pointCount) - 1);
-    int base = index * LINE_SAMPLE_STRIDE;
+    int base = sampleBase(index);
     uint xBits = fetchFloatBits(base);
     uint yBits = LINE_Y_BITS(base);
     position = vec2(uintBitsToFloat(xBits), uintBitsToFloat(yBits));
@@ -83,7 +88,7 @@ int lineStepCornerCount() {
 // Fetches the X of sample `index` and returns whether it can place a step
 // corner: finite, and positive on a log-scale X axis.
 bool fetchStepX(int index, out float x) {
-    uint bits = fetchFloatBits(clamp(index, 0, int(ubuf.pointCount) - 1) * LINE_SAMPLE_STRIDE);
+    uint bits = fetchFloatBits(sampleBase(index));
     x = uintBitsToFloat(bits);
     return isFiniteBits(bits) && (ubuf.logScaleX < 0.5 || x > 0.0);
 }

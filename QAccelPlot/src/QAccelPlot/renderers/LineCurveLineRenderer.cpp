@@ -382,7 +382,8 @@ QSGNode* LineCurveLineRenderer::paint(QSGNode* oldNode, const LineCurveRenderPar
     updateLineMaterial(material, params, dashParams);
 
     if (params.dataChanged || rootRecreated) {
-        material->uploadTexture(params.window, params.data, params.pointCount * 2, params.firstChangedPoint * 2, params.reservedPointCount * 2);
+        material->uploadTexture(
+            params.window, params.data, params.pointCount * 2, params.firstChangedPoint * 2, params.reservedPointCount * 2, params.ringStart * 2);
     }
 
     // Solid line vertices depend on the vertex count and the step mode. Dashed ones also hold screen-space
@@ -484,6 +485,7 @@ void LineCurveLineRenderer::updateLineMaterial(LineMaterial* material, const Lin
         LineStroke::Uniforms{params.color, params.lineWidth, params.domainMin, params.domainMax, params.viewportSize, params.logScaleX, params.logScaleY,
             params.pointCount, params.antialiasingEnabled, params.antialiasingFeather, dashParams});
     material->stepMode = static_cast<float>(params.stepMode);
+    material->ringStart = static_cast<float>(params.ringStart);
     material->itemFade = params.itemFade;
     material->itemTrail = params.itemTrail;
     material->glow = params.glow;

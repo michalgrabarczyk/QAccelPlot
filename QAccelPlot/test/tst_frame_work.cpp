@@ -288,6 +288,14 @@ public:
         }
     }
 
+    // Limits each series, which must be line curves, to \a capacity data points.
+    void setCapacity(const int capacity)
+    {
+        for (auto* series : series_) {
+            qobject_cast<LineCurve*>(series)->setCapacity(capacity);
+        }
+    }
+
     int recordCount() const
     {
         return series_.front()->count();
@@ -364,6 +372,10 @@ private slots:
     void appendingUploadsOnlyTheChangedRows_data();
     void appendingUploadsOnlyTheChangedRows();
     void growingCurveSeldomUploadsAllData();
+    void fullCurveUploadsOnlyTheChangedRows_data();
+    void fullCurveUploadsOnlyTheChangedRows();
+    void fullCurveNeverUploadsAllData_data();
+    void fullCurveNeverUploadsAllData();
 
 private:
     enum class DataApi { Copied, Posted };
@@ -504,7 +516,10 @@ void FrameWorkTest::replacingDataOfSeveralCurvesUploadsEachOnce()
     QCOMPARE(work.dataTextureBytes, std::int64_t{kCurveCount} * kMeasuredFrames * kSmallCount * 2 * std::int64_t{sizeof(float)});
 }
 
-void FrameWorkTest::appendingUploadsOnlyTheChangedRows_data()
+namespace {
+
+// Data rows for the curves that upload only appended data points.
+void addAppendRows()
 {
     QTest::addColumn<QString>("properties");
     QTest::addColumn<bool>("doubles");
@@ -520,6 +535,13 @@ void FrameWorkTest::appendingUploadsOnlyTheChangedRows_data()
     rows("gradient stroke", QStringLiteral("effects: GradientStroke { colormap: Colormap {} }"));
     rows("glow", QStringLiteral("effects: Glow {}"));
     rows("fade trail", QStringLiteral("effects: FadeTrail {}"));
+}
+
+} // namespace
+
+void FrameWorkTest::appendingUploadsOnlyTheChangedRows_data()
+{
+    addAppendRows();
 }
 
 void FrameWorkTest::appendingUploadsOnlyTheChangedRows()
@@ -574,6 +596,73 @@ void FrameWorkTest::growingCurveSeldomUploadsAllData()
 
     QVERIFY(largeUploads <= 5);
     QVERIFY(vertexUploads <= 5);
+}
+
+void FrameWorkTest::fullCurveUploadsOnlyTheChangedRows_data()
+{
+    addAppendRows();
+}
+
+void FrameWorkTest::fullCurveUploadsOnlyTheChangedRows()
+{
+    constexpr auto kBatch = 10;
+    constexpr auto kCapacity = 100'000;
+    constexpr auto kRowBytes = std::int64_t{Internal::kMaxDataTextureWidth} * std::int64_t{sizeof(float)};
+    QFETCH(const QString, properties);
+    QFETCH(const bool, doubles);
+    auto scene = PlotScene{{QStringLiteral("LineCurve"), properties, Layout::XY}, 1, kCapacity};
+    scene.setCapacity(kCapacity);
+    scene.show();
+    scene.appendData(kBatch, doubles);
+
+    const auto work = measure(scene, [&](int) { scene.appendData(kBatch, doubles); });
+
+    QCOMPARE(scene.recordCount(), kCapacity);
+    QCOMPARE(work.fullRebuilds, 0);
+    QCOMPARE(work.vertexBytes, std::int64_t{0});
+    if (Internal::partialDataTextureUploads()) {
+        QCOMPARE(work.dataTextureBytes, kMeasuredFrames * kRowBytes);
+    } else {
+        QCOMPARE(work.dataTextureBytes, std::int64_t{kMeasuredFrames} * kCapacity * 2 * std::int64_t{sizeof(float)});
+    }
+}
+
+void FrameWorkTest::fullCurveNeverUploadsAllData_data()
+{
+    QTest::addColumn<bool>("doubles");
+    QTest::newRow("floats") << false;
+    QTest::newRow("doubles") << true;
+}
+
+// Several times around the ring, in batches that end inside a texture row and cross the end of the ring.
+void FrameWorkTest::fullCurveNeverUploadsAllData()
+{
+    constexpr auto kCapacity = 50'000;
+    constexpr auto kBatch = 1700;
+    constexpr auto kFrames = 100;
+    constexpr auto kRowBytes = std::int64_t{Internal::kMaxDataTextureWidth} * std::int64_t{sizeof(float)};
+    if (!Internal::partialDataTextureUploads()) {
+        QSKIP("Partial uploads require the private Qt API");
+    }
+    QFETCH(const bool, doubles);
+    auto scene = PlotScene{{QStringLiteral("LineCurve"), {}, Layout::XY}, 1, kSmallCount};
+    scene.setCapacity(kCapacity);
+    scene.show();
+    while (scene.recordCount() < kCapacity) {
+        scene.appendData(kBatch, doubles);
+        scene.renderFrame();
+    }
+    (void)log_->take();
+
+    for (auto frame = 0; frame < kFrames; ++frame) {
+        scene.appendData(kBatch, doubles);
+        scene.renderFrame();
+        const auto work = log_->take();
+        QVERIFY(work.dataTextureBytes > 0);
+        // A batch touches two rows at most, and one more at the end of the ring.
+        QVERIFY(work.dataTextureBytes <= 3 * kRowBytes);
+        QCOMPARE(work.vertexBytes, std::int64_t{0});
+    }
 }
 
 } // namespace QAccelPlot
