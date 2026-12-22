@@ -21,9 +21,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `LineCurve.capacity` keeps only the newest data points and drops the oldest as
   new ones are appended.
 - `HeatmapSeries` scrolls by appending rows or columns with `appendRows()` and
-  `appendColumns()`, their float versions, or, from a worker thread, their
-  `post` versions. `capacity` drops the oldest, and the grid edges move by
-  `cellSpan` per cell. Most appends upload only the new cells.
+  `appendColumns()`; `capacity` drops the oldest, and `cellSpan` sets the size
+  of a cell.
 - `Axis.autoScroll.span` keeps a fixed span of the newest data in view.
   Panning pauses it (`autoScroll.paused`); a double-click resumes it.
 - `Axis.limits.minSpan` stops zooming in at a smallest span in data units,
@@ -74,6 +73,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   its label, fonts, and tick settings. A bar without a label is about 23 pixels
   thicker than before; set `layoutSize` or `width`/`height` to change it.
 - `ColorBar::label()` returns an `AxisLabel*`.
+- `DataPointStore::renderData()` returns a contiguous buffer with `data()` and
+  `size()` instead of a `std::vector<float>`.
 - `ColorBar.label.padding` is measured from the strip's outer edge instead of
   the tick labels, defaults to 30, and may be negative. On a default vertical
   bar, add 25 to a custom padding to keep the title in place. On a horizontal
