@@ -30,7 +30,7 @@ level-of-detail (LOD) reduction.
 - **GPU rendering**: Hardware accelerated using OpenGL, OpenGL ES, Direct3D 11/12, Vulkan, or Metal.
 - **Series types**: Line curves, point clouds, heatmaps, bars, histograms, bands, error bars, candlesticks, and rectangle spans.
 - **Interactive**: Pan, zoom, hover, and data inspection.
-- **Fast data paths**: Move semantics for data buffers.
+- **Fast data paths**: Move semantics for data buffers, and appends that upload only the new data points.
 - **QML-native**: Works with Qt Quick layouts and bindings.
 - **Invalid data points**: Handles `NaN` and `±Inf` values.
 
@@ -55,7 +55,7 @@ Browse examples in the
 [example gallery](https://michalgrabarczyk.github.io/QAccelPlot/main/examples/).
 
 - **[Quickstart](examples/quickstart/)**: a minimal plot.
-- **[Realtime](examples/data/realtime/)**: a scrolling signal updated every frame.
+- **[Realtime](examples/data/realtime/)**: a scrolling signal that appends only its new data points every frame.
 - **[Performance Lab](examples/showcases/performance/)**: stream up to 10M points and compare
   performance across settings.
 - **[Vibration Monitoring](examples/showcases/vibration_monitoring/)**: stream eight accelerometer

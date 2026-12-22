@@ -1,5 +1,5 @@
 ---
-description: "Produce QAccelPlot data on a background thread and safely hand off buffers to the UI thread using postDataF and one-batch patterns."
+description: "Produce QAccelPlot data on a background thread and safely hand off buffers to the UI thread using postDataF, postAppendData, and one-batch patterns."
 ---
 
 <!--
@@ -29,12 +29,19 @@ void Producer::publish(QAccelPlot::LineCurve* curve)
 
 For a double buffer, [`postData()`][post-data] runs `setData()` instead.
 
+## Append from a worker
+
+When the worker produces only new data points,
+[`postAppendDataF()`][post-append-data-f] or [`postAppendData()`][post-append-data]
+adds a batch to the curve instead of replacing its data; see
+[Real-time scrolling data](realtime.md#append-new-data-points).
+
 ## One-batch handoff
 
-For high-rate updates, keep one pending batch. The worker prepares the next
-batch and waits until the UI thread has consumed the previous one. Once per
-frame, the UI thread moves the pending batch into the curve. This bounds memory
-and skips frames that could never be displayed.
+For high-rate updates that replace all data, keep one pending batch. The worker
+prepares the next batch and waits until the UI thread has consumed the previous
+one. Once per frame, the UI thread moves the pending batch into the curve. This
+bounds memory and skips frames that could never be displayed.
 
 ```cpp
 DataBatch batch;
@@ -55,4 +62,6 @@ Complete source: [`examples/showcases/performance`](https://github.com/michalgra
 
 [post-data-f]: ../api/classQAccelPlot_1_1LineCurve.md#function-postdataf
 [post-data]: ../api/classQAccelPlot_1_1LineCurve.md#function-postdata
+[post-append-data]: ../api/classQAccelPlot_1_1LineCurve.md#function-postappenddata
+[post-append-data-f]: ../api/classQAccelPlot_1_1LineCurve.md#function-postappenddataf
 [set-data-f]: ../api/classQAccelPlot_1_1LineCurve.md#function-setdataf-26

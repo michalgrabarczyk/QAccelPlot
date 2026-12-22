@@ -1,5 +1,5 @@
 ---
-description: "Build a real-time scrolling QAccelPlot chart with stable axis ranges, frame-synced updates, and efficient data handoff."
+description: "Build a real-time scrolling QAccelPlot chart: append new data points, bound the history, scroll the axis, and append from worker threads."
 ---
 
 <!--
@@ -9,9 +9,10 @@ SPDX-License-Identifier: MIT
 
 # Real-time scrolling data
 
-Keep the viewport fixed and replace the visible buffer once per frame.
+Append only the new data points, bound the history with `capacity`, and let the
+X axis scroll with `autoScroll`.
 
-## Declare a stable viewport
+## Declare the plot
 
 ```qml
 import QtQuick
@@ -21,9 +22,8 @@ QAccelPlot.Plot {
     id: plot
 
     xAxis: QAccelPlot.Axis {
-        viewportMin: -20
-        viewportMax: 0
-        label.text: "Time before present (s)"
+        autoScroll.span: 20
+        label.text: "Time (s)"
     }
 
     yAxis: QAccelPlot.Axis {
@@ -36,36 +36,67 @@ QAccelPlot.Plot {
         objectName: "vibrationCurve"
         xAxis: plot.xAxis
         yAxis: plot.yAxis
+        capacity: 60000
         lineWidth: 2.5
     }
 }
 ```
 
-## Update every frame
+[`capacity`][capacity] is the largest number of data points the curve keeps, here
+5 minutes at 200 data points per second. A full curve drops its oldest data
+points, so index 0 is always the oldest one kept. The default, 0, keeps all.
 
-Pass each new buffer to [`setDataF()`][set-data-f]:
+## Append new data points
 
-```cpp
-curve->setDataF(std::move(points), pointCount);
-```
-
-A rescale fits the data points of the current frame. To fit the nominal window
-instead, pass its bounds with the data. This also skips the
-[range scan](../performance.md#data-ranges-are-computed-on-demand):
+Pass the data points that arrived since the last call as one batch of interleaved
+XY values:
 
 ```cpp
-constexpr auto bounds = QAccelPlot::PlotSeries::DataBounds{-20.0, 0.0, -2.5, 2.5};
-curve->setDataF(std::move(points), pointCount, bounds);
+const auto points = std::vector<double>{x0, y0, x1, y1};
+curve->appendData(points, 2);
 ```
 
-If buffer generation is expensive, move it to a worker thread; see
-[Background data production](background-data.md).
+Each batch notifies and repaints once, so one batch per frame is cheaper than one
+call per data point. The thread that has the data decides which function to use:
+
+| Data arrives | Use |
+| --- | --- |
+| On the UI thread | [`appendData()`][append-data] |
+| On a worker thread, in batches | [`postAppendData()`][post-append-data], which moves the buffer to the UI thread |
+
+[`appendDataF()`][append-data-f] and [`postAppendDataF()`][post-append-data-f] take
+floats, which use less memory. Keep doubles for timestamps with a large offset,
+such as Unix-epoch times.
+
+To append once per frame, connect to `QQuickWindow::afterAnimating`, as the
+example does. See [Append to a curve](../performance.md#append-to-a-curve) for
+the cost.
+
+## Scroll and pause
+
+The viewport ends at the newest value of any series on the axis, also before a full
+[`autoScroll.span`][auto-scroll-class] of data exists.
+
+- Panning and [rectangle zoom](rectangle-zoom.md) set `autoScroll.paused`. Data
+  still arrives, but a curve with a `capacity` keeps dropping its oldest data points.
+- The mouse wheel changes the visible span and keeps scrolling.
+- A double-click resumes with the configured span.
+- An axis with a log scale doesn't scroll.
+
+Set `autoScroll.paused` from your own controls:
+
+```qml
+Button {
+    text: plot.xAxis.autoScroll.paused ? "Resume" : "Pause"
+    onClicked: plot.xAxis.autoScroll.paused = !plot.xAxis.autoScroll.paused
+}
+```
 
 ## Follow the data range
 
-To fit an axis to the data instead of fixing its viewport, set
+To fit the Y axis to the data instead of fixing its viewport, set
 [`autoRescale`][auto-rescale]. The viewport is refitted on every data update,
-including each [`appendData()`][append-data] call:
+including each append:
 
 ```qml
 yAxis: QAccelPlot.Axis {
@@ -76,16 +107,28 @@ yAxis: QAccelPlot.Axis {
 - The fit is exact, as with [`rescaleToData()`][rescale-to-data].
 - A panned or zoomed viewport is replaced on the next update. Set
   `autoRescale` to `false` while the user navigates.
-- Appending only extends the data range. To let it shrink, set the curve's
-  `capacity`, which drops the oldest data points, or replace the buffer with
-  [`setDataF()`][set-data-f].
+- The fit covers all data points kept, not only the visible ones. Without a
+  `capacity`, appending only extends the data range.
+- An axis can't combine it with `autoScroll.span`, which wins and logs a warning.
 - `replaceData(index, …)` changes one data point, such as a live sample that
   is still being updated. The range can shrink only when that data point
   moves away from its edge.
-- Each update scans the data for its range, unless it appends, replaces a
-  data point without moving it away from the edge of the range, or passes
-  bounds.
+- Replacing the data scans it for its range, unless you pass
+  [its bounds](../performance.md#data-ranges-are-computed-on-demand). Appending
+  doesn't scan it again.
 - When the last series on the axis is cleared, the viewport is kept.
+
+## Replace the whole window
+
+A source that delivers a complete window each time, such as a sweep or a
+spectrum, replaces the data with [`setDataF()`][set-data-f]:
+
+```cpp
+curve->setDataF(std::move(points), pointCount);
+```
+
+If building the buffer is expensive, move it to a worker thread; see
+[Background data production](background-data.md).
 
 ## Show dropouts as gaps
 
@@ -93,9 +136,9 @@ Write `NaN` for lost or invalid data points instead of repeating or dropping the
 The curve breaks there, and the gap is excluded from auto-ranging and hover:
 
 ```cpp
-const auto value = packet.valid ? packet.value : std::numeric_limits<float>::quiet_NaN();
-points[index * 2] = timestamp;
-points[index * 2 + 1] = value;
+const auto value = packet.valid ? packet.value : std::numeric_limits<double>::quiet_NaN();
+points.push_back(timestamp);
+points.push_back(value);
 ```
 
 To draw across dropouts instead, set
@@ -108,6 +151,11 @@ Complete sources:
 - [`examples/data/missing_data`](https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/data/missing_data)
 
 [set-data-f]: ../api/classQAccelPlot_1_1LineCurve.md#function-setdataf-26
+[capacity]: ../api/classQAccelPlot_1_1LineCurve.md#property-capacity-12
+[append-data-f]: ../api/classQAccelPlot_1_1LineCurve.md#function-appenddataf
+[post-append-data]: ../api/classQAccelPlot_1_1LineCurve.md#function-postappenddata
+[post-append-data-f]: ../api/classQAccelPlot_1_1LineCurve.md#function-postappenddataf
+[auto-scroll-class]: ../api/classQAccelPlot_1_1AxisAutoScroll.md
 [auto-rescale]: ../api/classQAccelPlot_1_1Axis.md#property-autorescale-12
 [append-data]: ../api/classQAccelPlot_1_1LineCurve.md#function-appenddata-12
 [rescale-to-data]: ../api/classQAccelPlot_1_1Axis.md#function-rescaletodata

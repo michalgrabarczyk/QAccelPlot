@@ -1,5 +1,5 @@
 ---
-description: "QAccelPlot performance guide — data-ingestion API comparison, efficient buffer strategies, worker-thread handoff, hover cost analysis, and the Performance Lab."
+description: "QAccelPlot performance guide — data-ingestion API comparison, streaming appends, efficient buffer strategies, worker-thread handoff, hover cost analysis, and the Performance Lab."
 ---
 
 <!--
@@ -26,9 +26,10 @@ workload that matches your application, for example in the
 | [`setDataF(const float*, count)`][set-data-f-copy] | Interleaved floats stay caller-owned | One copy into a reusable buffer |
 | [`setDataF(std::vector<float>&&, count)`][set-data-f-moved] | Interleaved floats, on the curve's thread | Moved, no copy |
 | [`postDataF()`][post-data-f] or [`postData()`][post-data] with a float or double vector | A worker thread owns the completed buffer | Queues the moved-buffer handoff |
+| [`appendData()`][append-data] or `appendDataF()` with a batch | Only new data points arrive | [In proportion to the batch](#append-to-a-curve) |
 
 Start with [`setDataF(std::vector<float>&&, count)`][set-data-f-moved] for large
-C++ data sets.
+C++ data sets that change completely, and append to a curve that only grows or scrolls.
 
 Use a [`setData()`][set-data-points] overload for Unix-epoch timestamps, large
 coordinates, or small differences at a large offset. These paths keep doubles
@@ -40,11 +41,40 @@ The table shows `LineCurve`. Every series has `setData()`,
 
 A `LineCurve` builds its own vertex buffer. Updates with the same point count
 reuse it, and a growing point count writes vertices only for the added points.
-A curve grown with `appendData()` or `appendDataF()` reserves room on the GPU, so
-most appends upload only the new data points. Dashed lines still rewrite all vertices.
 
-To bound the memory of a growing curve, set its `capacity`. A full curve overwrites
-its oldest data points on the GPU, so its appends stay as cheap whatever the capacity.
+## Append to a curve
+
+Appending to a `LineCurve` costs CPU time and uploads in proportion to the new
+data points, not to the whole curve:
+
+- The upload covers the texture rows that hold new data points. A row of a large
+  curve holds 4,096 data points, or 32 KB.
+- A curve with a `capacity` overwrites its oldest data points on the GPU, and its
+  memory use stays bounded.
+- A curve without a limit reserves room on the GPU and doubles it when it runs
+  out. Only that append uploads all data points.
+
+It doesn't matter whether batches come from `appendData()` or `postAppendData()`.
+The other series with `appendData()` upload all their data after each call.
+
+Some features of a `LineCurve` still cost CPU time for every data point of the
+curve on each append ([#362](https://github.com/michalgrabarczyk/QAccelPlot/issues/362)):
+
+| Feature | Work per append |
+| --- | --- |
+| `DashLine` | Rewrites and uploads all vertices, also whenever the viewport moves |
+| `GradientFill` | Scans all data points to rebuild the fill |
+| `gaps.nanMode: NanGapMode.Connect` | Filters and uploads all data points |
+
+Step modes, markers, gradient strokes, glow, and fade trails don't add such work.
+
+These changes upload all data points:
+
+- `setData()`, `replaceData()`, and a changed `capacity`
+- A curve of doubles whose viewport has moved far from the origin its GPU buffer
+  is relative to
+- Every append in a build without the private Qt API; see
+  [Select the texture upload mode](#select-the-texture-upload-mode)
 
 ## Data ranges are computed on demand
 
@@ -54,7 +84,7 @@ records the first time something reads the range:
 | Reader | Scans |
 | --- | --- |
 | [`rescaleToData()`][rescale-to-data], `rescaleAllAxes()`, a double-click | Once per call |
-| An axis with [`autoRescale`][auto-rescale] | On every data update |
+| An axis with [`autoRescale`][auto-rescale] or an unpaused `autoScroll` | On every data update |
 | [`dataMin`][data-min] / [`dataMax`][data-max], or a binding to them | On every data update that is followed by a read |
 | A `LineCurve` gradient with an unset `valueMin` or `valueMax` | On every data update of that curve |
 
@@ -80,15 +110,18 @@ valid, such as switching an axis to a logarithmic scale, discards them.
 - Reserve or resize the vector once before filling it.
 - Move the completed vector instead of copying it.
 - Publish no faster than the display presents frames.
-- For a fixed streaming window, pass the window's bounds with each frame, as in
-  the [`realtime` example](https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/data/realtime).
+- When only some data points are new, append those instead of rebuilding the
+  window, as in the
+  [`realtime` example](https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/data/realtime).
 
 ## Keep work off the UI thread
 
 Generate data on a worker thread and hand off only completed buffers, using
 [`postDataF()`][post-data-f], [`postData()`][post-data], or a queued call. Never write to a `QQuickItem` from
 the worker. If producers are faster than the display, keep at most one pending
-batch; see [Background data production](cookbook/background-data.md).
+replacement. Appended batches must all arrive, so post them with
+[`postAppendData()`][post-append-data]. See
+[Background data production](cookbook/background-data.md).
 
 ## Optional rendering costs
 
@@ -98,7 +131,7 @@ Hover cost per mouse move:
 
 | Series | Cost |
 | --- | --- |
-| `LineCurve` | Builds one bounding box per 512 points on the first move after a data change, then tests the segments and markers in the boxes near the cursor. |
+| `LineCurve` | Builds one bounding box per 512 points on the first move after a data change, then tests the segments and markers in the boxes near the cursor. Appending keeps the boxes of older points. |
 | `PointCloud`, `RectangleSeries` | Tests every record, roughly 1–2 ms per million, until those scans have cost as much as a spatial index. The index is then built, and later moves test only nearby records. Data replaced every frame never builds one. |
 | `BarSeries` | Builds a grid on the first move after a data change, then tests nearby bars. |
 
@@ -140,11 +173,11 @@ on `QACCELPLOT_USE_QT_PRIVATE_API`:
 
 | Mode | Upload | Use when |
 | --- | --- | --- |
-| `ON` (default when `Qt6::QuickPrivate` is found) | `QSGPlainTexture::setImage()` replaces the texture contents in place | Large data sets updated every frame |
-| `OFF` | `QQuickWindow::createTextureFromImage()` recreates the texture | Private Qt dependencies are unacceptable for packaging |
+| `ON` (default when `Qt6::QuickPrivate` is found) | Updates the texture in place; appending to a `LineCurve` uploads only the changed rows | Large data sets updated every frame, and streaming |
+| `OFF` | `QQuickWindow::createTextureFromImage()` recreates the texture with all data | Private Qt dependencies are unacceptable for packaging |
 
-No private Qt types appear in public headers or ABI. Gradient textures always
-use the public path.
+Both modes offer the same API and draw the same plot. No private Qt types appear in
+public headers or ABI. Gradient textures always use the public path.
 
 Compare both modes with your workload, or build the
 [Performance Lab](#performance-lab) once with each value.
@@ -304,6 +337,7 @@ Arguments after `--` go to both builds. `--rounds` defaults to 5, and
 [append-data]: api/classQAccelPlot_1_1LineCurve.md#function-appenddata-12
 [rescale-to-data]: api/classQAccelPlot_1_1Axis.md#function-rescaletodata
 [auto-rescale]: api/classQAccelPlot_1_1Axis.md#property-autorescale-12
+[post-append-data]: api/classQAccelPlot_1_1LineCurve.md#function-postappenddata
 [post-data-f]: api/classQAccelPlot_1_1LineCurve.md#function-postdataf
 [post-data]: api/classQAccelPlot_1_1LineCurve.md#function-postdata
 [data-min]: api/classQAccelPlot_1_1Axis.md#property-datamin-12

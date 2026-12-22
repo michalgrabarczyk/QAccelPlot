@@ -62,9 +62,14 @@ its data range.
 An axis with [`autoRescale`][auto-rescale] refits its viewport on every
 data update. Set `autoRescale` to `false` while the user navigates.
 
+An axis with [`autoScroll.span`](cookbook/realtime.md#scroll-and-pause) replaces a
+viewport set from code on the next data update. Set `autoScroll.paused` first.
+
 ## A real-time plot stutters
 
 - Run the data producer off the UI thread.
+- Append new data points instead of replacing the whole window, and check that
+  no feature in use [costs work for every data point](performance.md#append-to-a-curve).
 - Use a Release build.
 - Move interleaved float buffers instead of building `QList<QPointF>`.
 - Do not publish more frames than the display presents.
