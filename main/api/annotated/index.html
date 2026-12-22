@@ -1505,6 +1505,7 @@
 <ul>
 <li><strong>namespace</strong> <a href="../namespaceQAccelPlot/"><strong>QAccelPlot</strong></a>     <ul>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1Axis/"><strong>Axis</strong></a> <em>A visual axis item that maps a data-space range to pixel coordinates and renders tick marks and labels.</em>     </li>
+<li><strong>class</strong> <a href="../classQAccelPlot_1_1AxisAutoScroll/"><strong>AxisAutoScroll</strong></a> <em>Scrolling of an axis with the newest data, grouped as the</em> <a href="../classQAccelPlot_1_1Axis/"><em><strong>Axis</strong></em></a> __<code>autoScroll</code> <em>property, e.g.</em><code>autoScroll.span: 20</code> <em>.</em>    </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1AxisLabel/"><strong>AxisLabel</strong></a> <a href="../classQAccelPlot_1_1Axis/"><em><strong>Axis</strong></em></a> <em>label and its placement, grouped as the</em><code>label</code> <em>property of an</em><a href="../classQAccelPlot_1_1Axis/"><em><strong>Axis</strong></em></a> <em>or a</em><a href="../classQAccelPlot_1_1ColorBar/"><em><strong>ColorBar</strong></em></a> <em>, e.g.</em><code>label.text: "Time (s)"</code> <em>.</em>    </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1AxisLimits/"><strong>AxisLimits</strong></a> <a href="../structQAccelPlot_1_1Range/"><em><strong>Range</strong></em></a> <em>an axis' viewport range must stay inside, grouped as the</em><a href="../classQAccelPlot_1_1Axis/"><em><strong>Axis</strong></em></a> __<code>limits</code> <em>property, e.g.</em><code>limits.lowerBound: 0</code> <em>.</em>    </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1AxisMapping/"><strong>AxisMapping</strong></a> <em>Snapshot of an axis viewport that maps between data values and pixel positions.</em>     </li>
@@ -1553,7 +1554,6 @@
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1DataPointStore/"><strong>DataPointStore</strong></a> <em>Holds the data points of one series and derives everything that depends only on them.</em>     <ul>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1DataPointStore_1_1DimensionState/"><strong>DimensionState</strong></a> <em>Scale and viewport of one dimension, as its axis currently shows it.</em>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1DataPointStore_1_1Layout/"><strong>Layout</strong></a> <em>Shape of a data point.</em>     </li>
-<li><strong>struct</strong> <a href="../structQAccelPlot_1_1DataPointStore_1_1Ranges/"><strong>Ranges</strong></a> <a href="../structQAccelPlot_1_1DataPointStore_1_1Ranges/"><em><strong>Ranges</strong></em></a> <em>in both dimensions; a dimension without a valid coordinate has none.</em>    </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1DataPointStore_1_1View/"><strong>View</strong></a> <em>Read-only view over interleaved data points stored as doubles or as floats.</em>     </li>
 </ul>
 </li>
@@ -1599,6 +1599,10 @@
 <li><strong>namespace</strong> <a href="../namespaceQAccelPlot_1_1Internal/"><strong>Internal</strong></a>     <ul>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1AspectLockGroup/"><strong>AspectLockGroup</strong></a> <em>An anchor axis and the perpendicular axes locked to it.</em>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1AxisLabelLayoutParams/"><strong>AxisLabelLayoutParams</strong></a> <em>Inputs that place an axis label relative to the axis baseline.</em>     </li>
+<li><strong>class</strong> <a href="../classQAccelPlot_1_1Internal_1_1BlockRanges/"><strong>BlockRanges</strong></a> <a href="../structQAccelPlot_1_1Internal_1_1BlockRanges_1_1Ranges/"><em><strong>Ranges</strong></em></a> <em>of a sliding history of data points, kept per block so that a few new or dropped data points need no full scan.</em>    <ul>
+<li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1BlockRanges_1_1Ranges/"><strong>Ranges</strong></a> <a href="../structQAccelPlot_1_1Internal_1_1BlockRanges_1_1Ranges/"><em><strong>Ranges</strong></em></a> <em>in both dimensions; a dimension without a valid coordinate has none.</em>    </li>
+</ul>
+</li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1Internal_1_1CategoryColorTexture/"><strong>CategoryColorTexture</strong></a> <em>Lookup texture of the fill and border color of each category slot, see</em> <code>CategoryTable::slot()</code> <em>.</em>    <ul>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1CategoryColorTexture_1_1SlotColors/"><strong>SlotColors</strong></a> <em>Fill and border color of one slot.</em>     </li>
 </ul>
@@ -1611,6 +1615,7 @@
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1Internal_1_1CellValues/"><strong>CellValues</strong></a> <em>Cell values stored as floats or as doubles.</em>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1ColormapExtremeSettings/"><strong>ColormapExtremeSettings</strong></a> <em>The colors a colormap gives besides its ramp and their thresholds, as a material keeps them.</em>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1ColormapExtremeUniforms/"><strong>ColormapExtremeUniforms</strong></a> <em>The std140 uniform members that colormap_extremes.glsl reads, at a 16-byte aligned offset.</em>     </li>
+<li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1DataTextureStream/"><strong>DataTextureStream</strong></a> <em>How a data texture takes data that grows at its end and loses its oldest items.</em>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1DataTextureUploadTotals/"><strong>DataTextureUploadTotals</strong></a> <em>How many data textures were uploaded since the last reset, and how many bytes they held.</em>     </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1Internal_1_1EffectiveLimits/"><strong>EffectiveLimits</strong></a> <em>The limits of an axis as they act on its viewport range, resolved once from the bounds, the smallest span, and the scale.</em>     </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1Internal_1_1FrontStarts/"><strong>FrontStarts</strong></a> <em>When an eased reveal front reaches each share of the items.</em>     </li>
@@ -1618,7 +1623,9 @@
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1GlowUniforms/"><strong>GlowUniforms</strong></a> <em>The std140 uniform members of a</em> <code>Glow</code> <em>halo,</em><code>glowColor</code> <em>and</em><code>glowParams</code> <em>, at a 16-byte aligned offset.</em>    </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1GrabSize/"><strong>GrabSize</strong></a> <em>Sizes of one item grab.</em>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1GrowRange/"><strong>GrowRange</strong></a> <em>The visible range of the axis items grow along, which places a baseline the axis cannot show.</em>     </li>
+<li><strong>class</strong> <a href="../classQAccelPlot_1_1Internal_1_1HeatmapCells/"><strong>HeatmapCells</strong></a> <em>The cells of a heatmap grid, to which rows or columns can be appended.</em>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1HeatmapGridDimension/"><strong>HeatmapGridDimension</strong></a> <em>One dimension of a heatmap grid:</em> <code>count</code> <em>cells between the edges</em><code>from</code> <em>and</em><code>to</code> <em>.</em>    </li>
+<li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1HeatmapScroll/"><strong>HeatmapScroll</strong></a> <em>Edges of a heatmap grid that scrolls: it moves by whole cells as rows or columns are appended and dropped.</em>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1HeatmapShaderMapping/"><strong>HeatmapShaderMapping</strong></a> <em>How heatmap.frag maps an item-local pixel position</em> <em>p</em> <em>to a fractional cell coordinate along one dimension.</em>    </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1Internal_1_1HoverIndexBudget/"><strong>HoverIndexBudget</strong></a> <em>Decides when queried data is worth a hover index.</em>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1InspectionBounds/"><strong>InspectionBounds</strong></a> <em>Inclusive data-space region; infinite limits leave a dimension unbounded.</em>     </li>
@@ -1660,9 +1667,11 @@
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1Internal_1_1RectVertexCache/"><strong>RectVertexCache</strong></a> <em>Vertices of a series that draws each rectangle as a quad positioned from a data texture.</em>     </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1Internal_1_1RectangleZoomOverlay/"><strong>RectangleZoomOverlay</strong></a>     </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1Internal_1_1ResettableValue/"><strong>ResettableValue</strong></a> <em>A property value that is either set explicitly or follows a default.</em>     </li>
+<li><strong>class</strong> <a href="../classQAccelPlot_1_1Internal_1_1RowUploadTexture/"><strong>RowUploadTexture</strong></a> <em>RGBA8888 texture that uploads only the rows of its image that changed.</em>     </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1Internal_1_1ScopedPaintedItemTextures/"><strong>ScopedPaintedItemTextures</strong></a> <em>Rasterizes the painted items under a root item at a capture scale until destroyed.</em>     </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1Internal_1_1SelectionRectangle/"><strong>SelectionRectangle</strong></a> <em>Draws the gesture or the selected region of a</em> <a href="../classQAccelPlot_1_1SelectionTool/"><em><strong>SelectionTool</strong></em></a> <em>, clipped to the plot area.</em>    </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1Internal_1_1SeriesEffectList/"><strong>SeriesEffectList</strong></a> <em>The</em> <code>effects</code> <em>list of one series.</em>    </li>
+<li><strong>class</strong> <a href="../classQAccelPlot_1_1Internal_1_1SlidingBuffer/"><strong>SlidingBuffer</strong></a> <em>Contiguous buffer of numbers that grows at its end and drops elements from its front.</em>     </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1Internal_1_1SourceInspection/"><strong>SourceInspection</strong></a> <em>Inspection queries that read a series' own buffer whose records are ordered along one axis.</em>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1SplitPrecisionUniforms/"><strong>SplitPrecisionUniforms</strong></a> <em>The std140 uniform members</em> <code>splitValues</code> <em>and</em><code>splitPrecisionOne</code> <em>, at a 4-byte aligned offset.</em>    </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1SplitPrecisionValue/"><strong>SplitPrecisionValue</strong></a> <em>A double carried to the GPU as two floats,</em> <code>high</code> <em>+</em><code>low</code> <em>.</em>    </li>
@@ -1757,12 +1766,16 @@
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1DataPointStore_1_1Origin/"><strong>Origin</strong></a>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1ErrorBarSeries_1_1DataBar/"><strong>DataBar</strong></a>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1GridNode_1_1GridLineCollectionParams/"><strong>GridLineCollectionParams</strong></a>     </li>
-<li><strong>struct</strong> <a href="../structQAccelPlot_1_1HeatmapSeries_1_1Edges/"><strong>Edges</strong></a> <a href="../classQAccelPlot_1_1Grid/"><em><strong>Grid</strong></em></a> <em>edges. In</em><code>edges_</code> <em>an unset edge is NaN;</em><code>resolvedEdges()</code> <em>resolves it to index space.</em>    </li>
+<li><strong>struct</strong> <a href="../structQAccelPlot_1_1HeatmapSeries_1_1EdgeRole/"><strong>EdgeRole</strong></a> <em>One of the four grid edges.</em>     </li>
+<li><strong>struct</strong> <a href="../structQAccelPlot_1_1HeatmapSeries_1_1Edges/"><strong>Edges</strong></a> <a href="../classQAccelPlot_1_1Grid/"><em><strong>Grid</strong></em></a> <em>edges. In</em><code>edges_</code> <em>an unset edge is NaN;</em><code>resolvedEdges()</code> <em>resolves it.</em>    </li>
+<li><strong>struct</strong> <a href="../structQAccelPlot_1_1HeatmapSeries_1_1GridState/"><strong>GridState</strong></a> <em>The properties that a change of the cells or edges can affect.</em>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1HeatmapSeries_1_1SelectionStyle/"><strong>SelectionStyle</strong></a> <a href="../classQAccelPlot_1_1Colors/"><em><strong>Colors</strong></em></a> <em>and outline the series draws over its cells while any cell is selected.</em>    </li>
+<li><strong>struct</strong> <a href="../structQAccelPlot_1_1HeatmapSeries_1_1UploadedStrips/"><strong>UploadedStrips</strong></a> <em>Values the GPU texture holds, as a ring of strips.</em>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1InspectionCache_1_1Job/"><strong>Job</strong></a>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1InspectionIndex_1_1Node/"><strong>Node</strong></a>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1OpacityTimeline_1_1Resolved/"><strong>Resolved</strong></a> <em>A segment with its start opacity resolved.</em>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1RectVertexCache_1_1Vertex/"><strong>Vertex</strong></a>     </li>
+<li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1RowUploadTexture_1_1Rows/"><strong>Rows</strong></a>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1ScopedPaintedItemTextures_1_1SavedTexture/"><strong>SavedTexture</strong></a>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Internal_1_1SourceInspection_1_1Block/"><strong>Block</strong></a>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1LegendModel_1_1Row/"><strong>Row</strong></a>     </li>

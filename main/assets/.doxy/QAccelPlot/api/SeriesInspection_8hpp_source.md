@@ -73,7 +73,9 @@ private:
 
     explicit SeriesInspection(PlotSeries& series);
     Internal::InspectionMatching matching() const;
-    void sourceChanged(bool appended);
+    // Keeps the order classification and cached statistics after the oldest droppedCount records were dropped
+    // and those from first on appended, as far as the new records allow.
+    void sourceAppended(int first, int droppedCount);
     // Keeps the order classification, cached statistics, and index after record index changed in place,
     // as far as the new record allows.
     void sourceModified(int index);

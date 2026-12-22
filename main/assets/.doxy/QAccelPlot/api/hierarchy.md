@@ -12,11 +12,13 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
 * **class** [**QAccelPlot::DataTransition::Run**](classQAccelPlot_1_1DataTransition_1_1Run.md) _One animation of a transition on one series._ 
 * **class** [**QAccelPlot::GradientTexture**](classQAccelPlot_1_1GradientTexture.md) _Cached one-dimensional texture used by gradient materials._ 
 * **class** [**QAccelPlot::Histogram**](classQAccelPlot_1_1Histogram.md) _Samples counted into bins, convertible to_ `BarSeries` _data._
+* **class** [**QAccelPlot::Internal::BlockRanges**](classQAccelPlot_1_1Internal_1_1BlockRanges.md) [_**Ranges**_](structQAccelPlot_1_1Internal_1_1BlockRanges_1_1Ranges.md) _of a sliding history of data points, kept per block so that a few new or dropped data points need no full scan._
 * **class** [**QAccelPlot::Internal::CategoryColorTexture**](classQAccelPlot_1_1Internal_1_1CategoryColorTexture.md) _Lookup texture of the fill and border color of each category slot, see_ `CategoryTable::slot()` _._
 * **class** [**QAccelPlot::Internal::CategoryTable**](classQAccelPlot_1_1Internal_1_1CategoryTable.md) _A snapshot of the categories of a series, looked up by value or name._ 
 * **class** [**QAccelPlot::Internal::CellValues**](classQAccelPlot_1_1Internal_1_1CellValues.md) _Cell values stored as floats or as doubles._ 
 * **class** [**QAccelPlot::Internal::EffectiveLimits**](classQAccelPlot_1_1Internal_1_1EffectiveLimits.md) _The limits of an axis as they act on its viewport range, resolved once from the bounds, the smallest span, and the scale._ 
 * **class** [**QAccelPlot::Internal::FrontStarts**](classQAccelPlot_1_1Internal_1_1FrontStarts.md) _When an eased reveal front reaches each share of the items._ 
+* **class** [**QAccelPlot::Internal::HeatmapCells**](classQAccelPlot_1_1Internal_1_1HeatmapCells.md) _The cells of a heatmap grid, to which rows or columns can be appended._ 
 * **class** [**QAccelPlot::Internal::HoverIndexBudget**](classQAccelPlot_1_1Internal_1_1HoverIndexBudget.md) _Decides when queried data is worth a hover index._ 
 * **class** [**QAccelPlot::Internal::InspectionCache::Host**](classQAccelPlot_1_1Internal_1_1InspectionCache_1_1Host.md) _Series-side callbacks; all are invoked on the series' thread._ 
 * **class** [**QAccelPlot::Internal::InspectionIndex**](classQAccelPlot_1_1Internal_1_1InspectionIndex.md) _Immutable k-d tree over the valid data points of a series, with their order along each axis._ 
@@ -28,6 +30,7 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
 * **class** [**QAccelPlot::Internal::RectVertexCache**](classQAccelPlot_1_1Internal_1_1RectVertexCache.md) _Vertices of a series that draws each rectangle as a quad positioned from a data texture._ 
 * **class** [**QAccelPlot::Internal::ResettableValue**](classQAccelPlot_1_1Internal_1_1ResettableValue.md) _A property value that is either set explicitly or follows a default._ 
 * **class** [**QAccelPlot::Internal::ScopedPaintedItemTextures**](classQAccelPlot_1_1Internal_1_1ScopedPaintedItemTextures.md) _Rasterizes the painted items under a root item at a capture scale until destroyed._ 
+* **class** [**QAccelPlot::Internal::SlidingBuffer**](classQAccelPlot_1_1Internal_1_1SlidingBuffer.md) _Contiguous buffer of numbers that grows at its end and drops elements from its front._ 
 * **class** [**QAccelPlot::Internal::SourceInspection**](classQAccelPlot_1_1Internal_1_1SourceInspection.md) _Inspection queries that read a series' own buffer whose records are ordered along one axis._ 
 * **class** [**QAccelPlot::Internal::StoreTransition**](classQAccelPlot_1_1Internal_1_1StoreTransition.md) _Shows the runs of a_ `TransitionRunner` _as the drawn data points of a_`DataPointStore` _._
 * **class** [**QAccelPlot::LineCurveLineRenderer**](classQAccelPlot_1_1LineCurveLineRenderer.md) _Internal renderer responsible for building and updating QSGNode line geometry for a_ [_**LineCurve**_](classQAccelPlot_1_1LineCurve.md) _._
@@ -53,7 +56,6 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
 * **struct** [**QAccelPlot::DataPointRun**](structQAccelPlot_1_1DataPointRun.md) _Contiguous range of valid curve data points, used to break fills and hit tests at gaps._ 
 * **struct** [**QAccelPlot::DataPointStore::DimensionState**](structQAccelPlot_1_1DataPointStore_1_1DimensionState.md) _Scale and viewport of one dimension, as its axis currently shows it._ 
 * **struct** [**QAccelPlot::DataPointStore::Layout**](structQAccelPlot_1_1DataPointStore_1_1Layout.md) _Shape of a data point._ 
-* **struct** [**QAccelPlot::DataPointStore::Ranges**](structQAccelPlot_1_1DataPointStore_1_1Ranges.md) [_**Ranges**_](structQAccelPlot_1_1DataPointStore_1_1Ranges.md) _in both dimensions; a dimension without a valid coordinate has none._
 * **struct** [**QAccelPlot::DataPointStore::View**](structQAccelPlot_1_1DataPointStore_1_1View.md) _Read-only view over interleaved data points stored as doubles or as floats._ 
 * **struct** [**QAccelPlot::FillSamples**](structQAccelPlot_1_1FillSamples.md) _Outline of a gradient fill in data space: one group of points per run of valid data points, broken at gaps._ 
 * **struct** [**QAccelPlot::GradientColorPayload**](structQAccelPlot_1_1GradientColorPayload.md) _Render-thread snapshot of gradient stroke (line-color) parameters._ 
@@ -67,16 +69,19 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
 * **struct** [**QAccelPlot::InspectionSummary**](structQAccelPlot_1_1InspectionSummary.md) _Data-point-weighted Y statistics over the valid data points inside a region._ 
 * **struct** [**QAccelPlot::Internal::AspectLockGroup**](structQAccelPlot_1_1Internal_1_1AspectLockGroup.md) _An anchor axis and the perpendicular axes locked to it._ 
 * **struct** [**QAccelPlot::Internal::AxisLabelLayoutParams**](structQAccelPlot_1_1Internal_1_1AxisLabelLayoutParams.md) _Inputs that place an axis label relative to the axis baseline._ 
+* **struct** [**QAccelPlot::Internal::BlockRanges::Ranges**](structQAccelPlot_1_1Internal_1_1BlockRanges_1_1Ranges.md) [_**Ranges**_](structQAccelPlot_1_1Internal_1_1BlockRanges_1_1Ranges.md) _in both dimensions; a dimension without a valid coordinate has none._
 * **struct** [**QAccelPlot::Internal::CategoryColorTexture::SlotColors**](structQAccelPlot_1_1Internal_1_1CategoryColorTexture_1_1SlotColors.md) _Fill and border color of one slot._ 
 * **struct** [**QAccelPlot::Internal::CategoryTable::Entry**](structQAccelPlot_1_1Internal_1_1CategoryTable_1_1Entry.md) _One category: the value data points carry, an optional name, and optional colors._ 
 * **struct** [**QAccelPlot::Internal::ColormapExtremeSettings**](structQAccelPlot_1_1Internal_1_1ColormapExtremeSettings.md) _The colors a colormap gives besides its ramp and their thresholds, as a material keeps them._ 
 * **struct** [**QAccelPlot::Internal::ColormapExtremeUniforms**](structQAccelPlot_1_1Internal_1_1ColormapExtremeUniforms.md) _The std140 uniform members that colormap\_extremes.glsl reads, at a 16-byte aligned offset._ 
+* **struct** [**QAccelPlot::Internal::DataTextureStream**](structQAccelPlot_1_1Internal_1_1DataTextureStream.md) _How a data texture takes data that grows at its end and loses its oldest items._ 
 * **struct** [**QAccelPlot::Internal::DataTextureUploadTotals**](structQAccelPlot_1_1Internal_1_1DataTextureUploadTotals.md) _How many data textures were uploaded since the last reset, and how many bytes they held._ 
 * **struct** [**QAccelPlot::Internal::GlowStyle**](structQAccelPlot_1_1Internal_1_1GlowStyle.md) _How the shaders draw a_ `Glow` _halo; see shaders/glow.glsl._
 * **struct** [**QAccelPlot::Internal::GlowUniforms**](structQAccelPlot_1_1Internal_1_1GlowUniforms.md) _The std140 uniform members of a_ `Glow` _halo,_`glowColor` _and_`glowParams` _, at a 16-byte aligned offset._
 * **struct** [**QAccelPlot::Internal::GrabSize**](structQAccelPlot_1_1Internal_1_1GrabSize.md) _Sizes of one item grab._ 
 * **struct** [**QAccelPlot::Internal::GrowRange**](structQAccelPlot_1_1Internal_1_1GrowRange.md) _The visible range of the axis items grow along, which places a baseline the axis cannot show._ 
 * **struct** [**QAccelPlot::Internal::HeatmapGridDimension**](structQAccelPlot_1_1Internal_1_1HeatmapGridDimension.md) _One dimension of a heatmap grid:_ `count` _cells between the edges_`from` _and_`to` _._
+* **struct** [**QAccelPlot::Internal::HeatmapScroll**](structQAccelPlot_1_1Internal_1_1HeatmapScroll.md) _Edges of a heatmap grid that scrolls: it moves by whole cells as rows or columns are appended and dropped._ 
 * **struct** [**QAccelPlot::Internal::HeatmapShaderMapping**](structQAccelPlot_1_1Internal_1_1HeatmapShaderMapping.md) _How heatmap.frag maps an item-local pixel position_ _p_ _to a fractional cell coordinate along one dimension._
 * **struct** [**QAccelPlot::Internal::InspectionBounds**](structQAccelPlot_1_1Internal_1_1InspectionBounds.md) _Inclusive data-space region; infinite limits leave a dimension unbounded._ 
 * **struct** [**QAccelPlot::Internal::InspectionHit**](structQAccelPlot_1_1Internal_1_1InspectionHit.md) _Nearest-data-point result: source index and pixel distance, or index -1._ 
@@ -137,12 +142,16 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
 * **struct** [**QAccelPlot::DataPointStore::Origin**](structQAccelPlot_1_1DataPointStore_1_1Origin.md) 
 * **struct** [**QAccelPlot::ErrorBarSeries::DataBar**](structQAccelPlot_1_1ErrorBarSeries_1_1DataBar.md) 
 * **struct** [**QAccelPlot::GridNode::GridLineCollectionParams**](structQAccelPlot_1_1GridNode_1_1GridLineCollectionParams.md) 
-* **struct** [**QAccelPlot::HeatmapSeries::Edges**](structQAccelPlot_1_1HeatmapSeries_1_1Edges.md) [_**Grid**_](classQAccelPlot_1_1Grid.md) _edges. In_`edges_` _an unset edge is NaN;_`resolvedEdges()` _resolves it to index space._
+* **struct** [**QAccelPlot::HeatmapSeries::EdgeRole**](structQAccelPlot_1_1HeatmapSeries_1_1EdgeRole.md) _One of the four grid edges._ 
+* **struct** [**QAccelPlot::HeatmapSeries::Edges**](structQAccelPlot_1_1HeatmapSeries_1_1Edges.md) [_**Grid**_](classQAccelPlot_1_1Grid.md) _edges. In_`edges_` _an unset edge is NaN;_`resolvedEdges()` _resolves it._
+* **struct** [**QAccelPlot::HeatmapSeries::GridState**](structQAccelPlot_1_1HeatmapSeries_1_1GridState.md) _The properties that a change of the cells or edges can affect._ 
 * **struct** [**QAccelPlot::HeatmapSeries::SelectionStyle**](structQAccelPlot_1_1HeatmapSeries_1_1SelectionStyle.md) [_**Colors**_](classQAccelPlot_1_1Colors.md) _and outline the series draws over its cells while any cell is selected._
+* **struct** [**QAccelPlot::HeatmapSeries::UploadedStrips**](structQAccelPlot_1_1HeatmapSeries_1_1UploadedStrips.md) _Values the GPU texture holds, as a ring of strips._ 
 * **struct** [**QAccelPlot::Internal::InspectionCache::Job**](structQAccelPlot_1_1Internal_1_1InspectionCache_1_1Job.md) 
 * **struct** [**QAccelPlot::Internal::InspectionIndex::Node**](structQAccelPlot_1_1Internal_1_1InspectionIndex_1_1Node.md) 
 * **struct** [**QAccelPlot::Internal::OpacityTimeline::Resolved**](structQAccelPlot_1_1Internal_1_1OpacityTimeline_1_1Resolved.md) _A segment with its start opacity resolved._ 
 * **struct** [**QAccelPlot::Internal::RectVertexCache::Vertex**](structQAccelPlot_1_1Internal_1_1RectVertexCache_1_1Vertex.md) 
+* **struct** [**QAccelPlot::Internal::RowUploadTexture::Rows**](structQAccelPlot_1_1Internal_1_1RowUploadTexture_1_1Rows.md) 
 * **struct** [**QAccelPlot::Internal::ScopedPaintedItemTextures::SavedTexture**](structQAccelPlot_1_1Internal_1_1ScopedPaintedItemTextures_1_1SavedTexture.md) 
 * **struct** [**QAccelPlot::Internal::SourceInspection::Block**](structQAccelPlot_1_1Internal_1_1SourceInspection_1_1Block.md) 
 * **struct** [**QAccelPlot::LegendModel::Row**](structQAccelPlot_1_1LegendModel_1_1Row.md) 
@@ -158,6 +167,7 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
     * **class** [**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md) _A visual axis item that maps a data-space range to pixel coordinates and renders tick marks and labels._ 
     * **class** [**QAccelPlot::ColorBar**](classQAccelPlot_1_1ColorBar.md) _A continuous key that shows how a series'_ `Colormap` _maps values to colors._
 * **class** **QObject**    
+    * **class** [**QAccelPlot::AxisAutoScroll**](classQAccelPlot_1_1AxisAutoScroll.md) _Scrolling of an axis with the newest data, grouped as the_ [_**Axis**_](classQAccelPlot_1_1Axis.md) __`autoScroll` _property, e.g._`autoScroll.span: 20` _._
     * **class** [**QAccelPlot::TextLabel**](classQAccelPlot_1_1TextLabel.md) _Text, font, color, and padding of an axis label, grouped as the_ `label` _property of_[_**ColorBar**_](classQAccelPlot_1_1ColorBar.md) _and_[_**Axis**_](classQAccelPlot_1_1Axis.md) _._    
         * **class** [**QAccelPlot::AxisLabel**](classQAccelPlot_1_1AxisLabel.md) [_**Axis**_](classQAccelPlot_1_1Axis.md) _label and its placement, grouped as the_`label` _property of an_[_**Axis**_](classQAccelPlot_1_1Axis.md) _or a_[_**ColorBar**_](classQAccelPlot_1_1ColorBar.md) _, e.g._`label.text: "Time (s)"` _._
     * **class** [**QAccelPlot::AxisLimits**](classQAccelPlot_1_1AxisLimits.md) [_**Range**_](structQAccelPlot_1_1Range.md) _an axis' viewport range must stay inside, grouped as the_[_**Axis**_](classQAccelPlot_1_1Axis.md) __`limits` _property, e.g._`limits.lowerBound: 0` _._
@@ -545,4 +555,6 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
 * **class** **QAbstractListModel**    
     * **class** [**QAccelPlot::InspectionRowModel**](classQAccelPlot_1_1InspectionRowModel.md) _List model with one stable row per inspected series._ 
     * **class** [**QAccelPlot::LegendModel**](classQAccelPlot_1_1LegendModel.md) _List model of the legend entries of a list of series._ 
+* **class** **QSGTexture**    
+    * **class** [**QAccelPlot::Internal::RowUploadTexture**](classQAccelPlot_1_1Internal_1_1RowUploadTexture.md) _RGBA8888 texture that uploads only the rows of its image that changed._ 
 

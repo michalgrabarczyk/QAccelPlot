@@ -73,6 +73,7 @@ flowchart TB
 | property [**Axis**](classQAccelPlot_1_1Axis.md#function-axis) \* | [**aspectAxis**](classQAccelPlot_1_1Axis.md#property-aspectaxis-12)  <br>_Perpendicular axis of the same plot that this axis is locked to with_ `aspectRatio` _. Default:_`null` _, no lock._ |
 | property qreal | [**aspectRatio**](classQAccelPlot_1_1Axis.md#property-aspectratio-12)  <br>_Pixels per data unit on this axis divided by pixels per data unit on_ `aspectAxis` _. Default: 1._ |
 | property bool | [**autoRescale**](classQAccelPlot_1_1Axis.md#property-autorescale-12)  <br>_Whether the viewport follows the data range. Default:_ `false` _._ |
+| property [**AxisAutoScroll**](classQAccelPlot_1_1AxisAutoScroll.md) \* | [**autoScroll**](classQAccelPlot_1_1Axis.md#property-autoscroll-12)  <br>_Read-only constant: keeps a fixed span of the newest data in view, e.g._ `autoScroll.span: 20` _._ |
 | property QColor | [**baselineColor**](classQAccelPlot_1_1Axis.md#property-baselinecolor-12)  <br>_Color of the axis baseline. Default:_ `Colors.dark.axisLine` _._ |
 | property qreal | [**baselinePadding**](classQAccelPlot_1_1Axis.md#property-baselinepadding-12)  <br>_Pixels of padding between the plot area edge and the baseline. Default: 0._  |
 | property qreal | [**baselineWidth**](classQAccelPlot_1_1Axis.md#property-baselinewidth-12)  <br>_Width in pixels of the axis baseline. Default: 2._  |
@@ -108,7 +109,7 @@ flowchart TB
 | signal void | [**baselineWidthChanged**](classQAccelPlot_1_1Axis.md#signal-baselinewidthchanged)  <br>_Emitted when the baselineWidth property changes._  |
 | signal void | [**dataMaxChanged**](classQAccelPlot_1_1Axis.md#signal-datamaxchanged)  <br>_Emitted when the dataMax property changes._  |
 | signal void | [**dataMinChanged**](classQAccelPlot_1_1Axis.md#signal-dataminchanged)  <br>_Emitted when the dataMin property changes._  |
-| signal void | [**doubleClicked**](classQAccelPlot_1_1Axis.md#signal-doubleclicked) ([**PlotMouseEvent**](classQAccelPlot_1_1PlotMouseEvent.md) \* event) <br>_Emitted when the axis is double-clicked with the left button. Call_ `event->accept()` _to suppress built-in handling (rescale this axis to its data when it belongs to a_`PlotView` _)._ |
+| signal void | [**doubleClicked**](classQAccelPlot_1_1Axis.md#signal-doubleclicked) ([**PlotMouseEvent**](classQAccelPlot_1_1PlotMouseEvent.md) \* event) <br>_Emitted when the axis is double-clicked with the left button. Call_ `event->accept()` _to suppress built-in handling (rescale this axis to its data, or resume its_`autoScroll` _, when it belongs to a_`PlotView` _)._ |
 | signal void | [**hoverColorChanged**](classQAccelPlot_1_1Axis.md#signal-hovercolorchanged)  <br>_Emitted when the hoverColor property changes._  |
 | signal void | [**hoverEnabledChanged**](classQAccelPlot_1_1Axis.md#signal-hoverenabledchanged)  <br>_Emitted when the hoverEnabled property changes._  |
 | signal void | [**hoveredChanged**](classQAccelPlot_1_1Axis.md#signal-hoveredchanged)  <br>_Emitted when the hovered property changes._  |
@@ -134,6 +135,7 @@ flowchart TB
 |  [**Axis**](classQAccelPlot_1_1Axis.md#function-axis) \* | [**aspectAxis**](#function-aspectaxis-22) () const<br>_Returns the axis this axis is locked to, or_ `nullptr` _when it is not locked._ |
 |  qreal | [**aspectRatio**](#function-aspectratio-22) () const<br>_Returns pixels per data unit on this axis divided by pixels per data unit on_ `aspectAxis` _._ |
 |  bool | [**autoRescale**](#function-autorescale-22) () const<br>_Returns_ `true` _when the viewport follows the data range._ |
+|  [**AxisAutoScroll**](classQAccelPlot_1_1AxisAutoScroll.md) \* | [**autoScroll**](#function-autoscroll-22) () const<br>_Returns the settings for scrolling with the newest data._  |
 |  QColor | [**baselineColor**](#function-baselinecolor-22) () const<br>_Returns the axis baseline color._  |
 |  qreal | [**baselinePadding**](#function-baselinepadding-22) () const<br>_Returns the padding between the plot area edge and the baseline in pixels._  |
 |  qreal | [**baselineWidth**](#function-baselinewidth-22) () const<br>_Returns the axis baseline width in pixels._  |
@@ -159,7 +161,7 @@ flowchart TB
 |  Q\_INVOKABLE void | [**rescaleToData**](#function-rescaletodata) () <br>_Sets_ `viewportMin` _and_`viewportMax` _to the current_`dataMin` _/_`dataMax` _range._ |
 |  void | [**setAspectAxis**](#function-setaspectaxis) ([**Axis**](classQAccelPlot_1_1Axis.md#function-axis) \* axis) <br>_Locks this axis to the perpendicular_ _axis_ _;_`nullptr` _releases the lock._ |
 |  void | [**setAspectRatio**](#function-setaspectratio) (qreal ratio) <br>_Sets the aspect ratio to_ _ratio_ _; zero, negative, and non-finite values are rejected with a warning._ |
-|  void | [**setAutoRescale**](#function-setautorescale) (bool on) <br>_Sets whether the viewport follows the data range to_ _on_ _. Enabling it rescales to the current data range._ |
+|  void | [**setAutoRescale**](#function-setautorescale) (bool on) <br>_Sets whether the viewport follows the data range to_ _on_ _. Enabling it rescales to the current data range, unless_`autoScroll` _is in effect._ |
 |  void | [**setBaselineColor**](#function-setbaselinecolor) (const QColor & c) <br>_Sets the axis baseline color to_ _c_ _._ |
 |  void | [**setBaselinePadding**](#function-setbaselinepadding) (qreal padding) <br>_Sets the padding between the plot area edge and the baseline to_ _padding_ _pixels._ |
 |  void | [**setBaselineWidth**](#function-setbaselinewidth) (qreal width) <br>_Sets the axis baseline width to_ _width_ _pixels. Negative values are clamped to zero._ |
@@ -332,7 +334,26 @@ bool QAccelPlot::Axis::autoRescale;
 
 
 
-While `true`, every data update of a bound series sets the viewport as `rescaleToData()` does, replacing a viewport set by panning, zooming, or `viewportMin` / `viewportMax`. Each update scans the series' records unless their data ranges were passed with the data. The viewport is kept when the last series on the axis clears its data. 
+While `true`, every data update of a bound series sets the viewport as `rescaleToData()` does, replacing a viewport set by panning, zooming, or `viewportMin` / `viewportMax`. Each update scans the series' records unless their data ranges were passed with the data. The viewport is kept when the last series on the axis clears its data. Has no effect while `autoScroll.span` is set on a linear axis. 
+
+
+        
+
+<hr>
+
+
+
+
+### property autoScroll {#property-autoscroll-12}
+
+_Read-only constant: keeps a fixed span of the newest data in view, e.g._ `autoScroll.span: 20` _._
+```C++
+AxisAutoScroll* QAccelPlot::Axis::autoScroll;
+```
+
+
+
+Off by default. See `AxisAutoScroll`. 
 
 
         
@@ -779,7 +800,7 @@ void QAccelPlot::Axis::dataMinChanged;
 
 ### signal doubleClicked {#signal-doubleclicked}
 
-_Emitted when the axis is double-clicked with the left button. Call_ `event->accept()` _to suppress built-in handling (rescale this axis to its data when it belongs to a_`PlotView` _)._
+_Emitted when the axis is double-clicked with the left button. Call_ `event->accept()` _to suppress built-in handling (rescale this axis to its data, or resume its_`autoScroll` _, when it belongs to a_`PlotView` _)._
 ```C++
 void QAccelPlot::Axis::doubleClicked;
 ```
@@ -1044,6 +1065,21 @@ qreal QAccelPlot::Axis::aspectRatio () const
 _Returns_ `true` _when the viewport follows the data range._
 ```C++
 bool QAccelPlot::Axis::autoRescale () const
+```
+
+
+
+
+<hr>
+
+
+
+
+### function autoScroll {#function-autoscroll-22}
+
+_Returns the settings for scrolling with the newest data._ 
+```C++
+AxisAutoScroll * QAccelPlot::Axis::autoScroll () const
 ```
 
 
@@ -1458,7 +1494,7 @@ void QAccelPlot::Axis::setAspectRatio (
 
 ### function setAutoRescale {#function-setautorescale}
 
-_Sets whether the viewport follows the data range to_ _on_ _. Enabling it rescales to the current data range._
+_Sets whether the viewport follows the data range to_ _on_ _. Enabling it rescales to the current data range, unless_`autoScroll` _is in effect._
 ```C++
 void QAccelPlot::Axis::setAutoRescale (
     bool on

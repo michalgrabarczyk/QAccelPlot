@@ -24,7 +24,9 @@ QT_FORWARD_DECLARE_CLASS(QSGTexture)
 
 namespace QAccelPlot::Internal {
 
-void uploadDataTexture(std::unique_ptr<QSGTexture>& texture, QQuickWindow* window, const QImage& image);
+bool partialDataTextureUploads();
+
+void uploadDataTexture(std::unique_ptr<QSGTexture>& texture, QQuickWindow* window, const QImage& image, int firstRow, int rowCount);
 
 } // namespace QAccelPlot::Internal
 ```

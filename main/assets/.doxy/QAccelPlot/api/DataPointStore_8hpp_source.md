@@ -16,6 +16,8 @@
 
 #include "QAccelPlot/Range.hpp"
 #include "QAccelPlot/internal/NumberView.hpp"
+#include "QAccelPlot/series/internal/BlockRanges.hpp"
+#include "QAccelPlot/series/internal/SlidingBuffer.hpp"
 
 #include <QtGlobal>
 
@@ -46,10 +48,7 @@ public:
         std::optional<Range> viewport; 
     };
 
-    struct Ranges {
-        std::optional<Range> x; 
-        std::optional<Range> y; 
-    };
+    using Ranges = Internal::BlockRanges::Ranges;
 
     struct View {
         const double* doubles{nullptr}; 
@@ -68,6 +67,11 @@ public:
     [[nodiscard]] int columnCount() const noexcept;
     [[nodiscard]] int dataPointStride() const noexcept;
 
+    void setCapacity(int capacity);
+    [[nodiscard]] int capacity() const noexcept;
+    [[nodiscard]] int keptCount(int count) const noexcept;
+    [[nodiscard]] int droppedByAppending(int count) const noexcept;
+
     void setDouble(std::vector<double>&& coordinates, int count, std::vector<double>&& attributes = {});
     void assignDouble(const double* coordinates, int count);
     void setFloat(std::vector<float>&& coordinates, int count, std::vector<float>&& attributes = {});
@@ -76,7 +80,8 @@ public:
     void setCategories(std::vector<int>&& categories, std::vector<bool>&& uncategorized = {});
     void setCategory(int index, int category);
     void clearCategory(int index);
-    void append(const double* coordinates);
+    void append(const double* coordinates, int count = 1);
+    void appendFloats(const float* coordinates, int count);
     void replace(int index, const double* coordinates);
     void promoteToDouble();
     void clear();
@@ -110,12 +115,14 @@ public:
     void setDimensionState(Dimension dimension, const DimensionState& state);
     [[nodiscard]] const DimensionState& dimensionState(Dimension dimension) const noexcept;
 
-    [[nodiscard]] const std::vector<float>& renderData() const;
+    [[nodiscard]] const Internal::SlidingBuffer<float>& renderData() const;
     [[nodiscard]] int renderStride() const noexcept;
     [[nodiscard]] bool splitsAttributes() const noexcept;
     [[nodiscard]] int renderCount() const;
     [[nodiscard]] double renderOrigin(Dimension dimension) const;
     [[nodiscard]] std::uint64_t renderRevision() const noexcept;
+    [[nodiscard]] bool onlyAppendedSince(std::uint64_t revision) const noexcept;
+    [[nodiscard]] qint64 renderDroppedCount() const noexcept;
 
 private:
     struct Origin {
@@ -126,7 +133,7 @@ private:
     // Valid data points of the drawn or stored ones, kept only while some are invalid.
     struct Compacted {
         std::vector<double> doubles;
-        std::vector<float> floats;
+        Internal::SlidingBuffer<float> floats;
         std::vector<double> attributes;
         int count{0};
         bool active{false};
@@ -142,6 +149,16 @@ private:
     [[nodiscard]] bool renderDataWritableInPlace() const noexcept;
     [[nodiscard]] float renderCoordinate(int column, double value) const noexcept;
     void storeFloatCoordinates(std::vector<float>&& coordinates, std::vector<float>&& attributes);
+    // Drops the oldest count data points, leaving the derived data as it is.
+    void dropOldest(int count);
+    // Drops the data points beyond the capacity.
+    void dropExcess();
+    // Appends the newest of the coordinates to stored and drops the oldest data points to make room for them.
+    template <typename T, typename Stored> void appendCoordinates(const T* coordinates, int count, Internal::SlidingBuffer<Stored>& stored);
+    // Appends the coordinates to the stored doubles, and to the render data when it can grow in place.
+    template <typename T> void appendToDoubles(const T* coordinates, int count);
+    // Gives count appended data points NaN attributes and no category, when the stored ones have them.
+    void appendUnsetAttributes(int count);
     void dataPointsChanged();
     void invalidateRender();
     void ensureCompacted() const;
@@ -153,9 +170,12 @@ private:
     int count_{0};
     bool isDouble_{false};
     bool hasAttributes_{false};
-    std::vector<double> doubles_;    // columnCount() doubles per data point
-    std::vector<float> floats_;      // dataPointStride() floats per data point; the render data of float input
-    std::vector<double> attributes_; // attributeCount doubles per data point of double input
+    int capacity_{0};
+    // Data points dropped since all were last replaced. Together with an index, it numbers a data point for good.
+    qint64 droppedCount_{0};
+    Internal::SlidingBuffer<double> doubles_; // columnCount() doubles per data point
+    Internal::SlidingBuffer<float> floats_;   // dataPointStride() floats per data point; the render data of float input
+    std::vector<double> attributes_;          // attributeCount doubles per data point of double input
     std::vector<int> categories_;
     // Every int is a valid category, so data points without one are flagged here. Empty when none is.
     std::vector<bool> uncategorized_;
@@ -168,15 +188,24 @@ private:
     // Lazily derived from the members above, also by const readers.
     mutable Compacted compacted_;
 
+    // Ranges on the scales below, used once data points were dropped.
+    mutable Internal::BlockRanges blockRanges_;
+    mutable bool blockLogScaleX_{false};
+    mutable bool blockLogScaleY_{false};
+
     DimensionState x_;
     DimensionState y_;
     mutable Origin originX_;
     mutable Origin originY_;
     mutable bool renderLogScaleX_{false};
     mutable bool renderLogScaleY_{false};
-    mutable std::vector<float> renderData_;
+    mutable Internal::SlidingBuffer<float> renderData_;
     mutable bool renderValid_{false};
+    // The dropped count when the render data was last rebuilt.
+    qint64 renderFirstNumber_{0};
     std::uint64_t renderRevision_{0};
+    // Revision of the last change of the render data other than an append in place.
+    std::uint64_t rebuiltRevision_{0};
 };
 
 } // namespace QAccelPlot

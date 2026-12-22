@@ -2193,7 +2193,7 @@
 <td style="text-align: left;"><a href="./#property-selecting-12"><strong>selecting</strong></a>  <br><em>Read-only: true while a drag is selecting a block.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">property <a href="../classQAccelPlot_1_1HeatmapSeries/"><strong>HeatmapSeries</strong></a> *</td>
+<td style="text-align: right;">property HeatmapSeries *</td>
 <td style="text-align: left;"><a href="./#property-series-12"><strong>series</strong></a>  <br><em>Heatmap whose cells are selected. Changing it clears the selection.</em></td>
 </tr>
 <tr>
@@ -2237,7 +2237,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">signal void</td>
-<td style="text-align: left;"><a href="./#signal-selectionchanged"><strong>selectionChanged</strong></a>  <br><em>Emitted once per call or change of the series that changes the selected cells.</em></td>
+<td style="text-align: left;"><a href="./#signal-selectionchanged"><strong>selectionChanged</strong></a>  <br><em>Emitted once per call or change of the series that changes the selected cells or their rows and columns.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">signal void</td>
@@ -2331,7 +2331,7 @@
 <td style="text-align: left;"><a href="#function-selecting-22"><strong>selecting</strong></a> () const<br><em>Returns true while a drag is selecting a block.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="../classQAccelPlot_1_1HeatmapSeries/"><strong>HeatmapSeries</strong></a> *</td>
+<td style="text-align: right;">HeatmapSeries *</td>
 <td style="text-align: left;"><a href="#function-series-22"><strong>series</strong></a> () const<br><em>Returns the attached heatmap.</em></td>
 </tr>
 <tr>
@@ -2356,7 +2356,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-setseries"><strong>setSeries</strong></a> (<a href="../classQAccelPlot_1_1HeatmapSeries/"><strong>HeatmapSeries</strong></a> * series) <br><em>Attaches to</em> <em>series</em> <em>and clears the selection; null detaches.</em></td>
+<td style="text-align: left;"><a href="#function-setseries"><strong>setSeries</strong></a> (HeatmapSeries * series) <br><em>Attaches to</em> <em>series</em> <em>and clears the selection; null detaches.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
@@ -2394,7 +2394,7 @@
 <li>A drag with exactly <code>dragModifiers</code> held selects the block of cells between the pressed and the current cell, replacing the selection; with <code>toggleModifiers</code> also held it adds the block. The series draws the block while dragging, and the selection changes on release.</li>
 </ul>
 <p>Other tools on the same button and modifiers, such as a <code>SelectionTool</code> on Shift, compete for the gestures.</p>
-<p>The selection survives value updates that keep <code>columns</code> and <code>rows</code>, and changes of the grid edges and spacing. A change of the shape, <code>HeatmapSeries::clearData()</code>, a change of <code>series</code>, and the destruction of the series clear it. While any cell is selected, the series mixes <code>fillColor</code> over the selected cells and <code>unselectedFillColor</code> over the others, and draws <code>border</code> on the boundary of the selected region, inside the selected cells.</p>
+<p>The selection survives value updates that keep <code>columns</code> and <code>rows</code>, and changes of the grid edges and spacing. While the series appends rows or columns, a selected cell stays selected under its new row and column until it is dropped, and a drag keeps the cell it started on; dropping that cell cancels the drag. Appended cells are not selected. Values or <code>columns</code> that change the shape, <code>HeatmapSeries::clearData()</code>, a change of <code>series</code>, and the destruction of the series clear the selection. While any cell is selected, the series mixes <code>fillColor</code> over the selected cells and <code>unselectedFillColor</code> over the others, and draws <code>border</code> on the boundary of the selected region, inside the selected cells.</p>
 <p>**
 **</p>
 <p>Where cells are narrower on screen than the border width, the outline can miss an unselected cell between selected ones.</p>
@@ -2497,7 +2497,7 @@
 <hr>
 
 <h3 id="signal-selectionchanged">signal selectionChanged<a class="headerlink" href="#signal-selectionchanged" title="Permanent link">&para;</a></h3>
-<p><em>Emitted once per call or change of the series that changes the selected cells.</em> 
+<p><em>Emitted once per call or change of the series that changes the selected cells or their rows and columns.</em> 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">HeatmapCellSelection</span><span class="o">::</span><span class="n">selectionChanged</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>

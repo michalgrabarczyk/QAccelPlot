@@ -72,7 +72,7 @@ flowchart TB
 | property QColor | [**fillColor**](classQAccelPlot_1_1HeatmapCellSelection.md#property-fillcolor-12)  <br>_Color mixed over the selected cells. Default:_ `Colors.dark.selectionFill` _. Assign_`undefined` _to return to it._ |
 | property QVariantList | [**selectedCells**](classQAccelPlot_1_1HeatmapCellSelection.md#property-selectedcells-12)  <br>_Read-only: the selected cells as objects with_ `row` _and_`column` _fields, row by row._ |
 | property bool | [**selecting**](classQAccelPlot_1_1HeatmapCellSelection.md#property-selecting-12)  <br>_Read-only: true while a drag is selecting a block._  |
-| property [**HeatmapSeries**](classQAccelPlot_1_1HeatmapSeries.md) \* | [**series**](classQAccelPlot_1_1HeatmapCellSelection.md#property-series-12)  <br>_Heatmap whose cells are selected. Changing it clears the selection._  |
+| property HeatmapSeries \* | [**series**](classQAccelPlot_1_1HeatmapCellSelection.md#property-series-12)  <br>_Heatmap whose cells are selected. Changing it clears the selection._  |
 | property Qt::KeyboardModifiers | [**toggleModifiers**](classQAccelPlot_1_1HeatmapCellSelection.md#property-togglemodifiers-12)  <br>_Exact Qt::KeyboardModifiers that make a click toggle a cell. Default: Qt.ControlModifier._  |
 | property QColor | [**unselectedFillColor**](classQAccelPlot_1_1HeatmapCellSelection.md#property-unselectedfillcolor-12)  <br>_Color mixed over the unselected cells while any cell is selected. Default: transparent. Assign_ `undefined` _to return to it._ |
 
@@ -88,7 +88,7 @@ flowchart TB
 | signal void | [**enabledChanged**](classQAccelPlot_1_1HeatmapCellSelection.md#signal-enabledchanged)  <br>_Emitted when the enabled property changes._  |
 | signal void | [**fillColorChanged**](classQAccelPlot_1_1HeatmapCellSelection.md#signal-fillcolorchanged)  <br>_Emitted when the fillColor property changes._  |
 | signal void | [**selectingChanged**](classQAccelPlot_1_1HeatmapCellSelection.md#signal-selectingchanged)  <br>_Emitted when a drag starts or ends._  |
-| signal void | [**selectionChanged**](classQAccelPlot_1_1HeatmapCellSelection.md#signal-selectionchanged)  <br>_Emitted once per call or change of the series that changes the selected cells._  |
+| signal void | [**selectionChanged**](classQAccelPlot_1_1HeatmapCellSelection.md#signal-selectionchanged)  <br>_Emitted once per call or change of the series that changes the selected cells or their rows and columns._  |
 | signal void | [**seriesChanged**](classQAccelPlot_1_1HeatmapCellSelection.md#signal-serieschanged)  <br>_Emitted when the series property changes._  |
 | signal void | [**toggleModifiersChanged**](classQAccelPlot_1_1HeatmapCellSelection.md#signal-togglemodifierschanged)  <br>_Emitted when the toggleModifiers property changes._  |
 | signal void | [**unselectedFillColorChanged**](classQAccelPlot_1_1HeatmapCellSelection.md#signal-unselectedfillcolorchanged)  <br>_Emitted when the unselectedFillColor property changes._  |
@@ -117,13 +117,13 @@ flowchart TB
 |  Q\_INVOKABLE void | [**selectBlock**](#function-selectblock) (int row0, int column0, int row1, int column1) <br>_Adds the block of cells between two corner cells, inclusive, to the selection._  |
 |  QVariantList | [**selectedCells**](#function-selectedcells-22) () const<br>_Returns the selected cells as maps with_ `row` _and_`column` _, row by row._ |
 |  bool | [**selecting**](#function-selecting-22) () const<br>_Returns true while a drag is selecting a block._  |
-|  [**HeatmapSeries**](classQAccelPlot_1_1HeatmapSeries.md) \* | [**series**](#function-series-22) () const<br>_Returns the attached heatmap._  |
+|  HeatmapSeries \* | [**series**](#function-series-22) () const<br>_Returns the attached heatmap._  |
 |  void | [**setButton**](#function-setbutton) (Qt::MouseButton button) <br>_Sets the mouse button that clicks and drags and cancels a gesture in progress._  |
 |  void | [**setDragModifiers**](#function-setdragmodifiers) (Qt::KeyboardModifiers modifiers) <br>_Sets the exact modifiers that make a drag select a block of cells._  |
 |  void | [**setEnabled**](#function-setenabled) (bool enabled) <br>_Enables or disables gestures; disabling cancels a drag in progress._  |
 |  void | [**setFillColor**](#function-setfillcolor) (const QColor & color) <br>_Sets the color mixed over the selected cells to_ _color_ _; an invalid color restores the default._ |
 |  void | [**setMask**](#function-setmask) (std::vector&lt; std::uint8\_t &gt; mask) <br>_Replaces the selection with_ _mask_ _, one byte per cell, row by row, nonzero where selected._ |
-|  void | [**setSeries**](#function-setseries) ([**HeatmapSeries**](classQAccelPlot_1_1HeatmapSeries.md) \* series) <br>_Attaches to_ _series_ _and clears the selection; null detaches._ |
+|  void | [**setSeries**](#function-setseries) (HeatmapSeries \* series) <br>_Attaches to_ _series_ _and clears the selection; null detaches._ |
 |  void | [**setToggleModifiers**](#function-settogglemodifiers) (Qt::KeyboardModifiers modifiers) <br>_Sets the exact modifiers that make a click toggle a cell._  |
 |  void | [**setUnselectedFillColor**](#function-setunselectedfillcolor) (const QColor & color) <br>_Sets the color mixed over the unselected cells to_ _color_ _; an invalid color restores the default._ |
 |  Qt::KeyboardModifiers | [**toggleModifiers**](#function-togglemodifiers-22) () const<br>_Returns the modifiers that make a click toggle a cell._  |
@@ -187,7 +187,7 @@ Gestures on the series' plot change the selection, each with one `selectionChang
 Other tools on the same button and modifiers, such as a `SelectionTool` on Shift, compete for the gestures.
 
 
-The selection survives value updates that keep `columns` and `rows`, and changes of the grid edges and spacing. A change of the shape, `HeatmapSeries::clearData()`, a change of `series`, and the destruction of the series clear it. While any cell is selected, the series mixes `fillColor` over the selected cells and `unselectedFillColor` over the others, and draws `border` on the boundary of the selected region, inside the selected cells.
+The selection survives value updates that keep `columns` and `rows`, and changes of the grid edges and spacing. While the series appends rows or columns, a selected cell stays selected under its new row and column until it is dropped, and a drag keeps the cell it started on; dropping that cell cancels the drag. Appended cells are not selected. Values or `columns` that change the shape, `HeatmapSeries::clearData()`, a change of `series`, and the destruction of the series clear the selection. While any cell is selected, the series mixes `fillColor` over the selected cells and `unselectedFillColor` over the others, and draws `border` on the boundary of the selected region, inside the selected cells.
 
 
 
@@ -455,7 +455,7 @@ void QAccelPlot::HeatmapCellSelection::selectingChanged;
 
 ### signal selectionChanged {#signal-selectionchanged}
 
-_Emitted once per call or change of the series that changes the selected cells._ 
+_Emitted once per call or change of the series that changes the selected cells or their rows and columns._ 
 ```C++
 void QAccelPlot::HeatmapCellSelection::selectionChanged;
 ```

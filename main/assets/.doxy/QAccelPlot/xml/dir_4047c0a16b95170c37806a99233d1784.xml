@@ -4,6 +4,7 @@
     <compoundname>QAccelPlot/src/QAccelPlot/axis</compoundname>
     <innerdir refid="dir_3acc16ec162842b49991cd4d9cea8fc4">QAccelPlot/src/QAccelPlot/axis/internal</innerdir>
     <innerfile refid="Axis_8hpp">Axis.hpp</innerfile>
+    <innerfile refid="AxisAutoScroll_8hpp">AxisAutoScroll.hpp</innerfile>
     <innerfile refid="AxisLabel_8hpp">AxisLabel.hpp</innerfile>
     <innerfile refid="AxisLimits_8hpp">AxisLimits.hpp</innerfile>
     <innerfile refid="AxisMapping_8hpp">AxisMapping.hpp</innerfile>

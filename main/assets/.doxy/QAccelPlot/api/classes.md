@@ -10,6 +10,8 @@
 * [**AutoSpacing**](structQAccelPlot_1_1CandlestickSeries_1_1AutoSpacing.md)
 * [**Axis**](classQAccelPlot_1_1Axis.md)
 ([**QAccelPlot**](namespaceQAccelPlot.md))
+* [**AxisAutoScroll**](classQAccelPlot_1_1AxisAutoScroll.md)
+([**QAccelPlot**](namespaceQAccelPlot.md))
 * [**AxisLabel**](classQAccelPlot_1_1AxisLabel.md)
 ([**QAccelPlot**](namespaceQAccelPlot.md))
 * [**AxisLabelLayoutParams**](structQAccelPlot_1_1Internal_1_1AxisLabelLayoutParams.md)
@@ -53,6 +55,8 @@
 * [**BarSeries**](classQAccelPlot_1_1BarSeries.md)
 ([**QAccelPlot**](namespaceQAccelPlot.md))
 * [**Block**](structQAccelPlot_1_1Internal_1_1SourceInspection_1_1Block.md)
+* [**BlockRanges**](classQAccelPlot_1_1Internal_1_1BlockRanges.md)
+([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * [**Border**](classQAccelPlot_1_1Border.md)
 ([**QAccelPlot**](namespaceQAccelPlot.md))
 
@@ -129,6 +133,8 @@
 ([**QAccelPlot**](namespaceQAccelPlot.md))
 * [**DataTextureMaterial**](classQAccelPlot_1_1DataTextureMaterial.md)
 ([**QAccelPlot**](namespaceQAccelPlot.md))
+* [**DataTextureStream**](structQAccelPlot_1_1Internal_1_1DataTextureStream.md)
+([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * [**DataTextureUploadTotals**](structQAccelPlot_1_1Internal_1_1DataTextureUploadTotals.md)
 ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * [**DataTransition**](classQAccelPlot_1_1DataTransition.md)
@@ -145,6 +151,7 @@
 
 ## e
 
+* [**EdgeRole**](structQAccelPlot_1_1HeatmapSeries_1_1EdgeRole.md)
 * [**Edges**](structQAccelPlot_1_1HeatmapSeries_1_1Edges.md)
 * [**EffectiveLimits**](classQAccelPlot_1_1Internal_1_1EffectiveLimits.md)
 ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
@@ -200,6 +207,7 @@
 * [**GridLineCollectionParams**](structQAccelPlot_1_1GridNode_1_1GridLineCollectionParams.md)
 * [**GridNode**](classQAccelPlot_1_1GridNode.md)
 ([**QAccelPlot**](namespaceQAccelPlot.md))
+* [**GridState**](structQAccelPlot_1_1HeatmapSeries_1_1GridState.md)
 * [**GrowRange**](structQAccelPlot_1_1Internal_1_1GrowRange.md)
 ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * [**GrowTransition**](classQAccelPlot_1_1GrowTransition.md)
@@ -208,12 +216,16 @@
 
 ## h
 
+* [**HeatmapCells**](classQAccelPlot_1_1Internal_1_1HeatmapCells.md)
+([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * [**HeatmapCellSelection**](classQAccelPlot_1_1HeatmapCellSelection.md)
 ([**QAccelPlot**](namespaceQAccelPlot.md))
 * [**HeatmapGridDimension**](structQAccelPlot_1_1Internal_1_1HeatmapGridDimension.md)
 ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * [**HeatmapMaterial**](classQAccelPlot_1_1HeatmapMaterial.md)
 ([**QAccelPlot**](namespaceQAccelPlot.md))
+* [**HeatmapScroll**](structQAccelPlot_1_1Internal_1_1HeatmapScroll.md)
+([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * [**HeatmapSeries**](classQAccelPlot_1_1HeatmapSeries.md)
 ([**QAccelPlot**](namespaceQAccelPlot.md))
 * [**HeatmapShaderMapping**](structQAccelPlot_1_1Internal_1_1HeatmapShaderMapping.md)
@@ -403,8 +415,8 @@
 ([**QAccelPlot**](namespaceQAccelPlot.md))
 * [**RangeAccumulator**](classQAccelPlot_1_1RangeAccumulator.md)
 ([**QAccelPlot**](namespaceQAccelPlot.md))
-* [**Ranges**](structQAccelPlot_1_1DataPointStore_1_1Ranges.md)
-([**QAccelPlot::DataPointStore**](classQAccelPlot_1_1DataPointStore.md))
+* [**Ranges**](structQAccelPlot_1_1Internal_1_1BlockRanges_1_1Ranges.md)
+([**QAccelPlot::Internal::BlockRanges**](classQAccelPlot_1_1Internal_1_1BlockRanges.md))
 * [**RecordFrame**](structQAccelPlot_1_1Internal_1_1RecordFrame.md)
 ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * [**RecordHitIndex**](classQAccelPlot_1_1Internal_1_1RecordHitIndex.md)
@@ -425,6 +437,9 @@
 ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * [**Resolved**](structQAccelPlot_1_1Internal_1_1OpacityTimeline_1_1Resolved.md)
 * [**Row**](structQAccelPlot_1_1LegendModel_1_1Row.md)
+* [**Rows**](structQAccelPlot_1_1Internal_1_1RowUploadTexture_1_1Rows.md)
+* [**RowUploadTexture**](classQAccelPlot_1_1Internal_1_1RowUploadTexture.md)
+([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * [**Run**](classQAccelPlot_1_1DataTransition_1_1Run.md)
 ([**QAccelPlot::DataTransition**](classQAccelPlot_1_1DataTransition.md))
 
@@ -447,6 +462,8 @@
 ([**QAccelPlot**](namespaceQAccelPlot.md))
 * [**SeriesMarker**](classQAccelPlot_1_1SeriesMarker.md)
 ([**QAccelPlot**](namespaceQAccelPlot.md))
+* [**SlidingBuffer**](classQAccelPlot_1_1Internal_1_1SlidingBuffer.md)
+([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * [**SlotColors**](structQAccelPlot_1_1Internal_1_1CategoryColorTexture_1_1SlotColors.md)
 ([**QAccelPlot::Internal::CategoryColorTexture**](classQAccelPlot_1_1Internal_1_1CategoryColorTexture.md))
 * [**SolidLine**](classQAccelPlot_1_1SolidLine.md)
@@ -503,6 +520,7 @@
 ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * [**UnitTickLabelFormatter**](classQAccelPlot_1_1UnitTickLabelFormatter.md)
 ([**QAccelPlot**](namespaceQAccelPlot.md))
+* [**UploadedStrips**](structQAccelPlot_1_1HeatmapSeries_1_1UploadedStrips.md)
 
 
 ## v

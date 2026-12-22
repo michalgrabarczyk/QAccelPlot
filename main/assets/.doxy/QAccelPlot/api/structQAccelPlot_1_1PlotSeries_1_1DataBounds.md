@@ -96,7 +96,7 @@ _Ranges of a data update that the caller already knows._ [More...](#detailed-des
 ## Detailed Description
 
 
-Passed with the data, they are reported to the axes in place of a scan over the records. A dimension whose min and max are not finite or not ordered reports no range. 
+Passed with the data, they are reported to the axes in place of a scan over the records. A dimension whose min and max are not finite or not ordered reports no range. A series with a `capacity` discards them once it drops a part of the data. 
 
 
     

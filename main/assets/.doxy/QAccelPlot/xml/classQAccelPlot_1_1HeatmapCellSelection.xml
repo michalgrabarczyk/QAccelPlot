@@ -43,7 +43,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="187" column="5" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="187" bodyend="187"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="192" column="5" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="192" bodyend="192"/>
       </memberdef>
       <memberdef kind="typedef" id="classQAccelPlot_1_1HeatmapCellSelection_1a8af1de74430950d71631ebaa35863594" prot="private" static="no">
         <type>std::pair&lt; int, int &gt;</type>
@@ -57,12 +57,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="188" column="5" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="188" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="193" column="5" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="193" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="property">
       <memberdef kind="property" id="classQAccelPlot_1_1HeatmapCellSelection_1aaa851353882f6550aca7757a0b07dd7f" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
-        <type><ref refid="classQAccelPlot_1_1HeatmapSeries" kindref="compound">HeatmapSeries</ref> *</type>
+        <type>HeatmapSeries *</type>
         <definition>HeatmapSeries* QAccelPlot::HeatmapCellSelection::series</definition>
         <argsstring></argsstring>
         <name>series</name>
@@ -76,7 +76,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="73" column="5" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="73" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="76" column="5" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="76" bodyend="-1"/>
       </memberdef>
       <memberdef kind="property" id="classQAccelPlot_1_1HeatmapCellSelection_1acf7e85119ba19ac24d92ca2d8554d35b" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type>bool</type>
@@ -93,7 +93,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="75" column="5" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="75" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="78" column="5" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="78" bodyend="-1"/>
       </memberdef>
       <memberdef kind="property" id="classQAccelPlot_1_1HeatmapCellSelection_1a761d9a41786ff158062b5475c179d5ff" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type>Qt::MouseButton</type>
@@ -110,7 +110,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="77" column="5" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="77" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="80" column="5" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="80" bodyend="-1"/>
       </memberdef>
       <memberdef kind="property" id="classQAccelPlot_1_1HeatmapCellSelection_1a61d048089396ea31cc18e4273c74c146" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type>Qt::KeyboardModifiers</type>
@@ -127,7 +127,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="79" column="5" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="79" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="82" column="5" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="82" bodyend="-1"/>
       </memberdef>
       <memberdef kind="property" id="classQAccelPlot_1_1HeatmapCellSelection_1ac01702c7d4e2d54f37bc5467034721b2" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type>Qt::KeyboardModifiers</type>
@@ -144,7 +144,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="81" column="5" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="81" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="84" column="5" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="84" bodyend="-1"/>
       </memberdef>
       <memberdef kind="property" id="classQAccelPlot_1_1HeatmapCellSelection_1ac8098bdc436e76a6fcee88e3223270bc" prot="public" static="no" readable="yes" writable="no" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type>bool</type>
@@ -160,7 +160,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="83" column="5" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="83" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="86" column="5" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="86" bodyend="-1"/>
       </memberdef>
       <memberdef kind="property" id="classQAccelPlot_1_1HeatmapCellSelection_1a683ad4c2a2676ea2bef4d37b127e54ab" prot="public" static="no" readable="yes" writable="no" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type>int</type>
@@ -176,7 +176,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="85" column="5" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="85" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="88" column="5" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="88" bodyend="-1"/>
       </memberdef>
       <memberdef kind="property" id="classQAccelPlot_1_1HeatmapCellSelection_1ae94f5567dcb3599ea9295fc33ed2567f" prot="public" static="no" readable="yes" writable="no" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type>QVariantList</type>
@@ -192,7 +192,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="87" column="5" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="87" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="90" column="5" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="90" bodyend="-1"/>
       </memberdef>
       <memberdef kind="property" id="classQAccelPlot_1_1HeatmapCellSelection_1a44c2b9e1e40cbde27aedc492a38f93d2" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type>QColor</type>
@@ -209,7 +209,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="89" column="5" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="89" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="92" column="5" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="92" bodyend="-1"/>
       </memberdef>
       <memberdef kind="property" id="classQAccelPlot_1_1HeatmapCellSelection_1a942a3edd2ee0bb2fa47e73f1994cc7d0" prot="public" static="no" readable="yes" writable="no" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type><ref refid="classQAccelPlot_1_1Border" kindref="compound">Border</ref> *</type>
@@ -225,7 +225,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="91" column="5" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="91" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="94" column="5" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="94" bodyend="-1"/>
       </memberdef>
       <memberdef kind="property" id="classQAccelPlot_1_1HeatmapCellSelection_1af26862ac7089e059dace8088377c8f39" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type>QColor</type>
@@ -242,12 +242,31 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="93" column="5" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="93" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="96" column="5" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="96" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="classQAccelPlot_1_1HeatmapCellSelection_1a27b0fd09fecb415bc0a4bc5630665ab5" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>class</type>
+        <definition>friend class HeatmapSeries</definition>
+        <argsstring></argsstring>
+        <name>HeatmapSeries</name>
+        <qualifiedname>QAccelPlot::HeatmapCellSelection::HeatmapSeries</qualifiedname>
+        <param>
+          <type>HeatmapSeries</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="189" column="18" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="189" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
       <memberdef kind="variable" id="classQAccelPlot_1_1HeatmapCellSelection_1a7dec251a9c097c9eac5df89ffcd53f82" prot="private" static="no" mutable="no">
-        <type>QPointer&lt; <ref refid="classQAccelPlot_1_1HeatmapSeries" kindref="compound">HeatmapSeries</ref> &gt;</type>
+        <type>QPointer&lt; HeatmapSeries &gt;</type>
         <definition>QPointer&lt;HeatmapSeries&gt; QAccelPlot::HeatmapCellSelection::series_</definition>
         <argsstring></argsstring>
         <name>series_</name>
@@ -258,7 +277,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="219" column="14" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="219" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="235" column="14" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="235" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1HeatmapCellSelection_1a537e4ace9429e7fdc8fb6ab84aa8d5f1" prot="private" static="no" mutable="no">
         <type>std::vector&lt; std::uint8_t &gt;</type>
@@ -272,7 +291,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="221" column="17" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="221" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="237" column="17" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="237" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1HeatmapCellSelection_1a85b3c6deaf4f5e78c4bebcce5b89c7c3" prot="private" static="no" mutable="no">
         <type>int</type>
@@ -287,7 +306,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="222" column="9" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="222" bodyend="222"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="238" column="9" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="238" bodyend="238"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1HeatmapCellSelection_1a964c5c7a0a690a071b63777849c362bd" prot="private" static="no" mutable="no">
         <type><ref refid="classQAccelPlot_1_1Internal_1_1ResettableValue" kindref="compound">Internal::ResettableValue</ref>&lt; QColor &gt;</type>
@@ -301,7 +320,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="223" column="31" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="223" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="239" column="31" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="239" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1HeatmapCellSelection_1acb1c3cd884be69cc3be2be52741a4da3" prot="private" static="no" mutable="no">
         <type><ref refid="classQAccelPlot_1_1Internal_1_1ResettableValue" kindref="compound">Internal::ResettableValue</ref>&lt; QColor &gt;</type>
@@ -316,7 +335,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="224" column="31" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="224" bodyend="224"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="240" column="31" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="240" bodyend="240"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1HeatmapCellSelection_1a1172252bee2020be8319db574a358a4e" prot="private" static="no" mutable="no">
         <type><ref refid="classQAccelPlot_1_1Border" kindref="compound">Border</ref> *</type>
@@ -331,7 +350,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="225" column="12" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="225" bodyend="225"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="241" column="12" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="241" bodyend="241"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1HeatmapCellSelection_1a230dd1cd5b39bcd2379e41b6071f7ccd" prot="private" static="no" mutable="no">
         <type>QPointer&lt; <ref refid="classQAccelPlot_1_1PlotView" kindref="compound">PlotView</ref> &gt;</type>
@@ -345,7 +364,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="226" column="14" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="226" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="242" column="14" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="242" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1HeatmapCellSelection_1afbb1a77e0e711eea71e5000e793ff9e3" prot="private" static="no" mutable="no">
         <type>bool</type>
@@ -360,7 +379,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="227" column="10" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="227" bodyend="227"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="243" column="10" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="243" bodyend="243"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1HeatmapCellSelection_1afcdada9efe4c2c4f874153b0bd987a99" prot="private" static="no" mutable="no">
         <type>Qt::MouseButton</type>
@@ -375,7 +394,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="228" column="21" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="228" bodyend="228"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="244" column="21" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="244" bodyend="244"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1HeatmapCellSelection_1a4c8b13f58ca34a5ce5f18cb1f9c60ad0" prot="private" static="no" mutable="no">
         <type>Qt::KeyboardModifiers</type>
@@ -390,7 +409,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="229" column="27" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="229" bodyend="229"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="245" column="27" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="245" bodyend="245"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1HeatmapCellSelection_1a279a3e247898a81f4ffa973474fa4505" prot="private" static="no" mutable="no">
         <type>Qt::KeyboardModifiers</type>
@@ -405,7 +424,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="230" column="27" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="230" bodyend="230"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="246" column="27" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="246" bodyend="246"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1HeatmapCellSelection_1ab60211830cd2c49d171064d38e857bc3" prot="private" static="no" mutable="no">
         <type>Gesture</type>
@@ -420,7 +439,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="231" column="13" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="231" bodyend="231"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="247" column="13" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="247" bodyend="247"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1HeatmapCellSelection_1ab1af99cdb8551d1892bc258630e7121d" prot="private" static="no" mutable="no">
         <type>QPointF</type>
@@ -434,7 +453,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="232" column="13" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="232" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="248" column="13" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="248" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1HeatmapCellSelection_1aaca0deb794e30518bf9bde42b18f284c" prot="private" static="no" mutable="no">
         <type>Cell</type>
@@ -448,7 +467,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="234" column="10" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="234" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="250" column="10" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="250" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1HeatmapCellSelection_1a44e514d48b77118ccc421cb4c712d059" prot="private" static="no" mutable="no">
         <type>Cell</type>
@@ -462,7 +481,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="235" column="10" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="235" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="251" column="10" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="251" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1HeatmapCellSelection_1af49addeac4fb824f73dd06c0b1e816d7" prot="private" static="no" mutable="no">
         <type>bool</type>
@@ -477,7 +496,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="236" column="10" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="236" bodyend="236"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="252" column="10" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="252" bodyend="252"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1HeatmapCellSelection_1a26fe3478b69fd29d5e9c3feec81d012b" prot="private" static="no" mutable="no">
         <type>std::vector&lt; std::uint8_t &gt;</type>
@@ -491,7 +510,37 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="237" column="17" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="237" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="253" column="17" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="253" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1HeatmapCellSelection_1a4c764241c6431ba56645bf484d9323aa" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool QAccelPlot::HeatmapCellSelection::selectionChangePending_</definition>
+        <argsstring></argsstring>
+        <name>selectionChangePending_</name>
+        <qualifiedname>QAccelPlot::HeatmapCellSelection::selectionChangePending_</qualifiedname>
+        <initializer>{false}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="255" column="10" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="255" bodyend="255"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1HeatmapCellSelection_1a853218963eb12664b6a2016a4ce13713" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool QAccelPlot::HeatmapCellSelection::selectingChangePending_</definition>
+        <argsstring></argsstring>
+        <name>selectingChangePending_</name>
+        <qualifiedname>QAccelPlot::HeatmapCellSelection::selectingChangePending_</qualifiedname>
+        <initializer>{false}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="256" column="10" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="256" bodyend="256"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -513,7 +562,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="97" column="14"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="100" column="14"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1HeatmapCellSelection_1a426c39ef9fe3df80b8d940a172e9f220" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -528,10 +577,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="99" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="102" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1HeatmapCellSelection_1aa948a25c3d6bbb949b02757665c6a201" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classQAccelPlot_1_1HeatmapSeries" kindref="compound">HeatmapSeries</ref> *</type>
+        <type>HeatmapSeries *</type>
         <definition>HeatmapSeries * QAccelPlot::HeatmapCellSelection::series</definition>
         <argsstring>() const</argsstring>
         <name>series</name>
@@ -543,7 +592,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="102" column="19"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="105" column="19"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1HeatmapCellSelection_1af5d8af0554181bb78adb5b579c55604d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -552,7 +601,7 @@
         <name>setSeries</name>
         <qualifiedname>QAccelPlot::HeatmapCellSelection::setSeries</qualifiedname>
         <param>
-          <type><ref refid="classQAccelPlot_1_1HeatmapSeries" kindref="compound">HeatmapSeries</ref> *</type>
+          <type>HeatmapSeries *</type>
           <declname>series</declname>
         </param>
         <briefdescription>
@@ -563,7 +612,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="106" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="109" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1HeatmapCellSelection_1a03f3a211638173c8346d58c05314d1d4" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -578,7 +627,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="108" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="111" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1HeatmapCellSelection_1a0527b7969f6cd5d15e4e773aeac71eb4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -597,7 +646,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="110" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="113" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1HeatmapCellSelection_1a45c9d85f49dc10454b6edfb1a66fc826" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>Qt::MouseButton</type>
@@ -612,7 +661,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="112" column="21"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="115" column="21"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1HeatmapCellSelection_1ae42c38857ceac4ce5b24810048e70a8d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -631,7 +680,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="114" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="117" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1HeatmapCellSelection_1a5d72f3913fa43f8a125f3d8a74fdb958" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>Qt::KeyboardModifiers</type>
@@ -646,7 +695,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="116" column="27"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="119" column="27"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1HeatmapCellSelection_1a7404d1142ca2d3c4339c3b3cb88692da" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -665,7 +714,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="118" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="121" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1HeatmapCellSelection_1ab764a83f1d573b65d5715aed7d300d2c" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>Qt::KeyboardModifiers</type>
@@ -680,7 +729,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="120" column="27"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="123" column="27"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1HeatmapCellSelection_1a7a19acfeb20f1aa4f16c2f841c5b6de5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -699,7 +748,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="122" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="125" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1HeatmapCellSelection_1a520da20c2eddfba535bcc729f2c2a51a" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -714,7 +763,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="124" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="127" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1HeatmapCellSelection_1a5f1a65a6516e7835de4c56d098991927" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>int</type>
@@ -729,7 +778,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="126" column="9"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="129" column="9"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1HeatmapCellSelection_1a5ba97a0b31c9d2d549f121644bfa7a2e" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>QVariantList</type>
@@ -744,7 +793,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="128" column="18"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="131" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1HeatmapCellSelection_1aeb80ed7ff8b8c1d940c6b61b18fd09b3" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>QColor</type>
@@ -759,7 +808,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="130" column="12"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="133" column="12"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1HeatmapCellSelection_1a5760740205d578839e992e76603bb2de" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -778,7 +827,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="132" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="135" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1HeatmapCellSelection_1a31232ebda14c44d08a54bee5c73dda1e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -793,7 +842,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="134" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="137" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1HeatmapCellSelection_1aba0536bd419e864769fd3fcea80d73e7" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classQAccelPlot_1_1Border" kindref="compound">Border</ref> *</type>
@@ -808,7 +857,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="136" column="12"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="139" column="12"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1HeatmapCellSelection_1aa8ba89a4c93982d102cc32c08b91f4c5" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>QColor</type>
@@ -823,7 +872,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="138" column="12"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="141" column="12"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1HeatmapCellSelection_1ae0e0021df44b091b663248aaa2a2ac3a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -842,7 +891,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="140" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="143" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1HeatmapCellSelection_1ae31dd1fed23631f88383a0c39d947144" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -857,7 +906,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="142" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="145" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1HeatmapCellSelection_1aa3424a96d0c58927b517a0e361bb334f" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>const std::vector&lt; std::uint8_t &gt; &amp;</type>
@@ -872,7 +921,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="145" column="23"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="148" column="23"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1HeatmapCellSelection_1ae834130f1c71235a4b0e8b8f3c9d8e0c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -892,7 +941,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="150" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="153" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1HeatmapCellSelection_1a6af665a38c2dd90f21eae742a9f6e3b2" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>Q_INVOKABLE bool</type>
@@ -915,7 +964,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="153" column="22"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="156" column="22"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1HeatmapCellSelection_1a2c2d4504221245bbf000692451cd6f11" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>Q_INVOKABLE void</type>
@@ -938,7 +987,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="155" column="22"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="158" column="22"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1HeatmapCellSelection_1a1b3691a9afde0ab629e9b9d52771d195" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>Q_INVOKABLE void</type>
@@ -961,7 +1010,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="157" column="22"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="160" column="22"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1HeatmapCellSelection_1a6a73220d1ab25a94e5247c80726437a3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>Q_INVOKABLE void</type>
@@ -993,7 +1042,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="161" column="22"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="164" column="22"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1HeatmapCellSelection_1ad86c6ade560d1d593da52e3e7d706ac3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>Q_INVOKABLE void</type>
@@ -1008,7 +1057,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="163" column="22"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="166" column="22"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="signal">
@@ -1025,7 +1074,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="167" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="170" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1HeatmapCellSelection_1a8754a1b4519988011fb8530f93dc4579" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1034,13 +1083,13 @@
         <name>selectionChanged</name>
         <qualifiedname>QAccelPlot::HeatmapCellSelection::selectionChanged</qualifiedname>
         <briefdescription>
-<para>Emitted once per call or change of the series that changes the selected cells. </para>
+<para>Emitted once per call or change of the series that changes the selected cells or their rows and columns. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="169" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="172" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1HeatmapCellSelection_1ad56e6fe4db2561e9add9a197449b3847" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1055,7 +1104,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="171" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="174" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1HeatmapCellSelection_1a51a26e41da6c7279095d104000023485" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1070,7 +1119,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="173" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="176" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1HeatmapCellSelection_1a95e028164383a45f2c66917d300e9b8f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1085,7 +1134,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="175" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="178" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1HeatmapCellSelection_1ae3bc894accff8cc672cb36d7914ff75a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1100,7 +1149,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="177" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="180" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1HeatmapCellSelection_1ae0953e5171abe6707c4cbd5c1dd72626" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1115,7 +1164,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="179" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="182" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1HeatmapCellSelection_1a4de95c34409f0333a05546361a6a58dd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1130,7 +1179,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="181" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="184" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1HeatmapCellSelection_1a3599f36190b78e404661eb8e8207857d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1145,7 +1194,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="183" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="186" column="10"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -1161,7 +1210,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="190" column="9"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="195" column="9"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1HeatmapCellSelection_1a8e3f54606f8c66ad75047ff72026213b" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>int</type>
@@ -1175,7 +1224,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="191" column="9"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="196" column="9"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1HeatmapCellSelection_1a9e803ff4747bc989cedd411c0b12e5de" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::size_t</type>
@@ -1189,7 +1238,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="193" column="17"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="198" column="17"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1HeatmapCellSelection_1a711fe8ed23e00a0237464fcd43b95ec1" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>int</type>
@@ -1211,7 +1260,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="194" column="9"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="199" column="9"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1HeatmapCellSelection_1a099acd6d00eefa519612c2751c1786fb" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -1233,7 +1282,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="196" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="201" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1HeatmapCellSelection_1a8b746ba8d0511cbec00fe2c7f835a62f" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1247,7 +1296,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="198" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="203" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1HeatmapCellSelection_1ac72f2503b113a6b22715c8d91e279720" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1261,21 +1310,61 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="199" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="204" column="10"/>
       </memberdef>
-      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapCellSelection_1a3b3c0e1d0f6b2c894554865373c936be" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapCellSelection_1a6692b01d5c6d21dd6b27145382cb2a79" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
-        <definition>void QAccelPlot::HeatmapCellSelection::onShapeChanged</definition>
-        <argsstring>()</argsstring>
-        <name>onShapeChanged</name>
-        <qualifiedname>QAccelPlot::HeatmapCellSelection::onShapeChanged</qualifiedname>
+        <definition>void QAccelPlot::HeatmapCellSelection::followCells</definition>
+        <argsstring>(const Cell &amp;firstKept, int previousRows, int previousColumns)</argsstring>
+        <name>followCells</name>
+        <qualifiedname>QAccelPlot::HeatmapCellSelection::followCells</qualifiedname>
+        <param>
+          <type>const Cell &amp;</type>
+          <declname>firstKept</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>previousRows</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>previousColumns</declname>
+        </param>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="201" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="210" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapCellSelection_1aa75ca3d8e994ecad38d6b95ff762c32d" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapCellSelection::discardCells</definition>
+        <argsstring>()</argsstring>
+        <name>discardCells</name>
+        <qualifiedname>QAccelPlot::HeatmapCellSelection::discardCells</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="212" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapCellSelection_1a4bb37bb87253b774e950a99109ef88e7" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapCellSelection::emitPendingChanges</definition>
+        <argsstring>()</argsstring>
+        <name>emitPendingChanges</name>
+        <qualifiedname>QAccelPlot::HeatmapCellSelection::emitPendingChanges</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="213" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1HeatmapCellSelection_1af3db235ed382e4bda3da54d390f755dd" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1289,7 +1378,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="203" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="215" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1HeatmapCellSelection_1aac3d206a5ebd921ca34a4a2919be6e57" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1303,7 +1392,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="205" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="217" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1HeatmapCellSelection_1af39811cbd0456e80c22dccdb06330c52" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1317,7 +1406,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="207" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="219" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1HeatmapCellSelection_1ae1cd8673a6527e537f65bd7b8c9fb123" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1335,7 +1424,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="208" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="220" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1HeatmapCellSelection_1a3c6cedd2be7912878e0ba43e9d408759" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1353,7 +1442,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="209" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="221" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1HeatmapCellSelection_1a582b8048567118745d5fb7e50549aa7d" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1371,7 +1460,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="210" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="222" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1HeatmapCellSelection_1abaf084f5df44c05ecb91eb7a7d2e7a8a" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1389,7 +1478,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="211" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="223" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1HeatmapCellSelection_1a83cbee89e083f634a0586ecfb927625d" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1407,7 +1496,35 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="213" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="225" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapCellSelection_1a0723359e79596b1bcd44de6cecadfb36" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapCellSelection::updatePreview</definition>
+        <argsstring>()</argsstring>
+        <name>updatePreview</name>
+        <qualifiedname>QAccelPlot::HeatmapCellSelection::updatePreview</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="227" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapCellSelection_1af620dab1843819ff93adf444becc9f2f" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool QAccelPlot::HeatmapCellSelection::endGesture</definition>
+        <argsstring>()</argsstring>
+        <name>endGesture</name>
+        <qualifiedname>QAccelPlot::HeatmapCellSelection::endGesture</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="229" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1HeatmapCellSelection_1ad3f2a194226f27572569c4ca9c997131" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1421,7 +1538,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="215" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="231" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1HeatmapCellSelection_1aeead52cee32dd4d5673fc0d11e8e3437" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::optional&lt; Cell &gt;</type>
@@ -1443,7 +1560,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="217" column="19"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="233" column="19"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -1464,7 +1581,7 @@
 </listitem></itemizedlist>
 </para>
 <para>Other tools on the same button and modifiers, such as a <computeroutput><ref refid="classQAccelPlot_1_1SelectionTool" kindref="compound">SelectionTool</ref></computeroutput> on Shift, compete for the gestures.</para>
-<para>The selection survives value updates that keep <computeroutput>columns</computeroutput> and <computeroutput>rows</computeroutput>, and changes of the grid edges and spacing. A change of the shape, <computeroutput><ref refid="classQAccelPlot_1_1HeatmapSeries_1a1ee2abfc5e2f35f9bacde19e7952a7cd" kindref="member">HeatmapSeries::clearData()</ref></computeroutput>, a change of <computeroutput>series</computeroutput>, and the destruction of the series clear it. While any cell is selected, the series mixes <computeroutput>fillColor</computeroutput> over the selected cells and <computeroutput>unselectedFillColor</computeroutput> over the others, and draws <computeroutput>border</computeroutput> on the boundary of the selected region, inside the selected cells.</para>
+<para>The selection survives value updates that keep <computeroutput>columns</computeroutput> and <computeroutput>rows</computeroutput>, and changes of the grid edges and spacing. While the series appends rows or columns, a selected cell stays selected under its new row and column until it is dropped, and a drag keeps the cell it started on; dropping that cell cancels the drag. Appended cells are not selected. Values or <computeroutput>columns</computeroutput> that change the shape, <computeroutput><ref refid="classQAccelPlot_1_1HeatmapSeries_1a1ee2abfc5e2f35f9bacde19e7952a7cd" kindref="member">HeatmapSeries::clearData()</ref></computeroutput>, a change of <computeroutput>series</computeroutput>, and the destruction of the series clear the selection. While any cell is selected, the series mixes <computeroutput>fillColor</computeroutput> over the selected cells and <computeroutput>unselectedFillColor</computeroutput> over the others, and draws <computeroutput>border</computeroutput> on the boundary of the selected region, inside the selected cells.</para>
 <para><simplesect kind="par"><title>Limits</title><para>Where cells are narrower on screen than the border width, the outline can miss an unselected cell between selected ones.</para>
 </simplesect>
 <simplesect kind="see"><para><ref refid="classQAccelPlot_1_1HeatmapSeries" kindref="compound">HeatmapSeries</ref> </para>
@@ -1493,7 +1610,7 @@
         <label>QObject</label>
       </node>
     </collaborationgraph>
-    <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="69" column="1" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="69" bodyend="239"/>
+    <location file="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" line="72" column="1" bodyfile="QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp" bodystart="72" bodyend="258"/>
     <listofallmembers>
       <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a942a3edd2ee0bb2fa47e73f1994cc7d0" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapCellSelection</scope><name>border</name></member>
       <member refid="classQAccelPlot_1_1HeatmapCellSelection_1aba0536bd419e864769fd3fcea80d73e7" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapCellSelection</scope><name>border</name></member>
@@ -1515,6 +1632,7 @@
       <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a85b3c6deaf4f5e78c4bebcce5b89c7c3" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapCellSelection</scope><name>count_</name></member>
       <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a1b3691a9afde0ab629e9b9d52771d195" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapCellSelection</scope><name>deselect</name></member>
       <member refid="classQAccelPlot_1_1HeatmapCellSelection_1ac72f2503b113a6b22715c8d91e279720" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapCellSelection</scope><name>detachSeries</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapCellSelection_1aa75ca3d8e994ecad38d6b95ff762c32d" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapCellSelection</scope><name>discardCells</name></member>
       <member refid="classQAccelPlot_1_1HeatmapCellSelection_1af49addeac4fb824f73dd06c0b1e816d7" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapCellSelection</scope><name>dragAdds_</name></member>
       <member refid="classQAccelPlot_1_1HeatmapCellSelection_1aaca0deb794e30518bf9bde42b18f284c" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapCellSelection</scope><name>dragAnchor_</name></member>
       <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a44e514d48b77118ccc421cb4c712d059" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapCellSelection</scope><name>dragCell_</name></member>
@@ -1523,23 +1641,26 @@
       <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a279a3e247898a81f4ffa973474fa4505" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapCellSelection</scope><name>dragModifiers_</name></member>
       <member refid="classQAccelPlot_1_1HeatmapCellSelection_1ae3bc894accff8cc672cb36d7914ff75a" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapCellSelection</scope><name>dragModifiersChanged</name></member>
       <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a83cbee89e083f634a0586ecfb927625d" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapCellSelection</scope><name>dragTo</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a4bb37bb87253b774e950a99109ef88e7" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapCellSelection</scope><name>emitPendingChanges</name></member>
       <member refid="classQAccelPlot_1_1HeatmapCellSelection_1acf7e85119ba19ac24d92ca2d8554d35b" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapCellSelection</scope><name>enabled</name></member>
       <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a03f3a211638173c8346d58c05314d1d4" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapCellSelection</scope><name>enabled</name></member>
       <member refid="classQAccelPlot_1_1HeatmapCellSelection_1afbb1a77e0e711eea71e5000e793ff9e3" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapCellSelection</scope><name>enabled_</name></member>
       <member refid="classQAccelPlot_1_1HeatmapCellSelection_1ad56e6fe4db2561e9add9a197449b3847" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapCellSelection</scope><name>enabledChanged</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapCellSelection_1af620dab1843819ff93adf444becc9f2f" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapCellSelection</scope><name>endGesture</name></member>
       <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a44c2b9e1e40cbde27aedc492a38f93d2" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapCellSelection</scope><name>fillColor</name></member>
       <member refid="classQAccelPlot_1_1HeatmapCellSelection_1aeb80ed7ff8b8c1d940c6b61b18fd09b3" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapCellSelection</scope><name>fillColor</name></member>
       <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a964c5c7a0a690a071b63777849c362bd" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapCellSelection</scope><name>fillColor_</name></member>
       <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a4de95c34409f0333a05546361a6a58dd" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapCellSelection</scope><name>fillColorChanged</name></member>
       <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a8b746ba8d0511cbec00fe2c7f835a62f" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapCellSelection</scope><name>finishChange</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a6692b01d5c6d21dd6b27145382cb2a79" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapCellSelection</scope><name>followCells</name></member>
       <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a5adabe6bf4bca5ccc1ed9bbce0836431" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapCellSelection</scope><name>Gesture</name></member>
       <member refid="classQAccelPlot_1_1HeatmapCellSelection_1ab60211830cd2c49d171064d38e857bc3" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapCellSelection</scope><name>gesture_</name></member>
       <member refid="classQAccelPlot_1_1HeatmapCellSelection_1abc2e255d654b18a26e9fc57683941fac" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapCellSelection</scope><name>HeatmapCellSelection</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a27b0fd09fecb415bc0a4bc5630665ab5" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapCellSelection</scope><name>HeatmapSeries</name></member>
       <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a6af665a38c2dd90f21eae742a9f6e3b2" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapCellSelection</scope><name>isSelected</name></member>
       <member refid="classQAccelPlot_1_1HeatmapCellSelection_1aa3424a96d0c58927b517a0e361bb334f" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapCellSelection</scope><name>mask</name></member>
       <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a537e4ace9429e7fdc8fb6ab84aa8d5f1" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapCellSelection</scope><name>mask_</name></member>
       <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a3c6cedd2be7912878e0ba43e9d408759" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapCellSelection</scope><name>move</name></member>
-      <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a3b3c0e1d0f6b2c894554865373c936be" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapCellSelection</scope><name>onShapeChanged</name></member>
       <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a230dd1cd5b39bcd2379e41b6071f7ccd" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapCellSelection</scope><name>plot_</name></member>
       <member refid="classQAccelPlot_1_1HeatmapCellSelection_1ae1cd8673a6527e537f65bd7b8c9fb123" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapCellSelection</scope><name>press</name></member>
       <member refid="classQAccelPlot_1_1HeatmapCellSelection_1ab1af99cdb8551d1892bc258630e7121d" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapCellSelection</scope><name>pressPosition_</name></member>
@@ -1556,7 +1677,9 @@
       <member refid="classQAccelPlot_1_1HeatmapCellSelection_1ac8098bdc436e76a6fcee88e3223270bc" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapCellSelection</scope><name>selecting</name></member>
       <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a520da20c2eddfba535bcc729f2c2a51a" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapCellSelection</scope><name>selecting</name></member>
       <member refid="classQAccelPlot_1_1HeatmapCellSelection_1ae0953e5171abe6707c4cbd5c1dd72626" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapCellSelection</scope><name>selectingChanged</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a853218963eb12664b6a2016a4ce13713" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapCellSelection</scope><name>selectingChangePending_</name></member>
       <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a8754a1b4519988011fb8530f93dc4579" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapCellSelection</scope><name>selectionChanged</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a4c764241c6431ba56645bf484d9323aa" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapCellSelection</scope><name>selectionChangePending_</name></member>
       <member refid="classQAccelPlot_1_1HeatmapCellSelection_1aaa851353882f6550aca7757a0b07dd7f" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapCellSelection</scope><name>series</name></member>
       <member refid="classQAccelPlot_1_1HeatmapCellSelection_1aa948a25c3d6bbb949b02757665c6a201" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapCellSelection</scope><name>series</name></member>
       <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a7dec251a9c097c9eac5df89ffcd53f82" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapCellSelection</scope><name>series_</name></member>
@@ -1578,6 +1701,7 @@
       <member refid="classQAccelPlot_1_1HeatmapCellSelection_1aa8ba89a4c93982d102cc32c08b91f4c5" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapCellSelection</scope><name>unselectedFillColor</name></member>
       <member refid="classQAccelPlot_1_1HeatmapCellSelection_1acb1c3cd884be69cc3be2be52741a4da3" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapCellSelection</scope><name>unselectedFillColor_</name></member>
       <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a3599f36190b78e404661eb8e8207857d" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapCellSelection</scope><name>unselectedFillColorChanged</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a0723359e79596b1bcd44de6cecadfb36" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapCellSelection</scope><name>updatePreview</name></member>
       <member refid="classQAccelPlot_1_1HeatmapCellSelection_1aac3d206a5ebd921ca34a4a2919be6e57" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapCellSelection</scope><name>updateSeriesMask</name></member>
       <member refid="classQAccelPlot_1_1HeatmapCellSelection_1af3db235ed382e4bda3da54d390f755dd" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapCellSelection</scope><name>updateSeriesStyle</name></member>
       <member refid="classQAccelPlot_1_1HeatmapCellSelection_1a426c39ef9fe3df80b8d940a172e9f220" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapCellSelection</scope><name>~HeatmapCellSelection</name></member>

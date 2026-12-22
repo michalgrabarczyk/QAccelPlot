@@ -14,8 +14,10 @@
 //
 #pragma once
 
+#include "QAccelPlot/internal/ResettableValue.hpp"
 #include "QAccelPlot/series/ColormappedSeries.hpp"
-#include "QAccelPlot/series/internal/CellValues.hpp"
+#include "QAccelPlot/series/internal/BlockRanges.hpp"
+#include "QAccelPlot/series/internal/HeatmapCells.hpp"
 
 #include <QColor>
 #include <QList>
@@ -23,6 +25,7 @@
 #include <QPointer>
 
 #include <cstdint>
+#include <memory>
 #include <optional>
 #include <utility>
 #include <vector>
@@ -33,6 +36,7 @@ namespace QAccelPlot {
 
 namespace Internal {
 struct HeatmapGridDimension;
+struct HeatmapScroll;
 }
 class HeatmapCellSelection;
 class HeatmapMaterial;
@@ -50,6 +54,8 @@ class HeatmapSeries : public ColormappedSeries {
     Q_PROPERTY(qreal yMax READ yMax WRITE setYMax RESET resetYMax NOTIFY yMaxChanged)
     Q_PROPERTY(Spacing xSpacing READ xSpacing WRITE setXSpacing NOTIFY xSpacingChanged)
     Q_PROPERTY(Spacing ySpacing READ ySpacing WRITE setYSpacing NOTIFY ySpacingChanged)
+    Q_PROPERTY(int capacity READ capacity WRITE setCapacity NOTIFY capacityChanged)
+    Q_PROPERTY(qreal cellSpan READ cellSpan WRITE setCellSpan RESET resetCellSpan NOTIFY cellSpanChanged)
 
 public:
     enum class Spacing {
@@ -90,11 +96,26 @@ public:
     Spacing ySpacing() const;
     void setYSpacing(Spacing spacing);
 
+    int capacity() const;
+    void setCapacity(int capacity);
+
+    qreal cellSpan() const;
+    void setCellSpan(qreal value);
+    void resetCellSpan();
+
     Q_INVOKABLE void setValues(const QList<qreal>& values, int columns);
     void setValues(std::vector<double>&& values, int columns, int rows);
     void setValuesF(std::vector<float>&& values, int columns, int rows);
     void postValues(std::vector<double>&& values, int columns, int rows);
     void postValuesF(std::vector<float>&& values, int columns, int rows);
+    void appendRows(const std::vector<double>& values, int rows);
+    void appendRowsF(const std::vector<float>& values, int rows);
+    void postAppendRows(std::vector<double>&& values, int rows);
+    void postAppendRowsF(std::vector<float>&& values, int rows);
+    void appendColumns(const std::vector<double>& values, int columns);
+    void appendColumnsF(const std::vector<float>& values, int columns);
+    void postAppendColumns(std::vector<double>&& values, int columns);
+    void postAppendColumnsF(std::vector<float>&& values, int columns);
     Q_INVOKABLE qreal valueAt(int row, int column) const;
     Q_INVOKABLE void clearData() override;
 
@@ -107,6 +128,8 @@ signals:
     void yMaxChanged();
     void xSpacingChanged();
     void ySpacingChanged();
+    void capacityChanged();
+    void cellSpanChanged();
 
 protected:
     QSGNode* updatePaintNode(QSGNode* oldNode, UpdatePaintNodeData* updatePaintNodeData) override;
@@ -132,6 +155,8 @@ private:
         qreal yMax;
 
         bool isFinite() const;
+        qreal start(Qt::Orientation orientation) const;
+        qreal end(Qt::Orientation orientation) const;
     };
 
     struct SelectionStyle {
@@ -141,33 +166,70 @@ private:
         qreal borderWidth{0.0};
     };
 
+    struct EdgeRole {
+        qreal Edges::* position;     
+        Qt::Orientation orientation; 
+        bool isStart;                
+    };
+
+    struct GridState {
+        int columns;
+        int rows;
+        int count;
+        Edges edges;
+        qreal cellSpan;
+    };
+
+    struct UploadedStrips {
+        std::uint64_t revision{0}; 
+        qint64 first{0};           
+        qint64 end{0};             
+        int ringSize{1};           
+    };
+
     Edges resolvedEdges() const;
+    Edges fixedEdges() const;
     Internal::HeatmapGridDimension xDimension() const;
     Internal::HeatmapGridDimension yDimension() const;
     int cellCount() const;
+    bool scrollsAlong(Qt::Orientation orientation) const;
     bool validateShape(std::size_t valueCount, int columns, int rows) const;
-    void storeValues(std::vector<float>&& values, int columns);
-    void storeValues(std::vector<double>&& values, int columns);
-    void applyShape(int columns);
-    void setBound(qreal Edges::* edge, qreal value, void (HeatmapSeries::*changed)());
+    bool validateAppend(std::size_t valueCount, int count, Qt::Orientation direction) const;
+    template <typename T> void storeValues(std::vector<T>&& values, int columns);
+    template <typename T> void appendCells(const std::vector<T>& values, int count, Qt::Orientation direction);
+    void startScrolling(Qt::Orientation direction);
+    int applyCapacity();
+    GridState gridState() const;
+    void finishCellChange(const GridState& previous, std::optional<int> dropped);
+    void updateCellSelection(const GridState& previous, std::optional<int> dropped);
+    void finishEdgeChange(const GridState& previous);
+    void emitGridChanges(const GridState& previous);
+    void setBound(const EdgeRole& edge, qreal value);
     void setSpacing(Spacing& current, Spacing spacing, void (HeatmapSeries::*changed)());
     std::optional<std::pair<int, int>> cellAt(const QPointF& position, bool clampToGrid = false) const;
     QPointF cellCenter(int row, int column) const;
     bool canDraw(QQuickWindow* window);
     void updateMaterial(HeatmapMaterial& material, QQuickWindow* window, bool newNode);
+    void uploadCells(HeatmapMaterial& material, QQuickWindow* window, bool newNode);
+    bool uploadAppendedStrips(HeatmapMaterial& material, QQuickWindow* window);
+    int reservedStripCount() const;
     void updateSelection(HeatmapMaterial& material, QQuickWindow* window, bool newNode);
     void setDrawnSelection(const std::vector<std::uint8_t>& mask);
     void setSelectionStyle(const SelectionStyle& style);
 
-    Internal::CellValues values_;
-    int columns_{0};
-    int rows_{0};
+    Internal::HeatmapCells cells_;
     Edges edges_;
     Spacing xSpacing_{Spacing::Linear};
     Spacing ySpacing_{Spacing::Linear};
-    // Incremented by every value change; the GPU texture holds the values of uploadedRevision_.
-    std::uint64_t valuesRevision_{1};
-    std::uint64_t uploadedRevision_{0};
+    int capacity_{0};
+    Internal::ResettableValue<qreal> cellSpan_;
+    // Null until the first append.
+    std::unique_ptr<Internal::HeatmapScroll> scroll_;
+    // Ranges of the color values per block, for the cells and the kind of colormap they were scanned for.
+    mutable Internal::BlockRanges valueBlocks_;
+    mutable std::uint64_t valueBlocksRevision_{0};
+    mutable bool valueBlocksLogScale_{false};
+    UploadedStrips uploaded_;
     // Set by HeatmapCellSelection while it is attached.
     QPointer<HeatmapCellSelection> cellSelection_;
     // Set by the attached HeatmapCellSelection: the mask it shows and the style it is drawn in.

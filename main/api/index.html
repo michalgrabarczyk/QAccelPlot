@@ -1658,11 +1658,14 @@ SPDX-License-Identifier: MIT
 <li><a href="classQAccelPlot_1_1LineCurve/#function-postdataf"><code>postDataF()</code></a> and
   <a href="classQAccelPlot_1_1LineCurve/#function-postdata"><code>postData()</code></a> — completed float or double
   buffers from a worker thread.</li>
+<li><code>appendData()</code>, <code>appendDataF()</code>, and the thread-safe <code>postAppendData()</code> and
+  <code>postAppendDataF()</code> — new data points only; <code>capacity</code> bounds how many are kept.</li>
 <li><code>PlotSeries::DataBounds</code> — passed with the data when its data ranges are already known.</li>
 <li><code>NaN</code> marks a missing data point; <code>gaps.nanMode</code> breaks or connects the curve.
   See <a href="../concepts/#invalid-data-points-and-gaps">Invalid data points and gaps</a>.</li>
 </ul>
-<p>See <a href="../performance/#select-the-data-path">Select the data path</a>.</p>
+<p>See <a href="../performance/#select-the-data-path">Select the data path</a> and
+<a href="../cookbook/realtime/">Real-time scrolling data</a>.</p>
 
 
 

@@ -1510,6 +1510,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#variable-droppedcount" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable droppedCount
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#variable-index" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1585,7 +1596,11 @@
 </tr>
 <tr>
 <td style="text-align: right;">int</td>
-<td style="text-align: left;"><a href="#variable-index"><strong>index</strong></a>   = <code>{-1}</code><br><em>The appended or modified data point; -1 for</em> <code>DataChange::Replaced</code> <em>.</em></td>
+<td style="text-align: left;"><a href="#variable-droppedcount"><strong>droppedCount</strong></a>   = <code>{0}</code><br><em>The oldest data points dropped to append others; those left moved to lower indices.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">int</td>
+<td style="text-align: left;"><a href="#variable-index"><strong>index</strong></a>   = <code>{-1}</code><br><em>The modified or the first appended data point; -1 for</em> <code>DataChange::Replaced</code> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">const double *</td>
@@ -1604,22 +1619,28 @@
 </code></pre></div></p>
 <hr>
 
+<h3 id="variable-droppedcount">variable droppedCount<a class="headerlink" href="#variable-droppedcount" title="Permanent link">&para;</a></h3>
+<p><em>The oldest data points dropped to append others; those left moved to lower indices.</em> 
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PlotSeries</span><span class="o">::</span><span class="n">DataUpdate</span><span class="o">::</span><span class="n">droppedCount</span><span class="p">;</span>
+</code></pre></div></p>
+<hr>
+
 <h3 id="variable-index">variable index<a class="headerlink" href="#variable-index" title="Permanent link">&para;</a></h3>
-<p><em>The appended or modified data point; -1 for</em> <code>DataChange::Replaced</code> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PlotSeries</span><span class="o">::</span><span class="n">DataUpdate</span><span class="o">::</span><span class="n">index</span><span class="p">;</span>
+<p><em>The modified or the first appended data point; -1 for</em> <code>DataChange::Replaced</code> <em>.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PlotSeries</span><span class="o">::</span><span class="n">DataUpdate</span><span class="o">::</span><span class="n">index</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="variable-previouscoordinates">variable previousCoordinates<a class="headerlink" href="#variable-previouscoordinates" title="Permanent link">&para;</a></h3>
 <p><em>The</em> <code>columnCount()</code> <em>coordinates the modified data point had;</em><code>nullptr</code> <em>unless</em><code>DataChange::Modified</code> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="o">*</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PlotSeries</span><span class="o">::</span><span class="n">DataUpdate</span><span class="o">::</span><span class="n">previousCoordinates</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="o">*</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PlotSeries</span><span class="o">::</span><span class="n">DataUpdate</span><span class="o">::</span><span class="n">previousCoordinates</span><span class="p">;</span>
 </code></pre></div></p>
 <p>Only valid until <code>onDataPointsChanged()</code> returns. </p>
 <hr>
 
 <h3 id="variable-previouscount">variable previousCount<a class="headerlink" href="#variable-previouscount" title="Permanent link">&para;</a></h3>
 <p><em>The data point count before the change.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PlotSeries</span><span class="o">::</span><span class="n">DataUpdate</span><span class="o">::</span><span class="n">previousCount</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PlotSeries</span><span class="o">::</span><span class="n">DataUpdate</span><span class="o">::</span><span class="n">previousCount</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 

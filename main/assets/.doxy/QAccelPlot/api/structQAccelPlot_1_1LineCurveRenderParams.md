@@ -48,7 +48,7 @@ _Input parameters for_ [_**LineCurveLineRenderer::paint()**_](classQAccelPlot_1_
 |  bool | [**antialiasingEnabled**](#variable-antialiasingenabled)  <br>_Whether GPU-side anti-aliasing is active._  |
 |  qreal | [**antialiasingFeather**](#variable-antialiasingfeather)  <br>_Anti-aliasing feather width in pixels._  |
 |  QColor | [**color**](#variable-color)  <br>_Line color, the hover color while the curve is hovered._  |
-|  const std::vector&lt; float &gt; & | [**data**](#variable-data)  <br>_GPU-ready interleaved XY float data._  |
+|  const float \* | [**data**](#variable-data)  <br>_GPU-ready interleaved XY float data._  |
 |  bool | [**dataChanged**](#variable-datachanged)  <br>_Whether the data buffer has changed since the last frame._  |
 |  QVector2D | [**domainMax**](#variable-domainmax)  <br>_Maximum data-space coordinate._  |
 |  QVector2D | [**domainMin**](#variable-domainmin)  <br>_Minimum data-space coordinate._  |
@@ -64,6 +64,7 @@ _Input parameters for_ [_**LineCurveLineRenderer::paint()**_](classQAccelPlot_1_
 |  int | [**pointCount**](#variable-pointcount)  <br>_Number of points in_ `data` _._ |
 |  [**CurveDataView**](structQAccelPlot_1_1CurveDataView.md) | [**sourceData**](#variable-sourcedata)  <br>_Original float or double data used by CPU-side operations._  |
 |  [**StepMode**](namespaceQAccelPlot_1_1StepModeNS.md#enum-mode) | [**stepMode**](#variable-stepmode)   = `{StepMode::None}`<br>_How the line joins consecutive data points._  |
+|  [**Internal::DataTextureStream**](structQAccelPlot_1_1Internal_1_1DataTextureStream.md) | [**stream**](#variable-stream)   = `{}`<br>_How the data texture takes_ `data` _, counted in points; the first changed one is only read when_`dataChanged` _is set._ |
 |  const std::vector&lt; char &gt; \* | [**vertexCache**](#variable-vertexcache)  <br>_Pre-built vertex buffer, or_ `nullptr` _to build on the render thread._ |
 |  QVector2D | [**viewportSize**](#variable-viewportsize)  <br>_Viewport size in pixels._  |
 |  QQuickWindow \* | [**window**](#variable-window)  <br>_Window providing the texture upload context._  |
@@ -168,7 +169,7 @@ QColor QAccelPlot::LineCurveRenderParams::color;
 
 _GPU-ready interleaved XY float data._ 
 ```C++
-const std::vector<float>& QAccelPlot::LineCurveRenderParams::data;
+const float* QAccelPlot::LineCurveRenderParams::data;
 ```
 
 
@@ -394,6 +395,21 @@ CurveDataView QAccelPlot::LineCurveRenderParams::sourceData;
 _How the line joins consecutive data points._ 
 ```C++
 StepMode QAccelPlot::LineCurveRenderParams::stepMode;
+```
+
+
+
+
+<hr>
+
+
+
+
+### variable stream {#variable-stream}
+
+_How the data texture takes_ `data` _, counted in points; the first changed one is only read when_`dataChanged` _is set._
+```C++
+Internal::DataTextureStream QAccelPlot::LineCurveRenderParams::stream;
 ```
 
 

@@ -20,6 +20,7 @@
 * `#include "QAccelPlot/effects/GradientColorTypes.hpp"`
 * `#include "QAccelPlot/internal/GlowStyle.hpp"`
 * `#include "QAccelPlot/internal/ItemFade.hpp"`
+* `#include "QAccelPlot/materials/internal/DataTextureStream.hpp"`
 * `#include "QAccelPlot/renderers/CurveRendererParams.hpp"`
 * `#include <QColor>`
 * `#include <QPointF>`

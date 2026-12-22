@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Produce QAccelPlot data on a background thread and safely hand off buffers to the UI thread using postDataF and one-batch patterns.">
+        <meta name="description" content="Produce QAccelPlot data on a background thread and safely hand off buffers to the UI thread using postDataF, postAppendData, and one-batch patterns.">
       
       
       
@@ -64,7 +64,7 @@
     
     
 
-<meta property="og:description" content="Produce QAccelPlot data on a background thread and safely hand off buffers to the UI thread using postDataF and one-batch patterns.">
+<meta property="og:description" content="Produce QAccelPlot data on a background thread and safely hand off buffers to the UI thread using postDataF, postAppendData, and one-batch patterns.">
 
 <script type="application/ld+json">
 {
@@ -1096,6 +1096,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#append-from-a-worker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Append from a worker
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#one-batch-handoff" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1564,6 +1575,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#append-from-a-worker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Append from a worker
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#one-batch-handoff" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1611,11 +1633,16 @@ curve's thread:</p>
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="p">}</span>
 </code></pre></div>
 <p>For a double buffer, <a href="../../api/classQAccelPlot_1_1LineCurve/#function-postdata"><code>postData()</code></a> runs <code>setData()</code> instead.</p>
+<h2 id="append-from-a-worker">Append from a worker<a class="headerlink" href="#append-from-a-worker" title="Permanent link">&para;</a></h2>
+<p>When the worker produces only new data points,
+<a href="../../api/classQAccelPlot_1_1LineCurve/#function-postappenddataf"><code>postAppendDataF()</code></a> or <a href="../../api/classQAccelPlot_1_1LineCurve/#function-postappenddata"><code>postAppendData()</code></a>
+adds a batch to the curve instead of replacing its data; see
+<a href="../realtime/#append-new-data-points">Real-time scrolling data</a>.</p>
 <h2 id="one-batch-handoff">One-batch handoff<a class="headerlink" href="#one-batch-handoff" title="Permanent link">&para;</a></h2>
-<p>For high-rate updates, keep one pending batch. The worker prepares the next
-batch and waits until the UI thread has consumed the previous one. Once per
-frame, the UI thread moves the pending batch into the curve. This bounds memory
-and skips frames that could never be displayed.</p>
+<p>For high-rate updates that replace all data, keep one pending batch. The worker
+prepares the next batch and waits until the UI thread has consumed the previous
+one. Once per frame, the UI thread moves the pending batch into the curve. This
+bounds memory and skips frames that could never be displayed.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">DataBatch</span><span class="w"> </span><span class="n">batch</span><span class="p">;</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">worker</span><span class="p">.</span><span class="n">tryConsume</span><span class="p">(</span><span class="n">batch</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="n">curve</span><span class="o">-&gt;</span><span class="n">setDataF</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">batch</span><span class="p">.</span><span class="n">points</span><span class="p">),</span><span class="w"> </span><span class="n">batch</span><span class="p">.</span><span class="n">pointCount</span><span class="p">);</span>

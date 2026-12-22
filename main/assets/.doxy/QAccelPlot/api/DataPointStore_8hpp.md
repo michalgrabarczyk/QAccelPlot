@@ -19,6 +19,8 @@
 
 * `#include "QAccelPlot/Range.hpp"`
 * `#include "QAccelPlot/internal/NumberView.hpp"`
+* `#include "QAccelPlot/series/internal/BlockRanges.hpp"`
+* `#include "QAccelPlot/series/internal/SlidingBuffer.hpp"`
 * `#include <QtGlobal>`
 * `#include <cstdint>`
 * `#include <optional>`
@@ -52,7 +54,6 @@
 | class | [**DataPointStore**](classQAccelPlot_1_1DataPointStore.md) <br>_Holds the data points of one series and derives everything that depends only on them._  |
 | struct | [**DimensionState**](structQAccelPlot_1_1DataPointStore_1_1DimensionState.md) <br>_Scale and viewport of one dimension, as its axis currently shows it._  |
 | struct | [**Layout**](structQAccelPlot_1_1DataPointStore_1_1Layout.md) <br>_Shape of a data point._  |
-| struct | [**Ranges**](structQAccelPlot_1_1DataPointStore_1_1Ranges.md) <br>[_**Ranges**_](structQAccelPlot_1_1DataPointStore_1_1Ranges.md) _in both dimensions; a dimension without a valid coordinate has none._ |
 | struct | [**View**](structQAccelPlot_1_1DataPointStore_1_1View.md) <br>_Read-only view over interleaved data points stored as doubles or as floats._  |
 
 

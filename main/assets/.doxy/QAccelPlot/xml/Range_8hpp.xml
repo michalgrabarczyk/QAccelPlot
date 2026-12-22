@@ -15,6 +15,7 @@
     <includedby refid="ColormappedSeries_8hpp" local="yes">QAccelPlot/src/QAccelPlot/series/ColormappedSeries.hpp</includedby>
     <includedby refid="DataPointStore_8hpp" local="yes">QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp</includedby>
     <includedby refid="LineCurve_8hpp" local="yes">QAccelPlot/src/QAccelPlot/series/LineCurve.hpp</includedby>
+    <includedby refid="BlockRanges_8hpp" local="yes">QAccelPlot/src/QAccelPlot/series/internal/BlockRanges.hpp</includedby>
     <includedby refid="RecordHitIndex_8hpp" local="yes">QAccelPlot/src/QAccelPlot/series/internal/RecordHitIndex.hpp</includedby>
     <includedby refid="TransitionFrame_8hpp" local="yes">QAccelPlot/src/QAccelPlot/transitions/internal/TransitionFrame.hpp</includedby>
     <incdepgraph>

@@ -1,0 +1,64 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structQAccelPlot_1_1HeatmapSeries_1_1EdgeRole" kind="struct" language="C++" prot="private">
+    <compoundname>QAccelPlot::HeatmapSeries::EdgeRole</compoundname>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structQAccelPlot_1_1HeatmapSeries_1_1EdgeRole_1a34a6c56c9b1defb23f98bb62c021a488" prot="public" static="no" mutable="no">
+        <type>qreal Edges::*</type>
+        <definition>qreal Edges::* QAccelPlot::HeatmapSeries::EdgeRole::position</definition>
+        <argsstring></argsstring>
+        <name>position</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::EdgeRole::position</qualifiedname>
+        <briefdescription>
+<para>The edge. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="360" column="21" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="360" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1HeatmapSeries_1_1EdgeRole_1a8e9ab6e6c1d0dde372a8e36297995748" prot="public" static="no" mutable="no">
+        <type>Qt::Orientation</type>
+        <definition>Qt::Orientation QAccelPlot::HeatmapSeries::EdgeRole::orientation</definition>
+        <argsstring></argsstring>
+        <name>orientation</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::EdgeRole::orientation</qualifiedname>
+        <briefdescription>
+<para>The dimension it bounds. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="361" column="25" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="361" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1HeatmapSeries_1_1EdgeRole_1adf48a373a94457e3d128e73dda80a934" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool QAccelPlot::HeatmapSeries::EdgeRole::isStart</definition>
+        <argsstring></argsstring>
+        <name>isStart</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::EdgeRole::isStart</qualifiedname>
+        <briefdescription>
+<para>Whether cell 0 starts at it. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="362" column="14" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="362" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>One of the four grid edges. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="359" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="359" bodyend="363"/>
+    <listofallmembers>
+      <member refid="structQAccelPlot_1_1HeatmapSeries_1_1EdgeRole_1adf48a373a94457e3d128e73dda80a934" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries::EdgeRole</scope><name>isStart</name></member>
+      <member refid="structQAccelPlot_1_1HeatmapSeries_1_1EdgeRole_1a8e9ab6e6c1d0dde372a8e36297995748" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries::EdgeRole</scope><name>orientation</name></member>
+      <member refid="structQAccelPlot_1_1HeatmapSeries_1_1EdgeRole_1a34a6c56c9b1defb23f98bb62c021a488" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries::EdgeRole</scope><name>position</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

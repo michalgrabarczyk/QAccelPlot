@@ -46,7 +46,8 @@ _A change of the data points, as passed to_ `updateDataRangeInputs()` _and_`onDa
 | Type | Name |
 | ---: | :--- |
 |  [**DataChange**](classQAccelPlot_1_1PlotSeries.md#enum-datachange) | [**change**](#variable-change)   = `{DataChange::Replaced}`<br>_How the data points changed._  |
-|  int | [**index**](#variable-index)   = `{-1}`<br>_The appended or modified data point; -1 for_ `DataChange::Replaced` _._ |
+|  int | [**droppedCount**](#variable-droppedcount)   = `{0}`<br>_The oldest data points dropped to append others; those left moved to lower indices._  |
+|  int | [**index**](#variable-index)   = `{-1}`<br>_The modified or the first appended data point; -1 for_ `DataChange::Replaced` _._ |
 |  const double \* | [**previousCoordinates**](#variable-previouscoordinates)   = `{nullptr}`<br>_The_ `columnCount()` _coordinates the modified data point had;_`nullptr` _unless_`DataChange::Modified` _._ |
 |  int | [**previousCount**](#variable-previouscount)   = `{0}`<br>_The data point count before the change._  |
 
@@ -114,9 +115,24 @@ DataChange QAccelPlot::PlotSeries::DataUpdate::change;
 
 
 
+### variable droppedCount {#variable-droppedcount}
+
+_The oldest data points dropped to append others; those left moved to lower indices._ 
+```C++
+int QAccelPlot::PlotSeries::DataUpdate::droppedCount;
+```
+
+
+
+
+<hr>
+
+
+
+
 ### variable index {#variable-index}
 
-_The appended or modified data point; -1 for_ `DataChange::Replaced` _._
+_The modified or the first appended data point; -1 for_ `DataChange::Replaced` _._
 ```C++
 int QAccelPlot::PlotSeries::DataUpdate::index;
 ```

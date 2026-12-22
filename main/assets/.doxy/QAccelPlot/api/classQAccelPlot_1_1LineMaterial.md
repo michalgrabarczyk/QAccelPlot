@@ -81,6 +81,7 @@ flowchart TB
 |  float | [**dashPeriod**](#variable-dashperiod)   = `{0.0f}`<br>_Length of one dash cycle in pixels, covering_ `dashPattern` _twice when it is odd-length._ |
 |  float | [**lineWidth**](#variable-linewidth)   = `{1.0f}`<br>_Rendered line width in pixels._  |
 |  float | [**pointCount**](#variable-pointcount)   = `{0.0f}`<br>_Number of data points (used to index the data texture)._  |
+|  float | [**ringStart**](#variable-ringstart)   = `{0.0f}`<br>_Data texture record of the first data point (std140 offset 184 in the UBO)._  |
 |  float | [**stepMode**](#variable-stepmode)   = `{0.0f}`<br>`StepMode` _of the line, as a float (std140 offset 180 in the UBO)._ |
 
 
@@ -150,7 +151,7 @@ See [QAccelPlot::DataTextureMaterial](classQAccelPlot_1_1DataTextureMaterial.md)
 |   | [**DataTextureMaterial**](classQAccelPlot_1_1DataTextureMaterial.md#function-datatexturematerial) () <br>_Constructs an empty_ [_**DataTextureMaterial**_](classQAccelPlot_1_1DataTextureMaterial.md) _._ |
 |  int | [**compare**](classQAccelPlot_1_1DataTextureMaterial.md#function-compare) (const QSGMaterial \* other) override const<br>_Compares shared uniform fields; delegates type-specific fields to_ `compareExtra()` _._ |
 |  QSGTexture \* | [**sampledTexture**](classQAccelPlot_1_1DataTextureMaterial.md#function-sampledtexture) () const<br>_Returns the texture the shader samples, or_ `nullptr` _before_`dataTexture` _holds an upload._ |
-|  void | [**uploadTexture**](classQAccelPlot_1_1DataTextureMaterial.md#function-uploadtexture) (QQuickWindow \* window, const float \* data, int floatCount) <br>_Uploads_ _floatCount_ _raw floats from__data_ _into_`dataTexture` _, creating it when it is_`nullptr` _._ |
+|  void | [**uploadTexture**](classQAccelPlot_1_1DataTextureMaterial.md#function-uploadtexture) (QQuickWindow \* window, const float \* data, int floatCount, const [**Internal::DataTextureStream**](structQAccelPlot_1_1Internal_1_1DataTextureStream.md) & stream={}) <br>_Uploads_ _floatCount_ _raw floats from__data_ _into_`dataTexture` _, creating it when it is_`nullptr` _._ |
 |   | [**~DataTextureMaterial**](classQAccelPlot_1_1DataTextureMaterial.md#function-datatexturematerial) () override<br> |
 
 
@@ -359,6 +360,25 @@ float QAccelPlot::LineMaterial::pointCount;
 
 
 
+
+<hr>
+
+
+
+
+### variable ringStart {#variable-ringstart}
+
+_Data texture record of the first data point (std140 offset 184 in the UBO)._ 
+```C++
+float QAccelPlot::LineMaterial::ringStart;
+```
+
+
+
+The `pointCount` records form a ring: the data points continue at record 0 after the last one. 
+
+
+        
 
 <hr>
 

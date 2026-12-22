@@ -17,6 +17,7 @@
 #include "QAccelPlot/internal/GlowStyle.hpp"
 #include "QAccelPlot/internal/ItemFade.hpp"
 #include "QAccelPlot/materials/DataTexture.hpp"
+#include "QAccelPlot/materials/internal/DataTextureStream.hpp"
 
 #include <QColor>
 #include <QMatrix4x4>
@@ -38,13 +39,17 @@ public:
 
     static bool writeCommonUniforms(char* buf, int bufSize, const QMatrix4x4& matrix, const DataTextureMaterial* mat);
 
-    void uploadTexture(QQuickWindow* window, const float* data, int floatCount);
+    void uploadTexture(QQuickWindow* window, const float* data, int floatCount, const Internal::DataTextureStream& stream = {});
 
     static void commitTexture(QSGMaterialShader::RenderState& state, int binding, QSGTexture** texture, const DataTexture* data);
 
     static const QSGGeometry::AttributeSet& vertexIndexAttributeSet();
 
     QSGTexture* sampledTexture() const;
+
+private:
+    // Uploads the changed floats of stream into the ring. Returns false when all data must be uploaded.
+    bool writeChangedFloats(QQuickWindow* window, const float* data, int floatCount, const Internal::DataTextureStream& stream) const;
 
 protected:
     virtual int compareExtra(const QSGMaterial* other) const;

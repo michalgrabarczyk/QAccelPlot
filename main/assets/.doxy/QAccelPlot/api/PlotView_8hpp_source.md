@@ -161,6 +161,8 @@ private:
     bool emitMouseMoved(const QSinglePointEvent& event);
     bool tryForwardKeyEventToAxis(Axis* axis, const QPointF& mousePos, QKeyEvent* event);
     bool tryZoomAxisAtPosition(Axis* axis, const QPointF& pos, qreal wheelSteps);
+    // Sets the ranges a wheel zoom requests; an axis that scrolls goes on with the span left in view.
+    void applyWheelZoom(const QList<Internal::ViewportRequest>& requests, qreal wheelSteps);
     // Zooms every axis around the cursor at pos in the plot area; each locked group by its anchor's zoom scale factor.
     void zoomPlotAreaAtPosition(const QPointF& pos, qreal wheelSteps);
     void connectAxisSignals(Axis* axis);
@@ -172,6 +174,8 @@ private:
     void updateRectangleSelection(const QPointF& pos);
     void showRectangleSelection(Qt::Orientations zoom);
     void cancelRectangleSelection();
+    // Returns whether the user drags a zoom rectangle, during which axes don't scroll.
+    bool isSelectingRectangle() const;
     void layoutAxes();
     // Checks every aspect lock again, warns once about each newly rejected link, and applies contain.
     void refreshAspectLocks();
@@ -182,6 +186,8 @@ private:
     void setViewportRanges(const QList<Internal::ViewportRequest>& requests);
     // Fits axes to their data in one setViewportRanges() call; an axis without data keeps its viewport.
     void rescaleAxes(const QList<Axis*>& axes);
+    // Resumes scrolling on the axes with autoScroll and fits the others to their data, in one setViewportRanges() call.
+    void resetAxesByDoubleClick(const QList<Axis*>& axes);
     // Applies the limits and contain to every attached axis once control returns to the event loop after a viewport
     // range changed outside setViewportRanges() or the limits changed, so that following changes of the
     // other bound or of other axes are seen with it.

@@ -14,7 +14,7 @@
 //
 #pragma once
 
-#include "QAccelPlot/internal/NumberView.hpp"
+#include "QAccelPlot/series/internal/SlidingBuffer.hpp"
 
 #include <cstddef>
 #include <vector>
@@ -25,19 +25,21 @@ class CellValues {
 public:
     void assign(std::vector<float>&& values);
     void assign(std::vector<double>&& values);
+    void append(const float* values, std::size_t count);
+    void append(const double* values, std::size_t count);
+    void dropFront(std::size_t count);
+    void truncate(std::size_t count);
 
     [[nodiscard]] std::size_t size() const noexcept;
-    [[nodiscard]] bool empty() const noexcept;
     [[nodiscard]] bool isDouble() const noexcept;
     [[nodiscard]] const float* floats() const noexcept;
     [[nodiscard]] const double* doubles() const noexcept;
-    [[nodiscard]] NumberView view() const noexcept;
     [[nodiscard]] double at(std::size_t index) const noexcept;
     [[nodiscard]] int floatsPerValue() const noexcept;
 
 private:
-    std::vector<float> floats_;
-    std::vector<double> doubles_;
+    SlidingBuffer<float> floats_;
+    SlidingBuffer<double> doubles_;
     bool isDouble_{false};
 };
 

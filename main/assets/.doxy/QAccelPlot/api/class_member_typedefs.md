@@ -26,11 +26,13 @@
 
 ## r
 
+* **Ranges** ([**QAccelPlot::DataPointStore**](classQAccelPlot_1_1DataPointStore.md))
 * **RangeAt** ([**QAccelPlot::Internal::RecordHitIndex**](classQAccelPlot_1_1Internal_1_1RecordHitIndex.md))
 
 
 ## s
 
+* **Scan** ([**QAccelPlot::Internal::BlockRanges**](classQAccelPlot_1_1Internal_1_1BlockRanges.md))
 * **SlotFunction** ([**QAccelPlot::Internal::RectVertexCache**](classQAccelPlot_1_1Internal_1_1RectVertexCache.md))
 * **Supports** ([**QAccelPlot::Internal::SeriesEffectList**](classQAccelPlot_1_1Internal_1_1SeriesEffectList.md))
 

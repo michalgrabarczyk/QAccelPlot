@@ -41,7 +41,6 @@ _Holds the data points of one series and derives everything that depends only on
 | ---: | :--- |
 | struct | [**DimensionState**](structQAccelPlot_1_1DataPointStore_1_1DimensionState.md) <br>_Scale and viewport of one dimension, as its axis currently shows it._  |
 | struct | [**Layout**](structQAccelPlot_1_1DataPointStore_1_1Layout.md) <br>_Shape of a data point._  |
-| struct | [**Ranges**](structQAccelPlot_1_1DataPointStore_1_1Ranges.md) <br>[_**Ranges**_](structQAccelPlot_1_1DataPointStore_1_1Ranges.md) _in both dimensions; a dimension without a valid coordinate has none._ |
 | struct | [**View**](structQAccelPlot_1_1DataPointStore_1_1View.md) <br>_Read-only view over interleaved data points stored as doubles or as floats._  |
 
 
@@ -51,6 +50,7 @@ _Holds the data points of one series and derives everything that depends only on
 | ---: | :--- |
 | enum  | [**Dimension**](#enum-dimension)  <br>_Plot dimension a coordinate column belongs to._  |
 | enum  | [**RangeRule**](#enum-rangerule)  <br>_Which coordinates count toward the ranges._  |
+| typedef [**Internal::BlockRanges::Ranges**](structQAccelPlot_1_1Internal_1_1BlockRanges_1_1Ranges.md) | [**Ranges**](#typedef-ranges)  <br>[_**Ranges**_](classQAccelPlot_1_1DataPointStore.md#typedef-ranges) _in both dimensions; a dimension without a valid coordinate has none._ |
 
 
 
@@ -76,11 +76,13 @@ _Holds the data points of one series and derives everything that depends only on
 | Type | Name |
 | ---: | :--- |
 |   | [**DataPointStore**](#function-datapointstore) ([**Layout**](structQAccelPlot_1_1DataPointStore_1_1Layout.md) layout) <br>_Creates an empty store whose data points have_ _layout_ _._ |
-|  void | [**append**](#function-append) (const double \* coordinates) <br>_Appends one double data point of_ `columnCount()` _coordinates; promotes float data first._ |
+|  void | [**append**](#function-append) (const double \* coordinates, int count=1) <br>_Appends_ _count_ _double data points of_`columnCount()` _coordinates each; promotes float data first._ |
+|  void | [**appendFloats**](#function-appendfloats) (const float \* coordinates, int count) <br>_Appends_ _count_ _float data points of_`columnCount()` _coordinates each._ |
 |  void | [**assignDouble**](#function-assigndouble) (const double \* coordinates, int count) <br>_Replaces the data points with_ _count_ _double data points copied from__coordinates_ _._ |
 |  void | [**assignFloat**](#function-assignfloat) (const float \* coordinates, int count) <br>_Replaces the data points with_ _count_ _float data points copied from__coordinates_ _, reusing the allocation._ |
 |  double | [**attribute**](#function-attribute) (int index, int which=0) noexcept const<br>_Returns attribute_ _which_ _of data point__index_ _without narrowing it; NaN without attributes._ |
 |  [**Internal::NumberView**](structQAccelPlot_1_1Internal_1_1NumberView.md) | [**attributes**](#function-attributes) () noexcept const<br>_Returns the stored attributes: doubles for double data points, floats for float ones; empty without attributes._  |
+|  int | [**capacity**](#function-capacity) () noexcept const<br>_Returns the largest number of data points kept, or 0 without a limit._  |
 |  const std::vector&lt; int &gt; & | [**categories**](#function-categories) () noexcept const<br>_Returns the stored categories: empty, or one per data point, -1 for those without a category._  |
 |  std::optional&lt; int &gt; | [**category**](#function-category) (int index) noexcept const<br>_Returns the category of data point_ _index_ _, or_`std::nullopt` _when it has none._ |
 |  void | [**clear**](#function-clear) () <br>_Removes all data points, attributes, and categories._  |
@@ -91,25 +93,30 @@ _Holds the data points of one series and derives everything that depends only on
 |  int | [**dataPointStride**](#function-datapointstride) () noexcept const<br>_Returns the values per stored or drawn data point: its coordinates, then its attributes._  |
 |  const [**DimensionState**](structQAccelPlot_1_1DataPointStore_1_1DimensionState.md) & | [**dimensionState**](#function-dimensionstate) ([**Dimension**](classQAccelPlot_1_1DataPointStore.md#enum-dimension) dimension) noexcept const<br>_Returns the scale and viewport last given for_ _dimension_ _._ |
 |  [**View**](structQAccelPlot_1_1DataPointStore_1_1View.md) | [**drawnView**](#function-drawnview) () const<br>_Returns the data points that are drawn: the drawn ones, or the stored ones._  |
+|  int | [**droppedByAppending**](#function-droppedbyappending) (int count) noexcept const<br>_Returns how many of the stored data points, the oldest ones, are dropped when_ _count_ _are appended._ |
 |  bool | [**hasAttributes**](#function-hasattributes) () noexcept const<br>_Returns whether the data points carry attributes._  |
 |  bool | [**hasCategories**](#function-hascategories) () noexcept const<br>_Returns whether the data points carry categories._  |
 |  bool | [**hasDrawn**](#function-hasdrawn) () noexcept const<br>_Returns whether drawn data points replace the stored ones._  |
 |  bool | [**isDouble**](#function-isdouble) () noexcept const<br>_Returns whether the data points are stored as doubles._  |
+|  int | [**keptCount**](#function-keptcount) (int count) noexcept const<br>_Returns how many of_ _count_ _data points set or appended at once are kept._ |
 |  const [**Layout**](structQAccelPlot_1_1DataPointStore_1_1Layout.md) & | [**layout**](#function-layout) () noexcept const<br>_Returns the data point layout._  |
+|  bool | [**onlyAppendedSince**](#function-onlyappendedsince) (std::uint64\_t revision) noexcept const<br>_Returns whether the render data only grew at its end, and lost data points at its front, since_ `renderRevision()` _was__revision_ _._ |
 |  void | [**promoteToDouble**](#function-promotetodouble) () <br>_Converts float data points to double, so later updates keep their precision. Does nothing for double data._  |
-|  [**Ranges**](structQAccelPlot_1_1DataPointStore_1_1Ranges.md) | [**ranges**](#function-ranges) (bool logScaleX, bool logScaleY, int first=0, int last=-1) const<br>_Returns the ranges of data points [_ _first_ _,__last_ _) under the layout's range rule._ |
+|  [**Ranges**](classQAccelPlot_1_1DataPointStore.md#typedef-ranges) | [**ranges**](#function-ranges) (bool logScaleX, bool logScaleY, int first=0, int last=-1) const<br>_Returns the ranges of data points [_ _first_ _,__last_ _) under the layout's range rule._ |
 |  void | [**remapColumns**](#function-remapcolumns) (std::vector&lt; [**Dimension**](classQAccelPlot_1_1DataPointStore.md#enum-dimension) &gt; columns) <br>_Ties the coordinate columns to_ _columns_ _, one dimension per column, keeping the data points._ |
 |  int | [**renderCount**](#function-rendercount) () const<br>_Returns the number of data points in the render data._  |
-|  const std::vector&lt; float &gt; & | [**renderData**](#function-renderdata) () const<br>_Returns the float render data, rebuilding it first when stale._  |
+|  const [**Internal::SlidingBuffer**](classQAccelPlot_1_1Internal_1_1SlidingBuffer.md)&lt; float &gt; & | [**renderData**](#function-renderdata) () const<br>_Returns the float render data, rebuilding it first when stale._  |
+|  qint64 | [**renderDroppedCount**](#function-renderdroppedcount) () noexcept const<br>_Returns how many data points the render data lost at its front since it was last rebuilt._  |
 |  double | [**renderOrigin**](#function-renderorigin) ([**Dimension**](classQAccelPlot_1_1DataPointStore.md#enum-dimension) dimension) const<br>_Returns the render origin of_ _dimension_ _, rebuilding the render data first when stale._ |
 |  std::uint64\_t | [**renderRevision**](#function-renderrevision) () noexcept const<br>_Returns a number that changes whenever the render data changes._  |
 |  int | [**renderStride**](#function-renderstride) () noexcept const<br>_Returns the floats per data point in the render data._  |
 |  bool | [**rendered**](#function-rendered) (int index) const<br>_Returns whether_ `renderedView()` _holds drawn data point__index_ _._ |
 |  int | [**renderedCount**](#function-renderedcount) (int count) const<br>_Returns how many of the first_ _count_ _drawn data points_`renderedView()` _holds._ |
-|  [**Ranges**](structQAccelPlot_1_1DataPointStore_1_1Ranges.md) | [**renderedRanges**](#function-renderedranges) (bool logScaleX, bool logScaleY, int first=0, int last=-1) const<br>_Returns the ranges of data points [_ _first_ _,__last_ _) of_`renderedView()` _under the layout's range rule._ |
+|  [**Ranges**](classQAccelPlot_1_1DataPointStore.md#typedef-ranges) | [**renderedRanges**](#function-renderedranges) (bool logScaleX, bool logScaleY, int first=0, int last=-1) const<br>_Returns the ranges of data points [_ _first_ _,__last_ _) of_`renderedView()` _under the layout's range rule._ |
 |  [**View**](structQAccelPlot_1_1DataPointStore_1_1View.md) | [**renderedView**](#function-renderedview) () const<br>_Returns the data points the render data is built from:_ `drawnView()` _, without the invalid data points when_`skipInvalid()` _is set._ |
 |  void | [**replace**](#function-replace) (int index, const double \* coordinates) <br>_Replaces the coordinates of data point_ _index_ _with_`columnCount()` _doubles; promotes float data first._ |
 |  void | [**setAttributes**](#function-setattributes) (std::vector&lt; double &gt; && attributes) <br>_Replaces the attributes: empty, or_ `attributeCount` _doubles per data point._ |
+|  void | [**setCapacity**](#function-setcapacity) (int capacity) <br>_Limits the store to its newest_ _capacity_ _data points, or removes the limit when it is 0._ |
 |  void | [**setCategories**](#function-setcategories) (std::vector&lt; int &gt; && categories, std::vector&lt; bool &gt; && uncategorized={}) <br>_Replaces the categories: empty, or one per data point._  |
 |  void | [**setCategory**](#function-setcategory) (int index, int category) <br>_Sets the category of data point_ _index_ _to__category_ _; the others have none when there were no categories._ |
 |  void | [**setDimensionState**](#function-setdimensionstate) ([**Dimension**](classQAccelPlot_1_1DataPointStore.md#enum-dimension) dimension, const [**DimensionState**](structQAccelPlot_1_1DataPointStore_1_1DimensionState.md) & state) <br>_Updates the scale and viewport of_ _dimension_ _._ |
@@ -164,7 +171,7 @@ A data point is a fixed number of coordinate columns, each tied to the X or Y di
 
 
 
-Render data is rebuilt lazily, the first time it is read after something it depends on changed, so even its const readers may rebuild it. The store is not thread-safe: use it from the series' thread, or from `updatePaintNode()` while that thread is blocked. 
+Render data is rebuilt lazily, the first time it is read after something it depends on changed, so even its const readers may rebuild it. With a capacity, the store keeps only the newest data points; index 0 is always the oldest one kept. The store is not thread-safe: use it from the series' thread, or from `updatePaintNode()` while that thread is blocked. 
 
 
     
@@ -211,6 +218,21 @@ A coordinate is valid when it is finite and, on a logarithmic dimension, positiv
         
 
 <hr>
+
+
+
+
+### typedef Ranges {#typedef-ranges}
+
+[_**Ranges**_](classQAccelPlot_1_1DataPointStore.md#typedef-ranges) _in both dimensions; a dimension without a valid coordinate has none._
+```C++
+using QAccelPlot::DataPointStore::Ranges =  Internal::BlockRanges::Ranges;
+```
+
+
+
+
+<hr>
 ## Public Functions Documentation
 
 
@@ -236,16 +258,39 @@ explicit QAccelPlot::DataPointStore::DataPointStore (
 
 ### function append {#function-append}
 
-_Appends one double data point of_ `columnCount()` _coordinates; promotes float data first._
+_Appends_ _count_ _double data points of_`columnCount()` _coordinates each; promotes float data first._
 ```C++
 void QAccelPlot::DataPointStore::append (
-    const double * coordinates
+    const double * coordinates,
+    int count=1
 ) 
 ```
 
 
 
 The render data grows in place when nothing else it depends on has changed. 
+
+
+        
+
+<hr>
+
+
+
+
+### function appendFloats {#function-appendfloats}
+
+_Appends_ _count_ _float data points of_`columnCount()` _coordinates each._
+```C++
+void QAccelPlot::DataPointStore::appendFloats (
+    const float * coordinates,
+    int count
+) 
+```
+
+
+
+An empty store then holds floats. Stored doubles stay doubles. 
 
 
         
@@ -322,6 +367,21 @@ Only valid until the next change of the store.
 
 
         
+
+<hr>
+
+
+
+
+### function capacity {#function-capacity}
+
+_Returns the largest number of data points kept, or 0 without a limit._ 
+```C++
+int QAccelPlot::DataPointStore::capacity () noexcept const
+```
+
+
+
 
 <hr>
 
@@ -488,6 +548,23 @@ View QAccelPlot::DataPointStore::drawnView () const
 
 
 
+### function droppedByAppending {#function-droppedbyappending}
+
+_Returns how many of the stored data points, the oldest ones, are dropped when_ _count_ _are appended._
+```C++
+int QAccelPlot::DataPointStore::droppedByAppending (
+    int count
+) noexcept const
+```
+
+
+
+
+<hr>
+
+
+
+
 ### function hasAttributes {#function-hasattributes}
 
 _Returns whether the data points carry attributes._ 
@@ -548,11 +625,45 @@ bool QAccelPlot::DataPointStore::isDouble () noexcept const
 
 
 
+### function keptCount {#function-keptcount}
+
+_Returns how many of_ _count_ _data points set or appended at once are kept._
+```C++
+int QAccelPlot::DataPointStore::keptCount (
+    int count
+) noexcept const
+```
+
+
+
+
+<hr>
+
+
+
+
 ### function layout {#function-layout}
 
 _Returns the data point layout._ 
 ```C++
 const Layout & QAccelPlot::DataPointStore::layout () noexcept const
+```
+
+
+
+
+<hr>
+
+
+
+
+### function onlyAppendedSince {#function-onlyappendedsince}
+
+_Returns whether the render data only grew at its end, and lost data points at its front, since_ `renderRevision()` _was__revision_ _._
+```C++
+bool QAccelPlot::DataPointStore::onlyAppendedSince (
+    std::uint64_t revision
+) noexcept const
 ```
 
 
@@ -638,12 +749,31 @@ int QAccelPlot::DataPointStore::renderCount () const
 
 _Returns the float render data, rebuilding it first when stale._ 
 ```C++
-const std::vector< float > & QAccelPlot::DataPointStore::renderData () const
+const Internal::SlidingBuffer < float > & QAccelPlot::DataPointStore::renderData () const
 ```
 
 
 
 Each data point is its coordinates relative to `renderOrigin()`, then its attributes: narrowed to float, or as a high and a low float each when `splitsAttributes()`. 
+
+
+        
+
+<hr>
+
+
+
+
+### function renderDroppedCount {#function-renderdroppedcount}
+
+_Returns how many data points the render data lost at its front since it was last rebuilt._ 
+```C++
+qint64 QAccelPlot::DataPointStore::renderDroppedCount () noexcept const
+```
+
+
+
+Not 0 only while the store is filled to its capacity. 
 
 
         
@@ -811,6 +941,27 @@ void QAccelPlot::DataPointStore::setAttributes (
 
 
 Non-empty _attributes_ promote float data points to double first, so they keep their precision. 
+
+
+        
+
+<hr>
+
+
+
+
+### function setCapacity {#function-setcapacity}
+
+_Limits the store to its newest_ _capacity_ _data points, or removes the limit when it is 0._
+```C++
+void QAccelPlot::DataPointStore::setCapacity (
+    int capacity
+) 
+```
+
+
+
+Older data points are dropped now, and whenever data points are set or appended. Only for data points without attributes and categories. 
 
 
         

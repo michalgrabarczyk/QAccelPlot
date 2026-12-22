@@ -1794,6 +1794,10 @@
 </tr>
 <tr>
 <td style="text-align: right;">float</td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1LineMaterial/#variable-ringstart"><strong>ringStart</strong></a>   = <code>{0.0f}</code><br><em>Data texture record of the first data point (std140 offset 184 in the UBO).</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">float</td>
 <td style="text-align: left;"><a href="../classQAccelPlot_1_1LineMaterial/#variable-stepmode"><strong>stepMode</strong></a>   = <code>{0.0f}</code><br><code>StepMode</code> <em>of the line, as a float (std140 offset 180 in the UBO).</em></td>
 </tr>
 </tbody>
@@ -1933,7 +1937,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="../classQAccelPlot_1_1DataTextureMaterial/#function-uploadtexture"><strong>uploadTexture</strong></a> (QQuickWindow * window, const float * data, int floatCount) <br><em>Uploads</em> <em>floatCount</em> <em>raw floats from__data</em> <em>into</em><code>dataTexture</code> <em>, creating it when it is</em><code>nullptr</code> <em>.</em></td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1DataTextureMaterial/#function-uploadtexture"><strong>uploadTexture</strong></a> (QQuickWindow * window, const float * data, int floatCount, const <a href="../structQAccelPlot_1_1Internal_1_1DataTextureStream/"><strong>Internal::DataTextureStream</strong></a> &amp; stream={}) <br><em>Uploads</em> <em>floatCount</em> <em>raw floats from__data</em> <em>into</em><code>dataTexture</code> <em>, creating it when it is</em><code>nullptr</code> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;"></td>

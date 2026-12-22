@@ -141,6 +141,7 @@
 
 * **paintAxisLabel** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **pannedRange** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
+* **partialDataTextureUploads** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **placeGrowBaseline** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **plannedSlots** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **prefixWithExponent** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
@@ -155,6 +156,7 @@
 * **recordCapacity** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **recordDataTextureUpload** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **recordFrameDrawn** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
+* **reservedItemCount** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **reservedRecordCount** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **resetDataTextureUploadTotals** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **resolveGradientValueRange** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))

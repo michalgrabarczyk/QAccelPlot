@@ -108,6 +108,8 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 
 | Type | Name |
 | ---: | :--- |
+| property int | [**capacity**](classQAccelPlot_1_1HeatmapSeries.md#property-capacity-12)  <br>_Largest number of rows or columns kept in the scroll direction, or 0 for no limit. Default: 0. Negative values are clamped to 0._  |
+| property qreal | [**cellSpan**](classQAccelPlot_1_1HeatmapSeries.md#property-cellspan-12)  <br>_Span of one cell in the scroll direction, in data units. Assign_ `undefined` _to return to the default._ |
 | property int | [**columns**](classQAccelPlot_1_1HeatmapSeries.md#property-columns-12)  <br>_Number of cells per row. Changing it keeps the values and recomputes_ `rows` _. Default: 0._ |
 | property int | [**rows**](classQAccelPlot_1_1HeatmapSeries.md#property-rows-12)  <br>_Read-only: number of complete rows of_ `columns` _values._ |
 | property qreal | [**xMax**](classQAccelPlot_1_1HeatmapSeries.md#property-xmax-12)  <br>_Right edge of the last column in data coordinates. Default:_ `columns` _. Assign_`undefined` _to return to it._ |
@@ -159,6 +161,8 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 
 | Type | Name |
 | ---: | :--- |
+| signal void | [**capacityChanged**](classQAccelPlot_1_1HeatmapSeries.md#signal-capacitychanged)  <br>_Emitted when the capacity property changes._  |
+| signal void | [**cellSpanChanged**](classQAccelPlot_1_1HeatmapSeries.md#signal-cellspanchanged)  <br>_Emitted when the cellSpan property changes._  |
 | signal void | [**columnsChanged**](classQAccelPlot_1_1HeatmapSeries.md#signal-columnschanged)  <br>_Emitted when the columns property changes._  |
 | signal void | [**rowsChanged**](classQAccelPlot_1_1HeatmapSeries.md#signal-rowschanged)  <br>_Emitted when the rows property changes._  |
 | signal void | [**xMaxChanged**](classQAccelPlot_1_1HeatmapSeries.md#signal-xmaxchanged)  <br>_Emitted when the xMax property changes._  |
@@ -209,16 +213,29 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 | Type | Name |
 | ---: | :--- |
 |   | [**HeatmapSeries**](#function-heatmapseries) (QQuickItem \* parent=nullptr) <br>_Constructs a_ [_**HeatmapSeries**_](classQAccelPlot_1_1HeatmapSeries.md) _with the given__parent_ _._ |
+|  void | [**appendColumns**](#function-appendcolumns) (const std::vector&lt; double &gt; & values, int columns) <br>_Appends_ _columns_ _columns of double__values_ _after the last column, in one change._ |
+|  void | [**appendColumnsF**](#function-appendcolumnsf) (const std::vector&lt; float &gt; & values, int columns) <br>_Appends_ _columns_ _columns of float__values_ _, like_`appendColumns()` _. A heatmap that stores doubles keeps doubles._ |
+|  void | [**appendRows**](#function-appendrows) (const std::vector&lt; double &gt; & values, int rows) <br>_Appends_ _rows_ _rows of double__values_ _, row by row, above the last row, in one change._ |
+|  void | [**appendRowsF**](#function-appendrowsf) (const std::vector&lt; float &gt; & values, int rows) <br>_Appends_ _rows_ _rows of float__values_ _, like_`appendRows()` _. A heatmap that stores doubles keeps doubles._ |
+|  int | [**capacity**](#function-capacity-22) () const<br>_Returns the largest number of rows or columns kept in the scroll direction, or 0 without a limit._  |
+|  qreal | [**cellSpan**](#function-cellspan-22) () const<br>_Returns the cell span in effect._  |
 | virtual Q\_INVOKABLE void | [**clearData**](#function-cleardata) () override<br>_Removes all values and keeps_ `columns` _._ |
 |  int | [**columns**](#function-columns-22) () const<br>_Returns the number of cells per row._  |
 | virtual int | [**count**](#function-count) () override const<br>_Returns the number of cells,_ `columns` _×_`rows` _._ |
+|  void | [**postAppendColumns**](#function-postappendcolumns) (std::vector&lt; double &gt; && values, int columns) <br>_Queues moved double values for_ `appendColumns()` _on the heatmap's thread. Thread-safe._ |
+|  void | [**postAppendColumnsF**](#function-postappendcolumnsf) (std::vector&lt; float &gt; && values, int columns) <br>_Queues moved float values for_ `appendColumnsF()` _on the heatmap's thread. Thread-safe._ |
+|  void | [**postAppendRows**](#function-postappendrows) (std::vector&lt; double &gt; && values, int rows) <br>_Queues moved double values for_ `appendRows()` _on the heatmap's thread. Thread-safe._ |
+|  void | [**postAppendRowsF**](#function-postappendrowsf) (std::vector&lt; float &gt; && values, int rows) <br>_Queues moved float values for_ `appendRowsF()` _on the heatmap's thread. Thread-safe._ |
 |  void | [**postValues**](#function-postvalues) (std::vector&lt; double &gt; && values, int columns, int rows) <br>_Thread-safe: queues_ `setValues` _(__values_ _,__columns_ _,__rows_ _) to the item's thread._ |
 |  void | [**postValuesF**](#function-postvaluesf) (std::vector&lt; float &gt; && values, int columns, int rows) <br>_Thread-safe: queues_ `setValuesF` _(__values_ _,__columns_ _,__rows_ _) to the item's thread._ |
+|  void | [**resetCellSpan**](#function-resetcellspan) () <br>_Restores the default cell span._  |
 |  void | [**resetXMax**](#function-resetxmax) () <br>_Restores the default right grid edge,_ `columns` _._ |
 |  void | [**resetXMin**](#function-resetxmin) () <br>_Restores the default left grid edge, 0._  |
 |  void | [**resetYMax**](#function-resetymax) () <br>_Restores the default top grid edge,_ `rows` _._ |
 |  void | [**resetYMin**](#function-resetymin) () <br>_Restores the default bottom grid edge, 0._  |
 |  int | [**rows**](#function-rows-22) () const<br>_Returns the number of complete rows._  |
+|  void | [**setCapacity**](#function-setcapacity) (int capacity) <br>_Limits the grid to its newest_ _capacity_ _rows or columns in the scroll direction; 0 or less removes the limit._ |
+|  void | [**setCellSpan**](#function-setcellspan) (qreal value) <br>_Sets the cell span to_ _value_ _. NaN restores the default._ |
 |  void | [**setColumns**](#function-setcolumns) (int columns) <br>_Sets the number of cells per row to_ _columns_ _. Negative values are clamped to 0._ |
 |  Q\_INVOKABLE void | [**setValues**](#function-setvalues-12) (const QList&lt; qreal &gt; & values, int columns) <br>_Replaces the grid with_ _values_ _, row by row,__columns_ _per row._ |
 |  void | [**setValues**](#function-setvalues-22) (std::vector&lt; double &gt; && values, int columns, int rows) <br>_Replaces the grid with_ _columns_ _by__rows_ _double values moved from__values_ _, row by row._ |
@@ -412,20 +429,23 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 | ---: | :--- |
 |   | [**PlotSeries**](classQAccelPlot_1_1PlotSeries.md#function-plotseries-22) ([**DataPointStore::Layout**](structQAccelPlot_1_1DataPointStore_1_1Layout.md) layout, [**DataPointWording**](structQAccelPlot_1_1PlotSeries_1_1DataPointWording.md) wording, QQuickItem \* parent) <br>_Creates a series whose data points have_ _layout_ _;__wording_ _names them in warnings._ |
 |  void | [**appendDataPoint**](classQAccelPlot_1_1PlotSeries.md#function-appenddatapoint) (const double \* coordinates) <br>_Appends one double data point and widens the data ranges by its_ `dataPointRanges()` _._ |
+|  void | [**appendDataPoints**](classQAccelPlot_1_1PlotSeries.md#function-appenddatapoints) (const double \* coordinates, int count) <br>_Appends_ _count_ _interleaved double data points in one change, like_`appendDataPoint()` _._ |
+|  void | [**appendDataPointsF**](classQAccelPlot_1_1PlotSeries.md#function-appenddatapointsf) (const float \* coordinates, int count) <br>_Appends_ _count_ _interleaved float data points in one change. Stored doubles stay doubles._ |
 | virtual void | [**applyDataPoints**](classQAccelPlot_1_1PlotSeries.md#function-applydatapoints) ([**DataPointInput**](structQAccelPlot_1_1PlotSeries_1_1DataPointInput.md) && input) <br>_Applies data points passed to_ `setData()` _or_`setDataF()` _._ |
 |  void | [**classBegin**](classQAccelPlot_1_1PlotSeries.md#function-classbegin) () override<br>_Holds back the warnings about ignored effects while the component loads._  |
 |  void | [**componentComplete**](classQAccelPlot_1_1PlotSeries.md#function-componentcomplete) () override<br>_Reports ignored effects once the component is complete._  |
 | virtual [**DataRanges**](structQAccelPlot_1_1PlotSeries_1_1DataRanges.md) | [**computeDataRanges**](classQAccelPlot_1_1PlotSeries.md#function-computedataranges) () const<br>_Scans the records for their ranges. The default implementation scans the data points._  |
-| virtual [**DataPointStore::Ranges**](structQAccelPlot_1_1DataPointStore_1_1Ranges.md) | [**dataPointRanges**](classQAccelPlot_1_1PlotSeries.md#function-datapointranges) (int index) const<br>_Returns the ranges stored data point_ _index_ _adds to the data ranges._ |
+| virtual [**DataPointStore::Ranges**](classQAccelPlot_1_1DataPointStore.md#typedef-ranges) | [**dataPointRanges**](classQAccelPlot_1_1PlotSeries.md#function-datapointranges) (int first, int last) const<br>_Returns the ranges stored data points [_ _first_ _,__last_ _) add to the data ranges._ |
 | virtual int | [**dataPointValueCount**](classQAccelPlot_1_1PlotSeries.md#function-datapointvaluecount) () const<br>_Returns the number of values per data point that_ `setData()` _and_`setDataF()` _take._ |
 |  [**DataPointStore**](classQAccelPlot_1_1DataPointStore.md) & | [**dataPoints**](classQAccelPlot_1_1PlotSeries.md#function-datapoints-12) () <br>_Returns the data points of the series._  |
 |  const [**DataPointStore**](classQAccelPlot_1_1DataPointStore.md) & | [**dataPoints**](classQAccelPlot_1_1PlotSeries.md#function-datapoints-22) () const<br>_Returns the data points of the series._  |
+|  void | [**discardDataBounds**](classQAccelPlot_1_1PlotSeries.md#function-discarddatabounds) () <br>_Discards the_ `DataBounds` _of the data update in progress, so that its records are scanned._ |
 |  const [**Internal::SeriesEffectList**](classQAccelPlot_1_1Internal_1_1SeriesEffectList.md) & | [**effectList**](classQAccelPlot_1_1PlotSeries.md#function-effectlist) () const<br>_Returns the effects of the series._  |
 |  bool | [**event**](classQAccelPlot_1_1PlotSeries.md#function-event) (QEvent \* event) override<br>_Withholds hover events from a series beneath another series under the cursor._  |
 |  void | [**extendXDataRange**](classQAccelPlot_1_1PlotSeries.md#function-extendxdatarange) (qreal x) <br>_Widens the X range to include_ _x_ _and notifies the bound axes._ |
 |  void | [**extendYDataRange**](classQAccelPlot_1_1PlotSeries.md#function-extendydatarange) (qreal y) <br>_Widens the Y range to include_ _y_ _. A non-finite__y_ _leaves the range unchanged._ |
 | virtual bool | [**inspectionAvailable**](classQAccelPlot_1_1PlotSeries.md#function-inspectionavailable) () const<br>_Returns false while the records are ambiguous, such as during a data transition. Default: true._  |
-|  void | [**inspectionDataChanged**](classQAccelPlot_1_1PlotSeries.md#function-inspectiondatachanged) ([**DataChange**](classQAccelPlot_1_1PlotSeries.md#enum-datachange) change=DataChange::Replaced, int index=-1) <br>_Advances the data revision and refreshes the data queries. Call after every accepted record change._  |
+|  void | [**inspectionDataChanged**](classQAccelPlot_1_1PlotSeries.md#function-inspectiondatachanged) ([**DataChange**](classQAccelPlot_1_1PlotSeries.md#enum-datachange) change=DataChange::Replaced, int index=-1, int droppedCount=0) <br>_Advances the data revision and refreshes the data queries. Call after every accepted record change._  |
 | virtual [**InspectionDataPoint**](structQAccelPlot_1_1InspectionDataPoint.md) | [**inspectionDataPointAt**](classQAccelPlot_1_1PlotSeries.md#function-inspectiondatapointat) (const QPointF & position) const<br>_Returns the record drawn at the series-local_ _position_ _as a data point. Default: unsupported._ |
 | virtual [**InspectionRecord**](structQAccelPlot_1_1InspectionRecord.md) | [**inspectionRecord**](classQAccelPlot_1_1PlotSeries.md#function-inspectionrecord) (int index) const<br>_Returns the native record at_ _index_ _for series that are not plain XY series. Default: unsupported._ |
 | virtual [**InspectionRecord**](structQAccelPlot_1_1InspectionRecord.md) | [**inspectionRecordAt**](classQAccelPlot_1_1PlotSeries.md#function-inspectionrecordat) (const QPointF & position) const<br>_Returns the native record drawn at the series-local_ _position_ _. Default: unsupported._ |
@@ -487,7 +507,38 @@ QAccelPlot.HeatmapSeries {
 **
 **
 
-`setValues()` replaces the values and the shape together. The `PlotSeries` setters take one value per cell and keep `columns`, so their count must be a multiple of it. `DataBounds` passed to them replace the grid edges as the data range until the values, the shape, or an edge next changes. Double input (`setValues()`, `postValues()`, `setData()`, and QML `setValues()`) is stored as doubles and read back exactly by `valueAt()`, `dataValueMin`, `dataValueMax`, and inspection. Float input (`setValuesF()`, `postValuesF()`, and `setDataF()`) is stored as floats. `postValues()`, `postValuesF()`, `postData()`, and `postDataF()` may be called from any thread.
+`setValues()` replaces the values and the shape together. The `PlotSeries` setters take one value per cell and keep `columns`, so their count must be a multiple of it. `DataBounds` passed to them replace the grid edges as the data range until the values, the shape, or an edge next changes, which includes appending. Double input (`setValues()`, `postValues()`, `setData()`, and QML `setValues()`) is stored as doubles and read back exactly by `valueAt()`, `dataValueMin`, `dataValueMax`, and inspection. Float input (`setValuesF()`, `postValuesF()`, and `setDataF()`) is stored as floats. `postValues()`, `postValuesF()`, `postData()`, and `postDataF()` may be called from any thread.
+
+
+
+
+**
+**
+
+`appendRows()` and `appendColumns()` add cells after `yMax` or `xMax` and scroll the grid in that direction: once it holds `capacity` rows or columns, the oldest are dropped. Index 0 is always the oldest row or column kept, and the edges in the scroll direction move by `cellSpan` per cell, so cells stay at their position. Set the start edge, `xMin` or `yMin`, once.
+
+
+
+```C++
+QAccelPlot.HeatmapSeries {
+    xMin: 0; cellSpan: 0.05 // Each column covers 0.05 s.
+    yMin: 0; yMax: 1000
+    capacity: 400
+}
+```
+
+
+
+From the first append on, the grid in the scroll direction is laid out from its start edge by `cellSpan:` 
+* Setting either edge moves the whole grid. While it is empty, setting an edge ends the scrolling instead, so that the edges and cells of a new grid apply as usual.
+* Setting other values or `columns` keeps the start edge and `cellSpan`. Of more rows or columns than `capacity`, the newest are kept, and the dropped ones move the start edge.
+* `clearData()` drops all cells: the next ones start where the last ones ended.
+* Appending in the other direction leaves the edges of the previous one where they are.
+
+
+
+
+Usually, only the appended cells are uploaded to the GPU, rounded up to rows of its data texture, and only they are scanned for unset bounds of the colormap. The first append in a direction uploads all cells, as does one that outgrows the texture, and every append in a build without the private Qt API.
 
 
 
@@ -559,6 +610,44 @@ enum QAccelPlot::HeatmapSeries::Spacing {
 <hr>
 ## Public Properties Documentation
 
+
+
+
+
+### property capacity {#property-capacity-12}
+
+_Largest number of rows or columns kept in the scroll direction, or 0 for no limit. Default: 0. Negative values are clamped to 0._ 
+```C++
+int QAccelPlot::HeatmapSeries::capacity;
+```
+
+
+
+It limits the rows once rows were appended, or the columns once columns were; a grid to which nothing was appended yet keeps all its cells. Lowering the capacity drops the oldest rows or columns at once. 
+
+
+        
+
+<hr>
+
+
+
+
+### property cellSpan {#property-cellspan-12}
+
+_Span of one cell in the scroll direction, in data units. Assign_ `undefined` _to return to the default._
+```C++
+qreal QAccelPlot::HeatmapSeries::cellSpan;
+```
+
+
+
+Default: the span that the cells had between their edges when the first row or column was appended to a filled grid, or 1 if the grid was empty. A grid emptied by `clearData()` keeps its span. It has no effect before that append. Set it for a long stream: it is exact, while a span derived from the edges carries their rounding error. Setting it keeps the start edge. A negative span makes the grid run toward smaller values. 0 and infinite values are ignored with a warning. 
+
+
+        
+
+<hr>
 
 
 
@@ -685,6 +774,36 @@ Spacing QAccelPlot::HeatmapSeries::ySpacing;
 <hr>
 ## Public Signals Documentation
 
+
+
+
+
+### signal capacityChanged {#signal-capacitychanged}
+
+_Emitted when the capacity property changes._ 
+```C++
+void QAccelPlot::HeatmapSeries::capacityChanged;
+```
+
+
+
+
+<hr>
+
+
+
+
+### signal cellSpanChanged {#signal-cellspanchanged}
+
+_Emitted when the cellSpan property changes._ 
+```C++
+void QAccelPlot::HeatmapSeries::cellSpanChanged;
+```
+
+
+
+
+<hr>
 
 
 
@@ -828,6 +947,116 @@ explicit QAccelPlot::HeatmapSeries::HeatmapSeries (
 
 
 
+### function appendColumns {#function-appendcolumns}
+
+_Appends_ _columns_ _columns of double__values_ _after the last column, in one change._
+```C++
+void QAccelPlot::HeatmapSeries::appendColumns (
+    const std::vector< double > & values,
+    int columns
+) 
+```
+
+
+
+The values are ordered column by column, each from row 0 up, unlike those of `setValues()`. They must hold `rows` cells per column, or any number of them when the heatmap is empty. Batches are rejected and converted as by `appendRows()`, with `xSpacing` in place of `ySpacing`. 
+
+
+        
+
+<hr>
+
+
+
+
+### function appendColumnsF {#function-appendcolumnsf}
+
+_Appends_ _columns_ _columns of float__values_ _, like_`appendColumns()` _. A heatmap that stores doubles keeps doubles._
+```C++
+void QAccelPlot::HeatmapSeries::appendColumnsF (
+    const std::vector< float > & values,
+    int columns
+) 
+```
+
+
+
+
+<hr>
+
+
+
+
+### function appendRows {#function-appendrows}
+
+_Appends_ _rows_ _rows of double__values_ _, row by row, above the last row, in one change._
+```C++
+void QAccelPlot::HeatmapSeries::appendRows (
+    const std::vector< double > & values,
+    int rows
+) 
+```
+
+
+
+The values must hold `columns` cells per row, or any number of them when the heatmap is empty. A batch that doesn't match, or that is appended while `ySpacing` is `Log`, is rejected with a warning. A heatmap that stores floats converts them to doubles once; an empty one takes the precision of its first batch. 
+
+
+        
+
+<hr>
+
+
+
+
+### function appendRowsF {#function-appendrowsf}
+
+_Appends_ _rows_ _rows of float__values_ _, like_`appendRows()` _. A heatmap that stores doubles keeps doubles._
+```C++
+void QAccelPlot::HeatmapSeries::appendRowsF (
+    const std::vector< float > & values,
+    int rows
+) 
+```
+
+
+
+
+<hr>
+
+
+
+
+### function capacity {#function-capacity-22}
+
+_Returns the largest number of rows or columns kept in the scroll direction, or 0 without a limit._ 
+```C++
+int QAccelPlot::HeatmapSeries::capacity () const
+```
+
+
+
+
+<hr>
+
+
+
+
+### function cellSpan {#function-cellspan-22}
+
+_Returns the cell span in effect._ 
+```C++
+qreal QAccelPlot::HeatmapSeries::cellSpan () const
+```
+
+
+
+
+<hr>
+
+
+
+
 ### function clearData {#function-cleardata}
 
 _Removes all values and keeps_ `columns` _._
@@ -877,6 +1106,78 @@ Implements [*QAccelPlot::PlotSeries::count*](classQAccelPlot_1_1PlotSeries.md#fu
 
 
 
+### function postAppendColumns {#function-postappendcolumns}
+
+_Queues moved double values for_ `appendColumns()` _on the heatmap's thread. Thread-safe._
+```C++
+void QAccelPlot::HeatmapSeries::postAppendColumns (
+    std::vector< double > && values,
+    int columns
+) 
+```
+
+
+
+
+<hr>
+
+
+
+
+### function postAppendColumnsF {#function-postappendcolumnsf}
+
+_Queues moved float values for_ `appendColumnsF()` _on the heatmap's thread. Thread-safe._
+```C++
+void QAccelPlot::HeatmapSeries::postAppendColumnsF (
+    std::vector< float > && values,
+    int columns
+) 
+```
+
+
+
+
+<hr>
+
+
+
+
+### function postAppendRows {#function-postappendrows}
+
+_Queues moved double values for_ `appendRows()` _on the heatmap's thread. Thread-safe._
+```C++
+void QAccelPlot::HeatmapSeries::postAppendRows (
+    std::vector< double > && values,
+    int rows
+) 
+```
+
+
+
+
+<hr>
+
+
+
+
+### function postAppendRowsF {#function-postappendrowsf}
+
+_Queues moved float values for_ `appendRowsF()` _on the heatmap's thread. Thread-safe._
+```C++
+void QAccelPlot::HeatmapSeries::postAppendRowsF (
+    std::vector< float > && values,
+    int rows
+) 
+```
+
+
+
+
+<hr>
+
+
+
+
 ### function postValues {#function-postvalues}
 
 _Thread-safe: queues_ `setValues` _(__values_ _,__columns_ _,__rows_ _) to the item's thread._
@@ -905,6 +1206,21 @@ void QAccelPlot::HeatmapSeries::postValuesF (
     int columns,
     int rows
 ) 
+```
+
+
+
+
+<hr>
+
+
+
+
+### function resetCellSpan {#function-resetcellspan}
+
+_Restores the default cell span._ 
+```C++
+void QAccelPlot::HeatmapSeries::resetCellSpan () 
 ```
 
 
@@ -980,6 +1296,40 @@ void QAccelPlot::HeatmapSeries::resetYMin ()
 _Returns the number of complete rows._ 
 ```C++
 int QAccelPlot::HeatmapSeries::rows () const
+```
+
+
+
+
+<hr>
+
+
+
+
+### function setCapacity {#function-setcapacity}
+
+_Limits the grid to its newest_ _capacity_ _rows or columns in the scroll direction; 0 or less removes the limit._
+```C++
+void QAccelPlot::HeatmapSeries::setCapacity (
+    int capacity
+) 
+```
+
+
+
+
+<hr>
+
+
+
+
+### function setCellSpan {#function-setcellspan}
+
+_Sets the cell span to_ _value_ _. NaN restores the default._
+```C++
+void QAccelPlot::HeatmapSeries::setCellSpan (
+    qreal value
+) 
 ```
 
 

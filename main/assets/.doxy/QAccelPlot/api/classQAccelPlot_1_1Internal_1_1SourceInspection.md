@@ -61,8 +61,9 @@ _Inspection queries that read a series' own buffer whose records are ordered alo
 
 | Type | Name |
 | ---: | :--- |
-|  void | [**appended**](#function-appended) (int count) <br>_Updates cached statistics after one record was appended, giving_ _count_ _records._ |
+|  void | [**appended**](#function-appended) (int first, int count) <br>_Updates cached statistics after the records from_ _first_ _on were appended, giving__count_ _records._ |
 |  void | [**collect**](#function-collect) (const [**InspectionSource**](structQAccelPlot_1_1Internal_1_1InspectionSource.md) & source, InspectionAxis order, const [**InspectionBounds**](structQAccelPlot_1_1Internal_1_1InspectionBounds.md) & bounds, int offset, int limit, QList&lt; int &gt; & indices) <br> |
+|  void | [**dropped**](#function-dropped) (int count) <br>_Updates cached statistics after the first_ _count_ _records were dropped, before others are appended._ |
 |  void | [**modified**](#function-modified) (int index) <br>_Updates cached statistics after record_ _index_ _was replaced in place._ |
 |  [**InspectionHit**](structQAccelPlot_1_1Internal_1_1InspectionHit.md) | [**nearest**](#function-nearest) (const [**InspectionSource**](structQAccelPlot_1_1Internal_1_1InspectionSource.md) & source, const [**InspectionMetric**](structQAccelPlot_1_1Internal_1_1InspectionMetric.md) & metric, InspectionAxis order, const QPointF & position, double radius) <br> |
 |  [**InspectionHit**](structQAccelPlot_1_1Internal_1_1InspectionHit.md) | [**nearestAlong**](#function-nearestalong) (const [**InspectionSource**](structQAccelPlot_1_1Internal_1_1InspectionSource.md) & source, const [**InspectionMetric**](structQAccelPlot_1_1Internal_1_1InspectionMetric.md) & metric, InspectionAxis order, double pixel, double radius) const<br>_Returns the valid data point nearest to_ _pixel_ _along the ordered axis._ |
@@ -118,9 +119,10 @@ The `order` argument names the axis whose coordinates are finite and non-decreas
 
 ### function appended {#function-appended}
 
-_Updates cached statistics after one record was appended, giving_ _count_ _records._
+_Updates cached statistics after the records from_ _first_ _on were appended, giving__count_ _records._
 ```C++
 void QAccelPlot::Internal::SourceInspection::appended (
+    int first,
     int count
 ) 
 ```
@@ -143,6 +145,23 @@ void QAccelPlot::Internal::SourceInspection::collect (
     int offset,
     int limit,
     QList< int > & indices
+) 
+```
+
+
+
+
+<hr>
+
+
+
+
+### function dropped {#function-dropped}
+
+_Updates cached statistics after the first_ _count_ _records were dropped, before others are appended._
+```C++
+void QAccelPlot::Internal::SourceInspection::dropped (
+    int count
 ) 
 ```
 

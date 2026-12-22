@@ -1921,6 +1921,8 @@
       <member refid="classQAccelPlot_1_1PlotSeries_1ad1130239faf088345a601330019c6e25" prot="public" virt="non-virtual"><scope>QAccelPlot::ErrorBarSeries</scope><name>animatingChanged</name></member>
       <member refid="classQAccelPlot_1_1ErrorBarSeries_1a7cf77f3a63249dc87bbc2560f6cc055e" prot="public" virt="non-virtual"><scope>QAccelPlot::ErrorBarSeries</scope><name>appendData</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1afb31a972c88456df230348f4e3794ab5" prot="protected" virt="non-virtual"><scope>QAccelPlot::ErrorBarSeries</scope><name>appendDataPoint</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1aed18f9b16088d4077b6d3c3654f2ab8c" prot="protected" virt="non-virtual"><scope>QAccelPlot::ErrorBarSeries</scope><name>appendDataPoints</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a0538345c34642bc590243e189ba85e31" prot="protected" virt="non-virtual"><scope>QAccelPlot::ErrorBarSeries</scope><name>appendDataPointsF</name></member>
       <member refid="classQAccelPlot_1_1ErrorBarSeries_1ac0023d9bcc86727593111f585a0a00d0" prot="public" virt="non-virtual"><scope>QAccelPlot::ErrorBarSeries</scope><name>appendErrorData</name></member>
       <member refid="classQAccelPlot_1_1ErrorBarSeries_1ae07357ce6dfb668a30e8f4a31556d59c" prot="public" virt="non-virtual"><scope>QAccelPlot::ErrorBarSeries</scope><name>appendErrorData</name></member>
       <member refid="classQAccelPlot_1_1ErrorBarSeries_1a40a9bd89f20f9011b2f4fa66f38b8df8" prot="protected" virt="virtual"><scope>QAccelPlot::ErrorBarSeries</scope><name>applyDataPoints</name></member>
@@ -1946,13 +1948,14 @@
       <member refid="classQAccelPlot_1_1PlotSeries_1a4ab130c4ee8aafee3cc274bee94b0633" prot="public" virt="non-virtual"><scope>QAccelPlot::ErrorBarSeries</scope><name>countChanged</name></member>
       <member refid="classQAccelPlot_1_1ErrorBarSeries_1ab3cf41eddce49ead7366dacb8bacce6f" prot="private" virt="non-virtual"><scope>QAccelPlot::ErrorBarSeries</scope><name>dataBar</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a7f2b4290f315a7c3d22b7982763b8bc8" prot="protected" virt="non-virtual"><scope>QAccelPlot::ErrorBarSeries</scope><name>DataChange</name></member>
-      <member refid="classQAccelPlot_1_1PlotSeries_1a617668aecf42d7edb03f62332b96e6e6" prot="protected" virt="virtual"><scope>QAccelPlot::ErrorBarSeries</scope><name>dataPointRanges</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a825273df8dcd0e55898d87445a291bd0" prot="protected" virt="virtual"><scope>QAccelPlot::ErrorBarSeries</scope><name>dataPointRanges</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a92ba17a411311bfe937b241a8b470bae" prot="protected" virt="non-virtual"><scope>QAccelPlot::ErrorBarSeries</scope><name>dataPoints</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a6d99b3e386cc6e8d703e590c83a3332b" prot="protected" virt="non-virtual"><scope>QAccelPlot::ErrorBarSeries</scope><name>dataPoints</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a77d9c4792d45233735cfe620491fc8fc" prot="protected" virt="virtual"><scope>QAccelPlot::ErrorBarSeries</scope><name>dataPointValueCount</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a74c197e04386613b694bd8a63963c479" prot="public" virt="non-virtual"><scope>QAccelPlot::ErrorBarSeries</scope><name>dataRevision</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a711dd6e106d9bf300932f06a499d0ead" prot="public" virt="non-virtual"><scope>QAccelPlot::ErrorBarSeries</scope><name>dataRevision</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1ae08fae615331785b023882afef1a4fa1" prot="public" virt="non-virtual"><scope>QAccelPlot::ErrorBarSeries</scope><name>dataRevisionChanged</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1ae2e0442b124fe1071366483c975fcd3e" prot="protected" virt="non-virtual"><scope>QAccelPlot::ErrorBarSeries</scope><name>discardDataBounds</name></member>
       <member refid="classQAccelPlot_1_1ErrorBarSeries_1a81d2e656ede6f2475c5f6d8b1a6f7b97" prot="private" virt="non-virtual"><scope>QAccelPlot::ErrorBarSeries</scope><name>discardTransition</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a8d3e43bc4df2443ec8b05248b7ef9f12" prot="protected" virt="non-virtual"><scope>QAccelPlot::ErrorBarSeries</scope><name>effectList</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a7c160bd8480b18303e574266397d66d3" prot="public" virt="non-virtual"><scope>QAccelPlot::ErrorBarSeries</scope><name>effects</name></member>
@@ -1993,7 +1996,7 @@
       <member refid="classQAccelPlot_1_1PlotSeries_1addb81876423cd48343592cfce8c19d5b" prot="public" virt="non-virtual"><scope>QAccelPlot::ErrorBarSeries</scope><name>inspection</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a00a3d60288b86fd54569387281355060" prot="public" virt="non-virtual"><scope>QAccelPlot::ErrorBarSeries</scope><name>inspection</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a32638eb7718d210d95fa70351696441d" prot="protected" virt="virtual"><scope>QAccelPlot::ErrorBarSeries</scope><name>inspectionAvailable</name></member>
-      <member refid="classQAccelPlot_1_1PlotSeries_1a07af90c5da3dca5c5c932ad09dc4afa5" prot="protected" virt="non-virtual"><scope>QAccelPlot::ErrorBarSeries</scope><name>inspectionDataChanged</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1af0142995a44cff17e5975c09901c57ce" prot="protected" virt="non-virtual"><scope>QAccelPlot::ErrorBarSeries</scope><name>inspectionDataChanged</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1aa12ee9f8a4fb237b8cf8789ae1a9df7e" prot="protected" virt="virtual"><scope>QAccelPlot::ErrorBarSeries</scope><name>inspectionDataPointAt</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a9f822a232d100806927a0a34f0ca1a5e" prot="protected" virt="virtual"><scope>QAccelPlot::ErrorBarSeries</scope><name>inspectionRecord</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a56c10df5cbc0648557caa5d40153ace8" prot="protected" virt="virtual"><scope>QAccelPlot::ErrorBarSeries</scope><name>inspectionRecordAt</name></member>

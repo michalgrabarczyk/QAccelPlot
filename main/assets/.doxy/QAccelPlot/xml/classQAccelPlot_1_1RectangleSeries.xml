@@ -1686,6 +1686,8 @@
       <member refid="classQAccelPlot_1_1PlotSeries_1adf6bc86adf2a69a1402414efff23d2c0" prot="public" virt="non-virtual"><scope>QAccelPlot::RectangleSeries</scope><name>animating</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1ad1130239faf088345a601330019c6e25" prot="public" virt="non-virtual"><scope>QAccelPlot::RectangleSeries</scope><name>animatingChanged</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1afb31a972c88456df230348f4e3794ab5" prot="protected" virt="non-virtual"><scope>QAccelPlot::RectangleSeries</scope><name>appendDataPoint</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1aed18f9b16088d4077b6d3c3654f2ab8c" prot="protected" virt="non-virtual"><scope>QAccelPlot::RectangleSeries</scope><name>appendDataPoints</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a0538345c34642bc590243e189ba85e31" prot="protected" virt="non-virtual"><scope>QAccelPlot::RectangleSeries</scope><name>appendDataPointsF</name></member>
       <member refid="classQAccelPlot_1_1RectangleSeries_1ae406a3ef7d78d7b48fff514b8ecc5bd9" prot="private" virt="non-virtual"><scope>QAccelPlot::RectangleSeries</scope><name>applyData</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1ac760dabf61aac4bad4cc5e93ad4dae43" prot="protected" virt="virtual"><scope>QAccelPlot::RectangleSeries</scope><name>applyDataPoints</name></member>
       <member refid="classQAccelPlot_1_1RectangleSeries_1aa8c89087d5b2b1fbd47108ccc7d6ac13" prot="private" virt="non-virtual"><scope>QAccelPlot::RectangleSeries</scope><name>applyFloatData</name></member>
@@ -1713,13 +1715,14 @@
       <member refid="classQAccelPlot_1_1PlotSeries_1aeb5ea2178ca0117bb4a308ab5e0625d6" prot="public" virt="virtual"><scope>QAccelPlot::RectangleSeries</scope><name>count</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a4ab130c4ee8aafee3cc274bee94b0633" prot="public" virt="non-virtual"><scope>QAccelPlot::RectangleSeries</scope><name>countChanged</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a7f2b4290f315a7c3d22b7982763b8bc8" prot="protected" virt="non-virtual"><scope>QAccelPlot::RectangleSeries</scope><name>DataChange</name></member>
-      <member refid="classQAccelPlot_1_1PlotSeries_1a617668aecf42d7edb03f62332b96e6e6" prot="protected" virt="virtual"><scope>QAccelPlot::RectangleSeries</scope><name>dataPointRanges</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a825273df8dcd0e55898d87445a291bd0" prot="protected" virt="virtual"><scope>QAccelPlot::RectangleSeries</scope><name>dataPointRanges</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a92ba17a411311bfe937b241a8b470bae" prot="protected" virt="non-virtual"><scope>QAccelPlot::RectangleSeries</scope><name>dataPoints</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a6d99b3e386cc6e8d703e590c83a3332b" prot="protected" virt="non-virtual"><scope>QAccelPlot::RectangleSeries</scope><name>dataPoints</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a77d9c4792d45233735cfe620491fc8fc" prot="protected" virt="virtual"><scope>QAccelPlot::RectangleSeries</scope><name>dataPointValueCount</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a74c197e04386613b694bd8a63963c479" prot="public" virt="non-virtual"><scope>QAccelPlot::RectangleSeries</scope><name>dataRevision</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a711dd6e106d9bf300932f06a499d0ead" prot="public" virt="non-virtual"><scope>QAccelPlot::RectangleSeries</scope><name>dataRevision</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1ae08fae615331785b023882afef1a4fa1" prot="public" virt="non-virtual"><scope>QAccelPlot::RectangleSeries</scope><name>dataRevisionChanged</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1ae2e0442b124fe1071366483c975fcd3e" prot="protected" virt="non-virtual"><scope>QAccelPlot::RectangleSeries</scope><name>discardDataBounds</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a8d3e43bc4df2443ec8b05248b7ef9f12" prot="protected" virt="non-virtual"><scope>QAccelPlot::RectangleSeries</scope><name>effectList</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a7c160bd8480b18303e574266397d66d3" prot="public" virt="non-virtual"><scope>QAccelPlot::RectangleSeries</scope><name>effects</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a9602dec89c7f6ce6c485468effcf8d5b" prot="public" virt="non-virtual"><scope>QAccelPlot::RectangleSeries</scope><name>effects</name></member>
@@ -1748,7 +1751,7 @@
       <member refid="classQAccelPlot_1_1PlotSeries_1addb81876423cd48343592cfce8c19d5b" prot="public" virt="non-virtual"><scope>QAccelPlot::RectangleSeries</scope><name>inspection</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a00a3d60288b86fd54569387281355060" prot="public" virt="non-virtual"><scope>QAccelPlot::RectangleSeries</scope><name>inspection</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a32638eb7718d210d95fa70351696441d" prot="protected" virt="virtual"><scope>QAccelPlot::RectangleSeries</scope><name>inspectionAvailable</name></member>
-      <member refid="classQAccelPlot_1_1PlotSeries_1a07af90c5da3dca5c5c932ad09dc4afa5" prot="protected" virt="non-virtual"><scope>QAccelPlot::RectangleSeries</scope><name>inspectionDataChanged</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1af0142995a44cff17e5975c09901c57ce" prot="protected" virt="non-virtual"><scope>QAccelPlot::RectangleSeries</scope><name>inspectionDataChanged</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1aa12ee9f8a4fb237b8cf8789ae1a9df7e" prot="protected" virt="virtual"><scope>QAccelPlot::RectangleSeries</scope><name>inspectionDataPointAt</name></member>
       <member refid="classQAccelPlot_1_1RectangleSeries_1aef02be3d5bf326e8e2730b9743d4f7e5" prot="protected" virt="virtual"><scope>QAccelPlot::RectangleSeries</scope><name>inspectionRecord</name></member>
       <member refid="classQAccelPlot_1_1RectangleSeries_1a80f460a4a64643cab9ed9c95523cce5d" prot="protected" virt="virtual"><scope>QAccelPlot::RectangleSeries</scope><name>inspectionRecordAt</name></member>

@@ -1,0 +1,257 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classQAccelPlot_1_1Internal_1_1SlidingBuffer" kind="class" language="C++" prot="public">
+    <compoundname>QAccelPlot::Internal::SlidingBuffer</compoundname>
+    <includes local="no">SlidingBuffer.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename T</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classQAccelPlot_1_1Internal_1_1SlidingBuffer_1a79da98fa4cfbf7fe9a8815317062118c" prot="private" static="no" mutable="no">
+        <type>std::vector&lt; T &gt;</type>
+        <definition>std::vector&lt;T&gt; QAccelPlot::Internal::SlidingBuffer&lt; T &gt;::values_</definition>
+        <argsstring></argsstring>
+        <name>values_</name>
+        <qualifiedname>QAccelPlot::Internal::SlidingBuffer::values_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/SlidingBuffer.hpp" line="57" column="17" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/SlidingBuffer.hpp" bodystart="57" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1Internal_1_1SlidingBuffer_1aaaf835f0aa6626404491af056bfd9de9" prot="private" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t QAccelPlot::Internal::SlidingBuffer&lt; T &gt;::first_</definition>
+        <argsstring></argsstring>
+        <name>first_</name>
+        <qualifiedname>QAccelPlot::Internal::SlidingBuffer::first_</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/SlidingBuffer.hpp" line="58" column="17" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/SlidingBuffer.hpp" bodystart="58" bodyend="58"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1SlidingBuffer_1af2d2cd9ece05f576334de85875a18b57" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::Internal::SlidingBuffer&lt; T &gt;::assign</definition>
+        <argsstring>(std::vector&lt; T &gt; &amp;&amp;values)</argsstring>
+        <name>assign</name>
+        <qualifiedname>QAccelPlot::Internal::SlidingBuffer::assign</qualifiedname>
+        <param>
+          <type>std::vector&lt; T &gt; &amp;&amp;</type>
+          <declname>values</declname>
+        </param>
+        <briefdescription>
+<para>Replaces the elements with those moved from <emphasis>values</emphasis>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/SlidingBuffer.hpp" line="24" column="10" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/SlidingBuffer.hpp" bodystart="61" bodyend="65"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1SlidingBuffer_1a1637e761258413b9e21ff00b39fdc39a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::Internal::SlidingBuffer&lt; T &gt;::resetSize</definition>
+        <argsstring>(std::size_t size)</argsstring>
+        <name>resetSize</name>
+        <qualifiedname>QAccelPlot::Internal::SlidingBuffer::resetSize</qualifiedname>
+        <param>
+          <type>std::size_t</type>
+          <declname>size</declname>
+        </param>
+        <briefdescription>
+<para>Resizes the buffer to <emphasis>size</emphasis> elements for overwriting; their values are unspecified. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/SlidingBuffer.hpp" line="27" column="10" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/SlidingBuffer.hpp" bodystart="67" bodyend="71"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1SlidingBuffer_1a859069be06851037de80dd3efacf0919" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::Internal::SlidingBuffer&lt; T &gt;::clear</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>clear</name>
+        <qualifiedname>QAccelPlot::Internal::SlidingBuffer::clear</qualifiedname>
+        <briefdescription>
+<para>Removes all elements, keeping the allocation. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/SlidingBuffer.hpp" line="30" column="10" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/SlidingBuffer.hpp" bodystart="73" bodyend="77"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1SlidingBuffer_1aae067582ef49da3d7a48d7c6a2426d08" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>T *</type>
+        <definition>T * QAccelPlot::Internal::SlidingBuffer&lt; T &gt;::extend</definition>
+        <argsstring>(std::size_t count)</argsstring>
+        <name>extend</name>
+        <qualifiedname>QAccelPlot::Internal::SlidingBuffer::extend</qualifiedname>
+        <param>
+          <type>std::size_t</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+<para>Adds <emphasis>count</emphasis> elements at the end and returns a pointer to the first of them, to be overwritten. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/SlidingBuffer.hpp" line="33" column="7" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/SlidingBuffer.hpp" bodystart="79" bodyend="88"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1SlidingBuffer_1ae7b5223c3abe54ad8e7ef962842d42aa" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::Internal::SlidingBuffer&lt; T &gt;::dropFront</definition>
+        <argsstring>(std::size_t count)</argsstring>
+        <name>dropFront</name>
+        <qualifiedname>QAccelPlot::Internal::SlidingBuffer::dropFront</qualifiedname>
+        <param>
+          <type>std::size_t</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+<para>Removes the first <emphasis>count</emphasis> elements. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/SlidingBuffer.hpp" line="36" column="10" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/SlidingBuffer.hpp" bodystart="90" bodyend="106"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1SlidingBuffer_1a7a7f02c04dfa18b5544d72703406964a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::Internal::SlidingBuffer&lt; T &gt;::truncate</definition>
+        <argsstring>(std::size_t count)</argsstring>
+        <name>truncate</name>
+        <qualifiedname>QAccelPlot::Internal::SlidingBuffer::truncate</qualifiedname>
+        <param>
+          <type>std::size_t</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+<para>Removes the elements after the first <emphasis>count</emphasis>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/SlidingBuffer.hpp" line="39" column="10" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/SlidingBuffer.hpp" bodystart="108" bodyend="112"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1SlidingBuffer_1a7d6add3669e34e39a15f055fa3c95e74" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>T *</type>
+        <definition>T * QAccelPlot::Internal::SlidingBuffer&lt; T &gt;::data</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>data</name>
+        <qualifiedname>QAccelPlot::Internal::SlidingBuffer::data</qualifiedname>
+        <briefdescription>
+<para>Returns a pointer to the first element. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/SlidingBuffer.hpp" line="42" column="8" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/SlidingBuffer.hpp" bodystart="114" bodyend="117"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1SlidingBuffer_1aa94fb68aedf2f6289acb41ef297a7537" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>const T *</type>
+        <definition>const T * QAccelPlot::Internal::SlidingBuffer&lt; T &gt;::data</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>data</name>
+        <qualifiedname>QAccelPlot::Internal::SlidingBuffer::data</qualifiedname>
+        <briefdescription>
+<para>Returns a pointer to the first element. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/SlidingBuffer.hpp" line="45" column="14" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/SlidingBuffer.hpp" bodystart="119" bodyend="122"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1SlidingBuffer_1a8548e4a6d33bf66df9d1c0d6903ba32a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>std::size_t</type>
+        <definition>std::size_t QAccelPlot::Internal::SlidingBuffer&lt; T &gt;::size</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>size</name>
+        <qualifiedname>QAccelPlot::Internal::SlidingBuffer::size</qualifiedname>
+        <briefdescription>
+<para>Returns the number of elements. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/SlidingBuffer.hpp" line="48" column="18" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/SlidingBuffer.hpp" bodystart="124" bodyend="127"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1SlidingBuffer_1a028f2cb794450c6dc34f5754fc45c7d9" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool QAccelPlot::Internal::SlidingBuffer&lt; T &gt;::empty</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>empty</name>
+        <qualifiedname>QAccelPlot::Internal::SlidingBuffer::empty</qualifiedname>
+        <briefdescription>
+<para>Returns whether there are no elements. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/SlidingBuffer.hpp" line="51" column="11" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/SlidingBuffer.hpp" bodystart="129" bodyend="132"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1SlidingBuffer_1a3adb4cd79787f33266f9e4d35078a204" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::Internal::SlidingBuffer&lt; T &gt;::relocate</definition>
+        <argsstring>(std::size_t capacity)</argsstring>
+        <name>relocate</name>
+        <qualifiedname>QAccelPlot::Internal::SlidingBuffer::relocate</qualifiedname>
+        <param>
+          <type>std::size_t</type>
+          <declname>capacity</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/SlidingBuffer.hpp" line="55" column="10" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/SlidingBuffer.hpp" bodystart="134" bodyend="141"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Contiguous buffer of numbers that grows at its end and drops elements from its front. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Holds a bounded history: the elements slide through a vector of up to about twice their number and move back to its start only once as many were dropped as are left. Appending and dropping an element therefore takes amortized constant time, however many elements the buffer holds. </para>
+    </detaileddescription>
+    <location file="QAccelPlot/src/QAccelPlot/series/internal/SlidingBuffer.hpp" line="21" column="12" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/SlidingBuffer.hpp" bodystart="21" bodyend="59"/>
+    <listofallmembers>
+      <member refid="classQAccelPlot_1_1Internal_1_1SlidingBuffer_1af2d2cd9ece05f576334de85875a18b57" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::SlidingBuffer</scope><name>assign</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1SlidingBuffer_1a859069be06851037de80dd3efacf0919" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::SlidingBuffer</scope><name>clear</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1SlidingBuffer_1a7d6add3669e34e39a15f055fa3c95e74" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::SlidingBuffer</scope><name>data</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1SlidingBuffer_1aa94fb68aedf2f6289acb41ef297a7537" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::SlidingBuffer</scope><name>data</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1SlidingBuffer_1ae7b5223c3abe54ad8e7ef962842d42aa" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::SlidingBuffer</scope><name>dropFront</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1SlidingBuffer_1a028f2cb794450c6dc34f5754fc45c7d9" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::SlidingBuffer</scope><name>empty</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1SlidingBuffer_1aae067582ef49da3d7a48d7c6a2426d08" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::SlidingBuffer</scope><name>extend</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1SlidingBuffer_1aaaf835f0aa6626404491af056bfd9de9" prot="private" virt="non-virtual"><scope>QAccelPlot::Internal::SlidingBuffer</scope><name>first_</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1SlidingBuffer_1a3adb4cd79787f33266f9e4d35078a204" prot="private" virt="non-virtual"><scope>QAccelPlot::Internal::SlidingBuffer</scope><name>relocate</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1SlidingBuffer_1a1637e761258413b9e21ff00b39fdc39a" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::SlidingBuffer</scope><name>resetSize</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1SlidingBuffer_1a8548e4a6d33bf66df9d1c0d6903ba32a" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::SlidingBuffer</scope><name>size</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1SlidingBuffer_1a7a7f02c04dfa18b5544d72703406964a" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::SlidingBuffer</scope><name>truncate</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1SlidingBuffer_1a79da98fa4cfbf7fe9a8815317062118c" prot="private" virt="non-virtual"><scope>QAccelPlot::Internal::SlidingBuffer</scope><name>values_</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

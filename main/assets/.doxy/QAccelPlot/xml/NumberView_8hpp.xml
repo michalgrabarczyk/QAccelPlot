@@ -5,7 +5,6 @@
     <includedby refid="InspectionTypes_8hpp" local="yes">QAccelPlot/src/QAccelPlot/inspection/internal/InspectionTypes.hpp</includedby>
     <includedby refid="ColormappedSeries_8hpp" local="yes">QAccelPlot/src/QAccelPlot/series/ColormappedSeries.hpp</includedby>
     <includedby refid="DataPointStore_8hpp" local="yes">QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp</includedby>
-    <includedby refid="CellValues_8hpp" local="yes">QAccelPlot/src/QAccelPlot/series/internal/CellValues.hpp</includedby>
     <innerclass refid="structQAccelPlot_1_1Internal_1_1NumberView" prot="public">QAccelPlot::Internal::NumberView</innerclass>
     <innernamespace refid="namespaceQAccelPlot">QAccelPlot</innernamespace>
     <innernamespace refid="namespaceQAccelPlot_1_1Internal">QAccelPlot::Internal</innernamespace>

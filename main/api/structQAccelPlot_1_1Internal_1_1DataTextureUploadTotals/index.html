@@ -1570,11 +1570,11 @@
 <tbody>
 <tr>
 <td style="text-align: right;">std::int64_t</td>
-<td style="text-align: left;"><a href="#variable-bytes"><strong>bytes</strong></a>   = <code>{0}</code><br><em>Bytes of series data uploaded, without the padding of the last texture row.</em></td>
+<td style="text-align: left;"><a href="#variable-bytes"><strong>bytes</strong></a>   = <code>{0}</code><br><em>Bytes uploaded: whole texture rows for a partial upload, otherwise the series data without the padding of its last row.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">std::int64_t</td>
-<td style="text-align: left;"><a href="#variable-count"><strong>count</strong></a>   = <code>{0}</code><br><em>Number of uploads.</em></td>
+<td style="text-align: left;"><a href="#variable-count"><strong>count</strong></a>   = <code>{0}</code><br></td>
 </tr>
 </tbody>
 </table>
@@ -1582,15 +1582,15 @@
 <p>Tests read the totals to check how much data a frame uploads. </p>
 <h2 id="public-attributes-documentation">Public Attributes Documentation<a class="headerlink" href="#public-attributes-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="variable-bytes">variable bytes<a class="headerlink" href="#variable-bytes" title="Permanent link">&para;</a></h3>
-<p><em>Bytes of series data uploaded, without the padding of the last texture row.</em> 
+<p><em>Bytes uploaded: whole texture rows for a partial upload, otherwise the series data without the padding of its last row.</em> 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">std</span><span class="o">::</span><span class="kt">int64_t</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">DataTextureUploadTotals</span><span class="o">::</span><span class="n">bytes</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="variable-count">variable count<a class="headerlink" href="#variable-count" title="Permanent link">&para;</a></h3>
-<p><em>Number of uploads.</em> 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">std</span><span class="o">::</span><span class="kt">int64_t</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">DataTextureUploadTotals</span><span class="o">::</span><span class="n">count</span><span class="p">;</span>
-</code></pre></div></p>
+</code></pre></div>
+<p>Number of uploads. </p>
 <hr>
 
 <hr />

@@ -227,20 +227,23 @@ flowchart TB
 | ---: | :--- |
 |   | [**PlotSeries**](#function-plotseries-22) ([**DataPointStore::Layout**](structQAccelPlot_1_1DataPointStore_1_1Layout.md) layout, [**DataPointWording**](structQAccelPlot_1_1PlotSeries_1_1DataPointWording.md) wording, QQuickItem \* parent) <br>_Creates a series whose data points have_ _layout_ _;__wording_ _names them in warnings._ |
 |  void | [**appendDataPoint**](#function-appenddatapoint) (const double \* coordinates) <br>_Appends one double data point and widens the data ranges by its_ `dataPointRanges()` _._ |
+|  void | [**appendDataPoints**](#function-appenddatapoints) (const double \* coordinates, int count) <br>_Appends_ _count_ _interleaved double data points in one change, like_`appendDataPoint()` _._ |
+|  void | [**appendDataPointsF**](#function-appenddatapointsf) (const float \* coordinates, int count) <br>_Appends_ _count_ _interleaved float data points in one change. Stored doubles stay doubles._ |
 | virtual void | [**applyDataPoints**](#function-applydatapoints) ([**DataPointInput**](structQAccelPlot_1_1PlotSeries_1_1DataPointInput.md) && input) <br>_Applies data points passed to_ `setData()` _or_`setDataF()` _._ |
 |  void | [**classBegin**](#function-classbegin) () override<br>_Holds back the warnings about ignored effects while the component loads._  |
 |  void | [**componentComplete**](#function-componentcomplete) () override<br>_Reports ignored effects once the component is complete._  |
 | virtual [**DataRanges**](structQAccelPlot_1_1PlotSeries_1_1DataRanges.md) | [**computeDataRanges**](#function-computedataranges) () const<br>_Scans the records for their ranges. The default implementation scans the data points._  |
-| virtual [**DataPointStore::Ranges**](structQAccelPlot_1_1DataPointStore_1_1Ranges.md) | [**dataPointRanges**](#function-datapointranges) (int index) const<br>_Returns the ranges stored data point_ _index_ _adds to the data ranges._ |
+| virtual [**DataPointStore::Ranges**](classQAccelPlot_1_1DataPointStore.md#typedef-ranges) | [**dataPointRanges**](#function-datapointranges) (int first, int last) const<br>_Returns the ranges stored data points [_ _first_ _,__last_ _) add to the data ranges._ |
 | virtual int | [**dataPointValueCount**](#function-datapointvaluecount) () const<br>_Returns the number of values per data point that_ `setData()` _and_`setDataF()` _take._ |
 |  [**DataPointStore**](classQAccelPlot_1_1DataPointStore.md) & | [**dataPoints**](#function-datapoints-12) () <br>_Returns the data points of the series._  |
 |  const [**DataPointStore**](classQAccelPlot_1_1DataPointStore.md) & | [**dataPoints**](#function-datapoints-22) () const<br>_Returns the data points of the series._  |
+|  void | [**discardDataBounds**](#function-discarddatabounds) () <br>_Discards the_ `DataBounds` _of the data update in progress, so that its records are scanned._ |
 |  const [**Internal::SeriesEffectList**](classQAccelPlot_1_1Internal_1_1SeriesEffectList.md) & | [**effectList**](#function-effectlist) () const<br>_Returns the effects of the series._  |
 |  bool | [**event**](#function-event) (QEvent \* event) override<br>_Withholds hover events from a series beneath another series under the cursor._  |
 |  void | [**extendXDataRange**](#function-extendxdatarange) (qreal x) <br>_Widens the X range to include_ _x_ _and notifies the bound axes._ |
 |  void | [**extendYDataRange**](#function-extendydatarange) (qreal y) <br>_Widens the Y range to include_ _y_ _. A non-finite__y_ _leaves the range unchanged._ |
 | virtual bool | [**inspectionAvailable**](#function-inspectionavailable) () const<br>_Returns false while the records are ambiguous, such as during a data transition. Default: true._  |
-|  void | [**inspectionDataChanged**](#function-inspectiondatachanged) ([**DataChange**](classQAccelPlot_1_1PlotSeries.md#enum-datachange) change=DataChange::Replaced, int index=-1) <br>_Advances the data revision and refreshes the data queries. Call after every accepted record change._  |
+|  void | [**inspectionDataChanged**](#function-inspectiondatachanged) ([**DataChange**](classQAccelPlot_1_1PlotSeries.md#enum-datachange) change=DataChange::Replaced, int index=-1, int droppedCount=0) <br>_Advances the data revision and refreshes the data queries. Call after every accepted record change._  |
 | virtual [**InspectionDataPoint**](structQAccelPlot_1_1InspectionDataPoint.md) | [**inspectionDataPointAt**](#function-inspectiondatapointat) (const QPointF & position) const<br>_Returns the record drawn at the series-local_ _position_ _as a data point. Default: unsupported._ |
 | virtual [**InspectionRecord**](structQAccelPlot_1_1InspectionRecord.md) | [**inspectionRecord**](#function-inspectionrecord) (int index) const<br>_Returns the native record at_ _index_ _for series that are not plain XY series. Default: unsupported._ |
 | virtual [**InspectionRecord**](structQAccelPlot_1_1InspectionRecord.md) | [**inspectionRecordAt**](#function-inspectionrecordat) (const QPointF & position) const<br>_Returns the native record drawn at the series-local_ _position_ _. Default: unsupported._ |
@@ -1408,10 +1411,49 @@ void QAccelPlot::PlotSeries::appendDataPoint (
 
 
 
-Assumes the data ranges are the union of `dataPointRanges()` over every data point. A series whose other data points' ranges also change, such as with the data point count, returns `true` from `updateDataRangeInputs()`. 
+Assumes the data ranges are the union of `dataPointRanges()` over every data point. A series whose other data points' ranges also change, such as with the data point count, returns `true` from `updateDataRangeInputs()`.
+
+
+In a store with a capacity, the oldest data points are dropped. The data ranges are marked for a rescan only when a dropped data point reached an edge of them that the new ones do not reach. 
 
 
         
+
+<hr>
+
+
+
+
+### function appendDataPoints {#function-appenddatapoints}
+
+_Appends_ _count_ _interleaved double data points in one change, like_`appendDataPoint()` _._
+```C++
+void QAccelPlot::PlotSeries::appendDataPoints (
+    const double * coordinates,
+    int count
+) 
+```
+
+
+
+
+<hr>
+
+
+
+
+### function appendDataPointsF {#function-appenddatapointsf}
+
+_Appends_ _count_ _interleaved float data points in one change. Stored doubles stay doubles._
+```C++
+void QAccelPlot::PlotSeries::appendDataPointsF (
+    const float * coordinates,
+    int count
+) 
+```
+
+
+
 
 <hr>
 
@@ -1490,16 +1532,17 @@ Called when a data range is read after `invalidateDataRanges()`, so a series tha
 
 ### function dataPointRanges {#function-datapointranges}
 
-_Returns the ranges stored data point_ _index_ _adds to the data ranges._
+_Returns the ranges stored data points [_ _first_ _,__last_ _) add to the data ranges._
 ```C++
 virtual DataPointStore::Ranges QAccelPlot::PlotSeries::dataPointRanges (
-    int index
+    int first,
+    int last
 ) const
 ```
 
 
 
-The default is its valid coordinates under the layout's range rule. A series that overrides `computeDataRanges()` and appends or replaces single data points overrides it to match. 
+The default is their valid coordinates under the layout's range rule. A series that overrides `computeDataRanges()` and appends or replaces data points overrides it to match. 
 
 
         
@@ -1552,6 +1595,25 @@ const DataPointStore & QAccelPlot::PlotSeries::dataPoints () const
 
 
 
+
+<hr>
+
+
+
+
+### function discardDataBounds {#function-discarddatabounds}
+
+_Discards the_ `DataBounds` _of the data update in progress, so that its records are scanned._
+```C++
+void QAccelPlot::PlotSeries::discardDataBounds () 
+```
+
+
+
+Call before `invalidateDataRanges()` when the series keeps only a part of the new records. 
+
+
+        
 
 <hr>
 
@@ -1653,13 +1715,14 @@ _Advances the data revision and refreshes the data queries. Call after every acc
 ```C++
 void QAccelPlot::PlotSeries::inspectionDataChanged (
     DataChange change=DataChange::Replaced,
-    int index=-1
+    int index=-1,
+    int droppedCount=0
 ) 
 ```
 
 
 
-_index_ is the modified record of a `DataChange::Modified` change, which the queries update in place. 
+_index_ is the modified or the first appended record, from which the queries update in place. _droppedCount_ is the number of oldest records dropped to append others. 
 
 
         
@@ -2058,7 +2121,7 @@ virtual bool QAccelPlot::PlotSeries::updateDataRangeInputs (
 
 
 
-Runs before the data ranges are widened or rescanned; a bound axis with `autoRescale` reads them right after. Returns `true` when the change moved the ranges of data points other than `DataUpdate::index`, so the data ranges are rescanned. The default does nothing and returns `false`. 
+Runs before the data ranges are widened or rescanned; a bound axis with `autoRescale` reads them right after. Returns `true` when the change moved the ranges of data points other than the modified or appended ones, so the data ranges are rescanned. The default does nothing and returns `false`. 
 
 
         

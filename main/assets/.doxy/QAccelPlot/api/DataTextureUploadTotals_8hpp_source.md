@@ -20,7 +20,7 @@ namespace QAccelPlot::Internal {
 
 struct DataTextureUploadTotals {
     std::int64_t count{0}; 
-    std::int64_t bytes{0}; 
+    std::int64_t bytes{0};
 };
 
 void recordDataTextureUpload(std::int64_t bytes);

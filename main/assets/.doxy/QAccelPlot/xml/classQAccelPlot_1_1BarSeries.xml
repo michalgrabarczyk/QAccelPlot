@@ -2159,19 +2159,23 @@
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/series/BarSeries.hpp" line="353" column="16"/>
       </memberdef>
-      <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1ac2dbba8e9ee7ab208fabf1966213e3d1" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="virtual">
-        <type><ref refid="structQAccelPlot_1_1DataPointStore_1_1Ranges" kindref="compound">DataPointStore::Ranges</ref></type>
+      <memberdef kind="function" id="classQAccelPlot_1_1BarSeries_1a4298c80f5ff0084e0767e1d6f6c89411" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="virtual">
+        <type><ref refid="classQAccelPlot_1_1DataPointStore_1a3c5f6977a02576c276183ba07642e508" kindref="member">DataPointStore::Ranges</ref></type>
         <definition>DataPointStore::Ranges QAccelPlot::BarSeries::dataPointRanges</definition>
-        <argsstring>(int index) const override</argsstring>
+        <argsstring>(int first, int last) const override</argsstring>
         <name>dataPointRanges</name>
         <qualifiedname>QAccelPlot::BarSeries::dataPointRanges</qualifiedname>
-        <reimplements refid="classQAccelPlot_1_1PlotSeries_1a617668aecf42d7edb03f62332b96e6e6">dataPointRanges</reimplements>
+        <reimplements refid="classQAccelPlot_1_1PlotSeries_1a825273df8dcd0e55898d87445a291bd0">dataPointRanges</reimplements>
         <param>
           <type>int</type>
-          <declname>index</declname>
+          <declname>first</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>last</declname>
         </param>
         <briefdescription>
-<para>Returns the ranges bar <emphasis>index</emphasis> adds to the data ranges, as <computeroutput><ref refid="classQAccelPlot_1_1BarSeries_1a735bbac8ac544d6cf2ba582ccf376bcb" kindref="member">computeDataRanges()</ref></computeroutput> includes them. </para>
+<para>Returns the ranges bars [<emphasis>first</emphasis>, <emphasis>last</emphasis>) add to the data ranges, as <computeroutput><ref refid="classQAccelPlot_1_1BarSeries_1a735bbac8ac544d6cf2ba582ccf376bcb" kindref="member">computeDataRanges()</ref></computeroutput> includes them. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -3177,6 +3181,8 @@
       <member refid="classQAccelPlot_1_1PlotSeries_1adf6bc86adf2a69a1402414efff23d2c0" prot="public" virt="non-virtual"><scope>QAccelPlot::BarSeries</scope><name>animating</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1ad1130239faf088345a601330019c6e25" prot="public" virt="non-virtual"><scope>QAccelPlot::BarSeries</scope><name>animatingChanged</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1afb31a972c88456df230348f4e3794ab5" prot="protected" virt="non-virtual"><scope>QAccelPlot::BarSeries</scope><name>appendDataPoint</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1aed18f9b16088d4077b6d3c3654f2ab8c" prot="protected" virt="non-virtual"><scope>QAccelPlot::BarSeries</scope><name>appendDataPoints</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a0538345c34642bc590243e189ba85e31" prot="protected" virt="non-virtual"><scope>QAccelPlot::BarSeries</scope><name>appendDataPointsF</name></member>
       <member refid="classQAccelPlot_1_1BarSeries_1ae8a39ae8c782dae9294fa7a7c379e4bb" prot="private" virt="non-virtual"><scope>QAccelPlot::BarSeries</scope><name>applyBars</name></member>
       <member refid="classQAccelPlot_1_1BarSeries_1a147437cf57f2cc2ed716a98be7912924" prot="private" virt="non-virtual"><scope>QAccelPlot::BarSeries</scope><name>applyData</name></member>
       <member refid="classQAccelPlot_1_1BarSeries_1a980bc148bc354c668080a9e393af6e71" prot="protected" virt="virtual"><scope>QAccelPlot::BarSeries</scope><name>applyDataPoints</name></member>
@@ -3236,7 +3242,7 @@
       <member refid="classQAccelPlot_1_1PlotSeries_1aeb5ea2178ca0117bb4a308ab5e0625d6" prot="public" virt="virtual"><scope>QAccelPlot::BarSeries</scope><name>count</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a4ab130c4ee8aafee3cc274bee94b0633" prot="public" virt="non-virtual"><scope>QAccelPlot::BarSeries</scope><name>countChanged</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a7f2b4290f315a7c3d22b7982763b8bc8" prot="protected" virt="non-virtual"><scope>QAccelPlot::BarSeries</scope><name>DataChange</name></member>
-      <member refid="classQAccelPlot_1_1BarSeries_1ac2dbba8e9ee7ab208fabf1966213e3d1" prot="protected" virt="virtual"><scope>QAccelPlot::BarSeries</scope><name>dataPointRanges</name></member>
+      <member refid="classQAccelPlot_1_1BarSeries_1a4298c80f5ff0084e0767e1d6f6c89411" prot="protected" virt="virtual"><scope>QAccelPlot::BarSeries</scope><name>dataPointRanges</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a92ba17a411311bfe937b241a8b470bae" prot="protected" virt="non-virtual"><scope>QAccelPlot::BarSeries</scope><name>dataPoints</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a6d99b3e386cc6e8d703e590c83a3332b" prot="protected" virt="non-virtual"><scope>QAccelPlot::BarSeries</scope><name>dataPoints</name></member>
       <member refid="classQAccelPlot_1_1BarSeries_1a954bf36c0c83407c340fdea1f9833fbc" prot="protected" virt="virtual"><scope>QAccelPlot::BarSeries</scope><name>dataPointValueCount</name></member>
@@ -3247,6 +3253,7 @@
       <member refid="classQAccelPlot_1_1ColormappedSeries_1aa527a775ee075b0725bcd4636bb89794" prot="public" virt="non-virtual"><scope>QAccelPlot::BarSeries</scope><name>dataValueMax</name></member>
       <member refid="classQAccelPlot_1_1ColormappedSeries_1a1c2f3d9df4ef38b33addd7344f26f5e3" prot="public" virt="non-virtual"><scope>QAccelPlot::BarSeries</scope><name>dataValueMin</name></member>
       <member refid="classQAccelPlot_1_1ColormappedSeries_1a7129c36a6c500c84ae38b7ed1c9e9550" prot="public" virt="non-virtual"><scope>QAccelPlot::BarSeries</scope><name>dataValueMin</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1ae2e0442b124fe1071366483c975fcd3e" prot="protected" virt="non-virtual"><scope>QAccelPlot::BarSeries</scope><name>discardDataBounds</name></member>
       <member refid="classQAccelPlot_1_1BarSeries_1a28b35344c35273e490c01b033b1b9a77" prot="private" virt="non-virtual"><scope>QAccelPlot::BarSeries</scope><name>drawnBarCount</name></member>
       <member refid="classQAccelPlot_1_1BarSeries_1ad949903a40da4a03fadc738884593324" prot="private" virt="non-virtual"><scope>QAccelPlot::BarSeries</scope><name>drawnBars</name></member>
       <member refid="classQAccelPlot_1_1BarSeries_1a2d0b7d92764f0a9d82efee4f92c252d7" prot="private" virt="non-virtual"><scope>QAccelPlot::BarSeries</scope><name>drawnCategories</name></member>
@@ -3289,7 +3296,7 @@
       <member refid="classQAccelPlot_1_1PlotSeries_1addb81876423cd48343592cfce8c19d5b" prot="public" virt="non-virtual"><scope>QAccelPlot::BarSeries</scope><name>inspection</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a00a3d60288b86fd54569387281355060" prot="public" virt="non-virtual"><scope>QAccelPlot::BarSeries</scope><name>inspection</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a32638eb7718d210d95fa70351696441d" prot="protected" virt="virtual"><scope>QAccelPlot::BarSeries</scope><name>inspectionAvailable</name></member>
-      <member refid="classQAccelPlot_1_1PlotSeries_1a07af90c5da3dca5c5c932ad09dc4afa5" prot="protected" virt="non-virtual"><scope>QAccelPlot::BarSeries</scope><name>inspectionDataChanged</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1af0142995a44cff17e5975c09901c57ce" prot="protected" virt="non-virtual"><scope>QAccelPlot::BarSeries</scope><name>inspectionDataChanged</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1aa12ee9f8a4fb237b8cf8789ae1a9df7e" prot="protected" virt="virtual"><scope>QAccelPlot::BarSeries</scope><name>inspectionDataPointAt</name></member>
       <member refid="classQAccelPlot_1_1BarSeries_1a41760a88ec011ddbace58769612b4581" prot="protected" virt="virtual"><scope>QAccelPlot::BarSeries</scope><name>inspectionRecord</name></member>
       <member refid="classQAccelPlot_1_1BarSeries_1acdcb1b36417bdd1ad09f97ecbd8739e5" prot="protected" virt="virtual"><scope>QAccelPlot::BarSeries</scope><name>inspectionRecordAt</name></member>

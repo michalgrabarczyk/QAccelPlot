@@ -65,6 +65,8 @@ flowchart TB
 |  int | [**columns**](#variable-columns)   = `{0}`<br>_Cells per row._  |
 |  [**Internal::ColormapExtremeSettings**](structQAccelPlot_1_1Internal_1_1ColormapExtremeSettings.md) | [**extremes**](#variable-extremes)  <br>[_**Colormap**_](classQAccelPlot_1_1Colormap.md) _extremes; an unset invalid color leaves unmappable cells transparent._ |
 |  bool | [**hasSelection**](#variable-hasselection)   = `{false}`<br>_True when_ `selection` _marks at least one cell; false skips the selection style._ |
+|  int | [**ringSize**](#variable-ringsize)   = `{1}`<br>_Rows or columns that_ `values` _has room for; after the last place comes the first._ |
+|  int | [**ringStart**](#variable-ringstart)   = `{0}`<br>_Place in the ring of row 0, or of column 0 when_ `storesColumns` _._ |
 |  int | [**rowMapping**](#variable-rowmapping)   = `{0}`<br>`Internal::HeatmapShaderMapping::Mode` _along Y._ |
 |  int | [**rows**](#variable-rows)   = `{0}`<br>_Number of rows._  |
 |  [**DataTexture**](classQAccelPlot_1_1DataTexture.md) | [**selection**](#variable-selection)  <br>_Selection mask sampled at binding 3: one byte per cell, row by row, nonzero where selected._  |
@@ -72,11 +74,12 @@ flowchart TB
 |  qreal | [**selectionBorderWidth**](#variable-selectionborderwidth)   = `{0.0}`<br>_Width of the selected region's outline in item pixels; 0 draws none._  |
 |  QColor | [**selectionFillColor**](#variable-selectionfillcolor)  <br>_Color mixed over the selected cells._  |
 |  bool | [**splitValues**](#variable-splitvalues)   = `{false}`<br>_True when_ `values` _holds split-precision pairs, false for one float per cell._ |
+|  bool | [**storesColumns**](#variable-storescolumns)   = `{false}`<br>_True when_ `values` _holds the cells column by column, false for row by row._ |
 |  QColor | [**unselectedFillColor**](#variable-unselectedfillcolor)  <br>_Color mixed over the unselected cells._  |
 |  float | [**valueLogScale**](#variable-valuelogscale)   = `{0.0f}`<br>_1.0 to place values on the ramp in log10 of their high parts instead of linearly._  |
 |  QVector2D | [**valueMax**](#variable-valuemax)   = `{1.0f, 0.0f}`<br>_Split-precision (high, low) value mapped to colormap position 1._  |
 |  QVector2D | [**valueMin**](#variable-valuemin)   = `{0.0f, 0.0f}`<br>_Split-precision (high, low) value mapped to colormap position 0._  |
-|  [**DataTexture**](classQAccelPlot_1_1DataTexture.md) | [**values**](#variable-values)  <br>_Cell values, row by row, sampled at binding 1; a high and a low texel per cell when_ `splitValues` _._ |
+|  [**DataTexture**](classQAccelPlot_1_1DataTexture.md) | [**values**](#variable-values)  <br>_Cell values, sampled at binding 1; a high and a low texel per cell when_ `splitValues` _._ |
 
 
 
@@ -277,6 +280,36 @@ bool QAccelPlot::HeatmapMaterial::hasSelection;
 
 
 
+### variable ringSize {#variable-ringsize}
+
+_Rows or columns that_ `values` _has room for; after the last place comes the first._
+```C++
+int QAccelPlot::HeatmapMaterial::ringSize;
+```
+
+
+
+
+<hr>
+
+
+
+
+### variable ringStart {#variable-ringstart}
+
+_Place in the ring of row 0, or of column 0 when_ `storesColumns` _._
+```C++
+int QAccelPlot::HeatmapMaterial::ringStart;
+```
+
+
+
+
+<hr>
+
+
+
+
 ### variable rowMapping {#variable-rowmapping}
 
 `Internal::HeatmapShaderMapping::Mode` _along Y._
@@ -382,6 +415,21 @@ bool QAccelPlot::HeatmapMaterial::splitValues;
 
 
 
+### variable storesColumns {#variable-storescolumns}
+
+_True when_ `values` _holds the cells column by column, false for row by row._
+```C++
+bool QAccelPlot::HeatmapMaterial::storesColumns;
+```
+
+
+
+
+<hr>
+
+
+
+
 ### variable unselectedFillColor {#variable-unselectedfillcolor}
 
 _Color mixed over the unselected cells._ 
@@ -444,7 +492,7 @@ QVector2D QAccelPlot::HeatmapMaterial::valueMin;
 
 ### variable values {#variable-values}
 
-_Cell values, row by row, sampled at binding 1; a high and a low texel per cell when_ `splitValues` _._
+_Cell values, sampled at binding 1; a high and a low texel per cell when_ `splitValues` _._
 ```C++
 DataTexture QAccelPlot::HeatmapMaterial::values;
 ```

@@ -16,6 +16,9 @@
 
 #include "QAccelPlot/series/DataPointStore.hpp"
 
+#include <Qt>
+#include <QtGlobal>
+
 #include <optional>
 
 namespace QAccelPlot {
@@ -49,6 +52,14 @@ struct HeatmapGridDimension {
     double cellCenter(int index) const;
     std::optional<Range> dataRange(bool logAxis) const;
     HeatmapShaderMapping shaderMapping(const AxisMapping& axis, double length) const;
+};
+
+struct HeatmapScroll {
+    Qt::Orientation direction{Qt::Horizontal}; 
+    double anchor{0.0};                        
+    qint64 anchorCell{0};                      
+
+    double edge(qint64 cell, double cellSpan) const;
 };
 
 } // namespace QAccelPlot::Internal

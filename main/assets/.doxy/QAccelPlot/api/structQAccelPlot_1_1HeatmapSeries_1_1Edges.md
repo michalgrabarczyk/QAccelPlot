@@ -15,7 +15,7 @@
 
 
 
-[_**Grid**_](classQAccelPlot_1_1Grid.md) _edges. In_`edges_` _an unset edge is NaN;_`resolvedEdges()` _resolves it to index space._
+[_**Grid**_](classQAccelPlot_1_1Grid.md) _edges. In_`edges_` _an unset edge is NaN;_`resolvedEdges()` _resolves it._
 
 
 
@@ -68,7 +68,9 @@
 
 | Type | Name |
 | ---: | :--- |
+|  qreal | [**end**](#function-end) (Qt::Orientation orientation) const<br>_Returns the edge at which the last cell along_ _orientation_ _ends._ |
 |  bool | [**isFinite**](#function-isfinite) () const<br>_Returns whether all four edges are finite._  |
+|  qreal | [**start**](#function-start) (Qt::Orientation orientation) const<br>_Returns the edge at which cell 0 along_ _orientation_ _starts._ |
 
 
 
@@ -161,11 +163,45 @@ qreal QAccelPlot::HeatmapSeries::Edges::yMin;
 
 
 
+### function end {#function-end}
+
+_Returns the edge at which the last cell along_ _orientation_ _ends._
+```C++
+qreal Edges::end (
+    Qt::Orientation orientation
+) const
+```
+
+
+
+
+<hr>
+
+
+
+
 ### function isFinite {#function-isfinite}
 
 _Returns whether all four edges are finite._ 
 ```C++
 bool Edges::isFinite () const
+```
+
+
+
+
+<hr>
+
+
+
+
+### function start {#function-start}
+
+_Returns the edge at which cell 0 along_ _orientation_ _starts._
+```C++
+qreal Edges::start (
+    Qt::Orientation orientation
+) const
 ```
 
 

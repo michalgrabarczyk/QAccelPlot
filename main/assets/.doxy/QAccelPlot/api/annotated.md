@@ -6,6 +6,7 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
 
 * **namespace** [**QAccelPlot**](namespaceQAccelPlot.md)     
     * **class** [**Axis**](classQAccelPlot_1_1Axis.md) _A visual axis item that maps a data-space range to pixel coordinates and renders tick marks and labels._     
+    * **class** [**AxisAutoScroll**](classQAccelPlot_1_1AxisAutoScroll.md) _Scrolling of an axis with the newest data, grouped as the_ [_**Axis**_](classQAccelPlot_1_1Axis.md) __`autoScroll` _property, e.g._`autoScroll.span: 20` _._    
     * **class** [**AxisLabel**](classQAccelPlot_1_1AxisLabel.md) [_**Axis**_](classQAccelPlot_1_1Axis.md) _label and its placement, grouped as the_`label` _property of an_[_**Axis**_](classQAccelPlot_1_1Axis.md) _or a_[_**ColorBar**_](classQAccelPlot_1_1ColorBar.md) _, e.g._`label.text: "Time (s)"` _._    
     * **class** [**AxisLimits**](classQAccelPlot_1_1AxisLimits.md) [_**Range**_](structQAccelPlot_1_1Range.md) _an axis' viewport range must stay inside, grouped as the_[_**Axis**_](classQAccelPlot_1_1Axis.md) __`limits` _property, e.g._`limits.lowerBound: 0` _._    
     * **struct** [**AxisMapping**](structQAccelPlot_1_1AxisMapping.md) _Snapshot of an axis viewport that maps between data values and pixel positions._     
@@ -48,7 +49,6 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
     * **class** [**DataPointStore**](classQAccelPlot_1_1DataPointStore.md) _Holds the data points of one series and derives everything that depends only on them._     
         * **struct** [**DimensionState**](structQAccelPlot_1_1DataPointStore_1_1DimensionState.md) _Scale and viewport of one dimension, as its axis currently shows it._     
         * **struct** [**Layout**](structQAccelPlot_1_1DataPointStore_1_1Layout.md) _Shape of a data point._     
-        * **struct** [**Ranges**](structQAccelPlot_1_1DataPointStore_1_1Ranges.md) [_**Ranges**_](structQAccelPlot_1_1DataPointStore_1_1Ranges.md) _in both dimensions; a dimension without a valid coordinate has none._    
         * **struct** [**View**](structQAccelPlot_1_1DataPointStore_1_1View.md) _Read-only view over interleaved data points stored as doubles or as floats._     
     * **class** [**DataTexture**](classQAccelPlot_1_1DataTexture.md) _Series data uploaded to the GPU as an RGBA8888 texture, one float per texel._     
     * **class** [**DataTextureMaterial**](classQAccelPlot_1_1DataTextureMaterial.md) _Base QSGMaterial that samples series data from a_ `DataTexture` _and exposes shared shader uniforms._    
@@ -90,6 +90,8 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
     * **namespace** [**Internal**](namespaceQAccelPlot_1_1Internal.md)     
         * **struct** [**AspectLockGroup**](structQAccelPlot_1_1Internal_1_1AspectLockGroup.md) _An anchor axis and the perpendicular axes locked to it._     
         * **struct** [**AxisLabelLayoutParams**](structQAccelPlot_1_1Internal_1_1AxisLabelLayoutParams.md) _Inputs that place an axis label relative to the axis baseline._     
+        * **class** [**BlockRanges**](classQAccelPlot_1_1Internal_1_1BlockRanges.md) [_**Ranges**_](structQAccelPlot_1_1Internal_1_1BlockRanges_1_1Ranges.md) _of a sliding history of data points, kept per block so that a few new or dropped data points need no full scan._    
+            * **struct** [**Ranges**](structQAccelPlot_1_1Internal_1_1BlockRanges_1_1Ranges.md) [_**Ranges**_](structQAccelPlot_1_1Internal_1_1BlockRanges_1_1Ranges.md) _in both dimensions; a dimension without a valid coordinate has none._    
         * **class** [**CategoryColorTexture**](classQAccelPlot_1_1Internal_1_1CategoryColorTexture.md) _Lookup texture of the fill and border color of each category slot, see_ `CategoryTable::slot()` _._    
             * **struct** [**SlotColors**](structQAccelPlot_1_1Internal_1_1CategoryColorTexture_1_1SlotColors.md) _Fill and border color of one slot._     
         * **class** [**CategoryList**](classQAccelPlot_1_1Internal_1_1CategoryList.md) _The_ `categories` _list of a series: the_`Category` _objects and a lookup table that follows their edits._    
@@ -98,6 +100,7 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
         * **class** [**CellValues**](classQAccelPlot_1_1Internal_1_1CellValues.md) _Cell values stored as floats or as doubles._     
         * **struct** [**ColormapExtremeSettings**](structQAccelPlot_1_1Internal_1_1ColormapExtremeSettings.md) _The colors a colormap gives besides its ramp and their thresholds, as a material keeps them._     
         * **struct** [**ColormapExtremeUniforms**](structQAccelPlot_1_1Internal_1_1ColormapExtremeUniforms.md) _The std140 uniform members that colormap\_extremes.glsl reads, at a 16-byte aligned offset._     
+        * **struct** [**DataTextureStream**](structQAccelPlot_1_1Internal_1_1DataTextureStream.md) _How a data texture takes data that grows at its end and loses its oldest items._     
         * **struct** [**DataTextureUploadTotals**](structQAccelPlot_1_1Internal_1_1DataTextureUploadTotals.md) _How many data textures were uploaded since the last reset, and how many bytes they held._     
         * **class** [**EffectiveLimits**](classQAccelPlot_1_1Internal_1_1EffectiveLimits.md) _The limits of an axis as they act on its viewport range, resolved once from the bounds, the smallest span, and the scale._     
         * **class** [**FrontStarts**](classQAccelPlot_1_1Internal_1_1FrontStarts.md) _When an eased reveal front reaches each share of the items._     
@@ -105,7 +108,9 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
         * **struct** [**GlowUniforms**](structQAccelPlot_1_1Internal_1_1GlowUniforms.md) _The std140 uniform members of a_ `Glow` _halo,_`glowColor` _and_`glowParams` _, at a 16-byte aligned offset._    
         * **struct** [**GrabSize**](structQAccelPlot_1_1Internal_1_1GrabSize.md) _Sizes of one item grab._     
         * **struct** [**GrowRange**](structQAccelPlot_1_1Internal_1_1GrowRange.md) _The visible range of the axis items grow along, which places a baseline the axis cannot show._     
+        * **class** [**HeatmapCells**](classQAccelPlot_1_1Internal_1_1HeatmapCells.md) _The cells of a heatmap grid, to which rows or columns can be appended._     
         * **struct** [**HeatmapGridDimension**](structQAccelPlot_1_1Internal_1_1HeatmapGridDimension.md) _One dimension of a heatmap grid:_ `count` _cells between the edges_`from` _and_`to` _._    
+        * **struct** [**HeatmapScroll**](structQAccelPlot_1_1Internal_1_1HeatmapScroll.md) _Edges of a heatmap grid that scrolls: it moves by whole cells as rows or columns are appended and dropped._     
         * **struct** [**HeatmapShaderMapping**](structQAccelPlot_1_1Internal_1_1HeatmapShaderMapping.md) _How heatmap.frag maps an item-local pixel position_ _p_ _to a fractional cell coordinate along one dimension._    
         * **class** [**HoverIndexBudget**](classQAccelPlot_1_1Internal_1_1HoverIndexBudget.md) _Decides when queried data is worth a hover index._     
         * **struct** [**InspectionBounds**](structQAccelPlot_1_1Internal_1_1InspectionBounds.md) _Inclusive data-space region; infinite limits leave a dimension unbounded._     
@@ -141,9 +146,11 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
         * **class** [**RectVertexCache**](classQAccelPlot_1_1Internal_1_1RectVertexCache.md) _Vertices of a series that draws each rectangle as a quad positioned from a data texture._     
         * **class** [**RectangleZoomOverlay**](classQAccelPlot_1_1Internal_1_1RectangleZoomOverlay.md)     
         * **class** [**ResettableValue**](classQAccelPlot_1_1Internal_1_1ResettableValue.md) _A property value that is either set explicitly or follows a default._     
+        * **class** [**RowUploadTexture**](classQAccelPlot_1_1Internal_1_1RowUploadTexture.md) _RGBA8888 texture that uploads only the rows of its image that changed._     
         * **class** [**ScopedPaintedItemTextures**](classQAccelPlot_1_1Internal_1_1ScopedPaintedItemTextures.md) _Rasterizes the painted items under a root item at a capture scale until destroyed._     
         * **class** [**SelectionRectangle**](classQAccelPlot_1_1Internal_1_1SelectionRectangle.md) _Draws the gesture or the selected region of a_ [_**SelectionTool**_](classQAccelPlot_1_1SelectionTool.md) _, clipped to the plot area._    
         * **class** [**SeriesEffectList**](classQAccelPlot_1_1Internal_1_1SeriesEffectList.md) _The_ `effects` _list of one series._    
+        * **class** [**SlidingBuffer**](classQAccelPlot_1_1Internal_1_1SlidingBuffer.md) _Contiguous buffer of numbers that grows at its end and drops elements from its front._     
         * **class** [**SourceInspection**](classQAccelPlot_1_1Internal_1_1SourceInspection.md) _Inspection queries that read a series' own buffer whose records are ordered along one axis._     
         * **struct** [**SplitPrecisionUniforms**](structQAccelPlot_1_1Internal_1_1SplitPrecisionUniforms.md) _The std140 uniform members_ `splitValues` _and_`splitPrecisionOne` _, at a 4-byte aligned offset._    
         * **struct** [**SplitPrecisionValue**](structQAccelPlot_1_1Internal_1_1SplitPrecisionValue.md) _A double carried to the GPU as two floats,_ `high` _+_`low` _._    
@@ -228,12 +235,16 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
 * **struct** [**Origin**](structQAccelPlot_1_1DataPointStore_1_1Origin.md)     
 * **struct** [**DataBar**](structQAccelPlot_1_1ErrorBarSeries_1_1DataBar.md)     
 * **struct** [**GridLineCollectionParams**](structQAccelPlot_1_1GridNode_1_1GridLineCollectionParams.md)     
-* **struct** [**Edges**](structQAccelPlot_1_1HeatmapSeries_1_1Edges.md) [_**Grid**_](classQAccelPlot_1_1Grid.md) _edges. In_`edges_` _an unset edge is NaN;_`resolvedEdges()` _resolves it to index space._    
+* **struct** [**EdgeRole**](structQAccelPlot_1_1HeatmapSeries_1_1EdgeRole.md) _One of the four grid edges._     
+* **struct** [**Edges**](structQAccelPlot_1_1HeatmapSeries_1_1Edges.md) [_**Grid**_](classQAccelPlot_1_1Grid.md) _edges. In_`edges_` _an unset edge is NaN;_`resolvedEdges()` _resolves it._    
+* **struct** [**GridState**](structQAccelPlot_1_1HeatmapSeries_1_1GridState.md) _The properties that a change of the cells or edges can affect._     
 * **struct** [**SelectionStyle**](structQAccelPlot_1_1HeatmapSeries_1_1SelectionStyle.md) [_**Colors**_](classQAccelPlot_1_1Colors.md) _and outline the series draws over its cells while any cell is selected._    
+* **struct** [**UploadedStrips**](structQAccelPlot_1_1HeatmapSeries_1_1UploadedStrips.md) _Values the GPU texture holds, as a ring of strips._     
 * **struct** [**Job**](structQAccelPlot_1_1Internal_1_1InspectionCache_1_1Job.md)     
 * **struct** [**Node**](structQAccelPlot_1_1Internal_1_1InspectionIndex_1_1Node.md)     
 * **struct** [**Resolved**](structQAccelPlot_1_1Internal_1_1OpacityTimeline_1_1Resolved.md) _A segment with its start opacity resolved._     
 * **struct** [**Vertex**](structQAccelPlot_1_1Internal_1_1RectVertexCache_1_1Vertex.md)     
+* **struct** [**Rows**](structQAccelPlot_1_1Internal_1_1RowUploadTexture_1_1Rows.md)     
 * **struct** [**SavedTexture**](structQAccelPlot_1_1Internal_1_1ScopedPaintedItemTextures_1_1SavedTexture.md)     
 * **struct** [**Block**](structQAccelPlot_1_1Internal_1_1SourceInspection_1_1Block.md)     
 * **struct** [**Row**](structQAccelPlot_1_1LegendModel_1_1Row.md)     

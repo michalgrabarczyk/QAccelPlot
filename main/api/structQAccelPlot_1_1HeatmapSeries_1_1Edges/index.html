@@ -1571,10 +1571,32 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#function-end" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function end
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#function-isfinite" class="md-nav__link">
     <span class="md-ellipsis">
       
         function isFinite
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function start
       
     </span>
   </a>
@@ -1605,7 +1627,7 @@
 
 <h1 id="struct-qaccelplotheatmapseriesedges">Struct QAccelPlot::HeatmapSeries::Edges<a class="headerlink" href="#struct-qaccelplotheatmapseriesedges" title="Permanent link">&para;</a></h1>
 <p><a href="../annotated/"><strong>ClassList</strong></a> <strong>&gt;</strong> <a href="./"><strong>Edges</strong></a></p>
-<p><a href="../classQAccelPlot_1_1Grid/"><em><strong>Grid</strong></em></a> <em>edges. In</em><code>edges_</code> <em>an unset edge is NaN;</em><code>resolvedEdges()</code> <em>resolves it to index space.</em></p>
+<p><a href="../classQAccelPlot_1_1Grid/"><em><strong>Grid</strong></em></a> <em>edges. In</em><code>edges_</code> <em>an unset edge is NaN;</em><code>resolvedEdges()</code> <em>resolves it.</em></p>
 <h2 id="public-attributes">Public Attributes<a class="headerlink" href="#public-attributes" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1643,8 +1665,16 @@
 </thead>
 <tbody>
 <tr>
+<td style="text-align: right;">qreal</td>
+<td style="text-align: left;"><a href="#function-end"><strong>end</strong></a> (Qt::Orientation orientation) const<br><em>Returns the edge at which the last cell along</em> <em>orientation</em> <em>ends.</em></td>
+</tr>
+<tr>
 <td style="text-align: right;">bool</td>
 <td style="text-align: left;"><a href="#function-isfinite"><strong>isFinite</strong></a> () const<br><em>Returns whether all four edges are finite.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">qreal</td>
+<td style="text-align: left;"><a href="#function-start"><strong>start</strong></a> (Qt::Orientation orientation) const<br><em>Returns the edge at which cell 0 along</em> <em>orientation</em> <em>starts.</em></td>
 </tr>
 </tbody>
 </table>
@@ -1669,9 +1699,25 @@
 </code></pre></div>
 <hr>
 <h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
+<h3 id="function-end">function end<a class="headerlink" href="#function-end" title="Permanent link">&para;</a></h3>
+<p><em>Returns the edge at which the last cell along</em> <em>orientation</em> <em>ends.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">Edges</span><span class="o">::</span><span class="n">end</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="n">Qt</span><span class="o">::</span><span class="n">Orientation</span><span class="w"> </span><span class="n">orientation</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+</code></pre></div></p>
+<hr>
+
 <h3 id="function-isfinite">function isFinite<a class="headerlink" href="#function-isfinite" title="Permanent link">&para;</a></h3>
 <p><em>Returns whether all four edges are finite.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">Edges</span><span class="o">::</span><span class="n">isFinite</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">Edges</span><span class="o">::</span><span class="n">isFinite</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+</code></pre></div></p>
+<hr>
+
+<h3 id="function-start">function start<a class="headerlink" href="#function-start" title="Permanent link">&para;</a></h3>
+<p><em>Returns the edge at which cell 0 along</em> <em>orientation</em> <em>starts.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">Edges</span><span class="o">::</span><span class="n">start</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="n">Qt</span><span class="o">::</span><span class="n">Orientation</span><span class="w"> </span><span class="n">orientation</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 

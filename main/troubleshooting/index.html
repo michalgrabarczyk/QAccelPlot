@@ -1745,9 +1745,13 @@ its data range.</p>
 <h2 id="pan-and-zoom-snap-back">Pan and zoom snap back<a class="headerlink" href="#pan-and-zoom-snap-back" title="Permanent link">&para;</a></h2>
 <p>An axis with <a href="../api/classQAccelPlot_1_1Axis/#property-autorescale-12"><code>autoRescale</code></a> refits its viewport on every
 data update. Set <code>autoRescale</code> to <code>false</code> while the user navigates.</p>
+<p>An axis with <a href="../cookbook/realtime/#scroll-and-pause"><code>autoScroll.span</code></a> replaces a
+viewport set from code on the next data update. Set <code>autoScroll.paused</code> first.</p>
 <h2 id="a-real-time-plot-stutters">A real-time plot stutters<a class="headerlink" href="#a-real-time-plot-stutters" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Run the data producer off the UI thread.</li>
+<li>Append new data points instead of replacing the whole window, and check that
+  no feature in use <a href="../performance/#append-to-a-curve">costs work for every data point</a>.</li>
 <li>Use a Release build.</li>
 <li>Move interleaved float buffers instead of building <code>QList&lt;QPointF&gt;</code>.</li>
 <li>Do not publish more frames than the display presents.</li>

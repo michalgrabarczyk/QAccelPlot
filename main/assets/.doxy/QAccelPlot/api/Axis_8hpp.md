@@ -20,6 +20,7 @@
 * `#include "QAccelPlot/Interaction.hpp"`
 * `#include "QAccelPlot/PlotMouseEvent.hpp"`
 * `#include "QAccelPlot/Range.hpp"`
+* `#include "QAccelPlot/axis/AxisAutoScroll.hpp"`
 * `#include "QAccelPlot/axis/AxisLimits.hpp"`
 * `#include "QAccelPlot/axis/AxisMapping.hpp"`
 * `#include "QAccelPlot/axis/AxisTicker.hpp"`
@@ -52,6 +53,7 @@
 | Type | Name |
 | ---: | :--- |
 | namespace | [**QAccelPlot**](namespaceQAccelPlot.md) <br> |
+| namespace | [**Internal**](namespaceQAccelPlot_1_1Internal.md) <br> |
 
 
 ## Classes

@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structQAccelPlot_1_1Internal_1_1BlockRanges_1_1Ranges" kind="struct" language="C++" prot="public">
+    <compoundname>QAccelPlot::Internal::BlockRanges::Ranges</compoundname>
+    <includes local="no">BlockRanges.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1BlockRanges_1_1Ranges_1a0df536d6b5659ff2fc7e94248b56ad7d" prot="public" static="no" mutable="no">
+        <type>std::optional&lt; <ref refid="structQAccelPlot_1_1Range" kindref="compound">Range</ref> &gt;</type>
+        <definition>std::optional&lt;Range&gt; QAccelPlot::Internal::BlockRanges::Ranges::x</definition>
+        <argsstring></argsstring>
+        <name>x</name>
+        <qualifiedname>QAccelPlot::Internal::BlockRanges::Ranges::x</qualifiedname>
+        <briefdescription>
+<para><ref refid="structQAccelPlot_1_1Range" kindref="compound">Range</ref> of the X coordinates. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/BlockRanges.hpp" line="25" column="23" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/BlockRanges.hpp" bodystart="25" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1BlockRanges_1_1Ranges_1a8e6a90d5798f0bad3ee1e97d23bce3a9" prot="public" static="no" mutable="no">
+        <type>std::optional&lt; <ref refid="structQAccelPlot_1_1Range" kindref="compound">Range</ref> &gt;</type>
+        <definition>std::optional&lt;Range&gt; QAccelPlot::Internal::BlockRanges::Ranges::y</definition>
+        <argsstring></argsstring>
+        <name>y</name>
+        <qualifiedname>QAccelPlot::Internal::BlockRanges::Ranges::y</qualifiedname>
+        <briefdescription>
+<para><ref refid="structQAccelPlot_1_1Range" kindref="compound">Range</ref> of the Y coordinates. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/BlockRanges.hpp" line="26" column="23" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/BlockRanges.hpp" bodystart="26" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para><ref refid="structQAccelPlot_1_1Internal_1_1BlockRanges_1_1Ranges" kindref="compound">Ranges</ref> in both dimensions; a dimension without a valid coordinate has none. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="QAccelPlot/src/QAccelPlot/series/internal/BlockRanges.hpp" line="24" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/BlockRanges.hpp" bodystart="24" bodyend="27"/>
+    <listofallmembers>
+      <member refid="structQAccelPlot_1_1Internal_1_1BlockRanges_1_1Ranges_1a0df536d6b5659ff2fc7e94248b56ad7d" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::BlockRanges::Ranges</scope><name>x</name></member>
+      <member refid="structQAccelPlot_1_1Internal_1_1BlockRanges_1_1Ranges_1a8e6a90d5798f0bad3ee1e97d23bce3a9" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::BlockRanges::Ranges</scope><name>y</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

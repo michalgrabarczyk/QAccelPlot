@@ -64,8 +64,9 @@ _Series data uploaded to the GPU as an RGBA8888 texture, one float per texel._ [
 |   | [**DataTexture**](#function-datatexture-12) () = default<br>_Constructs an empty data texture;_ `texture()` _stays_`nullptr` _until the first upload._ |
 |   | [**DataTexture**](#function-datatexture-22) (std::unique\_ptr&lt; QSGTexture &gt; texture) <br>_Wraps the existing_ _texture_ _, for example in tests._ |
 |  QSGTexture \* | [**texture**](#function-texture) () const<br>_Returns the texture the shaders sample, or_ `nullptr` _before the first successful upload._ |
-|  void | [**upload**](#function-upload) (QQuickWindow \* window, const float \* data, int floatCount) <br>_Uploads_ _floatCount_ _raw floats from__data_ _, reusing GPU and CPU buffers where possible._ |
+|  void | [**upload**](#function-upload) (QQuickWindow \* window, const float \* data, int floatCount, int reservedFloatCount=0, int ringStart=0) <br>_Uploads_ _floatCount_ _raw floats from__data_ _, reusing GPU and CPU buffers where possible._ |
 |  void | [**uploadBytes**](#function-uploadbytes) (QQuickWindow \* window, const std::uint8\_t \* data, int byteCount) <br>_Uploads_ _byteCount_ _bytes from__data_ _, four per texel, in the layout of_`upload()` _._ |
+|  bool | [**write**](#function-write) (QQuickWindow \* window, int firstFloat, const float \* data, int floatCount) <br>_Overwrites the_ _floatCount_ _texels from__firstFloat_ _on with__data_ _and uploads the texture rows they touch._ |
 
 
 
@@ -161,13 +162,18 @@ _Uploads_ _floatCount_ _raw floats from__data_ _, reusing GPU and CPU buffers wh
 void QAccelPlot::DataTexture::upload (
     QQuickWindow * window,
     const float * data,
-    int floatCount
+    int floatCount,
+    int reservedFloatCount=0,
+    int ringStart=0
 ) 
 ```
 
 
 
-Does nothing when _window_ is `nullptr` or _floatCount_ is not positive. 
+Does nothing when _window_ is `nullptr` or _floatCount_ is not positive. The texture gets room for _reservedFloatCount_ floats when that is more, so that `write()` can add floats after the uploaded ones. Without partial uploads, there is no room to use and the reservation is ignored.
+
+
+The texture can hold the floats as a ring: they start at texel _ringStart_, less than _floatCount_, and continue at texel 0 after texel _floatCount_ - 1. 
 
 
         
@@ -191,6 +197,30 @@ void QAccelPlot::DataTexture::uploadBytes (
 
 
 Does nothing when _window_ is `nullptr` or _byteCount_ is not positive. 
+
+
+        
+
+<hr>
+
+
+
+
+### function write {#function-write}
+
+_Overwrites the_ _floatCount_ _texels from__firstFloat_ _on with__data_ _and uploads the texture rows they touch._
+```C++
+bool QAccelPlot::DataTexture::write (
+    QQuickWindow * window,
+    int firstFloat,
+    const float * data,
+    int floatCount
+) 
+```
+
+
+
+Returns `false`, changing nothing, when the floats don't fit the texture or the build has no partial uploads; the caller then uploads all data. Several writes between two frames upload each touched row once. 
 
 
         

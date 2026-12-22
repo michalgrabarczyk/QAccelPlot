@@ -2498,6 +2498,14 @@
 <td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-appenddatapoint"><strong>appendDataPoint</strong></a> (const double * coordinates) <br><em>Appends one double data point and widens the data ranges by its</em> <code>dataPointRanges()</code> <em>.</em></td>
 </tr>
 <tr>
+<td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-appenddatapoints"><strong>appendDataPoints</strong></a> (const double * coordinates, int count) <br><em>Appends</em> <em>count</em> <em>interleaved double data points in one change, like</em><code>appendDataPoint()</code> <em>.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-appenddatapointsf"><strong>appendDataPointsF</strong></a> (const float * coordinates, int count) <br><em>Appends</em> <em>count</em> <em>interleaved float data points in one change. Stored doubles stay doubles.</em></td>
+</tr>
+<tr>
 <td style="text-align: right;">virtual void</td>
 <td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-applydatapoints"><strong>applyDataPoints</strong></a> (<a href="../structQAccelPlot_1_1PlotSeries_1_1DataPointInput/"><strong>DataPointInput</strong></a> &amp;&amp; input) <br><em>Applies data points passed to</em> <code>setData()</code> <em>or</em><code>setDataF()</code> <em>.</em></td>
 </tr>
@@ -2514,8 +2522,8 @@
 <td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-computedataranges"><strong>computeDataRanges</strong></a> () const<br><em>Scans the records for their ranges. The default implementation scans the data points.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual <a href="../structQAccelPlot_1_1DataPointStore_1_1Ranges/"><strong>DataPointStore::Ranges</strong></a></td>
-<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-datapointranges"><strong>dataPointRanges</strong></a> (int index) const<br><em>Returns the ranges stored data point</em> <em>index</em> <em>adds to the data ranges.</em></td>
+<td style="text-align: right;">virtual <a href="../classQAccelPlot_1_1DataPointStore/#typedef-ranges"><strong>DataPointStore::Ranges</strong></a></td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-datapointranges"><strong>dataPointRanges</strong></a> (int first, int last) const<br><em>Returns the ranges stored data points [</em> <em>first</em> _,_<em>last</em> <em>) add to the data ranges.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">virtual int</td>
@@ -2528,6 +2536,10 @@
 <tr>
 <td style="text-align: right;">const <a href="../classQAccelPlot_1_1DataPointStore/"><strong>DataPointStore</strong></a> &amp;</td>
 <td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-datapoints-22"><strong>dataPoints</strong></a> () const<br><em>Returns the data points of the series.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-discarddatabounds"><strong>discardDataBounds</strong></a> () <br><em>Discards the</em> <code>DataBounds</code> <em>of the data update in progress, so that its records are scanned.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">const <a href="../classQAccelPlot_1_1Internal_1_1SeriesEffectList/"><strong>Internal::SeriesEffectList</strong></a> &amp;</td>
@@ -2551,7 +2563,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-inspectiondatachanged"><strong>inspectionDataChanged</strong></a> (<a href="../classQAccelPlot_1_1PlotSeries/#enum-datachange"><strong>DataChange</strong></a> change=DataChange::Replaced, int index=-1) <br><em>Advances the data revision and refreshes the data queries. Call after every accepted record change.</em></td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-inspectiondatachanged"><strong>inspectionDataChanged</strong></a> (<a href="../classQAccelPlot_1_1PlotSeries/#enum-datachange"><strong>DataChange</strong></a> change=DataChange::Replaced, int index=-1, int droppedCount=0) <br><em>Advances the data revision and refreshes the data queries. Call after every accepted record change.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">virtual <a href="../structQAccelPlot_1_1InspectionDataPoint/"><strong>InspectionDataPoint</strong></a></td>

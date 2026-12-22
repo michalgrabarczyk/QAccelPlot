@@ -103,6 +103,8 @@ signals:
     void unselectedFillColorChanged();
 
 private:
+    friend class HeatmapSeries;
+
     // A gesture between press and release.
     enum class Gesture { None, Click, Toggle, Drag };
     using Cell = std::pair<int, int>;
@@ -117,8 +119,15 @@ private:
     // Passes the selection to the series and emits selectionChanged().
     void finishChange();
     void detachSeries();
-    // Clears the selection, as cell indexes are meaningless in another shape.
-    void onShapeChanged();
+    // The series calls followCells() or discardCells() right after its cells changed, before it emits any signal,
+    // and emitPendingChanges() after its last one.
+    //
+    // Moves the selection and a drag along with the cells of a grid that had previousRows by previousColumns cells,
+    // of which firstKept is now cell (0, 0). Other new cells are unselected.
+    void followCells(const Cell& firstKept, int previousRows, int previousColumns);
+    // Clears the selection and ends a gesture, as cell indexes are meaningless in another shape.
+    void discardCells();
+    void emitPendingChanges();
     // Passes the style to the series.
     void updateSeriesStyle();
     // Passes the mask the series draws: the drag preview while selecting, otherwise the selection.
@@ -131,6 +140,10 @@ private:
     void click(PlotMouseEvent* event);
     // Updates the drag preview to the block between the pressed cell and the cell at the event.
     void dragTo(PlotMouseEvent* event);
+    // Rebuilds the drag preview from the pressed and the current cell and passes it to the series.
+    void updatePreview();
+    // Ends a gesture without passing it to the series. Returns whether it was a drag.
+    bool endGesture();
     // Ends a gesture without changing the selection.
     void cancelGesture();
     // Returns the cell at the plot-local position of \a event; with \a clampToGrid the nearest one outside the grid.
@@ -155,6 +168,9 @@ private:
     Cell dragCell_;
     bool dragAdds_{false};
     std::vector<std::uint8_t> preview_;
+    // Signals due once the series has emitted its own.
+    bool selectionChangePending_{false};
+    bool selectingChangePending_{false};
 };
 
 } // namespace QAccelPlot

@@ -33,11 +33,13 @@
 | file | [**CategoryColorTexture.hpp**](CategoryColorTexture_8hpp.md) <br> |
 | file | [**ColormapExtremeUniforms.hpp**](ColormapExtremeUniforms_8hpp.md) <br> |
 | file | [**DataTextureLayout.hpp**](DataTextureLayout_8hpp.md) <br> |
+| file | [**DataTextureStream.hpp**](DataTextureStream_8hpp.md) <br> |
 | file | [**DataTextureUpload.hpp**](DataTextureUpload_8hpp.md) <br> |
 | file | [**DataTextureUploadTotals.hpp**](DataTextureUploadTotals_8hpp.md) <br> |
 | file | [**GlowUniforms.hpp**](GlowUniforms_8hpp.md) <br> |
 | file | [**ItemOpacityUniforms.hpp**](ItemOpacityUniforms_8hpp.md) <br> |
 | file | [**RectUniforms.hpp**](RectUniforms_8hpp.md) <br> |
+| file | [**RowUploadTexture.hpp**](RowUploadTexture_8hpp.md) <br> |
 | file | [**SplitValueRangeUniforms.hpp**](SplitValueRangeUniforms_8hpp.md) <br> |
 
 

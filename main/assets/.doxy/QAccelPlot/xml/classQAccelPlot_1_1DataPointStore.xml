@@ -5,7 +5,6 @@
     <includes local="no">DataPointStore.hpp</includes>
     <innerclass refid="structQAccelPlot_1_1DataPointStore_1_1Layout" prot="public">QAccelPlot::DataPointStore::Layout</innerclass>
     <innerclass refid="structQAccelPlot_1_1DataPointStore_1_1DimensionState" prot="public">QAccelPlot::DataPointStore::DimensionState</innerclass>
-    <innerclass refid="structQAccelPlot_1_1DataPointStore_1_1Ranges" prot="public">QAccelPlot::DataPointStore::Ranges</innerclass>
     <innerclass refid="structQAccelPlot_1_1DataPointStore_1_1View" prot="public">QAccelPlot::DataPointStore::View</innerclass>
     <innerclass refid="structQAccelPlot_1_1DataPointStore_1_1Origin" prot="private">QAccelPlot::DataPointStore::Origin</innerclass>
     <innerclass refid="structQAccelPlot_1_1DataPointStore_1_1Compacted" prot="private">QAccelPlot::DataPointStore::Compacted</innerclass>
@@ -35,7 +34,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="36" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="36" bodyend="36"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="39" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="39" bodyend="39"/>
       </memberdef>
       <memberdef kind="enum" id="classQAccelPlot_1_1DataPointStore_1afe83393ab8a4e242aa3c5d0e45555122" prot="public" static="no" strong="yes">
         <type></type>
@@ -73,7 +72,22 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="41" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="41" bodyend="45"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="44" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="44" bodyend="48"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classQAccelPlot_1_1DataPointStore_1a3c5f6977a02576c276183ba07642e508" prot="public" static="no">
+        <type><ref refid="structQAccelPlot_1_1Internal_1_1BlockRanges_1_1Ranges" kindref="compound">Internal::BlockRanges::Ranges</ref></type>
+        <definition>using QAccelPlot::DataPointStore::Ranges =  Internal::BlockRanges::Ranges</definition>
+        <argsstring></argsstring>
+        <name>Ranges</name>
+        <qualifiedname>QAccelPlot::DataPointStore::Ranges</qualifiedname>
+        <briefdescription>
+<para><ref refid="classQAccelPlot_1_1DataPointStore_1a3c5f6977a02576c276183ba07642e508" kindref="member">Ranges</ref> in both dimensions; a dimension without a valid coordinate has none. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="64" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="64" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -89,7 +103,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="260" column="12" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="260" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="292" column="12" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="292" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1DataPointStore_1ab3511d34ac053a04d0f5678d31869e67" prot="private" static="no" mutable="no">
         <type>int</type>
@@ -104,7 +118,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="261" column="9" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="261" bodyend="261"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="293" column="9" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="293" bodyend="293"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1DataPointStore_1a6be88d0961d859567947d1ca279e591b" prot="private" static="no" mutable="no">
         <type>bool</type>
@@ -119,7 +133,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="262" column="10" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="262" bodyend="262"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="294" column="10" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="294" bodyend="294"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1DataPointStore_1a1e34131ec7bb4d00f41a7c20129674f9" prot="private" static="no" mutable="no">
         <type>bool</type>
@@ -134,11 +148,41 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="263" column="10" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="263" bodyend="263"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="295" column="10" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="295" bodyend="295"/>
       </memberdef>
-      <memberdef kind="variable" id="classQAccelPlot_1_1DataPointStore_1afd7e956cb3700fb108d51667d5328580" prot="private" static="no" mutable="no">
-        <type>std::vector&lt; double &gt;</type>
-        <definition>std::vector&lt;double&gt; QAccelPlot::DataPointStore::doubles_</definition>
+      <memberdef kind="variable" id="classQAccelPlot_1_1DataPointStore_1a18323d6c7801b2b905b4447db911ce12" prot="private" static="no" mutable="no">
+        <type>int</type>
+        <definition>int QAccelPlot::DataPointStore::capacity_</definition>
+        <argsstring></argsstring>
+        <name>capacity_</name>
+        <qualifiedname>QAccelPlot::DataPointStore::capacity_</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="296" column="9" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="296" bodyend="296"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1DataPointStore_1ada02dd3d78b73e9f12f79e180c6a31fe" prot="private" static="no" mutable="no">
+        <type>qint64</type>
+        <definition>qint64 QAccelPlot::DataPointStore::droppedCount_</definition>
+        <argsstring></argsstring>
+        <name>droppedCount_</name>
+        <qualifiedname>QAccelPlot::DataPointStore::droppedCount_</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="298" column="12" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="298" bodyend="298"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1DataPointStore_1af6f0fa8a59bd9e783ce6d81bccb4df3b" prot="private" static="no" mutable="no">
+        <type><ref refid="classQAccelPlot_1_1Internal_1_1SlidingBuffer" kindref="compound">Internal::SlidingBuffer</ref>&lt; double &gt;</type>
+        <definition>Internal::SlidingBuffer&lt;double&gt; QAccelPlot::DataPointStore::doubles_</definition>
         <argsstring></argsstring>
         <name>doubles_</name>
         <qualifiedname>QAccelPlot::DataPointStore::doubles_</qualifiedname>
@@ -148,11 +192,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="264" column="17" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="264" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="299" column="29" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="299" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classQAccelPlot_1_1DataPointStore_1ac37ca1a9dd056e064a15ac63e3b72d84" prot="private" static="no" mutable="no">
-        <type>std::vector&lt; float &gt;</type>
-        <definition>std::vector&lt;float&gt; QAccelPlot::DataPointStore::floats_</definition>
+      <memberdef kind="variable" id="classQAccelPlot_1_1DataPointStore_1affd4d784c72d2e4d98ef44527d5e794d" prot="private" static="no" mutable="no">
+        <type><ref refid="classQAccelPlot_1_1Internal_1_1SlidingBuffer" kindref="compound">Internal::SlidingBuffer</ref>&lt; float &gt;</type>
+        <definition>Internal::SlidingBuffer&lt;float&gt; QAccelPlot::DataPointStore::floats_</definition>
         <argsstring></argsstring>
         <name>floats_</name>
         <qualifiedname>QAccelPlot::DataPointStore::floats_</qualifiedname>
@@ -162,7 +206,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="265" column="17" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="265" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="300" column="29" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="300" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1DataPointStore_1a630a236ca74b3f720bad930f94f296e9" prot="private" static="no" mutable="no">
         <type>std::vector&lt; double &gt;</type>
@@ -176,7 +220,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="266" column="17" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="266" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="301" column="17" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="301" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1DataPointStore_1a42cac259cf616c3530fa0476559f6cc5" prot="private" static="no" mutable="no">
         <type>std::vector&lt; int &gt;</type>
@@ -190,7 +234,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="267" column="17" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="267" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="302" column="17" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="302" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1DataPointStore_1af3418c69dbcd647f5f71752d2386e0ef" prot="private" static="no" mutable="no">
         <type>std::vector&lt; bool &gt;</type>
@@ -204,7 +248,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="269" column="17" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="269" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="304" column="17" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="304" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1DataPointStore_1a695ba65aa820806154ad9ef3991bddb3" prot="private" static="no" mutable="no">
         <type>std::vector&lt; double &gt;</type>
@@ -218,7 +262,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="271" column="17" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="271" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="306" column="17" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="306" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1DataPointStore_1a1dd1e6fff48701ffed0ec5f530b48db4" prot="private" static="no" mutable="no">
         <type>int</type>
@@ -233,7 +277,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="272" column="9" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="272" bodyend="272"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="307" column="9" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="307" bodyend="307"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1DataPointStore_1a1f90f95594c88cd94afd471951eacdfe" prot="private" static="no" mutable="no">
         <type>bool</type>
@@ -248,7 +292,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="273" column="10" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="273" bodyend="273"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="308" column="10" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="308" bodyend="308"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1DataPointStore_1a0132b7a2149b0b49c167d78b6cbe48e8" prot="private" static="no" mutable="no">
         <type>bool</type>
@@ -263,7 +307,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="275" column="10" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="275" bodyend="275"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="310" column="10" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="310" bodyend="310"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1DataPointStore_1a7ea3b77af0ec737f45bdf323a9b48249" prot="private" static="no" mutable="yes">
         <type>Compacted</type>
@@ -277,7 +321,51 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="277" column="23" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="277" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="312" column="23" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="312" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1DataPointStore_1a079c03efa69a25e3b9560a7b71d39eda" prot="private" static="no" mutable="yes">
+        <type><ref refid="classQAccelPlot_1_1Internal_1_1BlockRanges" kindref="compound">Internal::BlockRanges</ref></type>
+        <definition>Internal::BlockRanges QAccelPlot::DataPointStore::blockRanges_</definition>
+        <argsstring></argsstring>
+        <name>blockRanges_</name>
+        <qualifiedname>QAccelPlot::DataPointStore::blockRanges_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="315" column="35" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="315" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1DataPointStore_1a533ec34948d1768c3604162ea19ead1c" prot="private" static="no" mutable="yes">
+        <type>bool</type>
+        <definition>bool QAccelPlot::DataPointStore::blockLogScaleX_</definition>
+        <argsstring></argsstring>
+        <name>blockLogScaleX_</name>
+        <qualifiedname>QAccelPlot::DataPointStore::blockLogScaleX_</qualifiedname>
+        <initializer>{false}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="316" column="18" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="316" bodyend="316"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1DataPointStore_1a61519dd237c020bf5cea33b50a121a57" prot="private" static="no" mutable="yes">
+        <type>bool</type>
+        <definition>bool QAccelPlot::DataPointStore::blockLogScaleY_</definition>
+        <argsstring></argsstring>
+        <name>blockLogScaleY_</name>
+        <qualifiedname>QAccelPlot::DataPointStore::blockLogScaleY_</qualifiedname>
+        <initializer>{false}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="317" column="18" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="317" bodyend="317"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1DataPointStore_1a59b846b14ea0d1ef403cb9f4682eada8" prot="private" static="no" mutable="no">
         <type><ref refid="structQAccelPlot_1_1DataPointStore_1_1DimensionState" kindref="compound">DimensionState</ref></type>
@@ -291,7 +379,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="279" column="20" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="279" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="319" column="20" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="319" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1DataPointStore_1a8d2059e170c2b7304401e530c2b08c8a" prot="private" static="no" mutable="no">
         <type><ref refid="structQAccelPlot_1_1DataPointStore_1_1DimensionState" kindref="compound">DimensionState</ref></type>
@@ -305,7 +393,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="280" column="20" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="280" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="320" column="20" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="320" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1DataPointStore_1af3242d70a3f89ca1a51ac7d9b74bf4c6" prot="private" static="no" mutable="yes">
         <type>Origin</type>
@@ -319,7 +407,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="281" column="20" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="281" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="321" column="20" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="321" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1DataPointStore_1ae5bd93808255d3ef998d73a06ce19cdb" prot="private" static="no" mutable="yes">
         <type>Origin</type>
@@ -333,7 +421,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="282" column="20" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="282" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="322" column="20" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="322" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1DataPointStore_1a964cd3f8350972de4be18defbba7dcf2" prot="private" static="no" mutable="yes">
         <type>bool</type>
@@ -348,7 +436,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="283" column="18" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="283" bodyend="283"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="323" column="18" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="323" bodyend="323"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1DataPointStore_1ac583c943b4a5e4affb7a3e190e331948" prot="private" static="no" mutable="yes">
         <type>bool</type>
@@ -363,11 +451,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="284" column="18" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="284" bodyend="284"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="324" column="18" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="324" bodyend="324"/>
       </memberdef>
-      <memberdef kind="variable" id="classQAccelPlot_1_1DataPointStore_1ac5043f89bfb923caf814be7674bb1682" prot="private" static="no" mutable="yes">
-        <type>std::vector&lt; float &gt;</type>
-        <definition>std::vector&lt;float&gt; QAccelPlot::DataPointStore::renderData_</definition>
+      <memberdef kind="variable" id="classQAccelPlot_1_1DataPointStore_1aec5b07e3739062dc498860cb660e7e7f" prot="private" static="no" mutable="yes">
+        <type><ref refid="classQAccelPlot_1_1Internal_1_1SlidingBuffer" kindref="compound">Internal::SlidingBuffer</ref>&lt; float &gt;</type>
+        <definition>Internal::SlidingBuffer&lt;float&gt; QAccelPlot::DataPointStore::renderData_</definition>
         <argsstring></argsstring>
         <name>renderData_</name>
         <qualifiedname>QAccelPlot::DataPointStore::renderData_</qualifiedname>
@@ -377,7 +465,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="285" column="25" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="285" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="325" column="37" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="325" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1DataPointStore_1aa5a24a5b077f4b1c60f59a19b846e6e3" prot="private" static="no" mutable="yes">
         <type>bool</type>
@@ -392,7 +480,22 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="286" column="18" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="286" bodyend="286"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="326" column="18" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="326" bodyend="326"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1DataPointStore_1afc14bc2f8844defb9feff74579fc8078" prot="private" static="no" mutable="no">
+        <type>qint64</type>
+        <definition>qint64 QAccelPlot::DataPointStore::renderFirstNumber_</definition>
+        <argsstring></argsstring>
+        <name>renderFirstNumber_</name>
+        <qualifiedname>QAccelPlot::DataPointStore::renderFirstNumber_</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="328" column="12" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="328" bodyend="328"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1DataPointStore_1a57965b5705b0580cf610a9729211dcfb" prot="private" static="no" mutable="no">
         <type>std::uint64_t</type>
@@ -407,7 +510,22 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="287" column="19" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="287" bodyend="287"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="329" column="19" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="329" bodyend="329"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1DataPointStore_1aca780d17d8c6d09b51d56ed9ca0a4976" prot="private" static="no" mutable="no">
+        <type>std::uint64_t</type>
+        <definition>std::uint64_t QAccelPlot::DataPointStore::rebuiltRevision_</definition>
+        <argsstring></argsstring>
+        <name>rebuiltRevision_</name>
+        <qualifiedname>QAccelPlot::DataPointStore::rebuiltRevision_</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="331" column="19" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="331" bodyend="331"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -513,6 +631,79 @@
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="91" column="10"/>
       </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1a5e1274d58863990fb56c183251b14c00" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::DataPointStore::setCapacity</definition>
+        <argsstring>(int capacity)</argsstring>
+        <name>setCapacity</name>
+        <qualifiedname>QAccelPlot::DataPointStore::setCapacity</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>capacity</declname>
+        </param>
+        <briefdescription>
+<para>Limits the store to its newest <emphasis>capacity</emphasis> data points, or removes the limit when it is 0. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Older data points are dropped now, and whenever data points are set or appended. Only for data points without attributes and categories. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="97" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1a04cbd6c6b7f93b926ea2fbc49eb8ca4b" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>int QAccelPlot::DataPointStore::capacity</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>capacity</name>
+        <qualifiedname>QAccelPlot::DataPointStore::capacity</qualifiedname>
+        <briefdescription>
+<para>Returns the largest number of data points kept, or 0 without a limit. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="99" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1a899bdd1a677ed8d734c7c9ad047ed018" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>int QAccelPlot::DataPointStore::keptCount</definition>
+        <argsstring>(int count) const noexcept</argsstring>
+        <name>keptCount</name>
+        <qualifiedname>QAccelPlot::DataPointStore::keptCount</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+<para>Returns how many of <emphasis>count</emphasis> data points set or appended at once are kept. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="101" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1a0a6afd14adac13b7962e9664b65878d2" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>int QAccelPlot::DataPointStore::droppedByAppending</definition>
+        <argsstring>(int count) const noexcept</argsstring>
+        <name>droppedByAppending</name>
+        <qualifiedname>QAccelPlot::DataPointStore::droppedByAppending</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+<para>Returns how many of the stored data points, the oldest ones, are dropped when <emphasis>count</emphasis> are appended. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="103" column="10"/>
+      </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1a10bb139df03315a8ef67e09b33bd274a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void QAccelPlot::DataPointStore::setDouble</definition>
@@ -540,7 +731,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="96" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="108" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1a29cb0952fbf8c65d51d976cbdeef5946" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -563,7 +754,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="98" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="110" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1aed97980eda5c3339ce71854d9ee408ec" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -592,7 +783,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="103" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="115" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1a2a2799c3af64856e637cbd94de00ce26" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -615,7 +806,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="105" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="117" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1a19c51cd85ee4fe71a2c4bc5b18b046c1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -635,7 +826,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="109" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="121" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1a0ce88b757a364c8ce39f302278016ce9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -660,7 +851,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="115" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="127" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1ac7a19a96f64cb04321793f2216d1b507" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -683,7 +874,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="117" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="129" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1aff5970ed24ef976c0b4602358d9aee78" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -702,27 +893,56 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="119" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="131" column="10"/>
       </memberdef>
-      <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1ae6b1d8bcacc4c331b943c90d9cec5d77" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1a6049cf5d90763717b49127ce44c1ce3d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void QAccelPlot::DataPointStore::append</definition>
-        <argsstring>(const double *coordinates)</argsstring>
+        <argsstring>(const double *coordinates, int count=1)</argsstring>
         <name>append</name>
         <qualifiedname>QAccelPlot::DataPointStore::append</qualifiedname>
         <param>
           <type>const double *</type>
           <declname>coordinates</declname>
         </param>
+        <param>
+          <type>int</type>
+          <declname>count</declname>
+          <defval>1</defval>
+        </param>
         <briefdescription>
-<para>Appends one double data point of <computeroutput><ref refid="classQAccelPlot_1_1DataPointStore_1a45e355925aad4e1a1e9b5e6526ec3d57" kindref="member">columnCount()</ref></computeroutput> coordinates; promotes float data first. </para>
+<para>Appends <emphasis>count</emphasis> double data points of <computeroutput><ref refid="classQAccelPlot_1_1DataPointStore_1a45e355925aad4e1a1e9b5e6526ec3d57" kindref="member">columnCount()</ref></computeroutput> coordinates each; promotes float data first. </para>
         </briefdescription>
         <detaileddescription>
 <para>The render data grows in place when nothing else it depends on has changed. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="123" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="135" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1accdc7c163fb59b33f176a64f8b3cdbf8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::DataPointStore::appendFloats</definition>
+        <argsstring>(const float *coordinates, int count)</argsstring>
+        <name>appendFloats</name>
+        <qualifiedname>QAccelPlot::DataPointStore::appendFloats</qualifiedname>
+        <param>
+          <type>const float *</type>
+          <declname>coordinates</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+<para>Appends <emphasis>count</emphasis> float data points of <computeroutput><ref refid="classQAccelPlot_1_1DataPointStore_1a45e355925aad4e1a1e9b5e6526ec3d57" kindref="member">columnCount()</ref></computeroutput> coordinates each. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>An empty store then holds floats. Stored doubles stay doubles. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="139" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1a5f5680b06eff6dc073e6415df17fff36" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -746,7 +966,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="128" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="144" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1ada7f313c55c525c5239eb8219c51cfba" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -761,7 +981,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="130" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="146" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1a73611a3409783b2b7f5c169fc0128097" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -776,7 +996,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="132" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="148" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1a0d8fa0b92f01aed9c5d59d71a2a92ec3" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>int</type>
@@ -791,7 +1011,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="135" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="151" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1acf2bf01b022b2a737725ba9be1823278" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -806,7 +1026,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="137" column="11"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="153" column="11"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1aa0dd46425346d2ecb2d7f39b012fe4e4" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -821,7 +1041,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="139" column="11"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="155" column="11"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1ad168da450a38e75dc6f82516450d3466" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -836,7 +1056,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="141" column="11"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="157" column="11"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1aaf6159f19fe1381fe2fb256e3513d81d" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type><ref refid="structQAccelPlot_1_1DataPointStore_1_1View" kindref="compound">View</ref></type>
@@ -851,7 +1071,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="143" column="11"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="159" column="11"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1acd968d3d0452066398fe1bd6740caff9" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>double</type>
@@ -874,7 +1094,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="145" column="13"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="161" column="13"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1a11ec851c716d4cb5796b9084726030d2" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type><ref refid="structQAccelPlot_1_1Internal_1_1NumberView" kindref="compound">Internal::NumberView</ref></type>
@@ -890,7 +1110,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="149" column="27"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="165" column="27"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1a61f8f17cedc5b3cf8445abc8af08431a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>double</type>
@@ -914,7 +1134,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="151" column="13"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="167" column="13"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1a377d79443cd0fea8adb7ccccd4382bb8" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>const std::vector&lt; int &gt; &amp;</type>
@@ -930,7 +1150,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="155" column="24"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="171" column="24"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1ac042e235d2e52913ecc21ac5da82f40f" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>const std::vector&lt; bool &gt; &amp;</type>
@@ -945,7 +1165,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="157" column="24"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="173" column="24"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1a3dedfb06470379e8e5d818ab5816c423" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>std::optional&lt; int &gt;</type>
@@ -964,10 +1184,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="159" column="20"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="175" column="20"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1a909bce28696877bdae41ee21d8e244c5" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="structQAccelPlot_1_1DataPointStore_1_1Ranges" kindref="compound">Ranges</ref></type>
+        <type><ref refid="classQAccelPlot_1_1DataPointStore_1a3c5f6977a02576c276183ba07642e508" kindref="member">Ranges</ref></type>
         <definition>Ranges QAccelPlot::DataPointStore::ranges</definition>
         <argsstring>(bool logScaleX, bool logScaleY, int first=0, int last=-1) const</argsstring>
         <name>ranges</name>
@@ -998,10 +1218,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="164" column="13"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="180" column="13"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1ade68206a808288504ae09ab1c6fb7f50" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="structQAccelPlot_1_1DataPointStore_1_1Ranges" kindref="compound">Ranges</ref></type>
+        <type><ref refid="classQAccelPlot_1_1DataPointStore_1a3c5f6977a02576c276183ba07642e508" kindref="member">Ranges</ref></type>
         <definition>Ranges QAccelPlot::DataPointStore::renderedRanges</definition>
         <argsstring>(bool logScaleX, bool logScaleY, int first=0, int last=-1) const</argsstring>
         <name>renderedRanges</name>
@@ -1032,7 +1252,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="169" column="13"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="185" column="13"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1a38865209f3f1f0dde3d3f3beb56946e4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; double &gt;</type>
@@ -1056,7 +1276,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="178" column="17"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="194" column="17"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1a3ac3f075a8baa766de009cec77aa092a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1071,7 +1291,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="180" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="196" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1ae33d5dcbdec4afc06f1199e7c7b611a1" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -1086,7 +1306,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="182" column="11"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="198" column="11"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1a50728e3e7e83cd632a222d0fe1bed4ab" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="structQAccelPlot_1_1DataPointStore_1_1View" kindref="compound">View</ref></type>
@@ -1101,7 +1321,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="184" column="11"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="200" column="11"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1aaef1510d2b48065d421a7261c34c3f93" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="structQAccelPlot_1_1DataPointStore_1_1View" kindref="compound">View</ref></type>
@@ -1116,7 +1336,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="187" column="11"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="203" column="11"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1a5b16f6779540dd2c6269d4323dfe6991" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>int</type>
@@ -1135,7 +1355,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="189" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="205" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1ae4145dfca0eaa95dadf81a7950fc1eb4" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -1154,7 +1374,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="191" column="11"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="207" column="11"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1abe915037ef4360b117903f1923c4d524" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1174,7 +1394,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="196" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="212" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1a1188f369679fc9fcdc9a66782a633ee8" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -1189,7 +1409,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="198" column="11"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="214" column="11"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1a0ddb310072fbee3da628d4f7644bb91a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1213,7 +1433,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="204" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="220" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1aba3d7d0b5dc7690c590d5d5ee26ed9cb" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>const <ref refid="structQAccelPlot_1_1DataPointStore_1_1DimensionState" kindref="compound">DimensionState</ref> &amp;</type>
@@ -1232,11 +1452,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="206" column="27"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="222" column="27"/>
       </memberdef>
-      <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1ab63a5a2b62d46162d79a90f86441a3a7" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type>const std::vector&lt; float &gt; &amp;</type>
-        <definition>const std::vector&lt; float &gt; &amp; QAccelPlot::DataPointStore::renderData</definition>
+      <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1ac1154043b295d79617b32db78da88127" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>const <ref refid="classQAccelPlot_1_1Internal_1_1SlidingBuffer" kindref="compound">Internal::SlidingBuffer</ref>&lt; float &gt; &amp;</type>
+        <definition>const Internal::SlidingBuffer&lt; float &gt; &amp; QAccelPlot::DataPointStore::renderData</definition>
         <argsstring>() const</argsstring>
         <name>renderData</name>
         <qualifiedname>QAccelPlot::DataPointStore::renderData</qualifiedname>
@@ -1248,7 +1468,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="212" column="24"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="228" column="36"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1a53600d90f7c1908cbc30463ac6d9e920" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>int</type>
@@ -1263,7 +1483,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="214" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="230" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1a3ea38229f30a316770c4e5a13752cf30" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -1279,7 +1499,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="218" column="11"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="234" column="11"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1a73d7472497daf9e3342dc02f96eb7dbd" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>int</type>
@@ -1294,7 +1514,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="220" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="236" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1ac698cf52e7b989925917252fc6bcff2d" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>double</type>
@@ -1314,7 +1534,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="224" column="13"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="240" column="13"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1a5dcfb841854998a3cb931ad42fbde46d" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>std::uint64_t</type>
@@ -1329,7 +1549,42 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="226" column="20"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="242" column="20"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1a31faf44c3f530e63a4a93930a4563cda" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool QAccelPlot::DataPointStore::onlyAppendedSince</definition>
+        <argsstring>(std::uint64_t revision) const noexcept</argsstring>
+        <name>onlyAppendedSince</name>
+        <qualifiedname>QAccelPlot::DataPointStore::onlyAppendedSince</qualifiedname>
+        <param>
+          <type>std::uint64_t</type>
+          <declname>revision</declname>
+        </param>
+        <briefdescription>
+<para>Returns whether the render data only grew at its end, and lost data points at its front, since <computeroutput><ref refid="classQAccelPlot_1_1DataPointStore_1a5dcfb841854998a3cb931ad42fbde46d" kindref="member">renderRevision()</ref></computeroutput> was <emphasis>revision</emphasis>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="244" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1a2ab038b5ca9a015006541e4292c67717" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>qint64</type>
+        <definition>qint64 QAccelPlot::DataPointStore::renderDroppedCount</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>renderDroppedCount</name>
+        <qualifiedname>QAccelPlot::DataPointStore::renderDroppedCount</qualifiedname>
+        <briefdescription>
+<para>Returns how many data points the render data lost at its front since it was last rebuilt. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Not 0 only while the store is filled to its capacity. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="248" column="13"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -1345,7 +1600,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="244" column="11"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="266" column="11"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1a500cefc76333964a637cc15cc1eae24d" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -1359,7 +1614,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="245" column="11"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="267" column="11"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1abc6b204552bf324b74ed6a915203378e" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -1381,7 +1636,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="246" column="11"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="268" column="11"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1a3713d7296a6f5c0b95cd242464eb1ab2" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>Origin &amp;</type>
@@ -1399,7 +1654,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="247" column="13"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="269" column="13"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1aa9679a5975dee45391249163d9002433" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>double</type>
@@ -1417,7 +1672,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="248" column="13"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="270" column="13"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1a6c5d1ed0fb3b858b28f930edbc2d3926" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>bool</type>
@@ -1431,7 +1686,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="250" column="11"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="272" column="11"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1a81246765b227f301927934772484d807" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>float</type>
@@ -1453,7 +1708,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="251" column="12"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="273" column="12"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1a152a81dd4a47464b4d3e53eb9ad9e7e6" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1475,7 +1730,118 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="252" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="274" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1a26985b21dcd7b31c621601a61b16cea6" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::DataPointStore::dropOldest</definition>
+        <argsstring>(int count)</argsstring>
+        <name>dropOldest</name>
+        <qualifiedname>QAccelPlot::DataPointStore::dropOldest</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="276" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1a871f9d4766a79316f8b9313218a6270b" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::DataPointStore::dropExcess</definition>
+        <argsstring>()</argsstring>
+        <name>dropExcess</name>
+        <qualifiedname>QAccelPlot::DataPointStore::dropExcess</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="278" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1ac1f9b782eeab19cc568186c9c5b48073" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+          <param>
+            <type>typename Stored</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void QAccelPlot::DataPointStore::appendCoordinates</definition>
+        <argsstring>(const T *coordinates, int count, Internal::SlidingBuffer&lt; Stored &gt; &amp;stored)</argsstring>
+        <name>appendCoordinates</name>
+        <qualifiedname>QAccelPlot::DataPointStore::appendCoordinates</qualifiedname>
+        <param>
+          <type>const T *</type>
+          <declname>coordinates</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>count</declname>
+        </param>
+        <param>
+          <type><ref refid="classQAccelPlot_1_1Internal_1_1SlidingBuffer" kindref="compound">Internal::SlidingBuffer</ref>&lt; Stored &gt; &amp;</type>
+          <declname>stored</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="280" column="24"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1a212a800d6fc69aad676851eea336f04c" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void QAccelPlot::DataPointStore::appendToDoubles</definition>
+        <argsstring>(const T *coordinates, int count)</argsstring>
+        <name>appendToDoubles</name>
+        <qualifiedname>QAccelPlot::DataPointStore::appendToDoubles</qualifiedname>
+        <param>
+          <type>const T *</type>
+          <declname>coordinates</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="282" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1a0defd5247cbc977a4969134c0821bb99" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::DataPointStore::appendUnsetAttributes</definition>
+        <argsstring>(int count)</argsstring>
+        <name>appendUnsetAttributes</name>
+        <qualifiedname>QAccelPlot::DataPointStore::appendUnsetAttributes</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="284" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1ab9efa6b910ae5fce82a52a3fcd2d68b7" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1489,7 +1855,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="253" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="285" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1afb408045c664c4863aa5c4be9bc75640" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1503,7 +1869,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="254" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="286" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1a920472c10d679edfc6b558438d0db4db" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1517,7 +1883,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="255" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="287" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1ae44370063f32344335ec2ee7f68a14ca" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1531,7 +1897,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="256" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="288" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1a599807e22435d7e957104473fccb77eb" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1549,7 +1915,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="257" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="289" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1DataPointStore_1ab14485147840fbb89c11d48fdfab17ff" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1575,7 +1941,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="258" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="290" column="10"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -1588,16 +1954,25 @@
 </listitem><listitem><para>the float render data uploaded to the GPU. Float input is its own render data. Double input is uploaded relative to a render origin per dimension, which moves to the viewport center when the viewport gets too far from it. Logarithmic dimensions are never shifted. Double attributes are uploaded as split-precision values, a float high part and the float remainder.</para>
 </listitem></itemizedlist>
 </para>
-<para>Render data is rebuilt lazily, the first time it is read after something it depends on changed, so even its const readers may rebuild it. The store is not thread-safe: use it from the series&apos; thread, or from <computeroutput>updatePaintNode()</computeroutput> while that thread is blocked. </para>
+<para>Render data is rebuilt lazily, the first time it is read after something it depends on changed, so even its const readers may rebuild it. With a capacity, the store keeps only the newest data points; index 0 is always the oldest one kept. The store is not thread-safe: use it from the series&apos; thread, or from <computeroutput>updatePaintNode()</computeroutput> while that thread is blocked. </para>
     </detaileddescription>
-    <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="33" column="1" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="33" bodyend="288"/>
+    <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="36" column="1" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="36" bodyend="332"/>
     <listofallmembers>
-      <member refid="classQAccelPlot_1_1DataPointStore_1ae6b1d8bcacc4c331b943c90d9cec5d77" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>append</name></member>
+      <member refid="classQAccelPlot_1_1DataPointStore_1a6049cf5d90763717b49127ce44c1ce3d" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>append</name></member>
+      <member refid="classQAccelPlot_1_1DataPointStore_1ac1f9b782eeab19cc568186c9c5b48073" prot="private" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>appendCoordinates</name></member>
+      <member refid="classQAccelPlot_1_1DataPointStore_1accdc7c163fb59b33f176a64f8b3cdbf8" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>appendFloats</name></member>
+      <member refid="classQAccelPlot_1_1DataPointStore_1a212a800d6fc69aad676851eea336f04c" prot="private" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>appendToDoubles</name></member>
+      <member refid="classQAccelPlot_1_1DataPointStore_1a0defd5247cbc977a4969134c0821bb99" prot="private" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>appendUnsetAttributes</name></member>
       <member refid="classQAccelPlot_1_1DataPointStore_1a29cb0952fbf8c65d51d976cbdeef5946" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>assignDouble</name></member>
       <member refid="classQAccelPlot_1_1DataPointStore_1a2a2799c3af64856e637cbd94de00ce26" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>assignFloat</name></member>
       <member refid="classQAccelPlot_1_1DataPointStore_1a61f8f17cedc5b3cf8445abc8af08431a" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>attribute</name></member>
       <member refid="classQAccelPlot_1_1DataPointStore_1a11ec851c716d4cb5796b9084726030d2" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>attributes</name></member>
       <member refid="classQAccelPlot_1_1DataPointStore_1a630a236ca74b3f720bad930f94f296e9" prot="private" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>attributes_</name></member>
+      <member refid="classQAccelPlot_1_1DataPointStore_1a533ec34948d1768c3604162ea19ead1c" prot="private" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>blockLogScaleX_</name></member>
+      <member refid="classQAccelPlot_1_1DataPointStore_1a61519dd237c020bf5cea33b50a121a57" prot="private" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>blockLogScaleY_</name></member>
+      <member refid="classQAccelPlot_1_1DataPointStore_1a079c03efa69a25e3b9560a7b71d39eda" prot="private" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>blockRanges_</name></member>
+      <member refid="classQAccelPlot_1_1DataPointStore_1a04cbd6c6b7f93b926ea2fbc49eb8ca4b" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>capacity</name></member>
+      <member refid="classQAccelPlot_1_1DataPointStore_1a18323d6c7801b2b905b4447db911ce12" prot="private" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>capacity_</name></member>
       <member refid="classQAccelPlot_1_1DataPointStore_1a377d79443cd0fea8adb7ccccd4382bb8" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>categories</name></member>
       <member refid="classQAccelPlot_1_1DataPointStore_1a42cac259cf616c3530fa0476559f6cc5" prot="private" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>categories_</name></member>
       <member refid="classQAccelPlot_1_1DataPointStore_1a3dedfb06470379e8e5d818ab5816c423" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>category</name></member>
@@ -1615,13 +1990,17 @@
       <member refid="classQAccelPlot_1_1DataPointStore_1abc6b204552bf324b74ed6a915203378e" prot="private" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>dataPointValid</name></member>
       <member refid="classQAccelPlot_1_1DataPointStore_1a2a1f1ed22ed6c76b7068eb753cbb5fef" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>Dimension</name></member>
       <member refid="classQAccelPlot_1_1DataPointStore_1aba3d7d0b5dc7690c590d5d5ee26ed9cb" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>dimensionState</name></member>
-      <member refid="classQAccelPlot_1_1DataPointStore_1afd7e956cb3700fb108d51667d5328580" prot="private" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>doubles_</name></member>
+      <member refid="classQAccelPlot_1_1DataPointStore_1af6f0fa8a59bd9e783ce6d81bccb4df3b" prot="private" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>doubles_</name></member>
       <member refid="classQAccelPlot_1_1DataPointStore_1a695ba65aa820806154ad9ef3991bddb3" prot="private" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>drawn_</name></member>
       <member refid="classQAccelPlot_1_1DataPointStore_1a1dd1e6fff48701ffed0ec5f530b48db4" prot="private" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>drawnCount_</name></member>
       <member refid="classQAccelPlot_1_1DataPointStore_1a50728e3e7e83cd632a222d0fe1bed4ab" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>drawnView</name></member>
+      <member refid="classQAccelPlot_1_1DataPointStore_1a871f9d4766a79316f8b9313218a6270b" prot="private" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>dropExcess</name></member>
+      <member refid="classQAccelPlot_1_1DataPointStore_1a26985b21dcd7b31c621601a61b16cea6" prot="private" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>dropOldest</name></member>
+      <member refid="classQAccelPlot_1_1DataPointStore_1a0a6afd14adac13b7962e9664b65878d2" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>droppedByAppending</name></member>
+      <member refid="classQAccelPlot_1_1DataPointStore_1ada02dd3d78b73e9f12f79e180c6a31fe" prot="private" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>droppedCount_</name></member>
       <member refid="classQAccelPlot_1_1DataPointStore_1a920472c10d679edfc6b558438d0db4db" prot="private" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>ensureCompacted</name></member>
       <member refid="classQAccelPlot_1_1DataPointStore_1ae44370063f32344335ec2ee7f68a14ca" prot="private" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>ensureRenderData</name></member>
-      <member refid="classQAccelPlot_1_1DataPointStore_1ac37ca1a9dd056e064a15ac63e3b72d84" prot="private" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>floats_</name></member>
+      <member refid="classQAccelPlot_1_1DataPointStore_1affd4d784c72d2e4d98ef44527d5e794d" prot="private" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>floats_</name></member>
       <member refid="classQAccelPlot_1_1DataPointStore_1aa0dd46425346d2ecb2d7f39b012fe4e4" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>hasAttributes</name></member>
       <member refid="classQAccelPlot_1_1DataPointStore_1a1e34131ec7bb4d00f41a7c20129674f9" prot="private" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>hasAttributes_</name></member>
       <member refid="classQAccelPlot_1_1DataPointStore_1ad168da450a38e75dc6f82516450d3466" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>hasCategories</name></member>
@@ -1630,25 +2009,31 @@
       <member refid="classQAccelPlot_1_1DataPointStore_1afb408045c664c4863aa5c4be9bc75640" prot="private" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>invalidateRender</name></member>
       <member refid="classQAccelPlot_1_1DataPointStore_1acf2bf01b022b2a737725ba9be1823278" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>isDouble</name></member>
       <member refid="classQAccelPlot_1_1DataPointStore_1a6be88d0961d859567947d1ca279e591b" prot="private" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>isDouble_</name></member>
+      <member refid="classQAccelPlot_1_1DataPointStore_1a899bdd1a677ed8d734c7c9ad047ed018" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>keptCount</name></member>
       <member refid="classQAccelPlot_1_1DataPointStore_1a480a0edc00e31c296c544c992a9b26a3" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>layout</name></member>
       <member refid="classQAccelPlot_1_1DataPointStore_1a9f34bc081f817a494eda3b70c32c292f" prot="private" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>layout_</name></member>
+      <member refid="classQAccelPlot_1_1DataPointStore_1a31faf44c3f530e63a4a93930a4563cda" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>onlyAppendedSince</name></member>
       <member refid="classQAccelPlot_1_1DataPointStore_1a3713d7296a6f5c0b95cd242464eb1ab2" prot="private" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>origin</name></member>
       <member refid="classQAccelPlot_1_1DataPointStore_1aa9679a5975dee45391249163d9002433" prot="private" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>originValue</name></member>
       <member refid="classQAccelPlot_1_1DataPointStore_1af3242d70a3f89ca1a51ac7d9b74bf4c6" prot="private" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>originX_</name></member>
       <member refid="classQAccelPlot_1_1DataPointStore_1ae5bd93808255d3ef998d73a06ce19cdb" prot="private" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>originY_</name></member>
       <member refid="classQAccelPlot_1_1DataPointStore_1ada7f313c55c525c5239eb8219c51cfba" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>promoteToDouble</name></member>
       <member refid="classQAccelPlot_1_1DataPointStore_1afe83393ab8a4e242aa3c5d0e45555122" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>RangeRule</name></member>
+      <member refid="classQAccelPlot_1_1DataPointStore_1a3c5f6977a02576c276183ba07642e508" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>Ranges</name></member>
       <member refid="classQAccelPlot_1_1DataPointStore_1a909bce28696877bdae41ee21d8e244c5" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>ranges</name></member>
+      <member refid="classQAccelPlot_1_1DataPointStore_1aca780d17d8c6d09b51d56ed9ca0a4976" prot="private" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>rebuiltRevision_</name></member>
       <member refid="classQAccelPlot_1_1DataPointStore_1adfa547ef9fdd544c089b5d2400844745" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>remapColumns</name></member>
       <member refid="classQAccelPlot_1_1DataPointStore_1a81246765b227f301927934772484d807" prot="private" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>renderCoordinate</name></member>
       <member refid="classQAccelPlot_1_1DataPointStore_1a73d7472497daf9e3342dc02f96eb7dbd" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>renderCount</name></member>
-      <member refid="classQAccelPlot_1_1DataPointStore_1ab63a5a2b62d46162d79a90f86441a3a7" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>renderData</name></member>
-      <member refid="classQAccelPlot_1_1DataPointStore_1ac5043f89bfb923caf814be7674bb1682" prot="private" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>renderData_</name></member>
+      <member refid="classQAccelPlot_1_1DataPointStore_1ac1154043b295d79617b32db78da88127" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>renderData</name></member>
+      <member refid="classQAccelPlot_1_1DataPointStore_1aec5b07e3739062dc498860cb660e7e7f" prot="private" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>renderData_</name></member>
       <member refid="classQAccelPlot_1_1DataPointStore_1a6c5d1ed0fb3b858b28f930edbc2d3926" prot="private" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>renderDataWritableInPlace</name></member>
+      <member refid="classQAccelPlot_1_1DataPointStore_1a2ab038b5ca9a015006541e4292c67717" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>renderDroppedCount</name></member>
       <member refid="classQAccelPlot_1_1DataPointStore_1ae4145dfca0eaa95dadf81a7950fc1eb4" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>rendered</name></member>
       <member refid="classQAccelPlot_1_1DataPointStore_1a5b16f6779540dd2c6269d4323dfe6991" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>renderedCount</name></member>
       <member refid="classQAccelPlot_1_1DataPointStore_1ade68206a808288504ae09ab1c6fb7f50" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>renderedRanges</name></member>
       <member refid="classQAccelPlot_1_1DataPointStore_1aaef1510d2b48065d421a7261c34c3f93" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>renderedView</name></member>
+      <member refid="classQAccelPlot_1_1DataPointStore_1afc14bc2f8844defb9feff74579fc8078" prot="private" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>renderFirstNumber_</name></member>
       <member refid="classQAccelPlot_1_1DataPointStore_1a964cd3f8350972de4be18defbba7dcf2" prot="private" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>renderLogScaleX_</name></member>
       <member refid="classQAccelPlot_1_1DataPointStore_1ac583c943b4a5e4affb7a3e190e331948" prot="private" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>renderLogScaleY_</name></member>
       <member refid="classQAccelPlot_1_1DataPointStore_1ac698cf52e7b989925917252fc6bcff2d" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>renderOrigin</name></member>
@@ -1658,6 +2043,7 @@
       <member refid="classQAccelPlot_1_1DataPointStore_1aa5a24a5b077f4b1c60f59a19b846e6e3" prot="private" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>renderValid_</name></member>
       <member refid="classQAccelPlot_1_1DataPointStore_1a5f5680b06eff6dc073e6415df17fff36" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>replace</name></member>
       <member refid="classQAccelPlot_1_1DataPointStore_1a19c51cd85ee4fe71a2c4bc5b18b046c1" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>setAttributes</name></member>
+      <member refid="classQAccelPlot_1_1DataPointStore_1a5e1274d58863990fb56c183251b14c00" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>setCapacity</name></member>
       <member refid="classQAccelPlot_1_1DataPointStore_1a0ce88b757a364c8ce39f302278016ce9" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>setCategories</name></member>
       <member refid="classQAccelPlot_1_1DataPointStore_1ac7a19a96f64cb04321793f2216d1b507" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>setCategory</name></member>
       <member refid="classQAccelPlot_1_1DataPointStore_1a0ddb310072fbee3da628d4f7644bb91a" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore</scope><name>setDimensionState</name></member>

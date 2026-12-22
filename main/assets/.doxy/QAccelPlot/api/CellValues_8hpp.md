@@ -17,7 +17,7 @@
 
 
 
-* `#include "QAccelPlot/internal/NumberView.hpp"`
+* `#include "QAccelPlot/series/internal/SlidingBuffer.hpp"`
 * `#include <cstddef>`
 * `#include <vector>`
 

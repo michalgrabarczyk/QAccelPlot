@@ -30,14 +30,17 @@ public:
     DataTexture() = default;
     explicit DataTexture(std::unique_ptr<QSGTexture> texture);
 
-    void upload(QQuickWindow* window, const float* data, int floatCount);
+    void upload(QQuickWindow* window, const float* data, int floatCount, int reservedFloatCount = 0, int ringStart = 0);
     void uploadBytes(QQuickWindow* window, const std::uint8_t* data, int byteCount);
+
+    bool write(QQuickWindow* window, int firstFloat, const float* data, int floatCount);
 
     QSGTexture* texture() const;
 
 private:
-    // Uploads byteCount bytes from data into texels of four bytes each.
-    void uploadTexels(QQuickWindow* window, const void* data, std::size_t byteCount);
+    // Uploads byteCount bytes from data into texels of four bytes each, with room for reservedTexelCount texels.
+    // The first byte goes to texel ringStart, as in upload().
+    void uploadTexels(QQuickWindow* window, const void* data, std::size_t byteCount, int reservedTexelCount, int ringStart);
 
     std::unique_ptr<QSGTexture> texture_;
     QImage imageBuffer_;

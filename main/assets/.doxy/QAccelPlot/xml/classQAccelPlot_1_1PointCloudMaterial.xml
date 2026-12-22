@@ -443,7 +443,7 @@
       <member refid="classQAccelPlot_1_1PointCloudMaterial_1a3ad2b9ff40792637a183ad4a5d3f75f3" prot="public" virt="non-virtual"><scope>QAccelPlot::PointCloudMaterial</scope><name>splitValues</name></member>
       <member refid="classQAccelPlot_1_1PointCloudMaterial_1a6b37a1935d826205a1f5e0752416d4b5" prot="public" virt="non-virtual"><scope>QAccelPlot::PointCloudMaterial</scope><name>stride</name></member>
       <member refid="classQAccelPlot_1_1PointCloudMaterial_1a419c94113a89e5d6dfa7d90f5f24320a" prot="public" virt="non-virtual"><scope>QAccelPlot::PointCloudMaterial</scope><name>type</name></member>
-      <member refid="classQAccelPlot_1_1DataTextureMaterial_1a98644bbb664529ed4fa2003f1842bac4" prot="public" virt="non-virtual"><scope>QAccelPlot::PointCloudMaterial</scope><name>uploadTexture</name></member>
+      <member refid="classQAccelPlot_1_1DataTextureMaterial_1a994f5745757cf9945b56418af5a5c163" prot="public" virt="non-virtual"><scope>QAccelPlot::PointCloudMaterial</scope><name>uploadTexture</name></member>
       <member refid="classQAccelPlot_1_1DataTextureMaterial_1aeca4b9436551afba413a9739957b3b9a" prot="public" virt="non-virtual"><scope>QAccelPlot::PointCloudMaterial</scope><name>useVertexColor</name></member>
       <member refid="classQAccelPlot_1_1PointCloudMaterial_1a2c9598be1ee977f055183e700ed1aa48" prot="public" virt="non-virtual"><scope>QAccelPlot::PointCloudMaterial</scope><name>valueLogScale</name></member>
       <member refid="classQAccelPlot_1_1PointCloudMaterial_1a1c4802ccd03f0160ec5ab141277e2bfa" prot="public" virt="non-virtual"><scope>QAccelPlot::PointCloudMaterial</scope><name>valueMax</name></member>

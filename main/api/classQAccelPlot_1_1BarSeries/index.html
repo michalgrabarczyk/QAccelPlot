@@ -3699,8 +3699,8 @@
 <td style="text-align: left;"><a href="#function-computedataranges"><strong>computeDataRanges</strong></a> () override const<br><em>Scans the records for their ranges. The default implementation scans the data points.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual <a href="../structQAccelPlot_1_1DataPointStore_1_1Ranges/"><strong>DataPointStore::Ranges</strong></a></td>
-<td style="text-align: left;"><a href="#function-datapointranges"><strong>dataPointRanges</strong></a> (int index) override const<br><em>Returns the ranges bar</em> <em>index</em> <em>adds to the data ranges, as</em><code>computeDataRanges()</code> <em>includes them.</em></td>
+<td style="text-align: right;">virtual <a href="../classQAccelPlot_1_1DataPointStore/#typedef-ranges"><strong>DataPointStore::Ranges</strong></a></td>
+<td style="text-align: left;"><a href="#function-datapointranges"><strong>dataPointRanges</strong></a> (int first, int last) override const<br><em>Returns the ranges bars [</em> <em>first</em> _,_<em>last</em> <em>) add to the data ranges, as</em><code>computeDataRanges()</code> <em>includes them.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">virtual int</td>
@@ -3795,6 +3795,14 @@
 <td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-appenddatapoint"><strong>appendDataPoint</strong></a> (const double * coordinates) <br><em>Appends one double data point and widens the data ranges by its</em> <code>dataPointRanges()</code> <em>.</em></td>
 </tr>
 <tr>
+<td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-appenddatapoints"><strong>appendDataPoints</strong></a> (const double * coordinates, int count) <br><em>Appends</em> <em>count</em> <em>interleaved double data points in one change, like</em><code>appendDataPoint()</code> <em>.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-appenddatapointsf"><strong>appendDataPointsF</strong></a> (const float * coordinates, int count) <br><em>Appends</em> <em>count</em> <em>interleaved float data points in one change. Stored doubles stay doubles.</em></td>
+</tr>
+<tr>
 <td style="text-align: right;">virtual void</td>
 <td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-applydatapoints"><strong>applyDataPoints</strong></a> (<a href="../structQAccelPlot_1_1PlotSeries_1_1DataPointInput/"><strong>DataPointInput</strong></a> &amp;&amp; input) <br><em>Applies data points passed to</em> <code>setData()</code> <em>or</em><code>setDataF()</code> <em>.</em></td>
 </tr>
@@ -3811,8 +3819,8 @@
 <td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-computedataranges"><strong>computeDataRanges</strong></a> () const<br><em>Scans the records for their ranges. The default implementation scans the data points.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual <a href="../structQAccelPlot_1_1DataPointStore_1_1Ranges/"><strong>DataPointStore::Ranges</strong></a></td>
-<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-datapointranges"><strong>dataPointRanges</strong></a> (int index) const<br><em>Returns the ranges stored data point</em> <em>index</em> <em>adds to the data ranges.</em></td>
+<td style="text-align: right;">virtual <a href="../classQAccelPlot_1_1DataPointStore/#typedef-ranges"><strong>DataPointStore::Ranges</strong></a></td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-datapointranges"><strong>dataPointRanges</strong></a> (int first, int last) const<br><em>Returns the ranges stored data points [</em> <em>first</em> _,_<em>last</em> <em>) add to the data ranges.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">virtual int</td>
@@ -3825,6 +3833,10 @@
 <tr>
 <td style="text-align: right;">const <a href="../classQAccelPlot_1_1DataPointStore/"><strong>DataPointStore</strong></a> &amp;</td>
 <td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-datapoints-22"><strong>dataPoints</strong></a> () const<br><em>Returns the data points of the series.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-discarddatabounds"><strong>discardDataBounds</strong></a> () <br><em>Discards the</em> <code>DataBounds</code> <em>of the data update in progress, so that its records are scanned.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">const <a href="../classQAccelPlot_1_1Internal_1_1SeriesEffectList/"><strong>Internal::SeriesEffectList</strong></a> &amp;</td>
@@ -3848,7 +3860,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-inspectiondatachanged"><strong>inspectionDataChanged</strong></a> (<a href="../classQAccelPlot_1_1PlotSeries/#enum-datachange"><strong>DataChange</strong></a> change=DataChange::Replaced, int index=-1) <br><em>Advances the data revision and refreshes the data queries. Call after every accepted record change.</em></td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-inspectiondatachanged"><strong>inspectionDataChanged</strong></a> (<a href="../classQAccelPlot_1_1PlotSeries/#enum-datachange"><strong>DataChange</strong></a> change=DataChange::Replaced, int index=-1, int droppedCount=0) <br><em>Advances the data revision and refreshes the data queries. Call after every accepted record change.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">virtual <a href="../structQAccelPlot_1_1InspectionDataPoint/"><strong>InspectionDataPoint</strong></a></td>
@@ -4652,10 +4664,11 @@
 <hr>
 
 <h3 id="function-datapointranges">function dataPointRanges<a class="headerlink" href="#function-datapointranges" title="Permanent link">&para;</a></h3>
-<p><em>Returns the ranges bar</em> <em>index</em> <em>adds to the data ranges, as</em><code>computeDataRanges()</code> <em>includes them.</em>
+<p><em>Returns the ranges bars [</em> <em>first</em> _,_<em>last</em> <em>) add to the data ranges, as</em><code>computeDataRanges()</code> <em>includes them.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-89-1" name="__codelineno-89-1" href="#__codelineno-89-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">Ranges</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">BarSeries</span><span class="o">::</span><span class="n">dataPointRanges</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-89-2" name="__codelineno-89-2" href="#__codelineno-89-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">index</span>
-<a id="__codelineno-89-3" name="__codelineno-89-3" href="#__codelineno-89-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
+<a id="__codelineno-89-2" name="__codelineno-89-2" href="#__codelineno-89-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">first</span><span class="p">,</span>
+<a id="__codelineno-89-3" name="__codelineno-89-3" href="#__codelineno-89-3"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">last</span>
+<a id="__codelineno-89-4" name="__codelineno-89-4" href="#__codelineno-89-4"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <p>Implements <a href="../classQAccelPlot_1_1PlotSeries/#function-datapointranges"><em>QAccelPlot::PlotSeries::dataPointRanges</em></a></p>
 <hr>

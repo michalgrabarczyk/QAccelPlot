@@ -174,6 +174,7 @@ protected:
         int previousCount{0};                    
         int index{-1};                           
         const double* previousCoordinates{nullptr};
+        int droppedCount{0}; 
     };
 
     DataPointStore& dataPoints();
@@ -183,14 +184,16 @@ protected:
     bool validateRawDataArguments(const void* data, int count) const;
     bool validateDataSize(std::size_t valueCount, int count, bool floatData, int valuesPerDataPoint = 0) const;
     void appendDataPoint(const double* coordinates);
+    void appendDataPoints(const double* coordinates, int count);
+    void appendDataPointsF(const float* coordinates, int count);
     bool validateDataPointIndex(int index) const;
     void replaceDataPoint(int index, const double* coordinates);
-    virtual DataPointStore::Ranges dataPointRanges(int index) const;
+    virtual DataPointStore::Ranges dataPointRanges(int first, int last) const;
     void notifyDataPointsReplaced(int previousCount);
     virtual bool updateDataRangeInputs(const DataUpdate& dataUpdate);
     virtual void onDataPointsChanged(const DataUpdate& dataUpdate);
 
-    void inspectionDataChanged(DataChange change = DataChange::Replaced, int index = -1);
+    void inspectionDataChanged(DataChange change = DataChange::Replaced, int index = -1, int droppedCount = 0);
     void invalidateInspection();
     virtual Internal::InspectionSource inspectionSource() const;
     virtual bool inspectionAvailable() const;
@@ -207,6 +210,7 @@ protected:
 
     virtual DataRanges computeDataRanges() const;
     void invalidateDataRanges();
+    void discardDataBounds();
     void extendXDataRange(qreal x);
     void extendYDataRange(qreal y);
     virtual void onAxisScaleChanged();
@@ -239,11 +243,13 @@ private:
     // Returns whether the scale of a dimension changed.
     bool syncDataPointDimensions();
     void ensureDataRanges() const;
-    // Returns whether replacing a data point of ranges \a previous with one of ranges \a replaced could shrink the data ranges.
+    // Returns whether replacing data points of ranges \a previous with ones of ranges \a replaced could shrink the data ranges.
     bool replacementMayShrinkDataRanges(const DataPointStore::Ranges& previous, const DataPointStore::Ranges& replaced) const;
     // Brings everything that depends on the data points up to date after dataUpdate, in one fixed order.
-    // previousRanges are the dataPointRanges() a modified data point had.
+    // previousRanges are the dataPointRanges() that a modified data point or the dropped ones had.
     void finishDataChange(const DataUpdate& dataUpdate, const DataPointStore::Ranges& previousRanges = {});
+    // Appends count data points by calling append and finishes the change.
+    template <typename Append> void appendInOneChange(int count, const Append& append);
     void widenDataRanges(const DataPointStore::Ranges& ranges);
     void reportDataRangesChanged() const;
     void deliverTopmostHover(QHoverEvent* event);
@@ -269,6 +275,8 @@ private:
     mutable std::optional<Range> xDataRange_;
     mutable std::optional<Range> yDataRange_;
     mutable bool dataRangesStale_{false};
+    // Whether the ranges started from given bounds instead of a scan.
+    bool dataRangesGiven_{false};
     // Bounds given with the data update in progress; they replace its scan.
     std::optional<DataBounds> updateBounds_;
     DataPointStore dataPoints_;

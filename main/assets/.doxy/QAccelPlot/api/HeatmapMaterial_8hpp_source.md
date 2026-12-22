@@ -50,6 +50,9 @@ public:
     QColor selectionBorderColor;                
     qreal selectionBorderWidth{0.0};            
     Internal::ColormapExtremeSettings extremes; 
+    bool storesColumns{false};                  
+    int ringStart{0};                           
+    int ringSize{1};                            
     DataTexture values;                         
     GradientTexture colorMap;                   
     DataTexture selection;                      

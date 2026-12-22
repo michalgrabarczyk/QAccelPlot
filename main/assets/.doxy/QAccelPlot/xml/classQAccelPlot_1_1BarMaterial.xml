@@ -416,7 +416,7 @@
       <member refid="classQAccelPlot_1_1RectMaterial_1ad5f9dd17a7fb8c372266245f8107b100" prot="public" virt="non-virtual"><scope>QAccelPlot::BarMaterial</scope><name>RectMaterial</name></member>
       <member refid="classQAccelPlot_1_1DataTextureMaterial_1a4fa0d843ec56ae5d4e6a541f26752d9b" prot="public" virt="non-virtual"><scope>QAccelPlot::BarMaterial</scope><name>sampledTexture</name></member>
       <member refid="classQAccelPlot_1_1BarMaterial_1ac841bd6baca46d3aac94cd25eb40ec12" prot="public" virt="non-virtual"><scope>QAccelPlot::BarMaterial</scope><name>type</name></member>
-      <member refid="classQAccelPlot_1_1DataTextureMaterial_1a98644bbb664529ed4fa2003f1842bac4" prot="public" virt="non-virtual"><scope>QAccelPlot::BarMaterial</scope><name>uploadTexture</name></member>
+      <member refid="classQAccelPlot_1_1DataTextureMaterial_1a994f5745757cf9945b56418af5a5c163" prot="public" virt="non-virtual"><scope>QAccelPlot::BarMaterial</scope><name>uploadTexture</name></member>
       <member refid="classQAccelPlot_1_1DataTextureMaterial_1aeca4b9436551afba413a9739957b3b9a" prot="public" virt="non-virtual"><scope>QAccelPlot::BarMaterial</scope><name>useVertexColor</name></member>
       <member refid="classQAccelPlot_1_1BarMaterial_1a147cf39a158b46fcf93d6ac69c6fc275" prot="public" virt="non-virtual"><scope>QAccelPlot::BarMaterial</scope><name>valueLogScale</name></member>
       <member refid="classQAccelPlot_1_1BarMaterial_1a9676a83453eb3a6ae614b4340d9aa1c0" prot="public" virt="non-virtual"><scope>QAccelPlot::BarMaterial</scope><name>valueMax</name></member>

@@ -183,7 +183,7 @@ protected:
     int dataPointValueCount() const override;
     void onAxisScaleChanged() override;
     DataRanges computeDataRanges() const override;
-    DataPointStore::Ranges dataPointRanges(int index) const override;
+    DataPointStore::Ranges dataPointRanges(int first, int last) const override;
     bool supportsEffect(const SeriesEffect& effect) const override;
     void onDataPointsChanged(const DataUpdate& dataUpdate) override;
     void collectColorValues(ColorValueRange& range) const override;

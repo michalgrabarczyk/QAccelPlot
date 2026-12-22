@@ -4,6 +4,7 @@
     <compoundname>QAccelPlot</compoundname>
     <innerclass refid="classQAccelPlot_1_1DataAnchor" prot="public">QAccelPlot::DataAnchor</innerclass>
     <innerclass refid="classQAccelPlot_1_1Axis" prot="public">QAccelPlot::Axis</innerclass>
+    <innerclass refid="classQAccelPlot_1_1AxisAutoScroll" prot="public">QAccelPlot::AxisAutoScroll</innerclass>
     <innerclass refid="classQAccelPlot_1_1AxisLabel" prot="public">QAccelPlot::AxisLabel</innerclass>
     <innerclass refid="classQAccelPlot_1_1AxisLimits" prot="public">QAccelPlot::AxisLimits</innerclass>
     <innerclass refid="structQAccelPlot_1_1AxisMapping" prot="public">QAccelPlot::AxisMapping</innerclass>
@@ -118,8 +119,8 @@
     <innerclass refid="classQAccelPlot_1_1GrowTransition" prot="public">QAccelPlot::GrowTransition</innerclass>
     <innerclass refid="classQAccelPlot_1_1MorphTransition" prot="public">QAccelPlot::MorphTransition</innerclass>
     <innerclass refid="classQAccelPlot_1_1TransitionRunner" prot="public">QAccelPlot::TransitionRunner</innerclass>
-    <innernamespace refid="namespaceQAccelPlot_1_1TickPlacementNS">QAccelPlot::TickPlacementNS</innernamespace>
     <innernamespace refid="namespaceQAccelPlot_1_1Internal">QAccelPlot::Internal</innernamespace>
+    <innernamespace refid="namespaceQAccelPlot_1_1TickPlacementNS">QAccelPlot::TickPlacementNS</innernamespace>
     <innernamespace refid="namespaceQAccelPlot_1_1InspectionNS">QAccelPlot::InspectionNS</innernamespace>
     <innernamespace refid="namespaceQAccelPlot_1_1InteractionNS">QAccelPlot::InteractionNS</innernamespace>
     <innernamespace refid="namespaceQAccelPlot_1_1LineStroke">QAccelPlot::LineStroke</innernamespace>

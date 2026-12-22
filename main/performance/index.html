@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="QAccelPlot performance guide — data-ingestion API comparison, efficient buffer strategies, worker-thread handoff, hover cost analysis, and the Performance Lab.">
+        <meta name="description" content="QAccelPlot performance guide — data-ingestion API comparison, streaming appends, efficient buffer strategies, worker-thread handoff, hover cost analysis, and the Performance Lab.">
       
       
       
@@ -64,7 +64,7 @@
     
     
 
-<meta property="og:description" content="QAccelPlot performance guide — data-ingestion API comparison, efficient buffer strategies, worker-thread handoff, hover cost analysis, and the Performance Lab.">
+<meta property="og:description" content="QAccelPlot performance guide — data-ingestion API comparison, streaming appends, efficient buffer strategies, worker-thread handoff, hover cost analysis, and the Performance Lab.">
 
 <script type="application/ld+json">
 {
@@ -449,6 +449,28 @@
     <span class="md-ellipsis">
       
         Select the data path
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#append-to-a-curve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Append to a curve
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#append-to-a-heatmap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Append to a heatmap
       
     </span>
   </a>
@@ -1728,6 +1750,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#append-to-a-curve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Append to a curve
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#append-to-a-heatmap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Append to a heatmap
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#data-ranges-are-computed-on-demand" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1973,10 +2017,15 @@ workload that matches your application, for example in the
 <td>A worker thread owns the completed buffer</td>
 <td>Queues the moved-buffer handoff</td>
 </tr>
+<tr>
+<td><a href="../api/classQAccelPlot_1_1LineCurve/#function-appenddata-12"><code>appendData()</code></a> or <code>appendDataF()</code> with a batch</td>
+<td>Only new data points arrive</td>
+<td><a href="#append-to-a-curve">In proportion to the batch</a></td>
+</tr>
 </tbody>
 </table>
 <p>Start with <a href="../api/classQAccelPlot_1_1LineCurve/#function-setdataf-26"><code>setDataF(std::vector&lt;float&gt;&amp;&amp;, count)</code></a> for large
-C++ data sets.</p>
+C++ data sets that change completely, and append to a curve that only grows or scrolls.</p>
 <p>Use a <a href="../api/classQAccelPlot_1_1LineCurve/#function-setdata-18"><code>setData()</code></a> overload for Unix-epoch timestamps, large
 coordinates, or small differences at a large offset. These paths keep doubles
 and rebase the GPU buffer so nearby values stay distinct. The <code>F</code> APIs store
@@ -1985,6 +2034,63 @@ floats.</p>
 <code>setDataF()</code>, <code>postData()</code>, and <code>postDataF()</code> overloads for its own record layout.</p>
 <p>A <code>LineCurve</code> builds its own vertex buffer. Updates with the same point count
 reuse it, and a growing point count writes vertices only for the added points.</p>
+<h2 id="append-to-a-curve">Append to a curve<a class="headerlink" href="#append-to-a-curve" title="Permanent link">&para;</a></h2>
+<p>Appending to a <code>LineCurve</code> costs CPU time and uploads in proportion to the new
+data points, not to the whole curve:</p>
+<ul>
+<li>The upload covers the texture rows that hold new data points. A row of a large
+  curve holds 4,096 data points, or 32 KB.</li>
+<li>A curve with a <code>capacity</code> overwrites its oldest data points on the GPU, and its
+  memory use stays bounded.</li>
+<li>A curve without a limit reserves room on the GPU and doubles it when it runs
+  out. Only that append uploads all data points.</li>
+</ul>
+<p>It doesn't matter whether batches come from <code>appendData()</code> or <code>postAppendData()</code>.
+The other series with <code>appendData()</code> upload all their data after each call.</p>
+<p>Some features of a <code>LineCurve</code> still cost CPU time for every data point of the
+curve on each append (<a href="https://github.com/michalgrabarczyk/QAccelPlot/issues/362">#362</a>):</p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Work per append</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DashLine</code></td>
+<td>Rewrites and uploads all vertices, also whenever the viewport moves</td>
+</tr>
+<tr>
+<td><code>GradientFill</code></td>
+<td>Scans all data points to rebuild the fill</td>
+</tr>
+<tr>
+<td><code>gaps.nanMode: NanGapMode.Connect</code></td>
+<td>Filters and uploads all data points</td>
+</tr>
+</tbody>
+</table>
+<p>Step modes, markers, gradient strokes, glow, and fade trails don't add such work.</p>
+<p>These changes upload all data points:</p>
+<ul>
+<li><code>setData()</code>, <code>replaceData()</code>, and a changed <code>capacity</code></li>
+<li>A curve of doubles whose viewport has moved far from the origin its GPU buffer
+  is relative to</li>
+<li>Every append in a build without the private Qt API; see
+  <a href="#select-the-texture-upload-mode">Select the texture upload mode</a></li>
+</ul>
+<h2 id="append-to-a-heatmap">Append to a heatmap<a class="headerlink" href="#append-to-a-heatmap" title="Permanent link">&para;</a></h2>
+<p><a href="../cookbook/heatmaps/#scroll-by-appending"><code>appendRows()</code> and <code>appendColumns()</code></a> of a
+<code>HeatmapSeries</code> also upload only the texture rows that hold new cells, and with a
+<code>capacity</code> they overwrite the oldest cells on the GPU. These changes upload all
+cells:</p>
+<ul>
+<li>The first append in a direction</li>
+<li>An append that outgrows the texture, which then doubles its room</li>
+<li><code>setValues()</code></li>
+<li>Every append in a build without the private Qt API</li>
+</ul>
 <h2 id="data-ranges-are-computed-on-demand">Data ranges are computed on demand<a class="headerlink" href="#data-ranges-are-computed-on-demand" title="Permanent link">&para;</a></h2>
 <p>No setter scans the data for its range. After an update, a series scans its
 records the first time something reads the range:</p>
@@ -2001,7 +2107,7 @@ records the first time something reads the range:</p>
 <td>Once per call</td>
 </tr>
 <tr>
-<td>An axis with <a href="../api/classQAccelPlot_1_1Axis/#property-autorescale-12"><code>autoRescale</code></a></td>
+<td>An axis with <a href="../api/classQAccelPlot_1_1Axis/#property-autorescale-12"><code>autoRescale</code></a> or an unpaused <code>autoScroll</code></td>
 <td>On every data update</td>
 </tr>
 <tr>
@@ -2014,29 +2120,35 @@ records the first time something reads the range:</p>
 </tr>
 </tbody>
 </table>
-<p><a href="../api/classQAccelPlot_1_1LineCurve/#function-appenddata"><code>appendData()</code></a> widens a computed range without a rescan.
+<p><a href="../api/classQAccelPlot_1_1LineCurve/#function-appenddata-12"><code>appendData()</code></a> widens a computed range without a rescan.
 <code>replaceData()</code> does too, unless the replaced data point moves away from an edge
-of the range.</p>
+of the range. A full curve with a <code>capacity</code> drops data points, so with an increasing
+X every append can shrink its X range. Reading a range then scans a small part of the
+data, not all of it.</p>
 <p>To skip the scan when the data ranges are already known, pass them with the data:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">bounds</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PlotSeries</span><span class="o">::</span><span class="n">DataBounds</span><span class="p">{</span><span class="n">xMin</span><span class="p">,</span><span class="w"> </span><span class="n">xMax</span><span class="p">,</span><span class="w"> </span><span class="n">yMin</span><span class="p">,</span><span class="w"> </span><span class="n">yMax</span><span class="p">};</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">curve</span><span class="o">-&gt;</span><span class="n">setDataF</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">points</span><span class="p">),</span><span class="w"> </span><span class="n">pointCount</span><span class="p">,</span><span class="w"> </span><span class="n">bounds</span><span class="p">);</span>
 </code></pre></div>
 <p>The given ranges describe that update only. A change that affects which values are
-valid, such as switching an axis to a logarithmic scale, discards them.</p>
+valid, such as switching an axis to a logarithmic scale, discards them. So does
+dropping data points at the <code>capacity</code> of a series.</p>
 <h2 id="build-buffers-efficiently">Build buffers efficiently<a class="headerlink" href="#build-buffers-efficiently" title="Permanent link">&para;</a></h2>
 <ul>
 <li>For the <code>F</code> paths, store points as interleaved floats: <code>[x0, y0, x1, y1, ...]</code>.</li>
 <li>Reserve or resize the vector once before filling it.</li>
 <li>Move the completed vector instead of copying it.</li>
 <li>Publish no faster than the display presents frames.</li>
-<li>For a fixed streaming window, pass the window's bounds with each frame, as in
-  the <a href="https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/data/realtime"><code>realtime</code> example</a>.</li>
+<li>When only some data points are new, append those instead of rebuilding the
+  window, as in the
+  <a href="https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/data/realtime"><code>realtime</code> example</a>.</li>
 </ul>
 <h2 id="keep-work-off-the-ui-thread">Keep work off the UI thread<a class="headerlink" href="#keep-work-off-the-ui-thread" title="Permanent link">&para;</a></h2>
 <p>Generate data on a worker thread and hand off only completed buffers, using
 <a href="../api/classQAccelPlot_1_1LineCurve/#function-postdataf"><code>postDataF()</code></a>, <a href="../api/classQAccelPlot_1_1LineCurve/#function-postdata"><code>postData()</code></a>, or a queued call. Never write to a <code>QQuickItem</code> from
 the worker. If producers are faster than the display, keep at most one pending
-batch; see <a href="../cookbook/background-data/">Background data production</a>.</p>
+replacement. Appended batches must all arrive, so post them with
+<a href="../api/classQAccelPlot_1_1LineCurve/#function-postappenddata"><code>postAppendData()</code></a>. See
+<a href="../cookbook/background-data/">Background data production</a>.</p>
 <h2 id="optional-rendering-costs">Optional rendering costs<a class="headerlink" href="#optional-rendering-costs" title="Permanent link">&para;</a></h2>
 <h3 id="hover-interactions">Hover interactions<a class="headerlink" href="#hover-interactions" title="Permanent link">&para;</a></h3>
 <p>Hover cost per mouse move:</p>
@@ -2050,7 +2162,7 @@ batch; see <a href="../cookbook/background-data/">Background data production</a>
 <tbody>
 <tr>
 <td><code>LineCurve</code></td>
-<td>Builds one bounding box per 512 points on the first move after a data change, then tests the segments and markers in the boxes near the cursor.</td>
+<td>Builds one bounding box per 512 points on the first move after a data change, then tests the segments and markers in the boxes near the cursor. Appending keeps the boxes of older points.</td>
 </tr>
 <tr>
 <td><code>PointCloud</code>, <code>RectangleSeries</code></td>
@@ -2074,7 +2186,7 @@ for example in streaming-only views.</p>
   suit very dense scatter plots.</li>
 <li>A <code>PointCloud</code> or <code>HeatmapSeries</code> whose <code>Colormap</code> leaves <code>min</code> or <code>max</code> unset scans every value
   on each data update to resolve the range. Set both when the bounds of
-  streaming values are known.</li>
+  streaming values are known. Appending to a <code>HeatmapSeries</code> scans only the new cells.</li>
 <li>Gradient effects add material and domain work.</li>
 <li>Transitions update intermediate data while animating.</li>
 <li>Many series add per-node and per-material overhead at the same total point
@@ -2089,7 +2201,7 @@ Direct3D 11/12, Vulkan, or Metal. The software backend skips curve rendering and
 emits a warning. When a curve is blank or slow, check <code>QSG_RHI_BACKEND</code>,
 <code>QT_QUICK_BACKEND</code>, remote-desktop sessions, and GPU drivers.</p>
 <h2 id="select-the-texture-upload-mode">Select the texture upload mode<a class="headerlink" href="#select-the-texture-upload-mode" title="Permanent link">&para;</a></h2>
-<p>Curve coordinates live in a GPU data texture. How live updates reach it depends
+<p>Series data lives in a GPU data texture. How live updates reach it depends
 on <code>QACCELPLOT_USE_QT_PRIVATE_API</code>:</p>
 <table>
 <thead>
@@ -2102,18 +2214,18 @@ on <code>QACCELPLOT_USE_QT_PRIVATE_API</code>:</p>
 <tbody>
 <tr>
 <td><code>ON</code> (default when <code>Qt6::QuickPrivate</code> is found)</td>
-<td><code>QSGPlainTexture::setImage()</code> replaces the texture contents in place</td>
-<td>Large data sets updated every frame</td>
+<td>Updates the texture in place; appending to a <code>LineCurve</code> or <code>HeatmapSeries</code> uploads only the changed rows</td>
+<td>Large data sets updated every frame, and streaming</td>
 </tr>
 <tr>
 <td><code>OFF</code></td>
-<td><code>QQuickWindow::createTextureFromImage()</code> recreates the texture</td>
+<td><code>QQuickWindow::createTextureFromImage()</code> recreates the texture with all data</td>
 <td>Private Qt dependencies are unacceptable for packaging</td>
 </tr>
 </tbody>
 </table>
-<p>No private Qt types appear in public headers or ABI. Gradient textures always
-use the public path.</p>
+<p>Both modes offer the same API and draw the same plot. No private Qt types appear in
+public headers or ABI. Gradient textures always use the public path.</p>
 <p>Compare both modes with your workload, or build the
 <a href="#performance-lab">Performance Lab</a> once with each value.</p>
 <h2 id="gpu-texture-limit">GPU texture limit<a class="headerlink" href="#gpu-texture-limit" title="Permanent link">&para;</a></h2>

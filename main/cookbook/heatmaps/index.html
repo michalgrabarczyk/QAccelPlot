@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Draw a grid of values as colored cells in QAccelPlot with HeatmapSeries: grid shape and placement, square pixels, colormaps and color bars, reading cells under the pointer, selecting cells, and streaming grids from worker threads.">
+        <meta name="description" content="Draw a grid of values as colored cells in QAccelPlot with HeatmapSeries: grid shape and placement, square pixels, colormaps and color bars, reading cells under the pointer, selecting cells, scrolling by appending rows or columns, and setting data from worker threads.">
       
       
       
@@ -64,7 +64,7 @@
     
     
 
-<meta property="og:description" content="Draw a grid of values as colored cells in QAccelPlot with HeatmapSeries: grid shape and placement, square pixels, colormaps and color bars, reading cells under the pointer, selecting cells, and streaming grids from worker threads.">
+<meta property="og:description" content="Draw a grid of values as colored cells in QAccelPlot with HeatmapSeries: grid shape and placement, square pixels, colormaps and color bars, reading cells under the pointer, selecting cells, scrolling by appending rows or columns, and setting data from worker threads.">
 
 <script type="application/ld+json">
 {
@@ -1044,6 +1044,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#scroll-by-appending" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scroll by appending
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Scroll by appending">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#scroll-the-axis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scroll the axis
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#show-time-relative-to-now" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Show time relative to now
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#limits" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1852,6 +1891,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#scroll-by-appending" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scroll by appending
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Scroll by appending">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#scroll-the-axis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scroll the axis
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#show-time-relative-to-now" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Show time relative to now
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#limits" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2189,9 +2267,14 @@ selection, never for one that does not.</p>
 <a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a><span class="p">}</span>
 </code></pre></div>
 <p>The selection survives value updates that keep <code>columns</code> and <code>rows</code>,
-including posted ones, and changes of the grid edges and spacing. A change of
-the shape, <code>clearData()</code>, a change of <code>series</code>, and the destruction of the
-series clear it.</p>
+including posted ones, and changes of the grid edges and spacing. Values or
+<code>columns</code> that change the shape, <code>clearData()</code>, a change of <code>series</code>, and the
+destruction of the series clear it.</p>
+<p>While a heatmap <a href="#scroll-by-appending">scrolls</a>, a selected cell stays selected
+under its new row and column until it is dropped, and appended cells are not
+selected. <code>selectionChanged()</code> is then emitted once per append that moves or
+drops selected cells. A drag keeps the cell it started on and is canceled when
+that cell is dropped.</p>
 <h3 id="style-the-selection">Style the selection<a class="headerlink" href="#style-the-selection" title="Permanent link">&para;</a></h3>
 <p>While any cell is selected, the series draws:</p>
 <table>
@@ -2241,6 +2324,87 @@ handoff; see <a href="../background-data/">Background data production</a>.</p>
 <p>The <code>PlotSeries</code> setters, such as <code>setDataF(std::move(values), count)</code> and
 <code>postDataF()</code>, take one value per cell and keep <code>columns</code>, so <code>count</code> must be
 a multiple of it. Setting <code>columns</code> keeps the values and recomputes <code>rows</code>.</p>
+<h2 id="scroll-by-appending">Scroll by appending<a class="headerlink" href="#scroll-by-appending" title="Permanent link">&para;</a></h2>
+<p>For a spectrogram or a waterfall plot, append the new cells instead of setting
+the whole grid again. Usually only the new cells are uploaded; see
+<a href="../../performance/#append-to-a-heatmap">Append to a heatmap</a>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Plot</span> <span class="p">{</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>    <span class="kd">id: plot</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>    <span class="c1">// Shows the last 20 s; the heatmap keeps 60 s.</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>    <span class="k">xAxis:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Axis</span> <span class="p">{</span> <span class="k">autoScroll.span:</span> <span class="mi">20</span> <span class="p">}</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>    <span class="k">yAxis:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Axis</span> <span class="p">{</span> <span class="k">viewportMin:</span> <span class="mi">0</span><span class="p">;</span> <span class="k">viewportMax:</span> <span class="mi">1000</span> <span class="p">}</span>
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>    <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">HeatmapSeries</span> <span class="p">{</span>
+<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>        <span class="k">xAxis:</span> <span class="nx">plot</span><span class="p">.</span><span class="nx">xAxis</span>
+<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>        <span class="k">yAxis:</span> <span class="nx">plot</span><span class="p">.</span><span class="nx">yAxis</span>
+<a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>        <span class="k">xMin:</span> <span class="mi">0</span>
+<a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a>        <span class="k">cellSpan:</span> <span class="mf">0.05</span> <span class="c1">// Each column covers 0.05 s.</span>
+<a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a>        <span class="k">capacity:</span> <span class="mi">1200</span>
+<a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a>        <span class="k">yMin:</span> <span class="mi">0</span><span class="p">;</span> <span class="k">yMax:</span> <span class="mi">1000</span>
+<a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a>    <span class="p">}</span>
+<a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a><span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c1">// One spectrum of doubles, from the lowest frequency up.</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="n">heatmap</span><span class="o">-&gt;</span><span class="n">appendColumns</span><span class="p">(</span><span class="n">spectrum</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+</code></pre></div>
+<p>The function called sets the scroll direction:</p>
+<table>
+<thead>
+<tr>
+<th>Time runs along</th>
+<th>Use</th>
+<th>Order of the values</th>
+<th>New cells go after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>X</td>
+<td><code>appendColumns()</code></td>
+<td>Column by column, each from row 0 up</td>
+<td><code>xMax</code></td>
+</tr>
+<tr>
+<td>Y</td>
+<td><code>appendRows()</code></td>
+<td>Row by row, as for <code>setValues()</code></td>
+<td><code>yMax</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>appendColumnsF()</code> and <code>appendRowsF()</code> take floats. From a worker thread, use
+<code>postAppendColumns()</code>, <code>postAppendRows()</code>, or their <code>F</code> versions. Posted calls
+run in the order one thread posts them, so <code>postValues()</code> can replace the
+history between appends.</p>
+<ul>
+<li><code>capacity</code> is the largest number of rows or columns kept in the scroll
+  direction. A full grid drops its oldest ones, so index 0 is always the oldest
+  kept. The default, 0, keeps all.</li>
+<li><code>cellSpan</code> is the span of one row or column in data units. Without it, a
+  filled grid keeps the span its cells had, and an empty one uses 1.</li>
+<li>Set the start edge, here <code>xMin</code>, once. Both edges in the scroll direction then
+  move by themselves, and bindings on them stay in place.</li>
+<li>The first batch sets the number of rows or columns in the other direction.
+  Later batches must match it; others are rejected with a warning.</li>
+<li>Every batch continues where the last one ended. Append <code>NaN</code> cells for a
+  period without data, so that later cells stay at their time.</li>
+<li><code>Log</code> spacing isn't supported in the scroll direction.</li>
+</ul>
+<h3 id="scroll-the-axis">Scroll the axis<a class="headerlink" href="#scroll-the-axis" title="Permanent link">&para;</a></h3>
+<p><a href="../realtime/#scroll-and-pause"><code>autoScroll.span</code></a> on the axis of the scroll
+direction keeps the newest cells in view. The viewport ends at the grid's end
+edge, or at the newest value of another series on the axis. A curve on the same
+axis lines up when <code>xMin</code> and <code>cellSpan</code> use its time units.</p>
+<h3 id="show-time-relative-to-now">Show time relative to now<a class="headerlink" href="#show-time-relative-to-now" title="Permanent link">&para;</a></h3>
+<p>For an axis fixed at, for example, -10 to 0 seconds, leave <code>autoScroll</code> unset and
+move the end edge back after each append. In one call on the UI thread, no frame
+shows the grid in between:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">heatmap</span><span class="o">-&gt;</span><span class="n">appendRowsF</span><span class="p">(</span><span class="n">spectra</span><span class="p">,</span><span class="w"> </span><span class="n">rowCount</span><span class="p">);</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="n">heatmap</span><span class="o">-&gt;</span><span class="n">setYMax</span><span class="p">(</span><span class="mf">0.0</span><span class="p">);</span><span class="w"> </span><span class="c1">// Moves the whole grid.</span>
+</code></pre></div>
+<p>The spectrogram of the
+<a href="https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/showcases/vibration_monitoring">Vibration Monitoring example</a>
+works this way.</p>
 <h2 id="limits">Limits<a class="headerlink" href="#limits" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Each pixel takes the color of the cell under its center. Cells are not

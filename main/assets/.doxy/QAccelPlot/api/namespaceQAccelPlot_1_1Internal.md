@@ -45,12 +45,14 @@
 | ---: | :--- |
 | struct | [**AspectLockGroup**](structQAccelPlot_1_1Internal_1_1AspectLockGroup.md) <br>_An anchor axis and the perpendicular axes locked to it._  |
 | struct | [**AxisLabelLayoutParams**](structQAccelPlot_1_1Internal_1_1AxisLabelLayoutParams.md) <br>_Inputs that place an axis label relative to the axis baseline._  |
+| class | [**BlockRanges**](classQAccelPlot_1_1Internal_1_1BlockRanges.md) <br>[_**Ranges**_](structQAccelPlot_1_1Internal_1_1BlockRanges_1_1Ranges.md) _of a sliding history of data points, kept per block so that a few new or dropped data points need no full scan._ |
 | class | [**CategoryColorTexture**](classQAccelPlot_1_1Internal_1_1CategoryColorTexture.md) <br>_Lookup texture of the fill and border color of each category slot, see_ `CategoryTable::slot()` _._ |
 | class | [**CategoryList**](classQAccelPlot_1_1Internal_1_1CategoryList.md) <br>_The_ `categories` _list of a series: the_`Category` _objects and a lookup table that follows their edits._ |
 | class | [**CategoryTable**](classQAccelPlot_1_1Internal_1_1CategoryTable.md) <br>_A snapshot of the categories of a series, looked up by value or name._  |
 | class | [**CellValues**](classQAccelPlot_1_1Internal_1_1CellValues.md) <br>_Cell values stored as floats or as doubles._  |
 | struct | [**ColormapExtremeSettings**](structQAccelPlot_1_1Internal_1_1ColormapExtremeSettings.md) <br>_The colors a colormap gives besides its ramp and their thresholds, as a material keeps them._  |
 | struct | [**ColormapExtremeUniforms**](structQAccelPlot_1_1Internal_1_1ColormapExtremeUniforms.md) <br>_The std140 uniform members that colormap\_extremes.glsl reads, at a 16-byte aligned offset._  |
+| struct | [**DataTextureStream**](structQAccelPlot_1_1Internal_1_1DataTextureStream.md) <br>_How a data texture takes data that grows at its end and loses its oldest items._  |
 | struct | [**DataTextureUploadTotals**](structQAccelPlot_1_1Internal_1_1DataTextureUploadTotals.md) <br>_How many data textures were uploaded since the last reset, and how many bytes they held._  |
 | class | [**EffectiveLimits**](classQAccelPlot_1_1Internal_1_1EffectiveLimits.md) <br>_The limits of an axis as they act on its viewport range, resolved once from the bounds, the smallest span, and the scale._  |
 | class | [**FrontStarts**](classQAccelPlot_1_1Internal_1_1FrontStarts.md) <br>_When an eased reveal front reaches each share of the items._  |
@@ -58,7 +60,9 @@
 | struct | [**GlowUniforms**](structQAccelPlot_1_1Internal_1_1GlowUniforms.md) <br>_The std140 uniform members of a_ `Glow` _halo,_`glowColor` _and_`glowParams` _, at a 16-byte aligned offset._ |
 | struct | [**GrabSize**](structQAccelPlot_1_1Internal_1_1GrabSize.md) <br>_Sizes of one item grab._  |
 | struct | [**GrowRange**](structQAccelPlot_1_1Internal_1_1GrowRange.md) <br>_The visible range of the axis items grow along, which places a baseline the axis cannot show._  |
+| class | [**HeatmapCells**](classQAccelPlot_1_1Internal_1_1HeatmapCells.md) <br>_The cells of a heatmap grid, to which rows or columns can be appended._  |
 | struct | [**HeatmapGridDimension**](structQAccelPlot_1_1Internal_1_1HeatmapGridDimension.md) <br>_One dimension of a heatmap grid:_ `count` _cells between the edges_`from` _and_`to` _._ |
+| struct | [**HeatmapScroll**](structQAccelPlot_1_1Internal_1_1HeatmapScroll.md) <br>_Edges of a heatmap grid that scrolls: it moves by whole cells as rows or columns are appended and dropped._  |
 | struct | [**HeatmapShaderMapping**](structQAccelPlot_1_1Internal_1_1HeatmapShaderMapping.md) <br>_How heatmap.frag maps an item-local pixel position_ _p_ _to a fractional cell coordinate along one dimension._ |
 | class | [**HoverIndexBudget**](classQAccelPlot_1_1Internal_1_1HoverIndexBudget.md) <br>_Decides when queried data is worth a hover index._  |
 | struct | [**InspectionBounds**](structQAccelPlot_1_1Internal_1_1InspectionBounds.md) <br>_Inclusive data-space region; infinite limits leave a dimension unbounded._  |
@@ -90,9 +94,11 @@
 | class | [**RectVertexCache**](classQAccelPlot_1_1Internal_1_1RectVertexCache.md) <br>_Vertices of a series that draws each rectangle as a quad positioned from a data texture._  |
 | class | [**RectangleZoomOverlay**](classQAccelPlot_1_1Internal_1_1RectangleZoomOverlay.md) <br> |
 | class | [**ResettableValue**](classQAccelPlot_1_1Internal_1_1ResettableValue.md) &lt;typename T&gt;<br>_A property value that is either set explicitly or follows a default._  |
+| class | [**RowUploadTexture**](classQAccelPlot_1_1Internal_1_1RowUploadTexture.md) <br>_RGBA8888 texture that uploads only the rows of its image that changed._  |
 | class | [**ScopedPaintedItemTextures**](classQAccelPlot_1_1Internal_1_1ScopedPaintedItemTextures.md) <br>_Rasterizes the painted items under a root item at a capture scale until destroyed._  |
 | class | [**SelectionRectangle**](classQAccelPlot_1_1Internal_1_1SelectionRectangle.md) <br>_Draws the gesture or the selected region of a_ [_**SelectionTool**_](classQAccelPlot_1_1SelectionTool.md) _, clipped to the plot area._ |
 | class | [**SeriesEffectList**](classQAccelPlot_1_1Internal_1_1SeriesEffectList.md) <br>_The_ `effects` _list of one series._ |
+| class | [**SlidingBuffer**](classQAccelPlot_1_1Internal_1_1SlidingBuffer.md) &lt;typename T&gt;<br>_Contiguous buffer of numbers that grows at its end and drops elements from its front._  |
 | class | [**SourceInspection**](classQAccelPlot_1_1Internal_1_1SourceInspection.md) <br>_Inspection queries that read a series' own buffer whose records are ordered along one axis._  |
 | struct | [**SplitPrecisionUniforms**](structQAccelPlot_1_1Internal_1_1SplitPrecisionUniforms.md) <br>_The std140 uniform members_ `splitValues` _and_`splitPrecisionOne` _, at a 4-byte aligned offset._ |
 | struct | [**SplitPrecisionValue**](structQAccelPlot_1_1Internal_1_1SplitPrecisionValue.md) <br>_A double carried to the GPU as two floats,_ `high` _+_`low` _._ |
@@ -208,6 +214,7 @@
 |  QString | [**numericLabel**](#function-numericlabel) (qreal value, qreal tickStep, int decimals=-1) <br>_Returns_ _value_ _with__decimals_ _decimal places, or, while__decimals_ _is negative, with the decimal places needed to write__tickStep_ _exactly._ |
 |  void | [**paintAxisLabel**](#function-paintaxislabel) (QPainter \* painter, const [**AxisLabel**](classQAccelPlot_1_1AxisLabel.md) & label, const QRectF & dataRect, qreal baseline, Qt::Edge outward, const QColor & color) <br>_Paints the text of_ _label_ _in__color_ _, placed by its alignment, rotation, padding, and offset._ |
 |  [**Range**](structQAccelPlot_1_1Range.md) | [**pannedRange**](#function-pannedrange) (const [**Range**](structQAccelPlot_1_1Range.md) & range, qreal fraction, bool logarithmic) <br>_Returns_ _range_ _shifted by__fraction_ _of its span; a positive__fraction_ _moves it toward_`max` _._ |
+|  bool | [**partialDataTextureUploads**](#function-partialdatatextureuploads) () <br>_Returns whether this build can upload some rows of a data texture, which needs the private Qt API._  |
 |  double | [**placeGrowBaseline**](#function-placegrowbaseline) (double baseline, const [**GrowRange**](structQAccelPlot_1_1Internal_1_1GrowRange.md) & growRange) <br>_Returns the value that items drawn from_ _baseline_ _grow from in__growRange_ _._ |
 |  [**TransitionSlots**](structQAccelPlot_1_1Internal_1_1TransitionSlots.md) | [**plannedSlots**](#function-plannedslots) (int fromCount, int toCount, bool keptChanged, std::optional&lt; TransitionKind &gt; enter, std::optional&lt; TransitionKind &gt; update, std::optional&lt; TransitionKind &gt; exit) <br>_Returns the slots that animate a change from_ _fromCount_ _to__toCount_ _items._ |
 |  [**UnitPrefix**](structQAccelPlot_1_1Internal_1_1UnitPrefix.md) | [**prefixWithExponent**](#function-prefixwithexponent) (int exponent, const QList&lt; [**UnitPrefix**](structQAccelPlot_1_1Internal_1_1UnitPrefix.md) &gt; & prefixes) <br>_Returns the prefix of_ _prefixes_ _whose power of ten is__exponent_ _, or the bare unit when none matches._ |
@@ -217,6 +224,7 @@
 |  int | [**recordCapacity**](#function-recordcapacity) (QQuickWindow \* window, int floatsPerRecord, int vertexBytesPerRecord) <br>_Returns how many records a series draws that reads them from the data texture by a float vertex id._  |
 |  void | [**recordDataTextureUpload**](#function-recorddatatextureupload) (std::int64\_t bytes) <br>_Adds one upload of_ _bytes_ _to the totals. Thread-safe._ |
 |  bool | [**recordFrameDrawn**](#function-recordframedrawn) (const [**RecordFrame**](structQAccelPlot_1_1Internal_1_1RecordFrame.md) & frame, bool & softwareWarned) <br>_Returns whether_ _frame_ _is drawn; warns once through__softwareWarned_ _when the backend cannot run custom shaders._ |
+|  int | [**reservedItemCount**](#function-reserveditemcount) (const int count, const int limit, const int minimum=1) <br>_Returns how many items to make room for as data of_ _count_ _items grows: at least__minimum_ _, at most__limit_ _unless__count_ _is more._ |
 |  int | [**reservedRecordCount**](#function-reservedrecordcount) (int drawnCount) <br>_Returns how many data points the vertex buffer of a record node holds room for, given_ _drawnCount_ _drawn ones._ |
 |  void | [**resetDataTextureUploadTotals**](#function-resetdatatextureuploadtotals) () <br>_Sets the totals back to zero. Thread-safe._  |
 |  void | [**resolveGradientValueRange**](#function-resolvegradientvaluerange) (Payload & payload, const [**Range**](structQAccelPlot_1_1Range.md) & dataRange) <br>_Fills each unset gradient value bound of_ _payload_ _from__dataRange_ _._ |
@@ -239,7 +247,7 @@
 |  float | [**unboundedGradientCoordinate**](#function-unboundedgradientcoordinate) (const Qt::Orientation direction, const qreal value, const qreal minimum, const qreal maximum) <br>_Returns an unbounded palette coordinate for a data-space_ _value_ _._ |
 |  std::optional&lt; [**UnitPrefix**](structQAccelPlot_1_1Internal_1_1UnitPrefix.md) &gt; | [**unitPrefixFromSymbol**](#function-unitprefixfromsymbol) (const QString & symbol) <br>_Returns the SI prefix written as_ _symbol_ _, or_`std::nullopt` _when__symbol_ _is not an SI prefix._ |
 |  QSGGeometryNode \* | [**updateRecordNode**](#function-updaterecordnode) (QSGNode \* oldNode, const [**RecordFrame**](structQAccelPlot_1_1Internal_1_1RecordFrame.md) & frame, const [**DataPointStore**](classQAccelPlot_1_1DataPointStore.md) & store, std::uint64\_t & uploadedRevision, UpdateMaterial && updateMaterial) <br>_Returns the node that draws_ _frame_ _with a__Material_ _, reusing__oldNode_ _, or_`nullptr` _when__frame_ _is not drawn._ |
-|  void | [**uploadDataTexture**](#function-uploaddatatexture) (std::unique\_ptr&lt; QSGTexture &gt; & texture, QQuickWindow \* window, const QImage & image) <br>_Uploads an image to the live-data texture using the configured Qt API path._  |
+|  void | [**uploadDataTexture**](#function-uploaddatatexture) (std::unique\_ptr&lt; QSGTexture &gt; & texture, QQuickWindow \* window, const QImage & image, int firstRow, int rowCount) <br>_Uploads_ _rowCount_ _rows of__image_ _from__firstRow_ _on to the live-data texture using the configured Qt API path._ |
 |  void | [**uploadRecordData**](#function-uploadrecorddata) ([**DataTextureMaterial**](classQAccelPlot_1_1DataTextureMaterial.md) & material, const [**RecordFrame**](structQAccelPlot_1_1Internal_1_1RecordFrame.md) & frame, const [**DataPointStore**](classQAccelPlot_1_1DataPointStore.md) & store, std::uint64\_t & uploadedRevision, bool newMaterial) <br>_Uploads the render data of_ _store_ _to__material_ _unless__uploadedRevision_ _is its render revision._ |
 |  std::optional&lt; qreal &gt; | [**valueIfSet**](#function-valueifset) (const qreal value) <br>_Returns_ _value_ _, or_`std::nullopt` _when it is NaN, the unset state of an effect property._ |
 |  qreal | [**wheelZoomFactor**](#function-wheelzoomfactor) (qreal zoomScaleFactor, bool zoomingIn, qreal steps=1.0) <br>_Returns the span multiplier for mouse-wheel zoom with a_ _zoomScaleFactor_ _in (0, 1)._ |
@@ -1572,6 +1580,21 @@ _range_ may be reversed, as a viewport range on a reversed axis. With _logarithm
 
 
 
+### function partialDataTextureUploads {#function-partialdatatextureuploads}
+
+_Returns whether this build can upload some rows of a data texture, which needs the private Qt API._ 
+```C++
+bool QAccelPlot::Internal::partialDataTextureUploads () 
+```
+
+
+
+
+<hr>
+
+
+
+
 ### function placeGrowBaseline {#function-placegrowbaseline}
 
 _Returns the value that items drawn from_ _baseline_ _grow from in__growRange_ _._
@@ -1777,6 +1800,29 @@ bool QAccelPlot::Internal::recordFrameDrawn (
 
 
 
+
+<hr>
+
+
+
+
+### function reservedItemCount {#function-reserveditemcount}
+
+_Returns how many items to make room for as data of_ _count_ _items grows: at least__minimum_ _, at most__limit_ _unless__count_ _is more._
+```C++
+int QAccelPlot::Internal::reservedItemCount (
+    const int count,
+    const int limit,
+    const int minimum=1
+) 
+```
+
+
+
+Doubling the room keeps the number of reallocations low. 
+
+
+        
 
 <hr>
 
@@ -2215,17 +2261,23 @@ Deletes _oldNode_ when returning `nullptr`. Otherwise sizes the vertex buffer, u
 
 ### function uploadDataTexture {#function-uploaddatatexture}
 
-_Uploads an image to the live-data texture using the configured Qt API path._ 
+_Uploads_ _rowCount_ _rows of__image_ _from__firstRow_ _on to the live-data texture using the configured Qt API path._
 ```C++
 void QAccelPlot::Internal::uploadDataTexture (
     std::unique_ptr< QSGTexture > & texture,
     QQuickWindow * window,
-    const QImage & image
+    const QImage & image,
+    int firstRow,
+    int rowCount
 ) 
 ```
 
 
 
+The other rows keep their content on the GPU, which is undefined after the image size changed. Without partial uploads, the whole image is uploaded. 
+
+
+        
 
 <hr>
 
@@ -2438,5 +2490,5 @@ _pivot_ is a position inside the range: 0 at `min` and 1 at `max`. With _logarit
 <hr>
 
 ------------------------------
-The documentation for this class was generated from the following file `QAccelPlot/src/QAccelPlot/axis/internal/AxisLabelLayout.hpp`
+The documentation for this class was generated from the following file `QAccelPlot/src/QAccelPlot/axis/Axis.hpp`
 

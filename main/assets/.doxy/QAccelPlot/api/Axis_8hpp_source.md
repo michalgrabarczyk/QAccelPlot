@@ -17,6 +17,7 @@
 #include "QAccelPlot/Interaction.hpp"
 #include "QAccelPlot/PlotMouseEvent.hpp"
 #include "QAccelPlot/Range.hpp"
+#include "QAccelPlot/axis/AxisAutoScroll.hpp"
 #include "QAccelPlot/axis/AxisLimits.hpp"
 #include "QAccelPlot/axis/AxisMapping.hpp"
 #include "QAccelPlot/axis/AxisTicker.hpp"
@@ -40,6 +41,10 @@ namespace QAccelPlot {
 class AxisLabel;
 class PlotSeries;
 class PlotView;
+
+namespace Internal {
+struct ViewportRequest;
+}
 
 class Axis : public QQuickPaintedItem {
     Q_OBJECT
@@ -66,6 +71,7 @@ class Axis : public QQuickPaintedItem {
     Q_PROPERTY(qreal aspectRatio READ aspectRatio WRITE setAspectRatio NOTIFY aspectRatioChanged)
     Q_PROPERTY(InteractionNS::Interactions interactions READ interactions WRITE setInteractions NOTIFY interactionsChanged)
     Q_PROPERTY(AxisLimits* limits READ limits CONSTANT)
+    Q_PROPERTY(AxisAutoScroll* autoScroll READ autoScroll CONSTANT)
 
 public:
     enum Side { Left, Top, Right, Bottom };
@@ -151,6 +157,8 @@ public:
 
     AxisLimits* limits() const;
 
+    AxisAutoScroll* autoScroll() const;
+
     Q_INVOKABLE void toggleLogScale();
 
     Q_INVOKABLE void rescaleToData();
@@ -203,6 +211,7 @@ protected:
 
 private:
     friend class PlotSeries;
+    friend class PlotView;
 
     struct DataRangeSource {
         const PlotSeries* series;
@@ -218,7 +227,32 @@ private:
     void setDataRangeValues(qreal min, qreal max);
     // Marks a data range set by the application, unless the series' range is still in effect.
     void markApplicationDataRange();
-    void autoRescaleToData();
+    // Moves the viewport after the data range or a setting for following it changed: autoScroll wins over autoRescale.
+    void followData();
+    // Returns whether autoScroll decides over the viewport, also while it is paused.
+    bool autoScrollInEffect() const;
+    // Warns once when autoScroll starts to conflict with autoRescale or a log scale.
+    void checkAutoScrollConflicts();
+    // Returns whether the viewport range ends at the newest value of a data range.
+    bool isScrolling() const;
+    // Returns the request that ends the viewport range at the newest value with span, keeping its direction.
+    Internal::ViewportRequest scrollRequest(qreal span);
+    // Moves the viewport range to the newest value while scrolling.
+    void scrollToNewest();
+    // Returns the position of the newest value along the viewport range while scrolling.
+    qreal newestPivot() const;
+    // Returns the request that keeps the viewport range; while scrolling, its pivot is the newest value.
+    Internal::ViewportRequest currentViewportRequest();
+    // Returns the request that zooms the viewport range by factor around pivot, or around the newest value while scrolling.
+    Internal::ViewportRequest zoomRequest(qreal factor, qreal pivot);
+    // Returns the request a double-click makes: the newest data with the configured span, or the range that fits the data.
+    Internal::ViewportRequest doubleClickRequest();
+    // Goes on scrolling with the span that a zoom left in view.
+    void keepZoomedSpan(bool zoomingIn);
+    // Pauses autoScroll while it is in effect.
+    void pauseAutoScroll();
+    // Resumes autoScroll with its configured span while it is in effect.
+    void resumeAutoScroll();
     qreal valueResolution(qreal value, qreal length) const;
     TickSetFormat valueFormat() const;
     qreal defaultLabelRotation() const;
@@ -229,8 +263,8 @@ private:
     void setHovered(bool hovered);
     // Returns the plot this axis is attached to, or nullptr.
     PlotView* attachedPlot() const;
-    // Sets the viewport range to range kept inside the limits, through the parent plot when there is one.
-    void setLimitedViewportRange(const Range& range);
+    // Sets the viewport range to request, for this axis, kept inside the limits, through the parent plot when there is one.
+    void setLimitedViewportRange(const Internal::ViewportRequest& request);
     // Keeps the viewport range inside the limits once control returns to the event loop.
     void scheduleLimitsCheck();
 
@@ -263,6 +297,12 @@ private:
     qreal aspectRatio_{1.0};
     InteractionNS::Interactions interactions_{Interaction::All};
     AxisLimits* limits_;
+    AxisAutoScroll* autoScroll_;
+    // Visible span while scrolling: autoScroll.span until the user zooms.
+    qreal scrollSpan_{0.0};
+    // True while autoScroll conflicts with autoRescale or a log scale, so that each conflict warns once.
+    bool autoRescaleConflict_{false};
+    bool logScaleConflict_{false};
     // True while a check queued by scheduleLimitsCheck() waits for the event loop.
     bool limitsCheckScheduled_{false};
     bool extendWidgetForLabels_{true};

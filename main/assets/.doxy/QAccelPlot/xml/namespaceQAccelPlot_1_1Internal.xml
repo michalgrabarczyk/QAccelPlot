@@ -36,23 +36,29 @@
     <innerclass refid="classQAccelPlot_1_1Internal_1_1CategoryColorTexture" prot="public">QAccelPlot::Internal::CategoryColorTexture</innerclass>
     <innerclass refid="structQAccelPlot_1_1Internal_1_1ColormapExtremeSettings" prot="public">QAccelPlot::Internal::ColormapExtremeSettings</innerclass>
     <innerclass refid="structQAccelPlot_1_1Internal_1_1ColormapExtremeUniforms" prot="public">QAccelPlot::Internal::ColormapExtremeUniforms</innerclass>
+    <innerclass refid="structQAccelPlot_1_1Internal_1_1DataTextureStream" prot="public">QAccelPlot::Internal::DataTextureStream</innerclass>
     <innerclass refid="structQAccelPlot_1_1Internal_1_1DataTextureUploadTotals" prot="public">QAccelPlot::Internal::DataTextureUploadTotals</innerclass>
     <innerclass refid="structQAccelPlot_1_1Internal_1_1GlowUniforms" prot="public">QAccelPlot::Internal::GlowUniforms</innerclass>
     <innerclass refid="structQAccelPlot_1_1Internal_1_1ItemFadeGroupUniforms" prot="public">QAccelPlot::Internal::ItemFadeGroupUniforms</innerclass>
     <innerclass refid="structQAccelPlot_1_1Internal_1_1ItemOpacityUniforms" prot="public">QAccelPlot::Internal::ItemOpacityUniforms</innerclass>
     <innerclass refid="structQAccelPlot_1_1Internal_1_1RectUbo" prot="public">QAccelPlot::Internal::RectUbo</innerclass>
+    <innerclass refid="classQAccelPlot_1_1Internal_1_1RowUploadTexture" prot="public">QAccelPlot::Internal::RowUploadTexture</innerclass>
     <innerclass refid="structQAccelPlot_1_1Internal_1_1SplitValueRangeUniforms" prot="public">QAccelPlot::Internal::SplitValueRangeUniforms</innerclass>
     <innerclass refid="structQAccelPlot_1_1Internal_1_1SplitPrecisionUniforms" prot="public">QAccelPlot::Internal::SplitPrecisionUniforms</innerclass>
+    <innerclass refid="classQAccelPlot_1_1Internal_1_1BlockRanges" prot="public">QAccelPlot::Internal::BlockRanges</innerclass>
     <innerclass refid="classQAccelPlot_1_1Internal_1_1CategoryList" prot="public">QAccelPlot::Internal::CategoryList</innerclass>
     <innerclass refid="classQAccelPlot_1_1Internal_1_1CategoryTable" prot="public">QAccelPlot::Internal::CategoryTable</innerclass>
     <innerclass refid="classQAccelPlot_1_1Internal_1_1CellValues" prot="public">QAccelPlot::Internal::CellValues</innerclass>
+    <innerclass refid="classQAccelPlot_1_1Internal_1_1HeatmapCells" prot="public">QAccelPlot::Internal::HeatmapCells</innerclass>
     <innerclass refid="structQAccelPlot_1_1Internal_1_1HeatmapShaderMapping" prot="public">QAccelPlot::Internal::HeatmapShaderMapping</innerclass>
     <innerclass refid="structQAccelPlot_1_1Internal_1_1HeatmapGridDimension" prot="public">QAccelPlot::Internal::HeatmapGridDimension</innerclass>
+    <innerclass refid="structQAccelPlot_1_1Internal_1_1HeatmapScroll" prot="public">QAccelPlot::Internal::HeatmapScroll</innerclass>
     <innerclass refid="classQAccelPlot_1_1Internal_1_1HoverIndexBudget" prot="public">QAccelPlot::Internal::HoverIndexBudget</innerclass>
     <innerclass refid="classQAccelPlot_1_1Internal_1_1RecordHitIndex" prot="public">QAccelPlot::Internal::RecordHitIndex</innerclass>
     <innerclass refid="structQAccelPlot_1_1Internal_1_1RecordFrame" prot="public">QAccelPlot::Internal::RecordFrame</innerclass>
     <innerclass refid="classQAccelPlot_1_1Internal_1_1RectVertexCache" prot="public">QAccelPlot::Internal::RectVertexCache</innerclass>
     <innerclass refid="classQAccelPlot_1_1Internal_1_1SeriesEffectList" prot="public">QAccelPlot::Internal::SeriesEffectList</innerclass>
+    <innerclass refid="classQAccelPlot_1_1Internal_1_1SlidingBuffer" prot="public">QAccelPlot::Internal::SlidingBuffer</innerclass>
     <innerclass refid="classQAccelPlot_1_1Internal_1_1StoreTransition" prot="public">QAccelPlot::Internal::StoreTransition</innerclass>
     <innerclass refid="structQAccelPlot_1_1Internal_1_1OpacitySegment" prot="public">QAccelPlot::Internal::OpacitySegment</innerclass>
     <innerclass refid="classQAccelPlot_1_1Internal_1_1OpacityTimeline" prot="public">QAccelPlot::Internal::OpacityTimeline</innerclass>
@@ -1746,10 +1752,54 @@
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/materials/internal/DataTextureLayout.hpp" line="31" column="18" bodyfile="QAccelPlot/src/QAccelPlot/materials/internal/DataTextureLayout.hpp" bodystart="31" bodyend="34"/>
       </memberdef>
-      <memberdef kind="function" id="DataTextureUpload_8hpp_1a34c4e72c0d34cdd9856c3cf49319b322" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="DataTextureLayout_8hpp_1a71e91998e44bac6c82433f51d9a12413" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int QAccelPlot::Internal::reservedItemCount</definition>
+        <argsstring>(const int count, const int limit, const int minimum=1)</argsstring>
+        <name>reservedItemCount</name>
+        <qualifiedname>QAccelPlot::Internal::reservedItemCount</qualifiedname>
+        <param>
+          <type>const int</type>
+          <declname>count</declname>
+        </param>
+        <param>
+          <type>const int</type>
+          <declname>limit</declname>
+        </param>
+        <param>
+          <type>const int</type>
+          <declname>minimum</declname>
+          <defval>1</defval>
+        </param>
+        <briefdescription>
+<para>Returns how many items to make room for as data of <emphasis>count</emphasis> items grows: at least <emphasis>minimum</emphasis>, at most <emphasis>limit</emphasis> unless <emphasis>count</emphasis> is more. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Doubling the room keeps the number of reallocations low. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/materials/internal/DataTextureLayout.hpp" line="39" column="15" bodyfile="QAccelPlot/src/QAccelPlot/materials/internal/DataTextureLayout.hpp" bodystart="39" bodyend="46"/>
+      </memberdef>
+      <memberdef kind="function" id="DataTextureUpload_8hpp_1a138d68ee66488c170a53890cd88e30a4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool QAccelPlot::Internal::partialDataTextureUploads</definition>
+        <argsstring>()</argsstring>
+        <name>partialDataTextureUploads</name>
+        <qualifiedname>QAccelPlot::Internal::partialDataTextureUploads</qualifiedname>
+        <briefdescription>
+<para>Returns whether this build can upload some rows of a data texture, which needs the private Qt API. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/materials/internal/DataTextureUpload.hpp" line="18" column="6" declfile="QAccelPlot/src/QAccelPlot/materials/internal/DataTextureUpload.hpp" declline="18" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="DataTextureUpload_8hpp_1a74d288c968455070fafbe6d5eaad2485" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void QAccelPlot::Internal::uploadDataTexture</definition>
-        <argsstring>(std::unique_ptr&lt; QSGTexture &gt; &amp;texture, QQuickWindow *window, const QImage &amp;image)</argsstring>
+        <argsstring>(std::unique_ptr&lt; QSGTexture &gt; &amp;texture, QQuickWindow *window, const QImage &amp;image, int firstRow, int rowCount)</argsstring>
         <name>uploadDataTexture</name>
         <qualifiedname>QAccelPlot::Internal::uploadDataTexture</qualifiedname>
         <param>
@@ -1764,14 +1814,23 @@
           <type>const QImage &amp;</type>
           <declname>image</declname>
         </param>
+        <param>
+          <type>int</type>
+          <declname>firstRow</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>rowCount</declname>
+        </param>
         <briefdescription>
-<para>Uploads an image to the live-data texture using the configured Qt API path. </para>
+<para>Uploads <emphasis>rowCount</emphasis> rows of <emphasis>image</emphasis> from <emphasis>firstRow</emphasis> on to the live-data texture using the configured Qt API path. </para>
         </briefdescription>
         <detaileddescription>
+<para>The other rows keep their content on the GPU, which is undefined after the image size changed. Without partial uploads, the whole image is uploaded. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/materials/internal/DataTextureUpload.hpp" line="18" column="6" declfile="QAccelPlot/src/QAccelPlot/materials/internal/DataTextureUpload.hpp" declline="18" declcolumn="6"/>
+        <location file="QAccelPlot/src/QAccelPlot/materials/internal/DataTextureUpload.hpp" line="24" column="6" declfile="QAccelPlot/src/QAccelPlot/materials/internal/DataTextureUpload.hpp" declline="24" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="DataTextureUploadTotals_8hpp_1a862cbd7d070a0d9d7e73b4dc377910b3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1790,7 +1849,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/materials/internal/DataTextureUploadTotals.hpp" line="20" column="6" declfile="QAccelPlot/src/QAccelPlot/materials/internal/DataTextureUploadTotals.hpp" declline="20" declcolumn="6"/>
+        <location file="QAccelPlot/src/QAccelPlot/materials/internal/DataTextureUploadTotals.hpp" line="21" column="6" declfile="QAccelPlot/src/QAccelPlot/materials/internal/DataTextureUploadTotals.hpp" declline="21" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="DataTextureUploadTotals_8hpp_1a3a2e0e8f73c92f4cb8070f22e5bb2640" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="structQAccelPlot_1_1Internal_1_1DataTextureUploadTotals" kindref="compound">DataTextureUploadTotals</ref></type>
@@ -1805,7 +1864,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/materials/internal/DataTextureUploadTotals.hpp" line="23" column="25" declfile="QAccelPlot/src/QAccelPlot/materials/internal/DataTextureUploadTotals.hpp" declline="23" declcolumn="25"/>
+        <location file="QAccelPlot/src/QAccelPlot/materials/internal/DataTextureUploadTotals.hpp" line="24" column="25" declfile="QAccelPlot/src/QAccelPlot/materials/internal/DataTextureUploadTotals.hpp" declline="24" declcolumn="25"/>
       </memberdef>
       <memberdef kind="function" id="DataTextureUploadTotals_8hpp_1a82583261f1298c7c55f6325b11880b63" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1820,7 +1879,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/materials/internal/DataTextureUploadTotals.hpp" line="26" column="6" declfile="QAccelPlot/src/QAccelPlot/materials/internal/DataTextureUploadTotals.hpp" declline="26" declcolumn="6"/>
+        <location file="QAccelPlot/src/QAccelPlot/materials/internal/DataTextureUploadTotals.hpp" line="27" column="6" declfile="QAccelPlot/src/QAccelPlot/materials/internal/DataTextureUploadTotals.hpp" declline="27" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="GlowUniforms_8hpp_1a7f99f436015b83951ead134f67431f10" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="structQAccelPlot_1_1Internal_1_1GlowUniforms" kindref="compound">GlowUniforms</ref></type>
@@ -2706,6 +2765,6 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="QAccelPlot/src/QAccelPlot/axis/internal/AxisLabelLayout.hpp" line="12" column="1"/>
+    <location file="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" line="35" column="1"/>
   </compounddef>
 </doxygen>

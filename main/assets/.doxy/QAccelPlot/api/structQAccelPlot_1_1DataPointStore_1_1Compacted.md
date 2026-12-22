@@ -48,7 +48,7 @@
 |  std::vector&lt; double &gt; | [**attributes**](#variable-attributes)  <br> |
 |  int | [**count**](#variable-count)   = `{0}`<br> |
 |  std::vector&lt; double &gt; | [**doubles**](#variable-doubles)  <br> |
-|  std::vector&lt; float &gt; | [**floats**](#variable-floats)  <br> |
+|  [**Internal::SlidingBuffer**](classQAccelPlot_1_1Internal_1_1SlidingBuffer.md)&lt; float &gt; | [**floats**](#variable-floats)  <br> |
 |  bool | [**valid**](#variable-valid)   = `{false}`<br> |
 
 
@@ -159,7 +159,7 @@ std::vector<double> QAccelPlot::DataPointStore::Compacted::doubles;
 ### variable floats {#variable-floats}
 
 ```C++
-std::vector<float> QAccelPlot::DataPointStore::Compacted::floats;
+Internal::SlidingBuffer<float> QAccelPlot::DataPointStore::Compacted::floats;
 ```
 
 

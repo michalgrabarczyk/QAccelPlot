@@ -1715,12 +1715,17 @@ does.</p>
 <h2 id="what-is-the-fastest-way-to-supply-data">What is the fastest way to supply data?<a class="headerlink" href="#what-is-the-fastest-way-to-supply-data" title="Permanent link">&para;</a></h2>
 <p>Move an interleaved float buffer with
 <a href="../api/classQAccelPlot_1_1LineCurve/#function-setdataf-26"><code>setDataF(std::vector&lt;float&gt;&amp;&amp;, int)</code></a>.
+When only some data points are new, append them with
+<a href="../api/classQAccelPlot_1_1LineCurve/#function-appenddataf"><code>appendDataF()</code></a> instead.
 See <a href="../performance/#select-the-data-path">Select the data path</a>.</p>
 <h2 id="is-qaccelplot-thread-safe">Is QAccelPlot thread-safe?<a class="headerlink" href="#is-qaccelplot-thread-safe" title="Permanent link">&para;</a></h2>
 <p>No. Access QML objects and properties, including <code>setDataF()</code>, on the UI
 thread. Produce data on any thread and hand it off through
 <a href="../api/classQAccelPlot_1_1LineCurve/#function-postdataf"><code>postDataF()</code></a>,
-<a href="../api/classQAccelPlot_1_1LineCurve/#function-postdata"><code>postData()</code></a>, or a queued call. See <a href="../cookbook/background-data/">Background data production</a>.</p>
+<a href="../api/classQAccelPlot_1_1LineCurve/#function-postdata"><code>postData()</code></a>,
+<a href="../api/classQAccelPlot_1_1LineCurve/#function-postappenddata"><code>postAppendData()</code></a>, or
+a queued call.
+See <a href="../cookbook/background-data/">Background data production</a>.</p>
 <h2 id="which-qt-versions-are-supported">Which Qt versions are supported?<a class="headerlink" href="#which-qt-versions-are-supported" title="Permanent link">&para;</a></h2>
 <p>Qt 6.2 or newer with Core, Gui, Quick, and ShaderTools. <code>QuickPrivate</code> is
 optional; see

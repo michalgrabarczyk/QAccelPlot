@@ -37,6 +37,15 @@ constexpr qint64 dataTextureItemCapacity(const int maxTextureSize, const int flo
     return static_cast<qint64>(dataTextureWidth(maxTextureSize)) * maxTextureSize / floatsPerItem;
 }
 
+constexpr int reservedItemCount(const int count, const int limit, const int minimum = 1)
+{
+    auto reserved = qint64{minimum};
+    while (reserved < count) {
+        reserved *= 2;
+    }
+    return std::max(count, static_cast<int>(std::min(reserved, qint64{limit})));
+}
+
 } // namespace QAccelPlot::Internal
 ```
 

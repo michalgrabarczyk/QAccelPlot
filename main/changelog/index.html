@@ -2278,6 +2278,16 @@
   <code>Axis.layoutSize</code> does for an axis.</li>
 <li><code>ColorBar.label</code> takes <code>alignment</code>, <code>rotation</code>, <code>offset</code>, and <code>delegate</code>, as
   on <code>Axis.label</code>.</li>
+<li><code>LineCurve</code> appends batches of data points with <code>appendData()</code> and
+  <code>appendDataF()</code>, or from a worker thread with <code>postAppendData()</code> and
+  <code>postAppendDataF()</code>. Most appends upload only the new data points.</li>
+<li><code>LineCurve.capacity</code> keeps only the newest data points and drops the oldest as
+  new ones are appended.</li>
+<li><code>HeatmapSeries</code> scrolls by appending rows or columns with <code>appendRows()</code> and
+  <code>appendColumns()</code>; <code>capacity</code> drops the oldest, and <code>cellSpan</code> sets the size
+  of a cell.</li>
+<li><code>Axis.autoScroll.span</code> keeps a fixed span of the newest data in view.
+  Panning pauses it (<code>autoScroll.paused</code>); a double-click resumes it.</li>
 <li><code>Axis.limits.minSpan</code> stops zooming in at a smallest span in data units,
   such as a few heatmap cells.</li>
 <li><code>Colormap.extremes</code> colors values past <code>min</code> and <code>max</code> or past thresholds
@@ -2326,6 +2336,8 @@
   its label, fonts, and tick settings. A bar without a label is about 23 pixels
   thicker than before; set <code>layoutSize</code> or <code>width</code>/<code>height</code> to change it.</li>
 <li><code>ColorBar::label()</code> returns an <code>AxisLabel*</code>.</li>
+<li><code>DataPointStore::renderData()</code> returns a contiguous buffer with <code>data()</code> and
+  <code>size()</code> instead of a <code>std::vector&lt;float&gt;</code>.</li>
 <li><code>ColorBar.label.padding</code> is measured from the strip's outer edge instead of
   the tick labels, defaults to 30, and may be negative. On a default vertical
   bar, add 25 to a custom padding to keep the title in place. On a horizontal

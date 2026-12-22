@@ -131,7 +131,7 @@ flowchart TB
 |   | [**DataTextureMaterial**](#function-datatexturematerial) () <br>_Constructs an empty_ [_**DataTextureMaterial**_](classQAccelPlot_1_1DataTextureMaterial.md) _._ |
 |  int | [**compare**](#function-compare) (const QSGMaterial \* other) override const<br>_Compares shared uniform fields; delegates type-specific fields to_ `compareExtra()` _._ |
 |  QSGTexture \* | [**sampledTexture**](#function-sampledtexture) () const<br>_Returns the texture the shader samples, or_ `nullptr` _before_`dataTexture` _holds an upload._ |
-|  void | [**uploadTexture**](#function-uploadtexture) (QQuickWindow \* window, const float \* data, int floatCount) <br>_Uploads_ _floatCount_ _raw floats from__data_ _into_`dataTexture` _, creating it when it is_`nullptr` _._ |
+|  void | [**uploadTexture**](#function-uploadtexture) (QQuickWindow \* window, const float \* data, int floatCount, const [**Internal::DataTextureStream**](structQAccelPlot_1_1Internal_1_1DataTextureStream.md) & stream={}) <br>_Uploads_ _floatCount_ _raw floats from__data_ _into_`dataTexture` _, creating it when it is_`nullptr` _._ |
 |   | [**~DataTextureMaterial**](#function-datatexturematerial) () override<br> |
 
 
@@ -425,12 +425,17 @@ _Uploads_ _floatCount_ _raw floats from__data_ _into_`dataTexture` _, creating i
 void QAccelPlot::DataTextureMaterial::uploadTexture (
     QQuickWindow * window,
     const float * data,
-    int floatCount
+    int floatCount,
+    const Internal::DataTextureStream & stream={}
 ) 
 ```
 
 
 
+_stream_, counted in floats, limits the upload to the changed ones when possible; see also `DataTexture::upload()`. 
+
+
+        
 
 <hr>
 
