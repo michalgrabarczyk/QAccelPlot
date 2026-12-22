@@ -76,6 +76,18 @@ These changes upload all data points:
 - Every append in a build without the private Qt API; see
   [Select the texture upload mode](#select-the-texture-upload-mode)
 
+## Append to a heatmap
+
+[`appendRows()` and `appendColumns()`](cookbook/heatmaps.md#scroll-by-appending) of a
+`HeatmapSeries` also upload only the texture rows that hold new cells, and with a
+`capacity` they overwrite the oldest cells on the GPU. These changes upload all
+cells:
+
+- The first append in a direction
+- An append that outgrows the texture, which then doubles its room
+- `setValues()`
+- Every append in a build without the private Qt API
+
 ## Data ranges are computed on demand
 
 No setter scans the data for its range. After an update, a series scans its
@@ -149,7 +161,7 @@ for example in streaming-only views.
   suit very dense scatter plots.
 - A `PointCloud` or `HeatmapSeries` whose `Colormap` leaves `min` or `max` unset scans every value
   on each data update to resolve the range. Set both when the bounds of
-  streaming values are known.
+  streaming values are known. Appending to a `HeatmapSeries` scans only the new cells.
 - Gradient effects add material and domain work.
 - Transitions update intermediate data while animating.
 - Many series add per-node and per-material overhead at the same total point
@@ -168,12 +180,12 @@ emits a warning. When a curve is blank or slow, check `QSG_RHI_BACKEND`,
 
 ## Select the texture upload mode
 
-Curve coordinates live in a GPU data texture. How live updates reach it depends
+Series data lives in a GPU data texture. How live updates reach it depends
 on `QACCELPLOT_USE_QT_PRIVATE_API`:
 
 | Mode | Upload | Use when |
 | --- | --- | --- |
-| `ON` (default when `Qt6::QuickPrivate` is found) | Updates the texture in place; appending to a `LineCurve` uploads only the changed rows | Large data sets updated every frame, and streaming |
+| `ON` (default when `Qt6::QuickPrivate` is found) | Updates the texture in place; appending to a `LineCurve` or `HeatmapSeries` uploads only the changed rows | Large data sets updated every frame, and streaming |
 | `OFF` | `QQuickWindow::createTextureFromImage()` recreates the texture with all data | Private Qt dependencies are unacceptable for packaging |
 
 Both modes offer the same API and draw the same plot. No private Qt types appear in

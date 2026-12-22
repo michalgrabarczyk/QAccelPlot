@@ -164,6 +164,11 @@ double MonitorController::spectrogramBinHz() const
     return static_cast<double>(VibrationModel::kSampleRate) / AcquisitionWorker::kSpectrogramFftSize;
 }
 
+int MonitorController::spectrogramSpectra() const
+{
+    return AcquisitionWorker::kSpectrogramSpectra;
+}
+
 bool MonitorController::recording() const
 {
     return clockMode_ == ClockMode::Stepped;

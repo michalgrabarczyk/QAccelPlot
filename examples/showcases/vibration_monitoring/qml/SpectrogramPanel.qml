@@ -21,7 +21,7 @@ DashboardPanel {
     readonly property real defaultLevelMin: -60
     readonly property real defaultLevelMax: -10
     // Shared by the spectrogram and its key. The key's level axis sets the range, so dragging or
-    // wheeling that axis recolors both. A set range also spares a scan of every cell per update.
+    // wheeling that axis recolors both. A set range also spares a scan of the new cells per update.
     readonly property QAccelPlot.Colormap levels: QAccelPlot.Colormap {
         preset: QAccelPlot.Colormap.Inferno
         min: levelKey.yAxis.viewportMin
@@ -146,6 +146,8 @@ DashboardPanel {
             xMax: panel.monitor.maxFrequencyHz + panel.monitor.spectrogramBinHz / 2
             yMin: -panel.monitor.windowSeconds
             yMax: 0
+            // Each new row drops the oldest one.
+            capacity: panel.monitor.spectrogramSpectra
             colormap: panel.levels
         }
     }

@@ -15,7 +15,7 @@ namespace QAccelPlotExample {
 namespace {
 
 constexpr auto kTwoPi = 6.283185307179586476925286766559;
-// Level of an empty spectrogram cell; also the lowest level a cell reports.
+// Lowest level reported, for amplitudes at or near zero.
 constexpr auto kFloorDecibels = -100.0f;
 
 int log2OfPowerOfTwo(const int value)
@@ -61,11 +61,12 @@ int SpectrumAnalyzer::fftSize() const
     return fftSize_;
 }
 
-void SpectrumAnalyzer::amplitudes(const float* samples, const int binCount, float* amplitudes)
+void SpectrumAnalyzer::levels(const float* samples, const int binCount, float* levels)
 {
     transform(samples);
     for (auto bin = 0; bin < binCount; ++bin) {
-        amplitudes[bin] = std::abs(buffer_[static_cast<std::size_t>(bin)]) * amplitudeScale_;
+        const auto amplitude = std::abs(buffer_[static_cast<std::size_t>(bin)]) * amplitudeScale_;
+        levels[bin] = std::max(kFloorDecibels, 20.0f * std::log10(std::max(amplitude, 1e-9f)));
     }
 }
 
@@ -106,48 +107,6 @@ void SpectrumAnalyzer::transform(const float* samples)
             }
         }
     }
-}
-
-Spectrogram::Spectrogram(const int fftSize, const int binCount, const int spectrumCount)
-    : analyzer_(fftSize)
-    , binCount_(binCount)
-    , spectrumCount_(spectrumCount)
-    , amplitudes_(static_cast<std::size_t>(binCount))
-{
-    clear();
-}
-
-int Spectrogram::binCount() const
-{
-    return binCount_;
-}
-
-int Spectrogram::spectrumCount() const
-{
-    return spectrumCount_;
-}
-
-void Spectrogram::appendSpectrum(const float* samples)
-{
-    newestSpectrum_ = (newestSpectrum_ + 1) % spectrumCount_;
-    analyzer_.amplitudes(samples, binCount_, amplitudes_.data());
-    auto* spectrum = levels_.data() + static_cast<std::ptrdiff_t>(newestSpectrum_) * binCount_;
-    std::transform(amplitudes_.begin(), amplitudes_.end(), spectrum,
-        [](const float amplitude) { return std::max(kFloorDecibels, 20.0f * std::log10(std::max(amplitude, 1e-9f))); });
-}
-
-void Spectrogram::clear()
-{
-    levels_.assign(static_cast<std::size_t>(binCount_) * static_cast<std::size_t>(spectrumCount_), kFloorDecibels);
-    newestSpectrum_ = spectrumCount_ - 1;
-}
-
-void Spectrogram::copyGrid(std::vector<float>& values) const
-{
-    // The ring buffer already stores whole spectra, so unrolling it from the oldest one is enough.
-    const auto oldest = static_cast<std::ptrdiff_t>((newestSpectrum_ + 1) % spectrumCount_) * binCount_;
-    values.resize(levels_.size());
-    std::rotate_copy(levels_.begin(), levels_.begin() + oldest, levels_.end(), values.begin());
 }
 
 } // namespace QAccelPlotExample
