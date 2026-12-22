@@ -37,6 +37,22 @@ Range scaled(const Range& range, const qreal factor)
     return {range.min * factor, range.max * factor};
 }
 
+// Shifts \a range, whose span is finite, by \a fraction of its span.
+Range shiftedLinear(const Range& range, const qreal fraction)
+{
+    const auto shift = fraction * (range.max - range.min);
+    return {range.min + shift, range.max + shift};
+}
+
+// Scales the span of \a range, which is finite, by \a factor around the relative position \a pivot.
+Range zoomedLinear(const Range& range, const qreal factor, const qreal pivot)
+{
+    const auto span = range.max - range.min;
+    const auto pivotValue = range.min + span * pivot;
+    const auto newSpan = span * factor;
+    return {pivotValue - newSpan * pivot, pivotValue + newSpan * (1.0 - pivot)};
+}
+
 // Returns \a result, or \a range when a bound of \a result left the range of a double: it is not
 // finite, or in log space it reached zero. Also returns \a range when the bounds rounded together.
 Range usableOr(const Range& result, const Range& range, const bool logSpace)
@@ -86,10 +102,9 @@ Range pannedRange(const Range& range, const qreal fraction, const bool logarithm
     }
     if (spanOverflows(range)) {
         // Shift the half range, whose span is finite, and scale the result back.
-        return usableOr(scaled(pannedRange(scaled(range, 0.5), fraction, false), 2.0), range, false);
+        return usableOr(scaled(shiftedLinear(scaled(range, 0.5), fraction), 2.0), range, false);
     }
-    const auto shift = fraction * (range.max - range.min);
-    return usableOr({range.min + shift, range.max + shift}, range, false);
+    return usableOr(shiftedLinear(range, fraction), range, false);
 }
 
 Range zoomedRange(const Range& range, const qreal factor, const qreal pivot, const bool logarithmic)
@@ -104,12 +119,9 @@ Range zoomedRange(const Range& range, const qreal factor, const qreal pivot, con
     }
     if (spanOverflows(range)) {
         // Zoom the half range, whose span is finite, and scale the result back.
-        return zoomResultOr(scaled(zoomedRange(scaled(range, 0.5), factor, pivot, false), 2.0), range, factor, false);
+        return zoomResultOr(scaled(zoomedLinear(scaled(range, 0.5), factor, pivot), 2.0), range, factor, false);
     }
-    const auto span = range.max - range.min;
-    const auto pivotValue = range.min + span * pivot;
-    const auto newSpan = span * factor;
-    return zoomResultOr({pivotValue - newSpan * pivot, pivotValue + newSpan * (1.0 - pivot)}, range, factor, false);
+    return zoomResultOr(zoomedLinear(range, factor, pivot), range, factor, false);
 }
 
 qreal wheelZoomFactor(const qreal zoomScaleFactor, const bool zoomingIn, const qreal steps)
