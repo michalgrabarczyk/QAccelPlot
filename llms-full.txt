@@ -572,6 +572,9 @@ reuse it, and a growing point count writes vertices only for the added points.
 A curve grown with `appendData()` or `appendDataF()` reserves room on the GPU, so
 most appends upload only the new data points. Dashed lines still rewrite all vertices.
 
+To bound the memory of a growing curve, set its `capacity`. A full curve overwrites
+its oldest data points on the GPU, so its appends stay as cheap whatever the capacity.
+
 ## Data ranges are computed on demand
 
 No setter scans the data for its range. After an update, a series scans its
@@ -586,7 +589,9 @@ records the first time something reads the range:
 
 [`appendData()`][append-data] widens a computed range without a rescan.
 `replaceData()` does too, unless the replaced data point moves away from an edge
-of the range.
+of the range. A full curve with a `capacity` drops data points, so with an increasing
+X every append can shrink its X range. Reading a range then scans a small part of the
+data, not all of it.
 
 To skip the scan when the data ranges are already known, pass them with the data:
 
@@ -1156,8 +1161,9 @@ yAxis: QAccelPlot.Axis {
 - The fit is exact, as with [`rescaleToData()`][rescale-to-data].
 - A panned or zoomed viewport is replaced on the next update. Set
   `autoRescale` to `false` while the user navigates.
-- Appending only extends the data range. Replace the buffer with
-  [`setDataF()`][set-data-f] to let the range shrink.
+- Appending only extends the data range. To let it shrink, set the curve's
+  `capacity`, which drops the oldest data points, or replace the buffer with
+  [`setDataF()`][set-data-f].
 - `replaceData(index, …)` changes one data point, such as a live sample that
   is still being updated. The range can shrink only when that data point
   moves away from its edge.

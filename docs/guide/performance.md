@@ -43,6 +43,9 @@ reuse it, and a growing point count writes vertices only for the added points.
 A curve grown with `appendData()` or `appendDataF()` reserves room on the GPU, so
 most appends upload only the new data points. Dashed lines still rewrite all vertices.
 
+To bound the memory of a growing curve, set its `capacity`. A full curve overwrites
+its oldest data points on the GPU, so its appends stay as cheap whatever the capacity.
+
 ## Data ranges are computed on demand
 
 No setter scans the data for its range. After an update, a series scans its
@@ -57,7 +60,9 @@ records the first time something reads the range:
 
 [`appendData()`][append-data] widens a computed range without a rescan.
 `replaceData()` does too, unless the replaced data point moves away from an edge
-of the range.
+of the range. A full curve with a `capacity` drops data points, so with an increasing
+X every append can shrink its X range. Reading a range then scans a small part of the
+data, not all of it.
 
 To skip the scan when the data ranges are already known, pass them with the data:
 

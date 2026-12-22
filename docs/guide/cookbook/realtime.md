@@ -76,8 +76,9 @@ yAxis: QAccelPlot.Axis {
 - The fit is exact, as with [`rescaleToData()`][rescale-to-data].
 - A panned or zoomed viewport is replaced on the next update. Set
   `autoRescale` to `false` while the user navigates.
-- Appending only extends the data range. Replace the buffer with
-  [`setDataF()`][set-data-f] to let the range shrink.
+- Appending only extends the data range. To let it shrink, set the curve's
+  `capacity`, which drops the oldest data points, or replace the buffer with
+  [`setDataF()`][set-data-f].
 - `replaceData(index, …)` changes one data point, such as a live sample that
   is still being updated. The range can shrink only when that data point
   moves away from its edge.
