@@ -687,6 +687,10 @@ void PlotView::focusOutEvent(QFocusEvent* event)
 void PlotView::mouseDoubleClickEvent(QMouseEvent* event)
 {
     cancelRectangleSelection();
+    if (event->button() == Qt::LeftButton) {
+        // The second press started a drag, whose next move would pan and pause the scrolling that this event resumes.
+        dragMode_ = DragMode::Idle;
+    }
     mouseDoubleClickEvent_.reset(*event);
     emit mouseDoubleClicked(&mouseDoubleClickEvent_);
     if (mouseDoubleClickEvent_.isAccepted()) {

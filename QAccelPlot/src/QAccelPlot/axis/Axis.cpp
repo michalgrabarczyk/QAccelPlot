@@ -892,6 +892,8 @@ void Axis::mouseDoubleClickEvent(QMouseEvent* event)
         QQuickPaintedItem::mouseDoubleClickEvent(event);
         return;
     }
+    // The second press started a drag, whose next move would pan and pause the scrolling that this event resumes.
+    isDragging_ = false;
     doubleClickEvent_.reset(*event);
     emit doubleClicked(&doubleClickEvent_);
     auto* plot = attachedPlot();

@@ -12,6 +12,7 @@
 #include <QMouseEvent>
 #include <QQmlComponent>
 #include <QQmlEngine>
+#include <QQuickWindow>
 #include <QSignalSpy>
 #include <QWheelEvent>
 #include <QtTest/QtTest>
@@ -203,6 +204,8 @@ private slots:
     void scrollingWaitsForTheRectangleSelection();
     void doubleClickResumesWithTheConfiguredSpan_data();
     void doubleClickResumesWithTheConfiguredSpan();
+    void movingBeforeTheReleaseOfADoubleClickKeepsScrolling_data();
+    void movingBeforeTheReleaseOfADoubleClickKeepsScrolling();
     void doubleClickNeedsRescaleInteraction();
     void unsetSpanIsNeverPausedByGestures();
     void winsOverAutoRescaleWithOneWarning();
@@ -609,6 +612,50 @@ void AxisAutoScrollTest::doubleClickResumesWithTheConfiguredSpan()
     resume();
     rig.showData(0.0, 60.0);
     COMPARE_VIEWPORT(rig.xAxis, 40.0, 60.0);
+}
+
+void AxisAutoScrollTest::movingBeforeTheReleaseOfADoubleClickKeepsScrolling_data()
+{
+    QTest::addColumn<bool>("onAxis");
+    QTest::newRow("plot area") << false;
+    QTest::newRow("axis") << true;
+}
+
+// Sends the events Qt delivers to the window: the second press comes before the double-click.
+void AxisAutoScrollTest::movingBeforeTheReleaseOfADoubleClickKeepsScrolling()
+{
+    QFETCH(const bool, onAxis);
+    auto window = QQuickWindow{};
+    auto rig = Rig{};
+    window.resize(440, 240);
+    rig.plot.setParentItem(window.contentItem());
+    rig.xAxis->autoScroll()->setSpan(20.0);
+    rig.showData(0.0, 50.0);
+    rig.xAxis->autoScroll()->setPaused(true);
+    const auto start = onAxis ? rig.overXAxis() : rig.inPlot(0.5, 0.5);
+    const auto send = [&window](const QEvent::Type type, const QPointF& pos) {
+        const auto button = type == QEvent::MouseMove ? Qt::NoButton : Qt::LeftButton;
+        const auto buttons = type == QEvent::MouseButtonRelease ? Qt::NoButton : Qt::LeftButton;
+        auto event = QMouseEvent{type, pos, pos, button, buttons, Qt::NoModifier};
+        QCoreApplication::sendEvent(&window, &event);
+    };
+
+    send(QEvent::MouseButtonPress, start);
+    send(QEvent::MouseButtonRelease, start);
+    send(QEvent::MouseButtonPress, start);
+    send(QEvent::MouseButtonDblClick, start);
+    QVERIFY(!rig.xAxis->autoScroll()->paused());
+    send(QEvent::MouseMove, start + QPointF{1.0, 0.0});
+    send(QEvent::MouseButtonRelease, start + QPointF{1.0, 0.0});
+    QVERIFY(!rig.xAxis->autoScroll()->paused());
+    COMPARE_VIEWPORT(rig.xAxis, 30.0, 50.0);
+
+    // The next press starts a pan again.
+    send(QEvent::MouseButtonPress, start);
+    send(QEvent::MouseMove, start + QPointF{20.0, 0.0});
+    send(QEvent::MouseButtonRelease, start + QPointF{20.0, 0.0});
+    QVERIFY(rig.xAxis->autoScroll()->paused());
+    QVERIFY(rig.xAxis->viewportMax() < 50.0);
 }
 
 void AxisAutoScrollTest::doubleClickNeedsRescaleInteraction()
