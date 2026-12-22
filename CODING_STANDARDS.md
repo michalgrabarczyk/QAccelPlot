@@ -34,6 +34,8 @@ the commands that run them.
   the order the `.hpp` declares them. Include library headers with the
   `QAccelPlot/` prefix: `"QAccelPlot/series/LineCurve.hpp"` inside `QAccelPlot/`,
   `<QAccelPlot/series/LineCurve.hpp>` in examples.
+- Define the member functions of a class template in its header, below the class
+  definition and in declaration order, not in the class body.
 - Put library-only helpers in `QAccelPlot::Internal`. A helper used by one
   folder lives in that folder's `internal/`; a helper shared across folders
   lives in the top-level `src/QAccelPlot/internal/`.
