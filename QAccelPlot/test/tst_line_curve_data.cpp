@@ -983,7 +983,8 @@ void LineCurveDataTest::postedBatchesAreAppendedInOrder()
 void LineCurveDataTest::hitTestFollowsAppendedBatches()
 {
     // Longer than several hit-test chunks. The curve is flat at 0.5 except for a peak at the end of each batch.
-    constexpr auto kCount = 3000;
+    // Static, because MSVC 2019 can't use other constants in a lambda that doesn't capture them.
+    static constexpr auto kCount = 3000;
     const auto batch = [](const int first, const int last) {
         auto data = std::vector<float>{};
         for (auto i = first; i < last; ++i) {

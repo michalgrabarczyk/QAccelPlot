@@ -144,6 +144,8 @@ std::vector<float> toFloats(const std::vector<double>& data)
 // Largest difference of a color channel between two curves whose doubles are uploaded relative to different
 // origins, and so are rounded differently.
 constexpr auto kOriginTolerance = 2;
+// Dashes end without antialiasing, so there the same rounding switches single pixels on or off.
+constexpr auto kDashEndPixels = 8;
 
 int differingPixels(const QImage& left, const QImage& right, const int tolerance = 0)
 {
@@ -378,6 +380,8 @@ void LineCurveAppendTest::fullCurveLooksLikeReplacedCurve()
     QVERIFY(streamed.show());
     QVERIFY(replaced.show());
     streamed.curve().setCapacity(kCapacity);
+    const auto dashed = qobject_cast<DashLine*>(streamed.curve().lineStyle()) != nullptr;
+    const auto allowedPixels = doubles && dashed ? kDashEndPixels : 0;
 
     // Before the curve is full, when it is exactly full, and after wrapping several times. The last batch
     // is larger than the capacity.
@@ -420,7 +424,8 @@ void LineCurveAppendTest::fullCurveLooksLikeReplacedCurve()
             const auto expected = replaced.render();
             // The other views may show nothing but a gap.
             QVERIFY(first != oldest || drawnPixels(expected) > 50);
-            QCOMPARE(differingPixels(actual, expected, doubles ? kOriginTolerance : 0), 0);
+            const auto differing = differingPixels(actual, expected, doubles ? kOriginTolerance : 0);
+            QVERIFY2(differing <= allowedPixels, qPrintable(QString::number(differing)));
         }
     }
 }
