@@ -24,7 +24,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `appendColumns()`; `capacity` drops the oldest, and `cellSpan` sets the size
   of a cell.
 - `LineCurve::setInputQueue()` reads data points from a `LockFreeQueue`, which a
-  producer thread fills without waiting or allocating.
+  producer thread fills without waiting or allocating. Shown in the Lock-Free
+  Queue example.
 - `Axis.autoScroll.span` keeps a fixed span of the newest data in view.
   Panning pauses it (`autoScroll.paused`); a double-click resumes it.
 - `Axis.limits.minSpan` stops zooming in at a smallest span in data units,

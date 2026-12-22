@@ -208,6 +208,14 @@ Each executable is named after its example, for example
     New data points appended every frame to a `LineCurve` with a `capacity`, on a scrolling time
     axis. Recipe: [Real-time scrolling data](cookbook/realtime.md).
 
+-   ![Lock-Free Queue](assets/examples/lock_free_queue.webp)
+
+    **[Lock-Free Queue](https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/data/lock_free_queue)**
+
+    A device callback on its own thread feeds a `LineCurve` through a `LockFreeQueue`, with a count
+    of the samples a full queue refuses. Recipe:
+    [Read from a lock-free queue](cookbook/realtime.md#read-from-a-lock-free-queue).
+
 -   ![Missing Data](assets/examples/missing_data.webp)
 
     **[Missing Data](https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/data/missing_data)**
