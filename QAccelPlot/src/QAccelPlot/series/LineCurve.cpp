@@ -6,6 +6,7 @@
 #include "QAccelPlot/MathUtils.hpp"
 #include "QAccelPlot/QAccelPlotLogging.hpp"
 #include "QAccelPlot/axis/Axis.hpp"
+#include "QAccelPlot/data/LockFreeQueue.hpp"
 #include "QAccelPlot/effects/FadeTrail.hpp"
 #include "QAccelPlot/effects/Glow.hpp"
 #include "QAccelPlot/effects/GradientFill.hpp"
@@ -17,6 +18,7 @@
 #include "QAccelPlot/legend/LegendEntry.hpp"
 #include "QAccelPlot/materials/internal/DataTextureLayout.hpp"
 #include "QAccelPlot/series/LineCurveGapFilter.hpp"
+#include "QAccelPlot/series/internal/InputQueueReader.hpp"
 #include "QAccelPlot/series/internal/SeriesEffectList.hpp"
 #include "QAccelPlot/series/internal/SeriesSupport.hpp"
 #include "QAccelPlot/series/internal/StepPath.hpp"
@@ -43,6 +45,8 @@ namespace {
 // Fallback data-range bounds used when no axis is attached to resolve gradient normalization.
 constexpr auto kFallbackDataMin = qreal{0.0};
 constexpr auto kFallbackDataMax = qreal{1.0};
+// Values of one data point in an input queue: X and Y.
+constexpr auto kCoordinatesPerPoint = 2;
 // Smallest number of points a growing curve makes room for on the GPU.
 constexpr auto kMinReservedPoints = 256;
 
@@ -118,6 +122,7 @@ LineCurve::LineCurve(QQuickItem* parent)
     : PlotSeries(DataPointStore::Layout{{DataPointStore::Dimension::X, DataPointStore::Dimension::Y}, DataPointStore::RangeRule::EachCoordinate, 0},
           DataPointWording{"data point", "points", "doubles", "floats"}, parent)
     , hoverRadius_(Internal::kDefaultHoverRadius)
+    , inputQueueReader_(new Internal::InputQueueReader(this))
     , transition_(std::make_unique<TransitionRunner>(this))
 {
     setFlag(ItemHasContents, true);
@@ -372,6 +377,21 @@ void LineCurve::postAppendDataF(std::vector<float>&& data, const int count)
     QMetaObject::invokeMethod(this, [this, batch = std::move(data), count] { appendDataF(batch, count); }, Qt::QueuedConnection);
 }
 
+void LineCurve::setInputQueue(std::shared_ptr<LockFreeQueue<double>> queue)
+{
+    readInputQueue(std::move(queue));
+}
+
+void LineCurve::setInputQueue(std::shared_ptr<LockFreeQueue<float>> queue)
+{
+    readInputQueue(std::move(queue));
+}
+
+void LineCurve::setInputQueue(std::nullptr_t)
+{
+    inputQueueReader_->setDrain({});
+}
+
 void LineCurve::replaceData(const int index, const qreal x, const qreal y)
 {
     if (!validateDataPointIndex(index)) {
@@ -449,6 +469,11 @@ Internal::InspectionSource LineCurve::inspectionSource() const
 bool LineCurve::inspectionAvailable() const
 {
     return !transition_->pending();
+}
+
+void LineCurve::updatePolish()
+{
+    inputQueueReader_->read();
 }
 
 QSGNode* LineCurve::updatePaintNode(QSGNode* oldNode, [[maybe_unused]] UpdatePaintNodeData* updatePaintNodeData)
@@ -783,6 +808,33 @@ Internal::ItemFade LineCurve::renderedFade() const
         group = Internal::compactedFadeGroup(group, dataPoints().renderedCount(group.first), kept);
     }
     return fade;
+}
+
+template <typename T> void LineCurve::readInputQueue(std::shared_ptr<LockFreeQueue<T>> queue)
+{
+    if (!queue) {
+        setInputQueue(nullptr);
+        return;
+    }
+    if (queue->valuesPerItem() != kCoordinatesPerPoint) {
+        qCWarning(lcQAccelPlot).nospace() << "LineCurve input queue needs " << kCoordinatesPerPoint << " values per item, got " << queue->valuesPerItem();
+        return;
+    }
+    // The buffer is kept for the next read.
+    inputQueueReader_->setDrain([this, queue = std::move(queue), batch = std::vector<T>{}]() mutable {
+        const auto count = queue->count();
+        if (count == 0) {
+            return false;
+        }
+        batch.resize(static_cast<std::size_t>(count) * static_cast<std::size_t>(kCoordinatesPerPoint));
+        queue->tryPop(batch.data(), count);
+        if constexpr (std::is_same_v<T, float>) {
+            appendDataF(batch, count);
+        } else {
+            appendData(batch, count);
+        }
+        return true;
+    });
 }
 
 void LineCurve::applyNewData(std::vector<float>&& newData, const int newPointCount)

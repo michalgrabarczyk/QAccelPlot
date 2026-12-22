@@ -72,6 +72,8 @@ See [Data inspection](cookbook/data-inspection.md) for usage and readiness.
   buffers from a worker thread.
 - `appendData()`, `appendDataF()`, and the thread-safe `postAppendData()` and
   `postAppendDataF()` — new data points only; `capacity` bounds how many are kept.
+- [`LockFreeQueue`](api/classQAccelPlot_1_1LockFreeQueue.md) — data points from a
+  thread that must not wait or allocate, read by the curve after `setInputQueue()`.
 - `PlotSeries::DataBounds` — passed with the data when its data ranges are already known.
 - `NaN` marks a missing data point; `gaps.nanMode` breaks or connects the curve.
   See [Invalid data points and gaps](concepts.md#invalid-data-points-and-gaps).

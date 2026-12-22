@@ -20,7 +20,7 @@ frame.
 - **Data paths** — QML points, double vectors, moved `float` buffers, and
   worker-thread `postDataF()` and `postData()`
 - **Streaming** — batch appends that upload only new data points, a bounded
-  history, and scrolling axes
+  history, lock-free input, and scrolling axes
 - **Interaction** — pan, cursor-centered, per-axis, and rectangle zoom, rescale,
   hover hit testing, and plot mouse events for custom tools
 - **Inspection** — crosshair, tooltip, nearest-data-point queries, and region

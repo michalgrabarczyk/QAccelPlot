@@ -21,7 +21,7 @@ frame.
 - **Data paths** — QML points, double vectors, moved `float` buffers, and
   worker-thread `postDataF()` and `postData()`
 - **Streaming** — batch appends that upload only new data points, a bounded
-  history, and scrolling axes
+  history, lock-free input, and scrolling axes
 - **Interaction** — pan, cursor-centered, per-axis, and rectangle zoom, rescale,
   hover hit testing, and plot mouse events for custom tools
 - **Inspection** — crosshair, tooltip, nearest-data-point queries, and region
@@ -585,8 +585,9 @@ data points, not to the whole curve:
 - A curve without a limit reserves room on the GPU and doubles it when it runs
   out. Only that append uploads all data points.
 
-It doesn't matter whether batches come from `appendData()` or `postAppendData()`.
-The other series with `appendData()` upload all their data after each call.
+It doesn't matter whether batches come from `appendData()`, `postAppendData()`, or
+an input queue. The other series with `appendData()` upload all their data after
+each call.
 
 Some features of a `LineCurve` still cost CPU time for every data point of the
 curve on each append ([#362](https://github.com/michalgrabarczyk/QAccelPlot/issues/362)):
@@ -664,7 +665,8 @@ Generate data on a worker thread and hand off only completed buffers, using
 [`postDataF()`][post-data-f], [`postData()`][post-data], or a queued call. Never write to a `QQuickItem` from
 the worker. If producers are faster than the display, keep at most one pending
 replacement. Appended batches must all arrive, so post them with
-[`postAppendData()`][post-append-data]. See
+[`postAppendData()`][post-append-data] or push the data points into a
+[`LockFreeQueue`](https://michalgrabarczyk.github.io/QAccelPlot/api/classQAccelPlot_1_1LockFreeQueue/). See
 [Background data production](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/background-data/).
 
 ## Optional rendering costs
@@ -917,8 +919,8 @@ No. Access QML objects and properties, including `setDataF()`, on the UI
 thread. Produce data on any thread and hand it off through
 [`postDataF()`](https://michalgrabarczyk.github.io/QAccelPlot/api/classQAccelPlot_1_1LineCurve/#function-postdataf),
 [`postData()`](https://michalgrabarczyk.github.io/QAccelPlot/api/classQAccelPlot_1_1LineCurve/#function-postdata),
-[`postAppendData()`](https://michalgrabarczyk.github.io/QAccelPlot/api/classQAccelPlot_1_1LineCurve/#function-postappenddata), or
-a queued call.
+[`postAppendData()`](https://michalgrabarczyk.github.io/QAccelPlot/api/classQAccelPlot_1_1LineCurve/#function-postappenddata), a
+[`LockFreeQueue`](https://michalgrabarczyk.github.io/QAccelPlot/api/classQAccelPlot_1_1LockFreeQueue/), or a queued call.
 See [Background data production](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/background-data/).
 
 ## Which Qt versions are supported?
@@ -1051,7 +1053,7 @@ Each recipe links to a complete runnable example.
 | Use case | Covers |
 | --- | --- |
 | [Basic static plot](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/basic-plot/) | Axes, several curves, markers, and a legend |
-| [Real-time scrolling data](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/realtime/) | Appending new data points, a bounded history, a scrolling axis, and dropouts as gaps |
+| [Real-time scrolling data](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/realtime/) | Appending new data points, a bounded history, a scrolling axis, lock-free input, and dropouts as gaps |
 | [Axis formats](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/axis-formats/) | Date/time, categories, logarithmic scales, and custom labels |
 | [Axis labels](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/axis-labels/) | Label alignment, rotation, padding, and custom label items |
 | [Multiple axes](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/multiple-axes/) | Secondary scales and signals with different domains |
@@ -1207,6 +1209,7 @@ call per data point. The thread that has the data decides which function to use:
 | --- | --- |
 | On the UI thread | [`appendData()`][append-data] |
 | On a worker thread, in batches | [`postAppendData()`][post-append-data], which moves the buffer to the UI thread |
+| On a thread that must not wait or allocate, such as a driver or audio callback | A [`LockFreeQueue`](#read-from-a-lock-free-queue) |
 
 [`appendDataF()`][append-data-f] and [`postAppendDataF()`][post-append-data-f] take
 floats, which use less memory. Keep doubles for timestamps with a large offset,
@@ -1215,6 +1218,28 @@ such as Unix-epoch times.
 To append once per frame, connect to `QQuickWindow::afterAnimating`, as the
 example does. See [Append to a curve](https://michalgrabarczyk.github.io/QAccelPlot/performance/#append-to-a-curve) for
 the cost.
+
+## Read from a lock-free queue
+
+Create a [`LockFreeQueue`][lock-free-queue] with two values per item, X and Y, and
+share it with the curve:
+
+```cpp
+auto queue = std::make_shared<QAccelPlot::LockFreeQueue<double>>(65536, 2);
+curve->setInputQueue(queue);
+
+// On the producer thread, with interleaved XY values:
+const auto accepted = queue->tryPush(values, count);
+```
+
+- `tryPush()` never waits, locks, or allocates. Only one thread may push.
+- The curve takes all waiting data points once per frame. While none arrive, it
+  checks the queue on a timer and doesn't repaint.
+- A full queue refuses new data points: `tryPush()` returns how many it accepted,
+  and `refusedCount()` counts the others. Choose a size that covers the longest
+  time the UI thread may be busy. The curve connects across the lost data points.
+- A `LockFreeQueue<float>` uses less memory, but its X values hold only 2^24
+  evenly spaced steps from zero, about 6 minutes at 48 kHz.
 
 ## Scroll and pause
 
@@ -1299,6 +1324,7 @@ Complete sources:
 [append-data-f]: ../api/classQAccelPlot_1_1LineCurve.md#function-appenddataf
 [post-append-data]: ../api/classQAccelPlot_1_1LineCurve.md#function-postappenddata
 [post-append-data-f]: ../api/classQAccelPlot_1_1LineCurve.md#function-postappenddataf
+[lock-free-queue]: ../api/classQAccelPlot_1_1LockFreeQueue.md
 [auto-scroll-class]: ../api/classQAccelPlot_1_1AxisAutoScroll.md
 [auto-rescale]: ../api/classQAccelPlot_1_1Axis.md#property-autorescale-12
 [append-data]: ../api/classQAccelPlot_1_1LineCurve.md#function-appenddata-12
@@ -4398,8 +4424,9 @@ For a double buffer, [`postData()`][post-data] runs `setData()` instead.
 
 When the worker produces only new data points,
 [`postAppendDataF()`][post-append-data-f] or [`postAppendData()`][post-append-data]
-adds a batch to the curve instead of replacing its data; see
-[Real-time scrolling data](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/realtime/#append-new-data-points).
+adds a batch to the curve instead of replacing its data. A thread that must not
+wait or allocate pushes data points into a `LockFreeQueue`; see
+[Real-time scrolling data](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/realtime/#read-from-a-lock-free-queue).
 
 ## One-batch handoff
 
@@ -4585,6 +4612,8 @@ See [Data inspection](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/dat
   buffers from a worker thread.
 - `appendData()`, `appendDataF()`, and the thread-safe `postAppendData()` and
   `postAppendDataF()` — new data points only; `capacity` bounds how many are kept.
+- [`LockFreeQueue`](https://michalgrabarczyk.github.io/QAccelPlot/api/classQAccelPlot_1_1LockFreeQueue/) — data points from a
+  thread that must not wait or allocate, read by the curve after `setInputQueue()`.
 - `PlotSeries::DataBounds` — passed with the data when its data ranges are already known.
 - `NaN` marks a missing data point; `gaps.nanMode` breaks or connects the curve.
   See [Invalid data points and gaps](https://michalgrabarczyk.github.io/QAccelPlot/concepts/#invalid-data-points-and-gaps).

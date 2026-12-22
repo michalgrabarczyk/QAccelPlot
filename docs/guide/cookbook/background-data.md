@@ -1,5 +1,5 @@
 ---
-description: "Produce QAccelPlot data on a background thread and safely hand off buffers to the UI thread using postDataF, postAppendData, and one-batch patterns."
+description: "Produce QAccelPlot data on a background thread and safely hand off buffers to the UI thread using postDataF, postAppendData, a lock-free queue, and one-batch patterns."
 ---
 
 <!--
@@ -33,8 +33,9 @@ For a double buffer, [`postData()`][post-data] runs `setData()` instead.
 
 When the worker produces only new data points,
 [`postAppendDataF()`][post-append-data-f] or [`postAppendData()`][post-append-data]
-adds a batch to the curve instead of replacing its data; see
-[Real-time scrolling data](realtime.md#append-new-data-points).
+adds a batch to the curve instead of replacing its data. A thread that must not
+wait or allocate pushes data points into a `LockFreeQueue`; see
+[Real-time scrolling data](realtime.md#read-from-a-lock-free-queue).
 
 ## One-batch handoff
 

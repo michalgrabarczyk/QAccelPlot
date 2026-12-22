@@ -54,8 +54,9 @@ data points, not to the whole curve:
 - A curve without a limit reserves room on the GPU and doubles it when it runs
   out. Only that append uploads all data points.
 
-It doesn't matter whether batches come from `appendData()` or `postAppendData()`.
-The other series with `appendData()` upload all their data after each call.
+It doesn't matter whether batches come from `appendData()`, `postAppendData()`, or
+an input queue. The other series with `appendData()` upload all their data after
+each call.
 
 Some features of a `LineCurve` still cost CPU time for every data point of the
 curve on each append ([#362](https://github.com/michalgrabarczyk/QAccelPlot/issues/362)):
@@ -133,7 +134,8 @@ Generate data on a worker thread and hand off only completed buffers, using
 [`postDataF()`][post-data-f], [`postData()`][post-data], or a queued call. Never write to a `QQuickItem` from
 the worker. If producers are faster than the display, keep at most one pending
 replacement. Appended batches must all arrive, so post them with
-[`postAppendData()`][post-append-data]. See
+[`postAppendData()`][post-append-data] or push the data points into a
+[`LockFreeQueue`](api/classQAccelPlot_1_1LockFreeQueue.md). See
 [Background data production](cookbook/background-data.md).
 
 ## Optional rendering costs

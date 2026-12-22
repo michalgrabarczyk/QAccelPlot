@@ -22,11 +22,18 @@
 #include <QQmlListProperty>
 #include <QQuickItem>
 
+#include <cstddef>
 #include <memory>
 #include <optional>
 #include <vector>
 
 namespace QAccelPlot {
+
+namespace Internal {
+class InputQueueReader;
+}
+
+template <typename T> class LockFreeQueue;
 
 /// \brief A hardware-accelerated QML item that renders a 2D line curve with optional markers, dashing, and gradient effects.
 ///
@@ -182,6 +189,17 @@ public:
     void postAppendData(std::vector<double>&& data, int count);
     /// \brief Queues a moved float buffer for \c appendDataF() on the curve's thread. Thread-safe.
     void postAppendDataF(std::vector<float>&& data, int count);
+    /// \brief Appends the data points that a producer thread pushes into \a queue, like \c appendData().
+    ///
+    /// Each item is one data point, so the queue must have two values per item, X and Y; another number logs a
+    /// warning and changes nothing. The curve shares ownership of the queue and is its only consumer. It takes all
+    /// waiting data points once per frame while data arrives. While none arrives, or the curve isn't drawn, it checks
+    /// the queue on a timer. Replaces the previous queue, whose unread data points stay in it.
+    void setInputQueue(std::shared_ptr<LockFreeQueue<double>> queue);
+    /// \brief Appends the data points that a producer thread pushes into \a queue, like \c appendDataF().
+    void setInputQueue(std::shared_ptr<LockFreeQueue<float>> queue);
+    /// \brief Stops reading the input queue and releases it.
+    void setInputQueue(std::nullptr_t);
     /// \brief Replaces data point \a index with (\a x, \a y). Triggers a redraw.
     ///
     /// An \a index out of range logs a warning and changes nothing.
@@ -203,6 +221,7 @@ protected:
     /// \cond INTERNAL
     Internal::InspectionSource inspectionSource() const override;
     bool inspectionAvailable() const override;
+    void updatePolish() override;
     QSGNode* updatePaintNode(QSGNode* oldNode, UpdatePaintNodeData* updatePaintNodeData) override;
     void hoverEnterEvent(QHoverEvent* event) override;
     void hoverLeaveEvent(QHoverEvent* event) override;
@@ -256,6 +275,8 @@ private:
     // invalid points in NanGapMode::Connect.
     Internal::ItemFade renderedFade() const;
 
+    template <typename T> void readInputQueue(std::shared_ptr<LockFreeQueue<T>> queue);
+
     void applyNewData(std::vector<float>&& newData, int newPointCount);
     void applyNewData(std::vector<double>&& newData, int newPointCount);
     // Replaces the points with float data copied from \a xyInterleaved, without a transition.
@@ -293,6 +314,7 @@ private:
     qreal lineWidth_{1.0};
     QColor hoverColor_;
     qreal hoverRadius_;
+    Internal::InputQueueReader* inputQueueReader_;
     // While its run is pending, the frames are the store's drawn points; the stored points are its target.
     std::unique_ptr<TransitionRunner> transition_;
     // The previous transition frame, reused for the next one.

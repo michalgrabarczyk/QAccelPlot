@@ -14,7 +14,7 @@ Each recipe links to a complete runnable example.
 | Use case | Covers |
 | --- | --- |
 | [Basic static plot](basic-plot.md) | Axes, several curves, markers, and a legend |
-| [Real-time scrolling data](realtime.md) | Appending new data points, a bounded history, a scrolling axis, and dropouts as gaps |
+| [Real-time scrolling data](realtime.md) | Appending new data points, a bounded history, a scrolling axis, lock-free input, and dropouts as gaps |
 | [Axis formats](axis-formats.md) | Date/time, categories, logarithmic scales, and custom labels |
 | [Axis labels](axis-labels.md) | Label alignment, rotation, padding, and custom label items |
 | [Multiple axes](multiple-axes.md) | Secondary scales and signals with different domains |
