@@ -205,8 +205,8 @@ Each executable is named after its example, for example
 
     **[Realtime](https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/data/realtime)**
 
-    Scrolling vibration signal in a 20-second window, updated every frame. Recipe:
-    [Real-time scrolling data](cookbook/realtime.md).
+    New data points appended every frame to a `LineCurve` with a `capacity`, on a scrolling time
+    axis. Recipe: [Real-time scrolling data](cookbook/realtime.md).
 
 -   ![Missing Data](assets/examples/missing_data.webp)
 
