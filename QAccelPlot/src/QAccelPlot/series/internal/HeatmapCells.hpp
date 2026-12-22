@@ -35,7 +35,8 @@ public:
     ///
     /// The number of values must be a multiple of \a count, and match the other dimension of the grid unless
     /// the grid is empty. An empty grid takes the precision of \a values; stored doubles stay doubles.
-    template <typename T> void append(const std::vector<T>& values, int count, Qt::Orientation direction, int capacity);
+    /// Returns how many of the previous rows or columns were dropped.
+    template <typename T> int append(const std::vector<T>& values, int count, Qt::Orientation direction, int capacity);
     /// \brief Removes the \a count oldest rows or columns along \a direction.
     void dropOldest(int count, Qt::Orientation direction);
 

@@ -56,8 +56,11 @@ class PlotView;
 /// Other tools on the same button and modifiers, such as a \c SelectionTool on Shift, compete for the gestures.
 ///
 /// The selection survives value updates that keep \c columns and \c rows, and changes of the grid
-/// edges and spacing. A change of the shape, \c HeatmapSeries::clearData(), a change of \c series,
-/// and the destruction of the series clear it. While any cell is selected, the series mixes
+/// edges and spacing. While the series appends rows or columns, a selected cell stays selected under its
+/// new row and column until it is dropped, and a drag keeps the cell it started on; dropping that cell
+/// cancels the drag. Appended cells are not selected. Values or \c columns that change the shape,
+/// \c HeatmapSeries::clearData(), a change of \c series, and the destruction of the series clear the
+/// selection. While any cell is selected, the series mixes
 /// \c fillColor over the selected cells and \c unselectedFillColor over the others, and draws
 /// \c border on the boundary of the selected region, inside the selected cells.
 ///
@@ -166,7 +169,7 @@ public:
 signals:
     /// \brief Emitted when the series property changes.
     void seriesChanged();
-    /// \brief Emitted once per call or change of the series that changes the selected cells.
+    /// \brief Emitted once per call or change of the series that changes the selected cells or their rows and columns.
     void selectionChanged();
     /// \brief Emitted when the enabled property changes.
     void enabledChanged();
@@ -184,6 +187,8 @@ signals:
     void unselectedFillColorChanged();
 
 private:
+    friend class HeatmapSeries;
+
     // A gesture between press and release.
     enum class Gesture { None, Click, Toggle, Drag };
     using Cell = std::pair<int, int>;
@@ -198,8 +203,15 @@ private:
     // Passes the selection to the series and emits selectionChanged().
     void finishChange();
     void detachSeries();
-    // Clears the selection, as cell indexes are meaningless in another shape.
-    void onShapeChanged();
+    // The series calls followCells() or discardCells() right after its cells changed, before it emits any signal,
+    // and emitPendingChanges() after its last one.
+    //
+    // Moves the selection and a drag along with the cells of a grid that had previousRows by previousColumns cells,
+    // of which firstKept is now cell (0, 0). Other new cells are unselected.
+    void followCells(const Cell& firstKept, int previousRows, int previousColumns);
+    // Clears the selection and ends a gesture, as cell indexes are meaningless in another shape.
+    void discardCells();
+    void emitPendingChanges();
     // Passes the style to the series.
     void updateSeriesStyle();
     // Passes the mask the series draws: the drag preview while selecting, otherwise the selection.
@@ -212,6 +224,10 @@ private:
     void click(PlotMouseEvent* event);
     // Updates the drag preview to the block between the pressed cell and the cell at the event.
     void dragTo(PlotMouseEvent* event);
+    // Rebuilds the drag preview from the pressed and the current cell and passes it to the series.
+    void updatePreview();
+    // Ends a gesture without passing it to the series. Returns whether it was a drag.
+    bool endGesture();
     // Ends a gesture without changing the selection.
     void cancelGesture();
     // Returns the cell at the plot-local position of \a event; with \a clampToGrid the nearest one outside the grid.
@@ -236,6 +252,9 @@ private:
     Cell dragCell_;
     bool dragAdds_{false};
     std::vector<std::uint8_t> preview_;
+    // Signals due once the series has emitted its own.
+    bool selectionChangePending_{false};
+    bool selectingChangePending_{false};
 };
 
 } // namespace QAccelPlot

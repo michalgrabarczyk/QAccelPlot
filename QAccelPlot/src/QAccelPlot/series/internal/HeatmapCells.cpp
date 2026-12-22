@@ -52,7 +52,7 @@ void HeatmapCells::setColumns(const int columns)
     splitIntoRows(columns);
 }
 
-template <typename T> void HeatmapCells::append(const std::vector<T>& values, const int count, const Qt::Orientation direction, const int capacity)
+template <typename T> int HeatmapCells::append(const std::vector<T>& values, const int count, const Qt::Orientation direction, const int capacity)
 {
     if (stripCount_ == 0 || stripSize_ == 0) {
         values_.assign(std::vector<T>{});
@@ -78,10 +78,11 @@ template <typename T> void HeatmapCells::append(const std::vector<T>& values, co
     if (values_.isDouble() != wasDouble) {
         ++revision_;
     }
+    return dropped;
 }
 
-template void HeatmapCells::append(const std::vector<float>& values, int count, Qt::Orientation direction, int capacity);
-template void HeatmapCells::append(const std::vector<double>& values, int count, Qt::Orientation direction, int capacity);
+template int HeatmapCells::append(const std::vector<float>& values, int count, Qt::Orientation direction, int capacity);
+template int HeatmapCells::append(const std::vector<double>& values, int count, Qt::Orientation direction, int capacity);
 
 void HeatmapCells::dropOldest(const int count, const Qt::Orientation direction)
 {

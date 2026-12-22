@@ -9,6 +9,7 @@
 #include "QAccelPlot/axis/Axis.hpp"
 #include "QAccelPlot/effects/Colormap.hpp"
 #include "QAccelPlot/effects/ColormapExtremes.hpp"
+#include "QAccelPlot/inspection/HeatmapCellSelection.hpp"
 #include "QAccelPlot/series/HeatmapSeries.hpp"
 
 #include <QGuiApplication>
@@ -151,6 +152,20 @@ void setAtOnce(HeatmapSeries& heatmap, const HeatmapSeries& streamed, const Stre
     heatmap.setYMax(streamed.yMax());
 }
 
+// Returns the smallest rectangle holding all pixels of image that have exactly color.
+QRect colorBounds(const QImage& image, const QColor& color)
+{
+    auto bounds = QRect{};
+    for (auto y = 0; y < image.height(); ++y) {
+        for (auto x = 0; x < image.width(); ++x) {
+            if (image.pixelColor(x, y) == color) {
+                bounds |= QRect{x, y, 1, 1};
+            }
+        }
+    }
+    return bounds;
+}
+
 int colorCount(const QImage& image)
 {
     auto colors = QSet<QRgb>{};
@@ -183,6 +198,8 @@ private slots:
     void streamedGridLooksLikeOneSetAtOnce();
     void otherChangesBetweenAppendsKeepTheImage_data();
     void otherChangesBetweenAppendsKeepTheImage();
+    void selectionStaysOnItsCells_data();
+    void selectionStaysOnItsCells();
     void cellsStaySharpAtEpochTimestamps();
 };
 
@@ -282,6 +299,57 @@ void HeatmapAppendRenderingTest::otherChangesBetweenAppendsKeepTheImage()
     setAtOnce(heatmap, reference.heatmap(), stream, total - 5, total);
     QVERIFY(appendAndCompare(1, 6));
     QVERIFY(appendAndCompare(4, 7));
+}
+
+void HeatmapAppendRenderingTest::selectionStaysOnItsCells_data()
+{
+    addStreamRows();
+}
+
+// A cell selected after the ring wrapped is drawn at its new place after every append, until it is dropped.
+void HeatmapAppendRenderingTest::selectionStaysOnItsCells()
+{
+    constexpr auto kCapacity = 10;
+    constexpr auto kCellsEach = 20;
+    constexpr auto kPlace = 7;
+    constexpr auto kAcross = 300 / kCellsEach;
+    const auto selectedColor = QColor{Qt::red};
+    QFETCH(const bool, rows);
+    QFETCH(const bool, doubles);
+    const auto stream = Stream{rows, doubles, kCellsEach};
+    auto scene = HeatmapScene{};
+    auto selection = HeatmapCellSelection{};
+    selection.setFillColor(selectedColor);
+    selection.border()->setWidth(0.0);
+    selection.setSeries(&scene.heatmap());
+    scene.heatmap().setCapacity(kCapacity);
+    QVERIFY(scene.show());
+    auto total = 0;
+    for (const auto count : {8, 5}) {
+        append(scene.heatmap(), stream, total, count);
+        total += count;
+        (void)scene.render();
+    }
+
+    auto number = kCapacity - 1;
+    rows ? selection.select(number, kPlace) : selection.select(kPlace, number);
+    for (const auto count : {0, 1, 3, 1, 4, 1}) {
+        if (count > 0) {
+            append(scene.heatmap(), stream, total, count);
+            total += count;
+            number -= count;
+        }
+        scene.fitGrid();
+        // Row 0 is at the bottom.
+        constexpr auto kColumnWidth = kWidth / kCapacity;
+        constexpr auto kRowHeight = kHeight / kCapacity;
+        constexpr auto kPlaceHeight = kHeight / kCellsEach;
+        const auto expected = number < 0 ? QRect{}
+            : rows                       ? QRect{kPlace * kAcross, kHeight - (number + 1) * kRowHeight, kAcross, kRowHeight}
+                                         : QRect{number * kColumnWidth, kHeight - (kPlace + 1) * kPlaceHeight, kColumnWidth, kPlaceHeight};
+        QCOMPARE(colorBounds(scene.render(), selectedColor), expected);
+    }
+    QCOMPARE(selection.count(), 0);
 }
 
 // Columns of 1 ms at an epoch time in seconds, a million of them after the start.

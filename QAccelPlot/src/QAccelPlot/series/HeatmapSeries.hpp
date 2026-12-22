@@ -399,7 +399,12 @@ private:
     int applyCapacity();
     GridState gridState() const;
     /// \brief Brings everything that depends on the cells up to date and emits the changes since \a previous.
-    void finishCellChange(const GridState& previous);
+    ///
+    /// \a dropped is how many of the oldest rows or columns were dropped while the others kept their values, or
+    /// \c std::nullopt when the values were replaced or reshaped.
+    void finishCellChange(const GridState& previous, std::optional<int> dropped);
+    /// \brief Moves the cell selection along with the cells, or clears it when their shape changed; see \c finishCellChange().
+    void updateCellSelection(const GridState& previous, std::optional<int> dropped);
     /// \brief Brings everything that depends on the edges up to date and emits the changes since \a previous.
     void finishEdgeChange(const GridState& previous);
     void emitGridChanges(const GridState& previous);

@@ -58,6 +58,13 @@ private slots:
     void sameShapeDataAndEdgesKeepTheSelection();
     void postedSameShapeDataKeepsTheSelection();
     void shapeChangeClearsTheSelection();
+    void droppedRowsMoveTheSelection();
+    void droppedColumnsMoveTheSelection();
+    void appendedCellsAreUnselected();
+    void batchReplacingTheWholeGridClearsTheSelection();
+    void loweredCapacityMovesTheSelection();
+    void everySignalSeesAMatchingSelection();
+    void changingTheSelectionWhileTheGridChangesNotifiesOnce();
     void clearDataClearsTheSelection();
     void seriesChangeClearsTheSelection();
     void replacedSeriesKeepsOnlyApplicationConnections();
@@ -211,6 +218,148 @@ void HeatmapCellSelectionTest::shapeChangeClearsTheSelection()
     rig.heatmap.setValuesF(std::vector<float>(18, 1.0f), 6, 3);
     QCOMPARE(changes.count(), 5);
     QCOMPARE(rig.selection.count(), 0);
+}
+
+void HeatmapCellSelectionTest::droppedRowsMoveTheSelection()
+{
+    auto rig = SelectedHeatmap{};
+    rig.heatmap.setCapacity(3);
+    rig.selection.select(0, 1);
+    rig.selection.select(2, 3);
+    auto changes = QSignalSpy{&rig.selection, &HeatmapCellSelection::selectionChanged};
+
+    rig.heatmap.appendRowsF(std::vector<float>(4, 2.0f), 1);
+    QCOMPARE(selectedCells(rig.selection), (Cells{{1, 3}}));
+    QCOMPARE(rig.selection.count(), 1);
+    QCOMPARE(changes.count(), 1);
+    QVERIFY(rig.selection.isSelected(1, 3));
+
+    rig.heatmap.appendRowsF(std::vector<float>(4, 2.0f), 1);
+    QCOMPARE(selectedCells(rig.selection), (Cells{{0, 3}}));
+    rig.heatmap.appendRowsF(std::vector<float>(4, 2.0f), 1);
+    QCOMPARE(rig.selection.count(), 0);
+    QVERIFY(rig.selection.mask().empty());
+    QCOMPARE(changes.count(), 3);
+
+    rig.heatmap.appendRowsF(std::vector<float>(4, 2.0f), 1);
+    QCOMPARE(changes.count(), 3);
+}
+
+void HeatmapCellSelectionTest::droppedColumnsMoveTheSelection()
+{
+    auto rig = SelectedHeatmap{};
+    rig.heatmap.setCapacity(4);
+    rig.selection.select(0, 1);
+    rig.selection.select(1, 2);
+    rig.selection.select(2, 3);
+    auto changes = QSignalSpy{&rig.selection, &HeatmapCellSelection::selectionChanged};
+
+    rig.heatmap.appendColumnsF(std::vector<float>(6, 2.0f), 2);
+    QCOMPARE(selectedCells(rig.selection), (Cells{{1, 0}, {2, 1}}));
+    QCOMPARE(changes.count(), 1);
+    rig.heatmap.appendColumnsF(std::vector<float>(3, 2.0f), 1);
+    QCOMPARE(selectedCells(rig.selection), (Cells{{2, 0}}));
+    QCOMPARE(changes.count(), 2);
+}
+
+void HeatmapCellSelectionTest::appendedCellsAreUnselected()
+{
+    auto rig = SelectedHeatmap{};
+    rig.selection.select(1, 2);
+    rig.selection.select(2, 3);
+    auto changes = QSignalSpy{&rig.selection, &HeatmapCellSelection::selectionChanged};
+
+    rig.heatmap.appendRowsF(std::vector<float>(8, 2.0f), 2);
+    QCOMPARE(rig.selection.mask().size(), std::size_t{20});
+    QCOMPARE(selectedCells(rig.selection), (Cells{{1, 2}, {2, 3}}));
+    rig.heatmap.appendColumnsF(std::vector<float>(10, 2.0f), 2);
+    QCOMPARE(rig.selection.mask().size(), std::size_t{30});
+    QCOMPARE(selectedCells(rig.selection), (Cells{{1, 2}, {2, 3}}));
+    // No reported row or column changed.
+    QCOMPARE(changes.count(), 0);
+}
+
+void HeatmapCellSelectionTest::batchReplacingTheWholeGridClearsTheSelection()
+{
+    auto rig = SelectedHeatmap{};
+    rig.heatmap.setCapacity(3);
+    rig.selection.selectBlock(0, 0, 2, 3);
+    auto changes = QSignalSpy{&rig.selection, &HeatmapCellSelection::selectionChanged};
+
+    rig.heatmap.appendRowsF(std::vector<float>(20, 2.0f), 5);
+    QCOMPARE(rig.selection.count(), 0);
+    QCOMPARE(changes.count(), 1);
+}
+
+void HeatmapCellSelectionTest::loweredCapacityMovesTheSelection()
+{
+    auto rig = SelectedHeatmap{};
+    rig.heatmap.appendRowsF(std::vector<float>(4, 2.0f), 1);
+    rig.selection.select(0, 0);
+    rig.selection.select(3, 2);
+    auto changes = QSignalSpy{&rig.selection, &HeatmapCellSelection::selectionChanged};
+
+    rig.heatmap.setCapacity(2);
+    QCOMPARE(selectedCells(rig.selection), (Cells{{1, 2}}));
+    QCOMPARE(changes.count(), 1);
+}
+
+// An application connected before the selection was attached reads the selection from every signal of the heatmap.
+void HeatmapCellSelectionTest::everySignalSeesAMatchingSelection()
+{
+    auto heatmap = HeatmapSeries{};
+    auto selection = HeatmapCellSelection{};
+    heatmap.setValuesF(std::vector<float>(12, 1.0f), 4, 3);
+    auto seen = std::vector<Cells>{};
+    auto mismatches = 0;
+    const auto read = [&] {
+        const auto cellCount = static_cast<std::size_t>(heatmap.rows()) * static_cast<std::size_t>(heatmap.columns());
+        mismatches += selection.mask().empty() || selection.mask().size() == cellCount ? 0 : 1;
+        seen.push_back(selectedCells(selection));
+    };
+    for (const auto signal : {&HeatmapSeries::columnsChanged, &HeatmapSeries::rowsChanged, &HeatmapSeries::yMinChanged, &HeatmapSeries::yMaxChanged}) {
+        connect(&heatmap, signal, &selection, read);
+    }
+    connect(&heatmap, &HeatmapSeries::countChanged, &selection, read);
+    connect(&heatmap, &HeatmapSeries::dataRevisionChanged, &selection, read);
+    connect(&heatmap, &HeatmapSeries::valueRangeChanged, &selection, read);
+    connect(&selection, &HeatmapCellSelection::selectionChanged, &selection, read);
+    selection.setSeries(&heatmap);
+    selection.select(1, 2);
+    const auto expectOnly = [&](const Cells& expected) {
+        QCOMPARE(mismatches, 0);
+        QVERIFY(!seen.empty());
+        for (const auto& cells : seen) {
+            QCOMPARE(cells, expected);
+        }
+        seen.clear();
+    };
+
+    seen.clear();
+    heatmap.appendRowsF(std::vector<float>(4, 5.0f), 1);
+    expectOnly({{1, 2}});
+    heatmap.setCapacity(3);
+    expectOnly({{0, 2}});
+    // The capacity of 3 now limits the columns, so two of the four are dropped.
+    heatmap.appendColumnsF(std::vector<float>(3, 9.0f), 1);
+    expectOnly({{0, 0}});
+    selection.select(1, 2);
+    seen.clear();
+    heatmap.setValuesF(std::vector<float>(10, 3.0f), 2, 5);
+    expectOnly({});
+}
+
+void HeatmapCellSelectionTest::changingTheSelectionWhileTheGridChangesNotifiesOnce()
+{
+    auto rig = SelectedHeatmap{};
+    rig.heatmap.setCapacity(3);
+    rig.selection.selectBlock(0, 0, 2, 3);
+    connect(&rig.heatmap, &HeatmapSeries::yMinChanged, &rig.selection, &HeatmapCellSelection::clearSelection);
+    auto changes = QSignalSpy{&rig.selection, &HeatmapCellSelection::selectionChanged};
+
+    rig.heatmap.appendRowsF(std::vector<float>(4, 2.0f), 1);
+    QCOMPARE(rig.selection.count(), 0);
+    QCOMPARE(changes.count(), 1);
 }
 
 void HeatmapCellSelectionTest::clearDataClearsTheSelection()

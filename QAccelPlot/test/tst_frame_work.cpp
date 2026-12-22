@@ -10,6 +10,7 @@
 
 #include "QAccelPlot/PlotView.hpp"
 #include "QAccelPlot/axis/Axis.hpp"
+#include "QAccelPlot/inspection/HeatmapCellSelection.hpp"
 #include "QAccelPlot/materials/internal/DataTextureLayout.hpp"
 #include "QAccelPlot/materials/internal/DataTextureUpload.hpp"
 #include "QAccelPlot/materials/internal/DataTextureUploadTotals.hpp"
@@ -319,6 +320,13 @@ public:
         }
     }
 
+    // Attaches a cell selection to the first series, which must be a heatmap.
+    HeatmapCellSelection& attachSelection()
+    {
+        selection_.setSeries(qobject_cast<HeatmapSeries*>(series_.front()));
+        return selection_;
+    }
+
     int recordCount() const
     {
         return series_.front()->count();
@@ -343,6 +351,7 @@ private:
     std::unique_ptr<QObject> root_;
     PlotView* plot_{nullptr};
     std::vector<PlotSeries*> series_;
+    HeatmapCellSelection selection_;
     QString errors_;
 };
 
@@ -402,6 +411,7 @@ private slots:
     void fullHeatmapUploadsOnlyTheChangedRows_data();
     void fullHeatmapUploadsOnlyTheChangedRows();
     void growingHeatmapSeldomUploadsAllCells();
+    void onlyMovedSelectionsAreUploaded();
 
 private:
     enum class DataApi { Copied, Posted };
@@ -761,6 +771,40 @@ void FrameWorkTest::growingHeatmapSeldomUploadsAllCells()
     }
     // From 40 to 340 columns, the room doubles from 64 to 512.
     QCOMPARE(largeUploads, 3);
+}
+
+void FrameWorkTest::onlyMovedSelectionsAreUploaded()
+{
+    constexpr auto kCapacity = 40;
+    constexpr auto kCellsEach = 100;
+    auto scene = PlotScene{
+        {QStringLiteral("HeatmapSeries"), QStringLiteral("columns: %1; capacity: %2").arg(kHeatmapColumns).arg(kCapacity), Layout::Value}, 1, kSmallCount};
+    auto& selection = scene.attachSelection();
+    scene.show();
+    scene.clearData();
+    scene.appendCells(false, 10, kCellsEach, false);
+    scene.renderFrame();
+    (void)log_->take();
+    const auto uploadsOfAppend = [&](const int count) {
+        scene.appendCells(false, count, kCellsEach, false);
+        scene.renderFrame();
+        return log_->take().dataTextureUploads;
+    };
+
+    // Growing, filling up, and full.
+    QCOMPARE(uploadsOfAppend(1), 1);
+    QCOMPARE(uploadsOfAppend(kCapacity), 1);
+    QCOMPARE(uploadsOfAppend(1), 1);
+
+    // The mask follows the cells until the selected one is dropped.
+    selection.select(3, 1);
+    scene.renderFrame();
+    QCOMPARE(log_->take().dataTextureUploads, 1);
+    QCOMPARE(uploadsOfAppend(1), 2);
+    QCOMPARE(selection.count(), 1);
+    (void)uploadsOfAppend(1);
+    QCOMPARE(selection.count(), 0);
+    QCOMPARE(uploadsOfAppend(1), 1);
 }
 
 } // namespace QAccelPlot

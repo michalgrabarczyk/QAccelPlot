@@ -114,7 +114,7 @@ void HeatmapSeries::setColumns(const int columns)
     const auto previous = gridState();
     cells_.setColumns(clamped);
     applyCapacity();
-    finishCellChange(previous);
+    finishCellChange(previous, std::nullopt);
 }
 
 int HeatmapSeries::rows() const
@@ -220,9 +220,8 @@ void HeatmapSeries::setCapacity(const int capacity)
     }
     const auto previous = gridState();
     capacity_ = limit;
-    applyCapacity();
-    if (cellCount() != previous.count) {
-        finishCellChange(previous);
+    if (const auto dropped = applyCapacity(); dropped > 0) {
+        finishCellChange(previous, dropped);
     }
     emit capacityChanged();
 }
@@ -636,7 +635,7 @@ template <typename T> void HeatmapSeries::storeValues(std::vector<T>&& values, c
             discardDataBounds();
         }
     }
-    finishCellChange(previous);
+    finishCellChange(previous, std::nullopt);
 }
 
 template <typename T> void HeatmapSeries::appendCells(const std::vector<T>& values, const int count, const Qt::Orientation direction)
@@ -646,8 +645,8 @@ template <typename T> void HeatmapSeries::appendCells(const std::vector<T>& valu
     }
     const auto previous = gridState();
     startScrolling(direction);
-    cells_.append(values, count, direction, capacity_);
-    finishCellChange(previous);
+    const auto dropped = cells_.append(values, count, direction, capacity_);
+    finishCellChange(previous, dropped);
 }
 
 void HeatmapSeries::startScrolling(const Qt::Orientation direction)
@@ -695,10 +694,28 @@ HeatmapSeries::GridState HeatmapSeries::gridState() const
     return {cells_.columns(), cells_.rows(), cellCount(), resolvedEdges(), cellSpan_.value()};
 }
 
-void HeatmapSeries::finishCellChange(const GridState& previous)
+void HeatmapSeries::finishCellChange(const GridState& previous, const std::optional<int> dropped)
 {
+    // Before the first signal, so that every handler reads a selection that matches the grid.
+    updateCellSelection(previous, dropped);
     updateValueRange();
     finishEdgeChange(previous);
+    if (cellSelection_) {
+        cellSelection_->emitPendingChanges();
+    }
+}
+
+void HeatmapSeries::updateCellSelection(const GridState& previous, const std::optional<int> dropped)
+{
+    if (!cellSelection_) {
+        return;
+    }
+    if (dropped) {
+        const auto firstKept = scrollsAlong(Qt::Vertical) ? std::pair{*dropped, 0} : std::pair{0, *dropped};
+        cellSelection_->followCells(firstKept, previous.rows, previous.columns);
+    } else if (cells_.columns() != previous.columns || cells_.rows() != previous.rows) {
+        cellSelection_->discardCells();
+    }
 }
 
 void HeatmapSeries::finishEdgeChange(const GridState& previous)
