@@ -94,7 +94,8 @@ protected:
     /// \brief Passes every color value of the series to \a range. Default: none.
     ///
     /// Called by \c updateValueRange() only when the colormap leaves a bound unset. A series
-    /// passes its values unfiltered; \a range keeps the ones the colormap can map.
+    /// passes its values unfiltered; \a range keeps the ones the colormap can map. A series that knows the
+    /// smallest and largest of its mappable values passes only these two.
     virtual void collectColorValues(ColorValueRange& range) const;
     /// \brief Resolves the value range again. Call after every change of the values.
     ///

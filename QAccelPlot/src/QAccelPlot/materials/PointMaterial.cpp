@@ -29,15 +29,17 @@ struct PointUboTail {
     float gradientValueMin;                    // 144–147
     float gradientValueMax;                    // 148–151
     float opacity;                             // 152–155
-    float padding;                             // 156–159
-    Internal::ItemOpacityUniforms itemOpacity; // 160–687
-    Internal::GlowUniforms glow;               // 688–719
+    int pointCount;                            // 156–159
+    int ringStart;                             // 160–163
+    int padding[3];                            // 164–175
+    Internal::ItemOpacityUniforms itemOpacity; // 176–703
+    Internal::GlowUniforms glow;               // 704–735
 };
 
 constexpr auto kPointUboSize = kCommonUniformSize + static_cast<int>(sizeof(PointUboTail));
 
-static_assert(sizeof(PointUboTail) == 604);
-static_assert(kPointUboSize == 720);
+static_assert(sizeof(PointUboTail) == 620);
+static_assert(kPointUboSize == 736);
 
 int compareValues(const float left, const float right)
 {
@@ -78,6 +80,8 @@ public:
         tail.gradientValueMin = material->gradientValueMin;
         tail.gradientValueMax = material->gradientValueMax;
         tail.opacity = state.opacity();
+        tail.pointCount = material->pointCount;
+        tail.ringStart = material->ringStart;
         tail.itemOpacity = Internal::itemOpacityUniforms(material->itemFade, material->itemTrail);
         tail.glow = Internal::glowUniforms(material->glow);
         std::memcpy(buffer->data() + kCommonUniformSize, &tail, sizeof(tail));
@@ -116,6 +120,12 @@ int PointMaterial::compareExtra(const QSGMaterial* other) const
     const auto* material = static_cast<const PointMaterial*>(other);
     if (shapeType != material->shapeType) {
         return shapeType < material->shapeType ? -1 : 1;
+    }
+    if (pointCount != material->pointCount) {
+        return pointCount < material->pointCount ? -1 : 1;
+    }
+    if (ringStart != material->ringStart) {
+        return ringStart < material->ringStart ? -1 : 1;
     }
     const auto fields = {
         compareValues(markerSize, material->markerSize),

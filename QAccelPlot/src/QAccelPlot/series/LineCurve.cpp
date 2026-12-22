@@ -43,6 +43,8 @@ namespace {
 // Fallback data-range bounds used when no axis is attached to resolve gradient normalization.
 constexpr auto kFallbackDataMin = qreal{0.0};
 constexpr auto kFallbackDataMax = qreal{1.0};
+// Smallest number of points a growing curve makes room for on the GPU.
+constexpr auto kMinReservedPoints = 256;
 
 // Bounds of a chunk's culling box in one dimension; a dimension without a valid coordinate gets
 // min > max, which no hit test overlaps.
@@ -312,11 +314,62 @@ void LineCurve::setStepMode(const StepMode mode)
     update();
 }
 
+int LineCurve::capacity() const
+{
+    return dataPoints().capacity();
+}
+
+void LineCurve::setCapacity(const int capacity)
+{
+    const auto limit = std::max(capacity, 0);
+    if (dataPoints().capacity() == limit) {
+        return;
+    }
+    const auto previousCount = dataPoints().count();
+    if (limit > 0 && previousCount > limit) {
+        finishTransition();
+    }
+    dataPoints().setCapacity(limit);
+    if (dataPoints().count() != previousCount) {
+        notifyDataPointsReplaced(previousCount);
+    }
+    emit capacityChanged();
+}
+
 void LineCurve::appendData(const qreal x, const qreal y)
 {
     finishTransition();
     const auto point = std::array<double, 2>{x, y};
     appendDataPoint(point.data());
+}
+
+void LineCurve::appendData(const std::vector<double>& data, const int count)
+{
+    if (!validateDataSize(data.size(), count, false) || count == 0) {
+        return;
+    }
+    finishTransition();
+    appendDataPoints(data.data(), count);
+}
+
+void LineCurve::appendDataF(const std::vector<float>& data, const int count)
+{
+    if (!validateDataSize(data.size(), count, true) || count == 0) {
+        return;
+    }
+    finishTransition();
+    appendDataPointsF(data.data(), count);
+}
+
+void LineCurve::postAppendData(std::vector<double>&& data, const int count)
+{
+    // The curve is the context object, so Qt drops the call if the curve is destroyed first.
+    QMetaObject::invokeMethod(this, [this, batch = std::move(data), count] { appendData(batch, count); }, Qt::QueuedConnection);
+}
+
+void LineCurve::postAppendDataF(std::vector<float>&& data, const int count)
+{
+    QMetaObject::invokeMethod(this, [this, batch = std::move(data), count] { appendDataF(batch, count); }, Qt::QueuedConnection);
 }
 
 void LineCurve::replaceData(const int index, const qreal x, const qreal y)
@@ -444,6 +497,7 @@ QSGNode* LineCurve::updatePaintNode(QSGNode* oldNode, [[maybe_unused]] UpdatePai
         vertexCache_.invalidate();
     }
     const auto dataChanged = dataChanged_ || revision != uploadedRevision_;
+    const auto stream = dataTextureStream(drawnPointCount, capacity);
 
     const auto pr = resolvePlotRect();
     const auto originX = dataPoints().renderOrigin(DataPointStore::Dimension::X);
@@ -497,7 +551,7 @@ QSGNode* LineCurve::updatePaintNode(QSGNode* oldNode, [[maybe_unused]] UpdatePai
     if (hasLine) {
         const auto lineParams = LineCurveRenderParams{window(), renderData(), sourceDataView(), drawnPointCount, dataChanged, drawnColor, lineWidth_, domainMin,
             domainMax, viewportSize, xAxis(), yAxis(), xAxis()->logScale(), yAxis()->logScale(), antialiasing(), antialiasingFeather_, renderGradientPayload,
-            gradientFillPayload, hasPoints ? nullptr : cache, lineStyle_, stepMode_, fade, trail, glow};
+            gradientFillPayload, hasPoints ? nullptr : cache, lineStyle_, stepMode_, fade, trail, glow, stream};
         lineNode = lineRenderer_.paint(lineOldNode, lineParams);
     }
 
@@ -507,7 +561,7 @@ QSGNode* LineCurve::updatePaintNode(QSGNode* oldNode, [[maybe_unused]] UpdatePai
         const auto pointParams
             = PointCurveRenderParams{window(), renderData(), drawnPointCount, dataChanged, hasLine ? LineCurveLineRenderer::dataTexture(lineNode) : nullptr,
                 drawnColor, marker_->size(), domainMin, domainMax, viewportSize, xAxis()->logScale(), yAxis()->logScale(), antialiasing(), antialiasingFeather_,
-                renderGradientPayload, hasLine ? nullptr : cache, shapeType, marker_->strokeWidth(), marker_->filled(), fade, trail, glow};
+                renderGradientPayload, hasLine ? nullptr : cache, shapeType, marker_->strokeWidth(), marker_->filled(), fade, trail, glow, stream};
         pointNode = pointRenderer_.paint(pointOldNode, pointParams);
     }
 
@@ -537,6 +591,8 @@ QSGNode* LineCurve::updatePaintNode(QSGNode* oldNode, [[maybe_unused]] UpdatePai
 
     dataChanged_ = false;
     uploadedRevision_ = revision;
+    uploadedPointCount_ = drawnPointCount;
+    uploadedDroppedCount_ = dataPoints().renderDroppedCount();
     return node;
 }
 
@@ -608,6 +664,9 @@ bool LineCurve::supportsEffect(const SeriesEffect& effect) const
 
 void LineCurve::applyDataPoints(DataPointInput&& input)
 {
+    if (dataPoints().keptCount(input.count) < input.count) {
+        discardDataBounds();
+    }
     if (input.floatArray) {
         applyFloatArray(input.floatArray, input.count);
     } else if (!input.isDouble) {
@@ -628,14 +687,17 @@ void LineCurve::onAxisScaleChanged()
 void LineCurve::onDataPointsChanged(const DataUpdate& dataUpdate)
 {
     if (dataUpdate.change == DataChange::Appended) {
-        invalidateData();
+        growing_ = true;
+        chunksValid_ = false;
+        chunksDroppedCount_ += dataUpdate.droppedCount;
         return;
     }
+    growing_ = growing_ && dataUpdate.change == DataChange::Modified;
     dataChanged_ = true;
     refreshVertexCacheForDataChange();
     // The first hit test after the change rebuilds the chunk AABBs, so streamed data costs no
     // scan while the pointer is away from the curve.
-    chunksValid_ = false;
+    clearChunks();
 }
 
 void LineCurve::onLineStyleChanged()
@@ -725,7 +787,7 @@ Internal::ItemFade LineCurve::renderedFade() const
 
 void LineCurve::applyNewData(std::vector<float>&& newData, const int newPointCount)
 {
-    if (transition_->animates(dataPoints().count(), newPointCount)) {
+    if (transition_->animates(dataPoints().count(), dataPoints().keptCount(newPointCount))) {
         // Transitions animate doubles.
         applyNewData(std::vector<double>(newData.begin(), newData.end()), newPointCount);
         return;
@@ -739,7 +801,7 @@ void LineCurve::applyNewData(std::vector<float>&& newData, const int newPointCou
 void LineCurve::applyNewData(std::vector<double>&& newData, const int newPointCount)
 {
     const auto previousCount = dataPoints().count();
-    if (!transition_->animates(dataPoints().count(), newPointCount)) {
+    if (!transition_->animates(dataPoints().count(), dataPoints().keptCount(newPointCount))) {
         cancelRunningTransition();
         dataPoints().setDouble(std::move(newData), newPointCount);
         notifyDataPointsReplaced(previousCount);
@@ -759,7 +821,7 @@ void LineCurve::applyNewData(std::vector<double>&& newData, const int newPointCo
 
 void LineCurve::applyFloatArray(const float* xyInterleaved, const int pointCount)
 {
-    if (transition_->animates(dataPoints().count(), pointCount)) {
+    if (transition_->animates(dataPoints().count(), dataPoints().keptCount(pointCount))) {
         // Transitions animate doubles.
         applyNewData(std::vector<double>(xyInterleaved, xyInterleaved + static_cast<std::size_t>(pointCount) * 2), pointCount);
         return;
@@ -771,9 +833,9 @@ void LineCurve::applyFloatArray(const float* xyInterleaved, const int pointCount
     notifyDataPointsReplaced(previousCount);
 }
 
-const std::vector<float>& LineCurve::renderData() const
+const float* LineCurve::renderData() const
 {
-    return dataPoints().renderData();
+    return dataPoints().renderData().data();
 }
 
 CurveDataView LineCurve::sourceDataView() const
@@ -808,6 +870,31 @@ void LineCurve::refreshVertexCacheForDataChange()
     updateVertexCache();
 }
 
+Internal::DataTextureStream LineCurve::dataTextureStream(const int drawnPointCount, const int capacity) const
+{
+    auto stream = Internal::DataTextureStream{};
+    stream.firstChanged = firstChangedPoint(drawnPointCount);
+    stream.reserved = growing_ ? Internal::reservedItemCount(drawnPointCount, capacity, kMinReservedPoints) : drawnPointCount;
+    // Appended points overwrite the dropped ones in the data texture. Points are dropped only from a full curve, so the
+    // drawn ones then fill the ring.
+    stream.ringStart = static_cast<int>(dataPoints().renderDroppedCount() % drawnPointCount);
+    return stream;
+}
+
+int LineCurve::firstChangedPoint(const int drawnPointCount) const
+{
+    if (dataChanged_ || !dataPoints().onlyAppendedSince(uploadedRevision_)) {
+        return 0;
+    }
+    const auto droppedCount = dataPoints().renderDroppedCount();
+    const auto uploadedEnd = uploadedDroppedCount_ + uploadedPointCount_;
+    // A ring of another size holds the points in other records, unless they had not wrapped around yet.
+    if (droppedCount > 0 && uploadedPointCount_ != drawnPointCount && uploadedEnd > drawnPointCount) {
+        return 0;
+    }
+    return static_cast<int>(std::clamp(uploadedEnd - droppedCount, qint64{0}, qint64{drawnPointCount}));
+}
+
 void LineCurve::updateVertexCache()
 {
     if (hasGradientEffect() || transition_->active() || renderPointCount() == 0) {
@@ -833,18 +920,18 @@ void LineCurve::updateVertexCache()
 
 void LineCurve::rebuildChunks() const
 {
-    chunks_.clear();
     const auto pointCount = renderPointCount();
-    if (pointCount == 0) {
-        chunksValid_ = true;
-        return;
+    slideChunks();
+    // Points appended after the last chunk can add to it, but no other chunk reaches past it.
+    if (!chunks_.empty()) {
+        chunks_.pop_back();
     }
 
     constexpr static auto kChunkSize = int{512};
     const auto logX = logScaleX();
     const auto logY = logScaleY();
-    chunks_.reserve(static_cast<std::size_t>((pointCount + kChunkSize - 1) / kChunkSize));
-    for (auto start = int{0}; start < pointCount; start += kChunkSize) {
+    const auto firstStart = chunks_.empty() ? 0 : chunks_.back().start + chunks_.back().count;
+    for (auto start = firstStart; start < pointCount; start += kChunkSize) {
         const auto count = std::min(kChunkSize, pointCount - start);
         // Extend AABB one point beyond the chunk boundary on each side so that
         // line segments bridging adjacent chunks are fully covered. Invalid coordinates
@@ -859,6 +946,34 @@ void LineCurve::rebuildChunks() const
     chunksValid_ = true;
 }
 
+void LineCurve::slideChunks() const
+{
+    const auto dropped = std::exchange(chunksDroppedCount_, 0);
+    if (dropped == 0) {
+        return;
+    }
+    if (dataPoints().skipInvalid()) {
+        // The chunks index the valid data points, and how many of those were dropped is not known.
+        chunks_.clear();
+        return;
+    }
+    const auto kept = std::find_if(chunks_.cbegin(), chunks_.cend(), [dropped](const CurveChunk& chunk) { return chunk.start + chunk.count > dropped; });
+    chunks_.erase(chunks_.cbegin(), kept);
+    for (auto& chunk : chunks_) {
+        // The box of a partly dropped chunk may be larger than needed, which is safe for culling.
+        const auto end = static_cast<int>(chunk.start + chunk.count - dropped);
+        chunk.start = static_cast<int>(std::max(qint64{0}, chunk.start - dropped));
+        chunk.count = end - chunk.start;
+    }
+}
+
+void LineCurve::clearChunks()
+{
+    chunks_.clear();
+    chunksDroppedCount_ = 0;
+    chunksValid_ = false;
+}
+
 void LineCurve::invalidateVertices()
 {
     dataChanged_ = true;
@@ -869,7 +984,7 @@ void LineCurve::invalidateData()
 {
     dataChanged_ = true;
     vertexCache_.invalidate();
-    chunksValid_ = false;
+    clearChunks();
 }
 
 void LineCurve::cancelRunningTransition()

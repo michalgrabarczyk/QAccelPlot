@@ -4,6 +4,7 @@
 //
 #include "QAccelPlot/PlotView.hpp"
 #include "QAccelPlot/axis/Axis.hpp"
+#include "QAccelPlot/axis/AxisAutoScroll.hpp"
 #include "QAccelPlot/axis/AxisLabel.hpp"
 #include "QAccelPlot/axis/AxisLimits.hpp"
 #include "QAccelPlot/axis/AxisTicker.hpp"
@@ -53,6 +54,7 @@ template <typename T> Factory make()
 const std::map<QString, Factory>& factories()
 {
     static const auto instances = std::map<QString, Factory>{
+        {QStringLiteral("AxisAutoScroll"), make<AxisAutoScroll>()},
         {QStringLiteral("AxisLabel"), make<AxisLabel>()},
         {QStringLiteral("AxisLimits"), make<AxisLimits>()},
         {QStringLiteral("AxisTicker"), make<AxisTicker>()},
@@ -117,6 +119,7 @@ void ResettablePropertiesTest::resetRestoresTheDefault_data()
         QTest::addRow("%s.%s", type, property) << QString::fromLatin1(type) << QByteArray{property} << value;
     };
 
+    row("AxisAutoScroll", "span", 20.0);
     row("AxisLabel", "rotation", 45.0);
     row("AxisLabel", "color", QColor{Qt::cyan});
     row("AxisLimits", "lowerBound", -3.0);
@@ -146,6 +149,7 @@ void ResettablePropertiesTest::resetRestoresTheDefault_data()
     row("HeatmapSeries", "xMax", 4.0);
     row("HeatmapSeries", "yMin", -1.0);
     row("HeatmapSeries", "yMax", 4.0);
+    row("HeatmapSeries", "cellSpan", 0.5);
     row("PlotExporter", "scale", 2.0);
     row("PlotExporter", "quality", 50);
     row("PlotExporter", "dpi", 300.0);

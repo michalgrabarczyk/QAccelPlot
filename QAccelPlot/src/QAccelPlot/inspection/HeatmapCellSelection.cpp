@@ -52,13 +52,13 @@ void HeatmapCellSelection::setSeries(HeatmapSeries* series)
     if (series_) {
         series_->cellSelection_ = this;
         updateSeriesStyle();
-        connect(series_, &HeatmapSeries::columnsChanged, this, &HeatmapCellSelection::onShapeChanged);
-        connect(series_, &HeatmapSeries::rowsChanged, this, &HeatmapCellSelection::onShapeChanged);
         connect(series_, &QQuickItem::parentChanged, this, &HeatmapCellSelection::reconnectPlot);
     }
     reconnectPlot();
     emit seriesChanged();
     clearSelection();
+    // The previous series no longer does, when it was replaced while emitting its signals.
+    emitPendingChanges();
 }
 
 bool HeatmapCellSelection::enabled() const
@@ -328,24 +328,72 @@ bool HeatmapCellSelection::setCell(const int index, const bool selected)
 void HeatmapCellSelection::finishChange()
 {
     updateSeriesMask();
+    selectionChangePending_ = false;
     emit selectionChanged();
 }
 
 void HeatmapCellSelection::detachSeries()
 {
     if (series_) {
-        disconnect(series_, &HeatmapSeries::columnsChanged, this, &HeatmapCellSelection::onShapeChanged);
-        disconnect(series_, &HeatmapSeries::rowsChanged, this, &HeatmapCellSelection::onShapeChanged);
         disconnect(series_, &QQuickItem::parentChanged, this, &HeatmapCellSelection::reconnectPlot);
         series_->cellSelection_ = nullptr;
         series_->setDrawnSelection({});
     }
 }
 
-void HeatmapCellSelection::onShapeChanged()
+void HeatmapCellSelection::followCells(const Cell& firstKept, const int previousRows, const int previousColumns)
 {
-    cancelGesture();
-    clearSelection();
+    if (mask_.empty() && gesture_ != Gesture::Drag) {
+        return;
+    }
+    const auto [droppedRows, droppedColumns] = firstKept;
+    if (!mask_.empty()) {
+        auto moved = std::vector<std::uint8_t>(cellCount(), 0);
+        for (auto row = droppedRows; row < previousRows; ++row) {
+            const auto rowStart = mask_.cbegin() + static_cast<std::ptrdiff_t>(row) * previousColumns;
+            std::copy(rowStart + droppedColumns, rowStart + previousColumns, moved.begin() + cellIndex(row - droppedRows, 0));
+        }
+        mask_ = std::move(moved);
+        count_ = static_cast<int>(std::count(mask_.cbegin(), mask_.cend(), std::uint8_t{1}));
+        if (count_ == 0) {
+            mask_.clear();
+        }
+        // Without dropped cells, the selected ones keep their rows and columns.
+        selectionChangePending_ = selectionChangePending_ || droppedRows > 0 || droppedColumns > 0;
+    }
+    if (gesture_ == Gesture::Drag) {
+        dragAnchor_ = {dragAnchor_.first - droppedRows, dragAnchor_.second - droppedColumns};
+        dragCell_ = {std::max(dragCell_.first - droppedRows, 0), std::max(dragCell_.second - droppedColumns, 0)};
+        if (dragAnchor_.first >= 0 && dragAnchor_.second >= 0) {
+            updatePreview();
+            return;
+        }
+        selectingChangePending_ = endGesture();
+    }
+    updateSeriesMask();
+}
+
+void HeatmapCellSelection::discardCells()
+{
+    const auto dragging = endGesture();
+    if (!dragging && count_ == 0) {
+        return;
+    }
+    selectingChangePending_ = selectingChangePending_ || dragging;
+    selectionChangePending_ = selectionChangePending_ || count_ > 0;
+    mask_.clear();
+    count_ = 0;
+    updateSeriesMask();
+}
+
+void HeatmapCellSelection::emitPendingChanges()
+{
+    if (std::exchange(selectingChangePending_, false)) {
+        emit selectingChanged();
+    }
+    if (std::exchange(selectionChangePending_, false)) {
+        emit selectionChanged();
+    }
 }
 
 void HeatmapCellSelection::updateSeriesStyle()
@@ -482,6 +530,11 @@ void HeatmapCellSelection::dragTo(PlotMouseEvent* event)
         return;
     }
     dragCell_ = *cell;
+    updatePreview();
+}
+
+void HeatmapCellSelection::updatePreview()
+{
     if (dragAdds_ && !mask_.empty()) {
         preview_ = mask_;
     } else {
@@ -496,14 +549,17 @@ void HeatmapCellSelection::dragTo(PlotMouseEvent* event)
     updateSeriesMask();
 }
 
+bool HeatmapCellSelection::endGesture()
+{
+    preview_.clear();
+    return std::exchange(gesture_, Gesture::None) == Gesture::Drag;
+}
+
 void HeatmapCellSelection::cancelGesture()
 {
-    const auto dragging = gesture_ == Gesture::Drag;
-    gesture_ = Gesture::None;
-    if (!dragging) {
+    if (!endGesture()) {
         return;
     }
-    preview_.clear();
     updateSeriesMask();
     emit selectingChanged();
 }

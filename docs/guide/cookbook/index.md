@@ -14,7 +14,7 @@ Each recipe links to a complete runnable example.
 | Use case | Covers |
 | --- | --- |
 | [Basic static plot](basic-plot.md) | Axes, several curves, markers, and a legend |
-| [Real-time scrolling data](realtime.md) | A fixed window updated once per rendered frame, with dropouts as gaps |
+| [Real-time scrolling data](realtime.md) | Appending new data points, a bounded history, a scrolling axis, and dropouts as gaps |
 | [Axis formats](axis-formats.md) | Date/time, categories, logarithmic scales, and custom labels |
 | [Axis labels](axis-labels.md) | Label alignment, rotation, padding, and custom label items |
 | [Multiple axes](multiple-axes.md) | Secondary scales and signals with different domains |
@@ -24,7 +24,7 @@ Each recipe links to a complete runnable example.
 | [Annotations and tools](annotations.md) | Data-attached labels, regions, measurement tools, and mouse handling |
 | [Data inspection](data-inspection.md) | Crosshair, tooltip, nearest-data-point queries, region statistics, and selection |
 | [Point clouds](point-clouds.md) | Large unconnected scatter data, coloring points by value, color bars, and hover picking |
-| [Heatmaps](heatmaps.md) | Grids of values colored through a colormap, color bars, and reading cells |
+| [Heatmaps](heatmaps.md) | Grids of values colored through a colormap, color bars, reading cells, and scrolling spectrograms |
 | [Rectangle zoom](rectangle-zoom.md) | Drag a region to zoom all axes, or zoom from a custom tool |
 | [Bar charts](bar-charts.md) | Vertical, horizontal, and grouped bars, baselines, category colors, and hover |
 | [Histograms](histograms.md) | Equal and uneven bins, counts or density, from QML or C++ |

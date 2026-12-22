@@ -1,5 +1,5 @@
 ---
-description: "Draw a grid of values as colored cells in QAccelPlot with HeatmapSeries: grid shape and placement, square pixels, colormaps and color bars, reading cells under the pointer, selecting cells, and streaming grids from worker threads."
+description: "Draw a grid of values as colored cells in QAccelPlot with HeatmapSeries: grid shape and placement, square pixels, colormaps and color bars, reading cells under the pointer, selecting cells, scrolling by appending rows or columns, and setting data from worker threads."
 ---
 
 <!--
@@ -318,9 +318,15 @@ Label {
 ```
 
 The selection survives value updates that keep `columns` and `rows`,
-including posted ones, and changes of the grid edges and spacing. A change of
-the shape, `clearData()`, a change of `series`, and the destruction of the
-series clear it.
+including posted ones, and changes of the grid edges and spacing. Values or
+`columns` that change the shape, `clearData()`, a change of `series`, and the
+destruction of the series clear it.
+
+While a heatmap [scrolls](#scroll-by-appending), a selected cell stays selected
+under its new row and column until it is dropped, and appended cells are not
+selected. `selectionChanged()` is then emitted once per append that moves or
+drops selected cells. A drag keeps the cell it started on and is canceled when
+that cell is dropped.
 
 ### Style the selection
 
@@ -361,6 +367,82 @@ handoff; see [Background data production](background-data.md).
 The `PlotSeries` setters, such as `setDataF(std::move(values), count)` and
 `postDataF()`, take one value per cell and keep `columns`, so `count` must be
 a multiple of it. Setting `columns` keeps the values and recomputes `rows`.
+
+## Scroll by appending
+
+For a spectrogram or a waterfall plot, append the new cells instead of setting
+the whole grid again. Usually only the new cells are uploaded; see
+[Append to a heatmap](../performance.md#append-to-a-heatmap).
+
+```qml
+QAccelPlot.Plot {
+    id: plot
+    // Shows the last 20 s; the heatmap keeps 60 s.
+    xAxis: QAccelPlot.Axis { autoScroll.span: 20 }
+    yAxis: QAccelPlot.Axis { viewportMin: 0; viewportMax: 1000 }
+
+    QAccelPlot.HeatmapSeries {
+        xAxis: plot.xAxis
+        yAxis: plot.yAxis
+        xMin: 0
+        cellSpan: 0.05 // Each column covers 0.05 s.
+        capacity: 1200
+        yMin: 0; yMax: 1000
+    }
+}
+```
+
+```cpp
+// One spectrum of doubles, from the lowest frequency up.
+heatmap->appendColumns(spectrum, 1);
+```
+
+The function called sets the scroll direction:
+
+| Time runs along | Use | Order of the values | New cells go after |
+| --- | --- | --- | --- |
+| X | `appendColumns()` | Column by column, each from row 0 up | `xMax` |
+| Y | `appendRows()` | Row by row, as for `setValues()` | `yMax` |
+
+`appendColumnsF()` and `appendRowsF()` take floats. From a worker thread, use
+`postAppendColumns()`, `postAppendRows()`, or their `F` versions. Posted calls
+run in the order one thread posts them, so `postValues()` can replace the
+history between appends.
+
+- `capacity` is the largest number of rows or columns kept in the scroll
+  direction. A full grid drops its oldest ones, so index 0 is always the oldest
+  kept. The default, 0, keeps all.
+- `cellSpan` is the span of one row or column in data units. Without it, a
+  filled grid keeps the span its cells had, and an empty one uses 1.
+- Set the start edge, here `xMin`, once. Both edges in the scroll direction then
+  move by themselves, and bindings on them stay in place.
+- The first batch sets the number of rows or columns in the other direction.
+  Later batches must match it; others are rejected with a warning.
+- Every batch continues where the last one ended. Append `NaN` cells for a
+  period without data, so that later cells stay at their time.
+- `Log` spacing isn't supported in the scroll direction.
+
+### Scroll the axis
+
+[`autoScroll.span`](realtime.md#scroll-and-pause) on the axis of the scroll
+direction keeps the newest cells in view. The viewport ends at the grid's end
+edge, or at the newest value of another series on the axis. A curve on the same
+axis lines up when `xMin` and `cellSpan` use its time units.
+
+### Show time relative to now
+
+For an axis fixed at, for example, -10 to 0 seconds, leave `autoScroll` unset and
+move the end edge back after each append. In one call on the UI thread, no frame
+shows the grid in between:
+
+```cpp
+heatmap->appendRowsF(spectra, rowCount);
+heatmap->setYMax(0.0); // Moves the whole grid.
+```
+
+The spectrogram of the
+[Vibration Monitoring example](https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/showcases/vibration_monitoring)
+works this way.
 
 ## Limits
 

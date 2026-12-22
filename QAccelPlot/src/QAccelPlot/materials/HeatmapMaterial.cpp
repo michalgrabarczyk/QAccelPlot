@@ -33,15 +33,17 @@ struct HeatmapUbo {
     int rowMapping;                                  // 132–135
     Internal::SplitPrecisionUniforms splitPrecision; // 136–143
     Internal::ColormapExtremeUniforms extremes;      // 144–223
-    float selectionFillColor[4];                     // 224–239
-    int hasSelection;                                // 240–243
-    float selectionBorderWidth;                      // 244–247
-    float padding[2];                                // 248–255
+    int storesColumns;                               // 224–227
+    int ringStart;                                   // 228–231
+    int ringSize;                                    // 232–235
+    int hasSelection;                                // 236–239
+    float selectionFillColor[4];                     // 240–255
     float selectionBorderColor[4];                   // 256–271
     float unselectedFillColor[4];                    // 272–287
+    float selectionBorderWidth;                      // 288–291
 };
 
-static_assert(sizeof(HeatmapUbo) == 288);
+static_assert(sizeof(HeatmapUbo) == 292);
 
 constexpr auto kValuesBinding = 1;
 constexpr auto kColorMapBinding = 2;
@@ -122,6 +124,9 @@ public:
         ubo.rowMapping = material->rowMapping;
         ubo.splitPrecision = Internal::splitPrecisionUniforms(material->splitValues);
         ubo.extremes = Internal::colormapExtremeUniforms(material->extremes);
+        ubo.storesColumns = material->storesColumns ? 1 : 0;
+        ubo.ringStart = material->ringStart;
+        ubo.ringSize = material->ringSize;
         copyColor(material->selectionFillColor, ubo.selectionFillColor);
         ubo.hasSelection = material->hasSelection ? 1 : 0;
         ubo.selectionBorderWidth = static_cast<float>(material->selectionBorderWidth);
@@ -192,6 +197,9 @@ int HeatmapMaterial::compare(const QSGMaterial* other) const
         compareValues(selectionBorderColor.rgba64(), material->selectionBorderColor.rgba64()),
         compareValues(unselectedFillColor.rgba64(), material->unselectedFillColor.rgba64()),
         Internal::compareColormapExtremeSettings(extremes, material->extremes),
+        compareValues(storesColumns, material->storesColumns),
+        compareValues(ringStart, material->ringStart),
+        compareValues(ringSize, material->ringSize),
         compareValues(textureKey(values), textureKey(material->values)),
         compareValues(colorMap.comparisonKey(), material->colorMap.comparisonKey()),
         compareValues(textureKey(selection), textureKey(material->selection)),

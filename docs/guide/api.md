@@ -70,8 +70,11 @@ See [Data inspection](cookbook/data-inspection.md) for usage and readiness.
 - [`postDataF()`](api/classQAccelPlot_1_1LineCurve.md#function-postdataf) and
   [`postData()`](api/classQAccelPlot_1_1LineCurve.md#function-postdata) — completed float or double
   buffers from a worker thread.
+- `appendData()`, `appendDataF()`, and the thread-safe `postAppendData()` and
+  `postAppendDataF()` — new data points only; `capacity` bounds how many are kept.
 - `PlotSeries::DataBounds` — passed with the data when its data ranges are already known.
 - `NaN` marks a missing data point; `gaps.nanMode` breaks or connects the curve.
   See [Invalid data points and gaps](concepts.md#invalid-data-points-and-gaps).
 
-See [Select the data path](performance.md#select-the-data-path).
+See [Select the data path](performance.md#select-the-data-path) and
+[Real-time scrolling data](cookbook/realtime.md).

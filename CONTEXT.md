@@ -19,6 +19,14 @@ _Avoid_: edge tick, end tick, limit tick
 The mark a candlestick series draws for one data point (x, open, high, low, close), in either style: a body with a wick, or an OHLC bar.
 _Avoid_: bar, stick, OHLC (as a noun for the mark)
 
+**Capacity**:
+The largest number of data points a line curve keeps, or of rows or columns a heatmap keeps in the direction it scrolls. A full series drops its oldest ones as new ones are appended.
+_Avoid_: max points, buffer size, history length
+
+**Cell span**:
+The span of one heatmap cell in data units, in the direction the heatmap scrolls: how far its grid moves for each row or column dropped. Negative for a grid that runs toward smaller values.
+_Avoid_: cell size, step, resolution
+
 **Color value**:
 The value of a data point that a colormap maps to a color: a point value of a point cloud, a cell value of a heatmap, or a bar's value or position, as its color source selects. An unset bound of the colormap's value range resolves from the color values the colormap can map: finite ones, and under a log-scale colormap positive ones.
 _Avoid_: scalar, intensity, z value

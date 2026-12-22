@@ -162,8 +162,8 @@ Adapted from [andrej-karpathy-skills](https://github.com/forrestchang/andrej-kar
   computes it when something reads it (`rescaleToData()`, an axis with
   `autoRescale`, `dataMin`/`dataMax`, a gradient with an unset bound). A series must
   call `invalidateDataRanges()` after every change that affects its data ranges.
-  Data passed with `PlotSeries::DataBounds` is never scanned, so its ranges
-  must cover the data.
+  Data passed with `PlotSeries::DataBounds` is not scanned unless a `capacity`
+  drops part of it, so its ranges must cover the data.
 - **Static QML module**: Applications link the umbrella
   `QAccelPlot::QAccelPlot` target and call `qt_import_qml_plugins()` before
   `qt_finalize_executable()`. C++-only tools can link `QAccelPlot::Core`.

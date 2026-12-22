@@ -9,6 +9,8 @@
 #include <QAccelPlot/series/HeatmapSeries.hpp>
 #include <QAccelPlot/series/LineCurve.hpp>
 
+#include <QMetaObject>
+
 #include <algorithm>
 #include <cmath>
 #include <cstring>
@@ -65,7 +67,7 @@ AcquisitionWorker::AcquisitionWorker(const AcquisitionClock& clock, AcquisitionT
     , targets_(targets)
     , frameDelivered_(std::move(frameDelivered))
     , spectrumAnalyzer_(kSpectrumFftSize)
-    , spectrogram_(kSpectrogramFftSize, kSpectrogramBins, kSpectrogramSpectra)
+    , spectrogramAnalyzer_(kSpectrogramFftSize)
     , spectrumAmplitudes_(static_cast<std::size_t>(kSpectrumBins))
 {
     for (auto& samples : history_) {
@@ -198,7 +200,7 @@ void AcquisitionWorker::produceFrame()
         if (channel != analyzedChannel_) {
             postAlarmEnvelope(channel);
         }
-        updateSpectrogram(channel, tick, rebuild);
+        postSpectrogram(channel, rebuild ? tick - kSpectrogramSpectra : analyzedTick_, tick, rebuild);
         postAnalysis(channel, tick);
         analyzedTick_ = tick;
         analyzedChannel_ = channel;
@@ -256,15 +258,30 @@ void AcquisitionWorker::postWaveforms() const
     }
 }
 
-void AcquisitionWorker::updateSpectrogram(const int channel, const std::int64_t tick, const bool rebuild)
+void AcquisitionWorker::postSpectrogram(const int channel, const std::int64_t shownTick, const std::int64_t tick, const bool rebuild)
 {
+    // Frequency runs along X and time along Y: one heatmap row per spectrum, oldest first.
+    const auto rows = static_cast<int>(tick - shownTick);
+    auto levels = std::vector<float>(static_cast<std::size_t>(rows) * static_cast<std::size_t>(kSpectrogramBins));
+    for (auto row = 0; row < rows; ++row) {
+        const auto* samples = recentSamples(channel, (shownTick + 1 + row) * kAnalysisHop, kSpectrogramFftSize);
+        spectrogramAnalyzer_.levels(samples, kSpectrogramBins, levels.data() + static_cast<std::ptrdiff_t>(row) * kSpectrogramBins);
+    }
+
+    auto* spectrogram = targets_.spectrogram;
     if (rebuild) {
-        spectrogram_.clear();
+        spectrogram->postValuesF(std::move(levels), kSpectrogramBins, rows);
+        return;
     }
-    const auto firstTick = rebuild ? tick - kSpectrogramSpectra + 1 : analyzedTick_ + 1;
-    for (auto spectrumTick = firstTick; spectrumTick <= tick; ++spectrumTick) {
-        spectrogram_.appendSpectrum(recentSamples(channel, spectrumTick * kAnalysisHop, kSpectrogramFftSize));
-    }
+    // Appending moves the grid up by the new rows. The time axis is relative to the newest spectrum, so the
+    // same call moves the top edge back to 0; no frame can show the grid in between.
+    QMetaObject::invokeMethod(
+        spectrogram,
+        [spectrogram, levels = std::move(levels), rows]() {
+            spectrogram->appendRowsF(levels, rows);
+            spectrogram->setYMax(0.0);
+        },
+        Qt::QueuedConnection);
 }
 
 void AcquisitionWorker::postAnalysis(const int channel, const std::int64_t tick)
@@ -279,11 +296,6 @@ void AcquisitionWorker::postAnalysis(const int channel, const std::int64_t tick)
         spectrum[static_cast<std::size_t>(bin) * 2 + 1] = spectrumAmplitudes_[static_cast<std::size_t>(bin)];
     }
     targets_.spectrum->postDataF(std::move(spectrum), kSpectrumBins);
-
-    auto grid = std::vector<float>{};
-    spectrogram_.copyGrid(grid);
-    // Frequency runs along X and time along Y: one heatmap row per spectrum, oldest at the bottom.
-    targets_.spectrogram->postValuesF(std::move(grid), spectrogram_.binCount(), spectrogram_.spectrumCount());
 
     // RMS over the last second, as (position, value) bars at the channel offsets.
     auto bars = std::vector<float>(static_cast<std::size_t>(kChannelCount) * 2);

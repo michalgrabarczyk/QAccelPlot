@@ -53,7 +53,10 @@ public:
     QColor selectionBorderColor;                ///< \brief Color of the selected region's outline.
     qreal selectionBorderWidth{0.0};            ///< \brief Width of the selected region's outline in item pixels; 0 draws none.
     Internal::ColormapExtremeSettings extremes; ///< \brief Colormap extremes; an unset invalid color leaves unmappable cells transparent.
-    DataTexture values;                         ///< \brief Cell values, row by row, sampled at binding 1; a high and a low texel per cell when \c splitValues.
+    bool storesColumns{false};                  ///< \brief True when \c values holds the cells column by column, false for row by row.
+    int ringStart{0};                           ///< \brief Place in the ring of row 0, or of column 0 when \c storesColumns.
+    int ringSize{1};                            ///< \brief Rows or columns that \c values has room for; after the last place comes the first.
+    DataTexture values;                         ///< \brief Cell values, sampled at binding 1; a high and a low texel per cell when \c splitValues.
     GradientTexture colorMap;                   ///< \brief Colormap lookup texture sampled at binding 2.
     DataTexture selection;                      ///< \brief Selection mask sampled at binding 3: one byte per cell, row by row, nonzero where selected.
 };

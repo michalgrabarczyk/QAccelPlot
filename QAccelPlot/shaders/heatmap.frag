@@ -31,11 +31,14 @@ layout(std140, binding = 0) uniform buf {
     vec4  overColor;    // the same for values past valueMax
     vec4  underThreshold; // split-precision (high, low, 1 while set, 0), see extremeThresholdIsSet()
     vec4  overThreshold;  // the same for the over threshold
-    vec4  selectionFillColor; // not premultiplied
-    int   hasSelection;       // 1 when selectionSampler marks at least one cell
-    float selectionBorderWidth; // item-local pixels; 0 draws no outline
+    int   storesColumns; // 1 when the texture holds the cells column by column
+    int   ringStart; // place in the ring of row 0, or of column 0 when storesColumns
+    int   ringSize;  // rows or columns the texture has room for
+    int   hasSelection; // 1 when selectionSampler marks at least one cell
+    vec4  selectionFillColor;   // not premultiplied
     vec4  selectionBorderColor; // not premultiplied
     vec4  unselectedFillColor;  // not premultiplied
+    float selectionBorderWidth; // item-local pixels; 0 draws no outline
 } ubuf;
 
 layout(binding = 1) uniform sampler2D dataSampler;
@@ -114,6 +117,14 @@ int cellIndexAt(vec2 fractionalCell) {
     return int(cell.y) * ubuf.columns + int(cell.x);
 }
 
+// Returns the place in the data texture of the cell with the row-by-row index cellIndex.
+int storedCellIndex(int cellIndex) {
+    int row = cellIndex / ubuf.columns;
+    int column = cellIndex % ubuf.columns;
+    return ubuf.storesColumns != 0 ? ringRecord(column, ubuf.ringStart, ubuf.ringSize) * ubuf.rows + row
+                                   : ringRecord(row, ubuf.ringStart, ubuf.ringSize) * ubuf.columns + column;
+}
+
 // Returns whether the fragment of the selected cell at cellIndex lies within the outline width of an
 // unselected cell or the grid edge. Looks the width away in the eight pixel directions, so the outline
 // stays inside the selected cells and fills the corners on any axis direction or spacing.
@@ -160,12 +171,13 @@ void main()
         discard;
     }
 
+    int storedIndex = storedCellIndex(cellIndex);
     bool splitValues = ubuf.splitValues != 0;
-    uint highBits = fetchFloatBits(splitValues ? 2 * cellIndex : cellIndex);
+    uint highBits = fetchFloatBits(splitValues ? 2 * storedIndex : storedIndex);
     bool mappable = isFiniteBits(highBits);
     float t = 0.0;
     if (mappable) {
-        vec2 value = vec2(uintBitsToFloat(highBits), splitValues ? fetchFloat(2 * cellIndex + 1) : 0.0);
+        vec2 value = vec2(uintBitsToFloat(highBits), splitValues ? fetchFloat(2 * storedIndex + 1) : 0.0);
         if (ubuf.valueLogScale > 0.5) {
             mappable = splitPrecisionLogPosition(value, ubuf.valueMin, ubuf.valueMax, ubuf.splitPrecisionOne, t);
         } else {

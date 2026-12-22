@@ -15,6 +15,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `Axis.layoutSize` does for an axis.
 - `ColorBar.label` takes `alignment`, `rotation`, `offset`, and `delegate`, as
   on `Axis.label`.
+- `LineCurve` appends batches of data points with `appendData()` and
+  `appendDataF()`, or from a worker thread with `postAppendData()` and
+  `postAppendDataF()`. Most appends upload only the new data points.
+- `LineCurve.capacity` keeps only the newest data points and drops the oldest as
+  new ones are appended.
+- `HeatmapSeries` scrolls by appending rows or columns with `appendRows()` and
+  `appendColumns()`; `capacity` drops the oldest, and `cellSpan` sets the size
+  of a cell.
+- `Axis.autoScroll.span` keeps a fixed span of the newest data in view.
+  Panning pauses it (`autoScroll.paused`); a double-click resumes it.
 - `Axis.limits.minSpan` stops zooming in at a smallest span in data units,
   such as a few heatmap cells.
 - `Colormap.extremes` colors values past `min` and `max` or past thresholds
@@ -63,6 +73,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   its label, fonts, and tick settings. A bar without a label is about 23 pixels
   thicker than before; set `layoutSize` or `width`/`height` to change it.
 - `ColorBar::label()` returns an `AxisLabel*`.
+- `DataPointStore::renderData()` returns a contiguous buffer with `data()` and
+  `size()` instead of a `std::vector<float>`.
 - `ColorBar.label.padding` is measured from the strip's outer edge instead of
   the tick labels, defaults to 30, and may be negative. On a default vertical
   bar, add 25 to a custom padding to keep the title in place. On a horizontal

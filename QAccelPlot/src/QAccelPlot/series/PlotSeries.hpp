@@ -131,7 +131,8 @@ public:
     /// \brief Ranges of a data update that the caller already knows.
     ///
     /// Passed with the data, they are reported to the axes in place of a scan over the records.
-    /// A dimension whose min and max are not finite or not ordered reports no range.
+    /// A dimension whose min and max are not finite or not ordered reports no range. A series with a
+    /// \c capacity discards them once it drops a part of the data.
     struct DataBounds {
         qreal xMin; ///< \brief Smallest value on the horizontal axis.
         qreal xMax; ///< \brief Largest value on the horizontal axis.
@@ -282,7 +283,7 @@ protected:
     /// \brief How the records changed in a data update.
     enum class DataChange {
         Replaced, ///< \brief Any record may have changed.
-        Appended, ///< \brief One record was added at the end; all others are unchanged.
+        Appended, ///< \brief Records were added at the end, dropping the oldest ones of a full series; all others are unchanged.
         Modified, ///< \brief One record changed in place; the count and all other records are unchanged.
     };
 
@@ -290,11 +291,12 @@ protected:
     struct DataUpdate {
         DataChange change{DataChange::Replaced}; ///< \brief How the data points changed.
         int previousCount{0};                    ///< \brief The data point count before the change.
-        int index{-1};                           ///< \brief The appended or modified data point; -1 for \c DataChange::Replaced.
+        int index{-1};                           ///< \brief The modified or the first appended data point; -1 for \c DataChange::Replaced.
         /// \brief The \c columnCount() coordinates the modified data point had; \c nullptr unless \c DataChange::Modified.
         ///
         /// Only valid until \c onDataPointsChanged() returns.
         const double* previousCoordinates{nullptr};
+        int droppedCount{0}; ///< \brief The oldest data points dropped to append others; those left moved to lower indices.
     };
 
     /// \brief Returns the data points of the series.
@@ -316,7 +318,14 @@ protected:
     /// Assumes the data ranges are the union of \c dataPointRanges() over every data point. A series
     /// whose other data points' ranges also change, such as with the data point count, returns \c true
     /// from \c updateDataRangeInputs().
+    ///
+    /// In a store with a capacity, the oldest data points are dropped. The data ranges are marked for a
+    /// rescan only when a dropped data point reached an edge of them that the new ones do not reach.
     void appendDataPoint(const double* coordinates);
+    /// \brief Appends \a count interleaved double data points in one change, like \c appendDataPoint().
+    void appendDataPoints(const double* coordinates, int count);
+    /// \brief Appends \a count interleaved float data points in one change. Stored doubles stay doubles.
+    void appendDataPointsF(const float* coordinates, int count);
     /// \brief Returns whether \a index is the index of a stored data point; warns otherwise.
     bool validateDataPointIndex(int index) const;
     /// \brief Replaces stored data point \a index with the double \a coordinates.
@@ -326,11 +335,11 @@ protected:
     /// longer reaches. Assumes the data ranges are the union of \c dataPointRanges() over every data
     /// point, as \c appendDataPoint() does.
     void replaceDataPoint(int index, const double* coordinates);
-    /// \brief Returns the ranges stored data point \a index adds to the data ranges.
+    /// \brief Returns the ranges stored data points [\a first, \a last) add to the data ranges.
     ///
-    /// The default is its valid coordinates under the layout's range rule. A series that overrides
-    /// \c computeDataRanges() and appends or replaces single data points overrides it to match.
-    virtual DataPointStore::Ranges dataPointRanges(int index) const;
+    /// The default is their valid coordinates under the layout's range rule. A series that overrides
+    /// \c computeDataRanges() and appends or replaces data points overrides it to match.
+    virtual DataPointStore::Ranges dataPointRanges(int first, int last) const;
     /// \brief Finishes replacing all data points, after a series stored the new ones.
     ///
     /// Runs \c updateDataRangeInputs(), invalidates the data ranges, then runs \c onDataPointsChanged(),
@@ -341,15 +350,16 @@ protected:
     ///
     /// Runs before the data ranges are widened or rescanned; a bound axis with \c autoRescale reads them
     /// right after. Returns \c true when the change moved the ranges of data points other than
-    /// \c DataUpdate::index, so the data ranges are rescanned. The default does nothing and returns \c false.
+    /// the modified or appended ones, so the data ranges are rescanned. The default does nothing and returns \c false.
     virtual bool updateDataRangeInputs(const DataUpdate& dataUpdate);
     /// \brief Called after the data ranges reflect a change of the data points, before the data queries are refreshed. The default does nothing.
     virtual void onDataPointsChanged(const DataUpdate& dataUpdate);
 
     /// \brief Advances the data revision and refreshes the data queries. Call after every accepted record change.
     ///
-    /// \a index is the modified record of a \c DataChange::Modified change, which the queries update in place.
-    void inspectionDataChanged(DataChange change = DataChange::Replaced, int index = -1);
+    /// \a index is the modified or the first appended record, from which the queries update in place.
+    /// \a droppedCount is the number of oldest records dropped to append others.
+    void inspectionDataChanged(DataChange change = DataChange::Replaced, int index = -1, int droppedCount = 0);
     /// \brief Refreshes the data queries after record validity changed without a data change, such as an axis scale switch.
     void invalidateInspection();
     /// \brief Returns a view of the XY records that data point queries search. The default has none.
@@ -384,6 +394,10 @@ protected:
     ///
     /// Call after every change of the records, or of anything else \c computeDataRanges() depends on.
     void invalidateDataRanges();
+    /// \brief Discards the \c DataBounds of the data update in progress, so that its records are scanned.
+    ///
+    /// Call before \c invalidateDataRanges() when the series keeps only a part of the new records.
+    void discardDataBounds();
     /// \brief Widens the X range to include \a x and notifies the bound axes.
     ///
     /// Lets an append-style ingestion path keep computed ranges current in O(1) instead of
@@ -453,11 +467,13 @@ private:
     // Returns whether the scale of a dimension changed.
     bool syncDataPointDimensions();
     void ensureDataRanges() const;
-    // Returns whether replacing a data point of ranges \a previous with one of ranges \a replaced could shrink the data ranges.
+    // Returns whether replacing data points of ranges \a previous with ones of ranges \a replaced could shrink the data ranges.
     bool replacementMayShrinkDataRanges(const DataPointStore::Ranges& previous, const DataPointStore::Ranges& replaced) const;
     // Brings everything that depends on the data points up to date after dataUpdate, in one fixed order.
-    // previousRanges are the dataPointRanges() a modified data point had.
+    // previousRanges are the dataPointRanges() that a modified data point or the dropped ones had.
     void finishDataChange(const DataUpdate& dataUpdate, const DataPointStore::Ranges& previousRanges = {});
+    // Appends count data points by calling append and finishes the change.
+    template <typename Append> void appendInOneChange(int count, const Append& append);
     void widenDataRanges(const DataPointStore::Ranges& ranges);
     void reportDataRangesChanged() const;
     void deliverTopmostHover(QHoverEvent* event);
@@ -483,6 +499,8 @@ private:
     mutable std::optional<Range> xDataRange_;
     mutable std::optional<Range> yDataRange_;
     mutable bool dataRangesStale_{false};
+    // Whether the ranges started from given bounds instead of a scan.
+    bool dataRangesGiven_{false};
     // Bounds given with the data update in progress; they replace its scan.
     std::optional<DataBounds> updateBounds_;
     DataPointStore dataPoints_;

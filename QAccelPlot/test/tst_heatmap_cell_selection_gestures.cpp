@@ -183,6 +183,8 @@ private slots:
     void logSpacingMapsClicksToCells();
     void logSpacingDragOnALinearAxisClampsPastZero();
     void dragOnALogAxisSelectsTheBlock();
+    void appendingKeepsTheAnchorOfADrag();
+    void droppingTheAnchorCancelsADrag();
     void destroyingTheSeriesEndsADrag();
 };
 
@@ -440,6 +442,51 @@ void HeatmapCellSelectionGesturesTest::dragOnALogAxisSelectsTheBlock()
 
     rig.drag(rig.at(2.5, 1.5), {rig.at(0.7, 0.5)});
     QCOMPARE(selectedCells(*rig.selection), (Cells{{0, 0}, {0, 1}, {1, 0}, {1, 1}}));
+}
+
+void HeatmapCellSelectionGesturesTest::appendingKeepsTheAnchorOfADrag()
+{
+    auto rig = SelectionWindow{};
+    REQUIRE_WINDOW(rig);
+    rig.selection->setFillColor(Qt::red);
+    auto changes = QSignalSpy{rig.selection, &HeatmapCellSelection::selectionChanged};
+    auto selecting = QSignalSpy{rig.selection, &HeatmapCellSelection::selectingChanged};
+
+    // The cells stay at their position on screen while their rows are renumbered.
+    QTest::mousePress(&rig.window, Qt::LeftButton, Qt::ShiftModifier, rig.cell(1, 1));
+    rig.heatmap->appendRowsF(std::vector<float>(4, 1.0f), 1);
+    QVERIFY(rig.selection->selecting());
+    rig.heatmap->setCapacity(4);
+    rig.heatmap->appendRowsF(std::vector<float>(4, 1.0f), 1);
+    QVERIFY(rig.selection->selecting());
+    QCOMPARE(rig.pixel(rig.cell(1, 1)), QColor{Qt::red});
+    QVERIFY(rig.pixel(rig.cell(2, 1)) != QColor{Qt::red});
+    QCOMPARE(changes.count(), 0);
+
+    const auto end = rig.cell(2, 2);
+    rig.mouseMove(end);
+    QTest::mouseRelease(&rig.window, Qt::LeftButton, Qt::ShiftModifier, end);
+    QCOMPARE(selectedCells(*rig.selection), (Cells{{0, 1}, {0, 2}, {1, 1}, {1, 2}}));
+    QCOMPARE(changes.count(), 1);
+    QCOMPARE(selecting.count(), 2);
+}
+
+void HeatmapCellSelectionGesturesTest::droppingTheAnchorCancelsADrag()
+{
+    auto rig = SelectionWindow{};
+    REQUIRE_WINDOW(rig);
+    rig.heatmap->setCapacity(4);
+    rig.selection->select(2, 3);
+    auto selecting = QSignalSpy{rig.selection, &HeatmapCellSelection::selectingChanged};
+
+    const auto end = rig.cell(1, 2);
+    QTest::mousePress(&rig.window, Qt::LeftButton, Qt::ShiftModifier, rig.cell(1, 0));
+    rig.mouseMove(end);
+    rig.heatmap->appendColumnsF(std::vector<float>(3, 1.0f), 1);
+    QVERIFY(!rig.selection->selecting());
+    QCOMPARE(selecting.count(), 2);
+    QTest::mouseRelease(&rig.window, Qt::LeftButton, Qt::ShiftModifier, end);
+    QCOMPARE(selectedCells(*rig.selection), (Cells{{2, 2}}));
 }
 
 void HeatmapCellSelectionGesturesTest::destroyingTheSeriesEndsADrag()

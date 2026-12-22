@@ -6,6 +6,7 @@
 
 #include <QSGGeometry>
 
+#include <algorithm>
 #include <cstring>
 #include <iterator>
 
@@ -100,12 +101,15 @@ bool DataTextureMaterial::writeCommonUniforms(char* buf, const int bufSize, cons
     return true;
 }
 
-void DataTextureMaterial::uploadTexture(QQuickWindow* window, const float* data, const int floatCount)
+void DataTextureMaterial::uploadTexture(QQuickWindow* window, const float* data, const int floatCount, const Internal::DataTextureStream& stream)
 {
     if (!dataTexture) {
         dataTexture = std::make_shared<DataTexture>();
     }
-    dataTexture->upload(window, data, floatCount);
+    if (stream.firstChanged > 0 && writeChangedFloats(window, data, floatCount, stream)) {
+        return;
+    }
+    dataTexture->upload(window, data, floatCount, stream.reserved, stream.ringStart);
 }
 
 void DataTextureMaterial::commitTexture(QSGMaterialShader::RenderState& state, const int binding, QSGTexture** texture, const DataTexture* data)
@@ -141,6 +145,19 @@ const QSGGeometry::AttributeSet& DataTextureMaterial::vertexIndexAttributeSet()
 QSGTexture* DataTextureMaterial::sampledTexture() const
 {
     return dataTexture ? dataTexture->texture() : nullptr;
+}
+
+bool DataTextureMaterial::writeChangedFloats(QQuickWindow* window, const float* data, const int floatCount, const Internal::DataTextureStream& stream) const
+{
+    const auto firstChangedFloat = stream.firstChanged;
+    const auto changed = data + firstChangedFloat;
+    const auto changedCount = floatCount - firstChangedFloat;
+    const auto unchangedAtEnd = floatCount - stream.ringStart;
+    // Texel of the first changed float; changed floats past the end of the ring continue at its start.
+    const auto texel = firstChangedFloat < unchangedAtEnd ? stream.ringStart + firstChangedFloat : firstChangedFloat - unchangedAtEnd;
+    const auto beforeEnd = std::min(changedCount, floatCount - texel);
+    // The second write lies before the first one, so it fits too.
+    return dataTexture->write(window, texel, changed, beforeEnd) && dataTexture->write(window, 0, changed + beforeEnd, changedCount - beforeEnd);
 }
 
 int DataTextureMaterial::compareExtra([[maybe_unused]] const QSGMaterial* other) const

@@ -10,7 +10,12 @@
 
 #include "QAccelPlot/PlotView.hpp"
 #include "QAccelPlot/axis/Axis.hpp"
+#include "QAccelPlot/inspection/HeatmapCellSelection.hpp"
+#include "QAccelPlot/materials/internal/DataTextureLayout.hpp"
+#include "QAccelPlot/materials/internal/DataTextureUpload.hpp"
 #include "QAccelPlot/materials/internal/DataTextureUploadTotals.hpp"
+#include "QAccelPlot/series/HeatmapSeries.hpp"
+#include "QAccelPlot/series/LineCurve.hpp"
 #include "QAccelPlot/series/PlotSeries.hpp"
 
 #include <QGuiApplication>
@@ -271,6 +276,62 @@ public:
         }
     }
 
+    // Appends \a count data points in [0, 1] to each series, which must be line curves.
+    void appendData(const int count, const bool doubles)
+    {
+        const auto data = records(Layout::XY, count, 0.5F);
+        for (auto* series : series_) {
+            auto* curve = qobject_cast<LineCurve*>(series);
+            if (doubles) {
+                curve->appendData(std::vector<double>(data.cbegin(), data.cend()), count);
+            } else {
+                curve->appendDataF(data, count);
+            }
+        }
+    }
+
+    void clearData()
+    {
+        for (auto* series : series_) {
+            series->clearData();
+        }
+    }
+
+    // Limits each series, which must be line curves, to \a capacity data points.
+    void setCapacity(const int capacity)
+    {
+        for (auto* series : series_) {
+            qobject_cast<LineCurve*>(series)->setCapacity(capacity);
+        }
+    }
+
+    // Appends \a count rows or columns of \a cellsEach cells to each series, which must be heatmaps.
+    void appendCells(const bool rows, const int count, const int cellsEach, const bool doubles)
+    {
+        const auto floatData = records(Layout::Value, count * cellsEach, 0.5F);
+        const auto doubleData = std::vector<double>(floatData.cbegin(), floatData.cend());
+        for (auto* series : series_) {
+            auto* heatmap = qobject_cast<HeatmapSeries*>(series);
+            if (rows) {
+                doubles ? heatmap->appendRows(doubleData, count) : heatmap->appendRowsF(floatData, count);
+            } else {
+                doubles ? heatmap->appendColumns(doubleData, count) : heatmap->appendColumnsF(floatData, count);
+            }
+        }
+    }
+
+    // Attaches a cell selection to the first series, which must be a heatmap.
+    HeatmapCellSelection& attachSelection()
+    {
+        selection_.setSeries(qobject_cast<HeatmapSeries*>(series_.front()));
+        return selection_;
+    }
+
+    int recordCount() const
+    {
+        return series_.front()->count();
+    }
+
     void pan(const double offset)
     {
         plot_->xAxis()->setViewportMin(offset);
@@ -290,6 +351,7 @@ private:
     std::unique_ptr<QObject> root_;
     PlotView* plot_{nullptr};
     std::vector<PlotSeries*> series_;
+    HeatmapCellSelection selection_;
     QString errors_;
 };
 
@@ -339,6 +401,17 @@ private slots:
     void postedDataUploadsItOnce_data();
     void postedDataUploadsItOnce();
     void replacingDataOfSeveralCurvesUploadsEachOnce();
+    void appendingUploadsOnlyTheChangedRows_data();
+    void appendingUploadsOnlyTheChangedRows();
+    void growingCurveSeldomUploadsAllData();
+    void fullCurveUploadsOnlyTheChangedRows_data();
+    void fullCurveUploadsOnlyTheChangedRows();
+    void fullCurveNeverUploadsAllData_data();
+    void fullCurveNeverUploadsAllData();
+    void fullHeatmapUploadsOnlyTheChangedRows_data();
+    void fullHeatmapUploadsOnlyTheChangedRows();
+    void growingHeatmapSeldomUploadsAllCells();
+    void onlyMovedSelectionsAreUploaded();
 
 private:
     enum class DataApi { Copied, Posted };
@@ -477,6 +550,261 @@ void FrameWorkTest::replacingDataOfSeveralCurvesUploadsEachOnce()
     QCOMPARE(work.fullRebuilds, 0);
     QCOMPARE(work.dataTextureUploads, kCurveCount * kMeasuredFrames);
     QCOMPARE(work.dataTextureBytes, std::int64_t{kCurveCount} * kMeasuredFrames * kSmallCount * 2 * std::int64_t{sizeof(float)});
+}
+
+namespace {
+
+// Data rows for the curves that upload only appended data points.
+void addAppendRows()
+{
+    QTest::addColumn<QString>("properties");
+    QTest::addColumn<bool>("doubles");
+
+    const auto rows = [](const char* name, const QString& properties) {
+        QTest::addRow("%s, floats", name) << properties << false;
+        QTest::addRow("%s, doubles", name) << properties << true;
+    };
+    rows("solid", {});
+    rows("steps", QStringLiteral("stepMode: StepMode.Center"));
+    rows("line and markers", QStringLiteral("marker.shape: MarkerShape.Circle"));
+    rows("markers", QStringLiteral("lineStyle: NoLine {} marker.shape: MarkerShape.Circle"));
+    rows("gradient stroke", QStringLiteral("effects: GradientStroke { colormap: Colormap {} }"));
+    rows("glow", QStringLiteral("effects: Glow {}"));
+    rows("fade trail", QStringLiteral("effects: FadeTrail {}"));
+}
+
+} // namespace
+
+void FrameWorkTest::appendingUploadsOnlyTheChangedRows_data()
+{
+    addAppendRows();
+}
+
+void FrameWorkTest::appendingUploadsOnlyTheChangedRows()
+{
+    constexpr auto kBatch = 10;
+    constexpr auto kCount = 100'000;
+    constexpr auto kRowBytes = std::int64_t{Internal::kMaxDataTextureWidth} * std::int64_t{sizeof(float)};
+    QFETCH(const QString, properties);
+    QFETCH(const bool, doubles);
+    auto scene = PlotScene{{QStringLiteral("LineCurve"), properties, Layout::XY}, 1, kCount};
+    scene.show();
+    // The first append makes room for more.
+    scene.appendData(kBatch, doubles);
+
+    const auto work = measure(scene, [&](int) { scene.appendData(kBatch, doubles); });
+
+    QCOMPARE(scene.recordCount(), kCount + kBatch * (1 + kMeasuredFrames));
+    QCOMPARE(work.fullRebuilds, 0);
+    QCOMPARE(work.vertexBytes, std::int64_t{0});
+    QCOMPARE(work.dataTextureUploads, kMeasuredFrames);
+    if (Internal::partialDataTextureUploads()) {
+        QCOMPARE(work.dataTextureBytes, kMeasuredFrames * kRowBytes);
+    } else {
+        QVERIFY(work.dataTextureBytes > std::int64_t{kMeasuredFrames} * kCount * 2 * std::int64_t{sizeof(float)});
+    }
+}
+
+void FrameWorkTest::growingCurveSeldomUploadsAllData()
+{
+    constexpr auto kFrames = 300;
+    constexpr auto kBatch = 100;
+    constexpr auto kRowBytes = std::int64_t{Internal::kMaxDataTextureWidth} * std::int64_t{sizeof(float)};
+    if (!Internal::partialDataTextureUploads()) {
+        QSKIP("Partial uploads require the private Qt API");
+    }
+    auto scene = PlotScene{{QStringLiteral("LineCurve"), {}, Layout::XY}, 1, kSmallCount};
+    scene.show();
+    scene.renderFrame();
+    (void)log_->take();
+
+    auto largeUploads = 0;
+    auto vertexUploads = 0;
+    for (auto frame = 0; frame < kFrames; ++frame) {
+        scene.appendData(kBatch, false);
+        scene.renderFrame();
+        const auto work = log_->take();
+        QCOMPARE(work.dataTextureUploads, 1);
+        // A batch can end one texture row and start the next.
+        largeUploads += work.dataTextureBytes > 2 * kRowBytes ? 1 : 0;
+        vertexUploads += work.vertexBytes > 0 ? 1 : 0;
+    }
+
+    QVERIFY(largeUploads <= 5);
+    QVERIFY(vertexUploads <= 5);
+}
+
+void FrameWorkTest::fullCurveUploadsOnlyTheChangedRows_data()
+{
+    addAppendRows();
+}
+
+void FrameWorkTest::fullCurveUploadsOnlyTheChangedRows()
+{
+    constexpr auto kBatch = 10;
+    constexpr auto kCapacity = 100'000;
+    constexpr auto kRowBytes = std::int64_t{Internal::kMaxDataTextureWidth} * std::int64_t{sizeof(float)};
+    QFETCH(const QString, properties);
+    QFETCH(const bool, doubles);
+    auto scene = PlotScene{{QStringLiteral("LineCurve"), properties, Layout::XY}, 1, kCapacity};
+    scene.setCapacity(kCapacity);
+    scene.show();
+    scene.appendData(kBatch, doubles);
+
+    const auto work = measure(scene, [&](int) { scene.appendData(kBatch, doubles); });
+
+    QCOMPARE(scene.recordCount(), kCapacity);
+    QCOMPARE(work.fullRebuilds, 0);
+    QCOMPARE(work.vertexBytes, std::int64_t{0});
+    if (Internal::partialDataTextureUploads()) {
+        QCOMPARE(work.dataTextureBytes, kMeasuredFrames * kRowBytes);
+    } else {
+        QCOMPARE(work.dataTextureBytes, std::int64_t{kMeasuredFrames} * kCapacity * 2 * std::int64_t{sizeof(float)});
+    }
+}
+
+void FrameWorkTest::fullCurveNeverUploadsAllData_data()
+{
+    QTest::addColumn<bool>("doubles");
+    QTest::newRow("floats") << false;
+    QTest::newRow("doubles") << true;
+}
+
+// Several times around the ring, in batches that end inside a texture row and cross the end of the ring.
+void FrameWorkTest::fullCurveNeverUploadsAllData()
+{
+    constexpr auto kCapacity = 50'000;
+    constexpr auto kBatch = 1700;
+    constexpr auto kFrames = 100;
+    constexpr auto kRowBytes = std::int64_t{Internal::kMaxDataTextureWidth} * std::int64_t{sizeof(float)};
+    if (!Internal::partialDataTextureUploads()) {
+        QSKIP("Partial uploads require the private Qt API");
+    }
+    QFETCH(const bool, doubles);
+    auto scene = PlotScene{{QStringLiteral("LineCurve"), {}, Layout::XY}, 1, kSmallCount};
+    scene.setCapacity(kCapacity);
+    scene.show();
+    while (scene.recordCount() < kCapacity) {
+        scene.appendData(kBatch, doubles);
+        scene.renderFrame();
+    }
+    (void)log_->take();
+
+    for (auto frame = 0; frame < kFrames; ++frame) {
+        scene.appendData(kBatch, doubles);
+        scene.renderFrame();
+        const auto work = log_->take();
+        QVERIFY(work.dataTextureBytes > 0);
+        // A batch touches two rows at most, and one more at the end of the ring.
+        QVERIFY(work.dataTextureBytes <= 3 * kRowBytes);
+        QCOMPARE(work.vertexBytes, std::int64_t{0});
+    }
+}
+
+void FrameWorkTest::fullHeatmapUploadsOnlyTheChangedRows_data()
+{
+    QTest::addColumn<bool>("rows");
+    QTest::addColumn<bool>("doubles");
+    QTest::newRow("rows, floats") << true << false;
+    QTest::newRow("rows, doubles") << true << true;
+    QTest::newRow("columns, floats") << false << false;
+    QTest::newRow("columns, doubles") << false << true;
+}
+
+// Several times around the ring, one row or column of the heatmap per frame.
+void FrameWorkTest::fullHeatmapUploadsOnlyTheChangedRows()
+{
+    constexpr auto kCapacity = 40;
+    constexpr auto kCellsEach = 1000;
+    constexpr auto kFrames = 100;
+    constexpr auto kRowBytes = std::int64_t{Internal::kMaxDataTextureWidth} * std::int64_t{sizeof(float)};
+    QFETCH(const bool, rows);
+    QFETCH(const bool, doubles);
+    auto scene = PlotScene{
+        {QStringLiteral("HeatmapSeries"), QStringLiteral("columns: %1; capacity: %2").arg(kHeatmapColumns).arg(kCapacity), Layout::Value}, 1, kSmallCount};
+    scene.show();
+    scene.clearData();
+    scene.appendCells(rows, kCapacity, kCellsEach, doubles);
+    for (auto frame = 0; frame < kWarmupFrames; ++frame) {
+        scene.renderFrame();
+    }
+    (void)log_->take();
+
+    for (auto frame = 0; frame < kFrames; ++frame) {
+        scene.appendCells(rows, 1, kCellsEach, doubles);
+        scene.renderFrame();
+        const auto work = log_->take();
+        QCOMPARE(scene.recordCount(), kCapacity * kCellsEach);
+        QCOMPARE(work.fullRebuilds, 0);
+        QCOMPARE(work.vertexBytes, std::int64_t{0});
+        QCOMPARE(work.dataTextureUploads, 1);
+        if (Internal::partialDataTextureUploads()) {
+            // The new cells can end one texture row and start the next.
+            QVERIFY(work.dataTextureBytes >= kRowBytes);
+            QVERIFY(work.dataTextureBytes <= 2 * kRowBytes);
+        } else {
+            QCOMPARE(work.dataTextureBytes, std::int64_t{kCapacity} * kCellsEach * (doubles ? 2 : 1) * std::int64_t{sizeof(float)});
+        }
+    }
+}
+
+void FrameWorkTest::growingHeatmapSeldomUploadsAllCells()
+{
+    constexpr auto kCellsEach = 1000;
+    constexpr auto kFrames = 300;
+    constexpr auto kRowBytes = std::int64_t{Internal::kMaxDataTextureWidth} * std::int64_t{sizeof(float)};
+    if (!Internal::partialDataTextureUploads()) {
+        QSKIP("Partial uploads require the private Qt API");
+    }
+    auto scene = PlotScene{{QStringLiteral("HeatmapSeries"), QStringLiteral("columns: %1").arg(kHeatmapColumns), Layout::Value}, 1, kSmallCount};
+    scene.show();
+    scene.clearData();
+    scene.appendCells(false, 40, kCellsEach, false);
+    scene.renderFrame();
+    (void)log_->take();
+
+    auto largeUploads = 0;
+    for (auto frame = 0; frame < kFrames; ++frame) {
+        scene.appendCells(false, 1, kCellsEach, false);
+        scene.renderFrame();
+        largeUploads += log_->take().dataTextureBytes > 2 * kRowBytes ? 1 : 0;
+    }
+    // From 40 to 340 columns, the room doubles from 64 to 512.
+    QCOMPARE(largeUploads, 3);
+}
+
+void FrameWorkTest::onlyMovedSelectionsAreUploaded()
+{
+    constexpr auto kCapacity = 40;
+    constexpr auto kCellsEach = 100;
+    auto scene = PlotScene{
+        {QStringLiteral("HeatmapSeries"), QStringLiteral("columns: %1; capacity: %2").arg(kHeatmapColumns).arg(kCapacity), Layout::Value}, 1, kSmallCount};
+    auto& selection = scene.attachSelection();
+    scene.show();
+    scene.clearData();
+    scene.appendCells(false, 10, kCellsEach, false);
+    scene.renderFrame();
+    (void)log_->take();
+    const auto uploadsOfAppend = [&](const int count) {
+        scene.appendCells(false, count, kCellsEach, false);
+        scene.renderFrame();
+        return log_->take().dataTextureUploads;
+    };
+
+    // Growing, filling up, and full.
+    QCOMPARE(uploadsOfAppend(1), 1);
+    QCOMPARE(uploadsOfAppend(kCapacity), 1);
+    QCOMPARE(uploadsOfAppend(1), 1);
+
+    // The mask follows the cells until the selected one is dropped.
+    selection.select(3, 1);
+    scene.renderFrame();
+    QCOMPARE(log_->take().dataTextureUploads, 1);
+    QCOMPARE(uploadsOfAppend(1), 2);
+    QCOMPARE(selection.count(), 1);
+    (void)uploadsOfAppend(1);
+    QCOMPARE(selection.count(), 0);
+    QCOMPARE(uploadsOfAppend(1), 1);
 }
 
 } // namespace QAccelPlot

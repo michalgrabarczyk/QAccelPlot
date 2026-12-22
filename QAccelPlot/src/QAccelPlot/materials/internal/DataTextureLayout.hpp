@@ -33,4 +33,16 @@ constexpr qint64 dataTextureItemCapacity(const int maxTextureSize, const int flo
     return static_cast<qint64>(dataTextureWidth(maxTextureSize)) * maxTextureSize / floatsPerItem;
 }
 
+/// \brief Returns how many items to make room for as data of \a count items grows: at least \a minimum, at most \a limit unless \a count is more.
+///
+/// Doubling the room keeps the number of reallocations low.
+constexpr int reservedItemCount(const int count, const int limit, const int minimum = 1)
+{
+    auto reserved = qint64{minimum};
+    while (reserved < count) {
+        reserved *= 2;
+    }
+    return std::max(count, static_cast<int>(std::min(reserved, qint64{limit})));
+}
+
 } // namespace QAccelPlot::Internal

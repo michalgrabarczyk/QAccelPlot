@@ -9,25 +9,31 @@
 #include <QSGTexture>
 
 #if QACCELPLOT_USE_QT_PRIVATE_API
-#include <QtQuick/private/qsgplaintexture_p.h>
+#include "QAccelPlot/materials/internal/RowUploadTexture.hpp"
 #endif
 
 namespace QAccelPlot::Internal {
 
-void uploadDataTexture(std::unique_ptr<QSGTexture>& texture, QQuickWindow* window, const QImage& image)
+bool partialDataTextureUploads()
+{
+    return QACCELPLOT_USE_QT_PRIVATE_API != 0;
+}
+
+void uploadDataTexture(
+    std::unique_ptr<QSGTexture>& texture, QQuickWindow* window, const QImage& image, [[maybe_unused]] const int firstRow, [[maybe_unused]] const int rowCount)
 {
     if (!window || image.isNull()) {
         return;
     }
 
 #if QACCELPLOT_USE_QT_PRIVATE_API
-    if (texture) {
-        static_cast<QSGPlainTexture*>(texture.get())->setImage(image);
-        return;
+    if (!texture) {
+        texture = std::make_unique<RowUploadTexture>();
     }
-#endif
-
+    static_cast<RowUploadTexture*>(texture.get())->setImage(image, firstRow, rowCount);
+#else
     texture.reset(window->createTextureFromImage(image));
+#endif
 }
 
 } // namespace QAccelPlot::Internal

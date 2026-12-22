@@ -28,19 +28,31 @@ public:
 
     /// \brief Uploads \a floatCount raw floats from \a data, reusing GPU and CPU buffers where possible.
     ///
-    /// Does nothing when \a window is \c nullptr or \a floatCount is not positive.
-    void upload(QQuickWindow* window, const float* data, int floatCount);
+    /// Does nothing when \a window is \c nullptr or \a floatCount is not positive. The texture gets room for
+    /// \a reservedFloatCount floats when that is more, so that \c write() can add floats after the uploaded ones.
+    /// Without partial uploads, there is no room to use and the reservation is ignored.
+    ///
+    /// The texture can hold the floats as a ring: they start at texel \a ringStart, less than \a floatCount,
+    /// and continue at texel 0 after texel \a floatCount - 1.
+    void upload(QQuickWindow* window, const float* data, int floatCount, int reservedFloatCount = 0, int ringStart = 0);
     /// \brief Uploads \a byteCount bytes from \a data, four per texel, in the layout of \c upload().
     ///
     /// Does nothing when \a window is \c nullptr or \a byteCount is not positive.
     void uploadBytes(QQuickWindow* window, const std::uint8_t* data, int byteCount);
 
+    /// \brief Overwrites the \a floatCount texels from \a firstFloat on with \a data and uploads the texture rows they touch.
+    ///
+    /// Returns \c false, changing nothing, when the floats don't fit the texture or the build has no partial
+    /// uploads; the caller then uploads all data. Several writes between two frames upload each touched row once.
+    bool write(QQuickWindow* window, int firstFloat, const float* data, int floatCount);
+
     /// \brief Returns the texture the shaders sample, or \c nullptr before the first successful upload.
     QSGTexture* texture() const;
 
 private:
-    // Uploads byteCount bytes from data into texels of four bytes each.
-    void uploadTexels(QQuickWindow* window, const void* data, std::size_t byteCount);
+    // Uploads byteCount bytes from data into texels of four bytes each, with room for reservedTexelCount texels.
+    // The first byte goes to texel ringStart, as in upload().
+    void uploadTexels(QQuickWindow* window, const void* data, std::size_t byteCount, int reservedTexelCount, int ringStart);
 
     std::unique_ptr<QSGTexture> texture_;
     QImage imageBuffer_;

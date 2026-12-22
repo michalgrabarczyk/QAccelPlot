@@ -126,20 +126,36 @@ bool SourceInspection::isSorted(const InspectionSource& source, const Inspection
 void SourceInspection::reset()
 {
     blocks_.clear();
+    droppedFromFirst_ = 0;
 }
 
-void SourceInspection::appended(const int count)
+void SourceInspection::dropped(const int count)
 {
     if (blocks_.empty() || count <= 0) {
         return;
     }
+    const auto dropped = droppedFromFirst_ + count;
+    const auto droppedBlocks = std::min(static_cast<std::size_t>(dropped / kBlockSize), blocks_.size());
+    blocks_.erase(blocks_.begin(), blocks_.begin() + static_cast<std::ptrdiff_t>(droppedBlocks));
+    droppedFromFirst_ = blocks_.empty() ? 0 : dropped % kBlockSize;
+    if (droppedFromFirst_ > 0) {
+        blocks_.front().computed = false;
+    }
+}
+
+void SourceInspection::appended(const int first, const int count)
+{
+    if (blocks_.empty() || first >= count) {
+        return;
+    }
     syncBlocks(count);
-    blocks_[static_cast<std::size_t>((count - 1) / kBlockSize)].computed = false;
+    // Only the block that was partly filled has outdated statistics; the added blocks have none yet.
+    blocks_[static_cast<std::size_t>(blockOf(first))].computed = false;
 }
 
 void SourceInspection::modified(const int index)
 {
-    const auto blockIndex = static_cast<std::size_t>(index / kBlockSize);
+    const auto blockIndex = static_cast<std::size_t>(blockOf(index));
     if (index >= 0 && blockIndex < blocks_.size()) {
         blocks_[blockIndex].computed = false;
     }
@@ -186,7 +202,7 @@ InspectionHit SourceInspection::nearest(
     // farther away along the ordered axis than the best match.
     const auto blockCount = static_cast<int>(blocks_.size());
     const auto cursor = metric.coord(order, order == InspectionAxis::X ? position.x() : position.y());
-    auto after = std::min(lowerBound(source, order, cursor), source.count - 1) / kBlockSize;
+    auto after = blockOf(std::min(lowerBound(source, order, cursor), source.count - 1));
     auto before = after - 1;
     while (before >= 0 || after < blockCount) {
         if (after < blockCount) {
@@ -215,10 +231,14 @@ SummaryAccumulator SourceInspection::summarize(const InspectionSource& source, c
     const auto last = upperBound(source, order, upperLimit(bounds, order));
     auto index = lowerBound(source, order, lowerLimit(bounds, order));
     while (index < last) {
-        const auto end = std::min(last, (index / kBlockSize + 1) * kBlockSize);
+        const auto blockIndex = blockOf(index);
+        const auto end = std::min(last, blockStart(blockIndex + 1));
         const auto covered = coverage(source, order, bounds, index, end);
         if (covered == Coverage::Full) {
-            summary.merge(block(source, index / kBlockSize).stats);
+            auto stats = block(source, blockIndex).stats;
+            stats.minimumIndex += blockStart(blockIndex);
+            stats.maximumIndex += blockStart(blockIndex);
+            summary.merge(stats);
         } else if (covered == Coverage::Partial) {
             scanSummary(source, bounds, index, end, summary);
         }
@@ -237,9 +257,10 @@ void SourceInspection::collect(
     const auto last = upperBound(source, order, upperLimit(bounds, order));
     auto index = lowerBound(source, order, lowerLimit(bounds, order));
     while (index < last && indices.size() < limit) {
-        const auto end = std::min(last, (index / kBlockSize + 1) * kBlockSize);
+        const auto blockIndex = blockOf(index);
+        const auto end = std::min(last, blockStart(blockIndex + 1));
         const auto covered = coverage(source, order, bounds, index, end);
-        const auto matches = covered == Coverage::Full ? block(source, index / kBlockSize).stats.count : 0;
+        const auto matches = covered == Coverage::Full ? block(source, blockIndex).stats.count : 0;
         if (covered == Coverage::Full && offset >= matches) {
             // Every valid data point of the block matches, so the whole block can be skipped.
             offset -= matches;
@@ -250,9 +271,19 @@ void SourceInspection::collect(
     }
 }
 
+int SourceInspection::blockOf(const int index) const
+{
+    return (index + droppedFromFirst_) / kBlockSize;
+}
+
+int SourceInspection::blockStart(const int block) const
+{
+    return block * kBlockSize - droppedFromFirst_;
+}
+
 void SourceInspection::syncBlocks(const int count)
 {
-    const auto needed = static_cast<std::size_t>((count + kBlockSize - 1) / kBlockSize);
+    const auto needed = count > 0 ? static_cast<std::size_t>(blockOf(count - 1)) + 1 : std::size_t{0};
     if (blocks_.size() != needed) {
         blocks_.resize(needed);
     }
@@ -265,16 +296,16 @@ const SourceInspection::Block& SourceInspection::block(const InspectionSource& s
         return result;
     }
     result = Block{};
-    const auto first = index * kBlockSize;
-    const auto last = std::min(source.count, first + kBlockSize);
-    for (auto i = first; i < last; ++i) {
+    const auto start = blockStart(index);
+    const auto last = std::min(source.count, start + kBlockSize);
+    for (auto i = std::max(start, 0); i < last; ++i) {
         if (!source.valid(i)) {
             continue;
         }
         const auto x = source.x(i);
         result.xMin = result.stats.count == 0 ? x : std::min(result.xMin, x);
         result.xMax = result.stats.count == 0 ? x : std::max(result.xMax, x);
-        result.stats.add(source.y(i), i);
+        result.stats.add(source.y(i), i - start);
     }
     result.computed = true;
     return result;
@@ -283,11 +314,12 @@ const SourceInspection::Block& SourceInspection::block(const InspectionSource& s
 SourceInspection::Coverage SourceInspection::coverage(
     const InspectionSource& source, const InspectionAxis order, const InspectionBounds& bounds, const int first, const int end)
 {
-    const auto wholeBlock = first % kBlockSize == 0 && (end - first == kBlockSize || end == source.count);
+    const auto blockIndex = blockOf(first);
+    const auto wholeBlock = first == std::max(blockStart(blockIndex), 0) && end == std::min(blockStart(blockIndex + 1), source.count);
     if (!wholeBlock) {
         return Coverage::Partial;
     }
-    const auto& candidate = block(source, first / kBlockSize);
+    const auto& candidate = block(source, blockIndex);
     if (candidate.stats.count == 0) {
         return Coverage::None;
     }
@@ -316,8 +348,8 @@ bool SourceInspection::visitBlock(
         return false;
     }
     const auto distance = std::hypot(dx, dy);
-    const auto first = index * kBlockSize;
-    const auto last = std::min(source.count, first + kBlockSize);
+    const auto first = std::max(blockStart(index), 0);
+    const auto last = std::min(source.count, blockStart(index + 1));
     if (distance < best.distance || (distance == best.distance && last - 1 > best.index)) {
         scanNearest(source, metric, position, first, last, best);
     }

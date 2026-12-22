@@ -94,6 +94,12 @@ class LineCurve : public PlotSeries {
     Q_PROPERTY(SeriesMarker* marker READ marker CONSTANT)
     /// \brief How the line joins consecutive data points. Default: \c StepMode.None.
     Q_PROPERTY(StepMode stepMode READ stepMode WRITE setStepMode NOTIFY stepModeChanged)
+    /// \brief Largest number of data points kept, or 0 for no limit. Default: 0. Negative values are clamped to 0.
+    ///
+    /// A full curve drops its oldest data points as new ones are appended, so index 0 is always the oldest
+    /// data point kept. Lowering the capacity drops them at once, and \c setData() with more data points than
+    /// fit keeps the newest. The data ranges shrink with the dropped data points.
+    Q_PROPERTY(int capacity READ capacity WRITE setCapacity NOTIFY capacityChanged)
 
 public:
     /// \brief Constructs a LineCurve with the given \a parent.
@@ -157,8 +163,25 @@ public:
     /// \brief Sets how the line joins consecutive data points to \a mode.
     void setStepMode(StepMode mode);
 
+    /// \brief Returns the largest number of data points kept, or 0 for no limit.
+    int capacity() const;
+    /// \brief Limits the curve to its newest \a capacity data points, dropping the others at once; 0 or less removes the limit.
+    void setCapacity(int capacity);
+
     /// \brief Appends a single data point (\a x, \a y) to the curve. Triggers a redraw.
     Q_INVOKABLE void appendData(qreal x, qreal y);
+    /// \brief Appends \a count data points of interleaved XY doubles, <tt>[x0, y0, x1, y1, ...]</tt>.
+    ///
+    /// The batch updates the data ranges, notifies, and repaints once. It appears at once, ending a running
+    /// transition. A curve that stores floats converts them to doubles; an empty one takes the precision of
+    /// the batch. Data of another size than twice \a count logs a warning and changes nothing.
+    void appendData(const std::vector<double>& data, int count);
+    /// \brief Appends \a count data points of interleaved XY floats, like \c appendData(). A curve that stores doubles keeps doubles.
+    void appendDataF(const std::vector<float>& data, int count);
+    /// \brief Queues a moved double buffer for \c appendData() on the curve's thread. Thread-safe.
+    void postAppendData(std::vector<double>&& data, int count);
+    /// \brief Queues a moved float buffer for \c appendDataF() on the curve's thread. Thread-safe.
+    void postAppendDataF(std::vector<float>&& data, int count);
     /// \brief Replaces data point \a index with (\a x, \a y). Triggers a redraw.
     ///
     /// An \a index out of range logs a warning and changes nothing.
@@ -216,6 +239,8 @@ signals:
     void antialiasingFeatherChanged();
     /// \brief Emitted when the stepMode property changes.
     void stepModeChanged();
+    /// \brief Emitted when the capacity property changes.
+    void capacityChanged();
 
 private:
     void onLineStyleChanged();
@@ -235,15 +260,24 @@ private:
     void applyNewData(std::vector<double>&& newData, int newPointCount);
     // Replaces the points with float data copied from \a xyInterleaved, without a transition.
     void applyFloatArray(const float* xyInterleaved, int pointCount);
-    const std::vector<float>& renderData() const;
+    const float* renderData() const;
     CurveDataView sourceDataView() const;
     // Number of data points in renderData() / sourceDataView(); smaller than the point count
     // when NanGapMode::Connect has removed invalid data points.
     int renderPointCount() const;
     void refreshVertexCacheForDataChange();
+    // Returns how the data texture takes the points for a frame that draws \a drawnPointCount of them, with room for up to \a capacity.
+    Internal::DataTextureStream dataTextureStream(int drawnPointCount, int capacity) const;
+    // Returns the first of drawnPointCount render points that the data texture does not hold yet, or 0 when all must be uploaded.
+    int firstChangedPoint(int drawnPointCount) const;
     // Sizes vertexCache_ for the render points, writing only the points it does not hold yet.
     void updateVertexCache();
+    // Brings chunks_ up to date; chunks before the last one it holds are kept.
     void rebuildChunks() const;
+    // Moves chunks_ past the data points dropped since they were brought up to date.
+    void slideChunks() const;
+    // Drops the chunks after a change of more than appended data points.
+    void clearChunks();
     void invalidateVertices();
     void invalidateData();
     void cancelRunningTransition();
@@ -278,6 +312,11 @@ private:
     bool dataChanged_{true};
     // Render revision of the points last uploaded to the GPU.
     std::uint64_t uploadedRevision_{0};
+    // Number of points last uploaded to the GPU, and how many the render data had dropped before them.
+    int uploadedPointCount_{0};
+    qint64 uploadedDroppedCount_{0};
+    // Whether the points were last appended to, so more are expected and the GPU buffers get room for them.
+    bool growing_{false};
     // Render revision of the points the vertex cache was built from.
     std::uint64_t vertexCacheRevision_{0};
 
@@ -287,10 +326,12 @@ private:
 
     // Data-space bounding boxes per chunk of kChunkSize points, extended to
     // adjacent boundary points to cover bridging segments between chunks.
-    // Rebuilt lazily when chunksValid_ is false. Marked mutable for lazy init
+    // Brought up to date lazily when chunksValid_ is false. Marked mutable for lazy init
     // from the const contains() path.
     mutable std::vector<CurveChunk> chunks_;
     mutable bool chunksValid_{false};
+    // Data points dropped since the chunks were last brought up to date.
+    mutable qint64 chunksDroppedCount_{0};
 };
 
 } // namespace QAccelPlot

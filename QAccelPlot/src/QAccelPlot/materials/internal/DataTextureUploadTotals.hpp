@@ -13,7 +13,8 @@ namespace QAccelPlot::Internal {
 /// Tests read the totals to check how much data a frame uploads.
 struct DataTextureUploadTotals {
     std::int64_t count{0}; ///< Number of uploads.
-    std::int64_t bytes{0}; ///< Bytes of series data uploaded, without the padding of the last texture row.
+    /// Bytes uploaded: whole texture rows for a partial upload, otherwise the series data without the padding of its last row.
+    std::int64_t bytes{0};
 };
 
 /// \brief Adds one upload of \a bytes to the totals. Thread-safe.

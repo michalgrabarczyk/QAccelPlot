@@ -39,7 +39,8 @@ DataPointStore::DimensionState logarithmic(const double min, const double max)
 
 std::vector<float> renderValues(DataPointStore& store)
 {
-    return store.renderData();
+    const auto& data = store.renderData();
+    return {data.data(), data.data() + data.size()};
 }
 
 } // namespace
@@ -64,6 +65,8 @@ private slots:
     void renderedRangesIndexTheRenderedDataPoints();
     void columnOfOnlyNaNHasNoRange();
     void appendPromotesFloatData();
+    void appendedBatchKeepsTheStoredPrecision();
+    void appendedFloatsExtendFloatRenderData();
     void appendExtendsTheRenderDataInPlace();
     void appendRebuildsWhenTheOriginIsUnsettled();
     void replaceUpdatesTheRenderDataInPlace();
@@ -342,6 +345,53 @@ void DataPointStoreTest::appendPromotesFloatData()
     QCOMPARE(store.value(1, 0), kEpochMs);
 }
 
+void DataPointStoreTest::appendedBatchKeepsTheStoredPrecision()
+{
+    const auto doubles = std::vector<double>{kEpochMs, 0.1, kEpochMs + 1.0, 0.2};
+    const auto floats = std::vector<float>{3.0F, 0.5F, 4.0F, 0.25F};
+    auto store = xyStore();
+
+    // An empty store takes the precision of the first batch, whatever it held before.
+    store.setDouble({}, 0);
+    store.appendFloats(floats.data(), 2);
+    QVERIFY(!store.isDouble());
+    QCOMPARE(store.count(), 2);
+
+    store.append(doubles.data(), 2);
+    QVERIFY(store.isDouble());
+    store.appendFloats(floats.data(), 1);
+    QVERIFY(store.isDouble());
+    QCOMPARE(store.count(), 5);
+    QCOMPARE(store.value(1, 0), 4.0);
+    QCOMPARE(store.value(3, 0), kEpochMs + 1.0);
+    QCOMPARE(store.value(3, 1), 0.2);
+    QCOMPARE(store.value(4, 1), 0.5);
+
+    store.clear();
+    store.append(doubles.data(), 1);
+    QVERIFY(store.isDouble());
+    QCOMPARE(store.value(0, 1), 0.1);
+}
+
+void DataPointStoreTest::appendedFloatsExtendFloatRenderData()
+{
+    auto store = xyStore();
+    store.setFloat({1.0F, 2.0F}, 1);
+    std::ignore = store.renderData();
+    const auto revision = store.renderRevision();
+
+    const auto floats = std::vector<float>{3.0F, 4.0F, 5.0F, 6.0F};
+    store.appendFloats(floats.data(), 2);
+
+    QVERIFY(store.renderRevision() != revision);
+    QVERIFY(store.onlyAppendedSince(revision));
+    QCOMPARE(renderValues(store), (std::vector<float>{1.0F, 2.0F, 3.0F, 4.0F, 5.0F, 6.0F}));
+
+    const auto point = std::array<double, 2>{7.0, 8.0};
+    store.replace(0, point.data());
+    QVERIFY(!store.onlyAppendedSince(revision));
+}
+
 void DataPointStoreTest::appendExtendsTheRenderDataInPlace()
 {
     auto store = xyStore();
@@ -354,6 +404,7 @@ void DataPointStoreTest::appendExtendsTheRenderDataInPlace()
     store.append(point.data());
 
     QVERIFY(store.renderRevision() != revision);
+    QVERIFY(store.onlyAppendedSince(revision));
     QCOMPARE(store.renderCount(), 2);
     const auto render = renderValues(store);
     QCOMPARE(render.size(), std::size_t{4});

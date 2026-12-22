@@ -9,6 +9,7 @@
 #include "QAccelPlot/internal/GlowStyle.hpp"
 #include "QAccelPlot/internal/ItemFade.hpp"
 #include "QAccelPlot/linestyles/LineStyle.hpp"
+#include "QAccelPlot/materials/internal/DataTextureStream.hpp"
 #include "QAccelPlot/renderers/CurveRendererParams.hpp"
 #include "QAccelPlot/renderers/LineStroke.hpp"
 #include "QAccelPlot/series/LineCurveGapFilter.hpp"
@@ -34,7 +35,7 @@ class LineMaterial;
 /// \brief Input parameters for LineCurveLineRenderer::paint(), assembled on the main thread.
 struct LineCurveRenderParams {
     QQuickWindow* window;                           ///< \brief Window providing the texture upload context.
-    const std::vector<float>& data;                 ///< \brief GPU-ready interleaved XY float data.
+    const float* data;                              ///< \brief GPU-ready interleaved XY float data.
     CurveDataView sourceData;                       ///< \brief Original float or double data used by CPU-side operations.
     int pointCount;                                 ///< \brief Number of points in \c data.
     bool dataChanged;                               ///< \brief Whether the data buffer has changed since the last frame.
@@ -57,6 +58,8 @@ struct LineCurveRenderParams {
     Internal::ItemFade itemFade{};                  ///< \brief Points a running transition fades, as indices into \c data.
     Internal::ItemTrail itemTrail{};                ///< \brief Oldest points a \c FadeTrail fades.
     Internal::GlowStyle glow{};                     ///< \brief Halo of a \c Glow effect around the line.
+    /// \brief How the data texture takes \c data, counted in points; the first changed one is only read when \c dataChanged is set.
+    Internal::DataTextureStream stream{};
 };
 
 /// \brief Outline of a gradient fill in data space: one group of points per run of valid data points, broken at gaps.
@@ -116,6 +119,7 @@ private:
     void updateLineMaterial(LineMaterial* material, const LineCurveRenderParams& params, const DashParameters& dashParams) const;
     std::vector<float> computeArcLengths(const LineCurveRenderParams& params, const DashParameters& dashParams) const;
     // Writes the vertices of geometry, in its solid or dashed layout; arcLengths are those of a dashed line.
+    // Vertices past the point count, reserved for appended points, collapse onto the last point.
     void updateLineVertices(QSGGeometry* geometry, const LineCurveRenderParams& params, const std::vector<float>& arcLengths) const;
 
     // Render-thread state touched only by paint(); workers that call buildVertexCache() never read it.

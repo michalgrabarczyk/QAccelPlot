@@ -7,6 +7,7 @@
 #include "QAccelPlot/internal/GlowStyle.hpp"
 #include "QAccelPlot/internal/ItemFade.hpp"
 #include "QAccelPlot/materials/DataTexture.hpp"
+#include "QAccelPlot/materials/internal/DataTextureStream.hpp"
 
 #include <QColor>
 #include <QMatrix4x4>
@@ -47,7 +48,9 @@ public:
     static bool writeCommonUniforms(char* buf, int bufSize, const QMatrix4x4& matrix, const DataTextureMaterial* mat);
 
     /// \brief Uploads \a floatCount raw floats from \a data into \c dataTexture, creating it when it is \c nullptr.
-    void uploadTexture(QQuickWindow* window, const float* data, int floatCount);
+    ///
+    /// \a stream, counted in floats, limits the upload to the changed ones when possible; see also \c DataTexture::upload().
+    void uploadTexture(QQuickWindow* window, const float* data, int floatCount, const Internal::DataTextureStream& stream = {});
 
     /// \brief Commits the texture of \a data to sampler \a binding (call from \c updateSampledImage). Does nothing before an upload.
     static void commitTexture(QSGMaterialShader::RenderState& state, int binding, QSGTexture** texture, const DataTexture* data);
@@ -59,6 +62,10 @@ public:
 
     /// \brief Returns the texture the shader samples, or \c nullptr before \c dataTexture holds an upload.
     QSGTexture* sampledTexture() const;
+
+private:
+    // Uploads the changed floats of stream into the ring. Returns false when all data must be uploaded.
+    bool writeChangedFloats(QQuickWindow* window, const float* data, int floatCount, const Internal::DataTextureStream& stream) const;
 
 protected:
     /// \brief Subclass hook for \c compare() — called after the shared fields compare equal.

@@ -20,6 +20,8 @@ frame.
   without downsampling
 - **Data paths** — QML points, double vectors, moved `float` buffers, and
   worker-thread `postDataF()` and `postData()`
+- **Streaming** — batch appends that upload only new data points, a bounded
+  history, and scrolling axes
 - **Interaction** — pan, cursor-centered, per-axis, and rectangle zoom, rescale,
   hover hit testing, and plot mouse events for custom tools
 - **Inspection** — crosshair, tooltip, nearest-data-point queries, and region
@@ -555,9 +557,10 @@ workload that matches your application, for example in the
 | [`setDataF(const float*, count)`][set-data-f-copy] | Interleaved floats stay caller-owned | One copy into a reusable buffer |
 | [`setDataF(std::vector<float>&&, count)`][set-data-f-moved] | Interleaved floats, on the curve's thread | Moved, no copy |
 | [`postDataF()`][post-data-f] or [`postData()`][post-data] with a float or double vector | A worker thread owns the completed buffer | Queues the moved-buffer handoff |
+| [`appendData()`][append-data] or `appendDataF()` with a batch | Only new data points arrive | [In proportion to the batch](#append-to-a-curve) |
 
 Start with [`setDataF(std::vector<float>&&, count)`][set-data-f-moved] for large
-C++ data sets.
+C++ data sets that change completely, and append to a curve that only grows or scrolls.
 
 Use a [`setData()`][set-data-points] overload for Unix-epoch timestamps, large
 coordinates, or small differences at a large offset. These paths keep doubles
@@ -570,6 +573,52 @@ The table shows `LineCurve`. Every series has `setData()`,
 A `LineCurve` builds its own vertex buffer. Updates with the same point count
 reuse it, and a growing point count writes vertices only for the added points.
 
+## Append to a curve
+
+Appending to a `LineCurve` costs CPU time and uploads in proportion to the new
+data points, not to the whole curve:
+
+- The upload covers the texture rows that hold new data points. A row of a large
+  curve holds 4,096 data points, or 32 KB.
+- A curve with a `capacity` overwrites its oldest data points on the GPU, and its
+  memory use stays bounded.
+- A curve without a limit reserves room on the GPU and doubles it when it runs
+  out. Only that append uploads all data points.
+
+It doesn't matter whether batches come from `appendData()` or `postAppendData()`.
+The other series with `appendData()` upload all their data after each call.
+
+Some features of a `LineCurve` still cost CPU time for every data point of the
+curve on each append ([#362](https://github.com/michalgrabarczyk/QAccelPlot/issues/362)):
+
+| Feature | Work per append |
+| --- | --- |
+| `DashLine` | Rewrites and uploads all vertices, also whenever the viewport moves |
+| `GradientFill` | Scans all data points to rebuild the fill |
+| `gaps.nanMode: NanGapMode.Connect` | Filters and uploads all data points |
+
+Step modes, markers, gradient strokes, glow, and fade trails don't add such work.
+
+These changes upload all data points:
+
+- `setData()`, `replaceData()`, and a changed `capacity`
+- A curve of doubles whose viewport has moved far from the origin its GPU buffer
+  is relative to
+- Every append in a build without the private Qt API; see
+  [Select the texture upload mode](#select-the-texture-upload-mode)
+
+## Append to a heatmap
+
+[`appendRows()` and `appendColumns()`](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/heatmaps/#scroll-by-appending) of a
+`HeatmapSeries` also upload only the texture rows that hold new cells, and with a
+`capacity` they overwrite the oldest cells on the GPU. These changes upload all
+cells:
+
+- The first append in a direction
+- An append that outgrows the texture, which then doubles its room
+- `setValues()`
+- Every append in a build without the private Qt API
+
 ## Data ranges are computed on demand
 
 No setter scans the data for its range. After an update, a series scans its
@@ -578,13 +627,15 @@ records the first time something reads the range:
 | Reader | Scans |
 | --- | --- |
 | [`rescaleToData()`][rescale-to-data], `rescaleAllAxes()`, a double-click | Once per call |
-| An axis with [`autoRescale`][auto-rescale] | On every data update |
+| An axis with [`autoRescale`][auto-rescale] or an unpaused `autoScroll` | On every data update |
 | [`dataMin`][data-min] / [`dataMax`][data-max], or a binding to them | On every data update that is followed by a read |
 | A `LineCurve` gradient with an unset `valueMin` or `valueMax` | On every data update of that curve |
 
 [`appendData()`][append-data] widens a computed range without a rescan.
 `replaceData()` does too, unless the replaced data point moves away from an edge
-of the range.
+of the range. A full curve with a `capacity` drops data points, so with an increasing
+X every append can shrink its X range. Reading a range then scans a small part of the
+data, not all of it.
 
 To skip the scan when the data ranges are already known, pass them with the data:
 
@@ -594,7 +645,8 @@ curve->setDataF(std::move(points), pointCount, bounds);
 ```
 
 The given ranges describe that update only. A change that affects which values are
-valid, such as switching an axis to a logarithmic scale, discards them.
+valid, such as switching an axis to a logarithmic scale, discards them. So does
+dropping data points at the `capacity` of a series.
 
 ## Build buffers efficiently
 
@@ -602,15 +654,18 @@ valid, such as switching an axis to a logarithmic scale, discards them.
 - Reserve or resize the vector once before filling it.
 - Move the completed vector instead of copying it.
 - Publish no faster than the display presents frames.
-- For a fixed streaming window, pass the window's bounds with each frame, as in
-  the [`realtime` example](https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/data/realtime).
+- When only some data points are new, append those instead of rebuilding the
+  window, as in the
+  [`realtime` example](https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/data/realtime).
 
 ## Keep work off the UI thread
 
 Generate data on a worker thread and hand off only completed buffers, using
 [`postDataF()`][post-data-f], [`postData()`][post-data], or a queued call. Never write to a `QQuickItem` from
 the worker. If producers are faster than the display, keep at most one pending
-batch; see [Background data production](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/background-data/).
+replacement. Appended batches must all arrive, so post them with
+[`postAppendData()`][post-append-data]. See
+[Background data production](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/background-data/).
 
 ## Optional rendering costs
 
@@ -620,7 +675,7 @@ Hover cost per mouse move:
 
 | Series | Cost |
 | --- | --- |
-| `LineCurve` | Builds one bounding box per 512 points on the first move after a data change, then tests the segments and markers in the boxes near the cursor. |
+| `LineCurve` | Builds one bounding box per 512 points on the first move after a data change, then tests the segments and markers in the boxes near the cursor. Appending keeps the boxes of older points. |
 | `PointCloud`, `RectangleSeries` | Tests every record, roughly 1–2 ms per million, until those scans have cost as much as a spatial index. The index is then built, and later moves test only nearby records. Data replaced every frame never builds one. |
 | `BarSeries` | Builds a grid on the first move after a data change, then tests nearby bars. |
 
@@ -638,7 +693,7 @@ for example in streaming-only views.
   suit very dense scatter plots.
 - A `PointCloud` or `HeatmapSeries` whose `Colormap` leaves `min` or `max` unset scans every value
   on each data update to resolve the range. Set both when the bounds of
-  streaming values are known.
+  streaming values are known. Appending to a `HeatmapSeries` scans only the new cells.
 - Gradient effects add material and domain work.
 - Transitions update intermediate data while animating.
 - Many series add per-node and per-material overhead at the same total point
@@ -657,16 +712,16 @@ emits a warning. When a curve is blank or slow, check `QSG_RHI_BACKEND`,
 
 ## Select the texture upload mode
 
-Curve coordinates live in a GPU data texture. How live updates reach it depends
+Series data lives in a GPU data texture. How live updates reach it depends
 on `QACCELPLOT_USE_QT_PRIVATE_API`:
 
 | Mode | Upload | Use when |
 | --- | --- | --- |
-| `ON` (default when `Qt6::QuickPrivate` is found) | `QSGPlainTexture::setImage()` replaces the texture contents in place | Large data sets updated every frame |
-| `OFF` | `QQuickWindow::createTextureFromImage()` recreates the texture | Private Qt dependencies are unacceptable for packaging |
+| `ON` (default when `Qt6::QuickPrivate` is found) | Updates the texture in place; appending to a `LineCurve` or `HeatmapSeries` uploads only the changed rows | Large data sets updated every frame, and streaming |
+| `OFF` | `QQuickWindow::createTextureFromImage()` recreates the texture with all data | Private Qt dependencies are unacceptable for packaging |
 
-No private Qt types appear in public headers or ABI. Gradient textures always
-use the public path.
+Both modes offer the same API and draw the same plot. No private Qt types appear in
+public headers or ABI. Gradient textures always use the public path.
 
 Compare both modes with your workload, or build the
 [Performance Lab](#performance-lab) once with each value.
@@ -823,9 +878,10 @@ Arguments after `--` go to both builds. `--rounds` defaults to 5, and
 [set-data-moved]: api/classQAccelPlot_1_1LineCurve.md#function-setdata-48
 [set-data-f-copy]: api/classQAccelPlot_1_1LineCurve.md#function-setdataf-16
 [set-data-f-moved]: api/classQAccelPlot_1_1LineCurve.md#function-setdataf-26
-[append-data]: api/classQAccelPlot_1_1LineCurve.md#function-appenddata
+[append-data]: api/classQAccelPlot_1_1LineCurve.md#function-appenddata-12
 [rescale-to-data]: api/classQAccelPlot_1_1Axis.md#function-rescaletodata
 [auto-rescale]: api/classQAccelPlot_1_1Axis.md#property-autorescale-12
+[post-append-data]: api/classQAccelPlot_1_1LineCurve.md#function-postappenddata
 [post-data-f]: api/classQAccelPlot_1_1LineCurve.md#function-postdataf
 [post-data]: api/classQAccelPlot_1_1LineCurve.md#function-postdata
 [data-min]: api/classQAccelPlot_1_1Axis.md#property-datamin-12
@@ -851,6 +907,8 @@ does.
 
 Move an interleaved float buffer with
 [`setDataF(std::vector<float>&&, int)`](https://michalgrabarczyk.github.io/QAccelPlot/api/classQAccelPlot_1_1LineCurve/#function-setdataf-26).
+When only some data points are new, append them with
+[`appendDataF()`](https://michalgrabarczyk.github.io/QAccelPlot/api/classQAccelPlot_1_1LineCurve/#function-appenddataf) instead.
 See [Select the data path](https://michalgrabarczyk.github.io/QAccelPlot/performance/#select-the-data-path).
 
 ## Is QAccelPlot thread-safe?
@@ -858,7 +916,10 @@ See [Select the data path](https://michalgrabarczyk.github.io/QAccelPlot/perform
 No. Access QML objects and properties, including `setDataF()`, on the UI
 thread. Produce data on any thread and hand it off through
 [`postDataF()`](https://michalgrabarczyk.github.io/QAccelPlot/api/classQAccelPlot_1_1LineCurve/#function-postdataf),
-[`postData()`](https://michalgrabarczyk.github.io/QAccelPlot/api/classQAccelPlot_1_1LineCurve/#function-postdata), or a queued call. See [Background data production](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/background-data/).
+[`postData()`](https://michalgrabarczyk.github.io/QAccelPlot/api/classQAccelPlot_1_1LineCurve/#function-postdata),
+[`postAppendData()`](https://michalgrabarczyk.github.io/QAccelPlot/api/classQAccelPlot_1_1LineCurve/#function-postappenddata), or
+a queued call.
+See [Background data production](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/background-data/).
 
 ## Which Qt versions are supported?
 
@@ -942,9 +1003,14 @@ its data range.
 An axis with [`autoRescale`][auto-rescale] refits its viewport on every
 data update. Set `autoRescale` to `false` while the user navigates.
 
+An axis with [`autoScroll.span`](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/realtime/#scroll-and-pause) replaces a
+viewport set from code on the next data update. Set `autoScroll.paused` first.
+
 ## A real-time plot stutters
 
 - Run the data producer off the UI thread.
+- Append new data points instead of replacing the whole window, and check that
+  no feature in use [costs work for every data point](https://michalgrabarczyk.github.io/QAccelPlot/performance/#append-to-a-curve).
 - Use a Release build.
 - Move interleaved float buffers instead of building `QList<QPointF>`.
 - Do not publish more frames than the display presents.
@@ -985,7 +1051,7 @@ Each recipe links to a complete runnable example.
 | Use case | Covers |
 | --- | --- |
 | [Basic static plot](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/basic-plot/) | Axes, several curves, markers, and a legend |
-| [Real-time scrolling data](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/realtime/) | A fixed window updated once per rendered frame, with dropouts as gaps |
+| [Real-time scrolling data](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/realtime/) | Appending new data points, a bounded history, a scrolling axis, and dropouts as gaps |
 | [Axis formats](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/axis-formats/) | Date/time, categories, logarithmic scales, and custom labels |
 | [Axis labels](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/axis-labels/) | Label alignment, rotation, padding, and custom label items |
 | [Multiple axes](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/multiple-axes/) | Secondary scales and signals with different domains |
@@ -995,7 +1061,7 @@ Each recipe links to a complete runnable example.
 | [Annotations and tools](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/annotations/) | Data-attached labels, regions, measurement tools, and mouse handling |
 | [Data inspection](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/data-inspection/) | Crosshair, tooltip, nearest-data-point queries, region statistics, and selection |
 | [Point clouds](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/point-clouds/) | Large unconnected scatter data, coloring points by value, color bars, and hover picking |
-| [Heatmaps](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/heatmaps/) | Grids of values colored through a colormap, color bars, and reading cells |
+| [Heatmaps](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/heatmaps/) | Grids of values colored through a colormap, color bars, reading cells, and scrolling spectrograms |
 | [Rectangle zoom](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/rectangle-zoom/) | Drag a region to zoom all axes, or zoom from a custom tool |
 | [Bar charts](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/bar-charts/) | Vertical, horizontal, and grouped bars, baselines, category colors, and hover |
 | [Histograms](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/histograms/) | Equal and uneven bins, counts or density, from QML or C++ |
@@ -1087,9 +1153,10 @@ Complete source: [`examples/quickstart`](https://github.com/michalgrabarczyk/QAc
 
 # Real-time scrolling data
 
-Keep the viewport fixed and replace the visible buffer once per frame.
+Append only the new data points, bound the history with `capacity`, and let the
+X axis scroll with `autoScroll`.
 
-## Declare a stable viewport
+## Declare the plot
 
 ```qml
 import QtQuick
@@ -1099,9 +1166,8 @@ QAccelPlot.Plot {
     id: plot
 
     xAxis: QAccelPlot.Axis {
-        viewportMin: -20
-        viewportMax: 0
-        label.text: "Time before present (s)"
+        autoScroll.span: 20
+        label.text: "Time (s)"
     }
 
     yAxis: QAccelPlot.Axis {
@@ -1114,36 +1180,67 @@ QAccelPlot.Plot {
         objectName: "vibrationCurve"
         xAxis: plot.xAxis
         yAxis: plot.yAxis
+        capacity: 60000
         lineWidth: 2.5
     }
 }
 ```
 
-## Update every frame
+[`capacity`][capacity] is the largest number of data points the curve keeps, here
+5 minutes at 200 data points per second. A full curve drops its oldest data
+points, so index 0 is always the oldest one kept. The default, 0, keeps all.
 
-Pass each new buffer to [`setDataF()`][set-data-f]:
+## Append new data points
 
-```cpp
-curve->setDataF(std::move(points), pointCount);
-```
-
-A rescale fits the data points of the current frame. To fit the nominal window
-instead, pass its bounds with the data. This also skips the
-[range scan](https://michalgrabarczyk.github.io/QAccelPlot/performance/#data-ranges-are-computed-on-demand):
+Pass the data points that arrived since the last call as one batch of interleaved
+XY values:
 
 ```cpp
-constexpr auto bounds = QAccelPlot::PlotSeries::DataBounds{-20.0, 0.0, -2.5, 2.5};
-curve->setDataF(std::move(points), pointCount, bounds);
+const auto points = std::vector<double>{x0, y0, x1, y1};
+curve->appendData(points, 2);
 ```
 
-If buffer generation is expensive, move it to a worker thread; see
-[Background data production](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/background-data/).
+Each batch notifies and repaints once, so one batch per frame is cheaper than one
+call per data point. The thread that has the data decides which function to use:
+
+| Data arrives | Use |
+| --- | --- |
+| On the UI thread | [`appendData()`][append-data] |
+| On a worker thread, in batches | [`postAppendData()`][post-append-data], which moves the buffer to the UI thread |
+
+[`appendDataF()`][append-data-f] and [`postAppendDataF()`][post-append-data-f] take
+floats, which use less memory. Keep doubles for timestamps with a large offset,
+such as Unix-epoch times.
+
+To append once per frame, connect to `QQuickWindow::afterAnimating`, as the
+example does. See [Append to a curve](https://michalgrabarczyk.github.io/QAccelPlot/performance/#append-to-a-curve) for
+the cost.
+
+## Scroll and pause
+
+The viewport ends at the newest value of any series on the axis, also before a full
+[`autoScroll.span`][auto-scroll-class] of data exists.
+
+- Panning and [rectangle zoom](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/rectangle-zoom/) set `autoScroll.paused`. Data
+  still arrives, but a curve with a `capacity` keeps dropping its oldest data points.
+- The mouse wheel changes the visible span and keeps scrolling.
+- A double-click resumes with the configured span.
+- An axis with a log scale doesn't scroll.
+
+Set `autoScroll.paused` from your own controls:
+
+```qml
+Button {
+    text: plot.xAxis.autoScroll.paused ? "Resume" : "Pause"
+    onClicked: plot.xAxis.autoScroll.paused = !plot.xAxis.autoScroll.paused
+}
+```
 
 ## Follow the data range
 
-To fit an axis to the data instead of fixing its viewport, set
+To fit the Y axis to the data instead of fixing its viewport, set
 [`autoRescale`][auto-rescale]. The viewport is refitted on every data update,
-including each [`appendData()`][append-data] call:
+including each append:
 
 ```qml
 yAxis: QAccelPlot.Axis {
@@ -1154,15 +1251,28 @@ yAxis: QAccelPlot.Axis {
 - The fit is exact, as with [`rescaleToData()`][rescale-to-data].
 - A panned or zoomed viewport is replaced on the next update. Set
   `autoRescale` to `false` while the user navigates.
-- Appending only extends the data range. Replace the buffer with
-  [`setDataF()`][set-data-f] to let the range shrink.
+- The fit covers all data points kept, not only the visible ones. Without a
+  `capacity`, appending only extends the data range.
+- An axis can't combine it with `autoScroll.span`, which wins and logs a warning.
 - `replaceData(index, …)` changes one data point, such as a live sample that
   is still being updated. The range can shrink only when that data point
   moves away from its edge.
-- Each update scans the data for its range, unless it appends, replaces a
-  data point without moving it away from the edge of the range, or passes
-  bounds.
+- Replacing the data scans it for its range, unless you pass
+  [its bounds](https://michalgrabarczyk.github.io/QAccelPlot/performance/#data-ranges-are-computed-on-demand). Appending
+  doesn't scan it again.
 - When the last series on the axis is cleared, the viewport is kept.
+
+## Replace the whole window
+
+A source that delivers a complete window each time, such as a sweep or a
+spectrum, replaces the data with [`setDataF()`][set-data-f]:
+
+```cpp
+curve->setDataF(std::move(points), pointCount);
+```
+
+If building the buffer is expensive, move it to a worker thread; see
+[Background data production](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/background-data/).
 
 ## Show dropouts as gaps
 
@@ -1170,9 +1280,9 @@ Write `NaN` for lost or invalid data points instead of repeating or dropping the
 The curve breaks there, and the gap is excluded from auto-ranging and hover:
 
 ```cpp
-const auto value = packet.valid ? packet.value : std::numeric_limits<float>::quiet_NaN();
-points[index * 2] = timestamp;
-points[index * 2 + 1] = value;
+const auto value = packet.valid ? packet.value : std::numeric_limits<double>::quiet_NaN();
+points.push_back(timestamp);
+points.push_back(value);
 ```
 
 To draw across dropouts instead, set
@@ -1185,8 +1295,13 @@ Complete sources:
 - [`examples/data/missing_data`](https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/data/missing_data)
 
 [set-data-f]: ../api/classQAccelPlot_1_1LineCurve.md#function-setdataf-26
+[capacity]: ../api/classQAccelPlot_1_1LineCurve.md#property-capacity-12
+[append-data-f]: ../api/classQAccelPlot_1_1LineCurve.md#function-appenddataf
+[post-append-data]: ../api/classQAccelPlot_1_1LineCurve.md#function-postappenddata
+[post-append-data-f]: ../api/classQAccelPlot_1_1LineCurve.md#function-postappenddataf
+[auto-scroll-class]: ../api/classQAccelPlot_1_1AxisAutoScroll.md
 [auto-rescale]: ../api/classQAccelPlot_1_1Axis.md#property-autorescale-12
-[append-data]: ../api/classQAccelPlot_1_1LineCurve.md#function-appenddata
+[append-data]: ../api/classQAccelPlot_1_1LineCurve.md#function-appenddata-12
 [rescale-to-data]: ../api/classQAccelPlot_1_1Axis.md#function-rescaletodata
 
 
@@ -3132,9 +3247,15 @@ Label {
 ```
 
 The selection survives value updates that keep `columns` and `rows`,
-including posted ones, and changes of the grid edges and spacing. A change of
-the shape, `clearData()`, a change of `series`, and the destruction of the
-series clear it.
+including posted ones, and changes of the grid edges and spacing. Values or
+`columns` that change the shape, `clearData()`, a change of `series`, and the
+destruction of the series clear it.
+
+While a heatmap [scrolls](#scroll-by-appending), a selected cell stays selected
+under its new row and column until it is dropped, and appended cells are not
+selected. `selectionChanged()` is then emitted once per append that moves or
+drops selected cells. A drag keeps the cell it started on and is canceled when
+that cell is dropped.
 
 ### Style the selection
 
@@ -3175,6 +3296,82 @@ handoff; see [Background data production](https://michalgrabarczyk.github.io/QAc
 The `PlotSeries` setters, such as `setDataF(std::move(values), count)` and
 `postDataF()`, take one value per cell and keep `columns`, so `count` must be
 a multiple of it. Setting `columns` keeps the values and recomputes `rows`.
+
+## Scroll by appending
+
+For a spectrogram or a waterfall plot, append the new cells instead of setting
+the whole grid again. Usually only the new cells are uploaded; see
+[Append to a heatmap](https://michalgrabarczyk.github.io/QAccelPlot/performance/#append-to-a-heatmap).
+
+```qml
+QAccelPlot.Plot {
+    id: plot
+    // Shows the last 20 s; the heatmap keeps 60 s.
+    xAxis: QAccelPlot.Axis { autoScroll.span: 20 }
+    yAxis: QAccelPlot.Axis { viewportMin: 0; viewportMax: 1000 }
+
+    QAccelPlot.HeatmapSeries {
+        xAxis: plot.xAxis
+        yAxis: plot.yAxis
+        xMin: 0
+        cellSpan: 0.05 // Each column covers 0.05 s.
+        capacity: 1200
+        yMin: 0; yMax: 1000
+    }
+}
+```
+
+```cpp
+// One spectrum of doubles, from the lowest frequency up.
+heatmap->appendColumns(spectrum, 1);
+```
+
+The function called sets the scroll direction:
+
+| Time runs along | Use | Order of the values | New cells go after |
+| --- | --- | --- | --- |
+| X | `appendColumns()` | Column by column, each from row 0 up | `xMax` |
+| Y | `appendRows()` | Row by row, as for `setValues()` | `yMax` |
+
+`appendColumnsF()` and `appendRowsF()` take floats. From a worker thread, use
+`postAppendColumns()`, `postAppendRows()`, or their `F` versions. Posted calls
+run in the order one thread posts them, so `postValues()` can replace the
+history between appends.
+
+- `capacity` is the largest number of rows or columns kept in the scroll
+  direction. A full grid drops its oldest ones, so index 0 is always the oldest
+  kept. The default, 0, keeps all.
+- `cellSpan` is the span of one row or column in data units. Without it, a
+  filled grid keeps the span its cells had, and an empty one uses 1.
+- Set the start edge, here `xMin`, once. Both edges in the scroll direction then
+  move by themselves, and bindings on them stay in place.
+- The first batch sets the number of rows or columns in the other direction.
+  Later batches must match it; others are rejected with a warning.
+- Every batch continues where the last one ended. Append `NaN` cells for a
+  period without data, so that later cells stay at their time.
+- `Log` spacing isn't supported in the scroll direction.
+
+### Scroll the axis
+
+[`autoScroll.span`](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/realtime/#scroll-and-pause) on the axis of the scroll
+direction keeps the newest cells in view. The viewport ends at the grid's end
+edge, or at the newest value of another series on the axis. A curve on the same
+axis lines up when `xMin` and `cellSpan` use its time units.
+
+### Show time relative to now
+
+For an axis fixed at, for example, -10 to 0 seconds, leave `autoScroll` unset and
+move the end edge back after each append. In one call on the UI thread, no frame
+shows the grid in between:
+
+```cpp
+heatmap->appendRowsF(spectra, rowCount);
+heatmap->setYMax(0.0); // Moves the whole grid.
+```
+
+The spectrogram of the
+[Vibration Monitoring example](https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/showcases/vibration_monitoring)
+works this way.
 
 ## Limits
 
@@ -4197,12 +4394,19 @@ void Producer::publish(QAccelPlot::LineCurve* curve)
 
 For a double buffer, [`postData()`][post-data] runs `setData()` instead.
 
+## Append from a worker
+
+When the worker produces only new data points,
+[`postAppendDataF()`][post-append-data-f] or [`postAppendData()`][post-append-data]
+adds a batch to the curve instead of replacing its data; see
+[Real-time scrolling data](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/realtime/#append-new-data-points).
+
 ## One-batch handoff
 
-For high-rate updates, keep one pending batch. The worker prepares the next
-batch and waits until the UI thread has consumed the previous one. Once per
-frame, the UI thread moves the pending batch into the curve. This bounds memory
-and skips frames that could never be displayed.
+For high-rate updates that replace all data, keep one pending batch. The worker
+prepares the next batch and waits until the UI thread has consumed the previous
+one. Once per frame, the UI thread moves the pending batch into the curve. This
+bounds memory and skips frames that could never be displayed.
 
 ```cpp
 DataBatch batch;
@@ -4223,6 +4427,8 @@ Complete source: [`examples/showcases/performance`](https://github.com/michalgra
 
 [post-data-f]: ../api/classQAccelPlot_1_1LineCurve.md#function-postdataf
 [post-data]: ../api/classQAccelPlot_1_1LineCurve.md#function-postdata
+[post-append-data]: ../api/classQAccelPlot_1_1LineCurve.md#function-postappenddata
+[post-append-data-f]: ../api/classQAccelPlot_1_1LineCurve.md#function-postappenddataf
 [set-data-f]: ../api/classQAccelPlot_1_1LineCurve.md#function-setdataf-26
 
 
@@ -4377,8 +4583,11 @@ See [Data inspection](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/dat
 - [`postDataF()`](https://michalgrabarczyk.github.io/QAccelPlot/api/classQAccelPlot_1_1LineCurve/#function-postdataf) and
   [`postData()`](https://michalgrabarczyk.github.io/QAccelPlot/api/classQAccelPlot_1_1LineCurve/#function-postdata) — completed float or double
   buffers from a worker thread.
+- `appendData()`, `appendDataF()`, and the thread-safe `postAppendData()` and
+  `postAppendDataF()` — new data points only; `capacity` bounds how many are kept.
 - `PlotSeries::DataBounds` — passed with the data when its data ranges are already known.
 - `NaN` marks a missing data point; `gaps.nanMode` breaks or connects the curve.
   See [Invalid data points and gaps](https://michalgrabarczyk.github.io/QAccelPlot/concepts/#invalid-data-points-and-gaps).
 
-See [Select the data path](https://michalgrabarczyk.github.io/QAccelPlot/performance/#select-the-data-path).
+See [Select the data path](https://michalgrabarczyk.github.io/QAccelPlot/performance/#select-the-data-path) and
+[Real-time scrolling data](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/realtime/).

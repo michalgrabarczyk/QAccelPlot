@@ -22,6 +22,8 @@ does.
 
 Move an interleaved float buffer with
 [`setDataF(std::vector<float>&&, int)`](api/classQAccelPlot_1_1LineCurve.md#function-setdataf-26).
+When only some data points are new, append them with
+[`appendDataF()`](api/classQAccelPlot_1_1LineCurve.md#function-appenddataf) instead.
 See [Select the data path](performance.md#select-the-data-path).
 
 ## Is QAccelPlot thread-safe?
@@ -29,7 +31,10 @@ See [Select the data path](performance.md#select-the-data-path).
 No. Access QML objects and properties, including `setDataF()`, on the UI
 thread. Produce data on any thread and hand it off through
 [`postDataF()`](api/classQAccelPlot_1_1LineCurve.md#function-postdataf),
-[`postData()`](api/classQAccelPlot_1_1LineCurve.md#function-postdata), or a queued call. See [Background data production](cookbook/background-data.md).
+[`postData()`](api/classQAccelPlot_1_1LineCurve.md#function-postdata),
+[`postAppendData()`](api/classQAccelPlot_1_1LineCurve.md#function-postappenddata), or
+a queued call.
+See [Background data production](cookbook/background-data.md).
 
 ## Which Qt versions are supported?
 

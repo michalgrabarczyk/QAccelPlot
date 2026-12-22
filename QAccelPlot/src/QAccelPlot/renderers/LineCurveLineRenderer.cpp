@@ -353,9 +353,11 @@ bool LineCurveLineRenderer::contains(const QPointF& point, const CurveHitTestPar
 
 QSGNode* LineCurveLineRenderer::paint(QSGNode* oldNode, const LineCurveRenderParams& params) const
 {
-    const auto vertexCount = params.pointCount * verticesPerPoint(params.stepMode);
     const auto gradientStroke = params.gradientPayload.isValid();
     const auto dashParams = params.lineStyle ? params.lineStyle->dashParameters() : DashParameters{};
+    // Dashed lines rewrite all vertices anyway, so vertices in advance would only cost time.
+    const auto verticesFor = dashParams.enabled ? params.pointCount : std::max(params.pointCount, params.stream.reserved);
+    const auto vertexCount = verticesFor * verticesPerPoint(params.stepMode);
     auto rootRecreated = false;
     auto* rootNode = ensureLineRootNode(oldNode, vertexCount, gradientStroke, dashParams.enabled, rootRecreated);
     auto* fillNode = static_cast<QSGGeometryNode*>(rootNode->firstChild());
@@ -365,7 +367,7 @@ QSGNode* LineCurveLineRenderer::paint(QSGNode* oldNode, const LineCurveRenderPar
 
     // Detect whether the vertex count changed BEFORE reallocating, so we know
     // whether the vertex buffer content (sequential indices + ±1 sides) needs
-    // to be re-uploaded. The vertex data is deterministic from pointCount and the step mode.
+    // to be re-uploaded. The vertex data is deterministic from the vertex count and the step mode.
     const auto geometryCountChanged = node->geometry()->vertexCount() != vertexCount;
 
     // Only reallocate when the vertex count actually changes — avoids GPU buffer
@@ -380,10 +382,10 @@ QSGNode* LineCurveLineRenderer::paint(QSGNode* oldNode, const LineCurveRenderPar
     updateLineMaterial(material, params, dashParams);
 
     if (params.dataChanged || rootRecreated) {
-        material->uploadTexture(params.window, params.data.data(), params.pointCount * 2);
+        material->uploadTexture(params.window, params.data, params.pointCount * 2, params.stream.inFloats(2));
     }
 
-    // Solid line vertices depend on the point count and the step mode. Dashed ones also hold screen-space
+    // Solid line vertices depend on the vertex count and the step mode. Dashed ones also hold screen-space
     // arc lengths, which change with the data, the axis ranges, and the viewport.
     const auto needVertexUpload = geometryCountChanged || rootRecreated || stepModeChanged || dashParams.enabled;
     if (needVertexUpload) {
@@ -482,6 +484,7 @@ void LineCurveLineRenderer::updateLineMaterial(LineMaterial* material, const Lin
         LineStroke::Uniforms{params.color, params.lineWidth, params.domainMin, params.domainMax, params.viewportSize, params.logScaleX, params.logScaleY,
             params.pointCount, params.antialiasingEnabled, params.antialiasingFeather, dashParams});
     material->stepMode = static_cast<float>(params.stepMode);
+    material->ringStart = static_cast<float>(params.stream.ringStart);
     material->itemFade = params.itemFade;
     material->itemTrail = params.itemTrail;
     material->glow = params.glow;
@@ -524,7 +527,8 @@ void LineCurveLineRenderer::updateLineVertices(QSGGeometry* geometry, const Line
         // per-struct loop when writing to GPU-mapped (write-combining) memory.
         std::memcpy(geometry->vertexData(), params.vertexCache->data(), expectedCacheBytes);
     } else {
-        LineStroke::writeVertices(static_cast<LineVertex*>(geometry->vertexData()), params.pointCount, cornerCount, splitJoins);
+        const auto pointCount = geometry->vertexCount() / verticesPerPoint(params.stepMode);
+        LineStroke::writeVertices(static_cast<LineVertex*>(geometry->vertexData()), pointCount, cornerCount, splitJoins);
     }
 }
 

@@ -351,8 +351,8 @@ protected:
     /// \brief Repaints with the coordinates mapped for the new scale.
     void onAxisScaleChanged() override;
     DataRanges computeDataRanges() const override;
-    /// \brief Returns the ranges bar \a index adds to the data ranges, as \c computeDataRanges() includes them.
-    DataPointStore::Ranges dataPointRanges(int index) const override;
+    /// \brief Returns the ranges bars [\a first, \a last) add to the data ranges, as \c computeDataRanges() includes them.
+    DataPointStore::Ranges dataPointRanges(int first, int last) const override;
     /// \brief Returns \c true for \c Glow.
     bool supportsEffect(const SeriesEffect& effect) const override;
     /// \brief Refreshes the vertices, the hover index, the count, and the value range after the bars changed.

@@ -68,12 +68,16 @@ StepPoint stepPointBetween(const StepMode mode, const bool alongX, const double 
     return StepPoint{right, right, !alongX};
 }
 
-// Whether appending the last record of source keeps its coordinates along axis non-decreasing.
-bool appendKeepsOrder(const Internal::InspectionSource& source, const Internal::InspectionAxis axis)
+// Whether appending the records of source from first on keeps its coordinates along axis non-decreasing.
+bool appendKeepsOrder(const Internal::InspectionSource& source, const Internal::InspectionAxis axis, const int first)
 {
-    const auto last = source.count - 1;
-    const auto value = source.coordinate(axis, last);
-    return isValidCoordinate(value, false) && (last == 0 || value >= source.coordinate(axis, last - 1));
+    for (auto i = first; i < source.count; ++i) {
+        const auto value = source.coordinate(axis, i);
+        if (!isValidCoordinate(value, false) || (i > 0 && value < source.coordinate(axis, i - 1))) {
+            return false;
+        }
+    }
+    return true;
 }
 
 // Whether the record at index of source, replaced in place, keeps its coordinates along axis non-decreasing.
@@ -121,6 +125,7 @@ struct SeriesInspection::Private : Internal::InspectionCache::Host {
             sortedX = Internal::SourceInspection::isSorted(source, Internal::InspectionAxis::X);
             sortedY = Internal::SourceInspection::isSorted(source, Internal::InspectionAxis::Y);
             classified = true;
+            droppedSinceClassified = 0;
         }
     }
 
@@ -230,6 +235,7 @@ struct SeriesInspection::Private : Internal::InspectionCache::Host {
     bool classified{false};
     bool sortedX{false};
     bool sortedY{false};
+    qint64 droppedSinceClassified{0};
     Internal::SourceInspection sorted;
     Internal::InspectionCache cache{*this};
 };
@@ -421,17 +427,22 @@ Internal::InspectionMatching SeriesInspection::matching() const
     return series_.positionInspectionSupported() ? Internal::InspectionMatching::Containing : Internal::InspectionMatching::None;
 }
 
-void SeriesInspection::sourceChanged(const bool appended)
+void SeriesInspection::sourceAppended(const int first, const int droppedCount)
 {
-    d_->cache.invalidate();
     const auto source = series_.inspectionSource();
-    if (appended && d_->classified && source.count > 0) {
-        d_->sortedX = d_->sortedX && appendKeepsOrder(source, Internal::InspectionAxis::X);
-        d_->sortedY = d_->sortedY && appendKeepsOrder(source, Internal::InspectionAxis::Y);
-        d_->sorted.appended(source.count);
-    } else {
+    if (!d_->classified || source.count == 0) {
+        sourceInvalidated();
+        return;
+    }
+    d_->cache.invalidate();
+    d_->sortedX = d_->sortedX && appendKeepsOrder(source, Internal::InspectionAxis::X, first);
+    d_->sortedY = d_->sortedY && appendKeepsOrder(source, Internal::InspectionAxis::Y, first);
+    d_->sorted.dropped(droppedCount);
+    d_->sorted.appended(first, source.count);
+    d_->droppedSinceClassified += droppedCount;
+    if (!(d_->sortedX && d_->sortedY) && d_->droppedSinceClassified >= source.count) {
+        // The records that broke the order may all be gone.
         d_->classified = false;
-        d_->sorted.reset();
     }
     emit statusChanged();
 }
@@ -440,7 +451,7 @@ void SeriesInspection::sourceModified(const int index)
 {
     const auto source = series_.inspectionSource();
     if (index < 0 || index >= source.count) {
-        sourceChanged(false);
+        sourceInvalidated();
         return;
     }
     d_->cache.modified(source, index);

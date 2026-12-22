@@ -66,14 +66,14 @@ std::optional<Range> validRange(const std::optional<Range>& range)
     return std::nullopt;
 }
 
-// Widens range to include coordinate. Returns false when it already did, leaving range unchanged.
-bool widen(std::optional<Range>& range, const qreal coordinate)
+// Widens range to include added. Returns false when it already did, leaving range unchanged.
+bool widen(std::optional<Range>& range, const Range& added)
 {
-    if (range && coordinate >= range->min && coordinate <= range->max) {
+    if (range && added.min >= range->min && added.max <= range->max) {
         return false;
     }
     auto widened = RangeAccumulator{range};
-    widened.include(coordinate);
+    widened.include(added);
     range = widened.range();
     return true;
 }
@@ -491,9 +491,17 @@ bool PlotSeries::validateDataSize(const std::size_t valueCount, const int count,
 
 void PlotSeries::appendDataPoint(const double* coordinates)
 {
-    const auto previousCount = dataPoints_.count();
-    dataPoints_.append(coordinates);
-    finishDataChange({DataChange::Appended, previousCount, previousCount});
+    appendDataPoints(coordinates, 1);
+}
+
+void PlotSeries::appendDataPoints(const double* coordinates, const int count)
+{
+    appendInOneChange(count, [&] { dataPoints_.append(coordinates, count); });
+}
+
+void PlotSeries::appendDataPointsF(const float* coordinates, const int count)
+{
+    appendInOneChange(count, [&] { dataPoints_.appendFloats(coordinates, count); });
 }
 
 bool PlotSeries::validateDataPointIndex(const int index) const
@@ -510,7 +518,7 @@ bool PlotSeries::validateDataPointIndex(const int index) const
 void PlotSeries::replaceDataPoint(const int index, const double* coordinates)
 {
     Q_ASSERT(index >= 0 && index < dataPoints_.count());
-    const auto previousRanges = dataPointRanges(index);
+    const auto previousRanges = dataPointRanges(index, index + 1);
     auto previousCoordinates = QVarLengthArray<double, 8>(dataPoints_.columnCount());
     for (auto column = 0; column < previousCoordinates.size(); ++column) {
         previousCoordinates[column] = dataPoints_.value(index, column);
@@ -519,9 +527,9 @@ void PlotSeries::replaceDataPoint(const int index, const double* coordinates)
     finishDataChange({DataChange::Modified, dataPoints_.count(), index, previousCoordinates.constData()}, previousRanges);
 }
 
-DataPointStore::Ranges PlotSeries::dataPointRanges(const int index) const
+DataPointStore::Ranges PlotSeries::dataPointRanges(const int first, const int last) const
 {
-    return dataPoints_.ranges(logScaleX(), logScaleY(), index, index + 1);
+    return dataPoints_.ranges(logScaleX(), logScaleY(), first, last);
 }
 
 void PlotSeries::notifyDataPointsReplaced(const int previousCount)
@@ -538,13 +546,15 @@ void PlotSeries::onDataPointsChanged([[maybe_unused]] const DataUpdate& dataUpda
 {
 }
 
-void PlotSeries::inspectionDataChanged(const DataChange change, const int index)
+void PlotSeries::inspectionDataChanged(const DataChange change, const int index, const int droppedCount)
 {
     ++dataRevision_;
     if (inspection_ && change == DataChange::Modified) {
         inspection_->sourceModified(index);
+    } else if (inspection_ && change == DataChange::Appended) {
+        inspection_->sourceAppended(index, droppedCount);
     } else if (inspection_) {
-        inspection_->sourceChanged(change == DataChange::Appended);
+        inspection_->sourceInvalidated();
     }
     emit dataRevisionChanged();
 }
@@ -605,7 +615,8 @@ PlotSeries::DataRanges PlotSeries::computeDataRanges() const
 
 void PlotSeries::invalidateDataRanges()
 {
-    if (updateBounds_) {
+    dataRangesGiven_ = updateBounds_.has_value();
+    if (dataRangesGiven_) {
         xDataRange_ = validRange(Range{updateBounds_->xMin, updateBounds_->xMax});
         yDataRange_ = validRange(Range{updateBounds_->yMin, updateBounds_->yMax});
         dataRangesStale_ = false;
@@ -615,31 +626,19 @@ void PlotSeries::invalidateDataRanges()
     reportDataRangesChanged();
 }
 
+void PlotSeries::discardDataBounds()
+{
+    updateBounds_.reset();
+}
+
 void PlotSeries::extendXDataRange(const qreal x)
 {
-    if (!std::isfinite(x)) {
-        return;
-    }
-    // Stale ranges stay stale: the next reader scans the records, including this one.
-    if (!dataRangesStale_ && !widen(xDataRange_, x)) {
-        return;
-    }
-    if (xAxis_) {
-        xAxis_->invalidateDataRange();
-    }
+    widenDataRanges({Range{x, x}, std::nullopt});
 }
 
 void PlotSeries::extendYDataRange(const qreal y)
 {
-    if (!std::isfinite(y)) {
-        return;
-    }
-    if (!dataRangesStale_ && !widen(yDataRange_, y)) {
-        return;
-    }
-    if (yAxis_) {
-        yAxis_->invalidateDataRange();
-    }
+    widenDataRanges({std::nullopt, Range{y, y}});
 }
 
 void PlotSeries::onAxisScaleChanged()
@@ -797,7 +796,7 @@ bool PlotSeries::replacementMayShrinkDataRanges(const DataPointStore::Ranges& pr
     if (dataRangesStale_) {
         return false;
     }
-    // An edge the previous data point reached can only move inward when the replacement no longer reaches it.
+    // An edge the previous data points reached can only move inward when the replacement no longer reaches it.
     const auto leavesEdge = [](const std::optional<Range>& before, const std::optional<Range>& after, const std::optional<Range>& range) {
         if (!before || !range) {
             return false;
@@ -812,11 +811,14 @@ bool PlotSeries::replacementMayShrinkDataRanges(const DataPointStore::Ranges& pr
 void PlotSeries::finishDataChange(const DataUpdate& dataUpdate, const DataPointStore::Ranges& previousRanges)
 {
     const auto otherRangesMoved = updateDataRangeInputs(dataUpdate);
-    if (otherRangesMoved || dataUpdate.change == DataChange::Replaced) {
+    // Given bounds don't tell which data points reach them, so they can't shrink with the dropped ones.
+    const auto boundsOutdated = dataRangesGiven_ && dataUpdate.droppedCount > 0;
+    if (otherRangesMoved || boundsOutdated || dataUpdate.change == DataChange::Replaced) {
         invalidateDataRanges();
     } else {
-        // One data point changed, so its ranges update the data ranges in O(1) instead of a rescan.
-        const auto ranges = dataPointRanges(dataUpdate.index);
+        // The ranges of the changed data points update the data ranges without a rescan of the others.
+        const auto last = dataUpdate.change == DataChange::Appended ? dataPoints_.count() : dataUpdate.index + 1;
+        const auto ranges = dataPointRanges(dataUpdate.index, last);
         if (replacementMayShrinkDataRanges(previousRanges, ranges)) {
             invalidateDataRanges();
         } else {
@@ -827,19 +829,32 @@ void PlotSeries::finishDataChange(const DataUpdate& dataUpdate, const DataPointS
     if (dataPoints_.count() != dataUpdate.previousCount) {
         emit countChanged();
     }
-    inspectionDataChanged(dataUpdate.change, dataUpdate.index);
+    inspectionDataChanged(dataUpdate.change, dataUpdate.index, dataUpdate.droppedCount);
     update();
+}
+
+template <typename Append> void PlotSeries::appendInOneChange(const int count, const Append& append)
+{
+    const auto previousCount = dataPoints_.count();
+    const auto dropped = dataPoints_.droppedByAppending(count);
+    const auto droppedRanges = dropped > 0 ? dataPointRanges(0, dropped) : DataPointStore::Ranges{};
+    append();
+    finishDataChange({DataChange::Appended, previousCount, previousCount - dropped, nullptr, dropped}, droppedRanges);
 }
 
 void PlotSeries::widenDataRanges(const DataPointStore::Ranges& ranges)
 {
-    if (ranges.x) {
-        extendXDataRange(ranges.x->min);
-        extendXDataRange(ranges.x->max);
+    // Stale ranges stay stale: the next reader scans the records, including the new ones.
+    const auto widened
+        = [this](std::optional<Range>& current, const std::optional<Range>& added) { return added && (dataRangesStale_ || widen(current, *added)); };
+    // Both ranges are up to date before an axis is notified, and each axis only once.
+    const auto xWidened = widened(xDataRange_, validRange(ranges.x));
+    const auto yWidened = widened(yDataRange_, validRange(ranges.y));
+    if (xWidened && xAxis_) {
+        xAxis_->invalidateDataRange();
     }
-    if (ranges.y) {
-        extendYDataRange(ranges.y->min);
-        extendYDataRange(ranges.y->max);
+    if (yWidened && yAxis_) {
+        yAxis_->invalidateDataRange();
     }
 }
 

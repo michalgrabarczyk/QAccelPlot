@@ -295,8 +295,8 @@ protected:
     void onDataPointsChanged(const DataUpdate& dataUpdate) override;
     /// \brief Returns the ranges of the valid coordinates, with x widened by half a candle on each side.
     DataRanges computeDataRanges() const override;
-    /// \brief Returns the ranges data point \a index adds to \c computeDataRanges().
-    DataPointStore::Ranges dataPointRanges(int index) const override;
+    /// \brief Returns the ranges data points [\a first, \a last) add to \c computeDataRanges().
+    DataPointStore::Ranges dataPointRanges(int first, int last) const override;
 
 private:
     // A pixel rectangle of a drawn candle: its wick or OHLC line, its body, or an OHLC tick.

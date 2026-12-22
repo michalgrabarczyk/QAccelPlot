@@ -41,6 +41,8 @@ class MonitorController final : public QObject {
     Q_PROPERTY(double maxFrequencyHz READ maxFrequencyHz CONSTANT)
     /// \brief Read-only constant: width of a spectrogram frequency bin, in hertz.
     Q_PROPERTY(double spectrogramBinHz READ spectrogramBinHz CONSTANT)
+    /// \brief Read-only constant: number of spectra in the spectrogram.
+    Q_PROPERTY(int spectrogramSpectra READ spectrogramSpectra CONSTANT)
     /// \brief Read-only constant: whether time advances in fixed steps, for a recording or a screenshot.
     Q_PROPERTY(bool recording READ recording CONSTANT)
     /// \brief Read-only constant: whether the scripted demo drives the cursor and the zoom.
@@ -86,6 +88,7 @@ public:
     double bpfoHz() const;
     double maxFrequencyHz() const;
     double spectrogramBinHz() const;
+    int spectrogramSpectra() const;
     bool recording() const;
     bool demo() const;
 

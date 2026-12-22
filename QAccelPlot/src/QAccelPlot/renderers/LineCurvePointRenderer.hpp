@@ -7,6 +7,7 @@
 #include "QAccelPlot/effects/GradientColorTypes.hpp"
 #include "QAccelPlot/internal/GlowStyle.hpp"
 #include "QAccelPlot/internal/ItemFade.hpp"
+#include "QAccelPlot/materials/internal/DataTextureStream.hpp"
 #include "QAccelPlot/renderers/CurveRendererParams.hpp"
 
 #include <QColor>
@@ -27,7 +28,7 @@ class DataTexture;
 /// \brief Input parameters for LineCurvePointRenderer::paint(), assembled on the main thread.
 struct PointCurveRenderParams {
     QQuickWindow* window;                        ///< \brief Window providing the texture upload context.
-    const std::vector<float>& data;              ///< \brief GPU-ready interleaved XY float data.
+    const float* data;                           ///< \brief GPU-ready interleaved XY float data.
     int pointCount;                              ///< \brief Number of points in \c data.
     bool dataChanged;                            ///< \brief Whether data has changed since the last frame.
     std::shared_ptr<DataTexture> dataTexture;    ///< \brief Texture that already holds \c data, or \c nullptr to upload \c data.
@@ -48,6 +49,8 @@ struct PointCurveRenderParams {
     Internal::ItemFade itemFade{};               ///< \brief Points a running transition fades, as indices into \c data.
     Internal::ItemTrail itemTrail{};             ///< \brief Oldest points a \c FadeTrail fades.
     Internal::GlowStyle glow{};                  ///< \brief Halo of a \c Glow effect around the markers.
+    /// \brief How the data texture takes \c data, counted in points; the first changed one is only read when \c dataChanged is set.
+    Internal::DataTextureStream stream{};
 };
 
 /// \brief Placeholder vertex of a marker quad, shared with the main thread for vertex caches.
@@ -63,7 +66,8 @@ static_assert(sizeof(PointVertex) == 4);
 /// \brief Internal renderer responsible for building and updating QSGNode marker geometry for a LineCurve.
 ///
 /// Renders per-point markers as two triangles per point. The vertex buffer depends only on the
-/// point count, so data updates of the same size only upload the data texture.
+/// point count, so data updates of the same size only upload the data texture. The vertices of points
+/// reserved beyond the point count are culled.
 class LineCurvePointRenderer {
 public:
     /// \brief Number of vertices drawn per marker.
@@ -82,7 +86,7 @@ public:
 
     /// \brief Updates the scene graph node tree for the point markers.
     ///
-    /// The vertex buffer is written only when the point count changes, from \a params.vertexCache
+    /// The vertex buffer is written only when the number of points it has room for changes, from \a params.vertexCache
     /// when it matches.
     QSGNode* paint(QSGNode* oldNode, const PointCurveRenderParams& params) const;
 };

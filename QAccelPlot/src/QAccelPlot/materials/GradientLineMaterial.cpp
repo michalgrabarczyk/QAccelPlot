@@ -34,7 +34,8 @@ struct GradientLineUbo {
     float gradientParameters[4];
     float opacity;
     float stepMode;
-    float padding[2];
+    float ringStart;
+    float padding;
     Internal::ItemOpacityUniforms itemOpacity;
     Internal::GlowUniforms glow;
 };
@@ -86,6 +87,7 @@ public:
         ubo.gradientParameters[2] = material->gradientValueMax;
         ubo.opacity = state.opacity();
         ubo.stepMode = material->stepMode;
+        ubo.ringStart = material->ringStart;
         ubo.itemOpacity = Internal::itemOpacityUniforms(material->itemFade, material->itemTrail);
         ubo.glow = Internal::glowUniforms(material->glow);
         std::memcpy(buffer->data(), &ubo, sizeof(ubo));

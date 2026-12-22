@@ -39,10 +39,11 @@ struct AcquisitionTargets {
 ///
 /// For every requested frame the worker reads the clock, generates the samples acquired since the
 /// previous frame, and posts the last \c kWindowSeconds of every channel to its waveform. At each
-/// analysis tick, ten per second, it also posts the spectrum and spectrogram of the selected channel
-/// and the RMS levels of all channels. The data goes through \c postDataF() and \c postValuesF(), so
-/// the worker never touches an item; \a frameDelivered then runs on the worker thread with the time
-/// the posted data shows. A new frame starts only after \c acknowledgeFrame(), so at most one frame
+/// analysis tick, ten per second, it also posts the spectrum of the selected channel, the RMS levels of
+/// all channels, and the new rows of the spectrogram. It replaces the whole spectrogram when the channel
+/// changes, the clock jumps back, or no older row stays in the window. All data is queued to the UI
+/// thread, so the worker never touches an item; \a frameDelivered then runs on the worker thread with the
+/// time the posted data shows. A new frame starts only after \c acknowledgeFrame(), so at most one frame
 /// of data waits in the UI thread's event queue.
 ///
 /// Before the first frame, the worker derives each channel's spectral alarm envelope from the
@@ -99,7 +100,8 @@ private:
     void acquire(std::int64_t endSample);
     const float* recentSamples(int channel, std::int64_t endSample, int count) const;
     void postWaveforms() const;
-    void updateSpectrogram(int channel, std::int64_t tick, bool rebuild);
+    // Posts the spectra after shownTick up to tick: as the whole spectrogram when rebuilding, as new rows otherwise.
+    void postSpectrogram(int channel, std::int64_t shownTick, std::int64_t tick, bool rebuild);
     void postAnalysis(int channel, std::int64_t tick);
 
     const AcquisitionClock& clock_;
@@ -107,7 +109,7 @@ private:
     FrameCallback frameDelivered_;
     VibrationModel model_;
     SpectrumAnalyzer spectrumAnalyzer_;
-    Spectrogram spectrogram_;
+    SpectrumAnalyzer spectrogramAnalyzer_;
     std::vector<float> spectrumAmplitudes_;
     // Alarm limit per spectrum bin, for each channel.
     std::array<std::vector<float>, VibrationModel::kChannelCount> alarmEnvelopes_;
