@@ -114,7 +114,7 @@ Backs a QML property with a `RESET` function: `value()` is the value in effect, 
 
 _Constructs an unset value that follows_ _fallback_ _._
 ```C++
-inline explicit QAccelPlot::Internal::ResettableValue::ResettableValue (
+explicit QAccelPlot::Internal::ResettableValue::ResettableValue (
     T fallback=T{}
 ) 
 ```
@@ -131,7 +131,7 @@ inline explicit QAccelPlot::Internal::ResettableValue::ResettableValue (
 
 _Returns whether a value is set explicitly._ 
 ```C++
-inline bool QAccelPlot::Internal::ResettableValue::isSet () const
+bool QAccelPlot::Internal::ResettableValue::isSet () const
 ```
 
 
@@ -146,7 +146,7 @@ inline bool QAccelPlot::Internal::ResettableValue::isSet () const
 
 _Unsets the value, so it follows the default again; returns whether the value in effect changed._ 
 ```C++
-inline bool QAccelPlot::Internal::ResettableValue::reset () 
+bool QAccelPlot::Internal::ResettableValue::reset () 
 ```
 
 
@@ -161,7 +161,7 @@ inline bool QAccelPlot::Internal::ResettableValue::reset ()
 
 _Sets the value to_ _value_ _; returns whether the value in effect changed._
 ```C++
-inline bool QAccelPlot::Internal::ResettableValue::set (
+bool QAccelPlot::Internal::ResettableValue::set (
     const T & value
 ) 
 ```
@@ -178,7 +178,7 @@ inline bool QAccelPlot::Internal::ResettableValue::set (
 
 _Sets the default to_ _fallback_ _; returns whether the value in effect changed._
 ```C++
-inline bool QAccelPlot::Internal::ResettableValue::setFallback (
+bool QAccelPlot::Internal::ResettableValue::setFallback (
     const T & fallback
 ) 
 ```
@@ -195,7 +195,7 @@ inline bool QAccelPlot::Internal::ResettableValue::setFallback (
 
 _Returns the explicit value when set, otherwise the default._ 
 ```C++
-inline const T & QAccelPlot::Internal::ResettableValue::value () const
+const T & QAccelPlot::Internal::ResettableValue::value () const
 ```
 
 

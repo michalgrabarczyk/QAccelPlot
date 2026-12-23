@@ -4231,7 +4231,7 @@
     <member refid="classQAccelPlot_1_1Internal_1_1ResettableValue_1a49b6149c4f53a3e48a5ef8128c4129d8" kind="function"><name>set</name></member>
     <member refid="classQAccelPlot_1_1Internal_1_1ResettableValue_1a8b16ad191cf027e5dd01f76275ebc0ba" kind="function"><name>reset</name></member>
     <member refid="classQAccelPlot_1_1Internal_1_1ResettableValue_1aac025ddfd532157700017fed751f9c98" kind="function"><name>setFallback</name></member>
-    <member refid="classQAccelPlot_1_1Internal_1_1ResettableValue_1a0a549425d4a3536009da4d07e91fddf1" kind="function"><name>equal</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1ResettableValue_1a804ab436fb3eed08124ee4cf2392145a" kind="function"><name>equal</name></member>
   </compound>
   <compound refid="structQAccelPlot_1_1Internal_1_1OpacityTimeline_1_1Resolved" kind="struct"><name>QAccelPlot::Internal::OpacityTimeline::Resolved</name>
     <member refid="structQAccelPlot_1_1Internal_1_1OpacityTimeline_1_1Resolved_1a089b8c7492cd2e1607277189a4cb2cf0" kind="variable"><name>start</name></member>

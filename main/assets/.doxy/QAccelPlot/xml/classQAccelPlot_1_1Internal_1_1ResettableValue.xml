@@ -21,7 +21,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/internal/ResettableValue.hpp" line="81" column="19" bodyfile="QAccelPlot/src/QAccelPlot/internal/ResettableValue.hpp" bodystart="81" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/internal/ResettableValue.hpp" line="42" column="19" bodyfile="QAccelPlot/src/QAccelPlot/internal/ResettableValue.hpp" bodystart="42" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1Internal_1_1ResettableValue_1a9e28a49423cafd352f9b4eb0c6468c2d" prot="private" static="no" mutable="no">
         <type>T</type>
@@ -35,11 +35,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/internal/ResettableValue.hpp" line="82" column="7" bodyfile="QAccelPlot/src/QAccelPlot/internal/ResettableValue.hpp" bodystart="82" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/internal/ResettableValue.hpp" line="43" column="7" bodyfile="QAccelPlot/src/QAccelPlot/internal/ResettableValue.hpp" bodystart="43" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1ResettableValue_1a209c1a34b68d401b278b3dc95de2c27b" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1ResettableValue_1a209c1a34b68d401b278b3dc95de2c27b" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
         <type></type>
         <definition>QAccelPlot::Internal::ResettableValue&lt; T &gt;::ResettableValue</definition>
         <argsstring>(T fallback=T{})</argsstring>
@@ -57,9 +57,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/internal/ResettableValue.hpp" line="22" column="14" bodyfile="QAccelPlot/src/QAccelPlot/internal/ResettableValue.hpp" bodystart="22" bodyend="25"/>
+        <location file="QAccelPlot/src/QAccelPlot/internal/ResettableValue.hpp" line="22" column="14" bodyfile="QAccelPlot/src/QAccelPlot/internal/ResettableValue.hpp" bodystart="47" bodyend="50"/>
       </memberdef>
-      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1ResettableValue_1a00ce876d6c2c5d363b6f533d83c3b8a4" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1ResettableValue_1a00ce876d6c2c5d363b6f533d83c3b8a4" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>const T &amp;</type>
         <definition>const T &amp; QAccelPlot::Internal::ResettableValue&lt; T &gt;::value</definition>
         <argsstring>() const</argsstring>
@@ -72,9 +72,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/internal/ResettableValue.hpp" line="28" column="14" bodyfile="QAccelPlot/src/QAccelPlot/internal/ResettableValue.hpp" bodystart="28" bodyend="31"/>
+        <location file="QAccelPlot/src/QAccelPlot/internal/ResettableValue.hpp" line="25" column="14" bodyfile="QAccelPlot/src/QAccelPlot/internal/ResettableValue.hpp" bodystart="52" bodyend="55"/>
       </memberdef>
-      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1ResettableValue_1a7834d5e69a8ace984db8ffd6511e7a87" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1ResettableValue_1a7834d5e69a8ace984db8ffd6511e7a87" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
         <definition>bool QAccelPlot::Internal::ResettableValue&lt; T &gt;::isSet</definition>
         <argsstring>() const</argsstring>
@@ -87,9 +87,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/internal/ResettableValue.hpp" line="34" column="11" bodyfile="QAccelPlot/src/QAccelPlot/internal/ResettableValue.hpp" bodystart="34" bodyend="37"/>
+        <location file="QAccelPlot/src/QAccelPlot/internal/ResettableValue.hpp" line="28" column="11" bodyfile="QAccelPlot/src/QAccelPlot/internal/ResettableValue.hpp" bodystart="57" bodyend="60"/>
       </memberdef>
-      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1ResettableValue_1a49b6149c4f53a3e48a5ef8128c4129d8" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1ResettableValue_1a49b6149c4f53a3e48a5ef8128c4129d8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
         <definition>bool QAccelPlot::Internal::ResettableValue&lt; T &gt;::set</definition>
         <argsstring>(const T &amp;value)</argsstring>
@@ -106,9 +106,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/internal/ResettableValue.hpp" line="40" column="10" bodyfile="QAccelPlot/src/QAccelPlot/internal/ResettableValue.hpp" bodystart="40" bodyend="48"/>
+        <location file="QAccelPlot/src/QAccelPlot/internal/ResettableValue.hpp" line="31" column="10" bodyfile="QAccelPlot/src/QAccelPlot/internal/ResettableValue.hpp" bodystart="62" bodyend="70"/>
       </memberdef>
-      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1ResettableValue_1a8b16ad191cf027e5dd01f76275ebc0ba" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1ResettableValue_1a8b16ad191cf027e5dd01f76275ebc0ba" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
         <definition>bool QAccelPlot::Internal::ResettableValue&lt; T &gt;::reset</definition>
         <argsstring>()</argsstring>
@@ -121,9 +121,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/internal/ResettableValue.hpp" line="51" column="10" bodyfile="QAccelPlot/src/QAccelPlot/internal/ResettableValue.hpp" bodystart="51" bodyend="59"/>
+        <location file="QAccelPlot/src/QAccelPlot/internal/ResettableValue.hpp" line="34" column="10" bodyfile="QAccelPlot/src/QAccelPlot/internal/ResettableValue.hpp" bodystart="72" bodyend="80"/>
       </memberdef>
-      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1ResettableValue_1aac025ddfd532157700017fed751f9c98" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1ResettableValue_1aac025ddfd532157700017fed751f9c98" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
         <definition>bool QAccelPlot::Internal::ResettableValue&lt; T &gt;::setFallback</definition>
         <argsstring>(const T &amp;fallback)</argsstring>
@@ -140,13 +140,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/internal/ResettableValue.hpp" line="62" column="10" bodyfile="QAccelPlot/src/QAccelPlot/internal/ResettableValue.hpp" bodystart="62" bodyend="69"/>
+        <location file="QAccelPlot/src/QAccelPlot/internal/ResettableValue.hpp" line="37" column="10" bodyfile="QAccelPlot/src/QAccelPlot/internal/ResettableValue.hpp" bodystart="82" bodyend="89"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-static-func">
-      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1ResettableValue_1a0a549425d4a3536009da4d07e91fddf1" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1ResettableValue_1a804ab436fb3eed08124ee4cf2392145a" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
-        <definition>static bool QAccelPlot::Internal::ResettableValue&lt; T &gt;::equal</definition>
+        <definition>bool QAccelPlot::Internal::ResettableValue&lt; T &gt;::equal</definition>
         <argsstring>(const T &amp;left, const T &amp;right)</argsstring>
         <name>equal</name>
         <qualifiedname>QAccelPlot::Internal::ResettableValue::equal</qualifiedname>
@@ -164,7 +164,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/internal/ResettableValue.hpp" line="72" column="17" bodyfile="QAccelPlot/src/QAccelPlot/internal/ResettableValue.hpp" bodystart="72" bodyend="79"/>
+        <location file="QAccelPlot/src/QAccelPlot/internal/ResettableValue.hpp" line="40" column="17" bodyfile="QAccelPlot/src/QAccelPlot/internal/ResettableValue.hpp" bodystart="91" bodyend="98"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -173,9 +173,9 @@
     <detaileddescription>
 <para>Backs a QML property with a <computeroutput>RESET</computeroutput> function: <computeroutput><ref refid="classQAccelPlot_1_1Internal_1_1ResettableValue_1a00ce876d6c2c5d363b6f533d83c3b8a4" kindref="member">value()</ref></computeroutput> is the value in effect, and each mutator returns whether it changed, so the owner knows when to emit the change signal. </para>
     </detaileddescription>
-    <location file="QAccelPlot/src/QAccelPlot/internal/ResettableValue.hpp" line="19" column="12" bodyfile="QAccelPlot/src/QAccelPlot/internal/ResettableValue.hpp" bodystart="19" bodyend="83"/>
+    <location file="QAccelPlot/src/QAccelPlot/internal/ResettableValue.hpp" line="19" column="12" bodyfile="QAccelPlot/src/QAccelPlot/internal/ResettableValue.hpp" bodystart="19" bodyend="44"/>
     <listofallmembers>
-      <member refid="classQAccelPlot_1_1Internal_1_1ResettableValue_1a0a549425d4a3536009da4d07e91fddf1" prot="private" virt="non-virtual"><scope>QAccelPlot::Internal::ResettableValue</scope><name>equal</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1ResettableValue_1a804ab436fb3eed08124ee4cf2392145a" prot="private" virt="non-virtual"><scope>QAccelPlot::Internal::ResettableValue</scope><name>equal</name></member>
       <member refid="classQAccelPlot_1_1Internal_1_1ResettableValue_1a73b1dbaf64bf338448f43f1220ff11da" prot="private" virt="non-virtual"><scope>QAccelPlot::Internal::ResettableValue</scope><name>explicit_</name></member>
       <member refid="classQAccelPlot_1_1Internal_1_1ResettableValue_1a9e28a49423cafd352f9b4eb0c6468c2d" prot="private" virt="non-virtual"><scope>QAccelPlot::Internal::ResettableValue</scope><name>fallback_</name></member>
       <member refid="classQAccelPlot_1_1Internal_1_1ResettableValue_1a7834d5e69a8ace984db8ffd6511e7a87" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::ResettableValue</scope><name>isSet</name></member>
