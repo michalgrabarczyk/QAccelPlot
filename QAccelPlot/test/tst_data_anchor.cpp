@@ -16,6 +16,7 @@ private slots:
     void destroyedAxisIsClearedInsteadOfDangling();
     void geometryFollowsDataCoordinates();
     void replacedAxesNoLongerMoveTheAnchor();
+    void nonPositiveCoordinatesOnALogAxisLieAtTheSmallestValues();
     void containsExpandsByHoverRadius();
 };
 
@@ -102,6 +103,34 @@ void DataAnchorTest::replacedAxesNoLongerMoveTheAnchor()
     setRange(oldYAxis, 0.0, 10.0);
 
     QCOMPARE(QRectF(anchor.position(), anchor.size()), geometry);
+}
+
+void DataAnchorTest::nonPositiveCoordinatesOnALogAxisLieAtTheSmallestValues()
+{
+    // On a log axis, 0 lies below every positive value, so a band from 0 to 10 reaches the plot edge of the
+    // smallest values: the bottom of a vertical axis, and the right of a reversed horizontal axis.
+    auto xAxis = Axis{nullptr, Axis::Bottom};
+    auto yAxis = Axis{nullptr, Axis::Left};
+    setRange(xAxis, 0.0, 100.0);
+    setRange(yAxis, 1.0, 100.0);
+    yAxis.setLogScale(true);
+    auto anchor = DataAnchor{};
+    anchor.setXAxis(&xAxis);
+    anchor.setYAxis(&yAxis);
+    anchor.setPlotRect(QRectF{0, 0, 100, 100});
+    anchor.setDataX1(10.0);
+    anchor.setDataX2(20.0);
+    anchor.setDataY1(0.0);
+    anchor.setDataY2(10.0);
+
+    // 10 is halfway between 1 and 100 in log10, so the band spans the lower half.
+    QCOMPARE(QRectF(anchor.position(), anchor.size()), QRectF(10, 50, 10, 50));
+
+    setRange(xAxis, 100.0, 1.0);
+    xAxis.setLogScale(true);
+    anchor.setDataX1(-5.0);
+    anchor.setDataX2(10.0);
+    QCOMPARE(QRectF(anchor.position(), anchor.size()), QRectF(50, 50, 50, 50));
 }
 
 void DataAnchorTest::containsExpandsByHoverRadius()
