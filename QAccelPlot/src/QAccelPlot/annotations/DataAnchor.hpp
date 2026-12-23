@@ -33,6 +33,8 @@ namespace QAccelPlot {
 /// The contains() override expands the logical hit area by hoverRadius in every
 /// direction, so HoverHandler and TapHandler work correctly on zero-size anchors.
 ///
+/// On a log axis, a coordinate at or below zero lies at the plot edge of the smallest values.
+///
 /// \sa Axis
 class DataAnchor : public QQuickItem {
     Q_OBJECT

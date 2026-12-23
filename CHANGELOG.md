@@ -137,6 +137,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- A `DataAnchor` coordinate at or below zero on a log axis lies at the plot
+  edge of the smallest values instead of the top of a vertical axis.
 - `PointCloud`, `CandlestickSeries`, and `ErrorBarSeries` hover skips the
   data points an exit transition removes, so `hoveredIndex` stays below
   `count`.
