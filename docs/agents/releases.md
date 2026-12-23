@@ -8,7 +8,10 @@ creating a release tag:
 2. Move the relevant changelog entries from `[Unreleased]` into a dated section
    for that exact version, keeping `[Unreleased]` for future work.
 3. Update migration or compatibility documentation for breaking changes.
-4. Merge the release change into `main` and ensure normal CI passes.
+4. Update the `GIT_TAG` examples in `docs/guide/getting-started.md` and
+   `docs/guide/versioning.md` to the new tag, since the release documentation is
+   built from the tagged commit, and regenerate `llms-full.txt`.
+5. Merge the release change into `main` and ensure normal CI passes.
 
 Create and push the matching tag from `main`:
 
@@ -22,8 +25,7 @@ non-empty changelog section. Before 1.0, releases must increment `MINOR` and
 keep `PATCH` at zero. The tagged commit must be reachable from `main`.
 
 Right after publishing, bump the CMake project version on `main` to the next
-release (`0.<N+1>.0` before 1.0), and update the `GIT_TAG` examples in
-`docs/guide/getting-started.md` and `docs/guide/versioning.md` to the new tag.
+release (`0.<N+1>.0` before 1.0).
 
 Published release tags are immutable. Never move or reuse a tag after its
 GitHub Release has been created.
