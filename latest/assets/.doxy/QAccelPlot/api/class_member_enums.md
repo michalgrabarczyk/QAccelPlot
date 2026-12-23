@@ -12,6 +12,7 @@
 
 ## d
 
+* **DataRangeOrigin** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **Dimension** ([**QAccelPlot::DataPointStore**](classQAccelPlot_1_1DataPointStore.md))
 * **DataChange** ([**QAccelPlot::PlotSeries**](classQAccelPlot_1_1PlotSeries.md))
 * **DragMode** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
@@ -19,7 +20,12 @@
 
 ## e
 
-* **Edge** ([**QAccelPlot::BandEdgeMaterial**](classQAccelPlot_1_1BandEdgeMaterial.md))
+* **Edge** ([**QAccelPlot::BandEdgeMaterial**](classQAccelPlot_1_1BandEdgeMaterial.md), [**QAccelPlot::BarSeries**](classQAccelPlot_1_1BarSeries.md))
+
+
+## g
+
+* **Gesture** ([**QAccelPlot::HeatmapCellSelection**](classQAccelPlot_1_1HeatmapCellSelection.md))
 
 
 ## l
@@ -47,6 +53,7 @@
 ## p
 
 * **Preset** ([**QAccelPlot::Colormap**](classQAccelPlot_1_1Colormap.md))
+* **PrefixMode** ([**QAccelPlot::UnitTickLabelFormatter**](classQAccelPlot_1_1UnitTickLabelFormatter.md))
 
 
 ## r
@@ -58,8 +65,14 @@
 ## s
 
 * **Side** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
+* **Style** ([**QAccelPlot::CandlestickSeries**](classQAccelPlot_1_1CandlestickSeries.md))
 * **Spacing** ([**QAccelPlot::HeatmapSeries**](classQAccelPlot_1_1HeatmapSeries.md))
 * **Slot** ([**QAccelPlot::TransitionRunner**](classQAccelPlot_1_1TransitionRunner.md))
+
+
+## u
+
+* **UnitPosition** ([**QAccelPlot::UnitTickLabelFormatter**](classQAccelPlot_1_1UnitTickLabelFormatter.md))
 
 
 

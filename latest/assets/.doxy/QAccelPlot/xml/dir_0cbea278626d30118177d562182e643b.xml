@@ -19,12 +19,14 @@
     <innerdir refid="dir_dc76dfbefc4bd2a9d0a8a59875947d7b">QAccelPlot/src/QAccelPlot/theme</innerdir>
     <innerdir refid="dir_33e4f9f956353311d613e58793c6ec62">QAccelPlot/src/QAccelPlot/transitions</innerdir>
     <innerfile refid="Border_8hpp">Border.hpp</innerfile>
+    <innerfile refid="Interaction_8hpp">Interaction.hpp</innerfile>
     <innerfile refid="MathUtils_8hpp">MathUtils.hpp</innerfile>
     <innerfile refid="PlotDragRect_8hpp">PlotDragRect.hpp</innerfile>
     <innerfile refid="PlotMouseEvent_8hpp">PlotMouseEvent.hpp</innerfile>
     <innerfile refid="PlotRectangleZoom_8hpp">PlotRectangleZoom.hpp</innerfile>
     <innerfile refid="PlotView_8hpp">PlotView.hpp</innerfile>
     <innerfile refid="QAccelPlotLogging_8hpp">QAccelPlotLogging.hpp</innerfile>
+    <innerfile refid="Range_8hpp">Range.hpp</innerfile>
     <briefdescription>
     </briefdescription>
     <detaileddescription>

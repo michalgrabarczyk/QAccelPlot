@@ -27,7 +27,7 @@
     
     
       
-        <title>Histograms - QAccelPlot v0.6.0 Documentation</title>
+        <title>Histograms - QAccelPlot v0.7.0 Documentation</title>
       
     
     
@@ -81,7 +81,7 @@
     "@type": "Person",
     "name": "Michal Grabarczyk"
   },
-  "softwareVersion": "0.6.0",
+  "softwareVersion": "0.7.0",
   "operatingSystem": "Cross-platform (Windows, Linux, macOS)",
   "applicationCategory": "DeveloperApplication",
   "keywords": ["plotting", "Qt Quick", "QML", "Scene Graph", "GPU", "real-time", "data visualization", "C++"]
@@ -133,7 +133,7 @@
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="../.." title="QAccelPlot v0.6.0 Documentation" class="md-header__button md-logo" aria-label="QAccelPlot v0.6.0 Documentation" data-md-component="logo">
+    <a href="../.." title="QAccelPlot v0.7.0 Documentation" class="md-header__button md-logo" aria-label="QAccelPlot v0.7.0 Documentation" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -147,7 +147,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            QAccelPlot v0.6.0 Documentation
+            QAccelPlot v0.7.0 Documentation
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -271,13 +271,13 @@
 
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="QAccelPlot v0.6.0 Documentation" class="md-nav__button md-logo" aria-label="QAccelPlot v0.6.0 Documentation" data-md-component="logo">
+    <a href="../.." title="QAccelPlot v0.7.0 Documentation" class="md-nav__button md-logo" aria-label="QAccelPlot v0.7.0 Documentation" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    QAccelPlot v0.6.0 Documentation
+    QAccelPlot v0.7.0 Documentation
   </label>
   
     <div class="md-nav__source">
@@ -415,6 +415,12 @@
       
         
           
+        
+      
+        
+      
+        
+      
         
       
         
@@ -632,6 +638,62 @@
     
   
     Multiple axes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../aspect-ratio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aspect ratio lock
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../axis-limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Axis limits
   
 
     
@@ -1025,6 +1087,34 @@
     
   
     Error bars
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../candlesticks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Candlesticks
   
 
     
@@ -1635,7 +1725,7 @@ for a <a href="../bar-charts/"><code>BarSeries</code></a>.</p>
 </tr>
 </tbody>
 </table>
-<p>The bars are <a href="../bar-charts/#give-bars-their-own-extent">ranged</a>: each one spans
+<p>The bars are <a href="../bar-charts/#give-bars-their-own-range">ranged</a>: each one spans
 its bin, whatever its width. <code>orientation: Qt.Horizontal</code> on the series puts
 the bins on the Y axis.</p>
 <h2 id="density">Density<a class="headerlink" href="#density" title="Permanent link">&para;</a></h2>
@@ -1668,9 +1758,9 @@ at each power of ten, so draw them as density.</p>
 </tr>
 </tbody>
 </table>
-<p>Invalid edges or a bin count below 1 give an empty histogram (<code>binCount</code> 0)
-and a logged warning. A histogram exposes <code>binCount</code>, <code>edges</code>, <code>values</code>,
-<code>total</code>, <code>uniform</code>, and <code>binWidth</code>, which is NaN for uneven bins.</p>
+<p>Invalid edges or a bin count outside 1 to 1,000,000 give an empty histogram
+(<code>binCount</code> 0) and a logged warning. A histogram exposes <code>binCount</code>, <code>edges</code>,
+<code>values</code>, <code>total</code>, <code>uniform</code>, and <code>binWidth</code>, which is NaN for uneven bins.</p>
 <h2 id="c">C++<a class="headerlink" href="#c" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;QAccelPlot/data/Histogram.hpp&gt;</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
@@ -1682,7 +1772,7 @@ and a logged warning. A histogram exposes <code>binCount</code>, <code>edges</co
 <a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">density</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Histogram</span><span class="o">::</span><span class="n">fromSamples</span><span class="p">(</span><span class="n">samples</span><span class="p">.</span><span class="n">data</span><span class="p">(),</span><span class="w"> </span><span class="n">samples</span><span class="p">.</span><span class="n">size</span><span class="p">(),</span><span class="w"> </span><span class="n">Histogram</span><span class="o">::</span><span class="n">logEdges</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">10000.0</span><span class="p">,</span><span class="w"> </span><span class="mi">40</span><span class="p">)).</span><span class="n">density</span><span class="p">();</span>
 <a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="n">bars</span><span class="o">-&gt;</span><span class="n">setRangedData</span><span class="p">(</span><span class="n">density</span><span class="p">.</span><span class="n">barData</span><span class="p">(),</span><span class="w"> </span><span class="n">density</span><span class="p">.</span><span class="n">binCount</span><span class="p">());</span>
 </code></pre></div>
-<p><code>samples</code> is an array of <code>double</code> or <code>float</code>. The functions keep no state, so
+<p><code>samples</code> is an array of <code>double</code>; <code>fromSamplesF()</code> takes <code>float</code> samples. The functions keep no state, so
 a worker thread can build the histogram and pass its data to
 <code>postRangedData()</code>.
 <code>Histogram::fromCounts(edges, counts)</code> wraps data that is already binned.</p>

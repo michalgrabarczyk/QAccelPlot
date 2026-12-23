@@ -36,15 +36,15 @@
 
 | Type | Name |
 | ---: | :--- |
-| namespace | [**GradientFillBaselineNS**](namespaceQAccelPlot_1_1GradientFillBaselineNS.md) <br>_Namespace exposing the_ `GradientFillBaseline` _enum to QML._ |
-| namespace | [**GradientValueSourceNS**](namespaceQAccelPlot_1_1GradientValueSourceNS.md) <br>_Namespace exposing the_ `GradientValueSource` _enum to QML._ |
 | namespace | [**InspectionNS**](namespaceQAccelPlot_1_1InspectionNS.md) <br>_Namespace exposing the inspection_ `Status` _enum to QML as_`Inspection` _._ |
+| namespace | [**InteractionNS**](namespaceQAccelPlot_1_1InteractionNS.md) <br>_Namespace exposing the mouse interaction flags to QML as_ `Interaction` _._ |
 | namespace | [**Internal**](namespaceQAccelPlot_1_1Internal.md) <br> |
 | namespace | [**LineCurveGapFilter**](namespaceQAccelPlot_1_1LineCurveGapFilter.md) <br>_Stateless helpers implementing the invalid-data-point contract shared by_ [_**LineCurve**_](classQAccelPlot_1_1LineCurve.md) _subsystems._ |
 | namespace | [**LineStroke**](namespaceQAccelPlot_1_1LineStroke.md) <br>_Building blocks for the line ribbon drawn by the line shaders, shared by the line renderers._  |
 | namespace | [**MarkerShapeNS**](namespaceQAccelPlot_1_1MarkerShapeNS.md) <br>_Namespace exposing the_ `MarkerShape` _enum to QML._ |
 | namespace | [**NanGapModeNS**](namespaceQAccelPlot_1_1NanGapModeNS.md) <br>_Namespace exposing the_ `NanGapMode` _enum to QML._ |
 | namespace | [**StepModeNS**](namespaceQAccelPlot_1_1StepModeNS.md) <br>_Namespace exposing the_ `StepMode` _enum to QML._ |
+| namespace | [**TickPlacementNS**](namespaceQAccelPlot_1_1TickPlacementNS.md) <br>_Namespace exposing the_ `TickPlacement` _enum to QML._ |
 
 
 ## Classes
@@ -52,7 +52,9 @@
 | Type | Name |
 | ---: | :--- |
 | class | [**Axis**](classQAccelPlot_1_1Axis.md) <br>_A visual axis item that maps a data-space range to pixel coordinates and renders tick marks and labels._  |
-| class | [**AxisLabel**](classQAccelPlot_1_1AxisLabel.md) <br>[_**Axis**_](classQAccelPlot_1_1Axis.md) _title and its placement, grouped as the_[_**Axis**_](classQAccelPlot_1_1Axis.md) __`label` _property, e.g._`label.text: "Time (s)"` _._ |
+| class | [**AxisAutoScroll**](classQAccelPlot_1_1AxisAutoScroll.md) <br>_Scrolling of an axis with the newest data, grouped as the_ [_**Axis**_](classQAccelPlot_1_1Axis.md) __`autoScroll` _property, e.g._`autoScroll.span: 20` _._ |
+| class | [**AxisLabel**](classQAccelPlot_1_1AxisLabel.md) <br>[_**Axis**_](classQAccelPlot_1_1Axis.md) _label and its placement, grouped as the_`label` _property of an_[_**Axis**_](classQAccelPlot_1_1Axis.md) _or a_[_**ColorBar**_](classQAccelPlot_1_1ColorBar.md) _, e.g._`label.text: "Time (s)"` _._ |
+| class | [**AxisLimits**](classQAccelPlot_1_1AxisLimits.md) <br>[_**Range**_](structQAccelPlot_1_1Range.md) _an axis' viewport range must stay inside, grouped as the_[_**Axis**_](classQAccelPlot_1_1Axis.md) __`limits` _property, e.g._`limits.lowerBound: 0` _._ |
 | struct | [**AxisMapping**](structQAccelPlot_1_1AxisMapping.md) <br>_Snapshot of an axis viewport that maps between data values and pixel positions._  |
 | struct | [**AxisTick**](structQAccelPlot_1_1AxisTick.md) <br>_A single major tick: its data-space value and its formatted label._  |
 | class | [**AxisTickPainter**](classQAccelPlot_1_1AxisTickPainter.md) <br>_Internal helper that computes and paints tick marks and labels for a single_ [_**Axis**_](classQAccelPlot_1_1Axis.md) _._ |
@@ -65,19 +67,23 @@
 | class | [**BandEdges**](classQAccelPlot_1_1BandEdges.md) <br>_Controls the lines a_ `BandSeries` _draws along its lower and upper edges._ |
 | class | [**BandMaterial**](classQAccelPlot_1_1BandMaterial.md) <br>_QSGMaterial that fills a band between the low and high values of_ `(x, low, high)` _data points._ |
 | class | [**BandSeries**](classQAccelPlot_1_1BandSeries.md) <br>_A hardware-accelerated QML item that fills the area between a low and a high value at each X._  |
+| class | [**BarBorder**](classQAccelPlot_1_1BarBorder.md) <br>_The_ `border` _grouped property of_`BarSeries :` _outline color, width, and which bar edges it strokes._ |
 | class | [**BarMaterial**](classQAccelPlot_1_1BarMaterial.md) <br>_QSGMaterial for bar series rendering, extending_ [_**RectMaterial**_](classQAccelPlot_1_1RectMaterial.md) _with the bar geometry and colormap uniforms._ |
 | class | [**BarSeries**](classQAccelPlot_1_1BarSeries.md) <br>_A hardware-accelerated QML item that renders a bar chart._  |
 | class | [**Border**](classQAccelPlot_1_1Border.md) <br>_Outline color and width, exposed as a_ `border` _grouped property, for example_`border.width: 1` _._ |
-| class | [**Category**](classQAccelPlot_1_1Category.md) <br>_One category of a_ `BarSeries` _or_`RectangleSeries :` _a value, a name, and a fill color._ |
+| class | [**CandlestickMaterial**](classQAccelPlot_1_1CandlestickMaterial.md) <br>_Material that draws candles from (x, open, high, low, close) data points in a data texture._  |
+| class | [**CandlestickSeries**](classQAccelPlot_1_1CandlestickSeries.md) <br>_A hardware-accelerated QML item that draws candles: the open, high, low, and close of each data point._  |
+| class | [**Category**](classQAccelPlot_1_1Category.md) <br>_One category of a_ `BarSeries` _or_`RectangleSeries :` _a value, a name, a fill color, and a border color._ |
 | class | [**ColorBar**](classQAccelPlot_1_1ColorBar.md) <br>_A continuous key that shows how a series'_ `Colormap` _maps values to colors._ |
 | class | [**ColorPalette**](classQAccelPlot_1_1ColorPalette.md) <br>_A named set of theme colors shared by QML (via the_ `Colors` _singleton) and C++ defaults._ |
 | class | [**Colormap**](classQAccelPlot_1_1Colormap.md) <br>_Maps data values to colors: a color ramp plus the rule that places a value on it._  |
+| class | [**ColormapExtremes**](classQAccelPlot_1_1ColormapExtremes.md) <br>[_**Colors**_](classQAccelPlot_1_1Colors.md) _that override a colormap's ramp, and the thresholds that select them, grouped as the_[_**Colormap**_](classQAccelPlot_1_1Colormap.md) __`extremes` _property, e.g._`extremes {  overColor : "red"; overThreshold : 17; underColor : "blue"; invalidColor : "gray" }` _._ |
 | class | [**ColormappedSeries**](classQAccelPlot_1_1ColormappedSeries.md) <br>_Base class for series that color their data points by value through a_ `Colormap` _._ |
 | class | [**Colors**](classQAccelPlot_1_1Colors.md) <br>_QML singleton exposing QAccelPlot's built-in color palettes._  |
 | struct | [**CurveChunk**](structQAccelPlot_1_1CurveChunk.md) <br>_Axis-aligned bounding box (AABB) for a contiguous block of curve points, used for hit-test culling._  |
 | struct | [**CurveDataView**](structQAccelPlot_1_1CurveDataView.md) <br>_Read-only view over either interleaved float or double curve coordinates._  |
 | struct | [**CurveHitTestParams**](structQAccelPlot_1_1CurveHitTestParams.md) <br>_All inputs required for a_ `contains()` _hit-test, bundled to reduce parameter count._ |
-| class | [**DashLine**](classQAccelPlot_1_1DashLine.md) <br>_A line style that renders the curve as a customisable dashed line._  |
+| class | [**DashLine**](classQAccelPlot_1_1DashLine.md) <br>_A line style that renders the curve as a customizable dashed line._  |
 | struct | [**DashParameters**](structQAccelPlot_1_1DashParameters.md) <br>_Plain-data snapshot of dash rendering parameters._  |
 | struct | [**DashedLineVertex**](structQAccelPlot_1_1DashedLineVertex.md) <br>_Vertex of a dashed line ribbon: a_ `LineVertex` _and the screen-space arc length the dash pattern follows._ |
 | class | [**DataAnchor**](classQAccelPlot_1_1DataAnchor.md) <br>_A QQuickItem that tracks a data-coordinate rectangle in pixel space._  |
@@ -105,6 +111,7 @@
 | class | [**Grid**](classQAccelPlot_1_1Grid.md) <br>_Configuration object that controls the appearance of the plot grid._  |
 | class | [**GridNode**](classQAccelPlot_1_1GridNode.md) <br>_Internal QSGNode responsible for rendering the plot grid into the scene graph._  |
 | class | [**GrowTransition**](classQAccelPlot_1_1GrowTransition.md) <br>_A transition that grows item values from a baseline._  |
+| class | [**HeatmapCellSelection**](classQAccelPlot_1_1HeatmapCellSelection.md) <br>_A selection of cells of one_ `HeatmapSeries` _, which the series draws._ |
 | class | [**HeatmapMaterial**](classQAccelPlot_1_1HeatmapMaterial.md) <br>_Material that colors each fragment by the value of the heatmap cell under it._  |
 | class | [**HeatmapSeries**](classQAccelPlot_1_1HeatmapSeries.md) <br>_A hardware-accelerated QML item that draws a grid of values as colored cells._  |
 | class | [**Histogram**](classQAccelPlot_1_1Histogram.md) <br>_Samples counted into bins, convertible to_ `BarSeries` _data._ |
@@ -143,6 +150,8 @@
 | class | [**PointMaterial**](classQAccelPlot_1_1PointMaterial.md) <br>_QSGMaterial for_ `LineCurve` _marker rendering._ |
 | class | [**PointSpatialIndex**](classQAccelPlot_1_1PointSpatialIndex.md) <br>_Uniform-grid spatial index for nearest-point queries over large point sets._  |
 | struct | [**PointVertex**](structQAccelPlot_1_1PointVertex.md) <br>_Placeholder vertex of a marker quad, shared with the main thread for vertex caches._  |
+| struct | [**Range**](structQAccelPlot_1_1Range.md) <br>_Interval of values along one dimension, from_ `min` _to_`max` _._ |
+| class | [**RangeAccumulator**](classQAccelPlot_1_1RangeAccumulator.md) <br>_Collects values into the_ `Range` _that covers them._ |
 | class | [**RectMaterial**](classQAccelPlot_1_1RectMaterial.md) <br>_QSGMaterial for rectangle series rendering, extending_ [_**DataTextureMaterial**_](classQAccelPlot_1_1DataTextureMaterial.md) _with a rect-count uniform._ |
 | class | [**RectangleSeries**](classQAccelPlot_1_1RectangleSeries.md) <br>_A hardware-accelerated QML item that renders a large list of axis-aligned rectangles._  |
 | class | [**SelectionTool**](classQAccelPlot_1_1SelectionTool.md) <br>_Selects a data-space region by dragging, without changing the plot viewport._  |
@@ -151,22 +160,27 @@
 | class | [**SeriesMarker**](classQAccelPlot_1_1SeriesMarker.md) <br>_Controls the markers a series draws at its data points._  |
 | class | [**SolidLine**](classQAccelPlot_1_1SolidLine.md) <br>_The default line style — renders a continuous solid line with no gaps._  |
 | class | [**SpatialGrid**](classQAccelPlot_1_1SpatialGrid.md) <br>_Uniform-grid spatial index with bounded per-rectangle storage._  |
-| class | [**TextLabel**](classQAccelPlot_1_1TextLabel.md) <br>_Text, font, color, and padding of a title, grouped as the_ `label` _property of_[_**ColorBar**_](classQAccelPlot_1_1ColorBar.md) _and_[_**Axis**_](classQAccelPlot_1_1Axis.md) _._ |
+| class | [**TextLabel**](classQAccelPlot_1_1TextLabel.md) <br>_Text, font, color, and padding of an axis label, grouped as the_ `label` _property of_[_**ColorBar**_](classQAccelPlot_1_1ColorBar.md) _and_[_**Axis**_](classQAccelPlot_1_1Axis.md) _._ |
 | class | [**TextTickLabelFormatter**](classQAccelPlot_1_1TextTickLabelFormatter.md) <br>_A tick label formatter that maps integer tick indices to a user-supplied list of strings._  |
 | class | [**TickLabelFormatter**](classQAccelPlot_1_1TickLabelFormatter.md) <br>_Abstract base class for tick label formatters._  |
+| struct | [**TickSet**](structQAccelPlot_1_1TickSet.md) <br>_The visible major ticks of one axis viewport, passed to_ `TickLabelFormatter::formatTicks()` _._ |
+| struct | [**TickSetFormat**](structQAccelPlot_1_1TickSetFormat.md) <br>_What a formatter decided for a whole_ `TickSet` _that a single value formatted later must follow._ |
+| struct | [**TickSetLabels**](structQAccelPlot_1_1TickSetLabels.md) <br>_The text a formatter returns for a_ `TickSet` _._ |
 | class | [**TransitionRunner**](classQAccelPlot_1_1TransitionRunner.md) <br>_Runs the enter, update, and exit transitions of one item, such as a custom series._  |
+| class | [**UnitTickLabelFormatter**](classQAccelPlot_1_1UnitTickLabelFormatter.md) <br>_Numeric tick label formatter that writes the tick labels in a unit with an automatic SI unit prefix._  |
 
 
 ## Public Types
 
 | Type | Name |
 | ---: | :--- |
-| typedef [**GradientFillBaselineNS::Mode**](namespaceQAccelPlot_1_1GradientFillBaselineNS.md#enum-mode) | [**GradientFillBaseline**](#typedef-gradientfillbaseline)  <br> |
-| typedef [**GradientValueSourceNS::Source**](namespaceQAccelPlot_1_1GradientValueSourceNS.md#enum-source) | [**GradientValueSource**](#typedef-gradientvaluesource)  <br> |
 | typedef [**InspectionNS::Status**](namespaceQAccelPlot_1_1InspectionNS.md#enum-status) | [**InspectionStatus**](#typedef-inspectionstatus)  <br> |
+| typedef [**InteractionNS::Interaction**](namespaceQAccelPlot_1_1InteractionNS.md#enum-interaction) | [**Interaction**](#typedef-interaction)  <br> |
+| typedef InteractionNS::Interactions | [**Interactions**](#typedef-interactions)  <br> |
 | typedef [**MarkerShapeNS::Shape**](namespaceQAccelPlot_1_1MarkerShapeNS.md#enum-shape) | [**MarkerShape**](#typedef-markershape)  <br> |
 | typedef [**NanGapModeNS::Mode**](namespaceQAccelPlot_1_1NanGapModeNS.md#enum-mode) | [**NanGapMode**](#typedef-nangapmode)  <br> |
 | typedef [**StepModeNS::Mode**](namespaceQAccelPlot_1_1StepModeNS.md#enum-mode) | [**StepMode**](#typedef-stepmode)  <br> |
+| typedef [**TickPlacementNS::Mode**](namespaceQAccelPlot_1_1TickPlacementNS.md#enum-mode) | [**TickPlacement**](#typedef-tickplacement)  <br> |
 
 
 
@@ -200,8 +214,9 @@
 |  bool | [**isEmptyChunk**](#function-isemptychunk) (const [**CurveChunk**](structQAccelPlot_1_1CurveChunk.md) & chunk) <br>_Returns_ `true` _when__chunk_ _contains no valid data point and can be skipped by hit tests._ |
 |  bool | [**isValidCoordinate**](#function-isvalidcoordinate) (double value, bool logScale) noexcept<br> |
 |  bool | [**nearlyEqual**](#function-nearlyequal) (double a, double b, double relativeEpsilon=kNearlyEqualEpsilon, double absoluteEpsilon=0.0) noexcept<br> |
-|  double | [**renderOriginForViewport**](#function-renderoriginforviewport) (double origin, double viewportMin, double viewportMax) noexcept<br> |
-|  bool | [**renderOriginTooFar**](#function-renderorigintoofar) (double origin, double viewportMin, double viewportMax) noexcept<br> |
+|  bool | [**nearlyEqualOrBothNaN**](#function-nearlyequalorbothnan) (double a, double b) noexcept<br> |
+|  double | [**renderOriginForViewport**](#function-renderoriginforviewport) (double origin, const [**Range**](structQAccelPlot_1_1Range.md) & viewport) noexcept<br> |
+|  bool | [**renderOriginTooFar**](#function-renderorigintoofar) (double origin, const [**Range**](structQAccelPlot_1_1Range.md) & viewport) noexcept<br> |
 
 
 
@@ -236,38 +251,38 @@
 
 
 
-### typedef GradientFillBaseline {#typedef-gradientfillbaseline}
-
-```C++
-using QAccelPlot::GradientFillBaseline =  GradientFillBaselineNS::Mode;
-```
-
-
-
-
-<hr>
-
-
-
-
-### typedef GradientValueSource {#typedef-gradientvaluesource}
-
-```C++
-using QAccelPlot::GradientValueSource =  GradientValueSourceNS::Source;
-```
-
-
-
-
-<hr>
-
-
-
-
 ### typedef InspectionStatus {#typedef-inspectionstatus}
 
 ```C++
 using QAccelPlot::InspectionStatus =  InspectionNS::Status;
+```
+
+
+
+
+<hr>
+
+
+
+
+### typedef Interaction {#typedef-interaction}
+
+```C++
+using QAccelPlot::Interaction =  InteractionNS::Interaction;
+```
+
+
+
+
+<hr>
+
+
+
+
+### typedef Interactions {#typedef-interactions}
+
+```C++
+using QAccelPlot::Interactions =  InteractionNS::Interactions;
 ```
 
 
@@ -310,6 +325,20 @@ using QAccelPlot::NanGapMode =  NanGapModeNS::Mode;
 
 ```C++
 using QAccelPlot::StepMode =  StepModeNS::Mode;
+```
+
+
+
+
+<hr>
+
+
+
+
+### typedef TickPlacement {#typedef-tickplacement}
+
+```C++
+using QAccelPlot::TickPlacement =  TickPlacementNS::Mode;
 ```
 
 
@@ -406,13 +435,29 @@ inline bool QAccelPlot::nearlyEqual (
 
 
 
+### function nearlyEqualOrBothNaN {#function-nearlyequalorbothnan}
+
+```C++
+inline bool QAccelPlot::nearlyEqualOrBothNaN (
+    double a,
+    double b
+) noexcept
+```
+
+
+
+
+<hr>
+
+
+
+
 ### function renderOriginForViewport {#function-renderoriginforviewport}
 
 ```C++
 inline double QAccelPlot::renderOriginForViewport (
     double origin,
-    double viewportMin,
-    double viewportMax
+    const Range & viewport
 ) noexcept
 ```
 
@@ -429,8 +474,7 @@ inline double QAccelPlot::renderOriginForViewport (
 ```C++
 inline bool QAccelPlot::renderOriginTooFar (
     double origin,
-    double viewportMin,
-    double viewportMax
+    const Range & viewport
 ) noexcept
 ```
 

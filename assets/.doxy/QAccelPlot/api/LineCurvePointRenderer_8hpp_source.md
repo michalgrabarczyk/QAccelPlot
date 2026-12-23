@@ -17,6 +17,7 @@
 #include "QAccelPlot/effects/GradientColorTypes.hpp"
 #include "QAccelPlot/internal/GlowStyle.hpp"
 #include "QAccelPlot/internal/ItemFade.hpp"
+#include "QAccelPlot/materials/internal/DataTextureStream.hpp"
 #include "QAccelPlot/renderers/CurveRendererParams.hpp"
 
 #include <QColor>
@@ -36,12 +37,11 @@ class DataTexture;
 
 struct PointCurveRenderParams {
     QQuickWindow* window;                        
-    const std::vector<float>& data;              
+    const float* data;                           
     int pointCount;                              
     bool dataChanged;                            
     std::shared_ptr<DataTexture> dataTexture;    
     QColor color;                                
-    bool hovered;                                
     qreal markerSize;                            
     QVector2D domainMin;                         
     QVector2D domainMax;                         
@@ -58,11 +58,14 @@ struct PointCurveRenderParams {
     Internal::ItemFade itemFade{};               
     Internal::ItemTrail itemTrail{};             
     Internal::GlowStyle glow{};                  
+    Internal::DataTextureStream stream{};
 };
 
 struct PointVertex {
     unsigned char padding[4]; 
 };
+
+static_assert(sizeof(PointVertex) == 4);
 
 class LineCurvePointRenderer {
 public:

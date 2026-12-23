@@ -1,0 +1,91 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structQAccelPlot_1_1Internal_1_1DataTextureStream" kind="struct" language="C++" prot="public">
+    <compoundname>QAccelPlot::Internal::DataTextureStream</compoundname>
+    <includes local="no">DataTextureStream.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1DataTextureStream_1aa07fb0cde0caa19655bf4edf7b6ca6e8" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int QAccelPlot::Internal::DataTextureStream::firstChanged</definition>
+        <argsstring></argsstring>
+        <name>firstChanged</name>
+        <qualifiedname>QAccelPlot::Internal::DataTextureStream::firstChanged</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+<para>First item changed since the last upload; the items before it are skipped when possible. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/materials/internal/DataTextureStream.hpp" line="13" column="9" bodyfile="QAccelPlot/src/QAccelPlot/materials/internal/DataTextureStream.hpp" bodystart="13" bodyend="13"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1DataTextureStream_1a794f6d3c66e161dcba0b33a24af3fcdd" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int QAccelPlot::Internal::DataTextureStream::reserved</definition>
+        <argsstring></argsstring>
+        <name>reserved</name>
+        <qualifiedname>QAccelPlot::Internal::DataTextureStream::reserved</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+<para>Number of items to make room for when more than there are. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/materials/internal/DataTextureStream.hpp" line="14" column="9" bodyfile="QAccelPlot/src/QAccelPlot/materials/internal/DataTextureStream.hpp" bodystart="14" bodyend="14"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1DataTextureStream_1a93d08e5bdb6f9d6efe377cd66d191319" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int QAccelPlot::Internal::DataTextureStream::ringStart</definition>
+        <argsstring></argsstring>
+        <name>ringStart</name>
+        <qualifiedname>QAccelPlot::Internal::DataTextureStream::ringStart</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+<para>Place in the texture of the first item; the items form a ring. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/materials/internal/DataTextureStream.hpp" line="15" column="9" bodyfile="QAccelPlot/src/QAccelPlot/materials/internal/DataTextureStream.hpp" bodystart="15" bodyend="15"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structQAccelPlot_1_1Internal_1_1DataTextureStream_1a8bf7941ec27cf338817081f395887854" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="structQAccelPlot_1_1Internal_1_1DataTextureStream" kindref="compound">DataTextureStream</ref></type>
+        <definition>DataTextureStream QAccelPlot::Internal::DataTextureStream::inFloats</definition>
+        <argsstring>(const int floatsPerItem) const</argsstring>
+        <name>inFloats</name>
+        <qualifiedname>QAccelPlot::Internal::DataTextureStream::inFloats</qualifiedname>
+        <param>
+          <type>const int</type>
+          <declname>floatsPerItem</declname>
+        </param>
+        <briefdescription>
+<para>Returns the stream counted in floats, for items of <emphasis>floatsPerItem</emphasis> floats. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/materials/internal/DataTextureStream.hpp" line="18" column="34" bodyfile="QAccelPlot/src/QAccelPlot/materials/internal/DataTextureStream.hpp" bodystart="18" bodyend="21"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>How a data texture takes data that grows at its end and loses its oldest items. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Counted in items, such as data points, or in floats. The defaults upload all data. </para>
+    </detaileddescription>
+    <location file="QAccelPlot/src/QAccelPlot/materials/internal/DataTextureStream.hpp" line="12" column="1" bodyfile="QAccelPlot/src/QAccelPlot/materials/internal/DataTextureStream.hpp" bodystart="12" bodyend="22"/>
+    <listofallmembers>
+      <member refid="structQAccelPlot_1_1Internal_1_1DataTextureStream_1aa07fb0cde0caa19655bf4edf7b6ca6e8" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::DataTextureStream</scope><name>firstChanged</name></member>
+      <member refid="structQAccelPlot_1_1Internal_1_1DataTextureStream_1a8bf7941ec27cf338817081f395887854" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::DataTextureStream</scope><name>inFloats</name></member>
+      <member refid="structQAccelPlot_1_1Internal_1_1DataTextureStream_1a794f6d3c66e161dcba0b33a24af3fcdd" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::DataTextureStream</scope><name>reserved</name></member>
+      <member refid="structQAccelPlot_1_1Internal_1_1DataTextureStream_1a93d08e5bdb6f9d6efe377cd66d191319" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::DataTextureStream</scope><name>ringStart</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

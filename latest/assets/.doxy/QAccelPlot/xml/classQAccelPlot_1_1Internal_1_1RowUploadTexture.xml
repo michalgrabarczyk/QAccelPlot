@@ -1,0 +1,282 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classQAccelPlot_1_1Internal_1_1RowUploadTexture" kind="class" language="C++" prot="public" final="yes">
+    <compoundname>QAccelPlot::Internal::RowUploadTexture</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">QSGTexture</basecompoundref>
+    <includes local="no">RowUploadTexture.hpp</includes>
+    <innerclass refid="structQAccelPlot_1_1Internal_1_1RowUploadTexture_1_1Rows" prot="private">QAccelPlot::Internal::RowUploadTexture::Rows</innerclass>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classQAccelPlot_1_1Internal_1_1RowUploadTexture_1a57fd5b016812f1b654eb13b2f2ad3c92" prot="private" static="no" mutable="no">
+        <type>std::unique_ptr&lt; QRhiTexture &gt;</type>
+        <definition>std::unique_ptr&lt;QRhiTexture&gt; QAccelPlot::Internal::RowUploadTexture::texture_</definition>
+        <argsstring></argsstring>
+        <name>texture_</name>
+        <qualifiedname>QAccelPlot::Internal::RowUploadTexture::texture_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/materials/internal/RowUploadTexture.hpp" line="48" column="21" bodyfile="QAccelPlot/src/QAccelPlot/materials/internal/RowUploadTexture.hpp" bodystart="48" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1Internal_1_1RowUploadTexture_1ad47b3c83840d125402cf6f307552b41f" prot="private" static="no" mutable="no">
+        <type>QSize</type>
+        <definition>QSize QAccelPlot::Internal::RowUploadTexture::size_</definition>
+        <argsstring></argsstring>
+        <name>size_</name>
+        <qualifiedname>QAccelPlot::Internal::RowUploadTexture::size_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/materials/internal/RowUploadTexture.hpp" line="49" column="11" bodyfile="QAccelPlot/src/QAccelPlot/materials/internal/RowUploadTexture.hpp" bodystart="49" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1Internal_1_1RowUploadTexture_1ad85157f5730e71cd84125bb734cefe2a" prot="private" static="no" mutable="no">
+        <type>QImage</type>
+        <definition>QImage QAccelPlot::Internal::RowUploadTexture::image_</definition>
+        <argsstring></argsstring>
+        <name>image_</name>
+        <qualifiedname>QAccelPlot::Internal::RowUploadTexture::image_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/materials/internal/RowUploadTexture.hpp" line="51" column="12" bodyfile="QAccelPlot/src/QAccelPlot/materials/internal/RowUploadTexture.hpp" bodystart="51" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1Internal_1_1RowUploadTexture_1a2d34e1359f13a45cc2245ea4cc7ff1e3" prot="private" static="no" mutable="no">
+        <type>std::vector&lt; Rows &gt;</type>
+        <definition>std::vector&lt;Rows&gt; QAccelPlot::Internal::RowUploadTexture::changedRows_</definition>
+        <argsstring></argsstring>
+        <name>changedRows_</name>
+        <qualifiedname>QAccelPlot::Internal::RowUploadTexture::changedRows_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/materials/internal/RowUploadTexture.hpp" line="52" column="17" bodyfile="QAccelPlot/src/QAccelPlot/materials/internal/RowUploadTexture.hpp" bodystart="52" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1RowUploadTexture_1a924951b0a0a4305c985dcb3a476e057b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>QAccelPlot::Internal::RowUploadTexture::RowUploadTexture</definition>
+        <argsstring>()</argsstring>
+        <name>RowUploadTexture</name>
+        <qualifiedname>QAccelPlot::Internal::RowUploadTexture::RowUploadTexture</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/materials/internal/RowUploadTexture.hpp" line="22" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1RowUploadTexture_1a05e0f9ca6a10a44d8e4c7d0d63a9faa8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>QAccelPlot::Internal::RowUploadTexture::~RowUploadTexture</definition>
+        <argsstring>() override</argsstring>
+        <name>~RowUploadTexture</name>
+        <qualifiedname>QAccelPlot::Internal::RowUploadTexture::~RowUploadTexture</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/materials/internal/RowUploadTexture.hpp" line="23" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1RowUploadTexture_1ac64f4904b42c7b26f170bb5bd9d17a6e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::Internal::RowUploadTexture::setImage</definition>
+        <argsstring>(const QImage &amp;image, int firstRow, int rowCount)</argsstring>
+        <name>setImage</name>
+        <qualifiedname>QAccelPlot::Internal::RowUploadTexture::setImage</qualifiedname>
+        <param>
+          <type>const QImage &amp;</type>
+          <declname>image</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>firstRow</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>rowCount</declname>
+        </param>
+        <briefdescription>
+<para>Replaces the image with <emphasis>image</emphasis>, in which <emphasis>rowCount</emphasis> rows from <emphasis>firstRow</emphasis> on changed since the last call. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The other rows are not uploaded. After a change of the image size, their content on the GPU is undefined until they change too. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/materials/internal/RowUploadTexture.hpp" line="29" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1RowUploadTexture_1a1c32e573803ad57ef685992883d581a9" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>qint64</type>
+        <definition>qint64 QAccelPlot::Internal::RowUploadTexture::comparisonKey</definition>
+        <argsstring>() const override</argsstring>
+        <name>comparisonKey</name>
+        <qualifiedname>QAccelPlot::Internal::RowUploadTexture::comparisonKey</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/materials/internal/RowUploadTexture.hpp" line="31" column="12"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1RowUploadTexture_1a56291dae7a2b45db3174df829ee84046" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>QRhiTexture *</type>
+        <definition>QRhiTexture * QAccelPlot::Internal::RowUploadTexture::rhiTexture</definition>
+        <argsstring>() const override</argsstring>
+        <name>rhiTexture</name>
+        <qualifiedname>QAccelPlot::Internal::RowUploadTexture::rhiTexture</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/materials/internal/RowUploadTexture.hpp" line="32" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1RowUploadTexture_1a596c4651896c4adf310b9d6663494ddc" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>QSize</type>
+        <definition>QSize QAccelPlot::Internal::RowUploadTexture::textureSize</definition>
+        <argsstring>() const override</argsstring>
+        <name>textureSize</name>
+        <qualifiedname>QAccelPlot::Internal::RowUploadTexture::textureSize</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/materials/internal/RowUploadTexture.hpp" line="33" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1RowUploadTexture_1a56d94beee01f9eeda54a71b6ed94d54a" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool QAccelPlot::Internal::RowUploadTexture::hasAlphaChannel</definition>
+        <argsstring>() const override</argsstring>
+        <name>hasAlphaChannel</name>
+        <qualifiedname>QAccelPlot::Internal::RowUploadTexture::hasAlphaChannel</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/materials/internal/RowUploadTexture.hpp" line="34" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1RowUploadTexture_1affc0ab95412f886be201046f5420db43" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool QAccelPlot::Internal::RowUploadTexture::hasMipmaps</definition>
+        <argsstring>() const override</argsstring>
+        <name>hasMipmaps</name>
+        <qualifiedname>QAccelPlot::Internal::RowUploadTexture::hasMipmaps</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/materials/internal/RowUploadTexture.hpp" line="35" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1RowUploadTexture_1a8a02cde0a3f59ddaecf8f12e77ec6c1d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::Internal::RowUploadTexture::commitTextureOperations</definition>
+        <argsstring>(QRhi *rhi, QRhiResourceUpdateBatch *resourceUpdates) override</argsstring>
+        <name>commitTextureOperations</name>
+        <qualifiedname>QAccelPlot::Internal::RowUploadTexture::commitTextureOperations</qualifiedname>
+        <param>
+          <type>QRhi *</type>
+          <declname>rhi</declname>
+        </param>
+        <param>
+          <type>QRhiResourceUpdateBatch *</type>
+          <declname>resourceUpdates</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/materials/internal/RowUploadTexture.hpp" line="36" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1RowUploadTexture_1a8a443eb4ec152cb59611efde8f90efea" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool QAccelPlot::Internal::RowUploadTexture::ensureTexture</definition>
+        <argsstring>(QRhi *rhi)</argsstring>
+        <name>ensureTexture</name>
+        <qualifiedname>QAccelPlot::Internal::RowUploadTexture::ensureTexture</qualifiedname>
+        <param>
+          <type>QRhi *</type>
+          <declname>rhi</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/materials/internal/RowUploadTexture.hpp" line="46" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>RGBA8888 texture that uploads only the rows of its image that changed. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Changes accumulate until the scene graph commits the texture, in any order and at any rows, such as at both ends of a ring. Only builds with the private Qt API define it. Like every <computeroutput>QSGTexture</computeroutput>, it is used and destroyed on the render thread. </para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>QAccelPlot::Internal::RowUploadTexture</label>
+        <link refid="classQAccelPlot_1_1Internal_1_1RowUploadTexture"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>QSGTexture</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>QAccelPlot::Internal::RowUploadTexture</label>
+        <link refid="classQAccelPlot_1_1Internal_1_1RowUploadTexture"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>QSGTexture</label>
+      </node>
+    </collaborationgraph>
+    <location file="QAccelPlot/src/QAccelPlot/materials/internal/RowUploadTexture.hpp" line="20" column="1" bodyfile="QAccelPlot/src/QAccelPlot/materials/internal/RowUploadTexture.hpp" bodystart="20" bodyend="53"/>
+    <listofallmembers>
+      <member refid="classQAccelPlot_1_1Internal_1_1RowUploadTexture_1a2d34e1359f13a45cc2245ea4cc7ff1e3" prot="private" virt="non-virtual"><scope>QAccelPlot::Internal::RowUploadTexture</scope><name>changedRows_</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1RowUploadTexture_1a8a02cde0a3f59ddaecf8f12e77ec6c1d" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::RowUploadTexture</scope><name>commitTextureOperations</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1RowUploadTexture_1a1c32e573803ad57ef685992883d581a9" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::RowUploadTexture</scope><name>comparisonKey</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1RowUploadTexture_1a8a443eb4ec152cb59611efde8f90efea" prot="private" virt="non-virtual"><scope>QAccelPlot::Internal::RowUploadTexture</scope><name>ensureTexture</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1RowUploadTexture_1a56d94beee01f9eeda54a71b6ed94d54a" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::RowUploadTexture</scope><name>hasAlphaChannel</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1RowUploadTexture_1affc0ab95412f886be201046f5420db43" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::RowUploadTexture</scope><name>hasMipmaps</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1RowUploadTexture_1ad85157f5730e71cd84125bb734cefe2a" prot="private" virt="non-virtual"><scope>QAccelPlot::Internal::RowUploadTexture</scope><name>image_</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1RowUploadTexture_1a56291dae7a2b45db3174df829ee84046" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::RowUploadTexture</scope><name>rhiTexture</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1RowUploadTexture_1a924951b0a0a4305c985dcb3a476e057b" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::RowUploadTexture</scope><name>RowUploadTexture</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1RowUploadTexture_1ac64f4904b42c7b26f170bb5bd9d17a6e" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::RowUploadTexture</scope><name>setImage</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1RowUploadTexture_1ad47b3c83840d125402cf6f307552b41f" prot="private" virt="non-virtual"><scope>QAccelPlot::Internal::RowUploadTexture</scope><name>size_</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1RowUploadTexture_1a57fd5b016812f1b654eb13b2f2ad3c92" prot="private" virt="non-virtual"><scope>QAccelPlot::Internal::RowUploadTexture</scope><name>texture_</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1RowUploadTexture_1a596c4651896c4adf310b9d6663494ddc" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::RowUploadTexture</scope><name>textureSize</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1RowUploadTexture_1a05e0f9ca6a10a44d8e4c7d0d63a9faa8" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::RowUploadTexture</scope><name>~RowUploadTexture</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

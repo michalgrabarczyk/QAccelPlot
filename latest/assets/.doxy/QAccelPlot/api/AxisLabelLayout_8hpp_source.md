@@ -21,6 +21,8 @@
 
 namespace QAccelPlot::Internal {
 
+inline constexpr auto kVerticalLabelRotation = qreal{90.0};
+
 struct AxisLabelLayoutParams {
     QRectF dataRect;                  
     qreal baseline{0.0};              

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="QAccelPlot performance guide — data-ingestion API comparison, efficient buffer strategies, worker-thread handoff, hover cost analysis, and the Performance Lab.">
+        <meta name="description" content="QAccelPlot performance guide — data-ingestion API comparison, streaming appends, efficient buffer strategies, worker-thread handoff, hover cost analysis, and the Performance Lab.">
       
       
       
@@ -27,7 +27,7 @@
     
     
       
-        <title>Performance - QAccelPlot v0.6.0 Documentation</title>
+        <title>Performance - QAccelPlot v0.7.0 Documentation</title>
       
     
     
@@ -64,7 +64,7 @@
     
     
 
-<meta property="og:description" content="QAccelPlot performance guide — data-ingestion API comparison, efficient buffer strategies, worker-thread handoff, hover cost analysis, and the Performance Lab.">
+<meta property="og:description" content="QAccelPlot performance guide — data-ingestion API comparison, streaming appends, efficient buffer strategies, worker-thread handoff, hover cost analysis, and the Performance Lab.">
 
 <script type="application/ld+json">
 {
@@ -81,7 +81,7 @@
     "@type": "Person",
     "name": "Michal Grabarczyk"
   },
-  "softwareVersion": "0.6.0",
+  "softwareVersion": "0.7.0",
   "operatingSystem": "Cross-platform (Windows, Linux, macOS)",
   "applicationCategory": "DeveloperApplication",
   "keywords": ["plotting", "Qt Quick", "QML", "Scene Graph", "GPU", "real-time", "data visualization", "C++"]
@@ -133,7 +133,7 @@
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href=".." title="QAccelPlot v0.6.0 Documentation" class="md-header__button md-logo" aria-label="QAccelPlot v0.6.0 Documentation" data-md-component="logo">
+    <a href=".." title="QAccelPlot v0.7.0 Documentation" class="md-header__button md-logo" aria-label="QAccelPlot v0.7.0 Documentation" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -147,7 +147,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            QAccelPlot v0.6.0 Documentation
+            QAccelPlot v0.7.0 Documentation
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -271,13 +271,13 @@
 
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href=".." title="QAccelPlot v0.6.0 Documentation" class="md-nav__button md-logo" aria-label="QAccelPlot v0.6.0 Documentation" data-md-component="logo">
+    <a href=".." title="QAccelPlot v0.7.0 Documentation" class="md-nav__button md-logo" aria-label="QAccelPlot v0.7.0 Documentation" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    QAccelPlot v0.6.0 Documentation
+    QAccelPlot v0.7.0 Documentation
   </label>
   
     <div class="md-nav__source">
@@ -453,6 +453,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#append-to-a-curve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Append to a curve
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#append-to-a-heatmap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Append to a heatmap
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#data-ranges-are-computed-on-demand" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -547,6 +569,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#gpu-texture-limit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GPU texture limit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#performance-lab" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -554,6 +587,67 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Performance Lab">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vsync" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vsync
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Metrics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#benchmark-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Benchmark mode
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#capacity-ramp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capacity ramp
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compare-two-builds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compare two builds
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -576,6 +670,12 @@
       
         
           
+        
+      
+        
+      
+        
+      
         
       
         
@@ -793,6 +893,62 @@
     
   
     Multiple axes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cookbook/aspect-ratio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aspect ratio lock
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cookbook/axis-limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Axis limits
   
 
     
@@ -1073,6 +1229,34 @@
     
   
     Error bars
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cookbook/candlesticks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Candlesticks
   
 
     
@@ -1563,6 +1747,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#append-to-a-curve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Append to a curve
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#append-to-a-heatmap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Append to a heatmap
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#data-ranges-are-computed-on-demand" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1657,6 +1863,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#gpu-texture-limit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GPU texture limit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#performance-lab" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1664,6 +1881,67 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Performance Lab">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vsync" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vsync
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Metrics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#benchmark-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Benchmark mode
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#capacity-ramp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capacity ramp
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compare-two-builds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compare two builds
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1732,22 +2010,84 @@ workload that matches your application, for example in the
 <td>Moved, no copy</td>
 </tr>
 <tr>
-<td><code>postData()</code> with a <a href="../api/classQAccelPlot_1_1LineCurve/#function-postdata-22">float</a> or <a href="../api/classQAccelPlot_1_1LineCurve/#function-postdata-12">double</a> vector</td>
+<td><a href="../api/classQAccelPlot_1_1LineCurve/#function-postdataf"><code>postDataF()</code></a> or <a href="../api/classQAccelPlot_1_1LineCurve/#function-postdata"><code>postData()</code></a> with a float or double vector</td>
 <td>A worker thread owns the completed buffer</td>
 <td>Queues the moved-buffer handoff</td>
+</tr>
+<tr>
+<td><a href="../api/classQAccelPlot_1_1LineCurve/#function-appenddata-12"><code>appendData()</code></a> or <code>appendDataF()</code> with a batch</td>
+<td>Only new data points arrive</td>
+<td><a href="#append-to-a-curve">In proportion to the batch</a></td>
 </tr>
 </tbody>
 </table>
 <p>Start with <a href="../api/classQAccelPlot_1_1LineCurve/#function-setdataf-26"><code>setDataF(std::vector&lt;float&gt;&amp;&amp;, count)</code></a> for large
-C++ data sets.</p>
+C++ data sets that change completely, and append to a curve that only grows or scrolls.</p>
 <p>Use a <a href="../api/classQAccelPlot_1_1LineCurve/#function-setdata-18"><code>setData()</code></a> overload for Unix-epoch timestamps, large
 coordinates, or small differences at a large offset. These paths keep doubles
 and rebase the GPU buffer so nearby values stay distinct. The <code>F</code> APIs store
 floats.</p>
 <p>The table shows <code>LineCurve</code>. Every series has <code>setData()</code>,
-<code>setDataF()</code>, and <code>postData()</code> overloads for its own record layout.</p>
+<code>setDataF()</code>, <code>postData()</code>, and <code>postDataF()</code> overloads for its own record layout.</p>
 <p>A <code>LineCurve</code> builds its own vertex buffer. Updates with the same point count
 reuse it, and a growing point count writes vertices only for the added points.</p>
+<h2 id="append-to-a-curve">Append to a curve<a class="headerlink" href="#append-to-a-curve" title="Permanent link">&para;</a></h2>
+<p>Appending to a <code>LineCurve</code> costs CPU time and uploads in proportion to the new
+data points, not to the whole curve:</p>
+<ul>
+<li>The upload covers the texture rows that hold new data points. A row of a large
+  curve holds 4,096 data points, or 32 KB.</li>
+<li>A curve with a <code>capacity</code> overwrites its oldest data points on the GPU, and its
+  memory use stays bounded.</li>
+<li>A curve without a limit reserves room on the GPU and doubles it when it runs
+  out. Only that append uploads all data points.</li>
+</ul>
+<p>It doesn't matter whether batches come from <code>appendData()</code> or <code>postAppendData()</code>.
+The other series with <code>appendData()</code> upload all their data after each call.</p>
+<p>Some features of a <code>LineCurve</code> still cost CPU time for every data point of the
+curve on each append (<a href="https://github.com/michalgrabarczyk/QAccelPlot/issues/362">#362</a>):</p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Work per append</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DashLine</code></td>
+<td>Rewrites and uploads all vertices, also whenever the viewport moves</td>
+</tr>
+<tr>
+<td><code>GradientFill</code></td>
+<td>Scans all data points to rebuild the fill</td>
+</tr>
+<tr>
+<td><code>gaps.nanMode: NanGapMode.Connect</code></td>
+<td>Filters and uploads all data points</td>
+</tr>
+</tbody>
+</table>
+<p>Step modes, markers, gradient strokes, glow, and fade trails don't add such work.</p>
+<p>These changes upload all data points:</p>
+<ul>
+<li><code>setData()</code>, <code>replaceData()</code>, and a changed <code>capacity</code></li>
+<li>A curve of doubles whose viewport has moved far from the origin its GPU buffer
+  is relative to</li>
+<li>Every append in a build without the private Qt API; see
+  <a href="#select-the-texture-upload-mode">Select the texture upload mode</a></li>
+</ul>
+<h2 id="append-to-a-heatmap">Append to a heatmap<a class="headerlink" href="#append-to-a-heatmap" title="Permanent link">&para;</a></h2>
+<p><a href="../cookbook/heatmaps/#scroll-by-appending"><code>appendRows()</code> and <code>appendColumns()</code></a> of a
+<code>HeatmapSeries</code> also upload only the texture rows that hold new cells, and with a
+<code>capacity</code> they overwrite the oldest cells on the GPU. These changes upload all
+cells:</p>
+<ul>
+<li>The first append in a direction</li>
+<li>An append that outgrows the texture, which then doubles its room</li>
+<li><code>setValues()</code></li>
+<li>Every append in a build without the private Qt API</li>
+</ul>
 <h2 id="data-ranges-are-computed-on-demand">Data ranges are computed on demand<a class="headerlink" href="#data-ranges-are-computed-on-demand" title="Permanent link">&para;</a></h2>
 <p>No setter scans the data for its range. After an update, a series scans its
 records the first time something reads the range:</p>
@@ -1764,7 +2104,7 @@ records the first time something reads the range:</p>
 <td>Once per call</td>
 </tr>
 <tr>
-<td>An axis with <a href="../api/classQAccelPlot_1_1Axis/#property-autorescale-12"><code>autoRescale</code></a></td>
+<td>An axis with <a href="../api/classQAccelPlot_1_1Axis/#property-autorescale-12"><code>autoRescale</code></a> or an unpaused <code>autoScroll</code></td>
 <td>On every data update</td>
 </tr>
 <tr>
@@ -1772,32 +2112,40 @@ records the first time something reads the range:</p>
 <td>On every data update that is followed by a read</td>
 </tr>
 <tr>
-<td>A <code>LineCurve</code> gradient with a <code>DataRange</code> bound</td>
+<td>A <code>LineCurve</code> gradient with an unset <code>valueMin</code> or <code>valueMax</code></td>
 <td>On every data update of that curve</td>
 </tr>
 </tbody>
 </table>
-<p><a href="../api/classQAccelPlot_1_1LineCurve/#function-appenddata"><code>appendData()</code></a> widens a computed range without a rescan.</p>
-<p>To skip the scan when the extents are already known, pass them with the data:</p>
+<p><a href="../api/classQAccelPlot_1_1LineCurve/#function-appenddata-12"><code>appendData()</code></a> widens a computed range without a rescan.
+<code>replaceData()</code> does too, unless the replaced data point moves away from an edge
+of the range. A full curve with a <code>capacity</code> drops data points, so with an increasing
+X every append can shrink its X range. Reading a range then scans a small part of the
+data, not all of it.</p>
+<p>To skip the scan when the data ranges are already known, pass them with the data:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">bounds</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PlotSeries</span><span class="o">::</span><span class="n">DataBounds</span><span class="p">{</span><span class="n">xMin</span><span class="p">,</span><span class="w"> </span><span class="n">xMax</span><span class="p">,</span><span class="w"> </span><span class="n">yMin</span><span class="p">,</span><span class="w"> </span><span class="n">yMax</span><span class="p">};</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">curve</span><span class="o">-&gt;</span><span class="n">setDataF</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">points</span><span class="p">),</span><span class="w"> </span><span class="n">pointCount</span><span class="p">,</span><span class="w"> </span><span class="n">bounds</span><span class="p">);</span>
 </code></pre></div>
-<p>The bounds describe that update only. A change that affects which values are
-valid, such as switching an axis to a logarithmic scale, discards them.</p>
+<p>The given ranges describe that update only. A change that affects which values are
+valid, such as switching an axis to a logarithmic scale, discards them. So does
+dropping data points at the <code>capacity</code> of a series.</p>
 <h2 id="build-buffers-efficiently">Build buffers efficiently<a class="headerlink" href="#build-buffers-efficiently" title="Permanent link">&para;</a></h2>
 <ul>
 <li>For the <code>F</code> paths, store points as interleaved floats: <code>[x0, y0, x1, y1, ...]</code>.</li>
 <li>Reserve or resize the vector once before filling it.</li>
 <li>Move the completed vector instead of copying it.</li>
 <li>Publish no faster than the display presents frames.</li>
-<li>For a fixed streaming window, pass the window's bounds with each frame, as in
-  the <a href="https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/data/realtime"><code>realtime</code> example</a>.</li>
+<li>When only some data points are new, append those instead of rebuilding the
+  window, as in the
+  <a href="https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/data/realtime"><code>realtime</code> example</a>.</li>
 </ul>
 <h2 id="keep-work-off-the-ui-thread">Keep work off the UI thread<a class="headerlink" href="#keep-work-off-the-ui-thread" title="Permanent link">&para;</a></h2>
 <p>Generate data on a worker thread and hand off only completed buffers, using
-<a href="../api/classQAccelPlot_1_1LineCurve/#function-postdata-22"><code>postData()</code></a> or a queued call. Never write to a <code>QQuickItem</code> from
+<a href="../api/classQAccelPlot_1_1LineCurve/#function-postdataf"><code>postDataF()</code></a>, <a href="../api/classQAccelPlot_1_1LineCurve/#function-postdata"><code>postData()</code></a>, or a queued call. Never write to a <code>QQuickItem</code> from
 the worker. If producers are faster than the display, keep at most one pending
-batch; see <a href="../cookbook/background-data/">Background data production</a>.</p>
+replacement. Appended batches must all arrive, so post them with
+<a href="../api/classQAccelPlot_1_1LineCurve/#function-postappenddata"><code>postAppendData()</code></a>. See
+<a href="../cookbook/background-data/">Background data production</a>.</p>
 <h2 id="optional-rendering-costs">Optional rendering costs<a class="headerlink" href="#optional-rendering-costs" title="Permanent link">&para;</a></h2>
 <h3 id="hover-interactions">Hover interactions<a class="headerlink" href="#hover-interactions" title="Permanent link">&para;</a></h3>
 <p>Hover cost per mouse move:</p>
@@ -1811,7 +2159,7 @@ batch; see <a href="../cookbook/background-data/">Background data production</a>
 <tbody>
 <tr>
 <td><code>LineCurve</code></td>
-<td>Builds one bounding box per 512 points on the first move after a data change, then tests the segments and markers in the boxes near the cursor. <code>hoverRadius: 0</code> skips the segments.</td>
+<td>Builds one bounding box per 512 points on the first move after a data change, then tests the segments and markers in the boxes near the cursor. Appending keeps the boxes of older points.</td>
 </tr>
 <tr>
 <td><code>PointCloud</code>, <code>RectangleSeries</code></td>
@@ -1835,7 +2183,7 @@ for example in streaming-only views.</p>
   suit very dense scatter plots.</li>
 <li>A <code>PointCloud</code> or <code>HeatmapSeries</code> whose <code>Colormap</code> leaves <code>min</code> or <code>max</code> unset scans every value
   on each data update to resolve the range. Set both when the bounds of
-  streaming values are known.</li>
+  streaming values are known. Appending to a <code>HeatmapSeries</code> scans only the new cells.</li>
 <li>Gradient effects add material and domain work.</li>
 <li>Transitions update intermediate data while animating.</li>
 <li>Many series add per-node and per-material overhead at the same total point
@@ -1850,7 +2198,7 @@ Direct3D 11/12, Vulkan, or Metal. The software backend skips curve rendering and
 emits a warning. When a curve is blank or slow, check <code>QSG_RHI_BACKEND</code>,
 <code>QT_QUICK_BACKEND</code>, remote-desktop sessions, and GPU drivers.</p>
 <h2 id="select-the-texture-upload-mode">Select the texture upload mode<a class="headerlink" href="#select-the-texture-upload-mode" title="Permanent link">&para;</a></h2>
-<p>Curve coordinates live in a GPU data texture. How live updates reach it depends
+<p>Series data lives in a GPU data texture. How live updates reach it depends
 on <code>QACCELPLOT_USE_QT_PRIVATE_API</code>:</p>
 <table>
 <thead>
@@ -1863,41 +2211,283 @@ on <code>QACCELPLOT_USE_QT_PRIVATE_API</code>:</p>
 <tbody>
 <tr>
 <td><code>ON</code> (default when <code>Qt6::QuickPrivate</code> is found)</td>
-<td><code>QSGPlainTexture::setImage()</code> replaces the texture contents in place</td>
-<td>Large data sets updated every frame</td>
+<td>Updates the texture in place; appending to a <code>LineCurve</code> or <code>HeatmapSeries</code> uploads only the changed rows</td>
+<td>Large data sets updated every frame, and streaming</td>
 </tr>
 <tr>
 <td><code>OFF</code></td>
-<td><code>QQuickWindow::createTextureFromImage()</code> recreates the texture</td>
+<td><code>QQuickWindow::createTextureFromImage()</code> recreates the texture with all data</td>
 <td>Private Qt dependencies are unacceptable for packaging</td>
 </tr>
 </tbody>
 </table>
-<p>No private Qt types appear in public headers or ABI. Gradient textures always
-use the public path.</p>
+<p>Both modes offer the same API and draw the same plot. No private Qt types appear in
+public headers or ABI. Gradient textures always use the public path.</p>
 <p>Compare both modes with your workload, or build the
 <a href="#performance-lab">Performance Lab</a> once with each value.</p>
+<h2 id="gpu-texture-limit">GPU texture limit<a class="headerlink" href="#gpu-texture-limit" title="Permanent link">&para;</a></h2>
+<p>How many points or records a series draws, and how large an image export can
+be, depend on the GPU's maximum texture size. With
+<code>QACCELPLOT_USE_QT_PRIVATE_API=ON</code>, QAccelPlot asks Qt for that limit on every
+backend. With <code>OFF</code>, it asks only OpenGL and OpenGL ES, and assumes 8192 on
+Direct3D, Vulkan, and Metal.</p>
+<p>The <code>QACCELPLOT_MAX_TEXTURE_SIZE</code> environment variable lowers the limit, for
+example to <code>4096</code> for a Vulkan GPU in an <code>OFF</code> build, or to try capacity limits
+on a desktop GPU. A value above the GPU's limit has no effect. QAccelPlot reads
+the variable once, when a plot first renders.</p>
 <h2 id="performance-lab">Performance Lab<a class="headerlink" href="#performance-lab" title="Permanent link">&para;</a></h2>
 <p><a href="https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/showcases/performance"><code>examples/showcases/performance</code></a>
 streams a <code>LineCurve</code>, a <code>PointCloud</code>, a <code>RectangleSeries</code>, a <code>BarSeries</code>, and
 a <code>HeatmapSeries</code>, one per tab, with options for record and series count,
-ingestion API, hover, and rendering. It presents without vsync, so the
-display's refresh rate does not cap display FPS. Change one option at a time.</p>
+ingestion API, hover, and rendering. Change one option at a time.</p>
 <p>When the settings change, a worker thread generates a loop of up to 1 GB of
 frames. It then plays the loop forward and backward, copying one frame into
-each dataset, so the measurements exclude the cost of computing the data. The
-lab reports:</p>
+each dataset, so the measurements exclude the cost of computing the data.</p>
+<h3 id="vsync">Vsync<a class="headerlink" href="#vsync" title="Permanent link">&para;</a></h3>
+<p>The <strong>Vsync</strong> switch in the <strong>Display</strong> section is on by default and applies
+without reloading the page. <code>--vsync=off</code> turns it off at startup.</p>
 <ul>
-<li><strong>Display FPS</strong> — frames presented to the screen.</li>
-<li><strong>Data Update Rate</strong> (Hz) — new datasets applied to the plot per second.</li>
-<li><strong>Peak update gap</strong> — the longest interval between two dataset applications
-  in the last reporting period.</li>
-<li><strong>Throughput</strong> — points, rectangles, bars, or heatmap cells updated per
-  second.</li>
-<li><strong>Data copy</strong> — worker time to copy one frame into a dataset. The worker
-  copies the next dataset while one waits, so this limits the update rate only
-  when it exceeds the frame time.</li>
+<li><strong>On</strong> shows what users see. Each frame waits for the next refresh, so
+  frame intervals are whole refreshes and FPS comes in steps: 60, 30, or 20 at
+  60 Hz, or a mix such as 40, where intervals of one and two refreshes
+  alternate. A LineCurve of 10M points that runs at 49 FPS with vsync off runs
+  at 40 FPS with it on.</li>
+<li><strong>Off</strong> measures headroom above the refresh rate. A frame presented without
+  vsync may tear or never be displayed.</li>
 </ul>
+<h3 id="metrics">Metrics<a class="headerlink" href="#metrics" title="Permanent link">&para;</a></h3>
+<p>FPS counts only frames that show a dataset not shown before; redraws without
+new data count only in <strong>all presents</strong>. Frame intervals below are between
+frames with new data. The panel updates once per second, and percentiles cover
+the last 10 s. Intervals that overlap loading, after a settings change or tab
+switch, are left out; <strong>cold cost</strong> measures loading instead.</p>
+<table>
+<thead>
+<tr>
+<th>Card</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>FPS</strong></td>
+<td>Frames with new data per second, shown against the refresh rate when vsync is on</td>
+</tr>
+<tr>
+<td><strong>Frame p99</strong></td>
+<td>99th percentile of the frame interval; the target is one refresh period</td>
+</tr>
+<tr>
+<td><strong>GPU</strong></td>
+<td>Median GPU time per frame from Qt's timestamps, against one refresh period. Needs Qt 6.6 or newer, a build with the private Qt API (<code>QACCELPLOT_USE_QT_PRIVATE_API=ON</code>, the default), and a backend that reports timestamps; n/a otherwise</td>
+</tr>
+</tbody>
+</table>
+<p>The strip below the cards shows the last 240 frame intervals, each rounded to
+whole refreshes: one refresh, missed one, or a hitch of three or more.</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Row</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Smoothness</td>
+<td>p50, p95, max</td>
+<td>Frame interval percentiles and the longest interval</td>
+</tr>
+<tr>
+<td></td>
+<td>1% low</td>
+<td>FPS over the slowest 1% of intervals</td>
+</tr>
+<tr>
+<td></td>
+<td>hitches</td>
+<td>Intervals of at least three times the median, per minute</td>
+</tr>
+<tr>
+<td></td>
+<td>missed</td>
+<td>Refreshes missed per second; n/a with vsync off</td>
+</tr>
+<tr>
+<td>Frame cost</td>
+<td>GUI</td>
+<td>GUI thread, from the window's update request, before polish, to the end of animation. Includes applying the dataset and polish. Time blocked waiting for the render thread counts as idle</td>
+</tr>
+<tr>
+<td></td>
+<td>sync</td>
+<td>GUI thread blocked while the scene graph synchronizes</td>
+</tr>
+<tr>
+<td></td>
+<td>render</td>
+<td>Render thread CPU, from the end of sync until the frame's commands are recorded</td>
+</tr>
+<tr>
+<td></td>
+<td>swap</td>
+<td>Render thread, from submitting the frame to the end of the swap. Includes waiting for a free buffer and, with vsync on, for the refresh. On Direct3D 11, Qt issues the recorded commands, data uploads included, only at submit, so their driver cost counts here and render stays small</td>
+</tr>
+<tr>
+<td></td>
+<td>dataset</td>
+<td>Bytes per dataset</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>updates</td>
+<td>Datasets applied per second</td>
+</tr>
+<tr>
+<td></td>
+<td>throughput</td>
+<td>Points, rectangles, bars, or heatmap cells updated per second</td>
+</tr>
+<tr>
+<td></td>
+<td>all presents</td>
+<td>Every swap per second, with or without new data</td>
+</tr>
+<tr>
+<td></td>
+<td>data copy</td>
+<td>Worker time to copy one frame into a dataset. The worker copies the next dataset while one waits, so this limits the update rate only when it exceeds the frame time</td>
+</tr>
+<tr>
+<td></td>
+<td>cold cost</td>
+<td>From the start of loading to the swap of the first frame with data for the new settings</td>
+</tr>
+<tr>
+<td>Headroom</td>
+<td>GUI idle</td>
+<td>Share of time the GUI thread spends outside the GUI and sync stages</td>
+</tr>
+<tr>
+<td></td>
+<td>process CPU</td>
+<td>Process CPU time over wall time; 100% is one busy core</td>
+</tr>
+<tr>
+<td></td>
+<td>latency</td>
+<td>Median and 95th percentile of the time from applying a dataset to the swap of the first frame that shows it. With vsync it is mostly frame queueing: about two refreshes even for a fast page. The swap is a lower bound on when the frame reaches the display</td>
+</tr>
+<tr>
+<td></td>
+<td>input</td>
+<td>Median time from a mouse press, move, or wheel event to the swap of the next frame</td>
+</tr>
+</tbody>
+</table>
+<p>Frame cost rows are medians per frame over the last second. A ▲ marks the
+<strong>GPU</strong> card or a GUI, sync, or render stage more than 10% above one refresh
+period, so a stage at about one refresh does not flicker with timing jitter.
+<strong>Swap</strong> is never marked: with vsync on, it waits for the refresh and reads
+about one refresh even when the GPU is nearly idle. When the GPU falls behind,
+the wait grows here too; compare the <strong>GPU</strong> card for GPU cost.</p>
+<h3 id="benchmark-mode">Benchmark mode<a class="headerlink" href="#benchmark-mode" title="Permanent link">&para;</a></h3>
+<p><code>--benchmark &lt;report.json&gt;</code> runs one page without input, writes a JSON report,
+and exits:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>QAccelPlotExamplePerformance<span class="w"> </span>--page<span class="w"> </span>heatmapSeries<span class="w"> </span>--count<span class="w"> </span><span class="m">10000000</span><span class="w"> </span>--vsync<span class="o">=</span>off<span class="w"> </span>--benchmark<span class="w"> </span>heatmap-10m.json
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--benchmark &lt;path&gt;</code></td>
+<td></td>
+<td>Report path; missing directories are created. Every other benchmark flag requires it</td>
+</tr>
+<tr>
+<td><code>--page &lt;name&gt;</code></td>
+<td><code>lineCurve</code></td>
+<td><code>lineCurve</code>, <code>pointCloud</code>, <code>rectangleSeries</code>, <code>barSeries</code>, or <code>heatmapSeries</code></td>
+</tr>
+<tr>
+<td><code>--count &lt;n&gt;</code></td>
+<td>page default</td>
+<td>Records across the page's series, up to the page's maximum</td>
+</tr>
+<tr>
+<td><code>--series &lt;n&gt;</code></td>
+<td>page default</td>
+<td>Series the records are split across</td>
+</tr>
+<tr>
+<td><code>--ingestion &lt;name&gt;</code></td>
+<td><code>floatMove</code></td>
+<td><code>floatMove</code> (<code>setDataF()</code>, moved), <code>floatCopy</code> (<code>setDataF()</code>, copied), <code>doubleMove</code> (<code>setData()</code>, moved), or <code>floatPost</code> (<code>postDataF()</code>)</td>
+</tr>
+<tr>
+<td><code>--vsync=off</code></td>
+<td>on</td>
+<td>Presents without vsync</td>
+</tr>
+<tr>
+<td><code>--warm-up-seconds &lt;s&gt;</code></td>
+<td>3</td>
+<td>Seconds after loading ends before recording starts</td>
+</tr>
+<tr>
+<td><code>--run-seconds &lt;s&gt;</code></td>
+<td>10</td>
+<td>Seconds recorded</td>
+</tr>
+<tr>
+<td><code>--ramp</code></td>
+<td>off</td>
+<td>Runs the <a href="#capacity-ramp">capacity ramp</a></td>
+</tr>
+</tbody>
+</table>
+<p>The run waits for loading to end, warms up, and records the panel's one-second
+snapshots. If loading starts again, the warm-up and run start over. It prints
+one line to stderr and exits with status 0, or with status 1 when an option is
+invalid, the page is still loading after 60 s, or the report cannot be
+written.</p>
+<p>The report holds the settings, <code>qtVersion</code>, <code>graphicsBackend</code>,
+<code>refreshRateHz</code>, a <code>summary</code> of the run, and the per-second <code>snapshots</code>. Both
+use the same metric keys, such as <code>fps</code>, <code>frameP95Ms</code>, <code>dataToScreenP50Ms</code>,
+and <code>gpuMs</code>, with <code>null</code> where a metric is unavailable. In the summary, rates
+and shares are time-weighted means; percentiles, 1% low, and hitches cover
+every interval of the run; and stage, input, and copy times are medians of the
+per-second values.</p>
+<p>Close other heavy applications: a run measures the whole machine.</p>
+<h3 id="capacity-ramp">Capacity ramp<a class="headerlink" href="#capacity-ramp" title="Permanent link">&para;</a></h3>
+<p><code>--ramp</code> runs each of the page's count presets, smallest first, with the
+warm-up and run time each. It requires vsync on and takes no <code>--count</code>.</p>
+<ul>
+<li>A preset passes when its frame p95, rounded to the nearest whole refresh, is
+  one refresh: below 25 ms at 60 Hz. Swap times jitter by a fraction of a
+  millisecond, so a strict 16.7 ms limit would fail presets where every frame
+  was on time. A p95 that rounds to two refreshes means at least one frame in
+  twenty missed a refresh. A preset without frame intervals fails.</li>
+<li>The ramp stops at the first preset that fails. <code>ramp.largestPassingCount</code>
+  is the largest preset that passed, or <code>null</code>; <code>ramp.steps</code> holds each
+  preset's p95, result, summary, and snapshots.</li>
+</ul>
+<h3 id="compare-two-builds">Compare two builds<a class="headerlink" href="#compare-two-builds" title="Permanent link">&para;</a></h3>
+<p>Single runs drift by about 15%. <code>scripts/perf-lab-ab.py</code> runs two lab builds
+in alternation, swapping which goes first every round, and prints the median
+of each summary metric for both builds and the change from A to B:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>python<span class="w"> </span>scripts/perf-lab-ab.py<span class="w"> </span>build-main/Release/QAccelPlotExamplePerformance.exe<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span>build/Release/QAccelPlotExamplePerformance.exe<span class="w"> </span>--rounds<span class="w"> </span><span class="m">5</span><span class="w"> </span>--<span class="w"> </span>--page<span class="w"> </span>lineCurve<span class="w"> </span>--count<span class="w"> </span><span class="m">2000000</span>
+</code></pre></div>
+<p>Arguments after <code>--</code> go to both builds. <code>--rounds</code> defaults to 5, and
+<code>--output-dir</code> keeps the reports. Both builds need benchmark mode.</p>
 
 
 

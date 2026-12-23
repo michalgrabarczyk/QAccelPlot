@@ -23,7 +23,7 @@
     
     
       
-        <title>Class QAccelPlot::FadeTrail - QAccelPlot v0.6.0 Documentation</title>
+        <title>Class QAccelPlot::FadeTrail - QAccelPlot v0.7.0 Documentation</title>
       
     
     
@@ -75,7 +75,7 @@
     "@type": "Person",
     "name": "Michal Grabarczyk"
   },
-  "softwareVersion": "0.6.0",
+  "softwareVersion": "0.7.0",
   "operatingSystem": "Cross-platform (Windows, Linux, macOS)",
   "applicationCategory": "DeveloperApplication",
   "keywords": ["plotting", "Qt Quick", "QML", "Scene Graph", "GPU", "real-time", "data visualization", "C++"]
@@ -127,7 +127,7 @@
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="../.." title="QAccelPlot v0.6.0 Documentation" class="md-header__button md-logo" aria-label="QAccelPlot v0.6.0 Documentation" data-md-component="logo">
+    <a href="../.." title="QAccelPlot v0.7.0 Documentation" class="md-header__button md-logo" aria-label="QAccelPlot v0.7.0 Documentation" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -141,7 +141,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            QAccelPlot v0.6.0 Documentation
+            QAccelPlot v0.7.0 Documentation
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -265,13 +265,13 @@
 
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="QAccelPlot v0.6.0 Documentation" class="md-nav__button md-logo" aria-label="QAccelPlot v0.6.0 Documentation" data-md-component="logo">
+    <a href="../.." title="QAccelPlot v0.7.0 Documentation" class="md-nav__button md-logo" aria-label="QAccelPlot v0.7.0 Documentation" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    QAccelPlot v0.6.0 Documentation
+    QAccelPlot v0.7.0 Documentation
   </label>
   
     <div class="md-nav__source">
@@ -407,6 +407,12 @@
       
         
           
+        
+      
+        
+      
+        
+      
         
       
         
@@ -624,6 +630,62 @@
     
   
     Multiple axes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbook/aspect-ratio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aspect ratio lock
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbook/axis-limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Axis limits
   
 
     
@@ -904,6 +966,34 @@
     
   
     Error bars
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbook/candlesticks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Candlesticks
   
 
     
@@ -1714,11 +1804,11 @@
 </tr>
 <tr>
 <td style="text-align: right;">property qreal</td>
-<td style="text-align: left;"><a href="./#property-length-12"><strong>length</strong></a>  <br><em>Share of the items that fades, counted from the oldest, clamped to [0, 1]. Default: 0.5.</em></td>
+<td style="text-align: left;"><a href="./#property-length-12"><strong>length</strong></a>  <br><em>Share of the items that fades, counted from the oldest, clamped to [0, 1]; NaN is ignored. Default: 0.5.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">property qreal</td>
-<td style="text-align: left;"><a href="./#property-minopacity-12"><strong>minOpacity</strong></a>  <br><em>Opacity of the oldest item, clamped to [0, 1]. Default: 0.</em></td>
+<td style="text-align: left;"><a href="./#property-minopacity-12"><strong>minOpacity</strong></a>  <br><em>Opacity of the oldest item, clamped to [0, 1]; NaN is ignored. Default: 0.</em></td>
 </tr>
 </tbody>
 </table>
@@ -1812,11 +1902,11 @@
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-setlength"><strong>setLength</strong></a> (qreal length) <br><em>Sets the share of the items that fades to</em> <em>length</em> <em>, clamped to [0, 1].</em></td>
+<td style="text-align: left;"><a href="#function-setlength"><strong>setLength</strong></a> (qreal length) <br><em>Sets the share of the items that fades to</em> <em>length</em> <em>, clamped to [0, 1]; NaN is ignored.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-setminopacity"><strong>setMinOpacity</strong></a> (qreal opacity) <br><em>Sets the opacity of the oldest item to</em> <em>opacity</em> <em>, clamped to [0, 1].</em></td>
+<td style="text-align: left;"><a href="#function-setminopacity"><strong>setMinOpacity</strong></a> (qreal opacity) <br><em>Sets the opacity of the oldest item to</em> <em>opacity</em> <em>, clamped to [0, 1]; NaN is ignored.</em></td>
 </tr>
 </tbody>
 </table>
@@ -1860,13 +1950,13 @@
 <hr>
 
 <h3 id="property-length-12">property length<a class="headerlink" href="#property-length-12" title="Permanent link">&para;</a></h3>
-<p><em>Share of the items that fades, counted from the oldest, clamped to [0, 1]. Default: 0.5.</em> 
+<p><em>Share of the items that fades, counted from the oldest, clamped to [0, 1]; NaN is ignored. Default: 0.5.</em> 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">FadeTrail</span><span class="o">::</span><span class="n">length</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="property-minopacity-12">property minOpacity<a class="headerlink" href="#property-minopacity-12" title="Permanent link">&para;</a></h3>
-<p><em>Opacity of the oldest item, clamped to [0, 1]. Default: 0.</em> 
+<p><em>Opacity of the oldest item, clamped to [0, 1]; NaN is ignored. Default: 0.</em> 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">FadeTrail</span><span class="o">::</span><span class="n">minOpacity</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
@@ -1924,7 +2014,7 @@
 <hr>
 
 <h3 id="function-setlength">function setLength<a class="headerlink" href="#function-setlength" title="Permanent link">&para;</a></h3>
-<p><em>Sets the share of the items that fades to</em> <em>length</em> <em>, clamped to [0, 1].</em>
+<p><em>Sets the share of the items that fades to</em> <em>length</em> <em>, clamped to [0, 1]; NaN is ignored.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">FadeTrail</span><span class="o">::</span><span class="n">setLength</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">length</span>
 <a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="p">)</span><span class="w"> </span>
@@ -1932,7 +2022,7 @@
 <hr>
 
 <h3 id="function-setminopacity">function setMinOpacity<a class="headerlink" href="#function-setminopacity" title="Permanent link">&para;</a></h3>
-<p><em>Sets the opacity of the oldest item to</em> <em>opacity</em> <em>, clamped to [0, 1].</em>
+<p><em>Sets the opacity of the oldest item to</em> <em>opacity</em> <em>, clamped to [0, 1]; NaN is ignored.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">FadeTrail</span><span class="o">::</span><span class="n">setMinOpacity</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">opacity</span>
 <a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="p">)</span><span class="w"> </span>

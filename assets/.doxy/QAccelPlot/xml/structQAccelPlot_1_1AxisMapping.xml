@@ -28,7 +28,7 @@
         <qualifiedname>QAccelPlot::AxisMapping::span</qualifiedname>
         <initializer>{1.0}</initializer>
         <briefdescription>
-<para>Viewport extent in mapped space; negative for an inverted viewport. </para>
+<para>Viewport span in mapped space; negative for a reversed viewport range. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -105,6 +105,25 @@
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/axis/AxisMapping.hpp" line="21" column="13"/>
       </memberdef>
+      <memberdef kind="function" id="structQAccelPlot_1_1AxisMapping_1a380c5e71c1a182833c14d39c3dd9325a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>double QAccelPlot::AxisMapping::fromMapped</definition>
+        <argsstring>(double mapped) const noexcept</argsstring>
+        <name>fromMapped</name>
+        <qualifiedname>QAccelPlot::AxisMapping::fromMapped</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>mapped</declname>
+        </param>
+        <briefdescription>
+<para>Returns the data-space value at <emphasis>mapped</emphasis> in mapped space, the inverse of <computeroutput><ref refid="structQAccelPlot_1_1AxisMapping_1af8438c4c2f313f72baba0b76e08bd830" kindref="member">toMapped()</ref></computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisMapping.hpp" line="23" column="13"/>
+      </memberdef>
       <memberdef kind="function" id="structQAccelPlot_1_1AxisMapping_1a45fd93179ef1aca764cd7718e3e5bad8" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>double</type>
         <definition>double QAccelPlot::AxisMapping::toPixel</definition>
@@ -126,7 +145,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisMapping.hpp" line="23" column="13"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisMapping.hpp" line="25" column="13"/>
       </memberdef>
       <memberdef kind="function" id="structQAccelPlot_1_1AxisMapping_1aab608228fc6532ab17ba1039f1d62e0e" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <type>double</type>
@@ -149,7 +168,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisMapping.hpp" line="25" column="13"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisMapping.hpp" line="27" column="13"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -158,9 +177,10 @@
     <detaileddescription>
 <para>Obtained from <computeroutput><ref refid="classQAccelPlot_1_1Axis_1a3e3bc4bd0b8d4ee0342dde118337981a" kindref="member">Axis::mapping()</ref></computeroutput>. It is the single implementation of the axis mapping, shared by <computeroutput><ref refid="classQAccelPlot_1_1Axis_1a62a5083556a2099f19b07964df065c2b" kindref="member">Axis::coordToPixel()</ref></computeroutput>, <computeroutput><ref refid="classQAccelPlot_1_1Axis_1a23e6adca53e163e30d607846d01f7c05" kindref="member">Axis::pixelToCoord()</ref></computeroutput>, and the inspection queries. </para>
     </detaileddescription>
-    <location file="QAccelPlot/src/QAccelPlot/axis/AxisMapping.hpp" line="13" column="1" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisMapping.hpp" bodystart="13" bodyend="26"/>
+    <location file="QAccelPlot/src/QAccelPlot/axis/AxisMapping.hpp" line="13" column="1" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisMapping.hpp" bodystart="13" bodyend="28"/>
     <listofallmembers>
       <member refid="structQAccelPlot_1_1AxisMapping_1a7daaf56d1fd1324b05e107e29f2d3f76" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisMapping</scope><name>flipped</name></member>
+      <member refid="structQAccelPlot_1_1AxisMapping_1a380c5e71c1a182833c14d39c3dd9325a" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisMapping</scope><name>fromMapped</name></member>
       <member refid="structQAccelPlot_1_1AxisMapping_1afe84db2543a5df23a4e9cd82c1c23bb6" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisMapping</scope><name>logarithmic</name></member>
       <member refid="structQAccelPlot_1_1AxisMapping_1aba537b64d97f21dbed6234a9b62d7f74" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisMapping</scope><name>origin</name></member>
       <member refid="structQAccelPlot_1_1AxisMapping_1ac03253e006a9d6dc34f7ac13489988df" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisMapping</scope><name>span</name></member>

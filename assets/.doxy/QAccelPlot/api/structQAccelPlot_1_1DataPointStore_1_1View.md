@@ -15,7 +15,7 @@
 
 
 
-_Read-only view over interleaved data points in float or double precision._ [More...](#detailed-description)
+_Read-only view over interleaved data points stored as doubles or as floats._ [More...](#detailed-description)
 
 * `#include <DataPointStore.hpp>`
 
@@ -46,8 +46,8 @@ _Read-only view over interleaved data points in float or double precision._ [Mor
 | Type | Name |
 | ---: | :--- |
 |  int | [**count**](#variable-count)   = `{0}`<br>_Number of data points._  |
-|  const float \* | [**floats**](#variable-floats)   = `{nullptr}`<br>_Float data points, or_ `nullptr` _when_`precise` _is set._ |
-|  const double \* | [**precise**](#variable-precise)   = `{nullptr}`<br>_Double data points, or_ `nullptr` _when_`floats` _is set._ |
+|  const double \* | [**doubles**](#variable-doubles)   = `{nullptr}`<br>_Double data points, or_ `nullptr` _when_`floats` _is set._ |
+|  const float \* | [**floats**](#variable-floats)   = `{nullptr}`<br>_Float data points, or_ `nullptr` _when_`doubles` _is set._ |
 |  int | [**stride**](#variable-stride)   = `{0}`<br>_Values per data point in the set buffer._  |
 
 
@@ -126,11 +126,11 @@ int QAccelPlot::DataPointStore::View::count;
 
 
 
-### variable floats {#variable-floats}
+### variable doubles {#variable-doubles}
 
-_Float data points, or_ `nullptr` _when_`precise` _is set._
+_Double data points, or_ `nullptr` _when_`floats` _is set._
 ```C++
-const float* QAccelPlot::DataPointStore::View::floats;
+const double* QAccelPlot::DataPointStore::View::doubles;
 ```
 
 
@@ -141,11 +141,11 @@ const float* QAccelPlot::DataPointStore::View::floats;
 
 
 
-### variable precise {#variable-precise}
+### variable floats {#variable-floats}
 
-_Double data points, or_ `nullptr` _when_`floats` _is set._
+_Float data points, or_ `nullptr` _when_`doubles` _is set._
 ```C++
-const double* QAccelPlot::DataPointStore::View::precise;
+const float* QAccelPlot::DataPointStore::View::floats;
 ```
 
 

@@ -69,6 +69,7 @@ flowchart TB
 | Type | Name |
 | ---: | :--- |
 | signal void | [**changed**](classQAccelPlot_1_1Internal_1_1CategoryList.md#signal-changed)  <br>_Emitted when a category is added, removed, or edited._  |
+| signal void | [**slotsChanged**](classQAccelPlot_1_1Internal_1_1CategoryList.md#signal-slotschanged)  <br>_Emitted before_ `changed()` _when a category's_`CategoryTable::slot()` _changed._ |
 
 
 
@@ -127,6 +128,21 @@ The table updates on every change, quietly. Duplicate values and names are repor
 _Emitted when a category is added, removed, or edited._ 
 ```C++
 void QAccelPlot::Internal::CategoryList::changed;
+```
+
+
+
+
+<hr>
+
+
+
+
+### signal slotsChanged {#signal-slotschanged}
+
+_Emitted before_ `changed()` _when a category's_`CategoryTable::slot()` _changed._
+```C++
+void QAccelPlot::Internal::CategoryList::slotsChanged;
 ```
 
 

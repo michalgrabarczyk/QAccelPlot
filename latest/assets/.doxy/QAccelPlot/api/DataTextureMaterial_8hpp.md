@@ -20,6 +20,7 @@
 * `#include "QAccelPlot/internal/GlowStyle.hpp"`
 * `#include "QAccelPlot/internal/ItemFade.hpp"`
 * `#include "QAccelPlot/materials/DataTexture.hpp"`
+* `#include "QAccelPlot/materials/internal/DataTextureStream.hpp"`
 * `#include <QColor>`
 * `#include <QMatrix4x4>`
 * `#include <QQuickWindow>`

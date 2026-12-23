@@ -47,7 +47,7 @@
 
 | Type | Name |
 | ---: | :--- |
-| class | [**Category**](classQAccelPlot_1_1Category.md) <br>_One category of a_ `BarSeries` _or_`RectangleSeries :` _a value, a name, and a fill color._ |
+| class | [**Category**](classQAccelPlot_1_1Category.md) <br>_One category of a_ `BarSeries` _or_`RectangleSeries :` _a value, a name, a fill color, and a border color._ |
 
 
 

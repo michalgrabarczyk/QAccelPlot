@@ -41,7 +41,7 @@ _Vertices of a series that draws each rectangle as a quad positioned from a data
 
 | Type | Name |
 | ---: | :--- |
-| typedef std::function&lt; QColor(int index)&gt; | [**ColorFunction**](#typedef-colorfunction)  <br>_Returns the color of rectangle_ _index_ _._ |
+| typedef std::function&lt; int(int index)&gt; | [**SlotFunction**](#typedef-slotfunction)  <br>_Returns the category slot of rectangle_ _index_ _, see_`CategoryTable::slot()` _._ |
 
 
 
@@ -74,7 +74,7 @@ _Vertices of a series that draws each rectangle as a quad positioned from a data
 | ---: | :--- |
 |  void | [**copyTo**](#function-copyto) (QSGGeometry & geometry) const<br>_Reallocates_ _geometry_ _to_`vertexCount` _vertices and copies the vertices into it._ |
 |  void | [**invalidate**](#function-invalidate) () noexcept<br>_Marks the vertices stale, keeping their allocation for the next rebuild._  |
-|  void | [**rebuild**](#function-rebuild) (int rectCount, const [**ColorFunction**](classQAccelPlot_1_1Internal_1_1RectVertexCache.md#typedef-colorfunction) & colorAt) <br>_Rebuilds the vertices of_ _rectCount_ _rectangles, keeping the allocation when it fits._ |
+|  void | [**rebuild**](#function-rebuild) (int rectCount, const [**SlotFunction**](classQAccelPlot_1_1Internal_1_1RectVertexCache.md#typedef-slotfunction) & slotAt) <br>_Rebuilds the vertices of_ _rectCount_ _rectangles, keeping the allocation when it fits._ |
 |  bool | [**valid**](#function-valid) () noexcept const<br>_Returns whether the vertices match the last rebuild._  |
 |  int | [**vertexCount**](#function-vertexcount) () noexcept const<br>_Returns the number of cached vertices._  |
 
@@ -108,7 +108,7 @@ _Vertices of a series that draws each rectangle as a quad positioned from a data
 ## Detailed Description
 
 
-Each rectangle has 6 vertices (two triangles) in the `DataTextureMaterial::attributeSet()` layout: rectangle index, quad corner (0–5), and color. The vertices hold no coordinates, so only a rectangle count or color change requires a rebuild. 
+Each rectangle has 6 vertices (two triangles) in the `RectMaterial::attributeSet()` layout: rectangle index, quad corner (0–5), and category slot. The vertices hold no coordinates or colors, so only a change of the rectangle count or of a rectangle's slot requires a rebuild. 
 
 
     
@@ -118,11 +118,11 @@ Each rectangle has 6 vertices (two triangles) in the `DataTextureMaterial::attri
 
 
 
-### typedef ColorFunction {#typedef-colorfunction}
+### typedef SlotFunction {#typedef-slotfunction}
 
-_Returns the color of rectangle_ _index_ _._
+_Returns the category slot of rectangle_ _index_ _, see_`CategoryTable::slot()` _._
 ```C++
-using QAccelPlot::Internal::RectVertexCache::ColorFunction =  std::function<QColor(int index)>;
+using QAccelPlot::Internal::RectVertexCache::SlotFunction =  std::function<int(int index)>;
 ```
 
 
@@ -178,7 +178,7 @@ void QAccelPlot::Internal::RectVertexCache::copyTo (
 
 
 
-_geometry_ must use the `DataTextureMaterial::attributeSet()` layout. 
+_geometry_ must use the `RectMaterial::attributeSet()` layout. 
 
 
         
@@ -209,13 +209,13 @@ _Rebuilds the vertices of_ _rectCount_ _rectangles, keeping the allocation when 
 ```C++
 void QAccelPlot::Internal::RectVertexCache::rebuild (
     int rectCount,
-    const ColorFunction & colorAt
+    const SlotFunction & slotAt
 ) 
 ```
 
 
 
-Vertex colors come from _colorAt_, or are white when it is empty, e.g. when the shader uses a uniform color instead. 
+[**Category**](classQAccelPlot_1_1Category.md) slots come from _slotAt_, or are 0 (the series colors) when it is empty. 
 
 
         

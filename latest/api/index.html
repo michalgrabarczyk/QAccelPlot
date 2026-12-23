@@ -27,7 +27,7 @@
     
     
       
-        <title>Overview - QAccelPlot v0.6.0 Documentation</title>
+        <title>Overview - QAccelPlot v0.7.0 Documentation</title>
       
     
     
@@ -81,7 +81,7 @@
     "@type": "Person",
     "name": "Michal Grabarczyk"
   },
-  "softwareVersion": "0.6.0",
+  "softwareVersion": "0.7.0",
   "operatingSystem": "Cross-platform (Windows, Linux, macOS)",
   "applicationCategory": "DeveloperApplication",
   "keywords": ["plotting", "Qt Quick", "QML", "Scene Graph", "GPU", "real-time", "data visualization", "C++"]
@@ -133,7 +133,7 @@
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href=".." title="QAccelPlot v0.6.0 Documentation" class="md-header__button md-logo" aria-label="QAccelPlot v0.6.0 Documentation" data-md-component="logo">
+    <a href=".." title="QAccelPlot v0.7.0 Documentation" class="md-header__button md-logo" aria-label="QAccelPlot v0.7.0 Documentation" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -147,7 +147,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            QAccelPlot v0.6.0 Documentation
+            QAccelPlot v0.7.0 Documentation
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -271,13 +271,13 @@
 
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href=".." title="QAccelPlot v0.6.0 Documentation" class="md-nav__button md-logo" aria-label="QAccelPlot v0.6.0 Documentation" data-md-component="logo">
+    <a href=".." title="QAccelPlot v0.7.0 Documentation" class="md-nav__button md-logo" aria-label="QAccelPlot v0.7.0 Documentation" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    QAccelPlot v0.6.0 Documentation
+    QAccelPlot v0.7.0 Documentation
   </label>
   
     <div class="md-nav__source">
@@ -413,6 +413,12 @@
       
         
           
+        
+      
+        
+      
+        
+      
         
       
         
@@ -630,6 +636,62 @@
     
   
     Multiple axes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cookbook/aspect-ratio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aspect ratio lock
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cookbook/axis-limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Axis limits
   
 
     
@@ -910,6 +972,34 @@
     
   
     Error bars
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cookbook/candlesticks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Candlesticks
   
 
     
@@ -1532,6 +1622,8 @@ SPDX-License-Identifier: MIT
   low and a high value at each X, with optional edge lines.</li>
 <li><a href="classQAccelPlot_1_1ErrorBarSeries/"><code>ErrorBarSeries</code></a> — capped lines
   from a low to a high bound at each data point, vertical or horizontal.</li>
+<li><a href="classQAccelPlot_1_1CandlestickSeries/"><code>CandlestickSeries</code></a> — the open,
+  high, low, and close of each data point as a candlestick or an OHLC bar.</li>
 <li><a href="classQAccelPlot_1_1RectangleSeries/"><code>RectangleSeries</code></a> — many data-space
   rectangles in one item: spans and state timelines.</li>
 <li><a href="classQAccelPlot_1_1BarSeries/"><code>BarSeries</code></a> — vertical, horizontal, and
@@ -1551,6 +1643,8 @@ SPDX-License-Identifier: MIT
   one model row per series for crosshairs and tooltips.</li>
 <li><a href="classQAccelPlot_1_1SelectionTool/"><code>SelectionTool</code></a> — data-space box
   and range selection with per-series statistics.</li>
+<li><a href="classQAccelPlot_1_1HeatmapCellSelection/"><code>HeatmapCellSelection</code></a> — selection
+  of heatmap cells by click and drag, drawn by the series.</li>
 </ul>
 <p>See <a href="../cookbook/data-inspection/">Data inspection</a> for usage and readiness.</p>
 <h2 id="feeding-curve-data">Feeding curve data<a class="headerlink" href="#feeding-curve-data" title="Permanent link">&para;</a></h2>
@@ -1558,13 +1652,17 @@ SPDX-License-Identifier: MIT
 <li><code>setData()</code> — QML data or double-precision C++ containers.</li>
 <li><code>setDataF(std::vector&lt;float&gt;&amp;&amp;, count)</code> — large interleaved buffers on the
   curve's thread.</li>
-<li><a href="classQAccelPlot_1_1LineCurve/#function-postdata-22"><code>postData()</code></a> —
-  completed buffers from a worker thread.</li>
-<li><code>PlotSeries::DataBounds</code> — passed with the data when its extents are already known.</li>
+<li><a href="classQAccelPlot_1_1LineCurve/#function-postdataf"><code>postDataF()</code></a> and
+  <a href="classQAccelPlot_1_1LineCurve/#function-postdata"><code>postData()</code></a> — completed float or double
+  buffers from a worker thread.</li>
+<li><code>appendData()</code>, <code>appendDataF()</code>, and the thread-safe <code>postAppendData()</code> and
+  <code>postAppendDataF()</code> — new data points only; <code>capacity</code> bounds how many are kept.</li>
+<li><code>PlotSeries::DataBounds</code> — passed with the data when its data ranges are already known.</li>
 <li><code>NaN</code> marks a missing data point; <code>gaps.nanMode</code> breaks or connects the curve.
   See <a href="../concepts/#invalid-data-points-and-gaps">Invalid data points and gaps</a>.</li>
 </ul>
-<p>See <a href="../performance/#select-the-data-path">Select the data path</a>.</p>
+<p>See <a href="../performance/#select-the-data-path">Select the data path</a> and
+<a href="../cookbook/realtime/">Real-time scrolling data</a>.</p>
 
 
 

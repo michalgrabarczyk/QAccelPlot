@@ -23,7 +23,7 @@
     
     
       
-        <title>Struct QAccelPlot::Internal::DataTextureUploadTotals - QAccelPlot v0.6.0 Documentation</title>
+        <title>Struct QAccelPlot::Internal::DataTextureUploadTotals - QAccelPlot v0.7.0 Documentation</title>
       
     
     
@@ -75,7 +75,7 @@
     "@type": "Person",
     "name": "Michal Grabarczyk"
   },
-  "softwareVersion": "0.6.0",
+  "softwareVersion": "0.7.0",
   "operatingSystem": "Cross-platform (Windows, Linux, macOS)",
   "applicationCategory": "DeveloperApplication",
   "keywords": ["plotting", "Qt Quick", "QML", "Scene Graph", "GPU", "real-time", "data visualization", "C++"]
@@ -127,7 +127,7 @@
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="../.." title="QAccelPlot v0.6.0 Documentation" class="md-header__button md-logo" aria-label="QAccelPlot v0.6.0 Documentation" data-md-component="logo">
+    <a href="../.." title="QAccelPlot v0.7.0 Documentation" class="md-header__button md-logo" aria-label="QAccelPlot v0.7.0 Documentation" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -141,7 +141,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            QAccelPlot v0.6.0 Documentation
+            QAccelPlot v0.7.0 Documentation
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -265,13 +265,13 @@
 
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="QAccelPlot v0.6.0 Documentation" class="md-nav__button md-logo" aria-label="QAccelPlot v0.6.0 Documentation" data-md-component="logo">
+    <a href="../.." title="QAccelPlot v0.7.0 Documentation" class="md-nav__button md-logo" aria-label="QAccelPlot v0.7.0 Documentation" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    QAccelPlot v0.6.0 Documentation
+    QAccelPlot v0.7.0 Documentation
   </label>
   
     <div class="md-nav__source">
@@ -407,6 +407,12 @@
       
         
           
+        
+      
+        
+      
+        
+      
         
       
         
@@ -624,6 +630,62 @@
     
   
     Multiple axes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbook/aspect-ratio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aspect ratio lock
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbook/axis-limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Axis limits
   
 
     
@@ -904,6 +966,34 @@
     
   
     Error bars
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbook/candlesticks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Candlesticks
   
 
     
@@ -1477,11 +1567,11 @@
 <tbody>
 <tr>
 <td style="text-align: right;">std::int64_t</td>
-<td style="text-align: left;"><a href="#variable-bytes"><strong>bytes</strong></a>   = <code>{0}</code><br><em>Bytes of series data uploaded, without the padding of the last texture row.</em></td>
+<td style="text-align: left;"><a href="#variable-bytes"><strong>bytes</strong></a>   = <code>{0}</code><br><em>Bytes uploaded: whole texture rows for a partial upload, otherwise the series data without the padding of its last row.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">std::int64_t</td>
-<td style="text-align: left;"><a href="#variable-count"><strong>count</strong></a>   = <code>{0}</code><br><em>Number of uploads.</em></td>
+<td style="text-align: left;"><a href="#variable-count"><strong>count</strong></a>   = <code>{0}</code><br></td>
 </tr>
 </tbody>
 </table>
@@ -1489,15 +1579,15 @@
 <p>Tests read the totals to check how much data a frame uploads. </p>
 <h2 id="public-attributes-documentation">Public Attributes Documentation<a class="headerlink" href="#public-attributes-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="variable-bytes">variable bytes<a class="headerlink" href="#variable-bytes" title="Permanent link">&para;</a></h3>
-<p><em>Bytes of series data uploaded, without the padding of the last texture row.</em> 
+<p><em>Bytes uploaded: whole texture rows for a partial upload, otherwise the series data without the padding of its last row.</em> 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">std</span><span class="o">::</span><span class="kt">int64_t</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">DataTextureUploadTotals</span><span class="o">::</span><span class="n">bytes</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="variable-count">variable count<a class="headerlink" href="#variable-count" title="Permanent link">&para;</a></h3>
-<p><em>Number of uploads.</em> 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">std</span><span class="o">::</span><span class="kt">int64_t</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">DataTextureUploadTotals</span><span class="o">::</span><span class="n">count</span><span class="p">;</span>
-</code></pre></div></p>
+</code></pre></div>
+<p>Number of uploads. </p>
 <hr>
 
 <hr />

@@ -38,7 +38,8 @@ public:
     int dashPatternSize{0}; 
     float dashPattern[8]{}; 
 
-    float stepMode{0.0f};   
+    float ringStart{0.0f};
+    float stepMode{0.0f}; 
 
 protected:
     static QSGMaterialShader* createLineShader(const QString& vertexShaderFileName);

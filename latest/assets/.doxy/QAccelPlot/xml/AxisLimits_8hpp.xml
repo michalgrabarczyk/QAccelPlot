@@ -1,0 +1,87 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="AxisLimits_8hpp" kind="file" language="C++">
+    <compoundname>AxisLimits.hpp</compoundname>
+    <includes local="no">QObject</includes>
+    <includes local="no">QtQml/qqmlregistration.h</includes>
+    <includedby refid="Axis_8hpp" local="yes">QAccelPlot/src/QAccelPlot/axis/Axis.hpp</includedby>
+    <incdepgraph>
+      <node id="1">
+        <label>QAccelPlot/src/QAccelPlot/axis/AxisLimits.hpp</label>
+        <link refid="AxisLimits_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>QObject</label>
+      </node>
+      <node id="3">
+        <label>QtQml/qqmlregistration.h</label>
+      </node>
+    </incdepgraph>
+    <innerclass refid="classQAccelPlot_1_1AxisLimits" prot="public">QAccelPlot::AxisLimits</innerclass>
+    <innernamespace refid="namespaceQAccelPlot">QAccelPlot</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">//</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="comment">//<sp/>SPDX-FileCopyrightText:<sp/>2026<sp/>Michal<sp/>Grabarczyk</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="comment">//<sp/>SPDX-License-Identifier:<sp/>MIT</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="comment">//</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;QObject&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;QtQml/qqmlregistration.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">QAccelPlot<sp/>{</highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight></codeline>
+<codeline lineno="37" refid="classQAccelPlot_1_1AxisLimits" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classQAccelPlot_1_1AxisLimits_1a1d81dbf2eb0da7aae63683769aa87d98" kindref="member">AxisLimits</ref><sp/>:<sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/>QObject<sp/>{</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/>Q_OBJECT</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/>QML_ANONYMOUS</highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/>Q_PROPERTY(qreal<sp/><ref refid="classQAccelPlot_1_1AxisLimits_1a16f1330c33d66e9f57d7e2304c31085c" kindref="member">lowerBound</ref><sp/>READ<sp/><ref refid="classQAccelPlot_1_1AxisLimits_1a16f1330c33d66e9f57d7e2304c31085c" kindref="member">lowerBound</ref><sp/>WRITE<sp/><ref refid="classQAccelPlot_1_1AxisLimits_1af32305379211049c840d78a9d2c2b435" kindref="member">setLowerBound</ref><sp/>RESET<sp/><ref refid="classQAccelPlot_1_1AxisLimits_1ac9f3429cab2269e8a6b6a7d471420cf8" kindref="member">resetLowerBound</ref><sp/>NOTIFY<sp/><ref refid="classQAccelPlot_1_1AxisLimits_1a76a31f114dedcb48a15dac4f50f8a26e" kindref="member">lowerBoundChanged</ref>)</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/>Q_PROPERTY(qreal<sp/><ref refid="classQAccelPlot_1_1AxisLimits_1af09f86b51b3017eeb031358d3f4c384e" kindref="member">upperBound</ref><sp/>READ<sp/><ref refid="classQAccelPlot_1_1AxisLimits_1af09f86b51b3017eeb031358d3f4c384e" kindref="member">upperBound</ref><sp/>WRITE<sp/><ref refid="classQAccelPlot_1_1AxisLimits_1ad9bc139f7dd68b25335bc6632eea210f" kindref="member">setUpperBound</ref><sp/>RESET<sp/><ref refid="classQAccelPlot_1_1AxisLimits_1aa22d50ea473c0f5b9562b84176e2a3f3" kindref="member">resetUpperBound</ref><sp/>NOTIFY<sp/><ref refid="classQAccelPlot_1_1AxisLimits_1a82c51f550af6db2e5071476fcfbf9a4f" kindref="member">upperBoundChanged</ref>)</highlight></codeline>
+<codeline lineno="52"><highlight class="normal"><sp/><sp/><sp/><sp/>Q_PROPERTY(qreal<sp/><ref refid="classQAccelPlot_1_1AxisLimits_1a8778214979635b7c066adeb20b778416" kindref="member">minSpan</ref><sp/>READ<sp/><ref refid="classQAccelPlot_1_1AxisLimits_1a8778214979635b7c066adeb20b778416" kindref="member">minSpan</ref><sp/>WRITE<sp/><ref refid="classQAccelPlot_1_1AxisLimits_1aea5967305cced68343b1be6d91dc72e6" kindref="member">setMinSpan</ref><sp/>RESET<sp/><ref refid="classQAccelPlot_1_1AxisLimits_1a011e1678864357f36862d642c6f28148" kindref="member">resetMinSpan</ref><sp/>NOTIFY<sp/><ref refid="classQAccelPlot_1_1AxisLimits_1a763cffb586ff75be4f14987ae71b4419" kindref="member">minSpanChanged</ref>)</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"></highlight></codeline>
+<codeline lineno="54"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/><ref refid="classQAccelPlot_1_1AxisLimits_1a1d81dbf2eb0da7aae63683769aa87d98" kindref="member">AxisLimits</ref>(QObject*<sp/>parent<sp/>=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"></highlight></codeline>
+<codeline lineno="59"><highlight class="normal"><sp/><sp/><sp/><sp/>qreal<sp/><ref refid="classQAccelPlot_1_1AxisLimits_1a16f1330c33d66e9f57d7e2304c31085c" kindref="member">lowerBound</ref>()<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classQAccelPlot_1_1AxisLimits_1af32305379211049c840d78a9d2c2b435" kindref="member">setLowerBound</ref>(qreal<sp/>bound);</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classQAccelPlot_1_1AxisLimits_1ac9f3429cab2269e8a6b6a7d471420cf8" kindref="member">resetLowerBound</ref>();</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"></highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/>qreal<sp/><ref refid="classQAccelPlot_1_1AxisLimits_1af09f86b51b3017eeb031358d3f4c384e" kindref="member">upperBound</ref>()<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classQAccelPlot_1_1AxisLimits_1ad9bc139f7dd68b25335bc6632eea210f" kindref="member">setUpperBound</ref>(qreal<sp/>bound);</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classQAccelPlot_1_1AxisLimits_1aa22d50ea473c0f5b9562b84176e2a3f3" kindref="member">resetUpperBound</ref>();</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"></highlight></codeline>
+<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/>qreal<sp/><ref refid="classQAccelPlot_1_1AxisLimits_1a8778214979635b7c066adeb20b778416" kindref="member">minSpan</ref>()<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classQAccelPlot_1_1AxisLimits_1aea5967305cced68343b1be6d91dc72e6" kindref="member">setMinSpan</ref>(qreal<sp/>span);</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classQAccelPlot_1_1AxisLimits_1a011e1678864357f36862d642c6f28148" kindref="member">resetMinSpan</ref>();</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"></highlight></codeline>
+<codeline lineno="80"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classQAccelPlot_1_1AxisLimits_1a1e284014faccf3359e9153dd91a7f8cd" kindref="member">isInverted</ref>()<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="82"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classQAccelPlot_1_1AxisLimits_1ad4ccc3dbcc14d914562b0ffbec8c16cf" kindref="member">isRestrictive</ref>()<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="83"><highlight class="normal"></highlight></codeline>
+<codeline lineno="84"><highlight class="normal">signals:</highlight></codeline>
+<codeline lineno="86"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classQAccelPlot_1_1AxisLimits_1a76a31f114dedcb48a15dac4f50f8a26e" kindref="member">lowerBoundChanged</ref>();</highlight></codeline>
+<codeline lineno="88"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classQAccelPlot_1_1AxisLimits_1a82c51f550af6db2e5071476fcfbf9a4f" kindref="member">upperBoundChanged</ref>();</highlight></codeline>
+<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classQAccelPlot_1_1AxisLimits_1a763cffb586ff75be4f14987ae71b4419" kindref="member">minSpanChanged</ref>();</highlight></codeline>
+<codeline lineno="91"><highlight class="normal"></highlight></codeline>
+<codeline lineno="92"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="93"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Sets<sp/>bound<sp/>to<sp/>value<sp/>unless<sp/>value<sp/>is<sp/>infinite;<sp/>returns<sp/>whether<sp/>it<sp/>changed.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="94"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>setBound(qreal&amp;<sp/>bound,<sp/>qreal<sp/>value,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal">*<sp/>name);</highlight></codeline>
+<codeline lineno="95"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Warns<sp/>when<sp/>a<sp/>change<sp/>made<sp/>the<sp/>bounds<sp/>inverted.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="96"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>warnIfInverted(</highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>wasInverted)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="97"><highlight class="normal"></highlight></codeline>
+<codeline lineno="98"><highlight class="normal"><sp/><sp/><sp/><sp/>qreal<sp/>lowerBound_;</highlight></codeline>
+<codeline lineno="99"><highlight class="normal"><sp/><sp/><sp/><sp/>qreal<sp/>upperBound_;</highlight></codeline>
+<codeline lineno="100"><highlight class="normal"><sp/><sp/><sp/><sp/>qreal<sp/>minSpan_;</highlight></codeline>
+<codeline lineno="101"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="102"><highlight class="normal"></highlight></codeline>
+<codeline lineno="103"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>QAccelPlot</highlight><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="QAccelPlot/src/QAccelPlot/axis/AxisLimits.hpp"/>
+  </compounddef>
+</doxygen>

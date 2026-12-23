@@ -1,0 +1,475 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classQAccelPlot_1_1Internal_1_1HeatmapCells" kind="class" language="C++" prot="public">
+    <compoundname>QAccelPlot::Internal::HeatmapCells</compoundname>
+    <includes local="no">HeatmapCells.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classQAccelPlot_1_1Internal_1_1HeatmapCells_1a20854be6ecf6dc0413491cdeafd07db0" prot="private" static="no" mutable="no">
+        <type><ref refid="classQAccelPlot_1_1Internal_1_1CellValues" kindref="compound">CellValues</ref></type>
+        <definition>CellValues QAccelPlot::Internal::HeatmapCells::values_</definition>
+        <argsstring></argsstring>
+        <name>values_</name>
+        <qualifiedname>QAccelPlot::Internal::HeatmapCells::values_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/HeatmapCells.hpp" line="72" column="16" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/HeatmapCells.hpp" bodystart="72" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1Internal_1_1HeatmapCells_1adddaac77a2d27602357d536ea7f424bd" prot="private" static="no" mutable="no">
+        <type>Qt::Orientation</type>
+        <definition>Qt::Orientation QAccelPlot::Internal::HeatmapCells::order_</definition>
+        <argsstring></argsstring>
+        <name>order_</name>
+        <qualifiedname>QAccelPlot::Internal::HeatmapCells::order_</qualifiedname>
+        <initializer>{Qt::Vertical}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/HeatmapCells.hpp" line="73" column="21" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/HeatmapCells.hpp" bodystart="73" bodyend="73"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1Internal_1_1HeatmapCells_1ad4cb5370c8926ac5d39bd099254ca30e" prot="private" static="no" mutable="no">
+        <type>int</type>
+        <definition>int QAccelPlot::Internal::HeatmapCells::stripSize_</definition>
+        <argsstring></argsstring>
+        <name>stripSize_</name>
+        <qualifiedname>QAccelPlot::Internal::HeatmapCells::stripSize_</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/HeatmapCells.hpp" line="74" column="9" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/HeatmapCells.hpp" bodystart="74" bodyend="74"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1Internal_1_1HeatmapCells_1a6b046854d187379a26d1287ccb1ce448" prot="private" static="no" mutable="no">
+        <type>int</type>
+        <definition>int QAccelPlot::Internal::HeatmapCells::stripCount_</definition>
+        <argsstring></argsstring>
+        <name>stripCount_</name>
+        <qualifiedname>QAccelPlot::Internal::HeatmapCells::stripCount_</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/HeatmapCells.hpp" line="75" column="9" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/HeatmapCells.hpp" bodystart="75" bodyend="75"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1Internal_1_1HeatmapCells_1a74fc3be7467e2d176d3161d6b6b0ac1c" prot="private" static="no" mutable="no">
+        <type>qint64</type>
+        <definition>qint64 QAccelPlot::Internal::HeatmapCells::firstStrip_</definition>
+        <argsstring></argsstring>
+        <name>firstStrip_</name>
+        <qualifiedname>QAccelPlot::Internal::HeatmapCells::firstStrip_</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/HeatmapCells.hpp" line="76" column="12" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/HeatmapCells.hpp" bodystart="76" bodyend="76"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1Internal_1_1HeatmapCells_1ad3825ab8c05a2de22e7f1a2bdf0e5b9b" prot="private" static="no" mutable="no">
+        <type>std::uint64_t</type>
+        <definition>std::uint64_t QAccelPlot::Internal::HeatmapCells::revision_</definition>
+        <argsstring></argsstring>
+        <name>revision_</name>
+        <qualifiedname>QAccelPlot::Internal::HeatmapCells::revision_</qualifiedname>
+        <initializer>{1}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/HeatmapCells.hpp" line="77" column="19" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/HeatmapCells.hpp" bodystart="77" bodyend="77"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1HeatmapCells_1a10530770a341ce1867c3e7b9e3277f96" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::Internal::HeatmapCells::assign</definition>
+        <argsstring>(std::vector&lt; float &gt; &amp;&amp;values, int columns)</argsstring>
+        <name>assign</name>
+        <qualifiedname>QAccelPlot::Internal::HeatmapCells::assign</qualifiedname>
+        <param>
+          <type>std::vector&lt; float &gt; &amp;&amp;</type>
+          <declname>values</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>columns</declname>
+        </param>
+        <briefdescription>
+<para>Replaces the values with <emphasis>values</emphasis>, row by row, <emphasis>columns</emphasis> per row. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Values of an incomplete last row are kept, but are in no cell. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/HeatmapCells.hpp" line="29" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1HeatmapCells_1a1b44ca5948c3ed1e65068feffdb8637e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::Internal::HeatmapCells::assign</definition>
+        <argsstring>(std::vector&lt; double &gt; &amp;&amp;values, int columns)</argsstring>
+        <name>assign</name>
+        <qualifiedname>QAccelPlot::Internal::HeatmapCells::assign</qualifiedname>
+        <param>
+          <type>std::vector&lt; double &gt; &amp;&amp;</type>
+          <declname>values</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>columns</declname>
+        </param>
+        <briefdescription>
+<para>Replaces the values with <emphasis>values</emphasis>, row by row, <emphasis>columns</emphasis> per row. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/HeatmapCells.hpp" line="31" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1HeatmapCells_1a59c2aabe28cba4a48da2210775397a75" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::Internal::HeatmapCells::setColumns</definition>
+        <argsstring>(int columns)</argsstring>
+        <name>setColumns</name>
+        <qualifiedname>QAccelPlot::Internal::HeatmapCells::setColumns</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>columns</declname>
+        </param>
+        <briefdescription>
+<para>Keeps the values in their order row by row and splits them into rows of <emphasis>columns</emphasis>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/HeatmapCells.hpp" line="33" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1HeatmapCells_1aefce254ac1b315a10429fe8854b73aa3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>int</type>
+        <definition>int QAccelPlot::Internal::HeatmapCells::append</definition>
+        <argsstring>(const std::vector&lt; T &gt; &amp;values, int count, Qt::Orientation direction, int capacity)</argsstring>
+        <name>append</name>
+        <qualifiedname>QAccelPlot::Internal::HeatmapCells::append</qualifiedname>
+        <param>
+          <type>const std::vector&lt; T &gt; &amp;</type>
+          <declname>values</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>count</declname>
+        </param>
+        <param>
+          <type>Qt::Orientation</type>
+          <declname>direction</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>capacity</declname>
+        </param>
+        <briefdescription>
+<para>Appends <emphasis>count</emphasis> rows or columns of <emphasis>values</emphasis> along <emphasis>direction</emphasis> and keeps the newest <emphasis>capacity</emphasis>, or all when it is 0. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The number of values must be a multiple of <emphasis>count</emphasis>, and match the other dimension of the grid unless the grid is empty. An empty grid takes the precision of <emphasis>values</emphasis>; stored doubles stay doubles. Returns how many of the previous rows or columns were dropped. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/HeatmapCells.hpp" line="39" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1HeatmapCells_1abe221e97d7a2b78f848919fd024634c2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::Internal::HeatmapCells::dropOldest</definition>
+        <argsstring>(int count, Qt::Orientation direction)</argsstring>
+        <name>dropOldest</name>
+        <qualifiedname>QAccelPlot::Internal::HeatmapCells::dropOldest</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>count</declname>
+        </param>
+        <param>
+          <type>Qt::Orientation</type>
+          <declname>direction</declname>
+        </param>
+        <briefdescription>
+<para>Removes the <emphasis>count</emphasis> oldest rows or columns along <emphasis>direction</emphasis>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/HeatmapCells.hpp" line="41" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1HeatmapCells_1a339e7822251bea3ba16c717181a1556b" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>int QAccelPlot::Internal::HeatmapCells::columns</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>columns</name>
+        <qualifiedname>QAccelPlot::Internal::HeatmapCells::columns</qualifiedname>
+        <briefdescription>
+<para>Returns the number of cells per row. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/HeatmapCells.hpp" line="44" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1HeatmapCells_1a63eb15de428a60c26ffcbb52bd106982" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>int QAccelPlot::Internal::HeatmapCells::rows</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>rows</name>
+        <qualifiedname>QAccelPlot::Internal::HeatmapCells::rows</qualifiedname>
+        <briefdescription>
+<para>Returns the number of complete rows. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/HeatmapCells.hpp" line="46" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1HeatmapCells_1a085b6c4a5d93a03041ba395408764dd9" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>int QAccelPlot::Internal::HeatmapCells::count</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>count</name>
+        <qualifiedname>QAccelPlot::Internal::HeatmapCells::count</qualifiedname>
+        <briefdescription>
+<para>Returns the number of cells. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/HeatmapCells.hpp" line="48" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1HeatmapCells_1a85d9c40783d447869f8316ecdda87a30" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>int QAccelPlot::Internal::HeatmapCells::countAlong</definition>
+        <argsstring>(Qt::Orientation direction) const noexcept</argsstring>
+        <name>countAlong</name>
+        <qualifiedname>QAccelPlot::Internal::HeatmapCells::countAlong</qualifiedname>
+        <param>
+          <type>Qt::Orientation</type>
+          <declname>direction</declname>
+        </param>
+        <briefdescription>
+<para>Returns the number of rows or columns along <emphasis>direction</emphasis>, 0 for a grid without cells. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/HeatmapCells.hpp" line="50" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1HeatmapCells_1ab4d4f202dd02c111b63efc430badb4a4" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>double QAccelPlot::Internal::HeatmapCells::at</definition>
+        <argsstring>(int row, int column) const noexcept</argsstring>
+        <name>at</name>
+        <qualifiedname>QAccelPlot::Internal::HeatmapCells::at</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>row</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>column</declname>
+        </param>
+        <briefdescription>
+<para>Returns the value of the cell at <emphasis>row</emphasis> and <emphasis>column</emphasis>, which must lie in the grid. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/HeatmapCells.hpp" line="52" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1HeatmapCells_1aa80ddae151741997b99730d0ce7f4afb" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>const <ref refid="classQAccelPlot_1_1Internal_1_1CellValues" kindref="compound">CellValues</ref> &amp;</type>
+        <definition>const CellValues &amp; QAccelPlot::Internal::HeatmapCells::values</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>values</name>
+        <qualifiedname>QAccelPlot::Internal::HeatmapCells::values</qualifiedname>
+        <briefdescription>
+<para>Returns the values, strip by strip. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/HeatmapCells.hpp" line="55" column="23"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1HeatmapCells_1ab73ad563e36e25e9fad05e6d2e8c29bc" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>Qt::Orientation</type>
+        <definition>Qt::Orientation QAccelPlot::Internal::HeatmapCells::order</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>order</name>
+        <qualifiedname>QAccelPlot::Internal::HeatmapCells::order</qualifiedname>
+        <briefdescription>
+<para>Returns <computeroutput>Qt::Vertical</computeroutput> while the strips are rows and <computeroutput>Qt::Horizontal</computeroutput> while they are columns. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/HeatmapCells.hpp" line="57" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1HeatmapCells_1aa8a572a4b5c2a4966b88749dbac09c8c" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>int QAccelPlot::Internal::HeatmapCells::stripCount</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>stripCount</name>
+        <qualifiedname>QAccelPlot::Internal::HeatmapCells::stripCount</qualifiedname>
+        <briefdescription>
+<para>Returns the number of strips. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/HeatmapCells.hpp" line="59" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1HeatmapCells_1a4965d1a02cdae67c8edee69e6716d9bf" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>int QAccelPlot::Internal::HeatmapCells::stripSize</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>stripSize</name>
+        <qualifiedname>QAccelPlot::Internal::HeatmapCells::stripSize</qualifiedname>
+        <briefdescription>
+<para>Returns the number of cells per strip. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/HeatmapCells.hpp" line="61" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1HeatmapCells_1a529507aa47b62424ff97ee994316d621" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>qint64</type>
+        <definition>qint64 QAccelPlot::Internal::HeatmapCells::firstStrip</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>firstStrip</name>
+        <qualifiedname>QAccelPlot::Internal::HeatmapCells::firstStrip</qualifiedname>
+        <briefdescription>
+<para>Returns the number of the oldest strip kept. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/HeatmapCells.hpp" line="63" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1HeatmapCells_1a2ee240067486daab765f59eff84c7dd2" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>std::uint64_t</type>
+        <definition>std::uint64_t QAccelPlot::Internal::HeatmapCells::revision</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>revision</name>
+        <qualifiedname>QAccelPlot::Internal::HeatmapCells::revision</qualifiedname>
+        <briefdescription>
+<para>Returns a revision that changes unless strips were only appended and dropped to make room for them. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/HeatmapCells.hpp" line="65" column="20"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1HeatmapCells_1a30ffeaa8722d3a507cc9c0f1920c8ba3" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::Internal::HeatmapCells::setOrder</definition>
+        <argsstring>(Qt::Orientation direction)</argsstring>
+        <name>setOrder</name>
+        <qualifiedname>QAccelPlot::Internal::HeatmapCells::setOrder</qualifiedname>
+        <param>
+          <type>Qt::Orientation</type>
+          <declname>direction</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/HeatmapCells.hpp" line="69" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1HeatmapCells_1a5de3d13fcb2d930e815122680ed1b145" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::Internal::HeatmapCells::splitIntoRows</definition>
+        <argsstring>(int columns)</argsstring>
+        <name>splitIntoRows</name>
+        <qualifiedname>QAccelPlot::Internal::HeatmapCells::splitIntoRows</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>columns</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/HeatmapCells.hpp" line="70" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>The cells of a heatmap grid, to which rows or columns can be appended. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>The values are stored contiguously, one strip after another. A strip is a row, or a column once columns were appended, so an appended strip always comes last. A scroll direction is given as <computeroutput>Qt::Vertical</computeroutput> for appended rows and <computeroutput>Qt::Horizontal</computeroutput> for appended columns.</para>
+<para>Strips are numbered from the first one ever stored, so a strip keeps its number while the oldest ones are dropped. </para>
+    </detaileddescription>
+    <location file="QAccelPlot/src/QAccelPlot/series/internal/HeatmapCells.hpp" line="24" column="1" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/HeatmapCells.hpp" bodystart="24" bodyend="78"/>
+    <listofallmembers>
+      <member refid="classQAccelPlot_1_1Internal_1_1HeatmapCells_1aefce254ac1b315a10429fe8854b73aa3" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::HeatmapCells</scope><name>append</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1HeatmapCells_1a10530770a341ce1867c3e7b9e3277f96" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::HeatmapCells</scope><name>assign</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1HeatmapCells_1a1b44ca5948c3ed1e65068feffdb8637e" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::HeatmapCells</scope><name>assign</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1HeatmapCells_1ab4d4f202dd02c111b63efc430badb4a4" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::HeatmapCells</scope><name>at</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1HeatmapCells_1a339e7822251bea3ba16c717181a1556b" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::HeatmapCells</scope><name>columns</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1HeatmapCells_1a085b6c4a5d93a03041ba395408764dd9" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::HeatmapCells</scope><name>count</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1HeatmapCells_1a85d9c40783d447869f8316ecdda87a30" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::HeatmapCells</scope><name>countAlong</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1HeatmapCells_1abe221e97d7a2b78f848919fd024634c2" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::HeatmapCells</scope><name>dropOldest</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1HeatmapCells_1a529507aa47b62424ff97ee994316d621" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::HeatmapCells</scope><name>firstStrip</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1HeatmapCells_1a74fc3be7467e2d176d3161d6b6b0ac1c" prot="private" virt="non-virtual"><scope>QAccelPlot::Internal::HeatmapCells</scope><name>firstStrip_</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1HeatmapCells_1ab73ad563e36e25e9fad05e6d2e8c29bc" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::HeatmapCells</scope><name>order</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1HeatmapCells_1adddaac77a2d27602357d536ea7f424bd" prot="private" virt="non-virtual"><scope>QAccelPlot::Internal::HeatmapCells</scope><name>order_</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1HeatmapCells_1a2ee240067486daab765f59eff84c7dd2" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::HeatmapCells</scope><name>revision</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1HeatmapCells_1ad3825ab8c05a2de22e7f1a2bdf0e5b9b" prot="private" virt="non-virtual"><scope>QAccelPlot::Internal::HeatmapCells</scope><name>revision_</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1HeatmapCells_1a63eb15de428a60c26ffcbb52bd106982" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::HeatmapCells</scope><name>rows</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1HeatmapCells_1a59c2aabe28cba4a48da2210775397a75" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::HeatmapCells</scope><name>setColumns</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1HeatmapCells_1a30ffeaa8722d3a507cc9c0f1920c8ba3" prot="private" virt="non-virtual"><scope>QAccelPlot::Internal::HeatmapCells</scope><name>setOrder</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1HeatmapCells_1a5de3d13fcb2d930e815122680ed1b145" prot="private" virt="non-virtual"><scope>QAccelPlot::Internal::HeatmapCells</scope><name>splitIntoRows</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1HeatmapCells_1aa8a572a4b5c2a4966b88749dbac09c8c" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::HeatmapCells</scope><name>stripCount</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1HeatmapCells_1a6b046854d187379a26d1287ccb1ce448" prot="private" virt="non-virtual"><scope>QAccelPlot::Internal::HeatmapCells</scope><name>stripCount_</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1HeatmapCells_1a4965d1a02cdae67c8edee69e6716d9bf" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::HeatmapCells</scope><name>stripSize</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1HeatmapCells_1ad4cb5370c8926ac5d39bd099254ca30e" prot="private" virt="non-virtual"><scope>QAccelPlot::Internal::HeatmapCells</scope><name>stripSize_</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1HeatmapCells_1aa80ddae151741997b99730d0ce7f4afb" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::HeatmapCells</scope><name>values</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1HeatmapCells_1a20854be6ecf6dc0413491cdeafd07db0" prot="private" virt="non-virtual"><scope>QAccelPlot::Internal::HeatmapCells</scope><name>values_</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

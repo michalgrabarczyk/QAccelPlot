@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Draw a grid of values as colored cells in QAccelPlot with HeatmapSeries: grid shape and placement, colormaps and color bars, reading cells under the pointer, and streaming grids from worker threads.">
+        <meta name="description" content="Draw a grid of values as colored cells in QAccelPlot with HeatmapSeries: grid shape and placement, square pixels, colormaps and color bars, reading cells under the pointer, selecting cells, scrolling by appending rows or columns, and setting data from worker threads.">
       
       
       
@@ -27,7 +27,7 @@
     
     
       
-        <title>Heatmaps - QAccelPlot v0.6.0 Documentation</title>
+        <title>Heatmaps - QAccelPlot v0.7.0 Documentation</title>
       
     
     
@@ -64,7 +64,7 @@
     
     
 
-<meta property="og:description" content="Draw a grid of values as colored cells in QAccelPlot with HeatmapSeries: grid shape and placement, colormaps and color bars, reading cells under the pointer, and streaming grids from worker threads.">
+<meta property="og:description" content="Draw a grid of values as colored cells in QAccelPlot with HeatmapSeries: grid shape and placement, square pixels, colormaps and color bars, reading cells under the pointer, selecting cells, scrolling by appending rows or columns, and setting data from worker threads.">
 
 <script type="application/ld+json">
 {
@@ -81,7 +81,7 @@
     "@type": "Person",
     "name": "Michal Grabarczyk"
   },
-  "softwareVersion": "0.6.0",
+  "softwareVersion": "0.7.0",
   "operatingSystem": "Cross-platform (Windows, Linux, macOS)",
   "applicationCategory": "DeveloperApplication",
   "keywords": ["plotting", "Qt Quick", "QML", "Scene Graph", "GPU", "real-time", "data visualization", "C++"]
@@ -133,7 +133,7 @@
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="../.." title="QAccelPlot v0.6.0 Documentation" class="md-header__button md-logo" aria-label="QAccelPlot v0.6.0 Documentation" data-md-component="logo">
+    <a href="../.." title="QAccelPlot v0.7.0 Documentation" class="md-header__button md-logo" aria-label="QAccelPlot v0.7.0 Documentation" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -147,7 +147,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            QAccelPlot v0.6.0 Documentation
+            QAccelPlot v0.7.0 Documentation
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -271,13 +271,13 @@
 
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="QAccelPlot v0.6.0 Documentation" class="md-nav__button md-logo" aria-label="QAccelPlot v0.6.0 Documentation" data-md-component="logo">
+    <a href="../.." title="QAccelPlot v0.7.0 Documentation" class="md-nav__button md-logo" aria-label="QAccelPlot v0.7.0 Documentation" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    QAccelPlot v0.6.0 Documentation
+    QAccelPlot v0.7.0 Documentation
   </label>
   
     <div class="md-nav__source">
@@ -415,6 +415,12 @@
       
         
           
+        
+      
+        
+      
+        
+      
         
       
         
@@ -652,6 +658,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../aspect-ratio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aspect ratio lock
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../axis-limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Axis limits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../styling/" class="md-nav__link">
         
   
@@ -846,6 +908,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#keep-square-pixels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keep square pixels
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#choose-the-colors" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -853,6 +926,34 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Choose the colors">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#highlight-clipped-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Highlight clipped values
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#show-missing-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Show missing values
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -879,6 +980,56 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#select-cells" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Select cells
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Select cells">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gestures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gestures
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#read-and-change-the-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Read and change the selection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#style-the-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Style the selection
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#set-data-from-c" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -886,6 +1037,45 @@
       
     </span>
   </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scroll-by-appending" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scroll by appending
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Scroll by appending">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#scroll-the-axis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scroll the axis
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#show-time-relative-to-now" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Show time relative to now
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1036,6 +1226,34 @@
     
   
     Error bars
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../candlesticks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Candlesticks
   
 
     
@@ -1537,6 +1755,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#keep-square-pixels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keep square pixels
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#choose-the-colors" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1544,6 +1773,34 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Choose the colors">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#highlight-clipped-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Highlight clipped values
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#show-missing-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Show missing values
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1570,6 +1827,56 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#select-cells" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Select cells
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Select cells">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gestures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gestures
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#read-and-change-the-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Read and change the selection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#style-the-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Style the selection
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#set-data-from-c" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1577,6 +1884,45 @@
       
     </span>
   </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scroll-by-appending" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scroll by appending
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Scroll by appending">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#scroll-the-axis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scroll the axis
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#show-time-relative-to-now" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Show time relative to now
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1638,8 +1984,9 @@ its value through a <a href="../../api/classQAccelPlot_1_1Colormap/"><code>Color
 <li>Values are stored row by row, <code>columns</code> per row. Row 0 is at <code>yMin</code> and
   column 0 at <code>xMin</code>.</li>
 <li><code>xMin</code>, <code>xMax</code>, <code>yMin</code>, and <code>yMax</code> are the outer edges of the grid, so a
-  cell is <code>(xMax - xMin) / columns</code> wide. An unset edge places the grid in
-  index space: column <code>c</code> spans <code>[c, c + 1]</code>. A reversed extent flips the grid.</li>
+  cell is <code>(xMax - xMin) / columns</code> wide. They default to index space, 0 to
+  <code>columns</code> and 0 to <code>rows</code>, so column <code>c</code> spans <code>[c, c + 1]</code>; assign
+  <code>undefined</code> to return an edge to it. Reversed edges flip the grid.</li>
 <li>The grid edges are the series' data range, so <code>rescaleToData()</code> fits the
   whole grid.</li>
 <li><code>setValues()</code> sets <code>columns</code>. Do not bind <code>columns</code> while using it: when
@@ -1697,35 +2044,114 @@ independently of the axis scale:</p>
   unset edge resolves to index space, which starts at 0. Otherwise the series
   draws nothing, reports no data range in that dimension, and logs a warning.</li>
 </ul>
+<h2 id="keep-square-pixels">Keep square pixels<a class="headerlink" href="#keep-square-pixels" title="Permanent link">&para;</a></h2>
+<p>An image in spatial coordinates, such as a microscope scan, needs one data
+unit equally long on both axes. Lock the y axis to the x axis with
+<a href="../../api/classQAccelPlot_1_1Axis/#property-aspectaxis-12"><code>aspectAxis</code></a>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Plot</span> <span class="p">{</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="kd">id: plot</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="k">xAxis:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Axis</span> <span class="p">{</span> <span class="k">viewportMin:</span> <span class="mi">0</span><span class="p">;</span> <span class="k">viewportMax:</span> <span class="mi">4</span> <span class="p">}</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="k">yAxis:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Axis</span> <span class="p">{</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>        <span class="k">viewportMin:</span> <span class="mi">0</span><span class="p">;</span> <span class="k">viewportMax:</span> <span class="mi">2</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>        <span class="k">aspectAxis:</span> <span class="nx">plot</span><span class="p">.</span><span class="nx">xAxis</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="p">}</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">HeatmapSeries</span> <span class="p">{</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>        <span class="k">xAxis:</span> <span class="nx">plot</span><span class="p">.</span><span class="nx">xAxis</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>        <span class="k">yAxis:</span> <span class="nx">plot</span><span class="p">.</span><span class="nx">yAxis</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>        <span class="c1">// A 4 x 2 µm scan; 512 x 256 cells are square.</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>        <span class="k">xMin:</span> <span class="mi">0</span><span class="p">;</span> <span class="k">xMax:</span> <span class="mi">4</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>        <span class="k">yMin:</span> <span class="mi">0</span><span class="p">;</span> <span class="k">yMax:</span> <span class="mi">2</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>    <span class="p">}</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="p">}</span>
+</code></pre></div>
+<ul>
+<li>Cells are square only when the grid has as many columns per data unit as
+  rows: 512 columns over 4 µm and 256 rows over 2 µm.</li>
+<li>For an image stored top row first, reverse the y axis by setting
+  <code>viewportMin</code> above <code>viewportMax</code>. The lock keeps that direction.</li>
+</ul>
+<p>For how the plot keeps the ratio while zooming, resizing, and rescaling, see
+<a href="../aspect-ratio/">Aspect ratio lock</a>. To keep the view on the image, bind the
+axis limits to the grid edges; see
+<a href="../axis-limits/#keep-the-view-on-a-heatmap">Keep the view on a heatmap</a>. To
+stop zooming in at a few cells, see <a href="../axis-limits/#stop-zooming-in">Stop zooming in</a>.</p>
 <h2 id="choose-the-colors">Choose the colors<a class="headerlink" href="#choose-the-colors" title="Permanent link">&para;</a></h2>
 <p>The series starts with its own Viridis <code>Colormap</code>, with the value range
 resolved from the data. Change it in place, or assign a shared one:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">HeatmapSeries</span> <span class="p">{</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">colormap:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Colormap</span> <span class="p">{</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>        <span class="k">preset:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Colormap</span><span class="p">.</span><span class="nx">Inferno</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>        <span class="k">min:</span> <span class="o">-</span><span class="mi">1</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>        <span class="k">max:</span> <span class="mi">1</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="p">}</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">HeatmapSeries</span> <span class="p">{</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="k">colormap:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Colormap</span> <span class="p">{</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>        <span class="k">preset:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Colormap</span><span class="p">.</span><span class="nx">Inferno</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>        <span class="k">min:</span> <span class="o">-</span><span class="mi">1</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>        <span class="k">max:</span> <span class="mi">1</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="p">}</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="p">}</span>
 </code></pre></div>
 <p>The colormap works as for <a href="../point-clouds/#color-points-by-value">point clouds</a>:
 presets, <code>reversed</code>, custom <code>stops</code>, fixed or data-resolved <code>min</code> and <code>max</code>,
 and <code>logScale</code>. <code>dataValueMin</code> and <code>dataValueMax</code> expose the resolved
 range. Nothing is drawn while <code>colormap</code> is null.</p>
-<p>These cells are transparent:</p>
+<h3 id="highlight-clipped-values">Highlight clipped values<a class="headerlink" href="#highlight-clipped-values" title="Permanent link">&para;</a></h3>
+<p>A value past <code>max</code> or <code>min</code> takes the color at that end of the ramp, so it
+looks like an ordinary value. To make values past a limit stand out, give the
+colormap's <code>extremes</code> a threshold and a color for that side. This marks the
+clipped pixels of a microscope image, while a color bar can still pan and zoom
+<code>min</code> and <code>max</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">HeatmapSeries</span> <span class="p">{</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="k">colormap:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Colormap</span> <span class="p">{</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>        <span class="k">preset:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Colormap</span><span class="p">.</span><span class="nx">Grayscale</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>        <span class="k">min:</span> <span class="mi">0</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>        <span class="k">max:</span> <span class="mi">4095</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>        <span class="nx">extremes</span> <span class="p">{</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>            <span class="k">underColor:</span> <span class="s2">"blue"</span><span class="p">;</span> <span class="k">underThreshold:</span> <span class="mi">200</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>            <span class="k">overColor:</span> <span class="s2">"red"</span><span class="p">;</span> <span class="k">overThreshold:</span> <span class="mi">3900</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>        <span class="p">}</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>    <span class="p">}</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="p">}</span>
+</code></pre></div>
 <ul>
-<li>cells with a non-finite value, such as <code>NaN</code> for missing data;</li>
-<li>under a <code>logScale</code> colormap, cells with a value at or below zero.</li>
+<li>Values strictly above <code>overThreshold</code> take <code>overColor</code>, and values strictly
+  below <code>underThreshold</code> take <code>underColor</code>, even inside the range.</li>
+<li>Without its threshold, a color applies past the bound on its side: <code>max</code>
+  for <code>overColor</code>, <code>min</code> for <code>underColor</code>. An unset bound resolves from the
+  data, so its color then never shows.</li>
+<li>Each member is independent; assigning <code>undefined</code> unsets it.</li>
+<li><a href="../point-clouds/#color-points-by-value">Point clouds</a> and
+  <a href="../bar-charts/#color-bars-by-value">bar series</a> sharing the colormap use
+  these colors too.</li>
 </ul>
-<p>Non-finite values do not count toward the value range.</p>
+<p><a href="../../api/classQAccelPlot_1_1ColormapExtremes/"><code>ColormapExtremes</code></a> gives the rules for reversed ranges,
+overlapping thresholds, and log scale.</p>
+<h3 id="show-missing-values">Show missing values<a class="headerlink" href="#show-missing-values" title="Permanent link">&para;</a></h3>
+<p>A colormap cannot map a non-finite value, such as <code>NaN</code> for a failed
+measurement, nor, under <code>logScale</code>, a value at or below zero. Such cells are
+transparent, so they look like the plot area around the grid. Set the
+colormap's <code>extremes.invalidColor</code> to draw them in a color of their own:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">HeatmapSeries</span> <span class="p">{</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="k">colormap:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Colormap</span> <span class="p">{</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>        <span class="k">extremes.invalidColor:</span> <span class="s2">"magenta"</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="p">}</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="p">}</span>
+</code></pre></div>
+<ul>
+<li>A translucent color blends with what lies under the heatmap.</li>
+<li>Assigning <code>undefined</code> makes these cells transparent again.</li>
+<li>Every series that shares the colormap draws its unmappable values in
+  <code>extremes.invalidColor</code>: <a href="../point-clouds/#color-points-by-value">point clouds</a> and
+  <a href="../bar-charts/#color-bars-by-value">bar series</a> too, in place of their own
+  colors.</li>
+<li>Pixels outside the grid stay transparent.</li>
+</ul>
+<p>Unmappable values do not count toward the value range. Under a <code>logScale</code>
+colormap, neither do subnormal values.</p>
 <h2 id="show-a-color-bar">Show a color bar<a class="headerlink" href="#show-a-color-bar" title="Permanent link">&para;</a></h2>
 <p>A <a href="../../api/classQAccelPlot_1_1ColorBar/"><code>ColorBar</code></a> keys a heatmap as it keys a point cloud; see
 <a href="../point-clouds/#show-a-color-bar">Show a color bar</a>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">ColorBar</span> <span class="p">{</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="k">series:</span> <span class="nx">heatmap</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="k">label.text:</span> <span class="s2">"Amplitude"</span>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    <span class="k">interactive:</span> <span class="kc">true</span>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">ColorBar</span> <span class="p">{</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="k">series:</span> <span class="nx">heatmap</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    <span class="k">label.text:</span> <span class="s2">"Amplitude"</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    <span class="k">interactions:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Interaction</span><span class="p">.</span><span class="nx">All</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="p">}</span>
 </code></pre></div>
 <p>A heatmap has no legend entry: the color bar is its key. A histogram of the
 values can key it instead; see
@@ -1736,11 +2162,11 @@ cursor in every mode. Its row has the cell center (geometric under <code>Log</co
 spacing) as <code>dataPointX</code> and <code>dataPointY</code>, the value as <code>dataPointValue</code> and
 <code>valueText</code>, and <code>row * columns + column</code> as <code>dataPointIndex</code>.
 <code>InspectionTooltip</code> shows the center and the value:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">PlotInspector</span> <span class="p">{</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="k">plot:</span> <span class="nx">plot</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">InspectionTooltip</span> <span class="p">{}</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">PlotInspector</span> <span class="p">{</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>    <span class="k">plot:</span> <span class="nx">plot</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>    <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">InspectionTooltip</span> <span class="p">{}</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="p">}</span>
 </code></pre></div>
 <p>A cell with a non-finite value is still a match. In code,
 <code>inspection.dataPointAtPosition()</code> returns the same data point for a
@@ -1750,27 +2176,250 @@ cell's record, whose <code>fields</code> are <code>x</code> and <code>y</code> (
 <code>row</code>, and <code>column</code>. While a grid edge is infinite, or not positive under
 <code>Log</code> spacing, <code>recordAt()</code> returns <code>Inspection.Unavailable</code> and no position
 matches a cell.</p>
+<h2 id="select-cells">Select cells<a class="headerlink" href="#select-cells" title="Permanent link">&para;</a></h2>
+<p>Attach a <a href="../../api/classQAccelPlot_1_1HeatmapCellSelection/"><code>HeatmapCellSelection</code></a> to a heatmap through
+<code>series</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">HeatmapCellSelection</span> <span class="p">{</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    <span class="k">series:</span> <span class="nx">heatmap</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    <span class="k">onSelectionChanged:</span> <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">count</span><span class="p">,</span> <span class="s2">"cells selected"</span><span class="p">)</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="p">}</span>
+</code></pre></div>
+<p>A series takes one selection; attaching a second one logs a warning and leaves
+it detached. Assign <code>null</code> to <code>series</code> to detach it.</p>
+<h3 id="gestures">Gestures<a class="headerlink" href="#gestures" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Gesture</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Click a cell</td>
+<td>Selects just that cell</td>
+</tr>
+<tr>
+<td>Click the only selected cell, or the plot area outside the grid</td>
+<td>Clears the selection</td>
+</tr>
+<tr>
+<td>Ctrl+click a cell</td>
+<td>Adds the cell or removes it</td>
+</tr>
+<tr>
+<td>Shift+drag</td>
+<td>Selects the block of cells between the pressed and the current cell, replacing the selection</td>
+</tr>
+<tr>
+<td>Shift+Ctrl+drag</td>
+<td>Adds the block to the selection</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>button</code> sets the mouse button, <code>toggleModifiers</code> the click modifiers
+  (default <code>Qt.ControlModifier</code>), and <code>dragModifiers</code> the drag modifiers
+  (default <code>Qt.ShiftModifier</code>). The modifiers must match exactly; a drag with
+  both sets held adds the block.</li>
+<li>A plain press that moves more than a few pixels pans the plot, and
+  Ctrl+drag still zooms to a rectangle; see <a href="../rectangle-zoom/">Rectangle zoom</a>.</li>
+<li>A block snaps to cell edges. The series draws it while dragging; the
+  selection changes on release. <code>selecting</code> is true during the drag.</li>
+<li><code>enabled: false</code> turns the gestures off, cancels a drag in progress, and
+  keeps the selection.</li>
+<li>A <a href="../data-inspection/#selection"><code>SelectionTool</code></a> on the same button and
+  modifiers competes for the gesture. Give one of them other modifiers.</li>
+<li>Cells are found as for hover, so log axes, <code>Log</code> spacing, and reversed axes
+  work.</li>
+</ul>
+<h3 id="read-and-change-the-selection">Read and change the selection<a class="headerlink" href="#read-and-change-the-selection" title="Permanent link">&para;</a></h3>
+<p>Cells are addressed as <code>(row, column)</code>, the order of <code>valueAt()</code>:</p>
+<ul>
+<li><code>selectedCells</code> lists the selected cells, row by row, as objects with <code>row</code>
+  and <code>column</code> fields. <code>count</code> is their number.</li>
+<li><code>isSelected(row, column)</code> checks one cell.</li>
+<li><code>select(row, column)</code> and <code>deselect(row, column)</code> change one cell.
+  <code>selectBlock(row0, column0, row1, column1)</code> adds a block; the corners may
+  come in any order and are clamped to the grid.</li>
+<li><code>clearSelection()</code> deselects all cells.</li>
+<li>In C++, <code>setMask()</code> replaces the selection with one byte per cell, row by
+  row, nonzero where selected, and <code>mask()</code> reads it.</li>
+</ul>
+<p><code>selectionChanged()</code> is emitted once per gesture or call that changes the
+selection, never for one that does not.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">HeatmapCellSelection</span> <span class="p">{</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>    <span class="kd">id: selection</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>    <span class="k">series:</span> <span class="nx">heatmap</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="p">}</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="nx">Label</span> <span class="p">{</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>    <span class="c1">// The mean value of the selected cells.</span>
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>    <span class="k">text:</span> <span class="p">{</span>
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>        <span class="kd">let</span> <span class="nx">sum</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>        <span class="k">for</span> <span class="p">(</span><span class="kr">const</span> <span class="nx">cell</span> <span class="nx">of</span> <span class="nx">selection</span><span class="p">.</span><span class="nx">selectedCells</span><span class="p">)</span>
+<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>            <span class="nx">sum</span> <span class="o">+=</span> <span class="nx">heatmap</span><span class="p">.</span><span class="nx">valueAt</span><span class="p">(</span><span class="nx">cell</span><span class="p">.</span><span class="nx">row</span><span class="p">,</span> <span class="nx">cell</span><span class="p">.</span><span class="nx">column</span><span class="p">);</span>
+<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>        <span class="k">return</span> <span class="nx">selection</span><span class="p">.</span><span class="nx">count</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="o">?</span> <span class="p">(</span><span class="nx">sum</span> <span class="o">/</span> <span class="nx">selection</span><span class="p">.</span><span class="nx">count</span><span class="p">).</span><span class="nx">toFixed</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">:</span> <span class="s2">""</span><span class="p">;</span>
+<a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a>    <span class="p">}</span>
+<a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a><span class="p">}</span>
+</code></pre></div>
+<p>The selection survives value updates that keep <code>columns</code> and <code>rows</code>,
+including posted ones, and changes of the grid edges and spacing. Values or
+<code>columns</code> that change the shape, <code>clearData()</code>, a change of <code>series</code>, and the
+destruction of the series clear it.</p>
+<p>While a heatmap <a href="#scroll-by-appending">scrolls</a>, a selected cell stays selected
+under its new row and column until it is dropped, and appended cells are not
+selected. <code>selectionChanged()</code> is then emitted once per append that moves or
+drops selected cells. A drag keeps the cell it started on and is canceled when
+that cell is dropped.</p>
+<h3 id="style-the-selection">Style the selection<a class="headerlink" href="#style-the-selection" title="Permanent link">&para;</a></h3>
+<p>While any cell is selected, the series draws:</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Drawn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>border.color</code>, <code>border.width</code></td>
+<td><code>Colors.dark.selectionBorder</code>, 1</td>
+<td>Outline of the selected region, inside its boundary cells</td>
+</tr>
+<tr>
+<td><code>fillColor</code></td>
+<td><code>Colors.dark.selectionFill</code></td>
+<td>Mixed over the selected cells</td>
+</tr>
+<tr>
+<td><code>unselectedFillColor</code></td>
+<td>transparent</td>
+<td>Mixed over the other cells, for example to dim them</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">HeatmapCellSelection</span> <span class="p">{</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>    <span class="k">series:</span> <span class="nx">heatmap</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>    <span class="k">border.color:</span> <span class="s2">"white"</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>    <span class="k">border.width:</span> <span class="mi">2</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>    <span class="k">unselectedFillColor:</span> <span class="nx">Qt</span><span class="p">.</span><span class="nx">rgba</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">)</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="p">}</span>
+</code></pre></div>
+<p>Assigning <code>undefined</code> to <code>fillColor</code> or <code>unselectedFillColor</code> restores its
+default. <code>border</code> is a grouped <a href="../../api/classQAccelPlot_1_1Border/"><code>Border</code></a>:
+set its <code>color</code> and <code>width</code> back explicitly.</p>
 <h2 id="set-data-from-c">Set data from C++<a class="headerlink" href="#set-data-from-c" title="Permanent link">&para;</a></h2>
 <p><code>setValues()</code> replaces the values and the shape together:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1">// columns * rows floats, row by row.</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">heatmap</span><span class="o">-&gt;</span><span class="n">setValues</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">values</span><span class="p">),</span><span class="w"> </span><span class="n">columns</span><span class="p">,</span><span class="w"> </span><span class="n">rows</span><span class="p">);</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c1">// columns * rows doubles, row by row.</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="n">heatmap</span><span class="o">-&gt;</span><span class="n">setValues</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">values</span><span class="p">),</span><span class="w"> </span><span class="n">columns</span><span class="p">,</span><span class="w"> </span><span class="n">rows</span><span class="p">);</span>
 </code></pre></div>
-<p>From a worker thread, <code>postValues()</code> takes the same arguments and queues the
+<p><code>setValuesF()</code> takes a <code>std::vector&lt;float&gt;</code> instead. From a worker thread,
+<code>postValues()</code> and <code>postValuesF()</code> take the same arguments and queue the
 handoff; see <a href="../background-data/">Background data production</a>.</p>
 <p>The <code>PlotSeries</code> setters, such as <code>setDataF(std::move(values), count)</code> and
-<code>postData()</code>, take one value per cell and keep <code>columns</code>, so <code>count</code> must be
+<code>postDataF()</code>, take one value per cell and keep <code>columns</code>, so <code>count</code> must be
 a multiple of it. Setting <code>columns</code> keeps the values and recomputes <code>rows</code>.</p>
+<h2 id="scroll-by-appending">Scroll by appending<a class="headerlink" href="#scroll-by-appending" title="Permanent link">&para;</a></h2>
+<p>For a spectrogram or a waterfall plot, append the new cells instead of setting
+the whole grid again. Usually only the new cells are uploaded; see
+<a href="../../performance/#append-to-a-heatmap">Append to a heatmap</a>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Plot</span> <span class="p">{</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>    <span class="kd">id: plot</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>    <span class="c1">// Shows the last 20 s; the heatmap keeps 60 s.</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>    <span class="k">xAxis:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Axis</span> <span class="p">{</span> <span class="k">autoScroll.span:</span> <span class="mi">20</span> <span class="p">}</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>    <span class="k">yAxis:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Axis</span> <span class="p">{</span> <span class="k">viewportMin:</span> <span class="mi">0</span><span class="p">;</span> <span class="k">viewportMax:</span> <span class="mi">1000</span> <span class="p">}</span>
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>    <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">HeatmapSeries</span> <span class="p">{</span>
+<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>        <span class="k">xAxis:</span> <span class="nx">plot</span><span class="p">.</span><span class="nx">xAxis</span>
+<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>        <span class="k">yAxis:</span> <span class="nx">plot</span><span class="p">.</span><span class="nx">yAxis</span>
+<a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>        <span class="k">xMin:</span> <span class="mi">0</span>
+<a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a>        <span class="k">cellSpan:</span> <span class="mf">0.05</span> <span class="c1">// Each column covers 0.05 s.</span>
+<a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a>        <span class="k">capacity:</span> <span class="mi">1200</span>
+<a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a>        <span class="k">yMin:</span> <span class="mi">0</span><span class="p">;</span> <span class="k">yMax:</span> <span class="mi">1000</span>
+<a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a>    <span class="p">}</span>
+<a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a><span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c1">// One spectrum of doubles, from the lowest frequency up.</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="n">heatmap</span><span class="o">-&gt;</span><span class="n">appendColumns</span><span class="p">(</span><span class="n">spectrum</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+</code></pre></div>
+<p>The function called sets the scroll direction:</p>
+<table>
+<thead>
+<tr>
+<th>Time runs along</th>
+<th>Use</th>
+<th>Order of the values</th>
+<th>New cells go after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>X</td>
+<td><code>appendColumns()</code></td>
+<td>Column by column, each from row 0 up</td>
+<td><code>xMax</code></td>
+</tr>
+<tr>
+<td>Y</td>
+<td><code>appendRows()</code></td>
+<td>Row by row, as for <code>setValues()</code></td>
+<td><code>yMax</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>appendColumnsF()</code> and <code>appendRowsF()</code> take floats. From a worker thread, use
+<code>postAppendColumns()</code>, <code>postAppendRows()</code>, or their <code>F</code> versions. Posted calls
+run in the order one thread posts them, so <code>postValues()</code> can replace the
+history between appends.</p>
+<ul>
+<li><code>capacity</code> is the largest number of rows or columns kept in the scroll
+  direction. A full grid drops its oldest ones, so index 0 is always the oldest
+  kept. The default, 0, keeps all.</li>
+<li><code>cellSpan</code> is the span of one row or column in data units. Without it, a
+  filled grid keeps the span its cells had, and an empty one uses 1.</li>
+<li>Set the start edge, here <code>xMin</code>, once. Both edges in the scroll direction then
+  move by themselves, and bindings on them stay in place.</li>
+<li>The first batch sets the number of rows or columns in the other direction.
+  Later batches must match it; others are rejected with a warning.</li>
+<li>Every batch continues where the last one ended. Append <code>NaN</code> cells for a
+  period without data, so that later cells stay at their time.</li>
+<li><code>Log</code> spacing isn't supported in the scroll direction.</li>
+</ul>
+<h3 id="scroll-the-axis">Scroll the axis<a class="headerlink" href="#scroll-the-axis" title="Permanent link">&para;</a></h3>
+<p><a href="../realtime/#scroll-and-pause"><code>autoScroll.span</code></a> on the axis of the scroll
+direction keeps the newest cells in view. The viewport ends at the grid's end
+edge, or at the newest value of another series on the axis. A curve on the same
+axis lines up when <code>xMin</code> and <code>cellSpan</code> use its time units.</p>
+<h3 id="show-time-relative-to-now">Show time relative to now<a class="headerlink" href="#show-time-relative-to-now" title="Permanent link">&para;</a></h3>
+<p>For an axis fixed at, for example, -10 to 0 seconds, leave <code>autoScroll</code> unset and
+move the end edge back after each append. In one call on the UI thread, no frame
+shows the grid in between:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">heatmap</span><span class="o">-&gt;</span><span class="n">appendRowsF</span><span class="p">(</span><span class="n">spectra</span><span class="p">,</span><span class="w"> </span><span class="n">rowCount</span><span class="p">);</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="n">heatmap</span><span class="o">-&gt;</span><span class="n">setYMax</span><span class="p">(</span><span class="mf">0.0</span><span class="p">);</span><span class="w"> </span><span class="c1">// Moves the whole grid.</span>
+</code></pre></div>
+<p>The spectrogram of the
+<a href="https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/showcases/vibration_monitoring">Vibration Monitoring example</a>
+works this way.</p>
 <h2 id="limits">Limits<a class="headerlink" href="#limits" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Each pixel takes the color of the cell under its center. Cells are not
   interpolated.</li>
-<li>Values are single precision.</li>
+<li>Double values, from <code>setValues()</code>, <code>setData()</code>, or QML, are stored as
+  doubles and read back exactly. They map onto the colormap as
+  split-precision values (a float high part and a float low part), so cells
+  such as <code>1e6 + k * 1e-3</code> take different colors. They use twice the memory
+  and GPU texture of float values from <code>setValuesF()</code> or <code>setDataF()</code>.</li>
+<li>A <code>logScale</code> colormap maps values at float precision.</li>
 <li>A grid with an infinite edge, such as <code>xMin: -Infinity</code>, draws nothing.</li>
 <li>A grid can have as many cells as the GPU data texture holds: about 67
-  million on a GPU with an 8192-pixel texture limit. A larger grid is not
-  drawn, and a warning is logged.</li>
+  million float or 33 million double cells on a GPU with an 8192-pixel
+  texture limit. A larger grid is not drawn, and a warning is logged.</li>
 <li>A grid of more than 16,777,216 (2^24) columns or rows is not drawn, and a
   warning is logged: the GPU locates cells in single precision.</li>
+<li>Where cells are narrower on screen than a cell selection's <code>border.width</code>,
+  the outline can miss an unselected cell between selected ones.</li>
 </ul>
 <p>Complete source: <a href="https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/plot_types/heatmap"><code>examples/plot_types/heatmap</code></a></p>
 

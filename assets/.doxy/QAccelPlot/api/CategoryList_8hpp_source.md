@@ -37,6 +37,7 @@ public:
 
 signals:
     void changed();
+    void slotsChanged();
 
 private:
     void append(Category* category);

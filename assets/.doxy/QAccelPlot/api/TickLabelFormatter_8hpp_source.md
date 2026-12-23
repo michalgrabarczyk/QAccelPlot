@@ -15,16 +15,42 @@
 #pragma once
 
 #include <QJSValue>
+#include <QList>
 #include <QObject>
+#include <QStringList>
 #include <QtQml/qqmlregistration.h>
 
 namespace QAccelPlot {
+
+struct TickSet {
+    bool isBound(qsizetype index) const;
+
+    bool isPowerOfTen(qsizetype index) const;
+
+    QList<qreal> values;    
+    qreal viewportMin{0.0}; 
+    qreal viewportMax{0.0}; 
+    qreal step{0.0};        
+    bool logScale{false};
+    QList<bool> bounds;
+};
+
+struct TickSetFormat {
+    int prefixExponent{0}; 
+};
+
+struct TickSetLabels {
+    QStringList labels;   
+    QString unitText;     
+    TickSetFormat format; 
+};
 
 class TickLabelFormatter : public QObject {
     Q_OBJECT
     QML_ANONYMOUS
 
     Q_PROPERTY(QJSValue tickLabel READ tickLabel WRITE setTickLabel NOTIFY tickLabelChanged)
+    Q_PROPERTY(int decimals READ decimals WRITE setDecimals RESET resetDecimals NOTIFY decimalsChanged)
 
 public:
     explicit TickLabelFormatter(QObject* parent = nullptr);
@@ -33,13 +59,22 @@ public:
 
     QString formatLogTick(qreal value) const;
 
+    TickSetLabels formatTicks(const TickSet& tickSet) const;
+
+    QString formatValue(qreal value, qreal resolution, const TickSetFormat& tickSetFormat) const;
+
     virtual qreal minimumTickStep() const;
 
     QJSValue tickLabel() const;
     void setTickLabel(const QJSValue& tickLabel);
 
+    int decimals() const;
+    void setDecimals(int decimals);
+    void resetDecimals();
+
 signals:
     void tickLabelChanged();
+    void decimalsChanged();
     void formatChanged();
 
 protected:
@@ -47,10 +82,19 @@ protected:
 
     virtual QString doFormatLogTick(qreal value) const;
 
+    virtual TickSetLabels doFormatTicks(const TickSet& tickSet) const;
+
+    virtual QString doFormatValue(qreal value, qreal resolution, const TickSetFormat& tickSetFormat) const;
+
+    QString formatTick(qreal value, qreal tickStep) const;
+
+    virtual QString doFormatTick(qreal value, qreal tickStep) const;
+
 private:
     bool callTickLabel(qreal value, qreal tickStep, QString& label) const;
 
     QJSValue tickLabel_;
+    int decimals_{-1};
 };
 
 } // namespace QAccelPlot

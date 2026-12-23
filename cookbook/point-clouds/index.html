@@ -27,7 +27,7 @@
     
     
       
-        <title>Point clouds - QAccelPlot v0.6.0 Documentation</title>
+        <title>Point clouds - QAccelPlot v0.7.0 Documentation</title>
       
     
     
@@ -81,7 +81,7 @@
     "@type": "Person",
     "name": "Michal Grabarczyk"
   },
-  "softwareVersion": "0.6.0",
+  "softwareVersion": "0.7.0",
   "operatingSystem": "Cross-platform (Windows, Linux, macOS)",
   "applicationCategory": "DeveloperApplication",
   "keywords": ["plotting", "Qt Quick", "QML", "Scene Graph", "GPU", "real-time", "data visualization", "C++"]
@@ -133,7 +133,7 @@
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="../.." title="QAccelPlot v0.6.0 Documentation" class="md-header__button md-logo" aria-label="QAccelPlot v0.6.0 Documentation" data-md-component="logo">
+    <a href="../.." title="QAccelPlot v0.7.0 Documentation" class="md-header__button md-logo" aria-label="QAccelPlot v0.7.0 Documentation" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -147,7 +147,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            QAccelPlot v0.6.0 Documentation
+            QAccelPlot v0.7.0 Documentation
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -271,13 +271,13 @@
 
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="QAccelPlot v0.6.0 Documentation" class="md-nav__button md-logo" aria-label="QAccelPlot v0.6.0 Documentation" data-md-component="logo">
+    <a href="../.." title="QAccelPlot v0.7.0 Documentation" class="md-nav__button md-logo" aria-label="QAccelPlot v0.7.0 Documentation" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    QAccelPlot v0.6.0 Documentation
+    QAccelPlot v0.7.0 Documentation
   </label>
   
     <div class="md-nav__source">
@@ -415,6 +415,12 @@
       
         
           
+        
+      
+        
+      
+        
+      
         
       
         
@@ -632,6 +638,62 @@
     
   
     Multiple axes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../aspect-ratio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aspect ratio lock
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../axis-limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Axis limits
   
 
     
@@ -1047,6 +1109,34 @@
     
   
     Error bars
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../candlesticks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Candlesticks
   
 
     
@@ -1665,6 +1755,8 @@ markers suits small scatter plots only.</p>
 <p>Overlapping translucent markers blend separately, so dense regions read as
 density. Points are drawn in data order.</p>
 <p>The default legend shows the marker shape and <code>color</code>.</p>
+<p>For positions in space, such as a map, lock <code>yAxis</code> to <code>xAxis</code> so circles
+stay round while zooming; see <a href="../aspect-ratio/">Aspect ratio lock</a>.</p>
 <h2 id="color-points-by-value">Color points by value<a class="headerlink" href="#color-points-by-value" title="Permanent link">&para;</a></h2>
 <p>Give each point a value and assign a <a href="../../api/classQAccelPlot_1_1Colormap/"><code>Colormap</code></a>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">PointCloud</span> <span class="p">{</span>
@@ -1688,18 +1780,29 @@ their <code>position</code> and <code>color</code>:</p>
 <a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="p">}</span>
 </code></pre></div>
 <p><code>min</code> and <code>max</code> bound the value range. An unset bound is resolved from the
-data, so series sharing one colormap can resolve different ranges.
+data, so series sharing one colormap can resolve different ranges; it reads <code>NaN</code>,
+and assigning <code>undefined</code> unsets it again.
 <code>setRange(min, max)</code> sets both with one update. Set <code>logScale: true</code>
-when the values span decades; values at or below zero are then drawn with
-<code>color</code>.</p>
+when the values span decades; values at or below zero then can't be mapped
+and don't count toward an unset bound.</p>
 <p>From QML, call <code>setValues()</code> after <code>setData()</code> with one value per point. From
 C++, pass values together with the positions:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">cloud</span><span class="o">-&gt;</span><span class="n">setDataF</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">xyInterleaved</span><span class="p">),</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">values</span><span class="p">),</span><span class="w"> </span><span class="n">pointCount</span><span class="p">);</span>
 </code></pre></div>
-<p><code>setData()</code> takes the same arguments with a <code>std::vector&lt;double&gt;</code> of positions.
-Values are single precision either way.</p>
-<p><code>dataValueMin</code> and <code>dataValueMax</code> expose the resolved bounds. Points with a
-non-finite value use <code>color</code>.</p>
+<p><code>setData()</code> takes <code>std::vector&lt;double&gt;</code> positions and values. Double values,
+from <code>setData()</code> or QML <code>setValues()</code>, are read back exactly and map onto the
+colormap as split-precision values (a float high part and a float low part),
+so points such as <code>1e6 + k * 1e-3</code> take different colors. A <code>logScale</code>
+colormap maps them at float precision.</p>
+<p><code>dataValueMin</code> and <code>dataValueMax</code> expose the resolved bounds.</p>
+<p>Points whose value the colormap cannot map, a non-finite value or one at or
+below zero under <code>logScale</code>, use <code>color</code>. Set the colormap's
+<code>extremes.invalidColor</code> to draw them in that color instead, as every series sharing
+the colormap does; see <a href="../heatmaps/#show-missing-values">Show missing values</a>.
+Points past a fixed <code>min</code> or <code>max</code> take the ramp end, or the colormap's
+<code>extremes.underColor</code> and <code>extremes.overColor</code>, which can also apply past
+thresholds of their own; see
+<a href="../heatmaps/#highlight-clipped-values">Highlight clipped values</a>.</p>
 <h2 id="show-a-color-bar">Show a color bar<a class="headerlink" href="#show-a-color-bar" title="Permanent link">&para;</a></h2>
 <p><a href="../../api/classQAccelPlot_1_1ColorBar/"><code>QAccelPlot.ColorBar</code></a> draws the series' colormap with ticks for
 the resolved value range:</p>
@@ -1730,15 +1833,28 @@ the resolved value range:</p>
 <li>Set <code>height</code> on a vertical bar, or <code>width</code> on a horizontal one, to change its
   length. Raise <code>tickLabelWidth</code> when the labels of a vertical bar are clipped.</li>
 <li><code>ticker</code> configures the ticks, as on <code>Axis.ticker</code>.</li>
-<li><code>interactive: true</code> lets the user pan the range with a left drag, zoom it
-  with the wheel, and resolve it from the data again with a double-click. The
-  gestures set the colormap's <code>min</code> and <code>max</code>, so leave both unbound.</li>
+<li><code>label</code> takes <code>alignment</code>, <code>rotation</code>, <code>offset</code>, <code>padding</code>, and <code>delegate</code>
+  as on <a href="../axis-labels/"><code>Axis.label</code></a>. <code>padding</code> is measured from the strip's
+  outer edge, and the delegate's <code>parent</code> is the bar.</li>
+<li><code>interactions: QAccelPlot.Interaction.All</code> lets the user pan the range with
+  a left drag (<code>Interaction.Pan</code>), zoom it with the wheel (<code>Interaction.Zoom</code>),
+  and resolve it from the data again with a double-click
+  (<code>Interaction.Rescale</code>). The default, <code>Interaction.None</code>, leaves these
+  gestures to the plot below. With any other value, the bar takes every drag,
+  wheel step, and double-click on it, and the ones it doesn't allow do
+  nothing. The gestures set the colormap's <code>min</code> and <code>max</code>, so leave both
+  unbound.</li>
+<li><code>hovered</code> is <code>true</code> while the mouse pointer is over the bar, whatever
+  <code>interactions</code> allows. The bar draws no highlight itself; bind
+  <code>border.color</code> to <code>hovered</code> for one. A bar that takes hover hides it from
+  the plot beneath, so set <code>hoverEnabled: false</code> on a bar over the plot area
+  to keep series hover and hover inspection working there.</li>
 </ul>
 <h2 id="stream-point-data">Stream point data<a class="headerlink" href="#stream-point-data" title="Permanent link">&para;</a></h2>
-<p>From a worker thread, hand over complete frames with <code>postData()</code>, which
-moves the buffers:</p>
+<p>From a worker thread, hand over complete frames with <code>postDataF()</code>, or
+<code>postData()</code> for doubles, which moves the buffers:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1">// Worker thread</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">cloud</span><span class="o">-&gt;</span><span class="n">postData</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">xy</span><span class="p">),</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">values</span><span class="p">),</span><span class="w"> </span><span class="n">pointCount</span><span class="p">);</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">cloud</span><span class="o">-&gt;</span><span class="n">postDataF</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">xy</span><span class="p">),</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">values</span><span class="p">),</span><span class="w"> </span><span class="n">pointCount</span><span class="p">);</span>
 </code></pre></div>
 <p>Post no faster than frames are presented; see
 <a href="../background-data/">Background data production</a>.</p>
@@ -1760,7 +1876,6 @@ moves the buffers:</p>
 <li><code>setValues()</code> animates too. Called after <code>setData()</code>, it keeps that
   animation, with the points in their new colors.</li>
 <li><code>clearData()</code> runs the exit transition.</li>
-<li>While a transition is enabled, the float paths store doubles.</li>
 </ul>
 <h2 id="invalid-points">Invalid points<a class="headerlink" href="#invalid-points" title="Permanent link">&para;</a></h2>
 <p>Non-finite coordinates, and non-positive ones on a logarithmic axis, are not
@@ -1768,7 +1883,9 @@ drawn, not picked, and do not contribute to axis data ranges. They stay in
 storage, so indices are stable.</p>
 <h2 id="hover">Hover<a class="headerlink" href="#hover" title="Permanent link">&para;</a></h2>
 <p><code>hoveredIndex</code> is the index of the valid point nearest to the mouse pointer
-within <code>hoverRadius</code> pixels, or <code>-1</code>. Combine it with <code>pointAt()</code>, <code>valueAt()</code>,
+within <code>hoverRadius</code> pixels (default 6) of its marker, or <code>-1</code>. Set <code>hoverColor</code>
+to draw the hovered point in that color, over <code>color</code> and the colormap; it is
+unset by default, which draws no highlight. Combine it with <code>pointAt()</code>, <code>valueAt()</code>,
 and a <code>QAccelPlot.DataAnchor</code> to show a tooltip:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">DataAnchor</span> <span class="p">{</span>
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="nx">readonly</span> <span class="nx">property</span> <span class="nx">point</span> <span class="k">hovered:</span> <span class="nx">samples</span><span class="p">.</span><span class="nx">hoveredIndex</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="o">?</span> <span class="nx">samples</span><span class="p">.</span><span class="nx">pointAt</span><span class="p">(</span><span class="nx">samples</span><span class="p">.</span><span class="nx">hoveredIndex</span><span class="p">)</span> <span class="o">:</span> <span class="nx">Qt</span><span class="p">.</span><span class="nx">point</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
@@ -1785,7 +1902,9 @@ and a <code>QAccelPlot.DataAnchor</code> to show a tooltip:</p>
 <a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="p">}</span>
 </code></pre></div>
 <p>Only positions near a point count as inside the series, so stacked series
-underneath still receive hover events elsewhere. For the lookup cost, see
+underneath still receive hover events elsewhere. <code>pointIndexAt(position)</code>
+applies the hover test to any position in the series item, such as a click,
+and returns the index or -1. For the lookup cost, see
 <a href="../../performance/#hover-interactions">Hover interactions</a>.</p>
 <h2 id="limits">Limits<a class="headerlink" href="#limits" title="Permanent link">&para;</a></h2>
 <ul>
@@ -1793,9 +1912,11 @@ underneath still receive hover events elsewhere. For the lookup cost, see
   the data, so values far from zero such as epoch timestamps stay precise.
   <code>setDataF()</code> stores floats.</li>
 <li>The number of drawable points is bounded by the GPU's maximum texture size:
-  about 22 million points with values, or 33 million without, on a GPU with
-  an 8192-pixel texture limit, and twice that with a 16384-pixel limit. Extra
-  points are not drawn, and a warning is logged once.</li>
+  on a GPU with an 8192-pixel texture limit, about 33 million points without
+  values, 22 million with float values, or 16 million with double values, and
+  twice that with a 16384-pixel limit. Extra points are not drawn, and a
+  warning is logged once. A cloud with double values over the limit draws
+  nothing.</li>
 </ul>
 <p>Complete source: <a href="https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/plot_types/point_cloud"><code>examples/plot_types/point_cloud</code></a></p>
 

@@ -27,7 +27,7 @@
     
     
       
-        <title>Troubleshooting - QAccelPlot v0.6.0 Documentation</title>
+        <title>Troubleshooting - QAccelPlot v0.7.0 Documentation</title>
       
     
     
@@ -81,7 +81,7 @@
     "@type": "Person",
     "name": "Michal Grabarczyk"
   },
-  "softwareVersion": "0.6.0",
+  "softwareVersion": "0.7.0",
   "operatingSystem": "Cross-platform (Windows, Linux, macOS)",
   "applicationCategory": "DeveloperApplication",
   "keywords": ["plotting", "Qt Quick", "QML", "Scene Graph", "GPU", "real-time", "data visualization", "C++"]
@@ -133,7 +133,7 @@
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href=".." title="QAccelPlot v0.6.0 Documentation" class="md-header__button md-logo" aria-label="QAccelPlot v0.6.0 Documentation" data-md-component="logo">
+    <a href=".." title="QAccelPlot v0.7.0 Documentation" class="md-header__button md-logo" aria-label="QAccelPlot v0.7.0 Documentation" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -147,7 +147,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            QAccelPlot v0.6.0 Documentation
+            QAccelPlot v0.7.0 Documentation
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -271,13 +271,13 @@
 
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href=".." title="QAccelPlot v0.6.0 Documentation" class="md-nav__button md-logo" aria-label="QAccelPlot v0.6.0 Documentation" data-md-component="logo">
+    <a href=".." title="QAccelPlot v0.7.0 Documentation" class="md-nav__button md-logo" aria-label="QAccelPlot v0.7.0 Documentation" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    QAccelPlot v0.6.0 Documentation
+    QAccelPlot v0.7.0 Documentation
   </label>
   
     <div class="md-nav__source">
@@ -413,6 +413,12 @@
       
         
           
+        
+      
+        
+      
+        
+      
         
       
         
@@ -630,6 +636,62 @@
     
   
     Multiple axes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cookbook/aspect-ratio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aspect ratio lock
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cookbook/axis-limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Axis limits
   
 
     
@@ -910,6 +972,34 @@
     
   
     Error bars
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cookbook/candlesticks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Candlesticks
   
 
     
@@ -1646,15 +1736,19 @@ work.</p>
 <li>The data buffer contains exactly two floats per declared point.</li>
 </ol>
 <h2 id="rescale-does-not-fit-the-data">Rescale does not fit the data<a class="headerlink" href="#rescale-does-not-fit-the-data" title="Permanent link">&para;</a></h2>
-<p>Data passed with <code>DataBounds</code> is not scanned: a rescale fits the given bounds,
+<p>Data passed with <code>DataBounds</code> is not scanned: a rescale fits the given ranges,
 so they must cover the data. Every series attached to an axis contributes to
 its data range.</p>
 <h2 id="pan-and-zoom-snap-back">Pan and zoom snap back<a class="headerlink" href="#pan-and-zoom-snap-back" title="Permanent link">&para;</a></h2>
 <p>An axis with <a href="../api/classQAccelPlot_1_1Axis/#property-autorescale-12"><code>autoRescale</code></a> refits its viewport on every
 data update. Set <code>autoRescale</code> to <code>false</code> while the user navigates.</p>
+<p>An axis with <a href="../cookbook/realtime/#scroll-and-pause"><code>autoScroll.span</code></a> replaces a
+viewport set from code on the next data update. Set <code>autoScroll.paused</code> first.</p>
 <h2 id="a-real-time-plot-stutters">A real-time plot stutters<a class="headerlink" href="#a-real-time-plot-stutters" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Run the data producer off the UI thread.</li>
+<li>Append new data points instead of replacing the whole window, and check that
+  no feature in use <a href="../performance/#append-to-a-curve">costs work for every data point</a>.</li>
 <li>Use a Release build.</li>
 <li>Move interleaved float buffers instead of building <code>QList&lt;QPointF&gt;</code>.</li>
 <li>Do not publish more frames than the display presents.</li>

@@ -14,6 +14,7 @@
 //
 #pragma once
 
+#include "QAccelPlot/Range.hpp"
 #include "QAccelPlot/renderers/BandEdgeRenderer.hpp"
 #include "QAccelPlot/series/BandEdges.hpp"
 #include "QAccelPlot/series/PlotSeries.hpp"
@@ -51,6 +52,7 @@ public:
     BandEdges* edges() const;
 
     Q_INVOKABLE void appendData(qreal x, qreal low, qreal high);
+    Q_INVOKABLE void replaceData(int index, qreal x, qreal low, qreal high);
     Q_INVOKABLE void setData(const QList<qreal>& xs, const QList<qreal>& lows, const QList<qreal>& highs);
     void setData(const std::vector<double>& xs, const std::vector<double>& lows, const std::vector<double>& highs);
     // The PlotSeries overloads take interleaved (x, low, high) triples, as doubles or floats.
@@ -76,15 +78,9 @@ protected:
     void hoverLeaveEvent(QHoverEvent* event) override;
     void onAxisScaleChanged() override;
     void onAxisRangeChanged() override;
-    void onDataPointsChanged(DataChange change, int previousCount) override;
+    void onDataPointsChanged(const DataUpdate& dataUpdate) override;
 
 private:
-    // The drawn band at one X: the smaller and larger interpolated value.
-    struct Span {
-        qreal low;
-        qreal high;
-    };
-
     // What the fill and the edge lines draw this frame: viewport uniforms relative to the render
     // origin, and the number of data points within the GPU capacity.
     struct RenderView {
@@ -101,11 +97,11 @@ private:
     // Returns value \a component (0 = x, 1 = low, 2 = high) of data point \a index.
     double value(int index, int component) const;
     bool dataPointValid(int index) const;
-    void updateXAscending();
-    // Returns the band at x as drawn from the first dataPointCount data points.
-    std::optional<Span> spanAt(qreal x, int dataPointCount) const;
+    // Returns how many of data points index and index + 1 break the X order while data point index has X x.
+    int xOrderBreaksAround(int index, double x) const;
+    // Returns the range the band covers at x, as drawn from the first dataPointCount data points.
+    std::optional<Range> rangeAt(qreal x, int dataPointCount) const;
     bool edgesVisible() const;
-    QColor edgeColor() const;
     // Re-tests the last hover position after the data or the axes moved under the cursor.
     void refreshHovered();
     // Follows edits of the current edge line style, such as a new dash pattern.
@@ -121,7 +117,8 @@ private:
     std::optional<QPointF> hoverPosition_;
     // Render revision of the data points last uploaded to the GPU.
     std::uint64_t uploadedRevision_{0};
-    bool xAscending_{true};
+    // Data points whose X is NaN or below the previous X; X ascends when there are none.
+    int xOrderBreaks_{0};
     QMetaObject::Connection edgeStyleConnection_;
     BandEdgeRenderer lowerEdgeRenderer_{BandEdgeMaterial::Edge::Lower};
     BandEdgeRenderer upperEdgeRenderer_{BandEdgeMaterial::Edge::Upper};

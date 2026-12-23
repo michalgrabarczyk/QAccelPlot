@@ -5,7 +5,9 @@
     <innerdir refid="dir_70e6e0d61970c92b37b608a046280901">QAccelPlot/src/QAccelPlot/series/internal</innerdir>
     <innerfile refid="BandEdges_8hpp">BandEdges.hpp</innerfile>
     <innerfile refid="BandSeries_8hpp">BandSeries.hpp</innerfile>
+    <innerfile refid="BarBorder_8hpp">BarBorder.hpp</innerfile>
     <innerfile refid="BarSeries_8hpp">BarSeries.hpp</innerfile>
+    <innerfile refid="CandlestickSeries_8hpp">CandlestickSeries.hpp</innerfile>
     <innerfile refid="Category_8hpp">Category.hpp</innerfile>
     <innerfile refid="ColormappedSeries_8hpp">ColormappedSeries.hpp</innerfile>
     <innerfile refid="DataPointStore_8hpp">DataPointStore.hpp</innerfile>

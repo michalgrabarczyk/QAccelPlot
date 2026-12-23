@@ -105,7 +105,7 @@ _Internal renderer responsible for building and updating QSGNode marker geometry
 ## Detailed Description
 
 
-Renders per-point markers as two triangles per point. The vertex buffer depends only on the point count, so data updates of the same size only upload the data texture. 
+Renders per-point markers as two triangles per point. The vertex buffer depends only on the point count, so data updates of the same size only upload the data texture. The vertices of points reserved beyond the point count are culled. 
 
 
     
@@ -177,7 +177,7 @@ QSGNode * QAccelPlot::LineCurvePointRenderer::paint (
 
 
 
-The vertex buffer is written only when the point count changes, from _params.vertexCache_ when it matches. 
+The vertex buffer is written only when the number of points it has room for changes, from _params.vertexCache_ when it matches. 
 
 
         

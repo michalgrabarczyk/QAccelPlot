@@ -23,7 +23,7 @@
     
     
       
-        <title>Class QAccelPlot::DataPointStore - QAccelPlot v0.6.0 Documentation</title>
+        <title>Class QAccelPlot::DataPointStore - QAccelPlot v0.7.0 Documentation</title>
       
     
     
@@ -75,7 +75,7 @@
     "@type": "Person",
     "name": "Michal Grabarczyk"
   },
-  "softwareVersion": "0.6.0",
+  "softwareVersion": "0.7.0",
   "operatingSystem": "Cross-platform (Windows, Linux, macOS)",
   "applicationCategory": "DeveloperApplication",
   "keywords": ["plotting", "Qt Quick", "QML", "Scene Graph", "GPU", "real-time", "data visualization", "C++"]
@@ -127,7 +127,7 @@
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="../.." title="QAccelPlot v0.6.0 Documentation" class="md-header__button md-logo" aria-label="QAccelPlot v0.6.0 Documentation" data-md-component="logo">
+    <a href="../.." title="QAccelPlot v0.7.0 Documentation" class="md-header__button md-logo" aria-label="QAccelPlot v0.7.0 Documentation" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -141,7 +141,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            QAccelPlot v0.6.0 Documentation
+            QAccelPlot v0.7.0 Documentation
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -265,13 +265,13 @@
 
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="QAccelPlot v0.6.0 Documentation" class="md-nav__button md-logo" aria-label="QAccelPlot v0.6.0 Documentation" data-md-component="logo">
+    <a href="../.." title="QAccelPlot v0.7.0 Documentation" class="md-nav__button md-logo" aria-label="QAccelPlot v0.7.0 Documentation" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    QAccelPlot v0.6.0 Documentation
+    QAccelPlot v0.7.0 Documentation
   </label>
   
     <div class="md-nav__source">
@@ -407,6 +407,12 @@
       
         
           
+        
+      
+        
+      
+        
+      
         
       
         
@@ -624,6 +630,62 @@
     
   
     Multiple axes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbook/aspect-ratio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aspect ratio lock
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbook/axis-limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Axis limits
   
 
     
@@ -904,6 +966,34 @@
     
   
     Error bars
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbook/candlesticks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Candlesticks
   
 
     
@@ -1460,6 +1550,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#typedef-ranges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        typedef Ranges
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1500,10 +1601,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#function-assignfloat" class="md-nav__link">
+  <a href="#function-appendfloats" class="md-nav__link">
     <span class="md-ellipsis">
       
-        function assignFloat
+        function appendFloats
       
     </span>
   </a>
@@ -1511,10 +1612,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#function-assignprecise" class="md-nav__link">
+  <a href="#function-assigndouble" class="md-nav__link">
     <span class="md-ellipsis">
       
-        function assignPrecise
+        function assignDouble
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-assignfloat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function assignFloat
       
     </span>
   </a>
@@ -1544,6 +1656,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#function-capacity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function capacity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#function-categories" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1555,10 +1678,32 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#function-category" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function category
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#function-clear" class="md-nav__link">
     <span class="md-ellipsis">
       
         function clear
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-clearcategory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function clearCategory
       
     </span>
   </a>
@@ -1599,6 +1744,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#function-datapointstride" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function dataPointStride
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#function-dimensionstate" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1621,10 +1777,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#function-extents" class="md-nav__link">
+  <a href="#function-droppedbyappending" class="md-nav__link">
     <span class="md-ellipsis">
       
-        function extents
+        function droppedByAppending
       
     </span>
   </a>
@@ -1665,10 +1821,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#function-isprecise" class="md-nav__link">
+  <a href="#function-isdouble" class="md-nav__link">
     <span class="md-ellipsis">
       
-        function isPrecise
+        function isDouble
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-keptcount" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function keptCount
       
     </span>
   </a>
@@ -1687,10 +1854,32 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#function-promotetoprecise" class="md-nav__link">
+  <a href="#function-onlyappendedsince" class="md-nav__link">
     <span class="md-ellipsis">
       
-        function promoteToPrecise
+        function onlyAppendedSince
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-promotetodouble" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function promoteToDouble
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-ranges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function ranges
       
     </span>
   </a>
@@ -1724,6 +1913,17 @@
     <span class="md-ellipsis">
       
         function renderData
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-renderdroppedcount" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function renderDroppedCount
       
     </span>
   </a>
@@ -1786,10 +1986,32 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#function-renderedranges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function renderedRanges
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#function-renderedview" class="md-nav__link">
     <span class="md-ellipsis">
       
         function renderedView
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-replace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function replace
       
     </span>
   </a>
@@ -1808,6 +2030,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#function-setcapacity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function setCapacity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#function-setcategories" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1819,10 +2052,32 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#function-setcategory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function setCategory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#function-setdimensionstate" class="md-nav__link">
     <span class="md-ellipsis">
       
         function setDimensionState
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-setdouble" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function setDouble
       
     </span>
   </a>
@@ -1863,17 +2118,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#function-setprecise" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        function setPrecise
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#function-setskipinvalid" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1889,6 +2133,28 @@
     <span class="md-ellipsis">
       
         function skipInvalid
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-splitsattributes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function splitsAttributes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-uncategorized" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function uncategorized
       
     </span>
   </a>
@@ -1956,19 +2222,7 @@
 <tbody>
 <tr>
 <td style="text-align: right;">struct</td>
-<td style="text-align: left;"><a href="../structQAccelPlot_1_1DataPointStore_1_1AttributeView/"><strong>AttributeView</strong></a> <br><em>Read-only view over the float attributes of the stored data points.</em></td>
-</tr>
-<tr>
-<td style="text-align: right;">struct</td>
 <td style="text-align: left;"><a href="../structQAccelPlot_1_1DataPointStore_1_1DimensionState/"><strong>DimensionState</strong></a> <br><em>Scale and viewport of one dimension, as its axis currently shows it.</em></td>
-</tr>
-<tr>
-<td style="text-align: right;">struct</td>
-<td style="text-align: left;"><a href="../structQAccelPlot_1_1DataPointStore_1_1Extent/"><strong>Extent</strong></a> <br><em>Smallest and largest valid coordinate in one dimension.</em></td>
-</tr>
-<tr>
-<td style="text-align: right;">struct</td>
-<td style="text-align: left;"><a href="../structQAccelPlot_1_1DataPointStore_1_1Extents/"><strong>Extents</strong></a> <br><a href="../structQAccelPlot_1_1DataPointStore_1_1Extents/"><em><strong>Extents</strong></em></a> <em>in both dimensions; a dimension without a valid coordinate has none.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">struct</td>
@@ -1976,11 +2230,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">struct</td>
-<td style="text-align: left;"><a href="../structQAccelPlot_1_1DataPointStore_1_1View/"><strong>View</strong></a> <br><em>Read-only view over interleaved data points in float or double precision.</em></td>
-</tr>
-<tr>
-<td style="text-align: right;">struct</td>
-<td style="text-align: left;"><a href="../structQAccelPlot_1_1DataPointStore_1_1Viewport/"><strong>Viewport</strong></a> <br><em>Visible range of one dimension.</em></td>
+<td style="text-align: left;"><a href="../structQAccelPlot_1_1DataPointStore_1_1View/"><strong>View</strong></a> <br><em>Read-only view over interleaved data points stored as doubles or as floats.</em></td>
 </tr>
 </tbody>
 </table>
@@ -1999,7 +2249,11 @@
 </tr>
 <tr>
 <td style="text-align: right;">enum</td>
-<td style="text-align: left;"><a href="#enum-rangerule"><strong>RangeRule</strong></a>  <br><em>Which coordinates count toward the extents.</em></td>
+<td style="text-align: left;"><a href="#enum-rangerule"><strong>RangeRule</strong></a>  <br><em>Which coordinates count toward the ranges.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">typedef <a href="../structQAccelPlot_1_1Internal_1_1BlockRanges_1_1Ranges/"><strong>Internal::BlockRanges::Ranges</strong></a></td>
+<td style="text-align: left;"><a href="#typedef-ranges"><strong>Ranges</strong></a>  <br><a href="./#typedef-ranges"><em><strong>Ranges</strong></em></a> <em>in both dimensions; a dimension without a valid coordinate has none.</em></td>
 </tr>
 </tbody>
 </table>
@@ -2018,31 +2272,47 @@
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-append"><strong>append</strong></a> (const double * coordinates) <br><em>Appends one double data point of</em> <code>columnCount()</code> <em>coordinates; promotes float data first.</em></td>
+<td style="text-align: left;"><a href="#function-append"><strong>append</strong></a> (const double * coordinates, int count=1) <br><em>Appends</em> <em>count</em> <em>double data points of</em><code>columnCount()</code> <em>coordinates each; promotes float data first.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="#function-appendfloats"><strong>appendFloats</strong></a> (const float * coordinates, int count) <br><em>Appends</em> <em>count</em> <em>float data points of</em><code>columnCount()</code> <em>coordinates each.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="#function-assigndouble"><strong>assignDouble</strong></a> (const double * coordinates, int count) <br><em>Replaces the data points with</em> <em>count</em> <em>double data points copied from__coordinates</em> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
 <td style="text-align: left;"><a href="#function-assignfloat"><strong>assignFloat</strong></a> (const float * coordinates, int count) <br><em>Replaces the data points with</em> <em>count</em> <em>float data points copied from__coordinates</em> <em>, reusing the allocation.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-assignprecise"><strong>assignPrecise</strong></a> (const double * coordinates, int count) <br><em>Replaces the data points with</em> <em>count</em> <em>double data points copied from__coordinates</em> <em>.</em></td>
+<td style="text-align: right;">double</td>
+<td style="text-align: left;"><a href="#function-attribute"><strong>attribute</strong></a> (int index, int which=0) noexcept const<br><em>Returns attribute</em> <em>which</em> <em>of data point__index</em> <em>without narrowing it; NaN without attributes.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">float</td>
-<td style="text-align: left;"><a href="#function-attribute"><strong>attribute</strong></a> (int index, int which=0) noexcept const<br><em>Returns attribute</em> <em>which</em> <em>of data point__index</em> <em>; NaN without attributes.</em></td>
+<td style="text-align: right;"><a href="../structQAccelPlot_1_1Internal_1_1NumberView/"><strong>Internal::NumberView</strong></a></td>
+<td style="text-align: left;"><a href="#function-attributes"><strong>attributes</strong></a> () noexcept const<br><em>Returns the stored attributes: doubles for double data points, floats for float ones; empty without attributes.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="../structQAccelPlot_1_1DataPointStore_1_1AttributeView/"><strong>AttributeView</strong></a></td>
-<td style="text-align: left;"><a href="#function-attributes"><strong>attributes</strong></a> () noexcept const<br><em>Returns the stored float attributes.</em></td>
+<td style="text-align: right;">int</td>
+<td style="text-align: left;"><a href="#function-capacity"><strong>capacity</strong></a> () noexcept const<br><em>Returns the largest number of data points kept, or 0 without a limit.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">const std::vector&lt; int &gt; &amp;</td>
-<td style="text-align: left;"><a href="#function-categories"><strong>categories</strong></a> () noexcept const<br><em>Returns the stored categories: empty, or one per data point.</em></td>
+<td style="text-align: left;"><a href="#function-categories"><strong>categories</strong></a> () noexcept const<br><em>Returns the stored categories: empty, or one per data point, -1 for those without a category.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">std::optional&lt; int &gt;</td>
+<td style="text-align: left;"><a href="#function-category"><strong>category</strong></a> (int index) noexcept const<br><em>Returns the category of data point</em> <em>index</em> <em>, or</em><code>std::nullopt</code> <em>when it has none.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
 <td style="text-align: left;"><a href="#function-clear"><strong>clear</strong></a> () <br><em>Removes all data points, attributes, and categories.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="#function-clearcategory"><strong>clearCategory</strong></a> (int index) <br><em>Leaves data point</em> <em>index</em> <em>without a category.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
@@ -2057,6 +2327,10 @@
 <td style="text-align: left;"><a href="#function-count"><strong>count</strong></a> () noexcept const<br><em>Returns the number of data points.</em></td>
 </tr>
 <tr>
+<td style="text-align: right;">int</td>
+<td style="text-align: left;"><a href="#function-datapointstride"><strong>dataPointStride</strong></a> () noexcept const<br><em>Returns the values per stored or drawn data point: its coordinates, then its attributes.</em></td>
+</tr>
+<tr>
 <td style="text-align: right;">const <a href="../structQAccelPlot_1_1DataPointStore_1_1DimensionState/"><strong>DimensionState</strong></a> &amp;</td>
 <td style="text-align: left;"><a href="#function-dimensionstate"><strong>dimensionState</strong></a> (<a href="./#enum-dimension"><strong>Dimension</strong></a> dimension) noexcept const<br><em>Returns the scale and viewport last given for</em> <em>dimension</em> <em>.</em></td>
 </tr>
@@ -2065,12 +2339,12 @@
 <td style="text-align: left;"><a href="#function-drawnview"><strong>drawnView</strong></a> () const<br><em>Returns the data points that are drawn: the drawn ones, or the stored ones.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="../structQAccelPlot_1_1DataPointStore_1_1Extents/"><strong>Extents</strong></a></td>
-<td style="text-align: left;"><a href="#function-extents"><strong>extents</strong></a> (bool logScaleX, bool logScaleY, int first=0, int last=-1) const<br><em>Returns the extents of data points [</em> <em>first</em> _,_<em>last</em> <em>) under the layout's range rule.</em></td>
+<td style="text-align: right;">int</td>
+<td style="text-align: left;"><a href="#function-droppedbyappending"><strong>droppedByAppending</strong></a> (int count) noexcept const<br><em>Returns how many of the stored data points, the oldest ones, are dropped when</em> <em>count</em> <em>are appended.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">bool</td>
-<td style="text-align: left;"><a href="#function-hasattributes"><strong>hasAttributes</strong></a> () noexcept const<br><em>Returns whether the data points carry float attributes.</em></td>
+<td style="text-align: left;"><a href="#function-hasattributes"><strong>hasAttributes</strong></a> () noexcept const<br><em>Returns whether the data points carry attributes.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">bool</td>
@@ -2082,15 +2356,27 @@
 </tr>
 <tr>
 <td style="text-align: right;">bool</td>
-<td style="text-align: left;"><a href="#function-isprecise"><strong>isPrecise</strong></a> () noexcept const<br><em>Returns whether the data points are stored as doubles.</em></td>
+<td style="text-align: left;"><a href="#function-isdouble"><strong>isDouble</strong></a> () noexcept const<br><em>Returns whether the data points are stored as doubles.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">int</td>
+<td style="text-align: left;"><a href="#function-keptcount"><strong>keptCount</strong></a> (int count) noexcept const<br><em>Returns how many of</em> <em>count</em> <em>data points set or appended at once are kept.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">const <a href="../structQAccelPlot_1_1DataPointStore_1_1Layout/"><strong>Layout</strong></a> &amp;</td>
 <td style="text-align: left;"><a href="#function-layout"><strong>layout</strong></a> () noexcept const<br><em>Returns the data point layout.</em></td>
 </tr>
 <tr>
+<td style="text-align: right;">bool</td>
+<td style="text-align: left;"><a href="#function-onlyappendedsince"><strong>onlyAppendedSince</strong></a> (std::uint64_t revision) noexcept const<br><em>Returns whether the render data only grew at its end, and lost data points at its front, since</em> <code>renderRevision()</code> <em>was__revision</em> <em>.</em></td>
+</tr>
+<tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-promotetoprecise"><strong>promoteToPrecise</strong></a> () <br><em>Converts float data points to double, so later updates keep their precision. Does nothing for double data.</em></td>
+<td style="text-align: left;"><a href="#function-promotetodouble"><strong>promoteToDouble</strong></a> () <br><em>Converts float data points to double, so later updates keep their precision. Does nothing for double data.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="./#typedef-ranges"><strong>Ranges</strong></a></td>
+<td style="text-align: left;"><a href="#function-ranges"><strong>ranges</strong></a> (bool logScaleX, bool logScaleY, int first=0, int last=-1) const<br><em>Returns the ranges of data points [</em> <em>first</em> _,_<em>last</em> <em>) under the layout's range rule.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
@@ -2101,8 +2387,12 @@
 <td style="text-align: left;"><a href="#function-rendercount"><strong>renderCount</strong></a> () const<br><em>Returns the number of data points in the render data.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">const std::vector&lt; float &gt; &amp;</td>
+<td style="text-align: right;">const <a href="../classQAccelPlot_1_1Internal_1_1SlidingBuffer/"><strong>Internal::SlidingBuffer</strong></a>&lt; float &gt; &amp;</td>
 <td style="text-align: left;"><a href="#function-renderdata"><strong>renderData</strong></a> () const<br><em>Returns the float render data, rebuilding it first when stale.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">qint64</td>
+<td style="text-align: left;"><a href="#function-renderdroppedcount"><strong>renderDroppedCount</strong></a> () noexcept const<br><em>Returns how many data points the render data lost at its front since it was last rebuilt.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">double</td>
@@ -2125,20 +2415,40 @@
 <td style="text-align: left;"><a href="#function-renderedcount"><strong>renderedCount</strong></a> (int count) const<br><em>Returns how many of the first</em> <em>count</em> <em>drawn data points</em><code>renderedView()</code> <em>holds.</em></td>
 </tr>
 <tr>
+<td style="text-align: right;"><a href="./#typedef-ranges"><strong>Ranges</strong></a></td>
+<td style="text-align: left;"><a href="#function-renderedranges"><strong>renderedRanges</strong></a> (bool logScaleX, bool logScaleY, int first=0, int last=-1) const<br><em>Returns the ranges of data points [</em> <em>first</em> _,_<em>last</em> <em>) of</em><code>renderedView()</code> <em>under the layout's range rule.</em></td>
+</tr>
+<tr>
 <td style="text-align: right;"><a href="../structQAccelPlot_1_1DataPointStore_1_1View/"><strong>View</strong></a></td>
 <td style="text-align: left;"><a href="#function-renderedview"><strong>renderedView</strong></a> () const<br><em>Returns the data points the render data is built from:</em> <code>drawnView()</code> <em>, without the invalid data points when</em><code>skipInvalid()</code> <em>is set.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-setattributes"><strong>setAttributes</strong></a> (std::vector&lt; float &gt; &amp;&amp; attributes) <br><em>Replaces the float attributes: empty, or</em> <code>attributeCount</code> <em>floats per data point.</em></td>
+<td style="text-align: left;"><a href="#function-replace"><strong>replace</strong></a> (int index, const double * coordinates) <br><em>Replaces the coordinates of data point</em> <em>index</em> <em>with</em><code>columnCount()</code> <em>doubles; promotes float data first.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-setcategories"><strong>setCategories</strong></a> (std::vector&lt; int &gt; &amp;&amp; categories) <br><em>Replaces the categories: empty, or one per data point.</em></td>
+<td style="text-align: left;"><a href="#function-setattributes"><strong>setAttributes</strong></a> (std::vector&lt; double &gt; &amp;&amp; attributes) <br><em>Replaces the attributes: empty, or</em> <code>attributeCount</code> <em>doubles per data point.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="#function-setcapacity"><strong>setCapacity</strong></a> (int capacity) <br><em>Limits the store to its newest</em> <em>capacity</em> <em>data points, or removes the limit when it is 0.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="#function-setcategories"><strong>setCategories</strong></a> (std::vector&lt; int &gt; &amp;&amp; categories, std::vector&lt; bool &gt; &amp;&amp; uncategorized={}) <br><em>Replaces the categories: empty, or one per data point.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="#function-setcategory"><strong>setCategory</strong></a> (int index, int category) <br><em>Sets the category of data point</em> <em>index</em> <em>to__category</em> <em>; the others have none when there were no categories.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
 <td style="text-align: left;"><a href="#function-setdimensionstate"><strong>setDimensionState</strong></a> (<a href="./#enum-dimension"><strong>Dimension</strong></a> dimension, const <a href="../structQAccelPlot_1_1DataPointStore_1_1DimensionState/"><strong>DimensionState</strong></a> &amp; state) <br><em>Updates the scale and viewport of</em> <em>dimension</em> <em>.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="#function-setdouble"><strong>setDouble</strong></a> (std::vector&lt; double &gt; &amp;&amp; coordinates, int count, std::vector&lt; double &gt; &amp;&amp; attributes={}) <br><em>Replaces the data points with</em> <em>count</em> <em>double data points moved from__coordinates</em> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">std::vector&lt; double &gt;</td>
@@ -2154,15 +2464,19 @@
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-setprecise"><strong>setPrecise</strong></a> (std::vector&lt; double &gt; &amp;&amp; coordinates, int count, std::vector&lt; float &gt; &amp;&amp; attributes={}) <br><em>Replaces the data points with</em> <em>count</em> <em>double data points moved from__coordinates</em> <em>.</em></td>
-</tr>
-<tr>
-<td style="text-align: right;">void</td>
 <td style="text-align: left;"><a href="#function-setskipinvalid"><strong>setSkipInvalid</strong></a> (bool skip) <br><em>Leaves invalid data points out of the render data and</em> <code>renderedView()</code> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">bool</td>
 <td style="text-align: left;"><a href="#function-skipinvalid"><strong>skipInvalid</strong></a> () noexcept const<br><em>Returns whether invalid data points are left out of the render data.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">bool</td>
+<td style="text-align: left;"><a href="#function-splitsattributes"><strong>splitsAttributes</strong></a> () noexcept const<br><em>Returns whether the render data holds each attribute as a split-precision high and low float.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">const std::vector&lt; bool &gt; &amp;</td>
+<td style="text-align: left;"><a href="#function-uncategorized"><strong>uncategorized</strong></a> () noexcept const<br><em>Returns the flags of the data points without a category: empty, or one per data point.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">double</td>
@@ -2175,12 +2489,12 @@
 </tbody>
 </table>
 <h2 id="detailed-description">Detailed Description<a class="headerlink" href="#detailed-description" title="Permanent link">&para;</a></h2>
-<p>A data point is a fixed number of coordinate columns, each tied to the X or Y dimension, plus optional float attributes and an optional integer category. The store keeps the coordinates at the precision they were given in and derives:</p>
+<p>A data point is a fixed number of coordinate columns, each tied to the X or Y dimension, plus optional attributes and an optional integer category. The store keeps the coordinates and the attributes at the precision they were given in and derives:</p>
 <ul>
-<li>the extents of the valid coordinates under one of three range rules;</li>
-<li>the float render data uploaded to the GPU. Float input is its own render data. Double input is uploaded relative to a render origin per dimension, which moves to the viewport center when the viewport gets too far from it. Logarithmic dimensions are never shifted.</li>
+<li>the ranges of the valid coordinates under one of three range rules;</li>
+<li>the float render data uploaded to the GPU. Float input is its own render data. Double input is uploaded relative to a render origin per dimension, which moves to the viewport center when the viewport gets too far from it. Logarithmic dimensions are never shifted. Double attributes are uploaded as split-precision values, a float high part and the float remainder.</li>
 </ul>
-<p>Render data is rebuilt lazily, the first time it is read after something it depends on changed, so even its const readers may rebuild it. The store is not thread-safe: use it from the series' thread, or from <code>updatePaintNode()</code> while that thread is blocked. </p>
+<p>Render data is rebuilt lazily, the first time it is read after something it depends on changed, so even its const readers may rebuild it. With a capacity, the store keeps only the newest data points; index 0 is always the oldest one kept. The store is not thread-safe: use it from the series' thread, or from <code>updatePaintNode()</code> while that thread is blocked. </p>
 <h2 id="public-types-documentation">Public Types Documentation<a class="headerlink" href="#public-types-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="enum-dimension">enum Dimension<a class="headerlink" href="#enum-dimension" title="Permanent link">&para;</a></h3>
 <p><em>Plot dimension a coordinate column belongs to.</em> 
@@ -2192,7 +2506,7 @@
 <hr>
 
 <h3 id="enum-rangerule">enum RangeRule<a class="headerlink" href="#enum-rangerule" title="Permanent link">&para;</a></h3>
-<p><em>Which coordinates count toward the extents.</em> 
+<p><em>Which coordinates count toward the ranges.</em> 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">enum</span><span class="w"> </span><span class="nc">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">RangeRule</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="n">EachCoordinate</span><span class="p">,</span>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="n">WholeDataPoint</span><span class="p">,</span>
@@ -2201,307 +2515,440 @@
 </code></pre></div></p>
 <p>A coordinate is valid when it is finite and, on a logarithmic dimension, positive. </p>
 <hr>
+
+<h3 id="typedef-ranges">typedef Ranges<a class="headerlink" href="#typedef-ranges" title="Permanent link">&para;</a></h3>
+<p><a href="./#typedef-ranges"><em><strong>Ranges</strong></em></a> <em>in both dimensions; a dimension without a valid coordinate has none.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">using</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">Ranges</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">Internal</span><span class="o">::</span><span class="n">BlockRanges</span><span class="o">::</span><span class="n">Ranges</span><span class="p">;</span>
+</code></pre></div></p>
+<hr>
 <h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-datapointstore">function DataPointStore<a class="headerlink" href="#function-datapointstore" title="Permanent link">&para;</a></h3>
 <p><em>Creates an empty store whose data points have</em> <em>layout</em> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">explicit</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">DataPointStore</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="n">Layout</span><span class="w"> </span><span class="n">layout</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="p">)</span><span class="w"> </span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">explicit</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">DataPointStore</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="n">Layout</span><span class="w"> </span><span class="n">layout</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-append">function append<a class="headerlink" href="#function-append" title="Permanent link">&para;</a></h3>
-<p><em>Appends one double data point of</em> <code>columnCount()</code> <em>coordinates; promotes float data first.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">append</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">coordinates</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="p">)</span><span class="w"> </span>
+<p><em>Appends</em> <em>count</em> <em>double data points of</em><code>columnCount()</code> <em>coordinates each; promotes float data first.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">append</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">coordinates</span><span class="p">,</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">count</span><span class="o">=</span><span class="mi">1</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
 <p>The render data grows in place when nothing else it depends on has changed. </p>
 <hr>
 
-<h3 id="function-assignfloat">function assignFloat<a class="headerlink" href="#function-assignfloat" title="Permanent link">&para;</a></h3>
-<p><em>Replaces the data points with</em> <em>count</em> <em>float data points copied from__coordinates</em> <em>, reusing the allocation.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">assignFloat</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">coordinates</span><span class="p">,</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">count</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="p">)</span><span class="w"> </span>
+<h3 id="function-appendfloats">function appendFloats<a class="headerlink" href="#function-appendfloats" title="Permanent link">&para;</a></h3>
+<p><em>Appends</em> <em>count</em> <em>float data points of</em><code>columnCount()</code> <em>coordinates each.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">appendFloats</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">coordinates</span><span class="p">,</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">count</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="p">)</span><span class="w"> </span>
+</code></pre></div></p>
+<p>An empty store then holds floats. Stored doubles stay doubles. </p>
+<hr>
+
+<h3 id="function-assigndouble">function assignDouble<a class="headerlink" href="#function-assigndouble" title="Permanent link">&para;</a></h3>
+<p><em>Replaces the data points with</em> <em>count</em> <em>double data points copied from__coordinates</em> <em>.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">assignDouble</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">coordinates</span><span class="p">,</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">count</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
 <hr>
 
-<h3 id="function-assignprecise">function assignPrecise<a class="headerlink" href="#function-assignprecise" title="Permanent link">&para;</a></h3>
-<p><em>Replaces the data points with</em> <em>count</em> <em>double data points copied from__coordinates</em> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">assignPrecise</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">coordinates</span><span class="p">,</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">count</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="p">)</span><span class="w"> </span>
+<h3 id="function-assignfloat">function assignFloat<a class="headerlink" href="#function-assignfloat" title="Permanent link">&para;</a></h3>
+<p><em>Replaces the data points with</em> <em>count</em> <em>float data points copied from__coordinates</em> <em>, reusing the allocation.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">assignFloat</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">coordinates</span><span class="p">,</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">count</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-attribute">function attribute<a class="headerlink" href="#function-attribute" title="Permanent link">&para;</a></h3>
-<p><em>Returns attribute</em> <em>which</em> <em>of data point__index</em> <em>; NaN without attributes.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kt">float</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">attribute</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">index</span><span class="p">,</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">which</span><span class="o">=</span><span class="mi">0</span>
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
+<p><em>Returns attribute</em> <em>which</em> <em>of data point__index</em> <em>without narrowing it; NaN without attributes.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kt">double</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">attribute</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">index</span><span class="p">,</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">which</span><span class="o">=</span><span class="mi">0</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-attributes">function attributes<a class="headerlink" href="#function-attributes" title="Permanent link">&para;</a></h3>
-<p><em>Returns the stored float attributes.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">AttributeView</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">attributes</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
+<p><em>Returns the stored attributes: doubles for double data points, floats for float ones; empty without attributes.</em> 
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">Internal</span><span class="o">::</span><span class="n">NumberView</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">attributes</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
+</code></pre></div></p>
+<p>Only valid until the next change of the store. </p>
+<hr>
+
+<h3 id="function-capacity">function capacity<a class="headerlink" href="#function-capacity" title="Permanent link">&para;</a></h3>
+<p><em>Returns the largest number of data points kept, or 0 without a limit.</em> 
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">capacity</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-categories">function categories<a class="headerlink" href="#function-categories" title="Permanent link">&para;</a></h3>
-<p><em>Returns the stored categories: empty, or one per data point.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">categories</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
+<p><em>Returns the stored categories: empty, or one per data point, -1 for those without a category.</em> 
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">categories</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
+</code></pre></div></p>
+<p>-1 can also be a real category; <code>category()</code> tells them apart. </p>
+<hr>
+
+<h3 id="function-category">function category<a class="headerlink" href="#function-category" title="Permanent link">&para;</a></h3>
+<p><em>Returns the category of data point</em> <em>index</em> <em>, or</em><code>std::nullopt</code> <em>when it has none.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">category</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">index</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-clear">function clear<a class="headerlink" href="#function-clear" title="Permanent link">&para;</a></h3>
 <p><em>Removes all data points, attributes, and categories.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">clear</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">clear</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
+</code></pre></div></p>
+<hr>
+
+<h3 id="function-clearcategory">function clearCategory<a class="headerlink" href="#function-clearcategory" title="Permanent link">&para;</a></h3>
+<p><em>Leaves data point</em> <em>index</em> <em>without a category.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">clearCategory</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">index</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-cleardrawn">function clearDrawn<a class="headerlink" href="#function-cleardrawn" title="Permanent link">&para;</a></h3>
 <p><em>Draws the stored data points again.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">clearDrawn</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">clearDrawn</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-columncount">function columnCount<a class="headerlink" href="#function-columncount" title="Permanent link">&para;</a></h3>
 <p><em>Returns the number of coordinate columns per data point.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">columnCount</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">columnCount</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-count">function count<a class="headerlink" href="#function-count" title="Permanent link">&para;</a></h3>
 <p><em>Returns the number of data points.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">count</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">count</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
+</code></pre></div></p>
+<hr>
+
+<h3 id="function-datapointstride">function dataPointStride<a class="headerlink" href="#function-datapointstride" title="Permanent link">&para;</a></h3>
+<p><em>Returns the values per stored or drawn data point: its coordinates, then its attributes.</em> 
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">dataPointStride</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-dimensionstate">function dimensionState<a class="headerlink" href="#function-dimensionstate" title="Permanent link">&para;</a></h3>
 <p><em>Returns the scale and viewport last given for</em> <em>dimension</em> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">const</span><span class="w"> </span><span class="n">DimensionState</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">dimensionState</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">    </span><span class="n">Dimension</span><span class="w"> </span><span class="n">dimension</span>
-<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="k">const</span><span class="w"> </span><span class="n">DimensionState</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">dimensionState</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="w">    </span><span class="n">Dimension</span><span class="w"> </span><span class="n">dimension</span>
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-drawnview">function drawnView<a class="headerlink" href="#function-drawnview" title="Permanent link">&para;</a></h3>
 <p><em>Returns the data points that are drawn: the drawn ones, or the stored ones.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">View</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">drawnView</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="n">View</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">drawnView</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
-<h3 id="function-extents">function extents<a class="headerlink" href="#function-extents" title="Permanent link">&para;</a></h3>
-<p><em>Returns the extents of data points [</em> <em>first</em> _,_<em>last</em> <em>) under the layout's range rule.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">Extents</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">extents</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">logScaleX</span><span class="p">,</span>
-<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">logScaleY</span><span class="p">,</span>
-<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">first</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
-<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">last</span><span class="o">=</span><span class="mi">-1</span>
-<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+<h3 id="function-droppedbyappending">function droppedByAppending<a class="headerlink" href="#function-droppedbyappending" title="Permanent link">&para;</a></h3>
+<p><em>Returns how many of the stored data points, the oldest ones, are dropped when</em> <em>count</em> <em>are appended.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">droppedByAppending</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">count</span>
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
-<p><em>last</em> of -1 means the end. <em>logScaleX</em> and <em>logScaleY</em> decide which coordinates are valid. </p>
 <hr>
 
 <h3 id="function-hasattributes">function hasAttributes<a class="headerlink" href="#function-hasattributes" title="Permanent link">&para;</a></h3>
-<p><em>Returns whether the data points carry float attributes.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">hasAttributes</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
+<p><em>Returns whether the data points carry attributes.</em> 
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">hasAttributes</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-hascategories">function hasCategories<a class="headerlink" href="#function-hascategories" title="Permanent link">&para;</a></h3>
 <p><em>Returns whether the data points carry categories.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">hasCategories</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">hasCategories</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-hasdrawn">function hasDrawn<a class="headerlink" href="#function-hasdrawn" title="Permanent link">&para;</a></h3>
 <p><em>Returns whether drawn data points replace the stored ones.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">hasDrawn</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">hasDrawn</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
-<h3 id="function-isprecise">function isPrecise<a class="headerlink" href="#function-isprecise" title="Permanent link">&para;</a></h3>
+<h3 id="function-isdouble">function isDouble<a class="headerlink" href="#function-isdouble" title="Permanent link">&para;</a></h3>
 <p><em>Returns whether the data points are stored as doubles.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">isPrecise</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">isDouble</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
+</code></pre></div></p>
+<hr>
+
+<h3 id="function-keptcount">function keptCount<a class="headerlink" href="#function-keptcount" title="Permanent link">&para;</a></h3>
+<p><em>Returns how many of</em> <em>count</em> <em>data points set or appended at once are kept.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">keptCount</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">count</span>
+<a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-layout">function layout<a class="headerlink" href="#function-layout" title="Permanent link">&para;</a></h3>
 <p><em>Returns the data point layout.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="k">const</span><span class="w"> </span><span class="n">Layout</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">layout</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="k">const</span><span class="w"> </span><span class="n">Layout</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">layout</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
-<h3 id="function-promotetoprecise">function promoteToPrecise<a class="headerlink" href="#function-promotetoprecise" title="Permanent link">&para;</a></h3>
-<p><em>Converts float data points to double, so later updates keep their precision. Does nothing for double data.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">promoteToPrecise</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
+<h3 id="function-onlyappendedsince">function onlyAppendedSince<a class="headerlink" href="#function-onlyappendedsince" title="Permanent link">&para;</a></h3>
+<p><em>Returns whether the render data only grew at its end, and lost data points at its front, since</em> <code>renderRevision()</code> <em>was__revision</em> <em>.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">onlyAppendedSince</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">revision</span>
+<a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
+<hr>
+
+<h3 id="function-promotetodouble">function promoteToDouble<a class="headerlink" href="#function-promotetodouble" title="Permanent link">&para;</a></h3>
+<p><em>Converts float data points to double, so later updates keep their precision. Does nothing for double data.</em> 
+<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">promoteToDouble</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
+</code></pre></div></p>
+<hr>
+
+<h3 id="function-ranges">function ranges<a class="headerlink" href="#function-ranges" title="Permanent link">&para;</a></h3>
+<p><em>Returns the ranges of data points [</em> <em>first</em> _,_<em>last</em> <em>) under the layout's range rule.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="n">Ranges</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">ranges</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">logScaleX</span><span class="p">,</span>
+<a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">logScaleY</span><span class="p">,</span>
+<a id="__codelineno-30-4" name="__codelineno-30-4" href="#__codelineno-30-4"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">first</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+<a id="__codelineno-30-5" name="__codelineno-30-5" href="#__codelineno-30-5"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">last</span><span class="o">=</span><span class="mi">-1</span>
+<a id="__codelineno-30-6" name="__codelineno-30-6" href="#__codelineno-30-6"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+</code></pre></div></p>
+<p><em>last</em> of -1 means the end. <em>logScaleX</em> and <em>logScaleY</em> decide which coordinates are valid. </p>
 <hr>
 
 <h3 id="function-remapcolumns">function remapColumns<a class="headerlink" href="#function-remapcolumns" title="Permanent link">&para;</a></h3>
 <p><em>Ties the coordinate columns to</em> <em>columns</em> <em>, one dimension per column, keeping the data points.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">remapColumns</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Dimension</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">columns</span>
-<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="p">)</span><span class="w"> </span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">remapColumns</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Dimension</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">columns</span>
+<a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-rendercount">function renderCount<a class="headerlink" href="#function-rendercount" title="Permanent link">&para;</a></h3>
 <p><em>Returns the number of data points in the render data.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">renderCount</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">renderCount</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-renderdata">function renderData<a class="headerlink" href="#function-renderdata" title="Permanent link">&para;</a></h3>
 <p><em>Returns the float render data, rebuilding it first when stale.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">renderData</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="k">const</span><span class="w"> </span><span class="n">Internal</span><span class="o">::</span><span class="n">SlidingBuffer</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">renderData</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
-<p>Each data point is its coordinates relative to <code>renderOrigin()</code>, then its attributes. </p>
+<p>Each data point is its coordinates relative to <code>renderOrigin()</code>, then its attributes: narrowed to float, or as a high and a low float each when <code>splitsAttributes()</code>. </p>
+<hr>
+
+<h3 id="function-renderdroppedcount">function renderDroppedCount<a class="headerlink" href="#function-renderdroppedcount" title="Permanent link">&para;</a></h3>
+<p><em>Returns how many data points the render data lost at its front since it was last rebuilt.</em> 
+<div class="highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="n">qint64</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">renderDroppedCount</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
+</code></pre></div></p>
+<p>Not 0 only while the store is filled to its capacity. </p>
 <hr>
 
 <h3 id="function-renderorigin">function renderOrigin<a class="headerlink" href="#function-renderorigin" title="Permanent link">&para;</a></h3>
 <p><em>Returns the render origin of</em> <em>dimension</em> <em>, rebuilding the render data first when stale.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="kt">double</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">renderOrigin</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="w">    </span><span class="n">Dimension</span><span class="w"> </span><span class="n">dimension</span>
-<a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="kt">double</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">renderOrigin</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a><span class="w">    </span><span class="n">Dimension</span><span class="w"> </span><span class="n">dimension</span>
+<a id="__codelineno-35-3" name="__codelineno-35-3" href="#__codelineno-35-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <p>It is 0 for float data and logarithmic dimensions. </p>
 <hr>
 
 <h3 id="function-renderrevision">function renderRevision<a class="headerlink" href="#function-renderrevision" title="Permanent link">&para;</a></h3>
 <p><em>Returns a number that changes whenever the render data changes.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="n">std</span><span class="o">::</span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">renderRevision</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="n">std</span><span class="o">::</span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">renderRevision</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-renderstride">function renderStride<a class="headerlink" href="#function-renderstride" title="Permanent link">&para;</a></h3>
 <p><em>Returns the floats per data point in the render data.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">renderStride</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">renderStride</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-rendered">function rendered<a class="headerlink" href="#function-rendered" title="Permanent link">&para;</a></h3>
 <p><em>Returns whether</em> <code>renderedView()</code> <em>holds drawn data point__index</em> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">rendered</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">index</span>
-<a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">rendered</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-38-2" name="__codelineno-38-2" href="#__codelineno-38-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">index</span>
+<a id="__codelineno-38-3" name="__codelineno-38-3" href="#__codelineno-38-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-renderedcount">function renderedCount<a class="headerlink" href="#function-renderedcount" title="Permanent link">&para;</a></h3>
 <p><em>Returns how many of the first</em> <em>count</em> <em>drawn data points</em><code>renderedView()</code> <em>holds.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">renderedCount</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">count</span>
-<a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">renderedCount</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-39-2" name="__codelineno-39-2" href="#__codelineno-39-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">count</span>
+<a id="__codelineno-39-3" name="__codelineno-39-3" href="#__codelineno-39-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
+<hr>
+
+<h3 id="function-renderedranges">function renderedRanges<a class="headerlink" href="#function-renderedranges" title="Permanent link">&para;</a></h3>
+<p><em>Returns the ranges of data points [</em> <em>first</em> _,_<em>last</em> <em>) of</em><code>renderedView()</code> <em>under the layout's range rule.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a><span class="n">Ranges</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">renderedRanges</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-40-2" name="__codelineno-40-2" href="#__codelineno-40-2"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">logScaleX</span><span class="p">,</span>
+<a id="__codelineno-40-3" name="__codelineno-40-3" href="#__codelineno-40-3"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">logScaleY</span><span class="p">,</span>
+<a id="__codelineno-40-4" name="__codelineno-40-4" href="#__codelineno-40-4"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">first</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+<a id="__codelineno-40-5" name="__codelineno-40-5" href="#__codelineno-40-5"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">last</span><span class="o">=</span><span class="mi">-1</span>
+<a id="__codelineno-40-6" name="__codelineno-40-6" href="#__codelineno-40-6"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+</code></pre></div></p>
+<p>Like <code>ranges()</code>, but over the data points that are drawn, such as a running transition's frame, with <em>first</em> and <em>last</em> indexing <code>renderedView()</code>. </p>
 <hr>
 
 <h3 id="function-renderedview">function renderedView<a class="headerlink" href="#function-renderedview" title="Permanent link">&para;</a></h3>
 <p><em>Returns the data points the render data is built from:</em> <code>drawnView()</code> <em>, without the invalid data points when</em><code>skipInvalid()</code> <em>is set.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="n">View</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">renderedView</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a><span class="n">View</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">renderedView</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
-<h3 id="function-setattributes">function setAttributes<a class="headerlink" href="#function-setattributes" title="Permanent link">&para;</a></h3>
-<p><em>Replaces the float attributes: empty, or</em> <code>attributeCount</code> <em>floats per data point.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">setAttributes</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">attributes</span>
-<a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a><span class="p">)</span><span class="w"> </span>
+<h3 id="function-replace">function replace<a class="headerlink" href="#function-replace" title="Permanent link">&para;</a></h3>
+<p><em>Replaces the coordinates of data point</em> <em>index</em> <em>with</em><code>columnCount()</code> <em>doubles; promotes float data first.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">replace</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-42-2" name="__codelineno-42-2" href="#__codelineno-42-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">index</span><span class="p">,</span>
+<a id="__codelineno-42-3" name="__codelineno-42-3" href="#__codelineno-42-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">coordinates</span>
+<a id="__codelineno-42-4" name="__codelineno-42-4" href="#__codelineno-42-4"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
+<p>Attributes and categories are kept. The render data is updated in place when nothing else it depends on has changed. </p>
+<hr>
+
+<h3 id="function-setattributes">function setAttributes<a class="headerlink" href="#function-setattributes" title="Permanent link">&para;</a></h3>
+<p><em>Replaces the attributes: empty, or</em> <code>attributeCount</code> <em>doubles per data point.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">setAttributes</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-43-2" name="__codelineno-43-2" href="#__codelineno-43-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">attributes</span>
+<a id="__codelineno-43-3" name="__codelineno-43-3" href="#__codelineno-43-3"></a><span class="p">)</span><span class="w"> </span>
+</code></pre></div></p>
+<p>Non-empty <em>attributes</em> promote float data points to double first, so they keep their precision. </p>
+<hr>
+
+<h3 id="function-setcapacity">function setCapacity<a class="headerlink" href="#function-setcapacity" title="Permanent link">&para;</a></h3>
+<p><em>Limits the store to its newest</em> <em>capacity</em> <em>data points, or removes the limit when it is 0.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-44-1" name="__codelineno-44-1" href="#__codelineno-44-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">setCapacity</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-44-2" name="__codelineno-44-2" href="#__codelineno-44-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">capacity</span>
+<a id="__codelineno-44-3" name="__codelineno-44-3" href="#__codelineno-44-3"></a><span class="p">)</span><span class="w"> </span>
+</code></pre></div></p>
+<p>Older data points are dropped now, and whenever data points are set or appended. Only for data points without attributes and categories. </p>
 <hr>
 
 <h3 id="function-setcategories">function setCategories<a class="headerlink" href="#function-setcategories" title="Permanent link">&para;</a></h3>
 <p><em>Replaces the categories: empty, or one per data point.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">setCategories</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">categories</span>
-<a id="__codelineno-32-3" name="__codelineno-32-3" href="#__codelineno-32-3"></a><span class="p">)</span><span class="w"> </span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">setCategories</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-45-2" name="__codelineno-45-2" href="#__codelineno-45-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">categories</span><span class="p">,</span>
+<a id="__codelineno-45-3" name="__codelineno-45-3" href="#__codelineno-45-3"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">uncategorized</span><span class="o">=</span><span class="p">{}</span>
+<a id="__codelineno-45-4" name="__codelineno-45-4" href="#__codelineno-45-4"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
-<p>Replacing the data points drops the categories; appending gives the new data point -1. </p>
+<p><em>uncategorized</em> is empty when every data point has its category, or holds one flag per data point, set for those without one. Replacing the data points drops the categories; an appended data point has no category. </p>
+<hr>
+
+<h3 id="function-setcategory">function setCategory<a class="headerlink" href="#function-setcategory" title="Permanent link">&para;</a></h3>
+<p><em>Sets the category of data point</em> <em>index</em> <em>to__category</em> <em>; the others have none when there were no categories.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-46-1" name="__codelineno-46-1" href="#__codelineno-46-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">setCategory</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-46-2" name="__codelineno-46-2" href="#__codelineno-46-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">index</span><span class="p">,</span>
+<a id="__codelineno-46-3" name="__codelineno-46-3" href="#__codelineno-46-3"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">category</span>
+<a id="__codelineno-46-4" name="__codelineno-46-4" href="#__codelineno-46-4"></a><span class="p">)</span><span class="w"> </span>
+</code></pre></div></p>
 <hr>
 
 <h3 id="function-setdimensionstate">function setDimensionState<a class="headerlink" href="#function-setdimensionstate" title="Permanent link">&para;</a></h3>
 <p><em>Updates the scale and viewport of</em> <em>dimension</em> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">setDimensionState</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a><span class="w">    </span><span class="n">Dimension</span><span class="w"> </span><span class="n">dimension</span><span class="p">,</span>
-<a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">DimensionState</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">state</span>
-<a id="__codelineno-33-4" name="__codelineno-33-4" href="#__codelineno-33-4"></a><span class="p">)</span><span class="w"> </span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-47-1" name="__codelineno-47-1" href="#__codelineno-47-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">setDimensionState</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-47-2" name="__codelineno-47-2" href="#__codelineno-47-2"></a><span class="w">    </span><span class="n">Dimension</span><span class="w"> </span><span class="n">dimension</span><span class="p">,</span>
+<a id="__codelineno-47-3" name="__codelineno-47-3" href="#__codelineno-47-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">DimensionState</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">state</span>
+<a id="__codelineno-47-4" name="__codelineno-47-4" href="#__codelineno-47-4"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
 <p>Marks the render data stale when the scale changes, or when the viewport moves too far from the render origin to keep float precision. </p>
 <hr>
 
+<h3 id="function-setdouble">function setDouble<a class="headerlink" href="#function-setdouble" title="Permanent link">&para;</a></h3>
+<p><em>Replaces the data points with</em> <em>count</em> <em>double data points moved from__coordinates</em> <em>.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-48-1" name="__codelineno-48-1" href="#__codelineno-48-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">setDouble</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-48-2" name="__codelineno-48-2" href="#__codelineno-48-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">coordinates</span><span class="p">,</span>
+<a id="__codelineno-48-3" name="__codelineno-48-3" href="#__codelineno-48-3"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">count</span><span class="p">,</span>
+<a id="__codelineno-48-4" name="__codelineno-48-4" href="#__codelineno-48-4"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">attributes</span><span class="o">=</span><span class="p">{}</span>
+<a id="__codelineno-48-5" name="__codelineno-48-5" href="#__codelineno-48-5"></a><span class="p">)</span><span class="w"> </span>
+</code></pre></div></p>
+<p><em>attributes</em> is empty, or holds <code>attributeCount</code> doubles per data point. The sizes must match. </p>
+<hr>
+
 <h3 id="function-setdrawn">function setDrawn<a class="headerlink" href="#function-setdrawn" title="Permanent link">&para;</a></h3>
 <p><em>Draws</em> <em>count</em> <em>data points moved from__dataPoints</em> <em>instead of the stored ones.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">setDrawn</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">dataPoints</span><span class="p">,</span>
-<a id="__codelineno-34-3" name="__codelineno-34-3" href="#__codelineno-34-3"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">count</span>
-<a id="__codelineno-34-4" name="__codelineno-34-4" href="#__codelineno-34-4"></a><span class="p">)</span><span class="w"> </span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-49-1" name="__codelineno-49-1" href="#__codelineno-49-1"></a><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">setDrawn</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-49-2" name="__codelineno-49-2" href="#__codelineno-49-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">dataPoints</span><span class="p">,</span>
+<a id="__codelineno-49-3" name="__codelineno-49-3" href="#__codelineno-49-3"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">count</span>
+<a id="__codelineno-49-4" name="__codelineno-49-4" href="#__codelineno-49-4"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
-<p>Used by a running transition for the frame it shows. <em>dataPoints</em> holds <code>columnCount()</code> coordinates per data point, followed by <code>attributeCount</code> attributes when the stored data points have attributes. The stored data points, their extents, and <code>view()</code> are unchanged. Returns the previous drawn buffer, so a caller drawing frame after frame reuses its allocation. Replacing the stored data points with ones of another stride draws them again. </p>
+<p>Used by a running transition for the frame it shows. <em>dataPoints</em> holds <code>dataPointStride()</code> values per data point: <code>columnCount()</code> coordinates, followed by <code>attributeCount</code> attributes when the stored data points have attributes. The stored data points, their ranges, and <code>view()</code> are unchanged. Returns the previous drawn buffer, so a caller drawing frame after frame reuses its allocation. Replacing the stored data points with ones of another stride draws them again. </p>
 <hr>
 
 <h3 id="function-setfloat">function setFloat<a class="headerlink" href="#function-setfloat" title="Permanent link">&para;</a></h3>
 <p><em>Replaces the data points with</em> <em>count</em> <em>float data points moved from__coordinates</em> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">setFloat</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">coordinates</span><span class="p">,</span>
-<a id="__codelineno-35-3" name="__codelineno-35-3" href="#__codelineno-35-3"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">count</span><span class="p">,</span>
-<a id="__codelineno-35-4" name="__codelineno-35-4" href="#__codelineno-35-4"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">attributes</span><span class="o">=</span><span class="p">{}</span>
-<a id="__codelineno-35-5" name="__codelineno-35-5" href="#__codelineno-35-5"></a><span class="p">)</span><span class="w"> </span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-50-1" name="__codelineno-50-1" href="#__codelineno-50-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">setFloat</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-50-2" name="__codelineno-50-2" href="#__codelineno-50-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">coordinates</span><span class="p">,</span>
+<a id="__codelineno-50-3" name="__codelineno-50-3" href="#__codelineno-50-3"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">count</span><span class="p">,</span>
+<a id="__codelineno-50-4" name="__codelineno-50-4" href="#__codelineno-50-4"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">attributes</span><span class="o">=</span><span class="p">{}</span>
+<a id="__codelineno-50-5" name="__codelineno-50-5" href="#__codelineno-50-5"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
 <p>Without attributes the moved buffer becomes the render data as is. With attributes, it is interleaved with them once. </p>
 <hr>
 
 <h3 id="function-setlayout">function setLayout<a class="headerlink" href="#function-setlayout" title="Permanent link">&para;</a></h3>
 <p><em>Clears the store and switches to</em> <em>layout</em> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">setLayout</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-36-2" name="__codelineno-36-2" href="#__codelineno-36-2"></a><span class="w">    </span><span class="n">Layout</span><span class="w"> </span><span class="n">layout</span>
-<a id="__codelineno-36-3" name="__codelineno-36-3" href="#__codelineno-36-3"></a><span class="p">)</span><span class="w"> </span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-51-1" name="__codelineno-51-1" href="#__codelineno-51-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">setLayout</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-51-2" name="__codelineno-51-2" href="#__codelineno-51-2"></a><span class="w">    </span><span class="n">Layout</span><span class="w"> </span><span class="n">layout</span>
+<a id="__codelineno-51-3" name="__codelineno-51-3" href="#__codelineno-51-3"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
-<hr>
-
-<h3 id="function-setprecise">function setPrecise<a class="headerlink" href="#function-setprecise" title="Permanent link">&para;</a></h3>
-<p><em>Replaces the data points with</em> <em>count</em> <em>double data points moved from__coordinates</em> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">setPrecise</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-37-2" name="__codelineno-37-2" href="#__codelineno-37-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">coordinates</span><span class="p">,</span>
-<a id="__codelineno-37-3" name="__codelineno-37-3" href="#__codelineno-37-3"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">count</span><span class="p">,</span>
-<a id="__codelineno-37-4" name="__codelineno-37-4" href="#__codelineno-37-4"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">attributes</span><span class="o">=</span><span class="p">{}</span>
-<a id="__codelineno-37-5" name="__codelineno-37-5" href="#__codelineno-37-5"></a><span class="p">)</span><span class="w"> </span>
-</code></pre></div></p>
-<p><em>attributes</em> is empty, or holds <code>attributeCount</code> floats per data point. The sizes must match. </p>
 <hr>
 
 <h3 id="function-setskipinvalid">function setSkipInvalid<a class="headerlink" href="#function-setskipinvalid" title="Permanent link">&para;</a></h3>
 <p><em>Leaves invalid data points out of the render data and</em> <code>renderedView()</code> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">setSkipInvalid</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-38-2" name="__codelineno-38-2" href="#__codelineno-38-2"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">skip</span>
-<a id="__codelineno-38-3" name="__codelineno-38-3" href="#__codelineno-38-3"></a><span class="p">)</span><span class="w"> </span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-52-1" name="__codelineno-52-1" href="#__codelineno-52-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">setSkipInvalid</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-52-2" name="__codelineno-52-2" href="#__codelineno-52-2"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">skip</span>
+<a id="__codelineno-52-3" name="__codelineno-52-3" href="#__codelineno-52-3"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
 <p>A data point is invalid when any coordinate is invalid on the current scale. </p>
 <hr>
 
 <h3 id="function-skipinvalid">function skipInvalid<a class="headerlink" href="#function-skipinvalid" title="Permanent link">&para;</a></h3>
 <p><em>Returns whether invalid data points are left out of the render data.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">skipInvalid</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-53-1" name="__codelineno-53-1" href="#__codelineno-53-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">skipInvalid</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
+</code></pre></div></p>
+<hr>
+
+<h3 id="function-splitsattributes">function splitsAttributes<a class="headerlink" href="#function-splitsattributes" title="Permanent link">&para;</a></h3>
+<p><em>Returns whether the render data holds each attribute as a split-precision high and low float.</em> 
+<div class="highlight"><pre><span></span><code><a id="__codelineno-54-1" name="__codelineno-54-1" href="#__codelineno-54-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">splitsAttributes</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
+</code></pre></div></p>
+<p>True for double data points with attributes. </p>
+<hr>
+
+<h3 id="function-uncategorized">function uncategorized<a class="headerlink" href="#function-uncategorized" title="Permanent link">&para;</a></h3>
+<p><em>Returns the flags of the data points without a category: empty, or one per data point.</em> 
+<div class="highlight"><pre><span></span><code><a id="__codelineno-55-1" name="__codelineno-55-1" href="#__codelineno-55-1"></a><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">uncategorized</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-value">function value<a class="headerlink" href="#function-value" title="Permanent link">&para;</a></h3>
 <p><em>Returns coordinate</em> <em>column</em> <em>of stored data point__index</em> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a><span class="kt">double</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">value</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-40-2" name="__codelineno-40-2" href="#__codelineno-40-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">index</span><span class="p">,</span>
-<a id="__codelineno-40-3" name="__codelineno-40-3" href="#__codelineno-40-3"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">column</span>
-<a id="__codelineno-40-4" name="__codelineno-40-4" href="#__codelineno-40-4"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-56-1" name="__codelineno-56-1" href="#__codelineno-56-1"></a><span class="kt">double</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">value</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-56-2" name="__codelineno-56-2" href="#__codelineno-56-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">index</span><span class="p">,</span>
+<a id="__codelineno-56-3" name="__codelineno-56-3" href="#__codelineno-56-3"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">column</span>
+<a id="__codelineno-56-4" name="__codelineno-56-4" href="#__codelineno-56-4"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-view">function view<a class="headerlink" href="#function-view" title="Permanent link">&para;</a></h3>
 <p><em>Returns the stored data points.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a><span class="n">View</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">view</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-57-1" name="__codelineno-57-1" href="#__codelineno-57-1"></a><span class="n">View</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataPointStore</span><span class="o">::</span><span class="n">view</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 

@@ -15,7 +15,7 @@
 
 
 
-_A line style that renders the curve as a customisable dashed line._ [More...](#detailed-description)
+_A line style that renders the curve as a customizable dashed line._ [More...](#detailed-description)
 
 * `#include <DashLine.hpp>`
 
@@ -192,7 +192,7 @@ See [QAccelPlot::LineStyle](classQAccelPlot_1_1LineStyle.md)
 ## Detailed Description
 
 
-The `pattern` property accepts a list of alternating dash and gap lengths in pixels, following the same convention as SVG `stroke-dasharray`.
+The `pattern` property accepts a list of alternating dash and gap lengths in pixels, following the same convention as SVG `stroke-dasharray`: an odd-length list repeats once more to make it even, so ``[5] draws 5px dashes with 5px gaps.
 
 
 

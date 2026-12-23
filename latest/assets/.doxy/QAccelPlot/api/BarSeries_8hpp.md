@@ -17,7 +17,6 @@
 
 
 
-* `#include "QAccelPlot/Border.hpp"`
 * `#include "QAccelPlot/series/Category.hpp"`
 * `#include "QAccelPlot/series/ColormappedSeries.hpp"`
 * `#include "QAccelPlot/series/SpatialGrid.hpp"`
@@ -27,6 +26,7 @@
 * `#include <QQmlListProperty>`
 * `#include <array>`
 * `#include <memory>`
+* `#include <optional>`
 * `#include <vector>`
 
 

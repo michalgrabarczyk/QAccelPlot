@@ -52,7 +52,7 @@ class RectangleSeries : public PlotSeries {
     Q_PROPERTY(QColor color READ color WRITE setColor NOTIFY colorChanged)
     Q_PROPERTY(QQmlListProperty<Category> categories READ categories NOTIFY categoriesChanged)
     Q_PROPERTY(Border* border READ border CONSTANT)
-    Q_PROPERTY(QColor hoverColor READ hoverColor WRITE setHoverColor NOTIFY hoverColorChanged)
+    Q_PROPERTY(QColor hoverColor READ hoverColor WRITE setHoverColor RESET resetHoverColor NOTIFY hoverColorChanged)
     Q_PROPERTY(qreal minimumWidth READ minimumWidth WRITE setMinimumWidth NOTIFY minimumWidthChanged)
     Q_PROPERTY(qreal minimumHeight READ minimumHeight WRITE setMinimumHeight NOTIFY minimumHeightChanged)
     Q_PROPERTY(int hoveredIndex READ hoveredIndex NOTIFY hoveredIndexChanged)
@@ -71,6 +71,7 @@ public:
 
     QColor hoverColor() const;
     void setHoverColor(const QColor& color);
+    void resetHoverColor();
 
     qreal minimumWidth() const;
     void setMinimumWidth(qreal width);
@@ -85,6 +86,7 @@ public:
     // The PlotSeries overloads take interleaved (x1, y1, x2, y2) rectangles, as doubles or floats,
     // and clear the rectangles' categories.
     using PlotSeries::postData;
+    using PlotSeries::postDataF;
     using PlotSeries::setData;
     using PlotSeries::setDataF;
 
@@ -94,7 +96,7 @@ public:
 
     void postData(std::vector<double>&& data, std::vector<int>&& categories, int rectCount);
 
-    void postData(std::vector<float>&& data, std::vector<int>&& categories, int rectCount);
+    void postDataF(std::vector<float>&& data, std::vector<int>&& categories, int rectCount);
 
     Q_INVOKABLE void clearData() override;
     std::optional<LegendEntry> legendEntry() const override;
@@ -104,7 +106,7 @@ public:
 
     Q_INVOKABLE QVariantMap rectangleAt(int index) const;
 
-    int rectangleIndexAt(const QPointF& position) const;
+    Q_INVOKABLE int rectangleIndexAt(const QPointF& position) const;
     bool contains(const QPointF& point) const override;
 
 signals:
@@ -124,17 +126,16 @@ protected:
     void hoverMoveEvent(QHoverEvent* event) override;
     void hoverLeaveEvent(QHoverEvent* event) override;
     void onAxisScaleChanged() override;
-    void onDataPointsChanged(DataChange change, int previousCount) override;
+    void onDataPointsChanged(const DataUpdate& dataUpdate) override;
 
 private:
     void onCategoriesChanged();
     bool validateCategories(std::size_t categoryCount, int rectCount) const;
-    void applyData(std::vector<double>&& data, std::vector<int>&& categories, int rectCount);
+    void applyData(std::vector<double>&& data, std::vector<int>&& categories, int rectCount, std::vector<bool>&& uncategorized = {});
     void applyFloatData(std::vector<float>&& data, std::vector<int>&& categories, int rectCount);
     // Returns edge \a component (0 = x1, 1 = y1, 2 = x2, 3 = y2) of rectangle \a index.
     double coordinate(int index, int component) const;
     bool hasCategories() const;
-    QColor rectangleColor(int index) const;
     // Tests rectangle \a index against item position \a position in pixels, widened like the shader draws it.
     bool containsInPixels(int index, const QPointF& position) const;
     void setHoveredIndex(int index);

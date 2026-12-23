@@ -15,7 +15,7 @@
 
 
 
-_One category: the value data points carry, an optional name, and an optional color._ 
+_One category: the value data points carry, an optional name, and optional colors._ 
 
 * `#include <CategoryTable.hpp>`
 
@@ -45,6 +45,7 @@ _One category: the value data points carry, an optional name, and an optional co
 
 | Type | Name |
 | ---: | :--- |
+|  QColor | [**borderColor**](#variable-bordercolor)  <br>[_**Border**_](classQAccelPlot_1_1Border.md) _color, or invalid to use the series border color._ |
 |  QColor | [**color**](#variable-color)  <br>_Fill color, or invalid to use the series color._  |
 |  QString | [**name**](#variable-name)  <br>_Name, or empty._  |
 |  int | [**value**](#variable-value)   = `{0}`<br>_Value that data points carry._  |
@@ -94,6 +95,21 @@ _One category: the value data points carry, an optional name, and an optional co
 
 ## Public Attributes Documentation
 
+
+
+
+
+### variable borderColor {#variable-bordercolor}
+
+[_**Border**_](classQAccelPlot_1_1Border.md) _color, or invalid to use the series border color._
+```C++
+QColor QAccelPlot::Internal::CategoryTable::Entry::borderColor;
+```
+
+
+
+
+<hr>
 
 
 

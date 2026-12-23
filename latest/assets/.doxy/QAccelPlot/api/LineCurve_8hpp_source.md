@@ -14,6 +14,7 @@
 //
 #pragma once
 
+#include "QAccelPlot/Range.hpp"
 #include "QAccelPlot/effects/GradientColorTypes.hpp"
 #include "QAccelPlot/linestyles/SolidLine.hpp"
 #include "QAccelPlot/renderers/LineCurveLineRenderer.hpp"
@@ -33,7 +34,6 @@
 
 #include <memory>
 #include <optional>
-#include <utility>
 #include <vector>
 
 namespace QAccelPlot {
@@ -45,6 +45,7 @@ class LineCurve : public PlotSeries {
     
     Q_PROPERTY(QColor color READ color WRITE setColor NOTIFY colorChanged)
     Q_PROPERTY(qreal lineWidth READ lineWidth WRITE setLineWidth NOTIFY lineWidthChanged)
+    Q_PROPERTY(QColor hoverColor READ hoverColor WRITE setHoverColor RESET resetHoverColor NOTIFY hoverColorChanged)
     Q_PROPERTY(qreal hoverRadius READ hoverRadius WRITE setHoverRadius NOTIFY hoverRadiusChanged)
     Q_PROPERTY(EnterExitTransition* enterTransition READ enterTransition WRITE setEnterTransition NOTIFY enterTransitionChanged)
     Q_PROPERTY(DataTransition* updateTransition READ updateTransition WRITE setUpdateTransition NOTIFY updateTransitionChanged)
@@ -54,6 +55,7 @@ class LineCurve : public PlotSeries {
     Q_PROPERTY(LineCurveGaps* gaps READ gaps CONSTANT)
     Q_PROPERTY(SeriesMarker* marker READ marker CONSTANT)
     Q_PROPERTY(StepMode stepMode READ stepMode WRITE setStepMode NOTIFY stepModeChanged)
+    Q_PROPERTY(int capacity READ capacity WRITE setCapacity NOTIFY capacityChanged)
 
 public:
     explicit LineCurve(QQuickItem* parent = nullptr);
@@ -63,7 +65,11 @@ public:
     void setColor(const QColor& c);
 
     qreal lineWidth() const;
-    void setLineWidth(qreal w);
+    void setLineWidth(qreal width);
+
+    QColor hoverColor() const;
+    void setHoverColor(const QColor& color);
+    void resetHoverColor();
 
     qreal hoverRadius() const;
     void setHoverRadius(qreal radius);
@@ -88,10 +94,19 @@ public:
     StepMode stepMode() const;
     void setStepMode(StepMode mode);
 
+    int capacity() const;
+    void setCapacity(int capacity);
+
     Q_INVOKABLE void appendData(qreal x, qreal y);
+    void appendData(const std::vector<double>& data, int count);
+    void appendDataF(const std::vector<float>& data, int count);
+    void postAppendData(std::vector<double>&& data, int count);
+    void postAppendDataF(std::vector<float>&& data, int count);
+    Q_INVOKABLE void replaceData(int index, qreal x, qreal y);
     Q_INVOKABLE void setData(const QList<QPointF>& data);
     void setData(const std::vector<double>& xs, const std::vector<double>& ys);
     using PlotSeries::postData;
+    using PlotSeries::postDataF;
     using PlotSeries::setData;
     using PlotSeries::setDataF;
     Q_INVOKABLE void clearData() override;
@@ -107,11 +122,12 @@ protected:
     bool supportsEffect(const SeriesEffect& effect) const override;
     void applyDataPoints(DataPointInput&& input) override;
     void onAxisScaleChanged() override;
-    void onDataPointsChanged(DataChange change, int previousCount) override;
+    void onDataPointsChanged(const DataUpdate& dataUpdate) override;
 
 signals:
     void colorChanged();
     void lineWidthChanged();
+    void hoverColorChanged();
     void hoverRadiusChanged();
     void enterTransitionChanged();
     void updateTransitionChanged();
@@ -119,6 +135,7 @@ signals:
     void lineStyleChanged();
     void antialiasingFeatherChanged();
     void stepModeChanged();
+    void capacityChanged();
 
 private:
     void onLineStyleChanged();
@@ -129,7 +146,7 @@ private:
     bool hasGradientEffect() const;
     GradientColorPayload resolveGradientColorPayload() const;
     GradientFillPayload resolveGradientFillPayload() const;
-    std::pair<qreal, qreal> gradientDataRange(Qt::Orientation direction) const;
+    Range gradientDataRange(Qt::Orientation direction) const;
     // The points the running transition fades, as indices into the render data, which leaves out
     // invalid points in NanGapMode::Connect.
     Internal::ItemFade renderedFade() const;
@@ -138,15 +155,24 @@ private:
     void applyNewData(std::vector<double>&& newData, int newPointCount);
     // Replaces the points with float data copied from \a xyInterleaved, without a transition.
     void applyFloatArray(const float* xyInterleaved, int pointCount);
-    const std::vector<float>& renderData() const;
+    const float* renderData() const;
     CurveDataView sourceDataView() const;
     // Number of data points in renderData() / sourceDataView(); smaller than the point count
     // when NanGapMode::Connect has removed invalid data points.
     int renderPointCount() const;
     void refreshVertexCacheForDataChange();
+    // Returns how the data texture takes the points for a frame that draws \a drawnPointCount of them, with room for up to \a capacity.
+    Internal::DataTextureStream dataTextureStream(int drawnPointCount, int capacity) const;
+    // Returns the first of drawnPointCount render points that the data texture does not hold yet, or 0 when all must be uploaded.
+    int firstChangedPoint(int drawnPointCount) const;
     // Sizes vertexCache_ for the render points, writing only the points it does not hold yet.
     void updateVertexCache();
+    // Brings chunks_ up to date; chunks before the last one it holds are kept.
     void rebuildChunks() const;
+    // Moves chunks_ past the data points dropped since they were brought up to date.
+    void slideChunks() const;
+    // Drops the chunks after a change of more than appended data points.
+    void clearChunks();
     void invalidateVertices();
     void invalidateData();
     void cancelRunningTransition();
@@ -160,7 +186,8 @@ private:
 
     QColor color_{ColorPalette::dark().seriesPrimary};
     qreal lineWidth_{1.0};
-    qreal hoverRadius_{10.0};
+    QColor hoverColor_;
+    qreal hoverRadius_;
     // While its run is pending, the frames are the store's drawn points; the stored points are its target.
     std::unique_ptr<TransitionRunner> transition_;
     // The previous transition frame, reused for the next one.
@@ -180,6 +207,11 @@ private:
     bool dataChanged_{true};
     // Render revision of the points last uploaded to the GPU.
     std::uint64_t uploadedRevision_{0};
+    // Number of points last uploaded to the GPU, and how many the render data had dropped before them.
+    int uploadedPointCount_{0};
+    qint64 uploadedDroppedCount_{0};
+    // Whether the points were last appended to, so more are expected and the GPU buffers get room for them.
+    bool growing_{false};
     // Render revision of the points the vertex cache was built from.
     std::uint64_t vertexCacheRevision_{0};
 
@@ -189,10 +221,12 @@ private:
 
     // Data-space bounding boxes per chunk of kChunkSize points, extended to
     // adjacent boundary points to cover bridging segments between chunks.
-    // Rebuilt lazily when chunksValid_ is false. Marked mutable for lazy init
+    // Brought up to date lazily when chunksValid_ is false. Marked mutable for lazy init
     // from the const contains() path.
     mutable std::vector<CurveChunk> chunks_;
     mutable bool chunksValid_{false};
+    // Data points dropped since the chunks were last brought up to date.
+    mutable qint64 chunksDroppedCount_{0};
 };
 
 } // namespace QAccelPlot

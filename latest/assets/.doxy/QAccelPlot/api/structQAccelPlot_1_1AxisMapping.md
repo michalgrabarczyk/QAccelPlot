@@ -48,7 +48,7 @@ _Snapshot of an axis viewport that maps between data values and pixel positions.
 |  bool | [**flipped**](#variable-flipped)   = `{false}`<br>_Whether pixel positions grow against data values, as on vertical axes._  |
 |  bool | [**logarithmic**](#variable-logarithmic)   = `{false}`<br>_Whether values are mapped through_ `log10` _._ |
 |  double | [**origin**](#variable-origin)   = `{0.0}`<br>_Viewport minimum in mapped space:_ `log10` _on logarithmic axes._ |
-|  double | [**span**](#variable-span)   = `{1.0}`<br>_Viewport extent in mapped space; negative for an inverted viewport._  |
+|  double | [**span**](#variable-span)   = `{1.0}`<br>_Viewport span in mapped space; negative for a reversed viewport range._  |
 |  bool | [**valid**](#variable-valid)   = `{false}`<br>_False for a collapsed, nonfinite, or nonpositive logarithmic viewport._  |
 
 
@@ -70,6 +70,7 @@ _Snapshot of an axis viewport that maps between data values and pixel positions.
 
 | Type | Name |
 | ---: | :--- |
+|  double | [**fromMapped**](#function-frommapped) (double mapped) noexcept const<br>_Returns the data-space value at_ _mapped_ _in mapped space, the inverse of_`toMapped()` _._ |
 |  double | [**toCoord**](#function-tocoord) (double pixel, double length) noexcept const<br>_Maps a_ _pixel_ _position along an axis of__length_ _pixels back to a data-space value._ |
 |  double | [**toMapped**](#function-tomapped) (double value) noexcept const<br>_Returns_ _value_ _in mapped space._ |
 |  double | [**toPixel**](#function-topixel) (double value, double length) noexcept const<br>_Maps a data-space_ _value_ _to a pixel position along an axis of__length_ _pixels._ |
@@ -161,7 +162,7 @@ double QAccelPlot::AxisMapping::origin;
 
 ### variable span {#variable-span}
 
-_Viewport extent in mapped space; negative for an inverted viewport._ 
+_Viewport span in mapped space; negative for a reversed viewport range._ 
 ```C++
 double QAccelPlot::AxisMapping::span;
 ```
@@ -187,6 +188,23 @@ bool QAccelPlot::AxisMapping::valid;
 <hr>
 ## Public Functions Documentation
 
+
+
+
+
+### function fromMapped {#function-frommapped}
+
+_Returns the data-space value at_ _mapped_ _in mapped space, the inverse of_`toMapped()` _._
+```C++
+double QAccelPlot::AxisMapping::fromMapped (
+    double mapped
+) noexcept const
+```
+
+
+
+
+<hr>
 
 
 

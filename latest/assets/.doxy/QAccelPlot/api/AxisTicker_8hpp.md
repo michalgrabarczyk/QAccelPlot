@@ -18,6 +18,7 @@
 
 
 * `#include "QAccelPlot/formatters/TickLabelFormatter.hpp"`
+* `#include "QAccelPlot/internal/ResettableValue.hpp"`
 * `#include "QAccelPlot/theme/ColorPalette.hpp"`
 * `#include <QColor>`
 * `#include <QFont>`
@@ -44,6 +45,7 @@
 | Type | Name |
 | ---: | :--- |
 | namespace | [**QAccelPlot**](namespaceQAccelPlot.md) <br> |
+| namespace | [**TickPlacementNS**](namespaceQAccelPlot_1_1TickPlacementNS.md) <br>_Namespace exposing the_ `TickPlacement` _enum to QML._ |
 
 
 ## Classes

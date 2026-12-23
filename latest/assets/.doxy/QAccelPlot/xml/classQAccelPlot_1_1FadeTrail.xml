@@ -14,7 +14,7 @@
         <read>length</read>
         <write>setLength</write>
         <briefdescription>
-<para>Share of the items that fades, counted from the oldest, clamped to [0, 1]. Default: 0.5. </para>
+<para>Share of the items that fades, counted from the oldest, clamped to [0, 1]; NaN is ignored. Default: 0.5. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -31,7 +31,7 @@
         <read>minOpacity</read>
         <write>setMinOpacity</write>
         <briefdescription>
-<para>Opacity of the oldest item, clamped to [0, 1]. Default: 0. </para>
+<para>Opacity of the oldest item, clamped to [0, 1]; NaN is ignored. Default: 0. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -152,7 +152,7 @@
           <declname>length</declname>
         </param>
         <briefdescription>
-<para>Sets the share of the items that fades to <emphasis>length</emphasis>, clamped to [0, 1]. </para>
+<para>Sets the share of the items that fades to <emphasis>length</emphasis>, clamped to [0, 1]; NaN is ignored. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -186,7 +186,7 @@
           <declname>opacity</declname>
         </param>
         <briefdescription>
-<para>Sets the opacity of the oldest item to <emphasis>opacity</emphasis>, clamped to [0, 1]. </para>
+<para>Sets the opacity of the oldest item to <emphasis>opacity</emphasis>, clamped to [0, 1]; NaN is ignored. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>

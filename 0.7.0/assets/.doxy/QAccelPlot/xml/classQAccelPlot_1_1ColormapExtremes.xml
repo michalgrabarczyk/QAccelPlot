@@ -1,0 +1,638 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classQAccelPlot_1_1ColormapExtremes" kind="class" language="C++" prot="public">
+    <compoundname>QAccelPlot::ColormapExtremes</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">QObject</basecompoundref>
+    <includes local="no">ColormapExtremes.hpp</includes>
+    <sectiondef kind="property">
+      <memberdef kind="property" id="classQAccelPlot_1_1ColormapExtremes_1abcf018626b3c18c328590018b3f10c2b" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>QML_ANONYMOUSQColor</type>
+        <definition>QML_ANONYMOUSQColor QAccelPlot::ColormapExtremes::overColor</definition>
+        <argsstring></argsstring>
+        <name>overColor</name>
+        <qualifiedname>QAccelPlot::ColormapExtremes::overColor</qualifiedname>
+        <read>overColor</read>
+        <write>setOverColor</write>
+        <briefdescription>
+<para>Color of color values on the over side: past <computeroutput><ref refid="classQAccelPlot_1_1Colormap_1a1e42c41384869c79a017a49ee22c9fea" kindref="member">Colormap::max</ref></computeroutput>, or above <computeroutput>overThreshold</computeroutput> while that is set. Unset by default: such values take the ramp color. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Reads an invalid color while unset; assign <computeroutput>undefined</computeroutput> to unset it. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/effects/ColormapExtremes.hpp" line="57" column="5" bodyfile="QAccelPlot/src/QAccelPlot/effects/ColormapExtremes.hpp" bodystart="57" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="classQAccelPlot_1_1ColormapExtremes_1a7ff42327660571605d4568ddebaba2b7" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>qreal</type>
+        <definition>qreal QAccelPlot::ColormapExtremes::overThreshold</definition>
+        <argsstring></argsstring>
+        <name>overThreshold</name>
+        <qualifiedname>QAccelPlot::ColormapExtremes::overThreshold</qualifiedname>
+        <read>overThreshold</read>
+        <write>setOverThreshold</write>
+        <briefdescription>
+<para>Value, in data units, above which color values take <computeroutput>overColor</computeroutput> instead of the bound <computeroutput><ref refid="classQAccelPlot_1_1Colormap_1a1e42c41384869c79a017a49ee22c9fea" kindref="member">Colormap::max</ref></computeroutput>. Unset by default. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Reads NaN while unset; assign <computeroutput>undefined</computeroutput> to unset it. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/effects/ColormapExtremes.hpp" line="62" column="5" bodyfile="QAccelPlot/src/QAccelPlot/effects/ColormapExtremes.hpp" bodystart="62" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="classQAccelPlot_1_1ColormapExtremes_1a776d8eb411a7a14422a076cdce150fe1" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>QColor</type>
+        <definition>QColor QAccelPlot::ColormapExtremes::underColor</definition>
+        <argsstring></argsstring>
+        <name>underColor</name>
+        <qualifiedname>QAccelPlot::ColormapExtremes::underColor</qualifiedname>
+        <read>underColor</read>
+        <write>setUnderColor</write>
+        <briefdescription>
+<para>Color of color values on the under side: past <computeroutput><ref refid="classQAccelPlot_1_1Colormap_1ad2faff816266d69fb598cad7c7c3c626" kindref="member">Colormap::min</ref></computeroutput>, or below <computeroutput>underThreshold</computeroutput> while that is set. Unset by default: such values take the ramp color. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Reads an invalid color while unset; assign <computeroutput>undefined</computeroutput> to unset it. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/effects/ColormapExtremes.hpp" line="67" column="5" bodyfile="QAccelPlot/src/QAccelPlot/effects/ColormapExtremes.hpp" bodystart="67" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="classQAccelPlot_1_1ColormapExtremes_1aa05099c41623ab2930e6cd977eabfcc2" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>qreal</type>
+        <definition>qreal QAccelPlot::ColormapExtremes::underThreshold</definition>
+        <argsstring></argsstring>
+        <name>underThreshold</name>
+        <qualifiedname>QAccelPlot::ColormapExtremes::underThreshold</qualifiedname>
+        <read>underThreshold</read>
+        <write>setUnderThreshold</write>
+        <briefdescription>
+<para>Value, in data units, below which color values take <computeroutput>underColor</computeroutput> instead of the bound <computeroutput><ref refid="classQAccelPlot_1_1Colormap_1ad2faff816266d69fb598cad7c7c3c626" kindref="member">Colormap::min</ref></computeroutput>. Unset by default. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Reads NaN while unset; assign <computeroutput>undefined</computeroutput> to unset it. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/effects/ColormapExtremes.hpp" line="72" column="5" bodyfile="QAccelPlot/src/QAccelPlot/effects/ColormapExtremes.hpp" bodystart="72" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="classQAccelPlot_1_1ColormapExtremes_1a9cb7977fbeddbf2dda592ce13089e416" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>QColor</type>
+        <definition>QColor QAccelPlot::ColormapExtremes::invalidColor</definition>
+        <argsstring></argsstring>
+        <name>invalidColor</name>
+        <qualifiedname>QAccelPlot::ColormapExtremes::invalidColor</qualifiedname>
+        <read>invalidColor</read>
+        <write>setInvalidColor</write>
+        <briefdescription>
+<para>Color of every color value the colormap cannot map: non-finite values, and values at or below zero under <computeroutput><ref refid="classQAccelPlot_1_1Colormap_1a827094e553427880c4490e3ee7cd1687" kindref="member">Colormap::logScale</ref></computeroutput>. Unset by default: each series keeps its own fallback. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>While unset, a <computeroutput><ref refid="classQAccelPlot_1_1HeatmapSeries" kindref="compound">HeatmapSeries</ref></computeroutput> leaves such cells transparent, a <computeroutput><ref refid="classQAccelPlot_1_1PointCloud" kindref="compound">PointCloud</ref></computeroutput> draws such points in its <computeroutput>color</computeroutput>, and a <computeroutput><ref refid="classQAccelPlot_1_1BarSeries" kindref="compound">BarSeries</ref></computeroutput> keeps <computeroutput>color</computeroutput> or the bar&apos;s category color. Unmappable values never count toward an unset bound. Reads an invalid color while unset; assign <computeroutput>undefined</computeroutput> to unset it. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/effects/ColormapExtremes.hpp" line="80" column="5" bodyfile="QAccelPlot/src/QAccelPlot/effects/ColormapExtremes.hpp" bodystart="80" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classQAccelPlot_1_1ColormapExtremes_1acd03fa7746539ebd85928b7eae884479" prot="private" static="no" mutable="no">
+        <type>QColor</type>
+        <definition>QColor QAccelPlot::ColormapExtremes::overColor_</definition>
+        <argsstring></argsstring>
+        <name>overColor_</name>
+        <qualifiedname>QAccelPlot::ColormapExtremes::overColor_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/effects/ColormapExtremes.hpp" line="139" column="12" bodyfile="QAccelPlot/src/QAccelPlot/effects/ColormapExtremes.hpp" bodystart="139" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1ColormapExtremes_1a5e53a05b0b98a9453055c8223f0aff82" prot="private" static="no" mutable="no">
+        <type>qreal</type>
+        <definition>qreal QAccelPlot::ColormapExtremes::overThreshold_</definition>
+        <argsstring></argsstring>
+        <name>overThreshold_</name>
+        <qualifiedname>QAccelPlot::ColormapExtremes::overThreshold_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/effects/ColormapExtremes.hpp" line="140" column="11" bodyfile="QAccelPlot/src/QAccelPlot/effects/ColormapExtremes.hpp" bodystart="140" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1ColormapExtremes_1ac8431c211c3395ceadb88cc9d6d68132" prot="private" static="no" mutable="no">
+        <type>QColor</type>
+        <definition>QColor QAccelPlot::ColormapExtremes::underColor_</definition>
+        <argsstring></argsstring>
+        <name>underColor_</name>
+        <qualifiedname>QAccelPlot::ColormapExtremes::underColor_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/effects/ColormapExtremes.hpp" line="141" column="12" bodyfile="QAccelPlot/src/QAccelPlot/effects/ColormapExtremes.hpp" bodystart="141" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1ColormapExtremes_1ab14309a14f4940278cbb2c63d080438d" prot="private" static="no" mutable="no">
+        <type>qreal</type>
+        <definition>qreal QAccelPlot::ColormapExtremes::underThreshold_</definition>
+        <argsstring></argsstring>
+        <name>underThreshold_</name>
+        <qualifiedname>QAccelPlot::ColormapExtremes::underThreshold_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/effects/ColormapExtremes.hpp" line="142" column="11" bodyfile="QAccelPlot/src/QAccelPlot/effects/ColormapExtremes.hpp" bodystart="142" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1ColormapExtremes_1af2e511617a00072ee45813bb71cbe4b9" prot="private" static="no" mutable="no">
+        <type>QColor</type>
+        <definition>QColor QAccelPlot::ColormapExtremes::invalidColor_</definition>
+        <argsstring></argsstring>
+        <name>invalidColor_</name>
+        <qualifiedname>QAccelPlot::ColormapExtremes::invalidColor_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/effects/ColormapExtremes.hpp" line="143" column="12" bodyfile="QAccelPlot/src/QAccelPlot/effects/ColormapExtremes.hpp" bodystart="143" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classQAccelPlot_1_1ColormapExtremes_1ab532a59ac2733548b0ee5aa7aab9bb2c" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>QAccelPlot::ColormapExtremes::ColormapExtremes</definition>
+        <argsstring>(QObject *parent=nullptr)</argsstring>
+        <name>ColormapExtremes</name>
+        <qualifiedname>QAccelPlot::ColormapExtremes::ColormapExtremes</qualifiedname>
+        <param>
+          <type>QObject *</type>
+          <declname>parent</declname>
+          <defval>nullptr</defval>
+        </param>
+        <briefdescription>
+<para>Constructs unset extremes owned by <emphasis>parent</emphasis>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/effects/ColormapExtremes.hpp" line="84" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1ColormapExtremes_1aff4ddca6dcbc0cf40353b8e3b6d22645" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>QColor</type>
+        <definition>QColor QAccelPlot::ColormapExtremes::overColor</definition>
+        <argsstring>() const</argsstring>
+        <name>overColor</name>
+        <qualifiedname>QAccelPlot::ColormapExtremes::overColor</qualifiedname>
+        <briefdescription>
+<para>Returns the color of values on the over side, or an invalid color while unset. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/effects/ColormapExtremes.hpp" line="87" column="12"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1ColormapExtremes_1a70d45c39ad95f7fca70a6c7b3159f30e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::ColormapExtremes::setOverColor</definition>
+        <argsstring>(const QColor &amp;color)</argsstring>
+        <name>setOverColor</name>
+        <qualifiedname>QAccelPlot::ColormapExtremes::setOverColor</qualifiedname>
+        <param>
+          <type>const QColor &amp;</type>
+          <declname>color</declname>
+        </param>
+        <briefdescription>
+<para>Sets the color of values on the over side to <emphasis>color</emphasis>. An invalid color unsets it. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/effects/ColormapExtremes.hpp" line="89" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1ColormapExtremes_1a6784a6b817345f2e148cf7124cda1d17" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::ColormapExtremes::resetOverColor</definition>
+        <argsstring>()</argsstring>
+        <name>resetOverColor</name>
+        <qualifiedname>QAccelPlot::ColormapExtremes::resetOverColor</qualifiedname>
+        <briefdescription>
+<para>Unsets the color of values on the over side, so they take the ramp color again. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/effects/ColormapExtremes.hpp" line="91" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1ColormapExtremes_1a1bb13b77fe1c77a49ff692eef12390a2" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>qreal</type>
+        <definition>qreal QAccelPlot::ColormapExtremes::overThreshold</definition>
+        <argsstring>() const</argsstring>
+        <name>overThreshold</name>
+        <qualifiedname>QAccelPlot::ColormapExtremes::overThreshold</qualifiedname>
+        <briefdescription>
+<para>Returns the value above which values take the over color, or NaN while unset. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/effects/ColormapExtremes.hpp" line="94" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1ColormapExtremes_1a657621ab585c33b1564f4a088074ab2d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::ColormapExtremes::setOverThreshold</definition>
+        <argsstring>(qreal value)</argsstring>
+        <name>setOverThreshold</name>
+        <qualifiedname>QAccelPlot::ColormapExtremes::setOverThreshold</qualifiedname>
+        <param>
+          <type>qreal</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Sets the value above which values take the over color to <emphasis>value</emphasis>. NaN unsets it. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/effects/ColormapExtremes.hpp" line="96" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1ColormapExtremes_1a22e6934cd33255f580b8ae24b2b0aa67" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::ColormapExtremes::resetOverThreshold</definition>
+        <argsstring>()</argsstring>
+        <name>resetOverThreshold</name>
+        <qualifiedname>QAccelPlot::ColormapExtremes::resetOverThreshold</qualifiedname>
+        <briefdescription>
+<para>Unsets the over threshold, so values past the maximum take the over color again. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/effects/ColormapExtremes.hpp" line="98" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1ColormapExtremes_1ad90c485a5791fd86765929a127d5814f" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>QColor</type>
+        <definition>QColor QAccelPlot::ColormapExtremes::underColor</definition>
+        <argsstring>() const</argsstring>
+        <name>underColor</name>
+        <qualifiedname>QAccelPlot::ColormapExtremes::underColor</qualifiedname>
+        <briefdescription>
+<para>Returns the color of values on the under side, or an invalid color while unset. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/effects/ColormapExtremes.hpp" line="101" column="12"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1ColormapExtremes_1ab74cf283d976f04b82ebe7927e10081d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::ColormapExtremes::setUnderColor</definition>
+        <argsstring>(const QColor &amp;color)</argsstring>
+        <name>setUnderColor</name>
+        <qualifiedname>QAccelPlot::ColormapExtremes::setUnderColor</qualifiedname>
+        <param>
+          <type>const QColor &amp;</type>
+          <declname>color</declname>
+        </param>
+        <briefdescription>
+<para>Sets the color of values on the under side to <emphasis>color</emphasis>. An invalid color unsets it. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/effects/ColormapExtremes.hpp" line="103" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1ColormapExtremes_1a611f1f19a491b9654ddf9b5068ae4bc5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::ColormapExtremes::resetUnderColor</definition>
+        <argsstring>()</argsstring>
+        <name>resetUnderColor</name>
+        <qualifiedname>QAccelPlot::ColormapExtremes::resetUnderColor</qualifiedname>
+        <briefdescription>
+<para>Unsets the color of values on the under side, so they take the ramp color again. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/effects/ColormapExtremes.hpp" line="105" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1ColormapExtremes_1afb4268f7b10dcfa9be346af494af1dea" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>qreal</type>
+        <definition>qreal QAccelPlot::ColormapExtremes::underThreshold</definition>
+        <argsstring>() const</argsstring>
+        <name>underThreshold</name>
+        <qualifiedname>QAccelPlot::ColormapExtremes::underThreshold</qualifiedname>
+        <briefdescription>
+<para>Returns the value below which values take the under color, or NaN while unset. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/effects/ColormapExtremes.hpp" line="108" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1ColormapExtremes_1a5ee7fcb16e37a649db059ba10990a08c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::ColormapExtremes::setUnderThreshold</definition>
+        <argsstring>(qreal value)</argsstring>
+        <name>setUnderThreshold</name>
+        <qualifiedname>QAccelPlot::ColormapExtremes::setUnderThreshold</qualifiedname>
+        <param>
+          <type>qreal</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Sets the value below which values take the under color to <emphasis>value</emphasis>. NaN unsets it. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/effects/ColormapExtremes.hpp" line="110" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1ColormapExtremes_1aa2a1f18d847e5989f51ec53ceabfe7bf" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::ColormapExtremes::resetUnderThreshold</definition>
+        <argsstring>()</argsstring>
+        <name>resetUnderThreshold</name>
+        <qualifiedname>QAccelPlot::ColormapExtremes::resetUnderThreshold</qualifiedname>
+        <briefdescription>
+<para>Unsets the under threshold, so values past the minimum take the under color again. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/effects/ColormapExtremes.hpp" line="112" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1ColormapExtremes_1aa8ec02d531e0b29e8cc1c7795ccb534f" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>QColor</type>
+        <definition>QColor QAccelPlot::ColormapExtremes::invalidColor</definition>
+        <argsstring>() const</argsstring>
+        <name>invalidColor</name>
+        <qualifiedname>QAccelPlot::ColormapExtremes::invalidColor</qualifiedname>
+        <briefdescription>
+<para>Returns the color of unmappable values, or an invalid color while unset. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/effects/ColormapExtremes.hpp" line="115" column="12"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1ColormapExtremes_1a20b8a2fc8c612697e2f1aa3c74d9ec69" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::ColormapExtremes::setInvalidColor</definition>
+        <argsstring>(const QColor &amp;color)</argsstring>
+        <name>setInvalidColor</name>
+        <qualifiedname>QAccelPlot::ColormapExtremes::setInvalidColor</qualifiedname>
+        <param>
+          <type>const QColor &amp;</type>
+          <declname>color</declname>
+        </param>
+        <briefdescription>
+<para>Sets the color of unmappable values to <emphasis>color</emphasis>. An invalid color unsets it. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/effects/ColormapExtremes.hpp" line="117" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1ColormapExtremes_1aedfdd91f417a05c640d1faeced9c16be" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::ColormapExtremes::resetInvalidColor</definition>
+        <argsstring>()</argsstring>
+        <name>resetInvalidColor</name>
+        <qualifiedname>QAccelPlot::ColormapExtremes::resetInvalidColor</qualifiedname>
+        <briefdescription>
+<para>Unsets the color of unmappable values, so each series uses its own fallback again. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/effects/ColormapExtremes.hpp" line="119" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="signal">
+      <memberdef kind="signal" id="classQAccelPlot_1_1ColormapExtremes_1a5452c3e62019b9e094d734c8c46c5a5d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::ColormapExtremes::overColorChanged</definition>
+        <argsstring>()</argsstring>
+        <name>overColorChanged</name>
+        <qualifiedname>QAccelPlot::ColormapExtremes::overColorChanged</qualifiedname>
+        <briefdescription>
+<para>Emitted when the overColor property changes. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/effects/ColormapExtremes.hpp" line="123" column="10"/>
+      </memberdef>
+      <memberdef kind="signal" id="classQAccelPlot_1_1ColormapExtremes_1ace0fc6ea73d57ccc24251f2557363a8a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::ColormapExtremes::overThresholdChanged</definition>
+        <argsstring>()</argsstring>
+        <name>overThresholdChanged</name>
+        <qualifiedname>QAccelPlot::ColormapExtremes::overThresholdChanged</qualifiedname>
+        <briefdescription>
+<para>Emitted when the overThreshold property changes. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/effects/ColormapExtremes.hpp" line="125" column="10"/>
+      </memberdef>
+      <memberdef kind="signal" id="classQAccelPlot_1_1ColormapExtremes_1abf8156e8355ef1d05f140fab6db5f96b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::ColormapExtremes::underColorChanged</definition>
+        <argsstring>()</argsstring>
+        <name>underColorChanged</name>
+        <qualifiedname>QAccelPlot::ColormapExtremes::underColorChanged</qualifiedname>
+        <briefdescription>
+<para>Emitted when the underColor property changes. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/effects/ColormapExtremes.hpp" line="127" column="10"/>
+      </memberdef>
+      <memberdef kind="signal" id="classQAccelPlot_1_1ColormapExtremes_1aa38c62fb5b60d0d9a74544f0ae5d71ed" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::ColormapExtremes::underThresholdChanged</definition>
+        <argsstring>()</argsstring>
+        <name>underThresholdChanged</name>
+        <qualifiedname>QAccelPlot::ColormapExtremes::underThresholdChanged</qualifiedname>
+        <briefdescription>
+<para>Emitted when the underThreshold property changes. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/effects/ColormapExtremes.hpp" line="129" column="10"/>
+      </memberdef>
+      <memberdef kind="signal" id="classQAccelPlot_1_1ColormapExtremes_1a331b7ed9c2e3190b014013ba128fae0d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::ColormapExtremes::invalidColorChanged</definition>
+        <argsstring>()</argsstring>
+        <name>invalidColorChanged</name>
+        <qualifiedname>QAccelPlot::ColormapExtremes::invalidColorChanged</qualifiedname>
+        <briefdescription>
+<para>Emitted when the invalidColor property changes. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/effects/ColormapExtremes.hpp" line="131" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classQAccelPlot_1_1ColormapExtremes_1ad8932696a419db86abac501b45f0aefc" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool QAccelPlot::ColormapExtremes::assign</definition>
+        <argsstring>(QColor &amp;stored, const QColor &amp;color)</argsstring>
+        <name>assign</name>
+        <qualifiedname>QAccelPlot::ColormapExtremes::assign</qualifiedname>
+        <param>
+          <type>QColor &amp;</type>
+          <declname>stored</declname>
+        </param>
+        <param>
+          <type>const QColor &amp;</type>
+          <declname>color</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/effects/ColormapExtremes.hpp" line="135" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1ColormapExtremes_1ae8e9bec1ef4dac19bbb8dca437286c8a" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool QAccelPlot::ColormapExtremes::assign</definition>
+        <argsstring>(qreal &amp;stored, qreal value)</argsstring>
+        <name>assign</name>
+        <qualifiedname>QAccelPlot::ColormapExtremes::assign</qualifiedname>
+        <param>
+          <type>qreal &amp;</type>
+          <declname>stored</declname>
+        </param>
+        <param>
+          <type>qreal</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/effects/ColormapExtremes.hpp" line="137" column="17"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para><ref refid="classQAccelPlot_1_1Colors" kindref="compound">Colors</ref> that override a colormap&apos;s ramp, and the thresholds that select them, grouped as the <ref refid="classQAccelPlot_1_1Colormap" kindref="compound">Colormap</ref> <computeroutput>extremes</computeroutput> property, e.g. <computeroutput>extremes { <ref refid="classQAccelPlot_1_1ColormapExtremes_1abcf018626b3c18c328590018b3f10c2b" kindref="member">overColor</ref>: &quot;red&quot;; <ref refid="classQAccelPlot_1_1ColormapExtremes_1a7ff42327660571605d4568ddebaba2b7" kindref="member">overThreshold</ref>: 17; <ref refid="classQAccelPlot_1_1ColormapExtremes_1a776d8eb411a7a14422a076cdce150fe1" kindref="member">underColor</ref>: &quot;blue&quot;; <ref refid="classQAccelPlot_1_1ColormapExtremes_1a9cb7977fbeddbf2dda592ce13089e416" kindref="member">invalidColor</ref>: &quot;gray&quot; }</computeroutput>. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Each member is unset by default and independent of the others. A color value takes:<itemizedlist>
+<listitem><para><computeroutput>invalidColor</computeroutput> when the colormap cannot map it;</para>
+</listitem><listitem><para>otherwise <computeroutput>underColor</computeroutput> when it lies on the under side, then <computeroutput>overColor</computeroutput> when it lies on the over side;</para>
+</listitem><listitem><para>otherwise the ramp color, clamped to the ends of the ramp.</para>
+</listitem></itemizedlist>
+</para>
+<para>A color without its threshold uses the bound on its side. The ramp position decides: past <computeroutput><ref refid="classQAccelPlot_1_1Colormap_1a1e42c41384869c79a017a49ee22c9fea" kindref="member">Colormap::max</ref></computeroutput> (above 1) is the over side, past <computeroutput><ref refid="classQAccelPlot_1_1Colormap_1ad2faff816266d69fb598cad7c7c3c626" kindref="member">Colormap::min</ref></computeroutput> (below 0) the under side, and a value exactly at a bound takes the ramp color. This follows the bounds as named, so with <computeroutput>min</computeroutput> above <computeroutput>max</computeroutput>, values above <computeroutput>min</computeroutput> lie on the under side. An unset bound resolves from the data, so no color value lies past it and its color never shows.</para>
+<para>A set threshold replaces the bound on its side. Values strictly above <computeroutput>overThreshold</computeroutput> lie on the over side, and values strictly below <computeroutput>underThreshold</computeroutput> on the under side, even inside the value range. A value exactly at a threshold takes the ramp color, as does a value past a bound but not past the threshold: it clamps to that end of the ramp. Thresholds compare values numerically, whatever the direction of the value range, and stay put while <computeroutput>min</computeroutput> and <computeroutput>max</computeroutput> change, such as when a <computeroutput><ref refid="classQAccelPlot_1_1ColorBar" kindref="compound">ColorBar</ref></computeroutput> is dragged. When <computeroutput>underThreshold</computeroutput> lies above <computeroutput>overThreshold</computeroutput>, a value past both takes <computeroutput>underColor</computeroutput>. A threshold without its color changes nothing.</para>
+<para>Under <computeroutput><ref refid="classQAccelPlot_1_1Colormap_1a827094e553427880c4490e3ee7cd1687" kindref="member">Colormap::logScale</ref></computeroutput>, values at or below zero take <computeroutput>invalidColor</computeroutput> whatever the thresholds. Thresholds compare values, not their logarithms, so an <computeroutput>underThreshold</computeroutput> at or below zero matches no mappable value, and an <computeroutput>overThreshold</computeroutput> there matches every one.</para>
+<para><computeroutput><ref refid="classQAccelPlot_1_1Colormap_1ac75d75fedfdd93322fab4617af7e80cd" kindref="member">Colormap::reversed</ref></computeroutput> flips only the ramp&apos;s colors and moves neither side. <computeroutput><ref refid="classQAccelPlot_1_1HeatmapSeries" kindref="compound">HeatmapSeries</ref></computeroutput>, <computeroutput><ref refid="classQAccelPlot_1_1PointCloud" kindref="compound">PointCloud</ref></computeroutput>, and <computeroutput><ref refid="classQAccelPlot_1_1BarSeries" kindref="compound">BarSeries</ref></computeroutput> honor these colors; a hover color still wins over them, and a translucent color blends with what lies underneath. Heatmaps and point clouds compare double values with the bounds and thresholds exactly; bars compare them at float precision, see <computeroutput><ref refid="classQAccelPlot_1_1BarSeries" kindref="compound">BarSeries</ref></computeroutput>. <computeroutput><ref refid="classQAccelPlot_1_1GradientFill" kindref="compound">GradientFill</ref></computeroutput> and <computeroutput><ref refid="classQAccelPlot_1_1GradientStroke" kindref="compound">GradientStroke</ref></computeroutput> ignore these colors, and a <computeroutput><ref refid="classQAccelPlot_1_1ColorBar" kindref="compound">ColorBar</ref></computeroutput> doesn&apos;t show them.</para>
+<para><simplesect kind="see"><para><ref refid="classQAccelPlot_1_1Colormap" kindref="compound">Colormap</ref> </para>
+</simplesect>
+</para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>QAccelPlot::ColormapExtremes</label>
+        <link refid="classQAccelPlot_1_1ColormapExtremes"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>QObject</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>QAccelPlot::ColormapExtremes</label>
+        <link refid="classQAccelPlot_1_1ColormapExtremes"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>QObject</label>
+      </node>
+    </collaborationgraph>
+    <location file="QAccelPlot/src/QAccelPlot/effects/ColormapExtremes.hpp" line="50" column="1" bodyfile="QAccelPlot/src/QAccelPlot/effects/ColormapExtremes.hpp" bodystart="50" bodyend="144"/>
+    <listofallmembers>
+      <member refid="classQAccelPlot_1_1ColormapExtremes_1ad8932696a419db86abac501b45f0aefc" prot="private" virt="non-virtual"><scope>QAccelPlot::ColormapExtremes</scope><name>assign</name></member>
+      <member refid="classQAccelPlot_1_1ColormapExtremes_1ae8e9bec1ef4dac19bbb8dca437286c8a" prot="private" virt="non-virtual"><scope>QAccelPlot::ColormapExtremes</scope><name>assign</name></member>
+      <member refid="classQAccelPlot_1_1ColormapExtremes_1ab532a59ac2733548b0ee5aa7aab9bb2c" prot="public" virt="non-virtual"><scope>QAccelPlot::ColormapExtremes</scope><name>ColormapExtremes</name></member>
+      <member refid="classQAccelPlot_1_1ColormapExtremes_1a9cb7977fbeddbf2dda592ce13089e416" prot="public" virt="non-virtual"><scope>QAccelPlot::ColormapExtremes</scope><name>invalidColor</name></member>
+      <member refid="classQAccelPlot_1_1ColormapExtremes_1aa8ec02d531e0b29e8cc1c7795ccb534f" prot="public" virt="non-virtual"><scope>QAccelPlot::ColormapExtremes</scope><name>invalidColor</name></member>
+      <member refid="classQAccelPlot_1_1ColormapExtremes_1af2e511617a00072ee45813bb71cbe4b9" prot="private" virt="non-virtual"><scope>QAccelPlot::ColormapExtremes</scope><name>invalidColor_</name></member>
+      <member refid="classQAccelPlot_1_1ColormapExtremes_1a331b7ed9c2e3190b014013ba128fae0d" prot="public" virt="non-virtual"><scope>QAccelPlot::ColormapExtremes</scope><name>invalidColorChanged</name></member>
+      <member refid="classQAccelPlot_1_1ColormapExtremes_1abcf018626b3c18c328590018b3f10c2b" prot="public" virt="non-virtual"><scope>QAccelPlot::ColormapExtremes</scope><name>overColor</name></member>
+      <member refid="classQAccelPlot_1_1ColormapExtremes_1aff4ddca6dcbc0cf40353b8e3b6d22645" prot="public" virt="non-virtual"><scope>QAccelPlot::ColormapExtremes</scope><name>overColor</name></member>
+      <member refid="classQAccelPlot_1_1ColormapExtremes_1acd03fa7746539ebd85928b7eae884479" prot="private" virt="non-virtual"><scope>QAccelPlot::ColormapExtremes</scope><name>overColor_</name></member>
+      <member refid="classQAccelPlot_1_1ColormapExtremes_1a5452c3e62019b9e094d734c8c46c5a5d" prot="public" virt="non-virtual"><scope>QAccelPlot::ColormapExtremes</scope><name>overColorChanged</name></member>
+      <member refid="classQAccelPlot_1_1ColormapExtremes_1a7ff42327660571605d4568ddebaba2b7" prot="public" virt="non-virtual"><scope>QAccelPlot::ColormapExtremes</scope><name>overThreshold</name></member>
+      <member refid="classQAccelPlot_1_1ColormapExtremes_1a1bb13b77fe1c77a49ff692eef12390a2" prot="public" virt="non-virtual"><scope>QAccelPlot::ColormapExtremes</scope><name>overThreshold</name></member>
+      <member refid="classQAccelPlot_1_1ColormapExtremes_1a5e53a05b0b98a9453055c8223f0aff82" prot="private" virt="non-virtual"><scope>QAccelPlot::ColormapExtremes</scope><name>overThreshold_</name></member>
+      <member refid="classQAccelPlot_1_1ColormapExtremes_1ace0fc6ea73d57ccc24251f2557363a8a" prot="public" virt="non-virtual"><scope>QAccelPlot::ColormapExtremes</scope><name>overThresholdChanged</name></member>
+      <member refid="classQAccelPlot_1_1ColormapExtremes_1aedfdd91f417a05c640d1faeced9c16be" prot="public" virt="non-virtual"><scope>QAccelPlot::ColormapExtremes</scope><name>resetInvalidColor</name></member>
+      <member refid="classQAccelPlot_1_1ColormapExtremes_1a6784a6b817345f2e148cf7124cda1d17" prot="public" virt="non-virtual"><scope>QAccelPlot::ColormapExtremes</scope><name>resetOverColor</name></member>
+      <member refid="classQAccelPlot_1_1ColormapExtremes_1a22e6934cd33255f580b8ae24b2b0aa67" prot="public" virt="non-virtual"><scope>QAccelPlot::ColormapExtremes</scope><name>resetOverThreshold</name></member>
+      <member refid="classQAccelPlot_1_1ColormapExtremes_1a611f1f19a491b9654ddf9b5068ae4bc5" prot="public" virt="non-virtual"><scope>QAccelPlot::ColormapExtremes</scope><name>resetUnderColor</name></member>
+      <member refid="classQAccelPlot_1_1ColormapExtremes_1aa2a1f18d847e5989f51ec53ceabfe7bf" prot="public" virt="non-virtual"><scope>QAccelPlot::ColormapExtremes</scope><name>resetUnderThreshold</name></member>
+      <member refid="classQAccelPlot_1_1ColormapExtremes_1a20b8a2fc8c612697e2f1aa3c74d9ec69" prot="public" virt="non-virtual"><scope>QAccelPlot::ColormapExtremes</scope><name>setInvalidColor</name></member>
+      <member refid="classQAccelPlot_1_1ColormapExtremes_1a70d45c39ad95f7fca70a6c7b3159f30e" prot="public" virt="non-virtual"><scope>QAccelPlot::ColormapExtremes</scope><name>setOverColor</name></member>
+      <member refid="classQAccelPlot_1_1ColormapExtremes_1a657621ab585c33b1564f4a088074ab2d" prot="public" virt="non-virtual"><scope>QAccelPlot::ColormapExtremes</scope><name>setOverThreshold</name></member>
+      <member refid="classQAccelPlot_1_1ColormapExtremes_1ab74cf283d976f04b82ebe7927e10081d" prot="public" virt="non-virtual"><scope>QAccelPlot::ColormapExtremes</scope><name>setUnderColor</name></member>
+      <member refid="classQAccelPlot_1_1ColormapExtremes_1a5ee7fcb16e37a649db059ba10990a08c" prot="public" virt="non-virtual"><scope>QAccelPlot::ColormapExtremes</scope><name>setUnderThreshold</name></member>
+      <member refid="classQAccelPlot_1_1ColormapExtremes_1a776d8eb411a7a14422a076cdce150fe1" prot="public" virt="non-virtual"><scope>QAccelPlot::ColormapExtremes</scope><name>underColor</name></member>
+      <member refid="classQAccelPlot_1_1ColormapExtremes_1ad90c485a5791fd86765929a127d5814f" prot="public" virt="non-virtual"><scope>QAccelPlot::ColormapExtremes</scope><name>underColor</name></member>
+      <member refid="classQAccelPlot_1_1ColormapExtremes_1ac8431c211c3395ceadb88cc9d6d68132" prot="private" virt="non-virtual"><scope>QAccelPlot::ColormapExtremes</scope><name>underColor_</name></member>
+      <member refid="classQAccelPlot_1_1ColormapExtremes_1abf8156e8355ef1d05f140fab6db5f96b" prot="public" virt="non-virtual"><scope>QAccelPlot::ColormapExtremes</scope><name>underColorChanged</name></member>
+      <member refid="classQAccelPlot_1_1ColormapExtremes_1aa05099c41623ab2930e6cd977eabfcc2" prot="public" virt="non-virtual"><scope>QAccelPlot::ColormapExtremes</scope><name>underThreshold</name></member>
+      <member refid="classQAccelPlot_1_1ColormapExtremes_1afb4268f7b10dcfa9be346af494af1dea" prot="public" virt="non-virtual"><scope>QAccelPlot::ColormapExtremes</scope><name>underThreshold</name></member>
+      <member refid="classQAccelPlot_1_1ColormapExtremes_1ab14309a14f4940278cbb2c63d080438d" prot="private" virt="non-virtual"><scope>QAccelPlot::ColormapExtremes</scope><name>underThreshold_</name></member>
+      <member refid="classQAccelPlot_1_1ColormapExtremes_1aa38c62fb5b60d0d9a74544f0ae5d71ed" prot="public" virt="non-virtual"><scope>QAccelPlot::ColormapExtremes</scope><name>underThresholdChanged</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

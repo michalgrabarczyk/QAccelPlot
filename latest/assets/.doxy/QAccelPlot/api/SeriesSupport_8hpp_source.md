@@ -14,6 +14,8 @@
 //
 #pragma once
 
+#include "QAccelPlot/transitions/internal/TransitionFrame.hpp"
+
 #include <QtGlobal>
 
 QT_FORWARD_DECLARE_CLASS(QQuickWindow)
@@ -24,15 +26,15 @@ class Axis;
 
 namespace QAccelPlot::Internal {
 
-bool hoverEnabled();
-
 bool supportsCustomShaderRendering(const QQuickWindow* window);
-
-int maxTextureSize(QQuickWindow* window);
 
 int recordCapacity(QQuickWindow* window, int floatsPerRecord, int vertexBytesPerRecord);
 
 qreal clampAntialiasingFeather(qreal feather);
+
+bool assignNonNegative(qreal& member, qreal requested);
+
+GrowRange growRange(const Axis* valueAxis);
 
 double growBaseline(double baseline, const Axis* valueAxis);
 

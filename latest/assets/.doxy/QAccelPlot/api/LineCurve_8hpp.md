@@ -17,6 +17,7 @@
 
 
 
+* `#include "QAccelPlot/Range.hpp"`
 * `#include "QAccelPlot/effects/GradientColorTypes.hpp"`
 * `#include "QAccelPlot/linestyles/SolidLine.hpp"`
 * `#include "QAccelPlot/renderers/LineCurveLineRenderer.hpp"`
@@ -34,7 +35,6 @@
 * `#include <QQuickItem>`
 * `#include <memory>`
 * `#include <optional>`
-* `#include <utility>`
 * `#include <vector>`
 
 

@@ -19,6 +19,7 @@
 #include "QAccelPlot/internal/GlowStyle.hpp"
 #include "QAccelPlot/internal/ItemFade.hpp"
 #include "QAccelPlot/linestyles/LineStyle.hpp"
+#include "QAccelPlot/materials/internal/DataTextureStream.hpp"
 #include "QAccelPlot/renderers/CurveRendererParams.hpp"
 #include "QAccelPlot/renderers/LineStroke.hpp"
 #include "QAccelPlot/series/LineCurveGapFilter.hpp"
@@ -43,12 +44,11 @@ class LineMaterial;
 
 struct LineCurveRenderParams {
     QQuickWindow* window;                           
-    const std::vector<float>& data;                 
+    const float* data;                              
     CurveDataView sourceData;                       
     int pointCount;                                 
     bool dataChanged;                               
     QColor color;                                   
-    bool hovered;                                   
     qreal lineWidth;                                
     QVector2D domainMin;                            
     QVector2D domainMax;                            
@@ -67,6 +67,7 @@ struct LineCurveRenderParams {
     Internal::ItemFade itemFade{};                  
     Internal::ItemTrail itemTrail{};                
     Internal::GlowStyle glow{};                     
+    Internal::DataTextureStream stream{};
 };
 
 struct FillSamples {
@@ -102,9 +103,10 @@ private:
     void updateFillGeometry(QSGGeometryNode* fillNode, const LineCurveRenderParams& params) const;
     const FillSamples& fillSamples(const LineCurveRenderParams& params) const;
     static void rebuildFillSamples(const LineCurveRenderParams& params, FillSamples& samples);
-    void updateLineMaterial(LineMaterial* material, const LineCurveRenderParams& params, const QColor& effectiveColor, const DashParameters& dashParams) const;
+    void updateLineMaterial(LineMaterial* material, const LineCurveRenderParams& params, const DashParameters& dashParams) const;
     std::vector<float> computeArcLengths(const LineCurveRenderParams& params, const DashParameters& dashParams) const;
     // Writes the vertices of geometry, in its solid or dashed layout; arcLengths are those of a dashed line.
+    // Vertices past the point count, reserved for appended points, collapse onto the last point.
     void updateLineVertices(QSGGeometry* geometry, const LineCurveRenderParams& params, const std::vector<float>& arcLengths) const;
 
     // Render-thread state touched only by paint(); workers that call buildVertexCache() never read it.

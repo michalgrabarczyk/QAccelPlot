@@ -27,7 +27,9 @@ public:
     [[nodiscard]] static bool isSorted(const InspectionSource& source, InspectionAxis axis);
 
     void reset();
-    void appended(int count);
+    void dropped(int count);
+    void appended(int first, int count);
+    void modified(int index);
     [[nodiscard]] std::size_t storageBytes() const;
 
     [[nodiscard]] InspectionHit nearestAlong(
@@ -40,7 +42,7 @@ public:
 
 private:
     struct Block {
-        SummaryAccumulator stats;
+        SummaryAccumulator stats; // Its indices count from the start of the block.
         double xMin{0.0};
         double xMax{0.0};
         bool computed{false};
@@ -48,6 +50,10 @@ private:
 
     enum class Coverage { None, Partial, Full };
 
+    // Returns the block of record index.
+    int blockOf(int index) const;
+    // Returns the record a block starts at, negative when records of the first block were dropped.
+    int blockStart(int block) const;
     void syncBlocks(int count);
     const Block& block(const InspectionSource& source, int index);
     // Tells how the data points of a whole block inside the ordered-axis range relate to the bounds of the other axis.
@@ -56,6 +62,8 @@ private:
         const InspectionSource& source, const InspectionMetric& metric, InspectionAxis order, const QPointF& position, int index, InspectionHit& best);
 
     std::vector<Block> blocks_;
+    // Records dropped from the first block, less than a block.
+    int droppedFromFirst_{0};
 };
 
 namespace InspectionScan {

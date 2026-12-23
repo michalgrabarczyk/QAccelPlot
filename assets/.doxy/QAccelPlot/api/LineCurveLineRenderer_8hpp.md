@@ -22,6 +22,7 @@
 * `#include "QAccelPlot/internal/GlowStyle.hpp"`
 * `#include "QAccelPlot/internal/ItemFade.hpp"`
 * `#include "QAccelPlot/linestyles/LineStyle.hpp"`
+* `#include "QAccelPlot/materials/internal/DataTextureStream.hpp"`
 * `#include "QAccelPlot/renderers/CurveRendererParams.hpp"`
 * `#include "QAccelPlot/renderers/LineStroke.hpp"`
 * `#include "QAccelPlot/series/LineCurveGapFilter.hpp"`

@@ -1,0 +1,97 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structQAccelPlot_1_1Internal_1_1ColormapExtremeSettings" kind="struct" language="C++" prot="public">
+    <compoundname>QAccelPlot::Internal::ColormapExtremeSettings</compoundname>
+    <includes local="no">ColormapExtremeUniforms.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1ColormapExtremeSettings_1a1064face6f7c99de6b0c68776694709e" prot="public" static="no" mutable="no">
+        <type>QColor</type>
+        <definition>QColor QAccelPlot::Internal::ColormapExtremeSettings::invalidColor</definition>
+        <argsstring></argsstring>
+        <name>invalidColor</name>
+        <qualifiedname>QAccelPlot::Internal::ColormapExtremeSettings::invalidColor</qualifiedname>
+        <briefdescription>
+<para>Color of unmappable values; invalid leaves them to the series. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/materials/internal/ColormapExtremeUniforms.hpp" line="20" column="12" bodyfile="QAccelPlot/src/QAccelPlot/materials/internal/ColormapExtremeUniforms.hpp" bodystart="20" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1ColormapExtremeSettings_1af42049a82b30b51cc69591016dfc0c1a" prot="public" static="no" mutable="no">
+        <type>QColor</type>
+        <definition>QColor QAccelPlot::Internal::ColormapExtremeSettings::underColor</definition>
+        <argsstring></argsstring>
+        <name>underColor</name>
+        <qualifiedname>QAccelPlot::Internal::ColormapExtremeSettings::underColor</qualifiedname>
+        <briefdescription>
+<para>Color of values on the under side; invalid keeps the ramp. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/materials/internal/ColormapExtremeUniforms.hpp" line="21" column="12" bodyfile="QAccelPlot/src/QAccelPlot/materials/internal/ColormapExtremeUniforms.hpp" bodystart="21" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1ColormapExtremeSettings_1a3d6d7e387e074a3fa2450902319735fe" prot="public" static="no" mutable="no">
+        <type>QColor</type>
+        <definition>QColor QAccelPlot::Internal::ColormapExtremeSettings::overColor</definition>
+        <argsstring></argsstring>
+        <name>overColor</name>
+        <qualifiedname>QAccelPlot::Internal::ColormapExtremeSettings::overColor</qualifiedname>
+        <briefdescription>
+<para>Color of values on the over side; invalid keeps the ramp. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/materials/internal/ColormapExtremeUniforms.hpp" line="22" column="12" bodyfile="QAccelPlot/src/QAccelPlot/materials/internal/ColormapExtremeUniforms.hpp" bodystart="22" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1ColormapExtremeSettings_1aabc905c758786ce5ad14469e6738d43e" prot="public" static="no" mutable="no">
+        <type>std::optional&lt; QVector2D &gt;</type>
+        <definition>std::optional&lt;QVector2D&gt; QAccelPlot::Internal::ColormapExtremeSettings::underThreshold</definition>
+        <argsstring></argsstring>
+        <name>underThreshold</name>
+        <qualifiedname>QAccelPlot::Internal::ColormapExtremeSettings::underThreshold</qualifiedname>
+        <briefdescription>
+<para>Split-precision (high, low) under threshold relative to the value origin; empty while unset. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/materials/internal/ColormapExtremeUniforms.hpp" line="24" column="19" bodyfile="QAccelPlot/src/QAccelPlot/materials/internal/ColormapExtremeUniforms.hpp" bodystart="24" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1ColormapExtremeSettings_1adc36f8cd5746731770a4f7adec5d3e3e" prot="public" static="no" mutable="no">
+        <type>std::optional&lt; QVector2D &gt;</type>
+        <definition>std::optional&lt;QVector2D&gt; QAccelPlot::Internal::ColormapExtremeSettings::overThreshold</definition>
+        <argsstring></argsstring>
+        <name>overThreshold</name>
+        <qualifiedname>QAccelPlot::Internal::ColormapExtremeSettings::overThreshold</qualifiedname>
+        <briefdescription>
+<para>Split-precision (high, low) over threshold relative to the value origin; empty while unset. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/materials/internal/ColormapExtremeUniforms.hpp" line="26" column="19" bodyfile="QAccelPlot/src/QAccelPlot/materials/internal/ColormapExtremeUniforms.hpp" bodystart="26" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>The colors a colormap gives besides its ramp and their thresholds, as a material keeps them. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="QAccelPlot/src/QAccelPlot/materials/internal/ColormapExtremeUniforms.hpp" line="19" column="1" bodyfile="QAccelPlot/src/QAccelPlot/materials/internal/ColormapExtremeUniforms.hpp" bodystart="19" bodyend="27"/>
+    <listofallmembers>
+      <member refid="structQAccelPlot_1_1Internal_1_1ColormapExtremeSettings_1a1064face6f7c99de6b0c68776694709e" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::ColormapExtremeSettings</scope><name>invalidColor</name></member>
+      <member refid="structQAccelPlot_1_1Internal_1_1ColormapExtremeSettings_1a3d6d7e387e074a3fa2450902319735fe" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::ColormapExtremeSettings</scope><name>overColor</name></member>
+      <member refid="structQAccelPlot_1_1Internal_1_1ColormapExtremeSettings_1adc36f8cd5746731770a4f7adec5d3e3e" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::ColormapExtremeSettings</scope><name>overThreshold</name></member>
+      <member refid="structQAccelPlot_1_1Internal_1_1ColormapExtremeSettings_1af42049a82b30b51cc69591016dfc0c1a" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::ColormapExtremeSettings</scope><name>underColor</name></member>
+      <member refid="structQAccelPlot_1_1Internal_1_1ColormapExtremeSettings_1aabc905c758786ce5ad14469e6738d43e" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::ColormapExtremeSettings</scope><name>underThreshold</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

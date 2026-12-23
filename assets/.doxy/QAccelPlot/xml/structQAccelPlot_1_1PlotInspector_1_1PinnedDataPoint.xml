@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structQAccelPlot_1_1PlotInspector_1_1PinnedDataPoint" kind="struct" language="C++" prot="private">
+    <compoundname>QAccelPlot::PlotInspector::PinnedDataPoint</compoundname>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structQAccelPlot_1_1PlotInspector_1_1PinnedDataPoint_1abd5f4918f08c4ca8dc3c7797af331b78" prot="public" static="no" mutable="no">
+        <type>QPointer&lt; <ref refid="classQAccelPlot_1_1PlotSeries" kindref="compound">PlotSeries</ref> &gt;</type>
+        <definition>QPointer&lt;PlotSeries&gt; QAccelPlot::PlotInspector::PinnedDataPoint::series</definition>
+        <argsstring></argsstring>
+        <name>series</name>
+        <qualifiedname>QAccelPlot::PlotInspector::PinnedDataPoint::series</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/PlotInspector.hpp" line="233" column="18" bodyfile="QAccelPlot/src/QAccelPlot/inspection/PlotInspector.hpp" bodystart="233" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1PlotInspector_1_1PinnedDataPoint_1a204dc9d1c70c93c77c63e4c7208d7327" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int QAccelPlot::PlotInspector::PinnedDataPoint::index</definition>
+        <argsstring></argsstring>
+        <name>index</name>
+        <qualifiedname>QAccelPlot::PlotInspector::PinnedDataPoint::index</qualifiedname>
+        <initializer>{-1}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/PlotInspector.hpp" line="234" column="13" bodyfile="QAccelPlot/src/QAccelPlot/inspection/PlotInspector.hpp" bodystart="234" bodyend="234"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1PlotInspector_1_1PinnedDataPoint_1ae7a730d868355d12168e1d278d141e7c" prot="public" static="no" mutable="no">
+        <type>quint64</type>
+        <definition>quint64 QAccelPlot::PlotInspector::PinnedDataPoint::dataRevision</definition>
+        <argsstring></argsstring>
+        <name>dataRevision</name>
+        <qualifiedname>QAccelPlot::PlotInspector::PinnedDataPoint::dataRevision</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/PlotInspector.hpp" line="235" column="17" bodyfile="QAccelPlot/src/QAccelPlot/inspection/PlotInspector.hpp" bodystart="235" bodyend="235"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="QAccelPlot/src/QAccelPlot/inspection/PlotInspector.hpp" line="232" column="5" bodyfile="QAccelPlot/src/QAccelPlot/inspection/PlotInspector.hpp" bodystart="232" bodyend="236"/>
+    <listofallmembers>
+      <member refid="structQAccelPlot_1_1PlotInspector_1_1PinnedDataPoint_1ae7a730d868355d12168e1d278d141e7c" prot="public" virt="non-virtual"><scope>QAccelPlot::PlotInspector::PinnedDataPoint</scope><name>dataRevision</name></member>
+      <member refid="structQAccelPlot_1_1PlotInspector_1_1PinnedDataPoint_1a204dc9d1c70c93c77c63e4c7208d7327" prot="public" virt="non-virtual"><scope>QAccelPlot::PlotInspector::PinnedDataPoint</scope><name>index</name></member>
+      <member refid="structQAccelPlot_1_1PlotInspector_1_1PinnedDataPoint_1abd5f4918f08c4ca8dc3c7797af331b78" prot="public" virt="non-virtual"><scope>QAccelPlot::PlotInspector::PinnedDataPoint</scope><name>series</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

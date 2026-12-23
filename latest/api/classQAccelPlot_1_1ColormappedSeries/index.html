@@ -23,7 +23,7 @@
     
     
       
-        <title>Class QAccelPlot::ColormappedSeries - QAccelPlot v0.6.0 Documentation</title>
+        <title>Class QAccelPlot::ColormappedSeries - QAccelPlot v0.7.0 Documentation</title>
       
     
     
@@ -75,7 +75,7 @@
     "@type": "Person",
     "name": "Michal Grabarczyk"
   },
-  "softwareVersion": "0.6.0",
+  "softwareVersion": "0.7.0",
   "operatingSystem": "Cross-platform (Windows, Linux, macOS)",
   "applicationCategory": "DeveloperApplication",
   "keywords": ["plotting", "Qt Quick", "QML", "Scene Graph", "GPU", "real-time", "data visualization", "C++"]
@@ -127,7 +127,7 @@
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="../.." title="QAccelPlot v0.6.0 Documentation" class="md-header__button md-logo" aria-label="QAccelPlot v0.6.0 Documentation" data-md-component="logo">
+    <a href="../.." title="QAccelPlot v0.7.0 Documentation" class="md-header__button md-logo" aria-label="QAccelPlot v0.7.0 Documentation" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -141,7 +141,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            QAccelPlot v0.6.0 Documentation
+            QAccelPlot v0.7.0 Documentation
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -265,13 +265,13 @@
 
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="QAccelPlot v0.6.0 Documentation" class="md-nav__button md-logo" aria-label="QAccelPlot v0.6.0 Documentation" data-md-component="logo">
+    <a href="../.." title="QAccelPlot v0.7.0 Documentation" class="md-nav__button md-logo" aria-label="QAccelPlot v0.7.0 Documentation" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    QAccelPlot v0.6.0 Documentation
+    QAccelPlot v0.7.0 Documentation
   </label>
   
     <div class="md-nav__source">
@@ -407,6 +407,12 @@
       
         
           
+        
+      
+        
+      
+        
+      
         
       
         
@@ -624,6 +630,62 @@
     
   
     Multiple axes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbook/aspect-ratio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aspect ratio lock
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbook/axis-limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Axis limits
   
 
     
@@ -904,6 +966,34 @@
     
   
     Error bars
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cookbook/candlesticks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Candlesticks
   
 
     
@@ -1699,10 +1789,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#function-colorstops" class="md-nav__link">
+  <a href="#function-collectcolorvalues" class="md-nav__link">
     <span class="md-ellipsis">
       
-        function colorStops
+        function collectColorValues
       
     </span>
   </a>
@@ -1710,10 +1800,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#function-scanvaluerange" class="md-nav__link">
+  <a href="#function-colorstops" class="md-nav__link">
     <span class="md-ellipsis">
       
-        function scanValueRange
+        function colorStops
       
     </span>
   </a>
@@ -2053,11 +2143,11 @@
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-postdata-12"><strong>postData</strong></a> (std::vector&lt; double &gt; &amp;&amp; data, int count) <br><em>Queues a moved double buffer for assignment on the series' thread.</em></td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-postdata"><strong>postData</strong></a> (std::vector&lt; double &gt; &amp;&amp; data, int count) <br><em>Queues a moved double buffer for assignment on the series' thread.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-postdata-22"><strong>postData</strong></a> (std::vector&lt; float &gt; &amp;&amp; data, int count) <br><em>Queues a moved float buffer for assignment on the series' thread.</em></td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-postdataf"><strong>postDataF</strong></a> (std::vector&lt; float &gt; &amp;&amp; data, int count) <br><em>Queues a moved float buffer for assignment on the series' thread.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
@@ -2069,11 +2159,11 @@
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-setdata-34"><strong>setData</strong></a> (const double * data, int count, const <a href="../structQAccelPlot_1_1PlotSeries_1_1DataBounds/"><strong>DataBounds</strong></a> &amp; bounds) <br><em>Like</em> <code>setData</code> _(_<em>data</em> _,_<em>count</em> <em>), with the data extents given as__bounds</em> <em>instead of scanned for.</em></td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-setdata-34"><strong>setData</strong></a> (const double * data, int count, const <a href="../structQAccelPlot_1_1PlotSeries_1_1DataBounds/"><strong>DataBounds</strong></a> &amp; bounds) <br><em>Like</em> <code>setData</code> _(_<em>data</em> _,_<em>count</em> <em>), with the data ranges given as__bounds</em> <em>instead of scanned for.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-setdata-44"><strong>setData</strong></a> (std::vector&lt; double &gt; &amp;&amp; data, int count, const <a href="../structQAccelPlot_1_1PlotSeries_1_1DataBounds/"><strong>DataBounds</strong></a> &amp; bounds) <br><em>Like</em> <code>setData</code> _(_<em>data</em> _,_<em>count</em> <em>), with the data extents given as__bounds</em> <em>instead of scanned for.</em></td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-setdata-44"><strong>setData</strong></a> (std::vector&lt; double &gt; &amp;&amp; data, int count, const <a href="../structQAccelPlot_1_1PlotSeries_1_1DataBounds/"><strong>DataBounds</strong></a> &amp; bounds) <br><em>Like</em> <code>setData</code> _(_<em>data</em> _,_<em>count</em> <em>), with the data ranges given as__bounds</em> <em>instead of scanned for.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
@@ -2085,11 +2175,11 @@
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-setdataf-34"><strong>setDataF</strong></a> (const float * data, int count, const <a href="../structQAccelPlot_1_1PlotSeries_1_1DataBounds/"><strong>DataBounds</strong></a> &amp; bounds) <br><em>Like</em> <code>setDataF</code> _(_<em>data</em> _,_<em>count</em> <em>), with the data extents given as__bounds</em> <em>instead of scanned for.</em></td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-setdataf-34"><strong>setDataF</strong></a> (const float * data, int count, const <a href="../structQAccelPlot_1_1PlotSeries_1_1DataBounds/"><strong>DataBounds</strong></a> &amp; bounds) <br><em>Like</em> <code>setDataF</code> _(_<em>data</em> _,_<em>count</em> <em>), with the data ranges given as__bounds</em> <em>instead of scanned for.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-setdataf-44"><strong>setDataF</strong></a> (std::vector&lt; float &gt; &amp;&amp; data, int count, const <a href="../structQAccelPlot_1_1PlotSeries_1_1DataBounds/"><strong>DataBounds</strong></a> &amp; bounds) <br><em>Like</em> <code>setDataF</code> _(_<em>data</em> _,_<em>count</em> <em>), with the data extents given as__bounds</em> <em>instead of scanned for.</em></td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-setdataf-44"><strong>setDataF</strong></a> (std::vector&lt; float &gt; &amp;&amp; data, int count, const <a href="../structQAccelPlot_1_1PlotSeries_1_1DataBounds/"><strong>DataBounds</strong></a> &amp; bounds) <br><em>Like</em> <code>setDataF</code> _(_<em>data</em> _,_<em>count</em> <em>), with the data ranges given as__bounds</em> <em>instead of scanned for.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
@@ -2120,16 +2210,16 @@
 <td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-xaxis-22"><strong>xAxis</strong></a> () const<br></td>
 </tr>
 <tr>
-<td style="text-align: right;">std::optional&lt; <a href="../structQAccelPlot_1_1PlotSeries_1_1DataExtent/"><strong>DataExtent</strong></a> &gt;</td>
-<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-xdatarange"><strong>xDataRange</strong></a> () const<br><em>Returns the extent this series reports to its horizontal axis, or</em> <code>std::nullopt</code> <em>when it has none.</em></td>
+<td style="text-align: right;">std::optional&lt; <a href="../structQAccelPlot_1_1Range/"><strong>Range</strong></a> &gt;</td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-xdatarange"><strong>xDataRange</strong></a> () const<br><em>Returns the range this series reports to its horizontal axis, or</em> <code>std::nullopt</code> <em>when it has none.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;"><a href="../classQAccelPlot_1_1Axis/"><strong>Axis</strong></a> *</td>
 <td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-yaxis-22"><strong>yAxis</strong></a> () const<br></td>
 </tr>
 <tr>
-<td style="text-align: right;">std::optional&lt; <a href="../structQAccelPlot_1_1PlotSeries_1_1DataExtent/"><strong>DataExtent</strong></a> &gt;</td>
-<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-ydatarange"><strong>yDataRange</strong></a> () const<br><em>Returns the extent this series reports to its vertical axis, or</em> <code>std::nullopt</code> <em>when it has none.</em></td>
+<td style="text-align: right;">std::optional&lt; <a href="../structQAccelPlot_1_1Range/"><strong>Range</strong></a> &gt;</td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-ydatarange"><strong>yDataRange</strong></a> () const<br><em>Returns the range this series reports to its vertical axis, or</em> <code>std::nullopt</code> <em>when it has none.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;"></td>
@@ -2191,12 +2281,12 @@
 <td style="text-align: left;"><a href="#function-colormappedseries"><strong>ColormappedSeries</strong></a> (<a href="../structQAccelPlot_1_1DataPointStore_1_1Layout/"><strong>DataPointStore::Layout</strong></a> layout, <a href="../structQAccelPlot_1_1PlotSeries_1_1DataPointWording/"><strong>DataPointWording</strong></a> wording, QQuickItem * parent) <br><em>Creates a series whose data points have</em> <em>layout</em> _;_<em>wording</em> <em>names them in warnings.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">const std::vector&lt; <a href="../structQAccelPlot_1_1GradientStopData/"><strong>GradientStopData</strong></a> &gt; &amp;</td>
-<td style="text-align: left;"><a href="#function-colorstops"><strong>colorStops</strong></a> () const<br><em>Returns the ramp stops of the colormap, empty without one.</em></td>
+<td style="text-align: right;">virtual void</td>
+<td style="text-align: left;"><a href="#function-collectcolorvalues"><strong>collectColorValues</strong></a> (<a href="../classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange/"><strong>ColorValueRange</strong></a> &amp; range) const<br><em>Passes every color value of the series to</em> <em>range</em> <em>. Default: none.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">virtual std::optional&lt; <a href="../structQAccelPlot_1_1ColormappedSeries_1_1ValueSpan/"><strong>ValueSpan</strong></a> &gt;</td>
-<td style="text-align: left;"><a href="#function-scanvaluerange"><strong>scanValueRange</strong></a> () const<br><em>Returns the span of the finite values, or</em> <code>std::nullopt</code> <em>when there is none. Default: none.</em></td>
+<td style="text-align: right;">const std::vector&lt; <a href="../structQAccelPlot_1_1GradientStopData/"><strong>GradientStopData</strong></a> &gt; &amp;</td>
+<td style="text-align: left;"><a href="#function-colorstops"><strong>colorStops</strong></a> () const<br><em>Returns the ramp stops of the colormap, empty without one.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
@@ -2220,7 +2310,15 @@
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-appenddatapoint"><strong>appendDataPoint</strong></a> (const double * coordinates) <br><em>Appends one double data point and widens the data ranges by its valid coordinates.</em></td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-appenddatapoint"><strong>appendDataPoint</strong></a> (const double * coordinates) <br><em>Appends one double data point and widens the data ranges by its</em> <code>dataPointRanges()</code> <em>.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-appenddatapoints"><strong>appendDataPoints</strong></a> (const double * coordinates, int count) <br><em>Appends</em> <em>count</em> <em>interleaved double data points in one change, like</em><code>appendDataPoint()</code> <em>.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-appenddatapointsf"><strong>appendDataPointsF</strong></a> (const float * coordinates, int count) <br><em>Appends</em> <em>count</em> <em>interleaved float data points in one change. Stored doubles stay doubles.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">virtual void</td>
@@ -2236,7 +2334,11 @@
 </tr>
 <tr>
 <td style="text-align: right;">virtual <a href="../structQAccelPlot_1_1PlotSeries_1_1DataRanges/"><strong>DataRanges</strong></a></td>
-<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-computedataranges"><strong>computeDataRanges</strong></a> () const<br><em>Scans the records for their extents. The default implementation scans the data points.</em></td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-computedataranges"><strong>computeDataRanges</strong></a> () const<br><em>Scans the records for their ranges. The default implementation scans the data points.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual <a href="../classQAccelPlot_1_1DataPointStore/#typedef-ranges"><strong>DataPointStore::Ranges</strong></a></td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-datapointranges"><strong>dataPointRanges</strong></a> (int first, int last) const<br><em>Returns the ranges stored data points [</em> <em>first</em> _,_<em>last</em> <em>) add to the data ranges.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">virtual int</td>
@@ -2251,6 +2353,10 @@
 <td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-datapoints-22"><strong>dataPoints</strong></a> () const<br><em>Returns the data points of the series.</em></td>
 </tr>
 <tr>
+<td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-discarddatabounds"><strong>discardDataBounds</strong></a> () <br><em>Discards the</em> <code>DataBounds</code> <em>of the data update in progress, so that its records are scanned.</em></td>
+</tr>
+<tr>
 <td style="text-align: right;">const <a href="../classQAccelPlot_1_1Internal_1_1SeriesEffectList/"><strong>Internal::SeriesEffectList</strong></a> &amp;</td>
 <td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-effectlist"><strong>effectList</strong></a> () const<br><em>Returns the effects of the series.</em></td>
 </tr>
@@ -2260,11 +2366,11 @@
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-extendxdatarange"><strong>extendXDataRange</strong></a> (qreal x) <br><em>Widens the X extent to include</em> <em>x</em> <em>and notifies the bound axes.</em></td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-extendxdatarange"><strong>extendXDataRange</strong></a> (qreal x) <br><em>Widens the X range to include</em> <em>x</em> <em>and notifies the bound axes.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-extendydatarange"><strong>extendYDataRange</strong></a> (qreal y) <br><em>Widens the Y extent to include</em> <em>y</em> <em>. A non-finite__y</em> <em>leaves the extent unchanged.</em></td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-extendydatarange"><strong>extendYDataRange</strong></a> (qreal y) <br><em>Widens the Y range to include</em> <em>y</em> <em>. A non-finite__y</em> <em>leaves the range unchanged.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">virtual bool</td>
@@ -2272,7 +2378,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-inspectiondatachanged"><strong>inspectionDataChanged</strong></a> (<a href="../classQAccelPlot_1_1PlotSeries/#enum-datachange"><strong>DataChange</strong></a> change=DataChange::Replaced) <br><em>Advances the data revision and refreshes the data queries. Call after every accepted record change.</em></td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-inspectiondatachanged"><strong>inspectionDataChanged</strong></a> (<a href="../classQAccelPlot_1_1PlotSeries/#enum-datachange"><strong>DataChange</strong></a> change=DataChange::Replaced, int index=-1, int droppedCount=0) <br><em>Advances the data revision and refreshes the data queries. Call after every accepted record change.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">virtual <a href="../structQAccelPlot_1_1InspectionDataPoint/"><strong>InspectionDataPoint</strong></a></td>
@@ -2292,7 +2398,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-invalidatedataranges"><strong>invalidateDataRanges</strong></a> () <br><em>Discards the cached extents and notifies the bound axes.</em></td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-invalidatedataranges"><strong>invalidateDataRanges</strong></a> () <br><em>Discards the cached ranges and notifies the bound axes.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
@@ -2312,7 +2418,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-notifydatapointschanged"><strong>notifyDataPointsChanged</strong></a> (<a href="../classQAccelPlot_1_1PlotSeries/#enum-datachange"><strong>DataChange</strong></a> change, int previousCount) <br><em>Finishes a change of the data points: data ranges,</em> <code>onDataPointsChanged()</code> <em>,</em><code>countChanged()</code> <em>, data queries, and a repaint.</em></td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-notifydatapointsreplaced"><strong>notifyDataPointsReplaced</strong></a> (int previousCount) <br><em>Finishes replacing all data points, after a series stored the new ones.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">virtual void</td>
@@ -2324,7 +2430,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">virtual void</td>
-<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-ondatapointschanged"><strong>onDataPointsChanged</strong></a> (<a href="../classQAccelPlot_1_1PlotSeries/#enum-datachange"><strong>DataChange</strong></a> change, int previousCount) <br><em>Called after the data points changed, before the data queries are refreshed. The default does nothing.</em></td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-ondatapointschanged"><strong>onDataPointsChanged</strong></a> (const <a href="../structQAccelPlot_1_1PlotSeries_1_1DataUpdate/"><strong>DataUpdate</strong></a> &amp; dataUpdate) <br><em>Called after the data ranges reflect a change of the data points, before the data queries are refreshed. The default does nothing.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">virtual bool</td>
@@ -2333,6 +2439,10 @@
 <tr>
 <td style="text-align: right;">virtual bool</td>
 <td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-recordinspectionsupported"><strong>recordInspectionSupported</strong></a> () const<br><em>Returns whether</em> <code>inspectionRecord()</code> <em>and</em><code>inspectionRecordAt()</code> <em>answer for this series. Default: false.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-replacedatapoint"><strong>replaceDataPoint</strong></a> (int index, const double * coordinates) <br><em>Replaces stored data point</em> <em>index</em> <em>with the double__coordinates</em> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">QRectF</td>
@@ -2359,8 +2469,16 @@
 <td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-supportseffect"><strong>supportsEffect</strong></a> (const <a href="../classQAccelPlot_1_1SeriesEffect/"><strong>SeriesEffect</strong></a> &amp; effect) const<br><em>Returns whether the series draws</em> <em>effect</em> <em>. The default draws none.</em></td>
 </tr>
 <tr>
+<td style="text-align: right;">virtual bool</td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-updatedatarangeinputs"><strong>updateDataRangeInputs</strong></a> (const <a href="../structQAccelPlot_1_1PlotSeries_1_1DataUpdate/"><strong>DataUpdate</strong></a> &amp; dataUpdate) <br><em>Updates what</em> <code>computeDataRanges()</code> <em>and</em><code>dataPointRanges()</code> <em>read after the data points changed.</em></td>
+</tr>
+<tr>
 <td style="text-align: right;">void</td>
 <td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-updaterendercapacity"><strong>updateRenderCapacity</strong></a> (int capacity, int recordCount, <a href="../classQAccelPlot_1_1PlotSeries/#enum-capacityoverflow"><strong>CapacityOverflow</strong></a> overflow=CapacityOverflow::DropsExcess) <br><em>Stores</em> <em>capacity</em> <em>, the number of records the GPU buffers hold, and warns when__recordCount</em> <em>newly exceeds it.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">bool</td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-validatedatapointindex"><strong>validateDataPointIndex</strong></a> (int index) const<br><em>Returns whether</em> <em>index</em> <em>is the index of a stored data point; warns otherwise.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">bool</td>
@@ -2373,7 +2491,7 @@
 </tbody>
 </table>
 <h2 id="detailed-description">Detailed Description<a class="headerlink" href="#detailed-description" title="Permanent link">&para;</a></h2>
-<p>Owns the <code>colormap</code> assignment and resolves the value range it maps: <code>Colormap::min</code> and <code>Colormap::max</code> where they are set, and the smallest and largest finite value of the series otherwise. <code>ColorBar</code> shows the colormap and the resolved range of any such series.</p>
+<p>Owns the <code>colormap</code> assignment and resolves the value range it maps: <code>Colormap::min</code> and <code>Colormap::max</code> where they are set, and otherwise the smallest and largest color value the colormap can map: finite, and under <code>Colormap::logScale</code> positive. <code>ColorBar</code> shows the colormap and the resolved range of any such series.</p>
 <p><strong>See also:</strong> <a href="../classQAccelPlot_1_1PointCloud/"><strong>PointCloud</strong></a>, <a href="../classQAccelPlot_1_1HeatmapSeries/"><strong>HeatmapSeries</strong></a>, <a href="../classQAccelPlot_1_1BarSeries/"><strong>BarSeries</strong></a>, <a href="../classQAccelPlot_1_1ColorBar/"><strong>ColorBar</strong></a>, <a href="../classQAccelPlot_1_1Colormap/"><strong>Colormap</strong></a> </p>
 <h2 id="public-properties-documentation">Public Properties Documentation<a class="headerlink" href="#public-properties-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="property-colormap-12">property colormap<a class="headerlink" href="#property-colormap-12" title="Permanent link">&para;</a></h3>
@@ -2442,17 +2560,19 @@
 </code></pre></div></p>
 <hr>
 
-<h3 id="function-colorstops">function colorStops<a class="headerlink" href="#function-colorstops" title="Permanent link">&para;</a></h3>
-<p><em>Returns the ramp stops of the colormap, empty without one.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">GradientStopData</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">ColormappedSeries</span><span class="o">::</span><span class="n">colorStops</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<h3 id="function-collectcolorvalues">function collectColorValues<a class="headerlink" href="#function-collectcolorvalues" title="Permanent link">&para;</a></h3>
+<p><em>Passes every color value of the series to</em> <em>range</em> <em>. Default: none.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">ColormappedSeries</span><span class="o">::</span><span class="n">collectColorValues</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span><span class="n">ColorValueRange</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">range</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
+<p>Called by <code>updateValueRange()</code> only when the colormap leaves a bound unset. A series passes its values unfiltered; <em>range</em> keeps the ones the colormap can map. A series that knows the smallest and largest of its mappable values passes only these two. </p>
 <hr>
 
-<h3 id="function-scanvaluerange">function scanValueRange<a class="headerlink" href="#function-scanvaluerange" title="Permanent link">&para;</a></h3>
-<p><em>Returns the span of the finite values, or</em> <code>std::nullopt</code> <em>when there is none. Default: none.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">ValueSpan</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">ColormappedSeries</span><span class="o">::</span><span class="n">scanValueRange</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<h3 id="function-colorstops">function colorStops<a class="headerlink" href="#function-colorstops" title="Permanent link">&para;</a></h3>
+<p><em>Returns the ramp stops of the colormap, empty without one.</em> 
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">GradientStopData</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">ColormappedSeries</span><span class="o">::</span><span class="n">colorStops</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
-<p>Called by <code>updateValueRange()</code> only when the colormap leaves a bound unset. </p>
 <hr>
 
 <h3 id="function-updatevaluerange">function updateValueRange<a class="headerlink" href="#function-updatevaluerange" title="Permanent link">&para;</a></h3>

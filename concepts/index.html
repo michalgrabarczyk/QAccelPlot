@@ -27,7 +27,7 @@
     
     
       
-        <title>Concepts and architecture - QAccelPlot v0.6.0 Documentation</title>
+        <title>Concepts and architecture - QAccelPlot v0.7.0 Documentation</title>
       
     
     
@@ -81,7 +81,7 @@
     "@type": "Person",
     "name": "Michal Grabarczyk"
   },
-  "softwareVersion": "0.6.0",
+  "softwareVersion": "0.7.0",
   "operatingSystem": "Cross-platform (Windows, Linux, macOS)",
   "applicationCategory": "DeveloperApplication",
   "keywords": ["plotting", "Qt Quick", "QML", "Scene Graph", "GPU", "real-time", "data visualization", "C++"]
@@ -133,7 +133,7 @@
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href=".." title="QAccelPlot v0.6.0 Documentation" class="md-header__button md-logo" aria-label="QAccelPlot v0.6.0 Documentation" data-md-component="logo">
+    <a href=".." title="QAccelPlot v0.7.0 Documentation" class="md-header__button md-logo" aria-label="QAccelPlot v0.7.0 Documentation" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -147,7 +147,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            QAccelPlot v0.6.0 Documentation
+            QAccelPlot v0.7.0 Documentation
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -271,13 +271,13 @@
 
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href=".." title="QAccelPlot v0.6.0 Documentation" class="md-nav__button md-logo" aria-label="QAccelPlot v0.6.0 Documentation" data-md-component="logo">
+    <a href=".." title="QAccelPlot v0.7.0 Documentation" class="md-nav__button md-logo" aria-label="QAccelPlot v0.7.0 Documentation" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    QAccelPlot v0.6.0 Documentation
+    QAccelPlot v0.7.0 Documentation
   </label>
   
     <div class="md-nav__source">
@@ -476,6 +476,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#automatic-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Automatic values
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#composition-and-overlays" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -543,6 +554,12 @@
       
         
           
+        
+      
+        
+      
+        
+      
         
       
         
@@ -760,6 +777,62 @@
     
   
     Multiple axes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cookbook/aspect-ratio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aspect ratio lock
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cookbook/axis-limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Axis limits
   
 
     
@@ -1040,6 +1113,34 @@
     
   
     Error bars
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cookbook/candlesticks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Candlesticks
   
 
     
@@ -1580,6 +1681,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#automatic-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Automatic values
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#composition-and-overlays" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1635,16 +1747,20 @@ place clipped overlays and custom tools.</p>
 <h2 id="axes-and-ranges">Axes and ranges<a class="headerlink" href="#axes-and-ranges" title="Permanent link">&para;</a></h2>
 <p>An <code>Axis</code> has two related ranges:</p>
 <ul>
-<li>The <strong>viewport range</strong> (<a href="../api/classQAccelPlot_1_1Axis/#property-viewportmin-12"><code>viewportMin</code></a>, <a href="../api/classQAccelPlot_1_1Axis/#property-viewportmax-12"><code>viewportMax</code></a>) is visible.</li>
-<li>The <strong>data range</strong> (<a href="../api/classQAccelPlot_1_1Axis/#property-datamin-12"><code>dataMin</code></a>, <a href="../api/classQAccelPlot_1_1Axis/#property-datamax-12"><code>dataMax</code></a>) is the extent reported by
+<li>The <strong>viewport range</strong> (<a href="../api/classQAccelPlot_1_1Axis/#property-viewportmin-12"><code>viewportMin</code></a>, <a href="../api/classQAccelPlot_1_1Axis/#property-viewportmax-12"><code>viewportMax</code></a>) is visible.
+  A <code>viewportMin</code> above <code>viewportMax</code> reverses the axis.</li>
+<li>The <strong>data range</strong> (<a href="../api/classQAccelPlot_1_1Axis/#property-datamin-12"><code>dataMin</code></a>, <a href="../api/classQAccelPlot_1_1Axis/#property-datamax-12"><code>dataMax</code></a>) is the range reported by
   attached series.</li>
 </ul>
 <p>Panning and zooming change the viewport. <a href="../api/classQAccelPlot_1_1Axis/#function-rescaletodata"><code>rescaleToData()</code></a>
 sets the viewport to fit the data range, and <a href="../api/classQAccelPlot_1_1Axis/#property-autorescale-12"><code>autoRescale</code></a>
-does so on every data update. A series reports its extent to the
+does so on every data update. A series reports its data range to the
 axes set in its <a href="../api/classQAccelPlot_1_1PlotSeries/#property-xaxis-12"><code>xAxis</code></a> and <a href="../api/classQAccelPlot_1_1PlotSeries/#property-yaxis-12"><code>yAxis</code></a> properties.
-The extent is
-<a href="../performance/#data-ranges-are-computed-on-demand">computed on demand</a>.</p>
+The data range is
+<a href="../performance/#data-ranges-are-computed-on-demand">computed on demand</a>.
+<a href="../api/classQAccelPlot_1_1Axis/#property-limits-12"><code>limits</code></a> keep the
+viewport range inside optional bounds and stop zooming in at an optional smallest
+span; see <a href="../cookbook/axis-limits/">Axis limits</a>.</p>
 <table>
 <thead>
 <tr>
@@ -1698,13 +1814,17 @@ can draw lines along both edges.</p>
 <p><code>ErrorBarSeries</code> draws a capped line from a low to a high bound at each data
 point, along the Y axis or, with <code>orientation: Qt.Horizontal</code>, the X axis. It
 stores <code>(x, y, low, high)</code> quadruples and does not draw the values.</p>
+<p><code>CandlestickSeries</code> draws the open, high, low, and close of each data point as
+a candle: a body over a wick, or an OHLC bar. It stores
+<code>(x, open, high, low, close)</code> quintuples; a candle's width is a fraction of the
+spacing between candles.</p>
 <p><code>RectangleSeries</code> renders many data-space rectangles in one item, such as event
 spans and state timelines. Infinite edges reach the plot edge, and a
 per-rectangle category selects the fill color.</p>
 <p><code>BarSeries</code> renders bar charts from (position, value) pairs. <code>barWidth</code>,
 <code>barOffset</code>, and <code>baselineValue</code> shape the bars in the shader, and
 <code>orientation</code> selects vertical or horizontal bars. Ranged bars carry their
-own extent as (from, to, value), e.g. the bins of a histogram.</p>
+own range as (from, to, value), e.g. the bins of a histogram.</p>
 <h3 id="hover">Hover<a class="headerlink" href="#hover" title="Permanent link">&para;</a></h3>
 <p>Only the topmost series under the mouse pointer is hovered. Every series except
 <code>HeatmapSeries</code> reports <code>hovered</code>; <code>hoverEnabled: false</code> leaves hover to the
@@ -1716,37 +1836,44 @@ series beneath. The other hover properties depend on what the series draws:</p>
 <th>Hovered over</th>
 <th><code>hoveredIndex</code></th>
 <th><code>hoverRadius</code></th>
-<th><code>hoverColor</code></th>
+<th><code>hoverColor</code> draws</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>LineCurve</code></td>
-<td>The line within <code>hoverRadius</code>, a marker within its size</td>
+<td>The line or a marker</td>
 <td>—</td>
-<td>10</td>
-<td>— (drawn lighter)</td>
+<td>Yes</td>
+<td>The line and markers</td>
 </tr>
 <tr>
 <td><code>PointCloud</code></td>
-<td>The nearest point within <code>hoverRadius</code> of its center</td>
+<td>The nearest point</td>
 <td>Yes</td>
-<td>6</td>
-<td>—</td>
+<td>Yes</td>
+<td>The hovered point</td>
 </tr>
 <tr>
 <td><code>ErrorBarSeries</code></td>
-<td>The nearest error bar within <code>hoverRadius</code></td>
+<td>The nearest error bar</td>
 <td>Yes</td>
-<td>6</td>
-<td><code>Colors.dark.hover</code></td>
+<td>Yes</td>
+<td>The hovered error bar</td>
+</tr>
+<tr>
+<td><code>CandlestickSeries</code></td>
+<td>The nearest candle</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>The hovered candle</td>
 </tr>
 <tr>
 <td><code>BarSeries</code>, <code>RectangleSeries</code></td>
-<td>A bar or rectangle</td>
+<td>The bar or rectangle under the pointer</td>
 <td>Yes</td>
 <td>—</td>
-<td>No highlight</td>
+<td>The hovered bar or rectangle</td>
 </tr>
 <tr>
 <td><code>BandSeries</code></td>
@@ -1757,13 +1884,21 @@ series beneath. The other hover properties depend on what the series draws:</p>
 </tr>
 </tbody>
 </table>
-<p>The <code>hoverRadius</code> and <code>hoverColor</code> columns give the defaults. <code>hoverRadius: 0</code>
-on a line drawn over another series leaves hover to the series beneath.</p>
+<ul>
+<li><code>hoverRadius</code> is the pick distance in pixels beyond the drawn line, marker,
+  point, error bar, or candle. It defaults to 6; <code>0</code> picks only the drawn mark.</li>
+<li><code>hoverColor</code> is unset by default, which draws no highlight. Assign
+  <code>undefined</code> to unset it again. To react to hover without a highlight, bind to
+  <code>hovered</code> or <code>hoveredIndex</code>.</li>
+<li><code>Axis</code> also reports <code>hovered</code> and draws its ticks and labels in <code>hoverColor</code>
+  while hovered; <code>hoverEnabled: false</code> turns that off.</li>
+</ul>
 <h2 id="invalid-data-points-and-gaps">Invalid data points and gaps<a class="headerlink" href="#invalid-data-points-and-gaps" title="Permanent link">&para;</a></h2>
 <p><code>LineCurve</code> applies one invalid-data-point contract to rendering, gradient fills,
 dash patterns, transitions, auto-ranging, and hover hit testing. For the other
 series, see <a href="../cookbook/bands/#invalid-data-points">bands</a>,
 <a href="../cookbook/error-bars/#invalid-data-points">error bars</a>,
+<a href="../cookbook/candlesticks/#invalid-data-points">candlesticks</a>,
 <a href="../cookbook/point-clouds/#invalid-points">point clouds</a>, and
 <a href="../cookbook/bar-charts/#invalid-bars">bars</a>.</p>
 <p>A data point is <strong>invalid</strong> when its X or Y coordinate is <code>NaN</code> or <code>±Inf</code>, or when a
@@ -1808,6 +1943,18 @@ and non-positive log-axis values.</p>
   animating from <code>NaN</code>.</li>
 <li><strong>Hover</strong> never reports a hit on an invalid data point or across a break.</li>
 </ul>
+<h2 id="automatic-values">Automatic values<a class="headerlink" href="#automatic-values" title="Permanent link">&para;</a></h2>
+<p>Some properties have a default that is computed instead of fixed, such as an
+axis label rotation that depends on the side. Assigning <code>undefined</code>, or a
+binding that evaluates to <code>undefined</code>, returns such a property to its default:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Axis</span> <span class="p">{</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="k">label.rotation:</span> <span class="nx">autoRotation</span><span class="p">.</span><span class="nx">checked</span> <span class="o">?</span> <span class="k">undefined :</span> <span class="mi">45</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="p">}</span>
+</code></pre></div>
+<p>Reading the property gives the value in effect, and its change signal fires when
+that value changes. Where the value depends on the series using the object, such
+as a <code>Colormap</code> shared by several series, reading gives <code>NaN</code>, an invalid color,
+or <code>null</code> while the property is unset; each property documents which.</p>
 <h2 id="composition-and-overlays">Composition and overlays<a class="headerlink" href="#composition-and-overlays" title="Permanent link">&para;</a></h2>
 <p>Ordinary QML items can be placed above the grid and series. <code>DataAnchor</code> maps
 one or two data coordinates to a QML item's geometry, so labels, event lines,
@@ -1822,7 +1969,7 @@ the Scene Graph render thread. Curve renderers keep persistent Scene Graph
 nodes and use precompiled shaders for the active graphics API. The software
 backend cannot run these shaders.</p>
 <p>Produce data on a worker thread if needed, but never mutate UI objects from it.
-Use <a href="../api/classQAccelPlot_1_1LineCurve/#function-postdata-22"><code>LineCurve::postData()</code></a> or a queued call. See
+Use <a href="../api/classQAccelPlot_1_1LineCurve/#function-postdataf"><code>LineCurve::postDataF()</code></a> or a queued call. See
 <a href="../cookbook/background-data/">Background data production</a>.</p>
 
 

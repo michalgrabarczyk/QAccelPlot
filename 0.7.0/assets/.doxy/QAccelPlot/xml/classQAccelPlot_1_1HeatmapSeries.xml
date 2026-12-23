@@ -1,0 +1,2578 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classQAccelPlot_1_1HeatmapSeries" kind="class" language="C++" prot="public">
+    <compoundname>QAccelPlot::HeatmapSeries</compoundname>
+    <basecompoundref refid="classQAccelPlot_1_1ColormappedSeries" prot="public" virt="non-virtual">QAccelPlot::ColormappedSeries</basecompoundref>
+    <includes local="no">HeatmapSeries.hpp</includes>
+    <innerclass refid="structQAccelPlot_1_1HeatmapSeries_1_1Edges" prot="private">QAccelPlot::HeatmapSeries::Edges</innerclass>
+    <innerclass refid="structQAccelPlot_1_1HeatmapSeries_1_1SelectionStyle" prot="private">QAccelPlot::HeatmapSeries::SelectionStyle</innerclass>
+    <innerclass refid="structQAccelPlot_1_1HeatmapSeries_1_1EdgeRole" prot="private">QAccelPlot::HeatmapSeries::EdgeRole</innerclass>
+    <innerclass refid="structQAccelPlot_1_1HeatmapSeries_1_1GridState" prot="private">QAccelPlot::HeatmapSeries::GridState</innerclass>
+    <innerclass refid="structQAccelPlot_1_1HeatmapSeries_1_1UploadedStrips" prot="private">QAccelPlot::HeatmapSeries::UploadedStrips</innerclass>
+    <sectiondef kind="public-type">
+      <memberdef kind="enum" id="classQAccelPlot_1_1HeatmapSeries_1abc79609d71b96763b42727cb82524be8" prot="public" static="no" strong="yes">
+        <type></type>
+        <name>Spacing</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::Spacing</qualifiedname>
+        <enumvalue id="classQAccelPlot_1_1HeatmapSeries_1abc79609d71b96763b42727cb82524be8a32a843da6ea40ab3b17a3421ccdf671b" prot="public">
+          <name>Linear</name>
+          <briefdescription>
+<para>Cells of equal size in data coordinates. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classQAccelPlot_1_1HeatmapSeries_1abc79609d71b96763b42727cb82524be8ace0be71e33226e4c1db2bcea5959f16b" prot="public">
+          <name>Log</name>
+          <briefdescription>
+<para>Cells of equal size in log10, each spanning the same ratio. Both edges must be positive. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>How the cells of one dimension are spaced between its grid edges. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="167" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="167" bodyend="170"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="property">
+      <memberdef kind="property" id="classQAccelPlot_1_1HeatmapSeries_1ab1785a2ee234a9aee3c5d0037606711a" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>int</type>
+        <definition>int QAccelPlot::HeatmapSeries::columns</definition>
+        <argsstring></argsstring>
+        <name>columns</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::columns</qualifiedname>
+        <read>columns</read>
+        <write>setColumns</write>
+        <briefdescription>
+<para>Number of cells per row. Changing it keeps the values and recomputes <computeroutput>rows</computeroutput>. Default: 0. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Values of an incomplete last row are kept but not drawn or inspected. <computeroutput><ref refid="classQAccelPlot_1_1HeatmapSeries_1a0039354570d995f0ab0adfbc9ab1a03a" kindref="member">setValues()</ref></computeroutput> sets it, so do not bind <computeroutput>columns</computeroutput> while using <computeroutput><ref refid="classQAccelPlot_1_1HeatmapSeries_1a0039354570d995f0ab0adfbc9ab1a03a" kindref="member">setValues()</ref></computeroutput>: the binding reshapes the grid when it is re-evaluated. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="136" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="136" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="classQAccelPlot_1_1HeatmapSeries_1aa81b1008b583a70b37651205e44d58a3" prot="public" static="no" readable="yes" writable="no" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>int</type>
+        <definition>int QAccelPlot::HeatmapSeries::rows</definition>
+        <argsstring></argsstring>
+        <name>rows</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::rows</qualifiedname>
+        <read>rows</read>
+        <briefdescription>
+<para>Read-only: number of complete rows of <computeroutput>columns</computeroutput> values. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="138" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="138" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="classQAccelPlot_1_1HeatmapSeries_1a3a03e0e5ef4cd4078ab3015c4682741c" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>qreal</type>
+        <definition>qreal QAccelPlot::HeatmapSeries::xMin</definition>
+        <argsstring></argsstring>
+        <name>xMin</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::xMin</qualifiedname>
+        <read>xMin</read>
+        <write>setXMin</write>
+        <briefdescription>
+<para>Left edge of column 0 in data coordinates. Default: 0. Assign <computeroutput>undefined</computeroutput> to return to it. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="140" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="140" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="classQAccelPlot_1_1HeatmapSeries_1ab76526dfbe4c538fde56e4e27eb191e8" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>qreal</type>
+        <definition>qreal QAccelPlot::HeatmapSeries::xMax</definition>
+        <argsstring></argsstring>
+        <name>xMax</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::xMax</qualifiedname>
+        <read>xMax</read>
+        <write>setXMax</write>
+        <briefdescription>
+<para>Right edge of the last column in data coordinates. Default: <computeroutput>columns</computeroutput>. Assign <computeroutput>undefined</computeroutput> to return to it. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="142" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="142" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="classQAccelPlot_1_1HeatmapSeries_1ac9000a99e673d9448fed9a1fae78c00e" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>qreal</type>
+        <definition>qreal QAccelPlot::HeatmapSeries::yMin</definition>
+        <argsstring></argsstring>
+        <name>yMin</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::yMin</qualifiedname>
+        <read>yMin</read>
+        <write>setYMin</write>
+        <briefdescription>
+<para>Bottom edge of row 0 in data coordinates. Default: 0. Assign <computeroutput>undefined</computeroutput> to return to it. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="144" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="144" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="classQAccelPlot_1_1HeatmapSeries_1ae1070888c648f16ec93653089719509b" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>qreal</type>
+        <definition>qreal QAccelPlot::HeatmapSeries::yMax</definition>
+        <argsstring></argsstring>
+        <name>yMax</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::yMax</qualifiedname>
+        <read>yMax</read>
+        <write>setYMax</write>
+        <briefdescription>
+<para>Top edge of the last row in data coordinates. Default: <computeroutput>rows</computeroutput>. Assign <computeroutput>undefined</computeroutput> to return to it. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="146" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="146" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="classQAccelPlot_1_1HeatmapSeries_1afbfcd7450ee10bb1b717959d269511d9" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type><ref refid="classQAccelPlot_1_1HeatmapSeries_1abc79609d71b96763b42727cb82524be8" kindref="member">Spacing</ref></type>
+        <definition>Spacing QAccelPlot::HeatmapSeries::xSpacing</definition>
+        <argsstring></argsstring>
+        <name>xSpacing</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::xSpacing</qualifiedname>
+        <read>xSpacing</read>
+        <write>setXSpacing</write>
+        <briefdescription>
+<para>How the columns are spaced between <computeroutput>xMin</computeroutput> and <computeroutput>xMax</computeroutput>. Default: <computeroutput>Linear</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="148" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="148" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="classQAccelPlot_1_1HeatmapSeries_1a9d66a82df9631ef3718f537161d4909c" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type><ref refid="classQAccelPlot_1_1HeatmapSeries_1abc79609d71b96763b42727cb82524be8" kindref="member">Spacing</ref></type>
+        <definition>Spacing QAccelPlot::HeatmapSeries::ySpacing</definition>
+        <argsstring></argsstring>
+        <name>ySpacing</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::ySpacing</qualifiedname>
+        <read>ySpacing</read>
+        <write>setYSpacing</write>
+        <briefdescription>
+<para>How the rows are spaced between <computeroutput>yMin</computeroutput> and <computeroutput>yMax</computeroutput>. Default: <computeroutput>Linear</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="150" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="150" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="classQAccelPlot_1_1HeatmapSeries_1a6ae2739555d0fdd4ece7cebd39d47f66" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>int</type>
+        <definition>int QAccelPlot::HeatmapSeries::capacity</definition>
+        <argsstring></argsstring>
+        <name>capacity</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::capacity</qualifiedname>
+        <read>capacity</read>
+        <write>setCapacity</write>
+        <briefdescription>
+<para>Largest number of rows or columns kept in the scroll direction, or 0 for no limit. Default: 0. Negative values are clamped to 0. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>It limits the rows once rows were appended, or the columns once columns were; a grid to which nothing was appended yet keeps all its cells. Lowering the capacity drops the oldest rows or columns at once. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="155" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="155" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="classQAccelPlot_1_1HeatmapSeries_1a854fb96d5c940a0a826b18d21c751c54" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>qreal</type>
+        <definition>qreal QAccelPlot::HeatmapSeries::cellSpan</definition>
+        <argsstring></argsstring>
+        <name>cellSpan</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::cellSpan</qualifiedname>
+        <read>cellSpan</read>
+        <write>setCellSpan</write>
+        <briefdescription>
+<para>Span of one cell in the scroll direction, in data units. Assign <computeroutput>undefined</computeroutput> to return to the default. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Default: the span that the cells had between their edges when the first row or column was appended to a filled grid, or 1 if the grid was empty. A grid emptied by <computeroutput><ref refid="classQAccelPlot_1_1HeatmapSeries_1a1ee2abfc5e2f35f9bacde19e7952a7cd" kindref="member">clearData()</ref></computeroutput> keeps its span. It has no effect before that append. Set it for a long stream: it is exact, while a span derived from the edges carries their rounding error. Setting it keeps the start edge. A negative span makes the grid run toward smaller values. 0 and infinite values are ignored with a warning. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="163" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="163" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="classQAccelPlot_1_1HeatmapSeries_1af9e117c99f1c0718a63da5097a88693f" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>class</type>
+        <definition>friend class HeatmapCellSelection</definition>
+        <argsstring></argsstring>
+        <name>HeatmapCellSelection</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::HeatmapCellSelection</qualifiedname>
+        <param>
+          <type>HeatmapCellSelection</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="333" column="18" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="333" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classQAccelPlot_1_1HeatmapSeries_1afb4ff01594365e8dc7c54eaffaa603bd" prot="private" static="no" mutable="no">
+        <type><ref refid="classQAccelPlot_1_1Internal_1_1HeatmapCells" kindref="compound">Internal::HeatmapCells</ref></type>
+        <definition>Internal::HeatmapCells QAccelPlot::HeatmapSeries::cells_</definition>
+        <argsstring></argsstring>
+        <name>cells_</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::cells_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="440" column="28" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="440" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1HeatmapSeries_1ae0fe37e134e0940c13f66b1503005215" prot="private" static="no" mutable="no">
+        <type>Edges</type>
+        <definition>Edges QAccelPlot::HeatmapSeries::edges_</definition>
+        <argsstring></argsstring>
+        <name>edges_</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::edges_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="441" column="11" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="441" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1HeatmapSeries_1a57b65fd25f1698b08a0925b3b6b54b8c" prot="private" static="no" mutable="no">
+        <type><ref refid="classQAccelPlot_1_1HeatmapSeries_1abc79609d71b96763b42727cb82524be8" kindref="member">Spacing</ref></type>
+        <definition>Spacing QAccelPlot::HeatmapSeries::xSpacing_</definition>
+        <argsstring></argsstring>
+        <name>xSpacing_</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::xSpacing_</qualifiedname>
+        <initializer>{<ref refid="classQAccelPlot_1_1HeatmapSeries_1abc79609d71b96763b42727cb82524be8a32a843da6ea40ab3b17a3421ccdf671b" kindref="member">Spacing::Linear</ref>}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="442" column="13" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="442" bodyend="442"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1HeatmapSeries_1a47a4a64ffbc010f041a1accf3a739925" prot="private" static="no" mutable="no">
+        <type><ref refid="classQAccelPlot_1_1HeatmapSeries_1abc79609d71b96763b42727cb82524be8" kindref="member">Spacing</ref></type>
+        <definition>Spacing QAccelPlot::HeatmapSeries::ySpacing_</definition>
+        <argsstring></argsstring>
+        <name>ySpacing_</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::ySpacing_</qualifiedname>
+        <initializer>{<ref refid="classQAccelPlot_1_1HeatmapSeries_1abc79609d71b96763b42727cb82524be8a32a843da6ea40ab3b17a3421ccdf671b" kindref="member">Spacing::Linear</ref>}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="443" column="13" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="443" bodyend="443"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1HeatmapSeries_1a6fbcb042d5882f77927ac16b8a8924b4" prot="private" static="no" mutable="no">
+        <type>int</type>
+        <definition>int QAccelPlot::HeatmapSeries::capacity_</definition>
+        <argsstring></argsstring>
+        <name>capacity_</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::capacity_</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="444" column="9" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="444" bodyend="444"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1HeatmapSeries_1ad83a1d76da2b2b347d68181315c56b0d" prot="private" static="no" mutable="no">
+        <type><ref refid="classQAccelPlot_1_1Internal_1_1ResettableValue" kindref="compound">Internal::ResettableValue</ref>&lt; qreal &gt;</type>
+        <definition>Internal::ResettableValue&lt;qreal&gt; QAccelPlot::HeatmapSeries::cellSpan_</definition>
+        <argsstring></argsstring>
+        <name>cellSpan_</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::cellSpan_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="445" column="31" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="445" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1HeatmapSeries_1a146986568f2cb846ee97d202f09f2c04" prot="private" static="no" mutable="no">
+        <type>std::unique_ptr&lt; <ref refid="structQAccelPlot_1_1Internal_1_1HeatmapScroll" kindref="compound">Internal::HeatmapScroll</ref> &gt;</type>
+        <definition>std::unique_ptr&lt;Internal::HeatmapScroll&gt; QAccelPlot::HeatmapSeries::scroll_</definition>
+        <argsstring></argsstring>
+        <name>scroll_</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::scroll_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="447" column="21" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="447" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1HeatmapSeries_1a9d176eea896f4d16bdf849d7a82605a8" prot="private" static="no" mutable="yes">
+        <type><ref refid="classQAccelPlot_1_1Internal_1_1BlockRanges" kindref="compound">Internal::BlockRanges</ref></type>
+        <definition>Internal::BlockRanges QAccelPlot::HeatmapSeries::valueBlocks_</definition>
+        <argsstring></argsstring>
+        <name>valueBlocks_</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::valueBlocks_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="449" column="35" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="449" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1HeatmapSeries_1a23253ee91d73d809dadf428f417ed27b" prot="private" static="no" mutable="yes">
+        <type>std::uint64_t</type>
+        <definition>std::uint64_t QAccelPlot::HeatmapSeries::valueBlocksRevision_</definition>
+        <argsstring></argsstring>
+        <name>valueBlocksRevision_</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::valueBlocksRevision_</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="450" column="27" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="450" bodyend="450"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1HeatmapSeries_1ae4452ec53b2233dbd04b297e3828f415" prot="private" static="no" mutable="yes">
+        <type>bool</type>
+        <definition>bool QAccelPlot::HeatmapSeries::valueBlocksLogScale_</definition>
+        <argsstring></argsstring>
+        <name>valueBlocksLogScale_</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::valueBlocksLogScale_</qualifiedname>
+        <initializer>{false}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="451" column="18" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="451" bodyend="451"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1HeatmapSeries_1a519073365147a6bcd4965abfd73c2147" prot="private" static="no" mutable="no">
+        <type>UploadedStrips</type>
+        <definition>UploadedStrips QAccelPlot::HeatmapSeries::uploaded_</definition>
+        <argsstring></argsstring>
+        <name>uploaded_</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::uploaded_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="452" column="20" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="452" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1HeatmapSeries_1a7a15d5afe4cb1c97c4a699078d03607d" prot="private" static="no" mutable="no">
+        <type>QPointer&lt; HeatmapCellSelection &gt;</type>
+        <definition>QPointer&lt;HeatmapCellSelection&gt; QAccelPlot::HeatmapSeries::cellSelection_</definition>
+        <argsstring></argsstring>
+        <name>cellSelection_</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::cellSelection_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="454" column="14" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="454" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1HeatmapSeries_1ada6d546286fcd3ad33c7cfc8dfa6acfe" prot="private" static="no" mutable="no">
+        <type>std::vector&lt; std::uint8_t &gt;</type>
+        <definition>std::vector&lt;std::uint8_t&gt; QAccelPlot::HeatmapSeries::drawnSelection_</definition>
+        <argsstring></argsstring>
+        <name>drawnSelection_</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::drawnSelection_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="456" column="17" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="456" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1HeatmapSeries_1a78f39bce7fd71e541a6e094879979711" prot="private" static="no" mutable="no">
+        <type>SelectionStyle</type>
+        <definition>SelectionStyle QAccelPlot::HeatmapSeries::selectionStyle_</definition>
+        <argsstring></argsstring>
+        <name>selectionStyle_</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::selectionStyle_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="457" column="20" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="457" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1HeatmapSeries_1a8886e38e34f5802c3250284be14f1bcb" prot="private" static="no" mutable="no">
+        <type>std::uint64_t</type>
+        <definition>std::uint64_t QAccelPlot::HeatmapSeries::selectionRevision_</definition>
+        <argsstring></argsstring>
+        <name>selectionRevision_</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::selectionRevision_</qualifiedname>
+        <initializer>{1}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="459" column="19" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="459" bodyend="459"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1HeatmapSeries_1acc76458fd37be8d0ef8d46bc66b92e83" prot="private" static="no" mutable="no">
+        <type>std::uint64_t</type>
+        <definition>std::uint64_t QAccelPlot::HeatmapSeries::uploadedSelectionRevision_</definition>
+        <argsstring></argsstring>
+        <name>uploadedSelectionRevision_</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::uploadedSelectionRevision_</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="460" column="19" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="460" bodyend="460"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1HeatmapSeries_1adda020aaff0061b27d8ea62c2e296f3b" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool QAccelPlot::HeatmapSeries::invalidLogSpacing_</definition>
+        <argsstring></argsstring>
+        <name>invalidLogSpacing_</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::invalidLogSpacing_</qualifiedname>
+        <initializer>{false}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="461" column="10" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="461" bodyend="461"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1HeatmapSeries_1a683a41c321284ff45c680ae27a260621" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool QAccelPlot::HeatmapSeries::overPrecision_</definition>
+        <argsstring></argsstring>
+        <name>overPrecision_</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::overPrecision_</qualifiedname>
+        <initializer>{false}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="462" column="10" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="462" bodyend="462"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1ac69f6745d57d131950997321358eeffb" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>QAccelPlot::HeatmapSeries::HeatmapSeries</definition>
+        <argsstring>(QQuickItem *parent=nullptr)</argsstring>
+        <name>HeatmapSeries</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::HeatmapSeries</qualifiedname>
+        <param>
+          <type>QQuickItem *</type>
+          <declname>parent</declname>
+          <defval>nullptr</defval>
+        </param>
+        <briefdescription>
+<para>Constructs a <ref refid="classQAccelPlot_1_1HeatmapSeries" kindref="compound">HeatmapSeries</ref> with the given <emphasis>parent</emphasis>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="174" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1a245c2d0d4e793f1ce83e177e4f6f31e4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>QAccelPlot::HeatmapSeries::~HeatmapSeries</definition>
+        <argsstring>() override</argsstring>
+        <name>~HeatmapSeries</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::~HeatmapSeries</qualifiedname>
+        <briefdescription>
+<para>Destroys the series, detaching its cell selection. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="176" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1a2d869e9e2de1775edb98f12c1f39449a" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int QAccelPlot::HeatmapSeries::columns</definition>
+        <argsstring>() const</argsstring>
+        <name>columns</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::columns</qualifiedname>
+        <briefdescription>
+<para>Returns the number of cells per row. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="179" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1a4928893ab6bacf06fced8472d1304ebe" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapSeries::setColumns</definition>
+        <argsstring>(int columns)</argsstring>
+        <name>setColumns</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::setColumns</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>columns</declname>
+        </param>
+        <briefdescription>
+<para>Sets the number of cells per row to <emphasis>columns</emphasis>. Negative values are clamped to 0. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="181" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1a5ed95a47bfd0952bbf49444b75279f6c" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int QAccelPlot::HeatmapSeries::rows</definition>
+        <argsstring>() const</argsstring>
+        <name>rows</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::rows</qualifiedname>
+        <briefdescription>
+<para>Returns the number of complete rows. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="184" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1aa1e736feac32a09fc49610cf938c54cb" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
+        <type>int</type>
+        <definition>int QAccelPlot::HeatmapSeries::count</definition>
+        <argsstring>() const override</argsstring>
+        <name>count</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::count</qualifiedname>
+        <reimplements refid="classQAccelPlot_1_1PlotSeries_1aeb5ea2178ca0117bb4a308ab5e0625d6">count</reimplements>
+        <briefdescription>
+<para>Returns the number of cells, <computeroutput>columns</computeroutput> × <computeroutput>rows</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="186" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1a6fd1f620a3093f83c3ebc6ef8a8b294c" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>qreal</type>
+        <definition>qreal QAccelPlot::HeatmapSeries::xMin</definition>
+        <argsstring>() const</argsstring>
+        <name>xMin</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::xMin</qualifiedname>
+        <briefdescription>
+<para>Returns the left grid edge in effect. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="189" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1a2dbe78822e5ee9b3307f2ca1cc90dd30" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapSeries::setXMin</definition>
+        <argsstring>(qreal value)</argsstring>
+        <name>setXMin</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::setXMin</qualifiedname>
+        <param>
+          <type>qreal</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Sets the left grid edge to <emphasis>value</emphasis>. NaN restores the default. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="191" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1afe9ae7e6aa6d5bb153d144ac31991b5d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapSeries::resetXMin</definition>
+        <argsstring>()</argsstring>
+        <name>resetXMin</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::resetXMin</qualifiedname>
+        <briefdescription>
+<para>Restores the default left grid edge, 0. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="193" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1aa7ff49e12346ead3fd45c5062371a003" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>qreal</type>
+        <definition>qreal QAccelPlot::HeatmapSeries::xMax</definition>
+        <argsstring>() const</argsstring>
+        <name>xMax</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::xMax</qualifiedname>
+        <briefdescription>
+<para>Returns the right grid edge in effect. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="196" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1a3a5d80f134693418883696ea39825846" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapSeries::setXMax</definition>
+        <argsstring>(qreal value)</argsstring>
+        <name>setXMax</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::setXMax</qualifiedname>
+        <param>
+          <type>qreal</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Sets the right grid edge to <emphasis>value</emphasis>. NaN restores the default. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="198" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1aebcb7efadcc979ff5e11ed5d13a2d26c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapSeries::resetXMax</definition>
+        <argsstring>()</argsstring>
+        <name>resetXMax</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::resetXMax</qualifiedname>
+        <briefdescription>
+<para>Restores the default right grid edge, <computeroutput>columns</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="200" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1a544e9f36eb4dbfcd390919b7b3debb67" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>qreal</type>
+        <definition>qreal QAccelPlot::HeatmapSeries::yMin</definition>
+        <argsstring>() const</argsstring>
+        <name>yMin</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::yMin</qualifiedname>
+        <briefdescription>
+<para>Returns the bottom grid edge in effect. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="203" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1ad1c1729bf8abda954e0a2357e3a18a5a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapSeries::setYMin</definition>
+        <argsstring>(qreal value)</argsstring>
+        <name>setYMin</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::setYMin</qualifiedname>
+        <param>
+          <type>qreal</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Sets the bottom grid edge to <emphasis>value</emphasis>. NaN restores the default. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="205" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1abb402d85a41c9bf0216608b913d0a5de" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapSeries::resetYMin</definition>
+        <argsstring>()</argsstring>
+        <name>resetYMin</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::resetYMin</qualifiedname>
+        <briefdescription>
+<para>Restores the default bottom grid edge, 0. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="207" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1acf66b0859aa645d48426789a70d2152a" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>qreal</type>
+        <definition>qreal QAccelPlot::HeatmapSeries::yMax</definition>
+        <argsstring>() const</argsstring>
+        <name>yMax</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::yMax</qualifiedname>
+        <briefdescription>
+<para>Returns the top grid edge in effect. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="210" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1ac7dc7a641275b7cbf10162922059b0f0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapSeries::setYMax</definition>
+        <argsstring>(qreal value)</argsstring>
+        <name>setYMax</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::setYMax</qualifiedname>
+        <param>
+          <type>qreal</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Sets the top grid edge to <emphasis>value</emphasis>. NaN restores the default. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="212" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1aa5a2e30dc2f29a4ed82b0b63b5b7fb35" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapSeries::resetYMax</definition>
+        <argsstring>()</argsstring>
+        <name>resetYMax</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::resetYMax</qualifiedname>
+        <briefdescription>
+<para>Restores the default top grid edge, <computeroutput>rows</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="214" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1a6843c5147ef4bab15b32b27dbbbdb51b" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classQAccelPlot_1_1HeatmapSeries_1abc79609d71b96763b42727cb82524be8" kindref="member">Spacing</ref></type>
+        <definition>Spacing QAccelPlot::HeatmapSeries::xSpacing</definition>
+        <argsstring>() const</argsstring>
+        <name>xSpacing</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::xSpacing</qualifiedname>
+        <briefdescription>
+<para>Returns how the columns are spaced. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="217" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1ac8a66f02b5672ec125bcbbe72cb8e8a2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapSeries::setXSpacing</definition>
+        <argsstring>(Spacing spacing)</argsstring>
+        <name>setXSpacing</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::setXSpacing</qualifiedname>
+        <param>
+          <type><ref refid="classQAccelPlot_1_1HeatmapSeries_1abc79609d71b96763b42727cb82524be8" kindref="member">Spacing</ref></type>
+          <declname>spacing</declname>
+        </param>
+        <briefdescription>
+<para>Sets how the columns are spaced to <emphasis>spacing</emphasis>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="219" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1abe22f67a8215a1ec3801e9a15d013a70" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classQAccelPlot_1_1HeatmapSeries_1abc79609d71b96763b42727cb82524be8" kindref="member">Spacing</ref></type>
+        <definition>Spacing QAccelPlot::HeatmapSeries::ySpacing</definition>
+        <argsstring>() const</argsstring>
+        <name>ySpacing</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::ySpacing</qualifiedname>
+        <briefdescription>
+<para>Returns how the rows are spaced. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="222" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1a8e214d5482c6079369a9814f71242fc1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapSeries::setYSpacing</definition>
+        <argsstring>(Spacing spacing)</argsstring>
+        <name>setYSpacing</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::setYSpacing</qualifiedname>
+        <param>
+          <type><ref refid="classQAccelPlot_1_1HeatmapSeries_1abc79609d71b96763b42727cb82524be8" kindref="member">Spacing</ref></type>
+          <declname>spacing</declname>
+        </param>
+        <briefdescription>
+<para>Sets how the rows are spaced to <emphasis>spacing</emphasis>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="224" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1a8e2a2bca2c0394b384cbc85f08a1ab61" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int QAccelPlot::HeatmapSeries::capacity</definition>
+        <argsstring>() const</argsstring>
+        <name>capacity</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::capacity</qualifiedname>
+        <briefdescription>
+<para>Returns the largest number of rows or columns kept in the scroll direction, or 0 without a limit. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="227" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1adb2686a183370c4943941c586ae3413a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapSeries::setCapacity</definition>
+        <argsstring>(int capacity)</argsstring>
+        <name>setCapacity</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::setCapacity</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>capacity</declname>
+        </param>
+        <briefdescription>
+<para>Limits the grid to its newest <emphasis>capacity</emphasis> rows or columns in the scroll direction; 0 or less removes the limit. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="229" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1a92dc09104db3be66e86dd0b5e9512632" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>qreal</type>
+        <definition>qreal QAccelPlot::HeatmapSeries::cellSpan</definition>
+        <argsstring>() const</argsstring>
+        <name>cellSpan</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::cellSpan</qualifiedname>
+        <briefdescription>
+<para>Returns the cell span in effect. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="232" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1a7d2ff68bc00e8f9fadd84061c92b9621" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapSeries::setCellSpan</definition>
+        <argsstring>(qreal value)</argsstring>
+        <name>setCellSpan</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::setCellSpan</qualifiedname>
+        <param>
+          <type>qreal</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Sets the cell span to <emphasis>value</emphasis>. NaN restores the default. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="234" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1a33306d5e1469a1ab63f3dd0c09ef46ac" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapSeries::resetCellSpan</definition>
+        <argsstring>()</argsstring>
+        <name>resetCellSpan</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::resetCellSpan</qualifiedname>
+        <briefdescription>
+<para>Restores the default cell span. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="236" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1a0039354570d995f0ab0adfbc9ab1a03a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>Q_INVOKABLE void</type>
+        <definition>Q_INVOKABLE void QAccelPlot::HeatmapSeries::setValues</definition>
+        <argsstring>(const QList&lt; qreal &gt; &amp;values, int columns)</argsstring>
+        <name>setValues</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::setValues</qualifiedname>
+        <param>
+          <type>const QList&lt; qreal &gt; &amp;</type>
+          <declname>values</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>columns</declname>
+        </param>
+        <briefdescription>
+<para>Replaces the grid with <emphasis>values</emphasis>, row by row, <emphasis>columns</emphasis> per row. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The number of values must be a multiple of <emphasis>columns</emphasis>. An empty list clears the values and keeps <computeroutput>columns</computeroutput>. Sets <computeroutput>columns</computeroutput> without removing a binding on it, so do not bind <computeroutput>columns</computeroutput> while using this function. The values are stored as doubles. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="243" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1ac6e9dd3d358df8387561b09ec09a7b4a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapSeries::setValues</definition>
+        <argsstring>(std::vector&lt; double &gt; &amp;&amp;values, int columns, int rows)</argsstring>
+        <name>setValues</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::setValues</qualifiedname>
+        <param>
+          <type>std::vector&lt; double &gt; &amp;&amp;</type>
+          <declname>values</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>columns</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>rows</declname>
+        </param>
+        <briefdescription>
+<para>Replaces the grid with <emphasis>columns</emphasis> by <emphasis>rows</emphasis> double values moved from <emphasis>values</emphasis>, row by row. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="245" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1a462a402d3d9f35c647c5f9010e5330bc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapSeries::setValuesF</definition>
+        <argsstring>(std::vector&lt; float &gt; &amp;&amp;values, int columns, int rows)</argsstring>
+        <name>setValuesF</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::setValuesF</qualifiedname>
+        <param>
+          <type>std::vector&lt; float &gt; &amp;&amp;</type>
+          <declname>values</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>columns</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>rows</declname>
+        </param>
+        <briefdescription>
+<para>Replaces the grid with <emphasis>columns</emphasis> by <emphasis>rows</emphasis> float values moved from <emphasis>values</emphasis>, row by row. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Uses half the memory and GPU texture of <computeroutput><ref refid="classQAccelPlot_1_1HeatmapSeries_1a0039354570d995f0ab0adfbc9ab1a03a" kindref="member">setValues()</ref></computeroutput>; <computeroutput><ref refid="classQAccelPlot_1_1HeatmapSeries_1a946684fd146943b6916bb2280d92b475" kindref="member">valueAt()</ref></computeroutput> and inspection return the float values, and the colormap maps them at float precision. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="250" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1a004d6d8b467b7e08be046204eaf18f44" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapSeries::postValues</definition>
+        <argsstring>(std::vector&lt; double &gt; &amp;&amp;values, int columns, int rows)</argsstring>
+        <name>postValues</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::postValues</qualifiedname>
+        <param>
+          <type>std::vector&lt; double &gt; &amp;&amp;</type>
+          <declname>values</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>columns</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>rows</declname>
+        </param>
+        <briefdescription>
+<para>Thread-safe: queues <computeroutput>setValues</computeroutput>(<emphasis>values</emphasis>, <emphasis>columns</emphasis>, <emphasis>rows</emphasis>) to the item&apos;s thread. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="252" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1af5e03bb223ff3e9373b2ea9d59cd6df8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapSeries::postValuesF</definition>
+        <argsstring>(std::vector&lt; float &gt; &amp;&amp;values, int columns, int rows)</argsstring>
+        <name>postValuesF</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::postValuesF</qualifiedname>
+        <param>
+          <type>std::vector&lt; float &gt; &amp;&amp;</type>
+          <declname>values</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>columns</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>rows</declname>
+        </param>
+        <briefdescription>
+<para>Thread-safe: queues <computeroutput>setValuesF</computeroutput>(<emphasis>values</emphasis>, <emphasis>columns</emphasis>, <emphasis>rows</emphasis>) to the item&apos;s thread. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="254" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1accf6a795bc011afd26a685b5a50d88f9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapSeries::appendRows</definition>
+        <argsstring>(const std::vector&lt; double &gt; &amp;values, int rows)</argsstring>
+        <name>appendRows</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::appendRows</qualifiedname>
+        <param>
+          <type>const std::vector&lt; double &gt; &amp;</type>
+          <declname>values</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>rows</declname>
+        </param>
+        <briefdescription>
+<para>Appends <emphasis>rows</emphasis> rows of double <emphasis>values</emphasis>, row by row, above the last row, in one change. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The values must hold <computeroutput>columns</computeroutput> cells per row, or any number of them when the heatmap is empty. A batch that doesn&apos;t match, or that is appended while <computeroutput>ySpacing</computeroutput> is <computeroutput>Log</computeroutput>, is rejected with a warning. A heatmap that stores floats converts them to doubles once; an empty one takes the precision of its first batch. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="260" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1a8a88fd260e3ae329332d47ac2a38f554" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapSeries::appendRowsF</definition>
+        <argsstring>(const std::vector&lt; float &gt; &amp;values, int rows)</argsstring>
+        <name>appendRowsF</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::appendRowsF</qualifiedname>
+        <param>
+          <type>const std::vector&lt; float &gt; &amp;</type>
+          <declname>values</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>rows</declname>
+        </param>
+        <briefdescription>
+<para>Appends <emphasis>rows</emphasis> rows of float <emphasis>values</emphasis>, like <computeroutput><ref refid="classQAccelPlot_1_1HeatmapSeries_1accf6a795bc011afd26a685b5a50d88f9" kindref="member">appendRows()</ref></computeroutput>. A heatmap that stores doubles keeps doubles. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="262" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1a197df632f51381cb33782aebd325612b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapSeries::postAppendRows</definition>
+        <argsstring>(std::vector&lt; double &gt; &amp;&amp;values, int rows)</argsstring>
+        <name>postAppendRows</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::postAppendRows</qualifiedname>
+        <param>
+          <type>std::vector&lt; double &gt; &amp;&amp;</type>
+          <declname>values</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>rows</declname>
+        </param>
+        <briefdescription>
+<para>Queues moved double values for <computeroutput><ref refid="classQAccelPlot_1_1HeatmapSeries_1accf6a795bc011afd26a685b5a50d88f9" kindref="member">appendRows()</ref></computeroutput> on the heatmap&apos;s thread. Thread-safe. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="264" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1ab87327fc8602f05b0e4669d492bd3afc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapSeries::postAppendRowsF</definition>
+        <argsstring>(std::vector&lt; float &gt; &amp;&amp;values, int rows)</argsstring>
+        <name>postAppendRowsF</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::postAppendRowsF</qualifiedname>
+        <param>
+          <type>std::vector&lt; float &gt; &amp;&amp;</type>
+          <declname>values</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>rows</declname>
+        </param>
+        <briefdescription>
+<para>Queues moved float values for <computeroutput><ref refid="classQAccelPlot_1_1HeatmapSeries_1a8a88fd260e3ae329332d47ac2a38f554" kindref="member">appendRowsF()</ref></computeroutput> on the heatmap&apos;s thread. Thread-safe. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="266" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1ad48b918cb4d1a2d92d3b9630c8ac2962" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapSeries::appendColumns</definition>
+        <argsstring>(const std::vector&lt; double &gt; &amp;values, int columns)</argsstring>
+        <name>appendColumns</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::appendColumns</qualifiedname>
+        <param>
+          <type>const std::vector&lt; double &gt; &amp;</type>
+          <declname>values</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>columns</declname>
+        </param>
+        <briefdescription>
+<para>Appends <emphasis>columns</emphasis> columns of double <emphasis>values</emphasis> after the last column, in one change. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The values are ordered column by column, each from row 0 up, unlike those of <computeroutput><ref refid="classQAccelPlot_1_1HeatmapSeries_1a0039354570d995f0ab0adfbc9ab1a03a" kindref="member">setValues()</ref></computeroutput>. They must hold <computeroutput>rows</computeroutput> cells per column, or any number of them when the heatmap is empty. Batches are rejected and converted as by <computeroutput><ref refid="classQAccelPlot_1_1HeatmapSeries_1accf6a795bc011afd26a685b5a50d88f9" kindref="member">appendRows()</ref></computeroutput>, with <computeroutput>xSpacing</computeroutput> in place of <computeroutput>ySpacing</computeroutput>. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="272" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1a250af6e1de152c03865e7ad2e0a8ab6a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapSeries::appendColumnsF</definition>
+        <argsstring>(const std::vector&lt; float &gt; &amp;values, int columns)</argsstring>
+        <name>appendColumnsF</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::appendColumnsF</qualifiedname>
+        <param>
+          <type>const std::vector&lt; float &gt; &amp;</type>
+          <declname>values</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>columns</declname>
+        </param>
+        <briefdescription>
+<para>Appends <emphasis>columns</emphasis> columns of float <emphasis>values</emphasis>, like <computeroutput><ref refid="classQAccelPlot_1_1HeatmapSeries_1ad48b918cb4d1a2d92d3b9630c8ac2962" kindref="member">appendColumns()</ref></computeroutput>. A heatmap that stores doubles keeps doubles. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="274" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1ab78655a5a3d0096927c967b6d3f30993" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapSeries::postAppendColumns</definition>
+        <argsstring>(std::vector&lt; double &gt; &amp;&amp;values, int columns)</argsstring>
+        <name>postAppendColumns</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::postAppendColumns</qualifiedname>
+        <param>
+          <type>std::vector&lt; double &gt; &amp;&amp;</type>
+          <declname>values</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>columns</declname>
+        </param>
+        <briefdescription>
+<para>Queues moved double values for <computeroutput><ref refid="classQAccelPlot_1_1HeatmapSeries_1ad48b918cb4d1a2d92d3b9630c8ac2962" kindref="member">appendColumns()</ref></computeroutput> on the heatmap&apos;s thread. Thread-safe. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="276" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1ae821cc896eb523899e442e6bddcbd8e2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapSeries::postAppendColumnsF</definition>
+        <argsstring>(std::vector&lt; float &gt; &amp;&amp;values, int columns)</argsstring>
+        <name>postAppendColumnsF</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::postAppendColumnsF</qualifiedname>
+        <param>
+          <type>std::vector&lt; float &gt; &amp;&amp;</type>
+          <declname>values</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>columns</declname>
+        </param>
+        <briefdescription>
+<para>Queues moved float values for <computeroutput><ref refid="classQAccelPlot_1_1HeatmapSeries_1a250af6e1de152c03865e7ad2e0a8ab6a" kindref="member">appendColumnsF()</ref></computeroutput> on the heatmap&apos;s thread. Thread-safe. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="278" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1a946684fd146943b6916bb2280d92b475" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>Q_INVOKABLE qreal</type>
+        <definition>Q_INVOKABLE qreal QAccelPlot::HeatmapSeries::valueAt</definition>
+        <argsstring>(int row, int column) const</argsstring>
+        <name>valueAt</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::valueAt</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>row</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>column</declname>
+        </param>
+        <briefdescription>
+<para>Returns the value of the cell at <emphasis>row</emphasis> and <emphasis>column</emphasis>, or NaN when it is outside the grid. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="280" column="23"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1a1ee2abfc5e2f35f9bacde19e7952a7cd" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>Q_INVOKABLE void</type>
+        <definition>Q_INVOKABLE void QAccelPlot::HeatmapSeries::clearData</definition>
+        <argsstring>() override</argsstring>
+        <name>clearData</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::clearData</qualifiedname>
+        <reimplements refid="classQAccelPlot_1_1PlotSeries_1ab8783373622d6edb7e55c3dd435fc399">clearData</reimplements>
+        <briefdescription>
+<para>Removes all values and keeps <computeroutput>columns</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="282" column="22"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="signal">
+      <memberdef kind="signal" id="classQAccelPlot_1_1HeatmapSeries_1afbdaaa841a3366d6198efc3c5d188ee3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapSeries::columnsChanged</definition>
+        <argsstring>()</argsstring>
+        <name>columnsChanged</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::columnsChanged</qualifiedname>
+        <briefdescription>
+<para>Emitted when the columns property changes. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="286" column="10"/>
+      </memberdef>
+      <memberdef kind="signal" id="classQAccelPlot_1_1HeatmapSeries_1aca4c110c68a8f64c63efc3577bec9a4e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapSeries::rowsChanged</definition>
+        <argsstring>()</argsstring>
+        <name>rowsChanged</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::rowsChanged</qualifiedname>
+        <briefdescription>
+<para>Emitted when the rows property changes. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="288" column="10"/>
+      </memberdef>
+      <memberdef kind="signal" id="classQAccelPlot_1_1HeatmapSeries_1a4065a6da716acfe9f9b13d98abd1c643" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapSeries::xMinChanged</definition>
+        <argsstring>()</argsstring>
+        <name>xMinChanged</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::xMinChanged</qualifiedname>
+        <briefdescription>
+<para>Emitted when the xMin property changes. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="290" column="10"/>
+      </memberdef>
+      <memberdef kind="signal" id="classQAccelPlot_1_1HeatmapSeries_1a0eba5dd48d92d931767a4386890c1091" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapSeries::xMaxChanged</definition>
+        <argsstring>()</argsstring>
+        <name>xMaxChanged</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::xMaxChanged</qualifiedname>
+        <briefdescription>
+<para>Emitted when the xMax property changes. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="292" column="10"/>
+      </memberdef>
+      <memberdef kind="signal" id="classQAccelPlot_1_1HeatmapSeries_1a727b37da5a6e3df77ba7642bcc79f573" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapSeries::yMinChanged</definition>
+        <argsstring>()</argsstring>
+        <name>yMinChanged</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::yMinChanged</qualifiedname>
+        <briefdescription>
+<para>Emitted when the yMin property changes. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="294" column="10"/>
+      </memberdef>
+      <memberdef kind="signal" id="classQAccelPlot_1_1HeatmapSeries_1ac4f1f047d743cf151d420ae70f6d3689" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapSeries::yMaxChanged</definition>
+        <argsstring>()</argsstring>
+        <name>yMaxChanged</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::yMaxChanged</qualifiedname>
+        <briefdescription>
+<para>Emitted when the yMax property changes. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="296" column="10"/>
+      </memberdef>
+      <memberdef kind="signal" id="classQAccelPlot_1_1HeatmapSeries_1a22ed227e9236b3b15325df7ed9c44142" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapSeries::xSpacingChanged</definition>
+        <argsstring>()</argsstring>
+        <name>xSpacingChanged</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::xSpacingChanged</qualifiedname>
+        <briefdescription>
+<para>Emitted when the xSpacing property changes. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="298" column="10"/>
+      </memberdef>
+      <memberdef kind="signal" id="classQAccelPlot_1_1HeatmapSeries_1a59f75db4684a2c39666f3aa7872b52fd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapSeries::ySpacingChanged</definition>
+        <argsstring>()</argsstring>
+        <name>ySpacingChanged</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::ySpacingChanged</qualifiedname>
+        <briefdescription>
+<para>Emitted when the ySpacing property changes. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="300" column="10"/>
+      </memberdef>
+      <memberdef kind="signal" id="classQAccelPlot_1_1HeatmapSeries_1aff7d2f61931724afe9800ae63c048fad" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapSeries::capacityChanged</definition>
+        <argsstring>()</argsstring>
+        <name>capacityChanged</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::capacityChanged</qualifiedname>
+        <briefdescription>
+<para>Emitted when the capacity property changes. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="302" column="10"/>
+      </memberdef>
+      <memberdef kind="signal" id="classQAccelPlot_1_1HeatmapSeries_1a081e6af0d22bbbc3d8304c023cfb6a27" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapSeries::cellSpanChanged</definition>
+        <argsstring>()</argsstring>
+        <name>cellSpanChanged</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::cellSpanChanged</qualifiedname>
+        <briefdescription>
+<para>Emitted when the cellSpan property changes. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="304" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="protected-func">
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1a6f0f8aa366b12236dce2326a83b8de23" prot="protected" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapSeries::applyDataPoints</definition>
+        <argsstring>(DataPointInput &amp;&amp;input) override</argsstring>
+        <name>applyDataPoints</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::applyDataPoints</qualifiedname>
+        <reimplements refid="classQAccelPlot_1_1PlotSeries_1ac760dabf61aac4bad4cc5e93ad4dae43">applyDataPoints</reimplements>
+        <param>
+          <type><ref refid="structQAccelPlot_1_1PlotSeries_1_1DataPointInput" kindref="compound">DataPointInput</ref> &amp;&amp;</type>
+          <declname>input</declname>
+        </param>
+        <briefdescription>
+<para>Stores the cell values passed to the <computeroutput><ref refid="classQAccelPlot_1_1PlotSeries" kindref="compound">PlotSeries</ref></computeroutput> setters, keeping <computeroutput>columns</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="312" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1ae42a82d5f3ea0dc41ea488650c5c9b85" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="virtual">
+        <type>int</type>
+        <definition>int QAccelPlot::HeatmapSeries::dataPointValueCount</definition>
+        <argsstring>() const override</argsstring>
+        <name>dataPointValueCount</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::dataPointValueCount</qualifiedname>
+        <reimplements refid="classQAccelPlot_1_1PlotSeries_1a77d9c4792d45233735cfe620491fc8fc">dataPointValueCount</reimplements>
+        <briefdescription>
+<para>Returns 1: the <computeroutput><ref refid="classQAccelPlot_1_1PlotSeries" kindref="compound">PlotSeries</ref></computeroutput> setters take one value per cell. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="314" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1a7e2575998c84ec3eeefa54844050ce14" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="virtual">
+        <type>bool</type>
+        <definition>bool QAccelPlot::HeatmapSeries::recordInspectionSupported</definition>
+        <argsstring>() const override</argsstring>
+        <name>recordInspectionSupported</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::recordInspectionSupported</qualifiedname>
+        <reimplements refid="classQAccelPlot_1_1PlotSeries_1a11565c208e7f6c2615d367e96b133fd9">recordInspectionSupported</reimplements>
+        <briefdescription>
+<para>Returns true: cells are inspected as records. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="316" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1a74208964a970b987814138748f536826" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="virtual">
+        <type><ref refid="structQAccelPlot_1_1InspectionRecord" kindref="compound">InspectionRecord</ref></type>
+        <definition>InspectionRecord QAccelPlot::HeatmapSeries::inspectionRecord</definition>
+        <argsstring>(int index) const override</argsstring>
+        <name>inspectionRecord</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::inspectionRecord</qualifiedname>
+        <reimplements refid="classQAccelPlot_1_1PlotSeries_1a9f822a232d100806927a0a34f0ca1a5e">inspectionRecord</reimplements>
+        <param>
+          <type>int</type>
+          <declname>index</declname>
+        </param>
+        <briefdescription>
+<para>Returns the cell record at <emphasis>index</emphasis>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="318" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1a5b0d4c7f7ae1a60376598441a3bf7165" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="virtual">
+        <type><ref refid="structQAccelPlot_1_1InspectionRecord" kindref="compound">InspectionRecord</ref></type>
+        <definition>InspectionRecord QAccelPlot::HeatmapSeries::inspectionRecordAt</definition>
+        <argsstring>(const QPointF &amp;position) const override</argsstring>
+        <name>inspectionRecordAt</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::inspectionRecordAt</qualifiedname>
+        <reimplements refid="classQAccelPlot_1_1PlotSeries_1a56c10df5cbc0648557caa5d40153ace8">inspectionRecordAt</reimplements>
+        <param>
+          <type>const QPointF &amp;</type>
+          <declname>position</declname>
+        </param>
+        <briefdescription>
+<para>Returns the record of the cell drawn at the series-local <emphasis>position</emphasis>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="320" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1a1df688a18eea4c775af167340ae025a1" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="virtual">
+        <type>bool</type>
+        <definition>bool QAccelPlot::HeatmapSeries::positionInspectionSupported</definition>
+        <argsstring>() const override</argsstring>
+        <name>positionInspectionSupported</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::positionInspectionSupported</qualifiedname>
+        <reimplements refid="classQAccelPlot_1_1PlotSeries_1a9bc3829157d222d0382bca8fd0025c54">positionInspectionSupported</reimplements>
+        <briefdescription>
+<para>Returns true: cells are matched by position. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="322" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1ab41d3c91d98485afbca3aea726a99553" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="virtual">
+        <type><ref refid="structQAccelPlot_1_1InspectionDataPoint" kindref="compound">InspectionDataPoint</ref></type>
+        <definition>InspectionDataPoint QAccelPlot::HeatmapSeries::inspectionDataPointAt</definition>
+        <argsstring>(const QPointF &amp;position) const override</argsstring>
+        <name>inspectionDataPointAt</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::inspectionDataPointAt</qualifiedname>
+        <reimplements refid="classQAccelPlot_1_1PlotSeries_1aa12ee9f8a4fb237b8cf8789ae1a9df7e">inspectionDataPointAt</reimplements>
+        <param>
+          <type>const QPointF &amp;</type>
+          <declname>position</declname>
+        </param>
+        <briefdescription>
+<para>Returns the cell drawn at the series-local <emphasis>position</emphasis> as a data point at its center. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="324" column="25"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1ac08dc247e883c1439e2983f74461da56" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="virtual">
+        <type><ref refid="structQAccelPlot_1_1PlotSeries_1_1DataRanges" kindref="compound">DataRanges</ref></type>
+        <definition>DataRanges QAccelPlot::HeatmapSeries::computeDataRanges</definition>
+        <argsstring>() const override</argsstring>
+        <name>computeDataRanges</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::computeDataRanges</qualifiedname>
+        <reimplements refid="classQAccelPlot_1_1PlotSeries_1a5fcaa8127513e48c7c67443782811a1e">computeDataRanges</reimplements>
+        <briefdescription>
+<para>Returns the grid edges in each dimension; on a log axis from the first cell edge above zero. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="326" column="16"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1a31f7895f7ba1a6ee03d3e2c5a58820e0" prot="protected" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapSeries::onAxisScaleChanged</definition>
+        <argsstring>() override</argsstring>
+        <name>onAxisScaleChanged</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::onAxisScaleChanged</qualifiedname>
+        <reimplements refid="classQAccelPlot_1_1PlotSeries_1a151516370fa311775c91c9cd7992e25e">onAxisScaleChanged</reimplements>
+        <briefdescription>
+<para>Repaints, because the mapping from pixels to cells depends on the axis scale. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="328" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1aeb46082cab360c7c7df266f4ab7a77c8" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapSeries::collectColorValues</definition>
+        <argsstring>(ColorValueRange &amp;range) const override</argsstring>
+        <name>collectColorValues</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::collectColorValues</qualifiedname>
+        <reimplements refid="classQAccelPlot_1_1ColormappedSeries_1ac276a86cd0c99d2cd9861ff854d8a561">collectColorValues</reimplements>
+        <param>
+          <type><ref refid="classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange" kindref="compound">ColorValueRange</ref> &amp;</type>
+          <declname>range</declname>
+        </param>
+        <briefdescription>
+<para>Passes every cell value to <emphasis>range</emphasis>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="330" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1affc748e7115b57c0a334f5bd5a83daa7" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>Edges</type>
+        <definition>Edges QAccelPlot::HeatmapSeries::resolvedEdges</definition>
+        <argsstring>() const</argsstring>
+        <name>resolvedEdges</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::resolvedEdges</qualifiedname>
+        <briefdescription>
+<para>Returns the edges in effect: moved by the scrolling, set, or in index space. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="383" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1a81107db82971dece7b4f8b58d59e4e08" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>Edges</type>
+        <definition>Edges QAccelPlot::HeatmapSeries::fixedEdges</definition>
+        <argsstring>() const</argsstring>
+        <name>fixedEdges</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::fixedEdges</qualifiedname>
+        <briefdescription>
+<para>Returns the edges in effect without scrolling. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="385" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1a4f46fb2e4b3961ed187b6572ce80ed86" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structQAccelPlot_1_1Internal_1_1HeatmapGridDimension" kindref="compound">Internal::HeatmapGridDimension</ref></type>
+        <definition>Internal::HeatmapGridDimension QAccelPlot::HeatmapSeries::xDimension</definition>
+        <argsstring>() const</argsstring>
+        <name>xDimension</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::xDimension</qualifiedname>
+        <briefdescription>
+<para>Returns the columns of the grid. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="387" column="36"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1aa9d761ca26600160b460da7bd58c8987" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structQAccelPlot_1_1Internal_1_1HeatmapGridDimension" kindref="compound">Internal::HeatmapGridDimension</ref></type>
+        <definition>Internal::HeatmapGridDimension QAccelPlot::HeatmapSeries::yDimension</definition>
+        <argsstring>() const</argsstring>
+        <name>yDimension</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::yDimension</qualifiedname>
+        <briefdescription>
+<para>Returns the rows of the grid. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="389" column="36"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1ad3f074956bc2221d402a56f92900b8e1" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int QAccelPlot::HeatmapSeries::cellCount</definition>
+        <argsstring>() const</argsstring>
+        <name>cellCount</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::cellCount</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="390" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1aa24606c6b9a0bea3014ddea0756fb024" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool QAccelPlot::HeatmapSeries::scrollsAlong</definition>
+        <argsstring>(Qt::Orientation orientation) const</argsstring>
+        <name>scrollsAlong</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::scrollsAlong</qualifiedname>
+        <param>
+          <type>Qt::Orientation</type>
+          <declname>orientation</declname>
+        </param>
+        <briefdescription>
+<para>Returns whether the grid scrolls in the dimension of <emphasis>orientation</emphasis>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="392" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1a1a5c5273cd3bd8e0bf2e6ea53d7676d8" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool QAccelPlot::HeatmapSeries::validateShape</definition>
+        <argsstring>(std::size_t valueCount, int columns, int rows) const</argsstring>
+        <name>validateShape</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::validateShape</qualifiedname>
+        <param>
+          <type>std::size_t</type>
+          <declname>valueCount</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>columns</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>rows</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="393" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1abbfddfd2f377a34720abf4ffc4585818" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool QAccelPlot::HeatmapSeries::validateAppend</definition>
+        <argsstring>(std::size_t valueCount, int count, Qt::Orientation direction) const</argsstring>
+        <name>validateAppend</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::validateAppend</qualifiedname>
+        <param>
+          <type>std::size_t</type>
+          <declname>valueCount</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>count</declname>
+        </param>
+        <param>
+          <type>Qt::Orientation</type>
+          <declname>direction</declname>
+        </param>
+        <briefdescription>
+<para>Returns whether <emphasis>valueCount</emphasis> values can be appended as <emphasis>count</emphasis> rows or columns along <emphasis>direction</emphasis>; warns otherwise. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="395" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1af8d4d2236ac857e8f6536b7ea75a0c24" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapSeries::storeValues</definition>
+        <argsstring>(std::vector&lt; T &gt; &amp;&amp;values, int columns)</argsstring>
+        <name>storeValues</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::storeValues</qualifiedname>
+        <param>
+          <type>std::vector&lt; T &gt; &amp;&amp;</type>
+          <declname>values</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>columns</declname>
+        </param>
+        <briefdescription>
+<para>Replaces the values with <emphasis>values</emphasis> of <emphasis>columns</emphasis> per row and finishes the change. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="397" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1a8a2c6996cd0e470646721f95583cb43c" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapSeries::appendCells</definition>
+        <argsstring>(const std::vector&lt; T &gt; &amp;values, int count, Qt::Orientation direction)</argsstring>
+        <name>appendCells</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::appendCells</qualifiedname>
+        <param>
+          <type>const std::vector&lt; T &gt; &amp;</type>
+          <declname>values</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>count</declname>
+        </param>
+        <param>
+          <type>Qt::Orientation</type>
+          <declname>direction</declname>
+        </param>
+        <briefdescription>
+<para>Appends <emphasis>count</emphasis> rows or columns along <emphasis>direction</emphasis> and finishes the change. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="399" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1a9392ede397e5f2ee30ce82186bd1a086" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapSeries::startScrolling</definition>
+        <argsstring>(Qt::Orientation direction)</argsstring>
+        <name>startScrolling</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::startScrolling</qualifiedname>
+        <param>
+          <type>Qt::Orientation</type>
+          <declname>direction</declname>
+        </param>
+        <briefdescription>
+<para>Makes the grid scroll along <emphasis>direction</emphasis> from its current start edge on. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="401" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1a58da1175951e664f616538c7c0d137d7" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int QAccelPlot::HeatmapSeries::applyCapacity</definition>
+        <argsstring>()</argsstring>
+        <name>applyCapacity</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::applyCapacity</qualifiedname>
+        <briefdescription>
+<para>Drops the oldest rows or columns beyond the capacity of a scrolling grid and returns their number. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="403" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1acb008fbcf0589eb0c3620ad71ec7dba6" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>GridState</type>
+        <definition>GridState QAccelPlot::HeatmapSeries::gridState</definition>
+        <argsstring>() const</argsstring>
+        <name>gridState</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::gridState</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="404" column="15"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1ad31960047b6de730da5cc91566560196" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapSeries::finishCellChange</definition>
+        <argsstring>(const GridState &amp;previous, std::optional&lt; int &gt; dropped)</argsstring>
+        <name>finishCellChange</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::finishCellChange</qualifiedname>
+        <param>
+          <type>const GridState &amp;</type>
+          <declname>previous</declname>
+        </param>
+        <param>
+          <type>std::optional&lt; int &gt;</type>
+          <declname>dropped</declname>
+        </param>
+        <briefdescription>
+<para>Brings everything that depends on the cells up to date and emits the changes since <emphasis>previous</emphasis>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><emphasis>dropped</emphasis> is how many of the oldest rows or columns were dropped while the others kept their values, or <computeroutput>std::nullopt</computeroutput> when the values were replaced or reshaped. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="409" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1a8458c7c62438fedbd5d1e7b935d7e098" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapSeries::updateCellSelection</definition>
+        <argsstring>(const GridState &amp;previous, std::optional&lt; int &gt; dropped)</argsstring>
+        <name>updateCellSelection</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::updateCellSelection</qualifiedname>
+        <param>
+          <type>const GridState &amp;</type>
+          <declname>previous</declname>
+        </param>
+        <param>
+          <type>std::optional&lt; int &gt;</type>
+          <declname>dropped</declname>
+        </param>
+        <briefdescription>
+<para>Moves the cell selection along with the cells, or clears it when their shape changed; see <computeroutput>finishCellChange()</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="411" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1a9a0f8b58e2df0016b166465c3f57cd8d" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapSeries::finishEdgeChange</definition>
+        <argsstring>(const GridState &amp;previous)</argsstring>
+        <name>finishEdgeChange</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::finishEdgeChange</qualifiedname>
+        <param>
+          <type>const GridState &amp;</type>
+          <declname>previous</declname>
+        </param>
+        <briefdescription>
+<para>Brings everything that depends on the edges up to date and emits the changes since <emphasis>previous</emphasis>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="413" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1afcdfd90e63a4acae078d89755d7bcb5f" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapSeries::emitGridChanges</definition>
+        <argsstring>(const GridState &amp;previous)</argsstring>
+        <name>emitGridChanges</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::emitGridChanges</qualifiedname>
+        <param>
+          <type>const GridState &amp;</type>
+          <declname>previous</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="414" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1aea7e6b79482c236d1e3ad5941019ebc4" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapSeries::setBound</definition>
+        <argsstring>(const EdgeRole &amp;edge, qreal value)</argsstring>
+        <name>setBound</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::setBound</qualifiedname>
+        <param>
+          <type>const EdgeRole &amp;</type>
+          <declname>edge</declname>
+        </param>
+        <param>
+          <type>qreal</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="415" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1adfa6d81fe85e847c91f3f6016a64a2a7" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapSeries::setSpacing</definition>
+        <argsstring>(Spacing &amp;current, Spacing spacing, void(HeatmapSeries::*changed)())</argsstring>
+        <name>setSpacing</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::setSpacing</qualifiedname>
+        <param>
+          <type><ref refid="classQAccelPlot_1_1HeatmapSeries_1abc79609d71b96763b42727cb82524be8" kindref="member">Spacing</ref> &amp;</type>
+          <declname>current</declname>
+        </param>
+        <param>
+          <type><ref refid="classQAccelPlot_1_1HeatmapSeries_1abc79609d71b96763b42727cb82524be8" kindref="member">Spacing</ref></type>
+          <declname>spacing</declname>
+        </param>
+        <param>
+          <type>void(HeatmapSeries::*)()</type>
+          <declname>changed</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="416" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1a0894d08238695c1c46d2e77374538603" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>std::optional&lt; std::pair&lt; int, int &gt; &gt;</type>
+        <definition>std::optional&lt; std::pair&lt; int, int &gt; &gt; QAccelPlot::HeatmapSeries::cellAt</definition>
+        <argsstring>(const QPointF &amp;position, bool clampToGrid=false) const</argsstring>
+        <name>cellAt</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::cellAt</qualifiedname>
+        <param>
+          <type>const QPointF &amp;</type>
+          <declname>position</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>clampToGrid</declname>
+          <defval>false</defval>
+        </param>
+        <briefdescription>
+<para>Returns the cell at series-local <emphasis>position</emphasis> as (row, column), or <computeroutput>std::nullopt</computeroutput> outside the grid. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>With <emphasis>clampToGrid</emphasis>, a position outside the grid returns the nearest cell instead. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="420" column="19"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1aa2cdaaa22e541bbd429d0b94a7424b5a" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>QPointF</type>
+        <definition>QPointF QAccelPlot::HeatmapSeries::cellCenter</definition>
+        <argsstring>(int row, int column) const</argsstring>
+        <name>cellCenter</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::cellCenter</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>row</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>column</declname>
+        </param>
+        <briefdescription>
+<para>Returns the center of the cell at <emphasis>row</emphasis> and <emphasis>column</emphasis> in data coordinates; geometric under <computeroutput>Log</computeroutput> spacing. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="422" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1a52ca4b850ee5371babd5f4f379ea2675" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool QAccelPlot::HeatmapSeries::canDraw</definition>
+        <argsstring>(QQuickWindow *window)</argsstring>
+        <name>canDraw</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::canDraw</qualifiedname>
+        <param>
+          <type>QQuickWindow *</type>
+          <declname>window</declname>
+        </param>
+        <briefdescription>
+<para>Returns whether the grid can be drawn into a window of <emphasis>window</emphasis>; warns once per reason it cannot. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="424" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1a5df095037766d7a4ef2adf70186c402b" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapSeries::updateMaterial</definition>
+        <argsstring>(HeatmapMaterial &amp;material, QQuickWindow *window, bool newNode)</argsstring>
+        <name>updateMaterial</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::updateMaterial</qualifiedname>
+        <param>
+          <type><ref refid="classQAccelPlot_1_1HeatmapMaterial" kindref="compound">HeatmapMaterial</ref> &amp;</type>
+          <declname>material</declname>
+        </param>
+        <param>
+          <type>QQuickWindow *</type>
+          <declname>window</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>newNode</declname>
+        </param>
+        <briefdescription>
+<para>Writes the cell mapping, value range, and textures for the next frame into <emphasis>material</emphasis>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="426" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1ad6c9205473707562f7a582fb1881d718" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapSeries::uploadCells</definition>
+        <argsstring>(HeatmapMaterial &amp;material, QQuickWindow *window, bool newNode)</argsstring>
+        <name>uploadCells</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::uploadCells</qualifiedname>
+        <param>
+          <type><ref refid="classQAccelPlot_1_1HeatmapMaterial" kindref="compound">HeatmapMaterial</ref> &amp;</type>
+          <declname>material</declname>
+        </param>
+        <param>
+          <type>QQuickWindow *</type>
+          <declname>window</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>newNode</declname>
+        </param>
+        <briefdescription>
+<para>Brings the texture of <emphasis>material</emphasis> up to date with the cells. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="428" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1adcdc22ff058aff6818323b97935dd3db" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool QAccelPlot::HeatmapSeries::uploadAppendedStrips</definition>
+        <argsstring>(HeatmapMaterial &amp;material, QQuickWindow *window)</argsstring>
+        <name>uploadAppendedStrips</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::uploadAppendedStrips</qualifiedname>
+        <param>
+          <type><ref refid="classQAccelPlot_1_1HeatmapMaterial" kindref="compound">HeatmapMaterial</ref> &amp;</type>
+          <declname>material</declname>
+        </param>
+        <param>
+          <type>QQuickWindow *</type>
+          <declname>window</declname>
+        </param>
+        <briefdescription>
+<para>Uploads only the strips appended since the last upload. Returns false when all cells must be uploaded. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="430" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1a22e6a276b9b0c78e8dcb07c97dc3653c" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int QAccelPlot::HeatmapSeries::reservedStripCount</definition>
+        <argsstring>() const</argsstring>
+        <name>reservedStripCount</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::reservedStripCount</qualifiedname>
+        <briefdescription>
+<para>Returns the number of strips to make room for in the texture. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="432" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1a25693745bf494ac2448ed7703135d49a" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapSeries::updateSelection</definition>
+        <argsstring>(HeatmapMaterial &amp;material, QQuickWindow *window, bool newNode)</argsstring>
+        <name>updateSelection</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::updateSelection</qualifiedname>
+        <param>
+          <type><ref refid="classQAccelPlot_1_1HeatmapMaterial" kindref="compound">HeatmapMaterial</ref> &amp;</type>
+          <declname>material</declname>
+        </param>
+        <param>
+          <type>QQuickWindow *</type>
+          <declname>window</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>newNode</declname>
+        </param>
+        <briefdescription>
+<para>Writes the selection mask and style for the next frame into <emphasis>material</emphasis>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="434" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1a70b1d7b18c07f47f7e9f9265904ad957" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapSeries::setDrawnSelection</definition>
+        <argsstring>(const std::vector&lt; std::uint8_t &gt; &amp;mask)</argsstring>
+        <name>setDrawnSelection</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::setDrawnSelection</qualifiedname>
+        <param>
+          <type>const std::vector&lt; std::uint8_t &gt; &amp;</type>
+          <declname>mask</declname>
+        </param>
+        <briefdescription>
+<para>Replaces the selection mask the series draws, one byte per cell, row by row; empty draws none. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="436" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1HeatmapSeries_1a472b338e0ce5fe80187edec697bb8bf8" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::HeatmapSeries::setSelectionStyle</definition>
+        <argsstring>(const SelectionStyle &amp;style)</argsstring>
+        <name>setSelectionStyle</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::setSelectionStyle</qualifiedname>
+        <param>
+          <type>const SelectionStyle &amp;</type>
+          <declname>style</declname>
+        </param>
+        <briefdescription>
+<para>Replaces the style the series draws the selection in. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="438" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>A hardware-accelerated QML item that draws a grid of values as colored cells. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>The grid has <computeroutput>columns</computeroutput> cells per row and <computeroutput>rows</computeroutput> rows of cells. Values are stored row by row: the value of a cell has index <computeroutput>row * <ref refid="classQAccelPlot_1_1HeatmapSeries_1ab1785a2ee234a9aee3c5d0037606711a" kindref="member">columns</ref> + column</computeroutput>, with row 0 at <computeroutput>yMin</computeroutput> and column 0 at <computeroutput>xMin</computeroutput>. <computeroutput>xMin</computeroutput>, <computeroutput>xMax</computeroutput>, <computeroutput>yMin</computeroutput>, and <computeroutput>yMax</computeroutput> are the outer edges of the grid; an unset bound places the grid in index space, so column <emphasis>c</emphasis> spans [c, c + 1].</para>
+<para>Each cell is colored by mapping its value through <computeroutput>colormap</computeroutput>. The series starts with a Viridis colormap of its own whose range is resolved from the data; assign a shared <computeroutput><ref refid="classQAccelPlot_1_1Colormap" kindref="compound">Colormap</ref></computeroutput> to replace it. Nothing is drawn while <computeroutput>colormap</computeroutput> is null. The series has no legend entry: a <computeroutput><ref refid="classQAccelPlot_1_1ColorBar" kindref="compound">ColorBar</ref></computeroutput> is its key.</para>
+<para><programlisting><codeline><highlight class="normal">QAccelPlot.HeatmapSeries<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classQAccelPlot_1_1HeatmapSeries_1a3a03e0e5ef4cd4078ab3015c4682741c" kindref="member">xMin</ref>:<sp/>-10;<sp/><ref refid="classQAccelPlot_1_1HeatmapSeries_1ab76526dfbe4c538fde56e4e27eb191e8" kindref="member">xMax</ref>:<sp/>10</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classQAccelPlot_1_1HeatmapSeries_1ac9000a99e673d9448fed9a1fae78c00e" kindref="member">yMin</ref>:<sp/>-5;<sp/><ref refid="classQAccelPlot_1_1HeatmapSeries_1ae1070888c648f16ec93653089719509b" kindref="member">yMax</ref>:<sp/>5</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Three<sp/>columns<sp/>by<sp/>two<sp/>rows.</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/>Component.onCompleted:<sp/><ref refid="classQAccelPlot_1_1HeatmapSeries_1a0039354570d995f0ab0adfbc9ab1a03a" kindref="member">setValues</ref>([0,<sp/>1,<sp/>2,<sp/>3,<sp/>4,<sp/>5],<sp/>3)</highlight></codeline>
+<codeline><highlight class="normal">}</highlight></codeline>
+</programlisting></para>
+<para><simplesect kind="par"><title>Data</title><para><computeroutput><ref refid="classQAccelPlot_1_1HeatmapSeries_1a0039354570d995f0ab0adfbc9ab1a03a" kindref="member">setValues()</ref></computeroutput> replaces the values and the shape together. The <computeroutput><ref refid="classQAccelPlot_1_1PlotSeries" kindref="compound">PlotSeries</ref></computeroutput> setters take one value per cell and keep <computeroutput>columns</computeroutput>, so their count must be a multiple of it. <computeroutput><ref refid="structQAccelPlot_1_1PlotSeries_1_1DataBounds" kindref="compound">DataBounds</ref></computeroutput> passed to them replace the grid edges as the data range until the values, the shape, or an edge next changes, which includes appending. Double input (<computeroutput><ref refid="classQAccelPlot_1_1HeatmapSeries_1a0039354570d995f0ab0adfbc9ab1a03a" kindref="member">setValues()</ref></computeroutput>, <computeroutput><ref refid="classQAccelPlot_1_1HeatmapSeries_1a004d6d8b467b7e08be046204eaf18f44" kindref="member">postValues()</ref></computeroutput>, <computeroutput><ref refid="classQAccelPlot_1_1PlotSeries_1a5615889cceabfee35f5e3e2dbd25f455" kindref="member">setData()</ref></computeroutput>, and QML <computeroutput><ref refid="classQAccelPlot_1_1HeatmapSeries_1a0039354570d995f0ab0adfbc9ab1a03a" kindref="member">setValues()</ref></computeroutput>) is stored as doubles and read back exactly by <computeroutput><ref refid="classQAccelPlot_1_1HeatmapSeries_1a946684fd146943b6916bb2280d92b475" kindref="member">valueAt()</ref></computeroutput>, <computeroutput>dataValueMin</computeroutput>, <computeroutput>dataValueMax</computeroutput>, and inspection. Float input (<computeroutput><ref refid="classQAccelPlot_1_1HeatmapSeries_1a462a402d3d9f35c647c5f9010e5330bc" kindref="member">setValuesF()</ref></computeroutput>, <computeroutput><ref refid="classQAccelPlot_1_1HeatmapSeries_1af5e03bb223ff3e9373b2ea9d59cd6df8" kindref="member">postValuesF()</ref></computeroutput>, and <computeroutput><ref refid="classQAccelPlot_1_1PlotSeries_1aa3475ca31d506b1b1c28ea586d61402e" kindref="member">setDataF()</ref></computeroutput>) is stored as floats. <computeroutput><ref refid="classQAccelPlot_1_1HeatmapSeries_1a004d6d8b467b7e08be046204eaf18f44" kindref="member">postValues()</ref></computeroutput>, <computeroutput><ref refid="classQAccelPlot_1_1HeatmapSeries_1af5e03bb223ff3e9373b2ea9d59cd6df8" kindref="member">postValuesF()</ref></computeroutput>, <computeroutput><ref refid="classQAccelPlot_1_1PlotSeries_1acbf8fb06d9d8ca2a5ab3a0c4e060a4b4" kindref="member">postData()</ref></computeroutput>, and <computeroutput><ref refid="classQAccelPlot_1_1PlotSeries_1aac24dff55d5f386498e043bbaa4af4e5" kindref="member">postDataF()</ref></computeroutput> may be called from any thread.</para>
+</simplesect>
+<simplesect kind="par"><title>Appending rows or columns</title><para><computeroutput><ref refid="classQAccelPlot_1_1HeatmapSeries_1accf6a795bc011afd26a685b5a50d88f9" kindref="member">appendRows()</ref></computeroutput> and <computeroutput><ref refid="classQAccelPlot_1_1HeatmapSeries_1ad48b918cb4d1a2d92d3b9630c8ac2962" kindref="member">appendColumns()</ref></computeroutput> add cells after <computeroutput>yMax</computeroutput> or <computeroutput>xMax</computeroutput> and scroll the grid in that direction: once it holds <computeroutput>capacity</computeroutput> rows or columns, the oldest are dropped. Index 0 is always the oldest row or column kept, and the edges in the scroll direction move by <computeroutput>cellSpan</computeroutput> per cell, so cells stay at their position. Set the start edge, <computeroutput>xMin</computeroutput> or <computeroutput>yMin</computeroutput>, once.</para>
+</simplesect>
+<programlisting><codeline><highlight class="normal">QAccelPlot.HeatmapSeries<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classQAccelPlot_1_1HeatmapSeries_1a3a03e0e5ef4cd4078ab3015c4682741c" kindref="member">xMin</ref>:<sp/>0;<sp/><ref refid="classQAccelPlot_1_1HeatmapSeries_1a854fb96d5c940a0a826b18d21c751c54" kindref="member">cellSpan</ref>:<sp/>0.05<sp/></highlight><highlight class="comment">//<sp/>Each<sp/>column<sp/>covers<sp/>0.05<sp/>s.</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classQAccelPlot_1_1HeatmapSeries_1ac9000a99e673d9448fed9a1fae78c00e" kindref="member">yMin</ref>:<sp/>0;<sp/><ref refid="classQAccelPlot_1_1HeatmapSeries_1ae1070888c648f16ec93653089719509b" kindref="member">yMax</ref>:<sp/>1000</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classQAccelPlot_1_1HeatmapSeries_1a6ae2739555d0fdd4ece7cebd39d47f66" kindref="member">capacity</ref>:<sp/>400</highlight></codeline>
+<codeline><highlight class="normal">}</highlight></codeline>
+</programlisting></para>
+<para>From the first append on, the grid in the scroll direction is laid out from its start edge by <computeroutput>cellSpan:</computeroutput> <itemizedlist>
+<listitem><para>Setting either edge moves the whole grid. While it is empty, setting an edge ends the scrolling instead, so that the edges and cells of a new grid apply as usual.</para>
+</listitem><listitem><para>Setting other values or <computeroutput>columns</computeroutput> keeps the start edge and <computeroutput>cellSpan</computeroutput>. Of more rows or columns than <computeroutput>capacity</computeroutput>, the newest are kept, and the dropped ones move the start edge.</para>
+</listitem><listitem><para><computeroutput><ref refid="classQAccelPlot_1_1HeatmapSeries_1a1ee2abfc5e2f35f9bacde19e7952a7cd" kindref="member">clearData()</ref></computeroutput> drops all cells: the next ones start where the last ones ended.</para>
+</listitem><listitem><para>Appending in the other direction leaves the edges of the previous one where they are.</para>
+</listitem></itemizedlist>
+</para>
+<para>Usually, only the appended cells are uploaded to the GPU, rounded up to rows of its data texture, and only they are scanned for unset bounds of the colormap. The first append in a direction uploads all cells, as does one that outgrows the texture, and every append in a build without the private Qt API.</para>
+<para><simplesect kind="par"><title>Precision</title><para>Double values map onto the colormap as split-precision values, a float high part plus a float low part, so cells that differ far below float resolution, such as <computeroutput>1e6 + k * 1e-3</computeroutput>, take different colors. A log-scale colormap maps the high parts only, at float precision.</para>
+</simplesect>
+<simplesect kind="par"><title>Invalid cells</title><para>Cells with a non-finite value, and cells with a value at or below zero under a log-scale colormap, take the colormap&apos;s <computeroutput><ref refid="classQAccelPlot_1_1ColormapExtremes_1a9cb7977fbeddbf2dda592ce13089e416" kindref="member">ColormapExtremes::invalidColor</ref></computeroutput>, and are transparent while it is unset. Areas outside the grid stay transparent either way. Cells past the value range or a threshold take the colormap&apos;s <computeroutput><ref refid="classQAccelPlot_1_1Colormap_1a1c5e88e95bdd4d93f92a723729c49d03" kindref="member">Colormap::extremes</ref></computeroutput> colors, as <computeroutput><ref refid="classQAccelPlot_1_1ColormapExtremes" kindref="compound">ColormapExtremes</ref></computeroutput> describes. Non-finite values do not count toward the value range. Under a log-scale colormap, neither do values at or below zero or subnormal values.</para>
+</simplesect>
+<simplesect kind="par"><title>Logarithmic axes and spacing</title><para><computeroutput>xSpacing</computeroutput> and <computeroutput>ySpacing</computeroutput> space the cells evenly in data or in log10, independently of the axis scale. On a log axis, <computeroutput>Log</computeroutput> cells have equal widths, <computeroutput>Linear</computeroutput> cells narrow toward larger values, and the parts of cells at or below zero are not drawn; the data range starts at the first cell edge above zero. Under <computeroutput>Log</computeroutput> spacing, both edges of that dimension must be positive, so set them: an unset edge resolves to index space, which starts at 0. Otherwise the series draws nothing, reports no data range in that dimension, and logs a warning.</para>
+</simplesect>
+<simplesect kind="par"><title>Inspection</title><para><computeroutput>inspection.recordAt()</computeroutput> and <computeroutput>inspection.recordAtPosition()</computeroutput> return a record with the fields <computeroutput>x</computeroutput> and <computeroutput>y</computeroutput> (the cell center, geometric under <computeroutput>Log</computeroutput> spacing), <computeroutput>value</computeroutput>, <computeroutput>row</computeroutput>, and <computeroutput>column</computeroutput>. <computeroutput>inspection.dataPointAtPosition()</computeroutput> returns the cell as a data point at its center, with <computeroutput>index</computeroutput> <computeroutput>row * <ref refid="classQAccelPlot_1_1HeatmapSeries_1ab1785a2ee234a9aee3c5d0037606711a" kindref="member">columns</ref> + column</computeroutput>, which <computeroutput><ref refid="classQAccelPlot_1_1PlotInspector" kindref="compound">PlotInspector</ref></computeroutput> reports in every mode. A cell with a non-finite value is still a match. While a grid edge is not finite, or not positive under <computeroutput>Log</computeroutput> spacing, <computeroutput>recordAt()</computeroutput> returns <computeroutput>Unavailable</computeroutput> and no position matches a cell.</para>
+</simplesect>
+<simplesect kind="par"><title>Limits</title><para>Each pixel takes the color of the cell under its center, without interpolation, and <computeroutput>antialiasing</computeroutput> has no effect. A grid with an infinite edge draws nothing. A grid of more than 16,777,216 (2^24) columns or rows, or of more cells than the GPU data texture holds, about 67 million float or 33 million double cells for an 8192-pixel texture limit, draws nothing and logs a warning.</para>
+</simplesect>
+<simplesect kind="see"><para><ref refid="classQAccelPlot_1_1ColormappedSeries" kindref="compound">ColormappedSeries</ref>, <ref refid="classQAccelPlot_1_1Colormap" kindref="compound">Colormap</ref>, <ref refid="classQAccelPlot_1_1ColorBar" kindref="compound">ColorBar</ref>, <ref refid="classQAccelPlot_1_1HeatmapCellSelection" kindref="compound">HeatmapCellSelection</ref>, <ref refid="classQAccelPlot_1_1PlotSeries" kindref="compound">PlotSeries</ref> </para>
+</simplesect>
+</para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>QAccelPlot::ColormappedSeries</label>
+        <link refid="classQAccelPlot_1_1ColormappedSeries"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>QAccelPlot::HeatmapSeries</label>
+        <link refid="classQAccelPlot_1_1HeatmapSeries"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>QAccelPlot::PlotSeries</label>
+        <link refid="classQAccelPlot_1_1PlotSeries"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>QQuickItem</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>QAccelPlot::ColormappedSeries</label>
+        <link refid="classQAccelPlot_1_1ColormappedSeries"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>QAccelPlot::HeatmapSeries</label>
+        <link refid="classQAccelPlot_1_1HeatmapSeries"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>QAccelPlot::PlotSeries</label>
+        <link refid="classQAccelPlot_1_1PlotSeries"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>QQuickItem</label>
+      </node>
+    </collaborationgraph>
+    <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="127" column="1" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="127" bodyend="463"/>
+    <listofallmembers>
+      <member refid="classQAccelPlot_1_1PlotSeries_1aa50a2e98279148ec50bee53527029caf" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>animating</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1adf6bc86adf2a69a1402414efff23d2c0" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>animating</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1ad1130239faf088345a601330019c6e25" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>animatingChanged</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a8a2c6996cd0e470646721f95583cb43c" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>appendCells</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1ad48b918cb4d1a2d92d3b9630c8ac2962" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>appendColumns</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a250af6e1de152c03865e7ad2e0a8ab6a" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>appendColumnsF</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1afb31a972c88456df230348f4e3794ab5" prot="protected" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>appendDataPoint</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1aed18f9b16088d4077b6d3c3654f2ab8c" prot="protected" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>appendDataPoints</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a0538345c34642bc590243e189ba85e31" prot="protected" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>appendDataPointsF</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1accf6a795bc011afd26a685b5a50d88f9" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>appendRows</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a8a88fd260e3ae329332d47ac2a38f554" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>appendRowsF</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a58da1175951e664f616538c7c0d137d7" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>applyCapacity</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a6f0f8aa366b12236dce2326a83b8de23" prot="protected" virt="virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>applyDataPoints</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a52ca4b850ee5371babd5f4f379ea2675" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>canDraw</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a6ae2739555d0fdd4ece7cebd39d47f66" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>capacity</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a8e2a2bca2c0394b384cbc85f08a1ab61" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>capacity</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a6fbcb042d5882f77927ac16b8a8924b4" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>capacity_</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1aff7d2f61931724afe9800ae63c048fad" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>capacityChanged</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a8e2bc0b299f2d8b1d1c489cd532c10c7" prot="protected" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>CapacityOverflow</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a0894d08238695c1c46d2e77374538603" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>cellAt</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1aa2cdaaa22e541bbd429d0b94a7424b5a" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>cellCenter</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1ad3f074956bc2221d402a56f92900b8e1" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>cellCount</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1afb4ff01594365e8dc7c54eaffaa603bd" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>cells_</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a7a15d5afe4cb1c97c4a699078d03607d" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>cellSelection_</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a854fb96d5c940a0a826b18d21c751c54" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>cellSpan</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a92dc09104db3be66e86dd0b5e9512632" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>cellSpan</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1ad83a1d76da2b2b347d68181315c56b0d" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>cellSpan_</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a081e6af0d22bbbc3d8304c023cfb6a27" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>cellSpanChanged</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a2b7c72ad5f27d137041f32072744cb09" prot="protected" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>classBegin</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a1ee2abfc5e2f35f9bacde19e7952a7cd" prot="public" virt="virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>clearData</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1aeb46082cab360c7c7df266f4ab7a77c8" prot="protected" virt="virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>collectColorValues</name></member>
+      <member refid="classQAccelPlot_1_1ColormappedSeries_1a6ef2f6fdd71790de760e68a0dde19725" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>colormap</name></member>
+      <member refid="classQAccelPlot_1_1ColormappedSeries_1ac1cd2db41d45283715110df311c1b6b2" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>colormap</name></member>
+      <member refid="classQAccelPlot_1_1ColormappedSeries_1ad5bba208d43eda6cc52679e6950ef911" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>colormapChanged</name></member>
+      <member refid="classQAccelPlot_1_1ColormappedSeries_1a3d2ebd74bfcb9bc7df347450b5f487e7" prot="protected" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>ColormappedSeries</name></member>
+      <member refid="classQAccelPlot_1_1ColormappedSeries_1a1b38f2b97e22924388e036b5fa0bb66c" prot="protected" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>colorStops</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1ab1785a2ee234a9aee3c5d0037606711a" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>columns</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a2d869e9e2de1775edb98f12c1f39449a" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>columns</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1afbdaaa841a3366d6198efc3c5d188ee3" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>columnsChanged</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a550bf743c75703ba74c92f8f20bfebcd" prot="protected" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>componentComplete</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1ac08dc247e883c1439e2983f74461da56" prot="protected" virt="virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>computeDataRanges</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1aa1e736feac32a09fc49610cf938c54cb" prot="public" virt="virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>count</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a53e3980416791cdfa11e95ddf45f51a6" prot="public" virt="non-virtual" ambiguityscope="QAccelPlot::ColormappedSeries::"><scope>QAccelPlot::HeatmapSeries</scope><name>count</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a4ab130c4ee8aafee3cc274bee94b0633" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>countChanged</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a7f2b4290f315a7c3d22b7982763b8bc8" prot="protected" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>DataChange</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a825273df8dcd0e55898d87445a291bd0" prot="protected" virt="virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>dataPointRanges</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a92ba17a411311bfe937b241a8b470bae" prot="protected" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>dataPoints</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a6d99b3e386cc6e8d703e590c83a3332b" prot="protected" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>dataPoints</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1ae42a82d5f3ea0dc41ea488650c5c9b85" prot="protected" virt="virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>dataPointValueCount</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a74c197e04386613b694bd8a63963c479" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>dataRevision</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a711dd6e106d9bf300932f06a499d0ead" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>dataRevision</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1ae08fae615331785b023882afef1a4fa1" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>dataRevisionChanged</name></member>
+      <member refid="classQAccelPlot_1_1ColormappedSeries_1a363084e6b7f15b4e1c0df55961625dc5" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>dataValueMax</name></member>
+      <member refid="classQAccelPlot_1_1ColormappedSeries_1aa527a775ee075b0725bcd4636bb89794" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>dataValueMax</name></member>
+      <member refid="classQAccelPlot_1_1ColormappedSeries_1a1c2f3d9df4ef38b33addd7344f26f5e3" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>dataValueMin</name></member>
+      <member refid="classQAccelPlot_1_1ColormappedSeries_1a7129c36a6c500c84ae38b7ed1c9e9550" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>dataValueMin</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1ae2e0442b124fe1071366483c975fcd3e" prot="protected" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>discardDataBounds</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1ada6d546286fcd3ad33c7cfc8dfa6acfe" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>drawnSelection_</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1ae0fe37e134e0940c13f66b1503005215" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>edges_</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a8d3e43bc4df2443ec8b05248b7ef9f12" prot="protected" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>effectList</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a7c160bd8480b18303e574266397d66d3" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>effects</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a9602dec89c7f6ce6c485468effcf8d5b" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>effects</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1afcdfd90e63a4acae078d89755d7bcb5f" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>emitGridChanges</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a9c39c6af8c52c7efd9b75935c4d69110" prot="protected" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>event</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1ab4c3a9f96024e2929e8122ac37cb69d3" prot="protected" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>extendXDataRange</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a8b6aac884387c8f8471b1eaab5557872" prot="protected" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>extendYDataRange</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1ad31960047b6de730da5cc91566560196" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>finishCellChange</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a9a0f8b58e2df0016b166465c3f57cd8d" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>finishEdgeChange</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a81107db82971dece7b4f8b58d59e4e08" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>fixedEdges</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1acb008fbcf0589eb0c3620ad71ec7dba6" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>gridState</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1af9e117c99f1c0718a63da5097a88693f" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>HeatmapCellSelection</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1ac69f6745d57d131950997321358eeffb" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>HeatmapSeries</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a2d17eca751f181d61dab1ad6ab95936c" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>hovered</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a1edf0373b587b3f3373048e4d0b707ed" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>hovered</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1ac9f85caffff66a6a9afc05fbb79ca321" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>hoveredChanged</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a053ad70c74d104b5083006e44698ece1" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>hoverEnabled</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a1061620ba946d66043941e81e0a85ebb" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>hoverEnabled</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a4e3f4fcdbad0963b70f29169d4026a0a" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>hoverEnabledChanged</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1addb81876423cd48343592cfce8c19d5b" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>inspection</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a00a3d60288b86fd54569387281355060" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>inspection</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a32638eb7718d210d95fa70351696441d" prot="protected" virt="virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>inspectionAvailable</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1af0142995a44cff17e5975c09901c57ce" prot="protected" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>inspectionDataChanged</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1ab41d3c91d98485afbca3aea726a99553" prot="protected" virt="virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>inspectionDataPointAt</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a74208964a970b987814138748f536826" prot="protected" virt="virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>inspectionRecord</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a5b0d4c7f7ae1a60376598441a3bf7165" prot="protected" virt="virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>inspectionRecordAt</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1abeaff71c0af0468b6923e90324d15ca8" prot="protected" virt="virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>inspectionSource</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a6d479055f9c3acfd2be5befa8cf6d1a8" prot="protected" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>invalidateDataRanges</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a5d56c6f054d6dba8b905f0cb49e188d7" prot="protected" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>invalidateInspection</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1adda020aaff0061b27d8ea62c2e296f3b" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>invalidLogSpacing_</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a96f8ac5feca20216c466fc87fb72faaf" prot="protected" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>itemChange</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a65b522c090eb4baa8377ea2fea24e2ab" prot="public" virt="virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>legendEntries</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a4e5a53df93bf478ae4b3f2f53ee4ff37" prot="public" virt="virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>legendEntry</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a1dbdd720bb06d07672267cfc603b932b" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>legendEntryChanged</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1ac80c23b053c467df30433d91f4a3849e" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>LegendSymbol</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1ada3d9fd14934647c0f31870184f5eff5" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>legendSymbol</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a37f1fe5cb9f339d593147cd47b75d180" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>legendSymbol</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a2b88cb6eac8d12cf02b6daf37460150e" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>legendSymbolChanged</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1ad85ffb96b1c9ee3d13a25c412db1eac6" prot="protected" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>logScaleX</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a23f7dd78fbc4e5e03d2537ee2e40707c" prot="protected" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>logScaleY</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a71b82b1a4372d71c848a3a09c59b20b0" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>name</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1abfa3199d6097eb55cf17697eff2be090" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>name</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1acd842870d90a7ece81859be06effe0a7" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>nameChanged</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a334f632697f84b9b0764db8c873d62b7" prot="protected" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>notifyDataPointsReplaced</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a0d37e4fd843acbd10bd9c5d0bf2300c9" prot="protected" virt="virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>onAxisRangeChanged</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a31f7895f7ba1a6ee03d3e2c5a58820e0" prot="protected" virt="virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>onAxisScaleChanged</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1ab61abad910eae7897710d1d3e66a4084" prot="protected" virt="virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>onDataPointsChanged</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a683a41c321284ff45c680ae27a260621" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>overPrecision_</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a7e959948dfdc3fded2cfd5819c62ee61" prot="protected" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>overRenderCapacity_</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1aef0398b7a4f807870dd88a326c0e7d0d" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>plotRect</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1abf3aa64b08afe4f5d2a1728d035665b2" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>plotRect</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a9d58451724a7e0b06d7f04aeba101856" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>plotRectChanged</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1aea1937eafb72c04be5befad4d37e3aac" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>PlotSeries</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a041d4bdadcfef0b798f785ec9c65d933" prot="protected" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>PlotSeries</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a1df688a18eea4c775af167340ae025a1" prot="protected" virt="virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>positionInspectionSupported</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1ab78655a5a3d0096927c967b6d3f30993" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>postAppendColumns</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1ae821cc896eb523899e442e6bddcbd8e2" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>postAppendColumnsF</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a197df632f51381cb33782aebd325612b" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>postAppendRows</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1ab87327fc8602f05b0e4669d492bd3afc" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>postAppendRowsF</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1acbf8fb06d9d8ca2a5ab3a0c4e060a4b4" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>postData</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1aac24dff55d5f386498e043bbaa4af4e5" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>postDataF</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a004d6d8b467b7e08be046204eaf18f44" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>postValues</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1af5e03bb223ff3e9373b2ea9d59cd6df8" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>postValuesF</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a7e2575998c84ec3eeefa54844050ce14" prot="protected" virt="virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>recordInspectionSupported</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1af46b6cad22a7db687f5b6a93c960abd4" prot="protected" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>renderCapacity_</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a364c6bf8763a43b516412235e6f45b9c" prot="protected" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>replaceDataPoint</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a22e6a276b9b0c78e8dcb07c97dc3653c" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>reservedStripCount</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a33306d5e1469a1ab63f3dd0c09ef46ac" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>resetCellSpan</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1aebcb7efadcc979ff5e11ed5d13a2d26c" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>resetXMax</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1afe9ae7e6aa6d5bb153d144ac31991b5d" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>resetXMin</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1aa5a2e30dc2f29a4ed82b0b63b5b7fb35" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>resetYMax</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1abb402d85a41c9bf0216608b913d0a5de" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>resetYMin</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1affc748e7115b57c0a334f5bd5a83daa7" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>resolvedEdges</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a956e8eb1ca7398b6b5f8022225d6edf7" prot="protected" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>resolvePlotRect</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1aa81b1008b583a70b37651205e44d58a3" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>rows</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a5ed95a47bfd0952bbf49444b75279f6c" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>rows</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1aca4c110c68a8f64c63efc3577bec9a4e" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>rowsChanged</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a146986568f2cb846ee97d202f09f2c04" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>scroll_</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1aa24606c6b9a0bea3014ddea0756fb024" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>scrollsAlong</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a8886e38e34f5802c3250284be14f1bcb" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>selectionRevision_</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a78f39bce7fd71e541a6e094879979711" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>selectionStyle_</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a25432e13204d35e8ab0d47e9b5bbc587" prot="protected" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>setAnimating</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1aea7e6b79482c236d1e3ad5941019ebc4" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>setBound</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1adb2686a183370c4943941c586ae3413a" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>setCapacity</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a7d2ff68bc00e8f9fadd84061c92b9621" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>setCellSpan</name></member>
+      <member refid="classQAccelPlot_1_1ColormappedSeries_1af7024caaa6f96b3b9a00549b81b77b94" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>setColormap</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a4928893ab6bacf06fced8472d1304ebe" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>setColumns</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a5615889cceabfee35f5e3e2dbd25f455" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>setData</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1af143a846c63372800995a0bd4f058598" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>setData</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a683165ce25c4f4a2f0cf3a36852c3721" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>setData</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1ad10aa7307918305c127eb0b98c962484" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>setData</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1aa3475ca31d506b1b1c28ea586d61402e" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>setDataF</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a1180d75ce402fbf92fd7d95a4d0acda4" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>setDataF</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1ab0d977683b1b06807842ade3c6011a3a" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>setDataF</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a795dc3374e83da98b6a471bb55f51fbd" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>setDataF</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a70b1d7b18c07f47f7e9f9265904ad957" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>setDrawnSelection</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1adb4f416b8f3104004eb4611b4d0b7f85" prot="protected" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>setHovered</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a085c9270fc300894598ebe442e2d019c" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>setHoverEnabled</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a75695e62b548ccf79a1fe9c1f477a502" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>setLegendSymbol</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a239ef82d18c15985a337307cbc7872b4" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>setName</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a812c27ea194ec2f2c4bedde2cafb93f8" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>setPlotRect</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a472b338e0ce5fe80187edec697bb8bf8" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>setSelectionStyle</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1adfa6d81fe85e847c91f3f6016a64a2a7" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>setSpacing</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a0039354570d995f0ab0adfbc9ab1a03a" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>setValues</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1ac6e9dd3d358df8387561b09ec09a7b4a" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>setValues</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a462a402d3d9f35c647c5f9010e5330bc" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>setValuesF</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1acf14fd9c979717d73a9ab75bf3b763d4" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>setXAxis</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a3a5d80f134693418883696ea39825846" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>setXMax</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a2dbe78822e5ee9b3307f2ca1cc90dd30" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>setXMin</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1ac8a66f02b5672ec125bcbbe72cb8e8a2" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>setXSpacing</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a871398840ba7045c168c79a78d564416" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>setYAxis</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1ac7dc7a641275b7cbf10162922059b0f0" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>setYMax</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1ad1c1729bf8abda954e0a2357e3a18a5a" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>setYMin</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a8e214d5482c6079369a9814f71242fc1" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>setYSpacing</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1abc79609d71b96763b42727cb82524be8" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>Spacing</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a9392ede397e5f2ee30ce82186bd1a086" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>startScrolling</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a1957171db65a1684ebd515948dfb375d" prot="protected" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>storeDataPoints</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1af8d4d2236ac857e8f6536b7ea75a0c24" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>storeValues</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1aa443c35379a9aa2df5da14a5b87a7417" prot="protected" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>supportHover</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1acc3be4b6d4b4ee692f59660bd07077e6" prot="protected" virt="virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>supportsEffect</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a8458c7c62438fedbd5d1e7b935d7e098" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>updateCellSelection</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a71f6fb14887760e26f7a81b5ab2a455b" prot="protected" virt="virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>updateDataRangeInputs</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a5df095037766d7a4ef2adf70186c402b" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>updateMaterial</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1ae657768ad16fcf2b26eac4ce2f6cfd75" prot="protected" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>updateRenderCapacity</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a25693745bf494ac2448ed7703135d49a" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>updateSelection</name></member>
+      <member refid="classQAccelPlot_1_1ColormappedSeries_1af60a985b12edcd00f04554ab3124773b" prot="protected" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>updateValueRange</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1adcdc22ff058aff6818323b97935dd3db" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>uploadAppendedStrips</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1ad6c9205473707562f7a582fb1881d718" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>uploadCells</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a519073365147a6bcd4965abfd73c2147" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>uploaded_</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1acc76458fd37be8d0ef8d46bc66b92e83" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>uploadedSelectionRevision_</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1abbfddfd2f377a34720abf4ffc4585818" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>validateAppend</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a83e7d995bb6776086e24a8c40dbafa8d" prot="protected" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>validateDataPointIndex</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a6c7c2ca488f737cd30ee447439441682" prot="protected" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>validateDataSize</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1ac9c532c2c9fec18c4aa53252cda99b9c" prot="protected" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>validateRawDataArguments</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a1a5c5273cd3bd8e0bf2e6ea53d7676d8" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>validateShape</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a946684fd146943b6916bb2280d92b475" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>valueAt</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a9d176eea896f4d16bdf849d7a82605a8" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>valueBlocks_</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1ae4452ec53b2233dbd04b297e3828f415" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>valueBlocksLogScale_</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a23253ee91d73d809dadf428f417ed27b" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>valueBlocksRevision_</name></member>
+      <member refid="classQAccelPlot_1_1ColormappedSeries_1a22543380a1617e9003d11bc860fa461e" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>valueRangeChanged</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a250150d8eaea44c2608375839747b2b2" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>xAxis</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1afb85ad640494dbeaa616493a1bd4b966" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>xAxis</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1ad43d8ab3035bab188de0a76ec2920267" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>xAxisChanged</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1ab00872da7b6a8193663a22f0baaf7760" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>xDataRange</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a4f46fb2e4b3961ed187b6572ce80ed86" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>xDimension</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1ab76526dfbe4c538fde56e4e27eb191e8" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>xMax</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1aa7ff49e12346ead3fd45c5062371a003" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>xMax</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a0eba5dd48d92d931767a4386890c1091" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>xMaxChanged</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a3a03e0e5ef4cd4078ab3015c4682741c" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>xMin</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a6fd1f620a3093f83c3ebc6ef8a8b294c" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>xMin</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a4065a6da716acfe9f9b13d98abd1c643" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>xMinChanged</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1afbfcd7450ee10bb1b717959d269511d9" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>xSpacing</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a6843c5147ef4bab15b32b27dbbbdb51b" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>xSpacing</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a57b65fd25f1698b08a0925b3b6b54b8c" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>xSpacing_</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a22ed227e9236b3b15325df7ed9c44142" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>xSpacingChanged</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1ae021f84424e1ea4ad44576961ac7d402" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>yAxis</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a63d01fc1b2581de3c4332aaf8fa90833" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>yAxis</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a860a8fdde757aaa1295cd2347f606685" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>yAxisChanged</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a0d800c59f93164321669d04baa3cc8e6" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>yDataRange</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1aa9d761ca26600160b460da7bd58c8987" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>yDimension</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1ae1070888c648f16ec93653089719509b" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>yMax</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1acf66b0859aa645d48426789a70d2152a" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>yMax</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1ac4f1f047d743cf151d420ae70f6d3689" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>yMaxChanged</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1ac9000a99e673d9448fed9a1fae78c00e" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>yMin</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a544e9f36eb4dbfcd390919b7b3debb67" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>yMin</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a727b37da5a6e3df77ba7642bcc79f573" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>yMinChanged</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a9d66a82df9631ef3718f537161d4909c" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>ySpacing</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1abe22f67a8215a1ec3801e9a15d013a70" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>ySpacing</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a47a4a64ffbc010f041a1accf3a739925" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>ySpacing_</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a59f75db4684a2c39666f3aa7872b52fd" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>ySpacingChanged</name></member>
+      <member refid="classQAccelPlot_1_1HeatmapSeries_1a245c2d0d4e793f1ce83e177e4f6f31e4" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>~HeatmapSeries</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1aa42c9fdd09671734e0a752cad366a304" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>~PlotSeries</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

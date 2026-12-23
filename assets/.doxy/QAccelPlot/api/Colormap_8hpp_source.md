@@ -14,8 +14,10 @@
 //
 #pragma once
 
+#include "QAccelPlot/effects/ColormapExtremes.hpp"
 #include "QAccelPlot/effects/GradientColorTypes.hpp"
 
+#include <QColor>
 #include <QObject>
 #include <QQmlListProperty>
 #include <QQmlParserStatus>
@@ -34,9 +36,10 @@ class Colormap : public QObject, public QQmlParserStatus {
     Q_PROPERTY(Preset preset READ preset WRITE setPreset NOTIFY colormapChanged)
     Q_PROPERTY(QQmlListProperty<QObject> stops READ stops NOTIFY colormapChanged)
     Q_PROPERTY(bool reversed READ reversed WRITE setReversed NOTIFY colormapChanged)
-    Q_PROPERTY(qreal min READ min WRITE setMin NOTIFY colormapChanged)
-    Q_PROPERTY(qreal max READ max WRITE setMax NOTIFY colormapChanged)
+    Q_PROPERTY(qreal min READ min WRITE setMin RESET resetMin NOTIFY colormapChanged)
+    Q_PROPERTY(qreal max READ max WRITE setMax RESET resetMax NOTIFY colormapChanged)
     Q_PROPERTY(bool logScale READ logScale WRITE setLogScale NOTIFY colormapChanged)
+    Q_PROPERTY(ColormapExtremes* extremes READ extremes CONSTANT)
 
 public:
     enum class Preset {
@@ -62,14 +65,18 @@ public:
 
     qreal min() const;
     void setMin(qreal value);
+    void resetMin();
 
     qreal max() const;
     void setMax(qreal value);
+    void resetMax();
 
     Q_INVOKABLE void setRange(qreal min, qreal max);
 
     bool logScale() const;
     void setLogScale(bool on);
+
+    ColormapExtremes* extremes() const;
 
     const std::vector<GradientStopData>& resolvedStops() const;
 
@@ -104,6 +111,7 @@ private:
     qreal min_;
     qreal max_;
     bool logScale_{false};
+    ColormapExtremes* extremes_;
 };
 
 } // namespace QAccelPlot

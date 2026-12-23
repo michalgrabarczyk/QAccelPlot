@@ -80,9 +80,9 @@ flowchart TB
 
 | Type | Name |
 | ---: | :--- |
-| property QColor | [**color**](classQAccelPlot_1_1Glow.md#property-color-12)  <br>_Color of the halo. Default: an invalid color, which uses the series color._  |
-| property qreal | [**intensity**](classQAccelPlot_1_1Glow.md#property-intensity-12)  <br>_Opacity of the halo next to the shape, clamped to [0, 1]. Default: 0.5._  |
-| property qreal | [**radius**](classQAccelPlot_1_1Glow.md#property-radius-12)  <br>_Width of the halo in pixels, clamped to at least 0. Default: 8._  |
+| property QColor | [**color**](classQAccelPlot_1_1Glow.md#property-color-12)  <br>_Color of the halo. Unset by default: each series uses its own color._  |
+| property qreal | [**intensity**](classQAccelPlot_1_1Glow.md#property-intensity-12)  <br>_Opacity of the halo next to the shape, clamped to [0, 1]; NaN is ignored. Default: 0.5._  |
+| property qreal | [**radius**](classQAccelPlot_1_1Glow.md#property-radius-12)  <br>_Width of the halo in pixels, clamped to at least 0; NaN and infinity are ignored. Default: 8._  |
 
 
 ## Public Properties inherited from QAccelPlot::SeriesEffect
@@ -131,8 +131,8 @@ See [QAccelPlot::SeriesEffect](classQAccelPlot_1_1SeriesEffect.md)
 |  qreal | [**radius**](#function-radius-22) () const<br>_Returns the halo width in pixels._  |
 |  void | [**resetColor**](#function-resetcolor) () <br>_Uses the series color for the halo again._  |
 |  void | [**setColor**](#function-setcolor) (const QColor & color) <br>_Sets the halo color to_ _color_ _; an invalid color uses the series color._ |
-|  void | [**setIntensity**](#function-setintensity) (qreal intensity) <br>_Sets the halo opacity next to the shape to_ _intensity_ _, clamped to [0, 1]._ |
-|  void | [**setRadius**](#function-setradius) (qreal radius) <br>_Sets the halo width to_ _radius_ _pixels, clamped to at least 0._ |
+|  void | [**setIntensity**](#function-setintensity) (qreal intensity) <br>_Sets the halo opacity next to the shape to_ _intensity_ _, clamped to [0, 1]; NaN is ignored._ |
+|  void | [**setRadius**](#function-setradius) (qreal radius) <br>_Sets the halo width to_ _radius_ _pixels, clamped to at least 0; NaN and infinity are ignored._ |
 
 
 ## Public Functions inherited from QAccelPlot::SeriesEffect
@@ -212,6 +212,7 @@ The halo fades out over `radius` pixels outside the drawn shape. It is drawn in 
 |`PointCloud`  |The markers  |
 |`BarSeries`  |The bars  |
 |`ErrorBarSeries`  |The error bars  |
+|`CandlestickSeries`  |Each candle, in its own color unless `color` is set  |
 
 
 
@@ -233,13 +234,17 @@ The halo fades out over `radius` pixels outside the drawn shape. It is drawn in 
 
 ### property color {#property-color-12}
 
-_Color of the halo. Default: an invalid color, which uses the series color._ 
+_Color of the halo. Unset by default: each series uses its own color._ 
 ```C++
 QColor QAccelPlot::Glow::color;
 ```
 
 
 
+Reads an invalid color while unset; assign `undefined` to unset it. 
+
+
+        
 
 <hr>
 
@@ -248,7 +253,7 @@ QColor QAccelPlot::Glow::color;
 
 ### property intensity {#property-intensity-12}
 
-_Opacity of the halo next to the shape, clamped to [0, 1]. Default: 0.5._ 
+_Opacity of the halo next to the shape, clamped to [0, 1]; NaN is ignored. Default: 0.5._ 
 ```C++
 qreal QAccelPlot::Glow::intensity;
 ```
@@ -263,7 +268,7 @@ qreal QAccelPlot::Glow::intensity;
 
 ### property radius {#property-radius-12}
 
-_Width of the halo in pixels, clamped to at least 0. Default: 8._ 
+_Width of the halo in pixels, clamped to at least 0; NaN and infinity are ignored. Default: 8._ 
 ```C++
 qreal QAccelPlot::Glow::radius;
 ```
@@ -421,7 +426,7 @@ void QAccelPlot::Glow::setColor (
 
 ### function setIntensity {#function-setintensity}
 
-_Sets the halo opacity next to the shape to_ _intensity_ _, clamped to [0, 1]._
+_Sets the halo opacity next to the shape to_ _intensity_ _, clamped to [0, 1]; NaN is ignored._
 ```C++
 void QAccelPlot::Glow::setIntensity (
     qreal intensity
@@ -438,7 +443,7 @@ void QAccelPlot::Glow::setIntensity (
 
 ### function setRadius {#function-setradius}
 
-_Sets the halo width to_ _radius_ _pixels, clamped to at least 0._
+_Sets the halo width to_ _radius_ _pixels, clamped to at least 0; NaN and infinity are ignored._
 ```C++
 void QAccelPlot::Glow::setRadius (
     qreal radius

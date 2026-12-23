@@ -14,6 +14,7 @@
 //
 #pragma once
 
+#include "QAccelPlot/Range.hpp"
 #include "QAccelPlot/internal/ItemFade.hpp"
 #include "QAccelPlot/transitions/internal/OpacityTimeline.hpp"
 
@@ -32,11 +33,20 @@ enum class TransitionKind {
     Grow,  
 };
 
+struct GrowRange {
+    Range range{0.0, 0.0}; 
+    bool logScale{false};  
+};
+
+double placeGrowBaseline(double baseline, const GrowRange& growRange);
+
 struct TransitionLayout {
     int stride{2};                    
     std::vector<int> valueColumns{1}; 
     double baseline{0.0};             
     bool continuous{false};           
+    int baselineColumn{-1};
+    GrowRange growRange{}; 
 };
 
 struct TransitionStep {

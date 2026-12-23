@@ -1,0 +1,459 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classQAccelPlot_1_1AxisLimits" kind="class" language="C++" prot="public">
+    <compoundname>QAccelPlot::AxisLimits</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">QObject</basecompoundref>
+    <includes local="no">AxisLimits.hpp</includes>
+    <sectiondef kind="property">
+      <memberdef kind="property" id="classQAccelPlot_1_1AxisLimits_1a16f1330c33d66e9f57d7e2304c31085c" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>QML_ANONYMOUSqreal</type>
+        <definition>QML_ANONYMOUSqreal QAccelPlot::AxisLimits::lowerBound</definition>
+        <argsstring></argsstring>
+        <name>lowerBound</name>
+        <qualifiedname>QAccelPlot::AxisLimits::lowerBound</qualifiedname>
+        <read>lowerBound</read>
+        <write>setLowerBound</write>
+        <briefdescription>
+<para>Smallest value the viewport range may show. Default: unset. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Reads NaN while unset; assign <computeroutput>undefined</computeroutput> to unset it. Infinite values are rejected. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisLimits.hpp" line="43" column="5" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisLimits.hpp" bodystart="43" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="classQAccelPlot_1_1AxisLimits_1af09f86b51b3017eeb031358d3f4c384e" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>qreal</type>
+        <definition>qreal QAccelPlot::AxisLimits::upperBound</definition>
+        <argsstring></argsstring>
+        <name>upperBound</name>
+        <qualifiedname>QAccelPlot::AxisLimits::upperBound</qualifiedname>
+        <read>upperBound</read>
+        <write>setUpperBound</write>
+        <briefdescription>
+<para>Largest value the viewport range may show. Default: unset. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Reads NaN while unset; assign <computeroutput>undefined</computeroutput> to unset it. Infinite values are rejected. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisLimits.hpp" line="47" column="5" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisLimits.hpp" bodystart="47" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="classQAccelPlot_1_1AxisLimits_1a8778214979635b7c066adeb20b778416" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>qreal</type>
+        <definition>qreal QAccelPlot::AxisLimits::minSpan</definition>
+        <argsstring></argsstring>
+        <name>minSpan</name>
+        <qualifiedname>QAccelPlot::AxisLimits::minSpan</qualifiedname>
+        <read>minSpan</read>
+        <write>setMinSpan</write>
+        <briefdescription>
+<para>Smallest span the viewport range may zoom in to, in data units. Default: unset. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Reads NaN while unset; assign <computeroutput>undefined</computeroutput> to unset it. <computeroutput>0</computeroutput> has no effect. Negative and infinite values are rejected. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisLimits.hpp" line="52" column="5" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisLimits.hpp" bodystart="52" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classQAccelPlot_1_1AxisLimits_1ac18bc20c835b18a3a4ff7cfeef9e035b" prot="private" static="no" mutable="no">
+        <type>qreal</type>
+        <definition>qreal QAccelPlot::AxisLimits::lowerBound_</definition>
+        <argsstring></argsstring>
+        <name>lowerBound_</name>
+        <qualifiedname>QAccelPlot::AxisLimits::lowerBound_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisLimits.hpp" line="98" column="11" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisLimits.hpp" bodystart="98" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1AxisLimits_1a44cefff1a082e1764149947305d5c70e" prot="private" static="no" mutable="no">
+        <type>qreal</type>
+        <definition>qreal QAccelPlot::AxisLimits::upperBound_</definition>
+        <argsstring></argsstring>
+        <name>upperBound_</name>
+        <qualifiedname>QAccelPlot::AxisLimits::upperBound_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisLimits.hpp" line="99" column="11" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisLimits.hpp" bodystart="99" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1AxisLimits_1a2b4995627e573b9488d3e6c595a7c65c" prot="private" static="no" mutable="no">
+        <type>qreal</type>
+        <definition>qreal QAccelPlot::AxisLimits::minSpan_</definition>
+        <argsstring></argsstring>
+        <name>minSpan_</name>
+        <qualifiedname>QAccelPlot::AxisLimits::minSpan_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisLimits.hpp" line="100" column="11" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisLimits.hpp" bodystart="100" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classQAccelPlot_1_1AxisLimits_1a1d81dbf2eb0da7aae63683769aa87d98" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>QAccelPlot::AxisLimits::AxisLimits</definition>
+        <argsstring>(QObject *parent=nullptr)</argsstring>
+        <name>AxisLimits</name>
+        <qualifiedname>QAccelPlot::AxisLimits::AxisLimits</qualifiedname>
+        <param>
+          <type>QObject *</type>
+          <declname>parent</declname>
+          <defval>nullptr</defval>
+        </param>
+        <briefdescription>
+<para>Constructs unset limits owned by <emphasis>parent</emphasis>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisLimits.hpp" line="56" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1AxisLimits_1aaf4aeb48c1c14993d4a8645e1cbcd5e6" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>qreal</type>
+        <definition>qreal QAccelPlot::AxisLimits::lowerBound</definition>
+        <argsstring>() const</argsstring>
+        <name>lowerBound</name>
+        <qualifiedname>QAccelPlot::AxisLimits::lowerBound</qualifiedname>
+        <briefdescription>
+<para>Returns the lower bound, or NaN while it is unset. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisLimits.hpp" line="59" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1AxisLimits_1af32305379211049c840d78a9d2c2b435" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::AxisLimits::setLowerBound</definition>
+        <argsstring>(qreal bound)</argsstring>
+        <name>setLowerBound</name>
+        <qualifiedname>QAccelPlot::AxisLimits::setLowerBound</qualifiedname>
+        <param>
+          <type>qreal</type>
+          <declname>bound</declname>
+        </param>
+        <briefdescription>
+<para>Sets the lower bound to <emphasis>bound</emphasis>; NaN unsets it and an infinite value is rejected with a warning. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisLimits.hpp" line="61" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1AxisLimits_1ac9f3429cab2269e8a6b6a7d471420cf8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::AxisLimits::resetLowerBound</definition>
+        <argsstring>()</argsstring>
+        <name>resetLowerBound</name>
+        <qualifiedname>QAccelPlot::AxisLimits::resetLowerBound</qualifiedname>
+        <briefdescription>
+<para>Unsets the lower bound. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisLimits.hpp" line="63" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1AxisLimits_1ab451d3074badc6c2298d4e93a1a30915" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>qreal</type>
+        <definition>qreal QAccelPlot::AxisLimits::upperBound</definition>
+        <argsstring>() const</argsstring>
+        <name>upperBound</name>
+        <qualifiedname>QAccelPlot::AxisLimits::upperBound</qualifiedname>
+        <briefdescription>
+<para>Returns the upper bound, or NaN while it is unset. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisLimits.hpp" line="66" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1AxisLimits_1ad9bc139f7dd68b25335bc6632eea210f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::AxisLimits::setUpperBound</definition>
+        <argsstring>(qreal bound)</argsstring>
+        <name>setUpperBound</name>
+        <qualifiedname>QAccelPlot::AxisLimits::setUpperBound</qualifiedname>
+        <param>
+          <type>qreal</type>
+          <declname>bound</declname>
+        </param>
+        <briefdescription>
+<para>Sets the upper bound to <emphasis>bound</emphasis>; NaN unsets it and an infinite value is rejected with a warning. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisLimits.hpp" line="68" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1AxisLimits_1aa22d50ea473c0f5b9562b84176e2a3f3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::AxisLimits::resetUpperBound</definition>
+        <argsstring>()</argsstring>
+        <name>resetUpperBound</name>
+        <qualifiedname>QAccelPlot::AxisLimits::resetUpperBound</qualifiedname>
+        <briefdescription>
+<para>Unsets the upper bound. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisLimits.hpp" line="70" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1AxisLimits_1a40669d0b3cc07fb80f10334db79e6e4a" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>qreal</type>
+        <definition>qreal QAccelPlot::AxisLimits::minSpan</definition>
+        <argsstring>() const</argsstring>
+        <name>minSpan</name>
+        <qualifiedname>QAccelPlot::AxisLimits::minSpan</qualifiedname>
+        <briefdescription>
+<para>Returns the smallest span, or NaN while it is unset. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisLimits.hpp" line="73" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1AxisLimits_1aea5967305cced68343b1be6d91dc72e6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::AxisLimits::setMinSpan</definition>
+        <argsstring>(qreal span)</argsstring>
+        <name>setMinSpan</name>
+        <qualifiedname>QAccelPlot::AxisLimits::setMinSpan</qualifiedname>
+        <param>
+          <type>qreal</type>
+          <declname>span</declname>
+        </param>
+        <briefdescription>
+<para>Sets the smallest span to <emphasis>span</emphasis>; NaN unsets it and a negative or infinite value is rejected with a warning. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisLimits.hpp" line="75" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1AxisLimits_1a011e1678864357f36862d642c6f28148" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::AxisLimits::resetMinSpan</definition>
+        <argsstring>()</argsstring>
+        <name>resetMinSpan</name>
+        <qualifiedname>QAccelPlot::AxisLimits::resetMinSpan</qualifiedname>
+        <briefdescription>
+<para>Unsets the smallest span. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisLimits.hpp" line="77" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1AxisLimits_1a1e284014faccf3359e9153dd91a7f8cd" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool QAccelPlot::AxisLimits::isInverted</definition>
+        <argsstring>() const</argsstring>
+        <name>isInverted</name>
+        <qualifiedname>QAccelPlot::AxisLimits::isInverted</qualifiedname>
+        <briefdescription>
+<para>Returns whether both bounds are set and <computeroutput>lowerBound</computeroutput> is above <computeroutput>upperBound</computeroutput>, which makes both ineffective. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisLimits.hpp" line="80" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1AxisLimits_1ad4ccc3dbcc14d914562b0ffbec8c16cf" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool QAccelPlot::AxisLimits::isRestrictive</definition>
+        <argsstring>() const</argsstring>
+        <name>isRestrictive</name>
+        <qualifiedname>QAccelPlot::AxisLimits::isRestrictive</qualifiedname>
+        <briefdescription>
+<para>Returns whether a bound is set or <computeroutput>minSpan</computeroutput> is positive, so that the limits may change a viewport range. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisLimits.hpp" line="82" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="signal">
+      <memberdef kind="signal" id="classQAccelPlot_1_1AxisLimits_1a76a31f114dedcb48a15dac4f50f8a26e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::AxisLimits::lowerBoundChanged</definition>
+        <argsstring>()</argsstring>
+        <name>lowerBoundChanged</name>
+        <qualifiedname>QAccelPlot::AxisLimits::lowerBoundChanged</qualifiedname>
+        <briefdescription>
+<para>Emitted when the lowerBound property changes. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisLimits.hpp" line="86" column="10"/>
+      </memberdef>
+      <memberdef kind="signal" id="classQAccelPlot_1_1AxisLimits_1a82c51f550af6db2e5071476fcfbf9a4f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::AxisLimits::upperBoundChanged</definition>
+        <argsstring>()</argsstring>
+        <name>upperBoundChanged</name>
+        <qualifiedname>QAccelPlot::AxisLimits::upperBoundChanged</qualifiedname>
+        <briefdescription>
+<para>Emitted when the upperBound property changes. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisLimits.hpp" line="88" column="10"/>
+      </memberdef>
+      <memberdef kind="signal" id="classQAccelPlot_1_1AxisLimits_1a763cffb586ff75be4f14987ae71b4419" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::AxisLimits::minSpanChanged</definition>
+        <argsstring>()</argsstring>
+        <name>minSpanChanged</name>
+        <qualifiedname>QAccelPlot::AxisLimits::minSpanChanged</qualifiedname>
+        <briefdescription>
+<para>Emitted when the minSpan property changes. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisLimits.hpp" line="90" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classQAccelPlot_1_1AxisLimits_1ae1bcd9c196fd3558e611aadd598cf878" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool QAccelPlot::AxisLimits::setBound</definition>
+        <argsstring>(qreal &amp;bound, qreal value, const char *name)</argsstring>
+        <name>setBound</name>
+        <qualifiedname>QAccelPlot::AxisLimits::setBound</qualifiedname>
+        <param>
+          <type>qreal &amp;</type>
+          <declname>bound</declname>
+        </param>
+        <param>
+          <type>qreal</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>const char *</type>
+          <declname>name</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisLimits.hpp" line="94" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1AxisLimits_1a0932f29671d39c4f94295bb2a9da953c" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::AxisLimits::warnIfInverted</definition>
+        <argsstring>(bool wasInverted) const</argsstring>
+        <name>warnIfInverted</name>
+        <qualifiedname>QAccelPlot::AxisLimits::warnIfInverted</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>wasInverted</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisLimits.hpp" line="96" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para><ref refid="structQAccelPlot_1_1Range" kindref="compound">Range</ref> an axis&apos; viewport range must stay inside, grouped as the <ref refid="classQAccelPlot_1_1Axis" kindref="compound">Axis</ref> <computeroutput>limits</computeroutput> property, e.g. <computeroutput>limits.lowerBound: 0</computeroutput>. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Each bound is optional; an unset bound doesn&apos;t limit its end. Every change of the viewport range is kept inside the limits: panning stops at a bound keeping the span, and zooming out stops when the viewport range spans the limits. A viewport range whose span fits within the limits keeps its span and is shifted inside them; one whose span exceeds the limits becomes the limits. A viewport range set from code is kept inside the limits once control returns to the event loop, so the order of the assignments doesn&apos;t matter, and again whenever a bound changes.</para>
+<para>Bounds limit values whatever the axis direction: a reversed viewport range keeps its direction. Equal bounds pin the viewport range to the range <computeroutput><ref refid="classQAccelPlot_1_1Axis_1a1a4057e12caae2776590a0ce4bc38a84" kindref="member">Axis::rescaleToData()</ref></computeroutput> shows for that value. A <computeroutput>lowerBound</computeroutput> above <computeroutput>upperBound</computeroutput> makes both ineffective, with a warning. While the axis uses a log scale, a bound at or below zero is ignored. To follow the data, bind a bound to a series&apos; grid edges or to the axis&apos; <computeroutput>dataMin</computeroutput> and <computeroutput>dataMax</computeroutput>; the latter scans the series&apos; records on each data update unless their data ranges are passed with the data. With an aspect lock (<computeroutput><ref refid="classQAccelPlot_1_1Axis_1a9870212f491e608639d2afa6e2ea8ee0" kindref="member">Axis::aspectAxis</ref></computeroutput>), the limits win and the lock keeps its ratio: zooming out stops when the first axis in the locked group spans its limits.</para>
+<para><computeroutput>minSpan</computeroutput> stops zooming in: a viewport range narrower than it is widened to it around the value under the cursor on a wheel zoom and around its center otherwise, then shifted inside the bounds. It is measured in data units on a log scale too, where the range widens in <computeroutput>log10</computeroutput> space. The bounds win: when <computeroutput>minSpan</computeroutput> exceeds the span between them, or equal bounds pin the viewport range, the viewport range becomes the limits. With an aspect lock, zooming in stops when the first axis in the locked group reaches its <computeroutput>minSpan</computeroutput>, unless that would cross the bounds of another axis in the group.</para>
+<para><simplesect kind="see"><para><ref refid="classQAccelPlot_1_1Axis" kindref="compound">Axis</ref> </para>
+</simplesect>
+</para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>QAccelPlot::AxisLimits</label>
+        <link refid="classQAccelPlot_1_1AxisLimits"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>QObject</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>QAccelPlot::AxisLimits</label>
+        <link refid="classQAccelPlot_1_1AxisLimits"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>QObject</label>
+      </node>
+    </collaborationgraph>
+    <location file="QAccelPlot/src/QAccelPlot/axis/AxisLimits.hpp" line="37" column="1" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisLimits.hpp" bodystart="37" bodyend="101"/>
+    <listofallmembers>
+      <member refid="classQAccelPlot_1_1AxisLimits_1a1d81dbf2eb0da7aae63683769aa87d98" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisLimits</scope><name>AxisLimits</name></member>
+      <member refid="classQAccelPlot_1_1AxisLimits_1a1e284014faccf3359e9153dd91a7f8cd" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisLimits</scope><name>isInverted</name></member>
+      <member refid="classQAccelPlot_1_1AxisLimits_1ad4ccc3dbcc14d914562b0ffbec8c16cf" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisLimits</scope><name>isRestrictive</name></member>
+      <member refid="classQAccelPlot_1_1AxisLimits_1a16f1330c33d66e9f57d7e2304c31085c" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisLimits</scope><name>lowerBound</name></member>
+      <member refid="classQAccelPlot_1_1AxisLimits_1aaf4aeb48c1c14993d4a8645e1cbcd5e6" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisLimits</scope><name>lowerBound</name></member>
+      <member refid="classQAccelPlot_1_1AxisLimits_1ac18bc20c835b18a3a4ff7cfeef9e035b" prot="private" virt="non-virtual"><scope>QAccelPlot::AxisLimits</scope><name>lowerBound_</name></member>
+      <member refid="classQAccelPlot_1_1AxisLimits_1a76a31f114dedcb48a15dac4f50f8a26e" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisLimits</scope><name>lowerBoundChanged</name></member>
+      <member refid="classQAccelPlot_1_1AxisLimits_1a8778214979635b7c066adeb20b778416" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisLimits</scope><name>minSpan</name></member>
+      <member refid="classQAccelPlot_1_1AxisLimits_1a40669d0b3cc07fb80f10334db79e6e4a" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisLimits</scope><name>minSpan</name></member>
+      <member refid="classQAccelPlot_1_1AxisLimits_1a2b4995627e573b9488d3e6c595a7c65c" prot="private" virt="non-virtual"><scope>QAccelPlot::AxisLimits</scope><name>minSpan_</name></member>
+      <member refid="classQAccelPlot_1_1AxisLimits_1a763cffb586ff75be4f14987ae71b4419" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisLimits</scope><name>minSpanChanged</name></member>
+      <member refid="classQAccelPlot_1_1AxisLimits_1ac9f3429cab2269e8a6b6a7d471420cf8" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisLimits</scope><name>resetLowerBound</name></member>
+      <member refid="classQAccelPlot_1_1AxisLimits_1a011e1678864357f36862d642c6f28148" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisLimits</scope><name>resetMinSpan</name></member>
+      <member refid="classQAccelPlot_1_1AxisLimits_1aa22d50ea473c0f5b9562b84176e2a3f3" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisLimits</scope><name>resetUpperBound</name></member>
+      <member refid="classQAccelPlot_1_1AxisLimits_1ae1bcd9c196fd3558e611aadd598cf878" prot="private" virt="non-virtual"><scope>QAccelPlot::AxisLimits</scope><name>setBound</name></member>
+      <member refid="classQAccelPlot_1_1AxisLimits_1af32305379211049c840d78a9d2c2b435" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisLimits</scope><name>setLowerBound</name></member>
+      <member refid="classQAccelPlot_1_1AxisLimits_1aea5967305cced68343b1be6d91dc72e6" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisLimits</scope><name>setMinSpan</name></member>
+      <member refid="classQAccelPlot_1_1AxisLimits_1ad9bc139f7dd68b25335bc6632eea210f" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisLimits</scope><name>setUpperBound</name></member>
+      <member refid="classQAccelPlot_1_1AxisLimits_1af09f86b51b3017eeb031358d3f4c384e" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisLimits</scope><name>upperBound</name></member>
+      <member refid="classQAccelPlot_1_1AxisLimits_1ab451d3074badc6c2298d4e93a1a30915" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisLimits</scope><name>upperBound</name></member>
+      <member refid="classQAccelPlot_1_1AxisLimits_1a44cefff1a082e1764149947305d5c70e" prot="private" virt="non-virtual"><scope>QAccelPlot::AxisLimits</scope><name>upperBound_</name></member>
+      <member refid="classQAccelPlot_1_1AxisLimits_1a82c51f550af6db2e5071476fcfbf9a4f" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisLimits</scope><name>upperBoundChanged</name></member>
+      <member refid="classQAccelPlot_1_1AxisLimits_1a0932f29671d39c4f94295bb2a9da953c" prot="private" virt="non-virtual"><scope>QAccelPlot::AxisLimits</scope><name>warnIfInverted</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

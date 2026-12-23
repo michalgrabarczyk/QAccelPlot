@@ -14,7 +14,7 @@
 //
 #pragma once
 
-#include <QColor>
+#include "QAccelPlot/materials/internal/CategoryColorTexture.hpp"
 
 #include <functional>
 #include <vector>
@@ -23,14 +23,16 @@ class QSGGeometry;
 
 namespace QAccelPlot::Internal {
 
+class CategoryTable;
+
 class RectVertexCache final {
 public:
-    using ColorFunction = std::function<QColor(int index)>;
+    using SlotFunction = std::function<int(int index)>;
 
     static constexpr int kVerticesPerRect{6};
     static constexpr int kBytesPerRect{72};
 
-    void rebuild(int rectCount, const ColorFunction& colorAt);
+    void rebuild(int rectCount, const SlotFunction& slotAt);
 
     void invalidate() noexcept;
 
@@ -44,12 +46,14 @@ private:
     struct Vertex {
         float id;
         float corner;
-        unsigned char r, g, b, a;
+        float slot;
     };
 
     std::vector<Vertex> vertices_;
     bool valid_{false};
 };
+
+std::vector<CategoryColorTexture::SlotColors> categorySlotColors(const CategoryTable& table, const QColor& seriesFill, const QColor& seriesBorder);
 
 } // namespace QAccelPlot::Internal
 ```

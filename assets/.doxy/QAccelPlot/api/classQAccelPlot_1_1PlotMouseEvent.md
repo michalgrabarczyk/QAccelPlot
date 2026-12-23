@@ -123,7 +123,7 @@ flowchart TB
 ## Detailed Description
 
 
-An instance of this class is passed to each mouse signal. Mirrors the Qt `QEvent` API: call `accept()` in a handler to consume the event and suppress the plot's built-in handling (dragging, double-click rescaling, etc.).
+An instance of this class is passed to each `PlotView` mouse signal and to `Axis::doubleClicked()`. Mirrors the Qt `QEvent` API: call `accept()` in a handler to consume the event and suppress the built-in handling (dragging, double-click rescaling, etc.).
 
 
 

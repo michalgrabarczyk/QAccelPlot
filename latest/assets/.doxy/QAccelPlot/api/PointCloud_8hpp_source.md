@@ -42,6 +42,7 @@ class PointCloud : public ColormappedSeries {
     Q_PROPERTY(QColor color READ color WRITE setColor NOTIFY colorChanged)
     Q_PROPERTY(SeriesMarker* marker READ marker CONSTANT)
     Q_PROPERTY(qreal antialiasingFeather READ antialiasingFeather WRITE setAntialiasingFeather NOTIFY antialiasingFeatherChanged)
+    Q_PROPERTY(QColor hoverColor READ hoverColor WRITE setHoverColor RESET resetHoverColor NOTIFY hoverColorChanged)
     Q_PROPERTY(qreal hoverRadius READ hoverRadius WRITE setHoverRadius NOTIFY hoverRadiusChanged)
     Q_PROPERTY(EnterExitTransition* enterTransition READ enterTransition WRITE setEnterTransition NOTIFY enterTransitionChanged)
     Q_PROPERTY(DataTransition* updateTransition READ updateTransition WRITE setUpdateTransition NOTIFY updateTransitionChanged)
@@ -60,6 +61,10 @@ public:
     qreal antialiasingFeather() const;
     void setAntialiasingFeather(qreal feather);
 
+    QColor hoverColor() const;
+    void setHoverColor(const QColor& color);
+    void resetHoverColor();
+
     qreal hoverRadius() const;
     void setHoverRadius(qreal radius);
 
@@ -77,22 +82,24 @@ public:
     Q_INVOKABLE QPointF pointAt(int index) const;
     Q_INVOKABLE qreal valueAt(int index) const;
 
-    void setData(std::vector<double>&& xyInterleaved, std::vector<float>&& values, int pointCount);
+    void setData(std::vector<double>&& xyInterleaved, std::vector<double>&& values, int pointCount);
     void setDataF(std::vector<float>&& xyInterleaved, std::vector<float>&& values, int pointCount);
     using PlotSeries::postData;
+    using PlotSeries::postDataF;
     using PlotSeries::setData;
     using PlotSeries::setDataF;
-    void postData(std::vector<double>&& xyInterleaved, std::vector<float>&& values, int pointCount);
-    void postData(std::vector<float>&& xyInterleaved, std::vector<float>&& values, int pointCount);
+    void postData(std::vector<double>&& xyInterleaved, std::vector<double>&& values, int pointCount);
+    void postDataF(std::vector<float>&& xyInterleaved, std::vector<float>&& values, int pointCount);
     Q_INVOKABLE void clearData() override;
     std::optional<LegendEntry> legendEntry() const override;
 
-    int pointIndexAt(const QPointF& position) const;
+    Q_INVOKABLE int pointIndexAt(const QPointF& position) const;
     bool contains(const QPointF& point) const override;
 
 signals:
     void colorChanged();
     void antialiasingFeatherChanged();
+    void hoverColorChanged();
     void hoverRadiusChanged();
     void enterTransitionChanged();
     void updateTransitionChanged();
@@ -110,8 +117,8 @@ protected:
     void applyDataPoints(DataPointInput&& input) override;
     bool supportsEffect(const SeriesEffect& effect) const override;
     void onAxisScaleChanged() override;
-    void onDataPointsChanged(DataChange change, int previousCount) override;
-    std::optional<ValueSpan> scanValueRange() const override;
+    void onDataPointsChanged(const DataUpdate& dataUpdate) override;
+    void collectColorValues(ColorValueRange& range) const override;
 
 private:
     struct Points {
@@ -122,9 +129,9 @@ private:
 
     bool hasValues() const;
     bool validateValues(std::size_t valueCount, int pointCount) const;
+    template <typename Replace> void replaceDataPoints(int pointCount, Replace&& replace);
     void applyData(std::vector<float>&& xyInterleaved, std::vector<float>&& values, int pointCount);
-    void applyFloatData(std::vector<float>&& xyInterleaved, std::vector<float>&& values, int pointCount);
-    void applyDoubleData(std::vector<double>&& xyInterleaved, std::vector<float>&& values, int pointCount);
+    void applyDoubleData(std::vector<double>&& xyInterleaved, std::vector<double>&& values, int pointCount);
     void finishValueChange(int previousCount);
     void setHoveredIndex(int index);
     int hoverPointCount() const;
@@ -142,7 +149,7 @@ private:
     };
 
     int nearestPoint(const HoverQuery& query) const;
-    void animateValues(std::vector<float>&& values);
+    void animateValues(std::vector<double>&& values);
     std::vector<double> interleavedData() const;
     Points drawnPoints() const;
     void startTransition(Points&& drawn);
@@ -154,7 +161,8 @@ private:
     QColor color_{ColorPalette::dark().seriesPrimary};
     SeriesMarker* marker_{new SeriesMarker{MarkerShape::Circle, 3.0, SeriesMarker::NoneShape::Rejected, this}};
     qreal antialiasingFeather_{1.0};
-    qreal hoverRadius_{6.0};
+    QColor hoverColor_;
+    qreal hoverRadius_;
     int hoveredIndex_{-1};
     std::unique_ptr<TransitionRunner> transition_;
     // The previous transition frame, reused for the next one.

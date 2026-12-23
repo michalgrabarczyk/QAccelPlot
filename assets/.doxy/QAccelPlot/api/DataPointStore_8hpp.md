@@ -17,6 +17,10 @@
 
 
 
+* `#include "QAccelPlot/Range.hpp"`
+* `#include "QAccelPlot/internal/NumberView.hpp"`
+* `#include "QAccelPlot/series/internal/BlockRanges.hpp"`
+* `#include "QAccelPlot/series/internal/SlidingBuffer.hpp"`
 * `#include <QtGlobal>`
 * `#include <cstdint>`
 * `#include <optional>`
@@ -48,13 +52,9 @@
 | Type | Name |
 | ---: | :--- |
 | class | [**DataPointStore**](classQAccelPlot_1_1DataPointStore.md) <br>_Holds the data points of one series and derives everything that depends only on them._  |
-| struct | [**AttributeView**](structQAccelPlot_1_1DataPointStore_1_1AttributeView.md) <br>_Read-only view over the float attributes of the stored data points._  |
 | struct | [**DimensionState**](structQAccelPlot_1_1DataPointStore_1_1DimensionState.md) <br>_Scale and viewport of one dimension, as its axis currently shows it._  |
-| struct | [**Extent**](structQAccelPlot_1_1DataPointStore_1_1Extent.md) <br>_Smallest and largest valid coordinate in one dimension._  |
-| struct | [**Extents**](structQAccelPlot_1_1DataPointStore_1_1Extents.md) <br>[_**Extents**_](structQAccelPlot_1_1DataPointStore_1_1Extents.md) _in both dimensions; a dimension without a valid coordinate has none._ |
 | struct | [**Layout**](structQAccelPlot_1_1DataPointStore_1_1Layout.md) <br>_Shape of a data point._  |
-| struct | [**View**](structQAccelPlot_1_1DataPointStore_1_1View.md) <br>_Read-only view over interleaved data points in float or double precision._  |
-| struct | [**Viewport**](structQAccelPlot_1_1DataPointStore_1_1Viewport.md) <br>_Visible range of one dimension._  |
+| struct | [**View**](structQAccelPlot_1_1DataPointStore_1_1View.md) <br>_Read-only view over interleaved data points stored as doubles or as floats._  |
 
 
 

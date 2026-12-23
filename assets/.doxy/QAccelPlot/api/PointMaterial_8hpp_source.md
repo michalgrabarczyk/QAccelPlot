@@ -26,6 +26,8 @@ public:
     QSGMaterialType* type() const override;
     QSGMaterialShader* createShader(QSGRendererInterface::RenderMode) const override;
 
+    int pointCount{0}; 
+    int ringStart{0};
     float markerSize{4.0f};          
     float antialiasingEnabled{1.0f}; 
     float antialiasingFeather{1.0f}; 

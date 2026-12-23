@@ -6,14 +6,14 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Produce QAccelPlot data on a background thread and safely hand off buffers to the UI thread using postData and one-batch patterns.">
+        <meta name="description" content="Produce QAccelPlot data on a background thread and safely hand off buffers to the UI thread using postDataF, postAppendData, and one-batch patterns.">
       
       
       
         <link rel="canonical" href="https://michalgrabarczyk.github.io/QAccelPlot/cookbook/background-data/">
       
       
-        <link rel="prev" href="../error-bars/">
+        <link rel="prev" href="../candlesticks/">
       
       
         <link rel="next" href="../export/">
@@ -27,7 +27,7 @@
     
     
       
-        <title>Background data production - QAccelPlot v0.6.0 Documentation</title>
+        <title>Background data production - QAccelPlot v0.7.0 Documentation</title>
       
     
     
@@ -64,7 +64,7 @@
     
     
 
-<meta property="og:description" content="Produce QAccelPlot data on a background thread and safely hand off buffers to the UI thread using postData and one-batch patterns.">
+<meta property="og:description" content="Produce QAccelPlot data on a background thread and safely hand off buffers to the UI thread using postDataF, postAppendData, and one-batch patterns.">
 
 <script type="application/ld+json">
 {
@@ -81,7 +81,7 @@
     "@type": "Person",
     "name": "Michal Grabarczyk"
   },
-  "softwareVersion": "0.6.0",
+  "softwareVersion": "0.7.0",
   "operatingSystem": "Cross-platform (Windows, Linux, macOS)",
   "applicationCategory": "DeveloperApplication",
   "keywords": ["plotting", "Qt Quick", "QML", "Scene Graph", "GPU", "real-time", "data visualization", "C++"]
@@ -133,7 +133,7 @@
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="../.." title="QAccelPlot v0.6.0 Documentation" class="md-header__button md-logo" aria-label="QAccelPlot v0.6.0 Documentation" data-md-component="logo">
+    <a href="../.." title="QAccelPlot v0.7.0 Documentation" class="md-header__button md-logo" aria-label="QAccelPlot v0.7.0 Documentation" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -147,7 +147,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            QAccelPlot v0.6.0 Documentation
+            QAccelPlot v0.7.0 Documentation
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -271,13 +271,13 @@
 
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="QAccelPlot v0.6.0 Documentation" class="md-nav__button md-logo" aria-label="QAccelPlot v0.6.0 Documentation" data-md-component="logo">
+    <a href="../.." title="QAccelPlot v0.7.0 Documentation" class="md-nav__button md-logo" aria-label="QAccelPlot v0.7.0 Documentation" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    QAccelPlot v0.6.0 Documentation
+    QAccelPlot v0.7.0 Documentation
   </label>
   
     <div class="md-nav__source">
@@ -415,6 +415,12 @@
       
         
           
+        
+      
+        
+      
+        
+      
         
       
         
@@ -632,6 +638,62 @@
     
   
     Multiple axes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../aspect-ratio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aspect ratio lock
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../axis-limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Axis limits
   
 
     
@@ -929,6 +991,34 @@
                 
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../candlesticks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Candlesticks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -996,6 +1086,17 @@
     <span class="md-ellipsis">
       
         Simplest handoff
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#append-from-a-worker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Append from a worker
       
     </span>
   </a>
@@ -1471,6 +1572,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#append-from-a-worker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Append from a worker
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#one-batch-handoff" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1507,27 +1619,33 @@ SPDX-License-Identifier: MIT
 <p>Produce large or expensive buffers off the UI thread and hand over only
 completed buffers.</p>
 <h2 id="simplest-handoff">Simplest handoff<a class="headerlink" href="#simplest-handoff" title="Permanent link">&para;</a></h2>
-<p><a href="../../api/classQAccelPlot_1_1LineCurve/#function-postdata-22"><code>LineCurve::postData()</code></a> can be called from any thread. It moves
+<p><a href="../../api/classQAccelPlot_1_1LineCurve/#function-postdataf"><code>LineCurve::postDataF()</code></a> can be called from any thread. It moves
 the buffer into a queued call that runs <a href="../../api/classQAccelPlot_1_1LineCurve/#function-setdataf-26"><code>setDataF()</code></a> on the
 curve's thread:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">Producer::publish</span><span class="p">(</span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">LineCurve</span><span class="o">*</span><span class="w"> </span><span class="n">curve</span><span class="p">)</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="p">{</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="n">points</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">buildInterleavedPoints</span><span class="p">();</span>
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">(</span><span class="n">points</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="n">curve</span><span class="o">-&gt;</span><span class="n">postData</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">points</span><span class="p">),</span><span class="w"> </span><span class="n">count</span><span class="p">);</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="n">curve</span><span class="o">-&gt;</span><span class="n">postDataF</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">points</span><span class="p">),</span><span class="w"> </span><span class="n">count</span><span class="p">);</span>
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="p">}</span>
 </code></pre></div>
+<p>For a double buffer, <a href="../../api/classQAccelPlot_1_1LineCurve/#function-postdata"><code>postData()</code></a> runs <code>setData()</code> instead.</p>
+<h2 id="append-from-a-worker">Append from a worker<a class="headerlink" href="#append-from-a-worker" title="Permanent link">&para;</a></h2>
+<p>When the worker produces only new data points,
+<a href="../../api/classQAccelPlot_1_1LineCurve/#function-postappenddataf"><code>postAppendDataF()</code></a> or <a href="../../api/classQAccelPlot_1_1LineCurve/#function-postappenddata"><code>postAppendData()</code></a>
+adds a batch to the curve instead of replacing its data; see
+<a href="../realtime/#append-new-data-points">Real-time scrolling data</a>.</p>
 <h2 id="one-batch-handoff">One-batch handoff<a class="headerlink" href="#one-batch-handoff" title="Permanent link">&para;</a></h2>
-<p>For high-rate updates, keep one pending batch. The worker prepares the next
-batch and waits until the UI thread has consumed the previous one. Once per
-frame, the UI thread moves the pending batch into the curve. This bounds memory
-and skips frames that could never be displayed.</p>
+<p>For high-rate updates that replace all data, keep one pending batch. The worker
+prepares the next batch and waits until the UI thread has consumed the previous
+one. Once per frame, the UI thread moves the pending batch into the curve. This
+bounds memory and skips frames that could never be displayed.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">DataBatch</span><span class="w"> </span><span class="n">batch</span><span class="p">;</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">worker</span><span class="p">.</span><span class="n">tryConsume</span><span class="p">(</span><span class="n">batch</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="n">curve</span><span class="o">-&gt;</span><span class="n">setDataF</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">batch</span><span class="p">.</span><span class="n">points</span><span class="p">),</span><span class="w"> </span><span class="n">batch</span><span class="p">.</span><span class="n">pointCount</span><span class="p">);</span>
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="p">}</span>
 </code></pre></div>
-<p>If the worker already knows the extents, add them to the batch and pass them
+<p>If the worker already knows the data ranges, add them to the batch and pass them
 as <code>DataBounds</code> to skip the
 <a href="../../performance/#data-ranges-are-computed-on-demand">range scan</a> on the UI
 thread.</p>
@@ -1572,7 +1690,7 @@ only after profiling the simpler handoff.</p>
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../error-bars/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Error bars">
+          <a href="../candlesticks/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Candlesticks">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -1582,7 +1700,7 @@ only after profiling the simpler handoff.</p>
                 Previous
               </span>
               <div class="md-ellipsis">
-                Error bars
+                Candlesticks
               </div>
             </div>
           </a>

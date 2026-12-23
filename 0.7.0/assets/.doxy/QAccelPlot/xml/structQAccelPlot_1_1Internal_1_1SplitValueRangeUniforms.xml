@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structQAccelPlot_1_1Internal_1_1SplitValueRangeUniforms" kind="struct" language="C++" prot="public">
+    <compoundname>QAccelPlot::Internal::SplitValueRangeUniforms</compoundname>
+    <includes local="no">SplitValueRangeUniforms.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1SplitValueRangeUniforms_1ad7cd24396e0d011627cfe814f5271b96" prot="public" static="no" mutable="no">
+        <type>float</type>
+        <definition>float QAccelPlot::Internal::SplitValueRangeUniforms::valueMin[2]</definition>
+        <argsstring>[2]</argsstring>
+        <name>valueMin</name>
+        <qualifiedname>QAccelPlot::Internal::SplitValueRangeUniforms::valueMin</qualifiedname>
+        <briefdescription>
+<para>Split-precision (high, low) value mapped to colormap position 0. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/materials/internal/SplitValueRangeUniforms.hpp" line="13" column="11" bodyfile="QAccelPlot/src/QAccelPlot/materials/internal/SplitValueRangeUniforms.hpp" bodystart="13" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1SplitValueRangeUniforms_1a098b092dbd8dd9493de06a0bae5a87dc" prot="public" static="no" mutable="no">
+        <type>float</type>
+        <definition>float QAccelPlot::Internal::SplitValueRangeUniforms::valueMax[2]</definition>
+        <argsstring>[2]</argsstring>
+        <name>valueMax</name>
+        <qualifiedname>QAccelPlot::Internal::SplitValueRangeUniforms::valueMax</qualifiedname>
+        <briefdescription>
+<para>Split-precision (high, low) value mapped to colormap position 1. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/materials/internal/SplitValueRangeUniforms.hpp" line="14" column="11" bodyfile="QAccelPlot/src/QAccelPlot/materials/internal/SplitValueRangeUniforms.hpp" bodystart="14" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>The std140 uniform members <computeroutput>valueMin</computeroutput> and <computeroutput>valueMax</computeroutput> that split_precision.glsl reads, at an 8-byte aligned offset. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="QAccelPlot/src/QAccelPlot/materials/internal/SplitValueRangeUniforms.hpp" line="12" column="1" bodyfile="QAccelPlot/src/QAccelPlot/materials/internal/SplitValueRangeUniforms.hpp" bodystart="12" bodyend="15"/>
+    <listofallmembers>
+      <member refid="structQAccelPlot_1_1Internal_1_1SplitValueRangeUniforms_1a098b092dbd8dd9493de06a0bae5a87dc" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::SplitValueRangeUniforms</scope><name>valueMax</name></member>
+      <member refid="structQAccelPlot_1_1Internal_1_1SplitValueRangeUniforms_1ad7cd24396e0d011627cfe814f5271b96" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::SplitValueRangeUniforms</scope><name>valueMin</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

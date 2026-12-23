@@ -17,6 +17,7 @@
 
 
 
+* `#include "QAccelPlot/Range.hpp"`
 * `#include "QAccelPlot/renderers/BandEdgeRenderer.hpp"`
 * `#include "QAccelPlot/series/BandEdges.hpp"`
 * `#include "QAccelPlot/series/PlotSeries.hpp"`

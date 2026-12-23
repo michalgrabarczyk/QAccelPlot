@@ -1,0 +1,135 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classQAccelPlot_1_1Internal_1_1BlockRanges" kind="class" language="C++" prot="public">
+    <compoundname>QAccelPlot::Internal::BlockRanges</compoundname>
+    <includes local="no">BlockRanges.hpp</includes>
+    <innerclass refid="structQAccelPlot_1_1Internal_1_1BlockRanges_1_1Ranges" prot="public">QAccelPlot::Internal::BlockRanges::Ranges</innerclass>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classQAccelPlot_1_1Internal_1_1BlockRanges_1a6b63c98b2fde0fdc280478c660a8e2f0" prot="public" static="no">
+        <type>std::function&lt; <ref refid="structQAccelPlot_1_1Internal_1_1BlockRanges_1_1Ranges" kindref="compound">Ranges</ref>(qint64 first, qint64 last)&gt;</type>
+        <definition>using QAccelPlot::Internal::BlockRanges::Scan =  std::function&lt;Ranges(qint64 first, qint64 last)&gt;</definition>
+        <argsstring></argsstring>
+        <name>Scan</name>
+        <qualifiedname>QAccelPlot::Internal::BlockRanges::Scan</qualifiedname>
+        <briefdescription>
+<para>Function that returns the ranges of data points [<emphasis>first</emphasis>, <emphasis>last</emphasis>). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/BlockRanges.hpp" line="30" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/BlockRanges.hpp" bodystart="30" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classQAccelPlot_1_1Internal_1_1BlockRanges_1a037e0e5cd8b41e77cb1e29ebe9111630" prot="private" static="no" mutable="no">
+        <type>std::deque&lt; std::optional&lt; <ref refid="structQAccelPlot_1_1Internal_1_1BlockRanges_1_1Ranges" kindref="compound">Ranges</ref> &gt; &gt;</type>
+        <definition>std::deque&lt;std::optional&lt;Ranges&gt; &gt; QAccelPlot::Internal::BlockRanges::blocks_</definition>
+        <argsstring></argsstring>
+        <name>blocks_</name>
+        <qualifiedname>QAccelPlot::Internal::BlockRanges::blocks_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/BlockRanges.hpp" line="43" column="16" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/BlockRanges.hpp" bodystart="43" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1Internal_1_1BlockRanges_1a2f62f5dc119cdb1eed52a5676bde58c9" prot="private" static="no" mutable="no">
+        <type>qint64</type>
+        <definition>qint64 QAccelPlot::Internal::BlockRanges::firstBlock_</definition>
+        <argsstring></argsstring>
+        <name>firstBlock_</name>
+        <qualifiedname>QAccelPlot::Internal::BlockRanges::firstBlock_</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/BlockRanges.hpp" line="44" column="12" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/BlockRanges.hpp" bodystart="44" bodyend="44"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1BlockRanges_1a73aea12ec56e4d7f85001e4be95842cc" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structQAccelPlot_1_1Internal_1_1BlockRanges_1_1Ranges" kindref="compound">Ranges</ref></type>
+        <definition>Ranges QAccelPlot::Internal::BlockRanges::ranges</definition>
+        <argsstring>(qint64 first, qint64 last, const Scan &amp;scan)</argsstring>
+        <name>ranges</name>
+        <qualifiedname>QAccelPlot::Internal::BlockRanges::ranges</qualifiedname>
+        <param>
+          <type>qint64</type>
+          <declname>first</declname>
+        </param>
+        <param>
+          <type>qint64</type>
+          <declname>last</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classQAccelPlot_1_1Internal_1_1BlockRanges_1a6b63c98b2fde0fdc280478c660a8e2f0" kindref="member">Scan</ref> &amp;</type>
+          <declname>scan</declname>
+        </param>
+        <briefdescription>
+<para>Returns the ranges of the history [<emphasis>first</emphasis>, <emphasis>last</emphasis>), scanning with <emphasis>scan</emphasis> what no block holds yet. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Neither end moves back from one call to the next, unless <ref refid="classQAccelPlot_1_1Internal_1_1BlockRanges_1ad698a17bcaaa367feac47bc046222212" kindref="member">clear()</ref> was called between them. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/BlockRanges.hpp" line="35" column="13"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1BlockRanges_1a4a87f0d91518116683adcd5bf23bbec5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::Internal::BlockRanges::changed</definition>
+        <argsstring>(qint64 number)</argsstring>
+        <name>changed</name>
+        <qualifiedname>QAccelPlot::Internal::BlockRanges::changed</qualifiedname>
+        <param>
+          <type>qint64</type>
+          <declname>number</declname>
+        </param>
+        <briefdescription>
+<para>Discards the block of data point <emphasis>number</emphasis>, which changed. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/BlockRanges.hpp" line="37" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1BlockRanges_1ad698a17bcaaa367feac47bc046222212" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::Internal::BlockRanges::clear</definition>
+        <argsstring>()</argsstring>
+        <name>clear</name>
+        <qualifiedname>QAccelPlot::Internal::BlockRanges::clear</qualifiedname>
+        <briefdescription>
+<para>Discards all blocks. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/BlockRanges.hpp" line="39" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para><ref refid="structQAccelPlot_1_1Internal_1_1BlockRanges_1_1Ranges" kindref="compound">Ranges</ref> of a sliding history of data points, kept per block so that a few new or dropped data points need no full scan. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Data points are numbered from the first one ever stored, so their numbers stay the same while the oldest ones are dropped. Only the data points at both ends of the history, outside whole blocks, are scanned anew. </para>
+    </detaileddescription>
+    <location file="QAccelPlot/src/QAccelPlot/series/internal/BlockRanges.hpp" line="21" column="1" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/BlockRanges.hpp" bodystart="21" bodyend="45"/>
+    <listofallmembers>
+      <member refid="classQAccelPlot_1_1Internal_1_1BlockRanges_1a037e0e5cd8b41e77cb1e29ebe9111630" prot="private" virt="non-virtual"><scope>QAccelPlot::Internal::BlockRanges</scope><name>blocks_</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1BlockRanges_1a4a87f0d91518116683adcd5bf23bbec5" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::BlockRanges</scope><name>changed</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1BlockRanges_1ad698a17bcaaa367feac47bc046222212" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::BlockRanges</scope><name>clear</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1BlockRanges_1a2f62f5dc119cdb1eed52a5676bde58c9" prot="private" virt="non-virtual"><scope>QAccelPlot::Internal::BlockRanges</scope><name>firstBlock_</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1BlockRanges_1a73aea12ec56e4d7f85001e4be95842cc" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::BlockRanges</scope><name>ranges</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1BlockRanges_1a6b63c98b2fde0fdc280478c660a8e2f0" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::BlockRanges</scope><name>Scan</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

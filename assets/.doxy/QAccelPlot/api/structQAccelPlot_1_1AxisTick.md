@@ -45,6 +45,7 @@ _A single major tick: its data-space value and its formatted label._
 
 | Type | Name |
 | ---: | :--- |
+|  bool | [**bound**](#variable-bound)   = `{false}`<br>_Whether the tick is a bound tick, at a viewport bound, whose label is aligned inward._  |
 |  QString | [**label**](#variable-label)  <br>_Formatted tick label._  |
 |  qreal | [**value**](#variable-value)   = `{0.0}`<br>_Data-space tick value._  |
 
@@ -93,6 +94,21 @@ _A single major tick: its data-space value and its formatted label._
 
 ## Public Attributes Documentation
 
+
+
+
+
+### variable bound {#variable-bound}
+
+_Whether the tick is a bound tick, at a viewport bound, whose label is aligned inward._ 
+```C++
+bool QAccelPlot::AxisTick::bound;
+```
+
+
+
+
+<hr>
 
 
 

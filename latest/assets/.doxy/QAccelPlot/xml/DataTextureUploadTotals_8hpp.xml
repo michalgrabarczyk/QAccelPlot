@@ -34,16 +34,16 @@
 <codeline lineno="10"><highlight class="normal"></highlight></codeline>
 <codeline lineno="14" refid="structQAccelPlot_1_1Internal_1_1DataTextureUploadTotals" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structQAccelPlot_1_1Internal_1_1DataTextureUploadTotals" kindref="compound">DataTextureUploadTotals</ref><sp/>{</highlight></codeline>
 <codeline lineno="15"><highlight class="normal"><sp/><sp/><sp/><sp/>std::int64_t<sp/><ref refid="structQAccelPlot_1_1Internal_1_1DataTextureUploadTotals_1ae6c9279f338a9036cdf966c2d117ea6b" kindref="member">count</ref>{0};<sp/></highlight></codeline>
-<codeline lineno="16"><highlight class="normal"><sp/><sp/><sp/><sp/>std::int64_t<sp/><ref refid="structQAccelPlot_1_1Internal_1_1DataTextureUploadTotals_1ad9d96dab53de2e8bccce5c5c068ec59f" kindref="member">bytes</ref>{0};<sp/></highlight></codeline>
-<codeline lineno="17"><highlight class="normal">};</highlight></codeline>
-<codeline lineno="18"><highlight class="normal"></highlight></codeline>
-<codeline lineno="20"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>recordDataTextureUpload(std::int64_t<sp/>bytes);</highlight></codeline>
-<codeline lineno="21"><highlight class="normal"></highlight></codeline>
-<codeline lineno="23"><highlight class="normal"><ref refid="structQAccelPlot_1_1Internal_1_1DataTextureUploadTotals" kindref="compound">DataTextureUploadTotals</ref><sp/>dataTextureUploadTotals();</highlight></codeline>
-<codeline lineno="24"><highlight class="normal"></highlight></codeline>
-<codeline lineno="26"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>resetDataTextureUploadTotals();</highlight></codeline>
-<codeline lineno="27"><highlight class="normal"></highlight></codeline>
-<codeline lineno="28"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>QAccelPlot::Internal</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"><sp/><sp/><sp/><sp/>std::int64_t<sp/><ref refid="structQAccelPlot_1_1Internal_1_1DataTextureUploadTotals_1ad9d96dab53de2e8bccce5c5c068ec59f" kindref="member">bytes</ref>{0};</highlight></codeline>
+<codeline lineno="18"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>recordDataTextureUpload(std::int64_t<sp/>bytes);</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight></codeline>
+<codeline lineno="24"><highlight class="normal"><ref refid="structQAccelPlot_1_1Internal_1_1DataTextureUploadTotals" kindref="compound">DataTextureUploadTotals</ref><sp/>dataTextureUploadTotals();</highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>resetDataTextureUploadTotals();</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"></highlight></codeline>
+<codeline lineno="29"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>QAccelPlot::Internal</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
     <location file="QAccelPlot/src/QAccelPlot/materials/internal/DataTextureUploadTotals.hpp"/>
   </compounddef>

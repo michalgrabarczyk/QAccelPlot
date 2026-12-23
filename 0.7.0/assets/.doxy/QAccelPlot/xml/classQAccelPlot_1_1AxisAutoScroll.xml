@@ -1,0 +1,262 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classQAccelPlot_1_1AxisAutoScroll" kind="class" language="C++" prot="public">
+    <compoundname>QAccelPlot::AxisAutoScroll</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">QObject</basecompoundref>
+    <includes local="no">AxisAutoScroll.hpp</includes>
+    <sectiondef kind="property">
+      <memberdef kind="property" id="classQAccelPlot_1_1AxisAutoScroll_1a0d226d5dde6c9a879ee0485f00edba96" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>QML_ANONYMOUSqreal</type>
+        <definition>QML_ANONYMOUSqreal QAccelPlot::AxisAutoScroll::span</definition>
+        <argsstring></argsstring>
+        <name>span</name>
+        <qualifiedname>QAccelPlot::AxisAutoScroll::span</qualifiedname>
+        <read>span</read>
+        <write>setSpan</write>
+        <briefdescription>
+<para>Visible span in data units; setting it turns scrolling on. Default: unset. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Not changed by zooming. Reads NaN while unset; assign <computeroutput>undefined</computeroutput> to unset it, which keeps the viewport. Zero, negative, and infinite values are rejected. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisAutoScroll.hpp" line="36" column="5" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisAutoScroll.hpp" bodystart="36" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="classQAccelPlot_1_1AxisAutoScroll_1a71e4ffb4f49a93163f7fc95911543d27" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>bool</type>
+        <definition>bool QAccelPlot::AxisAutoScroll::paused</definition>
+        <argsstring></argsstring>
+        <name>paused</name>
+        <qualifiedname>QAccelPlot::AxisAutoScroll::paused</qualifiedname>
+        <read>paused</read>
+        <write>setPaused</write>
+        <briefdescription>
+<para>Whether the viewport stays where it is instead of following the newest data. Default: <computeroutput>false</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Clearing it moves the viewport to the newest value at once, with the visible span it had before the pause. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisAutoScroll.hpp" line="40" column="5" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisAutoScroll.hpp" bodystart="40" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classQAccelPlot_1_1AxisAutoScroll_1a426111de1f86ed8b44835b67aa8eb598" prot="private" static="no" mutable="no">
+        <type>qreal</type>
+        <definition>qreal QAccelPlot::AxisAutoScroll::span_</definition>
+        <argsstring></argsstring>
+        <name>span_</name>
+        <qualifiedname>QAccelPlot::AxisAutoScroll::span_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisAutoScroll.hpp" line="65" column="11" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisAutoScroll.hpp" bodystart="65" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1AxisAutoScroll_1a1d465aa65b0e8f608cb221c68b6f01aa" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool QAccelPlot::AxisAutoScroll::paused_</definition>
+        <argsstring></argsstring>
+        <name>paused_</name>
+        <qualifiedname>QAccelPlot::AxisAutoScroll::paused_</qualifiedname>
+        <initializer>{false}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisAutoScroll.hpp" line="66" column="10" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisAutoScroll.hpp" bodystart="66" bodyend="66"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classQAccelPlot_1_1AxisAutoScroll_1a7fc373c5d60219af831ccc65cd22396c" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>QAccelPlot::AxisAutoScroll::AxisAutoScroll</definition>
+        <argsstring>(QObject *parent=nullptr)</argsstring>
+        <name>AxisAutoScroll</name>
+        <qualifiedname>QAccelPlot::AxisAutoScroll::AxisAutoScroll</qualifiedname>
+        <param>
+          <type>QObject *</type>
+          <declname>parent</declname>
+          <defval>nullptr</defval>
+        </param>
+        <briefdescription>
+<para>Constructs an object with an unset span owned by <emphasis>parent</emphasis>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisAutoScroll.hpp" line="44" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1AxisAutoScroll_1a34b6c95550d6c5b8c7450959e2d57f0e" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>qreal</type>
+        <definition>qreal QAccelPlot::AxisAutoScroll::span</definition>
+        <argsstring>() const</argsstring>
+        <name>span</name>
+        <qualifiedname>QAccelPlot::AxisAutoScroll::span</qualifiedname>
+        <briefdescription>
+<para>Returns the configured visible span, or NaN while it is unset. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisAutoScroll.hpp" line="47" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1AxisAutoScroll_1af99907b596d4a0830f9dad54d5bc7312" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::AxisAutoScroll::setSpan</definition>
+        <argsstring>(qreal span)</argsstring>
+        <name>setSpan</name>
+        <qualifiedname>QAccelPlot::AxisAutoScroll::setSpan</qualifiedname>
+        <param>
+          <type>qreal</type>
+          <declname>span</declname>
+        </param>
+        <briefdescription>
+<para>Sets the visible span to <emphasis>span</emphasis>; NaN unsets it and a value that is not positive and finite is rejected with a warning. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisAutoScroll.hpp" line="49" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1AxisAutoScroll_1af8088bab697f606d515922c357fd1598" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::AxisAutoScroll::resetSpan</definition>
+        <argsstring>()</argsstring>
+        <name>resetSpan</name>
+        <qualifiedname>QAccelPlot::AxisAutoScroll::resetSpan</qualifiedname>
+        <briefdescription>
+<para>Unsets the span, which turns scrolling off. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisAutoScroll.hpp" line="51" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1AxisAutoScroll_1aeae2333c215106ac95e020084ab5ab5c" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool QAccelPlot::AxisAutoScroll::paused</definition>
+        <argsstring>() const</argsstring>
+        <name>paused</name>
+        <qualifiedname>QAccelPlot::AxisAutoScroll::paused</qualifiedname>
+        <briefdescription>
+<para>Returns whether scrolling is paused. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisAutoScroll.hpp" line="54" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1AxisAutoScroll_1aa037b7a63d4c1373ac46293652c0399f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::AxisAutoScroll::setPaused</definition>
+        <argsstring>(bool paused)</argsstring>
+        <name>setPaused</name>
+        <qualifiedname>QAccelPlot::AxisAutoScroll::setPaused</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>paused</declname>
+        </param>
+        <briefdescription>
+<para>Pauses or resumes scrolling. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisAutoScroll.hpp" line="56" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="signal">
+      <memberdef kind="signal" id="classQAccelPlot_1_1AxisAutoScroll_1acb0a829422f118aa628997e7e5820e68" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::AxisAutoScroll::spanChanged</definition>
+        <argsstring>()</argsstring>
+        <name>spanChanged</name>
+        <qualifiedname>QAccelPlot::AxisAutoScroll::spanChanged</qualifiedname>
+        <briefdescription>
+<para>Emitted when the span property changes. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisAutoScroll.hpp" line="60" column="10"/>
+      </memberdef>
+      <memberdef kind="signal" id="classQAccelPlot_1_1AxisAutoScroll_1aa17113548f9352c107b14bf9a08d3680" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::AxisAutoScroll::pausedChanged</definition>
+        <argsstring>()</argsstring>
+        <name>pausedChanged</name>
+        <qualifiedname>QAccelPlot::AxisAutoScroll::pausedChanged</qualifiedname>
+        <briefdescription>
+<para>Emitted when the paused property changes. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisAutoScroll.hpp" line="62" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Scrolling of an axis with the newest data, grouped as the <ref refid="classQAccelPlot_1_1Axis" kindref="compound">Axis</ref> <computeroutput>autoScroll</computeroutput> property, e.g. <computeroutput>autoScroll.span: 20</computeroutput>. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>While <computeroutput>span</computeroutput> is set and <computeroutput>paused</computeroutput> is <computeroutput>false</computeroutput>, the viewport range ends at the newest value, the largest of the axis&apos; data range, and moves there on every data update, whatever the series and however its data was set. It does so before the data covers a full span too. A viewport range set from code, also by <computeroutput><ref refid="classQAccelPlot_1_1Axis_1a1a4057e12caae2776590a0ce4bc38a84" kindref="member">Axis::rescaleToData()</ref></computeroutput>, is replaced on the next data update. A reversed viewport range stays reversed. Without data, the viewport is kept.</para>
+<para>Panning and a rectangle zoom, also through <computeroutput><ref refid="classQAccelPlot_1_1PlotView_1adbd15cd4779c12d4bde754e6c6759e07" kindref="member">PlotView::zoomToRect()</ref></computeroutput>, set <computeroutput>paused</computeroutput>. The mouse wheel changes the visible span and keeps scrolling. A double-click clears <computeroutput>paused</computeroutput> and restores <computeroutput>span</computeroutput> instead of fitting the data. While the user drags a zoom rectangle, the viewport waits.</para>
+<para>Wins over <computeroutput><ref refid="classQAccelPlot_1_1Axis_1ad7702f08894d50dc7da91d6669977321" kindref="member">Axis::autoRescale</ref></computeroutput>, also while paused, and logs a warning when both are set. Has no effect on an axis with a log scale, which logs a warning too. The <computeroutput><ref refid="classQAccelPlot_1_1Axis_1a0db3e390d6bd4549a8efd0f52a76a5cb" kindref="member">Axis::limits</ref></computeroutput> still apply, so the viewport range may end before or after the newest value.</para>
+<para><simplesect kind="see"><para><ref refid="classQAccelPlot_1_1Axis" kindref="compound">Axis</ref> </para>
+</simplesect>
+</para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>QAccelPlot::AxisAutoScroll</label>
+        <link refid="classQAccelPlot_1_1AxisAutoScroll"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>QObject</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>QAccelPlot::AxisAutoScroll</label>
+        <link refid="classQAccelPlot_1_1AxisAutoScroll"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>QObject</label>
+      </node>
+    </collaborationgraph>
+    <location file="QAccelPlot/src/QAccelPlot/axis/AxisAutoScroll.hpp" line="29" column="1" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisAutoScroll.hpp" bodystart="29" bodyend="67"/>
+    <listofallmembers>
+      <member refid="classQAccelPlot_1_1AxisAutoScroll_1a7fc373c5d60219af831ccc65cd22396c" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisAutoScroll</scope><name>AxisAutoScroll</name></member>
+      <member refid="classQAccelPlot_1_1AxisAutoScroll_1a71e4ffb4f49a93163f7fc95911543d27" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisAutoScroll</scope><name>paused</name></member>
+      <member refid="classQAccelPlot_1_1AxisAutoScroll_1aeae2333c215106ac95e020084ab5ab5c" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisAutoScroll</scope><name>paused</name></member>
+      <member refid="classQAccelPlot_1_1AxisAutoScroll_1a1d465aa65b0e8f608cb221c68b6f01aa" prot="private" virt="non-virtual"><scope>QAccelPlot::AxisAutoScroll</scope><name>paused_</name></member>
+      <member refid="classQAccelPlot_1_1AxisAutoScroll_1aa17113548f9352c107b14bf9a08d3680" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisAutoScroll</scope><name>pausedChanged</name></member>
+      <member refid="classQAccelPlot_1_1AxisAutoScroll_1af8088bab697f606d515922c357fd1598" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisAutoScroll</scope><name>resetSpan</name></member>
+      <member refid="classQAccelPlot_1_1AxisAutoScroll_1aa037b7a63d4c1373ac46293652c0399f" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisAutoScroll</scope><name>setPaused</name></member>
+      <member refid="classQAccelPlot_1_1AxisAutoScroll_1af99907b596d4a0830f9dad54d5bc7312" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisAutoScroll</scope><name>setSpan</name></member>
+      <member refid="classQAccelPlot_1_1AxisAutoScroll_1a0d226d5dde6c9a879ee0485f00edba96" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisAutoScroll</scope><name>span</name></member>
+      <member refid="classQAccelPlot_1_1AxisAutoScroll_1a34b6c95550d6c5b8c7450959e2d57f0e" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisAutoScroll</scope><name>span</name></member>
+      <member refid="classQAccelPlot_1_1AxisAutoScroll_1a426111de1f86ed8b44835b67aa8eb598" prot="private" virt="non-virtual"><scope>QAccelPlot::AxisAutoScroll</scope><name>span_</name></member>
+      <member refid="classQAccelPlot_1_1AxisAutoScroll_1acb0a829422f118aa628997e7e5820e68" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisAutoScroll</scope><name>spanChanged</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

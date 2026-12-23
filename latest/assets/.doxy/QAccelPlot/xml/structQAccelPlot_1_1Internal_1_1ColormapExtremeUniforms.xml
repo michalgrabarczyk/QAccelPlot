@@ -1,0 +1,97 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structQAccelPlot_1_1Internal_1_1ColormapExtremeUniforms" kind="struct" language="C++" prot="public">
+    <compoundname>QAccelPlot::Internal::ColormapExtremeUniforms</compoundname>
+    <includes local="no">ColormapExtremeUniforms.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1ColormapExtremeUniforms_1ad855f7b2c8c2e1fb8d5872a902be8c89" prot="public" static="no" mutable="no">
+        <type>float</type>
+        <definition>float QAccelPlot::Internal::ColormapExtremeUniforms::invalidColor[4]</definition>
+        <argsstring>[4]</argsstring>
+        <name>invalidColor</name>
+        <qualifiedname>QAccelPlot::Internal::ColormapExtremeUniforms::invalidColor</qualifiedname>
+        <briefdescription>
+<para>Color of unmappable values, not premultiplied; alpha -1 while unset. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/materials/internal/ColormapExtremeUniforms.hpp" line="35" column="11" bodyfile="QAccelPlot/src/QAccelPlot/materials/internal/ColormapExtremeUniforms.hpp" bodystart="35" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1ColormapExtremeUniforms_1af83c37a249f08b3d9ffa4bb58b1d0b2e" prot="public" static="no" mutable="no">
+        <type>float</type>
+        <definition>float QAccelPlot::Internal::ColormapExtremeUniforms::underColor[4]</definition>
+        <argsstring>[4]</argsstring>
+        <name>underColor</name>
+        <qualifiedname>QAccelPlot::Internal::ColormapExtremeUniforms::underColor</qualifiedname>
+        <briefdescription>
+<para>Color of values on the under side, not premultiplied; alpha -1 while unset. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/materials/internal/ColormapExtremeUniforms.hpp" line="36" column="11" bodyfile="QAccelPlot/src/QAccelPlot/materials/internal/ColormapExtremeUniforms.hpp" bodystart="36" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1ColormapExtremeUniforms_1a66e1c4bcc416ffdb45c07aba5b25a5fd" prot="public" static="no" mutable="no">
+        <type>float</type>
+        <definition>float QAccelPlot::Internal::ColormapExtremeUniforms::overColor[4]</definition>
+        <argsstring>[4]</argsstring>
+        <name>overColor</name>
+        <qualifiedname>QAccelPlot::Internal::ColormapExtremeUniforms::overColor</qualifiedname>
+        <briefdescription>
+<para>Color of values on the over side, not premultiplied; alpha -1 while unset. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/materials/internal/ColormapExtremeUniforms.hpp" line="37" column="11" bodyfile="QAccelPlot/src/QAccelPlot/materials/internal/ColormapExtremeUniforms.hpp" bodystart="37" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1ColormapExtremeUniforms_1a3c441fffb50dfde42f643f7dabdc78e5" prot="public" static="no" mutable="no">
+        <type>float</type>
+        <definition>float QAccelPlot::Internal::ColormapExtremeUniforms::underThreshold[4]</definition>
+        <argsstring>[4]</argsstring>
+        <name>underThreshold</name>
+        <qualifiedname>QAccelPlot::Internal::ColormapExtremeUniforms::underThreshold</qualifiedname>
+        <briefdescription>
+<para>(high, low, 1, 0) of the under threshold, or all 0 while unset. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/materials/internal/ColormapExtremeUniforms.hpp" line="38" column="11" bodyfile="QAccelPlot/src/QAccelPlot/materials/internal/ColormapExtremeUniforms.hpp" bodystart="38" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1ColormapExtremeUniforms_1ac2815dd487e3881f9aa09b83cdda2cd1" prot="public" static="no" mutable="no">
+        <type>float</type>
+        <definition>float QAccelPlot::Internal::ColormapExtremeUniforms::overThreshold[4]</definition>
+        <argsstring>[4]</argsstring>
+        <name>overThreshold</name>
+        <qualifiedname>QAccelPlot::Internal::ColormapExtremeUniforms::overThreshold</qualifiedname>
+        <briefdescription>
+<para>(high, low, 1, 0) of the over threshold, or all 0 while unset. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/materials/internal/ColormapExtremeUniforms.hpp" line="39" column="11" bodyfile="QAccelPlot/src/QAccelPlot/materials/internal/ColormapExtremeUniforms.hpp" bodystart="39" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>The std140 uniform members that colormap_extremes.glsl reads, at a 16-byte aligned offset. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="QAccelPlot/src/QAccelPlot/materials/internal/ColormapExtremeUniforms.hpp" line="34" column="1" bodyfile="QAccelPlot/src/QAccelPlot/materials/internal/ColormapExtremeUniforms.hpp" bodystart="34" bodyend="40"/>
+    <listofallmembers>
+      <member refid="structQAccelPlot_1_1Internal_1_1ColormapExtremeUniforms_1ad855f7b2c8c2e1fb8d5872a902be8c89" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::ColormapExtremeUniforms</scope><name>invalidColor</name></member>
+      <member refid="structQAccelPlot_1_1Internal_1_1ColormapExtremeUniforms_1a66e1c4bcc416ffdb45c07aba5b25a5fd" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::ColormapExtremeUniforms</scope><name>overColor</name></member>
+      <member refid="structQAccelPlot_1_1Internal_1_1ColormapExtremeUniforms_1ac2815dd487e3881f9aa09b83cdda2cd1" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::ColormapExtremeUniforms</scope><name>overThreshold</name></member>
+      <member refid="structQAccelPlot_1_1Internal_1_1ColormapExtremeUniforms_1af83c37a249f08b3d9ffa4bb58b1d0b2e" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::ColormapExtremeUniforms</scope><name>underColor</name></member>
+      <member refid="structQAccelPlot_1_1Internal_1_1ColormapExtremeUniforms_1a3c441fffb50dfde42f643f7dabdc78e5" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::ColormapExtremeUniforms</scope><name>underThreshold</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

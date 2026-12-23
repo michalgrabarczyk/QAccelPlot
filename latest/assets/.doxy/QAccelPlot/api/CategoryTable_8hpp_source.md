@@ -35,9 +35,10 @@ namespace Internal {
 class CategoryTable {
 public:
     struct Entry {
-        int value{0}; 
-        QString name; 
-        QColor color; 
+        int value{0};       
+        QString name;       
+        QColor color;       
+        QColor borderColor; 
     };
 
     static CategoryTable fromCategories(const QList<Category*>& categories);
@@ -47,7 +48,12 @@ public:
     const QStringList& problems() const;
 
     QColor color(int value) const;
+    QColor borderColor(int value) const;
     QString name(int value) const;
+
+    int slot(std::optional<int> category) const;
+    int slotCount() const;
+    bool sameSlots(const CategoryTable& other) const;
 
     std::optional<int> dataPointCategory(const QVariant& value, const char* seriesName, qsizetype index) const;
 

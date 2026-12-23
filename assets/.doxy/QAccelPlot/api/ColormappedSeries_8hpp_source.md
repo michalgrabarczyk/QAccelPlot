@@ -14,14 +14,17 @@
 //
 #pragma once
 
+#include "QAccelPlot/Range.hpp"
 #include "QAccelPlot/effects/Colormap.hpp"
 #include "QAccelPlot/effects/GradientColorTypes.hpp"
+#include "QAccelPlot/internal/NumberView.hpp"
 #include "QAccelPlot/series/PlotSeries.hpp"
 
 #include <QList>
 #include <QMetaObject>
 #include <QPointer>
 
+#include <cstddef>
 #include <optional>
 #include <vector>
 
@@ -49,14 +52,25 @@ signals:
     void valueRangeChanged();
 
 protected:
-    struct ValueSpan {
-        qreal min; 
-        qreal max; 
+    class ColorValueRange {
+    public:
+        explicit ColorValueRange(bool logScale);
+
+        void include(double value);
+        void include(const float* values, std::size_t count, std::size_t stride = 1);
+        void include(const double* values, std::size_t count, std::size_t stride = 1);
+        void include(const Internal::NumberView& values, std::size_t count);
+
+        [[nodiscard]] std::optional<Range> range() const;
+
+    private:
+        double lowest_;
+        RangeAccumulator values_;
     };
 
     ColormappedSeries(DataPointStore::Layout layout, DataPointWording wording, QQuickItem* parent);
 
-    virtual std::optional<ValueSpan> scanValueRange() const;
+    virtual void collectColorValues(ColorValueRange& range) const;
     void updateValueRange();
     const std::vector<GradientStopData>& colorStops() const;
 

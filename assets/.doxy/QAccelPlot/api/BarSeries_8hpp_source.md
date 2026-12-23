@@ -14,7 +14,6 @@
 //
 #pragma once
 
-#include "QAccelPlot/Border.hpp"
 #include "QAccelPlot/series/Category.hpp"
 #include "QAccelPlot/series/ColormappedSeries.hpp"
 #include "QAccelPlot/series/SpatialGrid.hpp"
@@ -31,6 +30,7 @@
 
 #include <array>
 #include <memory>
+#include <optional>
 #include <vector>
 
 namespace QAccelPlot {
@@ -40,10 +40,12 @@ class CategoryList;
 class RectVertexCache;
 }
 class BarMaterial;
+class BarBorder;
 
 class BarSeries : public ColormappedSeries {
     Q_OBJECT
     QML_NAMED_ELEMENT(BarSeries)
+    Q_MOC_INCLUDE("QAccelPlot/series/BarBorder.hpp")
 
     
     Q_PROPERTY(Qt::Orientation orientation READ orientation WRITE setOrientation NOTIFY orientationChanged)
@@ -54,8 +56,8 @@ class BarSeries : public ColormappedSeries {
     Q_PROPERTY(QColor color READ color WRITE setColor NOTIFY colorChanged)
     Q_PROPERTY(QQmlListProperty<Category> categories READ categories NOTIFY categoriesChanged)
     Q_PROPERTY(ColorSource colorSource READ colorSource WRITE setColorSource NOTIFY colorSourceChanged)
-    Q_PROPERTY(Border* border READ border CONSTANT)
-    Q_PROPERTY(QColor hoverColor READ hoverColor WRITE setHoverColor NOTIFY hoverColorChanged)
+    Q_PROPERTY(BarBorder* border READ border CONSTANT)
+    Q_PROPERTY(QColor hoverColor READ hoverColor WRITE setHoverColor RESET resetHoverColor NOTIFY hoverColorChanged)
     Q_PROPERTY(EnterExitTransition* enterTransition READ enterTransition WRITE setEnterTransition NOTIFY enterTransitionChanged)
     Q_PROPERTY(DataTransition* updateTransition READ updateTransition WRITE setUpdateTransition NOTIFY updateTransitionChanged)
     Q_PROPERTY(EnterExitTransition* exitTransition READ exitTransition WRITE setExitTransition NOTIFY exitTransitionChanged)
@@ -67,6 +69,16 @@ public:
         Position 
     };
     Q_ENUM(ColorSource)
+
+    
+    enum class Edge {
+        ValueEdge = 0x1,                         
+        BaseEdge = 0x2,                          
+        Sides = 0x4,                             
+        AllEdges = ValueEdge | BaseEdge | Sides, 
+    };
+    Q_DECLARE_FLAGS(Edges, Edge)
+    Q_FLAG(Edges)
 
     
     explicit BarSeries(QQuickItem* parent = nullptr);
@@ -96,10 +108,11 @@ public:
     ColorSource colorSource() const;
     void setColorSource(ColorSource source);
 
-    Border* border() const;
+    BarBorder* border() const;
 
     QColor hoverColor() const;
     void setHoverColor(const QColor& color);
+    void resetHoverColor();
 
     EnterExitTransition* enterTransition() const;
     void setEnterTransition(EnterExitTransition* transition);
@@ -112,17 +125,21 @@ public:
 
     Q_INVOKABLE void setData(const QVariantList& bars);
 
+    Q_INVOKABLE void replaceData(int index, qreal position, qreal value);
+    Q_INVOKABLE void replaceData(int index, qreal position, qreal value, const QVariant& category);
+
     void setData(std::vector<double>&& data, std::vector<int>&& categories, int barCount);
 
     void setDataF(std::vector<float>&& data, std::vector<int>&& categories, int barCount);
 
     using PlotSeries::postData;
+    using PlotSeries::postDataF;
     using PlotSeries::setData;
     using PlotSeries::setDataF;
 
     void postData(std::vector<double>&& data, std::vector<int>&& categories, int barCount);
 
-    void postData(std::vector<float>&& data, std::vector<int>&& categories, int barCount);
+    void postDataF(std::vector<float>&& data, std::vector<int>&& categories, int barCount);
 
     void setRangedData(std::vector<double>&& data, int barCount);
     void setRangedData(std::vector<double>&& data, std::vector<int>&& categories, int barCount);
@@ -136,7 +153,7 @@ public:
 
     Q_INVOKABLE QVariantMap barAt(int index) const;
 
-    int barIndexAt(const QPointF& position) const;
+    Q_INVOKABLE int barIndexAt(const QPointF& position) const;
     bool contains(const QPointF& point) const override;
 
 signals:
@@ -166,29 +183,44 @@ protected:
     int dataPointValueCount() const override;
     void onAxisScaleChanged() override;
     DataRanges computeDataRanges() const override;
+    DataPointStore::Ranges dataPointRanges(int first, int last) const override;
     bool supportsEffect(const SeriesEffect& effect) const override;
-    void onDataPointsChanged(DataChange change, int previousCount) override;
-    std::optional<ValueSpan> scanValueRange() const override;
+    void onDataPointsChanged(const DataUpdate& dataUpdate) override;
+    void collectColorValues(ColorValueRange& range) const override;
 
 private:
     // A set of bars: count bars of stride values each, with one category per bar or none.
     struct Bars {
         std::vector<double> values;
         std::vector<int> categories;
+        // Flags the bars without a category; empty when every bar in categories has one.
+        std::vector<bool> uncategorized;
         int count{0};
         int stride{2};
     };
 
+    // The ranges one bar adds to the data ranges along the position and value axes.
+    struct BarRanges {
+        std::optional<Range> position;
+        std::optional<Range> value;
+    };
+
+    // Returns whether bar \a index can be replaced by replaceData(); warns otherwise.
+    bool validateReplacedBar(int index) const;
+    // Replaces the coordinates of bar \a index, keeping its category.
+    void replaceBar(int index, qreal position, qreal value);
+    // Gives bar \a index the category \a category, or none.
+    void setBarCategory(int index, std::optional<int> category);
     void onCategoriesChanged();
     bool validateDataArguments(std::size_t valueCount, std::size_t categoryCount, int barCount, int barValueCount = 2) const;
     // Switches between (position, value) and (from, to, value) bars; dropping the bars when it changes.
     void setRanged(bool ranged);
-    void applyData(std::vector<double>&& data, std::vector<int>&& categories, int barCount);
-    void applyRangedData(std::vector<double>&& data, std::vector<int>&& categories, int barCount);
+    void applyData(std::vector<double>&& data, std::vector<int>&& categories, int barCount, std::vector<bool>&& uncategorized = {});
+    void applyRangedData(std::vector<double>&& data, std::vector<int>&& categories, int barCount, std::vector<bool>&& uncategorized = {});
     // True when replacing the bars with barCount bars, ranged or not, may start a transition.
     bool animatesBars(bool ranged, int barCount) const;
     // Replaces the bars, animating from the drawn ones when \a animate is set.
-    void applyBars(std::vector<double>&& data, bool ranged, std::vector<int>&& categories, int barCount, bool animate);
+    void applyBars(std::vector<double>&& data, bool ranged, std::vector<int>&& categories, int barCount, bool animate, std::vector<bool>&& uncategorized = {});
     void applyFloatData(std::vector<float>&& data, std::vector<int>&& categories, int barCount);
     // Replaces the bars with float data, without a transition.
     void applyFloatBars(std::vector<float>&& data, std::vector<int>&& categories, int barCount);
@@ -201,9 +233,15 @@ private:
     Bars drawnBars() const;
     int drawnBarCount() const;
     const std::vector<int>& drawnCategories() const;
+    // Returns the category of drawn bar \a index, or std::nullopt when it has none.
+    std::optional<int> drawnCategory(int index) const;
     // Returns one category per transition bar: those of the data, then those of \a previous for the bars
     // that exit. Empty when no bar has a category.
     std::vector<int> transitionCategories(const std::vector<int>& previous, int transitionBarCount) const;
+    // Returns the flags of the \a barCount transition bars without a category, read like transitionCategories().
+    std::vector<bool> transitionUncategorized(std::size_t barCount, const std::vector<int>& previous, const std::vector<bool>& previousUncategorized) const;
+    // Sets the categories of the transition bars from the data and from \a previous for the bars that exit.
+    void updateTransitionCategories(const std::vector<int>& previous, const std::vector<bool>& previousUncategorized, int transitionBarCount);
     // Animates from \a drawn to the data.
     void startTransition(Bars&& drawn);
     void advanceTransition();
@@ -219,12 +257,11 @@ private:
     // Returns value \a offset of bar \a index, counted within the bar.
     double component(int index, int offset) const;
     double value(int index) const;
-    // Returns the extent of bar \a index along the position axis, both NaN when the bar has none.
+    // Returns the range of bar \a index along the position axis, both NaN when the bar has none.
     std::array<double, 2> positionSpan(int index) const;
     // Returns bar \a index as data-space edges (x1, y1, x2, y2), all NaN when the bar is not drawn.
     std::array<double, 4> barRect(int index) const;
     bool hasCategories() const;
-    QColor barColor(int index) const;
     // Tests bar \a index against item position \a position in pixels, widened like the shader draws it.
     bool containsInPixels(int index, const QPointF& position) const;
     void setHoveredIndex(int index);
@@ -238,6 +275,8 @@ private:
     void ensureSpatialGrid() const;
     // Builds the vertices of the first \a barCount of the drawn bars.
     void buildVertexCache(int barCount);
+    // Returns the ranges bar \a index adds to the data ranges; none for a bar that is not drawn.
+    BarRanges barRanges(int index, bool logPosition, bool logValue) const;
 
     Qt::Orientation orientation_{Qt::Vertical};
     qreal barWidth_{0.8};
@@ -247,13 +286,15 @@ private:
     QColor color_;
     std::unique_ptr<Internal::CategoryList> categories_;
     ColorSource colorSource_{ColorSource::Value};
-    Border* border_{new Border{Qt::black, 0.0, this}};
+    BarBorder* border_;
     QColor hoverColor_;
     int hoveredIndex_{-1};
     std::unique_ptr<TransitionRunner> transition_;
     // Categories of the bars drawn while a transition runs: the new bars, then the removed ones
     // that shrink away. Empty when no bar has one.
     std::vector<int> transitionCategories_;
+    // One flag per entry of transitionCategories_, set for the bars without a category.
+    std::vector<bool> transitionUncategorized_;
     // The previous transition frame, reused for the next one.
     std::vector<double> frameBuffer_;
     // Render revision of the bars last uploaded to the GPU.
@@ -267,6 +308,8 @@ private:
     mutable SpatialGrid spatialGrid_;
     mutable bool spatialGridValid_{false};
 };
+
+Q_DECLARE_OPERATORS_FOR_FLAGS(BarSeries::Edges)
 
 } // namespace QAccelPlot
 ```

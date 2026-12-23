@@ -1,0 +1,120 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structQAccelPlot_1_1DataPointStore_1_1Compacted" kind="struct" language="C++" prot="private">
+    <compoundname>QAccelPlot::DataPointStore::Compacted</compoundname>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structQAccelPlot_1_1DataPointStore_1_1Compacted_1a3304c0828e855f747cb443bd2c055633" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; double &gt;</type>
+        <definition>std::vector&lt;double&gt; QAccelPlot::DataPointStore::Compacted::doubles</definition>
+        <argsstring></argsstring>
+        <name>doubles</name>
+        <qualifiedname>QAccelPlot::DataPointStore::Compacted::doubles</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="258" column="21" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="258" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1DataPointStore_1_1Compacted_1a309eaf8f83c5151ceaa55256d2dfad76" prot="public" static="no" mutable="no">
+        <type><ref refid="classQAccelPlot_1_1Internal_1_1SlidingBuffer" kindref="compound">Internal::SlidingBuffer</ref>&lt; float &gt;</type>
+        <definition>Internal::SlidingBuffer&lt;float&gt; QAccelPlot::DataPointStore::Compacted::floats</definition>
+        <argsstring></argsstring>
+        <name>floats</name>
+        <qualifiedname>QAccelPlot::DataPointStore::Compacted::floats</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="259" column="33" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="259" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1DataPointStore_1_1Compacted_1a0f149b9c6c0555075c5e490ad51dff64" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; double &gt;</type>
+        <definition>std::vector&lt;double&gt; QAccelPlot::DataPointStore::Compacted::attributes</definition>
+        <argsstring></argsstring>
+        <name>attributes</name>
+        <qualifiedname>QAccelPlot::DataPointStore::Compacted::attributes</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="260" column="21" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="260" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1DataPointStore_1_1Compacted_1ab4587b1334de48ffb3ef9002e484537e" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int QAccelPlot::DataPointStore::Compacted::count</definition>
+        <argsstring></argsstring>
+        <name>count</name>
+        <qualifiedname>QAccelPlot::DataPointStore::Compacted::count</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="261" column="13" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="261" bodyend="261"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1DataPointStore_1_1Compacted_1af2b0da3ad7ed01542a8798a0072a002b" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool QAccelPlot::DataPointStore::Compacted::active</definition>
+        <argsstring></argsstring>
+        <name>active</name>
+        <qualifiedname>QAccelPlot::DataPointStore::Compacted::active</qualifiedname>
+        <initializer>{false}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="262" column="14" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="262" bodyend="262"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1DataPointStore_1_1Compacted_1a3da1bd6430d152a5ac58195d0abef0c5" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool QAccelPlot::DataPointStore::Compacted::valid</definition>
+        <argsstring></argsstring>
+        <name>valid</name>
+        <qualifiedname>QAccelPlot::DataPointStore::Compacted::valid</qualifiedname>
+        <initializer>{false}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="263" column="14" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="263" bodyend="263"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>QAccelPlot::DataPointStore::Compacted</label>
+        <childnode refid="2" relation="usage">
+          <edgelabel>floats</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>QAccelPlot::Internal::SlidingBuffer&lt; float &gt;</label>
+        <link refid="classQAccelPlot_1_1Internal_1_1SlidingBuffer"/>
+      </node>
+    </collaborationgraph>
+    <location file="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" line="257" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/DataPointStore.hpp" bodystart="257" bodyend="264"/>
+    <listofallmembers>
+      <member refid="structQAccelPlot_1_1DataPointStore_1_1Compacted_1af2b0da3ad7ed01542a8798a0072a002b" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore::Compacted</scope><name>active</name></member>
+      <member refid="structQAccelPlot_1_1DataPointStore_1_1Compacted_1a0f149b9c6c0555075c5e490ad51dff64" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore::Compacted</scope><name>attributes</name></member>
+      <member refid="structQAccelPlot_1_1DataPointStore_1_1Compacted_1ab4587b1334de48ffb3ef9002e484537e" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore::Compacted</scope><name>count</name></member>
+      <member refid="structQAccelPlot_1_1DataPointStore_1_1Compacted_1a3304c0828e855f747cb443bd2c055633" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore::Compacted</scope><name>doubles</name></member>
+      <member refid="structQAccelPlot_1_1DataPointStore_1_1Compacted_1a309eaf8f83c5151ceaa55256d2dfad76" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore::Compacted</scope><name>floats</name></member>
+      <member refid="structQAccelPlot_1_1DataPointStore_1_1Compacted_1a3da1bd6430d152a5ac58195d0abef0c5" prot="public" virt="non-virtual"><scope>QAccelPlot::DataPointStore::Compacted</scope><name>valid</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -15,6 +15,7 @@
 #pragma once
 
 #include <functional>
+#include <optional>
 #include <vector>
 
 namespace QAccelPlot {
@@ -25,6 +26,7 @@ public:
     void buildF(const float* data, int itemCount, int valuesPerItem = 4);
     int query(double x, double y) const;
     int queryTopmost(double minX, double minY, double maxX, double maxY, const std::function<bool(int)>& accept) const;
+    int queryNearest(double minX, double minY, double maxX, double maxY, double maxDistance, const std::function<std::optional<double>(int)>& distance) const;
 
     static int scanTopmost(
         const double* data, int itemCount, double minX, double minY, double maxX, double maxY, const std::function<bool(int)>& accept, int valuesPerItem = 4);
@@ -53,7 +55,7 @@ private:
     void computeGridDimensions(int itemCount);
     void fillSpatialGrid(int itemCount);
 
-    // The grid covers the finite extent of all edges. An axis without finite edges gets a single cell.
+    // The grid covers the finite range of all edges. An axis without finite edges gets a single cell.
     double minX_{0.0};
     double minY_{0.0};
     double maxX_{1.0};

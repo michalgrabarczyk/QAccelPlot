@@ -1,0 +1,105 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="ColormapExtremes_8hpp" kind="file" language="C++">
+    <compoundname>ColormapExtremes.hpp</compoundname>
+    <includes local="no">QColor</includes>
+    <includes local="no">QObject</includes>
+    <includes local="no">QtQml/qqmlregistration.h</includes>
+    <includedby refid="Colormap_8hpp" local="yes">QAccelPlot/src/QAccelPlot/effects/Colormap.hpp</includedby>
+    <incdepgraph>
+      <node id="1">
+        <label>QAccelPlot/src/QAccelPlot/effects/ColormapExtremes.hpp</label>
+        <link refid="ColormapExtremes_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>QColor</label>
+      </node>
+      <node id="3">
+        <label>QObject</label>
+      </node>
+      <node id="4">
+        <label>QtQml/qqmlregistration.h</label>
+      </node>
+    </incdepgraph>
+    <innerclass refid="classQAccelPlot_1_1ColormapExtremes" prot="public">QAccelPlot::ColormapExtremes</innerclass>
+    <innernamespace refid="namespaceQAccelPlot">QAccelPlot</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">//</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="comment">//<sp/>SPDX-FileCopyrightText:<sp/>2026<sp/>Michal<sp/>Grabarczyk</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="comment">//<sp/>SPDX-License-Identifier:<sp/>MIT</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="comment">//</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;QColor&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;QObject&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;QtQml/qqmlregistration.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">QAccelPlot<sp/>{</highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight></codeline>
+<codeline lineno="50" refid="classQAccelPlot_1_1ColormapExtremes" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classQAccelPlot_1_1ColormapExtremes_1ab532a59ac2733548b0ee5aa7aab9bb2c" kindref="member">ColormapExtremes</ref><sp/>:<sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/>QObject<sp/>{</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"><sp/><sp/><sp/><sp/>Q_OBJECT</highlight></codeline>
+<codeline lineno="52"><highlight class="normal"><sp/><sp/><sp/><sp/>QML_ANONYMOUS</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/>Q_PROPERTY(QColor<sp/><ref refid="classQAccelPlot_1_1ColormapExtremes_1abcf018626b3c18c328590018b3f10c2b" kindref="member">overColor</ref><sp/>READ<sp/><ref refid="classQAccelPlot_1_1ColormapExtremes_1abcf018626b3c18c328590018b3f10c2b" kindref="member">overColor</ref><sp/>WRITE<sp/><ref refid="classQAccelPlot_1_1ColormapExtremes_1a70d45c39ad95f7fca70a6c7b3159f30e" kindref="member">setOverColor</ref><sp/>RESET<sp/><ref refid="classQAccelPlot_1_1ColormapExtremes_1a6784a6b817345f2e148cf7124cda1d17" kindref="member">resetOverColor</ref><sp/>NOTIFY<sp/><ref refid="classQAccelPlot_1_1ColormapExtremes_1a5452c3e62019b9e094d734c8c46c5a5d" kindref="member">overColorChanged</ref>)</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/>Q_PROPERTY(qreal<sp/><ref refid="classQAccelPlot_1_1ColormapExtremes_1a7ff42327660571605d4568ddebaba2b7" kindref="member">overThreshold</ref><sp/>READ<sp/><ref refid="classQAccelPlot_1_1ColormapExtremes_1a7ff42327660571605d4568ddebaba2b7" kindref="member">overThreshold</ref><sp/>WRITE<sp/><ref refid="classQAccelPlot_1_1ColormapExtremes_1a657621ab585c33b1564f4a088074ab2d" kindref="member">setOverThreshold</ref><sp/>RESET<sp/><ref refid="classQAccelPlot_1_1ColormapExtremes_1a22e6934cd33255f580b8ae24b2b0aa67" kindref="member">resetOverThreshold</ref><sp/>NOTIFY<sp/><ref refid="classQAccelPlot_1_1ColormapExtremes_1ace0fc6ea73d57ccc24251f2557363a8a" kindref="member">overThresholdChanged</ref>)</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/>Q_PROPERTY(QColor<sp/><ref refid="classQAccelPlot_1_1ColormapExtremes_1a776d8eb411a7a14422a076cdce150fe1" kindref="member">underColor</ref><sp/>READ<sp/><ref refid="classQAccelPlot_1_1ColormapExtremes_1a776d8eb411a7a14422a076cdce150fe1" kindref="member">underColor</ref><sp/>WRITE<sp/><ref refid="classQAccelPlot_1_1ColormapExtremes_1ab74cf283d976f04b82ebe7927e10081d" kindref="member">setUnderColor</ref><sp/>RESET<sp/><ref refid="classQAccelPlot_1_1ColormapExtremes_1a611f1f19a491b9654ddf9b5068ae4bc5" kindref="member">resetUnderColor</ref><sp/>NOTIFY<sp/><ref refid="classQAccelPlot_1_1ColormapExtremes_1abf8156e8355ef1d05f140fab6db5f96b" kindref="member">underColorChanged</ref>)</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/>Q_PROPERTY(qreal<sp/><ref refid="classQAccelPlot_1_1ColormapExtremes_1aa05099c41623ab2930e6cd977eabfcc2" kindref="member">underThreshold</ref><sp/>READ<sp/><ref refid="classQAccelPlot_1_1ColormapExtremes_1aa05099c41623ab2930e6cd977eabfcc2" kindref="member">underThreshold</ref><sp/>WRITE<sp/><ref refid="classQAccelPlot_1_1ColormapExtremes_1a5ee7fcb16e37a649db059ba10990a08c" kindref="member">setUnderThreshold</ref><sp/>RESET<sp/><ref refid="classQAccelPlot_1_1ColormapExtremes_1aa2a1f18d847e5989f51ec53ceabfe7bf" kindref="member">resetUnderThreshold</ref><sp/>NOTIFY<sp/><ref refid="classQAccelPlot_1_1ColormapExtremes_1aa38c62fb5b60d0d9a74544f0ae5d71ed" kindref="member">underThresholdChanged</ref>)</highlight></codeline>
+<codeline lineno="80"><highlight class="normal"><sp/><sp/><sp/><sp/>Q_PROPERTY(QColor<sp/><ref refid="classQAccelPlot_1_1ColormapExtremes_1a9cb7977fbeddbf2dda592ce13089e416" kindref="member">invalidColor</ref><sp/>READ<sp/><ref refid="classQAccelPlot_1_1ColormapExtremes_1a9cb7977fbeddbf2dda592ce13089e416" kindref="member">invalidColor</ref><sp/>WRITE<sp/><ref refid="classQAccelPlot_1_1ColormapExtremes_1a20b8a2fc8c612697e2f1aa3c74d9ec69" kindref="member">setInvalidColor</ref><sp/>RESET<sp/><ref refid="classQAccelPlot_1_1ColormapExtremes_1aedfdd91f417a05c640d1faeced9c16be" kindref="member">resetInvalidColor</ref><sp/>NOTIFY<sp/><ref refid="classQAccelPlot_1_1ColormapExtremes_1a331b7ed9c2e3190b014013ba128fae0d" kindref="member">invalidColorChanged</ref>)</highlight></codeline>
+<codeline lineno="81"><highlight class="normal"></highlight></codeline>
+<codeline lineno="82"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="84"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/><ref refid="classQAccelPlot_1_1ColormapExtremes_1ab532a59ac2733548b0ee5aa7aab9bb2c" kindref="member">ColormapExtremes</ref>(QObject*<sp/>parent<sp/>=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="85"><highlight class="normal"></highlight></codeline>
+<codeline lineno="87"><highlight class="normal"><sp/><sp/><sp/><sp/>QColor<sp/><ref refid="classQAccelPlot_1_1ColormapExtremes_1abcf018626b3c18c328590018b3f10c2b" kindref="member">overColor</ref>()<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="89"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classQAccelPlot_1_1ColormapExtremes_1a70d45c39ad95f7fca70a6c7b3159f30e" kindref="member">setOverColor</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>QColor&amp;<sp/>color);</highlight></codeline>
+<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classQAccelPlot_1_1ColormapExtremes_1a6784a6b817345f2e148cf7124cda1d17" kindref="member">resetOverColor</ref>();</highlight></codeline>
+<codeline lineno="92"><highlight class="normal"></highlight></codeline>
+<codeline lineno="94"><highlight class="normal"><sp/><sp/><sp/><sp/>qreal<sp/><ref refid="classQAccelPlot_1_1ColormapExtremes_1a7ff42327660571605d4568ddebaba2b7" kindref="member">overThreshold</ref>()<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="96"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classQAccelPlot_1_1ColormapExtremes_1a657621ab585c33b1564f4a088074ab2d" kindref="member">setOverThreshold</ref>(qreal<sp/>value);</highlight></codeline>
+<codeline lineno="98"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classQAccelPlot_1_1ColormapExtremes_1a22e6934cd33255f580b8ae24b2b0aa67" kindref="member">resetOverThreshold</ref>();</highlight></codeline>
+<codeline lineno="99"><highlight class="normal"></highlight></codeline>
+<codeline lineno="101"><highlight class="normal"><sp/><sp/><sp/><sp/>QColor<sp/><ref refid="classQAccelPlot_1_1ColormapExtremes_1a776d8eb411a7a14422a076cdce150fe1" kindref="member">underColor</ref>()<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classQAccelPlot_1_1ColormapExtremes_1ab74cf283d976f04b82ebe7927e10081d" kindref="member">setUnderColor</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>QColor&amp;<sp/>color);</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classQAccelPlot_1_1ColormapExtremes_1a611f1f19a491b9654ddf9b5068ae4bc5" kindref="member">resetUnderColor</ref>();</highlight></codeline>
+<codeline lineno="106"><highlight class="normal"></highlight></codeline>
+<codeline lineno="108"><highlight class="normal"><sp/><sp/><sp/><sp/>qreal<sp/><ref refid="classQAccelPlot_1_1ColormapExtremes_1aa05099c41623ab2930e6cd977eabfcc2" kindref="member">underThreshold</ref>()<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="110"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classQAccelPlot_1_1ColormapExtremes_1a5ee7fcb16e37a649db059ba10990a08c" kindref="member">setUnderThreshold</ref>(qreal<sp/>value);</highlight></codeline>
+<codeline lineno="112"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classQAccelPlot_1_1ColormapExtremes_1aa2a1f18d847e5989f51ec53ceabfe7bf" kindref="member">resetUnderThreshold</ref>();</highlight></codeline>
+<codeline lineno="113"><highlight class="normal"></highlight></codeline>
+<codeline lineno="115"><highlight class="normal"><sp/><sp/><sp/><sp/>QColor<sp/><ref refid="classQAccelPlot_1_1ColormapExtremes_1a9cb7977fbeddbf2dda592ce13089e416" kindref="member">invalidColor</ref>()<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="117"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classQAccelPlot_1_1ColormapExtremes_1a20b8a2fc8c612697e2f1aa3c74d9ec69" kindref="member">setInvalidColor</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>QColor&amp;<sp/>color);</highlight></codeline>
+<codeline lineno="119"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classQAccelPlot_1_1ColormapExtremes_1aedfdd91f417a05c640d1faeced9c16be" kindref="member">resetInvalidColor</ref>();</highlight></codeline>
+<codeline lineno="120"><highlight class="normal"></highlight></codeline>
+<codeline lineno="121"><highlight class="normal">signals:</highlight></codeline>
+<codeline lineno="123"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classQAccelPlot_1_1ColormapExtremes_1a5452c3e62019b9e094d734c8c46c5a5d" kindref="member">overColorChanged</ref>();</highlight></codeline>
+<codeline lineno="125"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classQAccelPlot_1_1ColormapExtremes_1ace0fc6ea73d57ccc24251f2557363a8a" kindref="member">overThresholdChanged</ref>();</highlight></codeline>
+<codeline lineno="127"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classQAccelPlot_1_1ColormapExtremes_1abf8156e8355ef1d05f140fab6db5f96b" kindref="member">underColorChanged</ref>();</highlight></codeline>
+<codeline lineno="129"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classQAccelPlot_1_1ColormapExtremes_1aa38c62fb5b60d0d9a74544f0ae5d71ed" kindref="member">underThresholdChanged</ref>();</highlight></codeline>
+<codeline lineno="131"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classQAccelPlot_1_1ColormapExtremes_1a331b7ed9c2e3190b014013ba128fae0d" kindref="member">invalidColorChanged</ref>();</highlight></codeline>
+<codeline lineno="132"><highlight class="normal"></highlight></codeline>
+<codeline lineno="133"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="134"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Sets<sp/>stored<sp/>to<sp/>color,<sp/>an<sp/>invalid<sp/>color<sp/>unsetting<sp/>it;<sp/>returns<sp/>whether<sp/>it<sp/>changed.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="135"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>assign(QColor&amp;<sp/>stored,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>QColor&amp;<sp/>color);</highlight></codeline>
+<codeline lineno="136"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Sets<sp/>stored<sp/>to<sp/>value,<sp/>NaN<sp/>unsetting<sp/>it;<sp/>returns<sp/>whether<sp/>it<sp/>changed.<sp/>Compares<sp/>exactly.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="137"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>assign(qreal&amp;<sp/>stored,<sp/>qreal<sp/>value);</highlight></codeline>
+<codeline lineno="138"><highlight class="normal"></highlight></codeline>
+<codeline lineno="139"><highlight class="normal"><sp/><sp/><sp/><sp/>QColor<sp/>overColor_;</highlight></codeline>
+<codeline lineno="140"><highlight class="normal"><sp/><sp/><sp/><sp/>qreal<sp/>overThreshold_;</highlight></codeline>
+<codeline lineno="141"><highlight class="normal"><sp/><sp/><sp/><sp/>QColor<sp/>underColor_;</highlight></codeline>
+<codeline lineno="142"><highlight class="normal"><sp/><sp/><sp/><sp/>qreal<sp/>underThreshold_;</highlight></codeline>
+<codeline lineno="143"><highlight class="normal"><sp/><sp/><sp/><sp/>QColor<sp/>invalidColor_;</highlight></codeline>
+<codeline lineno="144"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="145"><highlight class="normal"></highlight></codeline>
+<codeline lineno="146"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>QAccelPlot</highlight><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="QAccelPlot/src/QAccelPlot/effects/ColormapExtremes.hpp"/>
+  </compounddef>
+</doxygen>

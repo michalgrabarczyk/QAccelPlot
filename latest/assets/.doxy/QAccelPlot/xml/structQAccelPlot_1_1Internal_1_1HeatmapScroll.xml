@@ -1,0 +1,95 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structQAccelPlot_1_1Internal_1_1HeatmapScroll" kind="struct" language="C++" prot="public">
+    <compoundname>QAccelPlot::Internal::HeatmapScroll</compoundname>
+    <includes local="no">HeatmapGrid.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1HeatmapScroll_1aabf4bcee0e00792d85c76ecabbd00398" prot="public" static="no" mutable="no">
+        <type>Qt::Orientation</type>
+        <definition>Qt::Orientation QAccelPlot::Internal::HeatmapScroll::direction</definition>
+        <argsstring></argsstring>
+        <name>direction</name>
+        <qualifiedname>QAccelPlot::Internal::HeatmapScroll::direction</qualifiedname>
+        <initializer>{Qt::Horizontal}</initializer>
+        <briefdescription>
+<para><computeroutput>Qt::Horizontal</computeroutput> for appended columns, <computeroutput>Qt::Vertical</computeroutput> for appended rows. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/HeatmapGrid.hpp" line="65" column="21" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/HeatmapGrid.hpp" bodystart="65" bodyend="65"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1HeatmapScroll_1aacf176c7ea53525d736f0cb210fcff3c" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double QAccelPlot::Internal::HeatmapScroll::anchor</definition>
+        <argsstring></argsstring>
+        <name>anchor</name>
+        <qualifiedname>QAccelPlot::Internal::HeatmapScroll::anchor</qualifiedname>
+        <initializer>{0.0}</initializer>
+        <briefdescription>
+<para>Position of the outer edge of cell <computeroutput>anchorCell</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/HeatmapGrid.hpp" line="66" column="12" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/HeatmapGrid.hpp" bodystart="66" bodyend="66"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1HeatmapScroll_1a373b315be79f874a81ba76cabc56e128" prot="public" static="no" mutable="no">
+        <type>qint64</type>
+        <definition>qint64 QAccelPlot::Internal::HeatmapScroll::anchorCell</definition>
+        <argsstring></argsstring>
+        <name>anchorCell</name>
+        <qualifiedname>QAccelPlot::Internal::HeatmapScroll::anchorCell</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+<para>Number of the cell at <computeroutput>anchor</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/HeatmapGrid.hpp" line="67" column="12" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/HeatmapGrid.hpp" bodystart="67" bodyend="67"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structQAccelPlot_1_1Internal_1_1HeatmapScroll_1a02dd0c3ccc4289f0a65e59de80b3210c" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>double</type>
+        <definition>double QAccelPlot::Internal::HeatmapScroll::edge</definition>
+        <argsstring>(qint64 cell, double cellSpan) const</argsstring>
+        <name>edge</name>
+        <qualifiedname>QAccelPlot::Internal::HeatmapScroll::edge</qualifiedname>
+        <param>
+          <type>qint64</type>
+          <declname>cell</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>cellSpan</declname>
+        </param>
+        <briefdescription>
+<para>Returns the position of the edge at which cell number <emphasis>cell</emphasis> starts, with cells of <emphasis>cellSpan</emphasis>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/HeatmapGrid.hpp" line="70" column="12"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Edges of a heatmap grid that scrolls: it moves by whole cells as rows or columns are appended and dropped. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Every edge is computed from one fixed edge and a number of cells, so rounding errors don&apos;t add up over a long stream. </para>
+    </detaileddescription>
+    <location file="QAccelPlot/src/QAccelPlot/series/internal/HeatmapGrid.hpp" line="64" column="1" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/HeatmapGrid.hpp" bodystart="64" bodyend="71"/>
+    <listofallmembers>
+      <member refid="structQAccelPlot_1_1Internal_1_1HeatmapScroll_1aacf176c7ea53525d736f0cb210fcff3c" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::HeatmapScroll</scope><name>anchor</name></member>
+      <member refid="structQAccelPlot_1_1Internal_1_1HeatmapScroll_1a373b315be79f874a81ba76cabc56e128" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::HeatmapScroll</scope><name>anchorCell</name></member>
+      <member refid="structQAccelPlot_1_1Internal_1_1HeatmapScroll_1aabf4bcee0e00792d85c76ecabbd00398" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::HeatmapScroll</scope><name>direction</name></member>
+      <member refid="structQAccelPlot_1_1Internal_1_1HeatmapScroll_1a02dd0c3ccc4289f0a65e59de80b3210c" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::HeatmapScroll</scope><name>edge</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

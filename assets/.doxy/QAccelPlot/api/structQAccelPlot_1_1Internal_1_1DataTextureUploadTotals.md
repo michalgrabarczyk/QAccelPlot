@@ -45,8 +45,8 @@ _How many data textures were uploaded since the last reset, and how many bytes t
 
 | Type | Name |
 | ---: | :--- |
-|  std::int64\_t | [**bytes**](#variable-bytes)   = `{0}`<br>_Bytes of series data uploaded, without the padding of the last texture row._  |
-|  std::int64\_t | [**count**](#variable-count)   = `{0}`<br>_Number of uploads._  |
+|  std::int64\_t | [**bytes**](#variable-bytes)   = `{0}`<br>_Bytes uploaded: whole texture rows for a partial upload, otherwise the series data without the padding of its last row._  |
+|  std::int64\_t | [**count**](#variable-count)   = `{0}`<br> |
 
 
 
@@ -106,7 +106,7 @@ Tests read the totals to check how much data a frame uploads.
 
 ### variable bytes {#variable-bytes}
 
-_Bytes of series data uploaded, without the padding of the last texture row._ 
+_Bytes uploaded: whole texture rows for a partial upload, otherwise the series data without the padding of its last row._ 
 ```C++
 std::int64_t QAccelPlot::Internal::DataTextureUploadTotals::bytes;
 ```
@@ -121,13 +121,16 @@ std::int64_t QAccelPlot::Internal::DataTextureUploadTotals::bytes;
 
 ### variable count {#variable-count}
 
-_Number of uploads._ 
 ```C++
 std::int64_t QAccelPlot::Internal::DataTextureUploadTotals::count;
 ```
 
 
 
+Number of uploads. 
+
+
+        
 
 <hr>
 

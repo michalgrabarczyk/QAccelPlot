@@ -27,7 +27,7 @@
     
     
       
-        <title>Versioning and releases - QAccelPlot v0.6.0 Documentation</title>
+        <title>Versioning and releases - QAccelPlot v0.7.0 Documentation</title>
       
     
     
@@ -81,7 +81,7 @@
     "@type": "Person",
     "name": "Michal Grabarczyk"
   },
-  "softwareVersion": "0.6.0",
+  "softwareVersion": "0.7.0",
   "operatingSystem": "Cross-platform (Windows, Linux, macOS)",
   "applicationCategory": "DeveloperApplication",
   "keywords": ["plotting", "Qt Quick", "QML", "Scene Graph", "GPU", "real-time", "data visualization", "C++"]
@@ -133,7 +133,7 @@
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href=".." title="QAccelPlot v0.6.0 Documentation" class="md-header__button md-logo" aria-label="QAccelPlot v0.6.0 Documentation" data-md-component="logo">
+    <a href=".." title="QAccelPlot v0.7.0 Documentation" class="md-header__button md-logo" aria-label="QAccelPlot v0.7.0 Documentation" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -147,7 +147,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            QAccelPlot v0.6.0 Documentation
+            QAccelPlot v0.7.0 Documentation
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -271,13 +271,13 @@
 
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href=".." title="QAccelPlot v0.6.0 Documentation" class="md-nav__button md-logo" aria-label="QAccelPlot v0.6.0 Documentation" data-md-component="logo">
+    <a href=".." title="QAccelPlot v0.7.0 Documentation" class="md-nav__button md-logo" aria-label="QAccelPlot v0.7.0 Documentation" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    QAccelPlot v0.6.0 Documentation
+    QAccelPlot v0.7.0 Documentation
   </label>
   
     <div class="md-nav__source">
@@ -413,6 +413,12 @@
       
         
           
+        
+      
+        
+      
+        
+      
         
       
         
@@ -630,6 +636,62 @@
     
   
     Multiple axes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cookbook/aspect-ratio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aspect ratio lock
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cookbook/axis-limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Axis limits
   
 
     
@@ -910,6 +972,34 @@
     
   
     Error bars
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cookbook/candlesticks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Candlesticks
   
 
     
@@ -1571,12 +1661,29 @@ SPDX-License-Identifier: MIT
 <p>QAccelPlot uses release numbers in the form <code>MAJOR.MINOR.PATCH</code> and publishes
 releases under matching Git tags such as <code>v0.1.0</code>.</p>
 <h2 id="compatibility">Compatibility<a class="headerlink" href="#compatibility" title="Permanent link">&para;</a></h2>
-<p>QAccelPlot follows <a href="https://semver.org/">Semantic Versioning</a>:</p>
+<p>QAccelPlot follows <a href="https://semver.org/">Semantic Versioning</a>, which treats
+major version 0 as initial development.</p>
+<p>Before 1.0:</p>
+<ul>
+<li>Each release increments <code>MINOR</code> (<code>0.6.0</code>, <code>0.7.0</code>, ...) and may rename or
+  remove API. The changelog lists these changes under <strong>Changed</strong> and
+  <strong>Removed</strong>; read them before upgrading.</li>
+<li><code>PATCH</code> stays at zero. Fixes ship in the next minor release.</li>
+</ul>
+<p>From 1.0:</p>
 <ul>
 <li>A patch release contains backward-compatible fixes.</li>
 <li>A minor release adds backward-compatible functionality.</li>
 <li>A major release may make breaking changes.</li>
 </ul>
+<p>An installed QAccelPlot package follows the same rule in <code>find_package()</code>.
+Before 1.0, <code>find_package(QAccelPlot 0.6)</code> accepts only 0.6; from 1.0, a
+request accepts any later release with the same major version.</p>
+<p>The compatibility promise covers the QML types and the C++ API in namespace
+<code>QAccelPlot</code>. Namespace <code>QAccelPlot::Internal</code> and the headers under
+<code>internal/</code>, <code>materials/</code>, and <code>renderers/</code> are implementation details.
+They are installed because public headers include some of them. Code that
+uses them directly may need changes in any release.</p>
 <h2 id="changelog">Changelog<a class="headerlink" href="#changelog" title="Permanent link">&para;</a></h2>
 <p>The changelog has one dated section per release. Changes not yet released are
 under <code>[Unreleased]</code>.</p>
@@ -1585,10 +1692,11 @@ under <code>[Unreleased]</code>.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">FetchContent_Declare</span><span class="p">(</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="s">QAccelPlot</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="s">GIT_REPOSITORY</span><span class="w"> </span><span class="s">https://github.com/michalgrabarczyk/QAccelPlot.git</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="s">GIT_TAG</span><span class="w"> </span><span class="s">v0.6.0</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="s">GIT_TAG</span><span class="w"> </span><span class="s">v0.7.0</span>
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="p">)</span>
 </code></pre></div>
-<p><code>main</code> holds unreleased work and may change without notice.</p>
+<p><code>main</code> holds unreleased work and may change without notice. It reports the
+version of the next release, such as 0.7.0 before <code>v0.7.0</code> is tagged.</p>
 <h2 id="documentation-versions">Documentation versions<a class="headerlink" href="#documentation-versions" title="Permanent link">&para;</a></h2>
 <table>
 <thead>

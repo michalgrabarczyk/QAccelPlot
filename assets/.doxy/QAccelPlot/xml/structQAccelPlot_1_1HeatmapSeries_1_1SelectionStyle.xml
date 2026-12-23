@@ -1,0 +1,77 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structQAccelPlot_1_1HeatmapSeries_1_1SelectionStyle" kind="struct" language="C++" prot="private">
+    <compoundname>QAccelPlot::HeatmapSeries::SelectionStyle</compoundname>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structQAccelPlot_1_1HeatmapSeries_1_1SelectionStyle_1ac65e1d861b948298fb99256fbb010a4c" prot="public" static="no" mutable="no">
+        <type>QColor</type>
+        <definition>QColor QAccelPlot::HeatmapSeries::SelectionStyle::fillColor</definition>
+        <argsstring></argsstring>
+        <name>fillColor</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::SelectionStyle::fillColor</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="352" column="16" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="352" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1HeatmapSeries_1_1SelectionStyle_1a20e89adec636268199591e52be1500ce" prot="public" static="no" mutable="no">
+        <type>QColor</type>
+        <definition>QColor QAccelPlot::HeatmapSeries::SelectionStyle::unselectedFillColor</definition>
+        <argsstring></argsstring>
+        <name>unselectedFillColor</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::SelectionStyle::unselectedFillColor</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="353" column="16" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="353" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1HeatmapSeries_1_1SelectionStyle_1ac4dc983c23655c1dfd69d1d997bb6a8c" prot="public" static="no" mutable="no">
+        <type>QColor</type>
+        <definition>QColor QAccelPlot::HeatmapSeries::SelectionStyle::borderColor</definition>
+        <argsstring></argsstring>
+        <name>borderColor</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::SelectionStyle::borderColor</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="354" column="16" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="354" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1HeatmapSeries_1_1SelectionStyle_1a15a892e900495060ecf06eecf8c744f1" prot="public" static="no" mutable="no">
+        <type>qreal</type>
+        <definition>qreal QAccelPlot::HeatmapSeries::SelectionStyle::borderWidth</definition>
+        <argsstring></argsstring>
+        <name>borderWidth</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::SelectionStyle::borderWidth</qualifiedname>
+        <initializer>{0.0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="355" column="15" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="355" bodyend="355"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para><ref refid="classQAccelPlot_1_1Colors" kindref="compound">Colors</ref> and outline the series draws over its cells while any cell is selected. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="351" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="351" bodyend="356"/>
+    <listofallmembers>
+      <member refid="structQAccelPlot_1_1HeatmapSeries_1_1SelectionStyle_1ac4dc983c23655c1dfd69d1d997bb6a8c" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries::SelectionStyle</scope><name>borderColor</name></member>
+      <member refid="structQAccelPlot_1_1HeatmapSeries_1_1SelectionStyle_1a15a892e900495060ecf06eecf8c744f1" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries::SelectionStyle</scope><name>borderWidth</name></member>
+      <member refid="structQAccelPlot_1_1HeatmapSeries_1_1SelectionStyle_1ac65e1d861b948298fb99256fbb010a4c" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries::SelectionStyle</scope><name>fillColor</name></member>
+      <member refid="structQAccelPlot_1_1HeatmapSeries_1_1SelectionStyle_1a20e89adec636268199591e52be1500ce" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries::SelectionStyle</scope><name>unselectedFillColor</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

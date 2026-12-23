@@ -16,7 +16,7 @@
         <link rel="prev" href="../axis-labels/">
       
       
-        <link rel="next" href="../styling/">
+        <link rel="next" href="../aspect-ratio/">
       
       
         
@@ -27,7 +27,7 @@
     
     
       
-        <title>Multiple axes - QAccelPlot v0.6.0 Documentation</title>
+        <title>Multiple axes - QAccelPlot v0.7.0 Documentation</title>
       
     
     
@@ -81,7 +81,7 @@
     "@type": "Person",
     "name": "Michal Grabarczyk"
   },
-  "softwareVersion": "0.6.0",
+  "softwareVersion": "0.7.0",
   "operatingSystem": "Cross-platform (Windows, Linux, macOS)",
   "applicationCategory": "DeveloperApplication",
   "keywords": ["plotting", "Qt Quick", "QML", "Scene Graph", "GPU", "real-time", "data visualization", "C++"]
@@ -133,7 +133,7 @@
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="../.." title="QAccelPlot v0.6.0 Documentation" class="md-header__button md-logo" aria-label="QAccelPlot v0.6.0 Documentation" data-md-component="logo">
+    <a href="../.." title="QAccelPlot v0.7.0 Documentation" class="md-header__button md-logo" aria-label="QAccelPlot v0.7.0 Documentation" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -147,7 +147,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            QAccelPlot v0.6.0 Documentation
+            QAccelPlot v0.7.0 Documentation
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -271,13 +271,13 @@
 
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="QAccelPlot v0.6.0 Documentation" class="md-nav__button md-logo" aria-label="QAccelPlot v0.6.0 Documentation" data-md-component="logo">
+    <a href="../.." title="QAccelPlot v0.7.0 Documentation" class="md-nav__button md-logo" aria-label="QAccelPlot v0.7.0 Documentation" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    QAccelPlot v0.6.0 Documentation
+    QAccelPlot v0.7.0 Documentation
   </label>
   
     <div class="md-nav__source">
@@ -415,6 +415,12 @@
       
         
           
+        
+      
+        
+      
+        
+      
         
       
         
@@ -716,10 +722,77 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#limit-interactions-per-axis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limit interactions per axis
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../aspect-ratio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aspect ratio lock
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../axis-limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Axis limits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -992,6 +1065,34 @@
     
   
     Error bars
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../candlesticks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Candlesticks
   
 
     
@@ -1503,6 +1604,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#limit-interactions-per-axis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limit interactions per axis
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1542,7 +1654,7 @@ horizontal axis or the width of a vertical axis:</p>
 <a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="p">}</span>
 </code></pre></div>
 <p><code>layoutSize</code> does not grow with label text, fonts, or formatters. Choose a value
-that fits the tick labels and axis title.</p>
+that fits the tick labels and axis label.</p>
 <h2 id="secondary-axes">Secondary axes<a class="headerlink" href="#secondary-axes" title="Permanent link">&para;</a></h2>
 <p><a href="../../api/classQAccelPlot_1_1PlotView/#property-x2axis-12"><code>x2Axis</code></a> is placed at the top and <a href="../../api/classQAccelPlot_1_1PlotView/#property-y2axis-12"><code>y2Axis</code></a> on the right.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kr">import</span> <span class="nx">QtQuick</span>
@@ -1605,6 +1717,66 @@ the plot's left edge inward.</p>
 <a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a><span class="p">}</span>
 </code></pre></div>
 <p>Complete source: <a href="https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/axes/multiple_axes"><code>examples/axes/multiple_axes</code></a></p>
+<h2 id="limit-interactions-per-axis">Limit interactions per axis<a class="headerlink" href="#limit-interactions-per-axis" title="Permanent link">&para;</a></h2>
+<p><a href="../../api/classQAccelPlot_1_1Axis/#property-interactions-12"><code>interactions</code></a> picks the mouse gestures that may change an
+axis's viewport range. It takes <code>Interaction</code> flags and defaults to
+<code>Interaction.All</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Gesture</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Interaction.Pan</code></td>
+<td>Left drag on the axis or in the plot area</td>
+</tr>
+<tr>
+<td><code>Interaction.Zoom</code></td>
+<td>Wheel over the axis or the plot area, and <a href="../rectangle-zoom/">rectangle zoom</a></td>
+</tr>
+<tr>
+<td><code>Interaction.Rescale</code></td>
+<td>Double-click on the axis or in the plot area</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kr">import</span> <span class="nx">QAccelPlot</span> <span class="nx">as</span> <span class="nx">QAccelPlot</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Plot</span> <span class="p">{</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    <span class="c1">// Never moved by the mouse.</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    <span class="k">xAxis:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Axis</span> <span class="p">{</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>        <span class="k">interactions:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Interaction</span><span class="p">.</span><span class="nx">None</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    <span class="p">}</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>    <span class="c1">// Pans and zooms, but a double-click keeps the range.</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>    <span class="k">yAxis:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Axis</span> <span class="p">{</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>        <span class="k">interactions:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Interaction</span><span class="p">.</span><span class="nx">All</span> <span class="o">&amp;</span> <span class="o">~</span><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Interaction</span><span class="p">.</span><span class="nx">Rescale</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>    <span class="p">}</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="p">}</span>
+</code></pre></div>
+<ul>
+<li>A gesture in the plot area changes only the attached axes that allow it.</li>
+<li>A gesture on an axis that doesn't allow it changes no range; the plot area
+  doesn't take it over. <code>Axis.doubleClicked</code> is still emitted.</li>
+<li>A rectangle selection zooms only the axes with <code>Interaction.Zoom</code> and spans
+  the full plot area in the other orientation. With no such axis, the
+  selection gesture pans instead. <a href="../../api/classQAccelPlot_1_1PlotView/#function-zoomtorect"><code>zoomToRect()</code></a> also zooms
+  only the axes with <code>Interaction.Zoom</code>.</li>
+<li>An <a href="../aspect-ratio/">aspect-locked</a> group zooms as one unit, by the wheel
+  or a rectangle selection, only when every axis in it allows
+  <code>Interaction.Zoom</code>. Panning stays per axis. After a double-click rescales
+  the axes that allow it, the lock may widen any axis in the group.</li>
+<li>Setting ranges from code ignores the flags: <code>viewportMin</code>, <code>viewportMax</code>,
+  <code>setViewportRange()</code>, <code>rescaleToData()</code>, <code>rescaleAllAxes()</code>, <code>autoRescale</code>,
+  and the aspect lock's widening change every axis.</li>
+<li>The flags don't affect <a href="../axis-limits/">axis limits</a>: every change of a
+  viewport range stays inside its axis' limits.</li>
+<li><code>ColorBar.interactions</code> takes the same flags but defaults to
+  <code>Interaction.None</code>; see <a href="../point-clouds/#show-a-color-bar">Show a color bar</a>.</li>
+</ul>
+<p>Complete source: <a href="https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/showcases/vibration_monitoring"><code>examples/showcases/vibration_monitoring</code></a></p>
 
 
 
@@ -1660,13 +1832,13 @@ the plot's left edge inward.</p>
         
         
           
-          <a href="../styling/" class="md-footer__link md-footer__link--next" aria-label="Next: Styling and transitions">
+          <a href="../aspect-ratio/" class="md-footer__link md-footer__link--next" aria-label="Next: Aspect ratio lock">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Styling and transitions
+                Aspect ratio lock
               </div>
             </div>
             <div class="md-footer__button md-icon">

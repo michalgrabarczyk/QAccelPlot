@@ -71,9 +71,10 @@ flowchart TB
 
 | Type | Name |
 | ---: | :--- |
+| property [**ColormapExtremes**](classQAccelPlot_1_1ColormapExtremes.md) \* | [**extremes**](classQAccelPlot_1_1Colormap.md#property-extremes-12)  <br>[_**Colors**_](classQAccelPlot_1_1Colors.md) _that override the ramp:_`overColor` _for color values past_`max` _or_`overThreshold` _,_`underColor` _for those past_`min` _or_`underThreshold` _, and_`invalidColor` _for those the colormap cannot map._ |
 | property bool | [**logScale**](classQAccelPlot_1_1Colormap.md#property-logscale-12)  <br>_Whether values are placed on the ramp in log10 instead of linearly. Default:_ `false` _._ |
-| property qreal | [**max**](classQAccelPlot_1_1Colormap.md#property-max-12)  <br>_Value at ramp position 1. Unset (NaN) resolves it from the data. Default: unset._  |
-| property qreal | [**min**](classQAccelPlot_1_1Colormap.md#property-min-12)  <br>_Value at ramp position 0. Unset (NaN) resolves it from the data. Default: unset._  |
+| property qreal | [**max**](classQAccelPlot_1_1Colormap.md#property-max-12)  <br>_Value at ramp position 1. Unset by default: each series resolves it from its data._  |
+| property qreal | [**min**](classQAccelPlot_1_1Colormap.md#property-min-12)  <br>_Value at ramp position 0. Unset by default: each series resolves it from its data._  |
 | property [**Preset**](classQAccelPlot_1_1Colormap.md#enum-preset) | [**preset**](classQAccelPlot_1_1Colormap.md#property-preset-12)  <br>_Built-in color ramp. Ignored when_ `stops` _is non-empty. Default:_`Viridis` _._ |
 | property bool | [**reversed**](classQAccelPlot_1_1Colormap.md#property-reversed-12)  <br>_Whether the ramp runs from its last color to its first. Applies to_ `preset` _and_`stops` _alike. Default:_`false` _._ |
 | property QQmlListProperty&lt; QObject &gt; | [**stops**](classQAccelPlot_1_1Colormap.md#property-stops-12)  <br>_Custom ramp as a list of objects with_ `position` _and_`color` _, such as_`GradientStop` _. Overrides_`preset` _when non-empty. Stops are read again once the component is complete. The ramp follows changes to a stop that notifies them, to a_`GradientStop` _inside a_`Gradient` _, and to a_`GradientStop` _declared in this list._ |
@@ -85,7 +86,7 @@ flowchart TB
 
 | Type | Name |
 | ---: | :--- |
-| signal void | [**colormapChanged**](classQAccelPlot_1_1Colormap.md#signal-colormapchanged)  <br>_Emitted when the ramp, its bounds, or_ `logScale` _changes._ |
+| signal void | [**colormapChanged**](classQAccelPlot_1_1Colormap.md#signal-colormapchanged)  <br>_Emitted when the ramp, its bounds,_ `logScale` _, or a member of_`extremes` _changes._ |
 
 
 
@@ -95,10 +96,13 @@ flowchart TB
 | Type | Name |
 | ---: | :--- |
 |   | [**Colormap**](#function-colormap) (QObject \* parent=nullptr) <br>_Constructs a_ [_**Colormap**_](classQAccelPlot_1_1Colormap.md) _with the given__parent_ _._ |
+|  [**ColormapExtremes**](classQAccelPlot_1_1ColormapExtremes.md) \* | [**extremes**](#function-extremes-22) () const<br>_Returns the colors that override the ramp and their thresholds, owned by this colormap._  |
 |  bool | [**logScale**](#function-logscale-22) () const<br>_Returns_ `true` _when values are placed on the ramp in log10._ |
 |  qreal | [**max**](#function-max-22) () const<br>_Returns the fixed upper bound, or NaN when it is resolved from the data._  |
 |  qreal | [**min**](#function-min-22) () const<br>_Returns the fixed lower bound, or NaN when it is resolved from the data._  |
 |  [**Preset**](classQAccelPlot_1_1Colormap.md#enum-preset) | [**preset**](#function-preset-22) () const<br>_Returns the built-in ramp._  |
+|  void | [**resetMax**](#function-resetmax) () <br>_Unsets the upper bound, so it is resolved from the data again._  |
+|  void | [**resetMin**](#function-resetmin) () <br>_Unsets the lower bound, so it is resolved from the data again._  |
 |  const std::vector&lt; [**GradientStopData**](structQAccelPlot_1_1GradientStopData.md) &gt; & | [**resolvedStops**](#function-resolvedstops) () const<br>_Returns the resolved ramp stops, in position order and covering [0, 1]._  |
 |  bool | [**reversed**](#function-reversed-22) () const<br>_Returns whether the ramp is reversed._  |
 |  void | [**setLogScale**](#function-setlogscale) (bool on) <br>_Sets log-scale placement to_ _on_ _._ |
@@ -180,7 +184,7 @@ enum QAccelPlot::Colormap::Preset {
 
 
 
-The perceptually uniform ramps are sampled from the matplotlib originals. Prefer them over `Rainbow`, whose uneven lightness invents boundaries that are not in the data. 
+Prefer the perceptually uniform ramps over `Rainbow`, whose uneven lightness invents boundaries that are not in the data. 
 
 
         
@@ -188,6 +192,25 @@ The perceptually uniform ramps are sampled from the matplotlib originals. Prefer
 <hr>
 ## Public Properties Documentation
 
+
+
+
+
+### property extremes {#property-extremes-12}
+
+[_**Colors**_](classQAccelPlot_1_1Colors.md) _that override the ramp:_`overColor` _for color values past_`max` _or_`overThreshold` _,_`underColor` _for those past_`min` _or_`underThreshold` _, and_`invalidColor` _for those the colormap cannot map._
+```C++
+ColormapExtremes* QAccelPlot::Colormap::extremes;
+```
+
+
+
+Each member is unset by default. See `ColormapExtremes` for which value takes which color. 
+
+
+        
+
+<hr>
 
 
 
@@ -213,13 +236,17 @@ Values at or below zero are unmapped. A `ColorBar` showing the colormap gets dec
 
 ### property max {#property-max-12}
 
-_Value at ramp position 1. Unset (NaN) resolves it from the data. Default: unset._ 
+_Value at ramp position 1. Unset by default: each series resolves it from its data._ 
 ```C++
 qreal QAccelPlot::Colormap::max;
 ```
 
 
 
+Reads NaN while unset; assign `undefined` to unset it. `ColormappedSeries::dataValueMax` holds the value a series resolved. 
+
+
+        
 
 <hr>
 
@@ -228,13 +255,17 @@ qreal QAccelPlot::Colormap::max;
 
 ### property min {#property-min-12}
 
-_Value at ramp position 0. Unset (NaN) resolves it from the data. Default: unset._ 
+_Value at ramp position 0. Unset by default: each series resolves it from its data._ 
 ```C++
 qreal QAccelPlot::Colormap::min;
 ```
 
 
 
+Reads NaN while unset; assign `undefined` to unset it. `ColormappedSeries::dataValueMin` holds the value a series resolved. 
+
+
+        
 
 <hr>
 
@@ -290,7 +321,7 @@ QQmlListProperty<QObject> QAccelPlot::Colormap::stops;
 
 ### signal colormapChanged {#signal-colormapchanged}
 
-_Emitted when the ramp, its bounds, or_ `logScale` _changes._
+_Emitted when the ramp, its bounds,_ `logScale` _, or a member of_`extremes` _changes._
 ```C++
 void QAccelPlot::Colormap::colormapChanged;
 ```
@@ -312,6 +343,21 @@ _Constructs a_ [_**Colormap**_](classQAccelPlot_1_1Colormap.md) _with the given_
 explicit QAccelPlot::Colormap::Colormap (
     QObject * parent=nullptr
 ) 
+```
+
+
+
+
+<hr>
+
+
+
+
+### function extremes {#function-extremes-22}
+
+_Returns the colors that override the ramp and their thresholds, owned by this colormap._ 
+```C++
+ColormapExtremes * QAccelPlot::Colormap::extremes () const
 ```
 
 
@@ -372,6 +418,36 @@ qreal QAccelPlot::Colormap::min () const
 _Returns the built-in ramp._ 
 ```C++
 Preset QAccelPlot::Colormap::preset () const
+```
+
+
+
+
+<hr>
+
+
+
+
+### function resetMax {#function-resetmax}
+
+_Unsets the upper bound, so it is resolved from the data again._ 
+```C++
+void QAccelPlot::Colormap::resetMax () 
+```
+
+
+
+
+<hr>
+
+
+
+
+### function resetMin {#function-resetmin}
+
+_Unsets the lower bound, so it is resolved from the data again._ 
+```C++
+void QAccelPlot::Colormap::resetMin () 
 ```
 
 

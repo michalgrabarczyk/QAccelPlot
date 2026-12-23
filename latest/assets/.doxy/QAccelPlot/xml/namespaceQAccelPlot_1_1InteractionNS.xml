@@ -1,0 +1,73 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="namespaceQAccelPlot_1_1InteractionNS" kind="namespace" language="C++">
+    <compoundname>QAccelPlot::InteractionNS</compoundname>
+    <sectiondef kind="enum">
+      <memberdef kind="enum" id="namespaceQAccelPlot_1_1InteractionNS_1a83be9920798a21e37568c7c21da9b6c5" prot="public" static="no" strong="yes">
+        <type></type>
+        <name>Interaction</name>
+        <qualifiedname>QAccelPlot::InteractionNS::Interaction</qualifiedname>
+        <enumvalue id="namespaceQAccelPlot_1_1InteractionNS_1a83be9920798a21e37568c7c21da9b6c5a6adf97f83acf6453d4a6a4b1070f3754" prot="public">
+          <name>None</name>
+          <initializer>= 0x0</initializer>
+          <briefdescription>
+<para>No gesture. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespaceQAccelPlot_1_1InteractionNS_1a83be9920798a21e37568c7c21da9b6c5af6d4a17b27da35c2d90ce13801f36782" prot="public">
+          <name>Pan</name>
+          <initializer>= 0x1</initializer>
+          <briefdescription>
+<para>Dragging moves the range. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespaceQAccelPlot_1_1InteractionNS_1a83be9920798a21e37568c7c21da9b6c5a4252b72e6ebcd4d4b4c2e46a786f03d2" prot="public">
+          <name>Zoom</name>
+          <initializer>= 0x2</initializer>
+          <briefdescription>
+<para>The mouse wheel zooms the range. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespaceQAccelPlot_1_1InteractionNS_1a83be9920798a21e37568c7c21da9b6c5a10c5a8b543a19ff11f0e3be9dd16626a" prot="public">
+          <name>Rescale</name>
+          <initializer>= 0x4</initializer>
+          <briefdescription>
+<para>A double-click fits the range to the data. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespaceQAccelPlot_1_1InteractionNS_1a83be9920798a21e37568c7c21da9b6c5ab1c94ca2fbc3e78fc30069c8d0f01680" prot="public">
+          <name>All</name>
+          <initializer>= Pan | Zoom | Rescale</initializer>
+          <briefdescription>
+<para>Every gesture: <computeroutput>Pan</computeroutput>, <computeroutput>Zoom</computeroutput>, and <computeroutput>Rescale</computeroutput>. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>Mouse gesture that changes a range: an axis&apos;s viewport range or a color bar&apos;s value range. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Combine values with <computeroutput></computeroutput>| and <computeroutput>&amp;</computeroutput> ~, for example <computeroutput>Interaction.All &amp; ~Interaction.Rescale</computeroutput>. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/Interaction.hpp" line="25" column="1" bodyfile="QAccelPlot/src/QAccelPlot/Interaction.hpp" bodystart="25" bodyend="31"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Namespace exposing the mouse interaction flags to QML as <computeroutput><ref refid="namespaceQAccelPlot_1_1InteractionNS_1a83be9920798a21e37568c7c21da9b6c5" kindref="member">Interaction</ref></computeroutput>. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="QAccelPlot/src/QAccelPlot/Interaction.hpp" line="18" column="1"/>
+  </compounddef>
+</doxygen>

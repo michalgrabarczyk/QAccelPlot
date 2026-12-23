@@ -4,7 +4,6 @@
     <compoundname>QAccelPlot::BandSeries</compoundname>
     <basecompoundref refid="classQAccelPlot_1_1PlotSeries" prot="public" virt="non-virtual">QAccelPlot::PlotSeries</basecompoundref>
     <includes local="no">BandSeries.hpp</includes>
-    <innerclass refid="structQAccelPlot_1_1BandSeries_1_1Span" prot="private">QAccelPlot::BandSeries::Span</innerclass>
     <innerclass refid="structQAccelPlot_1_1BandSeries_1_1RenderView" prot="private">QAccelPlot::BandSeries::RenderView</innerclass>
     <sectiondef kind="property">
       <memberdef kind="property" id="classQAccelPlot_1_1BandSeries_1a3d9da792a29d7d1f641a9bc578eb7592" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
@@ -22,7 +21,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="58" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" bodystart="58" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="59" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" bodystart="59" bodyend="-1"/>
       </memberdef>
       <memberdef kind="property" id="classQAccelPlot_1_1BandSeries_1adda2de3bf8a1105952a6095a24b88354" prot="public" static="no" readable="yes" writable="no" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type><ref refid="classQAccelPlot_1_1BandEdges" kindref="compound">BandEdges</ref> *</type>
@@ -38,7 +37,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="60" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" bodystart="60" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="61" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" bodystart="61" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -54,7 +53,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="160" column="12" bodyfile="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" bodystart="160" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="159" column="12" bodyfile="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" bodystart="159" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1BandSeries_1ad65655de23663d552d8001bc5e1239ee" prot="private" static="no" mutable="no">
         <type><ref refid="classQAccelPlot_1_1BandEdges" kindref="compound">BandEdges</ref> *</type>
@@ -69,7 +68,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="161" column="15" bodyfile="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" bodystart="161" bodyend="161"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="160" column="15" bodyfile="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" bodystart="160" bodyend="160"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1BandSeries_1a55387aa9462bf91305d0c1a07ba034ba" prot="private" static="no" mutable="no">
         <type>std::optional&lt; QPointF &gt;</type>
@@ -83,7 +82,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="163" column="19" bodyfile="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" bodystart="163" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="162" column="19" bodyfile="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" bodystart="162" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1BandSeries_1ac8f12b454dd9335f3391b23113d8b86b" prot="private" static="no" mutable="no">
         <type>std::uint64_t</type>
@@ -98,22 +97,22 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="165" column="19" bodyfile="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" bodystart="165" bodyend="165"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="164" column="19" bodyfile="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" bodystart="164" bodyend="164"/>
       </memberdef>
-      <memberdef kind="variable" id="classQAccelPlot_1_1BandSeries_1acdc236e583ef48a89d599da6862819cf" prot="private" static="no" mutable="no">
-        <type>bool</type>
-        <definition>bool QAccelPlot::BandSeries::xAscending_</definition>
+      <memberdef kind="variable" id="classQAccelPlot_1_1BandSeries_1a2cd62339aef447abb145c7b432875d07" prot="private" static="no" mutable="no">
+        <type>int</type>
+        <definition>int QAccelPlot::BandSeries::xOrderBreaks_</definition>
         <argsstring></argsstring>
-        <name>xAscending_</name>
-        <qualifiedname>QAccelPlot::BandSeries::xAscending_</qualifiedname>
-        <initializer>{true}</initializer>
+        <name>xOrderBreaks_</name>
+        <qualifiedname>QAccelPlot::BandSeries::xOrderBreaks_</qualifiedname>
+        <initializer>{0}</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="166" column="10" bodyfile="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" bodystart="166" bodyend="166"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="166" column="9" bodyfile="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" bodystart="166" bodyend="166"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1BandSeries_1a49226e4f98fc907d5d01468ceab59ad7" prot="private" static="no" mutable="no">
         <type>QMetaObject::Connection</type>
@@ -179,7 +178,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="64" column="14"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="65" column="14"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BandSeries_1a5029ee1e64f35da828d7aeedfdbd53aa" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>QColor</type>
@@ -194,7 +193,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="67" column="12"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="68" column="12"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BandSeries_1a54137fab272e9f0d0496be1621e765af" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -213,7 +212,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="69" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="70" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BandSeries_1ae0e528fee6e8dabd6ba59caed143a035" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classQAccelPlot_1_1BandEdges" kindref="compound">BandEdges</ref> *</type>
@@ -228,7 +227,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="72" column="15"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="73" column="15"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BandSeries_1ab84e2a7342e0897019acd04feec3ee07" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>Q_INVOKABLE void</type>
@@ -255,7 +254,39 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="75" column="22"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="76" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1BandSeries_1a9b46829cf8f68171977f67de48d09336" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>Q_INVOKABLE void</type>
+        <definition>Q_INVOKABLE void QAccelPlot::BandSeries::replaceData</definition>
+        <argsstring>(int index, qreal x, qreal low, qreal high)</argsstring>
+        <name>replaceData</name>
+        <qualifiedname>QAccelPlot::BandSeries::replaceData</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>index</declname>
+        </param>
+        <param>
+          <type>qreal</type>
+          <declname>x</declname>
+        </param>
+        <param>
+          <type>qreal</type>
+          <declname>low</declname>
+        </param>
+        <param>
+          <type>qreal</type>
+          <declname>high</declname>
+        </param>
+        <briefdescription>
+<para>Replaces data point <emphasis>index</emphasis> with (<emphasis>x</emphasis>, <emphasis>low</emphasis>, <emphasis>high</emphasis>). Triggers a redraw. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>An <emphasis>index</emphasis> out of range logs a warning and changes nothing. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="80" column="22"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BandSeries_1a6e0c16437a366d139d0710e64a1c24f6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>Q_INVOKABLE void</type>
@@ -282,7 +313,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="77" column="22"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="82" column="22"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BandSeries_1a31a4e8edb95db554a1a4b3d4701d3f81" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -309,7 +340,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="79" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="84" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BandSeries_1a8eeea05a3a47c2baef2e99d2fa7355a3" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>Q_INVOKABLE void</type>
@@ -325,7 +356,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="84" column="22"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="89" column="22"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BandSeries_1a4c58d52692df3b79bed467bb426a2bca" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>std::optional&lt; <ref refid="structQAccelPlot_1_1LegendEntry" kindref="compound">LegendEntry</ref> &gt;</type>
@@ -341,7 +372,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="86" column="19"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="91" column="19"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BandSeries_1a967f4dedc566ec6ad83df050f6e19074" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>Q_INVOKABLE QVariantMap</type>
@@ -361,7 +392,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="94" column="29"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="99" column="29"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BandSeries_1ace163317a0b6958987975b03cdba4422" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -381,7 +412,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="100" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="105" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BandSeries_1a5615889cceabfee35f5e3e2dbd25f455" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -405,7 +436,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="81" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="86" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BandSeries_1af143a846c63372800995a0bd4f058598" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -428,7 +459,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="81" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="86" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BandSeries_1a683165ce25c4f4a2f0cf3a36852c3721" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -449,13 +480,13 @@
           <declname>bounds</declname>
         </param>
         <briefdescription>
-<para>Like <computeroutput>setData</computeroutput>(<emphasis>data</emphasis>, <emphasis>count</emphasis>), with the data extents given as <emphasis>bounds</emphasis> instead of scanned for. </para>
+<para>Like <computeroutput>setData</computeroutput>(<emphasis>data</emphasis>, <emphasis>count</emphasis>), with the data ranges given as <emphasis>bounds</emphasis> instead of scanned for. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="81" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="86" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BandSeries_1ad10aa7307918305c127eb0b98c962484" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -476,13 +507,13 @@
           <declname>bounds</declname>
         </param>
         <briefdescription>
-<para>Like <computeroutput>setData</computeroutput>(<emphasis>data</emphasis>, <emphasis>count</emphasis>), with the data extents given as <emphasis>bounds</emphasis> instead of scanned for. </para>
+<para>Like <computeroutput>setData</computeroutput>(<emphasis>data</emphasis>, <emphasis>count</emphasis>), with the data ranges given as <emphasis>bounds</emphasis> instead of scanned for. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="81" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="86" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BandSeries_1aa3475ca31d506b1b1c28ea586d61402e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -505,7 +536,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="82" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="87" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BandSeries_1a1180d75ce402fbf92fd7d95a4d0acda4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -528,7 +559,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="82" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="87" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BandSeries_1ab0d977683b1b06807842ade3c6011a3a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -549,13 +580,13 @@
           <declname>bounds</declname>
         </param>
         <briefdescription>
-<para>Like <computeroutput>setDataF</computeroutput>(<emphasis>data</emphasis>, <emphasis>count</emphasis>), with the data extents given as <emphasis>bounds</emphasis> instead of scanned for. </para>
+<para>Like <computeroutput>setDataF</computeroutput>(<emphasis>data</emphasis>, <emphasis>count</emphasis>), with the data ranges given as <emphasis>bounds</emphasis> instead of scanned for. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="82" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="87" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BandSeries_1a795dc3374e83da98b6a471bb55f51fbd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -576,13 +607,13 @@
           <declname>bounds</declname>
         </param>
         <briefdescription>
-<para>Like <computeroutput>setDataF</computeroutput>(<emphasis>data</emphasis>, <emphasis>count</emphasis>), with the data extents given as <emphasis>bounds</emphasis> instead of scanned for. </para>
+<para>Like <computeroutput>setDataF</computeroutput>(<emphasis>data</emphasis>, <emphasis>count</emphasis>), with the data ranges given as <emphasis>bounds</emphasis> instead of scanned for. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="82" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="87" column="5"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="signal">
@@ -599,7 +630,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="104" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="109" column="10"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="protected-func">
@@ -617,7 +648,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="117" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="122" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BandSeries_1a8c09abc5ec9b899f713a66e6ff279a5c" prot="protected" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
@@ -633,31 +664,27 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="119" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="124" column="10"/>
       </memberdef>
-      <memberdef kind="function" id="classQAccelPlot_1_1BandSeries_1aba9b8caed6a6a60c7dbb09371f307634" prot="protected" static="no" const="no" explicit="no" inline="no" virt="virtual">
+      <memberdef kind="function" id="classQAccelPlot_1_1BandSeries_1abe13c3b4b8d3cde2c988633dd1c915b9" prot="protected" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
         <definition>void QAccelPlot::BandSeries::onDataPointsChanged</definition>
-        <argsstring>(DataChange change, int previousCount) override</argsstring>
+        <argsstring>(const DataUpdate &amp;dataUpdate) override</argsstring>
         <name>onDataPointsChanged</name>
         <qualifiedname>QAccelPlot::BandSeries::onDataPointsChanged</qualifiedname>
-        <reimplements refid="classQAccelPlot_1_1PlotSeries_1a6aa2a1a96940b34ac259143005b0aa47">onDataPointsChanged</reimplements>
+        <reimplements refid="classQAccelPlot_1_1PlotSeries_1ab61abad910eae7897710d1d3e66a4084">onDataPointsChanged</reimplements>
         <param>
-          <type><ref refid="classQAccelPlot_1_1PlotSeries_1a7f2b4290f315a7c3d22b7982763b8bc8" kindref="member">DataChange</ref></type>
-          <declname>change</declname>
-        </param>
-        <param>
-          <type>int</type>
-          <declname>previousCount</declname>
+          <type>const <ref refid="structQAccelPlot_1_1PlotSeries_1_1DataUpdate" kindref="compound">DataUpdate</ref> &amp;</type>
+          <declname>dataUpdate</declname>
         </param>
         <briefdescription>
-<para>Refreshes the X order, the hover state, and the count after the data points changed. </para>
+<para>Updates the X order and the hover state; an appended or modified data point checks only its neighbors. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="121" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="126" column="10"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -677,7 +704,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="142" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="141" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BandSeries_1a65679ecfeb587f3c2af33671eff5ddb2" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>double</type>
@@ -699,7 +726,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="144" column="12"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="143" column="12"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BandSeries_1a903a5ed8a8fb7d468c0e36f7a52c5a26" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -717,28 +744,36 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="145" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="144" column="10"/>
       </memberdef>
-      <memberdef kind="function" id="classQAccelPlot_1_1BandSeries_1ae9e33e2f1dbbab8e88612c7bcee6f725" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>void</type>
-        <definition>void QAccelPlot::BandSeries::updateXAscending</definition>
-        <argsstring>()</argsstring>
-        <name>updateXAscending</name>
-        <qualifiedname>QAccelPlot::BandSeries::updateXAscending</qualifiedname>
+      <memberdef kind="function" id="classQAccelPlot_1_1BandSeries_1a62375d3bff063b61eec89aeb035cca8b" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int QAccelPlot::BandSeries::xOrderBreaksAround</definition>
+        <argsstring>(int index, double x) const</argsstring>
+        <name>xOrderBreaksAround</name>
+        <qualifiedname>QAccelPlot::BandSeries::xOrderBreaksAround</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>index</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>x</declname>
+        </param>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="146" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="146" column="9"/>
       </memberdef>
-      <memberdef kind="function" id="classQAccelPlot_1_1BandSeries_1a695ff6c69bdcaca2317c8e05c8ea29ef" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type>std::optional&lt; Span &gt;</type>
-        <definition>std::optional&lt; Span &gt; QAccelPlot::BandSeries::spanAt</definition>
+      <memberdef kind="function" id="classQAccelPlot_1_1BandSeries_1a3bf610900c2493001d3435086599f669" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>std::optional&lt; <ref refid="structQAccelPlot_1_1Range" kindref="compound">Range</ref> &gt;</type>
+        <definition>std::optional&lt; Range &gt; QAccelPlot::BandSeries::rangeAt</definition>
         <argsstring>(qreal x, int dataPointCount) const</argsstring>
-        <name>spanAt</name>
-        <qualifiedname>QAccelPlot::BandSeries::spanAt</qualifiedname>
+        <name>rangeAt</name>
+        <qualifiedname>QAccelPlot::BandSeries::rangeAt</qualifiedname>
         <param>
           <type>qreal</type>
           <declname>x</declname>
@@ -769,20 +804,6 @@
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="149" column="10"/>
       </memberdef>
-      <memberdef kind="function" id="classQAccelPlot_1_1BandSeries_1aadcf29035cd7ddd7bb3d65ea334d7275" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type>QColor</type>
-        <definition>QColor QAccelPlot::BandSeries::edgeColor</definition>
-        <argsstring>() const</argsstring>
-        <name>edgeColor</name>
-        <qualifiedname>QAccelPlot::BandSeries::edgeColor</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="150" column="12"/>
-      </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BandSeries_1aa080b4b3822be01b8414e58a54e8a1c0" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void QAccelPlot::BandSeries::refreshHovered</definition>
@@ -795,7 +816,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="152" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="151" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BandSeries_1a14444e0fd914f8d9f8f88c73600bea05" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -809,7 +830,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="154" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="153" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BandSeries_1a7cfe200400550705cb2c15a103e88d9f" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>RenderView</type>
@@ -823,7 +844,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="155" column="16"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="154" column="16"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BandSeries_1ab79d15f0ef9274611e6a40427ca7d906" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -849,7 +870,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="156" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="155" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1BandSeries_1a5ddcd606a643f4d38bb2c28c2a4a7077" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>QSGGeometryNode *</type>
@@ -883,7 +904,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="157" column="21"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="156" column="21"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -896,7 +917,7 @@
 </simplesect>
 <simplesect kind="par"><title>Invalid data points</title><para>A data point is invalid when <computeroutput>x</computeroutput>, <computeroutput>low</computeroutput>, or <computeroutput>high</computeroutput> is NaN or ±Inf, or is not strictly positive on a log-scale axis. The fill and the edge lines leave a gap at invalid data points. Auto-ranging skips invalid values one by one.</para>
 </simplesect>
-<simplesect kind="par"><title>Limits</title><para>At most 16,777,216 (2^24) data points are drawn, fewer on GPUs whose maximum texture size is below 6144. Data points beyond the limit are not drawn, and a warning is logged once.</para>
+<simplesect kind="par"><title>Limits</title><para>At most 16,777,216 (2^24) data points are drawn. GPUs with a maximum texture size below 8192 may draw fewer. Data points beyond the limit are not drawn, and a warning is logged once.</para>
 </simplesect>
 <simplesect kind="see"><para><ref refid="classQAccelPlot_1_1LineCurve" kindref="compound">LineCurve</ref>, <ref refid="classQAccelPlot_1_1BandEdges" kindref="compound">BandEdges</ref> </para>
 </simplesect>
@@ -936,13 +957,15 @@
         <label>QQuickItem</label>
       </node>
     </collaborationgraph>
-    <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="53" column="1" bodyfile="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" bodystart="53" bodyend="170"/>
+    <location file="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" line="54" column="1" bodyfile="QAccelPlot/src/QAccelPlot/series/BandSeries.hpp" bodystart="54" bodyend="170"/>
     <listofallmembers>
       <member refid="classQAccelPlot_1_1PlotSeries_1aa50a2e98279148ec50bee53527029caf" prot="public" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>animating</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1adf6bc86adf2a69a1402414efff23d2c0" prot="public" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>animating</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1ad1130239faf088345a601330019c6e25" prot="public" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>animatingChanged</name></member>
       <member refid="classQAccelPlot_1_1BandSeries_1ab84e2a7342e0897019acd04feec3ee07" prot="public" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>appendData</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1afb31a972c88456df230348f4e3794ab5" prot="protected" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>appendDataPoint</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1aed18f9b16088d4077b6d3c3654f2ab8c" prot="protected" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>appendDataPoints</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a0538345c34642bc590243e189ba85e31" prot="protected" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>appendDataPointsF</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1ac760dabf61aac4bad4cc5e93ad4dae43" prot="protected" virt="virtual"><scope>QAccelPlot::BandSeries</scope><name>applyDataPoints</name></member>
       <member refid="classQAccelPlot_1_1BandSeries_1a1c735cf369da20bd9af7fa94362ef4ec" prot="private" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>applyInterleavedData</name></member>
       <member refid="classQAccelPlot_1_1BandSeries_1a0ff997f6e6b6b48a6f219a4822c50f33" prot="public" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>BandSeries</name></member>
@@ -960,6 +983,7 @@
       <member refid="classQAccelPlot_1_1PlotSeries_1aeb5ea2178ca0117bb4a308ab5e0625d6" prot="public" virt="virtual"><scope>QAccelPlot::BandSeries</scope><name>count</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a4ab130c4ee8aafee3cc274bee94b0633" prot="public" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>countChanged</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a7f2b4290f315a7c3d22b7982763b8bc8" prot="protected" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>DataChange</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a825273df8dcd0e55898d87445a291bd0" prot="protected" virt="virtual"><scope>QAccelPlot::BandSeries</scope><name>dataPointRanges</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a92ba17a411311bfe937b241a8b470bae" prot="protected" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>dataPoints</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a6d99b3e386cc6e8d703e590c83a3332b" prot="protected" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>dataPoints</name></member>
       <member refid="classQAccelPlot_1_1BandSeries_1a903a5ed8a8fb7d468c0e36f7a52c5a26" prot="private" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>dataPointValid</name></member>
@@ -967,7 +991,7 @@
       <member refid="classQAccelPlot_1_1PlotSeries_1a74c197e04386613b694bd8a63963c479" prot="public" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>dataRevision</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a711dd6e106d9bf300932f06a499d0ead" prot="public" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>dataRevision</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1ae08fae615331785b023882afef1a4fa1" prot="public" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>dataRevisionChanged</name></member>
-      <member refid="classQAccelPlot_1_1BandSeries_1aadcf29035cd7ddd7bb3d65ea334d7275" prot="private" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>edgeColor</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1ae2e0442b124fe1071366483c975fcd3e" prot="protected" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>discardDataBounds</name></member>
       <member refid="classQAccelPlot_1_1BandSeries_1adda2de3bf8a1105952a6095a24b88354" prot="public" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>edges</name></member>
       <member refid="classQAccelPlot_1_1BandSeries_1ae0e528fee6e8dabd6ba59caed143a035" prot="public" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>edges</name></member>
       <member refid="classQAccelPlot_1_1BandSeries_1ad65655de23663d552d8001bc5e1239ee" prot="private" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>edges_</name></member>
@@ -989,7 +1013,7 @@
       <member refid="classQAccelPlot_1_1PlotSeries_1addb81876423cd48343592cfce8c19d5b" prot="public" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>inspection</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a00a3d60288b86fd54569387281355060" prot="public" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>inspection</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a32638eb7718d210d95fa70351696441d" prot="protected" virt="virtual"><scope>QAccelPlot::BandSeries</scope><name>inspectionAvailable</name></member>
-      <member refid="classQAccelPlot_1_1PlotSeries_1a10efc3369e62d44c163ca7bdcd39fb26" prot="protected" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>inspectionDataChanged</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1af0142995a44cff17e5975c09901c57ce" prot="protected" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>inspectionDataChanged</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1aa12ee9f8a4fb237b8cf8789ae1a9df7e" prot="protected" virt="virtual"><scope>QAccelPlot::BandSeries</scope><name>inspectionDataPointAt</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a9f822a232d100806927a0a34f0ca1a5e" prot="protected" virt="virtual"><scope>QAccelPlot::BandSeries</scope><name>inspectionRecord</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a56c10df5cbc0648557caa5d40153ace8" prot="protected" virt="virtual"><scope>QAccelPlot::BandSeries</scope><name>inspectionRecordAt</name></member>
@@ -1010,10 +1034,10 @@
       <member refid="classQAccelPlot_1_1PlotSeries_1a71b82b1a4372d71c848a3a09c59b20b0" prot="public" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>name</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1abfa3199d6097eb55cf17697eff2be090" prot="public" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>name</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1acd842870d90a7ece81859be06effe0a7" prot="public" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>nameChanged</name></member>
-      <member refid="classQAccelPlot_1_1PlotSeries_1a76f0a354a43064f857553ffb2997b6da" prot="protected" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>notifyDataPointsChanged</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a334f632697f84b9b0764db8c873d62b7" prot="protected" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>notifyDataPointsReplaced</name></member>
       <member refid="classQAccelPlot_1_1BandSeries_1a8c09abc5ec9b899f713a66e6ff279a5c" prot="protected" virt="virtual"><scope>QAccelPlot::BandSeries</scope><name>onAxisRangeChanged</name></member>
       <member refid="classQAccelPlot_1_1BandSeries_1a245ab4687ed8dc2e9010894db070b951" prot="protected" virt="virtual"><scope>QAccelPlot::BandSeries</scope><name>onAxisScaleChanged</name></member>
-      <member refid="classQAccelPlot_1_1BandSeries_1aba9b8caed6a6a60c7dbb09371f307634" prot="protected" virt="virtual"><scope>QAccelPlot::BandSeries</scope><name>onDataPointsChanged</name></member>
+      <member refid="classQAccelPlot_1_1BandSeries_1abe13c3b4b8d3cde2c988633dd1c915b9" prot="protected" virt="virtual"><scope>QAccelPlot::BandSeries</scope><name>onDataPointsChanged</name></member>
       <member refid="classQAccelPlot_1_1BandSeries_1a14444e0fd914f8d9f8f88c73600bea05" prot="private" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>onEdgeLineStyleChanged</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a7e959948dfdc3fded2cfd5819c62ee61" prot="protected" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>overRenderCapacity_</name></member>
       <member refid="classQAccelPlot_1_1BandSeries_1a5ddcd606a643f4d38bb2c28c2a4a7077" prot="private" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>paintEdge</name></member>
@@ -1024,11 +1048,14 @@
       <member refid="classQAccelPlot_1_1PlotSeries_1a041d4bdadcfef0b798f785ec9c65d933" prot="protected" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>PlotSeries</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a9bc3829157d222d0382bca8fd0025c54" prot="protected" virt="virtual"><scope>QAccelPlot::BandSeries</scope><name>positionInspectionSupported</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1acbf8fb06d9d8ca2a5ab3a0c4e060a4b4" prot="public" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>postData</name></member>
-      <member refid="classQAccelPlot_1_1PlotSeries_1aad3e05b7da4d8c16ca53819017e7b6e0" prot="public" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>postData</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1aac24dff55d5f386498e043bbaa4af4e5" prot="public" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>postDataF</name></member>
+      <member refid="classQAccelPlot_1_1BandSeries_1a3bf610900c2493001d3435086599f669" prot="private" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>rangeAt</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a11565c208e7f6c2615d367e96b133fd9" prot="protected" virt="virtual"><scope>QAccelPlot::BandSeries</scope><name>recordInspectionSupported</name></member>
       <member refid="classQAccelPlot_1_1BandSeries_1aa080b4b3822be01b8414e58a54e8a1c0" prot="private" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>refreshHovered</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1af46b6cad22a7db687f5b6a93c960abd4" prot="protected" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>renderCapacity_</name></member>
       <member refid="classQAccelPlot_1_1BandSeries_1a7cfe200400550705cb2c15a103e88d9f" prot="private" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>renderView</name></member>
+      <member refid="classQAccelPlot_1_1BandSeries_1a9b46829cf8f68171977f67de48d09336" prot="public" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>replaceData</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a364c6bf8763a43b516412235e6f45b9c" prot="protected" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>replaceDataPoint</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a956e8eb1ca7398b6b5f8022225d6edf7" prot="protected" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>resolvePlotRect</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a25432e13204d35e8ab0d47e9b5bbc587" prot="protected" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>setAnimating</name></member>
       <member refid="classQAccelPlot_1_1BandSeries_1a54137fab272e9f0d0496be1621e765af" prot="public" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>setColor</name></member>
@@ -1049,28 +1076,29 @@
       <member refid="classQAccelPlot_1_1PlotSeries_1a812c27ea194ec2f2c4bedde2cafb93f8" prot="public" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>setPlotRect</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1acf14fd9c979717d73a9ab75bf3b763d4" prot="public" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>setXAxis</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a871398840ba7045c168c79a78d564416" prot="public" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>setYAxis</name></member>
-      <member refid="classQAccelPlot_1_1BandSeries_1a695ff6c69bdcaca2317c8e05c8ea29ef" prot="private" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>spanAt</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a1957171db65a1684ebd515948dfb375d" prot="protected" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>storeDataPoints</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1aa443c35379a9aa2df5da14a5b87a7417" prot="protected" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>supportHover</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1acc3be4b6d4b4ee692f59660bd07077e6" prot="protected" virt="virtual"><scope>QAccelPlot::BandSeries</scope><name>supportsEffect</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a71f6fb14887760e26f7a81b5ab2a455b" prot="protected" virt="virtual"><scope>QAccelPlot::BandSeries</scope><name>updateDataRangeInputs</name></member>
       <member refid="classQAccelPlot_1_1BandSeries_1ab79d15f0ef9274611e6a40427ca7d906" prot="private" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>updateFillNode</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1ae657768ad16fcf2b26eac4ce2f6cfd75" prot="protected" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>updateRenderCapacity</name></member>
-      <member refid="classQAccelPlot_1_1BandSeries_1ae9e33e2f1dbbab8e88612c7bcee6f725" prot="private" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>updateXAscending</name></member>
       <member refid="classQAccelPlot_1_1BandSeries_1ac8f12b454dd9335f3391b23113d8b86b" prot="private" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>uploadedRevision_</name></member>
       <member refid="classQAccelPlot_1_1BandSeries_1a16a3307ab9fd168e24106277940391af" prot="private" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>upperEdgeRenderer_</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a83e7d995bb6776086e24a8c40dbafa8d" prot="protected" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>validateDataPointIndex</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a6c7c2ca488f737cd30ee447439441682" prot="protected" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>validateDataSize</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1ac9c532c2c9fec18c4aa53252cda99b9c" prot="protected" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>validateRawDataArguments</name></member>
       <member refid="classQAccelPlot_1_1BandSeries_1a65679ecfeb587f3c2af33671eff5ddb2" prot="private" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>value</name></member>
       <member refid="classQAccelPlot_1_1BandSeries_1a967f4dedc566ec6ad83df050f6e19074" prot="public" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>valueAt</name></member>
-      <member refid="classQAccelPlot_1_1BandSeries_1acdc236e583ef48a89d599da6862819cf" prot="private" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>xAscending_</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a250150d8eaea44c2608375839747b2b2" prot="public" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>xAxis</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1afb85ad640494dbeaa616493a1bd4b966" prot="public" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>xAxis</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1ad43d8ab3035bab188de0a76ec2920267" prot="public" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>xAxisChanged</name></member>
-      <member refid="classQAccelPlot_1_1PlotSeries_1a07181531fadaf89fd7140283ac91a563" prot="public" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>xDataRange</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1ab00872da7b6a8193663a22f0baaf7760" prot="public" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>xDataRange</name></member>
+      <member refid="classQAccelPlot_1_1BandSeries_1a2cd62339aef447abb145c7b432875d07" prot="private" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>xOrderBreaks_</name></member>
+      <member refid="classQAccelPlot_1_1BandSeries_1a62375d3bff063b61eec89aeb035cca8b" prot="private" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>xOrderBreaksAround</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1ae021f84424e1ea4ad44576961ac7d402" prot="public" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>yAxis</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a63d01fc1b2581de3c4332aaf8fa90833" prot="public" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>yAxis</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a860a8fdde757aaa1295cd2347f606685" prot="public" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>yAxisChanged</name></member>
-      <member refid="classQAccelPlot_1_1PlotSeries_1a5d37db52b29132cab6e57ba335e30beb" prot="public" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>yDataRange</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a0d800c59f93164321669d04baa3cc8e6" prot="public" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>yDataRange</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1aa42c9fdd09671734e0a752cad366a304" prot="public" virt="non-virtual"><scope>QAccelPlot::BandSeries</scope><name>~PlotSeries</name></member>
     </listofallmembers>
   </compounddef>

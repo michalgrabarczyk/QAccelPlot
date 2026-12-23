@@ -19,6 +19,8 @@
 
 * `#include "QAccelPlot/materials/DataTexture.hpp"`
 * `#include "QAccelPlot/materials/GradientTexture.hpp"`
+* `#include "QAccelPlot/materials/internal/ColormapExtremeUniforms.hpp"`
+* `#include <QColor>`
 * `#include <QSGMaterial>`
 * `#include <QVector2D>`
 

@@ -14,19 +14,24 @@
 //
 #pragma once
 
+#include "QAccelPlot/formatters/TickLabelFormatter.hpp"
+
 #include <QList>
 #include <QString>
 
 namespace QAccelPlot {
 
 struct AxisTick {
-    qreal value{0.0}; 
-    QString label;    
+    qreal value{0.0};  
+    QString label;     
+    bool bound{false}; 
 };
 
 struct AxisTicks {
     QList<qreal> subtickValues; 
     QList<AxisTick> majorTicks; 
+    QString unitText;           
+    TickSetFormat format;       
 };
 
 struct AxisTickValues {

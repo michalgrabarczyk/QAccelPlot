@@ -12,9 +12,9 @@
         <qualifiedname>QAccelPlot::Internal::DataTextureUploadTotals::count</qualifiedname>
         <initializer>{0}</initializer>
         <briefdescription>
-<para>Number of uploads. </para>
         </briefdescription>
         <detaileddescription>
+<para>Number of uploads. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
@@ -28,13 +28,13 @@
         <qualifiedname>QAccelPlot::Internal::DataTextureUploadTotals::bytes</qualifiedname>
         <initializer>{0}</initializer>
         <briefdescription>
-<para>Bytes of series data uploaded, without the padding of the last texture row. </para>
+<para>Bytes uploaded: whole texture rows for a partial upload, otherwise the series data without the padding of its last row. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/materials/internal/DataTextureUploadTotals.hpp" line="16" column="18" bodyfile="QAccelPlot/src/QAccelPlot/materials/internal/DataTextureUploadTotals.hpp" bodystart="16" bodyend="16"/>
+        <location file="QAccelPlot/src/QAccelPlot/materials/internal/DataTextureUploadTotals.hpp" line="17" column="18" bodyfile="QAccelPlot/src/QAccelPlot/materials/internal/DataTextureUploadTotals.hpp" bodystart="17" bodyend="17"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -43,7 +43,7 @@
     <detaileddescription>
 <para>Tests read the totals to check how much data a frame uploads. </para>
     </detaileddescription>
-    <location file="QAccelPlot/src/QAccelPlot/materials/internal/DataTextureUploadTotals.hpp" line="14" column="1" bodyfile="QAccelPlot/src/QAccelPlot/materials/internal/DataTextureUploadTotals.hpp" bodystart="14" bodyend="17"/>
+    <location file="QAccelPlot/src/QAccelPlot/materials/internal/DataTextureUploadTotals.hpp" line="14" column="1" bodyfile="QAccelPlot/src/QAccelPlot/materials/internal/DataTextureUploadTotals.hpp" bodystart="14" bodyend="18"/>
     <listofallmembers>
       <member refid="structQAccelPlot_1_1Internal_1_1DataTextureUploadTotals_1ad9d96dab53de2e8bccce5c5c068ec59f" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::DataTextureUploadTotals</scope><name>bytes</name></member>
       <member refid="structQAccelPlot_1_1Internal_1_1DataTextureUploadTotals_1ae6c9279f338a9036cdf966c2d117ea6b" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::DataTextureUploadTotals</scope><name>count</name></member>

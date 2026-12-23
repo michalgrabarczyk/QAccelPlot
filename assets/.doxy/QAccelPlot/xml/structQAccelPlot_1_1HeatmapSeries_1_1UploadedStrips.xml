@@ -1,0 +1,84 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structQAccelPlot_1_1HeatmapSeries_1_1UploadedStrips" kind="struct" language="C++" prot="private">
+    <compoundname>QAccelPlot::HeatmapSeries::UploadedStrips</compoundname>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structQAccelPlot_1_1HeatmapSeries_1_1UploadedStrips_1ab42a0f10865e36bfbf43b6c0906d99ec" prot="public" static="no" mutable="no">
+        <type>std::uint64_t</type>
+        <definition>std::uint64_t QAccelPlot::HeatmapSeries::UploadedStrips::revision</definition>
+        <argsstring></argsstring>
+        <name>revision</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::UploadedStrips::revision</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+<para>The cells&apos; revision; 0 before the first upload. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="376" column="23" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="376" bodyend="376"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1HeatmapSeries_1_1UploadedStrips_1acba9be41411b1e0d5916b6e2dc4847a5" prot="public" static="no" mutable="no">
+        <type>qint64</type>
+        <definition>qint64 QAccelPlot::HeatmapSeries::UploadedStrips::first</definition>
+        <argsstring></argsstring>
+        <name>first</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::UploadedStrips::first</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+<para>Number of the strip at the start of the texture. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="377" column="16" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="377" bodyend="377"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1HeatmapSeries_1_1UploadedStrips_1a775a092e6ded6b586ff817fb9cce8442" prot="public" static="no" mutable="no">
+        <type>qint64</type>
+        <definition>qint64 QAccelPlot::HeatmapSeries::UploadedStrips::end</definition>
+        <argsstring></argsstring>
+        <name>end</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::UploadedStrips::end</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+<para>Number after the last strip uploaded. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="378" column="16" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="378" bodyend="378"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1HeatmapSeries_1_1UploadedStrips_1a8f523c21824f60a5da8bd3ee46c1388a" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int QAccelPlot::HeatmapSeries::UploadedStrips::ringSize</definition>
+        <argsstring></argsstring>
+        <name>ringSize</name>
+        <qualifiedname>QAccelPlot::HeatmapSeries::UploadedStrips::ringSize</qualifiedname>
+        <initializer>{1}</initializer>
+        <briefdescription>
+<para>Strips the ring holds. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="379" column="13" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="379" bodyend="379"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Values the GPU texture holds, as a ring of strips. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" line="375" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp" bodystart="375" bodyend="380"/>
+    <listofallmembers>
+      <member refid="structQAccelPlot_1_1HeatmapSeries_1_1UploadedStrips_1a775a092e6ded6b586ff817fb9cce8442" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries::UploadedStrips</scope><name>end</name></member>
+      <member refid="structQAccelPlot_1_1HeatmapSeries_1_1UploadedStrips_1acba9be41411b1e0d5916b6e2dc4847a5" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries::UploadedStrips</scope><name>first</name></member>
+      <member refid="structQAccelPlot_1_1HeatmapSeries_1_1UploadedStrips_1ab42a0f10865e36bfbf43b6c0906d99ec" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries::UploadedStrips</scope><name>revision</name></member>
+      <member refid="structQAccelPlot_1_1HeatmapSeries_1_1UploadedStrips_1a8f523c21824f60a5da8bd3ee46c1388a" prot="public" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries::UploadedStrips</scope><name>ringSize</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

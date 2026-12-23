@@ -14,28 +14,55 @@
 //
 #pragma once
 
+#include "QAccelPlot/Range.hpp"
 #include "QAccelPlot/effects/GradientColorTypes.hpp"
 
 #include <algorithm>
+#include <cmath>
+#include <limits>
+#include <optional>
 
 namespace QAccelPlot::Internal {
 
+inline std::optional<qreal> valueIfSet(const qreal value)
+{
+    return std::isnan(value) ? std::nullopt : std::optional<qreal>{value};
+}
+
 inline float unboundedGradientCoordinate(const Qt::Orientation direction, const qreal value, const qreal minimum, const qreal maximum)
 {
-    constexpr auto minimumRange = qreal{1e-12};
-    const auto range = std::max(maximum - minimum, minimumRange);
+    constexpr auto zeroRangeStep = qreal{1e-12};
+    const auto signedRange = maximum - minimum;
+    const auto range = signedRange == 0.0 ? zeroRangeStep : signedRange;
     const auto normalized = (value - minimum) / range;
     return static_cast<float>(direction == Qt::Vertical ? 1.0 - normalized : normalized);
 }
 
-template <typename Payload> void resolveGradientValueRange(Payload& payload, const qreal dataMin, const qreal dataMax)
+struct LogGradientMapping {
+    qreal reference{1.0}; 
+    float scale{0.0f};    
+    float offset{0.0f};   
+};
+
+inline LogGradientMapping logGradientMapping(const Qt::Orientation direction, const qreal minimum, const qreal maximum)
 {
-    if (!payload.gradientValueMin.has_value()) {
-        payload.gradientValueMin = dataMin;
-    }
-    if (!payload.gradientValueMax.has_value()) {
-        payload.gradientValueMax = dataMax;
-    }
+    const auto largest = std::max(std::abs(minimum), std::abs(maximum));
+    const auto reference = largest > 0.0 ? largest : 1.0;
+    const auto offset = unboundedGradientCoordinate(direction, reference, minimum, maximum);
+    return {reference, offset - unboundedGradientCoordinate(direction, 0.0, minimum, maximum), offset};
+}
+
+inline float logGradientValue(const qreal value, const qreal reference)
+{
+    return static_cast<float>(std::log10(std::max(value, std::numeric_limits<qreal>::min())) - std::log10(reference));
+}
+
+template <typename Payload> void resolveGradientValueRange(Payload& payload, const Range& dataRange)
+{
+    const auto fixedMin = payload.gradientValueMin;
+    const auto fixedMax = payload.gradientValueMax;
+    payload.gradientValueMin = fixedMin.value_or(fixedMax ? std::min(dataRange.min, *fixedMax) : dataRange.min);
+    payload.gradientValueMax = fixedMax.value_or(fixedMin ? std::max(dataRange.max, *fixedMin) : dataRange.max);
 }
 
 } // namespace QAccelPlot::Internal

@@ -15,7 +15,6 @@
 #pragma once
 
 #include "QAccelPlot/series/PlotSeries.hpp"
-#include "QAccelPlot/series/SpatialGrid.hpp"
 #include "QAccelPlot/transitions/TransitionRunner.hpp"
 
 #include <QColor>
@@ -33,11 +32,14 @@
 #include <optional>
 #include <vector>
 
-class QSGGeometryNode;
-
 namespace QAccelPlot {
 
 class ErrorBarMaterial;
+
+namespace Internal {
+class RecordHitIndex;
+class StoreTransition;
+} // namespace Internal
 
 class ErrorBarSeries : public PlotSeries {
     Q_OBJECT
@@ -49,7 +51,7 @@ class ErrorBarSeries : public PlotSeries {
     Q_PROPERTY(qreal lineWidth READ lineWidth WRITE setLineWidth NOTIFY lineWidthChanged)
     Q_PROPERTY(qreal capLength READ capLength WRITE setCapLength NOTIFY capLengthChanged)
     Q_PROPERTY(qreal offset READ offset WRITE setOffset NOTIFY offsetChanged)
-    Q_PROPERTY(QColor hoverColor READ hoverColor WRITE setHoverColor NOTIFY hoverColorChanged)
+    Q_PROPERTY(QColor hoverColor READ hoverColor WRITE setHoverColor RESET resetHoverColor NOTIFY hoverColorChanged)
     Q_PROPERTY(qreal hoverRadius READ hoverRadius WRITE setHoverRadius NOTIFY hoverRadiusChanged)
     Q_PROPERTY(EnterExitTransition* enterTransition READ enterTransition WRITE setEnterTransition NOTIFY enterTransitionChanged)
     Q_PROPERTY(DataTransition* updateTransition READ updateTransition WRITE setUpdateTransition NOTIFY updateTransitionChanged)
@@ -77,6 +79,7 @@ public:
 
     QColor hoverColor() const;
     void setHoverColor(const QColor& color);
+    void resetHoverColor();
 
     qreal hoverRadius() const;
     void setHoverRadius(qreal radius);
@@ -91,6 +94,7 @@ public:
     int hoveredIndex() const;
 
     Q_INVOKABLE void appendData(qreal x, qreal y, qreal low, qreal high);
+    Q_INVOKABLE void replaceData(int index, qreal x, qreal y, qreal low, qreal high);
     Q_INVOKABLE void setData(const QList<qreal>& xs, const QList<qreal>& ys, const QList<qreal>& lows, const QList<qreal>& highs);
     void setData(const std::vector<double>& xs, const std::vector<double>& ys, const std::vector<double>& lows, const std::vector<double>& highs);
     // The PlotSeries overloads take interleaved (x, y, low, high) quadruples, as doubles or floats.
@@ -134,7 +138,7 @@ protected:
     void applyDataPoints(DataPointInput&& input) override;
     bool supportsEffect(const SeriesEffect& effect) const override;
     void onAxisScaleChanged() override;
-    void onDataPointsChanged(DataChange change, int previousCount) override;
+    void onDataPointsChanged(const DataUpdate& dataUpdate) override;
 
 private:
     // A drawn error bar in data coordinates: its position across the bounds, shifted by the offset,
@@ -155,18 +159,16 @@ private:
     std::optional<qreal> pixelDistance(int index, const QPointF& position) const;
     void applyInterleavedData(std::vector<double>&& data);
     void applyDoubleData(std::vector<double>&& data, int dataPointCount);
-    // Starts animating from the \a drawnCount error bars in \a drawn to the stored ones.
-    void startTransition(const std::vector<double>& drawn, int drawnCount);
-    void advanceTransition();
+    // How the error bars animate.
+    TransitionRunner::Layout transitionLayout() const;
     // Draws the next frame of the running transition, or the data when it ends.
-    void showTransitionFrame();
+    void advanceTransition();
     // Shows the stored data points at once, when a transition was drawing others.
     void endTransition();
     void discardTransition();
     void setHoveredIndex(int index);
     void onGeometryChanged();
     void ensureSpatialGrid() const;
-    void updateVertices(QSGGeometryNode& node, int drawnCount) const;
     void updateMaterial(ErrorBarMaterial& material, int drawnCount) const;
 
     Qt::Orientation orientation_{Qt::Vertical};
@@ -175,17 +177,15 @@ private:
     qreal capLength_{8.0};
     qreal offset_{0.0};
     QColor hoverColor_;
-    qreal hoverRadius_{6.0};
+    qreal hoverRadius_;
     int hoveredIndex_{-1};
     std::unique_ptr<TransitionRunner> transition_;
-    // Frame buffer of the animation, recycled from frame to frame.
-    std::vector<double> frameBuffer_;
+    // Shows the runs of transition_ as the drawn data points.
+    std::unique_ptr<Internal::StoreTransition> storeTransition_;
     // Render revision of the data points last uploaded to the GPU.
     std::uint64_t uploadedRevision_{0};
     // Data-space rectangles of the error bars that bound the hover candidates.
-    mutable std::vector<double> hitRects_;
-    mutable SpatialGrid spatialGrid_;
-    mutable bool spatialGridValid_{false};
+    std::unique_ptr<Internal::RecordHitIndex> hitIndex_;
 };
 
 } // namespace QAccelPlot

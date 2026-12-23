@@ -27,7 +27,7 @@
     
     
       
-        <title>Annotations and tools - QAccelPlot v0.6.0 Documentation</title>
+        <title>Annotations and tools - QAccelPlot v0.7.0 Documentation</title>
       
     
     
@@ -81,7 +81,7 @@
     "@type": "Person",
     "name": "Michal Grabarczyk"
   },
-  "softwareVersion": "0.6.0",
+  "softwareVersion": "0.7.0",
   "operatingSystem": "Cross-platform (Windows, Linux, macOS)",
   "applicationCategory": "DeveloperApplication",
   "keywords": ["plotting", "Qt Quick", "QML", "Scene Graph", "GPU", "real-time", "data visualization", "C++"]
@@ -133,7 +133,7 @@
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="../.." title="QAccelPlot v0.6.0 Documentation" class="md-header__button md-logo" aria-label="QAccelPlot v0.6.0 Documentation" data-md-component="logo">
+    <a href="../.." title="QAccelPlot v0.7.0 Documentation" class="md-header__button md-logo" aria-label="QAccelPlot v0.7.0 Documentation" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -147,7 +147,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            QAccelPlot v0.6.0 Documentation
+            QAccelPlot v0.7.0 Documentation
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -271,13 +271,13 @@
 
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="QAccelPlot v0.6.0 Documentation" class="md-nav__button md-logo" aria-label="QAccelPlot v0.6.0 Documentation" data-md-component="logo">
+    <a href="../.." title="QAccelPlot v0.7.0 Documentation" class="md-nav__button md-logo" aria-label="QAccelPlot v0.7.0 Documentation" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    QAccelPlot v0.6.0 Documentation
+    QAccelPlot v0.7.0 Documentation
   </label>
   
     <div class="md-nav__source">
@@ -415,6 +415,12 @@
       
         
           
+        
+      
+        
+      
+        
+      
         
       
         
@@ -632,6 +638,62 @@
     
   
     Multiple axes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../aspect-ratio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aspect ratio lock
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../axis-limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Axis limits
   
 
     
@@ -992,6 +1054,34 @@
     
   
     Error bars
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../candlesticks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Candlesticks
   
 
     
@@ -1561,7 +1651,9 @@ each anchor a local rectangle:</p>
 <p><a href="../../api/classQAccelPlot_1_1DataAnchor/"><code>DataAnchor</code></a> maps a data-space point, line, or rectangle to its
 item geometry. Its children (<code>Rectangle</code>, <code>Text</code>, <code>Canvas</code>, input handlers)
 follow panning and zooming. Set matching X and/or Y coordinates for a point or
-line; set all four bounds for a rectangle.</p>
+line; set all four bounds for a rectangle. Its hit area reaches <code>hoverRadius</code>
+pixels (default 6) beyond its edges, so hover and tap handlers work on a
+zero-size point or line.</p>
 <p>Each <code>DataAnchor</code> and its children add <code>QQuickItem</code>s, so use it for a moderate
 number of rich annotations. For thousands of simple regions, use
 <a href="../../api/classQAccelPlot_1_1RectangleSeries/"><code>RectangleSeries</code></a>, which is a single item.</p>
@@ -1604,11 +1696,15 @@ rectangle bounds. An omitted or infinite edge reaches the plot edge, so
 </tr>
 <tr>
 <td style="text-align: left;"><code>hoverColor</code></td>
-<td style="text-align: left;">Fill of the hovered rectangle</td>
+<td style="text-align: left;">Fill of the hovered rectangle; unset by default, which draws no highlight</td>
 </tr>
 <tr>
 <td style="text-align: left;"><a href="../../api/classQAccelPlot_1_1RectangleSeries/#property-hoveredindex-12"><code>hoveredIndex</code></a>, <code>rectangleAt()</code></td>
 <td style="text-align: left;">The rectangle under the mouse pointer and its bounds, for tooltips</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>rectangleIndexAt()</code></td>
+<td style="text-align: left;">The rectangle at a position in the series item, such as a click, or -1</td>
 </tr>
 </tbody>
 </table>
@@ -1631,9 +1727,10 @@ rectangle bounds. An omitted or infinite edge reaches the plot edge, so
 <a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="p">}</span>
 </code></pre></div>
 <ul>
-<li>Each <code>Category</code> has an integer <code>value</code> and an optional <code>name</code> and <code>color</code>.
-  Values need not be consecutive, so they can be C++ enum values. Edits to a
-  <code>Category</code>, such as a theme color, apply at once.</li>
+<li>Each <code>Category</code> has an integer <code>value</code> and an optional <code>name</code>, <code>color</code>, and
+  <code>borderColor</code>, which replaces <code>border.color</code>. Values need not be
+  consecutive, so they can be C++ enum values. Edits to a <code>Category</code>, such as
+  a theme color, apply at once.</li>
 <li>In QML data, <code>category</code> is a <code>value</code> or a <code>name</code>. Names resolve when the data
   is set; an unknown name or a non-whole number is ignored with a warning.</li>
 <li>Rectangles without a category, or whose category has no color or is not

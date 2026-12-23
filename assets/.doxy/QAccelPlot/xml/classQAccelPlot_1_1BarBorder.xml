@@ -1,0 +1,190 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classQAccelPlot_1_1BarBorder" kind="class" language="C++" prot="public">
+    <compoundname>QAccelPlot::BarBorder</compoundname>
+    <basecompoundref refid="classQAccelPlot_1_1Border" prot="public" virt="non-virtual">QAccelPlot::Border</basecompoundref>
+    <includes local="no">BarBorder.hpp</includes>
+    <sectiondef kind="property">
+      <memberdef kind="property" id="classQAccelPlot_1_1BarBorder_1a593d206f8bf91c75a60052178624db42" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>QML_ANONYMOUSBarSeries::Edges</type>
+        <definition>QML_ANONYMOUSBarSeries::Edges QAccelPlot::BarBorder::edges</definition>
+        <argsstring></argsstring>
+        <name>edges</name>
+        <qualifiedname>QAccelPlot::BarBorder::edges</qualifiedname>
+        <read>edges</read>
+        <write>setEdges</write>
+        <briefdescription>
+<para>Bar edges the outline strokes. Default: <computeroutput><ref refid="classQAccelPlot_1_1BarSeries_1ad206f20c2a566d3d0622b40ec02e8016a49989b4245f61e9b17e5b86c6a91c1ca" kindref="member">BarSeries.AllEdges</ref></computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><computeroutput><ref refid="classQAccelPlot_1_1BarSeries_1ad206f20c2a566d3d0622b40ec02e8016a18396b44460be10cfad4293a5f6c39e3" kindref="member">BarSeries.ValueEdge</ref></computeroutput> is the end of each bar at its value, <computeroutput><ref refid="classQAccelPlot_1_1BarSeries_1ad206f20c2a566d3d0622b40ec02e8016ac4f0a5452cd4be9160bd97bf25c0dbbb" kindref="member">BarSeries.BaseEdge</ref></computeroutput> the end at <computeroutput>baselineValue</computeroutput>, and <computeroutput><ref refid="classQAccelPlot_1_1BarSeries_1ad206f20c2a566d3d0622b40ec02e8016a23cacdef82dcc2b928a439e224c75d3f" kindref="member">BarSeries.Sides</ref></computeroutput> the two edges along the bar. Combine flags with <computeroutput></computeroutput>|, as in <computeroutput><ref refid="classQAccelPlot_1_1BarSeries_1ad206f20c2a566d3d0622b40ec02e8016a18396b44460be10cfad4293a5f6c39e3" kindref="member">BarSeries.ValueEdge</ref> | <ref refid="classQAccelPlot_1_1BarSeries_1ad206f20c2a566d3d0622b40ec02e8016a23cacdef82dcc2b928a439e224c75d3f" kindref="member">BarSeries.Sides</ref></computeroutput>. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarBorder.hpp" line="40" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/BarBorder.hpp" bodystart="40" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classQAccelPlot_1_1BarBorder_1a121fe9e4d82bfc845a135fd2a595d3e5" prot="private" static="no" mutable="no">
+        <type>BarSeries::Edges</type>
+        <definition>BarSeries::Edges QAccelPlot::BarBorder::edges_</definition>
+        <argsstring></argsstring>
+        <name>edges_</name>
+        <qualifiedname>QAccelPlot::BarBorder::edges_</qualifiedname>
+        <initializer>{<ref refid="classQAccelPlot_1_1BarSeries_1ad206f20c2a566d3d0622b40ec02e8016a49989b4245f61e9b17e5b86c6a91c1ca" kindref="member">BarSeries::Edge::AllEdges</ref>}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarBorder.hpp" line="56" column="22" bodyfile="QAccelPlot/src/QAccelPlot/series/BarBorder.hpp" bodystart="56" bodyend="56"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classQAccelPlot_1_1BarBorder_1aeb8379e7805814ea134aedc1ab8cdeba" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>QAccelPlot::BarBorder::BarBorder</definition>
+        <argsstring>(const QColor &amp;color, qreal width, QObject *parent=nullptr)</argsstring>
+        <name>BarBorder</name>
+        <qualifiedname>QAccelPlot::BarBorder::BarBorder</qualifiedname>
+        <param>
+          <type>const QColor &amp;</type>
+          <declname>color</declname>
+        </param>
+        <param>
+          <type>qreal</type>
+          <declname>width</declname>
+        </param>
+        <param>
+          <type>QObject *</type>
+          <declname>parent</declname>
+          <defval>nullptr</defval>
+        </param>
+        <briefdescription>
+<para>Constructs a border with the given default <emphasis>color</emphasis> and <emphasis>width</emphasis> that strokes all edges, owned by <emphasis>parent</emphasis>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarBorder.hpp" line="44" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1BarBorder_1afa0a03804e3d9dd93b6efd54b4cfbea9" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>BarSeries::Edges</type>
+        <definition>BarSeries::Edges QAccelPlot::BarBorder::edges</definition>
+        <argsstring>() const</argsstring>
+        <name>edges</name>
+        <qualifiedname>QAccelPlot::BarBorder::edges</qualifiedname>
+        <briefdescription>
+<para>Returns the bar edges the outline strokes. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarBorder.hpp" line="47" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1BarBorder_1aeedd444bc85a7d9c812e5f7ed9f20acd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::BarBorder::setEdges</definition>
+        <argsstring>(BarSeries::Edges edges)</argsstring>
+        <name>setEdges</name>
+        <qualifiedname>QAccelPlot::BarBorder::setEdges</qualifiedname>
+        <param>
+          <type>BarSeries::Edges</type>
+          <declname>edges</declname>
+        </param>
+        <briefdescription>
+<para>Sets the bar edges the outline strokes to <emphasis>edges</emphasis>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarBorder.hpp" line="49" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="signal">
+      <memberdef kind="signal" id="classQAccelPlot_1_1BarBorder_1ad10d8c9ab9c9ef65e260d0bb8148a812" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::BarBorder::edgesChanged</definition>
+        <argsstring>()</argsstring>
+        <name>edgesChanged</name>
+        <qualifiedname>QAccelPlot::BarBorder::edgesChanged</qualifiedname>
+        <briefdescription>
+<para>Emitted when the edges property changes. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/BarBorder.hpp" line="53" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>The <computeroutput>border</computeroutput> grouped property of <computeroutput><ref refid="classQAccelPlot_1_1BarSeries" kindref="compound">BarSeries</ref>:</computeroutput> outline color, width, and which bar edges it strokes. </para>
+    </briefdescription>
+    <detaileddescription>
+<para><computeroutput>edges</computeroutput> names the edges relative to each bar, so one setting fits both orientations and bars on either side of <computeroutput><ref refid="classQAccelPlot_1_1BarSeries_1a5b6b5cb850b2e79d0d223f3483fc0ba7" kindref="member">BarSeries::baselineValue</ref>:</computeroutput> <computeroutput><ref refid="classQAccelPlot_1_1BarSeries_1ad206f20c2a566d3d0622b40ec02e8016a18396b44460be10cfad4293a5f6c39e3" kindref="member">BarSeries.ValueEdge</ref></computeroutput> is the top of a vertical bar above the baseline and the bottom of one below it, and for a horizontal bar the ends lie along the X axis.</para>
+<para><programlisting><codeline><highlight class="normal">QAccelPlot.BarSeries<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/>border.width:<sp/>2</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/>border.edges:<sp/>QAccelPlot.BarSeries.ValueEdge</highlight></codeline>
+<codeline><highlight class="normal">}</highlight></codeline>
+</programlisting></para>
+<para>The outline lies inside the bar. Where a bar is too small for the outline at both ends or both sides, the outline narrows so at least 1 px of fill stays visible. Ends and sides are fitted separately: a bar stroked at only one end keeps the full stroke width at that end up to the bar&apos;s length, whether or not <computeroutput><ref refid="classQAccelPlot_1_1BarSeries_1ad206f20c2a566d3d0622b40ec02e8016a23cacdef82dcc2b928a439e224c75d3f" kindref="member">BarSeries.Sides</ref></computeroutput> is set. </para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>QAccelPlot::BarBorder</label>
+        <link refid="classQAccelPlot_1_1BarBorder"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>QAccelPlot::Border</label>
+        <link refid="classQAccelPlot_1_1Border"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>QObject</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>QAccelPlot::BarBorder</label>
+        <link refid="classQAccelPlot_1_1BarBorder"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>QAccelPlot::Border</label>
+        <link refid="classQAccelPlot_1_1Border"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>QObject</label>
+      </node>
+    </collaborationgraph>
+    <location file="QAccelPlot/src/QAccelPlot/series/BarBorder.hpp" line="32" column="1" bodyfile="QAccelPlot/src/QAccelPlot/series/BarBorder.hpp" bodystart="32" bodyend="57"/>
+    <listofallmembers>
+      <member refid="classQAccelPlot_1_1BarBorder_1aeb8379e7805814ea134aedc1ab8cdeba" prot="public" virt="non-virtual"><scope>QAccelPlot::BarBorder</scope><name>BarBorder</name></member>
+      <member refid="classQAccelPlot_1_1Border_1a29c47fcde560f2b79000a094cfcd25e1" prot="public" virt="non-virtual"><scope>QAccelPlot::BarBorder</scope><name>Border</name></member>
+      <member refid="classQAccelPlot_1_1Border_1aac21f313507f693c875abef631576219" prot="public" virt="non-virtual"><scope>QAccelPlot::BarBorder</scope><name>color</name></member>
+      <member refid="classQAccelPlot_1_1Border_1a770f93af146b8fc117476d67d29ba771" prot="public" virt="non-virtual"><scope>QAccelPlot::BarBorder</scope><name>color</name></member>
+      <member refid="classQAccelPlot_1_1Border_1a5b5233d12e10727f6148717faff188e1" prot="public" virt="non-virtual"><scope>QAccelPlot::BarBorder</scope><name>colorChanged</name></member>
+      <member refid="classQAccelPlot_1_1BarBorder_1a593d206f8bf91c75a60052178624db42" prot="public" virt="non-virtual"><scope>QAccelPlot::BarBorder</scope><name>edges</name></member>
+      <member refid="classQAccelPlot_1_1BarBorder_1afa0a03804e3d9dd93b6efd54b4cfbea9" prot="public" virt="non-virtual"><scope>QAccelPlot::BarBorder</scope><name>edges</name></member>
+      <member refid="classQAccelPlot_1_1BarBorder_1a121fe9e4d82bfc845a135fd2a595d3e5" prot="private" virt="non-virtual"><scope>QAccelPlot::BarBorder</scope><name>edges_</name></member>
+      <member refid="classQAccelPlot_1_1BarBorder_1ad10d8c9ab9c9ef65e260d0bb8148a812" prot="public" virt="non-virtual"><scope>QAccelPlot::BarBorder</scope><name>edgesChanged</name></member>
+      <member refid="classQAccelPlot_1_1Border_1afac9c048f14200403bd5f9786a4e61f1" prot="public" virt="non-virtual"><scope>QAccelPlot::BarBorder</scope><name>setColor</name></member>
+      <member refid="classQAccelPlot_1_1BarBorder_1aeedd444bc85a7d9c812e5f7ed9f20acd" prot="public" virt="non-virtual"><scope>QAccelPlot::BarBorder</scope><name>setEdges</name></member>
+      <member refid="classQAccelPlot_1_1Border_1ab0459b10956f892427dd5afb76faef86" prot="public" virt="non-virtual"><scope>QAccelPlot::BarBorder</scope><name>setWidth</name></member>
+      <member refid="classQAccelPlot_1_1Border_1a664ed2792483c092f84ea15a88254eea" prot="public" virt="non-virtual"><scope>QAccelPlot::BarBorder</scope><name>width</name></member>
+      <member refid="classQAccelPlot_1_1Border_1a013fd63e3598248579b58c610820c729" prot="public" virt="non-virtual"><scope>QAccelPlot::BarBorder</scope><name>width</name></member>
+      <member refid="classQAccelPlot_1_1Border_1ab94b6be54bc4bb575bd0019b592bd617" prot="public" virt="non-virtual"><scope>QAccelPlot::BarBorder</scope><name>widthChanged</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

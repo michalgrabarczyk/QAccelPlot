@@ -17,6 +17,7 @@
 
 
 
+* `#include "QAccelPlot/Range.hpp"`
 * `#include <algorithm>`
 * `#include <cmath>`
 * `#include <limits>`

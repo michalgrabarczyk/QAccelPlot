@@ -24,7 +24,7 @@ _Base QSGMaterial that samples series data from a_ `DataTexture` _and exposes sh
 Inherits the following classes: QSGMaterial
 
 
-Inherited by the following classes: [QAccelPlot::BandMaterial](classQAccelPlot_1_1BandMaterial.md),  [QAccelPlot::ErrorBarMaterial](classQAccelPlot_1_1ErrorBarMaterial.md),  [QAccelPlot::LineMaterial](classQAccelPlot_1_1LineMaterial.md),  [QAccelPlot::PointCloudMaterial](classQAccelPlot_1_1PointCloudMaterial.md),  [QAccelPlot::PointMaterial](classQAccelPlot_1_1PointMaterial.md),  [QAccelPlot::RectMaterial](classQAccelPlot_1_1RectMaterial.md)
+Inherited by the following classes: [QAccelPlot::BandMaterial](classQAccelPlot_1_1BandMaterial.md),  [QAccelPlot::CandlestickMaterial](classQAccelPlot_1_1CandlestickMaterial.md),  [QAccelPlot::ErrorBarMaterial](classQAccelPlot_1_1ErrorBarMaterial.md),  [QAccelPlot::LineMaterial](classQAccelPlot_1_1LineMaterial.md),  [QAccelPlot::PointCloudMaterial](classQAccelPlot_1_1PointCloudMaterial.md),  [QAccelPlot::PointMaterial](classQAccelPlot_1_1PointMaterial.md),  [QAccelPlot::RectMaterial](classQAccelPlot_1_1RectMaterial.md)
 
 
 ## Inheritance diagram
@@ -39,6 +39,10 @@ flowchart TB
   classQAccelPlot_1_1BandMaterial["QAccelPlot::BandMaterial"]
   classQAccelPlot_1_1DataTextureMaterial --> classQAccelPlot_1_1BandMaterial
   click classQAccelPlot_1_1BandMaterial "../classQAccelPlot_1_1BandMaterial/" "Open QAccelPlot::BandMaterial"
+
+  classQAccelPlot_1_1CandlestickMaterial["QAccelPlot::CandlestickMaterial"]
+  classQAccelPlot_1_1DataTextureMaterial --> classQAccelPlot_1_1CandlestickMaterial
+  click classQAccelPlot_1_1CandlestickMaterial "../classQAccelPlot_1_1CandlestickMaterial/" "Open QAccelPlot::CandlestickMaterial"
 
   classQAccelPlot_1_1ErrorBarMaterial["QAccelPlot::ErrorBarMaterial"]
   classQAccelPlot_1_1DataTextureMaterial --> classQAccelPlot_1_1ErrorBarMaterial
@@ -127,7 +131,7 @@ flowchart TB
 |   | [**DataTextureMaterial**](#function-datatexturematerial) () <br>_Constructs an empty_ [_**DataTextureMaterial**_](classQAccelPlot_1_1DataTextureMaterial.md) _._ |
 |  int | [**compare**](#function-compare) (const QSGMaterial \* other) override const<br>_Compares shared uniform fields; delegates type-specific fields to_ `compareExtra()` _._ |
 |  QSGTexture \* | [**sampledTexture**](#function-sampledtexture) () const<br>_Returns the texture the shader samples, or_ `nullptr` _before_`dataTexture` _holds an upload._ |
-|  void | [**uploadTexture**](#function-uploadtexture) (QQuickWindow \* window, const float \* data, int floatCount) <br>_Uploads_ _floatCount_ _raw floats from__data_ _into_`dataTexture` _, creating it when it is_`nullptr` _._ |
+|  void | [**uploadTexture**](#function-uploadtexture) (QQuickWindow \* window, const float \* data, int floatCount, const [**Internal::DataTextureStream**](structQAccelPlot_1_1Internal_1_1DataTextureStream.md) & stream={}) <br>_Uploads_ _floatCount_ _raw floats from__data_ _into_`dataTexture` _, creating it when it is_`nullptr` _._ |
 |   | [**~DataTextureMaterial**](#function-datatexturematerial) () override<br> |
 
 
@@ -135,7 +139,6 @@ flowchart TB
 
 | Type | Name |
 | ---: | :--- |
-|  const QSGGeometry::AttributeSet & | [**attributeSet**](#function-attributeset) () <br>_Returns the shared vertex attribute set:_ `{float` _id, float param, uchar4 color} (12 bytes)._ |
 |  void | [**commitTexture**](#function-committexture) (QSGMaterialShader::RenderState & state, int binding, QSGTexture \*\* texture, const [**DataTexture**](classQAccelPlot_1_1DataTexture.md) \* data) <br>_Commits the texture of_ _data_ _to sampler__binding_ _(call from_`updateSampledImage` _). Does nothing before an upload._ |
 |  const QSGGeometry::AttributeSet & | [**vertexIndexAttributeSet**](#function-vertexindexattributeset) () <br>_Returns the attribute set of marker quads: one ignored_ `uchar4` _placeholder (4 bytes)._ |
 |  bool | [**writeCommonUniforms**](#function-writecommonuniforms) (char \* buf, int bufSize, const QMatrix4x4 & matrix, const [**DataTextureMaterial**](classQAccelPlot_1_1DataTextureMaterial.md#function-datatexturematerial) \* mat) <br>_Writes the shared UBO prefix (transform + color + domain + flags) into_ _buf_ _._ |
@@ -422,12 +425,17 @@ _Uploads_ _floatCount_ _raw floats from__data_ _into_`dataTexture` _, creating i
 void QAccelPlot::DataTextureMaterial::uploadTexture (
     QQuickWindow * window,
     const float * data,
-    int floatCount
+    int floatCount,
+    const Internal::DataTextureStream & stream={}
 ) 
 ```
 
 
 
+_stream_, counted in floats, limits the upload to the changed ones when possible; see also `DataTexture::upload()`. 
+
+
+        
 
 <hr>
 
@@ -446,21 +454,6 @@ QAccelPlot::DataTextureMaterial::~DataTextureMaterial () override
 <hr>
 ## Public Static Functions Documentation
 
-
-
-
-
-### function attributeSet {#function-attributeset}
-
-_Returns the shared vertex attribute set:_ `{float` _id, float param, uchar4 color} (12 bytes)._
-```C++
-static const QSGGeometry::AttributeSet & QAccelPlot::DataTextureMaterial::attributeSet () 
-```
-
-
-
-
-<hr>
 
 
 

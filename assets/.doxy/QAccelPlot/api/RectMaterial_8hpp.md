@@ -18,6 +18,8 @@
 
 
 * `#include "QAccelPlot/materials/DataTextureMaterial.hpp"`
+* `#include "QAccelPlot/materials/internal/CategoryColorTexture.hpp"`
+* `#include <QSGGeometry>`
 
 
 

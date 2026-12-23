@@ -16,6 +16,10 @@
 
 #include "QAccelPlot/materials/GradientTexture.hpp"
 #include "QAccelPlot/materials/RectMaterial.hpp"
+#include "QAccelPlot/materials/internal/ColormapExtremeUniforms.hpp"
+#include "QAccelPlot/series/BarSeries.hpp"
+
+#include <QColor>
 
 namespace QAccelPlot {
 
@@ -36,7 +40,10 @@ public:
     float valueMax{1.0f};      
     float valueOrigin{0.0f};   
     float valueLogScale{0.0f}; 
-    GradientTexture colorMap;  
+    Internal::ColormapExtremeSettings
+        extremes;              
+    float edges{static_cast<float>(BarSeries::Edge::AllEdges)};
+    GradientTexture colorMap; 
 
 protected:
     int compareExtra(const QSGMaterial* other) const override;

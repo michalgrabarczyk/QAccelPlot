@@ -24,8 +24,10 @@
 #include "QAccelPlot/theme/ColorPalette.hpp"
 
 #include <QColor>
+#include <QHash>
 #include <QKeyEvent>
 #include <QPointF>
+#include <QPointer>
 #include <QQmlListProperty>
 #include <QQuickItem>
 #include <QRectF>
@@ -39,6 +41,8 @@ class PlotInspector;
 namespace Internal {
 class PointerTracker;
 class RectangleZoomOverlay;
+struct ViewportRequest;
+enum class AspectLinkStatus;
 } // namespace Internal
 
 class PlotView : public QQuickItem {
@@ -142,30 +146,54 @@ protected:
     QSGNode* updatePaintNode(QSGNode* oldNode, UpdatePaintNodeData*) override;
 
 private:
+    friend class Axis;
     friend class PlotExporter;
     friend class PlotInspector;
 
     enum class DragMode { Idle, Pan, RectangleZoom };
-    bool isAxisRegistered(Axis* axis) const;
+    bool isAxisRegistered(const Axis* axis) const;
     static void appendExtraAxis(QQmlListProperty<Axis>* list, Axis* axis);
     static qsizetype extraAxisCount(QQmlListProperty<Axis>* list);
     static Axis* extraAxis(QQmlListProperty<Axis>* list, qsizetype index);
     static void clearExtraAxes(QQmlListProperty<Axis>* list);
 
+    // Emits mouseMoved() when something is connected; returns whether a handler accepted the event.
+    bool emitMouseMoved(const QSinglePointEvent& event);
     bool tryForwardKeyEventToAxis(Axis* axis, const QPointF& mousePos, QKeyEvent* event);
     bool tryZoomAxisAtPosition(Axis* axis, const QPointF& pos, qreal wheelSteps);
-    void zoomAxisAtRatio(Axis* axis, qreal ratio, qreal wheelSteps);
+    // Sets the ranges a wheel zoom requests; an axis that scrolls goes on with the span left in view.
+    void applyWheelZoom(const QList<Internal::ViewportRequest>& requests, qreal wheelSteps);
+    // Zooms every axis around the cursor at pos in the plot area; each locked group by its anchor's zoom scale factor.
+    void zoomPlotAreaAtPosition(const QPointF& pos, qreal wheelSteps);
     void connectAxisSignals(Axis* axis);
     void disconnectAxisSignals(Axis* axis);
     void axisDestroyed(QObject* object);
     void connectAxis(Axis* axis, Axis::Side side);
     void disconnectAxis(Axis* axis);
-    void zoomAxis(Axis* axis, qreal factor, qreal centerRatio);
-    void panAxis(Axis* axis, qreal delta, qreal length);
     QList<Axis*> attachedAxes() const;
     void updateRectangleSelection(const QPointF& pos);
+    void showRectangleSelection(Qt::Orientations zoom);
     void cancelRectangleSelection();
+    // Returns whether the user drags a zoom rectangle, during which axes don't scroll.
+    bool isSelectingRectangle() const;
     void layoutAxes();
+    // Checks every aspect lock again, warns once about each newly rejected link, and applies contain.
+    void refreshAspectLocks();
+    // Sets each requested viewport range, fitted by the contain policy of its locked group inside the limits of the
+    // group's axes or kept inside the limits of an unlocked axis, and every other range contain changes; each axis
+    // gets at most one setViewportRange().
+    // Gestures, rectangle zoom, and rescaling pass all their ranges in one call, so that contain sees them together.
+    void setViewportRanges(const QList<Internal::ViewportRequest>& requests);
+    // Fits axes to their data in one setViewportRanges() call; an axis without data keeps its viewport.
+    void rescaleAxes(const QList<Axis*>& axes);
+    // Resumes scrolling on the axes with autoScroll and fits the others to their data, in one setViewportRanges() call.
+    void resetAxesByDoubleClick(const QList<Axis*>& axes);
+    // Applies the limits and contain to every attached axis once control returns to the event loop after a viewport
+    // range changed outside setViewportRanges() or the limits changed, so that following changes of the
+    // other bound or of other axes are seen with it.
+    void scheduleViewportCheck();
+    // Returns the pixel length of the plot area along \a axis.
+    qreal plotLength(const Axis* axis) const;
     // Returns the pointer over the plot, for PlotInspector.
     const Internal::PointerTracker& pointer() const;
     void registerSeries(QQuickItem* item);
@@ -203,6 +231,14 @@ private:
     Grid* grid_{nullptr};
     GridNode* gridNode_{nullptr};
     QList<PlotSeries*> series_;
+    // Status of each attached axis' aspect lock, so that a rejected link warns once.
+    QHash<const Axis*, Internal::AspectLinkStatus> aspectLinkStatus_;
+    // True while setViewportRanges() sets the ranges, so that their rangeChanged() does not apply contain again.
+    bool settingViewportRanges_{false};
+    // True while a check queued by scheduleViewportCheck() waits for the event loop.
+    bool viewportCheckScheduled_{false};
+    // The aspectAxis of each pending link, watched so that the link is checked again once the axis is attached.
+    QList<QPointer<Axis>> pendingAspectAxes_;
 };
 
 } // namespace QAccelPlot

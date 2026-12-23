@@ -47,10 +47,10 @@ _Data points passed to_ `setData()` _or_`setDataF()` _, already checked._[More..
 | ---: | :--- |
 |  int | [**count**](#variable-count)   = `{0}`<br>_Number of data points._  |
 |  const double \* | [**doubleArray**](#variable-doublearray)   = `{nullptr}`<br>_Double values to copy._  |
-|  std::vector&lt; double &gt; | [**doubles**](#variable-doubles)  <br>_Moved double values, when_ `precise` _is set and_`doubleArray` _is null._ |
+|  std::vector&lt; double &gt; | [**doubles**](#variable-doubles)  <br>_Moved double values, when_ `isDouble` _is set and_`doubleArray` _is null._ |
 |  const float \* | [**floatArray**](#variable-floatarray)   = `{nullptr}`<br>_Float values to copy._  |
-|  std::vector&lt; float &gt; | [**floats**](#variable-floats)  <br>_Moved float values, when_ `precise` _is not set and_`floatArray` _is null._ |
-|  bool | [**precise**](#variable-precise)   = `{true}`<br>_Whether the values are doubles._  |
+|  std::vector&lt; float &gt; | [**floats**](#variable-floats)  <br>_Moved float values, when_ `isDouble` _is not set and_`floatArray` _is null._ |
+|  bool | [**isDouble**](#variable-isdouble)   = `{true}`<br>_Whether the values are doubles._  |
 |  int | [**stride**](#variable-stride)   = `{0}`<br>_Values per data point._  |
 
 
@@ -146,7 +146,7 @@ const double* QAccelPlot::PlotSeries::DataPointInput::doubleArray;
 
 ### variable doubles {#variable-doubles}
 
-_Moved double values, when_ `precise` _is set and_`doubleArray` _is null._
+_Moved double values, when_ `isDouble` _is set and_`doubleArray` _is null._
 ```C++
 std::vector<double> QAccelPlot::PlotSeries::DataPointInput::doubles;
 ```
@@ -176,7 +176,7 @@ const float* QAccelPlot::PlotSeries::DataPointInput::floatArray;
 
 ### variable floats {#variable-floats}
 
-_Moved float values, when_ `precise` _is not set and_`floatArray` _is null._
+_Moved float values, when_ `isDouble` _is not set and_`floatArray` _is null._
 ```C++
 std::vector<float> QAccelPlot::PlotSeries::DataPointInput::floats;
 ```
@@ -189,11 +189,11 @@ std::vector<float> QAccelPlot::PlotSeries::DataPointInput::floats;
 
 
 
-### variable precise {#variable-precise}
+### variable isDouble {#variable-isdouble}
 
 _Whether the values are doubles._ 
 ```C++
-bool QAccelPlot::PlotSeries::DataPointInput::precise;
+bool QAccelPlot::PlotSeries::DataPointInput::isDouble;
 ```
 
 

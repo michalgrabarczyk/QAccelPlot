@@ -331,7 +331,7 @@
       <member refid="classQAccelPlot_1_1ErrorBarMaterial_1aba985c84776788438581c7efbb2831f7" prot="public" virt="non-virtual"><scope>QAccelPlot::ErrorBarMaterial</scope><name>offset</name></member>
       <member refid="classQAccelPlot_1_1DataTextureMaterial_1a4fa0d843ec56ae5d4e6a541f26752d9b" prot="public" virt="non-virtual"><scope>QAccelPlot::ErrorBarMaterial</scope><name>sampledTexture</name></member>
       <member refid="classQAccelPlot_1_1ErrorBarMaterial_1aa11387f2bb1d472fc8e152debe5bf164" prot="public" virt="non-virtual"><scope>QAccelPlot::ErrorBarMaterial</scope><name>type</name></member>
-      <member refid="classQAccelPlot_1_1DataTextureMaterial_1a98644bbb664529ed4fa2003f1842bac4" prot="public" virt="non-virtual"><scope>QAccelPlot::ErrorBarMaterial</scope><name>uploadTexture</name></member>
+      <member refid="classQAccelPlot_1_1DataTextureMaterial_1a994f5745757cf9945b56418af5a5c163" prot="public" virt="non-virtual"><scope>QAccelPlot::ErrorBarMaterial</scope><name>uploadTexture</name></member>
       <member refid="classQAccelPlot_1_1DataTextureMaterial_1aeca4b9436551afba413a9739957b3b9a" prot="public" virt="non-virtual"><scope>QAccelPlot::ErrorBarMaterial</scope><name>useVertexColor</name></member>
       <member refid="classQAccelPlot_1_1DataTextureMaterial_1ab3956754bb359cdee269e210cff6c157" prot="public" virt="non-virtual"><scope>QAccelPlot::ErrorBarMaterial</scope><name>vertexIndexAttributeSet</name></member>
       <member refid="classQAccelPlot_1_1DataTextureMaterial_1a33c065d9638eb6faf76732bae044d19e" prot="public" virt="non-virtual"><scope>QAccelPlot::ErrorBarMaterial</scope><name>viewportSize</name></member>

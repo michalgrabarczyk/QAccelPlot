@@ -46,14 +46,13 @@ _Read-only view over the XY records a series exposes to inspection queries._ [Mo
 | Type | Name |
 | ---: | :--- |
 |  int | [**count**](#variable-count)   = `{-1}`<br>_Number of records, or -1 when the series has no XY records._  |
-|  const double \* | [**doubles**](#variable-doubles)   = `{nullptr}`<br>_Interleaved double-precision XY pairs; takes precedence over_ `floats` _._ |
-|  int | [**floatStride**](#variable-floatstride)   = `{2}`<br>_Floats per record in_ `floats` _._ |
-|  const float \* | [**floats**](#variable-floats)   = `{nullptr}`<br>_Interleaved single-precision records; X and Y lead each record._  |
+|  const double \* | [**doubleCoordinates**](#variable-doublecoordinates)   = `{nullptr}`<br>_Interleaved double XY pairs; takes precedence over_ `floatCoordinates` _._ |
+|  int | [**floatCoordinateStride**](#variable-floatcoordinatestride)   = `{2}`<br>_Floats per record in_ `floatCoordinates` _._ |
+|  const float \* | [**floatCoordinates**](#variable-floatcoordinates)   = `{nullptr}`<br>_Interleaved float records; X and Y lead each record._  |
 |  bool | [**logX**](#variable-logx)   = `{false}`<br>_Whether X is on a logarithmic axis._  |
 |  bool | [**logY**](#variable-logy)   = `{false}`<br>_Whether Y is on a logarithmic axis._  |
 |  [**StepMode**](namespaceQAccelPlot_1_1StepModeNS.md#enum-mode) | [**stepMode**](#variable-stepmode)   = `{StepMode::None}`<br>_How the series' line joins consecutive records; interpolation follows it._  |
-|  int | [**valueStride**](#variable-valuestride)   = `{1}`<br>_Floats between consecutive scalars in_ `values` _._ |
-|  const float \* | [**values**](#variable-values)   = `{nullptr}`<br>_Optional per-record scalar._  |
+|  [**NumberView**](structQAccelPlot_1_1Internal_1_1NumberView.md) | [**values**](#variable-values)  <br>_Optional per-record scalar; empty when the records have none._  |
 
 
 
@@ -136,11 +135,11 @@ int QAccelPlot::Internal::InspectionSource::count;
 
 
 
-### variable doubles {#variable-doubles}
+### variable doubleCoordinates {#variable-doublecoordinates}
 
-_Interleaved double-precision XY pairs; takes precedence over_ `floats` _._
+_Interleaved double XY pairs; takes precedence over_ `floatCoordinates` _._
 ```C++
-const double* QAccelPlot::Internal::InspectionSource::doubles;
+const double* QAccelPlot::Internal::InspectionSource::doubleCoordinates;
 ```
 
 
@@ -151,11 +150,11 @@ const double* QAccelPlot::Internal::InspectionSource::doubles;
 
 
 
-### variable floatStride {#variable-floatstride}
+### variable floatCoordinateStride {#variable-floatcoordinatestride}
 
-_Floats per record in_ `floats` _._
+_Floats per record in_ `floatCoordinates` _._
 ```C++
-int QAccelPlot::Internal::InspectionSource::floatStride;
+int QAccelPlot::Internal::InspectionSource::floatCoordinateStride;
 ```
 
 
@@ -166,11 +165,11 @@ int QAccelPlot::Internal::InspectionSource::floatStride;
 
 
 
-### variable floats {#variable-floats}
+### variable floatCoordinates {#variable-floatcoordinates}
 
-_Interleaved single-precision records; X and Y lead each record._ 
+_Interleaved float records; X and Y lead each record._ 
 ```C++
-const float* QAccelPlot::Internal::InspectionSource::floats;
+const float* QAccelPlot::Internal::InspectionSource::floatCoordinates;
 ```
 
 
@@ -226,26 +225,11 @@ StepMode QAccelPlot::Internal::InspectionSource::stepMode;
 
 
 
-### variable valueStride {#variable-valuestride}
-
-_Floats between consecutive scalars in_ `values` _._
-```C++
-int QAccelPlot::Internal::InspectionSource::valueStride;
-```
-
-
-
-
-<hr>
-
-
-
-
 ### variable values {#variable-values}
 
-_Optional per-record scalar._ 
+_Optional per-record scalar; empty when the records have none._ 
 ```C++
-const float* QAccelPlot::Internal::InspectionSource::values;
+NumberView QAccelPlot::Internal::InspectionSource::values;
 ```
 
 

@@ -207,7 +207,7 @@ static AxisTickValues QAccelPlot::AxisTickPainter::computeTickValues (
 
 
 
-Does not format labels, so it is safe on the render thread. A linear step never goes below the formatter's `TickLabelFormatter::minimumTickStep()`, and the tick and subtick counts are capped at `kMaximumTickCount` and `kMaximumSubtickCount`. Empty when _ticker_ is null or has no major ticks, and for a collapsed or nonfinite viewport. 
+Uses log-scale placement, a major tick at each power of ten, when _logScale_ is set and both bounds are positive. A log range that holds no power of ten gets linear placement instead, so it still has labeled ticks. Does not format labels, so it is safe on the render thread. A linear step never goes below the formatter's `TickLabelFormatter::minimumTickStep()`, and the tick and subtick counts are capped at `kMaximumTickCount` and `kMaximumSubtickCount`. Empty when _ticker_ is null or has no major ticks, and for a collapsed or nonfinite viewport. 
 
 
         
@@ -231,7 +231,7 @@ static AxisTicks QAccelPlot::AxisTickPainter::computeTicks (
 
 
 
-Uses log-scale placement when _logScale_ is set and both bounds are positive. Labels are produced by _ticker's_ formatter, which may invoke a QML/JS callback, so this must be called on the formatter's thread. 
+Places ticks as `computeTickValues()` does. Labels are produced by _ticker's_ formatter from the whole set of visible major ticks, together with the axis-wide unit text. The formatter may invoke a QML/JS callback, so this must be called on the formatter's thread. 
 
 
         

@@ -44,9 +44,9 @@ public:
     static Histogram fromSamples(const double* samples, std::size_t sampleCount, int binCount);
     static Histogram fromSamples(const double* samples, std::size_t sampleCount, int binCount, double min, double max);
     static Histogram fromSamples(const double* samples, std::size_t sampleCount, std::vector<double> edges);
-    static Histogram fromSamples(const float* samples, std::size_t sampleCount, int binCount);
-    static Histogram fromSamples(const float* samples, std::size_t sampleCount, int binCount, double min, double max);
-    static Histogram fromSamples(const float* samples, std::size_t sampleCount, std::vector<double> edges);
+    static Histogram fromSamplesF(const float* samples, std::size_t sampleCount, int binCount);
+    static Histogram fromSamplesF(const float* samples, std::size_t sampleCount, int binCount, double min, double max);
+    static Histogram fromSamplesF(const float* samples, std::size_t sampleCount, std::vector<double> edges);
     static Histogram fromCounts(std::vector<double> edges, std::vector<double> counts);
 
     static std::vector<double> linearEdges(double min, double max, int binCount);

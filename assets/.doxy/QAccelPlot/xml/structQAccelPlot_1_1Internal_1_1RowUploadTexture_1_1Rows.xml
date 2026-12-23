@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structQAccelPlot_1_1Internal_1_1RowUploadTexture_1_1Rows" kind="struct" language="C++" prot="private">
+    <compoundname>QAccelPlot::Internal::RowUploadTexture::Rows</compoundname>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1RowUploadTexture_1_1Rows_1a496e597e86ef52bc8a16355bfc79338e" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int QAccelPlot::Internal::RowUploadTexture::Rows::first</definition>
+        <argsstring></argsstring>
+        <name>first</name>
+        <qualifiedname>QAccelPlot::Internal::RowUploadTexture::Rows::first</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/materials/internal/RowUploadTexture.hpp" line="41" column="13" bodyfile="QAccelPlot/src/QAccelPlot/materials/internal/RowUploadTexture.hpp" bodystart="41" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1RowUploadTexture_1_1Rows_1aac2da92716d209f171419a29ee344731" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int QAccelPlot::Internal::RowUploadTexture::Rows::last</definition>
+        <argsstring></argsstring>
+        <name>last</name>
+        <qualifiedname>QAccelPlot::Internal::RowUploadTexture::Rows::last</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/materials/internal/RowUploadTexture.hpp" line="42" column="13" bodyfile="QAccelPlot/src/QAccelPlot/materials/internal/RowUploadTexture.hpp" bodystart="42" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="QAccelPlot/src/QAccelPlot/materials/internal/RowUploadTexture.hpp" line="40" column="5" bodyfile="QAccelPlot/src/QAccelPlot/materials/internal/RowUploadTexture.hpp" bodystart="40" bodyend="43"/>
+    <listofallmembers>
+      <member refid="structQAccelPlot_1_1Internal_1_1RowUploadTexture_1_1Rows_1a496e597e86ef52bc8a16355bfc79338e" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::RowUploadTexture::Rows</scope><name>first</name></member>
+      <member refid="structQAccelPlot_1_1Internal_1_1RowUploadTexture_1_1Rows_1aac2da92716d209f171419a29ee344731" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::RowUploadTexture::Rows</scope><name>last</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

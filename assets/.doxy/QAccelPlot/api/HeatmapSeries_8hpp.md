@@ -17,10 +17,16 @@
 
 
 
+* `#include "QAccelPlot/internal/ResettableValue.hpp"`
 * `#include "QAccelPlot/series/ColormappedSeries.hpp"`
+* `#include "QAccelPlot/series/internal/BlockRanges.hpp"`
+* `#include "QAccelPlot/series/internal/HeatmapCells.hpp"`
+* `#include <QColor>`
 * `#include <QList>`
 * `#include <QPointF>`
+* `#include <QPointer>`
 * `#include <cstdint>`
+* `#include <memory>`
 * `#include <optional>`
 * `#include <utility>`
 * `#include <vector>`
