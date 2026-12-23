@@ -164,6 +164,9 @@ Declare [**DataAnchor**](classQAccelPlot_1_1DataAnchor.md) as a direct child of 
 The [**contains()**](classQAccelPlot_1_1DataAnchor.md#function-contains) override expands the logical hit area by hoverRadius in every direction, so HoverHandler and TapHandler work correctly on zero-size anchors.
 
 
+On a log axis, a coordinate at or below zero lies at the plot edge of the smallest values.
+
+
 
 
 **See also:** [**Axis**](classQAccelPlot_1_1Axis.md) 
