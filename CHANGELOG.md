@@ -32,6 +32,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   long stop list no longer swaps its two colors.
 - A double-click, `rescaleAllAxes()`, `rescaleToData()`, or `autoRescale`
   keeps a reversed axis reversed.
+- `BarSeries` and `RectangleSeries` `setData()` read a `Date` as milliseconds
+  since the epoch. Any other coordinate that is not a number becomes NaN with a
+  warning, instead of the list index or 0.
 
 ## [0.7.0] — 2026-12-23
 
