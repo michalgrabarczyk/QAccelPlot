@@ -57,6 +57,8 @@ private slots:
     void followsData();
     void coalescesRefreshes();
     void rectangle();
+    void rectangleCoversTheSelectedSide_data();
+    void rectangleCoversTheSelectedSide();
 };
 
 void TestSelectionTool::formatterCanClearSelection_data()
@@ -462,6 +464,43 @@ void TestSelectionTool::rectangle()
     // The item goes away with the tool.
     tool.reset();
     QCOMPARE(overlay->childItems(), QList<QQuickItem*>{&other});
+}
+
+void TestSelectionTool::rectangleCoversTheSelectedSide_data()
+{
+    QTest::addColumn<bool>("reversedX");
+    QTest::addColumn<bool>("logY");
+    QTest::addColumn<QList<qreal>>("region");
+    // A limit outside the axis domain lies on the plot-area edge of the values beyond it.
+    QTest::newRow("unbounded below, reversed X") << true << false << QList<qreal>{-kInfinity, 5, 2, 8};
+    QTest::newRow("unbounded above, reversed X") << true << false << QList<qreal>{5, kInfinity, 2, 8};
+    QTest::newRow("zero, log Y") << false << true << QList<qreal>{2, 8, 0, 10};
+    QTest::newRow("negative, log Y") << false << true << QList<qreal>{2, 8, -5, 10};
+}
+
+void TestSelectionTool::rectangleCoversTheSelectedSide()
+{
+    QFETCH(const bool, reversedX);
+    QFETCH(const bool, logY);
+    QFETCH(const QList<qreal>, region);
+    auto rig = reversedX ? PlotRig{10, 0, 0, 10} : PlotRig{0, 10, 1, 100};
+    rig.y.setLogScale(logY);
+    auto tool = SelectionTool{};
+    tool.setPlot(&rig.plot);
+    QVERIFY(tool.select(region[0], region[1], region[2], region[3]));
+
+    // The rectangle holds the pixels of every visible value inside the region: on a reversed X axis the smallest
+    // values lie on the right, and on a log Y axis the values at or below zero lie past the bottom.
+    const auto area = rig.plot.plotRect();
+    const auto edgeX = [&](const qreal value) {
+        if (!std::isinf(value)) {
+            return rig.pixel(value, 1).x();
+        }
+        return (value < 0) == reversedX ? area.right() : area.left();
+    };
+    const auto edgeY = [&](const qreal value) { return logY && value <= 0 ? area.bottom() : rig.pixel(1, value).y(); };
+    const auto expected = QRectF{QPointF{edgeX(region[0]), edgeY(region[2])}, QPointF{edgeX(region[1]), edgeY(region[3])}}.normalized();
+    QCOMPARE(tool.selectionRect(), expected);
 }
 
 QTEST_MAIN(TestSelectionTool)
