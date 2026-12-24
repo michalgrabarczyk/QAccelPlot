@@ -243,6 +243,10 @@ public:
     ///
     /// When any object has \c from or \c to, all bars are ranged: each object has \c from, \c to,
     /// \c value, and an optional \c category, and a missing \c from or \c to is NaN.
+    ///
+    /// A \c Date is read as milliseconds since the Unix epoch, and a \c QDate in a list from C++ as
+    /// its midnight in UTC. Any other coordinate that is not a number is NaN, and the first one logs
+    /// a warning.
     Q_INVOKABLE void setData(const QVariantList& bars);
 
     /// \brief Replaces bar \a index with (\a position, \a value), keeping its category. Triggers a redraw.
