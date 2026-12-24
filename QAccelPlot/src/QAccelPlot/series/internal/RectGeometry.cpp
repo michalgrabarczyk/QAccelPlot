@@ -19,7 +19,9 @@ qreal edgePixel(const double value, const Axis& axis, const qreal length)
     if (!belowRange && value != kInf) {
         return axis.coordToPixel(value, length);
     }
-    const auto pixelsGrowWithData = axis.coordToPixel(axis.viewportMax(), length) >= axis.coordToPixel(axis.viewportMin(), length);
+    // A reversed viewport range, whose viewportMin is the larger value, runs the other way.
+    const auto pixelsGrowWithData
+        = (axis.coordToPixel(axis.viewportMax(), length) >= axis.coordToPixel(axis.viewportMin(), length)) == (axis.viewportMax() >= axis.viewportMin());
     return pixelsGrowWithData == belowRange ? -kInf : kInf;
 }
 
