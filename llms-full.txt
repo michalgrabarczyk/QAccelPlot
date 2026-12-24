@@ -337,7 +337,8 @@ place clipped overlays and custom tools.
 An `Axis` has two related ranges:
 
 - The **viewport range** ([`viewportMin`][viewport-min], [`viewportMax`][viewport-max]) is visible.
-  A `viewportMin` above `viewportMax` reverses the axis.
+  A `viewportMin` above `viewportMax` reverses the axis. Panning, zooming, and
+  rescaling keep that direction.
 - The **data range** ([`dataMin`][data-min], [`dataMax`][data-max]) is the range reported by
   attached series.
 
@@ -1249,6 +1250,8 @@ yAxis: QAccelPlot.Axis {
 ```
 
 - The fit is exact, as with [`rescaleToData()`][rescale-to-data].
+- A reversed axis stays reversed. Declare one with `viewportMin` above
+  `viewportMax`, such as `viewportMin: 10; viewportMax: 1`.
 - A panned or zoomed viewport is replaced on the next update. Set
   `autoRescale` to `false` while the user navigates.
 - The fit covers all data points kept, not only the visible ones. Without a
@@ -3039,7 +3042,7 @@ QAccelPlot.Plot {
 - Cells are square only when the grid has as many columns per data unit as
   rows: 512 columns over 4 µm and 256 rows over 2 µm.
 - For an image stored top row first, reverse the y axis by setting
-  `viewportMin` above `viewportMax`. The lock keeps that direction.
+  `viewportMin` above `viewportMax`. The lock and rescales keep that direction.
 
 For how the plot keeps the ratio while zooming, resizing, and rescaling, see
 [Aspect ratio lock](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/aspect-ratio/). To keep the view on the image, bind the

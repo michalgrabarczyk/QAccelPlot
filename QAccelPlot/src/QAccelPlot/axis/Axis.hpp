@@ -102,7 +102,8 @@ class Axis : public QQuickPaintedItem {
     /// While \c true, every data update of a bound series sets the viewport as \c rescaleToData() does, replacing
     /// a viewport set by panning, zooming, or \c viewportMin / \c viewportMax. Each update scans the series'
     /// records unless their data ranges were passed with the data. The viewport is kept when the last series on the axis clears
-    /// its data. Has no effect while \c autoScroll.span is set on a linear axis.
+    /// its data. A viewport range declared reversed stays reversed. Has no effect while \c autoScroll.span is set on a
+    /// linear axis.
     Q_PROPERTY(bool autoRescale READ autoRescale WRITE setAutoRescale NOTIFY autoRescaleChanged)
     /// \brief Perpendicular axis of the same plot that this axis is locked to with \c aspectRatio. Default: \c null, no lock.
     ///
@@ -292,11 +293,12 @@ public:
     /// \brief Toggles the log-scale mode on or off.
     Q_INVOKABLE void toggleLogScale();
 
-    /// \brief Sets \c viewportMin and \c viewportMax to the current \c dataMin / \c dataMax range.
+    /// \brief Fits the viewport range to the current \c dataMin / \c dataMax range.
     ///
-    /// Keeps the viewport while the axis has no data range (see \c hasDataRange()), and keeps it inside \c limits.
-    /// With an aspect lock, the range of this axis or of the other locked axes may be widened to keep the ratio (see
-    /// \c aspectAxis). Emits \c rangeChanged() at most once on each axis.
+    /// A reversed axis (\c viewportMin above \c viewportMax) stays reversed. Keeps the viewport while the axis has no
+    /// data range (see \c hasDataRange()), and keeps it inside \c limits. With an aspect lock, the range of this axis
+    /// or of the other locked axes may be widened to keep the ratio (see \c aspectAxis). Emits \c rangeChanged() at
+    /// most once on each axis.
     Q_INVOKABLE void rescaleToData();
 
     /// \brief Paints the axis widget (tick marks, labels, label text, background).
@@ -421,6 +423,8 @@ private:
     Internal::ViewportRequest zoomRequest(qreal factor, qreal pivot);
     // Returns the request a double-click makes: the newest data with the configured span, or the range that fits the data.
     Internal::ViewportRequest doubleClickRequest();
+    // Returns the request that fits the viewport range to the data, keeping its direction.
+    Internal::ViewportRequest dataFitRequest();
     // Goes on scrolling with the span that a zoom left in view.
     void keepZoomedSpan(bool zoomingIn);
     // Pauses autoScroll while it is in effect.

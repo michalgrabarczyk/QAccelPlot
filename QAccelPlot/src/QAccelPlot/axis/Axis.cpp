@@ -479,7 +479,7 @@ void Axis::rescaleToData()
     if (!hasDataRange()) {
         return;
     }
-    setLimitedViewportRange({this, Internal::dataFitRange({dataMin(), dataMax()}, logScale_)});
+    setLimitedViewportRange(dataFitRequest());
 }
 
 void Axis::paint(QPainter* painter)
@@ -714,7 +714,8 @@ void Axis::followData()
 {
     if (autoScrollInEffect()) {
         scrollToNewest();
-    } else if (autoRescale_) {
+    } else if (autoRescale_ && isComponentComplete()) {
+        // QML assigns the declared bounds one by one, so an unfinished viewport may look reversed.
         rescaleToData();
     }
 }
@@ -795,7 +796,13 @@ Internal::ViewportRequest Axis::doubleClickRequest()
     if (autoScrollInEffect()) {
         return scrollRequest(autoScroll_->span());
     }
-    return {this, Internal::dataFitRange({dataMin(), dataMax()}, logScale_)};
+    return dataFitRequest();
+}
+
+Internal::ViewportRequest Axis::dataFitRequest()
+{
+    const auto fit = Internal::dataFitRange({dataMin(), dataMax()}, logScale_);
+    return {this, viewportMin_ > viewportMax_ ? Range{fit.max, fit.min} : fit};
 }
 
 void Axis::keepZoomedSpan(const bool zoomingIn)

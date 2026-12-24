@@ -105,6 +105,8 @@ yAxis: QAccelPlot.Axis {
 ```
 
 - The fit is exact, as with [`rescaleToData()`][rescale-to-data].
+- A reversed axis stays reversed. Declare one with `viewportMin` above
+  `viewportMax`, such as `viewportMin: 10; viewportMax: 1`.
 - A panned or zoomed viewport is replaced on the next update. Set
   `autoRescale` to `false` while the user navigates.
 - The fit covers all data points kept, not only the visible ones. Without a

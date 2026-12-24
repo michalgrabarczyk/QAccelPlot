@@ -25,6 +25,8 @@ private slots:
     void flatNonPositiveLogScaleData_synthesizesPositiveRange();
     void nonFlatNonPositiveLogScaleData_synthesizesPositiveRange();
     void rescaleToData_emitsRangeChangedOnce();
+    void rescaleToData_keepsReversedDirection_data();
+    void rescaleToData_keepsReversedDirection();
     void autoRescale_isOffByDefault();
     void autoRescale_enablingFitsCurrentDataRange();
     void autoRescale_followsDataRangeChanges();
@@ -33,6 +35,9 @@ private slots:
     void autoRescale_flatDataSynthesizesRange();
     void autoRescale_logScaleKeepsViewportPositive();
     void autoRescale_fitsDeclaredRangeOnComponentCompletion();
+    void autoRescale_keepsReversedDirection();
+    void autoRescale_keepsDeclaredReversedDirection();
+    void autoRescale_partlyDeclaredViewportDoesNotReverseTheAxis();
 };
 
 void AxisRescaleTest::extremeFlatDataKeepsFiniteRange_data()
@@ -160,6 +165,36 @@ void AxisRescaleTest::rescaleToData_emitsRangeChangedOnce()
     QCOMPARE(axis.viewportMax(), 7.0);
 }
 
+void AxisRescaleTest::rescaleToData_keepsReversedDirection_data()
+{
+    QTest::addColumn<bool>("logarithmic");
+    QTest::addColumn<double>("dataMin");
+    QTest::addColumn<double>("dataMax");
+    QTest::addColumn<double>("expectedMin");
+    QTest::addColumn<double>("expectedMax");
+    QTest::newRow("linear") << false << 10.0 << 90.0 << 90.0 << 10.0;
+    QTest::newRow("linear, flat data") << false << 50.0 << 50.0 << 55.0 << 45.0;
+    QTest::newRow("log") << true << 10.0 << 90.0 << 90.0 << 10.0;
+}
+
+void AxisRescaleTest::rescaleToData_keepsReversedDirection()
+{
+    QFETCH(const bool, logarithmic);
+    QFETCH(const double, dataMin);
+    QFETCH(const double, dataMax);
+    QFETCH(const double, expectedMin);
+    QFETCH(const double, expectedMax);
+    auto axis = Axis{};
+    axis.setLogScale(logarithmic);
+    axis.setViewportRange(1000.0, 1.0);
+    axis.setDataRange(dataMin, dataMax);
+
+    axis.rescaleToData();
+
+    QCOMPARE(axis.viewportMin(), expectedMin);
+    QCOMPARE(axis.viewportMax(), expectedMax);
+}
+
 void AxisRescaleTest::autoRescale_isOffByDefault()
 {
     auto axis = Axis{};
@@ -278,6 +313,57 @@ void AxisRescaleTest::autoRescale_fitsDeclaredRangeOnComponentCompletion()
 
     QCOMPARE(axis.viewportMin(), -2.5);
     QCOMPARE(axis.viewportMax(), 2.5);
+}
+
+void AxisRescaleTest::autoRescale_keepsReversedDirection()
+{
+    auto axis = Axis{};
+    axis.setViewportRange(1.0, 0.0);
+    axis.setAutoRescale(true);
+
+    axis.setDataRange(10.0, 90.0);
+    QCOMPARE(axis.viewportMin(), 90.0);
+    QCOMPARE(axis.viewportMax(), 10.0);
+
+    axis.setDataRange(20.0, 70.0);
+    QCOMPARE(axis.viewportMin(), 70.0);
+    QCOMPARE(axis.viewportMax(), 20.0);
+}
+
+void AxisRescaleTest::autoRescale_keepsDeclaredReversedDirection()
+{
+    // Mirrors a QML declaration that assigns the viewport after autoRescale and the data range.
+    auto axis = Axis{};
+    auto& parserStatus = static_cast<QQmlParserStatus&>(axis);
+    parserStatus.classBegin();
+    axis.setAutoRescale(true);
+    axis.setDataMin(10.0);
+    axis.setDataMax(90.0);
+    axis.setViewportMin(1.0);
+    axis.setViewportMax(0.0);
+
+    parserStatus.componentComplete();
+
+    QCOMPARE(axis.viewportMin(), 90.0);
+    QCOMPARE(axis.viewportMax(), 10.0);
+}
+
+void AxisRescaleTest::autoRescale_partlyDeclaredViewportDoesNotReverseTheAxis()
+{
+    // Mirrors a QML declaration of the viewport 5 to 10 that assigns autoRescale while the viewport is still 5 to 1.
+    auto axis = Axis{};
+    auto& parserStatus = static_cast<QQmlParserStatus&>(axis);
+    parserStatus.classBegin();
+    axis.setDataMin(0.0);
+    axis.setDataMax(100.0);
+    axis.setViewportMin(5.0);
+    axis.setAutoRescale(true);
+    axis.setViewportMax(10.0);
+
+    parserStatus.componentComplete();
+
+    QCOMPARE(axis.viewportMin(), 0.0);
+    QCOMPARE(axis.viewportMax(), 100.0);
 }
 
 } // namespace QAccelPlot
