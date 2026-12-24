@@ -61,9 +61,9 @@ class SelectionTool : public QObject {
     Q_PROPERTY(bool hasSelection READ hasSelection NOTIFY selectionChanged)
     /// \brief Gesture or selected region in the plot's coordinates, in logical pixels; empty without either.
     ///
-    /// This is the rectangle the tool draws. It follows panning and zooming, and an unbounded side lies on the
-    /// plot-area edge. It extends past \c plotRect when the region is partly out of view; the tool clips its drawing
-    /// to the plot area. The plot's \c overlay shares these coordinates, so an item there can bind to it directly.
+    /// This is the rectangle the tool draws. It follows panning and zooming. An unbounded side, and a side at or below
+    /// zero on a log axis, lies on the plot-area edge of the values beyond it. It extends past \c plotRect when the region is partly out of view; the tool
+    /// clips its drawing to the plot area. The plot's \c overlay shares these coordinates, so an item there can bind to it directly.
     Q_PROPERTY(QRectF selectionRect READ selectionRect NOTIFY selectionRectChanged)
     /// \brief Lower X limit of the selection; -Infinity when unbounded, NaN without a selection.
     Q_PROPERTY(qreal xMin READ xMin NOTIFY selectionChanged)
