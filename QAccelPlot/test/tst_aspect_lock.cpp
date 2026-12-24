@@ -5,6 +5,7 @@
 #include "QAccelPlot/PlotRectangleZoom.hpp"
 #include "QAccelPlot/PlotView.hpp"
 #include "QAccelPlot/axis/Axis.hpp"
+#include "QAccelPlot/axis/AxisLimits.hpp"
 
 #include <QMouseEvent>
 #include <QRegularExpression>
@@ -129,6 +130,18 @@ struct WheelRig : LockRig {
     }
 };
 
+// A WheelRig on a page, such as one of a StackLayout, whose visibility the plot follows.
+struct PageRig : WheelRig {
+    PageRig()
+    {
+        plot.setParentItem(&page);
+    }
+
+    // Qt shows an item again only inside a visible parent.
+    QQuickItem root;
+    QQuickItem page{&root};
+};
+
 // Counts the warnings about log-scale axes logged while it is in scope.
 class LogScaleWarnings {
 public:
@@ -237,6 +250,15 @@ private slots:
     void rectangleZoom_skipsGroupWithoutZoomOnAMember();
     void doubleClick_rescalesAllowedAxisAndWidensItsPartner();
     void pan_withoutPanOnPartner_movesOnlyTheAllowedAxis();
+    void hidingAndShowing_keepsTheViewportRanges_data();
+    void hidingAndShowing_keepsTheViewportRanges();
+    void firstShow_matchesAPlotVisibleFromTheStart_data();
+    void firstShow_matchesAPlotVisibleFromTheStart();
+    void viewportRangesSetWhileHidden_areWidenedOnShow();
+    void viewportRangesSetWhileHidden_stayInsideTheLimits();
+    void resizeWhileHidden_isContainedOnShow();
+    void hidingAnAxis_keepsRatioOnTheLargerPlotArea_data();
+    void hidingAnAxis_keepsRatioOnTheLargerPlotArea();
 };
 
 void TestAspectLock::defaults_noLock()
@@ -1250,6 +1272,175 @@ void TestAspectLock::pan_withoutPanOnPartner_movesOnlyTheAllowedAxis()
     QCOMPARE(rig.xAxis->viewportMax(), xMax);
     QCOMPARE_NEAR(rig.yAxis->viewportMin(), 5.0);
     QCOMPARE_NEAR(span(rig.yAxis), ySpan);
+}
+
+void TestAspectLock::hidingAndShowing_keepsTheViewportRanges_data()
+{
+    QTest::addColumn<bool>("hidePage");
+    QTest::addColumn<bool>("hideYAxis");
+    QTest::newRow("plot") << false << false;
+    QTest::newRow("page") << true << false;
+    QTest::newRow("page of a plot with a hidden axis") << true << true;
+}
+
+void TestAspectLock::hidingAndShowing_keepsTheViewportRanges()
+{
+    QFETCH(const bool, hidePage);
+    QFETCH(const bool, hideYAxis);
+    auto rig = PageRig{};
+    rig.yAxis->setVisible(!hideYAxis);
+    QCoreApplication::processEvents();
+    const auto plotRect = rig.plot.plotRect();
+    const QSignalSpy xSpy{rig.xAxis, &QAccelPlot::Axis::rangeChanged};
+    const QSignalSpy ySpy{rig.yAxis, &QAccelPlot::Axis::rangeChanged};
+    auto& hidden = hidePage ? rig.page : rig.plot;
+
+    for (auto i = 0; i < 3; ++i) {
+        hidden.setVisible(false);
+        QCoreApplication::processEvents();
+        hidden.setVisible(true);
+        QCoreApplication::processEvents();
+    }
+
+    QCOMPARE(xSpy.count(), 0);
+    QCOMPARE(ySpy.count(), 0);
+    QCOMPARE(rig.plot.plotRect(), plotRect);
+    QCOMPARE_NEAR(lockRatio(rig.plot, rig.yAxis, rig.xAxis), 1.0);
+}
+
+void TestAspectLock::firstShow_matchesAPlotVisibleFromTheStart_data()
+{
+    QTest::addColumn<bool>("xAxisVisible");
+    QTest::addColumn<bool>("yAxisVisible");
+    QTest::newRow("both axes") << true << true;
+    QTest::newRow("hidden x axis") << false << true;
+    QTest::newRow("hidden y axis") << true << false;
+}
+
+void TestAspectLock::firstShow_matchesAPlotVisibleFromTheStart()
+{
+    QFETCH(const bool, xAxisVisible);
+    QFETCH(const bool, yAxisVisible);
+    const auto fill = [xAxisVisible, yAxisVisible](QAccelPlot::PlotView& plot) {
+        auto* xAxis = new QAccelPlot::Axis{&plot};
+        auto* yAxis = new QAccelPlot::Axis{&plot};
+        xAxis->setVisible(xAxisVisible);
+        yAxis->setVisible(yAxisVisible);
+        xAxis->setViewportRange(0.0, 10.0);
+        yAxis->setViewportRange(0.0, 10.0);
+        yAxis->setAspectAxis(xAxis);
+        plot.setXAxis(xAxis);
+        plot.setYAxis(yAxis);
+        plot.setSize({600.0, 400.0});
+        QCoreApplication::processEvents();
+    };
+    auto expected = QAccelPlot::PlotView{};
+    fill(expected);
+    auto root = QQuickItem{};
+    auto page = QQuickItem{&root};
+    page.setVisible(false);
+    auto plot = QAccelPlot::PlotView{&page};
+    fill(plot);
+
+    page.setVisible(true);
+
+    QCOMPARE(plot.plotRect(), expected.plotRect());
+    QCOMPARE_NEAR(lockRatio(plot, plot.yAxis(), plot.xAxis()), 1.0);
+    QCOMPARE_NEAR(plot.xAxis()->viewportMin(), expected.xAxis()->viewportMin());
+    QCOMPARE_NEAR(plot.xAxis()->viewportMax(), expected.xAxis()->viewportMax());
+    QCOMPARE_NEAR(plot.yAxis()->viewportMin(), expected.yAxis()->viewportMin());
+    QCOMPARE_NEAR(plot.yAxis()->viewportMax(), expected.yAxis()->viewportMax());
+}
+
+void TestAspectLock::viewportRangesSetWhileHidden_areWidenedOnShow()
+{
+    auto rig = PageRig{};
+    rig.page.setVisible(false);
+
+    rig.xAxis->setViewportRange(2.0, 4.0);
+    rig.yAxis->setViewportRange(2.0, 4.0);
+    QCoreApplication::processEvents();
+
+    QCOMPARE(rig.xAxis->viewportMin(), 2.0);
+    QCOMPARE(rig.xAxis->viewportMax(), 4.0);
+    QCOMPARE(rig.yAxis->viewportMin(), 2.0);
+    QCOMPARE(rig.yAxis->viewportMax(), 4.0);
+
+    rig.page.setVisible(true);
+
+    // The plot area is 360 x 160 pixels.
+    QCOMPARE_NEAR(rig.xAxis->viewportMin(), 0.75);
+    QCOMPARE_NEAR(rig.xAxis->viewportMax(), 5.25);
+    QCOMPARE(rig.yAxis->viewportMin(), 2.0);
+    QCOMPARE(rig.yAxis->viewportMax(), 4.0);
+}
+
+void TestAspectLock::viewportRangesSetWhileHidden_stayInsideTheLimits()
+{
+    auto rig = PageRig{};
+    rig.xAxis->limits()->setLowerBound(0.0);
+    rig.xAxis->limits()->setUpperBound(36.0);
+    rig.page.setVisible(false);
+
+    rig.xAxis->setViewportRange(-100.0, 100.0);
+    QCoreApplication::processEvents();
+
+    QCOMPARE_NEAR(rig.xAxis->viewportMin(), 0.0);
+    QCOMPARE_NEAR(rig.xAxis->viewportMax(), 36.0);
+
+    rig.page.setVisible(true);
+
+    QCOMPARE_NEAR(rig.xAxis->viewportMin(), 0.0);
+    QCOMPARE_NEAR(rig.xAxis->viewportMax(), 36.0);
+    QCOMPARE_NEAR(lockRatio(rig.plot, rig.yAxis, rig.xAxis), 1.0);
+}
+
+void TestAspectLock::resizeWhileHidden_isContainedOnShow()
+{
+    auto rig = PageRig{};
+    QCoreApplication::processEvents();
+    const QSignalSpy xSpy{rig.xAxis, &QAccelPlot::Axis::rangeChanged};
+    const QSignalSpy ySpy{rig.yAxis, &QAccelPlot::Axis::rangeChanged};
+    rig.page.setVisible(false);
+
+    rig.plot.setSize({200.0, 200.0});
+    rig.plot.setSize({400.0, 360.0});
+    QCoreApplication::processEvents();
+
+    QCOMPARE(xSpy.count(), 0);
+    QCOMPARE(ySpy.count(), 0);
+
+    rig.page.setVisible(true);
+
+    // Only the last size counts: the plot area is 360 x 320 pixels.
+    QCOMPARE(xSpy.count(), 0);
+    QCOMPARE(ySpy.count(), 1);
+    QCOMPARE_NEAR(rig.yAxis->viewportMin(), -8.0);
+    QCOMPARE_NEAR(rig.yAxis->viewportMax(), 24.0);
+}
+
+void TestAspectLock::hidingAnAxis_keepsRatioOnTheLargerPlotArea_data()
+{
+    QTest::addColumn<bool>("pageHidden");
+    QTest::newRow("visible plot") << false;
+    QTest::newRow("hidden plot, shown afterwards") << true;
+}
+
+void TestAspectLock::hidingAnAxis_keepsRatioOnTheLargerPlotArea()
+{
+    QFETCH(const bool, pageHidden);
+    auto rig = PageRig{};
+    QCOMPARE(rig.plot.plotRect().size(), QSizeF(360.0, 160.0));
+    rig.page.setVisible(!pageHidden);
+
+    rig.yAxis->setVisible(false);
+    rig.page.setVisible(true);
+
+    QCOMPARE(rig.plot.plotRect().size(), QSizeF(400.0, 160.0));
+    QCOMPARE_NEAR(rig.xAxis->viewportMin(), -2.0);
+    QCOMPARE_NEAR(rig.xAxis->viewportMax(), 38.0);
+    QCOMPARE_NEAR(rig.yAxis->viewportMin(), 0.0);
+    QCOMPARE_NEAR(rig.yAxis->viewportMax(), 16.0);
 }
 
 QTEST_MAIN(TestAspectLock)

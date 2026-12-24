@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Hiding and showing a plot with an aspect lock (`Axis.aspectAxis`), such as on
+  a tab or in a popup, no longer zooms it out.
+
 ## [0.7.0] — 2026-12-23
 
 ### Added
