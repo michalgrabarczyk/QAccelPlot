@@ -224,6 +224,7 @@ private slots:
     void zoomToRect_containsTheMismatchedRectangle();
     void rescaleAllAxes_fitsTheDataAndKeepsTheRatio();
     void doubleClick_fitsTheDataAndKeepsTheRatio();
+    void rescaleAllAxes_keepsReversedDirection();
     void rescaleToData_ofOneLockedAxis_updatesEachViewportOnce();
     void autoRescale_onOneLockedAxis_zoomsTheOtherAsDataGrows();
     void autoRescale_withNarrowerData_keepsTheView();
@@ -967,6 +968,23 @@ void TestAspectLock::doubleClick_fitsTheDataAndKeepsTheRatio()
     QCOMPARE_NEAR(rig.xAxis->viewportMax(), 15.0);
     QCOMPARE_NEAR(rig.yAxis->viewportMin(), 0.0);
     QCOMPARE_NEAR(rig.yAxis->viewportMax(), 10.0);
+}
+
+void TestAspectLock::rescaleAllAxes_keepsReversedDirection()
+{
+    auto rig = LockRig{};
+    rig.xAxis->setViewportRange(140.0, 100.0);
+    rig.yAxis->setViewportRange(120.0, 100.0);
+    rig.yAxis->setAspectAxis(rig.xAxis);
+    rig.xAxis->setDataRange(0.0, 10.0);
+    rig.yAxis->setDataRange(0.0, 10.0);
+
+    rig.plot.rescaleAllAxes();
+
+    QCOMPARE_NEAR(rig.xAxis->viewportMin(), 15.0);
+    QCOMPARE_NEAR(rig.xAxis->viewportMax(), -5.0);
+    QCOMPARE_NEAR(rig.yAxis->viewportMin(), 10.0);
+    QCOMPARE_NEAR(rig.yAxis->viewportMax(), 0.0);
 }
 
 void TestAspectLock::rescaleToData_ofOneLockedAxis_updatesEachViewportOnce()

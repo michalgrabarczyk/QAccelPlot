@@ -27,7 +27,8 @@ place clipped overlays and custom tools.
 An `Axis` has two related ranges:
 
 - The **viewport range** ([`viewportMin`][viewport-min], [`viewportMax`][viewport-max]) is visible.
-  A `viewportMin` above `viewportMax` reverses the axis.
+  A `viewportMin` above `viewportMax` reverses the axis. Panning, zooming, and
+  rescaling keep that direction.
 - The **data range** ([`dataMin`][data-min], [`dataMax`][data-max]) is the range reported by
   attached series.
 
