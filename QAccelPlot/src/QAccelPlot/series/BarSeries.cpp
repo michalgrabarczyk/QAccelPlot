@@ -13,6 +13,7 @@
 #include "QAccelPlot/materials/internal/ColormapExtremeUniforms.hpp"
 #include "QAccelPlot/series/BarBorder.hpp"
 #include "QAccelPlot/series/internal/CategoryList.hpp"
+#include "QAccelPlot/series/internal/CoordinateReader.hpp"
 #include "QAccelPlot/series/internal/RectGeometry.hpp"
 #include "QAccelPlot/series/internal/RectVertexCache.hpp"
 #include "QAccelPlot/series/internal/SeriesEffectList.hpp"
@@ -34,17 +35,6 @@ namespace QAccelPlot {
 namespace {
 
 constexpr auto kNaN = std::numeric_limits<double>::quiet_NaN();
-
-// Returns \a value as a double, or \a fallback when it is missing, null, or not a number.
-double numberOr(const QVariant& value, const double fallback)
-{
-    if (!value.isValid() || value.isNull()) {
-        return fallback;
-    }
-    auto ok = false;
-    const auto number = value.toDouble(&ok);
-    return ok ? number : fallback;
-}
 
 // True for a bar object that gives its own range along the position axis.
 bool isRangedBar(const QVariant& bar)
@@ -289,6 +279,11 @@ void BarSeries::setData(const QVariantList& bars)
 {
     const auto ranged = std::any_of(bars.cbegin(), bars.cend(), isRangedBar);
     const auto stride = ranged ? size_t{3} : size_t{2};
+    const auto positionKey = QStringLiteral("position");
+    const auto valueKey = QStringLiteral("value");
+    const auto fromKey = QStringLiteral("from");
+    const auto toKey = QStringLiteral("to");
+    auto reader = Internal::CoordinateReader{"BarSeries"};
     auto data = std::vector<double>(static_cast<size_t>(bars.size()) * stride);
     auto categories = std::vector<int>(static_cast<size_t>(bars.size()), -1);
     auto uncategorized = std::vector<bool>(static_cast<size_t>(bars.size()), true);
@@ -299,12 +294,12 @@ void BarSeries::setData(const QVariantList& bars)
         const auto isObject = bar.metaType().id() == QMetaType::QVariantMap;
         const auto map = isObject ? bar.toMap() : QVariantMap{};
         if (ranged) {
-            values[0] = numberOr(map.value(QStringLiteral("from")), kNaN);
-            values[1] = numberOr(map.value(QStringLiteral("to")), kNaN);
+            values[0] = reader.read(map.value(fromKey), fromKey, i, kNaN);
+            values[1] = reader.read(map.value(toKey), toKey, i, kNaN);
         } else {
-            values[0] = numberOr(map.value(QStringLiteral("position")), static_cast<double>(i));
+            values[0] = reader.read(map.value(positionKey), positionKey, i, static_cast<double>(i));
         }
-        values[stride - 1] = numberOr(isObject ? map.value(QStringLiteral("value")) : bar, kNaN);
+        values[stride - 1] = reader.read(isObject ? map.value(valueKey) : bar, valueKey, i, kNaN);
         if (const auto category = categories_->table().dataPointCategory(map.value(QStringLiteral("category")), "BarSeries", i)) {
             categories[static_cast<size_t>(i)] = *category;
             uncategorized[static_cast<size_t>(i)] = false;

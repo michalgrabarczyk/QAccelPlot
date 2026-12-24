@@ -37,6 +37,21 @@ QAccelPlot.Plot {
 setData([{ position: 2020, value: 4 }, { position: 2021, value: 7 }])
 ```
 
+A `Date` is read as milliseconds since the Unix epoch. `barWidth` is then in
+milliseconds too, so set it along with the dates:
+
+```qml
+QAccelPlot.BarSeries {
+    barWidth: 0.8 * 24 * 60 * 60 * 1000 // 0.8 of a day
+    Component.onCompleted: setData([
+        { position: new Date(2026, 0, 1), value: 4 },
+        { position: new Date(2026, 0, 2), value: 7 }
+    ])
+}
+```
+
+[Date and time](axis-formats.md#date-and-time) shows how to label the axis.
+
 `replaceData(index, position, value)` replaces one bar in place, for example
 the latest bar of a live feed. It keeps the bar's category; pass a fourth
 `category` argument to change it. Ranged bars cannot be replaced this way.
@@ -247,7 +262,8 @@ thread; see the
 ## Invalid bars
 
 A bar with a NaN or infinite position, or a NaN value, is not drawn. An
-infinite value reaches the plot edge.
+infinite value reaches the plot edge. In a QML list, a coordinate that is
+neither a number nor a `Date` counts as NaN and logs a warning.
 
 Complete source: [`examples/plot_types/bar_chart`](https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/plot_types/bar_chart)
 

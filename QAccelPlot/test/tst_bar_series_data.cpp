@@ -8,6 +8,7 @@
 #include "QAccelPlot/materials/BarMaterial.hpp"
 #include "QAccelPlot/series/BarSeries.hpp"
 
+#include <QDateTime>
 #include <QQuickWindow>
 #include <QSGGeometryNode>
 #include <QtTest/QtTest>
@@ -23,6 +24,10 @@ namespace {
 
 constexpr auto kInf = std::numeric_limits<double>::infinity();
 constexpr auto kNaN = std::numeric_limits<double>::quiet_NaN();
+
+// 2024-01-01 and 2024-01-02, at 00:00 UTC.
+constexpr auto kFirstDayMs = 1'704'067'200'000.0;
+constexpr auto kSecondDayMs = 1'704'153'600'000.0;
 
 class RenderableBars final : public BarSeries {
 public:
@@ -50,6 +55,8 @@ private slots:
     void defaultsMatchDocumentation();
     void variantListNumbersUseIndexPositions();
     void variantListObjectsReadPositionValueAndCategory();
+    void variantListDatesAreEpochMilliseconds();
+    void variantListUnreadableCoordinatesAreNaN();
     void variantListCategoriesAreValuesOrNames();
     void colormapReplacesCategoryLegendEntries();
     void movedDataWithWrongSizeIsRejected();
@@ -134,6 +141,50 @@ void BarSeriesDataTest::variantListObjectsReadPositionValueAndCategory()
 
     bars.setData(QVariantList{1.0, 2.0});
     QVERIFY(!bars.barAt(0).contains(QStringLiteral("category")));
+}
+
+void BarSeriesDataTest::variantListDatesAreEpochMilliseconds()
+{
+    const auto firstDay = QDateTime::fromMSecsSinceEpoch(static_cast<qint64>(kFirstDayMs));
+    const auto secondDay = QDateTime::fromMSecsSinceEpoch(static_cast<qint64>(kSecondDayMs));
+    auto bars = BarSeries{};
+    bars.setData(QVariantList{bar(firstDay, secondDay), bar(QDate{2024, 1, 2}, 4.0), firstDay});
+    QCOMPARE(bars.barAt(0).value(QStringLiteral("position")).toDouble(), kFirstDayMs);
+    QCOMPARE(bars.barAt(0).value(QStringLiteral("value")).toDouble(), kSecondDayMs);
+    QCOMPARE(bars.barAt(1).value(QStringLiteral("position")).toDouble(), kSecondDayMs);
+    QCOMPARE(bars.barAt(2).value(QStringLiteral("position")).toDouble(), 2.0);
+    QCOMPARE(bars.barAt(2).value(QStringLiteral("value")).toDouble(), kFirstDayMs);
+
+    bars.setData(QVariantList{QVariantMap{{QStringLiteral("from"), firstDay}, {QStringLiteral("to"), secondDay}, {QStringLiteral("value"), 3.0}}});
+    QCOMPARE(bars.barAt(0).value(QStringLiteral("from")).toDouble(), kFirstDayMs);
+    QCOMPARE(bars.barAt(0).value(QStringLiteral("to")).toDouble(), kSecondDayMs);
+}
+
+void BarSeriesDataTest::variantListUnreadableCoordinatesAreNaN()
+{
+    static auto messages = QStringList{};
+    messages.clear();
+    auto bars = BarSeries{};
+    const auto previousHandler = qInstallMessageHandler([](QtMsgType, const QMessageLogContext&, const QString& message) { messages.append(message); });
+    bars.setData(QVariantList{
+        bar(QStringLiteral("7"), kNaN),
+        bar(QStringLiteral("Mon"), 5.0),
+        bar(QDateTime{}, 5.0),
+        QStringLiteral("many"),
+    });
+    qInstallMessageHandler(previousHandler);
+
+    QCOMPARE(bars.barAt(0).value(QStringLiteral("position")).toDouble(), 7.0);
+    QVERIFY(std::isnan(bars.barAt(1).value(QStringLiteral("position")).toDouble()));
+    QCOMPARE(bars.barAt(1).value(QStringLiteral("value")).toDouble(), 5.0);
+    QVERIFY(std::isnan(bars.barAt(2).value(QStringLiteral("position")).toDouble()));
+    QCOMPARE(bars.barAt(3).value(QStringLiteral("position")).toDouble(), 3.0);
+    QVERIFY(std::isnan(bars.barAt(3).value(QStringLiteral("value")).toDouble()));
+    // Only the first unreadable coordinate is reported.
+    QCOMPARE(messages.size(), 1);
+    QVERIFY2(messages[0].contains(QStringLiteral("BarSeries cannot read the position")), qPrintable(messages[0]));
+    QVERIFY2(messages[0].contains(QStringLiteral("Mon")), qPrintable(messages[0]));
+    QVERIFY2(messages[0].contains(QStringLiteral("of data point 1:")), qPrintable(messages[0]));
 }
 
 void BarSeriesDataTest::variantListCategoriesAreValuesOrNames()

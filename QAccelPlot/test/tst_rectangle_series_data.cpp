@@ -7,6 +7,7 @@
 #include "QAccelPlot/materials/RectMaterial.hpp"
 #include "QAccelPlot/series/RectangleSeries.hpp"
 
+#include <QDateTime>
 #include <QQuickWindow>
 #include <QSGGeometryNode>
 #include <QtTest/QtTest>
@@ -32,6 +33,7 @@ private slots:
     void hoverEnvironmentControlsAcceptance();
     void rawDoubleDataPreservesModernEpochPrecision();
     void variantListDataPreservesModernEpochPrecision();
+    void variantListDatesAreEpochMilliseconds();
     void movedDataIsApplied();
     void noRangeDataDoesNotReportRanges();
     void floatDataIsApplied();
@@ -42,6 +44,7 @@ private slots:
     void countChangedOnlyWhenCountChanges();
     void rectangleAtReturnsBounds();
     void missingEdgesAreUnbounded();
+    void unreadableEdgesAreNaN();
     void unboundedAndInvalidEdgesAreExcludedFromRanges();
     void logAxisExcludesNonPositiveEdgesFromRanges();
     void variantListCategoriesAreStored();
@@ -114,6 +117,23 @@ void RectangleSeriesDataTest::variantListDataPreservesModernEpochPrecision()
 
     QCOMPARE(xAxis.dataMin(), epochMilliseconds);
     QCOMPARE(xAxis.dataMax(), epochMilliseconds + 1.0);
+}
+
+void RectangleSeriesDataTest::variantListDatesAreEpochMilliseconds()
+{
+    // 2024-01-01 and 2024-01-02, at 00:00 UTC.
+    constexpr auto kFirstDayMs = 1'704'067'200'000.0;
+    constexpr auto kSecondDayMs = 1'704'153'600'000.0;
+    const auto firstDay = QDateTime::fromMSecsSinceEpoch(static_cast<qint64>(kFirstDayMs));
+    auto rectangles = RectangleSeries{};
+    rectangles.setData(QVariantList{
+        QVariantMap{{QStringLiteral("x1"), firstDay}, {QStringLiteral("x2"), QDate{2024, 1, 2}}},
+        QVariantMap{{QStringLiteral("y1"), firstDay}, {QStringLiteral("y2"), QDate{2024, 1, 2}}},
+    });
+    QCOMPARE(rectangles.rectangleAt(0).value(QStringLiteral("x1")).toDouble(), kFirstDayMs);
+    QCOMPARE(rectangles.rectangleAt(0).value(QStringLiteral("x2")).toDouble(), kSecondDayMs);
+    QCOMPARE(rectangles.rectangleAt(1).value(QStringLiteral("y1")).toDouble(), kFirstDayMs);
+    QCOMPARE(rectangles.rectangleAt(1).value(QStringLiteral("y2")).toDouble(), kSecondDayMs);
 }
 
 void RectangleSeriesDataTest::movedDataIsApplied()
@@ -361,6 +381,20 @@ void RectangleSeriesDataTest::missingEdgesAreUnbounded()
     const auto second = rectangles.rectangleAt(1);
     QCOMPARE(second.value(QStringLiteral("x1")).toDouble(), -kInf);
     QCOMPARE(second.value(QStringLiteral("x2")).toDouble(), kInf);
+}
+
+void RectangleSeriesDataTest::unreadableEdgesAreNaN()
+{
+    auto rectangles = RectangleSeries{};
+    QTest::ignoreMessage(QtWarningMsg, QRegularExpression("RectangleSeries cannot read the x1 .*Mon.* of data point 1: a coordinate is a number or a Date"));
+    rectangles.setData(QVariantList{
+        QVariantMap{{QStringLiteral("x1"), QStringLiteral("7")}},
+        QVariantMap{{QStringLiteral("x1"), QStringLiteral("Mon")}, {QStringLiteral("x2"), QDateTime{}}, {QStringLiteral("y1"), 1.0}},
+    });
+    QCOMPARE(rectangles.rectangleAt(0).value(QStringLiteral("x1")).toDouble(), 7.0);
+    QVERIFY(std::isnan(rectangles.rectangleAt(1).value(QStringLiteral("x1")).toDouble()));
+    QVERIFY(std::isnan(rectangles.rectangleAt(1).value(QStringLiteral("x2")).toDouble()));
+    QCOMPARE(rectangles.rectangleAt(1).value(QStringLiteral("y1")).toDouble(), 1.0);
 }
 
 void RectangleSeriesDataTest::unboundedAndInvalidEdgesAreExcludedFromRanges()

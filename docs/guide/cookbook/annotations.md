@@ -60,8 +60,8 @@ number of rich annotations. For thousands of simple regions, use
 
 [`RectangleSeries`][rectangle-series] draws many data-space rectangles, such as
 event windows or machine states. [`setData()`][rectangle-series-set-data] takes
-rectangle bounds. An omitted or infinite edge reaches the plot edge, so
-`{ x1: 8, x2: 12 }` is a full-height span:
+rectangle bounds as numbers or `Date` objects. An omitted or infinite edge
+reaches the plot edge, so `{ x1: 8, x2: 12 }` is a full-height span:
 
 ```qml
 QAccelPlot.RectangleSeries {
