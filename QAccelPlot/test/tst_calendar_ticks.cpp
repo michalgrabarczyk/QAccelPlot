@@ -8,6 +8,8 @@
 #include <QTimeZone>
 #include <QtTest/QtTest>
 
+#include <algorithm>
+#include <functional>
 #include <limits>
 
 namespace QAccelPlot::Internal {
@@ -22,8 +24,11 @@ constexpr auto kDay = 24.0 * kHour;
 /// Returns the epoch milliseconds of \a local, written as "yyyy-MM-dd HH:mm:ss.zzz", in \a zone.
 qreal toEpoch(const QString& local, const QTimeZone& zone)
 {
-    const auto parsed = QDateTime::fromString(local, QStringLiteral("yyyy-MM-dd HH:mm:ss.zzz"));
-    return static_cast<qreal>(QDateTime{parsed.date(), parsed.time(), zone}.toMSecsSinceEpoch());
+    // Parsed apart: a whole QDateTime would first be moved out of the machine's own clock changes.
+    const auto parts = local.split(QLatin1Char(' '));
+    const auto date = QDate::fromString(parts.at(0), QStringLiteral("yyyy-MM-dd"));
+    const auto time = QTime::fromString(parts.at(1), QStringLiteral("HH:mm:ss.zzz"));
+    return static_cast<qreal>(QDateTime{date, time, zone}.toMSecsSinceEpoch());
 }
 
 QStringList toLocal(const QList<qreal>& values, const QString& format, const QTimeZone& zone)
@@ -54,6 +59,7 @@ private slots:
     void hourAfterHalfHourClockChangeIsRound();
     void missingHourIsSkipped();
     void dayWithoutMidnightStartsAtItsFirstMoment();
+    void skippedDayIsNotTickedTwice();
     void subticksDivideEachIntervalEvenly();
     void roundedSpanKeepsTheStep();
     void tooManyTicksAreNeverPlaced();
@@ -182,6 +188,22 @@ void CalendarTicksTest::dayWithoutMidnightStartsAtItsFirstMoment()
 
     QVERIFY(ticks);
     QCOMPARE(toLocal(ticks->majorValues, QStringLiteral("d HH:mm"), zone), (QStringList{"2 00:00", "3 00:00", "4 01:00", "5 00:00", "6 00:00"}));
+}
+
+void CalendarTicksTest::skippedDayIsNotTickedTwice()
+{
+    // Samoa went from 29 to 31 December 2011. Windows time zone data has no such gap, so only the order is checked.
+    const auto zone = QTimeZone{QByteArrayLiteral("Pacific/Apia")};
+    QVERIFY(zone.isValid());
+
+    const auto ticks = calendarTickValues(
+        {toEpoch(QStringLiteral("2011-12-29 00:00:00.000"), zone), toEpoch(QStringLiteral("2012-01-01 00:00:00.000"), zone), 10, 0, 0.0, zone});
+
+    QVERIFY(ticks);
+    QVERIFY(ticks->step < kDay);
+    const auto& values = ticks->majorValues;
+    QVERIFY(values.size() > 1);
+    QVERIFY(std::adjacent_find(values.cbegin(), values.cend(), std::greater_equal<>{}) == values.cend());
 }
 
 void CalendarTicksTest::subticksDivideEachIntervalEvenly()

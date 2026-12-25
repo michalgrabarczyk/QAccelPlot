@@ -5,6 +5,7 @@
 #include "QAccelPlot/axis/internal/CalendarTicks.hpp"
 
 #include "QAccelPlot/axis/AxisTickPainter.hpp"
+#include "QAccelPlot/internal/CalendarUnits.hpp"
 
 #include <QDateTime>
 
@@ -16,12 +17,6 @@ namespace QAccelPlot::Internal {
 
 namespace {
 
-constexpr auto kSecond = qint64{1000};
-constexpr auto kMinute = 60 * kSecond;
-constexpr auto kHour = 60 * kMinute;
-constexpr auto kDay = 24 * kHour;
-constexpr auto kDaysPerMonth = 30;
-constexpr auto kDaysPerYear = 365;
 constexpr auto kMonthsPerYear = 12;
 
 /// \brief Largest distance from the epoch, in milliseconds, at which ticks follow the calendar: 100 million days.
@@ -47,17 +42,17 @@ constexpr CalendarStep clockStep(const qint64 milliseconds)
 
 constexpr CalendarStep dayStep(const qint64 days)
 {
-    return {CalendarUnit::Day, days, days * kDay};
+    return {CalendarUnit::Day, days, days * kDayMs};
 }
 
 constexpr CalendarStep monthStep(const qint64 months)
 {
-    return {CalendarUnit::Month, months, months * kDaysPerMonth * kDay};
+    return {CalendarUnit::Month, months, months * kMonthMs};
 }
 
 constexpr CalendarStep yearStep(const qint64 years)
 {
-    return {CalendarUnit::Month, years * kMonthsPerYear, years * kDaysPerYear * kDay};
+    return {CalendarUnit::Month, years * kMonthsPerYear, years * kYearMs};
 }
 
 /// \brief Every step below a year, in ascending order.
@@ -71,23 +66,23 @@ constexpr auto kSteps = std::array{
     clockStep(100),
     clockStep(200),
     clockStep(500),
-    clockStep(kSecond),
-    clockStep(2 * kSecond),
-    clockStep(5 * kSecond),
-    clockStep(10 * kSecond),
-    clockStep(15 * kSecond),
-    clockStep(30 * kSecond),
-    clockStep(kMinute),
-    clockStep(2 * kMinute),
-    clockStep(5 * kMinute),
-    clockStep(10 * kMinute),
-    clockStep(15 * kMinute),
-    clockStep(30 * kMinute),
-    clockStep(kHour),
-    clockStep(2 * kHour),
-    clockStep(3 * kHour),
-    clockStep(6 * kHour),
-    clockStep(12 * kHour),
+    clockStep(kSecondMs),
+    clockStep(2 * kSecondMs),
+    clockStep(5 * kSecondMs),
+    clockStep(10 * kSecondMs),
+    clockStep(15 * kSecondMs),
+    clockStep(30 * kSecondMs),
+    clockStep(kMinuteMs),
+    clockStep(2 * kMinuteMs),
+    clockStep(5 * kMinuteMs),
+    clockStep(10 * kMinuteMs),
+    clockStep(15 * kMinuteMs),
+    clockStep(30 * kMinuteMs),
+    clockStep(kHourMs),
+    clockStep(2 * kHourMs),
+    clockStep(3 * kHourMs),
+    clockStep(6 * kHourMs),
+    clockStep(12 * kHourMs),
     dayStep(1),
     dayStep(2),
     dayStep(3),
@@ -107,7 +102,7 @@ CalendarStep stepOfAtLeast(const qreal minimum)
     if (step != kSteps.data() + kSteps.size()) {
         return *step;
     }
-    const auto years = AxisTickPainter::computeNiceStep(0.0, minimum / static_cast<qreal>(kDaysPerYear * kDay), 1);
+    const auto years = AxisTickPainter::computeNiceStep(0.0, minimum / static_cast<qreal>(kYearMs), 1);
     return yearStep(std::max(qint64{1}, qRound64(years)));
 }
 
@@ -125,7 +120,7 @@ qint64 roundDown(const qint64 value, const qint64 step)
 QList<qint64> evenClockTicks(const qint64 step, const qint64 low, const qint64 high, const QTimeZone& timeZone)
 {
     const auto pastRoundTime = [step, &timeZone](const qint64 time) {
-        const auto clock = time + QDateTime::fromMSecsSinceEpoch(time, timeZone).offsetFromUtc() * kSecond;
+        const auto clock = time + QDateTime::fromMSecsSinceEpoch(time, timeZone).offsetFromUtc() * kSecondMs;
         return clock - roundDown(clock, step);
     };
     auto ticks = QList<qint64>{low - pastRoundTime(low)};
@@ -145,11 +140,15 @@ QList<qint64> clockTicks(const qint64 step, const qint64 low, const qint64 high,
     auto ticks = QList<qint64>{};
     auto date = QDateTime::fromMSecsSinceEpoch(low, timeZone).date().addDays(-1);
     for (; ticks.isEmpty() || ticks.last() < high; date = date.addDays(1)) {
-        for (auto clock = qint64{0}; clock < kDay; clock += step) {
+        for (auto clock = qint64{0}; clock < kDayMs; clock += step) {
             const auto time = QTime::fromMSecsSinceStartOfDay(static_cast<int>(clock));
             const auto tick = QDateTime{date, time, timeZone};
+            if (!tick.isValid()) {
+                continue;
+            }
             // Qt moves a missing time to an existing one, so only a time that reads back unchanged exists.
-            if (tick.isValid() && QDateTime::fromMSecsSinceEpoch(tick.toMSecsSinceEpoch(), timeZone).time() == time) {
+            const auto actual = QDateTime::fromMSecsSinceEpoch(tick.toMSecsSinceEpoch(), timeZone);
+            if (actual.date() == date && actual.time() == time) {
                 ticks.append(tick.toMSecsSinceEpoch());
             }
         }
@@ -201,7 +200,7 @@ QList<qint64> ticksCovering(const CalendarStep& step, const qint64 low, const qi
 {
     switch (step.unit) {
     case CalendarUnit::Millisecond:
-        return step.count <= kHour ? evenClockTicks(step.count, low, high, timeZone) : clockTicks(step.count, low, high, timeZone);
+        return step.count <= kHourMs ? evenClockTicks(step.count, low, high, timeZone) : clockTicks(step.count, low, high, timeZone);
     case CalendarUnit::Day:
         return dayTicks(step.count, low, high, timeZone);
     case CalendarUnit::Month:

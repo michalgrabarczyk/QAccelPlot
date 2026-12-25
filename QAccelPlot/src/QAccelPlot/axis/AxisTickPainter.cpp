@@ -16,6 +16,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <optional>
 
 namespace QAccelPlot {
 
@@ -232,6 +233,17 @@ bool hasTicks(const qreal viewportLow, const qreal viewportHigh, const AxisTicke
     return ticker != nullptr && ticker->tickCount() > 0 && std::isfinite(viewportLow) && std::isfinite(viewportHigh) && viewportLow < viewportHigh;
 }
 
+/// \brief Returns the tick values at calendar steps when \a ticker's formatter asks for them and the calendar covers the range.
+std::optional<AxisTickValues> requestedCalendarTickValues(const qreal viewportLow, const qreal viewportHigh, const AxisTicker& ticker)
+{
+    const auto* const formatter = ticker.tickLabelFormatter();
+    if (!formatter->usesCalendarSteps()) {
+        return std::nullopt;
+    }
+    return Internal::calendarTickValues({viewportLow, viewportHigh, std::min(ticker.tickCount(), AxisTickPainter::kMaximumTickCount),
+        std::clamp(ticker.subtickCount(), 0, AxisTickPainter::kMaximumSubtickCount), formatter->minimumTickStep(), Internal::localTimeZone()});
+}
+
 /// \brief Returns the tick set that labels the round ticks of \a values in the \a viewportLow to \a viewportHigh range.
 ///
 /// With \a withBoundTicks, adds a bound tick at each end of the range and merges a round tick at a bound into it.
@@ -306,6 +318,9 @@ AxisTickValues AxisTickPainter::computeTickValues(const qreal viewportMin, const
         if (!values.majorValues.isEmpty()) {
             return values;
         }
+    }
+    if (const auto calendarValues = requestedCalendarTickValues(viewportLow, viewportHigh, *ticker)) {
+        return *calendarValues;
     }
     return computeLinearTickValues(viewportLow, viewportHigh, *ticker);
 }
@@ -405,19 +420,9 @@ AxisTickValues AxisTickPainter::computeLogScaleTickValues(const qreal viewportLo
 
 AxisTickValues AxisTickPainter::computeLinearTickValues(const qreal viewportLow, const qreal viewportHigh, const AxisTicker& ticker)
 {
-    const auto tickCount = std::min(ticker.tickCount(), kMaximumTickCount);
-    const auto subtickCount = std::clamp(ticker.subtickCount(), 0, kMaximumSubtickCount);
-    const auto* const formatter = ticker.tickLabelFormatter();
-    if (formatter->usesCalendarSteps()) {
-        const auto calendarValues
-            = Internal::calendarTickValues({viewportLow, viewportHigh, tickCount, subtickCount, formatter->minimumTickStep(), Internal::localTimeZone()});
-        if (calendarValues) {
-            return *calendarValues;
-        }
-    }
-
     // Compute a "nice" world-aligned tick step from the requested tick count, no finer than the formatter allows.
-    const auto step = std::max(computeNiceStep(viewportLow, viewportHigh, tickCount), formatter->minimumTickStep());
+    const auto tickCount = std::min(ticker.tickCount(), kMaximumTickCount);
+    const auto step = std::max(computeNiceStep(viewportLow, viewportHigh, tickCount), ticker.tickLabelFormatter()->minimumTickStep());
     if (!std::isfinite(step) || step <= 0.0) {
         return {};
     }
@@ -434,6 +439,7 @@ AxisTickValues AxisTickPainter::computeLinearTickValues(const qreal viewportLow,
     // from excluding ticks that lie exactly on a viewport edge.
     constexpr static auto kRelativeTolerance = 1e-9;
 
+    const auto subtickCount = std::clamp(ticker.subtickCount(), 0, kMaximumSubtickCount);
     const auto subStep = step / (subtickCount + 1);
 
     auto values = AxisTickValues{};

@@ -384,6 +384,7 @@ private slots:
     void computeTicks_dateTimeTicksFollowTheClock_data();
     void computeTicks_dateTimeTicksFollowTheClock();
     void computeTicks_dateTimeTicksAndBounds();
+    void computeTicks_dateTimeCallbackReceivesTheCalendarStep();
     void computeTickValues_customFormatterUsesCalendarSteps();
     void computeTickValues_beyondTheCalendarUsesRoundValues();
     void computeTickValues_hugeCountsStayBounded_data();
@@ -1068,6 +1069,21 @@ void TestAxisTickPainter::computeTicks_dateTimeTicksAndBounds()
 
     QCOMPARE(tickLabels(ticks), (QStringList{"09:00:00", "09:15:00", "09:30:00", "09:45:00", "10:00:00", "10:01:40"}));
     QCOMPARE(boundFlags(ticks), (QList<bool>{true, false, false, false, false, true}));
+}
+
+void TestAxisTickPainter::computeTicks_dateTimeCallbackReceivesTheCalendarStep()
+{
+    auto engine = QJSEngine{};
+    auto formatter = QAccelPlot::DateTimeTickLabelFormatter{};
+    formatter.setTickLabel(engine.evaluate(QStringLiteral("(function(value, tickStep) { return tickStep / 1000 + ' s'; })")));
+    auto ticker = QAccelPlot::AxisTicker{};
+    ticker.setTickLabelFormatter(&formatter);
+
+    const auto oneSecond = QAccelPlot::AxisTickPainter::computeTicks(onFirstOfJune(9), onFirstOfJune(9) + 1000.0, false, &ticker);
+    const auto hours = QAccelPlot::AxisTickPainter::computeTicks(onFirstOfJune(0), onFirstOfJune(12), false, &ticker);
+
+    QCOMPARE(tickLabels(oneSecond).first(), QStringLiteral("0.2 s"));
+    QCOMPARE(tickLabels(hours).first(), QStringLiteral("10800 s"));
 }
 
 void TestAxisTickPainter::computeTickValues_customFormatterUsesCalendarSteps()
