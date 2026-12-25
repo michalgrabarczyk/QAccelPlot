@@ -66,6 +66,11 @@ qreal TickLabelFormatter::minimumTickStep() const
     return 0.0;
 }
 
+bool TickLabelFormatter::usesCalendarSteps() const
+{
+    return false;
+}
+
 QJSValue TickLabelFormatter::tickLabel() const
 {
     return tickLabel_;
