@@ -238,7 +238,7 @@ void CalendarTicksTest::tooManyTicksAreNeverPlaced()
     for (auto span = qreal{20.0}; span < 1e14; span *= kSpanGrowth) {
         const auto ticks = calendarTickValues({low, low + span, 5, 0, 0.0, warsaw()});
         QVERIFY(ticks);
-        QVERIFY2(ticks->majorValues.size() >= 1 && ticks->majorValues.size() <= 6,
+        QVERIFY2(!ticks->majorValues.isEmpty() && ticks->majorValues.size() <= 6,
             qPrintable(QStringLiteral("%1 ticks over %2 ms").arg(ticks->majorValues.size()).arg(span)));
     }
 }
