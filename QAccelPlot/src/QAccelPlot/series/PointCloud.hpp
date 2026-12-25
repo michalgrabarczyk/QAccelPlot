@@ -11,9 +11,11 @@
 #include "QAccelPlot/transitions/TransitionRunner.hpp"
 
 #include <QColor>
+#include <QJSValue>
 #include <QList>
 #include <QPointF>
 
+#include <initializer_list>
 #include <memory>
 #include <optional>
 #include <vector>
@@ -145,8 +147,21 @@ public:
     /// \brief Returns the index of the hovered point, or -1.
     int hoveredIndex() const;
 
+    /// \brief Replaces the points with a list from QML.
+    ///
+    /// Each data point is <tt>[x, y]</tt>, <tt>{ x, y }</tt>, or <tt>Qt.point(x, y)</tt>. A coordinate is a number
+    /// or a \c Date, read as milliseconds since the Unix epoch. \c null marks a missing data point or coordinate
+    /// and is stored as NaN. An unreadable one is stored as NaN too, and the first one logs a warning. An
+    /// argument that is not a list logs a warning and changes nothing. Clears per-point values.
+    Q_INVOKABLE void setData(const QJSValue& points);
+    /// \brief Replaces the points with separate lists of X and Y coordinates from QML, read like \c setData(points).
+    ///
+    /// If their lengths differ, the shorter one is used.
+    Q_INVOKABLE void setData(const QJSValue& xs, const QJSValue& ys);
     /// \brief Replaces all points with \a points and clears per-point values.
-    Q_INVOKABLE void setData(const QList<QPointF>& points);
+    void setData(const QList<QPointF>& points);
+    /// \brief Replaces all points with \a points, such as <tt>{{x0, y0}, {x1, y1}}</tt>, and clears per-point values.
+    void setData(std::initializer_list<QPointF> points);
     /// \brief Sets one value per point, kept as a double.
     ///
     /// An empty list clears values; any other size must equal \c count. Points set as floats are converted to double first.

@@ -6,11 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- The `QList<QPointF>` overload of `LineCurve` and `PointCloud` `setData()` can no
+  longer be called by name with `QMetaObject::invokeMethod()`.
+
 ### Fixed
 
 - `BarSeries` and `RectangleSeries` `setData()` read a `Date` as milliseconds
   since the epoch. Any other coordinate that is not a number becomes NaN with a
   warning, instead of the list index or 0.
+- `LineCurve` and `PointCloud` `setData()` in QML also take `[x, y]` pairs,
+  separate `xs` and `ys` lists, and `Date` coordinates, instead of storing
+  (0, 0). `null` is a gap, and any other unreadable data point becomes NaN with
+  a warning.
 
 ## [0.7.0] — 2026-12-23
 

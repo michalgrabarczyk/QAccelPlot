@@ -84,6 +84,7 @@ private slots:
     void postDataIsAppliedFromWorkerThread();
     void postedDoubleDataIsApplied();
     void doubleVectorDataKeepsValues();
+    void bracedPointsAreStored();
     void overloadsAcceptPositionsWithoutValues();
     void hoverEventsTrackPointUnderCursor();
     void pointIndexAtFindsNearestPointWithinRadius();
@@ -436,6 +437,22 @@ void PointCloudDataTest::doubleVectorDataKeepsValues()
     QCOMPARE(cloud.count(), 2);
     QCOMPARE(cloud.valueAt(1), 1.5);
     QCOMPARE(axes.x.dataMax(), 3.0);
+}
+
+void PointCloudDataTest::bracedPointsAreStored()
+{
+    auto cloud = PointCloud{};
+    cloud.setData({{1.0, 2.0}});
+    QCOMPARE(cloud.count(), 1);
+    QCOMPARE(cloud.xDataRange()->min, 1.0);
+    QCOMPARE(cloud.yDataRange()->min, 2.0);
+
+    cloud.setData({{1.0, 2.0}, {3.0, 4.0}});
+    QCOMPARE(cloud.count(), 2);
+    QCOMPARE(cloud.xDataRange()->max, 3.0);
+
+    cloud.setData({});
+    QCOMPARE(cloud.count(), 0);
 }
 
 void PointCloudDataTest::overloadsAcceptPositionsWithoutValues()

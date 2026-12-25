@@ -17,6 +17,7 @@
 #include "QAccelPlot/legend/LegendEntry.hpp"
 #include "QAccelPlot/materials/internal/DataTextureLayout.hpp"
 #include "QAccelPlot/series/LineCurveGapFilter.hpp"
+#include "QAccelPlot/series/internal/PointListReader.hpp"
 #include "QAccelPlot/series/internal/SeriesEffectList.hpp"
 #include "QAccelPlot/series/internal/SeriesSupport.hpp"
 #include "QAccelPlot/series/internal/StepPath.hpp"
@@ -382,6 +383,22 @@ void LineCurve::replaceData(const int index, const qreal x, const qreal y)
     replaceDataPoint(index, point.data());
 }
 
+void LineCurve::setData(const QJSValue& points)
+{
+    if (auto data = Internal::readPointList("LineCurve", points)) {
+        const auto pointCount = static_cast<int>(data->size() / 2);
+        setData(std::move(*data), pointCount);
+    }
+}
+
+void LineCurve::setData(const QJSValue& xs, const QJSValue& ys)
+{
+    if (auto data = Internal::readCoordinateLists("LineCurve", xs, ys)) {
+        const auto pointCount = static_cast<int>(data->size() / 2);
+        setData(std::move(*data), pointCount);
+    }
+}
+
 void LineCurve::setData(const QList<QPointF>& data)
 {
     auto newCount = static_cast<int>(data.size());
@@ -391,6 +408,11 @@ void LineCurve::setData(const QList<QPointF>& data)
         newData[static_cast<std::size_t>(i) * 2 + 1] = static_cast<double>(data[i].y());
     }
     applyNewData(std::move(newData), newCount);
+}
+
+void LineCurve::setData(const std::initializer_list<QPointF> data)
+{
+    setData(QList<QPointF>(data));
 }
 
 void LineCurve::setData(const std::vector<double>& xs, const std::vector<double>& ys)

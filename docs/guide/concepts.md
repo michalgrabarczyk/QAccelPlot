@@ -130,8 +130,9 @@ series, see [bands](cookbook/bands.md#invalid-data-points),
 
 A data point is **invalid** when its X or Y coordinate is `NaN` or `±Inf`, or when a
 coordinate is zero or negative on a logarithmic axis. Mark missing data by
-inserting a data point with a `NaN` coordinate. JavaScript `null` and `undefined`
-are not gap markers.
+inserting a data point with a `NaN` coordinate. In the lists passed to QML
+`setData()` of a `LineCurve` or `PointCloud`, `null` does the same. `undefined`
+is no gap marker, and neither is `null` in other calls, such as `appendData()`.
 
 Gap rendering is configured through the curve's [`gaps`][line-curve] grouped
 property. `gaps.nanMode` selects how the line and fill treat invalid data points:

@@ -68,8 +68,18 @@ legend: QAccelPlot.Legend {
 }
 ```
 
-QML [`setData()`](../api/classQAccelPlot_1_1LineCurve.md#function-setdata-18)
-suits small or rarely changing data. For large or frequent updates, see
-[Select the data path](../performance.md#select-the-data-path).
+QML [`setData()`](../api/classQAccelPlot_1_1LineCurve.md#function-setdata-19)
+takes a list of data points, each `[x, y]`, `{ x, y }`, or `Qt.point(x, y)`:
+
+```qml
+setData([[0, 18], [6, 19.5], [12, 25]])
+```
+
+`setData(xs, ys)` takes the coordinates as two separate lists. `null`, as a data
+point or a coordinate, leaves a gap. An unreadable data point does too, and logs
+a warning.
+
+QML `setData()` suits small or rarely changing data. For large or frequent
+updates, see [Select the data path](../performance.md#select-the-data-path).
 
 Complete source: [`examples/quickstart`](https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/quickstart)
