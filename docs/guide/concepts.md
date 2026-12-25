@@ -34,7 +34,7 @@ An `Axis` has two related ranges:
 Panning and zooming change the viewport. [`rescaleToData()`][rescale-to-data]
 sets the viewport to fit the data range, and [`autoRescale`][auto-rescale]
 does so on every data update. A series reports its data range to the
-axes set in its [`xAxis`][series-x-axis] and [`yAxis`][series-y-axis] properties.
+axes in its [`xAxis`][series-x-axis] and [`yAxis`][series-y-axis] properties.
 The data range is
 [computed on demand](performance.md#data-ranges-are-computed-on-demand).
 [`limits`](api/classQAccelPlot_1_1Axis.md#property-limits-12) keep the
@@ -49,7 +49,8 @@ span; see [Axis limits](cookbook/axis-limits.md).
 | [`y2Axis`][plot-y2-axis] | Right |
 | [`extraAxes`][extra-axes] | Set by each axis's `side` |
 
-Each series selects its own axes.
+A series uses the plot's `xAxis` and `yAxis` unless it is assigned another axis.
+Assigning `null` leaves the series without an axis, so it is not drawn.
 
 `AxisTicker` controls tick count, subticks, lengths, colors, fonts, rotation,
 and label formatting. Built-in formatters cover numeric, date/time,

@@ -5,6 +5,7 @@
 #include "QAccelPlot/series/PlotSeries.hpp"
 
 #include "QAccelPlot/MathUtils.hpp"
+#include "QAccelPlot/PlotView.hpp"
 #include "QAccelPlot/QAccelPlotLogging.hpp"
 #include "QAccelPlot/inspection/internal/InspectionTypes.hpp"
 #include "QAccelPlot/internal/Hover.hpp"
@@ -102,6 +103,10 @@ PlotSeries::PlotSeries(DataPointStore::Layout layout, DataPointWording wording, 
 
 PlotSeries::~PlotSeries()
 {
+    // Keep the bound axes while leaving the plot, so that a series being destroyed reports no axis change.
+    xAxisSetting_.set(xAxis_);
+    yAxisSetting_.set(yAxis_);
+
     // Leave the plot while this is still a PlotSeries. ~QQuickItem would do it later, when the
     // observers of PlotView::seriesChanged() can no longer use their pointers to this series.
     setParentItem(nullptr);
@@ -154,32 +159,14 @@ Axis* PlotSeries::xAxis() const
 
 void PlotSeries::setXAxis(Axis* axis)
 {
-    if (xAxis_ == axis) {
-        return;
-    }
-    if (xAxis_) {
-        disconnect(xAxis_, &Axis::rangeChanged, this, &PlotSeries::handleAxisRangeChanged);
-        disconnect(xAxis_, &Axis::logScaleChanged, this, &PlotSeries::handleAxisScaleChanged);
-        xAxis_->removeDataRangeSource(this, Qt::Horizontal);
-    }
-    disconnect(xAxisDestroyed_);
-    xAxis_ = axis;
-    if (xAxis_) {
-        connect(xAxis_, &Axis::rangeChanged, this, &PlotSeries::handleAxisRangeChanged);
-        connect(xAxis_, &Axis::logScaleChanged, this, &PlotSeries::handleAxisScaleChanged);
-        xAxisDestroyed_ = connect(xAxis_, &QObject::destroyed, this, [this] {
-            handleAxisScaleChanged();
-            emit xAxisChanged();
-            update();
-        });
-    }
-    // Not skipped when the scales match: a destroyed previous axis can no longer report its scale.
-    handleAxisScaleChanged();
-    if (xAxis_) {
-        xAxis_->addDataRangeSource(this, Qt::Horizontal);
-    }
-    emit xAxisChanged();
-    update();
+    xAxisSetting_.set(axis);
+    updateAxes();
+}
+
+void PlotSeries::resetXAxis()
+{
+    xAxisSetting_.reset();
+    updateAxes();
 }
 
 Axis* PlotSeries::yAxis() const
@@ -189,32 +176,14 @@ Axis* PlotSeries::yAxis() const
 
 void PlotSeries::setYAxis(Axis* axis)
 {
-    if (yAxis_ == axis) {
-        return;
-    }
-    if (yAxis_) {
-        disconnect(yAxis_, &Axis::rangeChanged, this, &PlotSeries::handleAxisRangeChanged);
-        disconnect(yAxis_, &Axis::logScaleChanged, this, &PlotSeries::handleAxisScaleChanged);
-        yAxis_->removeDataRangeSource(this, Qt::Vertical);
-    }
-    disconnect(yAxisDestroyed_);
-    yAxis_ = axis;
-    if (yAxis_) {
-        connect(yAxis_, &Axis::rangeChanged, this, &PlotSeries::handleAxisRangeChanged);
-        connect(yAxis_, &Axis::logScaleChanged, this, &PlotSeries::handleAxisScaleChanged);
-        yAxisDestroyed_ = connect(yAxis_, &QObject::destroyed, this, [this] {
-            handleAxisScaleChanged();
-            emit yAxisChanged();
-            update();
-        });
-    }
-    // Not skipped when the scales match: a destroyed previous axis can no longer report its scale.
-    handleAxisScaleChanged();
-    if (yAxis_) {
-        yAxis_->addDataRangeSource(this, Qt::Vertical);
-    }
-    emit yAxisChanged();
-    update();
+    yAxisSetting_.set(axis);
+    updateAxes();
+}
+
+void PlotSeries::resetYAxis()
+{
+    yAxisSetting_.reset();
+    updateAxes();
 }
 
 QRectF PlotSeries::plotRect() const
@@ -231,6 +200,7 @@ void PlotSeries::setPlotRect(const QRectF& rect)
     setPosition(rect.topLeft());
     setSize(rect.size());
     emit plotRectChanged();
+    scheduleMissingAxisWarning();
     update();
 }
 
@@ -557,6 +527,7 @@ void PlotSeries::inspectionDataChanged(const DataChange change, const int index,
         inspection_->sourceInvalidated();
     }
     emit dataRevisionChanged();
+    scheduleMissingAxisWarning();
 }
 
 void PlotSeries::invalidateInspection()
@@ -726,6 +697,7 @@ void PlotSeries::classBegin()
 void PlotSeries::componentComplete()
 {
     QQuickItem::componentComplete();
+    updateAxes();
     effects_->componentComplete();
 }
 
@@ -734,7 +706,22 @@ void PlotSeries::itemChange(const ItemChange change, const ItemChangeData& value
     QQuickItem::itemChange(change, value);
     if (change == ItemSceneChange) {
         effects_->connectWindow(value.window);
+    } else if (change == ItemVisibleHasChanged) {
+        scheduleMissingAxisWarning();
     }
+}
+
+void PlotSeries::updatePolish()
+{
+    // A series that the plot has not registered yet has no plot area, and still gets its default axes.
+    const auto inPlot = qobject_cast<const PlotView*>(parentItem()) && !plotRect_.isEmpty();
+    if ((xAxis_ && yAxis_) || missingAxisWarned_ || !inPlot || !isVisible() || count() <= 0) {
+        return;
+    }
+    missingAxisWarned_ = true;
+    const auto label = name_.isEmpty() ? QString{} : QStringLiteral(" \"%1\"").arg(name_);
+    const auto* missing = xAxis_ ? "yAxis" : (yAxis_ ? "xAxis" : "xAxis or yAxis");
+    qCWarning(lcQAccelPlot).nospace().noquote() << seriesName(*this) << label << " has data but no " << missing << "; the series is not drawn.";
 }
 
 bool PlotSeries::supportsEffect([[maybe_unused]] const SeriesEffect& effect) const
@@ -745,6 +732,67 @@ bool PlotSeries::supportsEffect([[maybe_unused]] const SeriesEffect& effect) con
 const Internal::SeriesEffectList& PlotSeries::effectList() const
 {
     return *effects_;
+}
+
+void PlotSeries::setDefaultAxes(Axis* xAxis, Axis* yAxis)
+{
+    xAxisSetting_.setFallback(xAxis);
+    yAxisSetting_.setFallback(yAxis);
+    updateAxes();
+}
+
+void PlotSeries::updateAxes()
+{
+    const auto axisInEffect = [this](const Internal::ResettableValue<QPointer<Axis>>& setting) {
+        return setting.isSet() || isComponentComplete() ? setting.value().data() : nullptr;
+    };
+    bindAxis(Qt::Horizontal, axisInEffect(xAxisSetting_));
+    bindAxis(Qt::Vertical, axisInEffect(yAxisSetting_));
+}
+
+void PlotSeries::bindAxis(const Qt::Orientation dimension, Axis* axis)
+{
+    const auto horizontal = dimension == Qt::Horizontal;
+    auto& bound = horizontal ? xAxis_ : yAxis_;
+    auto& destroyed = horizontal ? xAxisDestroyed_ : yAxisDestroyed_;
+    const auto changed = horizontal ? &PlotSeries::xAxisChanged : &PlotSeries::yAxisChanged;
+    if (bound == axis) {
+        return;
+    }
+    if (bound) {
+        disconnect(bound, &Axis::rangeChanged, this, &PlotSeries::handleAxisRangeChanged);
+        disconnect(bound, &Axis::logScaleChanged, this, &PlotSeries::handleAxisScaleChanged);
+        bound->removeDataRangeSource(this, dimension);
+    }
+    disconnect(destroyed);
+    bound = axis;
+    if (bound) {
+        connect(bound, &Axis::rangeChanged, this, &PlotSeries::handleAxisRangeChanged);
+        connect(bound, &Axis::logScaleChanged, this, &PlotSeries::handleAxisScaleChanged);
+        destroyed = connect(bound, &QObject::destroyed, this, [this, changed] {
+            handleAxisScaleChanged();
+            emit(this->*changed)();
+            scheduleMissingAxisWarning();
+            update();
+        });
+    }
+    // Not skipped when the scales match: a destroyed previous axis can no longer report its scale.
+    handleAxisScaleChanged();
+    if (bound) {
+        bound->addDataRangeSource(this, dimension);
+    }
+    emit(this->*changed)();
+    scheduleMissingAxisWarning();
+    update();
+}
+
+void PlotSeries::scheduleMissingAxisWarning()
+{
+    if (xAxis_ && yAxis_) {
+        missingAxisWarned_ = false;
+    } else if (!missingAxisWarned_) {
+        polish();
+    }
 }
 
 void PlotSeries::handleAxisScaleChanged()

@@ -7,6 +7,7 @@
 #include "QAccelPlot/axis/Axis.hpp"
 #include "QAccelPlot/effects/SeriesEffect.hpp"
 #include "QAccelPlot/inspection/SeriesInspection.hpp"
+#include "QAccelPlot/internal/ResettableValue.hpp"
 #include "QAccelPlot/series/DataPointStore.hpp"
 
 #include <QList>
@@ -79,10 +80,15 @@ class PlotSeries : public QQuickItem {
 
     /// \brief Identifying name used by the default legend.
     Q_PROPERTY(QString name READ name WRITE setName NOTIFY nameChanged)
-    /// \brief Horizontal axis used for data-to-pixel coordinate mapping.
-    Q_PROPERTY(Axis* xAxis READ xAxis WRITE setXAxis NOTIFY xAxisChanged)
-    /// \brief Vertical axis used for data-to-pixel coordinate mapping.
-    Q_PROPERTY(Axis* yAxis READ yAxis WRITE setYAxis NOTIFY yAxisChanged)
+    /// \brief Horizontal axis used for data-to-pixel coordinate mapping. Default: the \c xAxis of the plot.
+    ///
+    /// Assign \c undefined to restore the default. \c null means no axis: the series is not drawn. A
+    /// visible series that has data but no axis logs a warning.
+    Q_PROPERTY(Axis* xAxis READ xAxis WRITE setXAxis RESET resetXAxis NOTIFY xAxisChanged)
+    /// \brief Vertical axis used for data-to-pixel coordinate mapping. Default: the \c yAxis of the plot.
+    ///
+    /// Assign \c undefined to restore the default. \c null means no axis, as for \c xAxis.
+    Q_PROPERTY(Axis* yAxis READ yAxis WRITE setYAxis RESET resetYAxis NOTIFY yAxisChanged)
     /// \brief Plot area in parent-item coordinates, assigned by \c PlotView.
     Q_PROPERTY(QRectF plotRect READ plotRect WRITE setPlotRect NOTIFY plotRectChanged)
     /// \brief Symbol style requested from the default legend.
@@ -153,11 +159,22 @@ public:
     QString name() const;
     void setName(const QString& name);
 
+    /// \brief Returns the horizontal axis in effect, or null for none.
+    ///
+    /// A series constructed with the plot as its parent gets its default axes and \c plotRect once control
+    /// returns to the event loop.
     Axis* xAxis() const;
+    /// \brief Sets the horizontal axis; null leaves the series without one instead of restoring the default.
     void setXAxis(Axis* axis);
+    /// \brief Restores the default horizontal axis, the \c xAxis of the plot.
+    void resetXAxis();
 
+    /// \brief Returns the vertical axis in effect, or null for none.
     Axis* yAxis() const;
+    /// \brief Sets the vertical axis; null leaves the series without one instead of restoring the default.
     void setYAxis(Axis* axis);
+    /// \brief Restores the default vertical axis, the \c yAxis of the plot.
+    void resetYAxis();
 
     QRectF plotRect() const;
     /// \brief Updates the series geometry to exactly cover \a rect.
@@ -444,10 +461,12 @@ protected:
     bool event(QEvent* event) override;
     /// \brief Holds back the warnings about ignored effects while the component loads.
     void classBegin() override;
-    /// \brief Reports ignored effects once the component is complete.
+    /// \brief Applies the default axes and reports ignored effects once the component is complete.
     void componentComplete() override;
     /// \brief Follows the window, whose frames refresh the effects.
     void itemChange(ItemChange change, const ItemChangeData& value) override;
+    /// \brief Warns when the series has data but no axis to draw it against.
+    void updatePolish() override;
 
     /// \brief Returns whether the series draws \a effect. The default draws none.
     virtual bool supportsEffect(const SeriesEffect& effect) const;
@@ -460,8 +479,18 @@ protected:
     bool overRenderCapacity_{false};
 
 private:
+    friend class PlotView;
     friend class SeriesInspection;
 
+    // Sets the axes that are in effect while xAxis and yAxis are unset; null for none.
+    void setDefaultAxes(Axis* xAxis, Axis* yAxis);
+    // Binds the axes in effect. The defaults apply once the component is complete.
+    void updateAxes();
+    // Binds \a axis, or none when null, in place of the axis bound for \a dimension.
+    void bindAxis(Qt::Orientation dimension, Axis* axis);
+    // Schedules the warning about a missing axis for the next frame, by when the application may have assigned one.
+    // With both axes bound, a later missing one warns again.
+    void scheduleMissingAxisWarning();
     void handleAxisScaleChanged();
     void handleAxisRangeChanged();
     // Returns whether the scale of a dimension changed.
@@ -485,10 +514,16 @@ private:
     bool hovered_{false};
     bool animating_{false};
     bool hoverDelivered_{false};
+    // Whether the warning about a missing axis was logged since the series last had both.
+    bool missingAxisWarned_{false};
     quint64 dataRevision_{0};
     mutable SeriesInspection* inspection_{nullptr};
     Internal::SeriesEffectList* effects_;
     QString name_;
+    // The assigned axes, with the axes of the plot as their defaults. An assigned null means no axis.
+    Internal::ResettableValue<QPointer<Axis>> xAxisSetting_;
+    Internal::ResettableValue<QPointer<Axis>> yAxisSetting_;
+    // The bound axes, which are the ones in effect.
     QPointer<Axis> xAxis_;
     QPointer<Axis> yAxis_;
     QMetaObject::Connection xAxisDestroyed_;

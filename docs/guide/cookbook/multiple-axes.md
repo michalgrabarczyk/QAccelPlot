@@ -35,6 +35,8 @@ that fits the tick labels and axis label.
 ## Secondary axes
 
 [`x2Axis`][x2-axis] is placed at the top and [`y2Axis`][y2-axis] on the right.
+A series uses them only when assigned to it; the default is the plot's `xAxis`
+and `yAxis`.
 
 ```qml
 import QtQuick
@@ -51,13 +53,9 @@ QAccelPlot.Plot {
         label.text: "Load (%)"
     }
 
-    QAccelPlot.LineCurve {
-        xAxis: plot.xAxis
-        yAxis: plot.yAxis
-    }
+    QAccelPlot.LineCurve {}
 
     QAccelPlot.LineCurve {
-        xAxis: plot.xAxis
         yAxis: plot.y2Axis
     }
 }
