@@ -34,8 +34,10 @@ An `Axis` has two related ranges:
 
 Panning and zooming change the viewport. [`rescaleToData()`][rescale-to-data]
 sets the viewport to fit the data range, and [`autoRescale`][auto-rescale]
-does so on every data update. A series reports its data range to the
-axes set in its [`xAxis`][series-x-axis] and [`yAxis`][series-y-axis] properties.
+does so on every data update. A fit leaves room beyond the smallest bar or
+rectangle that starts at the plot edge, so it stays visible. A series reports
+its data range to the axes set in its [`xAxis`][series-x-axis] and
+[`yAxis`][series-y-axis] properties.
 The data range is
 [computed on demand](performance.md#data-ranges-are-computed-on-demand).
 [`limits`](api/classQAccelPlot_1_1Axis.md#property-limits-12) keep the

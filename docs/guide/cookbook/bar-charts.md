@@ -52,7 +52,8 @@ the latest bar of a live feed. It keeps the bar's category; pass a fourth
 Values below `baselineValue` extend the bar the other way. Set
 `baselineValue: -Infinity` to start the bars at the plot edge. On a
 logarithmic value axis, a baseline at or below zero also starts at the plot
-edge.
+edge. Fitting the axis to the data then leaves room below the smallest bar: a
+decade on a logarithmic axis, otherwise a tenth of the data range's span.
 
 For category labels, use a [`TextTickLabelFormatter`](axis-formats.md) on the
 position axis.

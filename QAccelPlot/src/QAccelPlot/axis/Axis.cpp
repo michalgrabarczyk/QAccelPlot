@@ -154,7 +154,11 @@ void Axis::setDataMin(const qreal m)
 {
     ensureDataRange();
     markApplicationDataRange();
+    const auto hadRoom = std::exchange(fitRoom_.below, false);
     if (nearlyEqual(dataMin_, m)) {
+        if (hadRoom) {
+            followData();
+        }
         return;
     }
     dataMin_ = m;
@@ -172,7 +176,11 @@ void Axis::setDataMax(const qreal m)
 {
     ensureDataRange();
     markApplicationDataRange();
+    const auto hadRoom = std::exchange(fitRoom_.above, false);
     if (nearlyEqual(dataMax_, m)) {
+        if (hadRoom) {
+            followData();
+        }
         return;
     }
     dataMax_ = m;
@@ -183,6 +191,7 @@ void Axis::setDataMax(const qreal m)
 void Axis::setDataRange(const qreal min, const qreal max)
 {
     dataRangeStale_ = false;
+    fitRoom_ = {};
     markApplicationDataRange();
     setDataRangeValues(min, max);
     followData();
@@ -672,12 +681,23 @@ void Axis::ensureDataRange() const
         return;
     }
 
+    const auto rangeOf
+        = [](const DataRangeSource& source) { return source.dimension == Qt::Horizontal ? source.series->xDataRange() : source.series->yDataRange(); };
     auto ranges = RangeAccumulator{};
     for (const auto& source : dataRangeSources_) {
-        ranges.include(source.dimension == Qt::Horizontal ? source.series->xDataRange() : source.series->yDataRange());
+        ranges.include(rangeOf(source));
     }
 
+    fitRoom_ = {};
     if (const auto range = ranges.range()) {
+        // A shape that another series reaches past has a size without room.
+        for (const auto& source : dataRangeSources_) {
+            if (const auto sourceRange = rangeOf(source)) {
+                const auto room = source.series->fitRoom(source.dimension);
+                fitRoom_.below = fitRoom_.below || (room.below && sourceRange->min <= range->min);
+                fitRoom_.above = fitRoom_.above || (room.above && sourceRange->max >= range->max);
+            }
+        }
         dataMin_ = range->min;
         dataMax_ = range->max;
         dataRangeOrigin_ = DataRangeOrigin::Series;
@@ -801,7 +821,17 @@ Internal::ViewportRequest Axis::doubleClickRequest()
 
 Internal::ViewportRequest Axis::dataFitRequest()
 {
-    const auto fit = Internal::dataFitRange({dataMin(), dataMax()}, logScale_);
+    const auto dataRange = Range{dataMin(), dataMax()};
+    const auto exact = Internal::dataFitRange(dataRange, logScale_);
+    auto fit = Internal::dataFitRange(dataRange, logScale_, fitRoom_);
+    // Limits shift a range that exceeds one bound, so room past it would move the other end away from the data.
+    const auto limits = Internal::EffectiveLimits(this).interval();
+    if (fit.min < limits.min) {
+        fit.min = std::min(exact.min, limits.min);
+    }
+    if (fit.max > limits.max) {
+        fit.max = std::max(exact.max, limits.max);
+    }
     return {this, viewportMin_ > viewportMax_ ? Range{fit.max, fit.min} : fit};
 }
 

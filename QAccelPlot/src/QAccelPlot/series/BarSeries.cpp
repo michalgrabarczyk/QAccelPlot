@@ -1163,4 +1163,15 @@ DataPointStore::Ranges BarSeries::dataPointRanges(const int first, const int las
     return horizontal ? DataPointStore::Ranges{valueRange, positionRange} : DataPointStore::Ranges{positionRange, valueRange};
 }
 
+Internal::FitRoom BarSeries::fitRoom(const Qt::Orientation dimension) const
+{
+    const auto logScale = dimension == Qt::Horizontal ? logScaleX() : logScaleY();
+    // Bars grow along their orientation, all from the same baseline.
+    if (dimension != orientation_ || isValidCoordinate(baselineValue_, logScale)) {
+        return {};
+    }
+    const auto fromTop = baselineValue_ > 0.0;
+    return {!fromTop, fromTop};
+}
+
 } // namespace QAccelPlot

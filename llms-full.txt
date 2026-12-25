@@ -344,8 +344,10 @@ An `Axis` has two related ranges:
 
 Panning and zooming change the viewport. [`rescaleToData()`][rescale-to-data]
 sets the viewport to fit the data range, and [`autoRescale`][auto-rescale]
-does so on every data update. A series reports its data range to the
-axes set in its [`xAxis`][series-x-axis] and [`yAxis`][series-y-axis] properties.
+does so on every data update. A fit leaves room beyond the smallest bar or
+rectangle that starts at the plot edge, so it stays visible. A series reports
+its data range to the axes set in its [`xAxis`][series-x-axis] and
+[`yAxis`][series-y-axis] properties.
 The data range is
 [computed on demand](https://michalgrabarczyk.github.io/QAccelPlot/performance/#data-ranges-are-computed-on-demand).
 [`limits`](https://michalgrabarczyk.github.io/QAccelPlot/api/classQAccelPlot_1_1Axis/#property-limits-12) keep the
@@ -1249,7 +1251,9 @@ yAxis: QAccelPlot.Axis {
 }
 ```
 
-- The fit is exact, as with [`rescaleToData()`][rescale-to-data].
+- The fit ends exactly at the data, except for the room that
+  [`rescaleToData()`][rescale-to-data] leaves for [bars](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/bar-charts/#draw-bars)
+  and rectangles that start at the plot edge.
 - A reversed axis stays reversed. Declare one with `viewportMin` above
   `viewportMax`, such as `viewportMin: 10; viewportMax: 1`.
 - A panned or zoomed viewport is replaced on the next update. Set
@@ -2370,7 +2374,9 @@ QAccelPlot.RectangleSeries {
 }
 ```
 
-Infinite edges don't change the axes' data ranges.
+Infinite edges don't change the axes' data ranges. Fitting an axis leaves room
+for a rectangle that would otherwise end at the plot edge it starts from, as
+for [bars](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/bar-charts/#draw-bars).
 
 | Property | Use |
 | :--- | :--- |
@@ -3503,7 +3509,8 @@ the latest bar of a live feed. It keeps the bar's category; pass a fourth
 Values below `baselineValue` extend the bar the other way. Set
 `baselineValue: -Infinity` to start the bars at the plot edge. On a
 logarithmic value axis, a baseline at or below zero also starts at the plot
-edge.
+edge. Fitting the axis to the data then leaves room below the smallest bar: a
+decade on a logarithmic axis, otherwise a tenth of the data range's span.
 
 For category labels, use a [`TextTickLabelFormatter`](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/axis-formats/) on the
 position axis.

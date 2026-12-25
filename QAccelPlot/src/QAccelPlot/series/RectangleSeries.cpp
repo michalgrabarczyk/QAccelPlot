@@ -5,6 +5,7 @@
 #include "QAccelPlot/series/RectangleSeries.hpp"
 #include "QAccelPlot/legend/LegendEntry.hpp"
 
+#include "QAccelPlot/MathUtils.hpp"
 #include "QAccelPlot/QAccelPlotLogging.hpp"
 #include "QAccelPlot/materials/RectMaterial.hpp"
 #include "QAccelPlot/series/internal/CategoryList.hpp"
@@ -50,6 +51,63 @@ DataPointStore::Layout rectangleLayout()
 {
     using Dimension = DataPointStore::Dimension;
     return {{Dimension::X, Dimension::Y, Dimension::X, Dimension::Y}, DataPointStore::RangeRule::SkipOnNaN, 0};
+}
+
+// Collects the data range of rectangles along one dimension, and which of its ends need room.
+class EdgeScan {
+public:
+    explicit EdgeScan(bool logScale);
+
+    // Includes the rectangle between the edges a and b, neither of which is NaN.
+    void include(double a, double b);
+    std::optional<Range> range() const;
+    Internal::FitRoom room() const;
+
+private:
+    bool logScale_;
+    RangeAccumulator range_;
+    // Smallest end of the rectangles that start at the plot edge below the data, and largest of those from above.
+    double lowestFromBelow_{std::numeric_limits<double>::infinity()};
+    double highestFromAbove_{-std::numeric_limits<double>::infinity()};
+};
+
+EdgeScan::EdgeScan(const bool logScale)
+    : logScale_(logScale)
+{
+}
+
+void EdgeScan::include(const double a, const double b)
+{
+    const auto aValid = isValidCoordinate(a, logScale_);
+    const auto bValid = isValidCoordinate(b, logScale_);
+    if (aValid) {
+        range_.include(a);
+    }
+    if (bValid) {
+        range_.include(b);
+    }
+    if (aValid == bValid) {
+        return;
+    }
+    const auto end = aValid ? a : b;
+    const auto start = aValid ? b : a;
+    // The axis cannot place start: it is infinite, or not positive on a log scale.
+    if (start > 0.0) {
+        highestFromAbove_ = std::max(highestFromAbove_, end);
+    } else {
+        lowestFromBelow_ = std::min(lowestFromBelow_, end);
+    }
+}
+
+std::optional<Range> EdgeScan::range() const
+{
+    return range_.range();
+}
+
+Internal::FitRoom EdgeScan::room() const
+{
+    const auto range = range_.range();
+    return {range && lowestFromBelow_ <= range->min, range && highestFromAbove_ >= range->max};
 }
 
 }
@@ -367,6 +425,25 @@ void RectangleSeries::applyFloatData(std::vector<float>&& data, std::vector<int>
     dataPoints().setFloat(std::move(data), rectCount);
     dataPoints().setCategories(std::move(categories));
     notifyDataPointsReplaced(previousCount);
+}
+
+PlotSeries::DataRanges RectangleSeries::computeDataRanges() const
+{
+    auto x = EdgeScan{logScaleX()};
+    auto y = EdgeScan{logScaleY()};
+    const auto rectangles = dataPoints().view();
+    for (auto i = 0; i < rectangles.count; ++i) {
+        const auto x1 = rectangles.value(i, 0);
+        const auto y1 = rectangles.value(i, 1);
+        const auto x2 = rectangles.value(i, 2);
+        const auto y2 = rectangles.value(i, 3);
+        if (std::isnan(x1) || std::isnan(y1) || std::isnan(x2) || std::isnan(y2)) {
+            continue;
+        }
+        x.include(x1, x2);
+        y.include(y1, y2);
+    }
+    return {x.range(), y.range(), x.room(), y.room()};
 }
 
 void RectangleSeries::onDataPointsChanged(const DataUpdate& dataUpdate)
