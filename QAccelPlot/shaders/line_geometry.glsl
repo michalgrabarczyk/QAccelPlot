@@ -23,10 +23,13 @@
 #include "glow.glsl"
 
 struct LineVertexResult {
-    vec4 position;     // clip-space position
-    vec2 dataPosition; // untransformed data-space position of the sample
-    float validWeight; // 1.0 for valid samples, kInvalidVertexWeight otherwise
-    float extentScale; // share of lineRibbonHalfExtent() the vertex reaches; below 1 inside a tight bend
+    vec4 position;       // clip-space position
+    vec2 dataPosition;   // untransformed data-space position of the ribbon center
+    float validWeight;   // 1.0 for valid samples, kInvalidVertexWeight otherwise
+    float extentScale;   // share of lineRibbonHalfExtent() the vertex reaches; below 1 inside a tight bend
+    float arcShift;      // pixels the vertex moved forward along the path, see clipLineEnd()
+    int neighborIndex;   // sample at the other end of the segment the vertex moved along
+    float neighborShare; // share of that segment the vertex moved
 };
 
 // Returns true when fragment antialiasing applies to the ribbon.
@@ -127,6 +130,15 @@ bool fetchPathPoint(int index, int corner, out vec2 position) {
     return valid;
 }
 
+// Pixels past each edge of the viewport where segments end. Much farther out, floats and the rasterizer no
+// longer resolve the line width. Segments inside this margin are drawn unchanged.
+const float kLineMargin = 65536.0;
+
+// Returns the position nearest to `p` inside the viewport and its line margin, in item pixels.
+vec2 clampToLineArea(vec2 p) {
+    return clamp(p, vec2(-kLineMargin), ubuf.viewportSize + kLineMargin);
+}
+
 // Places both ribbon vertices of an invalid sample on the centre of an adjacent
 // valid sample, or outside the view volume inside an invalid run. This keeps
 // triangles within a gap degenerate and avoids NaN clip positions.
@@ -135,10 +147,13 @@ LineVertexResult invalidLineVertex(vec2 position, bool previousValid, vec2 previ
     result.dataPosition = position;
     result.validWeight = kInvalidVertexWeight;
     result.extentScale = 1.0;
+    result.arcShift = 0.0;
+    result.neighborIndex = 0;
+    result.neighborShare = 0.0;
     if (previousValid) {
-        result.position = ubuf.matrix * vec4(dataToLocal(previous), 0.0, 1.0);
+        result.position = ubuf.matrix * vec4(clampToLineArea(dataToLocal(previous)), 0.0, 1.0);
     } else if (nextValid) {
-        result.position = ubuf.matrix * vec4(dataToLocal(next), 0.0, 1.0);
+        result.position = ubuf.matrix * vec4(clampToLineArea(dataToLocal(next)), 0.0, 1.0);
     } else {
         result.position = kCulledClipPosition;
     }
@@ -242,6 +257,53 @@ vec2 lineJoinOffset(vec2 dir1, vec2 dir2, bool outgoing, out float miterLength) 
     return vec2(-segment.y, segment.x);
 }
 
+// Returns `p`, an end of the segment to `q`, moved along the segment to the side of the line area it is
+// farthest beyond, or `p` when the segment does not reach that side. `nearest` is clampToLineArea(p).
+// Both segments that meet at `p` stop at the same side, so the join between them stays outside the viewport.
+vec2 clipToLineArea(vec2 p, vec2 nearest, vec2 q) {
+    vec2 beyond = abs(p - nearest);
+    bool alongX = beyond.x >= beyond.y;
+    float toSide = alongX ? nearest.x - p.x : nearest.y - p.y;
+    float toEnd = alongX ? q.x - p.x : q.y - p.y;
+    if (toSide * toEnd <= 0.0 || abs(toSide) >= abs(toEnd)) {
+        return p;
+    }
+    vec2 clipped = p + (q - p) * (toSide / toEnd);
+    return alongX ? vec2(nearest.x, clipped.y) : vec2(clipped.x, nearest.y);
+}
+
+// A line end moved toward the viewport along one of the two segments that meet there.
+struct ClippedLineEnd {
+    vec2 position;  // item pixels
+    bool alongNext; // moved along the segment after the path point instead of the one before it
+    float arcShift; // pixels moved forward along the path; 0 when the end stays in place
+    float share;    // share of the segment moved along
+};
+
+// Moves the path point `p` between `previous` and `next` to where its segment stops, when it lies outside the
+// line area. `arriving` and `leaving` are the directions of its two segments, and `outgoing` selects one of
+// them when they have their own vertices.
+ClippedLineEnd clipLineEnd(vec2 p, vec2 previous, vec2 next, vec2 arriving, vec2 leaving, bool outgoing) {
+    ClippedLineEnd end = ClippedLineEnd(p, outgoing, 0.0, 0.0);
+    vec2 nearest = clampToLineArea(p);
+    if (nearest == p) {
+        return end;
+    }
+    if (lineSplitsJoins()) {
+        end.position = clipToLineArea(p, nearest, outgoing ? next : previous);
+    } else {
+        // Step segments run along the axes, so clamping keeps the part of a segment inside the area in place.
+        // The end counts as moved along the segment that enters it; only a path that doubles back has two.
+        end.position = nearest;
+        end.alongNext = dot(nearest - p, leaving) > 0.0;
+    }
+    end.arcShift = dot(end.position - p, end.alongNext ? leaving : arriving);
+    if (end.arcShift != 0.0) {
+        end.share = min(abs(end.arcShift) / distance(p, end.alongNext ? next : previous), 1.0);
+    }
+    return end;
+}
+
 // Computes the ribbon vertex on `side` (+1 or -1) of path point `corner` of sample `index`; `outgoing`
 // selects the vertex pair that starts the segment after the point, see lineJoinOffset(). A valid point
 // next to an invalid neighbor is treated as a line endpoint.
@@ -275,15 +337,24 @@ LineVertexResult computeLineVertex(int index, int corner, bool outgoing, float s
     vec2 prev_local = dataToLocal(pr);
     vec2 next_local = dataToLocal(nx);
 
+    vec2 arriving = lineDirection(prev_local, p_local);
+    vec2 leaving = lineDirection(p_local, next_local);
+    ClippedLineEnd end = clipLineEnd(p_local, prev_local, next_local, arriving, leaving, outgoing);
+    bool moved = end.position != p_local;
+    if (moved && lineSplitsJoins()) {
+        // Away from the join, the segment ends square.
+        arriving = end.alongNext ? leaving : arriving;
+        leaving = arriving;
+    }
     float miterLength;
-    vec2 offset = lineJoinOffset(lineDirection(prev_local, p_local), lineDirection(p_local, next_local), outgoing, miterLength);
+    vec2 offset = lineJoinOffset(arriving, leaving, outgoing, miterLength);
     // Offset in item-local pixel space, then use Qt's matrix to project. A glow widens the ribbon by
     // its radius; long miters at sharp turns would stretch that part into spikes, so it is not mitered.
     float glow = glowActive(ubuf.glowParams.xy) ? ubuf.glowParams.x : 0.0;
     float coreReach = (lineRibbonHalfExtent() - glow) * miterLength;
     float reach = coreReach + glow;
     vec2 direction = offset * side;
-    if (glow > 0.0) {
+    if (glow > 0.0 && !moved) {
         // Inside a bend tighter than the glow, the halo stops where the neighbor quads begin, so
         // halos don't stack; the line itself keeps its width.
         if (prValid) {
@@ -297,9 +368,12 @@ LineVertexResult computeLineVertex(int index, int corner, bool outgoing, float s
     }
 
     LineVertexResult result;
-    result.position = ubuf.matrix * vec4(p_local + direction * reach, 0.0, 1.0);
-    result.dataPosition = p;
+    result.position = ubuf.matrix * vec4(end.position + direction * reach, 0.0, 1.0);
+    result.dataPosition = moved ? localToData(end.position) : p;
     result.validWeight = 1.0;
     result.extentScale = reach / (coreReach + glow);
+    result.arcShift = end.arcShift;
+    result.neighborIndex = end.alongNext ? nextIndex : previousIndex;
+    result.neighborShare = end.share;
     return result;
 }
