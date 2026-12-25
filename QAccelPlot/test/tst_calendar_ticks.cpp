@@ -59,6 +59,7 @@ private slots:
     void hourAfterHalfHourClockChangeIsRound();
     void missingHourIsSkipped();
     void dayWithoutMidnightStartsAtItsFirstMoment();
+    void monthWithoutMidnightStartsAtItsFirstMoment();
     void skippedDayIsNotTickedTwice();
     void subticksDivideEachIntervalEvenly();
     void roundedSpanKeepsTheStep();
@@ -188,6 +189,23 @@ void CalendarTicksTest::dayWithoutMidnightStartsAtItsFirstMoment()
 
     QVERIFY(ticks);
     QCOMPARE(toLocal(ticks->majorValues, QStringLiteral("d HH:mm"), zone), (QStringList{"2 00:00", "3 00:00", "4 01:00", "5 00:00", "6 00:00"}));
+    constexpr auto kClockChange = qreal{1541300400000.0}; // 2018-11-04 03:00:00 UTC
+    QCOMPARE(ticks->majorValues.at(2), kClockChange);
+}
+
+void CalendarTicksTest::monthWithoutMidnightStartsAtItsFirstMoment()
+{
+    const auto zone = QTimeZone{QByteArrayLiteral("America/Asuncion")};
+    QVERIFY(zone.isValid());
+
+    const auto ticks = calendarTickValues(
+        {toEpoch(QStringLiteral("2017-08-01 00:00:00.000"), zone), toEpoch(QStringLiteral("2017-12-01 00:00:00.000"), zone), 5, 0, 0.0, zone});
+
+    QVERIFY(ticks);
+    QCOMPARE(toLocal(ticks->majorValues, QStringLiteral("d MMM HH:mm"), zone),
+        (QStringList{"1 Aug 00:00", "1 Sep 00:00", "1 Oct 01:00", "1 Nov 00:00", "1 Dec 00:00"}));
+    constexpr auto kClockChange = qreal{1506830400000.0}; // 2017-10-01 04:00:00 UTC
+    QCOMPARE(ticks->majorValues.at(2), kClockChange);
 }
 
 void CalendarTicksTest::skippedDayIsNotTickedTwice()
