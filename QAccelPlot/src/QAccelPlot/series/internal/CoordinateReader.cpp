@@ -54,6 +54,14 @@ double CoordinateReader::read(const QVariant& value, const QString& key, const q
     if (!value.isValid() || value.isNull()) {
         return missing;
     }
+    return readRequired(value, key, index);
+}
+
+double CoordinateReader::readRequired(const QVariant& value, const QString& key, const qsizetype index)
+{
+    if (value.isValid() && value.isNull()) {
+        return std::numeric_limits<double>::quiet_NaN();
+    }
     if (const auto number = coordinate(value)) {
         return *number;
     }
@@ -63,6 +71,16 @@ double CoordinateReader::read(const QVariant& value, const QString& key, const q
                                                     << ": a coordinate is a number or a Date";
     }
     return std::numeric_limits<double>::quiet_NaN();
+}
+
+void CoordinateReader::warnUnreadableDataPoint(const QVariant& value, const qsizetype index)
+{
+    if (warned_) {
+        return;
+    }
+    warned_ = true;
+    qCWarning(lcQAccelPlot).nospace() << seriesName_ << " cannot read data point " << index << ", " << value
+                                      << ": a data point is [x, y], { x, y }, or Qt.point(x, y)";
 }
 
 } // namespace QAccelPlot::Internal

@@ -19,6 +19,7 @@
 #include "QAccelPlot/materials/internal/DataTextureLayout.hpp"
 #include "QAccelPlot/series/LineCurve.hpp"
 #include "QAccelPlot/series/internal/HoverIndexBudget.hpp"
+#include "QAccelPlot/series/internal/PointListReader.hpp"
 #include "QAccelPlot/series/internal/SeriesEffectList.hpp"
 #include "QAccelPlot/series/internal/SeriesSupport.hpp"
 #include "QAccelPlot/transitions/TransitionRunner.hpp"
@@ -222,6 +223,22 @@ int PointCloud::hoveredIndex() const
     return hoveredIndex_;
 }
 
+void PointCloud::setData(const QJSValue& points)
+{
+    if (auto data = Internal::readPointList("PointCloud", points)) {
+        const auto pointCount = static_cast<int>(data->size() / 2);
+        setData(std::move(*data), pointCount);
+    }
+}
+
+void PointCloud::setData(const QJSValue& xs, const QJSValue& ys)
+{
+    if (auto data = Internal::readCoordinateLists("PointCloud", xs, ys)) {
+        const auto pointCount = static_cast<int>(data->size() / 2);
+        setData(std::move(*data), pointCount);
+    }
+}
+
 void PointCloud::setData(const QList<QPointF>& points)
 {
     const auto pointCount = static_cast<int>(points.size());
@@ -232,6 +249,11 @@ void PointCloud::setData(const QList<QPointF>& points)
     }
     // QPointF is double precision, so keep it: applyDoubleData() origin-shifts the upload.
     applyDoubleData(std::move(xy), {}, pointCount);
+}
+
+void PointCloud::setData(const std::initializer_list<QPointF> points)
+{
+    setData(QList<QPointF>(points));
 }
 
 void PointCloud::setValues(const QList<qreal>& values)

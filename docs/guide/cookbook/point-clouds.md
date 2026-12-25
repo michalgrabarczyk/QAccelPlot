@@ -40,6 +40,9 @@ QAccelPlot.Plot {
 `LineCurve`, except the shape `None`; see
 [Marker shapes](styling.md#marker-shapes).
 
+`setData()` takes the same lists as on a `LineCurve`; see
+[Basic plot](basic-plot.md).
+
 Overlapping translucent markers blend separately, so dense regions read as
 density. Points are drawn in data order.
 

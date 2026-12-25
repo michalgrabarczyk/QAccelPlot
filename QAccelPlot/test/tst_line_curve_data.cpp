@@ -50,6 +50,7 @@ private slots:
     void axisScaleChangeDuringTransitionReportsTargetRange();
     void axisAggregatesCurrentSeriesRanges();
     void pointListDataPreservesModernEpochPrecision();
+    void bracedPointsAreStored();
     void separateDoubleDataPreservesModernEpochPrecision();
     void interleavedDoubleDataPreservesModernEpochPrecision();
     void postedDoubleDataPreservesModernEpochPrecision();
@@ -455,6 +456,22 @@ void LineCurveDataTest::pointListDataPreservesModernEpochPrecision()
 
     QCOMPARE(xAxis.dataMin(), epochMilliseconds);
     QCOMPARE(xAxis.dataMax(), epochMilliseconds + 2.0);
+}
+
+void LineCurveDataTest::bracedPointsAreStored()
+{
+    auto curve = LineCurve{};
+    curve.setData({{1.0, 2.0}});
+    QCOMPARE(curve.count(), 1);
+    QCOMPARE(curve.xDataRange()->min, 1.0);
+    QCOMPARE(curve.yDataRange()->min, 2.0);
+
+    curve.setData({{1.0, 2.0}, {3.0, 4.0}});
+    QCOMPARE(curve.count(), 2);
+    QCOMPARE(curve.xDataRange()->max, 3.0);
+
+    curve.setData({});
+    QCOMPARE(curve.count(), 0);
 }
 
 void LineCurveDataTest::separateDoubleDataPreservesModernEpochPrecision()

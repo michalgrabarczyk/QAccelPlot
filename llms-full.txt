@@ -310,7 +310,7 @@ See [Troubleshooting](https://michalgrabarczyk.github.io/QAccelPlot/troubleshoot
 
 [viewport-min]: api/classQAccelPlot_1_1Axis.md#property-viewportmin-12
 [viewport-max]: api/classQAccelPlot_1_1Axis.md#property-viewportmax-12
-[set-data-vectors]: api/classQAccelPlot_1_1LineCurve.md#function-setdata-28
+[set-data-vectors]: api/classQAccelPlot_1_1LineCurve.md#function-setdata-59
 
 
 ---
@@ -440,8 +440,9 @@ series, see [bands](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/bands
 
 A data point is **invalid** when its X or Y coordinate is `NaN` or `±Inf`, or when a
 coordinate is zero or negative on a logarithmic axis. Mark missing data by
-inserting a data point with a `NaN` coordinate. JavaScript `null` and `undefined`
-are not gap markers.
+inserting a data point with a `NaN` coordinate. In the lists passed to QML
+`setData()` of a `LineCurve` or `PointCloud`, `null` does the same. `undefined`
+is no gap marker, and neither is `null` in other calls, such as `appendData()`.
 
 Gap rendering is configured through the curve's [`gaps`][line-curve] grouped
 property. `gaps.nanMode` selects how the line and fill treat invalid data points:
@@ -551,8 +552,8 @@ workload that matches your application, for example in the
 
 | API | Use it when | Cost |
 | --- | --- | --- |
-| [`setData(QList<QPointF>)`][set-data-points] | Data originates in QML | Allocation and interleaving |
-| [`setData(xs, ys)`][set-data-vectors] | C++ data is in separate double vectors | Allocation and interleaving |
+| [`setData(points)` or `setData(xs, ys)`][set-data-points] in QML | Data originates in QML | Conversion of every data point; `Qt.point(x, y)` and separate lists are faster than `[x, y]` and `{ x, y }` |
+| [`setData(xs, ys)`][set-data-vectors] in C++ | C++ data is in separate double vectors | Allocation and interleaving |
 | [`setData(std::vector<double>&&, count)`][set-data-moved] | C++ data is interleaved doubles | Moved, no copy |
 | [`setDataF(const float*, count)`][set-data-f-copy] | Interleaved floats stay caller-owned | One copy into a reusable buffer |
 | [`setDataF(std::vector<float>&&, count)`][set-data-f-moved] | Interleaved floats, on the curve's thread | Moved, no copy |
@@ -873,9 +874,9 @@ python scripts/perf-lab-ab.py build-main/Release/QAccelPlotExamplePerformance.ex
 Arguments after `--` go to both builds. `--rounds` defaults to 5, and
 `--output-dir` keeps the reports. Both builds need benchmark mode.
 
-[set-data-points]: api/classQAccelPlot_1_1LineCurve.md#function-setdata-18
-[set-data-vectors]: api/classQAccelPlot_1_1LineCurve.md#function-setdata-28
-[set-data-moved]: api/classQAccelPlot_1_1LineCurve.md#function-setdata-48
+[set-data-points]: api/classQAccelPlot_1_1LineCurve.md#function-setdata-19
+[set-data-vectors]: api/classQAccelPlot_1_1LineCurve.md#function-setdata-59
+[set-data-moved]: api/classQAccelPlot_1_1LineCurve.md#function-setdata-79
 [set-data-f-copy]: api/classQAccelPlot_1_1LineCurve.md#function-setdataf-16
 [set-data-f-moved]: api/classQAccelPlot_1_1LineCurve.md#function-setdataf-26
 [append-data]: api/classQAccelPlot_1_1LineCurve.md#function-appenddata-12
@@ -1140,9 +1141,19 @@ legend: QAccelPlot.Legend {
 }
 ```
 
-QML [`setData()`](https://michalgrabarczyk.github.io/QAccelPlot/api/classQAccelPlot_1_1LineCurve/#function-setdata-18)
-suits small or rarely changing data. For large or frequent updates, see
-[Select the data path](https://michalgrabarczyk.github.io/QAccelPlot/performance/#select-the-data-path).
+QML [`setData()`](https://michalgrabarczyk.github.io/QAccelPlot/api/classQAccelPlot_1_1LineCurve/#function-setdata-19)
+takes a list of data points, each `[x, y]`, `{ x, y }`, or `Qt.point(x, y)`:
+
+```qml
+setData([[0, 18], [6, 19.5], [12, 25]])
+```
+
+`setData(xs, ys)` takes the coordinates as two separate lists. `null`, as a data
+point or a coordinate, leaves a gap. An unreadable data point does too, and logs
+a warning.
+
+QML `setData()` suits small or rarely changing data. For large or frequent
+updates, see [Select the data path](https://michalgrabarczyk.github.io/QAccelPlot/performance/#select-the-data-path).
 
 Complete source: [`examples/quickstart`](https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/quickstart)
 
@@ -1331,7 +1342,7 @@ xAxis: QAccelPlot.Axis {
 
 Supply epoch values through `setData()`, which keeps double precision; the `F`
 APIs store floats. In QML, convert a `Date` with `getTime()`; the `setData()` of
-`BarSeries` and `RectangleSeries` also takes it as is.
+`LineCurve`, `PointCloud`, `BarSeries`, and `RectangleSeries` also takes it as is.
 
 ## Categories
 
@@ -2725,6 +2736,9 @@ QAccelPlot.Plot {
 `marker` takes the same `shape`, `size`, `filled`, and `strokeWidth` as on a
 `LineCurve`, except the shape `None`; see
 [Marker shapes](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/styling/#marker-shapes).
+
+`setData()` takes the same lists as on a `LineCurve`; see
+[Basic plot](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/basic-plot/).
 
 Overlapping translucent markers blend separately, so dense regions read as
 density. Points are drawn in data order.
