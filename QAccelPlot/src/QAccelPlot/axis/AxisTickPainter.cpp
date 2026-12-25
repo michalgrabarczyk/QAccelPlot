@@ -7,6 +7,7 @@
 #include "QAccelPlot/MathUtils.hpp"
 #include "QAccelPlot/axis/Axis.hpp"
 #include "QAccelPlot/axis/internal/AxisLabelLayout.hpp"
+#include "QAccelPlot/axis/internal/CalendarTicks.hpp"
 #include "QAccelPlot/formatters/TickLabelFormatter.hpp"
 
 #include <QFontMetricsF>
@@ -404,9 +405,19 @@ AxisTickValues AxisTickPainter::computeLogScaleTickValues(const qreal viewportLo
 
 AxisTickValues AxisTickPainter::computeLinearTickValues(const qreal viewportLow, const qreal viewportHigh, const AxisTicker& ticker)
 {
-    // Compute a "nice" world-aligned tick step from the requested tick count, no finer than the formatter allows.
     const auto tickCount = std::min(ticker.tickCount(), kMaximumTickCount);
-    const auto step = std::max(computeNiceStep(viewportLow, viewportHigh, tickCount), ticker.tickLabelFormatter()->minimumTickStep());
+    const auto subtickCount = std::clamp(ticker.subtickCount(), 0, kMaximumSubtickCount);
+    const auto* const formatter = ticker.tickLabelFormatter();
+    if (formatter->usesCalendarSteps()) {
+        const auto calendarValues
+            = Internal::calendarTickValues({viewportLow, viewportHigh, tickCount, subtickCount, formatter->minimumTickStep(), Internal::localTimeZone()});
+        if (calendarValues) {
+            return *calendarValues;
+        }
+    }
+
+    // Compute a "nice" world-aligned tick step from the requested tick count, no finer than the formatter allows.
+    const auto step = std::max(computeNiceStep(viewportLow, viewportHigh, tickCount), formatter->minimumTickStep());
     if (!std::isfinite(step) || step <= 0.0) {
         return {};
     }
@@ -423,7 +434,6 @@ AxisTickValues AxisTickPainter::computeLinearTickValues(const qreal viewportLow,
     // from excluding ticks that lie exactly on a viewport edge.
     constexpr static auto kRelativeTolerance = 1e-9;
 
-    const auto subtickCount = std::clamp(ticker.subtickCount(), 0, kMaximumSubtickCount);
     const auto subStep = step / (subtickCount + 1);
 
     auto values = AxisTickValues{};

@@ -30,6 +30,22 @@ xAxis: QAccelPlot.Axis {
 Supply epoch values through `setData()`, which keeps double precision; the `F`
 APIs store floats.
 
+Labels show local time, and ticks sit at round local times and dates: every 15
+minutes, 6 hours, Monday, 3 months, and so on. Ticks are never closer than the
+smallest unit `dateTimeFormat` shows, so with `"hh:mm"` an axis zoomed inside one
+minute may have no tick in view. To follow the zoom level, choose the format in
+a `tickLabel` function, which lifts this minimum. `tickStep` counts 30 days per
+month and 365 per year:
+
+```qml
+ticker.tickLabelFormatter: QAccelPlot.DateTimeTickLabelFormatter {
+    readonly property real day: 24 * 60 * 60 * 1000
+    tickLabel: function (time, tickStep) {
+        return Qt.formatDateTime(new Date(time), tickStep < day ? "d MMM hh:mm" : "d MMM yyyy")
+    }
+}
+```
+
 ## Categories
 
 Map integer coordinates to labels with `QAccelPlot.TextTickLabelFormatter`:
@@ -138,7 +154,7 @@ xAxis: QAccelPlot.Axis {
 
 | Value | Ticks |
 | --- | --- |
-| `RoundValues` (default) | Round values: 1, 2, 5 × 10ⁿ steps, or decades on a logarithmic axis. |
+| `RoundValues` (default) | Round values: 1, 2, 5 × 10ⁿ steps, decades on a logarithmic axis, or round times and dates for [date-time labels](#date-and-time). |
 | `Bounds` | Two bound ticks at the lower and upper viewport bound, which follow pan and zoom. No subticks. |
 | `RoundValuesAndBounds` | The round-value ticks and subticks plus the two bound ticks. |
 

@@ -23,7 +23,8 @@ QML_NAMED_ELEMENT(TickPlacement)
 
 /// \brief Where an axis or color bar places its labeled major ticks.
 enum class Mode {
-    RoundValues,          ///< \brief Major ticks at round values: 1, 2, 5 x 10^n steps, or decades on a logarithmic axis.
+    RoundValues,          ///< \brief Major ticks at round values: 1, 2, 5 x 10^n steps, decades on a logarithmic axis, or
+                          ///< round times and dates for date-time labels.
     Bounds,               ///< \brief Two bound ticks, at the lower and upper viewport bound, and no subticks.
     RoundValuesAndBounds, ///< \brief The round-value ticks and subticks plus the two bound ticks.
 };
