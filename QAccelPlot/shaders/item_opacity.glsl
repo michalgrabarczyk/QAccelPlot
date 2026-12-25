@@ -75,3 +75,9 @@ float itemTrailOpacity(float index) {
 float itemOpacity(float index) {
     return itemTransitionOpacity(index) * itemTrailOpacity(index);
 }
+
+// Returns the opacity `share` of the way along the line segment from item `index` to item `neighbor`.
+float segmentOpacity(int index, int neighbor, float share) {
+    float opacity = itemOpacity(float(index));
+    return share > 0.0 ? mix(opacity, itemOpacity(float(neighbor)), share) : opacity;
+}

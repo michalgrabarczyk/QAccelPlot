@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- `LineCurve` lines and `BandSeries` edges keep their width, colors, and glow
+  when zoomed in on a segment millions of pixels long.
+
 ## [0.7.0] — 2026-12-23
 
 ### Added
