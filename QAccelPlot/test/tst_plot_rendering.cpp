@@ -4,6 +4,7 @@
 //
 #include "QAccelPlot/PlotView.hpp"
 #include "QAccelPlot/axis/Axis.hpp"
+#include "QAccelPlot/formatters/DateTimeTickLabelFormatter.hpp"
 #include "QAccelPlot/series/PointCloud.hpp"
 
 #include <QGuiApplication>
@@ -172,6 +173,8 @@ private slots:
     void plotAreaFollowsLayoutChanges_data();
     void plotAreaFollowsLayoutChanges();
     void gridFollowsReplacedAxis();
+    void gridFollowsTickLabelFormatter_data();
+    void gridFollowsTickLabelFormatter();
 };
 
 void PlotRenderingTest::replacingLegendDetachesPreviousItem()
@@ -493,6 +496,59 @@ void PlotRenderingTest::gridFollowsReplacedAxis()
     plot->setYAxis(shiftedAxis);
     QCOMPARE(plot->yAxis(), shiftedAxis);
     QVERIFY(isColor(window.grabWindow().pixelColor(x, lineY), Qt::red));
+}
+
+void PlotRenderingTest::gridFollowsTickLabelFormatter_data()
+{
+    QTest::addColumn<bool>("replaceFormatter");
+    QTest::addColumn<qreal>("expectedLine");
+    QTest::newRow("format-changed") << false << 60000.0;
+    QTest::newRow("formatter-replaced") << true << 50000.0;
+}
+
+void PlotRenderingTest::gridFollowsTickLabelFormatter()
+{
+    QFETCH(const bool, replaceFormatter);
+    QFETCH(const qreal, expectedLine);
+    auto window = QQuickWindow{};
+    if (window.rendererInterface()->graphicsApi() == QSGRendererInterface::Software) {
+        QSKIP("Grid lines require a hardware scene graph backend");
+    }
+    window.resize(kWindowWidth, kWindowHeight);
+
+    auto formatter = DateTimeTickLabelFormatter{};
+    formatter.setDateTimeFormat(QStringLiteral("mm:ss"));
+    auto plot = PlotView{};
+    plot.setParentItem(window.contentItem());
+    plot.setSize(QSizeF{kWindowWidth, kWindowHeight});
+    plot.setPlotAreaColor(Qt::red);
+    plot.grid()->setGridColor(Qt::green);
+    plot.grid()->setGridLineWidth(3.0);
+    plot.grid()->setSubGridVisible(false);
+    auto* axis = new Axis{&plot};
+    axis->setViewportRange(0.0, 120000.0);
+    axis->ticker()->setTickLabelFormatter(&formatter);
+    plot.setXAxis(axis);
+
+    window.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
+    const auto colorAt = [&plot, axis](const QImage& image, const qreal value) {
+        const auto& plotRect = plot.plotRect();
+        return image.pixelColor(qRound(plotRect.x() + axis->coordToPixel(value, plotRect.width())), qRound(plotRect.center().y()));
+    };
+    // Every 30 s at first; then every 60 s, or every 50 s for numbers.
+    constexpr auto kFirstLine = qreal{30000.0};
+    QVERIFY(isColor(colorAt(window.grabWindow(), kFirstLine), Qt::green));
+
+    if (replaceFormatter) {
+        axis->ticker()->resetTickLabelFormatter();
+    } else {
+        formatter.setDateTimeFormat(QStringLiteral("HH:mm"));
+    }
+
+    const auto image = window.grabWindow();
+    QVERIFY(isColor(colorAt(image, kFirstLine), Qt::red));
+    QVERIFY(isColor(colorAt(image, expectedLine), Qt::green));
 }
 
 } // namespace QAccelPlot

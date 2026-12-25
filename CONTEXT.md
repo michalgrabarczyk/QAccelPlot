@@ -15,6 +15,10 @@ The filled part of a candle in the candlestick style, spanning from its open to 
 A major tick at the lower or upper viewport bound of an axis or color bar, labeled with the bound's value, placed when the ticker's tick placement asks for bounds. Its label resolves to a thousandth of the visible span, rounded up to a power of ten, or on a logarithmic axis shows at least three significant digits of its own value, and is aligned inward.
 _Avoid_: edge tick, end tick, limit tick
 
+**Calendar step**:
+The spacing of major ticks at round local clock times and calendar dates, such as 15 minutes, 6 hours, a week, or 3 months, on an axis or color bar with date-time labels.
+_Avoid_: time step, date step
+
 **Candle**:
 The mark a candlestick series draws for one data point (x, open, high, low, close), in either style: a body with a wick, or an OHLC bar.
 _Avoid_: bar, stick, OHLC (as a noun for the mark)

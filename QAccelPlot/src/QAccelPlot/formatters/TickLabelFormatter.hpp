@@ -111,6 +111,13 @@ public:
     /// Called from the scene graph sync as well as the GUI thread, so overrides must not call into QML.
     virtual qreal minimumTickStep() const;
 
+    /// \brief Returns whether a linear axis places its ticks at round local clock times and calendar dates.
+    ///
+    /// Tick values are then milliseconds since the Unix epoch, and tick steps count 30 days per month and 365 per year.
+    /// The default is \c false: steps of 1, 2, 5 x 10^n.
+    /// Called from the scene graph sync as well as the GUI thread, so overrides must not call into QML.
+    virtual bool usesCalendarSteps() const;
+
     /// \brief Returns the optional JavaScript override callback.
     QJSValue tickLabel() const;
     /// \brief Sets the JavaScript override callback to \a tickLabel.

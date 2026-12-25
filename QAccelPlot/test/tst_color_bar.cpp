@@ -9,6 +9,7 @@
 #include "QAccelPlot/axis/AxisTickPainter.hpp"
 #include "QAccelPlot/axis/ColorBar.hpp"
 #include "QAccelPlot/effects/Colormap.hpp"
+#include "QAccelPlot/formatters/DateTimeTickLabelFormatter.hpp"
 #include "QAccelPlot/formatters/TickLabelFormatter.hpp"
 #include "QAccelPlot/formatters/UnitTickLabelFormatter.hpp"
 #include "QAccelPlot/series/BarSeries.hpp"
@@ -16,6 +17,7 @@
 #include "QAccelPlot/series/PointCloud.hpp"
 #include "QAccelPlot/theme/ColorPalette.hpp"
 
+#include <QDateTime>
 #include <QFontMetricsF>
 #include <QGuiApplication>
 #include <QHoverEvent>
@@ -421,6 +423,7 @@ private slots:
     void drawsLinearTicks();
     void drawsLogTicks();
     void boundPlacementLabelsTheValueRangeEnds();
+    void dateTimeTicksFollowTheClock();
     void followsColormapChanges();
     void followsReplacedColormap();
     void layoutSizeSetsImplicitThickness();
@@ -630,6 +633,21 @@ void ColorBarTest::boundPlacementLabelsTheValueRangeEnds()
 
     QCOMPARE(formatter.values, (QList<qreal>{0.13, 0.87}));
     QCOMPARE(runsInColumn(image, kMajorTickColumn, Qt::green), 2);
+}
+
+void ColorBarTest::dateTimeTicksFollowTheClock()
+{
+    auto scene = Scene{Qt::Vertical, QSize{100, 200}};
+    auto formatter = DateTimeTickLabelFormatter{};
+    scene.bar.ticker()->setTickColor(Qt::green);
+    scene.bar.ticker()->setTickLabelFormatter(&formatter);
+    const auto midnight = QDateTime{QDate{2026, 6, 1}, QTime{0, 0}};
+    scene.colormap.setRange(static_cast<qreal>(midnight.toMSecsSinceEpoch()), static_cast<qreal>(midnight.addDays(1).toMSecsSinceEpoch()));
+    const auto image = scene.render();
+    QVERIFY(!image.isNull());
+
+    // 00:00, 06:00, 12:00, 18:00, and 00:00 the next day.
+    QCOMPARE(runsInColumn(image, kMajorTickColumn, Qt::green), 5);
 }
 
 void ColorBarTest::followsColormapChanges()

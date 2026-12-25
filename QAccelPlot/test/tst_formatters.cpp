@@ -63,7 +63,10 @@ private slots:
     void textFormat_data();
     void textFormat();
     void text_labelsChanged_emitsSignal();
-    void minimumTickStep_onlyTextFormatterSetsOne();
+    void minimumTickStep_textFormatterKeepsWholeNumbers();
+    void minimumTickStep_dateTimeFollowsTheFormat_data();
+    void minimumTickStep_dateTimeFollowsTheFormat();
+    void minimumTickStep_dateTimeIgnoresTheFormatForACallback();
 
     void ticker_formatterPropertyChange_emitsSignal();
     void ticker_formatterReplacement_emitsSignal();
@@ -284,11 +287,48 @@ void TestFormatters::text_labelsChanged_emitsSignal()
     QCOMPARE(spy.count(), 1);
 }
 
-void TestFormatters::minimumTickStep_onlyTextFormatterSetsOne()
+void TestFormatters::minimumTickStep_textFormatterKeepsWholeNumbers()
 {
     QCOMPARE(QAccelPlot::NumericTickLabelFormatter{}.minimumTickStep(), 0.0);
-    QCOMPARE(QAccelPlot::DateTimeTickLabelFormatter{}.minimumTickStep(), 0.0);
     QCOMPARE(QAccelPlot::TextTickLabelFormatter{}.minimumTickStep(), 1.0);
+}
+
+void TestFormatters::minimumTickStep_dateTimeFollowsTheFormat_data()
+{
+    QTest::addColumn<QString>("format");
+    QTest::addColumn<qreal>("expected");
+    constexpr auto kSecond = qreal{1000.0};
+    constexpr auto kHour = 3600.0 * kSecond;
+    constexpr auto kDay = 24.0 * kHour;
+    QTest::newRow("default") << QAccelPlot::DateTimeTickLabelFormatter{}.dateTimeFormat() << kSecond;
+    QTest::newRow("milliseconds") << "HH:mm:ss.zzz" << 1.0;
+    QTest::newRow("minutes") << "HH:mm" << 60.0 * kSecond;
+    QTest::newRow("12-hour-clock") << "h ap" << kHour;
+    QTest::newRow("hours-with-quoted-text") << "HH 'hours'" << kHour;
+    QTest::newRow("days") << "ddd d MMM" << kDay;
+    QTest::newRow("months") << "MMM yyyy" << 30.0 * kDay;
+    QTest::newRow("years") << "yyyy" << 365.0 * kDay;
+    QTest::newRow("no-time") << "'now'" << 0.0;
+    QTest::newRow("empty") << "" << 0.0;
+}
+
+void TestFormatters::minimumTickStep_dateTimeFollowsTheFormat()
+{
+    QFETCH(const QString, format);
+    QFETCH(const qreal, expected);
+    auto formatter = QAccelPlot::DateTimeTickLabelFormatter{};
+    formatter.setDateTimeFormat(format);
+    QCOMPARE(formatter.minimumTickStep(), expected);
+}
+
+void TestFormatters::minimumTickStep_dateTimeIgnoresTheFormatForACallback()
+{
+    auto engine = QJSEngine{};
+    auto formatter = QAccelPlot::DateTimeTickLabelFormatter{};
+    formatter.setTickLabel(engine.evaluate(QStringLiteral("(function(value) { return value; })")));
+    QCOMPARE(formatter.minimumTickStep(), 0.0);
+    formatter.setTickLabel({});
+    QVERIFY(formatter.minimumTickStep() > 0.0);
 }
 
 void TestFormatters::ticker_formatterPropertyChange_emitsSignal()

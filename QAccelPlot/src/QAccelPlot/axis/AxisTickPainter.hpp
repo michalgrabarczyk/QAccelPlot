@@ -66,7 +66,8 @@ public:
     ///
     /// Uses log-scale placement, a major tick at each power of ten, when \a logScale is set and both bounds are positive.
     /// A log range that holds no power of ten gets linear placement instead, so it still has labeled ticks. Does not
-    /// format labels, so it is safe on the render thread. A linear step never goes below the formatter's
+    /// format labels, so it is safe on the render thread. Linear placement uses calendar steps when the formatter's
+    /// \c TickLabelFormatter::usesCalendarSteps() asks for them. A linear step never goes below the formatter's
     /// \c TickLabelFormatter::minimumTickStep(), and the tick and subtick counts are capped at \c kMaximumTickCount and
     /// \c kMaximumSubtickCount. Empty when \a ticker is null or has no major ticks, and for a collapsed or nonfinite
     /// viewport.
