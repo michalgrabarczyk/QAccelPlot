@@ -51,11 +51,11 @@ class Axis : public QQuickPaintedItem {
     QML_NAMED_ELEMENT(Axis)
     /// \brief Lower bound of the visible range. Default: 0.
     ///
-    /// Kept inside \c limits once control returns to the event loop.
+    /// Kept inside \c limits, and above 0 on a log scale (see \c logScale), once control returns to the event loop.
     Q_PROPERTY(qreal viewportMin READ viewportMin WRITE setViewportMin NOTIFY viewportMinChanged)
     /// \brief Upper bound of the visible range. Default: 1.
     ///
-    /// Kept inside \c limits as \c viewportMin is.
+    /// Kept inside \c limits and above 0 on a log scale as \c viewportMin is.
     Q_PROPERTY(qreal viewportMax READ viewportMax WRITE setViewportMax NOTIFY viewportMaxChanged)
     /// \brief Minimum data value of the series bound to this axis. Default: 0.
     ///
@@ -92,6 +92,12 @@ class Axis : public QQuickPaintedItem {
     /// \brief Read-only constant: tick appearance configuration object.
     Q_PROPERTY(AxisTicker* ticker READ ticker CONSTANT)
     /// \brief Whether the axis uses a base-10 logarithmic scale. Default: \c false.
+    ///
+    /// A viewport bound at or below 0 is replaced by the smallest positive data value, with the room that
+    /// \c rescaleToData() leaves, or by a thousandth of the other bound when there is no such value below it. When both
+    /// bounds are at or below 0, the viewport range is fitted to the data, or set to 0.001 to 1 without positive data.
+    /// The direction is kept, and so is the range when the scale is linear again. The bound is replaced once control
+    /// returns to the event loop, or at once when \c logScale is turned on for an axis with data.
     Q_PROPERTY(bool logScale READ logScale WRITE setLogScale NOTIFY logScaleChanged)
     /// \brief Fraction by which the visible range is multiplied on each inward mouse-wheel step. Must be in (0, 1). Default: 0.9.
     ///
@@ -176,7 +182,7 @@ public:
     /// \brief Sets the visible range to [\a min, \a max] and emits \c rangeChanged() once.
     ///
     /// Unlike \c setViewportMin() followed by \c setViewportMax(), handlers never see one bound updated without the other.
-    /// The range is kept inside \c limits once control returns to the event loop.
+    /// The range is kept inside \c limits, and positive on a log scale, once control returns to the event loop.
     Q_INVOKABLE void setViewportRange(qreal min, qreal max);
 
     /// \brief Returns the minimum data value of the bound series, computing it if their data changed.
@@ -422,7 +428,12 @@ private:
     void scrollToNewest();
     // Returns the position of the newest value along the viewport range while scrolling.
     qreal newestPivot() const;
-    // Returns the request that keeps the viewport range; while scrolling, its pivot is the newest value.
+    // Returns whether a viewport bound at or below 0 leaves the log scale without a mapping.
+    bool needsPositiveViewport() const;
+    // Returns the viewport range with bounds at or below 0 replaced, as described for logScale.
+    Range positiveViewportRange();
+    // Returns the request that keeps the viewport range, made positive on a log scale; while scrolling, its pivot is
+    // the newest value.
     Internal::ViewportRequest currentViewportRequest();
     // Returns the request that zooms the viewport range by factor around pivot, or around the newest value while scrolling.
     Internal::ViewportRequest zoomRequest(qreal factor, qreal pivot);
