@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- A series whose `xAxis` or `yAxis` is unset uses that of its plot; `null` means
+  no axis. A visible series that has data but no axis logs a warning.
+
 ## [0.7.0] — 2026-12-23
 
 ### Added

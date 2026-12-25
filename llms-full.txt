@@ -209,7 +209,6 @@ Window {
     title: "QAccelPlot example"
 
     QAccelPlot.Plot {
-        id: plot
         anchors.fill: parent
         legendVisible: false
 
@@ -228,8 +227,6 @@ Window {
 
         QAccelPlot.LineCurve {
             objectName: "curve"
-            xAxis: plot.xAxis
-            yAxis: plot.yAxis
             color: QAccelPlot.Colors.dark.seriesPrimary
             lineWidth: 2
         }
@@ -237,7 +234,7 @@ Window {
 }
 ```
 
-Every series needs an X and a Y axis. [`viewportMin`][viewport-min] and
+A series uses the plot's `xAxis` and `yAxis` by default. [`viewportMin`][viewport-min] and
 [`viewportMax`][viewport-max] set the visible range. A rescale fits the
 viewport to the data of the attached series.
 
@@ -344,7 +341,7 @@ An `Axis` has two related ranges:
 Panning and zooming change the viewport. [`rescaleToData()`][rescale-to-data]
 sets the viewport to fit the data range, and [`autoRescale`][auto-rescale]
 does so on every data update. A series reports its data range to the
-axes set in its [`xAxis`][series-x-axis] and [`yAxis`][series-y-axis] properties.
+axes in its [`xAxis`][series-x-axis] and [`yAxis`][series-y-axis] properties.
 The data range is
 [computed on demand](https://michalgrabarczyk.github.io/QAccelPlot/performance/#data-ranges-are-computed-on-demand).
 [`limits`](https://michalgrabarczyk.github.io/QAccelPlot/api/classQAccelPlot_1_1Axis/#property-limits-12) keep the
@@ -359,7 +356,8 @@ span; see [Axis limits](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/a
 | [`y2Axis`][plot-y2-axis] | Right |
 | [`extraAxes`][extra-axes] | Set by each axis's `side` |
 
-Each series selects its own axes.
+A series uses the plot's `xAxis` and `yAxis` unless it is assigned another axis.
+Assigning `null` leaves the series without an axis, so it is not drawn.
 
 `AxisTicker` controls tick count, subticks, lengths, colors, fonts, rotation,
 and label formatting. Built-in formatters cover numeric, date/time,
@@ -984,7 +982,9 @@ This is slower for large data sets updated every frame; see
 
 Check these conditions:
 
-1. The `LineCurve` has both [`xAxis`][series-x-axis] and [`yAxis`][series-y-axis] assigned.
+1. The `LineCurve` has both an [`xAxis`][series-x-axis] and a
+   [`yAxis`][series-y-axis], its own or the plot's. QAccelPlot logs a warning when
+   a visible series has data but lacks one.
 2. At least two points exist when a line is enabled, or one point when only a
    marker is enabled.
 3. The viewport includes the point coordinates.
@@ -1081,8 +1081,9 @@ data path, use the [Performance guide](https://michalgrabarczyk.github.io/QAccel
 
 # Basic static plot
 
-A `Plot` needs axes and one or more series. Each series names the axes that map
-its data and optionally supplies a `name` for the legend.
+A `Plot` needs axes and one or more series. Each series maps its data with the
+plot's `xAxis` and `yAxis`, or the axes it names, and optionally supplies a
+`name` for the legend.
 
 ```qml
 import QtQuick
@@ -1579,6 +1580,8 @@ that fits the tick labels and axis label.
 ## Secondary axes
 
 [`x2Axis`][x2-axis] is placed at the top and [`y2Axis`][y2-axis] on the right.
+A series uses them only when assigned to it; the default is the plot's `xAxis`
+and `yAxis`.
 
 ```qml
 import QtQuick
@@ -1595,13 +1598,9 @@ QAccelPlot.Plot {
         label.text: "Load (%)"
     }
 
-    QAccelPlot.LineCurve {
-        xAxis: plot.xAxis
-        yAxis: plot.yAxis
-    }
+    QAccelPlot.LineCurve {}
 
     QAccelPlot.LineCurve {
-        xAxis: plot.xAxis
         yAxis: plot.y2Axis
     }
 }

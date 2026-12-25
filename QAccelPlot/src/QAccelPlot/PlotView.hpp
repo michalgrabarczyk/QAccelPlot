@@ -287,6 +287,8 @@ private:
     // Returns the pointer over the plot, for PlotInspector.
     const Internal::PointerTracker& pointer() const;
     void registerSeries(QQuickItem* item);
+    // Hands the primary axes to the series, which use them while their own axes are unset.
+    void updateDefaultSeriesAxes();
     // Marks the plot as captured by a PlotExporter, drawing both background areas transparent when \a transparentBackground.
     void beginExport(bool transparentBackground);
     // Ends the capture and restores the backgrounds.
