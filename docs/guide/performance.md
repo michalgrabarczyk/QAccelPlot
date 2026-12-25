@@ -20,8 +20,8 @@ workload that matches your application, for example in the
 
 | API | Use it when | Cost |
 | --- | --- | --- |
-| [`setData(QList<QPointF>)`][set-data-points] | Data originates in QML | Allocation and interleaving |
-| [`setData(xs, ys)`][set-data-vectors] | C++ data is in separate double vectors | Allocation and interleaving |
+| [`setData(points)` or `setData(xs, ys)`][set-data-points] in QML | Data originates in QML | Conversion of every data point; `Qt.point(x, y)` and separate lists are faster than `[x, y]` and `{ x, y }` |
+| [`setData(xs, ys)`][set-data-vectors] in C++ | C++ data is in separate double vectors | Allocation and interleaving |
 | [`setData(std::vector<double>&&, count)`][set-data-moved] | C++ data is interleaved doubles | Moved, no copy |
 | [`setDataF(const float*, count)`][set-data-f-copy] | Interleaved floats stay caller-owned | One copy into a reusable buffer |
 | [`setDataF(std::vector<float>&&, count)`][set-data-f-moved] | Interleaved floats, on the curve's thread | Moved, no copy |
@@ -342,9 +342,9 @@ python scripts/perf-lab-ab.py build-main/Release/QAccelPlotExamplePerformance.ex
 Arguments after `--` go to both builds. `--rounds` defaults to 5, and
 `--output-dir` keeps the reports. Both builds need benchmark mode.
 
-[set-data-points]: api/classQAccelPlot_1_1LineCurve.md#function-setdata-18
-[set-data-vectors]: api/classQAccelPlot_1_1LineCurve.md#function-setdata-28
-[set-data-moved]: api/classQAccelPlot_1_1LineCurve.md#function-setdata-48
+[set-data-points]: api/classQAccelPlot_1_1LineCurve.md#function-setdata-19
+[set-data-vectors]: api/classQAccelPlot_1_1LineCurve.md#function-setdata-59
+[set-data-moved]: api/classQAccelPlot_1_1LineCurve.md#function-setdata-79
 [set-data-f-copy]: api/classQAccelPlot_1_1LineCurve.md#function-setdataf-16
 [set-data-f-moved]: api/classQAccelPlot_1_1LineCurve.md#function-setdataf-26
 [append-data]: api/classQAccelPlot_1_1LineCurve.md#function-appenddata-12

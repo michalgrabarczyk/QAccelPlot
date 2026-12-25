@@ -17,11 +17,13 @@
 #include "QAccelPlot/theme/ColorPalette.hpp"
 #include "QAccelPlot/transitions/TransitionRunner.hpp"
 
+#include <QJSValue>
 #include <QPointF>
 #include <QPointer>
 #include <QQmlListProperty>
 #include <QQuickItem>
 
+#include <initializer_list>
 #include <memory>
 #include <optional>
 #include <vector>
@@ -186,8 +188,21 @@ public:
     ///
     /// An \a index out of range logs a warning and changes nothing.
     Q_INVOKABLE void replaceData(int index, qreal x, qreal y);
+    /// \brief Replaces the curve data with a list from QML.
+    ///
+    /// Each data point is <tt>[x, y]</tt>, <tt>{ x, y }</tt>, or <tt>Qt.point(x, y)</tt>. A coordinate is a number
+    /// or a \c Date, read as milliseconds since the Unix epoch. \c null marks a missing data point or coordinate
+    /// and is stored as NaN. An unreadable one is stored as NaN too, and the first one logs a warning. An
+    /// argument that is not a list logs a warning and changes nothing.
+    Q_INVOKABLE void setData(const QJSValue& points);
+    /// \brief Replaces the curve data with separate lists of X and Y coordinates from QML, read like \c setData(points).
+    ///
+    /// If their lengths differ, the shorter one is used.
+    Q_INVOKABLE void setData(const QJSValue& xs, const QJSValue& ys);
     /// \brief Replaces the curve data with \a data (a list of QPointF values).
-    Q_INVOKABLE void setData(const QList<QPointF>& data);
+    void setData(const QList<QPointF>& data);
+    /// \brief Replaces the curve data with \a data, such as <tt>{{x0, y0}, {x1, y1}}</tt>.
+    void setData(std::initializer_list<QPointF> data);
     /// \brief Sets data from separate X and Y vectors. If sizes don't match, the shorter length is used.
     void setData(const std::vector<double>& xs, const std::vector<double>& ys);
     using PlotSeries::postData;

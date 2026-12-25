@@ -223,6 +223,11 @@ add_qaccelplot_test(tst_date_coordinates_qml core tst_date_coordinates_qml.cpp)
 target_link_libraries(tst_date_coordinates_qml PRIVATE QAccelPlot::QAccelPlot)
 qt_import_qml_plugins(tst_date_coordinates_qml)
 
+add_qaccelplot_test(tst_point_lists_qml    core tst_point_lists_qml.cpp)
+# Creates series from QML, so it needs the QML module plugin.
+target_link_libraries(tst_point_lists_qml PRIVATE QAccelPlot::QAccelPlot)
+qt_import_qml_plugins(tst_point_lists_qml)
+
 add_qaccelplot_test(tst_plot_exporter      core tst_plot_exporter.cpp)
 # Renders a QML scene, so it needs the QML module plugin.
 target_link_libraries(tst_plot_exporter PRIVATE QAccelPlot::QAccelPlot)
