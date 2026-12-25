@@ -117,7 +117,6 @@ Window {
     title: "QAccelPlot example"
 
     QAccelPlot.Plot {
-        id: plot
         anchors.fill: parent
         legendVisible: false
 
@@ -136,8 +135,6 @@ Window {
 
         QAccelPlot.LineCurve {
             objectName: "curve"
-            xAxis: plot.xAxis
-            yAxis: plot.yAxis
             color: QAccelPlot.Colors.dark.seriesPrimary
             lineWidth: 2
         }
@@ -145,7 +142,7 @@ Window {
 }
 ```
 
-Every series needs an X and a Y axis. [`viewportMin`][viewport-min] and
+A series uses the plot's `xAxis` and `yAxis` by default. [`viewportMin`][viewport-min] and
 [`viewportMax`][viewport-max] set the visible range. A rescale fits the
 viewport to the data of the attached series.
 

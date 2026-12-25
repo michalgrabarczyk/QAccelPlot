@@ -24,7 +24,9 @@ the commands that run them.
     that readback.
   - Setters keep accepting NaN (not ±Inf), an invalid color, or `null` as a
     reset. `Q_PROPERTY` docs name only `undefined` as the reset; C++ setter
-    docs may name the NaN, invalid-color, or `nullptr` reset.
+    docs may name the NaN, invalid-color, or `nullptr` reset. Exception: `null`
+    assigned to a series' `xAxis` or `yAxis` means no axis, so that a binding to
+    an axis the plot lacks never draws against the wrong one.
 - Inside `namespace QAccelPlot`, write library types unqualified, including in
   `Q_PROPERTY`, `Q_INVOKABLE`, and signal signatures (`Axis*`,
   `InspectionNS::Status`); moc and QML resolve them. Don't name a class

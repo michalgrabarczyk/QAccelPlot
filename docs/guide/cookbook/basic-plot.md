@@ -9,8 +9,9 @@ SPDX-License-Identifier: MIT
 
 # Basic static plot
 
-A `Plot` needs axes and one or more series. Each series names the axes that map
-its data and optionally supplies a `name` for the legend.
+A `Plot` needs axes and one or more series. Each series maps its data with the
+plot's `xAxis` and `yAxis`, or the axes it names, and optionally supplies a
+`name` for the legend.
 
 ```qml
 import QtQuick
