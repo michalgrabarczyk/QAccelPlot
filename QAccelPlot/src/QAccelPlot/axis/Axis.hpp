@@ -116,7 +116,8 @@ class Axis : public QQuickPaintedItem {
     /// (see \c AxisLimits). A viewport range set from code is widened once control returns to the event loop, so that
     /// setting both bounds separately, in either order, gives the same result as \c setViewportRange(). Chains, cycles,
     /// and links to an axis of the same orientation or of another \c PlotView are ignored with a warning. While either
-    /// axis uses a log scale, the lock is suspended with a warning and takes effect again once both are linear.
+    /// axis uses a log scale, the lock is suspended with a warning and takes effect again once both are linear. While
+    /// the plot is hidden, the lock waits and widens no viewport range; it is applied when the plot is shown.
     /// Clearing the property leaves the viewport ranges as they are.
     Q_PROPERTY(Axis* aspectAxis READ aspectAxis WRITE setAspectAxis NOTIFY aspectAxisChanged)
     /// \brief Pixels per data unit on this axis divided by pixels per data unit on \c aspectAxis. Default: 1.

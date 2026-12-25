@@ -1765,6 +1765,9 @@ require it. Contain runs after:
   double-click, or `autoRescale` on either axis;
 - a change of `aspectAxis`, `aspectRatio`, or a bound of `limits`.
 
+Contain waits while the plot is hidden, such as on an inactive tab, and runs
+when the plot is shown.
+
 Because contain only widens outside the limits, narrowing one axis from code can be undone when
 the other axis is the wider one. To zoom from code, set both ranges.
 

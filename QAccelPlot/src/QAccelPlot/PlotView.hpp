@@ -323,6 +323,10 @@ private:
     QList<PlotSeries*> series_;
     // Status of each attached axis' aspect lock, so that a rejected link warns once.
     QHash<const Axis*, Internal::AspectLinkStatus> aspectLinkStatus_;
+    // Visibility at Qt's last notification of the plot, which follows those of its axes. While Qt shows or hides the
+    // plot, isVisible() has already changed but the axes still change one by one, so the axes report their own
+    // visibility only when both are true.
+    bool shown_{isVisible()};
     // True while setViewportRanges() sets the ranges, so that their rangeChanged() does not apply contain again.
     bool settingViewportRanges_{false};
     // True while a check queued by scheduleViewportCheck() waits for the event loop.

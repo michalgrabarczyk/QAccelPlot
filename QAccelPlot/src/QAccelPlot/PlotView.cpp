@@ -763,6 +763,12 @@ void PlotView::itemChange(ItemChange change, const ItemChangeData& value)
         if (removed > 0) {
             emit seriesChanged();
         }
+    } else if (change == ItemVisibleHasChanged) {
+        shown_ = value.boolValue;
+        if (shown_) {
+            // Each axis shown before the plot was notified has updated the layout, but not applied contain.
+            refreshAspectLocks();
+        }
     }
 }
 
@@ -1271,8 +1277,10 @@ void PlotView::setViewportRanges(const QList<Internal::ViewportRequest>& request
     for (const auto& group : groups) {
         lockedAxes += group.axes();
     }
-    // Contain needs the pixel lengths of the plot area; without them, locked axes are limited one by one.
-    const auto containable = plotRect_.width() > kEmptyPlotAreaLength && plotRect_.height() > kEmptyPlotAreaLength;
+    // Contain needs the pixel lengths of the plot area, which a hidden plot lays out without its axes; otherwise, locked
+    // axes are limited one by one.
+    const auto fullyShown = shown_ && isVisible();
+    const auto containable = fullyShown && plotRect_.width() > kEmptyPlotAreaLength && plotRect_.height() > kEmptyPlotAreaLength;
     const auto asRequested = entries;
     limitRequests(entries, containable ? lockedAxes : QList<Axis*>{});
     if (containable) {
