@@ -189,6 +189,9 @@ private slots:
     void limitsStillApply();
     void minSpanWidensAwayFromNewestValue();
     void aspectLockWidensAwayFromNewestValue();
+    void resizingBackWithAnAspectLockRestoresTheSpan();
+    void pausingWithAnAspectLockKeepsTheViewThroughResizes();
+    void wheelWithAnAspectLockScalesTheRequestedSpan();
     void rejectsUnusableSpan();
     void panningThePlotAreaPauses();
     void panningTheAxisPauses();
@@ -367,6 +370,66 @@ void AxisAutoScrollTest::aspectLockWidensAwayFromNewestValue()
     Rig::settle();
 
     COMPARE_VIEWPORT(rig.xAxis, -30.0, 50.0);
+}
+
+void AxisAutoScrollTest::resizingBackWithAnAspectLockRestoresTheSpan()
+{
+    auto rig = Rig{};
+    rig.xAxis->autoScroll()->setSpan(20.0);
+    rig.yAxis->setAspectAxis(rig.xAxis);
+    rig.yAxis->setViewportRange(0.0, 20.0);
+    const auto size = rig.plot.size();
+    const auto area = rig.plot.plotRect();
+
+    for (const auto newest : {50.0, 51.0, 52.0}) {
+        // A plot area half as wide as high.
+        rig.plot.setSize({size.width() - area.width() + area.height() / 2.0, size.height()});
+        rig.showData(0.0, newest);
+        rig.plot.setSize(size);
+        Rig::settle();
+    }
+
+    // The plot area is twice as wide as high, so the 20 units on y need 40 on x.
+    COMPARE_VIEWPORT(rig.xAxis, 12.0, 52.0);
+    COMPARE_VIEWPORT(rig.yAxis, 0.0, 20.0);
+}
+
+void AxisAutoScrollTest::pausingWithAnAspectLockKeepsTheViewThroughResizes()
+{
+    auto rig = Rig{};
+    rig.xAxis->autoScroll()->setSpan(20.0);
+    rig.showData(0.0, 50.0);
+    rig.yAxis->setAspectAxis(rig.xAxis);
+    rig.yAxis->setViewportRange(0.0, 40.0);
+    Rig::settle();
+    COMPARE_VIEWPORT(rig.xAxis, -30.0, 50.0);
+    const auto size = rig.plot.size();
+
+    rig.xAxis->autoScroll()->setPaused(true);
+    rig.plot.setSize(size * 2.0);
+    rig.plot.setSize(size);
+
+    COMPARE_VIEWPORT(rig.xAxis, -30.0, 50.0);
+}
+
+void AxisAutoScrollTest::wheelWithAnAspectLockScalesTheRequestedSpan()
+{
+    auto rig = Rig{};
+    rig.xAxis->autoScroll()->setSpan(20.0);
+    rig.showData(0.0, 50.0);
+    rig.yAxis->setAspectAxis(rig.xAxis);
+    rig.yAxis->setViewportRange(0.0, 40.0);
+    Rig::settle();
+
+    wheel(rig.plot, rig.inPlot(0.5, 0.5), kWheelStep);
+    COMPARE_VIEWPORT(rig.xAxis, -22.0, 50.0);
+    rig.showData(0.0, 60.0);
+    COMPARE_VIEWPORT(rig.xAxis, -12.0, 60.0);
+    rig.yAxis->setViewportRange(0.0, 1.0);
+    Rig::settle();
+
+    // Once y needs less, x shows the configured span scaled by the zoom.
+    COMPARE_VIEWPORT(rig.xAxis, 42.0, 60.0);
 }
 
 void AxisAutoScrollTest::rejectsUnusableSpan()

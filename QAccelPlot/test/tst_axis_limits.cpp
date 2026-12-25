@@ -248,6 +248,11 @@ private slots:
     void lockedGroupResize_fitsInsideTheLimits();
     void lockedGroupRescale_fitsInsideTheLimits();
     void lockedGroupRectangleZoom_fitsInsideTheLimits();
+    void lockedGroupResizedBack_restoresTheView();
+    void lockedGroupZoomedAtItsLimits_isKeptByResizes();
+    void lockedGroupPannedAgainstItsLimits_isKeptByResizes();
+    void lockedGroupZoomedOutAtItsLimits_keepsTheRequest();
+    void lockedGroupWithRelaxedLimits_showsTheRequest();
     void minSpan_isUnsetByDefault();
     void minSpan_setResetAndNotify();
     void minSpan_rejectsNegativeAndInfinity();
@@ -856,6 +861,100 @@ void TestAxisLimits::lockedGroupRectangleZoom_fitsInsideTheLimits()
 
     QCOMPARE_RANGE(rig.xAxis, 0.0, 10.0);
     QCOMPARE_RANGE(rig.yAxis, 0.0, 5.0);
+}
+
+void TestAxisLimits::lockedGroupResizedBack_restoresTheView()
+{
+    auto rig = Rig{};
+    lockRig(rig, {0.0, 10.0}, {0.0, 10.0});
+    setLimits(rig.xAxis, 0.0, 12.0);
+    Rig::settle();
+    // x would need 20 units at 400 x 200 px, so both ranges shrink to what its limits allow.
+    QCOMPARE_RANGE(rig.xAxis, 0.0, 12.0);
+    QCOMPARE_RANGE(rig.yAxis, 2.0, 8.0);
+
+    rig.plot.setSize({240.0, 240.0});
+    QCOMPARE_RANGE(rig.xAxis, 0.0, 10.0);
+    QCOMPARE_RANGE(rig.yAxis, 0.0, 10.0);
+    rig.plot.setSize({440.0, 240.0});
+
+    QCOMPARE_RANGE(rig.xAxis, 0.0, 12.0);
+    QCOMPARE_RANGE(rig.yAxis, 2.0, 8.0);
+}
+
+void TestAxisLimits::lockedGroupZoomedAtItsLimits_isKeptByResizes()
+{
+    auto rig = Rig{};
+    lockRig(rig, {0.0, 10.0}, {0.0, 10.0});
+    setLimits(rig.xAxis, 0.0, 12.0);
+    Rig::settle();
+
+    // From 12 x 6 units, which show less of y than the 10 units requested.
+    wheel(rig.plot, rig.plot.plotRect().center(), kWheelStep);
+    QCOMPARE_RANGE(rig.xAxis, 0.6, 11.4);
+    QCOMPARE_RANGE(rig.yAxis, 2.3, 7.7);
+    rig.plot.setSize({240.0, 240.0});
+    rig.plot.setSize({440.0, 240.0});
+
+    QCOMPARE_RANGE(rig.xAxis, 0.6, 11.4);
+    QCOMPARE_RANGE(rig.yAxis, 2.3, 7.7);
+}
+
+void TestAxisLimits::lockedGroupPannedAgainstItsLimits_isKeptByResizes()
+{
+    auto rig = Rig{};
+    lockRig(rig, {4.0, 10.0}, {0.0, 10.0});
+    setLimits(rig.xAxis, 0.0, 30.0);
+    Rig::settle();
+    // 20 units around 7 would start at -3.
+    QCOMPARE_RANGE(rig.xAxis, 0.0, 20.0);
+    const auto from = rig.plot.plotRect().center();
+
+    // 100 px are 5 units, of which x can't move any; then x moves up by 2 units.
+    drag(rig.plot, from, {from + QPointF{100.0, 0.0}});
+    QCOMPARE_RANGE(rig.xAxis, 0.0, 20.0);
+    drag(rig.plot, from, {from - QPointF{40.0, 0.0}});
+    QCOMPARE_RANGE(rig.xAxis, 2.0, 22.0);
+    rig.plot.setSize({240.0, 240.0});
+    rig.plot.setSize({440.0, 240.0});
+
+    QCOMPARE_RANGE(rig.xAxis, 2.0, 22.0);
+    QCOMPARE_RANGE(rig.yAxis, 0.0, 10.0);
+}
+
+void TestAxisLimits::lockedGroupZoomedOutAtItsLimits_keepsTheRequest()
+{
+    auto rig = Rig{};
+    lockRig(rig, {0.0, 10.0}, {0.0, 10.0});
+    setLimits(rig.xAxis, 0.0, 12.0);
+    Rig::settle();
+    QCOMPARE_RANGE(rig.yAxis, 2.0, 8.0);
+    const auto area = rig.plot.plotRect();
+
+    // x already spans its limits, so the view stays.
+    for (auto i = 1; i < 20; ++i) {
+        wheel(rig.plot, area.topLeft() + QPointF{area.width() * i / 23.0, area.height() * i / 21.0}, -kWheelStep);
+    }
+    QCOMPARE_RANGE(rig.yAxis, 2.0, 8.0);
+    // A plot area of 240 x 200 pixels, where the 10 units that y requests need all of x's limits.
+    rig.plot.setSize({280.0, 240.0});
+
+    QCOMPARE_RANGE(rig.xAxis, 0.0, 12.0);
+    QCOMPARE_RANGE(rig.yAxis, 0.0, 10.0);
+}
+
+void TestAxisLimits::lockedGroupWithRelaxedLimits_showsTheRequest()
+{
+    auto rig = Rig{};
+    lockRig(rig, {0.0, 10.0}, {0.0, 10.0});
+    setLimits(rig.xAxis, 0.0, 12.0);
+    Rig::settle();
+
+    rig.xAxis->limits()->setUpperBound(30.0);
+    Rig::settle();
+
+    QCOMPARE_RANGE(rig.xAxis, 0.0, 20.0);
+    QCOMPARE_RANGE(rig.yAxis, 0.0, 10.0);
 }
 
 void TestAxisLimits::minSpan_isUnsetByDefault()

@@ -1746,10 +1746,11 @@ QAccelPlot.Plot {
 
 ## How the plot keeps the ratio
 
-The plot keeps the ratio by widening, never shrinking (*contain*): whenever
-the plot area's shape and the viewport ranges stop matching, it widens
-whichever range is too short around its center. Everything requested stays
-visible, and the plot area keeps filling the item. The exception is
+The plot remembers the viewport range last requested for each axis and keeps
+the ratio by widening whichever request is too short around its center
+(*contain*). Everything requested stays visible, and the plot area keeps
+filling the item. The same requests at the same size give the same view, so a
+plot resized back looks as before. The exception to widening is
 [axis limits](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/axis-limits/#with-the-aspect-ratio-lock): with limits, the
 locked group fits inside them, and its ranges shrink only where the limits
 require it. Contain runs after:
@@ -1768,8 +1769,8 @@ require it. Contain runs after:
 Contain waits while the plot is hidden, such as on an inactive tab, and runs
 when the plot is shown.
 
-Because contain only widens outside the limits, narrowing one axis from code can be undone when
-the other axis is the wider one. To zoom from code, set both ranges.
+Narrowing one axis from code has no visible effect while the request of the
+other axis is the wider one. To zoom from code, set both ranges.
 
 ## Gestures
 
@@ -1778,6 +1779,8 @@ the other axis is the wider one. To zoom from code, set both ranges.
 - Wheel zoom in the plot area zooms every axis around the cursor. A locked
   group zooms by the `zoomScaleFactor` of the axis it is locked to.
 - Panning, in the plot area or on an axis, moves each axis on its own.
+- Wheel zoom and panning scale and move the requested ranges with the view, so
+  they stay in effect when the plot is resized.
 - With [`Axis.interactions`](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/multiple-axes/#limit-interactions-per-axis), a
   locked group zooms only when every axis in it allows `Interaction.Zoom`. A
   double-click rescales only the axes that allow `Interaction.Rescale`, and

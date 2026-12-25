@@ -149,6 +149,16 @@ std::optional<RectangleAxisRange> rectangleAxisRange(Axis* axis, const QRectF& s
     return RectangleAxisRange{axis, Range{min, max}};
 }
 
+/// Returns the axes of all \a groups.
+QList<Axis*> lockedAxes(const QList<Internal::AspectLockGroup>& groups)
+{
+    auto axes = QList<Axis*>{};
+    for (const auto& group : groups) {
+        axes += group.axes();
+    }
+    return axes;
+}
+
 /// Returns whether every axis of \a group allows Zoom, so that the group zooms as one unit.
 bool groupAllowsZoom(const Internal::AspectLockGroup& group)
 {
@@ -310,7 +320,7 @@ bool PlotView::zoomToRect(const QRectF& rect)
             requests.append(Internal::ViewportRequest{axisRange.axis, axisRange.range});
         }
     }
-    setViewportRanges(requests);
+    setViewportRanges(requests, Internal::ViewportChange::Request);
     return true;
 }
 
@@ -634,7 +644,7 @@ void PlotView::mouseMoveEvent(QMouseEvent* event)
                 axis->pauseAutoScroll();
             }
         }
-        setViewportRanges(requests);
+        setViewportRanges(requests, Internal::ViewportChange::Gesture);
         event->accept();
     } else {
         QQuickItem::mouseMoveEvent(event);
@@ -874,8 +884,7 @@ void PlotView::clearExtraAxes(QQmlListProperty<Axis>* list)
 
     plot->cancelRectangleSelection();
     for (const auto axis : plot->extraAxes_) {
-        plot->disconnectAxisSignals(axis);
-        axis->setParentItem(nullptr);
+        plot->disconnectAxis(axis);
     }
     plot->extraAxes_.clear();
     plot->layoutAxes();
@@ -932,7 +941,7 @@ bool PlotView::tryZoomAxisAtPosition(Axis* axis, const QPointF& pos, const qreal
 
 void PlotView::applyWheelZoom(const QList<Internal::ViewportRequest>& requests, const qreal wheelSteps)
 {
-    setViewportRanges(requests);
+    setViewportRanges(requests, Internal::ViewportChange::Gesture);
     // A sideways wheel event has no steps and keeps the span.
     if (wheelSteps == 0.0) {
         return;
@@ -1050,6 +1059,7 @@ void PlotView::connectAxis(Axis* axis, Axis::Side side)
 void PlotView::disconnectAxis(Axis* axis)
 {
     disconnectAxisSignals(axis);
+    axis->requestVisibleRange();
     axis->setParentItem(nullptr);
 }
 
@@ -1259,49 +1269,92 @@ void PlotView::refreshAspectLocks()
         connect(target, &QQuickItem::parentChanged, this, &PlotView::refreshAspectLocks, Qt::UniqueConnection);
     }
     pendingAspectAxes_ = pendingAspectAxes;
-    setViewportRanges({});
+    const auto locked = lockedAxes(Internal::aspectLockGroups(attached));
+    for (auto* axis : attached) {
+        if (!locked.contains(axis)) {
+            // A lock that takes effect later starts from what is visible then.
+            axis->requestVisibleRange();
+        }
+    }
+    setViewportRanges({}, Internal::ViewportChange::Refresh);
 }
 
-void PlotView::setViewportRanges(const QList<Internal::ViewportRequest>& requests)
+bool PlotView::canContain() const
 {
+    return shown_ && isVisible() && plotRect_.width() > kEmptyPlotAreaLength && plotRect_.height() > kEmptyPlotAreaLength;
+}
+
+void PlotView::setViewportRanges(const QList<Internal::ViewportRequest>& requests, const Internal::ViewportChange change)
+{
+    using Internal::ViewportChange;
     auto entries = requests;
     const auto groups = Internal::aspectLockGroups(attachedAxes());
-    for (const auto& group : groups) {
-        for (auto* axis : group.axes()) {
-            if (std::none_of(entries.cbegin(), entries.cend(), [axis](const Internal::ViewportRequest& e) { return e.axis == axis; })) {
-                entries.append(axis->currentViewportRequest());
-            }
-        }
-    }
-    auto lockedAxes = QList<Axis*>{};
-    for (const auto& group : groups) {
-        lockedAxes += group.axes();
-    }
-    // Contain needs the pixel lengths of the plot area, which a hidden plot lays out without its axes; otherwise, locked
-    // axes are limited one by one.
-    const auto fullyShown = shown_ && isVisible();
-    const auto containable = fullyShown && plotRect_.width() > kEmptyPlotAreaLength && plotRect_.height() > kEmptyPlotAreaLength;
-    const auto asRequested = entries;
-    limitRequests(entries, containable ? lockedAxes : QList<Axis*>{});
+    const auto locked = lockedAxes(groups);
+    // While contain waits, locked axes are limited one by one.
+    const auto containable = canContain();
     if (containable) {
-        for (const auto& group : groups) {
-            auto members = QList<Internal::LockedRange>{};
-            for (auto* member : group.members) {
-                members.append(lockedRange(entries, member, plotLength(member), member->aspectRatio()));
-            }
-            auto& anchorRange = requestFor(entries, group.anchor).range;
-            anchorRange = Internal::containLockedRanges(lockedRange(entries, group.anchor, plotLength(group.anchor), 1.0), members);
-            for (auto i = qsizetype{0}; i < members.size(); ++i) {
-                requestFor(entries, group.members.at(i)).range = members.at(i).range;
+        for (auto* axis : locked) {
+            const auto entry = std::find_if(entries.begin(), entries.end(), [axis](const Internal::ViewportRequest& e) { return e.axis == axis; });
+            if (entry == entries.end()) {
+                entries.append(change == ViewportChange::Gesture ? axis->currentViewportRequest() : axis->lastViewportRequest());
+            } else if (change == ViewportChange::Refresh) {
+                *entry = axis->lastViewportRequest();
             }
         }
+    }
+    const auto asRequested = entries;
+    limitRequests(entries, containable ? locked : QList<Axis*>{});
+    if (containable) {
+        containGroups(entries, groups);
     }
     dropRoundingCreep(entries, asRequested);
+    // Before the first rangeChanged() handler runs, which may set other ranges.
+    const auto remembered = rememberedRequests(entries, asRequested, change);
     const auto guard = QScopedValueRollback{settingViewportRanges_, true};
-    for (const auto& entry : std::as_const(entries)) {
+    for (auto i = qsizetype{0}; i < entries.size(); ++i) {
+        const auto& entry = entries.at(i);
         // A rangeChanged() handler may have destroyed an axis set later.
-        if (entry.axis) {
+        if (!entry.axis) {
+            continue;
+        }
+        if (locked.contains(entry.axis)) {
+            entry.axis->showViewportRange(entry.range, remembered.at(i));
+        } else {
             entry.axis->setViewportRange(entry.range.min, entry.range.max);
+        }
+    }
+}
+
+QList<Internal::ViewportRequest> PlotView::rememberedRequests(
+    const QList<Internal::ViewportRequest>& entries, const QList<Internal::ViewportRequest>& asRequested, const Internal::ViewportChange change)
+{
+    if (change == Internal::ViewportChange::Request) {
+        return asRequested;
+    }
+    auto remembered = QList<Internal::ViewportRequest>{};
+    for (const auto& entry : entries) {
+        if (!entry.axis) {
+            remembered.append(entry);
+            continue;
+        }
+        const auto last = entry.axis->lastViewportRequest();
+        const auto visible = Range{entry.axis->viewportMin(), entry.axis->viewportMax()};
+        remembered.append(change == Internal::ViewportChange::Gesture ? Internal::movedRequest(last, visible, entry.range) : last);
+    }
+    return remembered;
+}
+
+void PlotView::containGroups(QList<Internal::ViewportRequest>& entries, const QList<Internal::AspectLockGroup>& groups) const
+{
+    for (const auto& group : groups) {
+        auto members = QList<Internal::LockedRange>{};
+        for (auto* member : group.members) {
+            members.append(lockedRange(entries, member, plotLength(member), member->aspectRatio()));
+        }
+        auto& anchorRange = requestFor(entries, group.anchor).range;
+        anchorRange = Internal::containLockedRanges(lockedRange(entries, group.anchor, plotLength(group.anchor), 1.0), members);
+        for (auto i = qsizetype{0}; i < members.size(); ++i) {
+            requestFor(entries, group.members.at(i)).range = members.at(i).range;
         }
     }
 }
@@ -1315,7 +1368,7 @@ void PlotView::rescaleAxes(const QList<Axis*>& axes)
             requests.append(Internal::ViewportRequest{axis, Internal::dataFitRange({axis->dataMin(), axis->dataMax()}, axis->logScale())});
         }
     }
-    setViewportRanges(requests);
+    setViewportRanges(requests, Internal::ViewportChange::Request);
 }
 
 void PlotView::resetAxesByDoubleClick(const QList<Axis*>& axes)
@@ -1329,7 +1382,7 @@ void PlotView::resetAxesByDoubleClick(const QList<Axis*>& axes)
             requests.append(axis->doubleClickRequest());
         }
     }
-    setViewportRanges(requests);
+    setViewportRanges(requests, Internal::ViewportChange::Request);
     for (const auto& axis : std::as_const(reset)) {
         // A rangeChanged() or pausedChanged() handler may have destroyed an axis.
         if (axis) {
@@ -1350,7 +1403,7 @@ void PlotView::scheduleViewportCheck()
         for (auto* axis : attachedAxes()) {
             current.append(axis->currentViewportRequest());
         }
-        setViewportRanges(current);
+        setViewportRanges(current, Internal::ViewportChange::Refresh);
     });
 }
 

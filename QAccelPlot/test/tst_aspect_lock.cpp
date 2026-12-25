@@ -195,6 +195,12 @@ void toggleLogScale(QAccelPlot::Axis* axis, const bool keyL)
 #define QCOMPARE_NEAR(actual, expected)                                                                                                                        \
     QVERIFY2(fuzzyEqual((actual), (expected)), qPrintable(QStringLiteral("actual %1, expected %2").arg(actual, 0, 'g', 17).arg(expected, 0, 'g', 17)))
 
+#define COMPARE_VIEWPORT(axis, expectedMin, expectedMax)                                                                                                       \
+    do {                                                                                                                                                       \
+        QCOMPARE_NEAR((axis)->viewportMin(), (expectedMin));                                                                                                   \
+        QCOMPARE_NEAR((axis)->viewportMax(), (expectedMax));                                                                                                   \
+    } while (false)
+
 class TestAspectLock : public QObject {
     Q_OBJECT
 
@@ -259,6 +265,26 @@ private slots:
     void resizeWhileHidden_isContainedOnShow();
     void hidingAnAxis_keepsRatioOnTheLargerPlotArea_data();
     void hidingAnAxis_keepsRatioOnTheLargerPlotArea();
+    void resizingBack_restoresTheView_data();
+    void resizingBack_restoresTheView();
+    void changingTheRatioBack_restoresTheView();
+    void togglingAnAxisBack_restoresTheView();
+    void panBetweenResizes_movesTheRestoredView();
+    void wheelZoomBetweenResizes_scalesTheRestoredView();
+    void wheelZoomOfAWidenedView_isKeptByResizes();
+    void rectangleZoom_isTheRequestOfLaterResizes();
+    void autoRescaleBetweenResizes_restoresTheView();
+    void narrowerDataAfterASpike_restoresTheOtherAxis();
+    void oneBoundFromCode_keepsTheOtherRequestedBound();
+    void oneBoundFromCode_keepsTheDirection_data();
+    void oneBoundFromCode_keepsTheDirection();
+    void linkedPlots_restoreTheirViews();
+    void viewportRangesSetWhileHidden_areWidenedForTheFinalSize();
+    void lockingAgain_startsFromTheVisibleRanges();
+    void rangeCorrectedForLogScale_isKeptByResizes();
+    void wheelZoomFarFromZero_widensAroundTheCenter();
+    void attachingAnAxisAgain_startsFromTheVisibleRange();
+    void rangeWrittenByAHandlerDuringAResize_isNotShownLater();
 };
 
 void TestAspectLock::defaults_noLock()
@@ -440,8 +466,11 @@ void TestAspectLock::narrowingOneAxisFromCode_isWidenedBack()
     rig.yAxis->setViewportMin(5.0);
     QCoreApplication::processEvents();
 
-    QCOMPARE_NEAR(rig.yAxis->viewportMin(), 2.5);
-    QCOMPARE_NEAR(rig.yAxis->viewportMax(), 12.5);
+    // Now y needs only 5 units, so x returns to its own request, which y covers exactly.
+    QCOMPARE_NEAR(rig.xAxis->viewportMin(), 0.0);
+    QCOMPARE_NEAR(rig.xAxis->viewportMax(), 10.0);
+    QCOMPARE_NEAR(rig.yAxis->viewportMin(), 5.0);
+    QCOMPARE_NEAR(rig.yAxis->viewportMax(), 10.0);
 }
 
 void TestAspectLock::separateMinAndMax_sameResultInEitherOrder_data()
@@ -1441,6 +1470,386 @@ void TestAspectLock::hidingAnAxis_keepsRatioOnTheLargerPlotArea()
     QCOMPARE_NEAR(rig.xAxis->viewportMax(), 38.0);
     QCOMPARE_NEAR(rig.yAxis->viewportMin(), 0.0);
     QCOMPARE_NEAR(rig.yAxis->viewportMax(), 16.0);
+}
+
+void TestAspectLock::resizingBack_restoresTheView_data()
+{
+    QTest::addColumn<QSizeF>("size");
+    QTest::addColumn<bool>("reversed");
+    QTest::newRow("narrower") << QSizeF{200.0, 200.0} << false;
+    QTest::newRow("collapsed") << QSizeF{20.0, 200.0} << false;
+    QTest::newRow("empty") << QSizeF{0.0, 200.0} << false;
+    QTest::newRow("taller") << QSizeF{400.0, 600.0} << false;
+    QTest::newRow("narrower, reversed x axis") << QSizeF{200.0, 200.0} << true;
+}
+
+void TestAspectLock::resizingBack_restoresTheView()
+{
+    QFETCH(const QSizeF, size);
+    QFETCH(const bool, reversed);
+    auto rig = LockRig{};
+    rig.xAxis->setViewportRange(reversed ? 10.0 : 0.0, reversed ? 0.0 : 10.0);
+    rig.yAxis->setViewportRange(0.0, 10.0);
+    rig.yAxis->setAspectAxis(rig.xAxis);
+
+    for (auto i = 0; i < 4; ++i) {
+        rig.plot.setSize(size);
+        QCoreApplication::processEvents();
+        rig.plot.setSize({400.0, 200.0});
+        QCoreApplication::processEvents();
+    }
+
+    COMPARE_VIEWPORT(rig.xAxis, reversed ? 15.0 : -5.0, reversed ? -5.0 : 15.0);
+    COMPARE_VIEWPORT(rig.yAxis, 0.0, 10.0);
+
+    // A square plot area needs no widening.
+    rig.plot.setSize({200.0, 200.0});
+
+    COMPARE_VIEWPORT(rig.xAxis, reversed ? 10.0 : 0.0, reversed ? 0.0 : 10.0);
+    COMPARE_VIEWPORT(rig.yAxis, 0.0, 10.0);
+}
+
+void TestAspectLock::changingTheRatioBack_restoresTheView()
+{
+    auto rig = LockRig{};
+    rig.xAxis->setViewportRange(0.0, 10.0);
+    rig.yAxis->setViewportRange(0.0, 10.0);
+    rig.yAxis->setAspectAxis(rig.xAxis);
+
+    for (const auto ratio : {3.0, 0.25, 1.0}) {
+        rig.yAxis->setAspectRatio(ratio);
+        QCOMPARE_NEAR(lockRatio(rig.plot, rig.yAxis, rig.xAxis), ratio);
+    }
+
+    COMPARE_VIEWPORT(rig.xAxis, -5.0, 15.0);
+    COMPARE_VIEWPORT(rig.yAxis, 0.0, 10.0);
+}
+
+void TestAspectLock::togglingAnAxisBack_restoresTheView()
+{
+    auto rig = WheelRig{};
+    rig.xAxis->setViewportRange(0.0, 10.0);
+    rig.yAxis->setViewportRange(0.0, 10.0);
+    QCoreApplication::processEvents();
+    QCOMPARE(rig.plot.plotRect().size(), QSizeF(360.0, 160.0));
+
+    for (auto i = 0; i < 3; ++i) {
+        for (auto* axis : {rig.xAxis, rig.yAxis}) {
+            axis->setVisible(false);
+            axis->setVisible(true);
+        }
+    }
+
+    COMPARE_VIEWPORT(rig.xAxis, -6.25, 16.25);
+    COMPARE_VIEWPORT(rig.yAxis, 0.0, 10.0);
+}
+
+void TestAspectLock::panBetweenResizes_movesTheRestoredView()
+{
+    auto rig = LockRig{};
+    rig.xAxis->setViewportRange(0.0, 10.0);
+    rig.yAxis->setViewportRange(0.0, 10.0);
+    rig.yAxis->setAspectAxis(rig.xAxis);
+
+    // Each drag moves x down by 1 unit while the plot area is 200 x 200 pixels.
+    for (const auto xMin : {-1.0, -2.0, -3.0}) {
+        rig.plot.setSize({200.0, 200.0});
+        drag(rig.plot, {100.0, 100.0}, {120.0, 100.0});
+        COMPARE_VIEWPORT(rig.xAxis, xMin, xMin + 10.0);
+
+        rig.plot.setSize({400.0, 200.0});
+
+        COMPARE_VIEWPORT(rig.xAxis, xMin - 5.0, xMin + 15.0);
+        COMPARE_VIEWPORT(rig.yAxis, 0.0, 10.0);
+    }
+}
+
+void TestAspectLock::wheelZoomBetweenResizes_scalesTheRestoredView()
+{
+    auto rig = LockRig{};
+    rig.xAxis->setViewportRange(0.0, 10.0);
+    rig.yAxis->setViewportRange(0.0, 10.0);
+    rig.yAxis->setAspectAxis(rig.xAxis);
+    // y now covers 20 units, of which it requested the middle 10.
+    rig.plot.setSize({100.0, 200.0});
+    COMPARE_VIEWPORT(rig.yAxis, -5.0, 15.0);
+
+    wheel(rig.plot, {25.0, 100.0}, kWheelStep);
+
+    // The data point (2.5, 5) under the cursor stays put.
+    COMPARE_VIEWPORT(rig.xAxis, 0.25, 9.25);
+    COMPARE_VIEWPORT(rig.yAxis, -4.0, 14.0);
+
+    rig.plot.setSize({200.0, 200.0});
+
+    COMPARE_VIEWPORT(rig.xAxis, 0.25, 9.25);
+    COMPARE_VIEWPORT(rig.yAxis, 0.5, 9.5);
+}
+
+void TestAspectLock::wheelZoomOfAWidenedView_isKeptByResizes()
+{
+    auto rig = LockRig{};
+    rig.xAxis->setViewportRange(0.0, 10.0);
+    rig.yAxis->setViewportRange(0.0, 10.0);
+    rig.yAxis->setAspectAxis(rig.xAxis);
+
+    wheel(rig.plot, {100.0, 100.0}, kWheelStep);
+    COMPARE_VIEWPORT(rig.xAxis, -4.5, 13.5);
+    COMPARE_VIEWPORT(rig.yAxis, 0.5, 9.5);
+    rig.plot.setSize({200.0, 200.0});
+    rig.plot.setSize({400.0, 200.0});
+
+    COMPARE_VIEWPORT(rig.xAxis, -4.5, 13.5);
+    COMPARE_VIEWPORT(rig.yAxis, 0.5, 9.5);
+}
+
+void TestAspectLock::rectangleZoom_isTheRequestOfLaterResizes()
+{
+    auto rig = LockRig{};
+    rig.xAxis->setViewportRange(0.0, 20.0);
+    rig.yAxis->setViewportRange(0.0, 10.0);
+    rig.yAxis->setAspectAxis(rig.xAxis);
+
+    // The top-left 100 x 100 px square selects x 0..5 and y 5..10.
+    QVERIFY(rig.plot.zoomToRect(QRectF{0.0, 0.0, 100.0, 100.0}));
+    COMPARE_VIEWPORT(rig.xAxis, -2.5, 7.5);
+    rig.plot.setSize({200.0, 200.0});
+
+    COMPARE_VIEWPORT(rig.xAxis, 0.0, 5.0);
+    COMPARE_VIEWPORT(rig.yAxis, 5.0, 10.0);
+}
+
+void TestAspectLock::autoRescaleBetweenResizes_restoresTheView()
+{
+    auto rig = LockRig{};
+    rig.xAxis->setViewportRange(0.0, 10.0);
+    rig.yAxis->setViewportRange(0.0, 10.0);
+    rig.yAxis->setAspectAxis(rig.xAxis);
+    rig.xAxis->setAutoRescale(true);
+
+    for (const auto newest : {11.0, 12.0, 13.0}) {
+        rig.plot.setSize({100.0, 200.0});
+        rig.xAxis->setDataRange(0.0, newest);
+        rig.plot.setSize({400.0, 200.0});
+    }
+
+    // x fits its data in 0..13 and widens to twice the 10 units that y requests.
+    COMPARE_VIEWPORT(rig.xAxis, -3.5, 16.5);
+    COMPARE_VIEWPORT(rig.yAxis, 0.0, 10.0);
+}
+
+void TestAspectLock::narrowerDataAfterASpike_restoresTheOtherAxis()
+{
+    auto rig = LockRig{};
+    rig.xAxis->setViewportRange(0.0, 20.0);
+    rig.yAxis->setViewportRange(0.0, 10.0);
+    rig.yAxis->setAspectAxis(rig.xAxis);
+    rig.yAxis->setAutoRescale(true);
+
+    rig.yAxis->setDataRange(0.0, 40.0);
+    COMPARE_VIEWPORT(rig.xAxis, -30.0, 50.0);
+    rig.yAxis->setDataRange(0.0, 10.0);
+
+    COMPARE_VIEWPORT(rig.xAxis, 0.0, 20.0);
+    COMPARE_VIEWPORT(rig.yAxis, 0.0, 10.0);
+}
+
+void TestAspectLock::oneBoundFromCode_keepsTheOtherRequestedBound()
+{
+    auto rig = LockRig{};
+    rig.xAxis->setViewportRange(0.0, 10.0);
+    rig.yAxis->setViewportRange(0.0, 10.0);
+    rig.yAxis->setAspectAxis(rig.xAxis);
+    COMPARE_VIEWPORT(rig.xAxis, -5.0, 15.0);
+
+    // Like viewportMin: 0 with viewportMax bound to the newest value.
+    for (const auto newest : {12.0, 14.0, 16.0}) {
+        rig.xAxis->setViewportMax(newest);
+        QCoreApplication::processEvents();
+    }
+
+    // The request is 0..16, widened around its center 8.
+    COMPARE_VIEWPORT(rig.xAxis, -2.0, 18.0);
+    COMPARE_VIEWPORT(rig.yAxis, 0.0, 10.0);
+}
+
+void TestAspectLock::oneBoundFromCode_keepsTheDirection_data()
+{
+    QTest::addColumn<bool>("maxBound");
+    QTest::addColumn<bool>("reversed");
+    QTest::newRow("max") << true << false;
+    QTest::newRow("min") << false << false;
+    QTest::newRow("max, reversed") << true << true;
+    QTest::newRow("min, reversed") << false << true;
+}
+
+void TestAspectLock::oneBoundFromCode_keepsTheDirection()
+{
+    QFETCH(const bool, maxBound);
+    QFETCH(const bool, reversed);
+    auto rig = LockRig{};
+    rig.xAxis->setViewportRange(reversed ? 10.0 : 0.0, reversed ? 0.0 : 10.0);
+    rig.yAxis->setViewportRange(0.0, 10.0);
+    rig.yAxis->setAspectAxis(rig.xAxis);
+
+    // x shows 5 units past each requested bound; the new bound lies there, 2 units from the visible one.
+    if (maxBound) {
+        rig.xAxis->setViewportMax(rig.xAxis->viewportMin() + (reversed ? -2.0 : 2.0));
+    } else {
+        rig.xAxis->setViewportMin(rig.xAxis->viewportMax() + (reversed ? 2.0 : -2.0));
+    }
+    const auto requestedCenter = center(rig.xAxis);
+    QCoreApplication::processEvents();
+
+    QCOMPARE(rig.xAxis->viewportMin() > rig.xAxis->viewportMax(), reversed);
+    QCOMPARE_NEAR(center(rig.xAxis), requestedCenter);
+    QCOMPARE_NEAR(span(rig.xAxis), 20.0);
+}
+
+void TestAspectLock::linkedPlots_restoreTheirViews()
+{
+    auto first = LockRig{};
+    auto second = LockRig{};
+    for (auto* rig : {&first, &second}) {
+        rig->xAxis->setViewportRange(0.0, 10.0);
+        rig->yAxis->setViewportRange(0.0, 10.0);
+        rig->yAxis->setAspectAxis(rig->xAxis);
+        QCoreApplication::processEvents();
+    }
+    const auto follow = [](const QAccelPlot::Axis* source, QAccelPlot::Axis* target) {
+        connect(
+            source, &QAccelPlot::Axis::rangeChanged, target, [source, target]() { target->setViewportRange(source->viewportMin(), source->viewportMax()); });
+    };
+    follow(first.xAxis, second.xAxis);
+    follow(second.xAxis, first.xAxis);
+
+    for (auto i = 0; i < 3; ++i) {
+        for (const auto& size : {QSizeF{200.0, 200.0}, QSizeF{400.0, 200.0}}) {
+            first.plot.setSize(size);
+            second.plot.setSize(size);
+            QCoreApplication::processEvents();
+        }
+    }
+
+    for (const auto* rig : {&first, &second}) {
+        COMPARE_VIEWPORT(rig->xAxis, -5.0, 15.0);
+        COMPARE_VIEWPORT(rig->yAxis, 0.0, 10.0);
+    }
+}
+
+void TestAspectLock::viewportRangesSetWhileHidden_areWidenedForTheFinalSize()
+{
+    auto rig = PageRig{};
+    QCoreApplication::processEvents();
+    rig.page.setVisible(false);
+    rig.xAxis->setViewportRange(0.0, 10.0);
+    rig.yAxis->setViewportRange(0.0, 10.0);
+    QCoreApplication::processEvents();
+
+    // A StackLayout gives a page its size only after showing it: here a plot area of 160 x 160 pixels.
+    rig.page.setVisible(true);
+    rig.plot.setSize({200.0, 200.0});
+
+    COMPARE_VIEWPORT(rig.xAxis, 0.0, 10.0);
+    COMPARE_VIEWPORT(rig.yAxis, 0.0, 10.0);
+}
+
+void TestAspectLock::lockingAgain_startsFromTheVisibleRanges()
+{
+    auto rig = LockRig{};
+    rig.xAxis->setViewportRange(0.0, 10.0);
+    rig.yAxis->setViewportRange(0.0, 10.0);
+    rig.yAxis->setAspectAxis(rig.xAxis);
+    COMPARE_VIEWPORT(rig.xAxis, -5.0, 15.0);
+
+    rig.yAxis->setAspectAxis(nullptr);
+    rig.plot.setSize({200.0, 200.0});
+    rig.yAxis->setAspectAxis(rig.xAxis);
+
+    COMPARE_VIEWPORT(rig.xAxis, -5.0, 15.0);
+    COMPARE_VIEWPORT(rig.yAxis, -5.0, 15.0);
+}
+
+void TestAspectLock::rangeCorrectedForLogScale_isKeptByResizes()
+{
+    auto rig = LockRig{};
+    rig.xAxis->setViewportRange(1.0, 21.0);
+    rig.yAxis->setViewportRange(-5.0, 5.0);
+    rig.yAxis->setAspectAxis(rig.xAxis);
+    rig.yAxis->setLogScale(true);
+    QCoreApplication::processEvents();
+    QVERIFY(rig.yAxis->viewportMin() > 0.0);
+    const auto correctedCenter = center(rig.yAxis);
+
+    rig.plot.setSize({200.0, 200.0});
+    rig.yAxis->setLogScale(false);
+    rig.plot.setSize({400.0, 200.0});
+    rig.plot.setSize({200.0, 100.0});
+    QCoreApplication::processEvents();
+
+    // x requests 20 units, so y widens to 10 around the center of its corrected range.
+    QCOMPARE_NEAR(center(rig.yAxis), correctedCenter);
+    QCOMPARE_NEAR(span(rig.yAxis), 10.0);
+    COMPARE_VIEWPORT(rig.xAxis, 1.0, 21.0);
+}
+
+void TestAspectLock::wheelZoomFarFromZero_widensAroundTheCenter()
+{
+    // Coordinates in meters, as of a map projection: rounding is large next to the span.
+    auto rig = LockRig{};
+    rig.xAxis->setViewportRange(500000.0, 500020.0);
+    rig.yAxis->setViewportRange(5000000.0, 5000010.0);
+    rig.yAxis->setAspectAxis(rig.xAxis);
+
+    for (auto i = 1; i <= 20; ++i) {
+        // Not round, so that both the zoom and contain round.
+        wheel(rig.plot, {400.0 * std::fmod(0.618 * i, 1.0), 200.0 * std::fmod(0.377 * i, 1.0)}, kWheelStep);
+        const auto yCenter = center(rig.yAxis);
+        const auto ySpan = span(rig.yAxis);
+
+        rig.plot.setSize({200.0, 200.0});
+        QVERIFY(std::abs(center(rig.yAxis) - yCenter) < 1e-3 * ySpan);
+        QVERIFY(std::abs(span(rig.yAxis) - 2.0 * ySpan) < 1e-3 * ySpan);
+
+        rig.plot.setSize({300.0, 200.0});
+        rig.plot.setSize({400.0, 200.0});
+    }
+}
+
+void TestAspectLock::attachingAnAxisAgain_startsFromTheVisibleRange()
+{
+    auto rig = LockRig{};
+    rig.xAxis->setViewportRange(0.0, 10.0);
+    rig.yAxis->setViewportRange(0.0, 10.0);
+    rig.yAxis->setAspectAxis(rig.xAxis);
+    COMPARE_VIEWPORT(rig.xAxis, -5.0, 15.0);
+
+    rig.plot.setXAxis(nullptr);
+    rig.xAxis->setViewportMax(13.0);
+    rig.plot.setXAxis(rig.xAxis);
+    QCoreApplication::processEvents();
+
+    // x showed -5..13 while detached and widens to 20 units around its center 4.
+    COMPARE_VIEWPORT(rig.xAxis, -6.0, 14.0);
+}
+
+void TestAspectLock::rangeWrittenByAHandlerDuringAResize_isNotShownLater()
+{
+    auto rig = LockRig{};
+    rig.xAxis->setViewportRange(0.0, 10.0);
+    rig.yAxis->setViewportRange(0.0, 10.0);
+    rig.yAxis->setAspectAxis(rig.xAxis);
+    QCoreApplication::processEvents();
+    // The resize sets both ranges at once: y first, then x.
+    const auto connection = connect(rig.yAxis, &QAccelPlot::Axis::rangeChanged, rig.xAxis, [&rig]() { rig.xAxis->setViewportRange(100.0, 200.0); });
+
+    rig.plot.setSize({200.0, 400.0});
+    COMPARE_VIEWPORT(rig.yAxis, -5.0, 15.0);
+    COMPARE_VIEWPORT(rig.xAxis, 0.0, 10.0);
+    disconnect(connection);
+    rig.plot.setSize({400.0, 200.0});
+
+    COMPARE_VIEWPORT(rig.xAxis, -5.0, 15.0);
 }
 
 QTEST_MAIN(TestAspectLock)
