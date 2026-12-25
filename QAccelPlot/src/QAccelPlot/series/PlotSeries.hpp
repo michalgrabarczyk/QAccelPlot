@@ -381,8 +381,10 @@ protected:
     ///
     /// A dimension without a valid coordinate is unset; a range that is not finite or is reversed counts as unset.
     struct DataRanges {
-        std::optional<Range> x; ///< \brief Range reported to the horizontal axis.
-        std::optional<Range> y; ///< \brief Range reported to the vertical axis.
+        std::optional<Range> x;    ///< \brief Range reported to the horizontal axis.
+        std::optional<Range> y;    ///< \brief Range reported to the vertical axis.
+        Internal::FitRoom xRoom{}; ///< \brief Ends of \c x that \c fitRoom() returns.
+        Internal::FitRoom yRoom{}; ///< \brief Ends of \c y that \c fitRoom() returns.
     };
 
     /// \brief Scans the records for their ranges. The default implementation scans the data points.
@@ -390,6 +392,12 @@ protected:
     /// Called when a data range is read after \c invalidateDataRanges(), so a series that nothing asks
     /// for its range never scans.
     virtual DataRanges computeDataRanges() const;
+    /// \brief Returns the ends of the data range along \a dimension that a fit leaves room beyond.
+    ///
+    /// An end needs room when a shape ends there and starts at the plot edge beyond it, because the axis
+    /// cannot place its other end: without room, the shape would have no size. The default returns what
+    /// \c computeDataRanges() found, and none while the data ranges were given with the data.
+    virtual Internal::FitRoom fitRoom(Qt::Orientation dimension) const;
     /// \brief Discards the cached ranges and notifies the bound axes.
     ///
     /// Call after every change of the records, or of anything else \c computeDataRanges() depends on.
@@ -460,6 +468,7 @@ protected:
     bool overRenderCapacity_{false};
 
 private:
+    friend class Axis;
     friend class SeriesInspection;
 
     void handleAxisScaleChanged();
@@ -498,6 +507,8 @@ private:
     // The ranges are a cache of a scan over the records, refreshed by const readers.
     mutable std::optional<Range> xDataRange_;
     mutable std::optional<Range> yDataRange_;
+    mutable Internal::FitRoom xFitRoom_;
+    mutable Internal::FitRoom yFitRoom_;
     mutable bool dataRangesStale_{false};
     // Whether the ranges started from given bounds instead of a scan.
     bool dataRangesGiven_{false};

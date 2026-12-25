@@ -13,6 +13,7 @@
 #include "QAccelPlot/axis/AxisTicker.hpp"
 #include "QAccelPlot/axis/AxisTicks.hpp"
 #include "QAccelPlot/axis/internal/LabelDelegateItem.hpp"
+#include "QAccelPlot/internal/DataFitRange.hpp"
 #include "QAccelPlot/theme/ColorPalette.hpp"
 
 #include <optional>
@@ -295,6 +296,10 @@ public:
 
     /// \brief Fits the viewport range to the current \c dataMin / \c dataMax range.
     ///
+    /// Leaves room beyond a bar or rectangle that ends at \c dataMin or \c dataMax and starts at the plot edge there,
+    /// because the axis cannot place its other end (infinite, or at or below 0 on a log scale): a decade on a log
+    /// scale, otherwise a tenth of the data range's span. The room stops at \c limits.
+    ///
     /// A reversed axis (\c viewportMin above \c viewportMax) stays reversed. Keeps the viewport while the axis has no
     /// data range (see \c hasDataRange()), and keeps it inside \c limits. With an aspect lock, the range of this axis
     /// or of the other locked axes may be widened to keep the ratio (see \c aspectAxis). Emits \c rangeChanged() at
@@ -423,7 +428,8 @@ private:
     Internal::ViewportRequest zoomRequest(qreal factor, qreal pivot);
     // Returns the request a double-click makes: the newest data with the configured span, or the range that fits the data.
     Internal::ViewportRequest doubleClickRequest();
-    // Returns the request that fits the viewport range to the data, keeping its direction.
+    // Returns the request that fits the viewport range to the data with room for shapes that start at a plot edge,
+    // keeping its direction.
     Internal::ViewportRequest dataFitRequest();
     // Goes on scrolling with the span that a zoom left in view.
     void keepZoomedSpan(bool zoomingIn);
@@ -455,6 +461,8 @@ private:
     // True while a series changed its records since the data range was last computed.
     mutable bool dataRangeStale_{false};
     mutable DataRangeOrigin dataRangeOrigin_{DataRangeOrigin::None};
+    // The ends of the data range that a series needs room beyond; none at a bound set by the application.
+    mutable Internal::FitRoom fitRoom_;
     QList<DataRangeSource> dataRangeSources_;
     bool hovered_{false};
     bool hoverEnabled_{true};

@@ -43,7 +43,9 @@ class RectMaterial;
 /// Hover detection uses an internal \c SpatialGrid; rectangles spanning more than 64 grid cells are tested linearly.
 ///
 /// An infinite edge extends the rectangle to the plot edge, e.g. \c y1 = -Infinity and
-/// \c y2 = +Infinity for a full-height span. Infinite edges don't affect the axes' data ranges.
+/// \c y2 = +Infinity for a full-height span. Infinite edges don't affect the axes' data ranges, but
+/// \c Axis::rescaleToData() leaves room for a rectangle that would otherwise end at the plot edge it starts from,
+/// unless the rectangles were set with \c DataBounds.
 /// Rectangles with a NaN edge are not drawn or hovered.
 ///
 /// Each rectangle can carry a \c category. List the categories in \c categories as \c Category
@@ -220,6 +222,8 @@ protected:
     void hoverLeaveEvent(QHoverEvent* event) override;
     /// \brief Repaints with the coordinates mapped for the new scale.
     void onAxisScaleChanged() override;
+    /// \brief Scans the rectangles for their data ranges and, in the same pass, for the ends that need room.
+    DataRanges computeDataRanges() const override;
     /// \brief Refreshes the vertices, the hover index, and the count after the rectangles changed.
     void onDataPointsChanged(const DataUpdate& dataUpdate) override;
 

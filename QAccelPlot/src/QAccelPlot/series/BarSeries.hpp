@@ -111,6 +111,7 @@ class BarSeries : public ColormappedSeries {
     /// \brief Value the bars start from. Default: 0.
     ///
     /// \c -Infinity, or a non-positive baseline on a logarithmic value axis, starts the bars at the plot edge.
+    /// \c Axis::rescaleToData() then leaves room below the smallest bar.
     Q_PROPERTY(qreal baselineValue READ baselineValue WRITE setBaselineValue NOTIFY baselineValueChanged)
     /// \brief Minimum drawn bar width in pixels, so bars stay visible when zoomed out. Default: 1. Clamped to at least 0.
     Q_PROPERTY(qreal minimumWidth READ minimumWidth WRITE setMinimumWidth NOTIFY minimumWidthChanged)
@@ -353,6 +354,8 @@ protected:
     DataRanges computeDataRanges() const override;
     /// \brief Returns the ranges bars [\a first, \a last) add to the data ranges, as \c computeDataRanges() includes them.
     DataPointStore::Ranges dataPointRanges(int first, int last) const override;
+    /// \brief Asks for room at the smallest bar when the value axis cannot place \c baselineValue, or at the largest one for \c +Infinity.
+    Internal::FitRoom fitRoom(Qt::Orientation dimension) const override;
     /// \brief Returns \c true for \c Glow.
     bool supportsEffect(const SeriesEffect& effect) const override;
     /// \brief Refreshes the vertices, the hover index, the count, and the value range after the bars changed.

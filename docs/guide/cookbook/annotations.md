@@ -76,7 +76,9 @@ QAccelPlot.RectangleSeries {
 }
 ```
 
-Infinite edges don't change the axes' data ranges.
+Infinite edges don't change the axes' data ranges. Fitting an axis leaves room
+for a rectangle that would otherwise end at the plot edge it starts from, as
+for [bars](bar-charts.md#draw-bars).
 
 | Property | Use |
 | :--- | :--- |
