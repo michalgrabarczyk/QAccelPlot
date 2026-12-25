@@ -231,6 +231,7 @@ private slots:
     void rectangleZoomLargerThanTheLimits_showsTheLimits();
     void doubleClick_rescalesInsideTheLimits();
     void rescale_staysInsideTheLimits();
+    void rescale_keepsReversedDirectionInsideTheLimits();
     void autoRescale_staysInsideTheLimits();
     void gestures_updateEachViewportOnce();
     void interactionsOff_stillKeepInside();
@@ -525,6 +526,22 @@ void TestAxisLimits::rescale_staysInsideTheLimits()
     rig.plot.rescaleAllAxes();
     QCOMPARE_RANGE(rig.xAxis, 0.0, 20.0);
     QCOMPARE_RANGE(rig.yAxis, -7.0, 3.0);
+}
+
+void TestAxisLimits::rescale_keepsReversedDirectionInsideTheLimits()
+{
+    auto rig = Rig{};
+    setLimits(rig.yAxis, 20.0, 60.0);
+    rig.yAxis->setViewportRange(50.0, 30.0);
+    rig.yAxis->setDataRange(10.0, 90.0);
+
+    rig.yAxis->rescaleToData();
+    QCOMPARE_RANGE(rig.yAxis, 60.0, 20.0);
+
+    // Equal bounds pin the viewport range.
+    setLimits(rig.yAxis, 20.0, 20.0);
+    rig.yAxis->rescaleToData();
+    QCOMPARE_RANGE(rig.yAxis, 22.0, 18.0);
 }
 
 void TestAxisLimits::autoRescale_staysInsideTheLimits()

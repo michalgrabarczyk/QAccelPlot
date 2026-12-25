@@ -12,7 +12,6 @@
 #include "QAccelPlot/grid/Grid.hpp"
 #include "QAccelPlot/grid/GridNode.hpp"
 #include "QAccelPlot/internal/AspectLock.hpp"
-#include "QAccelPlot/internal/DataFitRange.hpp"
 #include "QAccelPlot/internal/EffectiveLimits.hpp"
 #include "QAccelPlot/internal/PointerTracker.hpp"
 #include "QAccelPlot/internal/QueuedOnce.hpp"
@@ -1304,7 +1303,7 @@ void PlotView::rescaleAxes(const QList<Axis*>& axes)
     for (auto* axis : axes) {
         // An axis without data keeps its viewport instead of jumping to the default data range.
         if (axis->hasDataRange()) {
-            requests.append(Internal::ViewportRequest{axis, Internal::dataFitRange({axis->dataMin(), axis->dataMax()}, axis->logScale())});
+            requests.append(axis->dataFitRequest());
         }
     }
     setViewportRanges(requests);

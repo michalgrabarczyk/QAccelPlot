@@ -153,8 +153,10 @@ private slots:
     void acceptedPressDoesNotStartDrag();
     void doubleClick_rescalesAxesToData();
     void doubleClick_keepsViewportOfAxisWithoutData();
+    void doubleClick_keepsReversedAxisReversed();
     void acceptedDoubleClickDoesNotRescale();
     void rescaleAllAxes_fitsEveryAxisToData();
+    void rescaleAllAxes_keepsReversedAxisReversed();
 
     void axisZoomScaleFactor_clamps();
     void axisDrag_pansViewport();
@@ -576,6 +578,34 @@ void TestPlotInteraction::doubleClick_keepsViewportOfAxisWithoutData()
     QCOMPARE(y2Axis->viewportMax(), 212.0);
 }
 
+void TestPlotInteraction::doubleClick_keepsReversedAxisReversed()
+{
+    auto plot = TestablePlot{};
+    plot.setSize({300.0, 200.0});
+    auto* xAxis = new QAccelPlot::Axis{&plot};
+    auto* yAxis = new TestableAxis{&plot};
+    plot.setXAxis(xAxis);
+    plot.setYAxis(yAxis);
+    setViewport(xAxis, 0.0, 100.0);
+    setViewport(yAxis, 100.0, 0.0);
+    xAxis->setDataRange(5.0, 25.0);
+    yAxis->setDataRange(10.0, 90.0);
+
+    const auto pos = plot.plotRect().center();
+    auto plotDoubleClick = mouseEvent(QEvent::MouseButtonDblClick, pos, Qt::LeftButton, Qt::LeftButton);
+    plot.mouseDoubleClickEvent(&plotDoubleClick);
+    QCOMPARE(xAxis->viewportMin(), 5.0);
+    QCOMPARE(xAxis->viewportMax(), 25.0);
+    QCOMPARE(yAxis->viewportMin(), 90.0);
+    QCOMPARE(yAxis->viewportMax(), 10.0);
+
+    setViewport(yAxis, 100.0, 0.0);
+    auto axisDoubleClick = mouseEvent(QEvent::MouseButtonDblClick, {10.0, 10.0}, Qt::LeftButton, Qt::LeftButton);
+    yAxis->mouseDoubleClickEvent(&axisDoubleClick);
+    QCOMPARE(yAxis->viewportMin(), 90.0);
+    QCOMPARE(yAxis->viewportMax(), 10.0);
+}
+
 void TestPlotInteraction::acceptedDoubleClickDoesNotRescale()
 {
     auto plot = TestablePlot{};
@@ -614,6 +644,21 @@ void TestPlotInteraction::rescaleAllAxes_fitsEveryAxisToData()
     QCOMPARE(yAxis->viewportMax(), 25.0);
     QCOMPARE(extraAxis->viewportMin(), -3.0);
     QCOMPARE(extraAxis->viewportMax(), 3.0);
+}
+
+void TestPlotInteraction::rescaleAllAxes_keepsReversedAxisReversed()
+{
+    auto plot = QAccelPlot::PlotView{};
+    plot.setSize({300.0, 200.0});
+    auto* yAxis = new QAccelPlot::Axis{&plot};
+    plot.setYAxis(yAxis);
+    setViewport(yAxis, 100.0, 0.0);
+    yAxis->setDataRange(10.0, 90.0);
+
+    plot.rescaleAllAxes();
+
+    QCOMPARE(yAxis->viewportMin(), 90.0);
+    QCOMPARE(yAxis->viewportMax(), 10.0);
 }
 
 void TestPlotInteraction::axisZoomScaleFactor_clamps()

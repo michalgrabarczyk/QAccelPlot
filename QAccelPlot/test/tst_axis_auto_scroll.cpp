@@ -185,6 +185,7 @@ private slots:
     void followsApplicationDataRange();
     void axisWithoutDataKeepsViewport();
     void reversedViewportStaysReversed();
+    void rescaleToDataKeepsReversedViewport();
     void replacesViewportSetFromCodeOnNextUpdate();
     void limitsStillApply();
     void minSpanWidensAwayFromNewestValue();
@@ -306,6 +307,20 @@ void AxisAutoScrollTest::reversedViewportStaysReversed()
     rig.showData(0.0, 50.0);
 
     COMPARE_VIEWPORT(rig.xAxis, 50.0, 30.0);
+}
+
+void AxisAutoScrollTest::rescaleToDataKeepsReversedViewport()
+{
+    const auto rig = Rig{};
+    rig.xAxis->setViewportRange(1.0, 0.0);
+    rig.xAxis->autoScroll()->setSpan(20.0);
+    rig.showData(0.0, 50.0);
+
+    rig.xAxis->rescaleToData();
+    COMPARE_VIEWPORT(rig.xAxis, 50.0, 0.0);
+
+    rig.showData(0.0, 60.0);
+    COMPARE_VIEWPORT(rig.xAxis, 60.0, 40.0);
 }
 
 void AxisAutoScrollTest::replacesViewportSetFromCodeOnNextUpdate()
