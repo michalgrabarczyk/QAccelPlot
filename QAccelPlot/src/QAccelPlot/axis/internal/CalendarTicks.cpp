@@ -159,10 +159,17 @@ QList<qint64> clockTicks(const qint64 step, const qint64 low, const qint64 high,
 /// \brief Appends the first moment of \a date to \a ticks, unless the date does not exist in \a timeZone.
 void appendStartOfDay(QList<qint64>& ticks, const QDate& date, const QTimeZone& timeZone)
 {
-    const auto start = date.startOfDay(timeZone);
-    if (start.isValid()) {
-        ticks.append(start.toMSecsSinceEpoch());
+    auto start = date.startOfDay(timeZone);
+    if (!start.isValid()) {
+        return;
     }
+    // Windows records some clock changes at midnight one second early. Older Qt versions, such as 6.2, then start the day
+    // at 00:59:59 instead of 01:00:00.
+    constexpr static auto kLastSecond = 59;
+    if (start.time().second() == kLastSecond) {
+        start = start.addSecs(1);
+    }
+    ticks.append(start.toMSecsSinceEpoch());
 }
 
 /// \brief Returns a tick at the start of every \a step-th day, from at or before \a low to at or after \a high.
