@@ -44,6 +44,10 @@ add_qaccelplot_test(tst_axis_auto_scroll     core tst_axis_auto_scroll.cpp)
 # Sets the grouped property from QML, so it needs the QML module plugin.
 target_link_libraries(tst_axis_auto_scroll PRIVATE QAccelPlot::QAccelPlot)
 qt_import_qml_plugins(tst_axis_auto_scroll)
+add_qaccelplot_test(tst_axis_log_viewport    core tst_axis_log_viewport.cpp)
+# Declares axes in QML, so it needs the QML module plugin.
+target_link_libraries(tst_axis_log_viewport PRIVATE QAccelPlot::QAccelPlot)
+qt_import_qml_plugins(tst_axis_log_viewport)
 add_qaccelplot_test(tst_rectangle_zoom       core tst_rectangle_zoom.cpp)
 add_qaccelplot_test(tst_rectangle_zoom_rendering core tst_rectangle_zoom_rendering.cpp)
 target_link_libraries(tst_rectangle_zoom_rendering PRIVATE QAccelPlot::QAccelPlot)

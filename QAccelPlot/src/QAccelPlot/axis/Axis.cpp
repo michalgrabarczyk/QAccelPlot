@@ -39,6 +39,10 @@ constexpr auto kMaxZoomScaleFactor = 1.0;
 // Data range of an axis whose series have no data.
 constexpr auto kFallbackDataMin = 0.0;
 constexpr auto kFallbackDataMax = 1.0;
+// Upper end of a log scale's viewport range when neither its bounds nor the data are positive.
+constexpr auto kLogFallbackMaximum = 1.0;
+// Upper end divided by lower end of a log scale's viewport range when the data gives no lower end.
+constexpr auto kLogFallbackRatio = 1000.0;
 constexpr auto kHorizontalLabelOverflow = 25.0;
 constexpr auto kVerticalLabelOverflow = 10.0;
 
@@ -85,7 +89,7 @@ Axis::Axis(QQuickItem* parent, Side side)
     connect(autoScroll_, &AxisAutoScroll::pausedChanged, this, &Axis::scrollToNewest);
     // An attached plot checks the limits after a range change itself.
     connect(this, &Axis::rangeChanged, this, [this]() {
-        if (!attachedPlot() && limits_->isRestrictive()) {
+        if (!attachedPlot() && (limits_->isRestrictive() || needsPositiveViewport())) {
             scheduleLimitsCheck();
         }
     });
@@ -367,14 +371,12 @@ void Axis::setLogScale(const bool on)
         return;
     }
     logScale_ = on;
-    if (logScale_ && (viewportMin_ <= 0.0 || viewportMax_ <= 0.0)) {
-        // A non-positive viewport is invalid for log scale — coordToPixel() returns 0
-        // for every value in that case, collapsing every curve to a single point.
-        const auto newMin = viewportMin_ > 0.0 ? viewportMin_ : Internal::kLogScaleMinPositiveValue;
-        const auto newMax = viewportMax_ > newMin ? viewportMax_ : newMin * Internal::kLogScaleRangeFactor;
-        setViewportRange(newMin, newMax);
-    }
     emit logScaleChanged();
+    // The series have now reported their data ranges for the new scale. Without data, which may still follow, the
+    // check queued by rangeChanged() replaces the bound.
+    if (needsPositiveViewport() && hasDataRange()) {
+        setLimitedViewportRange(currentViewportRequest());
+    }
     emit rangeChanged(); // force curves to rebuild
     invalidateTicks();
     if (!std::isnan(autoScroll_->span())) {
@@ -797,9 +799,37 @@ qreal Axis::newestPivot() const
     return viewportMin_ > viewportMax_ ? 0.0 : 1.0;
 }
 
+bool Axis::needsPositiveViewport() const
+{
+    // QML assigns the scale and the declared bounds in no guaranteed order.
+    return logScale_ && isComponentComplete() && std::isfinite(viewportMin_) && std::isfinite(viewportMax_) && std::min(viewportMin_, viewportMax_) <= 0.0;
+}
+
+Range Axis::positiveViewportRange()
+{
+    const auto kept = std::max(viewportMin_, viewportMax_);
+    const auto high = kept > 0.0 ? kept : kLogFallbackMaximum;
+    auto low = high / kLogFallbackRatio;
+    if (hasDataRange() && dataMin() > 0.0) {
+        const auto fit = dataFitRequest().range;
+        if (kept <= 0.0) {
+            return fit;
+        }
+        const auto fitLow = std::min(fit.min, fit.max);
+        low = fitLow < high ? fitLow : low;
+    }
+    // Limits shift a range that exceeds one bound, which would move the kept bound too.
+    const auto lowerLimit = Internal::EffectiveLimits(this).interval().min;
+    if (lowerLimit < high) {
+        low = std::max(low, lowerLimit);
+    }
+    return viewportMin_ > viewportMax_ ? Range{high, low} : Range{low, high};
+}
+
 Internal::ViewportRequest Axis::currentViewportRequest()
 {
-    return {this, {viewportMin_, viewportMax_}, isScrolling() ? newestPivot() : Internal::kCenterPivot};
+    const auto range = needsPositiveViewport() ? positiveViewportRange() : Range{viewportMin_, viewportMax_};
+    return {this, range, isScrolling() ? newestPivot() : Internal::kCenterPivot};
 }
 
 Internal::ViewportRequest Axis::zoomRequest(const qreal factor, const qreal pivot)
@@ -966,6 +996,9 @@ void Axis::componentComplete()
     checkAutoScrollConflicts();
     // QML assigns autoRescale, autoScroll, and the declared ranges in no guaranteed order; follow once all are set.
     followData();
+    if (needsPositiveViewport()) {
+        scheduleLimitsCheck();
+    }
     createLabelItem();
 }
 

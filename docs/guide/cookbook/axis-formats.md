@@ -61,10 +61,13 @@ xAxis: QAccelPlot.Axis {
 }
 ```
 
-Logarithmic ranges must stay positive. The default
-`NumericTickLabelFormatter` labels each decade tick as a power of ten, such as
-`10⁻³` and `10²`. Zoomed in so that no decade is visible, as in 20–80, the
-axis labels linear round values instead: `20`, `40`, `60`, `80`.
+A logarithmic range is positive. A viewport bound at or below 0 moves to where
+[`rescaleToData()`][rescale-to-data] would put it: 0–1000 becomes 5–1000 for
+data from 5 to 1000. Without data, the range spans three decades: 1–1000.
+
+The default `NumericTickLabelFormatter` labels each decade tick as a power of
+ten, such as `10⁻³` and `10²`. Zoomed in so that no decade is visible, as in
+20–80, the axis labels linear round values instead: `20`, `40`, `60`, `80`.
 
 ## Units and SI prefixes
 
@@ -179,5 +182,6 @@ yAxis: QAccelPlot.Axis {
 
 Complete source: [`examples/axes/tick_formats`](https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/axes/tick_formats)
 
+[rescale-to-data]: ../api/classQAccelPlot_1_1Axis.md#function-rescaletodata
 [tick-label]: ../api/classQAccelPlot_1_1TickLabelFormatter.md#property-ticklabel-12
 [unit-formatter]: ../api/classQAccelPlot_1_1UnitTickLabelFormatter.md

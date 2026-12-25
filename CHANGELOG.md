@@ -13,6 +13,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Fitting an axis to the data keeps the smallest bar or rectangle visible when
   it starts at the plot edge, such as minimum-count histogram bins on a log
   axis.
+- A viewport bound at or below 0 on a log axis is replaced by the smallest
+  positive data value instead of 1e-10, in any property order, and a reversed
+  axis stays reversed.
 
 ## [0.7.0] — 2026-12-23
 

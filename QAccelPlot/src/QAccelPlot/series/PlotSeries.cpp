@@ -767,7 +767,7 @@ void PlotSeries::handleAxisScaleChanged()
 
 void PlotSeries::handleAxisRangeChanged()
 {
-    // Only the viewports: an axis switching scale moves its viewport before it reports the new scale.
+    // Only the viewports: an axis switching scale may move its viewport before every series heard of the new scale.
     using Dimension = DataPointStore::Dimension;
     for (const auto dimension : {Dimension::X, Dimension::Y}) {
         auto state = dimensionState(dimension == Dimension::X ? xAxis_ : yAxis_);

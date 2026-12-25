@@ -14,6 +14,10 @@ namespace QAccelPlot::Internal {
 
 namespace {
 
+// Smallest positive value a log-scale range starts at when the data minimum is not positive.
+constexpr auto kLogScaleMinPositiveValue = 1e-10;
+// Factor that turns one positive value into a log-scale range, such as a maximum above a clamped minimum.
+constexpr auto kLogScaleRangeFactor = 10.0;
 // Fraction of the value's own magnitude used as the linear half-range around a single value.
 constexpr auto kFlatLinearRangeFraction = 0.1;
 // Half-range used to synthesize a linear viewport when the value is exactly zero, where a
