@@ -4,6 +4,8 @@
 //
 #include "QAccelPlot/formatters/DateTimeTickLabelFormatter.hpp"
 
+#include "QAccelPlot/internal/CalendarUnits.hpp"
+
 #include <QDateTime>
 
 #include <algorithm>
@@ -16,13 +18,9 @@ namespace {
 
 /// \brief Returns the smallest unit that the QDateTime \a format shows, in milliseconds; \c 0 for none.
 ///
-/// A month counts 30 days and a year 365, as in the calendar steps of the ticks.
+/// A month counts 30 days and a year 365, as in tick steps.
 qreal smallestShownUnit(const QString& format)
 {
-    constexpr auto kSecond = qreal{1000.0};
-    constexpr auto kMinute = 60.0 * kSecond;
-    constexpr auto kHour = 60.0 * kMinute;
-    constexpr auto kDay = 24.0 * kHour;
     auto smallest = std::numeric_limits<qreal>::infinity();
     auto quoted = false;
     for (const auto character : format) {
@@ -37,23 +35,23 @@ qreal smallestShownUnit(const QString& format)
             smallest = std::min(smallest, 1.0);
             break;
         case 's':
-            smallest = std::min(smallest, kSecond);
+            smallest = std::min(smallest, qreal{Internal::kSecondMs});
             break;
         case 'm':
-            smallest = std::min(smallest, kMinute);
+            smallest = std::min(smallest, qreal{Internal::kMinuteMs});
             break;
         case 'h':
         case 'H':
-            smallest = std::min(smallest, kHour);
+            smallest = std::min(smallest, qreal{Internal::kHourMs});
             break;
         case 'd':
-            smallest = std::min(smallest, kDay);
+            smallest = std::min(smallest, qreal{Internal::kDayMs});
             break;
         case 'M':
-            smallest = std::min(smallest, 30.0 * kDay);
+            smallest = std::min(smallest, qreal{Internal::kMonthMs});
             break;
         case 'y':
-            smallest = std::min(smallest, 365.0 * kDay);
+            smallest = std::min(smallest, qreal{Internal::kYearMs});
             break;
         default:
             break;
