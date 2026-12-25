@@ -104,7 +104,9 @@ yAxis: QAccelPlot.Axis {
 }
 ```
 
-- The fit is exact, as with [`rescaleToData()`][rescale-to-data].
+- The fit ends exactly at the data, except for the room that
+  [`rescaleToData()`][rescale-to-data] leaves for [bars](bar-charts.md#draw-bars)
+  and rectangles that start at the plot edge.
 - A reversed axis stays reversed. Declare one with `viewportMin` above
   `viewportMax`, such as `viewportMin: 10; viewportMax: 1`.
 - A panned or zoomed viewport is replaced on the next update. Set
