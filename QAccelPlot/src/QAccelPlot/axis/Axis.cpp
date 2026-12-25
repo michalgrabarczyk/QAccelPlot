@@ -104,6 +104,7 @@ void Axis::setViewportMin(const qreal m)
         return;
     }
     viewportMin_ = m;
+    requestBound(&Range::min, m);
     emit viewportMinChanged();
     emit rangeChanged();
     invalidateTicks();
@@ -120,6 +121,7 @@ void Axis::setViewportMax(const qreal m)
         return;
     }
     viewportMax_ = m;
+    requestBound(&Range::max, m);
     emit viewportMaxChanged();
     emit rangeChanged();
     invalidateTicks();
@@ -127,21 +129,12 @@ void Axis::setViewportMax(const qreal m)
 
 void Axis::setViewportRange(const qreal min, const qreal max)
 {
-    const auto minChanged = !nearlyEqual(viewportMin_, min);
-    const auto maxChanged = !nearlyEqual(viewportMax_, max);
-    if (!minChanged && !maxChanged) {
+    if (nearlyEqual(viewportMin_, min) && nearlyEqual(viewportMax_, max)) {
         return;
     }
-    viewportMin_ = min;
-    viewportMax_ = max;
-    if (minChanged) {
-        emit viewportMinChanged();
-    }
-    if (maxChanged) {
-        emit viewportMaxChanged();
-    }
-    emit rangeChanged();
-    invalidateTicks();
+    requestedRange_ = {min, max};
+    requestedPivot_.reset();
+    changeViewportRange({min, max});
 }
 
 qreal Axis::dataMin() const
@@ -479,7 +472,7 @@ void Axis::rescaleToData()
     if (!hasDataRange()) {
         return;
     }
-    setLimitedViewportRange({this, Internal::dataFitRange({dataMin(), dataMax()}, logScale_)});
+    setLimitedViewportRange({this, Internal::dataFitRange({dataMin(), dataMax()}, logScale_)}, Internal::ViewportChange::Request);
 }
 
 void Axis::paint(QPainter* painter)
@@ -767,7 +760,7 @@ void Axis::scrollToNewest()
     // A changed range would cancel the selection. The plot scrolls again when the selection ends.
     const auto* plot = attachedPlot();
     if (!plot || !plot->isSelectingRectangle()) {
-        setLimitedViewportRange(scrollRequest(scrollSpan_));
+        setLimitedViewportRange(scrollRequest(scrollSpan_), Internal::ViewportChange::Request);
     }
 }
 
@@ -779,6 +772,51 @@ qreal Axis::newestPivot() const
 Internal::ViewportRequest Axis::currentViewportRequest()
 {
     return {this, {viewportMin_, viewportMax_}, isScrolling() ? newestPivot() : Internal::kCenterPivot};
+}
+
+Internal::ViewportRequest Axis::lastViewportRequest()
+{
+    return {this, requestedRange_, requestedPivot_.value_or(currentViewportRequest().pivot)};
+}
+
+void Axis::showViewportRange(const Range& range, const Internal::ViewportRequest& request)
+{
+    requestedRange_ = request.range;
+    requestedPivot_ = request.pivot;
+    if (!nearlyEqual(viewportMin_, range.min) || !nearlyEqual(viewportMax_, range.max)) {
+        changeViewportRange(range);
+    }
+}
+
+void Axis::requestVisibleRange()
+{
+    requestedRange_ = {viewportMin_, viewportMax_};
+    requestedPivot_.reset();
+}
+
+void Axis::requestBound(double Range::* const bound, const qreal value)
+{
+    requestedRange_.*bound = value;
+    if ((requestedRange_.min > requestedRange_.max) != (viewportMin_ > viewportMax_)) {
+        requestedRange_ = {viewportMin_, viewportMax_};
+    }
+    requestedPivot_.reset();
+}
+
+void Axis::changeViewportRange(const Range& range)
+{
+    const auto minChanged = !nearlyEqual(viewportMin_, range.min);
+    const auto maxChanged = !nearlyEqual(viewportMax_, range.max);
+    viewportMin_ = range.min;
+    viewportMax_ = range.max;
+    if (minChanged) {
+        emit viewportMinChanged();
+    }
+    if (maxChanged) {
+        emit viewportMaxChanged();
+    }
+    emit rangeChanged();
+    invalidateTicks();
 }
 
 Internal::ViewportRequest Axis::zoomRequest(const qreal factor, const qreal pivot)
@@ -803,9 +841,10 @@ void Axis::keepZoomedSpan(const bool zoomingIn)
     if (!isScrolling()) {
         return;
     }
-    const auto visible = Internal::dataLengthOf({viewportMin_, viewportMax_});
+    // Without the widening of an aspect lock.
+    const auto requested = Internal::dataLengthOf(requestedRange_);
     // The limits may clip the viewport range, so zooming out never gives up a wider span.
-    scrollSpan_ = zoomingIn ? visible : std::max(scrollSpan_, visible);
+    scrollSpan_ = zoomingIn ? requested : std::max(scrollSpan_, requested);
 }
 
 void Axis::pauseAutoScroll()
@@ -869,7 +908,7 @@ void Axis::mouseMoveEvent(QMouseEvent* event)
         if (fraction != 0.0) {
             pauseAutoScroll();
         }
-        setLimitedViewportRange({this, Internal::pannedRange({viewportMin_, viewportMax_}, fraction, logScale_)});
+        setLimitedViewportRange({this, Internal::pannedRange({viewportMin_, viewportMax_}, fraction, logScale_)}, Internal::ViewportChange::Gesture);
         event->accept();
     } else {
         QQuickPaintedItem::mouseMoveEvent(event);
@@ -1027,11 +1066,11 @@ PlotView* Axis::attachedPlot() const
     return plot && plot->isAxisRegistered(this) ? plot : nullptr;
 }
 
-void Axis::setLimitedViewportRange(const Internal::ViewportRequest& request)
+void Axis::setLimitedViewportRange(const Internal::ViewportRequest& request, const Internal::ViewportChange change)
 {
     if (auto* plot = attachedPlot()) {
         // The plot applies the limits and the aspect lock's contain policy, so the range changes at most once.
-        plot->setViewportRanges({request});
+        plot->setViewportRanges({request}, change);
     } else {
         const auto limited = Internal::withoutRoundingCreep(
             request.range, Internal::EffectiveLimits{this}.limited(request.range, request.pivot), {viewportMin_, viewportMax_});
@@ -1047,7 +1086,7 @@ void Axis::scheduleLimitsCheck()
     }
     Internal::invokeQueuedOnce(this, limitsCheckScheduled_, [this]() {
         // The axis may have been attached to a plot meanwhile.
-        setLimitedViewportRange(currentViewportRequest());
+        setLimitedViewportRange(currentViewportRequest(), Internal::ViewportChange::Refresh);
     });
 }
 
