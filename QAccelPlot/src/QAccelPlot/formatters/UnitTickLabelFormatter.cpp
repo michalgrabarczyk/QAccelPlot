@@ -229,7 +229,7 @@ TickSetLabels UnitTickLabelFormatter::perTickLabels(const TickSet& tickSet) cons
     result.labels.reserve(tickSet.values.size());
     for (auto i = qsizetype{0}; i < tickSet.values.size(); ++i) {
         const auto value = tickSet.values.at(i);
-        const auto step = Internal::tickLabelStep(tickSet, i);
+        const auto step = Internal::ownPrefixTickLabelStep(tickSet, i);
         const auto prefix = ownPrefix(value, step);
         const auto prefixedValue = Internal::toPrefix(value, prefix);
         const auto number = formatTick(prefixedValue, Internal::toPrefix(step, prefix));

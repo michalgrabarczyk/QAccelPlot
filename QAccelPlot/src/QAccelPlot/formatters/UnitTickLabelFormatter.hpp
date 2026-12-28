@@ -55,9 +55,8 @@ class UnitTickLabelFormatter : public TickLabelFormatter {
     ///
     /// Receives the visible range and an array of the visible major tick values, all in the base unit. The array is
     /// empty when \c AxisTicker::tickValues is set and none of its values is visible. Called on the GUI thread once
-    /// per tick computation. A result outside \c allowedPrefixes snaps as with
-    /// \c fixedPrefix. An exception, a result that is not a string, or an unknown symbol falls back to
-    /// \c LargestMagnitude with a warning.
+    /// per tick computation. A result outside \c allowedPrefixes snaps as with \c fixedPrefix. An exception, a
+    /// result that is not a string, or an unknown symbol falls back to \c LargestMagnitude with a warning.
     Q_PROPERTY(QJSValue customPrefix READ customPrefix WRITE setCustomPrefix NOTIFY customPrefixChanged)
     /// \brief Unit prefix symbols the tick labels may use, with "" for the bare unit. Default: every power-of-1000
     /// prefix from quecto ("q") to quetta ("Q"), and "".
@@ -89,10 +88,11 @@ public:
         /// own, such as "500 mm, 1.0 m, 1.5 m".
         ///
         /// The unit is always on the tick labels, whatever \c unitPosition says, and \c label.unitText is empty.
-        /// Decimals follow the tick step in each label's own prefix. A zero tick takes the prefix of the tick step,
-        /// as in "0 mm, 2 mm, 4 mm", and a zero readout the prefix of its resolution. On a logarithmic axis each
-        /// decade is a plain number in its own prefix: "1 mm, 10 mm, 100 mm, 1 m". \c allowedPrefixes applies to
-        /// each label, and \c customPrefix is not called.
+        /// Decimals follow the tick step in each label's own prefix. An explicit tick that this step would round shows
+        /// up to three significant digits of its own value, as in "4.5 V, 500 kV". A zero tick takes the prefix of the
+        /// tick step, as in "0 mm, 2 mm, 4 mm", and a zero readout the prefix of its resolution. On a logarithmic axis
+        /// each decade is a plain number in its own prefix: "1 mm, 10 mm, 100 mm, 1 m". \c allowedPrefixes applies
+        /// to each label, and \c customPrefix is not called.
         PerTick,
     };
     Q_ENUM(PrefixMode)

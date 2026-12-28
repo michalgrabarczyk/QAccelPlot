@@ -419,6 +419,8 @@ private slots:
     void computeTicks_explicitLabelsFollowPinnedDecimals();
     void computeTicks_explicitLabelsFollowTheUnitPrefix_data();
     void computeTicks_explicitLabelsFollowTheUnitPrefix();
+    void computeTicks_explicitTicksPickTheirOwnPrefix_data();
+    void computeTicks_explicitTicksPickTheirOwnPrefix();
     void computeTicks_unitStaysWithoutVisibleExplicitTicks_data();
     void computeTicks_unitStaysWithoutVisibleExplicitTicks();
     void computeTicks_zeroTickCountHasNoUnitText();
@@ -1801,6 +1803,36 @@ void TestAxisTickPainter::computeTicks_explicitLabelsFollowTheUnitPrefix()
 
     QCOMPARE(tickLabels(ticks), labels);
     QCOMPARE(ticks.unitText, unitText);
+}
+
+void TestAxisTickPainter::computeTicks_explicitTicksPickTheirOwnPrefix_data()
+{
+    QTest::addColumn<qreal>("viewportMin");
+    QTest::addColumn<qreal>("viewportMax");
+    QTest::addColumn<QList<qreal>>("values");
+    QTest::addColumn<QStringList>("labels");
+    QTest::newRow("far below the span") << 0.0 << 1e6 << QList<qreal>{400.0, 500000.0} << QStringList{"400 V", "500 kV"};
+    QTest::newRow("negative") << -1e6 << 0.0 << QList<qreal>{-500000.0, -400.0} << QStringList{"-500 kV", "-400 V"};
+    QTest::newRow("decimals of its own") << 0.0 << 1e6 << QList<qreal>{4.5, 1500.0, 500000.0} << QStringList{"4.5 V", "1.5 kV", "500 kV"};
+    QTest::newRow("at most three digits of its own") << 0.0 << 1e6 << QList<qreal>{4.5678, 500000.0} << QStringList{"4.57 V", "500 kV"};
+    QTest::newRow("zero") << 0.0 << 4000.0 << QList<qreal>{0.0, 2000.0} << QStringList{"0 kV", "2 kV"};
+    QTest::newRow("rounding error at zero") << -1.0 << 4.0 << QList<qreal>{5.5e-17, 1.0} << QStringList{"0 V", "1 V"};
+}
+
+void TestAxisTickPainter::computeTicks_explicitTicksPickTheirOwnPrefix()
+{
+    QFETCH(const qreal, viewportMin);
+    QFETCH(const qreal, viewportMax);
+    QFETCH(const QList<qreal>, values);
+    QFETCH(const QStringList, labels);
+    auto formatter = QAccelPlot::UnitTickLabelFormatter{};
+    formatter.setUnit(QStringLiteral("V"));
+    formatter.setPrefixMode(QAccelPlot::UnitTickLabelFormatter::PerTick);
+    auto ticker = QAccelPlot::AxisTicker{};
+    ticker.setTickLabelFormatter(&formatter);
+    ticker.setTickValues(values);
+
+    QCOMPARE(tickLabels(QAccelPlot::AxisTickPainter::computeTicks(viewportMin, viewportMax, false, &ticker)), labels);
 }
 
 void TestAxisTickPainter::computeTicks_unitStaysWithoutVisibleExplicitTicks_data()
