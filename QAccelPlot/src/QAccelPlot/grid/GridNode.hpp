@@ -20,7 +20,8 @@ class ZeroLine;
 /// \brief Internal QSGNode responsible for rendering the plot grid into the scene graph.
 ///
 /// Draws grid lines at the tick values from \c AxisTickPainter::computeTickValues(), the same values
-/// the axis places its tick marks at, so both stay aligned under all zoom levels, including log scale.
+/// the axis places its tick marks at, so both stay aligned under all zoom levels, including log scale. With
+/// \c TickPlacement::Bounds the sub-grid has lines where the axis draws no subtick marks.
 ///
 /// Keeps four child geometry nodes, sub-grid, main grid, vertical zero line, and horizontal zero line from bottom to
 /// top, for its whole lifetime and updates them in place. A hidden layer keeps its node with no vertices. Adding or

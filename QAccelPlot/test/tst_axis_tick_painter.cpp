@@ -382,7 +382,8 @@ private slots:
     void computeTicks_roundTickAtABoundMergesIntoTheBound();
     void computeTicks_roundValuesAndBoundsFollowPinnedDecimals();
     void computeTicks_logRoundValuesAndBoundsKeepDecadesAsPowersOfTen();
-    void computeTickValues_ignoreTickPlacement();
+    void computeTickValues_applyTickPlacement();
+    void computeTicks_boundsDrawNoSubtickMarks();
     void computeTicks_existingFormattersHaveNoUnitText_data();
     void computeTicks_existingFormattersHaveNoUnitText();
     void axis_keepsUnitTextOfLatestTicks();
@@ -1357,19 +1358,38 @@ void TestAxisTickPainter::computeTicks_logRoundValuesAndBoundsKeepDecadesAsPower
     QCOMPARE(boundFlags(ticks), (QList<bool>{true, false, false, false, false, false, true}));
 }
 
-void TestAxisTickPainter::computeTickValues_ignoreTickPlacement()
+void TestAxisTickPainter::computeTickValues_applyTickPlacement()
 {
     auto ticker = QAccelPlot::AxisTicker{};
     ticker.setTickCount(4);
     ticker.setSubtickCount(1);
-    const auto round = QAccelPlot::AxisTickPainter::computeTickValues(-1.0, 7.0, false, &ticker);
     ticker.setTickPlacement(QAccelPlot::TickPlacement::Bounds);
 
-    const auto values = QAccelPlot::AxisTickPainter::computeTickValues(-1.0, 7.0, false, &ticker);
+    const auto bounds = QAccelPlot::AxisTickPainter::computeTickValues(-0.5, 6.5, false, &ticker);
 
-    QCOMPARE(values.majorValues, (QList<qreal>{0.0, 2.0, 4.0, 6.0}));
-    QCOMPARE(values.subtickValues, round.subtickValues);
-    QVERIFY(!values.subtickValues.isEmpty());
+    QCOMPARE(bounds.majorValues, (QList<qreal>{-0.5, 6.5}));
+    QCOMPARE(bounds.subtickValues, (QList<qreal>{0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0}));
+
+    ticker.setTickPlacement(QAccelPlot::TickPlacement::RoundValuesAndBounds);
+
+    const auto roundAndBounds = QAccelPlot::AxisTickPainter::computeTickValues(-0.5, 6.5, false, &ticker);
+
+    QCOMPARE(roundAndBounds.majorValues, (QList<qreal>{-0.5, 0.0, 2.0, 4.0, 6.0, 6.5}));
+    QCOMPARE(roundAndBounds.subtickValues, (QList<qreal>{1.0, 3.0, 5.0}));
+}
+
+void TestAxisTickPainter::computeTicks_boundsDrawNoSubtickMarks()
+{
+    auto ticker = QAccelPlot::AxisTicker{};
+    ticker.setTickPlacement(QAccelPlot::TickPlacement::Bounds);
+
+    const auto linear = QAccelPlot::AxisTickPainter::computeTicks(-0.5, 6.5, false, &ticker);
+    const auto log = QAccelPlot::AxisTickPainter::computeTicks(1.5, 25.0, true, &ticker);
+
+    QCOMPARE(tickValues(linear), (QList<qreal>{-0.5, 6.5}));
+    QCOMPARE(linear.subtickValues, QList<qreal>{});
+    QCOMPARE(tickValues(log), (QList<qreal>{1.5, 25.0}));
+    QCOMPARE(log.subtickValues, QList<qreal>{});
 }
 
 void TestAxisTickPainter::computeTicks_existingFormattersHaveNoUnitText_data()

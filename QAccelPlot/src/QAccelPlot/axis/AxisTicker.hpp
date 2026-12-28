@@ -24,7 +24,7 @@ QML_NAMED_ELEMENT(TickPlacement)
 /// \brief Where an axis or color bar places its labeled major ticks.
 enum class Mode {
     RoundValues,          ///< \brief Major ticks at round values: 1, 2, 5 x 10^n steps, or decades on a logarithmic axis.
-    Bounds,               ///< \brief Two bound ticks, at the lower and upper viewport bound, and no subticks.
+    Bounds,               ///< \brief Two bound ticks, at the lower and upper viewport bound, and no subtick marks.
     RoundValuesAndBounds, ///< \brief The round-value ticks and subticks plus the two bound ticks.
 };
 Q_ENUM_NS(Mode)
@@ -51,12 +51,15 @@ class AxisTicker : public QObject {
     Q_PROPERTY(int subtickCount READ subtickCount WRITE setSubtickCount NOTIFY subtickCountChanged)
     /// \brief Where the labeled major ticks go. Default: \c TickPlacement.RoundValues.
     ///
-    /// \c TickPlacement.Bounds labels only the lower and upper viewport bound and ignores \c subtickCount. On a
+    /// \c TickPlacement.Bounds labels only the lower and upper viewport bound and draws no subtick marks. On a
     /// linear axis a bound label resolves to a thousandth of the visible span, rounded up to a power of ten. On a
     /// logarithmic axis each bound label is a plain number with at least three significant digits of its own value.
     /// \c TickPlacement.RoundValuesAndBounds adds the two bound ticks to the round-value ticks and subticks; on a linear
     /// axis the round labels take the decimals of the bound labels, and a round label that would overlap a bound label
-    /// is hidden. Grid lines stay at round values in every placement.
+    /// is hidden.
+    ///
+    /// Major grid lines are at the major ticks, and sub-grid lines at the subticks. With \c TickPlacement.Bounds the
+    /// sub-grid still shows the subticks and also the round values, unless \c subtickCount is 0.
     Q_PROPERTY(TickPlacement tickPlacement READ tickPlacement WRITE setTickPlacement NOTIFY tickPlacementChanged)
     /// \brief Convenience setter for both \c tickLengthIn and \c tickLengthOut simultaneously.
     Q_PROPERTY(qreal tickLength READ tickLength WRITE setTickLength NOTIFY tickLengthChanged)

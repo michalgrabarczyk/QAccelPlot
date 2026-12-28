@@ -231,34 +231,41 @@ bool hasTicks(const qreal viewportLow, const qreal viewportHigh, const AxisTicke
     return ticker != nullptr && ticker->tickCount() > 0 && std::isfinite(viewportLow) && std::isfinite(viewportHigh) && viewportLow < viewportHigh;
 }
 
-/// \brief Returns the tick set that labels the round ticks of \a values in the \a viewportLow to \a viewportHigh range.
+/// \brief Applies the tick placement of \a ticker to the round \a values of the \a viewportLow to \a viewportHigh range.
 ///
-/// With \a withBoundTicks, adds a bound tick at each end of the range and merges a round tick at a bound into it.
-TickSet tickSetFor(const AxisTickValues& values, const qreal viewportLow, const qreal viewportHigh, const bool withBoundTicks)
+/// Adds a bound tick at each end of the range and merges a round tick at a bound into it. With \c TickPlacement::Bounds,
+/// the other round ticks become subticks.
+void applyTickPlacement(AxisTickValues& values, const qreal viewportLow, const qreal viewportHigh, const AxisTicker& ticker)
 {
-    auto tickSet = TickSet{{}, viewportLow, viewportHigh, values.step, values.logScale, {}};
-    const auto append = [&tickSet](const qreal value, const bool bound) {
-        tickSet.values.append(value);
-        tickSet.bounds.append(bound);
-    };
+    if (ticker.tickPlacement() == TickPlacement::RoundValues) {
+        return;
+    }
     // Lets a round tick that tick-position arithmetic left just off a bound still merge into it.
     constexpr static auto kRelativeTolerance = qreal{1e-9};
-    const auto atBound = [&](const qreal value) {
+    values.majorValues.removeIf([&](const qreal value) {
         const auto tolerance = (values.logScale ? value : values.step) * kRelativeTolerance;
         return std::abs(value - viewportLow) <= tolerance || std::abs(value - viewportHigh) <= tolerance;
-    };
-    if (withBoundTicks) {
-        append(viewportLow, true);
-    }
-    for (const auto value : values.majorValues) {
-        if (!withBoundTicks || !atBound(value)) {
-            append(value, false);
+    });
+    if (ticker.tickPlacement() == TickPlacement::Bounds) {
+        if (ticker.subtickCount() > 0) {
+            values.subtickValues.append(values.majorValues);
+            std::sort(values.subtickValues.begin(), values.subtickValues.end());
         }
+        values.majorValues.clear();
     }
-    if (withBoundTicks) {
-        append(viewportHigh, true);
-    }
+    values.majorValues.prepend(viewportLow);
+    values.majorValues.append(viewportHigh);
+    values.hasBoundTicks = true;
+}
 
+/// \brief Returns the tick set that labels the major ticks of \a values in the \a viewportLow to \a viewportHigh range.
+TickSet tickSetFor(const AxisTickValues& values, const qreal viewportLow, const qreal viewportHigh)
+{
+    auto tickSet = TickSet{values.majorValues, viewportLow, viewportHigh, values.step, values.logScale, QList<bool>(values.majorValues.size(), false)};
+    if (values.hasBoundTicks) {
+        tickSet.bounds.first() = true;
+        tickSet.bounds.last() = true;
+    }
     return tickSet;
 }
 
@@ -266,22 +273,17 @@ TickSet tickSetFor(const AxisTickValues& values, const qreal viewportLow, const 
 
 AxisTicks AxisTickPainter::computeTicks(const qreal viewportMin, const qreal viewportMax, const bool logScale, const AxisTicker* ticker)
 {
-    auto values = computeTickValues(viewportMin, viewportMax, logScale, ticker);
-    const auto viewportLow = std::min(viewportMin, viewportMax);
-    const auto viewportHigh = std::max(viewportMin, viewportMax);
-    const auto placement = ticker != nullptr ? ticker->tickPlacement() : TickPlacement::RoundValues;
-    const auto withBoundTicks = placement != TickPlacement::RoundValues && hasTicks(viewportLow, viewportHigh, ticker);
-    if (placement == TickPlacement::Bounds) {
-        values.majorValues.clear();
-        values.subtickValues.clear();
+    const auto values = computeTickValues(viewportMin, viewportMax, logScale, ticker);
+    auto ticks = AxisTicks{};
+    // With Bounds, the calculated subticks are drawn by the subgrid only.
+    if (ticker != nullptr && ticker->tickPlacement() != TickPlacement::Bounds) {
+        ticks.subtickValues = values.subtickValues;
     }
-    if (values.majorValues.isEmpty() && !withBoundTicks) {
-        return AxisTicks{values.subtickValues, {}, {}, {}};
+    if (values.majorValues.isEmpty()) {
+        return ticks;
     }
 
-    const auto tickSet = tickSetFor(values, viewportLow, viewportHigh, withBoundTicks);
-
-    auto ticks = AxisTicks{values.subtickValues, {}, {}, {}};
+    const auto tickSet = tickSetFor(values, std::min(viewportMin, viewportMax), std::max(viewportMin, viewportMax));
     const auto labels = ticker->tickLabelFormatter()->formatTicks(tickSet);
     ticks.majorTicks.reserve(tickSet.values.size());
     for (auto i = qsizetype{0}; i < tickSet.values.size(); ++i) {
@@ -299,14 +301,16 @@ AxisTickValues AxisTickPainter::computeTickValues(const qreal viewportMin, const
     if (!hasTicks(viewportLow, viewportHigh, ticker)) {
         return {};
     }
+    auto values = AxisTickValues{};
     if (logScale && viewportLow > 0) {
-        auto values = computeLogScaleTickValues(viewportLow, viewportHigh, *ticker);
-        // A viewport inside one decade holds no power of ten; linear round values keep it labeled.
-        if (!values.majorValues.isEmpty()) {
-            return values;
-        }
+        values = computeLogScaleTickValues(viewportLow, viewportHigh, *ticker);
     }
-    return computeLinearTickValues(viewportLow, viewportHigh, *ticker);
+    // A log viewport inside one decade holds no power of ten; linear round values keep it labeled.
+    if (values.majorValues.isEmpty()) {
+        values = computeLinearTickValues(viewportLow, viewportHigh, *ticker);
+    }
+    applyTickPlacement(values, viewportLow, viewportHigh, *ticker);
+    return values;
 }
 
 void AxisTickPainter::paintTicks(QPainter* painter, const QRectF& rect, const qreal axisX, const qreal axisY, const Params& params, const AxisTicks& ticks,
