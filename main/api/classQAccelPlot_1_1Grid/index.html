@@ -1598,6 +1598,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#property-horizontalzeroline-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        property horizontalZeroLine
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#property-subgridcolor-12" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1646,6 +1657,17 @@
     <span class="md-ellipsis">
       
         property subGridVisible
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#property-verticalzeroline-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        property verticalZeroLine
       
     </span>
   </a>
@@ -1863,6 +1885,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#function-horizontalzeroline-22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function horizontalZeroLine
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#function-setgridcolor" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2027,6 +2060,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#function-verticalzeroline-22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function verticalZeroLine
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2093,6 +2137,10 @@
 <td style="text-align: left;"><a href="./#property-gridvisible-12"><strong>gridVisible</strong></a>  <br><em>Whether major grid lines are visible. Default:</em> <code>true</code> <em>.</em></td>
 </tr>
 <tr>
+<td style="text-align: right;">property <a href="../classQAccelPlot_1_1ZeroLine/"><strong>ZeroLine</strong></a> *</td>
+<td style="text-align: left;"><a href="./#property-horizontalzeroline-12"><strong>horizontalZeroLine</strong></a>  <br><em>Read-only constant: style of the line at Y = 0. Off by default.</em></td>
+</tr>
+<tr>
 <td style="text-align: right;">property QColor</td>
 <td style="text-align: left;"><a href="./#property-subgridcolor-12"><strong>subGridColor</strong></a>  <br><em>Color of the sub-grid lines. Default:</em> <code>Colors.dark.subGrid</code> <em>.</em></td>
 </tr>
@@ -2111,6 +2159,10 @@
 <tr>
 <td style="text-align: right;">property bool</td>
 <td style="text-align: left;"><a href="./#property-subgridvisible-12"><strong>subGridVisible</strong></a>  <br><em>Whether sub-grid lines are visible. Default:</em> <code>true</code> <em>.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">property <a href="../classQAccelPlot_1_1ZeroLine/"><strong>ZeroLine</strong></a> *</td>
+<td style="text-align: left;"><a href="./#property-verticalzeroline-12"><strong>verticalZeroLine</strong></a>  <br><em>Read-only constant: style of the line at X = 0. Off by default.</em></td>
 </tr>
 </tbody>
 </table>
@@ -2199,6 +2251,10 @@
 <td style="text-align: left;"><a href="#function-gridvisible-22"><strong>gridVisible</strong></a> () const<br><em>Returns</em> <code>true</code> <em>if major grid lines are visible.</em></td>
 </tr>
 <tr>
+<td style="text-align: right;"><a href="../classQAccelPlot_1_1ZeroLine/"><strong>ZeroLine</strong></a> *</td>
+<td style="text-align: left;"><a href="#function-horizontalzeroline-22"><strong>horizontalZeroLine</strong></a> () const<br><em>Returns the style of the line at Y = 0. Owned by the grid.</em></td>
+</tr>
+<tr>
 <td style="text-align: right;">void</td>
 <td style="text-align: left;"><a href="#function-setgridcolor"><strong>setGridColor</strong></a> (const QColor &amp; c) <br><em>Sets the major grid line color to</em> <em>c</em> <em>.</em></td>
 </tr>
@@ -2258,6 +2314,10 @@
 <td style="text-align: right;">bool</td>
 <td style="text-align: left;"><a href="#function-subgridvisible-22"><strong>subGridVisible</strong></a> () const<br><em>Returns</em> <code>true</code> <em>if sub-grid lines are visible.</em></td>
 </tr>
+<tr>
+<td style="text-align: right;"><a href="../classQAccelPlot_1_1ZeroLine/"><strong>ZeroLine</strong></a> *</td>
+<td style="text-align: left;"><a href="#function-verticalzeroline-22"><strong>verticalZeroLine</strong></a> () const<br><em>Returns the style of the line at X = 0. Owned by the grid.</em></td>
+</tr>
 </tbody>
 </table>
 <h2 id="detailed-description">Detailed Description<a class="headerlink" href="#detailed-description" title="Permanent link">&para;</a></h2>
@@ -2294,241 +2354,265 @@
 </code></pre></div></p>
 <hr>
 
+<h3 id="property-horizontalzeroline-12">property horizontalZeroLine<a class="headerlink" href="#property-horizontalzeroline-12" title="Permanent link">&para;</a></h3>
+<p><em>Read-only constant: style of the line at Y = 0. Off by default.</em> 
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">ZeroLine</span><span class="o">*</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">horizontalZeroLine</span><span class="p">;</span>
+</code></pre></div></p>
+<hr>
+
 <h3 id="property-subgridcolor-12">property subGridColor<a class="headerlink" href="#property-subgridcolor-12" title="Permanent link">&para;</a></h3>
 <p><em>Color of the sub-grid lines. Default:</em> <code>Colors.dark.subGrid</code> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">QColor</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">subGridColor</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">QColor</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">subGridColor</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="property-subgridhorizontallinesvisible-12">property subGridHorizontalLinesVisible<a class="headerlink" href="#property-subgridhorizontallinesvisible-12" title="Permanent link">&para;</a></h3>
 <p><em>Whether horizontal sub-grid lines are visible. Default:</em> <code>true</code> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">subGridHorizontalLinesVisible</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">subGridHorizontalLinesVisible</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="property-subgridlinewidth-12">property subGridLineWidth<a class="headerlink" href="#property-subgridlinewidth-12" title="Permanent link">&para;</a></h3>
 <p><em>Width in pixels of the sub-grid lines. Default: 1.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">subGridLineWidth</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">subGridLineWidth</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="property-subgridverticallinesvisible-12">property subGridVerticalLinesVisible<a class="headerlink" href="#property-subgridverticallinesvisible-12" title="Permanent link">&para;</a></h3>
 <p><em>Whether vertical sub-grid lines are visible. Default:</em> <code>true</code> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">subGridVerticalLinesVisible</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">subGridVerticalLinesVisible</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="property-subgridvisible-12">property subGridVisible<a class="headerlink" href="#property-subgridvisible-12" title="Permanent link">&para;</a></h3>
 <p><em>Whether sub-grid lines are visible. Default:</em> <code>true</code> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">subGridVisible</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">subGridVisible</span><span class="p">;</span>
+</code></pre></div></p>
+<hr>
+
+<h3 id="property-verticalzeroline-12">property verticalZeroLine<a class="headerlink" href="#property-verticalzeroline-12" title="Permanent link">&para;</a></h3>
+<p><em>Read-only constant: style of the line at X = 0. Off by default.</em> 
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">ZeroLine</span><span class="o">*</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">verticalZeroLine</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 <h2 id="public-signals-documentation">Public Signals Documentation<a class="headerlink" href="#public-signals-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="signal-gridcolorchanged">signal gridColorChanged<a class="headerlink" href="#signal-gridcolorchanged" title="Permanent link">&para;</a></h3>
 <p><em>Emitted when the gridColor property changes.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">gridColorChanged</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">gridColorChanged</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="signal-gridhorizontallinesvisiblechanged">signal gridHorizontalLinesVisibleChanged<a class="headerlink" href="#signal-gridhorizontallinesvisiblechanged" title="Permanent link">&para;</a></h3>
 <p><em>Emitted when the gridHorizontalLinesVisible property changes.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">gridHorizontalLinesVisibleChanged</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">gridHorizontalLinesVisibleChanged</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="signal-gridlinewidthchanged">signal gridLineWidthChanged<a class="headerlink" href="#signal-gridlinewidthchanged" title="Permanent link">&para;</a></h3>
 <p><em>Emitted when the gridLineWidth property changes.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">gridLineWidthChanged</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">gridLineWidthChanged</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="signal-gridverticallinesvisiblechanged">signal gridVerticalLinesVisibleChanged<a class="headerlink" href="#signal-gridverticallinesvisiblechanged" title="Permanent link">&para;</a></h3>
 <p><em>Emitted when the gridVerticalLinesVisible property changes.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">gridVerticalLinesVisibleChanged</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">gridVerticalLinesVisibleChanged</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="signal-gridvisiblechanged">signal gridVisibleChanged<a class="headerlink" href="#signal-gridvisiblechanged" title="Permanent link">&para;</a></h3>
 <p><em>Emitted when the gridVisible property changes.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">gridVisibleChanged</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">gridVisibleChanged</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="signal-subgridcolorchanged">signal subGridColorChanged<a class="headerlink" href="#signal-subgridcolorchanged" title="Permanent link">&para;</a></h3>
 <p><em>Emitted when the subGridColor property changes.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">subGridColorChanged</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">subGridColorChanged</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="signal-subgridhorizontallinesvisiblechanged">signal subGridHorizontalLinesVisibleChanged<a class="headerlink" href="#signal-subgridhorizontallinesvisiblechanged" title="Permanent link">&para;</a></h3>
 <p><em>Emitted when the subGridHorizontalLinesVisible property changes.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">subGridHorizontalLinesVisibleChanged</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">subGridHorizontalLinesVisibleChanged</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="signal-subgridlinewidthchanged">signal subGridLineWidthChanged<a class="headerlink" href="#signal-subgridlinewidthchanged" title="Permanent link">&para;</a></h3>
 <p><em>Emitted when the subGridLineWidth property changes.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">subGridLineWidthChanged</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">subGridLineWidthChanged</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="signal-subgridverticallinesvisiblechanged">signal subGridVerticalLinesVisibleChanged<a class="headerlink" href="#signal-subgridverticallinesvisiblechanged" title="Permanent link">&para;</a></h3>
 <p><em>Emitted when the subGridVerticalLinesVisible property changes.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">subGridVerticalLinesVisibleChanged</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">subGridVerticalLinesVisibleChanged</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="signal-subgridvisiblechanged">signal subGridVisibleChanged<a class="headerlink" href="#signal-subgridvisiblechanged" title="Permanent link">&para;</a></h3>
 <p><em>Emitted when the subGridVisible property changes.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">subGridVisibleChanged</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">subGridVisibleChanged</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 <h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-grid">function Grid<a class="headerlink" href="#function-grid" title="Permanent link">&para;</a></h3>
 <p><em>Constructs a</em> <a href="./"><em><strong>Grid</strong></em></a> <em>with the given__parent</em> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="k">explicit</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">Grid</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="w">    </span><span class="n">QObject</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">parent</span><span class="o">=</span><span class="nb">nullptr</span>
-<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="p">)</span><span class="w"> </span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="k">explicit</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">Grid</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="w">    </span><span class="n">QObject</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">parent</span><span class="o">=</span><span class="nb">nullptr</span>
+<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-gridcolor-22">function gridColor<a class="headerlink" href="#function-gridcolor-22" title="Permanent link">&para;</a></h3>
 <p><em>Returns the major grid line color.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="n">QColor</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">gridColor</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="n">QColor</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">gridColor</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-gridhorizontallinesvisible-22">function gridHorizontalLinesVisible<a class="headerlink" href="#function-gridhorizontallinesvisible-22" title="Permanent link">&para;</a></h3>
 <p><em>Returns</em> <code>true</code> <em>if horizontal major grid lines are visible.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">gridHorizontalLinesVisible</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">gridHorizontalLinesVisible</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-gridlinewidth-22">function gridLineWidth<a class="headerlink" href="#function-gridlinewidth-22" title="Permanent link">&para;</a></h3>
 <p><em>Returns the major grid line width.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">gridLineWidth</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">gridLineWidth</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-gridverticallinesvisible-22">function gridVerticalLinesVisible<a class="headerlink" href="#function-gridverticallinesvisible-22" title="Permanent link">&para;</a></h3>
 <p><em>Returns</em> <code>true</code> <em>if vertical major grid lines are visible.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">gridVerticalLinesVisible</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">gridVerticalLinesVisible</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-gridvisible-22">function gridVisible<a class="headerlink" href="#function-gridvisible-22" title="Permanent link">&para;</a></h3>
 <p><em>Returns</em> <code>true</code> <em>if major grid lines are visible.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">gridVisible</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">gridVisible</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+</code></pre></div></p>
+<hr>
+
+<h3 id="function-horizontalzeroline-22">function horizontalZeroLine<a class="headerlink" href="#function-horizontalzeroline-22" title="Permanent link">&para;</a></h3>
+<p><em>Returns the style of the line at Y = 0. Owned by the grid.</em> 
+<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="n">ZeroLine</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">horizontalZeroLine</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-setgridcolor">function setGridColor<a class="headerlink" href="#function-setgridcolor" title="Permanent link">&para;</a></h3>
 <p><em>Sets the major grid line color to</em> <em>c</em> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">setGridColor</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QColor</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">c</span>
-<a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a><span class="p">)</span><span class="w"> </span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">setGridColor</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QColor</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">c</span>
+<a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-setgridhorizontallinesvisible">function setGridHorizontalLinesVisible<a class="headerlink" href="#function-setgridhorizontallinesvisible" title="Permanent link">&para;</a></h3>
 <p><em>Sets horizontal major grid line visibility to</em> <em>on</em> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">setGridHorizontalLinesVisible</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">on</span>
-<a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a><span class="p">)</span><span class="w"> </span>
-</code></pre></div></p>
-<hr>
-
-<h3 id="function-setgridlinewidth">function setGridLineWidth<a class="headerlink" href="#function-setgridlinewidth" title="Permanent link">&para;</a></h3>
-<p><em>Sets the major grid line width to</em> <em>w</em> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">setGridLineWidth</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">w</span>
-<a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a><span class="p">)</span><span class="w"> </span>
-</code></pre></div></p>
-<hr>
-
-<h3 id="function-setgridverticallinesvisible">function setGridVerticalLinesVisible<a class="headerlink" href="#function-setgridverticallinesvisible" title="Permanent link">&para;</a></h3>
-<p><em>Sets vertical major grid line visibility to</em> <em>on</em> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">setGridVerticalLinesVisible</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">on</span>
-<a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a><span class="p">)</span><span class="w"> </span>
-</code></pre></div></p>
-<hr>
-
-<h3 id="function-setgridvisible">function setGridVisible<a class="headerlink" href="#function-setgridvisible" title="Permanent link">&para;</a></h3>
-<p><em>Sets major grid line visibility to</em> <em>on</em> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">setGridVisible</span><span class="w"> </span><span class="p">(</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">setGridHorizontalLinesVisible</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">on</span>
 <a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
 <hr>
 
-<h3 id="function-setsubgridcolor">function setSubGridColor<a class="headerlink" href="#function-setsubgridcolor" title="Permanent link">&para;</a></h3>
-<p><em>Sets the sub-grid line color to</em> <em>c</em> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">setSubGridColor</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QColor</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">c</span>
+<h3 id="function-setgridlinewidth">function setGridLineWidth<a class="headerlink" href="#function-setgridlinewidth" title="Permanent link">&para;</a></h3>
+<p><em>Sets the major grid line width to</em> <em>w</em> <em>.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">setGridLineWidth</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">w</span>
 <a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
 <hr>
 
-<h3 id="function-setsubgridhorizontallinesvisible">function setSubGridHorizontalLinesVisible<a class="headerlink" href="#function-setsubgridhorizontallinesvisible" title="Permanent link">&para;</a></h3>
-<p><em>Sets horizontal sub-grid line visibility to</em> <em>on</em> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">setSubGridHorizontalLinesVisible</span><span class="w"> </span><span class="p">(</span>
+<h3 id="function-setgridverticallinesvisible">function setGridVerticalLinesVisible<a class="headerlink" href="#function-setgridverticallinesvisible" title="Permanent link">&para;</a></h3>
+<p><em>Sets vertical major grid line visibility to</em> <em>on</em> <em>.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">setGridVerticalLinesVisible</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">on</span>
 <a id="__codelineno-32-3" name="__codelineno-32-3" href="#__codelineno-32-3"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
 <hr>
 
-<h3 id="function-setsubgridlinewidth">function setSubGridLineWidth<a class="headerlink" href="#function-setsubgridlinewidth" title="Permanent link">&para;</a></h3>
-<p><em>Sets the sub-grid line width to</em> <em>w</em> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">setSubGridLineWidth</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">w</span>
+<h3 id="function-setgridvisible">function setGridVisible<a class="headerlink" href="#function-setgridvisible" title="Permanent link">&para;</a></h3>
+<p><em>Sets major grid line visibility to</em> <em>on</em> <em>.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">setGridVisible</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">on</span>
 <a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
 <hr>
 
-<h3 id="function-setsubgridverticallinesvisible">function setSubGridVerticalLinesVisible<a class="headerlink" href="#function-setsubgridverticallinesvisible" title="Permanent link">&para;</a></h3>
-<p><em>Sets vertical sub-grid line visibility to</em> <em>on</em> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">setSubGridVerticalLinesVisible</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">on</span>
+<h3 id="function-setsubgridcolor">function setSubGridColor<a class="headerlink" href="#function-setsubgridcolor" title="Permanent link">&para;</a></h3>
+<p><em>Sets the sub-grid line color to</em> <em>c</em> <em>.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">setSubGridColor</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QColor</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">c</span>
 <a id="__codelineno-34-3" name="__codelineno-34-3" href="#__codelineno-34-3"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
 <hr>
 
-<h3 id="function-setsubgridvisible">function setSubGridVisible<a class="headerlink" href="#function-setsubgridvisible" title="Permanent link">&para;</a></h3>
-<p><em>Sets sub-grid line visibility to</em> <em>on</em> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">setSubGridVisible</span><span class="w"> </span><span class="p">(</span>
+<h3 id="function-setsubgridhorizontallinesvisible">function setSubGridHorizontalLinesVisible<a class="headerlink" href="#function-setsubgridhorizontallinesvisible" title="Permanent link">&para;</a></h3>
+<p><em>Sets horizontal sub-grid line visibility to</em> <em>on</em> <em>.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">setSubGridHorizontalLinesVisible</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">on</span>
 <a id="__codelineno-35-3" name="__codelineno-35-3" href="#__codelineno-35-3"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
 <hr>
 
+<h3 id="function-setsubgridlinewidth">function setSubGridLineWidth<a class="headerlink" href="#function-setsubgridlinewidth" title="Permanent link">&para;</a></h3>
+<p><em>Sets the sub-grid line width to</em> <em>w</em> <em>.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">setSubGridLineWidth</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-36-2" name="__codelineno-36-2" href="#__codelineno-36-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">w</span>
+<a id="__codelineno-36-3" name="__codelineno-36-3" href="#__codelineno-36-3"></a><span class="p">)</span><span class="w"> </span>
+</code></pre></div></p>
+<hr>
+
+<h3 id="function-setsubgridverticallinesvisible">function setSubGridVerticalLinesVisible<a class="headerlink" href="#function-setsubgridverticallinesvisible" title="Permanent link">&para;</a></h3>
+<p><em>Sets vertical sub-grid line visibility to</em> <em>on</em> <em>.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">setSubGridVerticalLinesVisible</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-37-2" name="__codelineno-37-2" href="#__codelineno-37-2"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">on</span>
+<a id="__codelineno-37-3" name="__codelineno-37-3" href="#__codelineno-37-3"></a><span class="p">)</span><span class="w"> </span>
+</code></pre></div></p>
+<hr>
+
+<h3 id="function-setsubgridvisible">function setSubGridVisible<a class="headerlink" href="#function-setsubgridvisible" title="Permanent link">&para;</a></h3>
+<p><em>Sets sub-grid line visibility to</em> <em>on</em> <em>.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">setSubGridVisible</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-38-2" name="__codelineno-38-2" href="#__codelineno-38-2"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">on</span>
+<a id="__codelineno-38-3" name="__codelineno-38-3" href="#__codelineno-38-3"></a><span class="p">)</span><span class="w"> </span>
+</code></pre></div></p>
+<hr>
+
 <h3 id="function-subgridcolor-22">function subGridColor<a class="headerlink" href="#function-subgridcolor-22" title="Permanent link">&para;</a></h3>
 <p><em>Returns the sub-grid line color.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="n">QColor</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">subGridColor</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a><span class="n">QColor</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">subGridColor</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-subgridhorizontallinesvisible-22">function subGridHorizontalLinesVisible<a class="headerlink" href="#function-subgridhorizontallinesvisible-22" title="Permanent link">&para;</a></h3>
 <p><em>Returns</em> <code>true</code> <em>if horizontal sub-grid lines are visible.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">subGridHorizontalLinesVisible</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">subGridHorizontalLinesVisible</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-subgridlinewidth-22">function subGridLineWidth<a class="headerlink" href="#function-subgridlinewidth-22" title="Permanent link">&para;</a></h3>
 <p><em>Returns the sub-grid line width.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">subGridLineWidth</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">subGridLineWidth</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-subgridverticallinesvisible-22">function subGridVerticalLinesVisible<a class="headerlink" href="#function-subgridverticallinesvisible-22" title="Permanent link">&para;</a></h3>
 <p><em>Returns</em> <code>true</code> <em>if vertical sub-grid lines are visible.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">subGridVerticalLinesVisible</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">subGridVerticalLinesVisible</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-subgridvisible-22">function subGridVisible<a class="headerlink" href="#function-subgridvisible-22" title="Permanent link">&para;</a></h3>
 <p><em>Returns</em> <code>true</code> <em>if sub-grid lines are visible.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">subGridVisible</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">subGridVisible</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+</code></pre></div></p>
+<hr>
+
+<h3 id="function-verticalzeroline-22">function verticalZeroLine<a class="headerlink" href="#function-verticalzeroline-22" title="Permanent link">&para;</a></h3>
+<p><em>Returns the style of the line at X = 0. Owned by the grid.</em> 
+<div class="highlight"><pre><span></span><code><a id="__codelineno-44-1" name="__codelineno-44-1" href="#__codelineno-44-1"></a><span class="n">ZeroLine</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">verticalZeroLine</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 

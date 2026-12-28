@@ -168,6 +168,7 @@
 | struct | [**TickSetLabels**](structQAccelPlot_1_1TickSetLabels.md) <br>_The text a formatter returns for a_ `TickSet` _._ |
 | class | [**TransitionRunner**](classQAccelPlot_1_1TransitionRunner.md) <br>_Runs the enter, update, and exit transitions of one item, such as a custom series._  |
 | class | [**UnitTickLabelFormatter**](classQAccelPlot_1_1UnitTickLabelFormatter.md) <br>_Numeric tick label formatter that writes the tick labels in a unit with an automatic SI unit prefix._  |
+| class | [**ZeroLine**](classQAccelPlot_1_1ZeroLine.md) <br>_Style of the line at Y = 0 or X = 0, exposed as the_ `Grid.horizontalZeroLine` _and_`Grid.verticalZeroLine` _grouped properties._ |
 
 
 ## Public Types

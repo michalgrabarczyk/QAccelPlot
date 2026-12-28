@@ -114,6 +114,7 @@ flowchart TB
 | property QColor | [**tooltipText**](classQAccelPlot_1_1ColorPalette.md#property-tooltiptext)  <br> |
 | property QColor | [**transparent**](classQAccelPlot_1_1ColorPalette.md#property-transparent)  <br> |
 | property QColor | [**window**](classQAccelPlot_1_1ColorPalette.md#property-window)  <br> |
+| property QColor | [**zeroLine**](classQAccelPlot_1_1ColorPalette.md#property-zeroline)  <br> |
 
 
 
@@ -865,6 +866,20 @@ QColor QAccelPlot::ColorPalette::transparent;
 
 ```C++
 QColor QAccelPlot::ColorPalette::window;
+```
+
+
+
+
+<hr>
+
+
+
+
+### property zeroLine {#property-zeroline}
+
+```C++
+QColor QAccelPlot::ColorPalette::zeroLine;
 ```
 
 

@@ -1,0 +1,329 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classQAccelPlot_1_1ZeroLine" kind="class" language="C++" prot="public">
+    <compoundname>QAccelPlot::ZeroLine</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">QObject</basecompoundref>
+    <includes local="no">ZeroLine.hpp</includes>
+    <sectiondef kind="property">
+      <memberdef kind="property" id="classQAccelPlot_1_1ZeroLine_1a94219f03ec91d43b10f1bfa59bc4754e" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>QML_ANONYMOUSbool</type>
+        <definition>QML_ANONYMOUSbool QAccelPlot::ZeroLine::visible</definition>
+        <argsstring></argsstring>
+        <name>visible</name>
+        <qualifiedname>QAccelPlot::ZeroLine::visible</qualifiedname>
+        <read>visible</read>
+        <write>setVisible</write>
+        <briefdescription>
+<para>Whether the zero line is drawn. Default: <computeroutput>false</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" line="27" column="5" bodyfile="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" bodystart="27" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="classQAccelPlot_1_1ZeroLine_1a9b96c35eeb4982730fc94f8cfb5513ce" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>QColor</type>
+        <definition>QColor QAccelPlot::ZeroLine::color</definition>
+        <argsstring></argsstring>
+        <name>color</name>
+        <qualifiedname>QAccelPlot::ZeroLine::color</qualifiedname>
+        <read>color</read>
+        <write>setColor</write>
+        <briefdescription>
+<para>Color of the zero line. Default: <computeroutput>Colors.dark.zeroLine</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" line="29" column="5" bodyfile="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" bodystart="29" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="classQAccelPlot_1_1ZeroLine_1aa0f216ba12497a9789356f8b25131074" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>qreal</type>
+        <definition>qreal QAccelPlot::ZeroLine::width</definition>
+        <argsstring></argsstring>
+        <name>width</name>
+        <qualifiedname>QAccelPlot::ZeroLine::width</qualifiedname>
+        <read>width</read>
+        <write>setWidth</write>
+        <briefdescription>
+<para>Width in pixels of the zero line, clamped to at least 0. A width of 0 hides the zero line and the grid line it replaces. Default: 2. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" line="31" column="5" bodyfile="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" bodystart="31" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classQAccelPlot_1_1ZeroLine_1a21a0c647cfef8820d5d986f1573f384b" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool QAccelPlot::ZeroLine::visible_</definition>
+        <argsstring></argsstring>
+        <name>visible_</name>
+        <qualifiedname>QAccelPlot::ZeroLine::visible_</qualifiedname>
+        <initializer>{false}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" line="61" column="10" bodyfile="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" bodystart="61" bodyend="61"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1ZeroLine_1ab8bf515263e83b9a58dc48e0fd505408" prot="private" static="no" mutable="no">
+        <type>QColor</type>
+        <definition>QColor QAccelPlot::ZeroLine::color_</definition>
+        <argsstring></argsstring>
+        <name>color_</name>
+        <qualifiedname>QAccelPlot::ZeroLine::color_</qualifiedname>
+        <initializer>{<ref refid="classQAccelPlot_1_1ColorPalette_1ab932bbb47c7cf2198f0cd6930b53788e" kindref="member">ColorPalette::dark</ref>().zeroLine}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" line="62" column="12" bodyfile="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" bodystart="62" bodyend="62"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1ZeroLine_1a8c8720ba701bb6d7c2d20209bfafa944" prot="private" static="no" mutable="no">
+        <type>qreal</type>
+        <definition>qreal QAccelPlot::ZeroLine::width_</definition>
+        <argsstring></argsstring>
+        <name>width_</name>
+        <qualifiedname>QAccelPlot::ZeroLine::width_</qualifiedname>
+        <initializer>{2.0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" line="63" column="11" bodyfile="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" bodystart="63" bodyend="63"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classQAccelPlot_1_1ZeroLine_1a4c5693c240e568413d7e4d1655c747e8" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>QAccelPlot::ZeroLine::ZeroLine</definition>
+        <argsstring>(QObject *parent=nullptr)</argsstring>
+        <name>ZeroLine</name>
+        <qualifiedname>QAccelPlot::ZeroLine::ZeroLine</qualifiedname>
+        <param>
+          <type>QObject *</type>
+          <declname>parent</declname>
+          <defval>nullptr</defval>
+        </param>
+        <briefdescription>
+<para>Constructs a <ref refid="classQAccelPlot_1_1ZeroLine" kindref="compound">ZeroLine</ref> with the given <emphasis>parent</emphasis>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" line="35" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1ZeroLine_1abcff0b66ba52302fbcc68948886edcd2" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool QAccelPlot::ZeroLine::visible</definition>
+        <argsstring>() const</argsstring>
+        <name>visible</name>
+        <qualifiedname>QAccelPlot::ZeroLine::visible</qualifiedname>
+        <briefdescription>
+<para>Returns <computeroutput>true</computeroutput> if the zero line is drawn. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" line="38" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1ZeroLine_1a36296c47728c22832416737e9c82d809" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::ZeroLine::setVisible</definition>
+        <argsstring>(bool on)</argsstring>
+        <name>setVisible</name>
+        <qualifiedname>QAccelPlot::ZeroLine::setVisible</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>on</declname>
+        </param>
+        <briefdescription>
+<para>Sets whether the zero line is drawn to <emphasis>on</emphasis>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" line="40" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1ZeroLine_1a754b4cd6733f9b0ff4a640151751e180" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>QColor</type>
+        <definition>QColor QAccelPlot::ZeroLine::color</definition>
+        <argsstring>() const</argsstring>
+        <name>color</name>
+        <qualifiedname>QAccelPlot::ZeroLine::color</qualifiedname>
+        <briefdescription>
+<para>Returns the zero line color. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" line="43" column="12"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1ZeroLine_1a1ed6ee974ca4f6c6c95fee1a1e463604" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::ZeroLine::setColor</definition>
+        <argsstring>(const QColor &amp;color)</argsstring>
+        <name>setColor</name>
+        <qualifiedname>QAccelPlot::ZeroLine::setColor</qualifiedname>
+        <param>
+          <type>const QColor &amp;</type>
+          <declname>color</declname>
+        </param>
+        <briefdescription>
+<para>Sets the zero line color to <emphasis>color</emphasis>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" line="45" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1ZeroLine_1ae2e41ddcfe43cc5744f2f1223ddc1bea" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>qreal</type>
+        <definition>qreal QAccelPlot::ZeroLine::width</definition>
+        <argsstring>() const</argsstring>
+        <name>width</name>
+        <qualifiedname>QAccelPlot::ZeroLine::width</qualifiedname>
+        <briefdescription>
+<para>Returns the zero line width in pixels. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" line="48" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1ZeroLine_1ad07ca28bc08942135cc3597be6ae7117" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::ZeroLine::setWidth</definition>
+        <argsstring>(qreal width)</argsstring>
+        <name>setWidth</name>
+        <qualifiedname>QAccelPlot::ZeroLine::setWidth</qualifiedname>
+        <param>
+          <type>qreal</type>
+          <declname>width</declname>
+        </param>
+        <briefdescription>
+<para>Sets the zero line width to <emphasis>width</emphasis> pixels. Negative values are clamped to 0. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" line="50" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="signal">
+      <memberdef kind="signal" id="classQAccelPlot_1_1ZeroLine_1aaea17bb677574c79648177cfe75d2ec0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::ZeroLine::visibleChanged</definition>
+        <argsstring>()</argsstring>
+        <name>visibleChanged</name>
+        <qualifiedname>QAccelPlot::ZeroLine::visibleChanged</qualifiedname>
+        <briefdescription>
+<para>Emitted when the visible property changes. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" line="54" column="10"/>
+      </memberdef>
+      <memberdef kind="signal" id="classQAccelPlot_1_1ZeroLine_1a48013f3163af92e943e726d9e3f87521" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::ZeroLine::colorChanged</definition>
+        <argsstring>()</argsstring>
+        <name>colorChanged</name>
+        <qualifiedname>QAccelPlot::ZeroLine::colorChanged</qualifiedname>
+        <briefdescription>
+<para>Emitted when the color property changes. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" line="56" column="10"/>
+      </memberdef>
+      <memberdef kind="signal" id="classQAccelPlot_1_1ZeroLine_1a904061b700a9d560c53a41f2ed8e38b0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::ZeroLine::widthChanged</definition>
+        <argsstring>()</argsstring>
+        <name>widthChanged</name>
+        <qualifiedname>QAccelPlot::ZeroLine::widthChanged</qualifiedname>
+        <briefdescription>
+<para>Emitted when the width property changes. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" line="58" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Style of the line at Y = 0 or X = 0, exposed as the <computeroutput><ref refid="classQAccelPlot_1_1Grid_1ac38dbcc81a3c61c82794a0eb24dffd74" kindref="member">Grid.horizontalZeroLine</ref></computeroutput> and <computeroutput><ref refid="classQAccelPlot_1_1Grid_1ac66b076d821628df5972b43bcb60c024" kindref="member">Grid.verticalZeroLine</ref></computeroutput> grouped properties. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>A zero line replaces the grid line at 0 and is drawn above the other grid lines and below the plot border and the series. It is drawn whenever 0 is in the axis&apos; viewport range, bounds included, even without a tick there or with the grid hidden. A logarithmic axis has none.</para>
+<para><simplesect kind="see"><para><ref refid="classQAccelPlot_1_1Grid" kindref="compound">Grid</ref> </para>
+</simplesect>
+</para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>QAccelPlot::ZeroLine</label>
+        <link refid="classQAccelPlot_1_1ZeroLine"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>QObject</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>QAccelPlot::ZeroLine</label>
+        <link refid="classQAccelPlot_1_1ZeroLine"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>QObject</label>
+      </node>
+    </collaborationgraph>
+    <location file="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" line="23" column="1" bodyfile="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" bodystart="23" bodyend="64"/>
+    <listofallmembers>
+      <member refid="classQAccelPlot_1_1ZeroLine_1a9b96c35eeb4982730fc94f8cfb5513ce" prot="public" virt="non-virtual"><scope>QAccelPlot::ZeroLine</scope><name>color</name></member>
+      <member refid="classQAccelPlot_1_1ZeroLine_1a754b4cd6733f9b0ff4a640151751e180" prot="public" virt="non-virtual"><scope>QAccelPlot::ZeroLine</scope><name>color</name></member>
+      <member refid="classQAccelPlot_1_1ZeroLine_1ab8bf515263e83b9a58dc48e0fd505408" prot="private" virt="non-virtual"><scope>QAccelPlot::ZeroLine</scope><name>color_</name></member>
+      <member refid="classQAccelPlot_1_1ZeroLine_1a48013f3163af92e943e726d9e3f87521" prot="public" virt="non-virtual"><scope>QAccelPlot::ZeroLine</scope><name>colorChanged</name></member>
+      <member refid="classQAccelPlot_1_1ZeroLine_1a1ed6ee974ca4f6c6c95fee1a1e463604" prot="public" virt="non-virtual"><scope>QAccelPlot::ZeroLine</scope><name>setColor</name></member>
+      <member refid="classQAccelPlot_1_1ZeroLine_1a36296c47728c22832416737e9c82d809" prot="public" virt="non-virtual"><scope>QAccelPlot::ZeroLine</scope><name>setVisible</name></member>
+      <member refid="classQAccelPlot_1_1ZeroLine_1ad07ca28bc08942135cc3597be6ae7117" prot="public" virt="non-virtual"><scope>QAccelPlot::ZeroLine</scope><name>setWidth</name></member>
+      <member refid="classQAccelPlot_1_1ZeroLine_1a94219f03ec91d43b10f1bfa59bc4754e" prot="public" virt="non-virtual"><scope>QAccelPlot::ZeroLine</scope><name>visible</name></member>
+      <member refid="classQAccelPlot_1_1ZeroLine_1abcff0b66ba52302fbcc68948886edcd2" prot="public" virt="non-virtual"><scope>QAccelPlot::ZeroLine</scope><name>visible</name></member>
+      <member refid="classQAccelPlot_1_1ZeroLine_1a21a0c647cfef8820d5d986f1573f384b" prot="private" virt="non-virtual"><scope>QAccelPlot::ZeroLine</scope><name>visible_</name></member>
+      <member refid="classQAccelPlot_1_1ZeroLine_1aaea17bb677574c79648177cfe75d2ec0" prot="public" virt="non-virtual"><scope>QAccelPlot::ZeroLine</scope><name>visibleChanged</name></member>
+      <member refid="classQAccelPlot_1_1ZeroLine_1aa0f216ba12497a9789356f8b25131074" prot="public" virt="non-virtual"><scope>QAccelPlot::ZeroLine</scope><name>width</name></member>
+      <member refid="classQAccelPlot_1_1ZeroLine_1ae2e41ddcfe43cc5744f2f1223ddc1bea" prot="public" virt="non-virtual"><scope>QAccelPlot::ZeroLine</scope><name>width</name></member>
+      <member refid="classQAccelPlot_1_1ZeroLine_1a8c8720ba701bb6d7c2d20209bfafa944" prot="private" virt="non-virtual"><scope>QAccelPlot::ZeroLine</scope><name>width_</name></member>
+      <member refid="classQAccelPlot_1_1ZeroLine_1a904061b700a9d560c53a41f2ed8e38b0" prot="public" virt="non-virtual"><scope>QAccelPlot::ZeroLine</scope><name>widthChanged</name></member>
+      <member refid="classQAccelPlot_1_1ZeroLine_1a4c5693c240e568413d7e4d1655c747e8" prot="public" virt="non-virtual"><scope>QAccelPlot::ZeroLine</scope><name>ZeroLine</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -72,7 +72,7 @@ flowchart TB
 
 | Type | Name |
 | ---: | :--- |
-|   | [**GridNode**](#function-gridnode) () <br>_Constructs a_ [_**GridNode**_](classQAccelPlot_1_1GridNode.md) _with empty sub-grid and main grid children._ |
+|   | [**GridNode**](#function-gridnode) () <br>_Constructs a_ [_**GridNode**_](classQAccelPlot_1_1GridNode.md) _with empty sub-grid, main grid, and zero line children._ |
 |  void | [**update**](#function-update) (const [**Grid**](classQAccelPlot_1_1Grid.md) \* grid, const [**Axis**](classQAccelPlot_1_1Axis.md) \* xAxis, const [**Axis**](classQAccelPlot_1_1Axis.md) \* yAxis, const QRectF & plotRect) <br>_Recomputes and updates all grid geometry from the supplied configuration objects._  |
 
 
@@ -108,7 +108,7 @@ flowchart TB
 Draws grid lines at the tick values from `AxisTickPainter::computeTickValues()`, the same values the axis places its tick marks at, so both stay aligned under all zoom levels, including log scale.
 
 
-Keeps two child geometry nodes, sub-grid first and main grid second, for its whole lifetime and updates them in place. A hidden layer keeps its node with no vertices. Adding or removing nodes would make the Qt Quick renderer rebuild all batches and re-upload every series' vertex data. 
+Keeps four child geometry nodes, sub-grid, main grid, vertical zero line, and horizontal zero line from bottom to top, for its whole lifetime and updates them in place. A hidden layer keeps its node with no vertices. Adding or removing nodes would make the Qt Quick renderer rebuild all batches and re-upload every series' vertex data. 
 
 
     
@@ -120,7 +120,7 @@ Keeps two child geometry nodes, sub-grid first and main grid second, for its who
 
 ### function GridNode {#function-gridnode}
 
-_Constructs a_ [_**GridNode**_](classQAccelPlot_1_1GridNode.md) _with empty sub-grid and main grid children._
+_Constructs a_ [_**GridNode**_](classQAccelPlot_1_1GridNode.md) _with empty sub-grid, main grid, and zero line children._
 ```C++
 explicit QAccelPlot::GridNode::GridNode () 
 ```
@@ -152,7 +152,7 @@ void QAccelPlot::GridNode::update (
 **Parameters:**
 
 
-* `grid` [**Grid**](classQAccelPlot_1_1Grid.md) configuration (line widths, visibility flags, colors). 
+* `grid` [**Grid**](classQAccelPlot_1_1Grid.md) configuration (line widths, visibility flags, colors, zero line styles). 
 * `xAxis` Horizontal axis used to determine column positions. 
 * `yAxis` Vertical axis used to determine row positions. 
 * `plotRect` Plot area rectangle in item-local pixel coordinates. 

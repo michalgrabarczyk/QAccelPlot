@@ -20,6 +20,7 @@
   --qap-subtick: #94a3b8;
   --qap-grid: #d2dbe5;
   --qap-sub-grid: #e8edf2;
+  --qap-zero-line: #94a3b8;
   --qap-axis-label: #4d5b6d;
   --qap-axis-tick-label: #405064;
   --qap-text: #182233;
@@ -74,6 +75,7 @@
   --qap-subtick: #536174;
   --qap-grid: #2d3947;
   --qap-sub-grid: #212b36;
+  --qap-zero-line: #536174;
   --qap-axis-label: #b5c0ce;
   --qap-axis-tick-label: #f1f5f9;
   --qap-text: #f1f5f9;

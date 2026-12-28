@@ -222,6 +222,7 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
     * **struct** [**TickSetLabels**](structQAccelPlot_1_1TickSetLabels.md) _The text a formatter returns for a_ `TickSet` _._    
     * **class** [**TransitionRunner**](classQAccelPlot_1_1TransitionRunner.md) _Runs the enter, update, and exit transitions of one item, such as a custom series._     
     * **class** [**UnitTickLabelFormatter**](classQAccelPlot_1_1UnitTickLabelFormatter.md) _Numeric tick label formatter that writes the tick labels in a unit with an automatic SI unit prefix._     
+    * **class** [**ZeroLine**](classQAccelPlot_1_1ZeroLine.md) _Style of the line at Y = 0 or X = 0, exposed as the_ `Grid.horizontalZeroLine` _and_`Grid.verticalZeroLine` _grouped properties._    
 * **struct** [**DataRangeSource**](structQAccelPlot_1_1Axis_1_1DataRangeSource.md)     
 * **struct** [**ArcLengthScale**](structQAccelPlot_1_1BandEdgeRenderer_1_1ArcLengthScale.md)     
 * **struct** [**RenderView**](structQAccelPlot_1_1BandSeries_1_1RenderView.md)     
@@ -235,6 +236,7 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
 * **struct** [**Origin**](structQAccelPlot_1_1DataPointStore_1_1Origin.md)     
 * **struct** [**DataBar**](structQAccelPlot_1_1ErrorBarSeries_1_1DataBar.md)     
 * **struct** [**GridLineCollectionParams**](structQAccelPlot_1_1GridNode_1_1GridLineCollectionParams.md)     
+* **struct** [**GridLines**](structQAccelPlot_1_1GridNode_1_1GridLines.md)     
 * **struct** [**EdgeRole**](structQAccelPlot_1_1HeatmapSeries_1_1EdgeRole.md) _One of the four grid edges._     
 * **struct** [**Edges**](structQAccelPlot_1_1HeatmapSeries_1_1Edges.md) [_**Grid**_](classQAccelPlot_1_1Grid.md) _edges. In_`edges_` _an unset edge is NaN;_`resolvedEdges()` _resolves it._    
 * **struct** [**GridState**](structQAccelPlot_1_1HeatmapSeries_1_1GridState.md) _The properties that a change of the cells or edges can affect._     

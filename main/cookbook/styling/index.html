@@ -788,6 +788,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#zero-line" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zero line
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lines-and-markers" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1647,6 +1658,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#zero-line" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zero line
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lines-and-markers" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1780,16 +1802,29 @@ module with an alias to keep <code>Colors</code> out of the unqualified namespac
 </code></pre></div>
 <p>Default plot, axis, grid, tick, hover, series, and legend colors come from
 <code>Colors.dark</code>. Assign <code>Colors.light</code> tokens or any colors to restyle a plot.</p>
+<h2 id="zero-line">Zero line<a class="headerlink" href="#zero-line" title="Permanent link">&para;</a></h2>
+<p>Turn on <code>grid.horizontalZeroLine</code> to give the line at Y = 0 its own style:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Plot</span> <span class="p">{</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="k">grid.horizontalZeroLine.visible:</span> <span class="kc">true</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="k">grid.horizontalZeroLine.color:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Colors</span><span class="p">.</span><span class="nx">dark</span><span class="p">.</span><span class="nx">zeroLine</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="k">grid.horizontalZeroLine.width:</span> <span class="mi">2</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="p">}</span>
+</code></pre></div>
+<p>For the line at X = 0, set <code>grid.verticalZeroLine.visible: true</code>. It has its own
+<code>color</code> and <code>width</code>.</p>
+<p>A zero line replaces the grid line at 0 and is drawn above the other grid lines
+and below the series. The grid's own visibility properties do not affect it, so
+it also works with the grid hidden. A logarithmic axis has no zero line.</p>
 <h2 id="lines-and-markers">Lines and markers<a class="headerlink" href="#lines-and-markers" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">LineCurve</span> <span class="p">{</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="k">color:</span> <span class="s2">"dodgerblue"</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="k">lineWidth:</span> <span class="mi">2</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="k">lineStyle:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">DashLine</span> <span class="p">{</span>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>        <span class="k">pattern:</span> <span class="p">[</span><span class="mi">14</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">]</span>
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="p">}</span>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="k">marker.shape:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">MarkerShape</span><span class="p">.</span><span class="nx">Diamond</span>
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="k">marker.size:</span> <span class="mi">5</span>
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">LineCurve</span> <span class="p">{</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">color:</span> <span class="s2">"dodgerblue"</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="k">lineWidth:</span> <span class="mi">2</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="k">lineStyle:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">DashLine</span> <span class="p">{</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>        <span class="k">pattern:</span> <span class="p">[</span><span class="mi">14</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">]</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="p">}</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="k">marker.shape:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">MarkerShape</span><span class="p">.</span><span class="nx">Diamond</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    <span class="k">marker.size:</span> <span class="mi">5</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="p">}</span>
 </code></pre></div>
 <p>Line styles are <code>QAccelPlot.SolidLine</code>, <code>QAccelPlot.DashLine</code>, and
 <code>QAccelPlot.NoLine</code>. <code>NoLine</code> with a marker shape gives a marker-only series.
@@ -1847,16 +1882,16 @@ A dash pattern lists alternating on/off lengths in pixels. As in SVG
 <code>antialiasing: true</code>. <code>LineCurve</code> and <code>PointCloud</code> also take
 <code>antialiasingFeather</code>, the width of the edge ramp in pixels (0 to 10,
 default 1).</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">LineCurve</span> <span class="p">{</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">antialiasing:</span> <span class="kc">false</span> <span class="c1">// hard, pixel-aligned edges</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">LineCurve</span> <span class="p">{</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="k">antialiasing:</span> <span class="kc">false</span> <span class="c1">// hard, pixel-aligned edges</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="p">}</span>
 </code></pre></div>
 <h2 id="step-lines">Step lines<a class="headerlink" href="#step-lines" title="Permanent link">&para;</a></h2>
 <p><a href="../../api/classQAccelPlot_1_1LineCurve/#property-stepmode-12"><code>stepMode</code></a> draws the line as horizontal steps joined by vertical
 risers:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">LineCurve</span> <span class="p">{</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="k">stepMode:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">StepMode</span><span class="p">.</span><span class="nx">After</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">LineCurve</span> <span class="p">{</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="k">stepMode:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">StepMode</span><span class="p">.</span><span class="nx">After</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="p">}</span>
 </code></pre></div>
 <table>
 <thead>
@@ -1896,14 +1931,14 @@ risers:</p>
 </ul>
 <p>To outline a histogram, repeat the last value at the last edge and draw it with
 <code>After</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">LineCurve</span> <span class="p">{</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="k">stepMode:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">StepMode</span><span class="p">.</span><span class="nx">After</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="k">Component.onCompleted:</span> <span class="p">{</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>        <span class="kr">const</span> <span class="nx">histogram</span> <span class="o">=</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Histogram</span><span class="p">.</span><span class="nx">fromSamples</span><span class="p">(</span><span class="nx">samples</span><span class="p">,</span> <span class="mi">40</span><span class="p">);</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>        <span class="kr">const</span> <span class="nx">values</span> <span class="o">=</span> <span class="nx">histogram</span><span class="p">.</span><span class="nx">values</span><span class="p">;</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>        <span class="nx">setData</span><span class="p">(</span><span class="nx">histogram</span><span class="p">.</span><span class="nx">edges</span><span class="p">.</span><span class="nx">map</span><span class="p">((</span><span class="nx">edge</span><span class="p">,</span> <span class="nx">i</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="nx">Qt</span><span class="p">.</span><span class="nx">point</span><span class="p">(</span><span class="nx">edge</span><span class="p">,</span> <span class="nx">values</span><span class="p">[</span><span class="nb">Math</span><span class="p">.</span><span class="nx">min</span><span class="p">(</span><span class="nx">i</span><span class="p">,</span> <span class="nx">values</span><span class="p">.</span><span class="nx">length</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)])));</span>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    <span class="p">}</span>
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">LineCurve</span> <span class="p">{</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="k">stepMode:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">StepMode</span><span class="p">.</span><span class="nx">After</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    <span class="k">Component.onCompleted:</span> <span class="p">{</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>        <span class="kr">const</span> <span class="nx">histogram</span> <span class="o">=</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Histogram</span><span class="p">.</span><span class="nx">fromSamples</span><span class="p">(</span><span class="nx">samples</span><span class="p">,</span> <span class="mi">40</span><span class="p">);</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>        <span class="kr">const</span> <span class="nx">values</span> <span class="o">=</span> <span class="nx">histogram</span><span class="p">.</span><span class="nx">values</span><span class="p">;</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>        <span class="nx">setData</span><span class="p">(</span><span class="nx">histogram</span><span class="p">.</span><span class="nx">edges</span><span class="p">.</span><span class="nx">map</span><span class="p">((</span><span class="nx">edge</span><span class="p">,</span> <span class="nx">i</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="nx">Qt</span><span class="p">.</span><span class="nx">point</span><span class="p">(</span><span class="nx">edge</span><span class="p">,</span> <span class="nx">values</span><span class="p">[</span><span class="nb">Math</span><span class="p">.</span><span class="nx">min</span><span class="p">(</span><span class="nx">i</span><span class="p">,</span> <span class="nx">values</span><span class="p">.</span><span class="nx">length</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)])));</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>    <span class="p">}</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="p">}</span>
 </code></pre></div>
 <h2 id="marker-shapes">Marker shapes<a class="headerlink" href="#marker-shapes" title="Permanent link">&para;</a></h2>
 <p><code>marker.size</code> is the marker radius in pixels. Every shape fits within a square
@@ -1934,13 +1969,13 @@ of that half-width.</p>
 <code>marker.strokeWidth</code> pixels. The outline lies inside the shape's edge, so hollow
 and filled markers have the same size. Line shapes and <code>Pixel</code> ignore both
 properties.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">LineCurve</span> <span class="p">{</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="k">lineStyle:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">NoLine</span> <span class="p">{}</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    <span class="k">marker.shape:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">MarkerShape</span><span class="p">.</span><span class="nx">Circle</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="k">marker.size:</span> <span class="mi">4</span>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    <span class="k">marker.filled:</span> <span class="kc">false</span>
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    <span class="k">marker.strokeWidth:</span> <span class="mi">1</span>
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">LineCurve</span> <span class="p">{</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="k">lineStyle:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">NoLine</span> <span class="p">{}</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    <span class="k">marker.shape:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">MarkerShape</span><span class="p">.</span><span class="nx">Circle</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    <span class="k">marker.size:</span> <span class="mi">4</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    <span class="k">marker.filled:</span> <span class="kc">false</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    <span class="k">marker.strokeWidth:</span> <span class="mi">1</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="p">}</span>
 </code></pre></div>
 <p><code>Pixel</code> draws each data point as one logical pixel and ignores <code>marker.size</code> and
 antialiasing. Use it with a semi-transparent color for scatter plots with
@@ -1948,18 +1983,18 @@ hundreds of thousands of points, where overlapping points build up density.
 Hover counts a <code>Pixel</code> marker as half a pixel wide, plus <code>hoverRadius</code>.</p>
 <h2 id="gradient-stroke-and-fill">Gradient stroke and fill<a class="headerlink" href="#gradient-stroke-and-fill" title="Permanent link">&para;</a></h2>
 <p>Effects are attached through the series' <a href="../../api/classQAccelPlot_1_1PlotSeries/#property-effects-12"><code>effects</code></a> property:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">LineCurve</span> <span class="p">{</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="k">effects:</span> <span class="p">[</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>        <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">GradientFill</span> <span class="p">{</span>
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>            <span class="k">direction:</span> <span class="nx">Qt</span><span class="p">.</span><span class="nx">Vertical</span>
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>            <span class="k">baselineValue:</span> <span class="mi">0</span>
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>            <span class="k">valueMin:</span> <span class="o">-</span><span class="mi">4</span>
-<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>            <span class="k">valueMax:</span> <span class="mi">8</span>
-<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>            <span class="k">opacity:</span> <span class="mf">0.65</span>
-<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>            <span class="k">colormap:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Colormap</span> <span class="p">{</span> <span class="k">preset:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Colormap</span><span class="p">.</span><span class="nx">Viridis</span> <span class="p">}</span>
-<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>        <span class="p">}</span>
-<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>    <span class="p">]</span>
-<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">LineCurve</span> <span class="p">{</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>    <span class="k">effects:</span> <span class="p">[</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>        <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">GradientFill</span> <span class="p">{</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>            <span class="k">direction:</span> <span class="nx">Qt</span><span class="p">.</span><span class="nx">Vertical</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>            <span class="k">baselineValue:</span> <span class="mi">0</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>            <span class="k">valueMin:</span> <span class="o">-</span><span class="mi">4</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>            <span class="k">valueMax:</span> <span class="mi">8</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>            <span class="k">opacity:</span> <span class="mf">0.65</span>
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>            <span class="k">colormap:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Colormap</span> <span class="p">{</span> <span class="k">preset:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Colormap</span><span class="p">.</span><span class="nx">Viridis</span> <span class="p">}</span>
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>        <span class="p">}</span>
+<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>    <span class="p">]</span>
+<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a><span class="p">}</span>
 </code></pre></div>
 <p>Both effects take their color stops from one of two properties:</p>
 <ul>
@@ -1968,12 +2003,12 @@ Hover counts a <code>Pixel</code> marker as half a pixel wide, plus <code>hoverR
   the colormap's <code>min</code>, <code>max</code>, and <code>logScale</code> are ignored.</li>
 <li><code>gradient</code>: a Qt Quick <code>Gradient</code>.</li>
 </ul>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">GradientStroke</span> <span class="p">{</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>    <span class="k">gradient:</span> <span class="nx">Gradient</span> <span class="p">{</span>
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>        <span class="nx">GradientStop</span> <span class="p">{</span> <span class="k">position:</span> <span class="mi">0</span><span class="p">;</span> <span class="k">color:</span> <span class="s2">"royalblue"</span> <span class="p">}</span>
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>        <span class="nx">GradientStop</span> <span class="p">{</span> <span class="k">position:</span> <span class="mi">1</span><span class="p">;</span> <span class="k">color:</span> <span class="s2">"goldenrod"</span> <span class="p">}</span>
-<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>    <span class="p">}</span>
-<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">GradientStroke</span> <span class="p">{</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    <span class="k">gradient:</span> <span class="nx">Gradient</span> <span class="p">{</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>        <span class="nx">GradientStop</span> <span class="p">{</span> <span class="k">position:</span> <span class="mi">0</span><span class="p">;</span> <span class="k">color:</span> <span class="s2">"royalblue"</span> <span class="p">}</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>        <span class="nx">GradientStop</span> <span class="p">{</span> <span class="k">position:</span> <span class="mi">1</span><span class="p">;</span> <span class="k">color:</span> <span class="s2">"goldenrod"</span> <span class="p">}</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>    <span class="p">}</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="p">}</span>
 </code></pre></div>
 <p><code>valueMin</code> and <code>valueMax</code> place the ramp. Set them to keep colors stable while
 the data changes; leave them unset, or assign <code>undefined</code>, to span each curve's
@@ -1983,12 +2018,12 @@ unset, the fill starts at the smallest visible Y value.</p>
 <p><code>Glow</code> draws a soft halo around a series, in the same pass and without a blur.
 <code>FadeTrail</code> fades the oldest items, by index, like the trace of an
 oscilloscope:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">LineCurve</span> <span class="p">{</span>
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    <span class="k">effects:</span> <span class="p">[</span>
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>        <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Glow</span> <span class="p">{</span> <span class="k">radius:</span> <span class="mi">8</span><span class="p">;</span> <span class="k">intensity:</span> <span class="mf">0.6</span> <span class="p">},</span>
-<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>        <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">FadeTrail</span> <span class="p">{</span> <span class="k">length:</span> <span class="mf">0.7</span> <span class="p">}</span>
-<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>    <span class="p">]</span>
-<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">LineCurve</span> <span class="p">{</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>    <span class="k">effects:</span> <span class="p">[</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>        <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Glow</span> <span class="p">{</span> <span class="k">radius:</span> <span class="mi">8</span><span class="p">;</span> <span class="k">intensity:</span> <span class="mf">0.6</span> <span class="p">},</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>        <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">FadeTrail</span> <span class="p">{</span> <span class="k">length:</span> <span class="mf">0.7</span> <span class="p">}</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>    <span class="p">]</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="p">}</span>
 </code></pre></div>
 <table>
 <thead>
@@ -2054,11 +2089,11 @@ animate it:</p>
 <p>Items without a transition in their slot change at once. The update transition
 runs only when a kept item changes, so adding or removing items leaves the
 others alone.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">BarSeries</span> <span class="p">{</span>
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>    <span class="k">enterTransition:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">GrowTransition</span> <span class="p">{</span> <span class="k">stagger:</span> <span class="mf">0.5</span> <span class="p">}</span>
-<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>    <span class="k">updateTransition:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">MorphTransition</span> <span class="p">{</span> <span class="k">duration:</span> <span class="mi">300</span> <span class="p">}</span>
-<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>    <span class="k">exitTransition:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">GrowTransition</span> <span class="p">{</span> <span class="k">duration:</span> <span class="mi">200</span> <span class="p">}</span>
-<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">BarSeries</span> <span class="p">{</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>    <span class="k">enterTransition:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">GrowTransition</span> <span class="p">{</span> <span class="k">stagger:</span> <span class="mf">0.5</span> <span class="p">}</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>    <span class="k">updateTransition:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">MorphTransition</span> <span class="p">{</span> <span class="k">duration:</span> <span class="mi">300</span> <span class="p">}</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>    <span class="k">exitTransition:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">GrowTransition</span> <span class="p">{</span> <span class="k">duration:</span> <span class="mi">200</span> <span class="p">}</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="p">}</span>
 </code></pre></div>
 <ul>
 <li><code>MorphTransition</code> moves each kept item from its old values to its new ones.</li>
@@ -2083,19 +2118,19 @@ others alone.</p>
 <h3 id="fade-items">Fade items<a class="headerlink" href="#fade-items" title="Permanent link">&para;</a></h3>
 <p>Declare Qt Quick animations of <code>"opacity"</code> inside a transition, as in a
 <code>ListView</code> transition. Each item plays them from the moment it starts to move:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">enterTransition:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">DrawTransition</span> <span class="p">{</span>
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>    <span class="nx">NumberAnimation</span> <span class="p">{</span> <span class="k">property:</span> <span class="s2">"opacity"</span><span class="p">;</span> <span class="k">from:</span> <span class="mi">0</span><span class="p">;</span> <span class="k">duration:</span> <span class="mi">250</span> <span class="p">}</span>
-<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="p">}</span>
-<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="k">exitTransition:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">GrowTransition</span> <span class="p">{</span>
-<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>    <span class="nx">NumberAnimation</span> <span class="p">{</span> <span class="k">property:</span> <span class="s2">"opacity"</span><span class="p">;</span> <span class="k">to:</span> <span class="mi">0</span><span class="p">;</span> <span class="k">easing.type:</span> <span class="nx">Easing</span><span class="p">.</span><span class="nx">InQuad</span> <span class="p">}</span>
-<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="p">}</span>
-<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="k">updateTransition:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">MorphTransition</span> <span class="p">{</span>
-<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>    <span class="k">duration:</span> <span class="mi">600</span>
-<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>    <span class="nx">SequentialAnimation</span> <span class="p">{</span>
-<a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>        <span class="nx">NumberAnimation</span> <span class="p">{</span> <span class="k">property:</span> <span class="s2">"opacity"</span><span class="p">;</span> <span class="k">to:</span> <span class="mf">0.4</span><span class="p">;</span> <span class="k">duration:</span> <span class="mi">200</span> <span class="p">}</span>
-<a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>        <span class="nx">NumberAnimation</span> <span class="p">{</span> <span class="k">property:</span> <span class="s2">"opacity"</span><span class="p">;</span> <span class="k">to:</span> <span class="mi">1</span><span class="p">;</span> <span class="k">duration:</span> <span class="mi">400</span> <span class="p">}</span>
-<a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a>    <span class="p">}</span>
-<a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">enterTransition:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">DrawTransition</span> <span class="p">{</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>    <span class="nx">NumberAnimation</span> <span class="p">{</span> <span class="k">property:</span> <span class="s2">"opacity"</span><span class="p">;</span> <span class="k">from:</span> <span class="mi">0</span><span class="p">;</span> <span class="k">duration:</span> <span class="mi">250</span> <span class="p">}</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="p">}</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="k">exitTransition:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">GrowTransition</span> <span class="p">{</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>    <span class="nx">NumberAnimation</span> <span class="p">{</span> <span class="k">property:</span> <span class="s2">"opacity"</span><span class="p">;</span> <span class="k">to:</span> <span class="mi">0</span><span class="p">;</span> <span class="k">easing.type:</span> <span class="nx">Easing</span><span class="p">.</span><span class="nx">InQuad</span> <span class="p">}</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="p">}</span>
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="k">updateTransition:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">MorphTransition</span> <span class="p">{</span>
+<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>    <span class="k">duration:</span> <span class="mi">600</span>
+<a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a>    <span class="nx">SequentialAnimation</span> <span class="p">{</span>
+<a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a>        <span class="nx">NumberAnimation</span> <span class="p">{</span> <span class="k">property:</span> <span class="s2">"opacity"</span><span class="p">;</span> <span class="k">to:</span> <span class="mf">0.4</span><span class="p">;</span> <span class="k">duration:</span> <span class="mi">200</span> <span class="p">}</span>
+<a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a>        <span class="nx">NumberAnimation</span> <span class="p">{</span> <span class="k">property:</span> <span class="s2">"opacity"</span><span class="p">;</span> <span class="k">to:</span> <span class="mi">1</span><span class="p">;</span> <span class="k">duration:</span> <span class="mi">400</span> <span class="p">}</span>
+<a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a>    <span class="p">}</span>
+<a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a><span class="p">}</span>
 </code></pre></div>
 <ul>
 <li>The transition reads the animations; it never runs them.</li>

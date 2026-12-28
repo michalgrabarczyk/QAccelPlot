@@ -48,6 +48,8 @@
 |  bool | [**gridLinesVisible**](#variable-gridlinesvisible)  <br> |
 |  std::function&lt; QRectF(qreal dataValue, qreal halfWidth)&gt; | [**makeRect**](#variable-makerect)  <br> |
 |  bool | [**subGridLinesVisible**](#variable-subgridlinesvisible)  <br> |
+|  const [**ZeroLine**](classQAccelPlot_1_1ZeroLine.md) \* | [**zeroLine**](#variable-zeroline)  <br> |
+|  QVector&lt; QRectF &gt; \* | [**zeroLineRects**](#variable-zerolinerects)  <br> |
 
 
 
@@ -144,6 +146,34 @@ std::function<QRectF(qreal dataValue, qreal halfWidth)> QAccelPlot::GridNode::Gr
 
 ```C++
 bool QAccelPlot::GridNode::GridLineCollectionParams::subGridLinesVisible;
+```
+
+
+
+
+<hr>
+
+
+
+
+### variable zeroLine {#variable-zeroline}
+
+```C++
+const ZeroLine* QAccelPlot::GridNode::GridLineCollectionParams::zeroLine;
+```
+
+
+
+
+<hr>
+
+
+
+
+### variable zeroLineRects {#variable-zerolinerects}
+
+```C++
+QVector<QRectF>* QAccelPlot::GridNode::GridLineCollectionParams::zeroLineRects;
 ```
 
 

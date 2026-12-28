@@ -45,6 +45,7 @@ class ColorPalette : public QObject {
     Q_PROPERTY(QColor subtick MEMBER subtick CONSTANT)
     Q_PROPERTY(QColor grid MEMBER grid CONSTANT)
     Q_PROPERTY(QColor subGrid MEMBER subGrid CONSTANT)
+    Q_PROPERTY(QColor zeroLine MEMBER zeroLine CONSTANT)
     Q_PROPERTY(QColor axisLabel MEMBER axisLabel CONSTANT)
     Q_PROPERTY(QColor axisTickLabel MEMBER axisTickLabel CONSTANT)
 
@@ -111,6 +112,7 @@ public:
     QColor subtick;
     QColor grid;
     QColor subGrid;
+    QColor zeroLine;
     QColor axisLabel;
     QColor axisTickLabel;
 

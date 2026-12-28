@@ -1253,6 +1253,7 @@
     <member refid="classQAccelPlot_1_1ColorPalette_1a9a1c9de2ac49a62d7a4b179ebafffc1a" kind="property"><name>subtick</name></member>
     <member refid="classQAccelPlot_1_1ColorPalette_1a44bccdd1e49f59f443fe68e41bf85f9a" kind="property"><name>grid</name></member>
     <member refid="classQAccelPlot_1_1ColorPalette_1a6cf516445c5648fb5debb4edc7ed398e" kind="property"><name>subGrid</name></member>
+    <member refid="classQAccelPlot_1_1ColorPalette_1a0e665311f86efcd1c582e3da2bc733be" kind="property"><name>zeroLine</name></member>
     <member refid="classQAccelPlot_1_1ColorPalette_1a875dd931cd31ebbb1c3a08b0894fc68d" kind="property"><name>axisLabel</name></member>
     <member refid="classQAccelPlot_1_1ColorPalette_1af7b67b70a134a302faa760d74af6bf86" kind="property"><name>axisTickLabel</name></member>
     <member refid="classQAccelPlot_1_1ColorPalette_1a64566146959f7c6f88d7247e80af436d" kind="property"><name>text</name></member>
@@ -2077,6 +2078,8 @@
     <member refid="classQAccelPlot_1_1Grid_1a1d4340346d0ad506fa7d061794c9cef3" kind="property"><name>gridVerticalLinesVisible</name></member>
     <member refid="classQAccelPlot_1_1Grid_1a1959a4a4ee85c54ff0500ccd65f7ad5f" kind="property"><name>subGridHorizontalLinesVisible</name></member>
     <member refid="classQAccelPlot_1_1Grid_1a5b712ac38a46a71d125ed6e45ee48437" kind="property"><name>subGridVerticalLinesVisible</name></member>
+    <member refid="classQAccelPlot_1_1Grid_1ac38dbcc81a3c61c82794a0eb24dffd74" kind="property"><name>horizontalZeroLine</name></member>
+    <member refid="classQAccelPlot_1_1Grid_1ac66b076d821628df5972b43bcb60c024" kind="property"><name>verticalZeroLine</name></member>
     <member refid="classQAccelPlot_1_1Grid_1a1a39cba7654d43bb343f26cae97e0b74" kind="variable"><name>gridLineWidth_</name></member>
     <member refid="classQAccelPlot_1_1Grid_1a978bc3c864a3f26b70efe395dc8bca20" kind="variable"><name>subGridLineWidth_</name></member>
     <member refid="classQAccelPlot_1_1Grid_1ae2fc60639730efa0d882caff4d310beb" kind="variable"><name>gridColor_</name></member>
@@ -2087,6 +2090,8 @@
     <member refid="classQAccelPlot_1_1Grid_1a71461437cef6b57cb3c6e5db8634cbd0" kind="variable"><name>gridVerticalLinesVisible_</name></member>
     <member refid="classQAccelPlot_1_1Grid_1aa0c197c399ec7f68911d3db98789537b" kind="variable"><name>subGridHorizontalLinesVisible_</name></member>
     <member refid="classQAccelPlot_1_1Grid_1a3106b01297e11536d4e71a84d111e437" kind="variable"><name>subGridVerticalLinesVisible_</name></member>
+    <member refid="classQAccelPlot_1_1Grid_1a7cccf1738c348cc8e152e2b4d9af7933" kind="variable"><name>horizontalZeroLine_</name></member>
+    <member refid="classQAccelPlot_1_1Grid_1ac17fba0fcbeccd3e595bffaa7adfff7a" kind="variable"><name>verticalZeroLine_</name></member>
     <member refid="classQAccelPlot_1_1Grid_1af8f709a023a9ca32d784ed692372bb0d" kind="function"><name>Grid</name></member>
     <member refid="classQAccelPlot_1_1Grid_1a51e7eebedecd5bfeb23552c7340b7721" kind="function"><name>gridLineWidth</name></member>
     <member refid="classQAccelPlot_1_1Grid_1a4aa7e1162a1dbae14881fc2f01a2bdba" kind="function"><name>setGridLineWidth</name></member>
@@ -2108,6 +2113,8 @@
     <member refid="classQAccelPlot_1_1Grid_1a6def9522e6640e28d7f53b8d7b5ba0fe" kind="function"><name>setSubGridHorizontalLinesVisible</name></member>
     <member refid="classQAccelPlot_1_1Grid_1a796236984b2d9f46211142835319b46e" kind="function"><name>subGridVerticalLinesVisible</name></member>
     <member refid="classQAccelPlot_1_1Grid_1a0731725661e361a2da448e8dbedd1f80" kind="function"><name>setSubGridVerticalLinesVisible</name></member>
+    <member refid="classQAccelPlot_1_1Grid_1a59e20573cf9008029888b5393936d7cb" kind="function"><name>horizontalZeroLine</name></member>
+    <member refid="classQAccelPlot_1_1Grid_1ab5069fd59e14eb186ab81f42e7b3f5e5" kind="function"><name>verticalZeroLine</name></member>
     <member refid="classQAccelPlot_1_1Grid_1a4ee5ffd331779ed77fbf50eb87816ba0" kind="signal"><name>gridLineWidthChanged</name></member>
     <member refid="classQAccelPlot_1_1Grid_1a65582d77d09dcd2cb2c07327725e9ad5" kind="signal"><name>subGridLineWidthChanged</name></member>
     <member refid="classQAccelPlot_1_1Grid_1a7b8eb9295a2c247f1ddce0dc6b20746f" kind="signal"><name>gridColorChanged</name></member>
@@ -2123,16 +2130,26 @@
     <member refid="structQAccelPlot_1_1GridNode_1_1GridLineCollectionParams_1aa7fdb570122cc91ec90cb775deb404fe" kind="variable"><name>axis</name></member>
     <member refid="structQAccelPlot_1_1GridNode_1_1GridLineCollectionParams_1a5f4f093ddd83f57cae9c675552a39fb6" kind="variable"><name>gridLinesVisible</name></member>
     <member refid="structQAccelPlot_1_1GridNode_1_1GridLineCollectionParams_1a0b05dad628d723c86eaaaa12e08cb15e" kind="variable"><name>subGridLinesVisible</name></member>
+    <member refid="structQAccelPlot_1_1GridNode_1_1GridLineCollectionParams_1a0253715d10ecf1574cdb8518c9812b77" kind="variable"><name>zeroLine</name></member>
+    <member refid="structQAccelPlot_1_1GridNode_1_1GridLineCollectionParams_1afc5a376982aff9525e9c4de431e279cc" kind="variable"><name>zeroLineRects</name></member>
     <member refid="structQAccelPlot_1_1GridNode_1_1GridLineCollectionParams_1aaa0c25516fdafdc558b25c05b5f18c1b" kind="variable"><name>makeRect</name></member>
+  </compound>
+  <compound refid="structQAccelPlot_1_1GridNode_1_1GridLines" kind="struct"><name>QAccelPlot::GridNode::GridLines</name>
+    <member refid="structQAccelPlot_1_1GridNode_1_1GridLines_1a41c69523cf1c56273e77cc8852c5f59d" kind="variable"><name>subGrid</name></member>
+    <member refid="structQAccelPlot_1_1GridNode_1_1GridLines_1a3d21cb9e387862439e2be51f51ce25d3" kind="variable"><name>mainGrid</name></member>
+    <member refid="structQAccelPlot_1_1GridNode_1_1GridLines_1ad19bfbf4857b71fba9c385f9dcc50317" kind="variable"><name>verticalZeroLine</name></member>
+    <member refid="structQAccelPlot_1_1GridNode_1_1GridLines_1a22135408685919a4a4fe0b9db9cdea5f" kind="variable"><name>horizontalZeroLine</name></member>
   </compound>
   <compound refid="classQAccelPlot_1_1GridNode" kind="class"><name>QAccelPlot::GridNode</name>
     <member refid="classQAccelPlot_1_1GridNode_1ab6e052acf7e63c7d8f4faee40ff8b23b" kind="variable"><name>plotRect_</name></member>
     <member refid="classQAccelPlot_1_1GridNode_1a3bdbb2d83956972babf240f4ccd88a8e" kind="variable"><name>subGridNode_</name></member>
     <member refid="classQAccelPlot_1_1GridNode_1ae92228a6dec0b153cde52f1b1c81b336" kind="variable"><name>mainGridNode_</name></member>
+    <member refid="classQAccelPlot_1_1GridNode_1a031375b897bad444a6b71fc813b32293" kind="variable"><name>verticalZeroLineNode_</name></member>
+    <member refid="classQAccelPlot_1_1GridNode_1a4560dfc1eb46d18eb567db2557fca1ba" kind="variable"><name>horizontalZeroLineNode_</name></member>
     <member refid="classQAccelPlot_1_1GridNode_1a6416104e37be924f11c4982dc629dda0" kind="function"><name>GridNode</name></member>
     <member refid="classQAccelPlot_1_1GridNode_1a8f3379579bde6537cf9f8efc9a7e1fc6" kind="function"><name>update</name></member>
-    <member refid="classQAccelPlot_1_1GridNode_1a1231c0fc14caf03f1170a9e031f0a5ee" kind="function"><name>collectGridLines</name></member>
-    <member refid="classQAccelPlot_1_1GridNode_1a3fb5247927287a82e3de24681b403bd9" kind="function"><name>collectAxisGridLines</name></member>
+    <member refid="classQAccelPlot_1_1GridNode_1a74186c9018dc2d3e5a54df50fa37e18e" kind="function"><name>collectGridLines</name></member>
+    <member refid="classQAccelPlot_1_1GridNode_1af9ef458a27742ba2f71efb4c899b2895" kind="function"><name>collectAxisGridLines</name></member>
   </compound>
   <compound refid="structQAccelPlot_1_1HeatmapSeries_1_1GridState" kind="struct"><name>QAccelPlot::HeatmapSeries::GridState</name>
     <member refid="structQAccelPlot_1_1HeatmapSeries_1_1GridState_1a73e71c3b973b7693ee9492a6065d6902" kind="variable"><name>columns</name></member>
@@ -4898,6 +4915,24 @@
     <member refid="structQAccelPlot_1_1Internal_1_1ViewportRequest_1acfe5ca1b64599b5a676b37e721a11ffb" kind="variable"><name>range</name></member>
     <member refid="structQAccelPlot_1_1Internal_1_1ViewportRequest_1aef79e89f435906919acf76d45a902f7f" kind="variable"><name>pivot</name></member>
   </compound>
+  <compound refid="classQAccelPlot_1_1ZeroLine" kind="class"><name>QAccelPlot::ZeroLine</name>
+    <member refid="classQAccelPlot_1_1ZeroLine_1a94219f03ec91d43b10f1bfa59bc4754e" kind="property"><name>visible</name></member>
+    <member refid="classQAccelPlot_1_1ZeroLine_1a9b96c35eeb4982730fc94f8cfb5513ce" kind="property"><name>color</name></member>
+    <member refid="classQAccelPlot_1_1ZeroLine_1aa0f216ba12497a9789356f8b25131074" kind="property"><name>width</name></member>
+    <member refid="classQAccelPlot_1_1ZeroLine_1a21a0c647cfef8820d5d986f1573f384b" kind="variable"><name>visible_</name></member>
+    <member refid="classQAccelPlot_1_1ZeroLine_1ab8bf515263e83b9a58dc48e0fd505408" kind="variable"><name>color_</name></member>
+    <member refid="classQAccelPlot_1_1ZeroLine_1a8c8720ba701bb6d7c2d20209bfafa944" kind="variable"><name>width_</name></member>
+    <member refid="classQAccelPlot_1_1ZeroLine_1a4c5693c240e568413d7e4d1655c747e8" kind="function"><name>ZeroLine</name></member>
+    <member refid="classQAccelPlot_1_1ZeroLine_1abcff0b66ba52302fbcc68948886edcd2" kind="function"><name>visible</name></member>
+    <member refid="classQAccelPlot_1_1ZeroLine_1a36296c47728c22832416737e9c82d809" kind="function"><name>setVisible</name></member>
+    <member refid="classQAccelPlot_1_1ZeroLine_1a754b4cd6733f9b0ff4a640151751e180" kind="function"><name>color</name></member>
+    <member refid="classQAccelPlot_1_1ZeroLine_1a1ed6ee974ca4f6c6c95fee1a1e463604" kind="function"><name>setColor</name></member>
+    <member refid="classQAccelPlot_1_1ZeroLine_1ae2e41ddcfe43cc5744f2f1223ddc1bea" kind="function"><name>width</name></member>
+    <member refid="classQAccelPlot_1_1ZeroLine_1ad07ca28bc08942135cc3597be6ae7117" kind="function"><name>setWidth</name></member>
+    <member refid="classQAccelPlot_1_1ZeroLine_1aaea17bb677574c79648177cfe75d2ec0" kind="signal"><name>visibleChanged</name></member>
+    <member refid="classQAccelPlot_1_1ZeroLine_1a48013f3163af92e943e726d9e3f87521" kind="signal"><name>colorChanged</name></member>
+    <member refid="classQAccelPlot_1_1ZeroLine_1a904061b700a9d560c53a41f2ed8e38b0" kind="signal"><name>widthChanged</name></member>
+  </compound>
   <compound refid="namespaceQAccelPlot" kind="namespace"><name>QAccelPlot</name>
     <member refid="AxisTicker_8hpp_1a3d7a45fc8629651f962c9339645b1a26" kind="typedef"><name>TickPlacement</name></member>
     <member refid="InspectionResult_8hpp_1a6488b8f3f1c05e199ceea1adf4967b66" kind="typedef"><name>InspectionStatus</name></member>
@@ -5206,6 +5241,8 @@
   <compound refid="Grid_8hpp" kind="file"><name>Grid.hpp</name>
   </compound>
   <compound refid="GridNode_8hpp" kind="file"><name>GridNode.hpp</name>
+  </compound>
+  <compound refid="ZeroLine_8hpp" kind="file"><name>ZeroLine.hpp</name>
   </compound>
   <compound refid="HeatmapCellSelection_8hpp" kind="file"><name>HeatmapCellSelection.hpp</name>
   </compound>

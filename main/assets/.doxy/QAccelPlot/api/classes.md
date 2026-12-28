@@ -205,6 +205,7 @@
 * [**Grid**](classQAccelPlot_1_1Grid.md)
 ([**QAccelPlot**](namespaceQAccelPlot.md))
 * [**GridLineCollectionParams**](structQAccelPlot_1_1GridNode_1_1GridLineCollectionParams.md)
+* [**GridLines**](structQAccelPlot_1_1GridNode_1_1GridLines.md)
 * [**GridNode**](classQAccelPlot_1_1GridNode.md)
 ([**QAccelPlot**](namespaceQAccelPlot.md))
 * [**GridState**](structQAccelPlot_1_1HeatmapSeries_1_1GridState.md)
@@ -532,5 +533,11 @@
 ([**QAccelPlot::DataPointStore**](classQAccelPlot_1_1DataPointStore.md))
 * [**ViewportRequest**](structQAccelPlot_1_1Internal_1_1ViewportRequest.md)
 ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
+
+
+## z
+
+* [**ZeroLine**](classQAccelPlot_1_1ZeroLine.md)
+([**QAccelPlot**](namespaceQAccelPlot.md))
 
 

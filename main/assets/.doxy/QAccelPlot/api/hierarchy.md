@@ -142,6 +142,7 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
 * **struct** [**QAccelPlot::DataPointStore::Origin**](structQAccelPlot_1_1DataPointStore_1_1Origin.md) 
 * **struct** [**QAccelPlot::ErrorBarSeries::DataBar**](structQAccelPlot_1_1ErrorBarSeries_1_1DataBar.md) 
 * **struct** [**QAccelPlot::GridNode::GridLineCollectionParams**](structQAccelPlot_1_1GridNode_1_1GridLineCollectionParams.md) 
+* **struct** [**QAccelPlot::GridNode::GridLines**](structQAccelPlot_1_1GridNode_1_1GridLines.md) 
 * **struct** [**QAccelPlot::HeatmapSeries::EdgeRole**](structQAccelPlot_1_1HeatmapSeries_1_1EdgeRole.md) _One of the four grid edges._ 
 * **struct** [**QAccelPlot::HeatmapSeries::Edges**](structQAccelPlot_1_1HeatmapSeries_1_1Edges.md) [_**Grid**_](classQAccelPlot_1_1Grid.md) _edges. In_`edges_` _an unset edge is NaN;_`resolvedEdges()` _resolves it._
 * **struct** [**QAccelPlot::HeatmapSeries::GridState**](structQAccelPlot_1_1HeatmapSeries_1_1GridState.md) _The properties that a change of the cells or edges can affect._ 
@@ -291,6 +292,7 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
         * **class** [**QAccelPlot::NumericTickLabelFormatter**](classQAccelPlot_1_1NumericTickLabelFormatter.md) _The default tick label formatter — produces numeric labels with automatic decimal precision._ 
         * **class** [**QAccelPlot::TextTickLabelFormatter**](classQAccelPlot_1_1TextTickLabelFormatter.md) _A tick label formatter that maps integer tick indices to a user-supplied list of strings._ 
         * **class** [**QAccelPlot::UnitTickLabelFormatter**](classQAccelPlot_1_1UnitTickLabelFormatter.md) _Numeric tick label formatter that writes the tick labels in a unit with an automatic SI unit prefix._ 
+    * **class** [**QAccelPlot::ZeroLine**](classQAccelPlot_1_1ZeroLine.md) _Style of the line at Y = 0 or X = 0, exposed as the_ `Grid.horizontalZeroLine` _and_`Grid.verticalZeroLine` _grouped properties._
 * **class** **QSGMaterial**    
     * **class** [**QAccelPlot::DataTextureMaterial**](classQAccelPlot_1_1DataTextureMaterial.md) _Base QSGMaterial that samples series data from a_ `DataTexture` _and exposes shared shader uniforms._    
         * **class** [**QAccelPlot::BandMaterial**](classQAccelPlot_1_1BandMaterial.md) _QSGMaterial that fills a band between the low and high values of_ `(x, low, high)` _data points._

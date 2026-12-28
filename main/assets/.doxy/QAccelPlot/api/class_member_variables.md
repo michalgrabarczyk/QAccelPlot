@@ -83,7 +83,7 @@
 * **clampEdgeLabels** ([**QAccelPlot::AxisTickPainter::Params**](structQAccelPlot_1_1AxisTickPainter_1_1Params.md))
 * **customFormatterDestroyedConnection\_** ([**QAccelPlot::AxisTicker**](classQAccelPlot_1_1AxisTicker.md))
 * **customTickLabelFormatter\_** ([**QAccelPlot::AxisTicker**](classQAccelPlot_1_1AxisTicker.md))
-* **color\_** ([**QAccelPlot::BandEdges**](classQAccelPlot_1_1BandEdges.md), [**QAccelPlot::BandSeries**](classQAccelPlot_1_1BandSeries.md), [**QAccelPlot::BarSeries**](classQAccelPlot_1_1BarSeries.md), [**QAccelPlot::Border**](classQAccelPlot_1_1Border.md), [**QAccelPlot::Category**](classQAccelPlot_1_1Category.md), [**QAccelPlot::ErrorBarSeries**](classQAccelPlot_1_1ErrorBarSeries.md), [**QAccelPlot::Glow**](classQAccelPlot_1_1Glow.md), [**QAccelPlot::LineCurve**](classQAccelPlot_1_1LineCurve.md), [**QAccelPlot::PointCloud**](classQAccelPlot_1_1PointCloud.md), [**QAccelPlot::RectangleSeries**](classQAccelPlot_1_1RectangleSeries.md), [**QAccelPlot::TextLabel**](classQAccelPlot_1_1TextLabel.md))
+* **color\_** ([**QAccelPlot::BandEdges**](classQAccelPlot_1_1BandEdges.md), [**QAccelPlot::BandSeries**](classQAccelPlot_1_1BandSeries.md), [**QAccelPlot::BarSeries**](classQAccelPlot_1_1BarSeries.md), [**QAccelPlot::Border**](classQAccelPlot_1_1Border.md), [**QAccelPlot::Category**](classQAccelPlot_1_1Category.md), [**QAccelPlot::ErrorBarSeries**](classQAccelPlot_1_1ErrorBarSeries.md), [**QAccelPlot::Glow**](classQAccelPlot_1_1Glow.md), [**QAccelPlot::LineCurve**](classQAccelPlot_1_1LineCurve.md), [**QAccelPlot::PointCloud**](classQAccelPlot_1_1PointCloud.md), [**QAccelPlot::RectangleSeries**](classQAccelPlot_1_1RectangleSeries.md), [**QAccelPlot::TextLabel**](classQAccelPlot_1_1TextLabel.md), [**QAccelPlot::ZeroLine**](classQAccelPlot_1_1ZeroLine.md))
 * **colorMap** ([**QAccelPlot::BarMaterial**](classQAccelPlot_1_1BarMaterial.md), [**QAccelPlot::HeatmapMaterial**](classQAccelPlot_1_1HeatmapMaterial.md), [**QAccelPlot::PointCloudMaterial**](classQAccelPlot_1_1PointCloudMaterial.md))
 * **colorSource** ([**QAccelPlot::BarMaterial**](classQAccelPlot_1_1BarMaterial.md))
 * **categories\_** ([**QAccelPlot::BarSeries**](classQAccelPlot_1_1BarSeries.md), [**QAccelPlot::DataPointStore**](classQAccelPlot_1_1DataPointStore.md), [**QAccelPlot::Internal::CategoryList**](classQAccelPlot_1_1Internal_1_1CategoryList.md), [**QAccelPlot::RectangleSeries**](classQAccelPlot_1_1RectangleSeries.md))
@@ -339,6 +339,8 @@
 * **hitThreshold** ([**QAccelPlot::CurveHitTestParams**](structQAccelPlot_1_1CurveHitTestParams.md))
 * **hasAttributes\_** ([**QAccelPlot::DataPointStore**](classQAccelPlot_1_1DataPointStore.md))
 * **hasDrawn\_** ([**QAccelPlot::DataPointStore**](classQAccelPlot_1_1DataPointStore.md))
+* **horizontalZeroLine\_** ([**QAccelPlot::Grid**](classQAccelPlot_1_1Grid.md))
+* **horizontalZeroLineNode\_** ([**QAccelPlot::GridNode**](classQAccelPlot_1_1GridNode.md))
 * **hasSelection** ([**QAccelPlot::HeatmapMaterial**](classQAccelPlot_1_1HeatmapMaterial.md))
 * **hasSummary** ([**QAccelPlot::InspectionRow**](structQAccelPlot_1_1InspectionRow.md))
 * **hashedIndex\_** ([**QAccelPlot::Internal::CategoryTable**](classQAccelPlot_1_1Internal_1_1CategoryTable.md))
@@ -347,6 +349,7 @@
 * **hoverDelivered\_** ([**QAccelPlot::PlotSeries**](classQAccelPlot_1_1PlotSeries.md))
 * **hoverSupported\_** ([**QAccelPlot::PlotSeries**](classQAccelPlot_1_1PlotSeries.md))
 * **hasSelection\_** ([**QAccelPlot::SelectionTool**](classQAccelPlot_1_1SelectionTool.md))
+* **horizontalZeroLine** ([**QAccelPlot::GridNode::GridLines**](structQAccelPlot_1_1GridNode_1_1GridLines.md))
 
 
 ## i
@@ -510,6 +513,7 @@
 * **maxY\_** ([**QAccelPlot::SpatialGrid**](classQAccelPlot_1_1SpatialGrid.md))
 * **minimumGap** ([**QAccelPlot::CandlestickSeries::AutoSpacing**](structQAccelPlot_1_1CandlestickSeries_1_1AutoSpacing.md))
 * **makeRect** ([**QAccelPlot::GridNode::GridLineCollectionParams**](structQAccelPlot_1_1GridNode_1_1GridLineCollectionParams.md))
+* **mainGrid** ([**QAccelPlot::GridNode::GridLines**](structQAccelPlot_1_1GridNode_1_1GridLines.md))
 * **maxIndex** ([**QAccelPlot::Internal::InspectionIndex::Node**](structQAccelPlot_1_1Internal_1_1InspectionIndex_1_1Node.md))
 * **mapping** ([**QAccelPlot::PointCloud::HoverQuery**](structQAccelPlot_1_1PointCloud_1_1HoverQuery.md))
 
@@ -750,6 +754,7 @@
 * **settled** ([**QAccelPlot::DataPointStore::Origin**](structQAccelPlot_1_1DataPointStore_1_1Origin.md))
 * **startCapped** ([**QAccelPlot::ErrorBarSeries::DataBar**](structQAccelPlot_1_1ErrorBarSeries_1_1DataBar.md))
 * **subGridLinesVisible** ([**QAccelPlot::GridNode::GridLineCollectionParams**](structQAccelPlot_1_1GridNode_1_1GridLineCollectionParams.md))
+* **subGrid** ([**QAccelPlot::GridNode::GridLines**](structQAccelPlot_1_1GridNode_1_1GridLines.md))
 * **slot** ([**QAccelPlot::Internal::RectVertexCache::Vertex**](structQAccelPlot_1_1Internal_1_1RectVertexCache_1_1Vertex.md))
 * **stats** ([**QAccelPlot::Internal::SourceInspection::Block**](structQAccelPlot_1_1Internal_1_1SourceInspection_1_1Block.md))
 * **samples** ([**QAccelPlot::LineCurveLineRenderer::FillSampleCache**](structQAccelPlot_1_1LineCurveLineRenderer_1_1FillSampleCache.md))
@@ -858,6 +863,8 @@
 * **vertex** ([**QAccelPlot::DashedLineVertex**](structQAccelPlot_1_1DashedLineVertex.md))
 * **viewport** ([**QAccelPlot::DataPointStore::DimensionState**](structQAccelPlot_1_1DataPointStore_1_1DimensionState.md))
 * **viewportSize** ([**QAccelPlot::DataTextureMaterial**](classQAccelPlot_1_1DataTextureMaterial.md), [**QAccelPlot::Internal::RectUbo**](structQAccelPlot_1_1Internal_1_1RectUbo.md), [**QAccelPlot::LineCurveRenderParams**](structQAccelPlot_1_1LineCurveRenderParams.md), [**QAccelPlot::LineStroke::Uniforms**](structQAccelPlot_1_1LineStroke_1_1Uniforms.md), [**QAccelPlot::PointCurveRenderParams**](structQAccelPlot_1_1PointCurveRenderParams.md), [**QAccelPlot::BandEdgeRenderer::ArcLengthScale**](structQAccelPlot_1_1BandEdgeRenderer_1_1ArcLengthScale.md), [**QAccelPlot::BandSeries::RenderView**](structQAccelPlot_1_1BandSeries_1_1RenderView.md))
+* **verticalZeroLine\_** ([**QAccelPlot::Grid**](classQAccelPlot_1_1Grid.md))
+* **verticalZeroLineNode\_** ([**QAccelPlot::GridNode**](classQAccelPlot_1_1GridNode.md))
 * **values** ([**QAccelPlot::HeatmapMaterial**](classQAccelPlot_1_1HeatmapMaterial.md), [**QAccelPlot::Internal::InspectionSource**](structQAccelPlot_1_1Internal_1_1InspectionSource.md), [**QAccelPlot::Internal::TransitionItems**](structQAccelPlot_1_1Internal_1_1TransitionItems.md), [**QAccelPlot::TickSet**](structQAccelPlot_1_1TickSet.md), [**QAccelPlot::BarSeries::Bars**](structQAccelPlot_1_1BarSeries_1_1Bars.md), [**QAccelPlot::PointCloud::Points**](structQAccelPlot_1_1PointCloud_1_1Points.md))
 * **valueBlocksLogScale\_** ([**QAccelPlot::HeatmapSeries**](classQAccelPlot_1_1HeatmapSeries.md))
 * **valueBlocksRevision\_** ([**QAccelPlot::HeatmapSeries**](classQAccelPlot_1_1HeatmapSeries.md))
@@ -871,15 +878,16 @@
 * **vertexCacheRevision\_** ([**QAccelPlot::LineCurve**](classQAccelPlot_1_1LineCurve.md))
 * **vertexCache** ([**QAccelPlot::LineCurveRenderParams**](structQAccelPlot_1_1LineCurveRenderParams.md), [**QAccelPlot::PointCurveRenderParams**](structQAccelPlot_1_1PointCurveRenderParams.md))
 * **validCount\_** ([**QAccelPlot::PlotInspector**](classQAccelPlot_1_1PlotInspector.md))
-* **visible\_** ([**QAccelPlot::PlotRectangleZoom**](classQAccelPlot_1_1PlotRectangleZoom.md), [**QAccelPlot::SelectionTool**](classQAccelPlot_1_1SelectionTool.md))
+* **visible\_** ([**QAccelPlot::PlotRectangleZoom**](classQAccelPlot_1_1PlotRectangleZoom.md), [**QAccelPlot::SelectionTool**](classQAccelPlot_1_1SelectionTool.md), [**QAccelPlot::ZeroLine**](classQAccelPlot_1_1ZeroLine.md))
 * **viewportCheckScheduled\_** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
 * **viewportMax** ([**QAccelPlot::TickSet**](structQAccelPlot_1_1TickSet.md))
 * **viewportMin** ([**QAccelPlot::TickSet**](structQAccelPlot_1_1TickSet.md))
+* **verticalZeroLine** ([**QAccelPlot::GridNode::GridLines**](structQAccelPlot_1_1GridNode_1_1GridLines.md))
 
 
 ## w
 
-* **width\_** ([**QAccelPlot::BandEdges**](classQAccelPlot_1_1BandEdges.md), [**QAccelPlot::Border**](classQAccelPlot_1_1Border.md))
+* **width\_** ([**QAccelPlot::BandEdges**](classQAccelPlot_1_1BandEdges.md), [**QAccelPlot::Border**](classQAccelPlot_1_1Border.md), [**QAccelPlot::ZeroLine**](classQAccelPlot_1_1ZeroLine.md))
 * **width** ([**QAccelPlot::CurveHitTestParams**](structQAccelPlot_1_1CurveHitTestParams.md), [**QAccelPlot::Internal::InspectionMetric**](structQAccelPlot_1_1Internal_1_1InspectionMetric.md))
 * **warnedAboutTextureSize\_** ([**QAccelPlot::DataTexture**](classQAccelPlot_1_1DataTexture.md))
 * **window** ([**QAccelPlot::Internal::RecordFrame**](structQAccelPlot_1_1Internal_1_1RecordFrame.md), [**QAccelPlot::LineCurveRenderParams**](structQAccelPlot_1_1LineCurveRenderParams.md), [**QAccelPlot::PointCurveRenderParams**](structQAccelPlot_1_1PointCurveRenderParams.md))
@@ -930,6 +938,8 @@
 
 * **zoomScaleFactor\_** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md), [**QAccelPlot::ColorBar**](classQAccelPlot_1_1ColorBar.md))
 * **zoomDrag\_** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
+* **zeroLine** ([**QAccelPlot::GridNode::GridLineCollectionParams**](structQAccelPlot_1_1GridNode_1_1GridLineCollectionParams.md))
+* **zeroLineRects** ([**QAccelPlot::GridNode::GridLineCollectionParams**](structQAccelPlot_1_1GridNode_1_1GridLineCollectionParams.md))
 
 
 

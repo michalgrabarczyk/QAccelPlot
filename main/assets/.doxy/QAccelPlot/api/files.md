@@ -66,6 +66,7 @@ Here is a list of all files with brief descriptions:
             * **dir** [**grid**](dir_112dd686688a4740e45fb78d5fc35b31.md)     
                 * **file** [**Grid.hpp**](Grid_8hpp.md)     
                 * **file** [**GridNode.hpp**](GridNode_8hpp.md)     
+                * **file** [**ZeroLine.hpp**](ZeroLine_8hpp.md)     
             * **dir** [**inspection**](dir_7c3af00b227ed418fdf47d7cd69e8a77.md)     
                 * **file** [**HeatmapCellSelection.hpp**](HeatmapCellSelection_8hpp.md)     
                 * **file** [**InspectionResult.hpp**](InspectionResult_8hpp.md)     

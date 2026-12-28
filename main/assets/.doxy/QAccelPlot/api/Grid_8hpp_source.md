@@ -14,6 +14,7 @@
 //
 #pragma once
 
+#include "QAccelPlot/grid/ZeroLine.hpp"
 #include "QAccelPlot/theme/ColorPalette.hpp"
 
 #include <QColor>
@@ -36,6 +37,8 @@ class Grid : public QObject {
     Q_PROPERTY(bool subGridHorizontalLinesVisible READ subGridHorizontalLinesVisible WRITE setSubGridHorizontalLinesVisible NOTIFY
             subGridHorizontalLinesVisibleChanged)
     Q_PROPERTY(bool subGridVerticalLinesVisible READ subGridVerticalLinesVisible WRITE setSubGridVerticalLinesVisible NOTIFY subGridVerticalLinesVisibleChanged)
+    Q_PROPERTY(ZeroLine* horizontalZeroLine READ horizontalZeroLine CONSTANT)
+    Q_PROPERTY(ZeroLine* verticalZeroLine READ verticalZeroLine CONSTANT)
 
 public:
     explicit Grid(QObject* parent = nullptr);
@@ -70,6 +73,10 @@ public:
     bool subGridVerticalLinesVisible() const;
     void setSubGridVerticalLinesVisible(bool on);
 
+    ZeroLine* horizontalZeroLine() const;
+
+    ZeroLine* verticalZeroLine() const;
+
 signals:
     void gridLineWidthChanged();
     void subGridLineWidthChanged();
@@ -93,6 +100,8 @@ private:
     bool gridVerticalLinesVisible_{true};
     bool subGridHorizontalLinesVisible_{true};
     bool subGridVerticalLinesVisible_{true};
+    ZeroLine* horizontalZeroLine_{nullptr};
+    ZeroLine* verticalZeroLine_{nullptr};
 };
 
 } // namespace QAccelPlot

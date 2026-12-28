@@ -4,6 +4,7 @@
     <compoundname>QAccelPlot/src/QAccelPlot/grid</compoundname>
     <innerfile refid="Grid_8hpp">Grid.hpp</innerfile>
     <innerfile refid="GridNode_8hpp">GridNode.hpp</innerfile>
+    <innerfile refid="ZeroLine_8hpp">ZeroLine.hpp</innerfile>
     <briefdescription>
     </briefdescription>
     <detaileddescription>

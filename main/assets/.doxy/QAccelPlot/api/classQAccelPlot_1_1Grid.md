@@ -69,11 +69,13 @@ flowchart TB
 | property QML\_ANONYMOUSqreal | [**gridLineWidth**](classQAccelPlot_1_1Grid.md#property-gridlinewidth-12)  <br>_Width in pixels of the major grid lines. Default: 2._  |
 | property bool | [**gridVerticalLinesVisible**](classQAccelPlot_1_1Grid.md#property-gridverticallinesvisible-12)  <br>_Whether vertical major grid lines are visible. Default:_ `true` _._ |
 | property bool | [**gridVisible**](classQAccelPlot_1_1Grid.md#property-gridvisible-12)  <br>_Whether major grid lines are visible. Default:_ `true` _._ |
+| property [**ZeroLine**](classQAccelPlot_1_1ZeroLine.md) \* | [**horizontalZeroLine**](classQAccelPlot_1_1Grid.md#property-horizontalzeroline-12)  <br>_Read-only constant: style of the line at Y = 0. Off by default._  |
 | property QColor | [**subGridColor**](classQAccelPlot_1_1Grid.md#property-subgridcolor-12)  <br>_Color of the sub-grid lines. Default:_ `Colors.dark.subGrid` _._ |
 | property bool | [**subGridHorizontalLinesVisible**](classQAccelPlot_1_1Grid.md#property-subgridhorizontallinesvisible-12)  <br>_Whether horizontal sub-grid lines are visible. Default:_ `true` _._ |
 | property qreal | [**subGridLineWidth**](classQAccelPlot_1_1Grid.md#property-subgridlinewidth-12)  <br>_Width in pixels of the sub-grid lines. Default: 1._  |
 | property bool | [**subGridVerticalLinesVisible**](classQAccelPlot_1_1Grid.md#property-subgridverticallinesvisible-12)  <br>_Whether vertical sub-grid lines are visible. Default:_ `true` _._ |
 | property bool | [**subGridVisible**](classQAccelPlot_1_1Grid.md#property-subgridvisible-12)  <br>_Whether sub-grid lines are visible. Default:_ `true` _._ |
+| property [**ZeroLine**](classQAccelPlot_1_1ZeroLine.md) \* | [**verticalZeroLine**](classQAccelPlot_1_1Grid.md#property-verticalzeroline-12)  <br>_Read-only constant: style of the line at X = 0. Off by default._  |
 
 
 
@@ -106,6 +108,7 @@ flowchart TB
 |  qreal | [**gridLineWidth**](#function-gridlinewidth-22) () const<br>_Returns the major grid line width._  |
 |  bool | [**gridVerticalLinesVisible**](#function-gridverticallinesvisible-22) () const<br>_Returns_ `true` _if vertical major grid lines are visible._ |
 |  bool | [**gridVisible**](#function-gridvisible-22) () const<br>_Returns_ `true` _if major grid lines are visible._ |
+|  [**ZeroLine**](classQAccelPlot_1_1ZeroLine.md) \* | [**horizontalZeroLine**](#function-horizontalzeroline-22) () const<br>_Returns the style of the line at Y = 0. Owned by the grid._  |
 |  void | [**setGridColor**](#function-setgridcolor) (const QColor & c) <br>_Sets the major grid line color to_ _c_ _._ |
 |  void | [**setGridHorizontalLinesVisible**](#function-setgridhorizontallinesvisible) (bool on) <br>_Sets horizontal major grid line visibility to_ _on_ _._ |
 |  void | [**setGridLineWidth**](#function-setgridlinewidth) (qreal w) <br>_Sets the major grid line width to_ _w_ _._ |
@@ -121,6 +124,7 @@ flowchart TB
 |  qreal | [**subGridLineWidth**](#function-subgridlinewidth-22) () const<br>_Returns the sub-grid line width._  |
 |  bool | [**subGridVerticalLinesVisible**](#function-subgridverticallinesvisible-22) () const<br>_Returns_ `true` _if vertical sub-grid lines are visible._ |
 |  bool | [**subGridVisible**](#function-subgridvisible-22) () const<br>_Returns_ `true` _if sub-grid lines are visible._ |
+|  [**ZeroLine**](classQAccelPlot_1_1ZeroLine.md) \* | [**verticalZeroLine**](#function-verticalzeroline-22) () const<br>_Returns the style of the line at X = 0. Owned by the grid._  |
 
 
 
@@ -243,6 +247,21 @@ bool QAccelPlot::Grid::gridVisible;
 
 
 
+### property horizontalZeroLine {#property-horizontalzeroline-12}
+
+_Read-only constant: style of the line at Y = 0. Off by default._ 
+```C++
+ZeroLine* QAccelPlot::Grid::horizontalZeroLine;
+```
+
+
+
+
+<hr>
+
+
+
+
 ### property subGridColor {#property-subgridcolor-12}
 
 _Color of the sub-grid lines. Default:_ `Colors.dark.subGrid` _._
@@ -308,6 +327,21 @@ bool QAccelPlot::Grid::subGridVerticalLinesVisible;
 _Whether sub-grid lines are visible. Default:_ `true` _._
 ```C++
 bool QAccelPlot::Grid::subGridVisible;
+```
+
+
+
+
+<hr>
+
+
+
+
+### property verticalZeroLine {#property-verticalzeroline-12}
+
+_Read-only constant: style of the line at X = 0. Off by default._ 
+```C++
+ZeroLine* QAccelPlot::Grid::verticalZeroLine;
 ```
 
 
@@ -564,6 +598,21 @@ bool QAccelPlot::Grid::gridVisible () const
 
 
 
+### function horizontalZeroLine {#function-horizontalzeroline-22}
+
+_Returns the style of the line at Y = 0. Owned by the grid._ 
+```C++
+ZeroLine * QAccelPlot::Grid::horizontalZeroLine () const
+```
+
+
+
+
+<hr>
+
+
+
+
 ### function setGridColor {#function-setgridcolor}
 
 _Sets the major grid line color to_ _c_ _._
@@ -799,6 +848,21 @@ bool QAccelPlot::Grid::subGridVerticalLinesVisible () const
 _Returns_ `true` _if sub-grid lines are visible._
 ```C++
 bool QAccelPlot::Grid::subGridVisible () const
+```
+
+
+
+
+<hr>
+
+
+
+
+### function verticalZeroLine {#function-verticalzeroline-22}
+
+_Returns the style of the line at X = 0. Owned by the grid._ 
+```C++
+ZeroLine * QAccelPlot::Grid::verticalZeroLine () const
 ```
 
 

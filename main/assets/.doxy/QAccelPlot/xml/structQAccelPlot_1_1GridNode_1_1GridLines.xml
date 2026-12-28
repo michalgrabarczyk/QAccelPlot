@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structQAccelPlot_1_1GridNode_1_1GridLines" kind="struct" language="C++" prot="private">
+    <compoundname>QAccelPlot::GridNode::GridLines</compoundname>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structQAccelPlot_1_1GridNode_1_1GridLines_1a41c69523cf1c56273e77cc8852c5f59d" prot="public" static="no" mutable="no">
+        <type>QVector&lt; QRectF &gt;</type>
+        <definition>QVector&lt;QRectF&gt; QAccelPlot::GridNode::GridLines::subGrid</definition>
+        <argsstring></argsstring>
+        <name>subGrid</name>
+        <qualifiedname>QAccelPlot::GridNode::GridLines::subGrid</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/grid/GridNode.hpp" line="55" column="17" bodyfile="QAccelPlot/src/QAccelPlot/grid/GridNode.hpp" bodystart="55" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1GridNode_1_1GridLines_1a3d21cb9e387862439e2be51f51ce25d3" prot="public" static="no" mutable="no">
+        <type>QVector&lt; QRectF &gt;</type>
+        <definition>QVector&lt;QRectF&gt; QAccelPlot::GridNode::GridLines::mainGrid</definition>
+        <argsstring></argsstring>
+        <name>mainGrid</name>
+        <qualifiedname>QAccelPlot::GridNode::GridLines::mainGrid</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/grid/GridNode.hpp" line="56" column="17" bodyfile="QAccelPlot/src/QAccelPlot/grid/GridNode.hpp" bodystart="56" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1GridNode_1_1GridLines_1ad19bfbf4857b71fba9c385f9dcc50317" prot="public" static="no" mutable="no">
+        <type>QVector&lt; QRectF &gt;</type>
+        <definition>QVector&lt;QRectF&gt; QAccelPlot::GridNode::GridLines::verticalZeroLine</definition>
+        <argsstring></argsstring>
+        <name>verticalZeroLine</name>
+        <qualifiedname>QAccelPlot::GridNode::GridLines::verticalZeroLine</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/grid/GridNode.hpp" line="57" column="17" bodyfile="QAccelPlot/src/QAccelPlot/grid/GridNode.hpp" bodystart="57" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1GridNode_1_1GridLines_1a22135408685919a4a4fe0b9db9cdea5f" prot="public" static="no" mutable="no">
+        <type>QVector&lt; QRectF &gt;</type>
+        <definition>QVector&lt;QRectF&gt; QAccelPlot::GridNode::GridLines::horizontalZeroLine</definition>
+        <argsstring></argsstring>
+        <name>horizontalZeroLine</name>
+        <qualifiedname>QAccelPlot::GridNode::GridLines::horizontalZeroLine</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/grid/GridNode.hpp" line="58" column="17" bodyfile="QAccelPlot/src/QAccelPlot/grid/GridNode.hpp" bodystart="58" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="QAccelPlot/src/QAccelPlot/grid/GridNode.hpp" line="54" column="5" bodyfile="QAccelPlot/src/QAccelPlot/grid/GridNode.hpp" bodystart="54" bodyend="59"/>
+    <listofallmembers>
+      <member refid="structQAccelPlot_1_1GridNode_1_1GridLines_1a22135408685919a4a4fe0b9db9cdea5f" prot="public" virt="non-virtual"><scope>QAccelPlot::GridNode::GridLines</scope><name>horizontalZeroLine</name></member>
+      <member refid="structQAccelPlot_1_1GridNode_1_1GridLines_1a3d21cb9e387862439e2be51f51ce25d3" prot="public" virt="non-virtual"><scope>QAccelPlot::GridNode::GridLines</scope><name>mainGrid</name></member>
+      <member refid="structQAccelPlot_1_1GridNode_1_1GridLines_1a41c69523cf1c56273e77cc8852c5f59d" prot="public" virt="non-virtual"><scope>QAccelPlot::GridNode::GridLines</scope><name>subGrid</name></member>
+      <member refid="structQAccelPlot_1_1GridNode_1_1GridLines_1ad19bfbf4857b71fba9c385f9dcc50317" prot="public" virt="non-virtual"><scope>QAccelPlot::GridNode::GridLines</scope><name>verticalZeroLine</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

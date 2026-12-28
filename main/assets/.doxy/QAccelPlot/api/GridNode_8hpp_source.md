@@ -25,6 +25,7 @@ namespace QAccelPlot {
 
 class Axis;
 class Grid;
+class ZeroLine;
 
 class GridNode : public QSGNode {
 public:
@@ -39,16 +40,28 @@ private:
         const Axis* axis;
         bool gridLinesVisible;
         bool subGridLinesVisible;
+        const ZeroLine* zeroLine;
+        QVector<QRectF>* zeroLineRects;
         // makeRect(dataValue, halfLineWidth) -> the QRectF to add for that grid line
         std::function<QRectF(qreal dataValue, qreal halfWidth)> makeRect;
     };
 
-    void collectGridLines(QVector<QRectF>& mainRects, QVector<QRectF>& subRects, const Grid* grid, const Axis* xAxis, const Axis* yAxis) const;
-    void collectAxisGridLines(QVector<QRectF>& mainRects, QVector<QRectF>& subRects, const Grid* grid, const GridLineCollectionParams& p) const;
+    // The rectangles to draw in each layer.
+    struct GridLines {
+        QVector<QRectF> subGrid;
+        QVector<QRectF> mainGrid;
+        QVector<QRectF> verticalZeroLine;
+        QVector<QRectF> horizontalZeroLine;
+    };
+
+    GridLines collectGridLines(const Grid* grid, const Axis* xAxis, const Axis* yAxis) const;
+    void collectAxisGridLines(GridLines& lines, const Grid* grid, const GridLineCollectionParams& p) const;
 
     QRectF plotRect_;
     QSGGeometryNode* subGridNode_;
     QSGGeometryNode* mainGridNode_;
+    QSGGeometryNode* verticalZeroLineNode_;
+    QSGGeometryNode* horizontalZeroLineNode_;
 };
 
 } // namespace QAccelPlot
