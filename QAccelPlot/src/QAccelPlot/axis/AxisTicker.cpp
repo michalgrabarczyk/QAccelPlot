@@ -102,6 +102,62 @@ void AxisTicker::setTickPlacement(const TickPlacement placement)
     emit tickPlacementChanged();
 }
 
+QList<qreal> AxisTicker::tickValues() const
+{
+    return tickValues_.value_or(QList<qreal>{});
+}
+
+bool AxisTicker::hasTickValues() const
+{
+    return tickValues_.has_value();
+}
+
+void AxisTicker::setTickValues(const QList<qreal>& values)
+{
+    if (tickValues_ == values) {
+        return;
+    }
+    tickValues_ = values;
+    emit tickValuesChanged();
+}
+
+void AxisTicker::resetTickValues()
+{
+    if (!tickValues_) {
+        return;
+    }
+    tickValues_.reset();
+    emit tickValuesChanged();
+}
+
+QList<qreal> AxisTicker::subtickValues() const
+{
+    return subtickValues_.value_or(QList<qreal>{});
+}
+
+bool AxisTicker::hasSubtickValues() const
+{
+    return subtickValues_.has_value();
+}
+
+void AxisTicker::setSubtickValues(const QList<qreal>& values)
+{
+    if (subtickValues_ == values) {
+        return;
+    }
+    subtickValues_ = values;
+    emit subtickValuesChanged();
+}
+
+void AxisTicker::resetSubtickValues()
+{
+    if (!subtickValues_) {
+        return;
+    }
+    subtickValues_.reset();
+    emit subtickValuesChanged();
+}
+
 qreal AxisTicker::tickLength() const
 {
     return tickLengthIn_ + tickLengthOut_;

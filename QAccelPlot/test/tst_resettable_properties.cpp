@@ -127,6 +127,8 @@ void ResettablePropertiesTest::resetRestoresTheDefault_data()
     row("AxisLimits", "minSpan", 2.0);
     row("TextLabel", "color", QColor{Qt::cyan});
     row("AxisTicker", "tickLabelColor", QColor{Qt::red});
+    row("AxisTicker", "tickValues", QVariant::fromValue(QList<qreal>{1.0, 2.0}));
+    row("AxisTicker", "subtickValues", QVariant::fromValue(QList<qreal>{1.0, 2.0}));
     row("BandEdges", "color", QColor{Qt::darkRed});
     row("Category", "color", QColor{Qt::gray});
     row("Colormap", "min", 1.0);

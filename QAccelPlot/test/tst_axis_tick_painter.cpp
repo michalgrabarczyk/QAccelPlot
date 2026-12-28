@@ -7,6 +7,7 @@
 #include "QAccelPlot/axis/AxisTickPainter.hpp"
 #include "QAccelPlot/formatters/TextTickLabelFormatter.hpp"
 #include "QAccelPlot/formatters/TickLabelFormatter.hpp"
+#include "QAccelPlot/formatters/UnitTickLabelFormatter.hpp"
 
 #include <QHoverEvent>
 #include <QImage>
@@ -20,7 +21,10 @@
 #include <algorithm>
 #include <cstdlib>
 #include <limits>
+#include <optional>
 #include <utility>
+
+using ExplicitValues = std::optional<QList<qreal>>;
 
 namespace {
 
@@ -298,6 +302,17 @@ QStringList tickLabels(const QAccelPlot::AxisTicks& ticks)
     return labels;
 }
 
+// Sets each list of ticker that has a value.
+void setExplicitValues(QAccelPlot::AxisTicker& ticker, const ExplicitValues& tickValues, const ExplicitValues& subtickValues)
+{
+    if (tickValues) {
+        ticker.setTickValues(*tickValues);
+    }
+    if (subtickValues) {
+        ticker.setSubtickValues(*subtickValues);
+    }
+}
+
 QList<qreal> tickValues(const QAccelPlot::AxisTicks& ticks)
 {
     auto values = QList<qreal>{};
@@ -384,6 +399,30 @@ private slots:
     void computeTicks_logRoundValuesAndBoundsKeepDecadesAsPowersOfTen();
     void computeTickValues_applyTickPlacement();
     void computeTicks_boundsDrawNoSubtickMarks();
+    void computeTickValues_explicitValuesReplaceCalculatedOnes_data();
+    void computeTickValues_explicitValuesReplaceCalculatedOnes();
+    void computeTickValues_invalidExplicitValuesAreSkipped_data();
+    void computeTickValues_invalidExplicitValuesAreSkipped();
+    void computeTickValues_explicitValuesKeepABoundLostToRounding();
+    void computeTickValues_explicitValuesIgnoreTheCounts_data();
+    void computeTickValues_explicitValuesIgnoreTheCounts();
+    void computeTickValues_limitsVisibleExplicitValues();
+    void computeTickValues_explicitTickNextToABoundIsKept_data();
+    void computeTickValues_explicitTickNextToABoundIsKept();
+    void computeTicks_boundsAlwaysDrawExplicitSubticks();
+    void computeTicks_explicitLinearLabelsHaveTheDecimalsTheyNeed_data();
+    void computeTicks_explicitLinearLabelsHaveTheDecimalsTheyNeed();
+    void computeTicks_explicitLogLabels_data();
+    void computeTicks_explicitLogLabels();
+    void computeTicks_explicitLabelsWithBoundTicks_data();
+    void computeTicks_explicitLabelsWithBoundTicks();
+    void computeTicks_explicitLabelsFollowPinnedDecimals();
+    void computeTicks_explicitLabelsFollowTheUnitPrefix_data();
+    void computeTicks_explicitLabelsFollowTheUnitPrefix();
+    void computeTicks_explicitLabelStepReachesTheCallback_data();
+    void computeTicks_explicitLabelStepReachesTheCallback();
+    void computeTicks_formatterTellsExplicitTicksFromPowersOfTen();
+    void computeTicks_explicitTicksUseTextLabels();
     void computeTicks_existingFormattersHaveNoUnitText_data();
     void computeTicks_existingFormattersHaveNoUnitText();
     void axis_keepsUnitTextOfLatestTicks();
@@ -1390,6 +1429,435 @@ void TestAxisTickPainter::computeTicks_boundsDrawNoSubtickMarks()
     QCOMPARE(linear.subtickValues, QList<qreal>{});
     QCOMPARE(tickValues(log), (QList<qreal>{1.5, 25.0}));
     QCOMPARE(log.subtickValues, QList<qreal>{});
+}
+
+void TestAxisTickPainter::computeTickValues_explicitValuesReplaceCalculatedOnes_data()
+{
+    using QAccelPlot::TickPlacement;
+    QTest::addColumn<TickPlacement>("placement");
+    QTest::addColumn<ExplicitValues>("explicitTicks");
+    QTest::addColumn<ExplicitValues>("explicitSubticks");
+    QTest::addColumn<QList<qreal>>("majorValues");
+    QTest::addColumn<QList<qreal>>("subtickValues");
+    const auto unset = ExplicitValues{};
+    const auto none = QList<qreal>{};
+    // Calculated for this viewport: ticks at 0, 2, 4, 6 and subticks at 1, 3, 5.
+    const auto roundTicks = QList<qreal>{0.0, 2.0, 4.0, 6.0};
+    const auto roundSubticks = QList<qreal>{1.0, 3.0, 5.0};
+    const auto allRound = QList<qreal>{0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0};
+
+    QTest::newRow("ticks") << TickPlacement::RoundValues << ExplicitValues{{1.5, 2.5}} << unset << QList<qreal>{1.5, 2.5} << allRound;
+    QTest::newRow("ticks at calculated positions") << TickPlacement::RoundValues << ExplicitValues{{2.0, 3.0}} << unset << QList<qreal>{2.0, 3.0}
+                                                   << QList<qreal>{0.0, 1.0, 4.0, 5.0, 6.0};
+    QTest::newRow("no ticks") << TickPlacement::RoundValues << ExplicitValues{none} << unset << none << allRound;
+    QTest::newRow("subticks") << TickPlacement::RoundValues << unset << ExplicitValues{{1.5}} << roundTicks << QList<qreal>{1.5};
+    QTest::newRow("no subticks") << TickPlacement::RoundValues << unset << ExplicitValues{none} << roundTicks << none;
+    QTest::newRow("both") << TickPlacement::RoundValues << ExplicitValues{{1.5}} << ExplicitValues{{2.5}} << QList<qreal>{1.5} << QList<qreal>{2.5};
+    QTest::newRow("neither") << TickPlacement::RoundValues << unset << unset << roundTicks << roundSubticks;
+
+    QTest::newRow("bounds, ticks") << TickPlacement::Bounds << ExplicitValues{{1.5}} << unset << QList<qreal>{-0.5, 1.5, 6.5} << allRound;
+    QTest::newRow("bounds, no ticks") << TickPlacement::Bounds << ExplicitValues{none} << unset << QList<qreal>{-0.5, 6.5} << allRound;
+    QTest::newRow("bounds, subticks") << TickPlacement::Bounds << unset << ExplicitValues{{1.5}} << QList<qreal>{-0.5, 6.5} << QList<qreal>{1.5};
+    QTest::newRow("round and bounds, ticks") << TickPlacement::RoundValuesAndBounds << ExplicitValues{{1.5}} << unset << QList<qreal>{-0.5, 1.5, 6.5}
+                                             << allRound;
+    QTest::newRow("round and bounds, subticks") << TickPlacement::RoundValuesAndBounds << unset << ExplicitValues{{1.5}}
+                                                << QList<qreal>{-0.5} + roundTicks + QList<qreal>{6.5} << QList<qreal>{1.5};
+    QTest::newRow("ticks merge into the bounds") << TickPlacement::Bounds << ExplicitValues{{-0.5, 1.5, 6.5}} << unset << QList<qreal>{-0.5, 1.5, 6.5}
+                                                 << allRound;
+}
+
+void TestAxisTickPainter::computeTickValues_explicitValuesReplaceCalculatedOnes()
+{
+    QFETCH(const QAccelPlot::TickPlacement, placement);
+    QFETCH(const ExplicitValues, explicitTicks);
+    QFETCH(const ExplicitValues, explicitSubticks);
+    QFETCH(const QList<qreal>, majorValues);
+    QFETCH(const QList<qreal>, subtickValues);
+    auto ticker = QAccelPlot::AxisTicker{};
+    ticker.setTickCount(4);
+    ticker.setSubtickCount(1);
+    ticker.setTickPlacement(placement);
+    setExplicitValues(ticker, explicitTicks, explicitSubticks);
+
+    const auto values = QAccelPlot::AxisTickPainter::computeTickValues(-0.5, 6.5, false, &ticker);
+    const auto reversed = QAccelPlot::AxisTickPainter::computeTickValues(6.5, -0.5, false, &ticker);
+
+    QCOMPARE(values.majorValues, majorValues);
+    QCOMPARE(values.subtickValues, subtickValues);
+    QCOMPARE(reversed.majorValues, majorValues);
+    QCOMPARE(reversed.subtickValues, subtickValues);
+}
+
+void TestAxisTickPainter::computeTickValues_invalidExplicitValuesAreSkipped_data()
+{
+    QTest::addColumn<bool>("logScale");
+    QTest::addColumn<QList<qreal>>("given");
+    QTest::addColumn<QList<qreal>>("drawn");
+    const auto infinity = std::numeric_limits<qreal>::infinity();
+    const auto nan = std::numeric_limits<qreal>::quiet_NaN();
+    QTest::newRow("not finite") << false << QList<qreal>{nan, 2.0, infinity, -infinity, nan} << QList<qreal>{2.0};
+    QTest::newRow("outside the viewport") << false << QList<qreal>{0.9, 2.0, 100.1, -50.0} << QList<qreal>{2.0};
+    QTest::newRow("at the bounds") << false << QList<qreal>{1.0, 100.0} << QList<qreal>{1.0, 100.0};
+    QTest::newRow("order and duplicates") << false << QList<qreal>{30.0, 2.0, 30.0, 0.1 + 0.2 + 2.0, 2.3, 2.0} << QList<qreal>{2.0, 2.3, 30.0};
+    QTest::newRow("log scale") << true << QList<qreal>{20.0, nan, 0.0, -10.0, infinity, 3.0, 20.0, 0.5, 200.0} << QList<qreal>{3.0, 20.0};
+}
+
+void TestAxisTickPainter::computeTickValues_invalidExplicitValuesAreSkipped()
+{
+    QFETCH(const bool, logScale);
+    QFETCH(const QList<qreal>, given);
+    QFETCH(const QList<qreal>, drawn);
+    auto ticker = QAccelPlot::AxisTicker{};
+    setExplicitValues(ticker, given, given);
+
+    const auto values = QAccelPlot::AxisTickPainter::computeTickValues(1.0, 100.0, logScale, &ticker);
+
+    QCOMPARE(values.majorValues, drawn);
+    QCOMPARE(values.subtickValues, drawn);
+}
+
+void TestAxisTickPainter::computeTickValues_explicitValuesKeepABoundLostToRounding()
+{
+    // One step of double precision past each bound, as a binding that calculates a bound may be. A step is 0.0002 ms here.
+    const auto viewportMin = 1.7e12 + 0.3;
+    const auto viewportMax = 1.7e12 + 7.7;
+    const auto infinity = std::numeric_limits<qreal>::infinity();
+    const auto justBelow = std::nextafter(viewportMin, -infinity);
+    const auto justAbove = std::nextafter(viewportMax, infinity);
+    auto ticker = QAccelPlot::AxisTicker{};
+    ticker.setTickValues({justBelow, justAbove});
+
+    for (const auto logScale : {false, true}) {
+        ticker.setTickPlacement(QAccelPlot::TickPlacement::RoundValues);
+        QCOMPARE(QAccelPlot::AxisTickPainter::computeTickValues(viewportMin, viewportMax, logScale, &ticker).majorValues.size(), 2);
+
+        ticker.setTickPlacement(QAccelPlot::TickPlacement::Bounds);
+        const auto merged = QAccelPlot::AxisTickPainter::computeTickValues(viewportMin, viewportMax, logScale, &ticker);
+        QCOMPARE(merged.majorValues.size(), 2);
+        QCOMPARE(merged.majorValues.first(), viewportMin);
+        QCOMPARE(merged.majorValues.last(), viewportMax);
+    }
+}
+
+void TestAxisTickPainter::computeTickValues_explicitValuesIgnoreTheCounts_data()
+{
+    using QAccelPlot::TickPlacement;
+    QTest::addColumn<TickPlacement>("placement");
+    QTest::addColumn<int>("tickCount");
+    QTest::addColumn<int>("subtickCount");
+    QTest::addColumn<ExplicitValues>("explicitTicks");
+    QTest::addColumn<ExplicitValues>("explicitSubticks");
+    QTest::addColumn<QList<qreal>>("majorValues");
+    QTest::addColumn<QList<qreal>>("subtickValues");
+    const auto unset = ExplicitValues{};
+    const auto one = QList<qreal>{1.5};
+    const auto none = QList<qreal>{};
+    QTest::newRow("no counts") << TickPlacement::RoundValues << 0 << 0 << ExplicitValues{one} << ExplicitValues{one} << one << one;
+    QTest::newRow("negative counts") << TickPlacement::RoundValues << -1 << -1 << ExplicitValues{one} << ExplicitValues{one} << one << one;
+    QTest::newRow("no tick count, subticks") << TickPlacement::RoundValues << 0 << 1 << unset << ExplicitValues{one} << none << one;
+    QTest::newRow("no tick count, bounds, subticks") << TickPlacement::Bounds << 0 << 1 << unset << ExplicitValues{one} << none << one;
+    QTest::newRow("no tick count, bounds, ticks") << TickPlacement::Bounds << 0 << 1 << ExplicitValues{one} << unset << QList<qreal>{-0.5, 1.5, 6.5} << none;
+    QTest::newRow("no subtick count, ticks") << TickPlacement::RoundValues << 4 << 0 << ExplicitValues{one} << unset << one << none;
+    QTest::newRow("fewer counted than given") << TickPlacement::RoundValues << 1 << 1 << ExplicitValues{{1.0, 2.0, 3.0}} << ExplicitValues{{1.5, 2.5, 3.5}}
+                                              << QList<qreal>{1.0, 2.0, 3.0} << QList<qreal>{1.5, 2.5, 3.5};
+}
+
+void TestAxisTickPainter::computeTickValues_explicitValuesIgnoreTheCounts()
+{
+    QFETCH(const QAccelPlot::TickPlacement, placement);
+    QFETCH(const int, tickCount);
+    QFETCH(const int, subtickCount);
+    QFETCH(const ExplicitValues, explicitTicks);
+    QFETCH(const ExplicitValues, explicitSubticks);
+    QFETCH(const QList<qreal>, majorValues);
+    QFETCH(const QList<qreal>, subtickValues);
+    auto ticker = QAccelPlot::AxisTicker{};
+    ticker.setTickCount(tickCount);
+    ticker.setSubtickCount(subtickCount);
+    ticker.setTickPlacement(placement);
+    setExplicitValues(ticker, explicitTicks, explicitSubticks);
+
+    const auto values = QAccelPlot::AxisTickPainter::computeTickValues(-0.5, 6.5, false, &ticker);
+
+    QCOMPARE(values.majorValues, majorValues);
+    QCOMPARE(values.subtickValues, subtickValues);
+}
+
+void TestAxisTickPainter::computeTickValues_limitsVisibleExplicitValues()
+{
+    // 60,000 values below the viewport, which do not count against the limits, and 60,001 inside it, highest first.
+    auto given = QList<qreal>{};
+    for (auto value = 60000; value >= -60000; --value) {
+        given.append(value);
+    }
+    auto ticker = QAccelPlot::AxisTicker{};
+    setExplicitValues(ticker, given, given);
+
+    const auto values = QAccelPlot::AxisTickPainter::computeTickValues(0.0, 60000.0, false, &ticker);
+
+    QCOMPARE(values.majorValues.size(), 500);
+    QCOMPARE(values.majorValues.first(), 0.0);
+    QCOMPARE(values.majorValues.last(), 499.0);
+    QCOMPARE(values.subtickValues.size(), 50000);
+    QCOMPARE(values.subtickValues.first(), 0.0);
+    QCOMPARE(values.subtickValues.last(), 49999.0);
+}
+
+void TestAxisTickPainter::computeTickValues_explicitTickNextToABoundIsKept_data()
+{
+    QTest::addColumn<qreal>("viewportMin");
+    QTest::addColumn<qreal>("viewportMax");
+    QTest::addColumn<bool>("logScale");
+    QTest::addColumn<qreal>("value");
+    // Each value is a thousandth of the axis length or more away from the bound.
+    QTest::newRow("linear") << 0.0 << 10.0 << false << 0.01;
+    QTest::newRow("linear, narrow span far from zero") << 1e9 << 1e9 + 1.0 << false << 1e9 + 0.001;
+    QTest::newRow("log, many decades") << 1e-9 << 1e9 << true << 1.05e-9;
+    QTest::newRow("log, narrow span far from zero") << 1e9 << 1e9 + 1.0 << true << 1e9 + 0.001;
+}
+
+void TestAxisTickPainter::computeTickValues_explicitTickNextToABoundIsKept()
+{
+    QFETCH(const qreal, viewportMin);
+    QFETCH(const qreal, viewportMax);
+    QFETCH(const bool, logScale);
+    QFETCH(const qreal, value);
+    auto ticker = QAccelPlot::AxisTicker{};
+    ticker.setTickPlacement(QAccelPlot::TickPlacement::Bounds);
+    ticker.setTickValues({value});
+
+    const auto values = QAccelPlot::AxisTickPainter::computeTickValues(viewportMin, viewportMax, logScale, &ticker);
+
+    QCOMPARE(values.majorValues, (QList<qreal>{viewportMin, value, viewportMax}));
+}
+
+void TestAxisTickPainter::computeTicks_boundsAlwaysDrawExplicitSubticks()
+{
+    auto ticker = QAccelPlot::AxisTicker{};
+    ticker.setTickPlacement(QAccelPlot::TickPlacement::Bounds);
+    ticker.setTickValues({3.0});
+
+    QCOMPARE(QAccelPlot::AxisTickPainter::computeTicks(-0.5, 6.5, false, &ticker).subtickValues, QList<qreal>{});
+
+    ticker.setSubtickValues({1.0, 2.0});
+    const auto ticks = QAccelPlot::AxisTickPainter::computeTicks(-0.5, 6.5, false, &ticker);
+
+    QCOMPARE(tickValues(ticks), (QList<qreal>{-0.5, 3.0, 6.5}));
+    QCOMPARE(boundFlags(ticks), (QList<bool>{true, false, true}));
+    QCOMPARE(ticks.subtickValues, (QList<qreal>{1.0, 2.0}));
+}
+
+void TestAxisTickPainter::computeTicks_explicitLinearLabelsHaveTheDecimalsTheyNeed_data()
+{
+    QTest::addColumn<qreal>("viewportMin");
+    QTest::addColumn<qreal>("viewportMax");
+    QTest::addColumn<QList<qreal>>("values");
+    QTest::addColumn<QStringList>("labels");
+    const auto rangeMin = -1.0;
+    const auto rangeSpan = 5.0;
+    QTest::newRow("one decimal") << -1.3 << 1.7 << QList<qreal>{-1.3, 1.7} << QStringList{"-1.3", "1.7"};
+    QTest::newRow("whole numbers") << -0.5 << 3.5 << QList<qreal>{0.0, 1.0, 2.0, 3.0} << QStringList{"0", "1", "2", "3"};
+    QTest::newRow("shared decimals") << 0.0 << 50.0 << QList<qreal>{0.0, 12.7, 50.0} << QStringList{"0.0", "12.7", "50.0"};
+    QTest::newRow("at most one decimal more than a bound label") << -1.30412 << 1.73846 << QList<qreal>{-1.30412, 1.73846} << QStringList{"-1.304", "1.738"};
+    QTest::newRow("reversed") << 1.73846 << -1.30412 << QList<qreal>{-1.30412, 1.73846} << QStringList{"-1.304", "1.738"};
+    QTest::newRow("rounding error in a decimal") << 0.0 << 1.0 << QList<qreal>{0.1 + 0.2, 0.7} << QStringList{"0.3", "0.7"};
+    QTest::newRow("rounding error at zero") << -1.0 << 4.0 << QList<qreal>{rangeMin + rangeSpan * 0.2 + 5.5e-17, 1.0} << QStringList{"0", "1"};
+    QTest::newRow("only zero") << -0.002 << 0.002 << QList<qreal>{0.0} << QStringList{"0"};
+    QTest::newRow("single value") << 0.0 << 1000.0 << QList<qreal>{250.0} << QStringList{"250"};
+    QTest::newRow("hidden values do not count") << 0.0 << 10.0 << QList<qreal>{2.0, 4.0, 12.345} << QStringList{"2", "4"};
+    QTest::newRow("small") << 0.0 << 1e-6 << QList<qreal>{2e-7, 5e-7} << QStringList{"0.0000002", "0.0000005"};
+    QTest::newRow("large") << 0.0 << 5e15 << QList<qreal>{1e15, 3.5e15} << QStringList{"1000000000000000", "3500000000000000"};
+    QTest::newRow("narrow span far from zero") << 1.7e9 << 1.7e9 + 10.0 << QList<qreal>{1.7e9 + 0.3, 1.7e9 + 5.0}
+                                               << QStringList{"1700000000.3", "1700000005.0"};
+    QTest::newRow("too fine for the span") << 0.0 << 100.0 << QList<qreal>{0.0001, 50.0} << QStringList{"0.0", "50.0"};
+}
+
+void TestAxisTickPainter::computeTicks_explicitLinearLabelsHaveTheDecimalsTheyNeed()
+{
+    QFETCH(const qreal, viewportMin);
+    QFETCH(const qreal, viewportMax);
+    QFETCH(const QList<qreal>, values);
+    QFETCH(const QStringList, labels);
+    auto ticker = QAccelPlot::AxisTicker{};
+    ticker.setTickValues(values);
+
+    const auto ticks = QAccelPlot::AxisTickPainter::computeTicks(viewportMin, viewportMax, false, &ticker);
+
+    QCOMPARE(tickLabels(ticks), labels);
+    QVERIFY(!boundFlags(ticks).contains(true));
+}
+
+void TestAxisTickPainter::computeTicks_explicitLogLabels_data()
+{
+    QTest::addColumn<qreal>("viewportMin");
+    QTest::addColumn<qreal>("viewportMax");
+    QTest::addColumn<QList<qreal>>("values");
+    QTest::addColumn<QStringList>("labels");
+    QTest::newRow("powers and other values") << 0.001 << 5000.0 << QList<qreal>{0.01, 0.025, 1.0, 2.5, 20.0, 100.0, 1234.6}
+                                             << QStringList{QStringLiteral("10\u207B\u00B2"), "0.025", QStringLiteral("10\u2070"), "2.5", "20",
+                                                    QStringLiteral("10\u00B2"), "1235"};
+    QTest::newRow("at most three digits") << 0.001 << 5000.0 << QList<qreal>{0.0123456, 1.23456, 98.7654} << QStringList{"0.0123", "1.23", "98.8"};
+    // Calculated ticks would be linear round values here.
+    QTest::newRow("no power of ten in the viewport") << 20.0 << 80.0 << QList<qreal>{25.0, 32.5} << QStringList{"25", "32.5"};
+    QTest::newRow("calculated power of ten") << 0.0001 << 1.0 << QList<qreal>{0.1 * 0.1 * 0.1} << QStringList{QStringLiteral("10\u207B\u00B3")};
+}
+
+void TestAxisTickPainter::computeTicks_explicitLogLabels()
+{
+    QFETCH(const qreal, viewportMin);
+    QFETCH(const qreal, viewportMax);
+    QFETCH(const QList<qreal>, values);
+    QFETCH(const QStringList, labels);
+    auto ticker = QAccelPlot::AxisTicker{};
+    ticker.setTickValues(values);
+
+    const auto ticks = QAccelPlot::AxisTickPainter::computeTicks(viewportMin, viewportMax, true, &ticker);
+
+    QCOMPARE(tickLabels(ticks), labels);
+    QVERIFY(!ticks.subtickValues.isEmpty());
+}
+
+void TestAxisTickPainter::computeTicks_explicitLabelsWithBoundTicks_data()
+{
+    QTest::addColumn<qreal>("viewportMin");
+    QTest::addColumn<qreal>("viewportMax");
+    QTest::addColumn<bool>("logScale");
+    QTest::addColumn<QList<qreal>>("values");
+    QTest::addColumn<QStringList>("labels");
+    // The bound labels alone would be -0.137 and 0.663.
+    QTest::newRow("bound step") << -0.137 << 0.663 << false << QList<qreal>{0.0, 0.5} << QStringList{"-0.137", "0.000", "0.500", "0.663"};
+    QTest::newRow("finer explicit step") << -0.137 << 0.663 << false << QList<qreal>{0.1234} << QStringList{"-0.1370", "0.1234", "0.6630"};
+    QTest::newRow("merged ticks add no decimals") << -0.13712 << 0.66345 << false << QList<qreal>{-0.13712, 0.5, 0.66345}
+                                                  << QStringList{"-0.137", "0.500", "0.663"};
+    QTest::newRow("no explicit ticks") << -0.137 << 0.663 << false << QList<qreal>{} << QStringList{"-0.137", "0.663"};
+    QTest::newRow("log") << 0.013249 << 4573.2 << true << QList<qreal>{10.0, 20.0} << QStringList{"0.0132", QStringLiteral("10\u00B9"), "20", "4573"};
+    // The bound labels alone would be 1000.100 and 1000.900.
+    QTest::newRow("log, no power of ten in the viewport") << 1000.1 << 1000.9 << true << QList<qreal>{} << QStringList{"1000.100", "1000.900"};
+}
+
+void TestAxisTickPainter::computeTicks_explicitLabelsWithBoundTicks()
+{
+    QFETCH(const qreal, viewportMin);
+    QFETCH(const qreal, viewportMax);
+    QFETCH(const bool, logScale);
+    QFETCH(const QList<qreal>, values);
+    QFETCH(const QStringList, labels);
+    auto ticker = QAccelPlot::AxisTicker{};
+    ticker.setTickPlacement(QAccelPlot::TickPlacement::Bounds);
+    ticker.setTickValues(values);
+
+    const auto ticks = QAccelPlot::AxisTickPainter::computeTicks(viewportMin, viewportMax, logScale, &ticker);
+
+    QCOMPARE(tickLabels(ticks), labels);
+}
+
+void TestAxisTickPainter::computeTicks_explicitLabelsFollowPinnedDecimals()
+{
+    auto ticker = QAccelPlot::AxisTicker{};
+    ticker.setTickValues({-1.30412, 1.0});
+    ticker.tickLabelFormatter()->setDecimals(2);
+    QCOMPARE(tickLabels(QAccelPlot::AxisTickPainter::computeTicks(-2.0, 2.0, false, &ticker)), (QStringList{"-1.30", "1.00"}));
+
+    ticker.setTickValues({10.0, 20.0});
+    QCOMPARE(tickLabels(QAccelPlot::AxisTickPainter::computeTicks(1.0, 100.0, true, &ticker)), (QStringList{QStringLiteral("10\u00B9"), "20.00"}));
+}
+
+void TestAxisTickPainter::computeTicks_explicitLabelsFollowTheUnitPrefix_data()
+{
+    using QAccelPlot::UnitTickLabelFormatter;
+    QTest::addColumn<UnitTickLabelFormatter::PrefixMode>("prefixMode");
+    QTest::addColumn<bool>("logScale");
+    QTest::addColumn<QList<qreal>>("values");
+    QTest::addColumn<QStringList>("labels");
+    QTest::addColumn<QString>("unitText");
+    const auto shared = UnitTickLabelFormatter::LargestMagnitude;
+    const auto perTick = UnitTickLabelFormatter::PerTick;
+    QTest::newRow("linear") << shared << false << QList<qreal>{1000.0, 1500.0} << QStringList{"1.0", "1.5"} << "kV";
+    QTest::newRow("linear, whole prefixed numbers") << shared << false << QList<qreal>{0.0, 1000.0, 2000.0} << QStringList{"0", "1", "2"} << "kV";
+    QTest::newRow("linear, per tick") << perTick << false << QList<qreal>{500.0, 1000.0, 1500.0} << QStringList{"500 V", "1.0 kV", "1.5 kV"} << "";
+    QTest::newRow("log") << shared << true << QList<qreal>{100.0, 1000.0, 1500.0}
+                         << QStringList{QStringLiteral("10\u207B\u00B9"), QStringLiteral("10\u2070"), "1.5"} << "kV";
+    QTest::newRow("log, per tick") << perTick << true << QList<qreal>{25.0, 1000.0, 1500.0} << QStringList{"25 V", "1 kV", "1.5 kV"} << "";
+}
+
+void TestAxisTickPainter::computeTicks_explicitLabelsFollowTheUnitPrefix()
+{
+    QFETCH(const QAccelPlot::UnitTickLabelFormatter::PrefixMode, prefixMode);
+    QFETCH(const bool, logScale);
+    QFETCH(const QList<qreal>, values);
+    QFETCH(const QStringList, labels);
+    QFETCH(const QString, unitText);
+    auto formatter = QAccelPlot::UnitTickLabelFormatter{};
+    formatter.setUnit(QStringLiteral("V"));
+    formatter.setPrefixMode(prefixMode);
+    auto ticker = QAccelPlot::AxisTicker{};
+    ticker.setTickLabelFormatter(&formatter);
+    ticker.setTickValues(values);
+
+    const auto ticks = QAccelPlot::AxisTickPainter::computeTicks(logScale ? 1.0 : 0.0, 2000.0, logScale, &ticker);
+
+    QCOMPARE(tickLabels(ticks), labels);
+    QCOMPARE(ticks.unitText, unitText);
+}
+
+void TestAxisTickPainter::computeTicks_explicitLabelStepReachesTheCallback_data()
+{
+    QTest::addColumn<bool>("logScale");
+    QTest::addColumn<QList<qreal>>("values");
+    QTest::addColumn<QStringList>("labels");
+    QTest::newRow("linear") << false << QList<qreal>{20.0, 50.5} << QStringList{"20 at 0.1", "50.5 at 0.1"};
+    QTest::newRow("linear, coarse") << false << QList<qreal>{20.0, 50.0} << QStringList{"20 at 10", "50 at 10"};
+    QTest::newRow("log") << true << QList<qreal>{2.5, 10.0, 20.0} << QStringList{"2.5 at 0.1", "10 at 10", "20 at 10"};
+}
+
+void TestAxisTickPainter::computeTicks_explicitLabelStepReachesTheCallback()
+{
+    QFETCH(const bool, logScale);
+    QFETCH(const QList<qreal>, values);
+    QFETCH(const QStringList, labels);
+    auto engine = QJSEngine{};
+    auto ticker = QAccelPlot::AxisTicker{};
+    ticker.tickLabelFormatter()->setTickLabel(engine.evaluate(QStringLiteral("(function(value, step) { return value + ' at ' + step; })")));
+    ticker.setTickValues(values);
+
+    QCOMPARE(tickLabels(QAccelPlot::AxisTickPainter::computeTicks(1.0, 100.0, logScale, &ticker)), labels);
+}
+
+void TestAxisTickPainter::computeTicks_formatterTellsExplicitTicksFromPowersOfTen()
+{
+    auto formatter = TickSetRecordingFormatter{};
+    auto ticker = QAccelPlot::AxisTicker{};
+    ticker.setTickLabelFormatter(&formatter);
+    ticker.setTickPlacement(QAccelPlot::TickPlacement::RoundValuesAndBounds);
+    ticker.setTickValues({10.0, 20.0});
+
+    QAccelPlot::AxisTickPainter::computeTicks(1.0, 100.0, true, &ticker);
+    ticker.resetTickValues();
+    QAccelPlot::AxisTickPainter::computeTicks(1.0, 100.0, true, &ticker);
+
+    QCOMPARE(formatter.tickSets.size(), 2);
+    const auto& explicitSet = formatter.tickSets.first();
+    QCOMPARE(explicitSet.values, (QList<qreal>{1.0, 10.0, 20.0, 100.0}));
+    QVERIFY(explicitSet.logScale);
+    const auto isExplicit = QList<bool>{explicitSet.isExplicit(0), explicitSet.isExplicit(1), explicitSet.isExplicit(2), explicitSet.isExplicit(3)};
+    const auto isPower = QList<bool>{explicitSet.isPowerOfTen(0), explicitSet.isPowerOfTen(1), explicitSet.isPowerOfTen(2), explicitSet.isPowerOfTen(3)};
+    QCOMPARE(isExplicit, (QList<bool>{false, true, true, false}));
+    QCOMPARE(isPower, (QList<bool>{false, true, false, false}));
+    const auto& calculatedSet = formatter.tickSets.last();
+    QCOMPARE(calculatedSet.values, (QList<qreal>{1.0, 10.0, 100.0}));
+    QVERIFY(!calculatedSet.isExplicit(1));
+    QVERIFY(calculatedSet.isPowerOfTen(1));
+}
+
+void TestAxisTickPainter::computeTicks_explicitTicksUseTextLabels()
+{
+    auto text = QAccelPlot::TextTickLabelFormatter{};
+    text.setLabels({QStringLiteral("a"), QStringLiteral("b"), QStringLiteral("c")});
+    auto ticker = QAccelPlot::AxisTicker{};
+    ticker.setTickLabelFormatter(&text);
+    ticker.setTickValues({0.0, 0.5, 2.0});
+
+    QCOMPARE(tickLabels(QAccelPlot::AxisTickPainter::computeTicks(-0.5, 2.5, false, &ticker)), (QStringList{"a", "", "c"}));
 }
 
 void TestAxisTickPainter::computeTicks_existingFormattersHaveNoUnitText_data()

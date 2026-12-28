@@ -4,6 +4,7 @@
 //
 #include "QAccelPlot/PlotView.hpp"
 #include "QAccelPlot/axis/Axis.hpp"
+#include "QAccelPlot/grid/Grid.hpp"
 #include "QAccelPlot/series/PointCloud.hpp"
 
 #include <QGuiApplication>
@@ -16,6 +17,7 @@
 #include <QSGRendererInterface>
 #include <QtTest/QtTest>
 
+#include <algorithm>
 #include <limits>
 #include <memory>
 #include <vector>
@@ -208,6 +210,8 @@ private slots:
     void zeroLineFollowsChangesBelowSeries_data();
     void zeroLineFollowsChangesBelowSeries();
     void gridFollowsTickPlacement();
+    void explicitTicksKeepTheGridStill();
+    void axisAndGridFollowExplicitTicksInTheSameFrame();
 };
 
 void PlotRenderingTest::replacingLegendDetachesPreviousItem()
@@ -629,6 +633,150 @@ void PlotRenderingTest::gridFollowsTickPlacement()
 
     plot->yAxis()->ticker()->setTickPlacement(TickPlacement::Bounds);
     QVERIFY(isColor(window.grabWindow().pixelColor(x, y), Qt::red));
+}
+
+void PlotRenderingTest::explicitTicksKeepTheGridStill()
+{
+    auto window = QQuickWindow{};
+    window.setColor(Qt::black);
+    window.resize(kWindowWidth, kWindowHeight);
+
+    auto engine = QQmlEngine{};
+    auto warnings = QStringList{};
+    connect(&engine, &QQmlEngine::warnings, this, [&warnings](const QList<QQmlError>& errors) {
+        for (const auto& error : errors) {
+            warnings.append(error.toString());
+        }
+    });
+    auto component = QQmlComponent{&engine};
+    component.setData(R"(
+        import QtQuick
+        import QAccelPlot as QAccelPlot
+
+        QAccelPlot.PlotView {
+            id: plot
+            width: 400
+            height: 300
+            property bool fixedGrid: true
+            plotAreaColor: "red"
+            grid.gridColor: "lime"
+            grid.gridLineWidth: 6
+            grid.subGridColor: "blue"
+            grid.subGridLineWidth: 4
+            yAxis: QAccelPlot.Axis {
+                id: yAxis
+                readonly property real span: viewportMax - viewportMin
+                viewportMin: -0.5
+                viewportMax: 6.5
+                ticker.tickCount: 4
+                ticker.subtickCount: 0
+                ticker.tickValues: plot.fixedGrid ? [viewportMin, viewportMax] : undefined
+                ticker.subtickValues: plot.fixedGrid ? [1, 2, 3, 4].map(i => viewportMin + span * i / 5) : undefined
+            }
+        }
+    )",
+        QUrl{});
+    const auto root = std::unique_ptr<QObject>{component.create()};
+    QVERIFY2(root, qPrintable(component.errorString()));
+    auto* plot = qobject_cast<PlotView*>(root.get());
+    QVERIFY(plot);
+    plot->setParentItem(window.contentItem());
+
+    window.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
+
+    // Colors at every tenth of the plot height, on the lines and halfway between them. The outer lines are half inside.
+    const auto colors = [&]() {
+        const auto image = window.grabWindow();
+        const auto rect = plot->plotRect();
+        auto result = QStringList{};
+        for (auto tenth = 0; tenth <= 10; ++tenth) {
+            const auto y = std::clamp(rect.top() + rect.height() * tenth / 10.0, rect.top() + 1.0, rect.bottom() - 2.0);
+            const auto pixel = image.pixelColor(qRound(rect.center().x()), qRound(y));
+            result.append(isColor(pixel, Qt::green) ? "major" : isColor(pixel, Qt::blue) ? "sub" : isColor(pixel, Qt::red) ? "none" : pixel.name());
+        }
+        return result;
+    };
+    const auto fixedGrid = QStringList{"major", "none", "sub", "none", "sub", "none", "sub", "none", "sub", "none", "major"};
+    QCOMPARE(colors(), fixedGrid);
+
+    plot->yAxis()->setViewportRange(-37.21, 12.5);
+    QCOMPARE(colors(), fixedGrid);
+    plot->yAxis()->setViewportRange(1000.0, 1000.7);
+    QCOMPARE(colors(), fixedGrid);
+
+    plot->setProperty("fixedGrid", false);
+    plot->yAxis()->setViewportRange(-0.5, 6.5);
+    QVERIFY(colors() != fixedGrid);
+    QVERIFY(!plot->yAxis()->ticker()->hasTickValues());
+    QVERIFY(isColor(window.grabWindow().pixelColor(qRound(plot->plotRect().center().x()), qRound(plot->dataToPixelY(4.0))), Qt::green));
+    // CTest fails on a binding loop message, which this signal misses for a grouped property.
+    QVERIFY2(warnings.isEmpty(), qPrintable(warnings.join(QLatin1Char('|'))));
+}
+
+void PlotRenderingTest::axisAndGridFollowExplicitTicksInTheSameFrame()
+{
+    auto window = QQuickWindow{};
+    window.setColor(Qt::black);
+    window.resize(kWindowWidth, kWindowHeight);
+    auto plot = PlotView{window.contentItem()};
+    plot.setSize(QSizeF{kWindowWidth, kWindowHeight});
+    plot.setPlotAreaColor(Qt::red);
+    plot.grid()->setGridColor(Qt::green);
+    plot.grid()->setGridLineWidth(4.0);
+    plot.grid()->setSubGridColor(Qt::green);
+    plot.grid()->setSubGridLineWidth(4.0);
+    auto axis = Axis{nullptr, Axis::Left};
+    axis.setViewportRange(0.0, 10.0);
+    axis.ticker()->setTickColor(Qt::blue);
+    axis.ticker()->setTickWidth(4.0);
+    axis.ticker()->setSubtickColor(Qt::blue);
+    axis.ticker()->setSubtickWidth(4.0);
+    axis.ticker()->setTickCount(0);
+    plot.setYAxis(&axis);
+
+    window.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
+
+    // Whether one frame shows an axis mark and a grid line at value.
+    const auto shown = [&](const qreal value) {
+        const auto image = window.grabWindow();
+        const auto y = qRound(plot.dataToPixelY(value));
+        const auto gridLine = isColor(image.pixelColor(qRound(plot.plotRect().center().x()), y), Qt::green);
+        const auto mark = isColor(image.pixelColor(qRound(plot.plotRect().left()) - 3, y), Qt::blue);
+        return QPair<bool, bool>{mark, gridLine};
+    };
+    const auto both = QPair<bool, bool>{true, true};
+    const auto neither = QPair<bool, bool>{false, false};
+    auto* ticker = axis.ticker();
+    QCOMPARE(shown(3.0), neither);
+
+    ticker->setTickValues({3.0});
+    QCOMPARE(shown(3.0), both);
+    ticker->setTickValues({7.0});
+    QCOMPARE(shown(3.0), neither);
+    ticker->setTickValues({});
+    QCOMPARE(shown(7.0), neither);
+
+    ticker->setSubtickValues({3.0});
+    QCOMPARE(shown(3.0), both);
+    ticker->setSubtickValues({});
+    QCOMPARE(shown(3.0), neither);
+
+    // Unset and empty read the same but draw differently.
+    ticker->setTickCount(5);
+    QCOMPARE(shown(4.0), neither);
+    ticker->resetTickValues();
+    QCOMPARE(shown(4.0), both);
+    ticker->setTickValues({});
+    QCOMPARE(shown(4.0), neither);
+    ticker->setSubtickCount(1);
+    ticker->resetTickValues();
+    QCOMPARE(shown(3.0), neither);
+    ticker->resetSubtickValues();
+    QCOMPARE(shown(3.0), both);
+
+    plot.setYAxis(nullptr);
 }
 
 } // namespace QAccelPlot

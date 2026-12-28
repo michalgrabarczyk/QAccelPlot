@@ -8,6 +8,7 @@
 #include "QAccelPlot/axis/Axis.hpp"
 #include "QAccelPlot/axis/internal/AxisLabelLayout.hpp"
 #include "QAccelPlot/formatters/TickLabelFormatter.hpp"
+#include "QAccelPlot/formatters/internal/TickLabelStep.hpp"
 
 #include <QFontMetricsF>
 #include <QPainter>
@@ -15,6 +16,8 @@
 
 #include <algorithm>
 #include <cmath>
+#include <iterator>
+#include <utility>
 
 namespace QAccelPlot {
 
@@ -225,37 +228,72 @@ QList<bool> shownTickLabels(const AxisTickPainter::PaintContext& ctx, const Axis
     return shown;
 }
 
-/// \brief Returns whether \a ticker places ticks in the \a viewportLow to \a viewportHigh range.
-bool hasTicks(const qreal viewportLow, const qreal viewportHigh, const AxisTicker* ticker)
+/// \brief The visible range in which ticks are placed, with its bounds in ascending order.
+struct VisibleRange {
+    qreal low;     ///< \brief Lower viewport bound.
+    qreal high;    ///< \brief Upper viewport bound.
+    bool logScale; ///< \brief Whether the scale is logarithmic; both bounds are then positive.
+
+    /// \brief Returns how far from \a value another value still counts as the same position.
+    ///
+    /// Covers the rounding error of calculated positions, yet stays invisible at any zoom level.
+    qreal tolerance(const qreal value) const
+    {
+        constexpr static auto kRelativeTolerance = qreal{1e-9};
+        // On a logarithmic scale one distance covers more pixels the lower the value is.
+        const auto span = logScale ? std::min(high - low, value) : high - low;
+        const auto magnitude = logScale ? value : std::max(std::abs(low), std::abs(high));
+        return std::max(span * kRelativeTolerance, magnitude * kNearlyEqualEpsilon);
+    }
+
+    /// \brief Returns whether \a first and \a second count as the same position.
+    bool samePosition(const qreal first, const qreal second) const
+    {
+        return std::abs(first - second) <= tolerance(second);
+    }
+
+    /// \brief Returns whether \a value is inside the range.
+    bool contains(const qreal value) const
+    {
+        return value >= low - tolerance(low) && value <= high + tolerance(high);
+    }
+};
+
+/// \brief Returns the visible ones of the explicit \a values in ascending order, without duplicates.
+///
+/// Values that are not finite, or not positive with \a logScale, are not visible. Keeps the \a limit lowest values.
+QList<qreal> visibleExplicitValues(const QList<qreal>& values, const VisibleRange& range, const bool logScale, const int limit)
 {
-    return ticker != nullptr && ticker->tickCount() > 0 && std::isfinite(viewportLow) && std::isfinite(viewportHigh) && viewportLow < viewportHigh;
+    auto visible = QList<qreal>{};
+    std::copy_if(values.cbegin(), values.cend(), std::back_inserter(visible),
+        [&](const qreal value) { return isValidCoordinate(value, logScale) && range.contains(value); });
+    std::sort(visible.begin(), visible.end());
+    visible.erase(
+        std::unique(visible.begin(), visible.end(), [&range](const qreal kept, const qreal next) { return range.samePosition(next, kept); }), visible.end());
+    visible.resize(std::min(visible.size(), qsizetype{limit}));
+    return visible;
 }
 
-/// \brief Applies the tick placement of \a ticker to the round \a values of the \a viewportLow to \a viewportHigh range.
-///
-/// Adds a bound tick at each end of the range and merges a round tick at a bound into it. With \c TickPlacement::Bounds,
-/// the other round ticks become subticks.
-void applyTickPlacement(AxisTickValues& values, const qreal viewportLow, const qreal viewportHigh, const AxisTicker& ticker)
+/// \brief Adds a bound tick at each end of \a range to \a values; a tick already at a bound merges into it.
+void addBoundTicks(AxisTickValues& values, const VisibleRange& range)
 {
-    if (ticker.tickPlacement() == TickPlacement::RoundValues) {
-        return;
-    }
-    // Lets a round tick that tick-position arithmetic left just off a bound still merge into it.
-    constexpr static auto kRelativeTolerance = qreal{1e-9};
-    values.majorValues.removeIf([&](const qreal value) {
-        const auto tolerance = (values.logScale ? value : values.step) * kRelativeTolerance;
-        return std::abs(value - viewportLow) <= tolerance || std::abs(value - viewportHigh) <= tolerance;
-    });
-    if (ticker.tickPlacement() == TickPlacement::Bounds) {
-        if (ticker.subtickCount() > 0) {
-            values.subtickValues.append(values.majorValues);
-            std::sort(values.subtickValues.begin(), values.subtickValues.end());
-        }
-        values.majorValues.clear();
-    }
-    values.majorValues.prepend(viewportLow);
-    values.majorValues.append(viewportHigh);
+    values.majorValues.removeIf([&range](const qreal value) { return range.samePosition(value, range.low) || range.samePosition(value, range.high); });
+    values.majorValues.prepend(range.low);
+    values.majorValues.append(range.high);
     values.hasBoundTicks = true;
+}
+
+/// \brief Adds \a roundValues, which are no longer major ticks, to the subticks, except where a major tick is.
+void joinSubticks(AxisTickValues& values, const QList<qreal>& roundValues, const VisibleRange& range)
+{
+    values.subtickValues.append(roundValues);
+    values.subtickValues.removeIf([&](const qreal value) {
+        const auto& majorValues = values.majorValues;
+        const auto next = std::lower_bound(majorValues.cbegin(), majorValues.cend(), value);
+        return (next != majorValues.cend() && range.samePosition(value, *next))
+            || (next != majorValues.cbegin() && range.samePosition(value, *std::prev(next)));
+    });
+    std::sort(values.subtickValues.begin(), values.subtickValues.end());
 }
 
 /// \brief Returns the tick set that labels the major ticks of \a values in the \a viewportLow to \a viewportHigh range.
@@ -265,6 +303,10 @@ TickSet tickSetFor(const AxisTickValues& values, const qreal viewportLow, const 
     if (values.hasBoundTicks) {
         tickSet.bounds.first() = true;
         tickSet.bounds.last() = true;
+    }
+    if (values.hasExplicitTicks) {
+        tickSet.explicitValues = true;
+        tickSet.step = values.logScale ? 0.0 : Internal::explicitTickStep(tickSet);
     }
     return tickSet;
 }
@@ -276,7 +318,7 @@ AxisTicks AxisTickPainter::computeTicks(const qreal viewportMin, const qreal vie
     const auto values = computeTickValues(viewportMin, viewportMax, logScale, ticker);
     auto ticks = AxisTicks{};
     // With Bounds, the calculated subticks are drawn by the subgrid only.
-    if (ticker != nullptr && ticker->tickPlacement() != TickPlacement::Bounds) {
+    if (ticker != nullptr && (ticker->tickPlacement() != TickPlacement::Bounds || ticker->hasSubtickValues())) {
         ticks.subtickValues = values.subtickValues;
     }
     if (values.majorValues.isEmpty()) {
@@ -298,18 +340,34 @@ AxisTickValues AxisTickPainter::computeTickValues(const qreal viewportMin, const
 {
     const auto viewportLow = std::min(viewportMin, viewportMax);
     const auto viewportHigh = std::max(viewportMin, viewportMax);
-    if (!hasTicks(viewportLow, viewportHigh, ticker)) {
+    if (ticker == nullptr || !std::isfinite(viewportLow) || !std::isfinite(viewportHigh) || viewportLow >= viewportHigh) {
         return {};
     }
+    const auto range = VisibleRange{viewportLow, viewportHigh, logScale && viewportLow > 0};
+    const auto placement = ticker->tickPlacement();
+    const auto hidesRoundValues = ticker->hasTickValues() || placement == TickPlacement::Bounds;
     auto values = AxisTickValues{};
-    if (logScale && viewportLow > 0) {
-        values = computeLogScaleTickValues(viewportLow, viewportHigh, *ticker);
+    if (!ticker->hasTickValues() || !ticker->hasSubtickValues()) {
+        values = computeRoundTickValues(viewportLow, viewportHigh, logScale, *ticker);
     }
-    // A log viewport inside one decade holds no power of ten; linear round values keep it labeled.
-    if (values.majorValues.isEmpty()) {
-        values = computeLinearTickValues(viewportLow, viewportHigh, *ticker);
+
+    auto hiddenRoundValues = QList<qreal>{};
+    if (ticker->hasTickValues()) {
+        hiddenRoundValues = std::exchange(values.majorValues, visibleExplicitValues(ticker->tickValues(), range, logScale, kMaximumTickCount));
+        values.hasExplicitTicks = true;
+        values.logScale = range.logScale;
+    } else if (placement == TickPlacement::Bounds) {
+        hiddenRoundValues = std::exchange(values.majorValues, {});
     }
-    applyTickPlacement(values, viewportLow, viewportHigh, *ticker);
+    if (placement != TickPlacement::RoundValues && (ticker->hasTickValues() || ticker->tickCount() > 0)) {
+        addBoundTicks(values, range);
+    }
+
+    if (ticker->hasSubtickValues()) {
+        values.subtickValues = visibleExplicitValues(ticker->subtickValues(), range, logScale, kMaximumExplicitSubtickCount);
+    } else if (hidesRoundValues && ticker->subtickCount() > 0) {
+        joinSubticks(values, hiddenRoundValues, range);
+    }
     return values;
 }
 
@@ -379,6 +437,21 @@ QSizeF AxisTickPainter::rotatedTickLabelSize(const QFontMetricsF& metrics, const
         return tickLabelSize(metrics, label);
     }
     return Internal::rotatedBoundingSize(measuredTickLabelSize(metrics, label), rotation);
+}
+
+AxisTickValues AxisTickPainter::computeRoundTickValues(const qreal viewportLow, const qreal viewportHigh, const bool logScale, const AxisTicker& ticker)
+{
+    if (ticker.tickCount() <= 0) {
+        return {};
+    }
+    if (logScale && viewportLow > 0) {
+        const auto values = computeLogScaleTickValues(viewportLow, viewportHigh, ticker);
+        // A log viewport inside one decade holds no power of ten; linear round values keep it labeled.
+        if (!values.majorValues.isEmpty()) {
+            return values;
+        }
+    }
+    return computeLinearTickValues(viewportLow, viewportHigh, ticker);
 }
 
 AxisTickValues AxisTickPainter::computeLogScaleTickValues(const qreal viewportLow, const qreal viewportHigh, const AxisTicker& ticker)

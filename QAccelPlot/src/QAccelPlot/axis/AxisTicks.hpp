@@ -40,8 +40,11 @@ struct AxisTickValues {
     QList<qreal> majorValues;   ///< \brief Data-space values of the visible major ticks, in ascending order.
     QList<qreal> subtickValues; ///< \brief Data-space values of the visible subticks, in ascending order.
     qreal step{0.0};            ///< \brief Step of the round values on a linear scale; 0 on a logarithmic scale.
-    bool logScale{false};       ///< \brief Whether the round values were placed at powers of ten.
-    bool hasBoundTicks{false};  ///< \brief Whether the first and last major ticks are bound ticks.
+    /// \brief Whether the round values were placed at powers of ten, or, with explicit ticks, whether the scale is
+    /// logarithmic.
+    bool logScale{false};
+    bool hasBoundTicks{false};    ///< \brief Whether the first and last major ticks are bound ticks.
+    bool hasExplicitTicks{false}; ///< \brief Whether the major ticks other than bound ticks are explicit ticks.
 };
 
 } // namespace QAccelPlot

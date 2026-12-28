@@ -4,6 +4,7 @@
 //
 #include "QAccelPlot/formatters/TickLabelFormatter.hpp"
 
+#include "QAccelPlot/formatters/internal/NumericLabel.hpp"
 #include "QAccelPlot/formatters/internal/TickLabelStep.hpp"
 
 #include <algorithm>
@@ -15,9 +16,14 @@ bool TickSet::isBound(const qsizetype index) const
     return index < bounds.size() && bounds.at(index);
 }
 
+bool TickSet::isExplicit(const qsizetype index) const
+{
+    return explicitValues && !isBound(index);
+}
+
 bool TickSet::isPowerOfTen(const qsizetype index) const
 {
-    return logScale && !isBound(index);
+    return logScale && !isBound(index) && (!explicitValues || Internal::powerOfTenExponent(values.at(index)));
 }
 
 TickLabelFormatter::TickLabelFormatter(QObject* parent)
