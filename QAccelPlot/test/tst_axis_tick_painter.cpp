@@ -1702,8 +1702,11 @@ void TestAxisTickPainter::computeTicks_explicitLogLabels_data()
                                              << QStringList{QStringLiteral("10\u207B\u00B2"), "0.025", QStringLiteral("10\u2070"), "2.5", "20",
                                                     QStringLiteral("10\u00B2"), "1235"};
     QTest::newRow("at most three digits") << 0.001 << 5000.0 << QList<qreal>{0.0123456, 1.23456, 98.7654} << QStringList{"0.0123", "1.23", "98.8"};
-    // Calculated ticks would be linear round values here.
-    QTest::newRow("no power of ten in the viewport") << 20.0 << 80.0 << QList<qreal>{25.0, 32.5} << QStringList{"25", "32.5"};
+    // Labeled as on a linear axis, like the calculated ticks and the bound ticks there.
+    QTest::newRow("no power of ten in the viewport") << 15.0 << 60.0 << QList<qreal>{20.0, 30.0, 45.5} << QStringList{"20.0", "30.0", "45.5"};
+    QTest::newRow("no power of ten, whole numbers") << 15.0 << 60.0 << QList<qreal>{20.0, 30.0, 45.0} << QStringList{"20", "30", "45"};
+    QTest::newRow("no power of ten, narrow viewport") << 1000.1 << 1000.9 << QList<qreal>{1000.2, 1000.4} << QStringList{"1000.2", "1000.4"};
+    QTest::newRow("power of ten at a bound") << 10.0 << 60.0 << QList<qreal>{10.0, 45.5} << QStringList{QStringLiteral("10\u00B9"), "45.5"};
     QTest::newRow("calculated power of ten") << 0.0001 << 1.0 << QList<qreal>{0.1 * 0.1 * 0.1} << QStringList{QStringLiteral("10\u207B\u00B3")};
 }
 
@@ -1738,6 +1741,8 @@ void TestAxisTickPainter::computeTicks_explicitLabelsWithBoundTicks_data()
     QTest::newRow("log") << 0.013249 << 4573.2 << true << QList<qreal>{10.0, 20.0} << QStringList{"0.0132", QStringLiteral("10\u00B9"), "20", "4573"};
     // The bound labels alone would be 1000.100 and 1000.900.
     QTest::newRow("log, no power of ten in the viewport") << 1000.1 << 1000.9 << true << QList<qreal>{} << QStringList{"1000.100", "1000.900"};
+    QTest::newRow("log, explicit tick without a power of ten")
+        << 1000.1 << 1000.9 << true << QList<qreal>{1000.2} << QStringList{"1000.100", "1000.200", "1000.900"};
 }
 
 void TestAxisTickPainter::computeTicks_explicitLabelsWithBoundTicks()

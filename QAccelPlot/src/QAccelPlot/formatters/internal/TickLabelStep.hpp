@@ -20,10 +20,14 @@ qreal explicitTickStep(const TickSet& tickSet);
 
 /// \brief Returns the step that the label of the tick at \a index in \a tickSet resolves to.
 ///
-/// On a linear axis all labels share \c TickSet::step, or, when the tick set has bound ticks, the finer of it and a
-/// thousandth of the visible span, rounded up to a power of ten. On a logarithmic axis a power of ten resolves to its
-/// own value, any other explicit tick to the last digit it needs, at most the third, and a bound tick to its third
-/// digit, or as on a linear axis when the viewport holds no power of ten.
+/// On a linear axis all labels share one step:
+/// - \c TickSet::step without bound ticks.
+/// - The finer of \c TickSet::step and a thousandth of the visible span, rounded up to a power of ten, with bound ticks.
+///
+/// With \c TickSet::logScale each label has its own step:
+/// - A power of ten: its own value.
+/// - Any other explicit tick: the last digit its value needs, at most the third.
+/// - A bound tick: its third digit.
 qreal tickLabelStep(const TickSet& tickSet, qsizetype index);
 
 /// \brief Returns the step for the label of the tick at \a index in \a tickSet when it has a unit prefix of its own.

@@ -192,7 +192,8 @@ Values outside the viewport are skipped, so a fixed list such as
 On a linear axis the labels share the decimals their values need, as in
 `0.0 | 12.7 | 50.0`, up to one more than bound labels have. On a logarithmic
 axis a power of ten is labeled as one, and any other value as a plain number
-with at most three significant digits. Pin [`decimals`](#decimal-places) to
+with at most three significant digits; while no power of ten is visible, labels
+follow the linear rule, as in `1000.2 | 1000.4`. Pin [`decimals`](#decimal-places) to
 keep labels bound to the viewport at a steady width.
 
 Choose by what the ticks should follow:

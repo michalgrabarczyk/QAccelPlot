@@ -257,6 +257,12 @@ struct VisibleRange {
     {
         return value >= low - tolerance(low) && value <= high + tolerance(high);
     }
+
+    /// \brief Returns whether the scale is logarithmic and a power of ten is inside the range.
+    bool holdsPowerOfTen() const
+    {
+        return logScale && contains(std::pow(10.0, std::floor(std::log10(high + tolerance(high)))));
+    }
 };
 
 /// \brief Returns the visible ones of the explicit \a values in ascending order, without duplicates.
@@ -356,7 +362,8 @@ AxisTickValues AxisTickPainter::computeTickValues(const qreal viewportMin, const
     if (ticker->hasTickValues()) {
         hiddenRoundValues = std::exchange(values.majorValues, visibleExplicitValues(ticker->tickValues(), range, logScale, kMaximumTickCount));
         values.hasExplicitTicks = true;
-        values.logScale = range.logScale;
+        // Without a power of ten, the labels follow the linear rules, as for the round values and bound ticks there.
+        values.logScale = range.holdsPowerOfTen();
     } else if (placement == TickPlacement::Bounds) {
         hiddenRoundValues = std::exchange(values.majorValues, {});
     }

@@ -31,13 +31,16 @@ struct TickSet {
     QList<qreal> values;
     qreal viewportMin{0.0}; ///< \brief Lower bound of the visible range.
     qreal viewportMax{0.0}; ///< \brief Upper bound of the visible range.
-    /// \brief Major tick step on a linear scale; 0 on a logarithmic axis.
+    /// \brief Step that sets the decimals of the tick labels on a linear scale; 0 with \c logScale.
     ///
-    /// Explicit ticks have the largest power of ten of which each of them is a whole multiple, but no finer than a tenth
-    /// of the step of the bound labels described in \c bounds. 0 without explicit ticks other than bound ticks.
+    /// For calculated ticks, the distance between two round values. For explicit ticks, which may be unevenly spaced, the
+    /// place of the last digit any of them needs: 0.1 for 12.7 and 50, 100 for 400 and 1500. It is never finer than a
+    /// tenth of the step of the bound labels described in \c bounds. 0 when all explicit ticks are at the bounds or
+    /// outside the viewport.
     qreal step{0.0};
     /// \brief Whether the ticks are on a logarithmic axis, whose round-value ticks sit at powers of ten.
     ///
+    /// False when the viewport of a logarithmic axis holds no power of ten: its ticks are labeled as on a linear axis.
     /// Bound ticks, marked in \c bounds, are plain numbers on either scale. Explicit ticks can have any value; see
     /// \c isPowerOfTen().
     bool logScale{false};

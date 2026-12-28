@@ -78,7 +78,7 @@ class AxisTicker : public QObject {
     ///
     /// On a linear axis the labels share the decimals their values need, up to one more than a bound label has. On a
     /// logarithmic axis a power of ten is labeled as one, and any other value as a plain number with at most three
-    /// significant digits.
+    /// significant digits; while no power of ten is visible, the labels are as on a linear axis.
     Q_PROPERTY(QList<qreal> tickValues READ tickValues WRITE setTickValues RESET resetTickValues NOTIFY tickValuesChanged)
     /// \brief Data-space values that replace the calculated subticks and sub-grid lines. Default: unset.
     ///

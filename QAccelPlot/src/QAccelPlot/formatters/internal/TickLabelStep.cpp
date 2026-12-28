@@ -44,13 +44,6 @@ qreal visibleSpan(const TickSet& tickSet)
     return std::abs(tickSet.viewportMax - tickSet.viewportMin);
 }
 
-/// \brief Returns whether the viewport of \a tickSet, on a logarithmic axis, holds a power of ten.
-bool holdsPowerOfTen(const TickSet& tickSet)
-{
-    const auto [low, high] = std::minmax(tickSet.viewportMin, tickSet.viewportMax);
-    return std::pow(10.0, decadeExponent(high)) >= low;
-}
-
 /// \brief Returns the exponent of the finest step that explicit ticks of \a tickSet share on a linear axis.
 qreal finestSharedExponent(const TickSet& tickSet)
 {
@@ -121,9 +114,8 @@ qreal tickLabelStep(const TickSet& tickSet, const qsizetype index)
     const auto value = tickSet.values.at(index);
     if (tickSet.logScale) {
         if (tickSet.isBound(index)) {
-            // A span-based step would round a low bound to zero when the span covers several decades. Inside one decade
-            // it tells close bounds apart, and keeps bound labels the same with and without explicit ticks.
-            return threeDigitStep(holdsPowerOfTen(tickSet) ? std::abs(value) : visibleSpan(tickSet));
+            // A span-based step would round a low bound to zero when the span covers several decades.
+            return threeDigitStep(std::abs(value));
         }
         return tickSet.isPowerOfTen(index) ? value : commonStep({value}, threeDigitExponent(value), value);
     }
