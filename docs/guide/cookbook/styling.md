@@ -31,6 +31,23 @@ QAccelPlot.Plot {
 Default plot, axis, grid, tick, hover, series, and legend colors come from
 `Colors.dark`. Assign `Colors.light` tokens or any colors to restyle a plot.
 
+## Zero line
+
+Turn on `grid.zeroLine` to give the lines at X = 0 and Y = 0 their own style:
+
+```qml
+QAccelPlot.Plot {
+    grid.zeroLine.visible: true
+    grid.zeroLine.color: QAccelPlot.Colors.dark.zeroLine
+    grid.zeroLine.width: 2
+    grid.zeroLine.verticalVisible: false // only the line at Y = 0
+}
+```
+
+A zero line replaces the grid line at 0 and is drawn above the other grid lines
+and below the series. The grid's own visibility properties do not affect it, so
+it also works with the grid hidden. A logarithmic axis has no zero line.
+
 ## Lines and markers
 
 ```qml
