@@ -173,7 +173,7 @@ Each executable is named after its example, for example
 
     **[Tick Formats](https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/axes/tick_formats)**
 
-    Category, logarithmic, and date/time tick labels. Recipe: [Axis formats](cookbook/axis-formats.md).
+    Category, logarithmic, and date/time tick labels, and a grid that stays still on live data. Recipe: [Axis formats](cookbook/axis-formats.md).
 
 -   ![Unit Tick Labels](assets/examples/unit_tick_labels.webp)
 
