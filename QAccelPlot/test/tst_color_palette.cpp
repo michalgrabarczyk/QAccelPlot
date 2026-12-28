@@ -86,6 +86,9 @@ void TestColorPalette::cppDefaultsUseDarkPalette()
     QCOMPARE(plot.rectangleZoom()->border()->color(), palette.rectangleZoomBorder);
     QCOMPARE(plot.grid()->gridColor(), palette.grid);
     QCOMPARE(plot.grid()->subGridColor(), palette.subGrid);
+    QCOMPARE(plot.grid()->zeroLine()->color(), palette.zeroLine);
+    QCOMPARE(palette.zeroLine, QColor{"#536174"});
+    QCOMPARE(QAccelPlot::ColorPalette::light().zeroLine, QColor{"#94a3b8"});
 
     const QAccelPlot::SelectionTool selection;
     QCOMPARE(selection.fillColor(), palette.selectionFill);

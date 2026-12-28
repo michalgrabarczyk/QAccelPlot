@@ -4,6 +4,7 @@
 //
 #pragma once
 
+#include "QAccelPlot/grid/ZeroLine.hpp"
 #include "QAccelPlot/theme/ColorPalette.hpp"
 
 #include <QColor>
@@ -42,6 +43,8 @@ class Grid : public QObject {
             subGridHorizontalLinesVisibleChanged)
     /// \brief Whether vertical sub-grid lines are visible. Default: \c true.
     Q_PROPERTY(bool subGridVerticalLinesVisible READ subGridVerticalLinesVisible WRITE setSubGridVerticalLinesVisible NOTIFY subGridVerticalLinesVisibleChanged)
+    /// \brief Read-only constant: style of the lines at X = 0 and Y = 0. Off by default.
+    Q_PROPERTY(ZeroLine* zeroLine READ zeroLine CONSTANT)
 
 public:
     /// \brief Constructs a Grid with the given \a parent.
@@ -97,6 +100,9 @@ public:
     /// \brief Sets vertical sub-grid line visibility to \a on.
     void setSubGridVerticalLinesVisible(bool on);
 
+    /// \brief Returns the zero line style. Owned by the grid.
+    ZeroLine* zeroLine() const;
+
 signals:
     /// \brief Emitted when the gridLineWidth property changes.
     void gridLineWidthChanged();
@@ -130,6 +136,7 @@ private:
     bool gridVerticalLinesVisible_{true};
     bool subGridHorizontalLinesVisible_{true};
     bool subGridVerticalLinesVisible_{true};
+    ZeroLine* zeroLine_{nullptr};
 };
 
 } // namespace QAccelPlot

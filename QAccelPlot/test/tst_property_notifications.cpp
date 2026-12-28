@@ -17,6 +17,7 @@
 #include "QAccelPlot/formatters/DateTimeTickLabelFormatter.hpp"
 #include "QAccelPlot/formatters/TextTickLabelFormatter.hpp"
 #include "QAccelPlot/grid/Grid.hpp"
+#include "QAccelPlot/grid/ZeroLine.hpp"
 #include "QAccelPlot/inspection/HeatmapCellSelection.hpp"
 #include "QAccelPlot/series/BandSeries.hpp"
 #include "QAccelPlot/series/BarSeries.hpp"
@@ -77,6 +78,7 @@ const std::map<QString, Factory>& factories()
         {QStringLiteral("RectangleSeries"), make<RectangleSeries>()},
         {QStringLiteral("TextLabel"), make<TextLabel>()},
         {QStringLiteral("TextTickLabelFormatter"), make<TextTickLabelFormatter>()},
+        {QStringLiteral("ZeroLine"), make<ZeroLine>()},
     };
     return instances;
 }
@@ -92,6 +94,7 @@ private slots:
     void sizeRejectsInvalidValues_data();
     void sizeRejectsInvalidValues();
     void staggerIgnoresNaNAndClampsInfinity();
+    void zeroLineWidthClampsNegativeValues();
 };
 
 void PropertyNotificationsTest::writeNotifiesOnceAndRoundTrips_data()
@@ -237,6 +240,12 @@ void PropertyNotificationsTest::writeNotifiesOnceAndRoundTrips_data()
     row("RectangleSeries", "minimumHeight", 0.0);
 
     row("TextTickLabelFormatter", "labels", QStringList{QStringLiteral("a"), QStringLiteral("b")});
+
+    row("ZeroLine", "visible", true);
+    row("ZeroLine", "color", QColor{Qt::red});
+    row("ZeroLine", "width", 3.0);
+    row("ZeroLine", "horizontalVisible", false);
+    row("ZeroLine", "verticalVisible", false);
 }
 
 void PropertyNotificationsTest::writeNotifiesOnceAndRoundTrips()
@@ -333,6 +342,21 @@ void PropertyNotificationsTest::staggerIgnoresNaNAndClampsInfinity()
     transition.setStagger(-std::numeric_limits<qreal>::infinity());
     QCOMPARE(transition.stagger(), 0.0);
     QCOMPARE(spy.count(), 2);
+}
+
+void PropertyNotificationsTest::zeroLineWidthClampsNegativeValues()
+{
+    auto grid = Grid{};
+    auto* zeroLine = grid.zeroLine();
+    QCOMPARE(zeroLine->width(), 2.0);
+    auto spy = QSignalSpy{zeroLine, &ZeroLine::widthChanged};
+
+    zeroLine->setWidth(-3.0);
+    QCOMPARE(zeroLine->width(), 0.0);
+    QCOMPARE(spy.count(), 1);
+
+    zeroLine->setWidth(-1.0);
+    QCOMPARE(spy.count(), 1);
 }
 
 } // namespace QAccelPlot
