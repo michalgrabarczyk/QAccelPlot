@@ -1438,19 +1438,23 @@ xAxis: QAccelPlot.Axis {
 }
 ```
 
-| Value | Ticks |
+| Value | Ticks and major grid lines |
 | --- | --- |
 | `RoundValues` (default) | Round values: 1, 2, 5 × 10ⁿ steps, or decades on a logarithmic axis. |
-| `Bounds` | Two bound ticks at the lower and upper viewport bound, which follow pan and zoom. No subticks. |
+| `Bounds` | Two bound ticks at the lower and upper viewport bound, which follow pan and zoom. No subtick marks. |
 | `RoundValuesAndBounds` | The round-value ticks and subticks plus the two bound ticks. |
+
+Subgrid lines are at the subticks. With `Bounds` they are also at the round
+values, so the plot can still be read between the two bounds; `subtickCount: 0`
+removes them.
 
 Bound labels resolve to a thousandth of the visible span, rounded up to a
 power of ten, so close bounds such as `1000.00100` and `1000.00200` still
 differ. They sit inside the axis ends; when the two overlap, the upper one is
-hidden. A unit formatter picks its prefix from the bounds. Grid lines stay at
-round values. On a logarithmic axis each bound label is a plain number with at
-least three significant digits of its own value, such as `0.0132`, `45.7`, and
-`4573`, so a low bound several decades down is not rounded to zero.
+hidden. A unit formatter picks its prefix from the bounds. On a logarithmic
+axis each bound label is a plain number with at least three significant digits
+of its own value, such as `0.0132`, `45.7`, and `4573`, so a low bound several
+decades down is not rounded to zero.
 
 With `RoundValuesAndBounds` on a linear axis, round labels take the decimals
 of the bound labels, as in `-0.137 | 0.000 0.200 0.400 0.600 | 0.663`; a pinned
