@@ -24,7 +24,11 @@ struct TickSet {
     /// scale, or an explicit tick there whose value is a power of ten.
     bool isPowerOfTen(qsizetype index) const;
 
-    QList<qreal> values;    ///< \brief Data-space values of the visible major ticks, in ascending order.
+    /// \brief Data-space values of the visible major ticks, in ascending order.
+    ///
+    /// Empty when \c AxisTicker::tickValues is set and none of its values is visible. The formatter then still chooses
+    /// the unit text and the \c TickSetFormat, for example from the visible range.
+    QList<qreal> values;
     qreal viewportMin{0.0}; ///< \brief Lower bound of the visible range.
     qreal viewportMax{0.0}; ///< \brief Upper bound of the visible range.
     /// \brief Major tick step on a linear scale; 0 on a logarithmic axis.

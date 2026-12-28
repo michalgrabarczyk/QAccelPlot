@@ -321,7 +321,8 @@ AxisTicks AxisTickPainter::computeTicks(const qreal viewportMin, const qreal vie
     if (ticker != nullptr && (ticker->tickPlacement() != TickPlacement::Bounds || ticker->hasSubtickValues())) {
         ticks.subtickValues = values.subtickValues;
     }
-    if (values.majorValues.isEmpty()) {
+    // Explicit ticks that are all outside the viewport still have a unit text and a format for readouts.
+    if (values.majorValues.isEmpty() && !values.hasExplicitTicks) {
         return ticks;
     }
 

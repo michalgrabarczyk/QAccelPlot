@@ -53,8 +53,9 @@ class UnitTickLabelFormatter : public TickLabelFormatter {
     /// \brief JavaScript callback \c function(min, max, ticks) that returns the unit prefix symbol with \c prefixMode
     /// \c Custom. Default: \c undefined.
     ///
-    /// Receives the visible range and an array of the visible major tick values, all in the base unit. Called on
-    /// the GUI thread once per tick computation. A result outside \c allowedPrefixes snaps as with
+    /// Receives the visible range and an array of the visible major tick values, all in the base unit. The array is
+    /// empty when \c AxisTicker::tickValues is set and none of its values is visible. Called on the GUI thread once
+    /// per tick computation. A result outside \c allowedPrefixes snaps as with
     /// \c fixedPrefix. An exception, a result that is not a string, or an unknown symbol falls back to
     /// \c LargestMagnitude with a warning.
     Q_PROPERTY(QJSValue customPrefix READ customPrefix WRITE setCustomPrefix NOTIFY customPrefixChanged)
@@ -77,7 +78,8 @@ public:
     /// \brief Rule that picks the unit prefix.
     enum PrefixMode {
         /// \brief The allowed prefix with the largest power of ten at which the largest visible major tick is still
-        /// at least 1, or the smallest allowed prefix when none qualifies, shared by all tick labels.
+        /// at least 1, or the smallest allowed prefix when none qualifies, shared by all tick labels. Without visible
+        /// major ticks, the viewport bounds take their place.
         LargestMagnitude,
         /// \brief \c fixedPrefix, shared by all tick labels at every zoom level.
         Fixed,

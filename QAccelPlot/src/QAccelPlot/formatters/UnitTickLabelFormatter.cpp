@@ -168,9 +168,6 @@ TickSetLabels UnitTickLabelFormatter::doFormatTicks(const TickSet& tickSet) cons
         return perTickLabels(tickSet);
     }
     const auto onTickLabels = unitPosition_ == TickLabels;
-    if (tickSet.values.isEmpty()) {
-        return TickSetLabels{{}, onTickLabels ? QString{} : unit_, {}};
-    }
     const auto prefix = sharedPrefix(tickSet);
     const auto prefixedUnit = prefix.symbol + unit_;
     auto result = TickSetLabels{{}, onTickLabels ? QString{} : prefixedUnit, TickSetFormat{prefix.exponent}};
@@ -214,8 +211,9 @@ Internal::UnitPrefix UnitTickLabelFormatter::sharedPrefix(const TickSet& tickSet
             return Internal::snappedUnitPrefix(prefix->exponent, allowedPrefixes_);
         }
     }
-    const auto largestTick = std::max(std::abs(tickSet.values.front()), std::abs(tickSet.values.back()));
-    return Internal::largestMagnitudePrefix(largestTick, allowedPrefixes_);
+    const auto lowest = tickSet.values.isEmpty() ? tickSet.viewportMin : tickSet.values.front();
+    const auto highest = tickSet.values.isEmpty() ? tickSet.viewportMax : tickSet.values.back();
+    return Internal::largestMagnitudePrefix(std::max(std::abs(lowest), std::abs(highest)), allowedPrefixes_);
 }
 
 Internal::UnitPrefix UnitTickLabelFormatter::ownPrefix(const qreal value, const qreal precision) const

@@ -419,6 +419,9 @@ private slots:
     void computeTicks_explicitLabelsFollowPinnedDecimals();
     void computeTicks_explicitLabelsFollowTheUnitPrefix_data();
     void computeTicks_explicitLabelsFollowTheUnitPrefix();
+    void computeTicks_unitStaysWithoutVisibleExplicitTicks_data();
+    void computeTicks_unitStaysWithoutVisibleExplicitTicks();
+    void computeTicks_zeroTickCountHasNoUnitText();
     void computeTicks_explicitLabelStepReachesTheCallback_data();
     void computeTicks_explicitLabelStepReachesTheCallback();
     void computeTicks_formatterTellsExplicitTicksFromPowersOfTen();
@@ -1798,6 +1801,58 @@ void TestAxisTickPainter::computeTicks_explicitLabelsFollowTheUnitPrefix()
 
     QCOMPARE(tickLabels(ticks), labels);
     QCOMPARE(ticks.unitText, unitText);
+}
+
+void TestAxisTickPainter::computeTicks_unitStaysWithoutVisibleExplicitTicks_data()
+{
+    using QAccelPlot::UnitTickLabelFormatter;
+    QTest::addColumn<QList<qreal>>("values");
+    QTest::addColumn<UnitTickLabelFormatter::PrefixMode>("prefixMode");
+    QTest::addColumn<QString>("customPrefix");
+    QTest::addColumn<QString>("unitText");
+    QTest::addColumn<int>("prefixExponent");
+    const auto outside = QList<qreal>{10000.0};
+    QTest::newRow("outside the viewport") << outside << UnitTickLabelFormatter::LargestMagnitude << "" << "kV" << 3;
+    QTest::newRow("empty list") << QList<qreal>{} << UnitTickLabelFormatter::LargestMagnitude << "" << "kV" << 3;
+    QTest::newRow("callback gets an empty array") << outside << UnitTickLabelFormatter::Custom
+                                                  << "(min, max, ticks) => min === 20000 && max === 50000 && ticks.length === 0 ? 'M' : ''" << "MV" << 6;
+    QTest::newRow("callback reads a missing tick") << outside << UnitTickLabelFormatter::Custom << "(min, max, ticks) => ticks[0]" << "kV" << 3;
+}
+
+void TestAxisTickPainter::computeTicks_unitStaysWithoutVisibleExplicitTicks()
+{
+    QFETCH(const QList<qreal>, values);
+    QFETCH(const QAccelPlot::UnitTickLabelFormatter::PrefixMode, prefixMode);
+    QFETCH(const QString, customPrefix);
+    QFETCH(const QString, unitText);
+    QFETCH(const int, prefixExponent);
+    auto engine = QJSEngine{};
+    auto formatter = QAccelPlot::UnitTickLabelFormatter{};
+    QJSEngine::setObjectOwnership(&formatter, QJSEngine::CppOwnership);
+    engine.newQObject(&formatter);
+    formatter.setUnit(QStringLiteral("V"));
+    formatter.setPrefixMode(prefixMode);
+    formatter.setCustomPrefix(engine.evaluate(customPrefix));
+    auto ticker = QAccelPlot::AxisTicker{};
+    ticker.setTickLabelFormatter(&formatter);
+    ticker.setTickValues(values);
+
+    const auto ticks = QAccelPlot::AxisTickPainter::computeTicks(20000.0, 50000.0, false, &ticker);
+
+    QVERIFY(ticks.majorTicks.isEmpty());
+    QCOMPARE(ticks.unitText, unitText);
+    QCOMPARE(ticks.format.prefixExponent, prefixExponent);
+}
+
+void TestAxisTickPainter::computeTicks_zeroTickCountHasNoUnitText()
+{
+    auto formatter = QAccelPlot::UnitTickLabelFormatter{};
+    formatter.setUnit(QStringLiteral("V"));
+    auto ticker = QAccelPlot::AxisTicker{};
+    ticker.setTickLabelFormatter(&formatter);
+    ticker.setTickCount(0);
+
+    QCOMPARE(QAccelPlot::AxisTickPainter::computeTicks(20000.0, 50000.0, false, &ticker).unitText, QString{});
 }
 
 void TestAxisTickPainter::computeTicks_explicitLabelStepReachesTheCallback_data()
