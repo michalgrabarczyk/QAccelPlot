@@ -13,6 +13,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <limits>
 
 namespace {
 
@@ -36,7 +37,29 @@ QList<qreal> verticalLineCenters(const QSGNode& node, const QColor& color)
     return centers;
 }
 
-// Returns the number of grid layers (main and sub-grid) that draw at least one line.
+// Returns the grid lines drawn in color, in drawing order.
+QList<QRectF> lineRects(const QSGNode& node, const QColor& color)
+{
+    static constexpr auto kVerticesPerRect = 6;
+    static constexpr auto kOppositeCorner = 2;
+    auto rects = QList<QRectF>{};
+    for (auto* child = node.firstChild(); child != nullptr; child = child->nextSibling()) {
+        const auto* geometryNode = static_cast<const QSGGeometryNode*>(child);
+        if (static_cast<const QSGFlatColorMaterial*>(geometryNode->material())->color() != color) {
+            continue;
+        }
+        const auto* geometry = geometryNode->geometry();
+        const auto* vertices = geometry->vertexDataAsPoint2D();
+        for (auto i = 0; i + kOppositeCorner < geometry->vertexCount(); i += kVerticesPerRect) {
+            const auto& topLeft = vertices[i];
+            const auto& bottomRight = vertices[i + kOppositeCorner];
+            rects.append(QRectF{QPointF{topLeft.x, topLeft.y}, QPointF{bottomRight.x, bottomRight.y}});
+        }
+    }
+    return rects;
+}
+
+// Returns the number of grid layers (main, sub-grid, and zero line) that draw at least one line.
 int drawnLayerCount(const QSGNode& node)
 {
     auto count = 0;
@@ -92,6 +115,18 @@ private slots:
     void gridLinesMatchAxisTicks_data();
     void gridLinesMatchAxisTicks();
     void panningUpdatesChildNodesInPlace();
+    void zeroLineIsOffByDefault();
+    void zeroLinesUseTheirOwnStyle();
+    void zeroLineDirectionsAreIndependent();
+    void zeroLineIgnoresGridVisibilityAndTicks();
+    void zeroLineFollowsAxisRange_data();
+    void zeroLineFollowsAxisRange();
+    void zeroLineReplacesGridLines_data();
+    void zeroLineReplacesGridLines();
+    void zeroLineReplacesOnlyItsOwnDirection();
+    void linesCloseToZeroLineAreKept();
+    void zeroLinesAreAboveOtherGridLines();
+    void togglingZeroLineKeepsChildNodes();
 };
 
 void GridNodeTest::logTickControls_data()
@@ -252,6 +287,265 @@ void GridNodeTest::panningUpdatesChildNodesInPlace()
     grid.setSubGridVisible(false);
     node.update(&grid, &axis, nullptr, plotRect);
     QCOMPARE(childNodes(node), children);
+}
+
+void GridNodeTest::zeroLineIsOffByDefault()
+{
+    auto axis = QAccelPlot::Axis{};
+    axis.setViewportRange(-1.0, 1.0);
+    auto grid = QAccelPlot::Grid{};
+    grid.zeroLine()->setColor(Qt::green);
+    auto node = QAccelPlot::GridNode{};
+
+    node.update(&grid, &axis, &axis, QRectF{0, 0, 100, 100});
+
+    QVERIFY(lineRects(node, Qt::green).isEmpty());
+}
+
+void GridNodeTest::zeroLinesUseTheirOwnStyle()
+{
+    auto xAxis = QAccelPlot::Axis{};
+    xAxis.setViewportRange(-1.0, 3.0);
+    auto yAxis = QAccelPlot::Axis{};
+    yAxis.setOrientation(Qt::Vertical);
+    yAxis.setViewportRange(-1.0, 1.0);
+    auto grid = QAccelPlot::Grid{};
+    grid.zeroLine()->setVisible(true);
+    grid.zeroLine()->setColor(Qt::green);
+    grid.zeroLine()->setWidth(4.0);
+    auto node = QAccelPlot::GridNode{};
+
+    node.update(&grid, &xAxis, &yAxis, QRectF{10, 20, 400, 200});
+
+    // X = 0 is a quarter of the way across, Y = 0 halfway down.
+    QCOMPARE(lineRects(node, Qt::green), (QList<QRectF>{QRectF{108, 20, 4, 200}, QRectF{10, 118, 400, 4}}));
+
+    grid.zeroLine()->setWidth(0.0);
+    node.update(&grid, &xAxis, &yAxis, QRectF{10, 20, 400, 200});
+    QVERIFY(lineRects(node, Qt::green).isEmpty());
+}
+
+void GridNodeTest::zeroLineDirectionsAreIndependent()
+{
+    auto axis = QAccelPlot::Axis{};
+    axis.setViewportRange(-1.0, 1.0);
+    auto grid = QAccelPlot::Grid{};
+    grid.zeroLine()->setVisible(true);
+    grid.zeroLine()->setColor(Qt::green);
+    const auto plotRect = QRectF{0, 0, 200, 200};
+    auto node = QAccelPlot::GridNode{};
+
+    grid.zeroLine()->setVerticalVisible(false);
+    node.update(&grid, &axis, &axis, plotRect);
+    QCOMPARE(lineRects(node, Qt::green), (QList<QRectF>{QRectF{0, 99, 200, 2}}));
+
+    grid.zeroLine()->setVerticalVisible(true);
+    grid.zeroLine()->setHorizontalVisible(false);
+    node.update(&grid, &axis, &axis, plotRect);
+    QCOMPARE(lineRects(node, Qt::green), (QList<QRectF>{QRectF{99, 0, 2, 200}}));
+}
+
+void GridNodeTest::zeroLineIgnoresGridVisibilityAndTicks()
+{
+    auto axis = QAccelPlot::Axis{};
+    axis.setViewportRange(-1.0, 1.0);
+    auto grid = QAccelPlot::Grid{};
+    grid.zeroLine()->setVisible(true);
+    grid.zeroLine()->setColor(Qt::green);
+    const auto plotRect = QRectF{0, 0, 200, 200};
+    const auto expected = QList<QRectF>{QRectF{99, 0, 2, 200}};
+    auto node = QAccelPlot::GridNode{};
+
+    grid.setGridVerticalLinesVisible(false);
+    grid.setSubGridVerticalLinesVisible(false);
+    node.update(&grid, &axis, nullptr, plotRect);
+    QCOMPARE(lineRects(node, Qt::green), expected);
+    QCOMPARE(drawnLayerCount(node), 1);
+
+    grid.setGridVerticalLinesVisible(true);
+    grid.setSubGridVerticalLinesVisible(true);
+    grid.setGridVisible(false);
+    grid.setSubGridVisible(false);
+    node.update(&grid, &axis, nullptr, plotRect);
+    QCOMPARE(lineRects(node, Qt::green), expected);
+    QCOMPARE(drawnLayerCount(node), 1);
+
+    grid.setGridVisible(true);
+    grid.setSubGridVisible(true);
+    axis.ticker()->setTickCount(0);
+    node.update(&grid, &axis, nullptr, plotRect);
+    QCOMPARE(lineRects(node, Qt::green), expected);
+}
+
+void GridNodeTest::zeroLineFollowsAxisRange_data()
+{
+    static constexpr auto kInfinity = std::numeric_limits<double>::infinity();
+    static constexpr auto kNaN = std::numeric_limits<double>::quiet_NaN();
+    QTest::addColumn<bool>("logScale");
+    QTest::addColumn<double>("viewportMin");
+    QTest::addColumn<double>("viewportMax");
+    QTest::addColumn<QList<qreal>>("centers");
+    QTest::newRow("no-tick-at-zero") << false << -0.37 << 0.63 << QList<qreal>{370.0};
+    QTest::newRow("at-lower-bound") << false << 0.0 << 1.0 << QList<qreal>{0.0};
+    QTest::newRow("at-upper-bound") << false << -1.0 << 0.0 << QList<qreal>{1000.0};
+    QTest::newRow("reversed") << false << 3.0 << -1.0 << QList<qreal>{750.0};
+    QTest::newRow("reversed-at-bound") << false << 0.0 << -1.0 << QList<qreal>{0.0};
+    QTest::newRow("above-zero") << false << 0.1 << 1.0 << QList<qreal>{};
+    QTest::newRow("below-zero") << false << -1.0 << -0.1 << QList<qreal>{};
+    QTest::newRow("log") << true << 1.0 << 100.0 << QList<qreal>{};
+    QTest::newRow("log-across-zero") << true << -1.0 << 1.0 << QList<qreal>{};
+    QTest::newRow("collapsed-at-zero") << false << 0.0 << 0.0 << QList<qreal>{};
+    QTest::newRow("infinite") << false << -kInfinity << kInfinity << QList<qreal>{};
+    QTest::newRow("nan") << false << -1.0 << kNaN << QList<qreal>{};
+}
+
+void GridNodeTest::zeroLineFollowsAxisRange()
+{
+    QFETCH(const bool, logScale);
+    QFETCH(const double, viewportMin);
+    QFETCH(const double, viewportMax);
+    QFETCH(const QList<qreal>, centers);
+    auto axis = QAccelPlot::Axis{};
+    axis.setLogScale(logScale);
+    axis.setViewportRange(viewportMin, viewportMax);
+    auto grid = QAccelPlot::Grid{};
+    grid.zeroLine()->setVisible(true);
+    grid.zeroLine()->setColor(Qt::green);
+    auto node = QAccelPlot::GridNode{};
+
+    node.update(&grid, &axis, nullptr, QRectF{0, 0, 1000, 100});
+
+    comparePositions(verticalLineCenters(node, Qt::green), centers);
+}
+
+void GridNodeTest::zeroLineReplacesGridLines_data()
+{
+    QTest::addColumn<double>("viewportMin");
+    QTest::addColumn<double>("viewportMax");
+    QTest::addColumn<int>("tickCount");
+    QTest::addColumn<double>("zeroLineWidth");
+    QTest::addColumn<QList<qreal>>("majorCenters");
+    QTest::addColumn<QList<qreal>>("subCenters");
+    QTest::newRow("tick-at-zero") << -1.0 << 1.0 << 4 << 2.0 << QList<qreal>{0.0, 250.0, 750.0, 1000.0} << QList<qreal>{125.0, 375.0, 625.0, 875.0};
+    QTest::newRow("reversed") << 1.0 << -1.0 << 4 << 2.0 << QList<qreal>{0.0, 250.0, 750.0, 1000.0} << QList<qreal>{125.0, 375.0, 625.0, 875.0};
+    QTest::newRow("at-bound") << 0.0 << 2.0 << 4 << 2.0 << QList<qreal>{250.0, 500.0, 750.0, 1000.0} << QList<qreal>{125.0, 375.0, 625.0, 875.0};
+    // The tick at 0 is computed as -0.1 - 0.02 + 6 * 0.02, about -1.4e-17.
+    QTest::newRow("tick-with-rounding-error") << -0.1 << 0.06 << 8 << 2.0 << QList<qreal>{0.0, 125.0, 250.0, 375.0, 500.0, 750.0, 875.0, 1000.0}
+                                              << QList<qreal>{62.5, 187.5, 312.5, 437.5, 562.5, 687.5, 812.5, 937.5};
+    QTest::newRow("zero-width") << -1.0 << 1.0 << 4 << 0.0 << QList<qreal>{0.0, 250.0, 750.0, 1000.0} << QList<qreal>{125.0, 375.0, 625.0, 875.0};
+}
+
+void GridNodeTest::zeroLineReplacesGridLines()
+{
+    QFETCH(const double, viewportMin);
+    QFETCH(const double, viewportMax);
+    QFETCH(const int, tickCount);
+    QFETCH(const double, zeroLineWidth);
+    QFETCH(const QList<qreal>, majorCenters);
+    QFETCH(const QList<qreal>, subCenters);
+    auto axis = QAccelPlot::Axis{};
+    axis.setViewportRange(viewportMin, viewportMax);
+    axis.ticker()->setTickCount(tickCount);
+    axis.ticker()->setSubtickCount(1);
+    auto grid = QAccelPlot::Grid{};
+    grid.setGridColor(Qt::red);
+    grid.setSubGridColor(Qt::blue);
+    grid.zeroLine()->setVisible(true);
+    grid.zeroLine()->setWidth(zeroLineWidth);
+    const auto plotRect = QRectF{0, 0, 1000, 100};
+    auto node = QAccelPlot::GridNode{};
+
+    node.update(&grid, &axis, nullptr, plotRect);
+    comparePositions(verticalLineCenters(node, Qt::red), majorCenters);
+    comparePositions(verticalLineCenters(node, Qt::blue), subCenters);
+
+    // Without a zero line, the line at 0 is an ordinary grid line.
+    grid.zeroLine()->setVisible(false);
+    node.update(&grid, &axis, nullptr, plotRect);
+    QCOMPARE(verticalLineCenters(node, Qt::red).size(), majorCenters.size() + 1);
+}
+
+void GridNodeTest::zeroLineReplacesOnlyItsOwnDirection()
+{
+    auto axis = QAccelPlot::Axis{};
+    axis.setViewportRange(-1.0, 1.0);
+    axis.ticker()->setTickCount(2);
+    auto grid = QAccelPlot::Grid{};
+    grid.setGridColor(Qt::red);
+    grid.zeroLine()->setVisible(true);
+    grid.zeroLine()->setVerticalVisible(false);
+    auto node = QAccelPlot::GridNode{};
+
+    node.update(&grid, &axis, &axis, QRectF{0, 0, 200, 200});
+
+    // Vertical lines at -1, 0, and 1, then horizontal lines at -1 and 1.
+    QCOMPARE(lineRects(node, Qt::red),
+        (QList<QRectF>{QRectF{-1, 0, 2, 200}, QRectF{99, 0, 2, 200}, QRectF{199, 0, 2, 200}, QRectF{0, -1, 200, 2}, QRectF{0, 199, 200, 2}}));
+}
+
+void GridNodeTest::linesCloseToZeroLineAreKept()
+{
+    // The densest grid the ticker allows.
+    auto axis = QAccelPlot::Axis{};
+    axis.setViewportRange(-1.0, 1.0);
+    axis.ticker()->setTickCount(QAccelPlot::AxisTickPainter::kMaximumTickCount);
+    axis.ticker()->setSubtickCount(QAccelPlot::AxisTickPainter::kMaximumSubtickCount);
+    auto grid = QAccelPlot::Grid{};
+    grid.setGridColor(Qt::red);
+    grid.setSubGridColor(Qt::blue);
+    const auto plotRect = QRectF{0, 0, 1000, 100};
+    auto node = QAccelPlot::GridNode{};
+    node.update(&grid, &axis, nullptr, plotRect);
+    const auto majorCount = verticalLineCenters(node, Qt::red).size();
+    const auto subCenters = verticalLineCenters(node, Qt::blue);
+
+    grid.zeroLine()->setVisible(true);
+    node.update(&grid, &axis, nullptr, plotRect);
+
+    QCOMPARE(verticalLineCenters(node, Qt::red).size(), majorCount - 1);
+    QCOMPARE(verticalLineCenters(node, Qt::blue), subCenters);
+}
+
+void GridNodeTest::zeroLinesAreAboveOtherGridLines()
+{
+    auto axis = QAccelPlot::Axis{};
+    axis.setViewportRange(-1.0, 1.0);
+    auto grid = QAccelPlot::Grid{};
+    grid.setGridColor(Qt::red);
+    grid.setSubGridColor(Qt::blue);
+    grid.zeroLine()->setVisible(true);
+    grid.zeroLine()->setColor(Qt::green);
+    auto node = QAccelPlot::GridNode{};
+
+    node.update(&grid, &axis, nullptr, QRectF{0, 0, 100, 100});
+
+    auto colors = QList<QColor>{};
+    for (const auto* child : childNodes(node)) {
+        colors.append(static_cast<const QSGFlatColorMaterial*>(static_cast<const QSGGeometryNode*>(child)->material())->color());
+    }
+    QCOMPARE(colors, (QList<QColor>{Qt::blue, Qt::red, Qt::green}));
+}
+
+void GridNodeTest::togglingZeroLineKeepsChildNodes()
+{
+    auto axis = QAccelPlot::Axis{};
+    axis.setViewportRange(-1.0, 1.0);
+    auto grid = QAccelPlot::Grid{};
+    grid.zeroLine()->setColor(Qt::green);
+    const auto plotRect = QRectF{0, 0, 100, 100};
+    auto node = QAccelPlot::GridNode{};
+    node.update(&grid, &axis, nullptr, plotRect);
+    const auto children = childNodes(node);
+
+    grid.zeroLine()->setVisible(true);
+    node.update(&grid, &axis, nullptr, plotRect);
+    QCOMPARE(childNodes(node), children);
+    QCOMPARE(lineRects(node, Qt::green).size(), 1);
+
+    grid.zeroLine()->setVisible(false);
+    node.update(&grid, &axis, nullptr, plotRect);
+    QCOMPARE(childNodes(node), children);
+    QVERIFY(lineRects(node, Qt::green).isEmpty());
 }
 
 QTEST_MAIN(GridNodeTest)

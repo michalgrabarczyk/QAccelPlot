@@ -80,3 +80,7 @@ _Avoid_: rising, falling, increasing, decreasing, bullish, bearish
 **Wick**:
 The line of a candle in the candlestick style, from its low to its high, behind the body.
 _Avoid_: shadow, tail
+
+**Zero line**:
+The line at X = 0 or Y = 0 that a grid draws in its own color and width, in place of its grid line there.
+_Avoid_: baseline, axis line, origin line

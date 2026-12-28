@@ -11,6 +11,8 @@
 #include <QSGGeometry>
 #include <QSGGeometryNode>
 
+#include <algorithm>
+#include <cmath>
 #include <cstring>
 #include <vector>
 
@@ -68,68 +70,92 @@ void updateRectanglesNode(QSGGeometryNode* node, const QVector<QRectF>& rects, c
     }
 }
 
+/// \brief Returns whether \a axis has a line at 0 to style: a linear scale and 0 inside its viewport range, bounds included.
+bool canDrawZeroLine(const Axis& axis)
+{
+    return !axis.logScale() && axis.mapping().valid && std::min(axis.viewportMin(), axis.viewportMax()) <= 0.0
+        && std::max(axis.viewportMin(), axis.viewportMax()) >= 0.0;
+}
+
 } // namespace
 
 GridNode::GridNode()
     : subGridNode_(createRectanglesNode())
     , mainGridNode_(createRectanglesNode())
+    , zeroLineNode_(createRectanglesNode())
 {
     appendChildNode(subGridNode_);
     appendChildNode(mainGridNode_);
+    appendChildNode(zeroLineNode_);
 }
 
 void GridNode::update(const Grid* grid, const Axis* xAxis, const Axis* yAxis, const QRectF& plotRect)
 {
     plotRect_ = plotRect;
 
-    auto mainRects = QVector<QRectF>{};
-    auto subRects = QVector<QRectF>{};
-    collectGridLines(mainRects, subRects, grid, xAxis, yAxis);
-
-    updateRectanglesNode(subGridNode_, grid->subGridVisible() ? subRects : QVector<QRectF>{}, grid->subGridColor());
-    updateRectanglesNode(mainGridNode_, grid->gridVisible() ? mainRects : QVector<QRectF>{}, grid->gridColor());
+    const auto lines = collectGridLines(grid, xAxis, yAxis);
+    updateRectanglesNode(subGridNode_, lines.subGrid, grid->subGridColor());
+    updateRectanglesNode(mainGridNode_, lines.mainGrid, grid->gridColor());
+    updateRectanglesNode(zeroLineNode_, lines.zeroLines, grid->zeroLine()->color());
 }
 
-void GridNode::collectGridLines(QVector<QRectF>& mainRects, QVector<QRectF>& subRects, const Grid* grid, const Axis* xAxis, const Axis* yAxis) const
+GridNode::GridLines GridNode::collectGridLines(const Grid* grid, const Axis* xAxis, const Axis* yAxis) const
 {
-    if (plotRect_.isEmpty() || (!xAxis && !yAxis)) {
-        return;
+    auto lines = GridLines{};
+    if (plotRect_.isEmpty()) {
+        return lines;
     }
-    if (!grid->gridVisible() && !grid->subGridVisible()) {
-        return;
-    }
+    const auto* zeroLine = grid->zeroLine();
 
     // X axis: produces vertical grid lines
-    collectAxisGridLines(mainRects, subRects, grid,
-        GridLineCollectionParams{xAxis, grid->gridVerticalLinesVisible(), grid->subGridVerticalLinesVisible(), [&](const auto val, const auto halfW) {
-                                     const auto x = plotRect_.x() + xAxis->coordToPixel(val, plotRect_.width());
-                                     return QRectF(x - halfW, plotRect_.y(), halfW * 2.0, plotRect_.height());
-                                 }});
+    collectAxisGridLines(lines, grid,
+        GridLineCollectionParams{xAxis, grid->gridVisible() && grid->gridVerticalLinesVisible(), grid->subGridVisible() && grid->subGridVerticalLinesVisible(),
+            zeroLine->visible() && zeroLine->verticalVisible(), [&](const auto val, const auto halfW) {
+                const auto x = plotRect_.x() + xAxis->coordToPixel(val, plotRect_.width());
+                return QRectF(x - halfW, plotRect_.y(), halfW * 2.0, plotRect_.height());
+            }});
 
     // Y axis: produces horizontal grid lines
-    collectAxisGridLines(mainRects, subRects, grid,
-        GridLineCollectionParams{yAxis, grid->gridHorizontalLinesVisible(), grid->subGridHorizontalLinesVisible(), [&](const auto val, const auto halfW) {
-                                     const auto y = plotRect_.y() + yAxis->coordToPixel(val, plotRect_.height());
-                                     return QRectF(plotRect_.x(), y - halfW, plotRect_.width(), halfW * 2.0);
-                                 }});
+    collectAxisGridLines(lines, grid,
+        GridLineCollectionParams{yAxis, grid->gridVisible() && grid->gridHorizontalLinesVisible(),
+            grid->subGridVisible() && grid->subGridHorizontalLinesVisible(), zeroLine->visible() && zeroLine->horizontalVisible(),
+            [&](const auto val, const auto halfW) {
+                const auto y = plotRect_.y() + yAxis->coordToPixel(val, plotRect_.height());
+                return QRectF(plotRect_.x(), y - halfW, plotRect_.width(), halfW * 2.0);
+            }});
+    return lines;
 }
 
-void GridNode::collectAxisGridLines(QVector<QRectF>& mainRects, QVector<QRectF>& subRects, const Grid* grid, const GridLineCollectionParams& p) const
+void GridNode::collectAxisGridLines(GridLines& lines, const Grid* grid, const GridLineCollectionParams& p) const
 {
-    if (!p.axis || (!p.gridLinesVisible && !p.subGridLinesVisible)) {
+    if (!p.axis) {
+        return;
+    }
+    const auto zeroLineWidth = grid->zeroLine()->width();
+    const auto drawsZeroLine = p.zeroLineVisible && canDrawZeroLine(*p.axis);
+    if (drawsZeroLine && zeroLineWidth > 0.0) {
+        lines.zeroLines.append(p.makeRect(0.0, zeroLineWidth / 2.0));
+    }
+    if (!p.gridLinesVisible && !p.subGridLinesVisible) {
         return;
     }
     // Values only: computeTicks() formats labels, which may call into QML/JS and must not run on the render thread.
     const auto ticks = AxisTickPainter::computeTickValues(p.axis->viewportMin(), p.axis->viewportMax(), p.axis->logScale(), p.axis->ticker());
-    if (p.gridLinesVisible) {
-        for (const auto value : ticks.majorValues) {
-            mainRects.append(p.makeRect(value, grid->gridLineWidth() / 2.0));
+    // Tick-position arithmetic can leave the tick at 0 just off it.
+    constexpr static auto kRelativeTolerance = qreal{1e-9};
+    const auto zeroTolerance = std::abs(p.axis->viewportMax() - p.axis->viewportMin()) * kRelativeTolerance;
+    const auto appendLines = [&](QVector<QRectF>& rects, const auto& values, const qreal lineWidth) {
+        for (const auto value : values) {
+            if (!drawsZeroLine || std::abs(value) > zeroTolerance) {
+                rects.append(p.makeRect(value, lineWidth / 2.0));
+            }
         }
+    };
+    if (p.gridLinesVisible) {
+        appendLines(lines.mainGrid, ticks.majorValues, grid->gridLineWidth());
     }
     if (p.subGridLinesVisible) {
-        for (const auto value : ticks.subtickValues) {
-            subRects.append(p.makeRect(value, grid->subGridLineWidth() / 2.0));
-        }
+        appendLines(lines.subGrid, ticks.subtickValues, grid->subGridLineWidth());
     }
 }
 
