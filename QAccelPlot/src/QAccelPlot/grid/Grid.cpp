@@ -10,7 +10,8 @@ namespace QAccelPlot {
 
 Grid::Grid(QObject* parent)
     : QObject(parent)
-    , zeroLine_(new ZeroLine(this))
+    , horizontalZeroLine_(new ZeroLine(this))
+    , verticalZeroLine_(new ZeroLine(this))
 {
 }
 
@@ -154,9 +155,14 @@ void Grid::setSubGridVerticalLinesVisible(const bool on)
     emit subGridVerticalLinesVisibleChanged();
 }
 
-ZeroLine* Grid::zeroLine() const
+ZeroLine* Grid::horizontalZeroLine() const
 {
-    return zeroLine_;
+    return horizontalZeroLine_;
+}
+
+ZeroLine* Grid::verticalZeroLine() const
+{
+    return verticalZeroLine_;
 }
 
 } // namespace QAccelPlot

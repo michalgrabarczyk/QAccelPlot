@@ -90,11 +90,13 @@ bool canDrawZeroLine(const Axis& axis)
 GridNode::GridNode()
     : subGridNode_(createRectanglesNode())
     , mainGridNode_(createRectanglesNode())
-    , zeroLineNode_(createRectanglesNode())
+    , verticalZeroLineNode_(createRectanglesNode())
+    , horizontalZeroLineNode_(createRectanglesNode())
 {
     appendChildNode(subGridNode_);
     appendChildNode(mainGridNode_);
-    appendChildNode(zeroLineNode_);
+    appendChildNode(verticalZeroLineNode_);
+    appendChildNode(horizontalZeroLineNode_);
 }
 
 void GridNode::update(const Grid* grid, const Axis* xAxis, const Axis* yAxis, const QRectF& plotRect)
@@ -104,7 +106,8 @@ void GridNode::update(const Grid* grid, const Axis* xAxis, const Axis* yAxis, co
     const auto lines = collectGridLines(grid, xAxis, yAxis);
     updateRectanglesNode(subGridNode_, lines.subGrid, grid->subGridColor());
     updateRectanglesNode(mainGridNode_, lines.mainGrid, grid->gridColor());
-    updateRectanglesNode(zeroLineNode_, lines.zeroLines, grid->zeroLine()->color());
+    updateRectanglesNode(verticalZeroLineNode_, lines.verticalZeroLine, grid->verticalZeroLine()->color());
+    updateRectanglesNode(horizontalZeroLineNode_, lines.horizontalZeroLine, grid->horizontalZeroLine()->color());
 }
 
 GridNode::GridLines GridNode::collectGridLines(const Grid* grid, const Axis* xAxis, const Axis* yAxis) const
@@ -113,12 +116,11 @@ GridNode::GridLines GridNode::collectGridLines(const Grid* grid, const Axis* xAx
     if (plotRect_.isEmpty()) {
         return lines;
     }
-    const auto* zeroLine = grid->zeroLine();
 
     // X axis: produces vertical grid lines
     collectAxisGridLines(lines, grid,
         GridLineCollectionParams{xAxis, grid->gridVisible() && grid->gridVerticalLinesVisible(), grid->subGridVisible() && grid->subGridVerticalLinesVisible(),
-            zeroLine->visible() && zeroLine->verticalVisible(), [&](const auto val, const auto halfW) {
+            grid->verticalZeroLine(), &lines.verticalZeroLine, [&](const auto val, const auto halfW) {
                 const auto x = plotRect_.x() + xAxis->coordToPixel(val, plotRect_.width());
                 return QRectF(x - halfW, plotRect_.y(), halfW * 2.0, plotRect_.height());
             }});
@@ -126,7 +128,7 @@ GridNode::GridLines GridNode::collectGridLines(const Grid* grid, const Axis* xAx
     // Y axis: produces horizontal grid lines
     collectAxisGridLines(lines, grid,
         GridLineCollectionParams{yAxis, grid->gridVisible() && grid->gridHorizontalLinesVisible(),
-            grid->subGridVisible() && grid->subGridHorizontalLinesVisible(), zeroLine->visible() && zeroLine->horizontalVisible(),
+            grid->subGridVisible() && grid->subGridHorizontalLinesVisible(), grid->horizontalZeroLine(), &lines.horizontalZeroLine,
             [&](const auto val, const auto halfW) {
                 const auto y = plotRect_.y() + yAxis->coordToPixel(val, plotRect_.height());
                 return QRectF(plotRect_.x(), y - halfW, plotRect_.width(), halfW * 2.0);
@@ -139,10 +141,9 @@ void GridNode::collectAxisGridLines(GridLines& lines, const Grid* grid, const Gr
     if (!p.axis) {
         return;
     }
-    const auto zeroLineWidth = grid->zeroLine()->width();
-    const auto replacesLineAtZero = p.zeroLineVisible && canDrawZeroLine(*p.axis);
-    if (replacesLineAtZero && zeroLineWidth > 0.0) {
-        lines.zeroLines.append(p.makeRect(0.0, zeroLineWidth / 2.0));
+    const auto replacesLineAtZero = p.zeroLine->visible() && canDrawZeroLine(*p.axis);
+    if (replacesLineAtZero && p.zeroLine->width() > 0.0) {
+        p.zeroLineRects->append(p.makeRect(0.0, p.zeroLine->width() / 2.0));
     }
     if (!p.gridLinesVisible && !p.subGridLinesVisible) {
         return;

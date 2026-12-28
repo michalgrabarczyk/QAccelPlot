@@ -58,32 +58,4 @@ void ZeroLine::setWidth(const qreal width)
     emit widthChanged();
 }
 
-bool ZeroLine::horizontalVisible() const
-{
-    return horizontalVisible_;
-}
-
-void ZeroLine::setHorizontalVisible(const bool on)
-{
-    if (horizontalVisible_ == on) {
-        return;
-    }
-    horizontalVisible_ = on;
-    emit horizontalVisibleChanged();
-}
-
-bool ZeroLine::verticalVisible() const
-{
-    return verticalVisible_;
-}
-
-void ZeroLine::setVerticalVisible(const bool on)
-{
-    if (verticalVisible_ == on) {
-        return;
-    }
-    verticalVisible_ = on;
-    emit verticalVisibleChanged();
-}
-
 } // namespace QAccelPlot

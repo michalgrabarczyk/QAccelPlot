@@ -8,8 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
-- `Grid.zeroLine` draws the lines at X = 0 and Y = 0 in their own color and
-  width; both palettes define `zeroLine`.
+- `Grid.horizontalZeroLine` and `Grid.verticalZeroLine` draw the lines at Y = 0
+  and X = 0, each in its own color and width; both palettes define `zeroLine`.
 
 ## [0.7.0] — 2026-12-23
 

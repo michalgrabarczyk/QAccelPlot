@@ -244,8 +244,6 @@ void PropertyNotificationsTest::writeNotifiesOnceAndRoundTrips_data()
     row("ZeroLine", "visible", true);
     row("ZeroLine", "color", QColor{Qt::red});
     row("ZeroLine", "width", 3.0);
-    row("ZeroLine", "horizontalVisible", false);
-    row("ZeroLine", "verticalVisible", false);
 }
 
 void PropertyNotificationsTest::writeNotifiesOnceAndRoundTrips()
@@ -346,16 +344,15 @@ void PropertyNotificationsTest::staggerIgnoresNaNAndClampsInfinity()
 
 void PropertyNotificationsTest::zeroLineWidthClampsNegativeValues()
 {
-    auto grid = Grid{};
-    auto* zeroLine = grid.zeroLine();
-    QCOMPARE(zeroLine->width(), 2.0);
-    auto spy = QSignalSpy{zeroLine, &ZeroLine::widthChanged};
+    ZeroLine zeroLine;
+    QCOMPARE(zeroLine.width(), 2.0);
+    const QSignalSpy spy{&zeroLine, &ZeroLine::widthChanged};
 
-    zeroLine->setWidth(-3.0);
-    QCOMPARE(zeroLine->width(), 0.0);
+    zeroLine.setWidth(-3.0);
+    QCOMPARE(zeroLine.width(), 0.0);
     QCOMPARE(spy.count(), 1);
 
-    zeroLine->setWidth(-1.0);
+    zeroLine.setWidth(-1.0);
     QCOMPARE(spy.count(), 1);
 }
 

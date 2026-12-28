@@ -218,11 +218,11 @@ PlotView::PlotView(QQuickItem* parent)
     connect(grid_, &Grid::gridVerticalLinesVisibleChanged, this, &PlotView::update);
     connect(grid_, &Grid::subGridHorizontalLinesVisibleChanged, this, &PlotView::update);
     connect(grid_, &Grid::subGridVerticalLinesVisibleChanged, this, &PlotView::update);
-    connect(grid_->zeroLine(), &ZeroLine::visibleChanged, this, &PlotView::update);
-    connect(grid_->zeroLine(), &ZeroLine::colorChanged, this, &PlotView::update);
-    connect(grid_->zeroLine(), &ZeroLine::widthChanged, this, &PlotView::update);
-    connect(grid_->zeroLine(), &ZeroLine::horizontalVisibleChanged, this, &PlotView::update);
-    connect(grid_->zeroLine(), &ZeroLine::verticalVisibleChanged, this, &PlotView::update);
+    for (const auto* zeroLine : {grid_->horizontalZeroLine(), grid_->verticalZeroLine()}) {
+        connect(zeroLine, &ZeroLine::visibleChanged, this, &PlotView::update);
+        connect(zeroLine, &ZeroLine::colorChanged, this, &PlotView::update);
+        connect(zeroLine, &ZeroLine::widthChanged, this, &PlotView::update);
+    }
     connect(border_, &Border::colorChanged, this, &PlotView::update);
     connect(border_, &Border::widthChanged, this, &PlotView::update);
 }

@@ -27,7 +27,8 @@ namespace {
 constexpr auto kWindowWidth = 400;
 constexpr auto kWindowHeight = 300;
 
-// A plot with 0 in the middle, a green zero line, and a blue rectangle over the right half of the line at Y = 0.
+// A plot with 0 in the middle, a green horizontal and a magenta vertical zero line, and a blue rectangle over the
+// right half of the line at Y = 0.
 constexpr auto kZeroLineScene = R"(
 import QtQuick
 import QAccelPlot as QAccelPlot
@@ -39,9 +40,12 @@ QAccelPlot.PlotView {
     plotAreaColor: "black"
     grid.gridVisible: false
     grid.subGridVisible: false
-    grid.zeroLine.visible: true
-    grid.zeroLine.color: "#00ff00"
-    grid.zeroLine.width: 10
+    grid.horizontalZeroLine.visible: true
+    grid.horizontalZeroLine.color: "#00ff00"
+    grid.horizontalZeroLine.width: 10
+    grid.verticalZeroLine.visible: true
+    grid.verticalZeroLine.color: "#ff00ff"
+    grid.verticalZeroLine.width: 10
 
     xAxis: QAccelPlot.Axis { viewportMin: -1; viewportMax: 1 }
     yAxis: QAccelPlot.Axis { viewportMin: -1; viewportMax: 1 }
@@ -528,6 +532,7 @@ void PlotRenderingTest::gridFollowsReplacedAxis()
 
 void PlotRenderingTest::zeroLineFollowsChangesBelowSeries_data()
 {
+    QTest::addColumn<bool>("horizontal");
     QTest::addColumn<QByteArray>("property");
     QTest::addColumn<QVariant>("value");
     QTest::addColumn<QPointF>("offset");
@@ -535,15 +540,18 @@ void PlotRenderingTest::zeroLineFollowsChangesBelowSeries_data()
     QTest::addColumn<QColor>("after");
 
     // Offsets are in pixels from the data origin, where the lines at X = 0 and Y = 0 cross. The zero lines are 10 pixels wide.
-    QTest::newRow("visible") << QByteArray{"visible"} << QVariant{false} << QPointF{-60, 0} << QColor{Qt::green} << QColor{Qt::black};
-    QTest::newRow("color") << QByteArray{"color"} << QVariant{QColor{Qt::red}} << QPointF{-60, 0} << QColor{Qt::green} << QColor{Qt::red};
-    QTest::newRow("width") << QByteArray{"width"} << QVariant{20.0} << QPointF{-60, 8} << QColor{Qt::black} << QColor{Qt::green};
-    QTest::newRow("horizontal") << QByteArray{"horizontalVisible"} << QVariant{false} << QPointF{-60, 0} << QColor{Qt::green} << QColor{Qt::black};
-    QTest::newRow("vertical") << QByteArray{"verticalVisible"} << QVariant{false} << QPointF{0, -60} << QColor{Qt::green} << QColor{Qt::black};
+    QTest::newRow("horizontal-visible") << true << QByteArray{"visible"} << QVariant{false} << QPointF{-60, 0} << QColor{Qt::green} << QColor{Qt::black};
+    QTest::newRow("horizontal-color") << true << QByteArray{"color"} << QVariant{QColor{Qt::red}} << QPointF{-60, 0} << QColor{Qt::green} << QColor{Qt::red};
+    QTest::newRow("horizontal-width") << true << QByteArray{"width"} << QVariant{20.0} << QPointF{-60, 8} << QColor{Qt::black} << QColor{Qt::green};
+    QTest::newRow("vertical-visible") << false << QByteArray{"visible"} << QVariant{false} << QPointF{0, -60} << QColor{Qt::magenta} << QColor{Qt::black};
+    QTest::newRow("vertical-color") << false << QByteArray{"color"} << QVariant{QColor{Qt::red}} << QPointF{0, -60} << QColor{Qt::magenta} << QColor{Qt::red};
+    QTest::newRow("vertical-width") << false << QByteArray{"width"} << QVariant{20.0} << QPointF{8, -60} << QColor{Qt::black} << QColor{Qt::magenta};
+    QTest::newRow("crossing") << true << QByteArray{"visible"} << QVariant{false} << QPointF{0, 0} << QColor{Qt::green} << QColor{Qt::magenta};
 }
 
 void PlotRenderingTest::zeroLineFollowsChangesBelowSeries()
 {
+    QFETCH(const bool, horizontal);
     QFETCH(const QByteArray, property);
     QFETCH(const QVariant, value);
     QFETCH(const QPointF, offset);
@@ -575,7 +583,8 @@ void PlotRenderingTest::zeroLineFollowsChangesBelowSeries()
     QVERIFY(isColor(image.pixelColor(probe), before));
     QVERIFY(isColor(image.pixelColor(onSeries), Qt::blue));
 
-    QVERIFY(plot->grid()->zeroLine()->setProperty(property.constData(), value));
+    auto* zeroLine = horizontal ? plot->grid()->horizontalZeroLine() : plot->grid()->verticalZeroLine();
+    QVERIFY(zeroLine->setProperty(property.constData(), value));
     image = window.grabWindow();
     QVERIFY(isColor(image.pixelColor(probe), after));
     QVERIFY(isColor(image.pixelColor(onSeries), Qt::blue));
