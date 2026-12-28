@@ -70,11 +70,19 @@ void updateRectanglesNode(QSGGeometryNode* node, const QVector<QRectF>& rects, c
     }
 }
 
+/// \brief Returns how far from 0 rounding can leave a tick or a viewport bound of \a axis that is meant to be at 0.
+qreal zeroTolerance(const Axis& axis)
+{
+    constexpr static auto kRelativeTolerance = qreal{1e-9};
+    return std::abs(axis.viewportMax() - axis.viewportMin()) * kRelativeTolerance;
+}
+
 /// \brief Returns whether \a axis has a line at 0 to style: a linear scale and 0 inside its viewport range, bounds included.
 bool canDrawZeroLine(const Axis& axis)
 {
-    return !axis.logScale() && axis.mapping().valid && std::min(axis.viewportMin(), axis.viewportMax()) <= 0.0
-        && std::max(axis.viewportMin(), axis.viewportMax()) >= 0.0;
+    const auto tolerance = zeroTolerance(axis);
+    return !axis.logScale() && axis.mapping().valid && std::min(axis.viewportMin(), axis.viewportMax()) <= tolerance
+        && std::max(axis.viewportMin(), axis.viewportMax()) >= -tolerance;
 }
 
 } // namespace
@@ -132,8 +140,8 @@ void GridNode::collectAxisGridLines(GridLines& lines, const Grid* grid, const Gr
         return;
     }
     const auto zeroLineWidth = grid->zeroLine()->width();
-    const auto drawsZeroLine = p.zeroLineVisible && canDrawZeroLine(*p.axis);
-    if (drawsZeroLine && zeroLineWidth > 0.0) {
+    const auto replacesLineAtZero = p.zeroLineVisible && canDrawZeroLine(*p.axis);
+    if (replacesLineAtZero && zeroLineWidth > 0.0) {
         lines.zeroLines.append(p.makeRect(0.0, zeroLineWidth / 2.0));
     }
     if (!p.gridLinesVisible && !p.subGridLinesVisible) {
@@ -141,12 +149,10 @@ void GridNode::collectAxisGridLines(GridLines& lines, const Grid* grid, const Gr
     }
     // Values only: computeTicks() formats labels, which may call into QML/JS and must not run on the render thread.
     const auto ticks = AxisTickPainter::computeTickValues(p.axis->viewportMin(), p.axis->viewportMax(), p.axis->logScale(), p.axis->ticker());
-    // Tick-position arithmetic can leave the tick at 0 just off it.
-    constexpr static auto kRelativeTolerance = qreal{1e-9};
-    const auto zeroTolerance = std::abs(p.axis->viewportMax() - p.axis->viewportMin()) * kRelativeTolerance;
+    const auto tolerance = zeroTolerance(*p.axis);
     const auto appendLines = [&](QVector<QRectF>& rects, const auto& values, const qreal lineWidth) {
         for (const auto value : values) {
-            if (!drawsZeroLine || std::abs(value) > zeroTolerance) {
+            if (!replacesLineAtZero || std::abs(value) > tolerance) {
                 rects.append(p.makeRect(value, lineWidth / 2.0));
             }
         }

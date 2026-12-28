@@ -27,6 +27,35 @@ namespace {
 constexpr auto kWindowWidth = 400;
 constexpr auto kWindowHeight = 300;
 
+// A plot with 0 in the middle, a green zero line, and a blue rectangle over the right half of the line at Y = 0.
+constexpr auto kZeroLineScene = R"(
+import QtQuick
+import QAccelPlot as QAccelPlot
+
+QAccelPlot.PlotView {
+    id: plot
+    width: 400
+    height: 300
+    plotAreaColor: "black"
+    grid.gridVisible: false
+    grid.subGridVisible: false
+    grid.zeroLine.visible: true
+    grid.zeroLine.color: "#00ff00"
+    grid.zeroLine.width: 10
+
+    xAxis: QAccelPlot.Axis { viewportMin: -1; viewportMax: 1 }
+    yAxis: QAccelPlot.Axis { viewportMin: -1; viewportMax: 1 }
+
+    // Covers the right half of the line at Y = 0.
+    QAccelPlot.RectangleSeries {
+        xAxis: plot.xAxis
+        yAxis: plot.yAxis
+        color: "blue"
+        Component.onCompleted: setData([{ x1: 0.2, y1: -0.5, x2: 1, y2: 0.5 }])
+    }
+}
+)";
+
 // Renders every GPU material: a gradient-stroked curve with a gradient fill and a NaN gap,
 // a dashed curve, rectangles, and a point cloud, on primary and secondary axes with titles.
 constexpr auto kScene = R"(
@@ -530,34 +559,7 @@ void PlotRenderingTest::zeroLineFollowsChangesBelowSeries()
 
     auto engine = QQmlEngine{};
     auto component = QQmlComponent{&engine};
-    component.setData(R"(
-        import QtQuick
-        import QAccelPlot as QAccelPlot
-
-        QAccelPlot.PlotView {
-            id: plot
-            width: 400
-            height: 300
-            plotAreaColor: "black"
-            grid.gridVisible: false
-            grid.subGridVisible: false
-            grid.zeroLine.visible: true
-            grid.zeroLine.color: "#00ff00"
-            grid.zeroLine.width: 10
-
-            xAxis: QAccelPlot.Axis { viewportMin: -1; viewportMax: 1 }
-            yAxis: QAccelPlot.Axis { viewportMin: -1; viewportMax: 1 }
-
-            // Covers the right half of the line at Y = 0.
-            QAccelPlot.RectangleSeries {
-                xAxis: plot.xAxis
-                yAxis: plot.yAxis
-                color: "blue"
-                Component.onCompleted: setData([{ x1: 0.2, y1: -0.5, x2: 1, y2: 0.5 }])
-            }
-        }
-    )",
-        QUrl{});
+    component.setData(kZeroLineScene, QUrl{});
     const auto root = std::unique_ptr<QObject>{component.create()};
     QVERIFY2(root, qPrintable(component.errorString()));
     auto* plot = qobject_cast<PlotView*>(root.get());

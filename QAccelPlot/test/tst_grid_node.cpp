@@ -388,6 +388,8 @@ void GridNodeTest::zeroLineFollowsAxisRange_data()
     QTest::newRow("no-tick-at-zero") << false << -0.37 << 0.63 << QList<qreal>{370.0};
     QTest::newRow("at-lower-bound") << false << 0.0 << 1.0 << QList<qreal>{0.0};
     QTest::newRow("at-upper-bound") << false << -1.0 << 0.0 << QList<qreal>{1000.0};
+    QTest::newRow("lower-bound-rounded-past-zero") << false << 1e-17 << 1.0 << QList<qreal>{0.0};
+    QTest::newRow("upper-bound-rounded-past-zero") << false << -1.0 << -1e-17 << QList<qreal>{1000.0};
     QTest::newRow("reversed") << false << 3.0 << -1.0 << QList<qreal>{750.0};
     QTest::newRow("reversed-at-bound") << false << 0.0 << -1.0 << QList<qreal>{0.0};
     QTest::newRow("above-zero") << false << 0.1 << 1.0 << QList<qreal>{};

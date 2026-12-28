@@ -26,7 +26,7 @@ class ZeroLine : public QObject {
     Q_PROPERTY(bool visible READ visible WRITE setVisible NOTIFY visibleChanged)
     /// \brief Color of the zero lines. Default: \c Colors.dark.zeroLine.
     Q_PROPERTY(QColor color READ color WRITE setColor NOTIFY colorChanged)
-    /// \brief Width in pixels of the zero lines, clamped to at least 0. 0 draws no line at 0. Default: 2.
+    /// \brief Width in pixels of the zero lines, clamped to at least 0. A width of 0 hides the zero lines and the grid lines they replace. Default: 2.
     Q_PROPERTY(qreal width READ width WRITE setWidth NOTIFY widthChanged)
     /// \brief Whether the line at Y = 0 is a zero line. Default: \c true.
     Q_PROPERTY(bool horizontalVisible READ horizontalVisible WRITE setHorizontalVisible NOTIFY horizontalVisibleChanged)
