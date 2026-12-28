@@ -1441,7 +1441,7 @@ xAxis: QAccelPlot.Axis {
 | Value | Ticks and major grid lines |
 | --- | --- |
 | `RoundValues` (default) | Round values: 1, 2, 5 × 10ⁿ steps, or decades on a logarithmic axis. |
-| `Bounds` | Two bound ticks at the lower and upper viewport bound, which follow pan and zoom. No subtick marks. |
+| `Bounds` | Two bound ticks at the lower and upper viewport bound, which follow pan and zoom. No calculated subtick marks. |
 | `RoundValuesAndBounds` | The round-value ticks and subticks plus the two bound ticks. |
 
 Subgrid lines are at the subticks. With `Bounds` they are also at the round
@@ -1462,6 +1462,53 @@ of the bound labels, as in `-0.137 | 0.000 0.200 0.400 0.600 | 0.663`; a pinned
 ten. A round tick exactly at a bound
 merges into the bound tick, and a round label that would overlap a bound label
 is hidden while its mark stays.
+
+## Explicit tick positions
+
+`ticker.tickValues` and `ticker.subtickValues` list the data-space values of
+the major ticks and the subticks. Tick marks, tick labels, and grid lines all
+follow them. Bound to the viewport, they keep the grid still on screen while
+the range changes:
+
+```qml
+yAxis: QAccelPlot.Axis {
+    readonly property real span: viewportMax - viewportMin
+
+    autoRescale: true
+    ticker.tickValues: [viewportMin, viewportMax]
+    ticker.subtickValues: [1, 2, 3, 4].map(i => viewportMin + span * i / 5)
+}
+```
+
+Each list works on its own:
+
+| List | `tickValues` | `subtickValues` |
+| --- | --- | --- |
+| Unset (default) or `undefined` | Calculated ticks. | Calculated subticks. With `tickValues` set, they include the round values it replaces. |
+| `[]` | No ticks, except the bound ticks `tickPlacement` adds. | No subticks. |
+| Values | Ticks at these values, whatever `tickCount` says. | Subticks at these values, whatever `subtickCount` says. |
+
+Values outside the viewport are skipped, so a fixed list such as
+`[0, 25, 50, 75, 100]` also works on an axis that pans and zooms.
+
+On a linear axis the labels share the decimals their values need, as in
+`0.0 | 12.7 | 50.0`, up to one more than bound labels have. On a logarithmic
+axis a power of ten is labeled as one, and any other value as a plain number
+with at most three significant digits. Pin [`decimals`](#decimal-places) to
+keep labels bound to the viewport at a steady width.
+
+Choose by what the ticks should follow:
+
+- **`tickPlacement`**: round values, the viewport bounds, or both. The ticks
+  need no binding, and overlapping bound labels are hidden.
+- **Explicit values**: positions only the application knows, such as equal
+  parts of the plot or the levels of a specification.
+- **Both**: `tickPlacement` adds its bound ticks to `tickValues`, and `Bounds`
+  still draws explicit ticks and subticks.
+
+The **Fixed grid** page of
+[`examples/axes/tick_formats`](https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/axes/tick_formats)
+shows a live chart with such a grid.
 
 ## Application-specific labels
 
