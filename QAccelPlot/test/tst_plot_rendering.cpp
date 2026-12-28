@@ -207,6 +207,7 @@ private slots:
     void gridFollowsReplacedAxis();
     void zeroLineFollowsChangesBelowSeries_data();
     void zeroLineFollowsChangesBelowSeries();
+    void gridFollowsTickPlacement();
 };
 
 void PlotRenderingTest::replacingLegendDetachesPreviousItem()
@@ -588,6 +589,46 @@ void PlotRenderingTest::zeroLineFollowsChangesBelowSeries()
     image = window.grabWindow();
     QVERIFY(isColor(image.pixelColor(probe), after));
     QVERIFY(isColor(image.pixelColor(onSeries), Qt::blue));
+}
+
+void PlotRenderingTest::gridFollowsTickPlacement()
+{
+    auto window = QQuickWindow{};
+    window.setColor(Qt::black);
+    window.resize(kWindowWidth, kWindowHeight);
+
+    auto engine = QQmlEngine{};
+    auto component = QQmlComponent{&engine};
+    component.setData(R"(
+        import QtQuick
+        import QAccelPlot as QAccelPlot
+
+        QAccelPlot.PlotView {
+            width: 400
+            height: 300
+            plotAreaColor: "red"
+            grid.gridColor: "lime"
+            grid.gridLineWidth: 4
+            grid.subGridVisible: false
+            yAxis: QAccelPlot.Axis { viewportMin: -0.5; viewportMax: 6.5; ticker.tickCount: 4 }
+        }
+    )",
+        QUrl{});
+    const auto root = std::unique_ptr<QObject>{component.create()};
+    QVERIFY2(root, qPrintable(component.errorString()));
+    auto* plot = qobject_cast<PlotView*>(root.get());
+    QVERIFY(plot);
+    plot->setParentItem(window.contentItem());
+
+    window.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
+
+    const auto x = qRound(plot->plotRect().center().x());
+    const auto y = qRound(plot->dataToPixelY(4.0));
+    QVERIFY(isColor(window.grabWindow().pixelColor(x, y), Qt::green));
+
+    plot->yAxis()->ticker()->setTickPlacement(TickPlacement::Bounds);
+    QVERIFY(isColor(window.grabWindow().pixelColor(x, y), Qt::red));
 }
 
 } // namespace QAccelPlot
