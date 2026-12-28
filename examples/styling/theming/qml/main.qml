@@ -69,6 +69,9 @@ Window {
             border.width: 2
             grid.gridColor: colorPalette.grid
             grid.subGridColor: colorPalette.subGrid
+            grid.zeroLine.visible: true
+            grid.zeroLine.color: colorPalette.zeroLine
+            grid.zeroLine.verticalVisible: false
             legend: QAccelPlot.Legend {
                 model: plot.legendModel
                 color: colorPalette.legendBackground
