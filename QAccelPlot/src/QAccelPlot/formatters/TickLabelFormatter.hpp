@@ -33,10 +33,10 @@ struct TickSet {
     qreal viewportMax{0.0}; ///< \brief Upper bound of the visible range.
     /// \brief Step that sets the decimals of the tick labels on a linear scale; 0 with \c logScale.
     ///
-    /// For calculated ticks, the distance between two round values. For explicit ticks, which may be unevenly spaced, the
-    /// place of the last digit any of them needs: 0.1 for 12.7 and 50, 100 for 400 and 1500. It is never finer than a
-    /// tenth of the step of the bound labels described in \c bounds. 0 when all explicit ticks are at the bounds or
-    /// outside the viewport.
+    /// - Calculated ticks: the distance between two round values.
+    /// - Explicit ticks, which may be unevenly spaced: the place of the last digit any of them needs, such as 0.1 for
+    ///   12.7 and 50, or 100 for 400 and 1500. Never finer than a tenth of the step of the bound labels described in
+    ///   \c bounds. 0 when every visible tick is a bound tick, or none is visible.
     qreal step{0.0};
     /// \brief Whether the ticks are on a logarithmic axis, whose round-value ticks sit at powers of ten.
     ///

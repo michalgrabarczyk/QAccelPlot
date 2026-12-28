@@ -230,10 +230,6 @@ QList<bool> shownTickLabels(const AxisTickPainter::PaintContext& ctx, const Axis
 
 /// \brief The visible range in which ticks are placed, with its bounds in ascending order.
 struct VisibleRange {
-    qreal low;     ///< \brief Lower viewport bound.
-    qreal high;    ///< \brief Upper viewport bound.
-    bool logScale; ///< \brief Whether the scale is logarithmic; both bounds are then positive.
-
     /// \brief Returns how far from \a value another value still counts as the same position.
     ///
     /// Covers the rounding error of calculated positions, yet stays invisible at any zoom level.
@@ -263,11 +259,17 @@ struct VisibleRange {
     {
         return logScale && contains(std::pow(10.0, std::floor(std::log10(high + tolerance(high)))));
     }
+
+    qreal low;     ///< \brief Lower viewport bound.
+    qreal high;    ///< \brief Upper viewport bound.
+    bool logScale; ///< \brief Whether the scale is logarithmic; both bounds are then positive.
 };
 
 /// \brief Returns the visible ones of the explicit \a values in ascending order, without duplicates.
 ///
-/// Values that are not finite, or not positive with \a logScale, are not visible. Keeps the \a limit lowest values.
+/// Values that are not finite, or not positive with \a logScale, are not visible. \a logScale is the setting of the axis:
+/// it stays on when the viewport reaches zero, where \a range falls back to a linear scale. Keeps the \a limit lowest
+/// values.
 QList<qreal> visibleExplicitValues(const QList<qreal>& values, const VisibleRange& range, const bool logScale, const int limit)
 {
     auto visible = QList<qreal>{};

@@ -21,8 +21,9 @@ qreal explicitTickStep(const TickSet& tickSet);
 /// \brief Returns the step that the label of the tick at \a index in \a tickSet resolves to.
 ///
 /// On a linear axis all labels share one step:
-/// - \c TickSet::step without bound ticks.
-/// - The finer of \c TickSet::step and a thousandth of the visible span, rounded up to a power of ten, with bound ticks.
+/// - Without bound ticks, \c TickSet::step.
+/// - With bound ticks, the finer of \c TickSet::step and a thousandth of the visible span, rounded up to a power of
+///   ten.
 ///
 /// With \c TickSet::logScale each label has its own step:
 /// - A power of ten: its own value.
@@ -32,8 +33,8 @@ qreal tickLabelStep(const TickSet& tickSet, qsizetype index);
 
 /// \brief Returns the step for the label of the tick at \a index in \a tickSet when it has a unit prefix of its own.
 ///
-/// \c tickLabelStep(), or, for an explicit tick on a linear axis, the step of the last digit its value needs, at most the
-/// third, when that is finer. An explicit tick far smaller than the visible span is thus not rounded to zero.
+/// \c tickLabelStep(), or, for an explicit tick on a linear axis, the step of the last digit its value needs, at most
+/// the third, when that is finer. An explicit tick far smaller than the visible span is thus not rounded to zero.
 qreal ownPrefixTickLabelStep(const TickSet& tickSet, qsizetype index);
 
 } // namespace QAccelPlot::Internal

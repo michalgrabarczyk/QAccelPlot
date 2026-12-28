@@ -4,7 +4,6 @@
 //
 #include "QAccelPlot/PlotView.hpp"
 #include "QAccelPlot/axis/Axis.hpp"
-#include "QAccelPlot/grid/Grid.hpp"
 #include "QAccelPlot/series/PointCloud.hpp"
 
 #include <QGuiApplication>
@@ -186,12 +185,93 @@ PlotView {
 }
 )";
 
+// While fixedGrid is set, major grid lines at the viewport bounds and subgrid lines at every fifth between them.
+constexpr auto kFixedGridScene = R"(
+import QtQuick
+import QAccelPlot as QAccelPlot
+
+QAccelPlot.PlotView {
+    id: plot
+    width: 400
+    height: 300
+    property bool fixedGrid: true
+    plotAreaColor: "red"
+    grid.gridColor: "lime"
+    grid.gridLineWidth: 6
+    grid.subGridColor: "blue"
+    grid.subGridLineWidth: 4
+    yAxis: QAccelPlot.Axis {
+        id: yAxis
+        readonly property real span: viewportMax - viewportMin
+        viewportMin: -0.5
+        viewportMax: 6.5
+        ticker.tickCount: 4
+        ticker.subtickCount: 0
+        ticker.tickValues: plot.fixedGrid ? [viewportMin, viewportMax] : undefined
+        ticker.subtickValues: plot.fixedGrid ? [1, 2, 3, 4].map(i => viewportMin + span * i / 5) : undefined
+    }
+}
+)";
+
+// Blue tick marks and green grid lines on red, wide enough to sample, and no calculated ticks.
+constexpr auto kTickMarkScene = R"(
+import QtQuick
+import QAccelPlot as QAccelPlot
+
+QAccelPlot.PlotView {
+    width: 400
+    height: 300
+    plotAreaColor: "red"
+    grid { gridColor: "lime"; gridLineWidth: 4; subGridColor: "lime"; subGridLineWidth: 4 }
+    yAxis: QAccelPlot.Axis {
+        viewportMin: 0
+        viewportMax: 10
+        ticker { tickColor: "blue"; tickWidth: 4; subtickColor: "blue"; subtickWidth: 4; tickCount: 0 }
+    }
+}
+)";
+
 bool isColor(const QColor& pixel, const QColor& expected)
 {
     constexpr auto kTolerance = 60;
     return std::abs(pixel.red() - expected.red()) < kTolerance && std::abs(pixel.green() - expected.green()) < kTolerance
         && std::abs(pixel.blue() - expected.blue()) < kTolerance;
 }
+
+// A window that shows the PlotView of a QML document.
+struct PlotScene {
+    PlotScene()
+    {
+        window.setColor(Qt::black);
+        window.resize(kWindowWidth, kWindowHeight);
+    }
+
+    // Creates the plot from qml and waits for the window. Sets plot on success, and error otherwise.
+    void show(const char* const qml)
+    {
+        auto component = QQmlComponent{&engine};
+        component.setData(qml, QUrl{});
+        root.reset(component.create());
+        auto* const item = qobject_cast<PlotView*>(root.get());
+        if (item == nullptr) {
+            error = QStringLiteral("No PlotView: ") + component.errorString();
+            return;
+        }
+        item->setParentItem(window.contentItem());
+        window.show();
+        if (!QTest::qWaitForWindowExposed(&window)) {
+            error = QStringLiteral("The window was not exposed");
+            return;
+        }
+        plot = item;
+    }
+
+    QQuickWindow window;
+    QQmlEngine engine;
+    std::unique_ptr<QObject> root;
+    PlotView* plot{nullptr};
+    QString error;
+};
 
 } // namespace
 
@@ -597,13 +677,8 @@ void PlotRenderingTest::zeroLineFollowsChangesBelowSeries()
 
 void PlotRenderingTest::gridFollowsTickPlacement()
 {
-    auto window = QQuickWindow{};
-    window.setColor(Qt::black);
-    window.resize(kWindowWidth, kWindowHeight);
-
-    auto engine = QQmlEngine{};
-    auto component = QQmlComponent{&engine};
-    component.setData(R"(
+    auto scene = PlotScene{};
+    scene.show(R"(
         import QtQuick
         import QAccelPlot as QAccelPlot
 
@@ -616,78 +691,34 @@ void PlotRenderingTest::gridFollowsTickPlacement()
             grid.subGridVisible: false
             yAxis: QAccelPlot.Axis { viewportMin: -0.5; viewportMax: 6.5; ticker.tickCount: 4 }
         }
-    )",
-        QUrl{});
-    const auto root = std::unique_ptr<QObject>{component.create()};
-    QVERIFY2(root, qPrintable(component.errorString()));
-    auto* plot = qobject_cast<PlotView*>(root.get());
-    QVERIFY(plot);
-    plot->setParentItem(window.contentItem());
-
-    window.show();
-    QVERIFY(QTest::qWaitForWindowExposed(&window));
+    )");
+    QVERIFY2(scene.plot, qPrintable(scene.error));
+    auto* plot = scene.plot;
 
     const auto x = qRound(plot->plotRect().center().x());
     const auto y = qRound(plot->dataToPixelY(4.0));
-    QVERIFY(isColor(window.grabWindow().pixelColor(x, y), Qt::green));
+    QVERIFY(isColor(scene.window.grabWindow().pixelColor(x, y), Qt::green));
 
     plot->yAxis()->ticker()->setTickPlacement(TickPlacement::Bounds);
-    QVERIFY(isColor(window.grabWindow().pixelColor(x, y), Qt::red));
+    QVERIFY(isColor(scene.window.grabWindow().pixelColor(x, y), Qt::red));
 }
 
 void PlotRenderingTest::explicitTicksKeepTheGridStill()
 {
-    auto window = QQuickWindow{};
-    window.setColor(Qt::black);
-    window.resize(kWindowWidth, kWindowHeight);
-
-    auto engine = QQmlEngine{};
+    auto scene = PlotScene{};
     auto warnings = QStringList{};
-    connect(&engine, &QQmlEngine::warnings, this, [&warnings](const QList<QQmlError>& errors) {
+    connect(&scene.engine, &QQmlEngine::warnings, this, [&warnings](const QList<QQmlError>& errors) {
         for (const auto& error : errors) {
             warnings.append(error.toString());
         }
     });
-    auto component = QQmlComponent{&engine};
-    component.setData(R"(
-        import QtQuick
-        import QAccelPlot as QAccelPlot
-
-        QAccelPlot.PlotView {
-            id: plot
-            width: 400
-            height: 300
-            property bool fixedGrid: true
-            plotAreaColor: "red"
-            grid.gridColor: "lime"
-            grid.gridLineWidth: 6
-            grid.subGridColor: "blue"
-            grid.subGridLineWidth: 4
-            yAxis: QAccelPlot.Axis {
-                id: yAxis
-                readonly property real span: viewportMax - viewportMin
-                viewportMin: -0.5
-                viewportMax: 6.5
-                ticker.tickCount: 4
-                ticker.subtickCount: 0
-                ticker.tickValues: plot.fixedGrid ? [viewportMin, viewportMax] : undefined
-                ticker.subtickValues: plot.fixedGrid ? [1, 2, 3, 4].map(i => viewportMin + span * i / 5) : undefined
-            }
-        }
-    )",
-        QUrl{});
-    const auto root = std::unique_ptr<QObject>{component.create()};
-    QVERIFY2(root, qPrintable(component.errorString()));
-    auto* plot = qobject_cast<PlotView*>(root.get());
-    QVERIFY(plot);
-    plot->setParentItem(window.contentItem());
-
-    window.show();
-    QVERIFY(QTest::qWaitForWindowExposed(&window));
+    scene.show(kFixedGridScene);
+    QVERIFY2(scene.plot, qPrintable(scene.error));
+    auto* plot = scene.plot;
 
     // Colors at every tenth of the plot height, on the lines and halfway between them. The outer lines are half inside.
     const auto colors = [&]() {
-        const auto image = window.grabWindow();
+        const auto image = scene.window.grabWindow();
         const auto rect = plot->plotRect();
         auto result = QStringList{};
         for (auto tenth = 0; tenth <= 10; ++tenth) {
@@ -709,46 +740,28 @@ void PlotRenderingTest::explicitTicksKeepTheGridStill()
     plot->yAxis()->setViewportRange(-0.5, 6.5);
     QVERIFY(colors() != fixedGrid);
     QVERIFY(!plot->yAxis()->ticker()->hasTickValues());
-    QVERIFY(isColor(window.grabWindow().pixelColor(qRound(plot->plotRect().center().x()), qRound(plot->dataToPixelY(4.0))), Qt::green));
+    QVERIFY(isColor(scene.window.grabWindow().pixelColor(qRound(plot->plotRect().center().x()), qRound(plot->dataToPixelY(4.0))), Qt::green));
     // CTest fails on a binding loop message, which this signal misses for a grouped property.
     QVERIFY2(warnings.isEmpty(), qPrintable(warnings.join(QLatin1Char('|'))));
 }
 
 void PlotRenderingTest::axisAndGridFollowExplicitTicksInTheSameFrame()
 {
-    auto window = QQuickWindow{};
-    window.setColor(Qt::black);
-    window.resize(kWindowWidth, kWindowHeight);
-    auto plot = PlotView{window.contentItem()};
-    plot.setSize(QSizeF{kWindowWidth, kWindowHeight});
-    plot.setPlotAreaColor(Qt::red);
-    plot.grid()->setGridColor(Qt::green);
-    plot.grid()->setGridLineWidth(4.0);
-    plot.grid()->setSubGridColor(Qt::green);
-    plot.grid()->setSubGridLineWidth(4.0);
-    auto axis = Axis{nullptr, Axis::Left};
-    axis.setViewportRange(0.0, 10.0);
-    axis.ticker()->setTickColor(Qt::blue);
-    axis.ticker()->setTickWidth(4.0);
-    axis.ticker()->setSubtickColor(Qt::blue);
-    axis.ticker()->setSubtickWidth(4.0);
-    axis.ticker()->setTickCount(0);
-    plot.setYAxis(&axis);
-
-    window.show();
-    QVERIFY(QTest::qWaitForWindowExposed(&window));
+    auto scene = PlotScene{};
+    scene.show(kTickMarkScene);
+    QVERIFY2(scene.plot, qPrintable(scene.error));
 
     // Whether one frame shows an axis mark and a grid line at value.
     const auto shown = [&](const qreal value) {
-        const auto image = window.grabWindow();
-        const auto y = qRound(plot.dataToPixelY(value));
-        const auto gridLine = isColor(image.pixelColor(qRound(plot.plotRect().center().x()), y), Qt::green);
-        const auto mark = isColor(image.pixelColor(qRound(plot.plotRect().left()) - 3, y), Qt::blue);
+        const auto image = scene.window.grabWindow();
+        const auto y = qRound(scene.plot->dataToPixelY(value));
+        const auto gridLine = isColor(image.pixelColor(qRound(scene.plot->plotRect().center().x()), y), Qt::green);
+        const auto mark = isColor(image.pixelColor(qRound(scene.plot->plotRect().left()) - 3, y), Qt::blue);
         return QPair<bool, bool>{mark, gridLine};
     };
     const auto both = QPair<bool, bool>{true, true};
     const auto neither = QPair<bool, bool>{false, false};
-    auto* ticker = axis.ticker();
+    auto* ticker = scene.plot->yAxis()->ticker();
     QCOMPARE(shown(3.0), neither);
 
     ticker->setTickValues({3.0});
@@ -775,8 +788,6 @@ void PlotRenderingTest::axisAndGridFollowExplicitTicksInTheSameFrame()
     QCOMPARE(shown(3.0), neither);
     ticker->resetSubtickValues();
     QCOMPARE(shown(3.0), both);
-
-    plot.setYAxis(nullptr);
 }
 
 } // namespace QAccelPlot

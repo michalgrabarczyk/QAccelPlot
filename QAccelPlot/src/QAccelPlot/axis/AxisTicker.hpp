@@ -54,10 +54,12 @@ class AxisTicker : public QObject {
     Q_PROPERTY(int subtickCount READ subtickCount WRITE setSubtickCount NOTIFY subtickCountChanged)
     /// \brief Where the labeled major ticks go. Default: \c TickPlacement.RoundValues.
     ///
-    /// \c TickPlacement.Bounds labels only the lower and upper viewport bound and draws no subtick marks, apart from
-    /// \c tickValues and \c subtickValues, which are drawn in every placement. On a
-    /// linear axis a bound label resolves to a thousandth of the visible span, rounded up to a power of ten. On a
+    /// \c TickPlacement.Bounds places ticks at the lower and upper viewport bound and draws no other calculated ticks or
+    /// subtick marks. Explicit \c tickValues and \c subtickValues are drawn in every placement.
+    ///
+    /// On a linear axis a bound label resolves to a thousandth of the visible span, rounded up to a power of ten. On a
     /// logarithmic axis each bound label is a plain number with at least three significant digits of its own value.
+    ///
     /// \c TickPlacement.RoundValuesAndBounds adds the two bound ticks to the round-value ticks and subticks; on a linear
     /// axis the round labels take the decimals of the bound labels, and a round label that would overlap a bound label
     /// is hidden.
@@ -68,13 +70,15 @@ class AxisTicker : public QObject {
     /// \brief Data-space values of the explicit ticks, which replace the calculated major ticks, their labels, and
     /// major grid lines. Default: unset.
     ///
-    /// Assign \c undefined to return to the calculated ticks. An empty list also reads as \c [] but draws no ticks.
+    /// Assign \c undefined to return to the calculated ticks. While unset, this reads as an empty list. Setting an
+    /// empty list instead draws no ticks.
+    ///
     /// Order and duplicates do not matter. Values that are not finite, outside the viewport, or not positive on a
     /// logarithmic axis are skipped; the lowest 500 of the others are drawn, whatever \c tickCount says.
     ///
     /// \c tickPlacement adds the bound ticks to explicit ticks as it does to round values, and never hides explicit
     /// ticks. Unless \c subtickValues is set or \c subtickCount is 0, the round values that are no longer major ticks
-    /// join the calculated subticks.
+    /// join the calculated subticks. \c tickCount still sets the spacing of both, and 0 leaves no calculated subticks.
     ///
     /// On a linear axis the labels share the decimals their values need, up to one more than a bound label has. On a
     /// logarithmic axis a power of ten is labeled as one, and any other value as a plain number with at most three
@@ -82,7 +86,9 @@ class AxisTicker : public QObject {
     Q_PROPERTY(QList<qreal> tickValues READ tickValues WRITE setTickValues RESET resetTickValues NOTIFY tickValuesChanged)
     /// \brief Data-space values that replace the calculated subticks and sub-grid lines. Default: unset.
     ///
-    /// Assign \c undefined to return to the calculated subticks. An empty list also reads as \c [] but draws none.
+    /// Assign \c undefined to return to the calculated subticks. While unset, this reads as an empty list. Setting an
+    /// empty list instead draws no subticks.
+    ///
     /// Values are skipped as for \c tickValues; the lowest 50,000 of the others are drawn in every \c tickPlacement,
     /// whatever \c tickCount and \c subtickCount say.
     Q_PROPERTY(QList<qreal> subtickValues READ subtickValues WRITE setSubtickValues RESET resetSubtickValues NOTIFY subtickValuesChanged)
@@ -153,7 +159,9 @@ public:
     QList<qreal> tickValues() const;
     /// \brief Returns whether \c tickValues is set, also when it is set to an empty list.
     bool hasTickValues() const;
-    /// \brief Replaces the calculated major ticks with explicit ticks at \a values. An empty list draws none.
+    /// \brief Replaces the calculated major ticks with explicit ticks at \a values.
+    ///
+    /// An empty list draws none.
     void setTickValues(const QList<qreal>& values);
     /// \brief Returns to the calculated major ticks.
     void resetTickValues();
@@ -162,7 +170,9 @@ public:
     QList<qreal> subtickValues() const;
     /// \brief Returns whether \c subtickValues is set, also when it is set to an empty list.
     bool hasSubtickValues() const;
-    /// \brief Replaces the calculated subticks with subticks at \a values. An empty list draws none.
+    /// \brief Replaces the calculated subticks with subticks at \a values.
+    ///
+    /// An empty list draws none.
     void setSubtickValues(const QList<qreal>& values);
     /// \brief Returns to the calculated subticks.
     void resetSubtickValues();
