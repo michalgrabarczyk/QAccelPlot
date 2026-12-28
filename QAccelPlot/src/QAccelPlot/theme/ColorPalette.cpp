@@ -41,6 +41,7 @@ ColorPalette* ColorPalette::createDark()
     p->subtick = QColor("#536174");
     p->grid = QColor("#2d3947");
     p->subGrid = QColor("#212b36");
+    p->zeroLine = QColor("#536174");
     p->axisTickLabel = QColor("#f1f5f9");
 
     p->text = QColor("#f1f5f9");
@@ -106,6 +107,7 @@ ColorPalette* ColorPalette::createLight()
     p->subtick = QColor("#94a3b8");
     p->grid = QColor("#d2dbe5");
     p->subGrid = QColor("#e8edf2");
+    p->zeroLine = QColor("#94a3b8");
     p->axisTickLabel = QColor("#405064");
 
     p->text = QColor("#182233");

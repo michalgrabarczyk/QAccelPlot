@@ -27,6 +27,39 @@ namespace {
 constexpr auto kWindowWidth = 400;
 constexpr auto kWindowHeight = 300;
 
+// A plot with 0 in the middle, a green horizontal and a magenta vertical zero line, and a blue rectangle over the
+// right half of the line at Y = 0.
+constexpr auto kZeroLineScene = R"(
+import QtQuick
+import QAccelPlot as QAccelPlot
+
+QAccelPlot.PlotView {
+    id: plot
+    width: 400
+    height: 300
+    plotAreaColor: "black"
+    grid.gridVisible: false
+    grid.subGridVisible: false
+    grid.horizontalZeroLine.visible: true
+    grid.horizontalZeroLine.color: "#00ff00"
+    grid.horizontalZeroLine.width: 10
+    grid.verticalZeroLine.visible: true
+    grid.verticalZeroLine.color: "#ff00ff"
+    grid.verticalZeroLine.width: 10
+
+    xAxis: QAccelPlot.Axis { viewportMin: -1; viewportMax: 1 }
+    yAxis: QAccelPlot.Axis { viewportMin: -1; viewportMax: 1 }
+
+    // Covers the right half of the line at Y = 0.
+    QAccelPlot.RectangleSeries {
+        xAxis: plot.xAxis
+        yAxis: plot.yAxis
+        color: "blue"
+        Component.onCompleted: setData([{ x1: 0.2, y1: -0.5, x2: 1, y2: 0.5 }])
+    }
+}
+)";
+
 // Renders every GPU material: a gradient-stroked curve with a gradient fill and a NaN gap,
 // a dashed curve, rectangles, and a point cloud, on primary and secondary axes with titles.
 constexpr auto kScene = R"(
@@ -172,6 +205,8 @@ private slots:
     void plotAreaFollowsLayoutChanges_data();
     void plotAreaFollowsLayoutChanges();
     void gridFollowsReplacedAxis();
+    void zeroLineFollowsChangesBelowSeries_data();
+    void zeroLineFollowsChangesBelowSeries();
 };
 
 void PlotRenderingTest::replacingLegendDetachesPreviousItem()
@@ -493,6 +528,66 @@ void PlotRenderingTest::gridFollowsReplacedAxis()
     plot->setYAxis(shiftedAxis);
     QCOMPARE(plot->yAxis(), shiftedAxis);
     QVERIFY(isColor(window.grabWindow().pixelColor(x, lineY), Qt::red));
+}
+
+void PlotRenderingTest::zeroLineFollowsChangesBelowSeries_data()
+{
+    QTest::addColumn<bool>("horizontal");
+    QTest::addColumn<QByteArray>("property");
+    QTest::addColumn<QVariant>("value");
+    QTest::addColumn<QPointF>("offset");
+    QTest::addColumn<QColor>("before");
+    QTest::addColumn<QColor>("after");
+
+    // Offsets are in pixels from the data origin, where the lines at X = 0 and Y = 0 cross. The zero lines are 10 pixels wide.
+    QTest::newRow("horizontal-visible") << true << QByteArray{"visible"} << QVariant{false} << QPointF{-60, 0} << QColor{Qt::green} << QColor{Qt::black};
+    QTest::newRow("horizontal-color") << true << QByteArray{"color"} << QVariant{QColor{Qt::red}} << QPointF{-60, 0} << QColor{Qt::green} << QColor{Qt::red};
+    QTest::newRow("horizontal-width") << true << QByteArray{"width"} << QVariant{20.0} << QPointF{-60, 8} << QColor{Qt::black} << QColor{Qt::green};
+    QTest::newRow("vertical-visible") << false << QByteArray{"visible"} << QVariant{false} << QPointF{0, -60} << QColor{Qt::magenta} << QColor{Qt::black};
+    QTest::newRow("vertical-color") << false << QByteArray{"color"} << QVariant{QColor{Qt::red}} << QPointF{0, -60} << QColor{Qt::magenta} << QColor{Qt::red};
+    QTest::newRow("vertical-width") << false << QByteArray{"width"} << QVariant{20.0} << QPointF{8, -60} << QColor{Qt::black} << QColor{Qt::magenta};
+    QTest::newRow("crossing") << true << QByteArray{"visible"} << QVariant{false} << QPointF{0, 0} << QColor{Qt::green} << QColor{Qt::magenta};
+}
+
+void PlotRenderingTest::zeroLineFollowsChangesBelowSeries()
+{
+    QFETCH(const bool, horizontal);
+    QFETCH(const QByteArray, property);
+    QFETCH(const QVariant, value);
+    QFETCH(const QPointF, offset);
+    QFETCH(const QColor, before);
+    QFETCH(const QColor, after);
+
+    auto window = QQuickWindow{};
+    if (window.rendererInterface()->graphicsApi() == QSGRendererInterface::Software) {
+        QSKIP("Grid lines require a hardware scene graph backend");
+    }
+    window.setColor(Qt::black);
+    window.resize(kWindowWidth, kWindowHeight);
+
+    auto engine = QQmlEngine{};
+    auto component = QQmlComponent{&engine};
+    component.setData(kZeroLineScene, QUrl{});
+    const auto root = std::unique_ptr<QObject>{component.create()};
+    QVERIFY2(root, qPrintable(component.errorString()));
+    auto* plot = qobject_cast<PlotView*>(root.get());
+    QVERIFY(plot);
+    plot->setParentItem(window.contentItem());
+
+    window.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
+
+    const auto probe = (QPointF{plot->dataToPixelX(0.0), plot->dataToPixelY(0.0)} + offset).toPoint();
+    const auto onSeries = QPointF{plot->dataToPixelX(0.6), plot->dataToPixelY(0.0)}.toPoint();
+    auto image = window.grabWindow();
+    QVERIFY(isColor(image.pixelColor(probe), before));
+    QVERIFY(isColor(image.pixelColor(onSeries), Qt::blue));
+
+    auto* zeroLine = horizontal ? plot->grid()->horizontalZeroLine() : plot->grid()->verticalZeroLine();
+    QVERIFY(zeroLine->setProperty(property.constData(), value));
+    image = window.grabWindow();
+    QVERIFY(isColor(image.pixelColor(probe), after));
+    QVERIFY(isColor(image.pixelColor(onSeries), Qt::blue));
 }
 
 } // namespace QAccelPlot
