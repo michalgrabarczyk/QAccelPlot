@@ -395,7 +395,7 @@ QRectF QAccelPlot::SelectionTool::selectionRect;
 
 
 
-This is the rectangle the tool draws. It follows panning and zooming, and an unbounded side lies on the plot-area edge. It extends past `plotRect` when the region is partly out of view; the tool clips its drawing to the plot area. The plot's `overlay` shares these coordinates, so an item there can bind to it directly. 
+This is the rectangle the tool draws. It follows panning and zooming. An unbounded side, and a side at or below zero on a log axis, lies on the plot-area edge of the values beyond it. It extends past `plotRect` when the region is partly out of view; the tool clips its drawing to the plot area. The plot's `overlay` shares these coordinates, so an item there can bind to it directly. 
 
 
         
