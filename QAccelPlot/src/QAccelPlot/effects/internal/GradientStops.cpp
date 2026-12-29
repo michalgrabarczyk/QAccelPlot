@@ -52,9 +52,12 @@ void appendStopFromObject(std::vector<GradientStopData>& outStops, QObject* stop
 }
 
 /// \brief Sorts \a stops and extends them to cover [0, 1]. Shared by both entry points.
+///
+/// The sort is stable so stops at one position keep their declared order, which is what
+/// makes a hard color edge.
 std::vector<GradientStopData> normalizeStops(std::vector<GradientStopData> stops)
 {
-    std::sort(stops.begin(), stops.end(), [](const auto& lhs, const auto& rhs) { return lhs.position < rhs.position; });
+    std::stable_sort(stops.begin(), stops.end(), [](const auto& lhs, const auto& rhs) { return lhs.position < rhs.position; });
 
     if (stops.empty()) {
         return stops;
