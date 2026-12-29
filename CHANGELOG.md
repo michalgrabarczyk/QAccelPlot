@@ -27,6 +27,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   beyond it instead of the opposite edge. Hover over `RectangleSeries`,
   `BarSeries`, and `ErrorBarSeries` shapes with an infinite or out-of-domain
   edge on a reversed axis follows the drawn shape too.
+- Gradient stops at the same position keep their declared order in a
+  `Colormap`, `GradientFill`, or `GradientStroke`, so a hard color edge in a
+  long stop list no longer swaps its two colors.
 
 ## [0.7.0] — 2026-12-23
 
