@@ -110,7 +110,7 @@ QAccelPlot.Plot {
 - Cells are square only when the grid has as many columns per data unit as
   rows: 512 columns over 4 µm and 256 rows over 2 µm.
 - For an image stored top row first, reverse the y axis by setting
-  `viewportMin` above `viewportMax`. The lock keeps that direction.
+  `viewportMin` above `viewportMax`. The lock and rescales keep that direction.
 
 For how the plot keeps the ratio while zooming, resizing, and rescaling, see
 [Aspect ratio lock](aspect-ratio.md). To keep the view on the image, bind the
