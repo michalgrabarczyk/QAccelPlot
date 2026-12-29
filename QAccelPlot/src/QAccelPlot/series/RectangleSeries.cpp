@@ -8,6 +8,7 @@
 #include "QAccelPlot/QAccelPlotLogging.hpp"
 #include "QAccelPlot/materials/RectMaterial.hpp"
 #include "QAccelPlot/series/internal/CategoryList.hpp"
+#include "QAccelPlot/series/internal/CoordinateReader.hpp"
 #include "QAccelPlot/series/internal/HoverIndexBudget.hpp"
 #include "QAccelPlot/series/internal/RectGeometry.hpp"
 #include "QAccelPlot/series/internal/RectVertexCache.hpp"
@@ -167,6 +168,7 @@ void RectangleSeries::setData(const QVariantList& rects)
     constexpr auto kInf = std::numeric_limits<double>::infinity();
     const auto& keys = rectangleKeys();
     const auto categoryKey = QStringLiteral("category");
+    auto reader = Internal::CoordinateReader{"RectangleSeries"};
     auto data = std::vector<double>(static_cast<size_t>(rects.size()) * keys.size());
     auto categories = std::vector<int>(static_cast<size_t>(rects.size()), -1);
     auto uncategorized = std::vector<bool>(static_cast<size_t>(rects.size()), true);
@@ -175,10 +177,9 @@ void RectangleSeries::setData(const QVariantList& rects)
         const auto map = rects[i].toMap();
         const auto base = static_cast<size_t>(i) * keys.size();
         for (size_t k = 0; k < keys.size(); ++k) {
-            const auto value = map.value(keys[k]);
             // A missing or null x1/y1 is unbounded below, and a missing x2/y2 unbounded above.
             const auto unbounded = k < 2 ? -kInf : kInf;
-            data[base + k] = value.isValid() && !value.isNull() ? value.toDouble() : unbounded;
+            data[base + k] = reader.read(map.value(keys[k]), keys[k], i, unbounded);
         }
         if (const auto category = categories_->table().dataPointCategory(map.value(categoryKey), "RectangleSeries", i)) {
             categories[static_cast<size_t>(i)] = *category;

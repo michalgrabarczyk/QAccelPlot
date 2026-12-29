@@ -144,6 +144,10 @@ public:
     /// <tt>{ x1: 8, x2: 12 }</tt> is a full-height span. An optional \c category is a category
     /// \c value or \c name; names resolve against \c categories now. Any other \c category is
     /// ignored with a warning.
+    ///
+    /// A \c Date is read as milliseconds since the Unix epoch, and a \c QDate in a list from C++ as
+    /// its midnight in UTC. Any other edge that is not a number is NaN, and the first one logs a
+    /// warning.
     Q_INVOKABLE void setData(const QVariantList& rects);
 
     // The PlotSeries overloads take interleaved (x1, y1, x2, y2) rectangles, as doubles or floats,
