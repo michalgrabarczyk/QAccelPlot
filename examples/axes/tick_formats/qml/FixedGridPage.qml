@@ -77,6 +77,8 @@ Item {
             yAxis: ExampleAxis {
                 id: pressureAxis
                 autoRescale: true
+                // The next data point would undo a drag or a zoom.
+                interactions: QAccelPlot.Interaction.None
                 label.text: "Pressure (kPa)"
                 label.padding: 40
                 layoutSize: 60
