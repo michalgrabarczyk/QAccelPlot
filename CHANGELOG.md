@@ -20,6 +20,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `Bounds` draws them only at the two viewport bounds, with the round values in
   the subgrid, and `RoundValuesAndBounds` draws them at the bounds too.
 
+### Fixed
+
+- `SelectionTool.selectionRect` places an unbounded limit on a reversed axis,
+  and a limit at or below zero on a log axis, on the plot edge of the values
+  beyond it instead of the opposite edge. Hover over `RectangleSeries`,
+  `BarSeries`, and `ErrorBarSeries` shapes with an infinite or out-of-domain
+  edge on a reversed axis follows the drawn shape too.
+
 ## [0.7.0] — 2026-12-23
 
 ### Added
