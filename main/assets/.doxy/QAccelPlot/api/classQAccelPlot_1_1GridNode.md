@@ -105,7 +105,7 @@ flowchart TB
 ## Detailed Description
 
 
-Draws grid lines at the tick values from `AxisTickPainter::computeTickValues()`, the same values the axis places its tick marks at, so both stay aligned under all zoom levels, including log scale.
+Draws grid lines at the tick values from `AxisTickPainter::computeTickValues()`, the same values the axis places its tick marks at, so both stay aligned under all zoom levels, including log scale. With `TickPlacement::Bounds` the sub-grid has lines where the axis draws no subtick marks.
 
 
 Keeps four child geometry nodes, sub-grid, main grid, vertical zero line, and horizontal zero line from bottom to top, for its whole lifetime and updates them in place. A hidden layer keeps its node with no vertices. Adding or removing nodes would make the Qt Quick renderer rebuild all batches and re-upload every series' vertex data. 

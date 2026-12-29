@@ -22,9 +22,11 @@
 * `#include "QAccelPlot/theme/ColorPalette.hpp"`
 * `#include <QColor>`
 * `#include <QFont>`
+* `#include <QList>`
 * `#include <QObject>`
 * `#include <QPointer>`
 * `#include <QtQml/qqmlregistration.h>`
+* `#include <optional>`
 
 
 

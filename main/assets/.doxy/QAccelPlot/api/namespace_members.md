@@ -52,6 +52,7 @@
 ## e
 
 * **edgePixel** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
+* **explicitTickStep** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 
 
 ## f
@@ -137,6 +138,11 @@
 * **nearlyEqualOrBothNaN** ([**QAccelPlot**](namespaceQAccelPlot.md))
 
 
+## o
+
+* **ownPrefixTickLabelStep** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
+
+
 ## p
 
 * **paintAxisLabel** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
@@ -144,6 +150,7 @@
 * **partialDataTextureUploads** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **placeGrowBaseline** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **plannedSlots** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
+* **powerOfTenExponent** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **prefixWithExponent** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **planRunSampling** ([**QAccelPlot::LineCurveGapFilter**](namespaceQAccelPlot_1_1LineCurveGapFilter.md))
 

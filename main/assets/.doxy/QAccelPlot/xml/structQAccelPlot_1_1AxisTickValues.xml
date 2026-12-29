@@ -11,7 +11,7 @@
         <name>majorValues</name>
         <qualifiedname>QAccelPlot::AxisTickValues::majorValues</qualifiedname>
         <briefdescription>
-<para>Data-space values of the visible major ticks. </para>
+<para>Data-space values of the visible major ticks, in ascending order. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -26,7 +26,7 @@
         <name>subtickValues</name>
         <qualifiedname>QAccelPlot::AxisTickValues::subtickValues</qualifiedname>
         <briefdescription>
-<para>Data-space values of the visible subticks. </para>
+<para>Data-space values of the visible subticks, in ascending order. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -42,7 +42,7 @@
         <qualifiedname>QAccelPlot::AxisTickValues::step</qualifiedname>
         <initializer>{0.0}</initializer>
         <briefdescription>
-<para>Major tick step on a linear scale; 0 on a logarithmic scale. </para>
+<para>Step of the round values; 0 with <computeroutput>logScale</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -58,13 +58,46 @@
         <qualifiedname>QAccelPlot::AxisTickValues::logScale</qualifiedname>
         <initializer>{false}</initializer>
         <briefdescription>
-<para>Whether the values were placed at powers of ten. </para>
+<para>Whether the major ticks are labeled as on a logarithmic scale; round values are then at powers of ten. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>False on a logarithmic scale whose viewport holds no power of ten: round values are then placed as on a linear scale, and explicit ticks and bound ticks are labeled as on one. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicks.hpp" line="47" column="10" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicks.hpp" bodystart="47" bodyend="47"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1AxisTickValues_1aefb30e80b024cf4faf77eead81e5745e" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool QAccelPlot::AxisTickValues::hasBoundTicks</definition>
+        <argsstring></argsstring>
+        <name>hasBoundTicks</name>
+        <qualifiedname>QAccelPlot::AxisTickValues::hasBoundTicks</qualifiedname>
+        <initializer>{false}</initializer>
+        <briefdescription>
+<para>Whether the first and last major ticks are bound ticks. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicks.hpp" line="43" column="10" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicks.hpp" bodystart="43" bodyend="43"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicks.hpp" line="48" column="10" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicks.hpp" bodystart="48" bodyend="48"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1AxisTickValues_1abbf3b2f2beab71c575aeaa977acd5aa0" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool QAccelPlot::AxisTickValues::hasExplicitTicks</definition>
+        <argsstring></argsstring>
+        <name>hasExplicitTicks</name>
+        <qualifiedname>QAccelPlot::AxisTickValues::hasExplicitTicks</qualifiedname>
+        <initializer>{false}</initializer>
+        <briefdescription>
+<para>Whether the major ticks other than bound ticks are explicit ticks. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicks.hpp" line="49" column="10" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicks.hpp" bodystart="49" bodyend="49"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -73,8 +106,10 @@
     <detaileddescription>
 <para>Built by <computeroutput><ref refid="classQAccelPlot_1_1AxisTickPainter_1aa8dd989ea1edb1442179ac87ac00bb5c" kindref="member">AxisTickPainter::computeTickValues()</ref></computeroutput>. <ref refid="classQAccelPlot_1_1Grid" kindref="compound">Grid</ref> lines and tick marks are both placed from it. </para>
     </detaileddescription>
-    <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicks.hpp" line="39" column="1" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicks.hpp" bodystart="39" bodyend="44"/>
+    <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicks.hpp" line="39" column="1" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicks.hpp" bodystart="39" bodyend="50"/>
     <listofallmembers>
+      <member refid="structQAccelPlot_1_1AxisTickValues_1aefb30e80b024cf4faf77eead81e5745e" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisTickValues</scope><name>hasBoundTicks</name></member>
+      <member refid="structQAccelPlot_1_1AxisTickValues_1abbf3b2f2beab71c575aeaa977acd5aa0" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisTickValues</scope><name>hasExplicitTicks</name></member>
       <member refid="structQAccelPlot_1_1AxisTickValues_1a336022e74ae8df9b4f092c3e4a4978ae" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisTickValues</scope><name>logScale</name></member>
       <member refid="structQAccelPlot_1_1AxisTickValues_1a8e5608e9d6dde06b8f23b02c592f05a1" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisTickValues</scope><name>majorValues</name></member>
       <member refid="structQAccelPlot_1_1AxisTickValues_1ab9e44d9ede62613b1ac2de94fb65981c" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisTickValues</scope><name>step</name></member>

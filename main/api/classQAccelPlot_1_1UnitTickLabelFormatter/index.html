@@ -2440,7 +2440,7 @@
 <p><em>JavaScript callback</em> <code>function(min, max, ticks)</code> <em>that returns the unit prefix symbol with</em><code>prefixMode</code> __<code>Custom</code> <em>. Default:</em><code>undefined</code> <em>.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">QJSValue</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">UnitTickLabelFormatter</span><span class="o">::</span><span class="n">customPrefix</span><span class="p">;</span>
 </code></pre></div></p>
-<p>Receives the visible range and an array of the visible major tick values, all in the base unit. Called on the GUI thread once per tick computation. A result outside <code>allowedPrefixes</code> snaps as with <code>fixedPrefix</code>. An exception, a result that is not a string, or an unknown symbol falls back to <code>LargestMagnitude</code> with a warning. </p>
+<p>Receives the visible range and an array of the visible major tick values, all in the base unit. The array is empty when <code>AxisTicker::tickValues</code> is set and none of its values is visible. Called on the GUI thread once per tick computation. A result outside <code>allowedPrefixes</code> snaps as with <code>fixedPrefix</code>. An exception, a result that is not a string, or an unknown symbol falls back to <code>LargestMagnitude</code> with a warning. </p>
 <hr>
 
 <h3 id="property-fixedprefix-12">property fixedPrefix<a class="headerlink" href="#property-fixedprefix-12" title="Permanent link">&para;</a></h3>

@@ -25,14 +25,17 @@ namespace QAccelPlot {
 struct TickSet {
     bool isBound(qsizetype index) const;
 
+    bool isExplicit(qsizetype index) const;
+
     bool isPowerOfTen(qsizetype index) const;
 
-    QList<qreal> values;    
+    QList<qreal> values;
     qreal viewportMin{0.0}; 
     qreal viewportMax{0.0}; 
-    qreal step{0.0};        
+    qreal step{0.0};
     bool logScale{false};
     QList<bool> bounds;
+    bool explicitValues{false};
 };
 
 struct TickSetFormat {

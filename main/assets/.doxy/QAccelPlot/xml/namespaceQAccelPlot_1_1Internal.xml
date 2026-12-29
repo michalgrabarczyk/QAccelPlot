@@ -953,7 +953,26 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/internal/NumericLabel.hpp" line="16" column="9" declfile="QAccelPlot/src/QAccelPlot/formatters/internal/NumericLabel.hpp" declline="16" declcolumn="9"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/internal/NumericLabel.hpp" line="18" column="9" declfile="QAccelPlot/src/QAccelPlot/formatters/internal/NumericLabel.hpp" declline="18" declcolumn="9"/>
+      </memberdef>
+      <memberdef kind="function" id="NumericLabel_8hpp_1a6c259d8058f004b8fb586f6056063668" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::optional&lt; int &gt;</type>
+        <definition>std::optional&lt; int &gt; QAccelPlot::Internal::powerOfTenExponent</definition>
+        <argsstring>(qreal value)</argsstring>
+        <name>powerOfTenExponent</name>
+        <qualifiedname>QAccelPlot::Internal::powerOfTenExponent</qualifiedname>
+        <param>
+          <type>qreal</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Returns the exponent of <emphasis>value</emphasis> when it is a power of ten, within floating-point rounding error. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/internal/NumericLabel.hpp" line="21" column="15" declfile="QAccelPlot/src/QAccelPlot/formatters/internal/NumericLabel.hpp" declline="21" declcolumn="15"/>
       </memberdef>
       <memberdef kind="function" id="NumericLabel_8hpp_1a4e6a15804867e134b078cf897dc33a26" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>QString</type>
@@ -973,7 +992,27 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/internal/NumericLabel.hpp" line="21" column="9" declfile="QAccelPlot/src/QAccelPlot/formatters/internal/NumericLabel.hpp" declline="21" declcolumn="9"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/internal/NumericLabel.hpp" line="26" column="9" declfile="QAccelPlot/src/QAccelPlot/formatters/internal/NumericLabel.hpp" declline="26" declcolumn="9"/>
+      </memberdef>
+      <memberdef kind="function" id="TickLabelStep_8hpp_1ac52a341806caba8f550bf72d515998f8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>qreal</type>
+        <definition>qreal QAccelPlot::Internal::explicitTickStep</definition>
+        <argsstring>(const TickSet &amp;tickSet)</argsstring>
+        <name>explicitTickStep</name>
+        <qualifiedname>QAccelPlot::Internal::explicitTickStep</qualifiedname>
+        <param>
+          <type>const <ref refid="structQAccelPlot_1_1TickSet" kindref="compound">TickSet</ref> &amp;</type>
+          <declname>tickSet</declname>
+        </param>
+        <briefdescription>
+<para>Returns the step shared by the explicit ticks of <emphasis>tickSet</emphasis> on a linear axis. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The largest power of ten of which each of them is a whole multiple, within rounding error, but no finer than a tenth of the step of a bound label. Ticks at zero alone give 1. Returns 0 without explicit ticks. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/internal/TickLabelStep.hpp" line="19" column="7" declfile="QAccelPlot/src/QAccelPlot/formatters/internal/TickLabelStep.hpp" declline="19" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="TickLabelStep_8hpp_1a295c1bbe97a8daecbcca1d98f3fc48a0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>qreal</type>
@@ -993,11 +1032,45 @@
 <para>Returns the step that the label of the tick at <emphasis>index</emphasis> in <emphasis>tickSet</emphasis> resolves to. </para>
         </briefdescription>
         <detaileddescription>
-<para>On a linear axis all labels share <computeroutput><ref refid="structQAccelPlot_1_1TickSet_1a2b9e8bc04d7f00f816fb13503c7edf23" kindref="member">TickSet::step</ref></computeroutput>, or, when the tick set has bound ticks, the finer of it and a thousandth of the visible span, rounded up to a power of ten. On a logarithmic axis a round-value tick resolves to its own value and a bound tick to a thousandth of its own value, rounded up to a power of ten. </para>
+<para>On a linear axis all labels share one step:<itemizedlist>
+<listitem><para>Without bound ticks, <computeroutput><ref refid="structQAccelPlot_1_1TickSet_1a2b9e8bc04d7f00f816fb13503c7edf23" kindref="member">TickSet::step</ref></computeroutput>.</para>
+</listitem><listitem><para>With bound ticks, the finer of <computeroutput><ref refid="structQAccelPlot_1_1TickSet_1a2b9e8bc04d7f00f816fb13503c7edf23" kindref="member">TickSet::step</ref></computeroutput> and a thousandth of the visible span, rounded up to a power of ten.</para>
+</listitem></itemizedlist>
+</para>
+<para>With <computeroutput><ref refid="structQAccelPlot_1_1TickSet_1ada26c63fb405c2604ff6ccf6ca16b638" kindref="member">TickSet::logScale</ref></computeroutput> each label has its own step:<itemizedlist>
+<listitem><para>A power of ten: its own value.</para>
+</listitem><listitem><para>Any other explicit tick: the last digit its value needs, at most the third.</para>
+</listitem><listitem><para>A bound tick: its third digit. </para>
+</listitem></itemizedlist>
+</para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/internal/TickLabelStep.hpp" line="20" column="7" declfile="QAccelPlot/src/QAccelPlot/formatters/internal/TickLabelStep.hpp" declline="20" declcolumn="7"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/internal/TickLabelStep.hpp" line="32" column="7" declfile="QAccelPlot/src/QAccelPlot/formatters/internal/TickLabelStep.hpp" declline="32" declcolumn="7"/>
+      </memberdef>
+      <memberdef kind="function" id="TickLabelStep_8hpp_1ac1d42677ab1c83b6cab1fa7f89fc1f8d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>qreal</type>
+        <definition>qreal QAccelPlot::Internal::ownPrefixTickLabelStep</definition>
+        <argsstring>(const TickSet &amp;tickSet, qsizetype index)</argsstring>
+        <name>ownPrefixTickLabelStep</name>
+        <qualifiedname>QAccelPlot::Internal::ownPrefixTickLabelStep</qualifiedname>
+        <param>
+          <type>const <ref refid="structQAccelPlot_1_1TickSet" kindref="compound">TickSet</ref> &amp;</type>
+          <declname>tickSet</declname>
+        </param>
+        <param>
+          <type>qsizetype</type>
+          <declname>index</declname>
+        </param>
+        <briefdescription>
+<para>Returns the step for the label of the tick at <emphasis>index</emphasis> in <emphasis>tickSet</emphasis> when it has a unit prefix of its own. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><computeroutput>tickLabelStep()</computeroutput>, or, for an explicit tick on a linear axis, the step of the last digit its value needs, at most the third, when that is finer. An explicit tick far smaller than the visible span is thus not rounded to zero. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/internal/TickLabelStep.hpp" line="38" column="7" declfile="QAccelPlot/src/QAccelPlot/formatters/internal/TickLabelStep.hpp" declline="38" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="UnitPrefix_8hpp_1a928e6c2b17d61cb2842a8db42adc3f86" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>const QList&lt; <ref refid="structQAccelPlot_1_1Internal_1_1UnitPrefix" kindref="compound">UnitPrefix</ref> &gt; &amp;</type>

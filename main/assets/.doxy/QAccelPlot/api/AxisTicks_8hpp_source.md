@@ -38,7 +38,9 @@ struct AxisTickValues {
     QList<qreal> majorValues;   
     QList<qreal> subtickValues; 
     qreal step{0.0};            
-    bool logScale{false};       
+    bool logScale{false};
+    bool hasBoundTicks{false};    
+    bool hasExplicitTicks{false}; 
 };
 
 } // namespace QAccelPlot

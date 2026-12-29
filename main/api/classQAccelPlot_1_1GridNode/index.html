@@ -1598,7 +1598,7 @@
 </tbody>
 </table>
 <h2 id="detailed-description">Detailed Description<a class="headerlink" href="#detailed-description" title="Permanent link">&para;</a></h2>
-<p>Draws grid lines at the tick values from <code>AxisTickPainter::computeTickValues()</code>, the same values the axis places its tick marks at, so both stay aligned under all zoom levels, including log scale.</p>
+<p>Draws grid lines at the tick values from <code>AxisTickPainter::computeTickValues()</code>, the same values the axis places its tick marks at, so both stay aligned under all zoom levels, including log scale. With <code>TickPlacement::Bounds</code> the sub-grid has lines where the axis draws no subtick marks.</p>
 <p>Keeps four child geometry nodes, sub-grid, main grid, vertical zero line, and horizontal zero line from bottom to top, for its whole lifetime and updates them in place. A hidden layer keeps its node with no vertices. Adding or removing nodes would make the Qt Quick renderer rebuild all batches and re-upload every series' vertex data. </p>
 <h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-gridnode">function GridNode<a class="headerlink" href="#function-gridnode" title="Permanent link">&para;</a></h3>

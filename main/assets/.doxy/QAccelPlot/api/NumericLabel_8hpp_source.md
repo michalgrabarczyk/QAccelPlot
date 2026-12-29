@@ -16,9 +16,13 @@
 
 #include <QString>
 
+#include <optional>
+
 namespace QAccelPlot::Internal {
 
 QString numericLabel(qreal value, qreal tickStep, int decimals = -1);
+
+std::optional<int> powerOfTenExponent(qreal value);
 
 QString logTickLabel(qreal value);
 

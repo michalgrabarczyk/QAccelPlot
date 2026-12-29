@@ -58,6 +58,7 @@ _Internal helper that computes and paints tick marks and labels for a single_ [_
 
 | Type | Name |
 | ---: | :--- |
+|  int | [**kMaximumExplicitSubtickCount**](#variable-kmaximumexplicitsubtickcount)   = `{[**kMaximumTickCount**](classQAccelPlot_1_1AxisTickPainter.md#variable-kmaximumtickcount) \* [**kMaximumSubtickCount**](classQAccelPlot_1_1AxisTickPainter.md#variable-kmaximumsubtickcount)}`<br>_Most explicit subticks drawn, the most the calculation can place; the lowest visible values are kept._  |
 |  int | [**kMaximumSubtickCount**](#variable-kmaximumsubtickcount)   = `{100}`<br>_Largest_ `AxisTicker::subtickCount` _used for linear ticks; larger values are capped._ |
 |  int | [**kMaximumTickCount**](#variable-kmaximumtickcount)   = `{500}`<br>_Largest_ `AxisTicker::tickCount` _used for linear ticks; larger values are capped._ |
 
@@ -142,6 +143,21 @@ using QAccelPlot::AxisTickPainter::MapToPosition =  std::function<qreal(qreal va
 
 
 
+### variable kMaximumExplicitSubtickCount {#variable-kmaximumexplicitsubtickcount}
+
+_Most explicit subticks drawn, the most the calculation can place; the lowest visible values are kept._ 
+```C++
+int QAccelPlot::AxisTickPainter::kMaximumExplicitSubtickCount;
+```
+
+
+
+
+<hr>
+
+
+
+
 ### variable kMaximumSubtickCount {#variable-kmaximumsubtickcount}
 
 _Largest_ `AxisTicker::subtickCount` _used for linear ticks; larger values are capped._
@@ -207,7 +223,19 @@ static AxisTickValues QAccelPlot::AxisTickPainter::computeTickValues (
 
 
 
-Uses log-scale placement, a major tick at each power of ten, when _logScale_ is set and both bounds are positive. A log range that holds no power of ten gets linear placement instead, so it still has labeled ticks. Does not format labels, so it is safe on the render thread. A linear step never goes below the formatter's `TickLabelFormatter::minimumTickStep()`, and the tick and subtick counts are capped at `kMaximumTickCount` and `kMaximumSubtickCount`. Empty when _ticker_ is null or has no major ticks, and for a collapsed or nonfinite viewport. 
+Does not format labels, so it is safe on the render thread.
+
+
+Uses log-scale placement, a major tick at each power of ten, when _logScale_ is set and both bounds are positive. A log range that holds no power of ten gets linear placement instead, so it still has labeled ticks. A linear step never goes below the formatter's `TickLabelFormatter::minimumTickStep()`, and the tick and subtick counts are capped at `kMaximumTickCount` and `kMaximumSubtickCount`.
+
+
+Applies the ticker's `TickPlacement:` bound ticks are major ticks, and with `TickPlacement::Bounds` the round values join the subticks unless `AxisTicker::subtickCount` is zero.
+
+
+`AxisTicker::tickValues` and `AxisTicker::subtickValues`, when set, replace the calculated values whatever the counts are: the finite ones inside the viewport, and above zero with _logScale_, without duplicates and capped at `kMaximumTickCount` and `kMaximumExplicitSubtickCount`. Round values that explicit ticks replace join the calculated subticks as with `TickPlacement::Bounds`, except where a major tick is.
+
+
+Empty when _ticker_ is null, and for a collapsed or nonfinite viewport. 
 
 
         
@@ -231,7 +259,10 @@ static AxisTicks QAccelPlot::AxisTickPainter::computeTicks (
 
 
 
-Places ticks as `computeTickValues()` does. Labels are produced by _ticker's_ formatter from the whole set of visible major ticks, together with the axis-wide unit text. The formatter may invoke a QML/JS callback, so this must be called on the formatter's thread. 
+Places ticks as `computeTickValues()` does, but with `TickPlacement::Bounds` has no calculated subticks.
+
+
+_ticker's_ formatter produces the labels from the whole set of visible major ticks, together with the axis-wide unit text. With explicit ticks it is called even when none is visible, so the unit text stays. The formatter may invoke a QML/JS callback, so this must be called on the formatter's thread. 
 
 
         

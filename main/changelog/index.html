@@ -1193,6 +1193,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#changed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1222,7 +1233,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#changed" class="md-nav__link">
+  <a href="#changed_1" class="md-nav__link">
     <span class="md-ellipsis">
       
         Changed
@@ -1272,7 +1283,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#changed_1" class="md-nav__link">
+  <a href="#changed_2" class="md-nav__link">
     <span class="md-ellipsis">
       
         Changed
@@ -1322,7 +1333,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#changed_2" class="md-nav__link">
+  <a href="#changed_3" class="md-nav__link">
     <span class="md-ellipsis">
       
         Changed
@@ -1383,7 +1394,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#changed_3" class="md-nav__link">
+  <a href="#changed_4" class="md-nav__link">
     <span class="md-ellipsis">
       
         Changed
@@ -1444,7 +1455,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#changed_4" class="md-nav__link">
+  <a href="#changed_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         Changed
@@ -1505,7 +1516,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#changed_5" class="md-nav__link">
+  <a href="#changed_6" class="md-nav__link">
     <span class="md-ellipsis">
       
         Changed
@@ -1938,6 +1949,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#changed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1967,7 +1989,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#changed" class="md-nav__link">
+  <a href="#changed_1" class="md-nav__link">
     <span class="md-ellipsis">
       
         Changed
@@ -2017,7 +2039,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#changed_1" class="md-nav__link">
+  <a href="#changed_2" class="md-nav__link">
     <span class="md-ellipsis">
       
         Changed
@@ -2067,7 +2089,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#changed_2" class="md-nav__link">
+  <a href="#changed_3" class="md-nav__link">
     <span class="md-ellipsis">
       
         Changed
@@ -2128,7 +2150,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#changed_3" class="md-nav__link">
+  <a href="#changed_4" class="md-nav__link">
     <span class="md-ellipsis">
       
         Changed
@@ -2189,7 +2211,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#changed_4" class="md-nav__link">
+  <a href="#changed_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         Changed
@@ -2250,7 +2272,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#changed_5" class="md-nav__link">
+  <a href="#changed_6" class="md-nav__link">
     <span class="md-ellipsis">
       
         Changed
@@ -2329,6 +2351,15 @@
 <ul>
 <li><code>Grid.horizontalZeroLine</code> and <code>Grid.verticalZeroLine</code> draw the lines at Y = 0
   and X = 0, each in its own color and width; both palettes define <code>zeroLine</code>.</li>
+<li><code>ticker.tickValues</code> and <code>ticker.subtickValues</code> place the ticks, tick labels,
+  and grid lines of an axis or color bar at the values you choose, for example
+  a grid that stays still while the axis rescales.</li>
+</ul>
+<h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Major grid lines are at the major ticks in every <code>ticker.tickPlacement</code>:
+  <code>Bounds</code> draws them only at the two viewport bounds, with the round values in
+  the subgrid, and <code>RoundValuesAndBounds</code> draws them at the bounds too.</li>
 </ul>
 <h2 id="070-2026-12-23">[0.7.0] — 2026-12-23<a class="headerlink" href="#070-2026-12-23" title="Permanent link">&para;</a></h2>
 <h3 id="added_1">Added<a class="headerlink" href="#added_1" title="Permanent link">&para;</a></h3>
@@ -2392,7 +2423,7 @@
 <li><code>barIndexAt()</code>, <code>rectangleIndexAt()</code>, and <code>PointCloud.pointIndexAt()</code> can be
   called from QML, like <code>candleIndexAt()</code> and <code>errorBarIndexAt()</code>.</li>
 </ul>
-<h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
+<h3 id="changed_1">Changed<a class="headerlink" href="#changed_1" title="Permanent link">&para;</a></h3>
 <ul>
 <li>A <code>ColorBar</code> is a fixed 64 pixels thick by default (<code>layoutSize</code>), whatever
   its label, fonts, and tick settings. A bar without a label is about 23 pixels
@@ -2555,7 +2586,7 @@
 <li><code>effects</code> on every series. An effect a series does not support logs a
   warning and is ignored.</li>
 </ul>
-<h3 id="changed_1">Changed<a class="headerlink" href="#changed_1" title="Permanent link">&para;</a></h3>
+<h3 id="changed_2">Changed<a class="headerlink" href="#changed_2" title="Permanent link">&para;</a></h3>
 <ul>
 <li>QAccelPlot is now licensed under MIT. Pull requests are welcome.</li>
 <li><code>transition</code> on <code>LineCurve</code>, <code>BarSeries</code>, <code>PointCloud</code>, and
@@ -2656,7 +2687,7 @@
   Examples can record deterministic frames with <code>--record</code>, and
   <code>scripts/frames-to-gif.py</code> turns them into a GIF.</li>
 </ul>
-<h3 id="changed_2">Changed<a class="headerlink" href="#changed_2" title="Permanent link">&para;</a></h3>
+<h3 id="changed_3">Changed<a class="headerlink" href="#changed_3" title="Permanent link">&para;</a></h3>
 <ul>
 <li>The C++ plot item class <code>QAccelPlot::QAccelPlot</code> is now
   <code>QAccelPlot::PlotView</code>, its QML name, in <code>&lt;QAccelPlot/PlotView.hpp&gt;</code>. QML is
@@ -2805,7 +2836,7 @@
   and a double-click or <code>rescaleToData()</code> resolves it from the data again.
   <code>hovered</code> reports the cursor over it.</li>
 </ul>
-<h3 id="changed_3">Changed<a class="headerlink" href="#changed_3" title="Permanent link">&para;</a></h3>
+<h3 id="changed_4">Changed<a class="headerlink" href="#changed_4" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>PlotSeries::setData()</code>, <code>setDataF()</code>, and <code>postData()</code> are no longer virtual:
   C++ subclasses pass their data point layout to the <code>PlotSeries</code> constructor.</li>
@@ -2958,7 +2989,7 @@
   normalization, and redraws when the colormap or range changes. Vertical and
   horizontal orientations; ticks are configured through <code>ticker</code>, as on <code>Axis</code>.</li>
 </ul>
-<h3 id="changed_4">Changed<a class="headerlink" href="#changed_4" title="Permanent link">&para;</a></h3>
+<h3 id="changed_5">Changed<a class="headerlink" href="#changed_5" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Public headers are now included with a <code>QAccelPlot/</code> prefix, for example
   <code>#include &lt;QAccelPlot/series/LineCurve.hpp&gt;</code>, both when QAccelPlot is
@@ -3053,7 +3084,7 @@
   samples on either side of a gap.</li>
 <li>A "Gaps" page in the styling and transitions example.</li>
 </ul>
-<h3 id="changed_5">Changed<a class="headerlink" href="#changed_5" title="Permanent link">&para;</a></h3>
+<h3 id="changed_6">Changed<a class="headerlink" href="#changed_6" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Values at or below zero on a logarithmic axis now render as gaps instead of
   being clamped to a steep drop toward the bottom of the plot.</li>

@@ -12,7 +12,7 @@
         <enumvalue id="classQAccelPlot_1_1UnitTickLabelFormatter_1abe9c681a33afb653b1003bcac22db95dab2623579c642a9b0f16d9e6961bb9163" prot="public">
           <name>LargestMagnitude</name>
           <briefdescription>
-<para>The allowed prefix with the largest power of ten at which the largest visible major tick is still at least 1, or the smallest allowed prefix when none qualifies, shared by all tick labels. </para>
+<para>The allowed prefix with the largest power of ten at which the largest visible major tick is still at least 1, or the smallest allowed prefix when none qualifies, shared by all tick labels. Without visible major ticks, the viewport bounds take their place. </para>
           </briefdescription>
           <detaileddescription>
           </detaileddescription>
@@ -39,7 +39,7 @@
 <para>The <computeroutput>LargestMagnitude</computeroutput> rule applied to each tick label and each <computeroutput><ref refid="classQAccelPlot_1_1TickLabelFormatter_1a6a25a95c04ad70d231dc405302988390" kindref="member">formatValue()</ref></computeroutput> readout on its own, such as &quot;500 mm, 1.0 m, 1.5 m&quot;. </para>
           </briefdescription>
           <detaileddescription>
-<para>The unit is always on the tick labels, whatever <computeroutput>unitPosition</computeroutput> says, and <computeroutput>label.unitText</computeroutput> is empty. Decimals follow the tick step in each label&apos;s own prefix. A zero tick takes the prefix of the tick step, as in &quot;0 mm, 2 mm, 4 mm&quot;, and a zero readout the prefix of its resolution. On a logarithmic axis each decade is a plain number in its own prefix: &quot;1 mm, 10 mm, 100 mm, 1 m&quot;. <computeroutput>allowedPrefixes</computeroutput> applies to each label, and <computeroutput>customPrefix</computeroutput> is not called. </para>
+<para>The unit is always on the tick labels, whatever <computeroutput>unitPosition</computeroutput> says, and <computeroutput>label.unitText</computeroutput> is empty. Decimals follow the tick step in each label&apos;s own prefix. An explicit tick that this step would round shows up to three significant digits of its own value, as in &quot;4.5 V, 500 kV&quot;. A zero tick takes the prefix of the tick step, as in &quot;0 mm, 2 mm, 4 mm&quot;, and a zero readout the prefix of its resolution. On a logarithmic axis each decade is a plain number in its own prefix: &quot;1 mm, 10 mm, 100 mm, 1 m&quot;. <computeroutput>allowedPrefixes</computeroutput> applies to each label, and <computeroutput>customPrefix</computeroutput> is not called. </para>
           </detaileddescription>
         </enumvalue>
         <briefdescription>
@@ -49,7 +49,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="78" column="5" bodyfile="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" bodystart="78" bodyend="95"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="78" column="5" bodyfile="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" bodystart="78" bodyend="97"/>
       </memberdef>
       <memberdef kind="enum" id="classQAccelPlot_1_1UnitTickLabelFormatter_1a96279ff3e31d8cee1d423bb4830b24ba" prot="public" static="no" strong="no">
         <type></type>
@@ -78,7 +78,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="99" column="5" bodyfile="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" bodystart="99" bodyend="106"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="101" column="5" bodyfile="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" bodystart="101" bodyend="108"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="property">
@@ -146,7 +146,7 @@
 <para>JavaScript callback <computeroutput>function(min, max, ticks)</computeroutput> that returns the unit prefix symbol with <computeroutput>prefixMode</computeroutput> <computeroutput>Custom</computeroutput>. Default: <computeroutput>undefined</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
-<para>Receives the visible range and an array of the visible major tick values, all in the base unit. Called on the GUI thread once per tick computation. A result outside <computeroutput>allowedPrefixes</computeroutput> snaps as with <computeroutput>fixedPrefix</computeroutput>. An exception, a result that is not a string, or an unknown symbol falls back to <computeroutput>LargestMagnitude</computeroutput> with a warning. </para>
+<para>Receives the visible range and an array of the visible major tick values, all in the base unit. The array is empty when <computeroutput><ref refid="classQAccelPlot_1_1AxisTicker_1a284b7c075c6ba6657b87e348e4f8ba88" kindref="member">AxisTicker::tickValues</ref></computeroutput> is set and none of its values is visible. Called on the GUI thread once per tick computation. A result outside <computeroutput>allowedPrefixes</computeroutput> snaps as with <computeroutput>fixedPrefix</computeroutput>. An exception, a result that is not a string, or an unknown symbol falls back to <computeroutput>LargestMagnitude</computeroutput> with a warning. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
@@ -203,7 +203,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="181" column="13" bodyfile="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" bodystart="181" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="183" column="13" bodyfile="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" bodystart="183" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1UnitTickLabelFormatter_1aec3a814fa0764e1c806f849482659769" prot="private" static="no" mutable="no">
         <type><ref refid="classQAccelPlot_1_1UnitTickLabelFormatter_1abe9c681a33afb653b1003bcac22db95d" kindref="member">PrefixMode</ref></type>
@@ -218,7 +218,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="182" column="16" bodyfile="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" bodystart="182" bodyend="182"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="184" column="16" bodyfile="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" bodystart="184" bodyend="184"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1UnitTickLabelFormatter_1a3aec3fdf2b2b5bc62cc031a0df5951ea" prot="private" static="no" mutable="no">
         <type><ref refid="structQAccelPlot_1_1Internal_1_1UnitPrefix" kindref="compound">Internal::UnitPrefix</ref></type>
@@ -232,7 +232,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="183" column="26" bodyfile="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" bodystart="183" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="185" column="26" bodyfile="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" bodystart="185" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1UnitTickLabelFormatter_1a056c18345d100de607902561d17be528" prot="private" static="no" mutable="no">
         <type>QJSValue</type>
@@ -246,7 +246,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="184" column="14" bodyfile="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" bodystart="184" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="186" column="14" bodyfile="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" bodystart="186" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1UnitTickLabelFormatter_1aafb94f55b74944168fe6dcbce3575a1e" prot="private" static="no" mutable="no">
         <type>QList&lt; <ref refid="structQAccelPlot_1_1Internal_1_1UnitPrefix" kindref="compound">Internal::UnitPrefix</ref> &gt;</type>
@@ -260,7 +260,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="185" column="11" bodyfile="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" bodystart="185" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="187" column="11" bodyfile="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" bodystart="187" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1UnitTickLabelFormatter_1aafb2ea8cdacb3a63e5839265476f83e4" prot="private" static="no" mutable="no">
         <type><ref refid="classQAccelPlot_1_1UnitTickLabelFormatter_1a96279ff3e31d8cee1d423bb4830b24ba" kindref="member">UnitPosition</ref></type>
@@ -275,7 +275,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="186" column="18" bodyfile="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" bodystart="186" bodyend="186"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="188" column="18" bodyfile="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" bodystart="188" bodyend="188"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -297,7 +297,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="110" column="14"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="112" column="14"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1UnitTickLabelFormatter_1a48ddfe27ef15285d121b2a4cc670ee3d" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>QString</type>
@@ -312,7 +312,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="113" column="13"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="115" column="13"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1UnitTickLabelFormatter_1a94414212aa7c9e15d28503625d9a7d21" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -331,7 +331,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="115" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="117" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1UnitTickLabelFormatter_1ac3a21d9681bb548333738b8034557cc4" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classQAccelPlot_1_1UnitTickLabelFormatter_1abe9c681a33afb653b1003bcac22db95d" kindref="member">PrefixMode</ref></type>
@@ -346,7 +346,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="118" column="16"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="120" column="16"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1UnitTickLabelFormatter_1a25548b32a6fd7ece0cddfcb89525dcc0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -365,7 +365,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="120" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="122" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1UnitTickLabelFormatter_1ac4157f4b0607bd981ca81c5c16e435bb" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>QString</type>
@@ -380,7 +380,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="123" column="13"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="125" column="13"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1UnitTickLabelFormatter_1a414f00ea967c3eafbedc87b89e9a19da" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -399,7 +399,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="126" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="128" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1UnitTickLabelFormatter_1af384753e4abeb4ab352d8462e18a6781" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>QJSValue</type>
@@ -414,7 +414,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="129" column="14"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="131" column="14"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1UnitTickLabelFormatter_1a4ea334ffbf0fd0d70a5113298587bce8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -433,7 +433,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="131" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="133" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1UnitTickLabelFormatter_1af5a56e5332881b3841c8edb6a5a7e481" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>QStringList</type>
@@ -448,7 +448,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="134" column="17"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="136" column="17"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1UnitTickLabelFormatter_1a708991c58d806921826da86d9bf0cc93" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -467,7 +467,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="136" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="138" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1UnitTickLabelFormatter_1a812a3e911cb06ec5125b79ac2e8a6793" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -482,7 +482,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="138" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="140" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1UnitTickLabelFormatter_1ab7b94db5eb87493eed948109475f9650" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classQAccelPlot_1_1UnitTickLabelFormatter_1a96279ff3e31d8cee1d423bb4830b24ba" kindref="member">UnitPosition</ref></type>
@@ -497,7 +497,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="141" column="18"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="143" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1UnitTickLabelFormatter_1acffe788604335cbbcedd20748b1b2ae2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -516,7 +516,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="143" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="145" column="10"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="signal">
@@ -533,7 +533,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="147" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="149" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1UnitTickLabelFormatter_1a186420ce1271a760166a0b22de652bdf" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -548,7 +548,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="149" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="151" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1UnitTickLabelFormatter_1ab0dc0bdec2a67082600239da45ee59ae" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -563,7 +563,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="151" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="153" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1UnitTickLabelFormatter_1ade2719216c1e47238ca55439101e16cf" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -578,7 +578,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="153" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="155" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1UnitTickLabelFormatter_1acd06b722fa112211a094b103503cdbd2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -593,7 +593,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="155" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="157" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1UnitTickLabelFormatter_1aa4e95ab82a6b381b13528d560a2da0f1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -608,7 +608,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="157" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="159" column="10"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="protected-func">
@@ -634,7 +634,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="161" column="13"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="163" column="13"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1UnitTickLabelFormatter_1a544de9777e6846ff83178f7fbaa5f8f6" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>QString</type>
@@ -654,7 +654,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="163" column="13"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="165" column="13"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1UnitTickLabelFormatter_1a43a939cf1a3036464a1dcb5a6efe1fda" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>QString</type>
@@ -678,7 +678,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="166" column="13"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="168" column="13"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1UnitTickLabelFormatter_1aa1ac7facd588a45d106094a9da4a829a" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type><ref refid="structQAccelPlot_1_1TickSetLabels" kindref="compound">TickSetLabels</ref></type>
@@ -698,7 +698,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="169" column="19"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="171" column="19"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1UnitTickLabelFormatter_1a2d18b88f1fc7ca6a1edb0ff7258fb780" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>QString</type>
@@ -726,7 +726,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="172" column="13"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="174" column="13"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -746,7 +746,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="175" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="177" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1UnitTickLabelFormatter_1a170ec417802eb1aa88cf4d74b4344f7a" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="structQAccelPlot_1_1Internal_1_1UnitPrefix" kindref="compound">Internal::UnitPrefix</ref></type>
@@ -764,7 +764,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="176" column="26"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="178" column="26"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1UnitTickLabelFormatter_1a366535d49e5469f43efd7e3b4ee31b58" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="structQAccelPlot_1_1Internal_1_1UnitPrefix" kindref="compound">Internal::UnitPrefix</ref></type>
@@ -786,7 +786,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="177" column="26"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="179" column="26"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1UnitTickLabelFormatter_1a25409e6ce02c4be0614c18ad57b53258" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="structQAccelPlot_1_1TickSetLabels" kindref="compound">TickSetLabels</ref></type>
@@ -804,7 +804,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="178" column="19"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="180" column="19"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1UnitTickLabelFormatter_1aab91dc51808c4e83c422be5c276daa7e" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::optional&lt; <ref refid="structQAccelPlot_1_1Internal_1_1UnitPrefix" kindref="compound">Internal::UnitPrefix</ref> &gt;</type>
@@ -822,7 +822,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="179" column="19"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="181" column="19"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -870,7 +870,7 @@
         <label>QObject</label>
       </node>
     </collaborationgraph>
-    <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="38" column="1" bodyfile="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" bodystart="38" bodyend="187"/>
+    <location file="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" line="38" column="1" bodyfile="QAccelPlot/src/QAccelPlot/formatters/UnitTickLabelFormatter.hpp" bodystart="38" bodyend="189"/>
     <listofallmembers>
       <member refid="classQAccelPlot_1_1UnitTickLabelFormatter_1a2dc2340cfd73d39811baf4c3ed059a46" prot="public" virt="non-virtual"><scope>QAccelPlot::UnitTickLabelFormatter</scope><name>allowedPrefixes</name></member>
       <member refid="classQAccelPlot_1_1UnitTickLabelFormatter_1af5a56e5332881b3841c8edb6a5a7e481" prot="public" virt="non-virtual"><scope>QAccelPlot::UnitTickLabelFormatter</scope><name>allowedPrefixes</name></member>

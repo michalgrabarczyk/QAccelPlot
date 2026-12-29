@@ -312,6 +312,8 @@
     <member refid="classQAccelPlot_1_1AxisTicker_1a3d260ba48c6dc2df77270138e74129eb" kind="property"><name>tickCount</name></member>
     <member refid="classQAccelPlot_1_1AxisTicker_1aa2d156b6495282908aacd12f65ae1b01" kind="property"><name>subtickCount</name></member>
     <member refid="classQAccelPlot_1_1AxisTicker_1ac56d4fa0651b9c91be0267409746c3d7" kind="property"><name>tickPlacement</name></member>
+    <member refid="classQAccelPlot_1_1AxisTicker_1a284b7c075c6ba6657b87e348e4f8ba88" kind="property"><name>tickValues</name></member>
+    <member refid="classQAccelPlot_1_1AxisTicker_1a8ac05b7ac269b9763c773f6d58b21bdf" kind="property"><name>subtickValues</name></member>
     <member refid="classQAccelPlot_1_1AxisTicker_1af3e75927f1a912cfdcd634ba932e7869" kind="property"><name>tickLength</name></member>
     <member refid="classQAccelPlot_1_1AxisTicker_1a94b0747bfdf0f525fd460f6c575dfeb5" kind="property"><name>subtickLength</name></member>
     <member refid="classQAccelPlot_1_1AxisTicker_1abba681a93a9ec75529f2c41408e54bbc" kind="property"><name>tickLengthIn</name></member>
@@ -330,6 +332,8 @@
     <member refid="classQAccelPlot_1_1AxisTicker_1add667820768eff824762f4e5458e07f6" kind="variable"><name>tickCount_</name></member>
     <member refid="classQAccelPlot_1_1AxisTicker_1a447eefef39e513c48db4181dd4ebed31" kind="variable"><name>subtickCount_</name></member>
     <member refid="classQAccelPlot_1_1AxisTicker_1a2021d18f694d85c9e945e206326f0b98" kind="variable"><name>tickPlacement_</name></member>
+    <member refid="classQAccelPlot_1_1AxisTicker_1a4bf4408b70b496a94901689b01a91627" kind="variable"><name>tickValues_</name></member>
+    <member refid="classQAccelPlot_1_1AxisTicker_1ae5efce796095b54f36a2497fcb62558d" kind="variable"><name>subtickValues_</name></member>
     <member refid="classQAccelPlot_1_1AxisTicker_1ab5bba2058e96a4c769947f7f9dc59a86" kind="variable"><name>tickLengthIn_</name></member>
     <member refid="classQAccelPlot_1_1AxisTicker_1a560ba16d58f90fb7618c4f9d0fd7ea65" kind="variable"><name>tickLengthOut_</name></member>
     <member refid="classQAccelPlot_1_1AxisTicker_1a75fdb43819aec72f72a08d286ad0d895" kind="variable"><name>subtickLengthIn_</name></member>
@@ -355,6 +359,14 @@
     <member refid="classQAccelPlot_1_1AxisTicker_1ac196fe03046e3d1b7ba8dd296ea7c9da" kind="function"><name>setSubtickCount</name></member>
     <member refid="classQAccelPlot_1_1AxisTicker_1a57ff52bf3f028e5fb77802b7fdb96ff0" kind="function"><name>tickPlacement</name></member>
     <member refid="classQAccelPlot_1_1AxisTicker_1aab491362b82db73b6517f1841d7e9c06" kind="function"><name>setTickPlacement</name></member>
+    <member refid="classQAccelPlot_1_1AxisTicker_1a3c5873efb6057f310e0735c7db898c1a" kind="function"><name>tickValues</name></member>
+    <member refid="classQAccelPlot_1_1AxisTicker_1a0e0c0073948e4122f822cfb39c3493c1" kind="function"><name>hasTickValues</name></member>
+    <member refid="classQAccelPlot_1_1AxisTicker_1a8484a2e54f2272508e5117a8dcf48193" kind="function"><name>setTickValues</name></member>
+    <member refid="classQAccelPlot_1_1AxisTicker_1a88f5fb1fa158772c335913c68a3994fa" kind="function"><name>resetTickValues</name></member>
+    <member refid="classQAccelPlot_1_1AxisTicker_1ab994e7a1f0cf1f57ee6e70cea2d1ef7c" kind="function"><name>subtickValues</name></member>
+    <member refid="classQAccelPlot_1_1AxisTicker_1a5c84ddcb9e66d782c5d9fb128752cec3" kind="function"><name>hasSubtickValues</name></member>
+    <member refid="classQAccelPlot_1_1AxisTicker_1a83aa290a53daa9915f40370cd6411e57" kind="function"><name>setSubtickValues</name></member>
+    <member refid="classQAccelPlot_1_1AxisTicker_1a80ead5c568535c0e73bfbe6830da84f9" kind="function"><name>resetSubtickValues</name></member>
     <member refid="classQAccelPlot_1_1AxisTicker_1a54a830b08e40f2b91728dd58c91e0e27" kind="function"><name>tickLength</name></member>
     <member refid="classQAccelPlot_1_1AxisTicker_1ac91251f29f6ebc8eb35f586294a99b60" kind="function"><name>setTickLength</name></member>
     <member refid="classQAccelPlot_1_1AxisTicker_1acae4876e145bc2bc830bbe88bc39128c" kind="function"><name>subtickLength</name></member>
@@ -387,6 +399,8 @@
     <member refid="classQAccelPlot_1_1AxisTicker_1ac97ee7144a72bc33259ea931e3ca5482" kind="signal"><name>tickCountChanged</name></member>
     <member refid="classQAccelPlot_1_1AxisTicker_1a26563476cb6b790954f1ce85ec9ad9e6" kind="signal"><name>subtickCountChanged</name></member>
     <member refid="classQAccelPlot_1_1AxisTicker_1a572ab948b7bb02c8e7ec8b985cff36cf" kind="signal"><name>tickPlacementChanged</name></member>
+    <member refid="classQAccelPlot_1_1AxisTicker_1ad0fd2d79295ea17d554ef2d2750f43f3" kind="signal"><name>tickValuesChanged</name></member>
+    <member refid="classQAccelPlot_1_1AxisTicker_1ab0a2abff87985945215f91268ac63a4d" kind="signal"><name>subtickValuesChanged</name></member>
     <member refid="classQAccelPlot_1_1AxisTicker_1a413f46a2f30c9928972cb4e6e5cc33af" kind="signal"><name>tickLengthChanged</name></member>
     <member refid="classQAccelPlot_1_1AxisTicker_1a275e4bbd96af21461ce5dc12bbd58715" kind="signal"><name>subtickLengthChanged</name></member>
     <member refid="classQAccelPlot_1_1AxisTicker_1a84b50408664a0fddcef358ba35fb49b7" kind="signal"><name>tickLengthInChanged</name></member>
@@ -406,12 +420,14 @@
     <member refid="classQAccelPlot_1_1AxisTickPainter_1a59cd16c0e4339baa05c739211b3b0e02" kind="typedef"><name>MapToPosition</name></member>
     <member refid="classQAccelPlot_1_1AxisTickPainter_1a51e2992527694413c9a8fa20e8e89d3e" kind="variable"><name>kMaximumTickCount</name></member>
     <member refid="classQAccelPlot_1_1AxisTickPainter_1a74634d7c9d4fdc31acdeb104c39e23a6" kind="variable"><name>kMaximumSubtickCount</name></member>
+    <member refid="classQAccelPlot_1_1AxisTickPainter_1a9b4394c60020c390d919be7452bb7200" kind="variable"><name>kMaximumExplicitSubtickCount</name></member>
     <member refid="classQAccelPlot_1_1AxisTickPainter_1ab562bfd5e90de190ede26dee32247ae7" kind="function"><name>computeTicks</name></member>
     <member refid="classQAccelPlot_1_1AxisTickPainter_1aa8dd989ea1edb1442179ac87ac00bb5c" kind="function"><name>computeTickValues</name></member>
     <member refid="classQAccelPlot_1_1AxisTickPainter_1ac1c0a474b369ec774d8e969ce16b91a0" kind="function"><name>paintTicks</name></member>
     <member refid="classQAccelPlot_1_1AxisTickPainter_1abcb7eeba5fcb783759bbe4c62413bf40" kind="function"><name>computeNiceStep</name></member>
     <member refid="classQAccelPlot_1_1AxisTickPainter_1a51a073feeab54964b7384724777edfd4" kind="function"><name>tickLabelSize</name></member>
     <member refid="classQAccelPlot_1_1AxisTickPainter_1a751fe3b2e15d07d65aee1d53cbe7e8f7" kind="function"><name>rotatedTickLabelSize</name></member>
+    <member refid="classQAccelPlot_1_1AxisTickPainter_1a187d70a2dc4e8d4a60fc4f3e19e69141" kind="function"><name>computeRoundTickValues</name></member>
     <member refid="classQAccelPlot_1_1AxisTickPainter_1a71cd5d66792fa3430cbd9c6d472ebefa" kind="function"><name>computeLogScaleTickValues</name></member>
     <member refid="classQAccelPlot_1_1AxisTickPainter_1af09d6c027ac09a53e80ca2321255b42f" kind="function"><name>computeLinearTickValues</name></member>
     <member refid="classQAccelPlot_1_1AxisTickPainter_1ade3e9c24469e1dd881ac69fc0b94e0c8" kind="function"><name>paintTick</name></member>
@@ -430,6 +446,8 @@
     <member refid="structQAccelPlot_1_1AxisTickValues_1ab350b4d1488eef9cc59ac1d220d5e5ad" kind="variable"><name>subtickValues</name></member>
     <member refid="structQAccelPlot_1_1AxisTickValues_1ab9e44d9ede62613b1ac2de94fb65981c" kind="variable"><name>step</name></member>
     <member refid="structQAccelPlot_1_1AxisTickValues_1a336022e74ae8df9b4f092c3e4a4978ae" kind="variable"><name>logScale</name></member>
+    <member refid="structQAccelPlot_1_1AxisTickValues_1aefb30e80b024cf4faf77eead81e5745e" kind="variable"><name>hasBoundTicks</name></member>
+    <member refid="structQAccelPlot_1_1AxisTickValues_1abbf3b2f2beab71c575aeaa977acd5aa0" kind="variable"><name>hasExplicitTicks</name></member>
   </compound>
   <compound refid="classQAccelPlot_1_1BandEdgeMaterial" kind="class"><name>QAccelPlot::BandEdgeMaterial</name>
     <member refid="classQAccelPlot_1_1BandEdgeMaterial_1a132219890ce800578cec91df33a814f7" kind="enum"><name>Edge</name></member>
@@ -4716,7 +4734,9 @@
     <member refid="structQAccelPlot_1_1TickSet_1a2b9e8bc04d7f00f816fb13503c7edf23" kind="variable"><name>step</name></member>
     <member refid="structQAccelPlot_1_1TickSet_1ada26c63fb405c2604ff6ccf6ca16b638" kind="variable"><name>logScale</name></member>
     <member refid="structQAccelPlot_1_1TickSet_1af043c2afbd23745aa4c368ffefee3272" kind="variable"><name>bounds</name></member>
+    <member refid="structQAccelPlot_1_1TickSet_1ac8d3585f6485a16f3a8c0af11ce018b4" kind="variable"><name>explicitValues</name></member>
     <member refid="structQAccelPlot_1_1TickSet_1ac1cfbc816f5defc1ba1dcdef62612a0c" kind="function"><name>isBound</name></member>
+    <member refid="structQAccelPlot_1_1TickSet_1a36448c945ec854b96b81101bccb89222" kind="function"><name>isExplicit</name></member>
     <member refid="structQAccelPlot_1_1TickSet_1ab429e3d9a4d38e05b17e3a1912cbc332" kind="function"><name>isPowerOfTen</name></member>
   </compound>
   <compound refid="structQAccelPlot_1_1TickSetFormat" kind="struct"><name>QAccelPlot::TickSetFormat</name>
@@ -5021,8 +5041,11 @@
     <member refid="ImageFile_8hpp_1a35e7866f6024957da987ec41cc0f2927" kind="function"><name>setImageResolution</name></member>
     <member refid="ImageFile_8hpp_1a77d2509d9cb06cd5384518b034e8f436" kind="function"><name>writeImageFile</name></member>
     <member refid="NumericLabel_8hpp_1a2ad4b1631c8b609b307e45fc0c9130b4" kind="function"><name>numericLabel</name></member>
+    <member refid="NumericLabel_8hpp_1a6c259d8058f004b8fb586f6056063668" kind="function"><name>powerOfTenExponent</name></member>
     <member refid="NumericLabel_8hpp_1a4e6a15804867e134b078cf897dc33a26" kind="function"><name>logTickLabel</name></member>
+    <member refid="TickLabelStep_8hpp_1ac52a341806caba8f550bf72d515998f8" kind="function"><name>explicitTickStep</name></member>
     <member refid="TickLabelStep_8hpp_1a295c1bbe97a8daecbcca1d98f3fc48a0" kind="function"><name>tickLabelStep</name></member>
+    <member refid="TickLabelStep_8hpp_1ac1d42677ab1c83b6cab1fa7f89fc1f8d" kind="function"><name>ownPrefixTickLabelStep</name></member>
     <member refid="UnitPrefix_8hpp_1a928e6c2b17d61cb2842a8db42adc3f86" kind="function"><name>siUnitPrefixes</name></member>
     <member refid="UnitPrefix_8hpp_1af91ac1b1d82d1eda5cf2a8b62082d9a8" kind="function"><name>defaultUnitPrefixes</name></member>
     <member refid="UnitPrefix_8hpp_1adac4c59c9b313b5f7dbb617751c4cd34" kind="function"><name>unitPrefixFromSymbol</name></member>

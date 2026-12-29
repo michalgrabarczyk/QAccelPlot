@@ -250,6 +250,7 @@
 * **excluded\_** ([**QAccelPlot::PlotInspector**](classQAccelPlot_1_1PlotInspector.md))
 * **exporting\_** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
 * **extraAxes\_** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
+* **explicitValues** ([**QAccelPlot::TickSet**](structQAccelPlot_1_1TickSet.md))
 * **endInset** ([**QAccelPlot::ColorBar::Layout**](structQAccelPlot_1_1ColorBar_1_1Layout.md))
 * **end** ([**QAccelPlot::ErrorBarSeries::DataBar**](structQAccelPlot_1_1ErrorBarSeries_1_1DataBar.md), [**QAccelPlot::HeatmapSeries::UploadedStrips**](structQAccelPlot_1_1HeatmapSeries_1_1UploadedStrips.md))
 * **endCapped** ([**QAccelPlot::ErrorBarSeries::DataBar**](structQAccelPlot_1_1ErrorBarSeries_1_1DataBar.md))
@@ -327,6 +328,8 @@
 * **hovered\_** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md), [**QAccelPlot::ColorBar**](classQAccelPlot_1_1ColorBar.md), [**QAccelPlot::PlotSeries**](classQAccelPlot_1_1PlotSeries.md))
 * **hoverColor** ([**QAccelPlot::AxisTickPainter::Params**](structQAccelPlot_1_1AxisTickPainter_1_1Params.md), [**QAccelPlot::CandlestickMaterial**](classQAccelPlot_1_1CandlestickMaterial.md), [**QAccelPlot::ErrorBarMaterial**](classQAccelPlot_1_1ErrorBarMaterial.md), [**QAccelPlot::Internal::RectUbo**](structQAccelPlot_1_1Internal_1_1RectUbo.md), [**QAccelPlot::PointCloudMaterial**](classQAccelPlot_1_1PointCloudMaterial.md), [**QAccelPlot::RectMaterial**](classQAccelPlot_1_1RectMaterial.md))
 * **hovered** ([**QAccelPlot::AxisTickPainter::Params**](structQAccelPlot_1_1AxisTickPainter_1_1Params.md))
+* **hasBoundTicks** ([**QAccelPlot::AxisTickValues**](structQAccelPlot_1_1AxisTickValues.md))
+* **hasExplicitTicks** ([**QAccelPlot::AxisTickValues**](structQAccelPlot_1_1AxisTickValues.md))
 * **hoverPosition\_** ([**QAccelPlot::BandSeries**](classQAccelPlot_1_1BandSeries.md))
 * **horizontal** ([**QAccelPlot::BarMaterial**](classQAccelPlot_1_1BarMaterial.md), [**QAccelPlot::ErrorBarMaterial**](classQAccelPlot_1_1ErrorBarMaterial.md))
 * **hitRects\_** ([**QAccelPlot::BarSeries**](classQAccelPlot_1_1BarSeries.md))
@@ -392,6 +395,7 @@
 
 ## k
 
+* **kMaximumExplicitSubtickCount** ([**QAccelPlot::AxisTickPainter**](classQAccelPlot_1_1AxisTickPainter.md))
 * **kMaximumSubtickCount** ([**QAccelPlot::AxisTickPainter**](classQAccelPlot_1_1AxisTickPainter.md))
 * **kMaximumTickCount** ([**QAccelPlot::AxisTickPainter**](classQAccelPlot_1_1AxisTickPainter.md))
 * **kVerticesPerCandle** ([**QAccelPlot::CandlestickMaterial**](classQAccelPlot_1_1CandlestickMaterial.md))
@@ -674,6 +678,7 @@
 * **subtickCount\_** ([**QAccelPlot::AxisTicker**](classQAccelPlot_1_1AxisTicker.md))
 * **subtickLengthIn\_** ([**QAccelPlot::AxisTicker**](classQAccelPlot_1_1AxisTicker.md))
 * **subtickLengthOut\_** ([**QAccelPlot::AxisTicker**](classQAccelPlot_1_1AxisTicker.md))
+* **subtickValues\_** ([**QAccelPlot::AxisTicker**](classQAccelPlot_1_1AxisTicker.md))
 * **subtickWidth\_** ([**QAccelPlot::AxisTicker**](classQAccelPlot_1_1AxisTicker.md))
 * **spatialGridValid\_** ([**QAccelPlot::BarSeries**](classQAccelPlot_1_1BarSeries.md), [**QAccelPlot::RectangleSeries**](classQAccelPlot_1_1RectangleSeries.md))
 * **spatialGrid\_** ([**QAccelPlot::BarSeries**](classQAccelPlot_1_1BarSeries.md), [**QAccelPlot::RectangleSeries**](classQAccelPlot_1_1RectangleSeries.md))
@@ -775,6 +780,7 @@
 * **tickLengthIn\_** ([**QAccelPlot::AxisTicker**](classQAccelPlot_1_1AxisTicker.md))
 * **tickLengthOut\_** ([**QAccelPlot::AxisTicker**](classQAccelPlot_1_1AxisTicker.md))
 * **tickPlacement\_** ([**QAccelPlot::AxisTicker**](classQAccelPlot_1_1AxisTicker.md))
+* **tickValues\_** ([**QAccelPlot::AxisTicker**](classQAccelPlot_1_1AxisTicker.md))
 * **tickWidth\_** ([**QAccelPlot::AxisTicker**](classQAccelPlot_1_1AxisTicker.md))
 * **transitionCategories\_** ([**QAccelPlot::BarSeries**](classQAccelPlot_1_1BarSeries.md))
 * **transitionUncategorized\_** ([**QAccelPlot::BarSeries**](classQAccelPlot_1_1BarSeries.md))

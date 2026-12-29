@@ -191,6 +191,7 @@
 |  qreal | [**distanceToBox**](#function-distancetobox) (qreal x, qreal y, const std::pair&lt; qreal, qreal &gt; & xs, const std::pair&lt; qreal, qreal &gt; & ys) <br>_Returns the pixel distance from (_ _x_ _,__y_ _) to the box spanning__xs_ _and__ys_ _; 0 inside._ |
 |  double | [**distanceToInterval**](#function-distancetointerval) (double position, double a, double b) noexcept<br>_Returns the signed distance from_ _position_ _to the closed interval between__a_ _and__b_ _._ |
 |  qreal | [**edgePixel**](#function-edgepixel) (double value, const [**Axis**](classQAccelPlot_1_1Axis.md) & axis, qreal length) <br>_Maps rectangle edge_ _value_ _on__axis_ _to item pixels along an item side__length_ _pixels long._ |
+|  qreal | [**explicitTickStep**](#function-explicittickstep) (const [**TickSet**](structQAccelPlot_1_1TickSet.md) & tickSet) <br>_Returns the step shared by the explicit ticks of_ _tickSet_ _on a linear axis._ |
 |  [**GlowUniforms**](structQAccelPlot_1_1Internal_1_1GlowUniforms.md) | [**glowUniforms**](#function-glowuniforms) (const [**GlowStyle**](structQAccelPlot_1_1Internal_1_1GlowStyle.md) & style) <br>_Returns the uniforms that draw_ _style_ _._ |
 |  [**GrabSize**](structQAccelPlot_1_1Internal_1_1GrabSize.md) | [**grabSizeFor**](#function-grabsizefor) (const QSize & pixels, qreal devicePixelRatio) <br>_Returns the grab whose image is closest to_ _pixels_ _in a window at__devicePixelRatio_ _._ |
 |  double | [**growBaseline**](#function-growbaseline) (double baseline, const [**Axis**](classQAccelPlot_1_1Axis.md) \* valueAxis) <br>_Returns the value that items drawn from_ _baseline_ _on__valueAxis_ _grow from._ |
@@ -212,11 +213,13 @@
 |  qreal | [**maxImageResolution**](#function-maximageresolution) () <br>_Returns the largest resolution in dots per inch that_ `setImageResolution()` _can store._ |
 |  int | [**maxTextureSize**](#function-maxtexturesize) (QQuickWindow \* window) <br>_Returns the largest texture width and height, in pixels, that_ _window's_ _GPU supports._ |
 |  QString | [**numericLabel**](#function-numericlabel) (qreal value, qreal tickStep, int decimals=-1) <br>_Returns_ _value_ _with__decimals_ _decimal places, or, while__decimals_ _is negative, with the decimal places needed to write__tickStep_ _exactly._ |
+|  qreal | [**ownPrefixTickLabelStep**](#function-ownprefixticklabelstep) (const [**TickSet**](structQAccelPlot_1_1TickSet.md) & tickSet, qsizetype index) <br>_Returns the step for the label of the tick at_ _index_ _in__tickSet_ _when it has a unit prefix of its own._ |
 |  void | [**paintAxisLabel**](#function-paintaxislabel) (QPainter \* painter, const [**AxisLabel**](classQAccelPlot_1_1AxisLabel.md) & label, const QRectF & dataRect, qreal baseline, Qt::Edge outward, const QColor & color) <br>_Paints the text of_ _label_ _in__color_ _, placed by its alignment, rotation, padding, and offset._ |
 |  [**Range**](structQAccelPlot_1_1Range.md) | [**pannedRange**](#function-pannedrange) (const [**Range**](structQAccelPlot_1_1Range.md) & range, qreal fraction, bool logarithmic) <br>_Returns_ _range_ _shifted by__fraction_ _of its span; a positive__fraction_ _moves it toward_`max` _._ |
 |  bool | [**partialDataTextureUploads**](#function-partialdatatextureuploads) () <br>_Returns whether this build can upload some rows of a data texture, which needs the private Qt API._  |
 |  double | [**placeGrowBaseline**](#function-placegrowbaseline) (double baseline, const [**GrowRange**](structQAccelPlot_1_1Internal_1_1GrowRange.md) & growRange) <br>_Returns the value that items drawn from_ _baseline_ _grow from in__growRange_ _._ |
 |  [**TransitionSlots**](structQAccelPlot_1_1Internal_1_1TransitionSlots.md) | [**plannedSlots**](#function-plannedslots) (int fromCount, int toCount, bool keptChanged, std::optional&lt; TransitionKind &gt; enter, std::optional&lt; TransitionKind &gt; update, std::optional&lt; TransitionKind &gt; exit) <br>_Returns the slots that animate a change from_ _fromCount_ _to__toCount_ _items._ |
+|  std::optional&lt; int &gt; | [**powerOfTenExponent**](#function-poweroftenexponent) (qreal value) <br>_Returns the exponent of_ _value_ _when it is a power of ten, within floating-point rounding error._ |
 |  [**UnitPrefix**](structQAccelPlot_1_1Internal_1_1UnitPrefix.md) | [**prefixWithExponent**](#function-prefixwithexponent) (int exponent, const QList&lt; [**UnitPrefix**](structQAccelPlot_1_1Internal_1_1UnitPrefix.md) &gt; & prefixes) <br>_Returns the prefix of_ _prefixes_ _whose power of ten is__exponent_ _, or the bare unit when none matches._ |
 |  std::vector&lt; [**GradientStopData**](structQAccelPlot_1_1GradientStopData.md) &gt; | [**readEffectStops**](#function-readeffectstops) (const [**Colormap**](classQAccelPlot_1_1Colormap.md) \* colormap, QObject \* gradient) <br>_Returns the color stops of a gradient effect: the_ _colormap_ _ramp when set, otherwise the stops of the QML_`Gradient` ___gradient_ _._ |
 |  std::vector&lt; [**GradientStopData**](structQAccelPlot_1_1GradientStopData.md) &gt; | [**readGradientStopList**](#function-readgradientstoplist) (const QVariantList & stopObjects) <br>_Reads a list of stop objects, each exposing_ `position` _and_`color` _, into position order._ |
@@ -1117,6 +1120,27 @@ Infinite edges, and non-positive edges on a log axis, map to infinity on the mat
 
 
 
+### function explicitTickStep {#function-explicittickstep}
+
+_Returns the step shared by the explicit ticks of_ _tickSet_ _on a linear axis._
+```C++
+qreal QAccelPlot::Internal::explicitTickStep (
+    const TickSet & tickSet
+) 
+```
+
+
+
+The largest power of ten of which each of them is a whole multiple, within rounding error, but no finer than a tenth of the step of a bound label. Ticks at zero alone give 1. Returns 0 without explicit ticks. 
+
+
+        
+
+<hr>
+
+
+
+
 ### function glowUniforms {#function-glowuniforms}
 
 _Returns the uniforms that draw_ _style_ _._
@@ -1531,6 +1555,28 @@ Steps 1, 2, 5, and 10 get no decimals, 0.5 and 0.1 get one, 0.25 and 0.05 get tw
 
 
 
+### function ownPrefixTickLabelStep {#function-ownprefixticklabelstep}
+
+_Returns the step for the label of the tick at_ _index_ _in__tickSet_ _when it has a unit prefix of its own._
+```C++
+qreal QAccelPlot::Internal::ownPrefixTickLabelStep (
+    const TickSet & tickSet,
+    qsizetype index
+) 
+```
+
+
+
+`tickLabelStep()`, or, for an explicit tick on a linear axis, the step of the last digit its value needs, at most the third, when that is finer. An explicit tick far smaller than the visible span is thus not rounded to zero. 
+
+
+        
+
+<hr>
+
+
+
+
 ### function paintAxisLabel {#function-paintaxislabel}
 
 _Paints the text of_ _label_ _in__color_ _, placed by its alignment, rotation, padding, and offset._
@@ -1637,6 +1683,23 @@ Each kind is that of the slot's enabled transition, or `std::nullopt` without on
 
 
         
+
+<hr>
+
+
+
+
+### function powerOfTenExponent {#function-poweroftenexponent}
+
+_Returns the exponent of_ _value_ _when it is a power of ten, within floating-point rounding error._
+```C++
+std::optional< int > QAccelPlot::Internal::powerOfTenExponent (
+    qreal value
+) 
+```
+
+
+
 
 <hr>
 
@@ -2160,7 +2223,19 @@ qreal QAccelPlot::Internal::tickLabelStep (
 
 
 
-On a linear axis all labels share `TickSet::step`, or, when the tick set has bound ticks, the finer of it and a thousandth of the visible span, rounded up to a power of ten. On a logarithmic axis a round-value tick resolves to its own value and a bound tick to a thousandth of its own value, rounded up to a power of ten. 
+On a linear axis all labels share one step:
+* Without bound ticks, `TickSet::step`.
+* With bound ticks, the finer of `TickSet::step` and a thousandth of the visible span, rounded up to a power of ten.
+
+
+
+
+With `TickSet::logScale` each label has its own step:
+* A power of ten: its own value.
+* Any other explicit tick: the last digit its value needs, at most the third.
+* A bound tick: its third digit. 
+
+
 
 
         

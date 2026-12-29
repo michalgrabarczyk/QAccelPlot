@@ -18,7 +18,7 @@
         <enumvalue id="namespaceQAccelPlot_1_1TickPlacementNS_1a270196fe6afbff93e6311d8d3a540463aac2e45cbad41f61cf0df36f61e367bfd" prot="public">
           <name>Bounds</name>
           <briefdescription>
-<para>Two bound ticks, at the lower and upper viewport bound, and no subticks. </para>
+<para>Two bound ticks, at the lower and upper viewport bound, and no calculated subtick marks. </para>
           </briefdescription>
           <detaileddescription>
           </detaileddescription>
@@ -38,7 +38,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="25" column="1" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="25" bodyend="29"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="28" column="1" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="28" bodyend="32"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -46,6 +46,6 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="20" column="1"/>
+    <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="23" column="1"/>
   </compounddef>
 </doxygen>

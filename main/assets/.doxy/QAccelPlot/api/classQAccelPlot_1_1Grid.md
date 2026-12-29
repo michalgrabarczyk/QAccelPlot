@@ -156,7 +156,7 @@ flowchart TB
 ## Detailed Description
 
 
-Exposed as a CONSTANT property on `PlotView`. Major grid lines are drawn at the same positions as the X/Y axis ticks; sub-grid lines are drawn between them.
+Exposed as a CONSTANT property on `PlotView`. Major grid lines are drawn at the major ticks of the X/Y axis; sub-grid lines are drawn at the subticks, and with `TickPlacement.Bounds` also at the round values. Set `AxisTicker::tickValues` and `AxisTicker::subtickValues` to choose the positions.
 
 
 

@@ -343,7 +343,7 @@ QJSValue QAccelPlot::UnitTickLabelFormatter::customPrefix;
 
 
 
-Receives the visible range and an array of the visible major tick values, all in the base unit. Called on the GUI thread once per tick computation. A result outside `allowedPrefixes` snaps as with `fixedPrefix`. An exception, a result that is not a string, or an unknown symbol falls back to `LargestMagnitude` with a warning. 
+Receives the visible range and an array of the visible major tick values, all in the base unit. The array is empty when `AxisTicker::tickValues` is set and none of its values is visible. Called on the GUI thread once per tick computation. A result outside `allowedPrefixes` snaps as with `fixedPrefix`. An exception, a result that is not a string, or an unknown symbol falls back to `LargestMagnitude` with a warning. 
 
 
         

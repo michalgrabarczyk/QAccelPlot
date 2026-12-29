@@ -44,6 +44,7 @@ public:
 
     static constexpr int kMaximumTickCount{500};
     static constexpr int kMaximumSubtickCount{100};
+    static constexpr int kMaximumExplicitSubtickCount{kMaximumTickCount * kMaximumSubtickCount};
 
     using MapToPosition = std::function<qreal(qreal value, qreal length)>;
 
@@ -68,6 +69,7 @@ public:
     static QSizeF rotatedTickLabelSize(const QFontMetricsF& metrics, const QString& label, qreal rotation);
 
 private:
+    static AxisTickValues computeRoundTickValues(qreal viewportLow, qreal viewportHigh, bool logScale, const AxisTicker& ticker);
     static AxisTickValues computeLogScaleTickValues(qreal viewportLow, qreal viewportHigh, const AxisTicker& ticker);
     static AxisTickValues computeLinearTickValues(qreal viewportLow, qreal viewportHigh, const AxisTicker& ticker);
     static void paintTick(const PaintContext& ctx, const AxisTick& tick, const Params& params, const MapToPosition& mapToPosition, bool showLabel);

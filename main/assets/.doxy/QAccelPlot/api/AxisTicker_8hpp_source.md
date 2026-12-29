@@ -20,9 +20,12 @@
 
 #include <QColor>
 #include <QFont>
+#include <QList>
 #include <QObject>
 #include <QPointer>
 #include <QtQml/qqmlregistration.h>
+
+#include <optional>
 
 namespace QAccelPlot {
 
@@ -49,6 +52,8 @@ class AxisTicker : public QObject {
     Q_PROPERTY(int tickCount READ tickCount WRITE setTickCount NOTIFY tickCountChanged)
     Q_PROPERTY(int subtickCount READ subtickCount WRITE setSubtickCount NOTIFY subtickCountChanged)
     Q_PROPERTY(TickPlacement tickPlacement READ tickPlacement WRITE setTickPlacement NOTIFY tickPlacementChanged)
+    Q_PROPERTY(QList<qreal> tickValues READ tickValues WRITE setTickValues RESET resetTickValues NOTIFY tickValuesChanged)
+    Q_PROPERTY(QList<qreal> subtickValues READ subtickValues WRITE setSubtickValues RESET resetSubtickValues NOTIFY subtickValuesChanged)
     Q_PROPERTY(qreal tickLength READ tickLength WRITE setTickLength NOTIFY tickLengthChanged)
     Q_PROPERTY(qreal subtickLength READ subtickLength WRITE setSubtickLength NOTIFY subtickLengthChanged)
     Q_PROPERTY(qreal tickLengthIn READ tickLengthIn WRITE setTickLengthIn NOTIFY tickLengthInChanged)
@@ -82,6 +87,16 @@ public:
 
     TickPlacement tickPlacement() const;
     void setTickPlacement(TickPlacement placement);
+
+    QList<qreal> tickValues() const;
+    bool hasTickValues() const;
+    void setTickValues(const QList<qreal>& values);
+    void resetTickValues();
+
+    QList<qreal> subtickValues() const;
+    bool hasSubtickValues() const;
+    void setSubtickValues(const QList<qreal>& values);
+    void resetSubtickValues();
 
     qreal tickLength() const;
     void setTickLength(qreal length);
@@ -129,6 +144,8 @@ signals:
     void tickCountChanged();
     void subtickCountChanged();
     void tickPlacementChanged();
+    void tickValuesChanged();
+    void subtickValuesChanged();
     void tickLengthChanged();
     void subtickLengthChanged();
     void tickLengthInChanged();
@@ -150,6 +167,9 @@ private:
     int tickCount_{5};
     int subtickCount_{10};
     TickPlacement tickPlacement_{TickPlacement::RoundValues};
+    // Not a ResettableValue: unset and empty read the same, but a change between them must be announced.
+    std::optional<QList<qreal>> tickValues_;
+    std::optional<QList<qreal>> subtickValues_;
     qreal tickLengthIn_{8.0};
     qreal tickLengthOut_{8.0};
     qreal subtickLengthIn_{4.0};

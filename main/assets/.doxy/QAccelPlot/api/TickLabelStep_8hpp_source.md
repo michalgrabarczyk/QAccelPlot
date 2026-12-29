@@ -22,7 +22,11 @@ struct TickSet;
 
 namespace QAccelPlot::Internal {
 
+qreal explicitTickStep(const TickSet& tickSet);
+
 qreal tickLabelStep(const TickSet& tickSet, qsizetype index);
+
+qreal ownPrefixTickLabelStep(const TickSet& tickSet, qsizetype index);
 
 } // namespace QAccelPlot::Internal
 ```

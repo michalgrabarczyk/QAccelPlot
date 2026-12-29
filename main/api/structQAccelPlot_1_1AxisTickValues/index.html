@@ -1510,6 +1510,28 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#variable-hasboundticks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable hasBoundTicks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#variable-hasexplicitticks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable hasExplicitTicks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#variable-logscale" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1592,46 +1614,67 @@
 <tbody>
 <tr>
 <td style="text-align: right;">bool</td>
-<td style="text-align: left;"><a href="#variable-logscale"><strong>logScale</strong></a>   = <code>{false}</code><br><em>Whether the values were placed at powers of ten.</em></td>
+<td style="text-align: left;"><a href="#variable-hasboundticks"><strong>hasBoundTicks</strong></a>   = <code>{false}</code><br><em>Whether the first and last major ticks are bound ticks.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">bool</td>
+<td style="text-align: left;"><a href="#variable-hasexplicitticks"><strong>hasExplicitTicks</strong></a>   = <code>{false}</code><br><em>Whether the major ticks other than bound ticks are explicit ticks.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">bool</td>
+<td style="text-align: left;"><a href="#variable-logscale"><strong>logScale</strong></a>   = <code>{false}</code><br><em>Whether the major ticks are labeled as on a logarithmic scale; round values are then at powers of ten.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">QList&lt; qreal &gt;</td>
-<td style="text-align: left;"><a href="#variable-majorvalues"><strong>majorValues</strong></a>  <br><em>Data-space values of the visible major ticks.</em></td>
+<td style="text-align: left;"><a href="#variable-majorvalues"><strong>majorValues</strong></a>  <br><em>Data-space values of the visible major ticks, in ascending order.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">qreal</td>
-<td style="text-align: left;"><a href="#variable-step"><strong>step</strong></a>   = <code>{0.0}</code><br><em>Major tick step on a linear scale; 0 on a logarithmic scale.</em></td>
+<td style="text-align: left;"><a href="#variable-step"><strong>step</strong></a>   = <code>{0.0}</code><br><em>Step of the round values; 0 with</em> <code>logScale</code> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">QList&lt; qreal &gt;</td>
-<td style="text-align: left;"><a href="#variable-subtickvalues"><strong>subtickValues</strong></a>  <br><em>Data-space values of the visible subticks.</em></td>
+<td style="text-align: left;"><a href="#variable-subtickvalues"><strong>subtickValues</strong></a>  <br><em>Data-space values of the visible subticks, in ascending order.</em></td>
 </tr>
 </tbody>
 </table>
 <h2 id="detailed-description">Detailed Description<a class="headerlink" href="#detailed-description" title="Permanent link">&para;</a></h2>
 <p>Built by <code>AxisTickPainter::computeTickValues()</code>. <a href="../classQAccelPlot_1_1Grid/"><strong>Grid</strong></a> lines and tick marks are both placed from it. </p>
 <h2 id="public-attributes-documentation">Public Attributes Documentation<a class="headerlink" href="#public-attributes-documentation" title="Permanent link">&para;</a></h2>
-<h3 id="variable-logscale">variable logScale<a class="headerlink" href="#variable-logscale" title="Permanent link">&para;</a></h3>
-<p><em>Whether the values were placed at powers of ten.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTickValues</span><span class="o">::</span><span class="n">logScale</span><span class="p">;</span>
+<h3 id="variable-hasboundticks">variable hasBoundTicks<a class="headerlink" href="#variable-hasboundticks" title="Permanent link">&para;</a></h3>
+<p><em>Whether the first and last major ticks are bound ticks.</em> 
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTickValues</span><span class="o">::</span><span class="n">hasBoundTicks</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
+<h3 id="variable-hasexplicitticks">variable hasExplicitTicks<a class="headerlink" href="#variable-hasexplicitticks" title="Permanent link">&para;</a></h3>
+<p><em>Whether the major ticks other than bound ticks are explicit ticks.</em> 
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTickValues</span><span class="o">::</span><span class="n">hasExplicitTicks</span><span class="p">;</span>
+</code></pre></div></p>
+<hr>
+
+<h3 id="variable-logscale">variable logScale<a class="headerlink" href="#variable-logscale" title="Permanent link">&para;</a></h3>
+<p><em>Whether the major ticks are labeled as on a logarithmic scale; round values are then at powers of ten.</em> 
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTickValues</span><span class="o">::</span><span class="n">logScale</span><span class="p">;</span>
+</code></pre></div></p>
+<p>False on a logarithmic scale whose viewport holds no power of ten: round values are then placed as on a linear scale, and explicit ticks and bound ticks are labeled as on one. </p>
+<hr>
+
 <h3 id="variable-majorvalues">variable majorValues<a class="headerlink" href="#variable-majorvalues" title="Permanent link">&para;</a></h3>
-<p><em>Data-space values of the visible major ticks.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">QList</span><span class="o">&lt;</span><span class="n">qreal</span><span class="o">&gt;</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTickValues</span><span class="o">::</span><span class="n">majorValues</span><span class="p">;</span>
+<p><em>Data-space values of the visible major ticks, in ascending order.</em> 
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">QList</span><span class="o">&lt;</span><span class="n">qreal</span><span class="o">&gt;</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTickValues</span><span class="o">::</span><span class="n">majorValues</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="variable-step">variable step<a class="headerlink" href="#variable-step" title="Permanent link">&para;</a></h3>
-<p><em>Major tick step on a linear scale; 0 on a logarithmic scale.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTickValues</span><span class="o">::</span><span class="n">step</span><span class="p">;</span>
+<p><em>Step of the round values; 0 with</em> <code>logScale</code> <em>.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTickValues</span><span class="o">::</span><span class="n">step</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="variable-subtickvalues">variable subtickValues<a class="headerlink" href="#variable-subtickvalues" title="Permanent link">&para;</a></h3>
-<p><em>Data-space values of the visible subticks.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">QList</span><span class="o">&lt;</span><span class="n">qreal</span><span class="o">&gt;</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTickValues</span><span class="o">::</span><span class="n">subtickValues</span><span class="p">;</span>
+<p><em>Data-space values of the visible subticks, in ascending order.</em> 
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">QList</span><span class="o">&lt;</span><span class="n">qreal</span><span class="o">&gt;</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTickValues</span><span class="o">::</span><span class="n">subtickValues</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
