@@ -272,6 +272,7 @@
 
 ## d
 
+* **dataFitRequest** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **dataMax** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **dataMin** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **defaultLabelRotation** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))

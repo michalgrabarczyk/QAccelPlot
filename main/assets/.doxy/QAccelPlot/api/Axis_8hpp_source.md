@@ -247,6 +247,8 @@ private:
     Internal::ViewportRequest zoomRequest(qreal factor, qreal pivot);
     // Returns the request a double-click makes: the newest data with the configured span, or the range that fits the data.
     Internal::ViewportRequest doubleClickRequest();
+    // Returns the request that fits the viewport range to the data, keeping its direction.
+    Internal::ViewportRequest dataFitRequest();
     // Goes on scrolling with the span that a zoom left in view.
     void keepZoomedSpan(bool zoomingIn);
     // Pauses autoScroll while it is in effect.

@@ -392,6 +392,7 @@
 ## d
 
 * **DataRangeOrigin** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
+* **dataFitRequest** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **dataMax** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **dataMax\_** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **dataMin** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))

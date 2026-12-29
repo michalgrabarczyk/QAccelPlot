@@ -158,7 +158,7 @@ flowchart TB
 |  Qt::Orientation | [**orientation**](#function-orientation-22) () const<br>_Returns the axis orientation._  |
 |  void | [**paint**](#function-paint) (QPainter \* painter) override<br>_Paints the axis widget (tick marks, labels, label text, background)._  |
 |  Q\_INVOKABLE qreal | [**pixelToCoord**](#function-pixeltocoord) (qreal pos, qreal length) const<br>_Maps a pixel_ _pos_ _along an axis of__length_ _pixels back to a data-space value._ |
-|  Q\_INVOKABLE void | [**rescaleToData**](#function-rescaletodata) () <br>_Sets_ `viewportMin` _and_`viewportMax` _to the current_`dataMin` _/_`dataMax` _range._ |
+|  Q\_INVOKABLE void | [**rescaleToData**](#function-rescaletodata) () <br>_Fits the viewport range to the current_ `dataMin` _/_`dataMax` _range._ |
 |  void | [**setAspectAxis**](#function-setaspectaxis) ([**Axis**](classQAccelPlot_1_1Axis.md#function-axis) \* axis) <br>_Locks this axis to the perpendicular_ _axis_ _;_`nullptr` _releases the lock._ |
 |  void | [**setAspectRatio**](#function-setaspectratio) (qreal ratio) <br>_Sets the aspect ratio to_ _ratio_ _; zero, negative, and non-finite values are rejected with a warning._ |
 |  void | [**setAutoRescale**](#function-setautorescale) (bool on) <br>_Sets whether the viewport follows the data range to_ _on_ _. Enabling it rescales to the current data range, unless_`autoScroll` _is in effect._ |
@@ -334,7 +334,7 @@ bool QAccelPlot::Axis::autoRescale;
 
 
 
-While `true`, every data update of a bound series sets the viewport as `rescaleToData()` does, replacing a viewport set by panning, zooming, or `viewportMin` / `viewportMax`. Each update scans the series' records unless their data ranges were passed with the data. The viewport is kept when the last series on the axis clears its data. Has no effect while `autoScroll.span` is set on a linear axis. 
+While `true`, every data update of a bound series sets the viewport as `rescaleToData()` does, replacing a viewport set by panning, zooming, or `viewportMin` / `viewportMax`. Each update scans the series' records unless their data ranges were passed with the data. The viewport is kept when the last series on the axis clears its data. A viewport range declared reversed stays reversed. Has no effect while `autoScroll.span` is set on a linear axis. 
 
 
         
@@ -1441,14 +1441,14 @@ Q_INVOKABLE qreal QAccelPlot::Axis::pixelToCoord (
 
 ### function rescaleToData {#function-rescaletodata}
 
-_Sets_ `viewportMin` _and_`viewportMax` _to the current_`dataMin` _/_`dataMax` _range._
+_Fits the viewport range to the current_ `dataMin` _/_`dataMax` _range._
 ```C++
 Q_INVOKABLE void QAccelPlot::Axis::rescaleToData () 
 ```
 
 
 
-Keeps the viewport while the axis has no data range (see `hasDataRange()`), and keeps it inside `limits`. With an aspect lock, the range of this axis or of the other locked axes may be widened to keep the ratio (see `aspectAxis`). Emits `rangeChanged()` at most once on each axis. 
+A reversed axis (`viewportMin` above `viewportMax`) stays reversed. Keeps the viewport while the axis has no data range (see `hasDataRange()`), and keeps it inside `limits`. With an aspect lock, the range of this axis or of the other locked axes may be widened to keep the ratio (see `aspectAxis`). Emits `rangeChanged()` at most once on each axis. 
 
 
         

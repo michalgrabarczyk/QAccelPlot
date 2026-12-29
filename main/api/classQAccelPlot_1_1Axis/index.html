@@ -3229,7 +3229,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">Q_INVOKABLE void</td>
-<td style="text-align: left;"><a href="#function-rescaletodata"><strong>rescaleToData</strong></a> () <br><em>Sets</em> <code>viewportMin</code> <em>and</em><code>viewportMax</code> <em>to the current</em><code>dataMin</code> <em>/</em><code>dataMax</code> <em>range.</em></td>
+<td style="text-align: left;"><a href="#function-rescaletodata"><strong>rescaleToData</strong></a> () <br><em>Fits the viewport range to the current</em> <code>dataMin</code> <em>/</em><code>dataMax</code> <em>range.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
@@ -3431,7 +3431,7 @@
 <p><em>Whether the viewport follows the data range. Default:</em> <code>false</code> <em>.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Axis</span><span class="o">::</span><span class="n">autoRescale</span><span class="p">;</span>
 </code></pre></div></p>
-<p>While <code>true</code>, every data update of a bound series sets the viewport as <code>rescaleToData()</code> does, replacing a viewport set by panning, zooming, or <code>viewportMin</code> / <code>viewportMax</code>. Each update scans the series' records unless their data ranges were passed with the data. The viewport is kept when the last series on the axis clears its data. Has no effect while <code>autoScroll.span</code> is set on a linear axis. </p>
+<p>While <code>true</code>, every data update of a bound series sets the viewport as <code>rescaleToData()</code> does, replacing a viewport set by panning, zooming, or <code>viewportMin</code> / <code>viewportMax</code>. Each update scans the series' records unless their data ranges were passed with the data. The viewport is kept when the last series on the axis clears its data. A viewport range declared reversed stays reversed. Has no effect while <code>autoScroll.span</code> is set on a linear axis. </p>
 <hr>
 
 <h3 id="property-autoscroll-12">property autoScroll<a class="headerlink" href="#property-autoscroll-12" title="Permanent link">&para;</a></h3>
@@ -3875,10 +3875,10 @@
 <hr>
 
 <h3 id="function-rescaletodata">function rescaleToData<a class="headerlink" href="#function-rescaletodata" title="Permanent link">&para;</a></h3>
-<p><em>Sets</em> <code>viewportMin</code> <em>and</em><code>viewportMax</code> <em>to the current</em><code>dataMin</code> <em>/</em><code>dataMax</code> <em>range.</em>
+<p><em>Fits the viewport range to the current</em> <code>dataMin</code> <em>/</em><code>dataMax</code> <em>range.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-74-1" name="__codelineno-74-1" href="#__codelineno-74-1"></a><span class="n">Q_INVOKABLE</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Axis</span><span class="o">::</span><span class="n">rescaleToData</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
 </code></pre></div></p>
-<p>Keeps the viewport while the axis has no data range (see <code>hasDataRange()</code>), and keeps it inside <code>limits</code>. With an aspect lock, the range of this axis or of the other locked axes may be widened to keep the ratio (see <code>aspectAxis</code>). Emits <code>rangeChanged()</code> at most once on each axis. </p>
+<p>A reversed axis (<code>viewportMin</code> above <code>viewportMax</code>) stays reversed. Keeps the viewport while the axis has no data range (see <code>hasDataRange()</code>), and keeps it inside <code>limits</code>. With an aspect lock, the range of this axis or of the other locked axes may be widened to keep the ratio (see <code>aspectAxis</code>). Emits <code>rangeChanged()</code> at most once on each axis. </p>
 <hr>
 
 <h3 id="function-setaspectaxis">function setAspectAxis<a class="headerlink" href="#function-setaspectaxis" title="Permanent link">&para;</a></h3>

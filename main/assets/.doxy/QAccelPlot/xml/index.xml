@@ -200,6 +200,7 @@
     <member refid="classQAccelPlot_1_1Axis_1aaf62f9f120c1c4d344f5a8940326d7b0" kind="function"><name>currentViewportRequest</name></member>
     <member refid="classQAccelPlot_1_1Axis_1ac799a47c53ba00d6780b7c205c0c04cc" kind="function"><name>zoomRequest</name></member>
     <member refid="classQAccelPlot_1_1Axis_1aa98d8153887d3627a0a214db95ab93f3" kind="function"><name>doubleClickRequest</name></member>
+    <member refid="classQAccelPlot_1_1Axis_1a7da1553d7683a23d90aff18401d013fc" kind="function"><name>dataFitRequest</name></member>
     <member refid="classQAccelPlot_1_1Axis_1ad450ad46d738a63f4c05b7ea4184079a" kind="function"><name>keepZoomedSpan</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a2973fdf61ab13bb1c339b31f64e40440" kind="function"><name>pauseAutoScroll</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a0ddfae085e0ed609e0cd75f37730af51" kind="function"><name>resumeAutoScroll</name></member>

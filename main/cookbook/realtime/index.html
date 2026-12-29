@@ -1775,6 +1775,8 @@ including each append:</p>
 </code></pre></div>
 <ul>
 <li>The fit is exact, as with <a href="../../api/classQAccelPlot_1_1Axis/#function-rescaletodata"><code>rescaleToData()</code></a>.</li>
+<li>A reversed axis stays reversed. Declare one with <code>viewportMin</code> above
+  <code>viewportMax</code>, such as <code>viewportMin: 10; viewportMax: 1</code>.</li>
 <li>A panned or zoomed viewport is replaced on the next update. Set
   <code>autoRescale</code> to <code>false</code> while the user navigates.</li>
 <li>The fit covers all data points kept, not only the visible ones. Without a
