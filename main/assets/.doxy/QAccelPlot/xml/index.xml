@@ -1342,6 +1342,12 @@
     <member refid="structQAccelPlot_1_1DataPointStore_1_1Compacted_1af2b0da3ad7ed01542a8798a0072a002b" kind="variable"><name>active</name></member>
     <member refid="structQAccelPlot_1_1DataPointStore_1_1Compacted_1a3da1bd6430d152a5ac58195d0abef0c5" kind="variable"><name>valid</name></member>
   </compound>
+  <compound refid="classQAccelPlot_1_1Internal_1_1CoordinateReader" kind="class"><name>QAccelPlot::Internal::CoordinateReader</name>
+    <member refid="classQAccelPlot_1_1Internal_1_1CoordinateReader_1a5f4bfea08046023be3a26cec143b1a5d" kind="variable"><name>seriesName_</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1CoordinateReader_1a098e90e1c8f86a2397106fa63b59c133" kind="variable"><name>warned_</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1CoordinateReader_1a493d9174a917f47abac3753f0788ddee" kind="function"><name>CoordinateReader</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1CoordinateReader_1a83306da990e7e866eb8a9891d87e3098" kind="function"><name>read</name></member>
+  </compound>
   <compound refid="structQAccelPlot_1_1CurveChunk" kind="struct"><name>QAccelPlot::CurveChunk</name>
     <member refid="structQAccelPlot_1_1CurveChunk_1ad7d25fe9c85afbd758299b50790140bf" kind="variable"><name>start</name></member>
     <member refid="structQAccelPlot_1_1CurveChunk_1ad720681fbd2bedf7a0ca403f667c8a34" kind="variable"><name>count</name></member>
@@ -5439,6 +5445,8 @@
   <compound refid="CategoryTable_8hpp" kind="file"><name>CategoryTable.hpp</name>
   </compound>
   <compound refid="CellValues_8hpp" kind="file"><name>CellValues.hpp</name>
+  </compound>
+  <compound refid="CoordinateReader_8hpp" kind="file"><name>CoordinateReader.hpp</name>
   </compound>
   <compound refid="HeatmapCells_8hpp" kind="file"><name>HeatmapCells.hpp</name>
   </compound>

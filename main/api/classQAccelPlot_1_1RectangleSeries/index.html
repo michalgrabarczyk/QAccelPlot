@@ -3434,7 +3434,8 @@
 <a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QVariantList</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">rects</span>
 <a id="__codelineno-35-3" name="__codelineno-35-3" href="#__codelineno-35-3"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
-<p>A missing or null <code>x1</code> / <code>y1</code> is -Infinity and a missing <code>x2</code> / <code>y2</code> is +Infinity, so <code>{ x1: 8, x2: 12 }</code> is a full-height span. An optional <code>category</code> is a category <code>value</code> or <code>name</code>; names resolve against <code>categories</code> now. Any other <code>category</code> is ignored with a warning. </p>
+<p>A missing or null <code>x1</code> / <code>y1</code> is -Infinity and a missing <code>x2</code> / <code>y2</code> is +Infinity, so <code>{ x1: 8, x2: 12 }</code> is a full-height span. An optional <code>category</code> is a category <code>value</code> or <code>name</code>; names resolve against <code>categories</code> now. Any other <code>category</code> is ignored with a warning.</p>
+<p>A <code>Date</code> is read as milliseconds since the Unix epoch, and a <code>QDate</code> in a list from C++ as its midnight in UTC. Any other edge that is not a number is NaN, and the first one logs a warning. </p>
 <hr>
 
 <h3 id="function-setdata-26">function setData<a class="headerlink" href="#function-setdata-26" title="Permanent link">&para;</a></h3>

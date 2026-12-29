@@ -97,6 +97,8 @@
 * [**ColorValueRange**](classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange.md)
 ([**QAccelPlot::ColormappedSeries**](classQAccelPlot_1_1ColormappedSeries.md))
 * [**Compacted**](structQAccelPlot_1_1DataPointStore_1_1Compacted.md)
+* [**CoordinateReader**](classQAccelPlot_1_1Internal_1_1CoordinateReader.md)
+([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * [**CurveChunk**](structQAccelPlot_1_1CurveChunk.md)
 ([**QAccelPlot**](namespaceQAccelPlot.md))
 * [**CurveDataView**](structQAccelPlot_1_1CurveDataView.md)

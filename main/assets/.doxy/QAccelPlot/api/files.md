@@ -163,6 +163,7 @@ Here is a list of all files with brief descriptions:
                     * **file** [**CategoryList.hpp**](CategoryList_8hpp.md)     
                     * **file** [**CategoryTable.hpp**](CategoryTable_8hpp.md)     
                     * **file** [**CellValues.hpp**](CellValues_8hpp.md)     
+                    * **file** [**CoordinateReader.hpp**](CoordinateReader_8hpp.md)     
                     * **file** [**HeatmapCells.hpp**](HeatmapCells_8hpp.md)     
                     * **file** [**HeatmapGrid.hpp**](HeatmapGrid_8hpp.md)     
                     * **file** [**HoverIndexBudget.hpp**](HoverIndexBudget_8hpp.md)     

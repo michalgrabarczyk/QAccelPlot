@@ -4448,7 +4448,8 @@
 <a id="__codelineno-64-3" name="__codelineno-64-3" href="#__codelineno-64-3"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
 <p>A number is the value of a bar at position = its list index. An object has <code>position</code>, <code>value</code>, and an optional <code>category:</code> a category <code>value</code> or <code>name</code>, with names resolved against <code>categories</code> now. A missing <code>position</code> is the list index; a missing <code>value</code> is NaN. Any other <code>category</code> is ignored with a warning.</p>
-<p>When any object has <code>from</code> or <code>to</code>, all bars are ranged: each object has <code>from</code>, <code>to</code>, <code>value</code>, and an optional <code>category</code>, and a missing <code>from</code> or <code>to</code> is NaN. </p>
+<p>When any object has <code>from</code> or <code>to</code>, all bars are ranged: each object has <code>from</code>, <code>to</code>, <code>value</code>, and an optional <code>category</code>, and a missing <code>from</code> or <code>to</code> is NaN.</p>
+<p>A <code>Date</code> is read as milliseconds since the Unix epoch, and a <code>QDate</code> in a list from C++ as its midnight in UTC. Any other coordinate that is not a number is NaN, and the first one logs a warning. </p>
 <hr>
 
 <h3 id="function-setdata-26">function setData<a class="headerlink" href="#function-setdata-26" title="Permanent link">&para;</a></h3>

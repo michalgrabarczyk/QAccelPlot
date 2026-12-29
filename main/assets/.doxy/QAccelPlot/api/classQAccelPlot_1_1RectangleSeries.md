@@ -1007,7 +1007,10 @@ Q_INVOKABLE void QAccelPlot::RectangleSeries::setData (
 
 
 
-A missing or null `x1` / `y1` is -Infinity and a missing `x2` / `y2` is +Infinity, so `{ x1: 8, x2: 12 }` is a full-height span. An optional `category` is a category `value` or `name`; names resolve against `categories` now. Any other `category` is ignored with a warning. 
+A missing or null `x1` / `y1` is -Infinity and a missing `x2` / `y2` is +Infinity, so `{ x1: 8, x2: 12 }` is a full-height span. An optional `category` is a category `value` or `name`; names resolve against `categories` now. Any other `category` is ignored with a warning.
+
+
+A `Date` is read as milliseconds since the Unix epoch, and a `QDate` in a list from C++ as its midnight in UTC. Any other edge that is not a number is NaN, and the first one logs a warning. 
 
 
         

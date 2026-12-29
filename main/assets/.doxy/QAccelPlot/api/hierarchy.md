@@ -16,6 +16,7 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
 * **class** [**QAccelPlot::Internal::CategoryColorTexture**](classQAccelPlot_1_1Internal_1_1CategoryColorTexture.md) _Lookup texture of the fill and border color of each category slot, see_ `CategoryTable::slot()` _._
 * **class** [**QAccelPlot::Internal::CategoryTable**](classQAccelPlot_1_1Internal_1_1CategoryTable.md) _A snapshot of the categories of a series, looked up by value or name._ 
 * **class** [**QAccelPlot::Internal::CellValues**](classQAccelPlot_1_1Internal_1_1CellValues.md) _Cell values stored as floats or as doubles._ 
+* **class** [**QAccelPlot::Internal::CoordinateReader**](classQAccelPlot_1_1Internal_1_1CoordinateReader.md) _Reads the coordinates in a QML list of data points, and logs a warning for the first unreadable one._ 
 * **class** [**QAccelPlot::Internal::EffectiveLimits**](classQAccelPlot_1_1Internal_1_1EffectiveLimits.md) _The limits of an axis as they act on its viewport range, resolved once from the bounds, the smallest span, and the scale._ 
 * **class** [**QAccelPlot::Internal::FrontStarts**](classQAccelPlot_1_1Internal_1_1FrontStarts.md) _When an eased reveal front reaches each share of the items._ 
 * **class** [**QAccelPlot::Internal::HeatmapCells**](classQAccelPlot_1_1Internal_1_1HeatmapCells.md) _The cells of a heatmap grid, to which rows or columns can be appended._ 

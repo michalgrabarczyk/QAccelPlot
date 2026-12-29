@@ -1642,7 +1642,10 @@ Q_INVOKABLE void QAccelPlot::BarSeries::setData (
 A number is the value of a bar at position = its list index. An object has `position`, `value`, and an optional `category:` a category `value` or `name`, with names resolved against `categories` now. A missing `position` is the list index; a missing `value` is NaN. Any other `category` is ignored with a warning.
 
 
-When any object has `from` or `to`, all bars are ranged: each object has `from`, `to`, `value`, and an optional `category`, and a missing `from` or `to` is NaN. 
+When any object has `from` or `to`, all bars are ranged: each object has `from`, `to`, `value`, and an optional `category`, and a missing `from` or `to` is NaN.
+
+
+A `Date` is read as milliseconds since the Unix epoch, and a `QDate` in a list from C++ as its midnight in UTC. Any other coordinate that is not a number is NaN, and the first one logs a warning. 
 
 
         

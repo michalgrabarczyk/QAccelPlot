@@ -52,6 +52,7 @@
 | class | [**CellValues**](classQAccelPlot_1_1Internal_1_1CellValues.md) <br>_Cell values stored as floats or as doubles._  |
 | struct | [**ColormapExtremeSettings**](structQAccelPlot_1_1Internal_1_1ColormapExtremeSettings.md) <br>_The colors a colormap gives besides its ramp and their thresholds, as a material keeps them._  |
 | struct | [**ColormapExtremeUniforms**](structQAccelPlot_1_1Internal_1_1ColormapExtremeUniforms.md) <br>_The std140 uniform members that colormap\_extremes.glsl reads, at a 16-byte aligned offset._  |
+| class | [**CoordinateReader**](classQAccelPlot_1_1Internal_1_1CoordinateReader.md) <br>_Reads the coordinates in a QML list of data points, and logs a warning for the first unreadable one._  |
 | struct | [**DataTextureStream**](structQAccelPlot_1_1Internal_1_1DataTextureStream.md) <br>_How a data texture takes data that grows at its end and loses its oldest items._  |
 | struct | [**DataTextureUploadTotals**](structQAccelPlot_1_1Internal_1_1DataTextureUploadTotals.md) <br>_How many data textures were uploaded since the last reset, and how many bytes they held._  |
 | class | [**EffectiveLimits**](classQAccelPlot_1_1Internal_1_1EffectiveLimits.md) <br>_The limits of an axis as they act on its viewport range, resolved once from the bounds, the smallest span, and the scale._  |

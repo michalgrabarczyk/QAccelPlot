@@ -1794,6 +1794,17 @@ does not re-upload the data.</p>
 <code>position</code>, <code>value</code>, and an optional <code>category</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nx">setData</span><span class="p">([{</span> <span class="k">position:</span> <span class="mi">2020</span><span class="p">,</span> <span class="k">value:</span> <span class="mi">4</span> <span class="p">},</span> <span class="p">{</span> <span class="k">position:</span> <span class="mi">2021</span><span class="p">,</span> <span class="k">value:</span> <span class="mi">7</span> <span class="p">}])</span>
 </code></pre></div>
+<p>A <code>Date</code> is read as milliseconds since the Unix epoch. <code>barWidth</code> is then in
+milliseconds too, so set it along with the dates:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">BarSeries</span> <span class="p">{</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">barWidth:</span> <span class="mf">0.8</span> <span class="o">*</span> <span class="mi">24</span> <span class="o">*</span> <span class="mi">60</span> <span class="o">*</span> <span class="mi">60</span> <span class="o">*</span> <span class="mi">1000</span> <span class="c1">// 0.8 of a day</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="k">Component.onCompleted:</span> <span class="nx">setData</span><span class="p">([</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>        <span class="p">{</span> <span class="k">position:</span> <span class="k">new</span> <span class="nb">Date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="k">value:</span> <span class="mi">4</span> <span class="p">},</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>        <span class="p">{</span> <span class="k">position:</span> <span class="k">new</span> <span class="nb">Date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="k">value:</span> <span class="mi">7</span> <span class="p">}</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="p">])</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="p">}</span>
+</code></pre></div>
+<p><a href="../axis-formats/#date-and-time">Date and time</a> shows how to label the axis.</p>
 <p><code>replaceData(index, position, value)</code> replaces one bar in place, for example
 the latest bar of a live feed. It keeps the bar's category; pass a fourth
 <code>category</code> argument to change it. Ranged bars cannot be replaced this way.</p>
@@ -1842,26 +1853,26 @@ position axis.</p>
 <h2 id="group-bars">Group bars<a class="headerlink" href="#group-bars" title="Permanent link">&para;</a></h2>
 <p>Use one series per group member. Split the group width between them and
 offset each by its index:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nx">Repeater</span> <span class="p">{</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">model:</span> <span class="p">[</span><span class="s2">"North"</span><span class="p">,</span> <span class="s2">"South"</span><span class="p">,</span> <span class="s2">"West"</span><span class="p">]</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">BarSeries</span> <span class="p">{</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>        <span class="nx">required</span> <span class="nx">property</span> <span class="kr">int</span> <span class="nx">index</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>        <span class="nx">required</span> <span class="nx">property</span> <span class="nx">string</span> <span class="nx">modelData</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>        <span class="k">name:</span> <span class="nx">modelData</span>
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>        <span class="k">xAxis:</span> <span class="nx">plot</span><span class="p">.</span><span class="nx">xAxis</span>
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>        <span class="k">yAxis:</span> <span class="nx">plot</span><span class="p">.</span><span class="nx">yAxis</span>
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>        <span class="k">barWidth:</span> <span class="mf">0.8</span> <span class="o">/</span> <span class="mi">3</span>
-<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>        <span class="k">barOffset:</span> <span class="p">(</span><span class="nx">index</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="nx">barWidth</span>
-<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>        <span class="k">Component.onCompleted:</span> <span class="nx">setData</span><span class="p">(</span><span class="nx">revenue</span><span class="p">[</span><span class="nx">index</span><span class="p">])</span>
-<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>    <span class="p">}</span>
-<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nx">Repeater</span> <span class="p">{</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="k">model:</span> <span class="p">[</span><span class="s2">"North"</span><span class="p">,</span> <span class="s2">"South"</span><span class="p">,</span> <span class="s2">"West"</span><span class="p">]</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">BarSeries</span> <span class="p">{</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>        <span class="nx">required</span> <span class="nx">property</span> <span class="kr">int</span> <span class="nx">index</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>        <span class="nx">required</span> <span class="nx">property</span> <span class="nx">string</span> <span class="nx">modelData</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>        <span class="k">name:</span> <span class="nx">modelData</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>        <span class="k">xAxis:</span> <span class="nx">plot</span><span class="p">.</span><span class="nx">xAxis</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>        <span class="k">yAxis:</span> <span class="nx">plot</span><span class="p">.</span><span class="nx">yAxis</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>        <span class="k">barWidth:</span> <span class="mf">0.8</span> <span class="o">/</span> <span class="mi">3</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>        <span class="k">barOffset:</span> <span class="p">(</span><span class="nx">index</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="nx">barWidth</span>
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>        <span class="k">Component.onCompleted:</span> <span class="nx">setData</span><span class="p">(</span><span class="nx">revenue</span><span class="p">[</span><span class="nx">index</span><span class="p">])</span>
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>    <span class="p">}</span>
+<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="p">}</span>
 </code></pre></div>
 <h2 id="give-bars-their-own-range">Give bars their own range<a class="headerlink" href="#give-bars-their-own-range" title="Permanent link">&para;</a></h2>
 <p>A ranged bar spans from <code>from</code> to <code>to</code> along the position axis instead of
 being centered on a position:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nx">setData</span><span class="p">([{</span> <span class="k">from:</span> <span class="mi">0</span><span class="p">,</span> <span class="k">to:</span> <span class="mi">1</span><span class="p">,</span> <span class="k">value:</span> <span class="mi">4</span> <span class="p">},</span> <span class="p">{</span> <span class="k">from:</span> <span class="mi">1</span><span class="p">,</span> <span class="k">to:</span> <span class="mi">5</span><span class="p">,</span> <span class="k">value:</span> <span class="mi">7</span> <span class="p">}])</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nx">setData</span><span class="p">([{</span> <span class="k">from:</span> <span class="mi">0</span><span class="p">,</span> <span class="k">to:</span> <span class="mi">1</span><span class="p">,</span> <span class="k">value:</span> <span class="mi">4</span> <span class="p">},</span> <span class="p">{</span> <span class="k">from:</span> <span class="mi">1</span><span class="p">,</span> <span class="k">to:</span> <span class="mi">5</span><span class="p">,</span> <span class="k">value:</span> <span class="mi">7</span> <span class="p">}])</span>
 </code></pre></div>
 <p><code>barWidth</code> and <code>barOffset</code> do not apply to ranged bars. A series holds either
 ranged bars or position bars: when any object has <code>from</code> or <code>to</code>, all of them
@@ -1869,17 +1880,17 @@ are ranged. <a href="../histograms/">Histograms</a> are drawn this way.</p>
 <h2 id="color-bars-by-category">Color bars by category<a class="headerlink" href="#color-bars-by-category" title="Permanent link">&para;</a></h2>
 <p>List the categories in <code>categories</code> as <code>Category</code> objects and give each bar a
 <code>category</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">BarSeries</span> <span class="p">{</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="k">categories:</span> <span class="p">[</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>        <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Category</span> <span class="p">{</span> <span class="k">value:</span> <span class="mi">0</span><span class="p">;</span> <span class="k">name:</span> <span class="s2">"Profit"</span><span class="p">;</span> <span class="k">color:</span> <span class="s2">"#4ade80"</span> <span class="p">},</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>        <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Category</span> <span class="p">{</span> <span class="k">value:</span> <span class="mi">1</span><span class="p">;</span> <span class="k">name:</span> <span class="s2">"Loss"</span><span class="p">;</span> <span class="k">color:</span> <span class="s2">"#f87171"</span> <span class="p">}</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="p">]</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="k">Component.onCompleted:</span> <span class="nx">setData</span><span class="p">(</span><span class="nx">profit</span><span class="p">.</span><span class="nx">map</span><span class="p">((</span><span class="nx">value</span><span class="p">,</span> <span class="nx">month</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">({</span>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>        <span class="k">position:</span> <span class="nx">month</span><span class="p">,</span>
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>        <span class="k">value:</span> <span class="nx">value</span><span class="p">,</span>
-<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>        <span class="k">category:</span> <span class="nx">value</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="o">?</span> <span class="s2">"Profit"</span> <span class="o">:</span> <span class="s2">"Loss"</span>
-<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>    <span class="p">})))</span>
-<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">BarSeries</span> <span class="p">{</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="k">categories:</span> <span class="p">[</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>        <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Category</span> <span class="p">{</span> <span class="k">value:</span> <span class="mi">0</span><span class="p">;</span> <span class="k">name:</span> <span class="s2">"Profit"</span><span class="p">;</span> <span class="k">color:</span> <span class="s2">"#4ade80"</span> <span class="p">},</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>        <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Category</span> <span class="p">{</span> <span class="k">value:</span> <span class="mi">1</span><span class="p">;</span> <span class="k">name:</span> <span class="s2">"Loss"</span><span class="p">;</span> <span class="k">color:</span> <span class="s2">"#f87171"</span> <span class="p">}</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    <span class="p">]</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    <span class="k">Component.onCompleted:</span> <span class="nx">setData</span><span class="p">(</span><span class="nx">profit</span><span class="p">.</span><span class="nx">map</span><span class="p">((</span><span class="nx">value</span><span class="p">,</span> <span class="nx">month</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">({</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>        <span class="k">position:</span> <span class="nx">month</span><span class="p">,</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>        <span class="k">value:</span> <span class="nx">value</span><span class="p">,</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>        <span class="k">category:</span> <span class="nx">value</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="o">?</span> <span class="s2">"Profit"</span> <span class="o">:</span> <span class="s2">"Loss"</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>    <span class="p">})))</span>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="p">}</span>
 </code></pre></div>
 <ul>
 <li>Each <code>Category</code> has an integer <code>value</code> and an optional <code>name</code>, <code>color</code>, and
@@ -1925,14 +1936,14 @@ bars on either side of <code>baselineValue</code>:</p>
 <p>Combine flags with <code>|</code>, as in <code>BarSeries.ValueEdge | BarSeries.Sides</code>. A
 category's <code>borderColor</code> replaces <code>border.color</code> for its bars, so one series
 can draw translucent bars with an opaque cap at each value:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">BarSeries</span> <span class="p">{</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="k">border.width:</span> <span class="mi">3</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    <span class="k">border.edges:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">BarSeries</span><span class="p">.</span><span class="nx">ValueEdge</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="k">categories:</span> <span class="p">[</span>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>        <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Category</span> <span class="p">{</span> <span class="k">value:</span> <span class="mi">0</span><span class="p">;</span> <span class="k">name:</span> <span class="s2">"Profit"</span><span class="p">;</span> <span class="k">color:</span> <span class="nx">Qt</span><span class="p">.</span><span class="nx">rgba</span><span class="p">(</span><span class="mf">0.29</span><span class="p">,</span> <span class="mf">0.87</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.35</span><span class="p">);</span> <span class="k">borderColor:</span> <span class="s2">"#4ade80"</span> <span class="p">},</span>
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>        <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Category</span> <span class="p">{</span> <span class="k">value:</span> <span class="mi">1</span><span class="p">;</span> <span class="k">name:</span> <span class="s2">"Loss"</span><span class="p">;</span> <span class="k">color:</span> <span class="nx">Qt</span><span class="p">.</span><span class="nx">rgba</span><span class="p">(</span><span class="mf">0.97</span><span class="p">,</span> <span class="mf">0.44</span><span class="p">,</span> <span class="mf">0.44</span><span class="p">,</span> <span class="mf">0.35</span><span class="p">);</span> <span class="k">borderColor:</span> <span class="s2">"#f87171"</span> <span class="p">}</span>
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>    <span class="p">]</span>
-<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">BarSeries</span> <span class="p">{</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="k">border.width:</span> <span class="mi">3</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    <span class="k">border.edges:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">BarSeries</span><span class="p">.</span><span class="nx">ValueEdge</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    <span class="k">categories:</span> <span class="p">[</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>        <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Category</span> <span class="p">{</span> <span class="k">value:</span> <span class="mi">0</span><span class="p">;</span> <span class="k">name:</span> <span class="s2">"Profit"</span><span class="p">;</span> <span class="k">color:</span> <span class="nx">Qt</span><span class="p">.</span><span class="nx">rgba</span><span class="p">(</span><span class="mf">0.29</span><span class="p">,</span> <span class="mf">0.87</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.35</span><span class="p">);</span> <span class="k">borderColor:</span> <span class="s2">"#4ade80"</span> <span class="p">},</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>        <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Category</span> <span class="p">{</span> <span class="k">value:</span> <span class="mi">1</span><span class="p">;</span> <span class="k">name:</span> <span class="s2">"Loss"</span><span class="p">;</span> <span class="k">color:</span> <span class="nx">Qt</span><span class="p">.</span><span class="nx">rgba</span><span class="p">(</span><span class="mf">0.97</span><span class="p">,</span> <span class="mf">0.44</span><span class="p">,</span> <span class="mf">0.44</span><span class="p">,</span> <span class="mf">0.35</span><span class="p">);</span> <span class="k">borderColor:</span> <span class="s2">"#f87171"</span> <span class="p">}</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    <span class="p">]</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="p">}</span>
 </code></pre></div>
 <ul>
 <li>The stroke lies inside the bar, so a cap's outer edge is at the value. A bar
@@ -1945,14 +1956,14 @@ can draw translucent bars with an opaque cap at each value:</p>
 </ul>
 <h2 id="color-bars-by-value">Color bars by value<a class="headerlink" href="#color-bars-by-value" title="Permanent link">&para;</a></h2>
 <p>Assign a <a href="../../api/classQAccelPlot_1_1Colormap/"><code>Colormap</code></a> to color each bar from <code>colorSource</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">BarSeries</span> <span class="p">{</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="k">colorSource:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">BarSeries</span><span class="p">.</span><span class="nx">Position</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    <span class="k">colormap:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Colormap</span> <span class="p">{</span>
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>        <span class="k">preset:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Colormap</span><span class="p">.</span><span class="nx">Viridis</span>
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>        <span class="k">min:</span> <span class="mi">0</span>
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>        <span class="k">max:</span> <span class="mi">10</span>
-<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    <span class="p">}</span>
-<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">BarSeries</span> <span class="p">{</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>    <span class="k">colorSource:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">BarSeries</span><span class="p">.</span><span class="nx">Position</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>    <span class="k">colormap:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Colormap</span> <span class="p">{</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>        <span class="k">preset:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Colormap</span><span class="p">.</span><span class="nx">Viridis</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>        <span class="k">min:</span> <span class="mi">0</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>        <span class="k">max:</span> <span class="mi">10</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>    <span class="p">}</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="p">}</span>
 </code></pre></div>
 <table>
 <thead>
@@ -2018,9 +2029,9 @@ as a click, or -1.</p>
 </ul>
 <h2 id="feed-data-from-c">Feed data from C++<a class="headerlink" href="#feed-data-from-c" title="Permanent link">&para;</a></h2>
 <p>Pass a vector of interleaved <code>(position, value)</code> pairs to <code>setData()</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1">// Three bars: 4 at position 0, 7 at position 1, 5 at position 2.</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="k">auto</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="p">{</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">4.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">7.0</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0</span><span class="p">,</span><span class="w"> </span><span class="mf">5.0</span><span class="p">};</span>
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="n">bars</span><span class="o">-&gt;</span><span class="n">setData</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">data</span><span class="p">),</span><span class="w"> </span><span class="mi">3</span><span class="p">);</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1">// Three bars: 4 at position 0, 7 at position 1, 5 at position 2.</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="k">auto</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="p">{</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">4.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">7.0</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0</span><span class="p">,</span><span class="w"> </span><span class="mf">5.0</span><span class="p">};</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="n">bars</span><span class="o">-&gt;</span><span class="n">setData</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">data</span><span class="p">),</span><span class="w"> </span><span class="mi">3</span><span class="p">);</span>
 </code></pre></div>
 <p><code>setData()</code> keeps doubles and uploads them relative to an origin near the
 data, so large positions such as epoch timestamps stay precise.</p>
@@ -2031,7 +2042,8 @@ thread; see the
 <a href="../../performance/">Performance guide</a>.</p>
 <h2 id="invalid-bars">Invalid bars<a class="headerlink" href="#invalid-bars" title="Permanent link">&para;</a></h2>
 <p>A bar with a NaN or infinite position, or a NaN value, is not drawn. An
-infinite value reaches the plot edge.</p>
+infinite value reaches the plot edge. In a QML list, a coordinate that is
+neither a number nor a <code>Date</code> counts as NaN and logs a warning.</p>
 <p>Complete source: <a href="https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/plot_types/bar_chart"><code>examples/plot_types/bar_chart</code></a></p>
 
 

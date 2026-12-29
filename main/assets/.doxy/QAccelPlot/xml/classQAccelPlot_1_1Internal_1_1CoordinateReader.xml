@@ -1,0 +1,104 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classQAccelPlot_1_1Internal_1_1CoordinateReader" kind="class" language="C++" prot="public">
+    <compoundname>QAccelPlot::Internal::CoordinateReader</compoundname>
+    <includes local="no">CoordinateReader.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classQAccelPlot_1_1Internal_1_1CoordinateReader_1a5f4bfea08046023be3a26cec143b1a5d" prot="private" static="no" mutable="no">
+        <type>const char *</type>
+        <definition>const char* QAccelPlot::Internal::CoordinateReader::seriesName_</definition>
+        <argsstring></argsstring>
+        <name>seriesName_</name>
+        <qualifiedname>QAccelPlot::Internal::CoordinateReader::seriesName_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/CoordinateReader.hpp" line="28" column="16" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/CoordinateReader.hpp" bodystart="28" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1Internal_1_1CoordinateReader_1a098e90e1c8f86a2397106fa63b59c133" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool QAccelPlot::Internal::CoordinateReader::warned_</definition>
+        <argsstring></argsstring>
+        <name>warned_</name>
+        <qualifiedname>QAccelPlot::Internal::CoordinateReader::warned_</qualifiedname>
+        <initializer>= false</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/CoordinateReader.hpp" line="29" column="10" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/CoordinateReader.hpp" bodystart="29" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1CoordinateReader_1a493d9174a917f47abac3753f0788ddee" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>QAccelPlot::Internal::CoordinateReader::CoordinateReader</definition>
+        <argsstring>(const char *seriesName)</argsstring>
+        <name>CoordinateReader</name>
+        <qualifiedname>QAccelPlot::Internal::CoordinateReader::CoordinateReader</qualifiedname>
+        <param>
+          <type>const char *</type>
+          <declname>seriesName</declname>
+        </param>
+        <briefdescription>
+<para>Constructs a reader whose warning starts with <emphasis>seriesName</emphasis>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/CoordinateReader.hpp" line="19" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1CoordinateReader_1a83306da990e7e866eb8a9891d87e3098" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>double</type>
+        <definition>double QAccelPlot::Internal::CoordinateReader::read</definition>
+        <argsstring>(const QVariant &amp;value, const QString &amp;key, qsizetype index, double missing)</argsstring>
+        <name>read</name>
+        <qualifiedname>QAccelPlot::Internal::CoordinateReader::read</qualifiedname>
+        <param>
+          <type>const QVariant &amp;</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>const QString &amp;</type>
+          <declname>key</declname>
+        </param>
+        <param>
+          <type>qsizetype</type>
+          <declname>index</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>missing</declname>
+        </param>
+        <briefdescription>
+<para>Returns coordinate <emphasis>key</emphasis> of data point <emphasis>index</emphasis> as a double. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>A date is its milliseconds since the Unix epoch. An unset or null <emphasis>value</emphasis> is <emphasis>missing</emphasis>. Any other <emphasis>value</emphasis> that is not a number is NaN. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/CoordinateReader.hpp" line="25" column="12"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Reads the coordinates in a QML list of data points, and logs a warning for the first unreadable one. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Use one reader per list. </para>
+    </detaileddescription>
+    <location file="QAccelPlot/src/QAccelPlot/series/internal/CoordinateReader.hpp" line="16" column="1" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/CoordinateReader.hpp" bodystart="16" bodyend="30"/>
+    <listofallmembers>
+      <member refid="classQAccelPlot_1_1Internal_1_1CoordinateReader_1a493d9174a917f47abac3753f0788ddee" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::CoordinateReader</scope><name>CoordinateReader</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1CoordinateReader_1a83306da990e7e866eb8a9891d87e3098" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::CoordinateReader</scope><name>read</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1CoordinateReader_1a5f4bfea08046023be3a26cec143b1a5d" prot="private" virt="non-virtual"><scope>QAccelPlot::Internal::CoordinateReader</scope><name>seriesName_</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1CoordinateReader_1a098e90e1c8f86a2397106fa63b59c133" prot="private" virt="non-virtual"><scope>QAccelPlot::Internal::CoordinateReader</scope><name>warned_</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

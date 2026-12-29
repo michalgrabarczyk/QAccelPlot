@@ -6,6 +6,7 @@
     <innerfile refid="CategoryList_8hpp">CategoryList.hpp</innerfile>
     <innerfile refid="CategoryTable_8hpp">CategoryTable.hpp</innerfile>
     <innerfile refid="CellValues_8hpp">CellValues.hpp</innerfile>
+    <innerfile refid="CoordinateReader_8hpp">CoordinateReader.hpp</innerfile>
     <innerfile refid="HeatmapCells_8hpp">HeatmapCells.hpp</innerfile>
     <innerfile refid="HeatmapGrid_8hpp">HeatmapGrid.hpp</innerfile>
     <innerfile refid="HoverIndexBudget_8hpp">HoverIndexBudget.hpp</innerfile>
