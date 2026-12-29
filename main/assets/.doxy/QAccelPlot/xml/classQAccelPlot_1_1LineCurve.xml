@@ -2404,6 +2404,7 @@
       <member refid="classQAccelPlot_1_1PlotSeries_1a8b6aac884387c8f8471b1eaab5557872" prot="protected" virt="non-virtual"><scope>QAccelPlot::LineCurve</scope><name>extendYDataRange</name></member>
       <member refid="classQAccelPlot_1_1LineCurve_1ae137b097e2885ae37c8d7d7f90744691" prot="private" virt="non-virtual"><scope>QAccelPlot::LineCurve</scope><name>finishTransition</name></member>
       <member refid="classQAccelPlot_1_1LineCurve_1a65aa3674c5b11428a012217d03c8cdff" prot="private" virt="non-virtual"><scope>QAccelPlot::LineCurve</scope><name>firstChangedPoint</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a071aa35535f47dbe3f807c59a73efafc" prot="protected" virt="virtual"><scope>QAccelPlot::LineCurve</scope><name>fitRoom</name></member>
       <member refid="classQAccelPlot_1_1LineCurve_1a943de97e88d932792766b48979203a29" prot="private" virt="non-virtual"><scope>QAccelPlot::LineCurve</scope><name>frameBuffer_</name></member>
       <member refid="classQAccelPlot_1_1LineCurve_1a304e3f9be82a9fea7cb84b0c55068d9c" prot="public" virt="non-virtual"><scope>QAccelPlot::LineCurve</scope><name>gaps</name></member>
       <member refid="classQAccelPlot_1_1LineCurve_1a7e81c6340766beef529e410f693f1337" prot="public" virt="non-virtual"><scope>QAccelPlot::LineCurve</scope><name>gaps</name></member>

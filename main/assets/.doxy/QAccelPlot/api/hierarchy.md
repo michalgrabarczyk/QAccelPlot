@@ -77,6 +77,7 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
 * **struct** [**QAccelPlot::Internal::ColormapExtremeUniforms**](structQAccelPlot_1_1Internal_1_1ColormapExtremeUniforms.md) _The std140 uniform members that colormap\_extremes.glsl reads, at a 16-byte aligned offset._ 
 * **struct** [**QAccelPlot::Internal::DataTextureStream**](structQAccelPlot_1_1Internal_1_1DataTextureStream.md) _How a data texture takes data that grows at its end and loses its oldest items._ 
 * **struct** [**QAccelPlot::Internal::DataTextureUploadTotals**](structQAccelPlot_1_1Internal_1_1DataTextureUploadTotals.md) _How many data textures were uploaded since the last reset, and how many bytes they held._ 
+* **struct** [**QAccelPlot::Internal::FitRoom**](structQAccelPlot_1_1Internal_1_1FitRoom.md) _The ends of a data range that a fit leaves room beyond._ 
 * **struct** [**QAccelPlot::Internal::GlowStyle**](structQAccelPlot_1_1Internal_1_1GlowStyle.md) _How the shaders draw a_ `Glow` _halo; see shaders/glow.glsl._
 * **struct** [**QAccelPlot::Internal::GlowUniforms**](structQAccelPlot_1_1Internal_1_1GlowUniforms.md) _The std140 uniform members of a_ `Glow` _halo,_`glowColor` _and_`glowParams` _, at a 16-byte aligned offset._
 * **struct** [**QAccelPlot::Internal::GrabSize**](structQAccelPlot_1_1Internal_1_1GrabSize.md) _Sizes of one item grab._ 

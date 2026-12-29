@@ -66,6 +66,7 @@
     <member refid="classQAccelPlot_1_1Axis_1a0cc25df16f162e4759e2256b6b8dc223" kind="variable"><name>dataMax_</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a91b5c61fad6a70a5cc76f25f1688ba37" kind="variable"><name>dataRangeStale_</name></member>
     <member refid="classQAccelPlot_1_1Axis_1ab641c34b2d94fbf21cef06f0f5f84edb" kind="variable"><name>dataRangeOrigin_</name></member>
+    <member refid="classQAccelPlot_1_1Axis_1a7e01dba8077f4d3dd6c26005c837ea03" kind="variable"><name>fitRoom_</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a2a814e688b01678392bef9d96eca2786" kind="variable"><name>dataRangeSources_</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a82e738c90d9c07a2a7601d2635cc9e5f" kind="variable"><name>hovered_</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a8de50f3817a6c5c5b67e2ccad060d24c" kind="variable"><name>hoverEnabled_</name></member>
@@ -716,6 +717,7 @@
     <member refid="classQAccelPlot_1_1BarSeries_1a5b5f325f5916fac62618e816fa997f2e" kind="function"><name>onAxisScaleChanged</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a735bbac8ac544d6cf2ba582ccf376bcb" kind="function"><name>computeDataRanges</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a4298c80f5ff0084e0767e1d6f6c89411" kind="function"><name>dataPointRanges</name></member>
+    <member refid="classQAccelPlot_1_1BarSeries_1a550eef899263d17a98ada51e73c051ce" kind="function"><name>fitRoom</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a5d395ec9c2c75674189e2a5b4c286e63" kind="function"><name>supportsEffect</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a009a971558b9d8ef7b12b64a141c54c8" kind="function"><name>onDataPointsChanged</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a5e3a2d05c751f4ac3cd7ba34bdea8095" kind="function"><name>collectColorValues</name></member>
@@ -1592,6 +1594,8 @@
   <compound refid="structQAccelPlot_1_1PlotSeries_1_1DataRanges" kind="struct"><name>QAccelPlot::PlotSeries::DataRanges</name>
     <member refid="structQAccelPlot_1_1PlotSeries_1_1DataRanges_1ab5a5015a8ea3403dd578edd8108e2d38" kind="variable"><name>x</name></member>
     <member refid="structQAccelPlot_1_1PlotSeries_1_1DataRanges_1a660f91419f65490acc1a6a15fec63377" kind="variable"><name>y</name></member>
+    <member refid="structQAccelPlot_1_1PlotSeries_1_1DataRanges_1a2d4ee80e1d22ee304a16ea56153480a3" kind="variable"><name>xRoom</name></member>
+    <member refid="structQAccelPlot_1_1PlotSeries_1_1DataRanges_1aaaca1cec42ffc93c945eb872342792a9" kind="variable"><name>yRoom</name></member>
   </compound>
   <compound refid="structQAccelPlot_1_1Axis_1_1DataRangeSource" kind="struct"><name>QAccelPlot::Axis::DataRangeSource</name>
     <member refid="structQAccelPlot_1_1Axis_1_1DataRangeSource_1a0df57fb0a65daedb59afce1b2b230718" kind="variable"><name>series</name></member>
@@ -1900,6 +1904,10 @@
   <compound refid="structQAccelPlot_1_1FillSamples" kind="struct"><name>QAccelPlot::FillSamples</name>
     <member refid="structQAccelPlot_1_1FillSamples_1afb7393fb469441b2a8adf0a8b039ab8e" kind="variable"><name>pointCounts</name></member>
     <member refid="structQAccelPlot_1_1FillSamples_1a7adf662264ec86ecf3b512f5b870e3ad" kind="variable"><name>points</name></member>
+  </compound>
+  <compound refid="structQAccelPlot_1_1Internal_1_1FitRoom" kind="struct"><name>QAccelPlot::Internal::FitRoom</name>
+    <member refid="structQAccelPlot_1_1Internal_1_1FitRoom_1a3718ef70d80910f45aa9dfbd7120f69c" kind="variable"><name>below</name></member>
+    <member refid="structQAccelPlot_1_1Internal_1_1FitRoom_1a78193128f7efe7c047ff24b3171ab823" kind="variable"><name>above</name></member>
   </compound>
   <compound refid="classQAccelPlot_1_1Internal_1_1FrontStarts" kind="class"><name>QAccelPlot::Internal::FrontStarts</name>
     <member refid="classQAccelPlot_1_1Internal_1_1FrontStarts_1a2fa3e5d26f6fd96fa7a9d476db747f14" kind="variable"><name>kSamples</name></member>
@@ -3598,6 +3606,7 @@
     <member refid="classQAccelPlot_1_1PlotSeries_1a7c160bd8480b18303e574266397d66d3" kind="property"><name>effects</name></member>
     <member refid="classQAccelPlot_1_1PlotSeries_1af46b6cad22a7db687f5b6a93c960abd4" kind="variable"><name>renderCapacity_</name></member>
     <member refid="classQAccelPlot_1_1PlotSeries_1a7e959948dfdc3fded2cfd5819c62ee61" kind="variable"><name>overRenderCapacity_</name></member>
+    <member refid="classQAccelPlot_1_1PlotSeries_1a9c05b17b809103942e6d7089d28f6db9" kind="friend"><name>Axis</name></member>
     <member refid="classQAccelPlot_1_1PlotSeries_1a42b492337423f662f507c45a51d509c3" kind="friend"><name>SeriesInspection</name></member>
     <member refid="classQAccelPlot_1_1PlotSeries_1af6f92ce1126990d2a4fcebb7a67814b4" kind="variable"><name>hoverSupported_</name></member>
     <member refid="classQAccelPlot_1_1PlotSeries_1af122f5cc3abf6129432743ac08a583be" kind="variable"><name>hoverEnabled_</name></member>
@@ -3616,6 +3625,8 @@
     <member refid="classQAccelPlot_1_1PlotSeries_1a498c2a769ae03b7ab19cbb277e429396" kind="variable"><name>legendSymbol_</name></member>
     <member refid="classQAccelPlot_1_1PlotSeries_1a902103d6e34a819efada04e65a3c24c9" kind="variable"><name>xDataRange_</name></member>
     <member refid="classQAccelPlot_1_1PlotSeries_1af2c9c8ed8cc7f33251a31113a5d6fa6f" kind="variable"><name>yDataRange_</name></member>
+    <member refid="classQAccelPlot_1_1PlotSeries_1a3094240a7dc69d63b886dc43644cb677" kind="variable"><name>xFitRoom_</name></member>
+    <member refid="classQAccelPlot_1_1PlotSeries_1a95b087c58ee94c32ff117a74e2c18868" kind="variable"><name>yFitRoom_</name></member>
     <member refid="classQAccelPlot_1_1PlotSeries_1a2aa6db085fd5dcb44b847c8f0aa9186c" kind="variable"><name>dataRangesStale_</name></member>
     <member refid="classQAccelPlot_1_1PlotSeries_1acd19ac05b2203692f303edc9524edf72" kind="variable"><name>dataRangesGiven_</name></member>
     <member refid="classQAccelPlot_1_1PlotSeries_1a48ff4e43727d573fefeeea78195ddad6" kind="variable"><name>updateBounds_</name></member>
@@ -3696,6 +3707,7 @@
     <member refid="classQAccelPlot_1_1PlotSeries_1a9bc3829157d222d0382bca8fd0025c54" kind="function"><name>positionInspectionSupported</name></member>
     <member refid="classQAccelPlot_1_1PlotSeries_1aa12ee9f8a4fb237b8cf8789ae1a9df7e" kind="function"><name>inspectionDataPointAt</name></member>
     <member refid="classQAccelPlot_1_1PlotSeries_1a5fcaa8127513e48c7c67443782811a1e" kind="function"><name>computeDataRanges</name></member>
+    <member refid="classQAccelPlot_1_1PlotSeries_1a071aa35535f47dbe3f807c59a73efafc" kind="function"><name>fitRoom</name></member>
     <member refid="classQAccelPlot_1_1PlotSeries_1a6d479055f9c3acfd2be5befa8cf6d1a8" kind="function"><name>invalidateDataRanges</name></member>
     <member refid="classQAccelPlot_1_1PlotSeries_1ae2e0442b124fe1071366483c975fcd3e" kind="function"><name>discardDataBounds</name></member>
     <member refid="classQAccelPlot_1_1PlotSeries_1ab4c3a9f96024e2929e8122ac37cb69d3" kind="function"><name>extendXDataRange</name></member>
@@ -4194,6 +4206,7 @@
     <member refid="classQAccelPlot_1_1RectangleSeries_1a65a2b6755c7a599eaf6ff1fb3e54c6a7" kind="function"><name>hoverMoveEvent</name></member>
     <member refid="classQAccelPlot_1_1RectangleSeries_1abb8c966134316217b61aa27731cd4de9" kind="function"><name>hoverLeaveEvent</name></member>
     <member refid="classQAccelPlot_1_1RectangleSeries_1a9258965161abf24d2853375aedf3752d" kind="function"><name>onAxisScaleChanged</name></member>
+    <member refid="classQAccelPlot_1_1RectangleSeries_1ab2d357e343b5d432ff5b472782407a3c" kind="function"><name>computeDataRanges</name></member>
     <member refid="classQAccelPlot_1_1RectangleSeries_1ac9201e393e27a1bab2137e9a215b6bf9" kind="function"><name>onDataPointsChanged</name></member>
     <member refid="classQAccelPlot_1_1RectangleSeries_1a8acf59efd1f01e26e9bfe60351bc67e6" kind="function"><name>onCategoriesChanged</name></member>
     <member refid="classQAccelPlot_1_1RectangleSeries_1ac480f0ea73396ff32faf7afb7f8e8f4c" kind="function"><name>validateCategories</name></member>
@@ -5076,7 +5089,7 @@
     <member refid="AspectLock_8hpp_1aa0279c72872049acbf156f9d096aaded" kind="function"><name>aspectLockGroups</name></member>
     <member refid="AspectLock_8hpp_1a951fd0b2a314588e3f4da01836f38234" kind="function"><name>aspectLockGroupOf</name></member>
     <member refid="AspectLock_8hpp_1ac9911e98f8d1ccb214c31be429a146fb" kind="function"><name>containLockedRanges</name></member>
-    <member refid="DataFitRange_8hpp_1a843d7ee853096124e892f4ad088cdf11" kind="function"><name>dataFitRange</name></member>
+    <member refid="DataFitRange_8hpp_1a6ef3e6418b6f1bdb3d169d7667ea8803" kind="function"><name>dataFitRange</name></member>
     <member refid="EffectiveLimits_8hpp_1a818113e6061fc4813d7442ffc4cbfc59" kind="function"><name>areInvertedBounds</name></member>
     <member refid="EffectiveLimits_8hpp_1a0a8e7a891067c5f2fddfe856f7b0c037" kind="function"><name>dataLengthOf</name></member>
     <member refid="EffectiveLimits_8hpp_1ae03ea009709f02aa3f3228b9fec6e924" kind="function"><name>withoutRoundingCreep</name></member>

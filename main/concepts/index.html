@@ -1758,8 +1758,10 @@ place clipped overlays and custom tools.</p>
 </ul>
 <p>Panning and zooming change the viewport. <a href="../api/classQAccelPlot_1_1Axis/#function-rescaletodata"><code>rescaleToData()</code></a>
 sets the viewport to fit the data range, and <a href="../api/classQAccelPlot_1_1Axis/#property-autorescale-12"><code>autoRescale</code></a>
-does so on every data update. A series reports its data range to the
-axes set in its <a href="../api/classQAccelPlot_1_1PlotSeries/#property-xaxis-12"><code>xAxis</code></a> and <a href="../api/classQAccelPlot_1_1PlotSeries/#property-yaxis-12"><code>yAxis</code></a> properties.
+does so on every data update. A fit leaves room beyond the smallest bar or
+rectangle that starts at the plot edge, so it stays visible. A series reports
+its data range to the axes set in its <a href="../api/classQAccelPlot_1_1PlotSeries/#property-xaxis-12"><code>xAxis</code></a> and
+<a href="../api/classQAccelPlot_1_1PlotSeries/#property-yaxis-12"><code>yAxis</code></a> properties.
 The data range is
 <a href="../performance/#data-ranges-are-computed-on-demand">computed on demand</a>.
 <a href="../api/classQAccelPlot_1_1Axis/#property-limits-12"><code>limits</code></a> keep the

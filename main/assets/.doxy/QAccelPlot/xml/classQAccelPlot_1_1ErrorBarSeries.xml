@@ -1974,6 +1974,7 @@
       <member refid="classQAccelPlot_1_1ErrorBarSeries_1ac127fbefdf42bad109ea05367faaa5f1" prot="public" virt="non-virtual"><scope>QAccelPlot::ErrorBarSeries</scope><name>exitTransitionChanged</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1ab4c3a9f96024e2929e8122ac37cb69d3" prot="protected" virt="non-virtual"><scope>QAccelPlot::ErrorBarSeries</scope><name>extendXDataRange</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a8b6aac884387c8f8471b1eaab5557872" prot="protected" virt="non-virtual"><scope>QAccelPlot::ErrorBarSeries</scope><name>extendYDataRange</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a071aa35535f47dbe3f807c59a73efafc" prot="protected" virt="virtual"><scope>QAccelPlot::ErrorBarSeries</scope><name>fitRoom</name></member>
       <member refid="classQAccelPlot_1_1ErrorBarSeries_1aa0b8231676c305d58d9f3fa50d1c7837" prot="private" virt="non-virtual"><scope>QAccelPlot::ErrorBarSeries</scope><name>hitIndex_</name></member>
       <member refid="classQAccelPlot_1_1ErrorBarSeries_1a81a2d7e32086c94eb751cddba7bf165d" prot="public" virt="non-virtual"><scope>QAccelPlot::ErrorBarSeries</scope><name>hoverColor</name></member>
       <member refid="classQAccelPlot_1_1ErrorBarSeries_1a5774e010166fd732fed18eff0f5e16eb" prot="public" virt="non-virtual"><scope>QAccelPlot::ErrorBarSeries</scope><name>hoverColor</name></member>

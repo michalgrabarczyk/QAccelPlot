@@ -1448,6 +1448,9 @@ Q_INVOKABLE void QAccelPlot::Axis::rescaleToData ()
 
 
 
+Leaves room beyond a bar or rectangle that ends at `dataMin` or `dataMax` and starts at the plot edge there, because the axis cannot place its other end (infinite, or at or below 0 on a log scale): a decade on a log scale, otherwise a tenth of the data range's span. The room stops at `limits`.
+
+
 A reversed axis (`viewportMin` above `viewportMax`) stays reversed. Keeps the viewport while the axis has no data range (see `hasDataRange()`), and keeps it inside `limits`. With an aspect lock, the range of this axis or of the other locked axes may be widened to keep the ratio (see `aspectAxis`). Emits `rangeChanged()` at most once on each axis. 
 
 

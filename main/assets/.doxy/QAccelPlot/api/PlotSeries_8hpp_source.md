@@ -204,11 +204,14 @@ protected:
     virtual InspectionDataPoint inspectionDataPointAt(const QPointF& position) const;
 
     struct DataRanges {
-        std::optional<Range> x; 
-        std::optional<Range> y; 
+        std::optional<Range> x;    
+        std::optional<Range> y;    
+        Internal::FitRoom xRoom{}; 
+        Internal::FitRoom yRoom{}; 
     };
 
     virtual DataRanges computeDataRanges() const;
+    virtual Internal::FitRoom fitRoom(Qt::Orientation dimension) const;
     void invalidateDataRanges();
     void discardDataBounds();
     void extendXDataRange(qreal x);
@@ -236,6 +239,7 @@ protected:
     bool overRenderCapacity_{false};
 
 private:
+    friend class Axis;
     friend class SeriesInspection;
 
     void handleAxisScaleChanged();
@@ -274,6 +278,8 @@ private:
     // The ranges are a cache of a scan over the records, refreshed by const readers.
     mutable std::optional<Range> xDataRange_;
     mutable std::optional<Range> yDataRange_;
+    mutable Internal::FitRoom xFitRoom_;
+    mutable Internal::FitRoom yFitRoom_;
     mutable bool dataRangesStale_{false};
     // Whether the ranges started from given bounds instead of a scan.
     bool dataRangesGiven_{false};

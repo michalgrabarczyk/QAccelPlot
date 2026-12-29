@@ -1774,7 +1774,9 @@ including each append:</p>
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="p">}</span>
 </code></pre></div>
 <ul>
-<li>The fit is exact, as with <a href="../../api/classQAccelPlot_1_1Axis/#function-rescaletodata"><code>rescaleToData()</code></a>.</li>
+<li>The fit ends exactly at the data, except for the room that
+  <a href="../../api/classQAccelPlot_1_1Axis/#function-rescaletodata"><code>rescaleToData()</code></a> leaves for <a href="../bar-charts/#draw-bars">bars</a>
+  and rectangles that start at the plot edge.</li>
 <li>A reversed axis stays reversed. Declare one with <code>viewportMin</code> above
   <code>viewportMax</code>, such as <code>viewportMin: 10; viewportMax: 1</code>.</li>
 <li>A panned or zoomed viewport is replaced on the next update. Set

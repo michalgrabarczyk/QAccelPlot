@@ -1965,6 +1965,7 @@
       <member refid="classQAccelPlot_1_1PlotSeries_1ab4c3a9f96024e2929e8122ac37cb69d3" prot="protected" virt="non-virtual"><scope>QAccelPlot::PointCloud</scope><name>extendXDataRange</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a8b6aac884387c8f8471b1eaab5557872" prot="protected" virt="non-virtual"><scope>QAccelPlot::PointCloud</scope><name>extendYDataRange</name></member>
       <member refid="classQAccelPlot_1_1PointCloud_1ae69297fbaf3cb71d681241abf377de1c" prot="private" virt="non-virtual"><scope>QAccelPlot::PointCloud</scope><name>finishValueChange</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a071aa35535f47dbe3f807c59a73efafc" prot="protected" virt="virtual"><scope>QAccelPlot::PointCloud</scope><name>fitRoom</name></member>
       <member refid="classQAccelPlot_1_1PointCloud_1a94a62a9ebc787f1d8b3fa1c78e95a669" prot="private" virt="non-virtual"><scope>QAccelPlot::PointCloud</scope><name>frameBuffer_</name></member>
       <member refid="classQAccelPlot_1_1PointCloud_1a08ede2666d5ef51c06995bb9eadc20a5" prot="private" virt="non-virtual"><scope>QAccelPlot::PointCloud</scope><name>hasValues</name></member>
       <member refid="classQAccelPlot_1_1PointCloud_1a37691b0896c6e40df91c2cbd9ea982f1" prot="public" virt="non-virtual"><scope>QAccelPlot::PointCloud</scope><name>hoverColor</name></member>

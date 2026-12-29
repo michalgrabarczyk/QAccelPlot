@@ -2148,6 +2148,7 @@
       <member refid="classQAccelPlot_1_1CandlestickSeries_1abd70ee429604d5360e7e48922a34a6ea" prot="public" virt="non-virtual"><scope>QAccelPlot::CandlestickSeries</scope><name>exitTransitionChanged</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1ab4c3a9f96024e2929e8122ac37cb69d3" prot="protected" virt="non-virtual"><scope>QAccelPlot::CandlestickSeries</scope><name>extendXDataRange</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a8b6aac884387c8f8471b1eaab5557872" prot="protected" virt="non-virtual"><scope>QAccelPlot::CandlestickSeries</scope><name>extendYDataRange</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a071aa35535f47dbe3f807c59a73efafc" prot="protected" virt="virtual"><scope>QAccelPlot::CandlestickSeries</scope><name>fitRoom</name></member>
       <member refid="classQAccelPlot_1_1CandlestickSeries_1af1c58c2200fc57c99580c1653e99a07b" prot="private" virt="non-virtual"><scope>QAccelPlot::CandlestickSeries</scope><name>halfCandleWidth</name></member>
       <member refid="classQAccelPlot_1_1CandlestickSeries_1a6b83821de2da1ec9ea0b34f26d87e986" prot="private" virt="non-virtual"><scope>QAccelPlot::CandlestickSeries</scope><name>hitIndex_</name></member>
       <member refid="classQAccelPlot_1_1CandlestickSeries_1a7e255769661103c84d0828d27e2125c2" prot="public" virt="non-virtual"><scope>QAccelPlot::CandlestickSeries</scope><name>hoverColor</name></member>

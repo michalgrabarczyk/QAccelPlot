@@ -3878,6 +3878,7 @@
 <p><em>Fits the viewport range to the current</em> <code>dataMin</code> <em>/</em><code>dataMax</code> <em>range.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-74-1" name="__codelineno-74-1" href="#__codelineno-74-1"></a><span class="n">Q_INVOKABLE</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Axis</span><span class="o">::</span><span class="n">rescaleToData</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
 </code></pre></div></p>
+<p>Leaves room beyond a bar or rectangle that ends at <code>dataMin</code> or <code>dataMax</code> and starts at the plot edge there, because the axis cannot place its other end (infinite, or at or below 0 on a log scale): a decade on a log scale, otherwise a tenth of the data range's span. The room stops at <code>limits</code>.</p>
 <p>A reversed axis (<code>viewportMin</code> above <code>viewportMax</code>) stays reversed. Keeps the viewport while the axis has no data range (see <code>hasDataRange()</code>), and keeps it inside <code>limits</code>. With an aspect lock, the range of this axis or of the other locked axes may be widened to keep the ratio (see <code>aspectAxis</code>). Emits <code>rangeChanged()</code> at most once on each axis. </p>
 <hr>
 

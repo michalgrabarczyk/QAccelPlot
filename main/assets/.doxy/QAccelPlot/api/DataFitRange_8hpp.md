@@ -41,6 +41,11 @@
 | namespace | [**Internal**](namespaceQAccelPlot_1_1Internal.md) <br> |
 
 
+## Classes
+
+| Type | Name |
+| ---: | :--- |
+| struct | [**FitRoom**](structQAccelPlot_1_1Internal_1_1FitRoom.md) <br>_The ends of a data range that a fit leaves room beyond._  |
 
 
 

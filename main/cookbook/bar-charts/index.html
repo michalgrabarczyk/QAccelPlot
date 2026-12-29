@@ -1847,7 +1847,8 @@ the latest bar of a live feed. It keeps the bar's category; pass a fourth
 <p>Values below <code>baselineValue</code> extend the bar the other way. Set
 <code>baselineValue: -Infinity</code> to start the bars at the plot edge. On a
 logarithmic value axis, a baseline at or below zero also starts at the plot
-edge.</p>
+edge. Fitting the axis to the data then leaves room below the smallest bar: a
+decade on a logarithmic axis, otherwise a tenth of the data range's span.</p>
 <p>For category labels, use a <a href="../axis-formats/"><code>TextTickLabelFormatter</code></a> on the
 position axis.</p>
 <h2 id="group-bars">Group bars<a class="headerlink" href="#group-bars" title="Permanent link">&para;</a></h2>

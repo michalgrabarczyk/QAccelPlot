@@ -2953,6 +2953,10 @@
 <td style="text-align: left;"><a href="../classQAccelPlot_1_1Internal_1_1EffectiveLimits/"><strong>EffectiveLimits</strong></a> <br><em>The limits of an axis as they act on its viewport range, resolved once from the bounds, the smallest span, and the scale.</em></td>
 </tr>
 <tr>
+<td style="text-align: right;">struct</td>
+<td style="text-align: left;"><a href="../structQAccelPlot_1_1Internal_1_1FitRoom/"><strong>FitRoom</strong></a> <br><em>The ends of a data range that a fit leaves room beyond.</em></td>
+</tr>
+<tr>
 <td style="text-align: right;">class</td>
 <td style="text-align: left;"><a href="../classQAccelPlot_1_1Internal_1_1FrontStarts/"><strong>FrontStarts</strong></a> <br><em>When an eased reveal front reaches each share of the items.</em></td>
 </tr>
@@ -3355,7 +3359,7 @@
 </tr>
 <tr>
 <td style="text-align: right;"><a href="../structQAccelPlot_1_1Range/"><strong>Range</strong></a></td>
-<td style="text-align: left;"><a href="#function-datafitrange"><strong>dataFitRange</strong></a> (const <a href="../structQAccelPlot_1_1Range/"><strong>Range</strong></a> &amp; dataRange, bool logScale) <br><em>Returns the viewport range that fits</em> <em>dataRange</em> <em>on an axis with__logScale</em> <em>.</em></td>
+<td style="text-align: left;"><a href="#function-datafitrange"><strong>dataFitRange</strong></a> (const <a href="../structQAccelPlot_1_1Range/"><strong>Range</strong></a> &amp; dataRange, bool logScale, const <a href="../structQAccelPlot_1_1Internal_1_1FitRoom/"><strong>FitRoom</strong></a> &amp; room={}) <br><em>Returns the viewport range that fits</em> <em>dataRange</em> <em>on an axis with__logScale</em> <em>, with__room</em> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">double</td>
@@ -3973,13 +3977,14 @@
 <hr>
 
 <h3 id="function-datafitrange">function dataFitRange<a class="headerlink" href="#function-datafitrange" title="Permanent link">&para;</a></h3>
-<p><em>Returns the viewport range that fits</em> <em>dataRange</em> <em>on an axis with__logScale</em> <em>.</em>
+<p><em>Returns the viewport range that fits</em> <em>dataRange</em> <em>on an axis with__logScale</em> <em>, with__room</em> <em>.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="n">Range</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">dataFitRange</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Range</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">dataRange</span><span class="p">,</span>
-<a id="__codelineno-35-3" name="__codelineno-35-3" href="#__codelineno-35-3"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">logScale</span>
-<a id="__codelineno-35-4" name="__codelineno-35-4" href="#__codelineno-35-4"></a><span class="p">)</span><span class="w"> </span>
+<a id="__codelineno-35-3" name="__codelineno-35-3" href="#__codelineno-35-3"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">logScale</span><span class="p">,</span>
+<a id="__codelineno-35-4" name="__codelineno-35-4" href="#__codelineno-35-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">FitRoom</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">room</span><span class="o">=</span><span class="p">{}</span>
+<a id="__codelineno-35-5" name="__codelineno-35-5" href="#__codelineno-35-5"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
-<p>A log scale raises a bound that is not positive. Flat data, where <code>min</code> equals <code>max</code>, gets a small range around its value instead of a zero span. </p>
+<p>A log scale raises a bound that is not positive. Flat data, where <code>min</code> equals <code>max</code>, gets a small range around its value instead of a zero span. Room is a tenth of the data range's span, or a decade on a log scale; the range around flat data already has it. </p>
 <hr>
 
 <h3 id="function-datalengthof">function dataLengthOf<a class="headerlink" href="#function-datalengthof" title="Permanent link">&para;</a></h3>

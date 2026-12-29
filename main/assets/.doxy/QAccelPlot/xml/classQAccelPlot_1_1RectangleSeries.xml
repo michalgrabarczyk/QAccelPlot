@@ -21,7 +21,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="79" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" bodystart="79" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="81" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" bodystart="81" bodyend="-1"/>
       </memberdef>
       <memberdef kind="property" id="classQAccelPlot_1_1RectangleSeries_1ab5db60ed9c8b7777149175b6d897ea23" prot="public" static="no" readable="yes" writable="no" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type>QQmlListProperty&lt; <ref refid="classQAccelPlot_1_1Category" kindref="compound">Category</ref> &gt;</type>
@@ -38,7 +38,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="84" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" bodystart="84" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="86" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" bodystart="86" bodyend="-1"/>
       </memberdef>
       <memberdef kind="property" id="classQAccelPlot_1_1RectangleSeries_1a628e3158a675995a855c91b05f01a84d" prot="public" static="no" readable="yes" writable="no" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type><ref refid="classQAccelPlot_1_1Border" kindref="compound">Border</ref> *</type>
@@ -55,7 +55,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="88" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" bodystart="88" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="90" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" bodystart="90" bodyend="-1"/>
       </memberdef>
       <memberdef kind="property" id="classQAccelPlot_1_1RectangleSeries_1a09de44899bfb96bed192692a0d5b6d3e" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type>QColor</type>
@@ -73,7 +73,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="92" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" bodystart="92" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="94" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" bodystart="94" bodyend="-1"/>
       </memberdef>
       <memberdef kind="property" id="classQAccelPlot_1_1RectangleSeries_1a2e615e5b52a1ce9faba6f29829b23eec" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type>qreal</type>
@@ -91,7 +91,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="96" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" bodystart="96" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="98" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" bodystart="98" bodyend="-1"/>
       </memberdef>
       <memberdef kind="property" id="classQAccelPlot_1_1RectangleSeries_1a4a6c36243deec7974410e56b27b19df7" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type>qreal</type>
@@ -108,7 +108,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="98" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" bodystart="98" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="100" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" bodystart="100" bodyend="-1"/>
       </memberdef>
       <memberdef kind="property" id="classQAccelPlot_1_1RectangleSeries_1a0d60605cb2fc7c48505f697e5a1d6d9b" prot="public" static="no" readable="yes" writable="no" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type>int</type>
@@ -124,7 +124,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="100" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" bodystart="100" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="102" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" bodystart="102" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -140,7 +140,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="267" column="12" bodyfile="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" bodystart="267" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="271" column="12" bodyfile="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" bodystart="271" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1RectangleSeries_1a37e17c01d38e355e6da8618ad0a85de5" prot="private" static="no" mutable="no">
         <type>std::unique_ptr&lt; <ref refid="classQAccelPlot_1_1Internal_1_1CategoryList" kindref="compound">Internal::CategoryList</ref> &gt;</type>
@@ -154,7 +154,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="268" column="21" bodyfile="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" bodystart="268" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="272" column="21" bodyfile="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" bodystart="272" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1RectangleSeries_1a3a50bb62358de53c412f4bf5fefe07f6" prot="private" static="no" mutable="no">
         <type><ref refid="classQAccelPlot_1_1Border" kindref="compound">Border</ref> *</type>
@@ -169,7 +169,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="269" column="12" bodyfile="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" bodystart="269" bodyend="269"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="273" column="12" bodyfile="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" bodystart="273" bodyend="273"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1RectangleSeries_1a9f3cbe0746d032dd96f1b0f97c55627c" prot="private" static="no" mutable="no">
         <type>QColor</type>
@@ -183,7 +183,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="270" column="12" bodyfile="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" bodystart="270" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="274" column="12" bodyfile="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" bodystart="274" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1RectangleSeries_1abf29d4256b7777b7a930dfc6deaab61e" prot="private" static="no" mutable="no">
         <type>qreal</type>
@@ -198,7 +198,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="271" column="11" bodyfile="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" bodystart="271" bodyend="271"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="275" column="11" bodyfile="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" bodystart="275" bodyend="275"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1RectangleSeries_1ab08438ab8eee0a6112f9aed187c00b72" prot="private" static="no" mutable="no">
         <type>qreal</type>
@@ -213,7 +213,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="272" column="11" bodyfile="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" bodystart="272" bodyend="272"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="276" column="11" bodyfile="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" bodystart="276" bodyend="276"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1RectangleSeries_1a03812984154d495371aee06df39555d9" prot="private" static="no" mutable="no">
         <type>int</type>
@@ -228,7 +228,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="273" column="9" bodyfile="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" bodystart="273" bodyend="273"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="277" column="9" bodyfile="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" bodystart="277" bodyend="277"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1RectangleSeries_1a8e0cd30fd463999a2c7dfcbbcae951dd" prot="private" static="no" mutable="no">
         <type>std::uint64_t</type>
@@ -243,7 +243,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="275" column="19" bodyfile="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" bodystart="275" bodyend="275"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="279" column="19" bodyfile="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" bodystart="279" bodyend="279"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1RectangleSeries_1abc038f4fe57fbc6f771d875724d18aaa" prot="private" static="no" mutable="no">
         <type>std::unique_ptr&lt; <ref refid="classQAccelPlot_1_1Internal_1_1RectVertexCache" kindref="compound">Internal::RectVertexCache</ref> &gt;</type>
@@ -257,7 +257,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="277" column="21" bodyfile="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" bodystart="277" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="281" column="21" bodyfile="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" bodystart="281" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1RectangleSeries_1a948f13f5b87af05e249789a451493e1e" prot="private" static="no" mutable="no">
         <type>bool</type>
@@ -272,7 +272,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="279" column="10" bodyfile="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" bodystart="279" bodyend="279"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="283" column="10" bodyfile="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" bodystart="283" bodyend="283"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1RectangleSeries_1af5049bf1e5303db95d91a4d7102eca30" prot="private" static="no" mutable="yes">
         <type><ref refid="classQAccelPlot_1_1SpatialGrid" kindref="compound">SpatialGrid</ref></type>
@@ -286,7 +286,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="281" column="25" bodyfile="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" bodystart="281" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="285" column="25" bodyfile="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" bodystart="285" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1RectangleSeries_1ab33e61712236103b639574e9cbb75a56" prot="private" static="no" mutable="yes">
         <type>bool</type>
@@ -301,7 +301,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="282" column="18" bodyfile="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" bodystart="282" bodyend="282"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="286" column="18" bodyfile="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" bodystart="286" bodyend="286"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1RectangleSeries_1a9d1513e0e69be70e06162416d065567c" prot="private" static="no" mutable="no">
         <type>std::unique_ptr&lt; <ref refid="classQAccelPlot_1_1Internal_1_1HoverIndexBudget" kindref="compound">Internal::HoverIndexBudget</ref> &gt;</type>
@@ -315,7 +315,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="283" column="21" bodyfile="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" bodystart="283" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="287" column="21" bodyfile="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" bodystart="287" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1RectangleSeries_1a47cbe3fb4e57f5c4b644da430e691c27" prot="private" static="no" mutable="yes">
         <type>std::optional&lt; HitTestInputs &gt;</type>
@@ -329,7 +329,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="286" column="27" bodyfile="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" bodystart="286" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="290" column="27" bodyfile="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" bodystart="290" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1RectangleSeries_1a643356bf61702f41000427e42a644f00" prot="private" static="no" mutable="yes">
         <type>int</type>
@@ -344,7 +344,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="287" column="17" bodyfile="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" bodystart="287" bodyend="287"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="291" column="17" bodyfile="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" bodystart="291" bodyend="291"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -366,7 +366,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="104" column="14"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="106" column="14"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1a013b09032bb1aa5ecd60fa712d4fde64" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -381,7 +381,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="106" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="108" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1a4a2e622708a8a4a1a2be3e8e1001c271" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>QColor</type>
@@ -396,7 +396,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="109" column="12"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="111" column="12"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1a3fb2f93716829bf358063859eb333861" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -415,7 +415,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="111" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="113" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1a9f3810fbe4a7f9b216dd2a0b2868b474" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>QQmlListProperty&lt; <ref refid="classQAccelPlot_1_1Category" kindref="compound">Category</ref> &gt;</type>
@@ -430,7 +430,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="114" column="22"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="116" column="22"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1aac6bdb25376a29e3b511837efec8a0a0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -449,7 +449,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="116" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="118" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1a061693e5dcb1d961b7c217fbb189adab" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classQAccelPlot_1_1Border" kindref="compound">Border</ref> *</type>
@@ -464,7 +464,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="119" column="12"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="121" column="12"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1a065ead86e85291e377087f91996d77b5" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>QColor</type>
@@ -479,7 +479,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="122" column="12"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="124" column="12"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1a33f7d8cec42ff4cf6ac9d978e088580c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -498,7 +498,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="124" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="126" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1ae28f4ecae6dd1e9da5ea594e8e957754" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -513,7 +513,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="126" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="128" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1a77521e5a742ff8de07ff2f4ddadfe2f8" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>qreal</type>
@@ -528,7 +528,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="129" column="11"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="131" column="11"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1a9897325728653f3991bdb879b1b3ba29" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -547,7 +547,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="131" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="133" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1a82fbb1ce9e2f7393a5d4cd47da20e975" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>qreal</type>
@@ -562,7 +562,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="134" column="11"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="136" column="11"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1a051cc8deac715d3bf3367de5e96b9d83" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -581,7 +581,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="136" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="138" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1a71502b4ed1b60af00ad72c4b80c3a15b" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>int</type>
@@ -596,7 +596,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="139" column="9"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="141" column="9"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1a8a7d03400f338d027b6fa7a823ba9bcd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>Q_INVOKABLE void</type>
@@ -617,7 +617,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="151" column="22"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="153" column="22"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1a8d04ef7be6d840aa4d724e7c48643202" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -644,7 +644,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="161" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="163" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1abeec0a409c0467c991eb559500dd79fb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -671,7 +671,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="165" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="167" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1a4c1102c1902b597e1d03201aac3f5176" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -698,7 +698,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="168" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="170" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1a1a557ad03e39f4ca0042752ba7e0f798" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -725,7 +725,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="171" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="173" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1a83e7c1afb39f6ddbd7a7e04b3f5b381d" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>Q_INVOKABLE void</type>
@@ -741,7 +741,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="174" column="22"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="176" column="22"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1aff69c7666b5181aa9ee950c4eeb3dab1" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>std::optional&lt; <ref refid="structQAccelPlot_1_1LegendEntry" kindref="compound">LegendEntry</ref> &gt;</type>
@@ -757,7 +757,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="176" column="19"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="178" column="19"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1abd082065e3d4b9ce39095a77dd91231b" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>QList&lt; <ref refid="structQAccelPlot_1_1LegendEntry" kindref="compound">LegendEntry</ref> &gt;</type>
@@ -773,7 +773,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="178" column="11"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="180" column="11"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1a32a25fdd804bacbf0b9d8414f15f0fd0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>Q_INVOKABLE void</type>
@@ -793,7 +793,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="184" column="22"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="186" column="22"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1a127de00580279df93667249b43f68df0" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>Q_INVOKABLE QVariantMap</type>
@@ -813,7 +813,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="190" column="29"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="192" column="29"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1a01cb17f7ceacfad4380361bb5fe5d7a1" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>Q_INVOKABLE int</type>
@@ -832,7 +832,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="193" column="21"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="195" column="21"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1a1c3b4741371bc812b93a9cf557f00fbe" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -852,7 +852,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="198" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="200" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1acbf8fb06d9d8ca2a5ab3a0c4e060a4b4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -875,7 +875,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="155" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="157" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1aac24dff55d5f386498e043bbaa4af4e5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -898,7 +898,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="156" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="158" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1a5615889cceabfee35f5e3e2dbd25f455" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -922,7 +922,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="157" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="159" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1af143a846c63372800995a0bd4f058598" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -945,7 +945,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="157" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="159" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1a683165ce25c4f4a2f0cf3a36852c3721" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -972,7 +972,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="157" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="159" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1ad10aa7307918305c127eb0b98c962484" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -999,7 +999,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="157" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="159" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1aa3475ca31d506b1b1c28ea586d61402e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1022,7 +1022,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="158" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="160" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1a1180d75ce402fbf92fd7d95a4d0acda4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1045,7 +1045,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="158" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="160" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1ab0d977683b1b06807842ade3c6011a3a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1072,7 +1072,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="158" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="160" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1a795dc3374e83da98b6a471bb55f51fbd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1099,7 +1099,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="158" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="160" column="5"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="signal">
@@ -1116,7 +1116,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="202" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="204" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1RectangleSeries_1af7692b7f6488058b0eabdaf05cdb98ec" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1131,7 +1131,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="204" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="206" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1RectangleSeries_1a4a78933d3a639c82dba3edd87bde6a86" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1146,7 +1146,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="206" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="208" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1RectangleSeries_1a447fb0055248a4c043574ee4fd543be9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1161,7 +1161,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="208" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="210" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1RectangleSeries_1a97be76ce75b7c21761071030fe407f47" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1176,7 +1176,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="210" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="212" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1RectangleSeries_1a0c70e2800949f9c27a4a6c744553025a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1191,7 +1191,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="212" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="214" column="10"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="protected-func">
@@ -1214,7 +1214,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="215" column="13"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="217" column="13"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1a09d8e2cd705feb1278a2ae35eebf0f60" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>bool</type>
@@ -1230,7 +1230,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="217" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="219" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1aef02be3d5bf326e8e2730b9743d4f7e5" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type><ref refid="structQAccelPlot_1_1InspectionRecord" kindref="compound">InspectionRecord</ref></type>
@@ -1250,7 +1250,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="219" column="22"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="221" column="22"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1a80f460a4a64643cab9ed9c95523cce5d" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type><ref refid="structQAccelPlot_1_1InspectionRecord" kindref="compound">InspectionRecord</ref></type>
@@ -1270,7 +1270,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="221" column="22"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="223" column="22"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1a4781f5e3d4a3831105d67be15accd03e" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1288,7 +1288,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="222" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="224" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1a65a2b6755c7a599eaf6ff1fb3e54c6a7" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1306,7 +1306,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="223" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="225" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1abb8c966134316217b61aa27731cd4de9" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1324,7 +1324,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="224" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="226" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1a9258965161abf24d2853375aedf3752d" prot="protected" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
@@ -1340,7 +1340,23 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="226" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="228" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1ab2d357e343b5d432ff5b472782407a3c" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="virtual">
+        <type><ref refid="structQAccelPlot_1_1PlotSeries_1_1DataRanges" kindref="compound">DataRanges</ref></type>
+        <definition>DataRanges QAccelPlot::RectangleSeries::computeDataRanges</definition>
+        <argsstring>() const override</argsstring>
+        <name>computeDataRanges</name>
+        <qualifiedname>QAccelPlot::RectangleSeries::computeDataRanges</qualifiedname>
+        <reimplements refid="classQAccelPlot_1_1PlotSeries_1a5fcaa8127513e48c7c67443782811a1e">computeDataRanges</reimplements>
+        <briefdescription>
+<para>Scans the rectangles for their data ranges and, in the same pass, for the ends that need room. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="230" column="16"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1ac9201e393e27a1bab2137e9a215b6bf9" prot="protected" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
@@ -1360,7 +1376,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="228" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="232" column="10"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -1376,7 +1392,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="231" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="235" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1ac480f0ea73396ff32faf7afb7f8e8f4c" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -1398,7 +1414,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="232" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="236" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1ae406a3ef7d78d7b48fff514b8ecc5bd9" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1429,7 +1445,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="233" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="237" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1aa8c89087d5b2b1fbd47108ccc7d6ac13" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1455,7 +1471,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="234" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="238" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1a0dbf7052bfc63c018f626be84a77f5f3" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>double</type>
@@ -1477,7 +1493,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="236" column="12"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="240" column="12"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1a506a462b18ba098653bf8522881683e6" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -1491,7 +1507,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="237" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="241" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1a121a8e144786b7e5b23c2aa7e1262c16" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -1513,7 +1529,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="239" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="243" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1a897665d9d5bb4cb2470bb0e81e5d4cde" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1531,7 +1547,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="240" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="244" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1a839dc3701b3dc14ea7ad922f8e32222e" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1553,7 +1569,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="242" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="246" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1afd5c66773fa350ec0304d34ff9bec371" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -1567,7 +1583,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="244" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="248" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1a6ddfc8899f6f8cc58b108a1ca6203993" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>HitTestInputs</type>
@@ -1585,7 +1601,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="262" column="19"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="266" column="19"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1a38a89f4c0abbb540a660d8690ca3d1bf" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>int</type>
@@ -1603,7 +1619,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="263" column="9"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="267" column="9"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1RectangleSeries_1a7e2951fc81070c39ec894e02d2d5e037" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1621,7 +1637,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="265" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="269" column="10"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -1629,7 +1645,7 @@
     </briefdescription>
     <detaileddescription>
 <para>Rectangles are stored as interleaved (x1, y1, x2, y2) values and uploaded to the GPU as a float data texture, making it suitable for millions of rectangles. The <computeroutput><ref refid="classQAccelPlot_1_1RectangleSeries_1a8a7d03400f338d027b6fa7a823ba9bcd" kindref="member">setData()</ref></computeroutput> overloads keep doubles and upload them relative to an origin near the data, so large coordinates such as epoch timestamps stay precise. The <computeroutput><ref refid="classQAccelPlot_1_1RectangleSeries_1abeec0a409c0467c991eb559500dd79fb" kindref="member">setDataF()</ref></computeroutput> overloads store floats and upload them without conversion. Hover detection uses an internal <computeroutput><ref refid="classQAccelPlot_1_1SpatialGrid" kindref="compound">SpatialGrid</ref></computeroutput>; rectangles spanning more than 64 grid cells are tested linearly.</para>
-<para>An infinite edge extends the rectangle to the plot edge, e.g. <computeroutput>y1</computeroutput> = -Infinity and <computeroutput>y2</computeroutput> = +Infinity for a full-height span. Infinite edges don&apos;t affect the axes&apos; data ranges. Rectangles with a NaN edge are not drawn or hovered.</para>
+<para>An infinite edge extends the rectangle to the plot edge, e.g. <computeroutput>y1</computeroutput> = -Infinity and <computeroutput>y2</computeroutput> = +Infinity for a full-height span. Infinite edges don&apos;t affect the axes&apos; data ranges, but <computeroutput><ref refid="classQAccelPlot_1_1Axis_1a1a4057e12caae2776590a0ce4bc38a84" kindref="member">Axis::rescaleToData()</ref></computeroutput> leaves room for a rectangle that would otherwise end at the plot edge it starts from, unless the rectangles were set with <computeroutput><ref refid="structQAccelPlot_1_1PlotSeries_1_1DataBounds" kindref="compound">DataBounds</ref></computeroutput>. Rectangles with a NaN edge are not drawn or hovered.</para>
 <para>Each rectangle can carry a <computeroutput>category</computeroutput>. List the categories in <computeroutput>categories</computeroutput> as <computeroutput><ref refid="classQAccelPlot_1_1Category" kindref="compound">Category</ref></computeroutput> objects, each with a <computeroutput>value</computeroutput> and an optional <computeroutput>name</computeroutput> and <computeroutput>color:</computeroutput> </para>
 <para><programlisting><codeline><highlight class="normal">QAccelPlot.RectangleSeries<sp/>{</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classQAccelPlot_1_1RectangleSeries_1ab5db60ed9c8b7777149175b6d897ea23" kindref="member">categories</ref>:<sp/>[</highlight></codeline>
@@ -1681,7 +1697,7 @@
         <label>QQuickItem</label>
       </node>
     </collaborationgraph>
-    <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="74" column="1" bodyfile="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" bodystart="74" bodyend="288"/>
+    <location file="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" line="76" column="1" bodyfile="QAccelPlot/src/QAccelPlot/series/RectangleSeries.hpp" bodystart="76" bodyend="292"/>
     <listofallmembers>
       <member refid="classQAccelPlot_1_1PlotSeries_1aa50a2e98279148ec50bee53527029caf" prot="public" virt="non-virtual"><scope>QAccelPlot::RectangleSeries</scope><name>animating</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1adf6bc86adf2a69a1402414efff23d2c0" prot="public" virt="non-virtual"><scope>QAccelPlot::RectangleSeries</scope><name>animating</name></member>
@@ -1708,7 +1724,7 @@
       <member refid="classQAccelPlot_1_1RectangleSeries_1a8d59117caf07450392eccb05b1ac3f32" prot="private" virt="non-virtual"><scope>QAccelPlot::RectangleSeries</scope><name>color_</name></member>
       <member refid="classQAccelPlot_1_1RectangleSeries_1aa04ed79550acd5f3920496cf97e6be0c" prot="public" virt="non-virtual"><scope>QAccelPlot::RectangleSeries</scope><name>colorChanged</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a550bf743c75703ba74c92f8f20bfebcd" prot="protected" virt="non-virtual"><scope>QAccelPlot::RectangleSeries</scope><name>componentComplete</name></member>
-      <member refid="classQAccelPlot_1_1PlotSeries_1a5fcaa8127513e48c7c67443782811a1e" prot="protected" virt="virtual"><scope>QAccelPlot::RectangleSeries</scope><name>computeDataRanges</name></member>
+      <member refid="classQAccelPlot_1_1RectangleSeries_1ab2d357e343b5d432ff5b472782407a3c" prot="protected" virt="virtual"><scope>QAccelPlot::RectangleSeries</scope><name>computeDataRanges</name></member>
       <member refid="classQAccelPlot_1_1RectangleSeries_1a1c3b4741371bc812b93a9cf557f00fbe" prot="public" virt="non-virtual"><scope>QAccelPlot::RectangleSeries</scope><name>contains</name></member>
       <member refid="classQAccelPlot_1_1RectangleSeries_1a121a8e144786b7e5b23c2aa7e1262c16" prot="private" virt="non-virtual"><scope>QAccelPlot::RectangleSeries</scope><name>containsInPixels</name></member>
       <member refid="classQAccelPlot_1_1RectangleSeries_1a0dbf7052bfc63c018f626be84a77f5f3" prot="private" virt="non-virtual"><scope>QAccelPlot::RectangleSeries</scope><name>coordinate</name></member>
@@ -1730,6 +1746,7 @@
       <member refid="classQAccelPlot_1_1PlotSeries_1a9c39c6af8c52c7efd9b75935c4d69110" prot="protected" virt="non-virtual"><scope>QAccelPlot::RectangleSeries</scope><name>event</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1ab4c3a9f96024e2929e8122ac37cb69d3" prot="protected" virt="non-virtual"><scope>QAccelPlot::RectangleSeries</scope><name>extendXDataRange</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a8b6aac884387c8f8471b1eaab5557872" prot="protected" virt="non-virtual"><scope>QAccelPlot::RectangleSeries</scope><name>extendYDataRange</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a071aa35535f47dbe3f807c59a73efafc" prot="protected" virt="virtual"><scope>QAccelPlot::RectangleSeries</scope><name>fitRoom</name></member>
       <member refid="classQAccelPlot_1_1RectangleSeries_1a506a462b18ba098653bf8522881683e6" prot="private" virt="non-virtual"><scope>QAccelPlot::RectangleSeries</scope><name>hasCategories</name></member>
       <member refid="classQAccelPlot_1_1RectangleSeries_1a6ddfc8899f6f8cc58b108a1ca6203993" prot="private" virt="non-virtual"><scope>QAccelPlot::RectangleSeries</scope><name>hitTestInputs</name></member>
       <member refid="classQAccelPlot_1_1RectangleSeries_1a09de44899bfb96bed192692a0d5b6d3e" prot="public" virt="non-virtual"><scope>QAccelPlot::RectangleSeries</scope><name>hoverColor</name></member>

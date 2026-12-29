@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structQAccelPlot_1_1Internal_1_1FitRoom" kind="struct" language="C++" prot="public">
+    <compoundname>QAccelPlot::Internal::FitRoom</compoundname>
+    <includes local="no">DataFitRange.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1FitRoom_1a3718ef70d80910f45aa9dfbd7120f69c" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool QAccelPlot::Internal::FitRoom::below</definition>
+        <argsstring></argsstring>
+        <name>below</name>
+        <qualifiedname>QAccelPlot::Internal::FitRoom::below</qualifiedname>
+        <initializer>{false}</initializer>
+        <briefdescription>
+<para>Whether to leave room below the smallest value. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/internal/DataFitRange.hpp" line="18" column="10" bodyfile="QAccelPlot/src/QAccelPlot/internal/DataFitRange.hpp" bodystart="18" bodyend="18"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1FitRoom_1a78193128f7efe7c047ff24b3171ab823" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool QAccelPlot::Internal::FitRoom::above</definition>
+        <argsstring></argsstring>
+        <name>above</name>
+        <qualifiedname>QAccelPlot::Internal::FitRoom::above</qualifiedname>
+        <initializer>{false}</initializer>
+        <briefdescription>
+<para>Whether to leave room above the largest value. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/internal/DataFitRange.hpp" line="19" column="10" bodyfile="QAccelPlot/src/QAccelPlot/internal/DataFitRange.hpp" bodystart="19" bodyend="19"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>The ends of a data range that a fit leaves room beyond. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="QAccelPlot/src/QAccelPlot/internal/DataFitRange.hpp" line="17" column="1" bodyfile="QAccelPlot/src/QAccelPlot/internal/DataFitRange.hpp" bodystart="17" bodyend="20"/>
+    <listofallmembers>
+      <member refid="structQAccelPlot_1_1Internal_1_1FitRoom_1a78193128f7efe7c047ff24b3171ab823" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::FitRoom</scope><name>above</name></member>
+      <member refid="structQAccelPlot_1_1Internal_1_1FitRoom_1a3718ef70d80910f45aa9dfbd7120f69c" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::FitRoom</scope><name>below</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

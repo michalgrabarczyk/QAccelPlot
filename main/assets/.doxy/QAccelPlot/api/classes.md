@@ -174,6 +174,8 @@
 * [**FillSampleCache**](structQAccelPlot_1_1LineCurveLineRenderer_1_1FillSampleCache.md)
 * [**FillSamples**](structQAccelPlot_1_1FillSamples.md)
 ([**QAccelPlot**](namespaceQAccelPlot.md))
+* [**FitRoom**](structQAccelPlot_1_1Internal_1_1FitRoom.md)
+([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * [**FrontStarts**](classQAccelPlot_1_1Internal_1_1FrontStarts.md)
 ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 

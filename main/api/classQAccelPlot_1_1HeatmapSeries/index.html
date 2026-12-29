@@ -2757,11 +2757,11 @@
 <td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#property-plotrect-12"><strong>plotRect</strong></a>  <br><em>Plot area in parent-item coordinates, assigned by</em> <code>PlotView</code> <em>.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">property <a href="../classQAccelPlot_1_1Axis/"><strong>Axis</strong></a> *</td>
+<td style="text-align: right;">property Axis *</td>
 <td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#property-xaxis-12"><strong>xAxis</strong></a>  <br><em>Horizontal axis used for data-to-pixel coordinate mapping.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">property <a href="../classQAccelPlot_1_1Axis/"><strong>Axis</strong></a> *</td>
+<td style="text-align: right;">property Axis *</td>
 <td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#property-yaxis-12"><strong>yAxis</strong></a>  <br><em>Vertical axis used for data-to-pixel coordinate mapping.</em></td>
 </tr>
 </tbody>
@@ -3224,14 +3224,14 @@
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-setxaxis"><strong>setXAxis</strong></a> (<a href="../classQAccelPlot_1_1Axis/"><strong>Axis</strong></a> * axis) <br></td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-setxaxis"><strong>setXAxis</strong></a> (Axis * axis) <br></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-setyaxis"><strong>setYAxis</strong></a> (<a href="../classQAccelPlot_1_1Axis/"><strong>Axis</strong></a> * axis) <br></td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-setyaxis"><strong>setYAxis</strong></a> (Axis * axis) <br></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="../classQAccelPlot_1_1Axis/"><strong>Axis</strong></a> *</td>
+<td style="text-align: right;">Axis *</td>
 <td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-xaxis-22"><strong>xAxis</strong></a> () const<br></td>
 </tr>
 <tr>
@@ -3239,7 +3239,7 @@
 <td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-xdatarange"><strong>xDataRange</strong></a> () const<br><em>Returns the range this series reports to its horizontal axis, or</em> <code>std::nullopt</code> <em>when it has none.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="../classQAccelPlot_1_1Axis/"><strong>Axis</strong></a> *</td>
+<td style="text-align: right;">Axis *</td>
 <td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-yaxis-22"><strong>yAxis</strong></a> () const<br></td>
 </tr>
 <tr>
@@ -3448,6 +3448,10 @@
 <tr>
 <td style="text-align: right;">void</td>
 <td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-extendydatarange"><strong>extendYDataRange</strong></a> (qreal y) <br><em>Widens the Y range to include</em> <em>y</em> <em>. A non-finite__y</em> <em>leaves the range unchanged.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual <a href="../structQAccelPlot_1_1Internal_1_1FitRoom/"><strong>Internal::FitRoom</strong></a></td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-fitroom"><strong>fitRoom</strong></a> (Qt::Orientation dimension) const<br><em>Returns the ends of the data range along</em> <em>dimension</em> <em>that a fit leaves room beyond.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">virtual bool</td>

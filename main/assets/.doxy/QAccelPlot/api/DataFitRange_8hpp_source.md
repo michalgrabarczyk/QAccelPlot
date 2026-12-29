@@ -21,7 +21,12 @@ namespace QAccelPlot::Internal {
 inline constexpr auto kLogScaleMinPositiveValue = 1e-10;
 inline constexpr auto kLogScaleRangeFactor = 10.0;
 
-[[nodiscard]] Range dataFitRange(const Range& dataRange, bool logScale);
+struct FitRoom {
+    bool below{false}; 
+    bool above{false}; 
+};
+
+[[nodiscard]] Range dataFitRange(const Range& dataRange, bool logScale, const FitRoom& room = {});
 
 } // namespace QAccelPlot::Internal
 ```

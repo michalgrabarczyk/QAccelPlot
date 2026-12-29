@@ -126,6 +126,7 @@ protected:
     void hoverMoveEvent(QHoverEvent* event) override;
     void hoverLeaveEvent(QHoverEvent* event) override;
     void onAxisScaleChanged() override;
+    DataRanges computeDataRanges() const override;
     void onDataPointsChanged(const DataUpdate& dataUpdate) override;
 
 private:

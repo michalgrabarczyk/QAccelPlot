@@ -56,6 +56,7 @@
 | struct | [**DataTextureStream**](structQAccelPlot_1_1Internal_1_1DataTextureStream.md) <br>_How a data texture takes data that grows at its end and loses its oldest items._  |
 | struct | [**DataTextureUploadTotals**](structQAccelPlot_1_1Internal_1_1DataTextureUploadTotals.md) <br>_How many data textures were uploaded since the last reset, and how many bytes they held._  |
 | class | [**EffectiveLimits**](classQAccelPlot_1_1Internal_1_1EffectiveLimits.md) <br>_The limits of an axis as they act on its viewport range, resolved once from the bounds, the smallest span, and the scale._  |
+| struct | [**FitRoom**](structQAccelPlot_1_1Internal_1_1FitRoom.md) <br>_The ends of a data range that a fit leaves room beyond._  |
 | class | [**FrontStarts**](classQAccelPlot_1_1Internal_1_1FrontStarts.md) <br>_When an eased reveal front reaches each share of the items._  |
 | struct | [**GlowStyle**](structQAccelPlot_1_1Internal_1_1GlowStyle.md) <br>_How the shaders draw a_ `Glow` _halo; see shaders/glow.glsl._ |
 | struct | [**GlowUniforms**](structQAccelPlot_1_1Internal_1_1GlowUniforms.md) <br>_The std140 uniform members of a_ `Glow` _halo,_`glowColor` _and_`glowParams` _, at a 16-byte aligned offset._ |
@@ -182,7 +183,7 @@
 |  int | [**compareItemTrails**](#function-compareitemtrails) (const [**ItemTrail**](structQAccelPlot_1_1Internal_1_1ItemTrail.md) & left, const [**ItemTrail**](structQAccelPlot_1_1Internal_1_1ItemTrail.md) & right) noexcept<br>_Orders_ _left_ _and__right_ _for_`QSGMaterial::compare()` _: negative, 0, or positive._ |
 |  [**Range**](structQAccelPlot_1_1Range.md) | [**containLockedRanges**](#function-containlockedranges) (const [**LockedRange**](structQAccelPlot_1_1Internal_1_1LockedRange.md) & anchor, QList&lt; [**LockedRange**](structQAccelPlot_1_1Internal_1_1LockedRange.md) &gt; & members) <br>_Applies the contain policy to a locked group._  |
 |  QSGGeometryNode \* | [**createRecordNode**](#function-createrecordnode) (const QSGGeometry::AttributeSet & attributes, QSGMaterial \* material) <br>_Returns an empty triangle node of_ _attributes_ _that owns its geometry and__material_ _._ |
-|  [**Range**](structQAccelPlot_1_1Range.md) | [**dataFitRange**](#function-datafitrange) (const [**Range**](structQAccelPlot_1_1Range.md) & dataRange, bool logScale) <br>_Returns the viewport range that fits_ _dataRange_ _on an axis with__logScale_ _._ |
+|  [**Range**](structQAccelPlot_1_1Range.md) | [**dataFitRange**](#function-datafitrange) (const [**Range**](structQAccelPlot_1_1Range.md) & dataRange, bool logScale, const [**FitRoom**](structQAccelPlot_1_1Internal_1_1FitRoom.md) & room={}) <br>_Returns the viewport range that fits_ _dataRange_ _on an axis with__logScale_ _, with__room_ _._ |
 |  double | [**dataLengthOf**](#function-datalengthof) (const [**Range**](structQAccelPlot_1_1Range.md) & range) <br>_Returns how many data units_ _range_ _covers, whatever its direction._ |
 |  int | [**dataTextureHeight**](#function-datatextureheight) (const int floatCount, const int width) <br>_Returns the number of rows of_ _width_ _floats needed to store__floatCount_ _floats._ |
 |  qint64 | [**dataTextureItemCapacity**](#function-datatextureitemcapacity) (const int maxTextureSize, const int floatsPerItem) <br>_Returns how many items of_ _floatsPerItem_ _floats fit in a data texture on a GPU with texture limit__maxTextureSize_ _._ |
@@ -937,17 +938,18 @@ For series whose shader derives every vertex from its index and reads the data p
 
 ### function dataFitRange {#function-datafitrange}
 
-_Returns the viewport range that fits_ _dataRange_ _on an axis with__logScale_ _._
+_Returns the viewport range that fits_ _dataRange_ _on an axis with__logScale_ _, with__room_ _._
 ```C++
 Range QAccelPlot::Internal::dataFitRange (
     const Range & dataRange,
-    bool logScale
+    bool logScale,
+    const FitRoom & room={}
 ) 
 ```
 
 
 
-A log scale raises a bound that is not positive. Flat data, where `min` equals `max`, gets a small range around its value instead of a zero span. 
+A log scale raises a bound that is not positive. Flat data, where `min` equals `max`, gets a small range around its value instead of a zero span. Room is a tenth of the data range's span, or a decade on a log scale; the range around flat data already has it. 
 
 
         

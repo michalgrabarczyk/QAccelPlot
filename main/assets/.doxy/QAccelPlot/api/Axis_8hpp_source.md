@@ -23,6 +23,7 @@
 #include "QAccelPlot/axis/AxisTicker.hpp"
 #include "QAccelPlot/axis/AxisTicks.hpp"
 #include "QAccelPlot/axis/internal/LabelDelegateItem.hpp"
+#include "QAccelPlot/internal/DataFitRange.hpp"
 #include "QAccelPlot/theme/ColorPalette.hpp"
 
 #include <optional>
@@ -247,7 +248,8 @@ private:
     Internal::ViewportRequest zoomRequest(qreal factor, qreal pivot);
     // Returns the request a double-click makes: the newest data with the configured span, or the range that fits the data.
     Internal::ViewportRequest doubleClickRequest();
-    // Returns the request that fits the viewport range to the data, keeping its direction.
+    // Returns the request that fits the viewport range to the data with room for shapes that start at a plot edge,
+    // keeping its direction.
     Internal::ViewportRequest dataFitRequest();
     // Goes on scrolling with the span that a zoom left in view.
     void keepZoomedSpan(bool zoomingIn);
@@ -278,6 +280,8 @@ private:
     // True while a series changed its records since the data range was last computed.
     mutable bool dataRangeStale_{false};
     mutable DataRangeOrigin dataRangeOrigin_{DataRangeOrigin::None};
+    // The ends of the data range that a series needs room beyond; none at a bound set by the application.
+    mutable Internal::FitRoom fitRoom_;
     QList<DataRangeSource> dataRangeSources_;
     bool hovered_{false};
     bool hoverEnabled_{true};

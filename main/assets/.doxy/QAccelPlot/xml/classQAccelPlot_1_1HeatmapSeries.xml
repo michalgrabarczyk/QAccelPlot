@@ -2410,6 +2410,7 @@
       <member refid="classQAccelPlot_1_1PlotSeries_1a8b6aac884387c8f8471b1eaab5557872" prot="protected" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>extendYDataRange</name></member>
       <member refid="classQAccelPlot_1_1HeatmapSeries_1ad31960047b6de730da5cc91566560196" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>finishCellChange</name></member>
       <member refid="classQAccelPlot_1_1HeatmapSeries_1a9a0f8b58e2df0016b166465c3f57cd8d" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>finishEdgeChange</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a071aa35535f47dbe3f807c59a73efafc" prot="protected" virt="virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>fitRoom</name></member>
       <member refid="classQAccelPlot_1_1HeatmapSeries_1a81107db82971dece7b4f8b58d59e4e08" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>fixedEdges</name></member>
       <member refid="classQAccelPlot_1_1HeatmapSeries_1acb008fbcf0589eb0c3620ad71ec7dba6" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>gridState</name></member>
       <member refid="classQAccelPlot_1_1HeatmapSeries_1af9e117c99f1c0718a63da5097a88693f" prot="private" virt="non-virtual"><scope>QAccelPlot::HeatmapSeries</scope><name>HeatmapCellSelection</name></member>
