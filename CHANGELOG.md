@@ -19,6 +19,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Major grid lines are at the major ticks in every `ticker.tickPlacement`:
   `Bounds` draws them only at the two viewport bounds, with the round values in
   the subgrid, and `RoundValuesAndBounds` draws them at the bounds too.
+- The `QList<QPointF>` overload of `LineCurve` and `PointCloud` `setData()` can no
+  longer be called by name with `QMetaObject::invokeMethod()`.
 
 ### Fixed
 
@@ -37,6 +39,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   warning, instead of the list index or 0.
 - Hiding and showing a plot with an aspect lock (`Axis.aspectAxis`), such as on
   a tab or in a popup, no longer zooms it out.
+- `LineCurve` and `PointCloud` `setData()` in QML also take `[x, y]` pairs,
+  separate `xs` and `ys` lists, and `Date` coordinates, instead of storing
+  (0, 0). `null` is a gap, and any other unreadable data point becomes NaN with
+  a warning.
 
 ## [0.7.0] — 2026-12-23
 

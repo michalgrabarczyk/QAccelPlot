@@ -29,7 +29,7 @@ xAxis: QAccelPlot.Axis {
 
 Supply epoch values through `setData()`, which keeps double precision; the `F`
 APIs store floats. In QML, convert a `Date` with `getTime()`; the `setData()` of
-`BarSeries` and `RectangleSeries` also takes it as is.
+`LineCurve`, `PointCloud`, `BarSeries`, and `RectangleSeries` also takes it as is.
 
 ## Categories
 
