@@ -483,7 +483,7 @@ void TestSelectionTool::rectangleCoversTheSelectedSide()
     QFETCH(const bool, reversedX);
     QFETCH(const bool, logY);
     QFETCH(const QList<qreal>, region);
-    auto rig = reversedX ? PlotRig{10, 0, 0, 10} : PlotRig{0, 10, 1, 100};
+    auto rig = PlotRig{reversedX ? 10.0 : 0.0, reversedX ? 0.0 : 10.0, reversedX ? 0.0 : 1.0, reversedX ? 10.0 : 100.0};
     rig.y.setLogScale(logY);
     auto tool = SelectionTool{};
     tool.setPlot(&rig.plot);
