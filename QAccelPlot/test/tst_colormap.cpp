@@ -66,6 +66,7 @@ private slots:
     void presetsSpanReferenceColors();
     void reversedFlipsPresetRamp();
     void qmlReversedFlipsCustomStops();
+    void qmlStopsAtOnePositionKeepTheirOrder();
     void boundsAreUnsetUntilAssigned();
     void setRangeNotifiesOnce();
     void extremeColorsAreUnsetUntilAssigned_data();
@@ -196,6 +197,37 @@ void ColormapTest::qmlReversedFlipsCustomStops()
     QCOMPARE(stops[1].position, 0.75f);
     QCOMPARE(stops[2].color, QColor{"#ff0000"});
     QCOMPARE(stops[2].position, 1.0f);
+    delete root;
+}
+
+void ColormapTest::qmlStopsAtOnePositionKeepTheirOrder()
+{
+    // Twelve flat bands with hard edges: band k runs from k/12 to (k+1)/12 in color k, so
+    // every inner edge has two stops at one position, the earlier band's color first.
+    constexpr auto bandCount = 12;
+    auto stopList = QByteArrayList{};
+    for (auto band = 0; band < bandCount; ++band) {
+        const auto color = QColor::fromHsv(band * 360 / bandCount, 255, 255).name().toLatin1();
+        for (const auto edge : {band, band + 1}) {
+            stopList.append("GradientStop { position: " + QByteArray::number(edge) + " / " + QByteArray::number(bandCount) + "; color: \"" + color + "\" }");
+        }
+    }
+    const auto qml = "import QtQuick\nimport QAccelPlot\nColormap {\n    stops: [ " + stopList.join(",\n") + " ]\n}\n";
+
+    auto engine = QQmlEngine{};
+    auto component = QQmlComponent{&engine};
+    auto* root = build(engine, component, qml.constData());
+    QVERIFY(root);
+    const auto* colormap = qobject_cast<Colormap*>(root);
+    QVERIFY(colormap);
+
+    const auto& stops = colormap->resolvedStops();
+    QCOMPARE(stops.size(), std::size_t{2 * bandCount});
+    for (auto band = 0; band < bandCount; ++band) {
+        const auto color = QColor{QColor::fromHsv(band * 360 / bandCount, 255, 255).name()};
+        QCOMPARE(stops[static_cast<std::size_t>(2 * band)].color, color);
+        QCOMPARE(stops[static_cast<std::size_t>(2 * band + 1)].color, color);
+    }
     delete root;
 }
 
