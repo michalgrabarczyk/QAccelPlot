@@ -29,7 +29,7 @@ Window {
 
         ExampleHeader {
             title: "Tick formats"
-            subtitle: "Numeric coordinates labeled as dates and times, powers of ten, or named categories."
+            subtitle: "Numeric coordinates labeled as dates and times, powers of ten, or named categories, and a grid that stays still on live data."
             interactions: [
                 "Choose a <b>Label format</b> on <b>Date and time</b>",
                 "Choose a <b>Tick placement</b> on <b>Date and time</b> or <b>Logarithmic</b>",
@@ -41,7 +41,8 @@ Window {
             tabs: [
                 { name: "dateTime", title: "Date and time" },
                 { name: "logarithmic", title: "Logarithmic" },
-                { name: "categories", title: "Categories" }
+                { name: "categories", title: "Categories" },
+                { name: "fixedGrid", title: "Fixed grid" }
             ]
 
             DateTimePage {
@@ -51,6 +52,9 @@ Window {
                 colorPalette: window.colorPalette
             }
             CategoryPage {
+                colorPalette: window.colorPalette
+            }
+            FixedGridPage {
                 colorPalette: window.colorPalette
             }
         }

@@ -10,6 +10,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - `Grid.horizontalZeroLine` and `Grid.verticalZeroLine` draw the lines at Y = 0
   and X = 0, each in its own color and width; both palettes define `zeroLine`.
+- `ticker.tickValues` and `ticker.subtickValues` place the ticks, tick labels,
+  and grid lines of an axis or color bar at the values you choose, for example
+  a grid that stays still while the axis rescales.
+
+### Changed
+
+- Major grid lines are at the major ticks in every `ticker.tickPlacement`:
+  `Bounds` draws them only at the two viewport bounds, with the round values in
+  the subgrid, and `RoundValuesAndBounds` draws them at the bounds too.
 
 ## [0.7.0] — 2026-12-23
 

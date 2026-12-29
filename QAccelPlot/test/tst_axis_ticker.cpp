@@ -25,6 +25,10 @@ private slots:
     void defaultFormatterChanges_forwardOnlyWithoutCustomFormatter();
     void replacedFormatterChanges_areNotForwarded();
     void tickPlacement_defaultsToRoundValuesAndNotifies();
+    void explicitTicks_areUnsetByDefault();
+    void explicitTicks_notifyWhenTheListChanges();
+    void explicitTicks_tellAnEmptyListFromAnUnsetOne();
+    void explicitTicks_areIndependentOfEachOther();
 };
 
 void TestAxisTicker::defaults()
@@ -217,6 +221,73 @@ void TestAxisTicker::tickPlacement_defaultsToRoundValuesAndNotifies()
 
     ticker.setTickPlacement(QAccelPlot::TickPlacement::Bounds);
     QCOMPARE(spy.count(), 1);
+}
+
+void TestAxisTicker::explicitTicks_areUnsetByDefault()
+{
+    const auto ticker = QAccelPlot::AxisTicker{};
+
+    QVERIFY(!ticker.hasTickValues());
+    QVERIFY(!ticker.hasSubtickValues());
+    QCOMPARE(ticker.tickValues(), QList<qreal>{});
+    QCOMPARE(ticker.subtickValues(), QList<qreal>{});
+}
+
+void TestAxisTicker::explicitTicks_notifyWhenTheListChanges()
+{
+    auto ticker = QAccelPlot::AxisTicker{};
+    auto tickSpy = QSignalSpy{&ticker, &QAccelPlot::AxisTicker::tickValuesChanged};
+    auto subtickSpy = QSignalSpy{&ticker, &QAccelPlot::AxisTicker::subtickValuesChanged};
+
+    ticker.setTickValues({3.0, 1.0, 1.0});
+    ticker.setSubtickValues({5.0});
+    QCOMPARE(ticker.tickValues(), (QList<qreal>{3.0, 1.0, 1.0}));
+    QCOMPARE(ticker.subtickValues(), QList<qreal>{5.0});
+    QCOMPARE(tickSpy.count(), 1);
+    QCOMPARE(subtickSpy.count(), 1);
+
+    ticker.setTickValues({3.0, 1.0, 1.0});
+    ticker.setSubtickValues({5.0});
+    QCOMPARE(tickSpy.count(), 1);
+    QCOMPARE(subtickSpy.count(), 1);
+}
+
+void TestAxisTicker::explicitTicks_tellAnEmptyListFromAnUnsetOne()
+{
+    auto ticker = QAccelPlot::AxisTicker{};
+    auto tickSpy = QSignalSpy{&ticker, &QAccelPlot::AxisTicker::tickValuesChanged};
+    auto subtickSpy = QSignalSpy{&ticker, &QAccelPlot::AxisTicker::subtickValuesChanged};
+
+    ticker.resetTickValues();
+    ticker.resetSubtickValues();
+    QCOMPARE(tickSpy.count(), 0);
+    QCOMPARE(subtickSpy.count(), 0);
+
+    ticker.setTickValues({});
+    ticker.setSubtickValues({});
+    QVERIFY(ticker.hasTickValues());
+    QVERIFY(ticker.hasSubtickValues());
+    QCOMPARE(tickSpy.count(), 1);
+    QCOMPARE(subtickSpy.count(), 1);
+
+    ticker.resetTickValues();
+    ticker.resetSubtickValues();
+    QVERIFY(!ticker.hasTickValues());
+    QVERIFY(!ticker.hasSubtickValues());
+    QCOMPARE(tickSpy.count(), 2);
+    QCOMPARE(subtickSpy.count(), 2);
+}
+
+void TestAxisTicker::explicitTicks_areIndependentOfEachOther()
+{
+    auto ticker = QAccelPlot::AxisTicker{};
+    auto subtickSpy = QSignalSpy{&ticker, &QAccelPlot::AxisTicker::subtickValuesChanged};
+
+    ticker.setTickValues({1.0});
+
+    QVERIFY(ticker.hasTickValues());
+    QVERIFY(!ticker.hasSubtickValues());
+    QCOMPARE(subtickSpy.count(), 0);
 }
 
 QTEST_GUILESS_MAIN(TestAxisTicker)

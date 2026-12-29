@@ -975,6 +975,9 @@ void PlotView::connectAxisSignals(Axis* axis)
     connect(axis, &QObject::destroyed, this, &PlotView::axisDestroyed, Qt::UniqueConnection);
     connect(axis->ticker(), &AxisTicker::tickCountChanged, this, &PlotView::update, Qt::UniqueConnection);
     connect(axis->ticker(), &AxisTicker::subtickCountChanged, this, &PlotView::update, Qt::UniqueConnection);
+    connect(axis->ticker(), &AxisTicker::tickPlacementChanged, this, &PlotView::update, Qt::UniqueConnection);
+    connect(axis->ticker(), &AxisTicker::tickValuesChanged, this, &PlotView::update, Qt::UniqueConnection);
+    connect(axis->ticker(), &AxisTicker::subtickValuesChanged, this, &PlotView::update, Qt::UniqueConnection);
     connect(axis, &Axis::baselinePaddingChanged, this, &PlotView::layoutAxes, Qt::UniqueConnection);
     connect(axis, &Axis::orientationChanged, this, &PlotView::layoutAxes, Qt::UniqueConnection);
     connect(axis, &Axis::sideChanged, this, &PlotView::layoutAxes, Qt::UniqueConnection);
@@ -1001,6 +1004,9 @@ void PlotView::disconnectAxisSignals(Axis* axis)
     disconnect(axis, &QObject::destroyed, this, &PlotView::axisDestroyed);
     disconnect(axis->ticker(), &AxisTicker::tickCountChanged, this, &PlotView::update);
     disconnect(axis->ticker(), &AxisTicker::subtickCountChanged, this, &PlotView::update);
+    disconnect(axis->ticker(), &AxisTicker::tickPlacementChanged, this, &PlotView::update);
+    disconnect(axis->ticker(), &AxisTicker::tickValuesChanged, this, &PlotView::update);
+    disconnect(axis->ticker(), &AxisTicker::subtickValuesChanged, this, &PlotView::update);
     disconnect(axis, &Axis::baselinePaddingChanged, this, &PlotView::layoutAxes);
     disconnect(axis, &Axis::orientationChanged, this, &PlotView::layoutAxes);
     disconnect(axis, &Axis::sideChanged, this, &PlotView::layoutAxes);

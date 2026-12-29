@@ -421,6 +421,7 @@ private slots:
     void drawsLinearTicks();
     void drawsLogTicks();
     void boundPlacementLabelsTheValueRangeEnds();
+    void explicitTicksReplaceTheCalculatedOnes();
     void followsColormapChanges();
     void followsReplacedColormap();
     void layoutSizeSetsImplicitThickness();
@@ -630,6 +631,31 @@ void ColorBarTest::boundPlacementLabelsTheValueRangeEnds()
 
     QCOMPARE(formatter.values, (QList<qreal>{0.13, 0.87}));
     QCOMPARE(runsInColumn(image, kMajorTickColumn, Qt::green), 2);
+}
+
+void ColorBarTest::explicitTicksReplaceTheCalculatedOnes()
+{
+    // Inside the subtick marks, which are shorter than the major ones.
+    constexpr auto kSubtickColumn = 13;
+    auto scene = Scene{Qt::Vertical, QSize{100, 200}};
+    auto formatter = TickValueRecordingFormatter{};
+    scene.bar.ticker()->setTickColor(Qt::green);
+    scene.bar.ticker()->setSubtickColor(Qt::blue);
+    scene.bar.ticker()->setTickLabelFormatter(&formatter);
+    auto image = scene.render();
+    QCOMPARE(runsInColumn(image, kMajorTickColumn, Qt::green), 6);
+    QCOMPARE(runsInColumn(image, kSubtickColumn, Qt::blue), 0);
+
+    scene.bar.ticker()->setTickValues({0.75, 0.33, 1.2});
+    image = scene.render();
+    QCOMPARE(formatter.values, (QList<qreal>{0.33, 0.75}));
+    QCOMPARE(runsInColumn(image, kMajorTickColumn, Qt::green), 2);
+    QCOMPARE(runsInColumn(image, kSubtickColumn, Qt::blue), 0);
+
+    scene.bar.ticker()->setSubtickValues({0.1, 0.5, 0.9});
+    image = scene.render();
+    QCOMPARE(runsInColumn(image, kMajorTickColumn, Qt::green), 2);
+    QCOMPARE(runsInColumn(image, kSubtickColumn, Qt::blue), 3);
 }
 
 void ColorBarTest::followsColormapChanges()

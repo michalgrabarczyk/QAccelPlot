@@ -10,4 +10,5 @@ qaccelplot_add_example(TickFormats
         qml/DateTimePage.qml
         qml/LogScalePage.qml
         qml/CategoryPage.qml
+        qml/FixedGridPage.qml
 )

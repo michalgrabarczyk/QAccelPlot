@@ -124,6 +124,11 @@ private slots:
     void collapsedRangeProducesNoGrid();
     void gridLinesMatchAxisTicks_data();
     void gridLinesMatchAxisTicks();
+    void gridLinesFollowTickPlacement_data();
+    void gridLinesFollowTickPlacement();
+    void explicitValuesPlaceTheGridLines_data();
+    void explicitValuesPlaceTheGridLines();
+    void linesBoundToTheViewportKeepTheirPixelPositions();
     void panningUpdatesChildNodesInPlace();
     void zeroLinesAreOffByDefault();
     void zeroLinesUseTheirOwnStyles();
@@ -272,6 +277,128 @@ void GridNodeTest::gridLinesMatchAxisTicks()
     }
     comparePositions(verticalLineCenters(node, Qt::red), pixelPositions(axis, majorValues, plotRect));
     comparePositions(verticalLineCenters(node, Qt::blue), pixelPositions(axis, ticks.subtickValues, plotRect));
+}
+
+void GridNodeTest::gridLinesFollowTickPlacement_data()
+{
+    using QAccelPlot::TickPlacement;
+    QTest::addColumn<TickPlacement>("placement");
+    QTest::addColumn<bool>("logScale");
+    QTest::addColumn<double>("viewportMin");
+    QTest::addColumn<double>("viewportMax");
+    QTest::addColumn<int>("subtickCount");
+    QTest::addColumn<QList<qreal>>("majorLines");
+    QTest::addColumn<QList<qreal>>("subLines");
+    const auto oddValues = QList<qreal>{1.0, 3.0, 5.0};
+    const auto wholeValues = QList<qreal>{0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0};
+    QTest::newRow("linear-round") << TickPlacement::RoundValues << false << -0.5 << 6.5 << 1 << QList<qreal>{0.0, 2.0, 4.0, 6.0} << oddValues;
+    QTest::newRow("linear-bounds") << TickPlacement::Bounds << false << -0.5 << 6.5 << 1 << QList<qreal>{-0.5, 6.5} << wholeValues;
+    QTest::newRow("linear-round-and-bounds") << TickPlacement::RoundValuesAndBounds << false << -0.5 << 6.5 << 1 << QList<qreal>{-0.5, 0.0, 2.0, 4.0, 6.0, 6.5}
+                                             << oddValues;
+    QTest::newRow("linear-bounds-reversed") << TickPlacement::Bounds << false << 6.5 << -0.5 << 1 << QList<qreal>{-0.5, 6.5} << wholeValues;
+    QTest::newRow("linear-bounds-no-subticks") << TickPlacement::Bounds << false << -0.5 << 6.5 << 0 << QList<qreal>{-0.5, 6.5} << QList<qreal>{};
+    QTest::newRow("bounds-at-round-values") << TickPlacement::Bounds << false << 0.0 << 6.0 << 1 << QList<qreal>{0.0, 6.0}
+                                            << QList<qreal>{1.0, 2.0, 3.0, 4.0, 5.0};
+    QTest::newRow("round-and-bounds-at-round-values") << TickPlacement::RoundValuesAndBounds << false << 0.0 << 6.0 << 1 << QList<qreal>{0.0, 2.0, 4.0, 6.0}
+                                                      << oddValues;
+    const auto logSubticks = QList<qreal>{2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 20.0};
+    QTest::newRow("log-round") << TickPlacement::RoundValues << true << 1.5 << 25.0 << 1 << QList<qreal>{10.0} << logSubticks;
+    QTest::newRow("log-bounds") << TickPlacement::Bounds << true << 1.5 << 25.0 << 1 << QList<qreal>{1.5, 25.0} << logSubticks + QList<qreal>{10.0};
+    QTest::newRow("log-round-and-bounds") << TickPlacement::RoundValuesAndBounds << true << 1.5 << 25.0 << 1 << QList<qreal>{1.5, 10.0, 25.0} << logSubticks;
+    QTest::newRow("log-bounds-no-subticks") << TickPlacement::Bounds << true << 1.5 << 25.0 << 0 << QList<qreal>{1.5, 25.0} << QList<qreal>{};
+}
+
+void GridNodeTest::gridLinesFollowTickPlacement()
+{
+    QFETCH(const QAccelPlot::TickPlacement, placement);
+    QFETCH(const bool, logScale);
+    QFETCH(const double, viewportMin);
+    QFETCH(const double, viewportMax);
+    QFETCH(const int, subtickCount);
+    QFETCH(const QList<qreal>, majorLines);
+    QFETCH(const QList<qreal>, subLines);
+    auto axis = QAccelPlot::Axis{};
+    axis.setLogScale(logScale);
+    axis.setViewportMin(viewportMin);
+    axis.setViewportMax(viewportMax);
+    axis.ticker()->setTickCount(4);
+    axis.ticker()->setSubtickCount(subtickCount);
+    axis.ticker()->setTickPlacement(placement);
+    auto grid = QAccelPlot::Grid{};
+    grid.setGridColor(Qt::red);
+    grid.setSubGridColor(Qt::blue);
+    const auto plotRect = QRectF{10, 20, 1000, 100};
+    auto node = QAccelPlot::GridNode{};
+
+    node.update(&grid, &axis, nullptr, plotRect);
+
+    comparePositions(verticalLineCenters(node, Qt::red), pixelPositions(axis, majorLines, plotRect));
+    comparePositions(verticalLineCenters(node, Qt::blue), pixelPositions(axis, subLines, plotRect));
+}
+
+void GridNodeTest::explicitValuesPlaceTheGridLines_data()
+{
+    QTest::addColumn<bool>("logScale");
+    QTest::addColumn<bool>("subticksSet");
+    QTest::addColumn<QList<qreal>>("majorLines");
+    QTest::addColumn<QList<qreal>>("subLines");
+    // Calculated ticks: 0, 20, ..., 100 on the linear scale, and 10 and 100 on the logarithmic one.
+    QTest::newRow("linear") << false << false << QList<qreal>{25.0, 60.0} << QList<qreal>{10.0, 20.0, 30.0, 40.0, 50.0, 70.0, 80.0, 90.0, 100.0};
+    QTest::newRow("linear-subticks") << false << true << QList<qreal>{25.0, 60.0} << QList<qreal>{33.0, 77.0};
+    QTest::newRow("log") << true << false << QList<qreal>{25.0, 60.0}
+                         << QList<qreal>{6.0, 7.0, 8.0, 9.0, 10.0, 20.0, 30.0, 40.0, 50.0, 70.0, 80.0, 90.0, 100.0};
+    QTest::newRow("log-subticks") << true << true << QList<qreal>{25.0, 60.0} << QList<qreal>{33.0, 77.0};
+}
+
+void GridNodeTest::explicitValuesPlaceTheGridLines()
+{
+    QFETCH(const bool, logScale);
+    QFETCH(const bool, subticksSet);
+    QFETCH(const QList<qreal>, majorLines);
+    QFETCH(const QList<qreal>, subLines);
+    auto axis = QAccelPlot::Axis{};
+    axis.setLogScale(logScale);
+    axis.setViewportRange(5.5, 105.0);
+    axis.ticker()->setTickCount(5);
+    axis.ticker()->setSubtickCount(1);
+    axis.ticker()->setTickValues({60.0, 25.0, -3.0, 200.0});
+    if (subticksSet) {
+        axis.ticker()->setSubtickValues({77.0, 33.0, -3.0, 200.0});
+    }
+    auto grid = QAccelPlot::Grid{};
+    grid.setGridColor(Qt::red);
+    grid.setSubGridColor(Qt::blue);
+    const auto plotRect = QRectF{10, 20, 1000, 100};
+    auto node = QAccelPlot::GridNode{};
+
+    node.update(&grid, &axis, nullptr, plotRect);
+
+    comparePositions(verticalLineCenters(node, Qt::red), pixelPositions(axis, majorLines, plotRect));
+    comparePositions(verticalLineCenters(node, Qt::blue), pixelPositions(axis, subLines, plotRect));
+}
+
+void GridNodeTest::linesBoundToTheViewportKeepTheirPixelPositions()
+{
+    auto axis = QAccelPlot::Axis{};
+    auto grid = QAccelPlot::Grid{};
+    grid.setGridColor(Qt::red);
+    grid.setSubGridColor(Qt::blue);
+    auto node = QAccelPlot::GridNode{};
+
+    for (const auto& [min, max] : {QPair<qreal, qreal>{-0.137, 0.663}, QPair<qreal, qreal>{1200.5, 7301.25}, QPair<qreal, qreal>{3.0, -4.0}}) {
+        axis.setViewportRange(min, max);
+        axis.ticker()->setTickValues({min, max});
+        auto subtickValues = QList<qreal>{};
+        for (const auto fifth : {1, 2, 3, 4}) {
+            subtickValues.append(min + (max - min) * fifth / 5.0);
+        }
+        axis.ticker()->setSubtickValues(subtickValues);
+
+        node.update(&grid, &axis, nullptr, QRectF{10, 20, 1000, 100});
+
+        comparePositions(verticalLineCenters(node, Qt::red), {10.0, 1010.0});
+        comparePositions(verticalLineCenters(node, Qt::blue), {210.0, 410.0, 610.0, 810.0});
+    }
 }
 
 // Adding or removing scene graph nodes makes Qt Quick rebuild every batch and re-upload all

@@ -43,6 +43,8 @@ public:
     static constexpr int kMaximumTickCount{500};
     /// \brief Largest \c AxisTicker::subtickCount used for linear ticks; larger values are capped.
     static constexpr int kMaximumSubtickCount{100};
+    /// \brief Most explicit subticks drawn, the most the calculation can place; the lowest visible values are kept.
+    static constexpr int kMaximumExplicitSubtickCount{kMaximumTickCount * kMaximumSubtickCount};
 
     /// \brief Function type that maps a data value to a pixel position along the axis.
     using MapToPosition = std::function<qreal(qreal value, qreal length)>;
@@ -57,19 +59,31 @@ public:
 
     /// \brief Returns the visible ticks, subticks and formatted labels for the \a viewportMin to \a viewportMax range.
     ///
-    /// Places ticks as \c computeTickValues() does. Labels are produced by \a ticker's formatter from the whole set of
-    /// visible major ticks, together with the axis-wide unit text. The formatter may invoke a QML/JS callback, so this
-    /// must be called on the formatter's thread.
+    /// Places ticks as \c computeTickValues() does, but with \c TickPlacement::Bounds has no calculated subticks.
+    ///
+    /// \a ticker's formatter produces the labels from the whole set of visible major ticks, together with the axis-wide
+    /// unit text. With explicit ticks it is called even when none is visible, so the unit text stays. The formatter may
+    /// invoke a QML/JS callback, so this must be called on the formatter's thread.
     static AxisTicks computeTicks(qreal viewportMin, qreal viewportMax, bool logScale, const AxisTicker* ticker);
 
     /// \brief Returns the visible tick and subtick values for the \a viewportMin to \a viewportMax range, without labels.
     ///
-    /// Uses log-scale placement, a major tick at each power of ten, when \a logScale is set and both bounds are positive.
-    /// A log range that holds no power of ten gets linear placement instead, so it still has labeled ticks. Does not
-    /// format labels, so it is safe on the render thread. A linear step never goes below the formatter's
-    /// \c TickLabelFormatter::minimumTickStep(), and the tick and subtick counts are capped at \c kMaximumTickCount and
-    /// \c kMaximumSubtickCount. Empty when \a ticker is null or has no major ticks, and for a collapsed or nonfinite
-    /// viewport.
+    /// Does not format labels, so it is safe on the render thread.
+    ///
+    /// Uses log-scale placement, a major tick at each power of ten, when \a logScale is set and both bounds are
+    /// positive. A log range that holds no power of ten gets linear placement instead, so it still has labeled ticks. A
+    /// linear step never goes below the formatter's \c TickLabelFormatter::minimumTickStep(), and the tick and subtick
+    /// counts are capped at \c kMaximumTickCount and \c kMaximumSubtickCount.
+    ///
+    /// Applies the ticker's \c TickPlacement: bound ticks are major ticks, and with \c TickPlacement::Bounds the round
+    /// values join the subticks unless \c AxisTicker::subtickCount is zero.
+    ///
+    /// \c AxisTicker::tickValues and \c AxisTicker::subtickValues, when set, replace the calculated values whatever the
+    /// counts are: the finite ones inside the viewport, and above zero with \a logScale, without duplicates and capped at
+    /// \c kMaximumTickCount and \c kMaximumExplicitSubtickCount. Round values that explicit ticks replace join the
+    /// calculated subticks as with \c TickPlacement::Bounds, except where a major tick is.
+    ///
+    /// Empty when \a ticker is null, and for a collapsed or nonfinite viewport.
     static AxisTickValues computeTickValues(qreal viewportMin, qreal viewportMax, bool logScale, const AxisTicker* ticker);
 
     /// \brief Paints \a ticks and their labels onto \a painter, placing them according to \a params and \a mapToPosition.
@@ -89,6 +103,11 @@ public:
     static QSizeF rotatedTickLabelSize(const QFontMetricsF& metrics, const QString& label, qreal rotation);
 
 private:
+    /// \brief Returns the round values and subticks for a viewport.
+    ///
+    /// Explicit values and the tick placement are not applied yet. Empty when \c AxisTicker::tickCount of \a ticker is
+    /// zero.
+    static AxisTickValues computeRoundTickValues(qreal viewportLow, qreal viewportHigh, bool logScale, const AxisTicker& ticker);
     static AxisTickValues computeLogScaleTickValues(qreal viewportLow, qreal viewportHigh, const AxisTicker& ticker);
     static AxisTickValues computeLinearTickValues(qreal viewportLow, qreal viewportHigh, const AxisTicker& ticker);
     static void paintTick(const PaintContext& ctx, const AxisTick& tick, const Params& params, const MapToPosition& mapToPosition, bool showLabel);

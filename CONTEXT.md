@@ -43,6 +43,10 @@ _Avoid_: extent, bounds, data limits
 The capped line an error bar series draws at one data point, from its low to its high bound along one axis. The data point's value is the coordinate on that axis that the bounds belong to.
 _Avoid_: whisker, error range
 
+**Explicit tick**:
+A major tick at a value the application lists in the ticker's `tickValues`, instead of a calculated round value. Its label has the decimals its value needs, up to a limit, or on a logarithmic axis is a power of ten when its value is one. Distinct from a bound tick: an explicit tick at a viewport bound is an ordinary tick, unless the tick placement asks for bounds and it merges into the bound tick.
+_Avoid_: custom tick, manual tick, fixed tick
+
 **Limits**:
 The range an axis' viewport range must stay inside, so that panning and zooming never show space beyond it, and the smallest span it may zoom in to (`minSpan`, in data units). Each bound and the smallest span are optional; the bounds win over the smallest span. Distinct from the data range, which the limits may follow through a binding.
 _Avoid_: clamp range, pan limits, data limits

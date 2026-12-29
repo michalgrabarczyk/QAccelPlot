@@ -10,9 +10,12 @@
 
 #include <QColor>
 #include <QFont>
+#include <QList>
 #include <QObject>
 #include <QPointer>
 #include <QtQml/qqmlregistration.h>
+
+#include <optional>
 
 namespace QAccelPlot {
 
@@ -24,7 +27,7 @@ QML_NAMED_ELEMENT(TickPlacement)
 /// \brief Where an axis or color bar places its labeled major ticks.
 enum class Mode {
     RoundValues,          ///< \brief Major ticks at round values: 1, 2, 5 x 10^n steps, or decades on a logarithmic axis.
-    Bounds,               ///< \brief Two bound ticks, at the lower and upper viewport bound, and no subticks.
+    Bounds,               ///< \brief Two bound ticks, at the lower and upper viewport bound, and no calculated subtick marks.
     RoundValuesAndBounds, ///< \brief The round-value ticks and subticks plus the two bound ticks.
 };
 Q_ENUM_NS(Mode)
@@ -51,13 +54,44 @@ class AxisTicker : public QObject {
     Q_PROPERTY(int subtickCount READ subtickCount WRITE setSubtickCount NOTIFY subtickCountChanged)
     /// \brief Where the labeled major ticks go. Default: \c TickPlacement.RoundValues.
     ///
-    /// \c TickPlacement.Bounds labels only the lower and upper viewport bound and ignores \c subtickCount. On a
-    /// linear axis a bound label resolves to a thousandth of the visible span, rounded up to a power of ten. On a
+    /// \c TickPlacement.Bounds places ticks at the lower and upper viewport bound and draws no other calculated ticks or
+    /// subtick marks. Explicit \c tickValues and \c subtickValues are drawn in every placement.
+    ///
+    /// On a linear axis a bound label resolves to a thousandth of the visible span, rounded up to a power of ten. On a
     /// logarithmic axis each bound label is a plain number with at least three significant digits of its own value.
+    ///
     /// \c TickPlacement.RoundValuesAndBounds adds the two bound ticks to the round-value ticks and subticks; on a linear
     /// axis the round labels take the decimals of the bound labels, and a round label that would overlap a bound label
-    /// is hidden. Grid lines stay at round values in every placement.
+    /// is hidden.
+    ///
+    /// Major grid lines are at the major ticks, and sub-grid lines at the subticks. With \c TickPlacement.Bounds the
+    /// sub-grid still shows the subticks and also the round values, unless \c subtickCount is 0.
     Q_PROPERTY(TickPlacement tickPlacement READ tickPlacement WRITE setTickPlacement NOTIFY tickPlacementChanged)
+    /// \brief Data-space values of the explicit ticks, which replace the calculated major ticks, their labels, and
+    /// major grid lines. Default: unset.
+    ///
+    /// Assign \c undefined to return to the calculated ticks. While unset, this reads as an empty list. Setting an
+    /// empty list instead draws no ticks.
+    ///
+    /// Order and duplicates do not matter. Values that are not finite, outside the viewport, or not positive on a
+    /// logarithmic axis are skipped; the lowest 500 of the others are drawn, whatever \c tickCount says.
+    ///
+    /// \c tickPlacement adds the bound ticks to explicit ticks as it does to round values, and never hides explicit
+    /// ticks. Unless \c subtickValues is set or \c subtickCount is 0, the round values that are no longer major ticks
+    /// join the calculated subticks. \c tickCount still sets the spacing of both, and 0 leaves no calculated subticks.
+    ///
+    /// On a linear axis the labels share the decimals their values need, up to one more than a bound label has. On a
+    /// logarithmic axis a power of ten is labeled as one, and any other value as a plain number with at most three
+    /// significant digits; while no power of ten is visible, the labels are as on a linear axis.
+    Q_PROPERTY(QList<qreal> tickValues READ tickValues WRITE setTickValues RESET resetTickValues NOTIFY tickValuesChanged)
+    /// \brief Data-space values that replace the calculated subticks and sub-grid lines. Default: unset.
+    ///
+    /// Assign \c undefined to return to the calculated subticks. While unset, this reads as an empty list. Setting an
+    /// empty list instead draws no subticks.
+    ///
+    /// Values are skipped as for \c tickValues; the lowest 50,000 of the others are drawn in every \c tickPlacement,
+    /// whatever \c tickCount and \c subtickCount say.
+    Q_PROPERTY(QList<qreal> subtickValues READ subtickValues WRITE setSubtickValues RESET resetSubtickValues NOTIFY subtickValuesChanged)
     /// \brief Convenience setter for both \c tickLengthIn and \c tickLengthOut simultaneously.
     Q_PROPERTY(qreal tickLength READ tickLength WRITE setTickLength NOTIFY tickLengthChanged)
     /// \brief Convenience setter for both \c subtickLengthIn and \c subtickLengthOut simultaneously.
@@ -120,6 +154,28 @@ public:
     TickPlacement tickPlacement() const;
     /// \brief Sets where the labeled major ticks go to \a placement.
     void setTickPlacement(TickPlacement placement);
+
+    /// \brief Returns the values of the explicit ticks as set; empty while unset.
+    QList<qreal> tickValues() const;
+    /// \brief Returns whether \c tickValues is set, also when it is set to an empty list.
+    bool hasTickValues() const;
+    /// \brief Replaces the calculated major ticks with explicit ticks at \a values.
+    ///
+    /// An empty list draws none.
+    void setTickValues(const QList<qreal>& values);
+    /// \brief Returns to the calculated major ticks.
+    void resetTickValues();
+
+    /// \brief Returns the values of the explicit subticks as set; empty while unset.
+    QList<qreal> subtickValues() const;
+    /// \brief Returns whether \c subtickValues is set, also when it is set to an empty list.
+    bool hasSubtickValues() const;
+    /// \brief Replaces the calculated subticks with subticks at \a values.
+    ///
+    /// An empty list draws none.
+    void setSubtickValues(const QList<qreal>& values);
+    /// \brief Returns to the calculated subticks.
+    void resetSubtickValues();
 
     /// \brief Returns the shared inward+outward tick length (reads \c tickLengthIn).
     qreal tickLength() const;
@@ -199,6 +255,10 @@ signals:
     void subtickCountChanged();
     /// \brief Emitted when the tickPlacement property changes.
     void tickPlacementChanged();
+    /// \brief Emitted when the tickValues property changes, including between unset and empty.
+    void tickValuesChanged();
+    /// \brief Emitted when the subtickValues property changes, including between unset and empty.
+    void subtickValuesChanged();
     /// \brief Emitted when the tickLength convenience property changes.
     void tickLengthChanged();
     /// \brief Emitted when the subtickLength convenience property changes.
@@ -234,6 +294,9 @@ private:
     int tickCount_{5};
     int subtickCount_{10};
     TickPlacement tickPlacement_{TickPlacement::RoundValues};
+    // Not a ResettableValue: unset and empty read the same, but a change between them must be announced.
+    std::optional<QList<qreal>> tickValues_;
+    std::optional<QList<qreal>> subtickValues_;
     qreal tickLengthIn_{8.0};
     qreal tickLengthOut_{8.0};
     qreal subtickLengthIn_{4.0};

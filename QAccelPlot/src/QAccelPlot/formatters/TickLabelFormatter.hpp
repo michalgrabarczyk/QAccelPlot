@@ -17,24 +17,41 @@ struct TickSet {
     /// \brief Returns whether the value at \a index is a bound tick.
     bool isBound(qsizetype index) const;
 
+    /// \brief Returns whether the value at \a index is an explicit tick, set by \c AxisTicker::tickValues.
+    bool isExplicit(qsizetype index) const;
+
     /// \brief Returns whether the value at \a index is labeled as a power of ten: a round-value tick on a logarithmic
-    /// scale.
+    /// scale, or an explicit tick there whose value is a power of ten.
     bool isPowerOfTen(qsizetype index) const;
 
-    QList<qreal> values;    ///< \brief Data-space values of the visible major ticks, in ascending order.
+    /// \brief Data-space values of the visible major ticks, in ascending order.
+    ///
+    /// Empty when \c AxisTicker::tickValues is set and none of its values is visible. The formatter then still chooses
+    /// the unit text and the \c TickSetFormat, for example from the visible range.
+    QList<qreal> values;
     qreal viewportMin{0.0}; ///< \brief Lower bound of the visible range.
     qreal viewportMax{0.0}; ///< \brief Upper bound of the visible range.
-    qreal step{0.0};        ///< \brief Major tick step on a linear scale; 0 on a logarithmic axis.
+    /// \brief Step that sets the decimals of the tick labels on a linear scale; 0 with \c logScale.
+    ///
+    /// - Calculated ticks: the distance between two round values.
+    /// - Explicit ticks, which may be unevenly spaced: the place of the last digit any of them needs, such as 0.1 for
+    ///   12.7 and 50, or 100 for 400 and 1500. Never finer than a tenth of the step of the bound labels described in
+    ///   \c bounds. 0 when every visible tick is a bound tick, or none is visible.
+    qreal step{0.0};
     /// \brief Whether the ticks are on a logarithmic axis, whose round-value ticks sit at powers of ten.
     ///
-    /// Bound ticks, marked in \c bounds, are plain numbers on either scale.
+    /// False when the viewport of a logarithmic axis holds no power of ten: its ticks are labeled as on a linear axis.
+    /// Bound ticks, marked in \c bounds, are plain numbers on either scale. Explicit ticks can have any value; see
+    /// \c isPowerOfTen().
     bool logScale{false};
     /// \brief Whether each value is a bound tick, at a viewport bound, in the same order as \c values.
     ///
-    /// May be empty or shorter than \c values; a missing entry is a round-value tick. On a linear axis with bound ticks,
-    /// all labels share one step, finer than \c step: a thousandth of the visible span, rounded up to a power of ten.
+    /// May be empty or shorter than \c values; a missing entry is not a bound tick. On a linear axis with bound ticks,
+    /// all labels share the finer of \c step and a thousandth of the visible span, rounded up to a power of ten.
     /// On a logarithmic axis, each bound label shows at least three significant digits of its own value.
     QList<bool> bounds;
+    /// \brief Whether the values other than bound ticks are explicit ticks instead of calculated ones.
+    bool explicitValues{false};
 };
 
 /// \brief What a formatter decided for a whole \c TickSet that a single value formatted later must follow.

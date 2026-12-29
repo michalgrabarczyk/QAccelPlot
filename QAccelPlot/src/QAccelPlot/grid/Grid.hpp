@@ -16,7 +16,8 @@ namespace QAccelPlot {
 /// \brief Configuration object that controls the appearance of the plot grid.
 ///
 /// Exposed as a CONSTANT property on \c PlotView. Major grid lines are drawn
-/// at the same positions as the X/Y axis ticks; sub-grid lines are drawn between them.
+/// at the major ticks of the X/Y axis; sub-grid lines are drawn at the subticks, and with \c TickPlacement.Bounds
+/// also at the round values. Set \c AxisTicker::tickValues and \c AxisTicker::subtickValues to choose the positions.
 ///
 /// \sa PlotView
 class Grid : public QObject {

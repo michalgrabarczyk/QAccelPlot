@@ -77,19 +77,25 @@ QString numericLabel(const qreal value, const qreal tickStep, const int decimals
     return text;
 }
 
-QString logTickLabel(const qreal value)
+std::optional<int> powerOfTenExponent(const qreal value)
 {
     // Maximum deviation of log10(value) from an integer for the value to count as a decade.
     constexpr static auto kDecadeTolerance = qreal{1e-9};
     if (!(value > 0.0) || !std::isfinite(value)) {
-        return numericLabel(value, value);
+        return std::nullopt;
     }
     const auto logValue = std::log10(value);
     const auto exponent = std::round(logValue);
     if (std::abs(logValue - exponent) > kDecadeTolerance) {
-        return numericLabel(value, value);
+        return std::nullopt;
     }
-    return powerOfTen(static_cast<int>(exponent));
+    return static_cast<int>(exponent);
+}
+
+QString logTickLabel(const qreal value)
+{
+    const auto exponent = powerOfTenExponent(value);
+    return exponent ? powerOfTen(*exponent) : numericLabel(value, value);
 }
 
 } // namespace QAccelPlot::Internal
