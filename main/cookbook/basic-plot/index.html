@@ -1561,9 +1561,15 @@ entry; a <code>LegendModel</code> of your own lists a subset:</p>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="k">model:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">LegendModel</span> <span class="p">{</span> <span class="k">series:</span> <span class="p">[</span><span class="nx">measured</span><span class="p">,</span> <span class="nx">fit</span><span class="p">]</span> <span class="p">}</span>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="p">}</span>
 </code></pre></div>
-<p>QML <a href="../../api/classQAccelPlot_1_1LineCurve/#function-setdata-18"><code>setData()</code></a>
-suits small or rarely changing data. For large or frequent updates, see
-<a href="../../performance/#select-the-data-path">Select the data path</a>.</p>
+<p>QML <a href="../../api/classQAccelPlot_1_1LineCurve/#function-setdata-19"><code>setData()</code></a>
+takes a list of data points, each <code>[x, y]</code>, <code>{ x, y }</code>, or <code>Qt.point(x, y)</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nx">setData</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">18</span><span class="p">],</span> <span class="p">[</span><span class="mi">6</span><span class="p">,</span> <span class="mf">19.5</span><span class="p">],</span> <span class="p">[</span><span class="mi">12</span><span class="p">,</span> <span class="mi">25</span><span class="p">]])</span>
+</code></pre></div>
+<p><code>setData(xs, ys)</code> takes the coordinates as two separate lists. <code>null</code>, as a data
+point or a coordinate, leaves a gap. An unreadable data point does too, and logs
+a warning.</p>
+<p>QML <code>setData()</code> suits small or rarely changing data. For large or frequent
+updates, see <a href="../../performance/#select-the-data-path">Select the data path</a>.</p>
 <p>Complete source: <a href="https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/quickstart"><code>examples/quickstart</code></a></p>
 
 

@@ -134,9 +134,11 @@
 
 ## r
 
+* **readCoordinateLists** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **readEffectStops** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **readGradientStopList** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **readOpacityAnimations** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
+* **readPointList** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **recordCapacity** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **recordDataTextureUpload** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **recordFrameDrawn** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))

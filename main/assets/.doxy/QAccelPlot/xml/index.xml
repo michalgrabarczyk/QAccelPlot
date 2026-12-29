@@ -1347,6 +1347,8 @@
     <member refid="classQAccelPlot_1_1Internal_1_1CoordinateReader_1a098e90e1c8f86a2397106fa63b59c133" kind="variable"><name>warned_</name></member>
     <member refid="classQAccelPlot_1_1Internal_1_1CoordinateReader_1a493d9174a917f47abac3753f0788ddee" kind="function"><name>CoordinateReader</name></member>
     <member refid="classQAccelPlot_1_1Internal_1_1CoordinateReader_1a83306da990e7e866eb8a9891d87e3098" kind="function"><name>read</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1CoordinateReader_1af0e2bf63eb919f7b97e61aee9109f60f" kind="function"><name>readRequired</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1CoordinateReader_1ac818aabbf1706d2a0cc14c729ee2638f" kind="function"><name>warnUnreadableDataPoint</name></member>
   </compound>
   <compound refid="structQAccelPlot_1_1CurveChunk" kind="struct"><name>QAccelPlot::CurveChunk</name>
     <member refid="structQAccelPlot_1_1CurveChunk_1ad7d25fe9c85afbd758299b50790140bf" kind="variable"><name>start</name></member>
@@ -2996,7 +2998,10 @@
     <member refid="classQAccelPlot_1_1LineCurve_1a72c2db25715a0f32fb6cefbdead2b44b" kind="function"><name>postAppendData</name></member>
     <member refid="classQAccelPlot_1_1LineCurve_1acf3dec82b96774aa26a8c347c3dedc1a" kind="function"><name>postAppendDataF</name></member>
     <member refid="classQAccelPlot_1_1LineCurve_1a0943ee37a81a39502cebfd79dbee86a3" kind="function"><name>replaceData</name></member>
-    <member refid="classQAccelPlot_1_1LineCurve_1acf9463cc9f4c0e0eb7cc9d053b7e7114" kind="function"><name>setData</name></member>
+    <member refid="classQAccelPlot_1_1LineCurve_1a57d33d392c4d5be333d339d0e2749718" kind="function"><name>setData</name></member>
+    <member refid="classQAccelPlot_1_1LineCurve_1aec9ed1073822af6d3b824092f7b8c21d" kind="function"><name>setData</name></member>
+    <member refid="classQAccelPlot_1_1LineCurve_1ad6846f1780708ce34be873cd4384f5f9" kind="function"><name>setData</name></member>
+    <member refid="classQAccelPlot_1_1LineCurve_1afa42cadb5bbe6cfac0970fb6a3ec2f77" kind="function"><name>setData</name></member>
     <member refid="classQAccelPlot_1_1LineCurve_1aad067a9b84289a5c73637905cbc61a69" kind="function"><name>setData</name></member>
     <member refid="classQAccelPlot_1_1LineCurve_1ad6683a1132bd0eaae9a4c7cb7b07ae37" kind="function"><name>clearData</name></member>
     <member refid="classQAccelPlot_1_1LineCurve_1a93e7cff8e144e1ec4edb9e9be11f315e" kind="function"><name>legendEntry</name></member>
@@ -3900,7 +3905,10 @@
     <member refid="classQAccelPlot_1_1PointCloud_1afc87e567bd41f27cdbb723c5f8046068" kind="function"><name>exitTransition</name></member>
     <member refid="classQAccelPlot_1_1PointCloud_1ad624702233594bfaf8a68fc291532edb" kind="function"><name>setExitTransition</name></member>
     <member refid="classQAccelPlot_1_1PointCloud_1a44b5e55fc5d478c652dbc4979d62d163" kind="function"><name>hoveredIndex</name></member>
-    <member refid="classQAccelPlot_1_1PointCloud_1ad47d2cc0b658940c884b8f444edd18d9" kind="function"><name>setData</name></member>
+    <member refid="classQAccelPlot_1_1PointCloud_1a3cdfcfb53c1cae1abea86a3aa5f07622" kind="function"><name>setData</name></member>
+    <member refid="classQAccelPlot_1_1PointCloud_1aac4128e9ebc97c7484e3aa9418a76f4a" kind="function"><name>setData</name></member>
+    <member refid="classQAccelPlot_1_1PointCloud_1a89d439bdcd4269e473ed6b3870797873" kind="function"><name>setData</name></member>
+    <member refid="classQAccelPlot_1_1PointCloud_1ab261312d8b7a75a7d84354b238ccdfc7" kind="function"><name>setData</name></member>
     <member refid="classQAccelPlot_1_1PointCloud_1ae3454b004bfd167b804a2b25ed64ba12" kind="function"><name>setValues</name></member>
     <member refid="classQAccelPlot_1_1PointCloud_1a10f02cf4c7a9680f49605850ba2c4d29" kind="function"><name>pointAt</name></member>
     <member refid="classQAccelPlot_1_1PointCloud_1ac923485b66aa207b95ab790209f9fdc4" kind="function"><name>valueAt</name></member>
@@ -5102,6 +5110,8 @@
     <member refid="InterleavedData_8hpp_1a04c1dac0fd859aafe9db4a196742abcd" kind="function"><name>shortestLength</name></member>
     <member refid="InterleavedData_8hpp_1a5c00e6e305b51d11c3862015b756b88d" kind="function"><name>interleave</name></member>
     <member refid="InterleavedData_8hpp_1a09814d5d0de96347aac212f77ba878a7" kind="function"><name>interleave</name></member>
+    <member refid="PointListReader_8hpp_1af317029ae6e9d5000511fc9850b1cedd" kind="function"><name>readPointList</name></member>
+    <member refid="PointListReader_8hpp_1a048d04e109ab55abaafb496916287c15" kind="function"><name>readCoordinateLists</name></member>
     <member refid="RecordNode_8hpp_1af55a32b89f6994b0e3447c03b60039b3" kind="function"><name>createRecordNode</name></member>
     <member refid="RecordNode_8hpp_1a2cb3f8ec97e8efb4aa15e0adc13f7ba1" kind="function"><name>reservedRecordCount</name></member>
     <member refid="RecordNode_8hpp_1a5c3cf85745c776e4aaf84dc49e513a14" kind="function"><name>recordFrameDrawn</name></member>
@@ -5456,6 +5466,8 @@
   <compound refid="HoverIndexBudget_8hpp" kind="file"><name>HoverIndexBudget.hpp</name>
   </compound>
   <compound refid="InterleavedData_8hpp" kind="file"><name>InterleavedData.hpp</name>
+  </compound>
+  <compound refid="PointListReader_8hpp" kind="file"><name>PointListReader.hpp</name>
   </compound>
   <compound refid="RecordHitIndex_8hpp" kind="file"><name>RecordHitIndex.hpp</name>
   </compound>

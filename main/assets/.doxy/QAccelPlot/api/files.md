@@ -168,6 +168,7 @@ Here is a list of all files with brief descriptions:
                     * **file** [**HeatmapGrid.hpp**](HeatmapGrid_8hpp.md)     
                     * **file** [**HoverIndexBudget.hpp**](HoverIndexBudget_8hpp.md)     
                     * **file** [**InterleavedData.hpp**](InterleavedData_8hpp.md)     
+                    * **file** [**PointListReader.hpp**](PointListReader_8hpp.md)     
                     * **file** [**RecordHitIndex.hpp**](RecordHitIndex_8hpp.md)     
                     * **file** [**RecordNode.hpp**](RecordNode_8hpp.md)     
                     * **file** [**RectGeometry.hpp**](RectGeometry_8hpp.md)     

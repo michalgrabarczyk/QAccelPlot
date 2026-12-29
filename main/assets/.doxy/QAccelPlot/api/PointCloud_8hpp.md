@@ -23,8 +23,10 @@
 * `#include "QAccelPlot/theme/ColorPalette.hpp"`
 * `#include "QAccelPlot/transitions/TransitionRunner.hpp"`
 * `#include <QColor>`
+* `#include <QJSValue>`
 * `#include <QList>`
 * `#include <QPointF>`
+* `#include <initializer_list>`
 * `#include <memory>`
 * `#include <optional>`
 * `#include <vector>`

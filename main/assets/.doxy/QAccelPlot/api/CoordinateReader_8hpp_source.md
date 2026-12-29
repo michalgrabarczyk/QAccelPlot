@@ -25,6 +25,8 @@ public:
     explicit CoordinateReader(const char* seriesName);
 
     double read(const QVariant& value, const QString& key, qsizetype index, double missing);
+    double readRequired(const QVariant& value, const QString& key, qsizetype index);
+    void warnUnreadableDataPoint(const QVariant& value, qsizetype index);
 
 private:
     const char* seriesName_;

@@ -1988,17 +1988,17 @@ workload that matches your application, for example in the
 </thead>
 <tbody>
 <tr>
-<td><a href="../api/classQAccelPlot_1_1LineCurve/#function-setdata-18"><code>setData(QList&lt;QPointF&gt;)</code></a></td>
+<td><a href="../api/classQAccelPlot_1_1LineCurve/#function-setdata-19"><code>setData(points)</code> or <code>setData(xs, ys)</code></a> in QML</td>
 <td>Data originates in QML</td>
-<td>Allocation and interleaving</td>
+<td>Conversion of every data point; <code>Qt.point(x, y)</code> and separate lists are faster than <code>[x, y]</code> and <code>{ x, y }</code></td>
 </tr>
 <tr>
-<td><a href="../api/classQAccelPlot_1_1LineCurve/#function-setdata-28"><code>setData(xs, ys)</code></a></td>
+<td><a href="../api/classQAccelPlot_1_1LineCurve/#function-setdata-59"><code>setData(xs, ys)</code></a> in C++</td>
 <td>C++ data is in separate double vectors</td>
 <td>Allocation and interleaving</td>
 </tr>
 <tr>
-<td><a href="../api/classQAccelPlot_1_1LineCurve/#function-setdata-48"><code>setData(std::vector&lt;double&gt;&amp;&amp;, count)</code></a></td>
+<td><a href="../api/classQAccelPlot_1_1LineCurve/#function-setdata-79"><code>setData(std::vector&lt;double&gt;&amp;&amp;, count)</code></a></td>
 <td>C++ data is interleaved doubles</td>
 <td>Moved, no copy</td>
 </tr>
@@ -2026,7 +2026,7 @@ workload that matches your application, for example in the
 </table>
 <p>Start with <a href="../api/classQAccelPlot_1_1LineCurve/#function-setdataf-26"><code>setDataF(std::vector&lt;float&gt;&amp;&amp;, count)</code></a> for large
 C++ data sets that change completely, and append to a curve that only grows or scrolls.</p>
-<p>Use a <a href="../api/classQAccelPlot_1_1LineCurve/#function-setdata-18"><code>setData()</code></a> overload for Unix-epoch timestamps, large
+<p>Use a <a href="../api/classQAccelPlot_1_1LineCurve/#function-setdata-19"><code>setData()</code></a> overload for Unix-epoch timestamps, large
 coordinates, or small differences at a large offset. These paths keep doubles
 and rebase the GPU buffer so nearby values stay distinct. The <code>F</code> APIs store
 floats.</p>

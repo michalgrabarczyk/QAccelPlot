@@ -222,9 +222,11 @@
 |  [**TransitionSlots**](structQAccelPlot_1_1Internal_1_1TransitionSlots.md) | [**plannedSlots**](#function-plannedslots) (int fromCount, int toCount, bool keptChanged, std::optional&lt; TransitionKind &gt; enter, std::optional&lt; TransitionKind &gt; update, std::optional&lt; TransitionKind &gt; exit) <br>_Returns the slots that animate a change from_ _fromCount_ _to__toCount_ _items._ |
 |  std::optional&lt; int &gt; | [**powerOfTenExponent**](#function-poweroftenexponent) (qreal value) <br>_Returns the exponent of_ _value_ _when it is a power of ten, within floating-point rounding error._ |
 |  [**UnitPrefix**](structQAccelPlot_1_1Internal_1_1UnitPrefix.md) | [**prefixWithExponent**](#function-prefixwithexponent) (int exponent, const QList&lt; [**UnitPrefix**](structQAccelPlot_1_1Internal_1_1UnitPrefix.md) &gt; & prefixes) <br>_Returns the prefix of_ _prefixes_ _whose power of ten is__exponent_ _, or the bare unit when none matches._ |
+|  std::optional&lt; std::vector&lt; double &gt; &gt; | [**readCoordinateLists**](#function-readcoordinatelists) (const char \* seriesName, const QJSValue & xs, const QJSValue & ys) <br>_Returns the QML lists_ _xs_ _and__ys_ _as interleaved XY doubles, like_`readPointList()` _._ |
 |  std::vector&lt; [**GradientStopData**](structQAccelPlot_1_1GradientStopData.md) &gt; | [**readEffectStops**](#function-readeffectstops) (const [**Colormap**](classQAccelPlot_1_1Colormap.md) \* colormap, QObject \* gradient) <br>_Returns the color stops of a gradient effect: the_ _colormap_ _ramp when set, otherwise the stops of the QML_`Gradient` ___gradient_ _._ |
 |  std::vector&lt; [**GradientStopData**](structQAccelPlot_1_1GradientStopData.md) &gt; | [**readGradientStopList**](#function-readgradientstoplist) (const QVariantList & stopObjects) <br>_Reads a list of stop objects, each exposing_ `position` _and_`color` _, into position order._ |
 |  [**OpacityTimeline**](classQAccelPlot_1_1Internal_1_1OpacityTimeline.md) | [**readOpacityAnimations**](#function-readopacityanimations) (const QList&lt; QObject \* &gt; & animations, QStringList \* problems=nullptr) <br>_Reads the Qt Quick animations of_ `"opacity"` _among__animations_ _, which run together, as one timeline._ |
+|  std::optional&lt; std::vector&lt; double &gt; &gt; | [**readPointList**](#function-readpointlist) (const char \* seriesName, const QJSValue & points) <br>_Returns the QML list_ _points_ _as interleaved XY doubles, or_`std::nullopt` _when it is not a list._ |
 |  int | [**recordCapacity**](#function-recordcapacity) (QQuickWindow \* window, int floatsPerRecord, int vertexBytesPerRecord) <br>_Returns how many records a series draws that reads them from the data texture by a float vertex id._  |
 |  void | [**recordDataTextureUpload**](#function-recorddatatextureupload) (std::int64\_t bytes) <br>_Adds one upload of_ _bytes_ _to the totals. Thread-safe._ |
 |  bool | [**recordFrameDrawn**](#function-recordframedrawn) (const [**RecordFrame**](structQAccelPlot_1_1Internal_1_1RecordFrame.md) & frame, bool & softwareWarned) <br>_Returns whether_ _frame_ _is drawn; warns once through__softwareWarned_ _when the backend cannot run custom shaders._ |
@@ -1725,6 +1727,29 @@ UnitPrefix QAccelPlot::Internal::prefixWithExponent (
 
 
 
+### function readCoordinateLists {#function-readcoordinatelists}
+
+_Returns the QML lists_ _xs_ _and__ys_ _as interleaved XY doubles, like_`readPointList()` _._
+```C++
+std::optional< std::vector< double > > QAccelPlot::Internal::readCoordinateLists (
+    const char * seriesName,
+    const QJSValue & xs,
+    const QJSValue & ys
+) 
+```
+
+
+
+If their lengths differ, the shorter one is used. 
+
+
+        
+
+<hr>
+
+
+
+
 ### function readEffectStops {#function-readeffectstops}
 
 _Returns the color stops of a gradient effect: the_ _colormap_ _ramp when set, otherwise the stops of the QML_`Gradient` ___gradient_ _._
@@ -1803,6 +1828,28 @@ The animations are read, never run. `PropertyAnimation` and its numeric subtypes
 * `problems` When not null, receives one message for each part of _animations_ that is ignored. 
 
 
+
+
+        
+
+<hr>
+
+
+
+
+### function readPointList {#function-readpointlist}
+
+_Returns the QML list_ _points_ _as interleaved XY doubles, or_`std::nullopt` _when it is not a list._
+```C++
+std::optional< std::vector< double > > QAccelPlot::Internal::readPointList (
+    const char * seriesName,
+    const QJSValue & points
+) 
+```
+
+
+
+A data point is `[x, y]`, a `QPointF`, or anything else with an `x` and a `y`. A null data point or coordinate is NaN; so is an unreadable one, and the first of those logs a warning that starts with _seriesName_. An argument that is not a list logs a warning too. 
 
 
         

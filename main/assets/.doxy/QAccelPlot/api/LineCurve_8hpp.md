@@ -29,10 +29,12 @@
 * `#include "QAccelPlot/series/StepMode.hpp"`
 * `#include "QAccelPlot/theme/ColorPalette.hpp"`
 * `#include "QAccelPlot/transitions/TransitionRunner.hpp"`
+* `#include <QJSValue>`
 * `#include <QPointF>`
 * `#include <QPointer>`
 * `#include <QQmlListProperty>`
 * `#include <QQuickItem>`
+* `#include <initializer_list>`
 * `#include <memory>`
 * `#include <optional>`
 * `#include <vector>`

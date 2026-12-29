@@ -2130,6 +2130,58 @@
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/series/internal/InterleavedData.hpp" line="26" column="13" declfile="QAccelPlot/src/QAccelPlot/series/internal/InterleavedData.hpp" declline="26" declcolumn="13"/>
       </memberdef>
+      <memberdef kind="function" id="PointListReader_8hpp_1af317029ae6e9d5000511fc9850b1cedd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::optional&lt; std::vector&lt; double &gt; &gt;</type>
+        <definition>std::optional&lt; std::vector&lt; double &gt; &gt; QAccelPlot::Internal::readPointList</definition>
+        <argsstring>(const char *seriesName, const QJSValue &amp;points)</argsstring>
+        <name>readPointList</name>
+        <qualifiedname>QAccelPlot::Internal::readPointList</qualifiedname>
+        <param>
+          <type>const char *</type>
+          <declname>seriesName</declname>
+        </param>
+        <param>
+          <type>const QJSValue &amp;</type>
+          <declname>points</declname>
+        </param>
+        <briefdescription>
+<para>Returns the QML list <emphasis>points</emphasis> as interleaved XY doubles, or <computeroutput>std::nullopt</computeroutput> when it is not a list. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>A data point is <computeroutput>[x, y]</computeroutput>, a <computeroutput>QPointF</computeroutput>, or anything else with an <computeroutput>x</computeroutput> and a <computeroutput>y</computeroutput>. A null data point or coordinate is NaN; so is an unreadable one, and the first of those logs a warning that starts with <emphasis>seriesName</emphasis>. An argument that is not a list logs a warning too. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/PointListReader.hpp" line="19" column="15" declfile="QAccelPlot/src/QAccelPlot/series/internal/PointListReader.hpp" declline="19" declcolumn="15"/>
+      </memberdef>
+      <memberdef kind="function" id="PointListReader_8hpp_1a048d04e109ab55abaafb496916287c15" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::optional&lt; std::vector&lt; double &gt; &gt;</type>
+        <definition>std::optional&lt; std::vector&lt; double &gt; &gt; QAccelPlot::Internal::readCoordinateLists</definition>
+        <argsstring>(const char *seriesName, const QJSValue &amp;xs, const QJSValue &amp;ys)</argsstring>
+        <name>readCoordinateLists</name>
+        <qualifiedname>QAccelPlot::Internal::readCoordinateLists</qualifiedname>
+        <param>
+          <type>const char *</type>
+          <declname>seriesName</declname>
+        </param>
+        <param>
+          <type>const QJSValue &amp;</type>
+          <declname>xs</declname>
+        </param>
+        <param>
+          <type>const QJSValue &amp;</type>
+          <declname>ys</declname>
+        </param>
+        <briefdescription>
+<para>Returns the QML lists <emphasis>xs</emphasis> and <emphasis>ys</emphasis> as interleaved XY doubles, like <computeroutput>readPointList()</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>If their lengths differ, the shorter one is used. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/PointListReader.hpp" line="24" column="15" declfile="QAccelPlot/src/QAccelPlot/series/internal/PointListReader.hpp" declline="24" declcolumn="15"/>
+      </memberdef>
       <memberdef kind="function" id="RecordNode_8hpp_1af55a32b89f6994b0e3447c03b60039b3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>QSGGeometryNode *</type>
         <definition>QSGGeometryNode * QAccelPlot::Internal::createRecordNode</definition>

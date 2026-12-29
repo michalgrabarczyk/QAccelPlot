@@ -20,7 +20,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="72" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="72" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="74" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="74" bodyend="-1"/>
       </memberdef>
       <memberdef kind="property" id="classQAccelPlot_1_1LineCurve_1a8b4ed25a18930e331ca527bbe5042ae1" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type>qreal</type>
@@ -37,7 +37,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="74" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="74" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="76" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="76" bodyend="-1"/>
       </memberdef>
       <memberdef kind="property" id="classQAccelPlot_1_1LineCurve_1a6dd50cc545459716099aefed7af4a74c" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type>QColor</type>
@@ -55,7 +55,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="78" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="78" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="80" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="80" bodyend="-1"/>
       </memberdef>
       <memberdef kind="property" id="classQAccelPlot_1_1LineCurve_1ae27a0030edffbff177e491b1cb344358" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type>qreal</type>
@@ -72,7 +72,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="80" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="80" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="82" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="82" bodyend="-1"/>
       </memberdef>
       <memberdef kind="property" id="classQAccelPlot_1_1LineCurve_1a502476a17cfb830d599dcd8a1fff16c4" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type><ref refid="classQAccelPlot_1_1EnterExitTransition" kindref="compound">EnterExitTransition</ref> *</type>
@@ -89,7 +89,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="82" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="82" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="84" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="84" bodyend="-1"/>
       </memberdef>
       <memberdef kind="property" id="classQAccelPlot_1_1LineCurve_1a6b3fc9a312cf1d956dfb0af5912f6cee" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type><ref refid="classQAccelPlot_1_1DataTransition" kindref="compound">DataTransition</ref> *</type>
@@ -106,7 +106,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="84" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="84" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="86" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="86" bodyend="-1"/>
       </memberdef>
       <memberdef kind="property" id="classQAccelPlot_1_1LineCurve_1a288758ba9d6ca3f7935560a77b399326" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type><ref refid="classQAccelPlot_1_1EnterExitTransition" kindref="compound">EnterExitTransition</ref> *</type>
@@ -123,7 +123,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="86" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="86" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="88" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="88" bodyend="-1"/>
       </memberdef>
       <memberdef kind="property" id="classQAccelPlot_1_1LineCurve_1a863125bdb2d67fc4d4094a74f9f577cf" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type><ref refid="classQAccelPlot_1_1LineStyle" kindref="compound">LineStyle</ref> *</type>
@@ -140,7 +140,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="88" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="88" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="90" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="90" bodyend="-1"/>
       </memberdef>
       <memberdef kind="property" id="classQAccelPlot_1_1LineCurve_1a594b68738aed9de45ac09bab369342b2" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type>qreal</type>
@@ -157,7 +157,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="90" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="90" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="92" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="92" bodyend="-1"/>
       </memberdef>
       <memberdef kind="property" id="classQAccelPlot_1_1LineCurve_1a304e3f9be82a9fea7cb84b0c55068d9c" prot="public" static="no" readable="yes" writable="no" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type><ref refid="classQAccelPlot_1_1LineCurveGaps" kindref="compound">LineCurveGaps</ref> *</type>
@@ -173,7 +173,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="92" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="92" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="94" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="94" bodyend="-1"/>
       </memberdef>
       <memberdef kind="property" id="classQAccelPlot_1_1LineCurve_1a93749015bedc2e340dd7585326857558" prot="public" static="no" readable="yes" writable="no" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type><ref refid="classQAccelPlot_1_1SeriesMarker" kindref="compound">SeriesMarker</ref> *</type>
@@ -189,7 +189,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="94" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="94" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="96" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="96" bodyend="-1"/>
       </memberdef>
       <memberdef kind="property" id="classQAccelPlot_1_1LineCurve_1a36e3ab79648d6df5522c4b0d6bfea83f" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type><ref refid="namespaceQAccelPlot_1_1StepModeNS_1af348af83845fdf1f08b475737f62a7cd" kindref="member">StepMode</ref></type>
@@ -206,7 +206,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="96" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="96" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="98" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="98" bodyend="-1"/>
       </memberdef>
       <memberdef kind="property" id="classQAccelPlot_1_1LineCurve_1ac2738833a4aef0c2a5c7061632676e98" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type>int</type>
@@ -220,11 +220,11 @@
 <para>Largest number of data points kept, or 0 for no limit. Default: 0. Negative values are clamped to 0. </para>
         </briefdescription>
         <detaileddescription>
-<para>A full curve drops its oldest data points as new ones are appended, so index 0 is always the oldest data point kept. Lowering the capacity drops them at once, and <computeroutput><ref refid="classQAccelPlot_1_1LineCurve_1acf9463cc9f4c0e0eb7cc9d053b7e7114" kindref="member">setData()</ref></computeroutput> with more data points than fit keeps the newest. The data ranges shrink with the dropped data points. </para>
+<para>A full curve drops its oldest data points as new ones are appended, so index 0 is always the oldest data point kept. Lowering the capacity drops them at once, and <computeroutput><ref refid="classQAccelPlot_1_1LineCurve_1a57d33d392c4d5be333d339d0e2749718" kindref="member">setData()</ref></computeroutput> with more data points than fit keeps the newest. The data ranges shrink with the dropped data points. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="102" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="102" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="104" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="104" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -241,7 +241,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="292" column="12" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="292" bodyend="292"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="307" column="12" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="307" bodyend="307"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1LineCurve_1ae46bb43854c8650cd1e7c95e0750fd38" prot="private" static="no" mutable="no">
         <type>qreal</type>
@@ -256,7 +256,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="293" column="11" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="293" bodyend="293"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="308" column="11" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="308" bodyend="308"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1LineCurve_1ad30a50350a263d5f5ea8c133aedffad2" prot="private" static="no" mutable="no">
         <type>QColor</type>
@@ -270,7 +270,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="294" column="12" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="294" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="309" column="12" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="309" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1LineCurve_1ae35fc52543bbee90dc5769acd249f752" prot="private" static="no" mutable="no">
         <type>qreal</type>
@@ -284,7 +284,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="295" column="11" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="295" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="310" column="11" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="310" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1LineCurve_1a5a52a33848144ccf26bbff1fb25a1914" prot="private" static="no" mutable="no">
         <type>std::unique_ptr&lt; <ref refid="classQAccelPlot_1_1TransitionRunner" kindref="compound">TransitionRunner</ref> &gt;</type>
@@ -298,7 +298,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="297" column="21" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="297" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="312" column="21" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="312" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1LineCurve_1a943de97e88d932792766b48979203a29" prot="private" static="no" mutable="no">
         <type>std::vector&lt; double &gt;</type>
@@ -312,7 +312,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="299" column="17" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="299" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="314" column="17" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="314" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1LineCurve_1a9cf2522f5761103fac1ad7c89a084c8f" prot="private" static="no" mutable="no">
         <type>QPointer&lt; <ref refid="classQAccelPlot_1_1LineStyle" kindref="compound">LineStyle</ref> &gt;</type>
@@ -327,7 +327,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="300" column="14" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="300" bodyend="300"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="315" column="14" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="315" bodyend="315"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1LineCurve_1a8e759cb4b7ee1ce29a1513155c86338a" prot="private" static="no" mutable="no">
         <type>qreal</type>
@@ -342,7 +342,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="301" column="11" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="301" bodyend="301"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="316" column="11" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="316" bodyend="316"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1LineCurve_1ac552a150914bc2baa2315c2f1fbb9b1e" prot="private" static="no" mutable="no">
         <type>bool</type>
@@ -357,7 +357,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="302" column="10" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="302" bodyend="302"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="317" column="10" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="317" bodyend="317"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1LineCurve_1a0cea9b141c185d364d04d73e37aee689" prot="private" static="no" mutable="no">
         <type><ref refid="classQAccelPlot_1_1LineCurveGaps" kindref="compound">LineCurveGaps</ref> *</type>
@@ -372,7 +372,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="303" column="19" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="303" bodyend="303"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="318" column="19" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="318" bodyend="318"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1LineCurve_1a4386542c038915acfd34c436fc920c2f" prot="private" static="no" mutable="no">
         <type><ref refid="classQAccelPlot_1_1SeriesMarker" kindref="compound">SeriesMarker</ref> *</type>
@@ -387,7 +387,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="304" column="18" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="304" bodyend="304"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="319" column="18" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="319" bodyend="319"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1LineCurve_1a049677423cfd8ade391a6000cf0bbf09" prot="private" static="no" mutable="no">
         <type><ref refid="namespaceQAccelPlot_1_1StepModeNS_1af348af83845fdf1f08b475737f62a7cd" kindref="member">StepMode</ref></type>
@@ -402,7 +402,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="305" column="14" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="305" bodyend="305"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="320" column="14" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="320" bodyend="320"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1LineCurve_1acf924165805a2eedb08666d81d9eb034" prot="private" static="no" mutable="no">
         <type><ref refid="classQAccelPlot_1_1LineCurveLineRenderer" kindref="compound">LineCurveLineRenderer</ref></type>
@@ -416,7 +416,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="306" column="27" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="306" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="321" column="27" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="321" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1LineCurve_1adce498a4ff6dec862279c366c82d3ecf" prot="private" static="no" mutable="no">
         <type><ref refid="classQAccelPlot_1_1LineCurvePointRenderer" kindref="compound">LineCurvePointRenderer</ref></type>
@@ -430,7 +430,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="307" column="28" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="307" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="322" column="28" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="322" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1LineCurve_1af91ad584daa39dc94c68dd2a5fa66fa7" prot="private" static="no" mutable="no">
         <type>bool</type>
@@ -445,7 +445,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="312" column="10" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="312" bodyend="312"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="327" column="10" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="327" bodyend="327"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1LineCurve_1ad0963b5f760741b04a01b467790bee0a" prot="private" static="no" mutable="no">
         <type>std::uint64_t</type>
@@ -460,7 +460,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="314" column="19" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="314" bodyend="314"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="329" column="19" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="329" bodyend="329"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1LineCurve_1a27f8eba0ab05a2a11ce4b9a265c0b260" prot="private" static="no" mutable="no">
         <type>int</type>
@@ -475,7 +475,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="316" column="9" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="316" bodyend="316"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="331" column="9" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="331" bodyend="331"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1LineCurve_1a41c520b8436b5ca784ae6461d9b3ef64" prot="private" static="no" mutable="no">
         <type>qint64</type>
@@ -490,7 +490,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="317" column="12" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="317" bodyend="317"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="332" column="12" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="332" bodyend="332"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1LineCurve_1a070b10fea3f325147c7182c2d759f792" prot="private" static="no" mutable="no">
         <type>bool</type>
@@ -505,7 +505,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="319" column="10" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="319" bodyend="319"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="334" column="10" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="334" bodyend="334"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1LineCurve_1a16cfe75ac702635354451f0eb77cd62f" prot="private" static="no" mutable="no">
         <type>std::uint64_t</type>
@@ -520,7 +520,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="321" column="19" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="321" bodyend="321"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="336" column="19" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="336" bodyend="336"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1LineCurve_1a2dd218212bf318d888cf41ec49bb46ee" prot="private" static="no" mutable="no">
         <type><ref refid="classQAccelPlot_1_1LineCurveVertexCache" kindref="compound">LineCurveVertexCache</ref></type>
@@ -534,7 +534,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="325" column="26" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="325" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="340" column="26" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="340" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1LineCurve_1a116e085b17dc4314f7faa1a04eb27d2a" prot="private" static="no" mutable="yes">
         <type>std::vector&lt; <ref refid="structQAccelPlot_1_1CurveChunk" kindref="compound">CurveChunk</ref> &gt;</type>
@@ -548,7 +548,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="331" column="25" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="331" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="346" column="25" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="346" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1LineCurve_1a24c236eba2c692749c4aa43d99afd742" prot="private" static="no" mutable="yes">
         <type>bool</type>
@@ -563,7 +563,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="332" column="18" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="332" bodyend="332"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="347" column="18" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="347" bodyend="347"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1LineCurve_1a1b4d59bf24e8ff573d399ef5142ab750" prot="private" static="no" mutable="yes">
         <type>qint64</type>
@@ -578,7 +578,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="334" column="20" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="334" bodyend="334"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="349" column="20" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="349" bodyend="349"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -600,7 +600,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="106" column="14"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="108" column="14"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1aa5a84254048055e12aed6bb2ed9c4206" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -615,7 +615,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="108" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="110" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1a3a402a001bee52f8caa9bb823bd93752" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>QColor</type>
@@ -630,7 +630,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="111" column="12"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="113" column="12"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1adde3a2b4b580868777dc03add814a1db" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -649,7 +649,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="113" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="115" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1ad994fcbd64368c3bf92c14b7c56df7ce" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>qreal</type>
@@ -664,7 +664,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="116" column="11"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="118" column="11"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1a384fc37369cbf96df96ff18f5a1f8ddb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -683,7 +683,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="118" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="120" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1a9b48462b63a85b0e7dcca3a0568fc692" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>QColor</type>
@@ -698,7 +698,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="121" column="12"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="123" column="12"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1a2b75b48c8a7b4075db42562aa2c7d293" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -717,7 +717,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="123" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="125" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1ae85c69470ab7e49c0c575d9c8f5c1c60" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -732,7 +732,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="125" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="127" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1a1381ed7edc4ba7cdec68612c3277ad1d" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>qreal</type>
@@ -747,7 +747,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="128" column="11"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="130" column="11"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1a90e5132df7becbc0c563104a7da7b305" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -766,7 +766,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="130" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="132" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1a08bb762988239ff635f63fe0eda7be17" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classQAccelPlot_1_1EnterExitTransition" kindref="compound">EnterExitTransition</ref> *</type>
@@ -781,7 +781,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="133" column="25"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="135" column="25"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1a6991c3d99855c011592e320cc5c557be" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -800,7 +800,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="135" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="137" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1adb2bd1a83a587019d62ecbf4ca869ff2" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classQAccelPlot_1_1DataTransition" kindref="compound">DataTransition</ref> *</type>
@@ -815,7 +815,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="137" column="20"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="139" column="20"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1a3fad8fa82d05fd05a2243d5f766cbcd5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -834,7 +834,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="139" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="141" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1a41cee1087bdf4f4e3efd9e64d3eac75f" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classQAccelPlot_1_1EnterExitTransition" kindref="compound">EnterExitTransition</ref> *</type>
@@ -849,7 +849,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="141" column="25"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="143" column="25"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1adad63bbf2f37a7020847e3289d7059ba" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -868,7 +868,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="143" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="145" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1a7181db3120c6a1b884ae3e321ddf37bc" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classQAccelPlot_1_1LineStyle" kindref="compound">LineStyle</ref> *</type>
@@ -883,7 +883,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="146" column="15"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="148" column="15"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1a869fd8132a4e956efe33910168aec807" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -902,7 +902,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="148" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="150" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1a431483d45b1336bfd642f76eb8ffe157" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>qreal</type>
@@ -917,7 +917,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="151" column="11"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="153" column="11"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1a9537d8e99ebe30b00a19a339529b5959" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -936,7 +936,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="153" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="155" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1a7e81c6340766beef529e410f693f1337" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classQAccelPlot_1_1LineCurveGaps" kindref="compound">LineCurveGaps</ref> *</type>
@@ -951,7 +951,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="156" column="19"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="158" column="19"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1a999644a6f7ee789a9ca8ee0c420fbc92" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classQAccelPlot_1_1SeriesMarker" kindref="compound">SeriesMarker</ref> *</type>
@@ -966,7 +966,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="159" column="18"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="161" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1ad990a3be3d76e09fd2677fc8fa2ae223" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="namespaceQAccelPlot_1_1StepModeNS_1af348af83845fdf1f08b475737f62a7cd" kindref="member">StepMode</ref></type>
@@ -981,7 +981,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="162" column="14"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="164" column="14"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1a7531888983f6389c1fe31ae5464787c7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1000,7 +1000,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="164" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="166" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1a53955a466f06246b648c7153bccad6ac" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>int</type>
@@ -1015,7 +1015,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="167" column="9"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="169" column="9"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1abddd2a84052b436a64d91f03a03c9b16" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1034,7 +1034,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="169" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="171" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1acc4aaa04bfb63170079842c8b9b10f62" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>Q_INVOKABLE void</type>
@@ -1057,7 +1057,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="172" column="22"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="174" column="22"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1a8abac2cd15fa6ec8281a4c60be227689" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1081,7 +1081,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="178" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="180" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1afc49ccf8695bc6a48674de2dd1fdc2fd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1104,7 +1104,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="180" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="182" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1a72c2db25715a0f32fb6cefbdead2b44b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1127,7 +1127,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="182" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="184" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1acf3dec82b96774aa26a8c347c3dedc1a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1150,7 +1150,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="184" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="186" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1a0943ee37a81a39502cebfd79dbee86a3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>Q_INVOKABLE void</type>
@@ -1178,11 +1178,55 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="188" column="22"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="190" column="22"/>
       </memberdef>
-      <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1acf9463cc9f4c0e0eb7cc9d053b7e7114" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1a57d33d392c4d5be333d339d0e2749718" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>Q_INVOKABLE void</type>
         <definition>Q_INVOKABLE void QAccelPlot::LineCurve::setData</definition>
+        <argsstring>(const QJSValue &amp;points)</argsstring>
+        <name>setData</name>
+        <qualifiedname>QAccelPlot::LineCurve::setData</qualifiedname>
+        <param>
+          <type>const QJSValue &amp;</type>
+          <declname>points</declname>
+        </param>
+        <briefdescription>
+<para>Replaces the curve data with a list from QML. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Each data point is <computeroutput>[x, y]</computeroutput>, <computeroutput>{ x, y }</computeroutput>, or <computeroutput>Qt.point(x, y)</computeroutput>. A coordinate is a number or a <computeroutput>Date</computeroutput>, read as milliseconds since the Unix epoch. <computeroutput>null</computeroutput> marks a missing data point or coordinate and is stored as NaN. An unreadable one is stored as NaN too, and the first one logs a warning. An argument that is not a list logs a warning and changes nothing. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="197" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1aec9ed1073822af6d3b824092f7b8c21d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>Q_INVOKABLE void</type>
+        <definition>Q_INVOKABLE void QAccelPlot::LineCurve::setData</definition>
+        <argsstring>(const QJSValue &amp;xs, const QJSValue &amp;ys)</argsstring>
+        <name>setData</name>
+        <qualifiedname>QAccelPlot::LineCurve::setData</qualifiedname>
+        <param>
+          <type>const QJSValue &amp;</type>
+          <declname>xs</declname>
+        </param>
+        <param>
+          <type>const QJSValue &amp;</type>
+          <declname>ys</declname>
+        </param>
+        <briefdescription>
+<para>Replaces the curve data with separate lists of X and Y coordinates from QML, read like <computeroutput>setData(points)</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>If their lengths differ, the shorter one is used. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="201" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1ad6846f1780708ce34be873cd4384f5f9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::LineCurve::setData</definition>
         <argsstring>(const QList&lt; QPointF &gt; &amp;data)</argsstring>
         <name>setData</name>
         <qualifiedname>QAccelPlot::LineCurve::setData</qualifiedname>
@@ -1197,7 +1241,26 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="190" column="22"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="203" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1afa42cadb5bbe6cfac0970fb6a3ec2f77" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::LineCurve::setData</definition>
+        <argsstring>(std::initializer_list&lt; QPointF &gt; data)</argsstring>
+        <name>setData</name>
+        <qualifiedname>QAccelPlot::LineCurve::setData</qualifiedname>
+        <param>
+          <type>std::initializer_list&lt; QPointF &gt;</type>
+          <declname>data</declname>
+        </param>
+        <briefdescription>
+<para>Replaces the curve data with <emphasis>data</emphasis>, such as <computeroutput>{{x0, y0}, {x1, y1}}</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="205" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1aad067a9b84289a5c73637905cbc61a69" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1220,7 +1283,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="192" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="207" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1ad6683a1132bd0eaae9a4c7cb7b07ae37" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>Q_INVOKABLE void</type>
@@ -1236,7 +1299,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="198" column="22"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="213" column="22"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1a93e7cff8e144e1ec4edb9e9be11f315e" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>std::optional&lt; <ref refid="structQAccelPlot_1_1LegendEntry" kindref="compound">LegendEntry</ref> &gt;</type>
@@ -1252,7 +1315,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="200" column="19"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="215" column="19"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1acbf8fb06d9d8ca2a5ab3a0c4e060a4b4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1275,7 +1338,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="193" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="208" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1aac24dff55d5f386498e043bbaa4af4e5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1298,7 +1361,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="194" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="209" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1a5615889cceabfee35f5e3e2dbd25f455" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1322,7 +1385,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="195" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="210" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1af143a846c63372800995a0bd4f058598" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1345,7 +1408,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="195" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="210" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1a683165ce25c4f4a2f0cf3a36852c3721" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1372,7 +1435,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="195" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="210" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1ad10aa7307918305c127eb0b98c962484" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1399,7 +1462,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="195" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="210" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1aa3475ca31d506b1b1c28ea586d61402e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1422,7 +1485,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="196" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="211" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1a1180d75ce402fbf92fd7d95a4d0acda4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1445,7 +1508,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="196" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="211" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1ab0d977683b1b06807842ade3c6011a3a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1472,7 +1535,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="196" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="211" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1a795dc3374e83da98b6a471bb55f51fbd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1499,7 +1562,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="196" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="211" column="5"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="protected-func">
@@ -1520,7 +1583,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="211" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="226" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1a594271d1150f41e356a09053bc89d6de" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>bool</type>
@@ -1540,7 +1603,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="213" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="228" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1a8bffc05647647d37d0d6ec8b1f5bf77a" prot="protected" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
@@ -1560,7 +1623,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="215" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="230" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1a81600a34c7dd5c5970431b1a1a3ab2e8" prot="protected" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
@@ -1576,7 +1639,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="217" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="232" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1a3623f101f8c69ee2b6f66fcd94ab91cd" prot="protected" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
@@ -1596,7 +1659,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="219" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="234" column="10"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="signal">
@@ -1613,7 +1676,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="223" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="238" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1LineCurve_1a05f59aacd68555f119845d3a5cae263e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1628,7 +1691,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="225" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="240" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1LineCurve_1a198838a40504ca5b0f6e35c5236a61a3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1643,7 +1706,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="227" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="242" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1LineCurve_1ac7ae8ceeb42e98ad23e5ae2f0e3bf0e9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1658,7 +1721,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="229" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="244" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1LineCurve_1a122b6fb9bd81af009092d1d49fe338d4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1673,7 +1736,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="231" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="246" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1LineCurve_1a4eac69af1b0f8a26c6ebeff9d0cc400d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1688,7 +1751,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="233" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="248" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1LineCurve_1a831ae439827ae07da93c5e4ddb70b2de" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1703,7 +1766,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="235" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="250" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1LineCurve_1a888793f4978ae28e97af934c09ee4ccf" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1718,7 +1781,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="237" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="252" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1LineCurve_1abd7343d8d2679fae990517629a395134" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1733,7 +1796,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="239" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="254" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1LineCurve_1a8a1b04593a18769cb7199df95b37d697" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1748,7 +1811,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="241" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="256" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1LineCurve_1a3f0115d979f8cfb7525fcff47f60b236" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1763,7 +1826,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="243" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="258" column="10"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -1779,7 +1842,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="246" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="261" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1a78010918673eb08bcc452b7ff0dcc4b2" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1793,7 +1856,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="247" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="262" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1a87b6fb68dac4d84bc3cb5f0fdf7ce57b" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1807,7 +1870,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="248" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="263" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1a48bdf57083a9e8fd213c85cd4d2f36bb" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1821,7 +1884,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="249" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="264" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1aeb78384844d07268e0a6ef032f1f2071" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -1835,7 +1898,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="251" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="266" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1a24845103565c8152a4ed5a9b8ded8588" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="structQAccelPlot_1_1GradientColorPayload" kindref="compound">GradientColorPayload</ref></type>
@@ -1849,7 +1912,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="252" column="26"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="267" column="26"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1ac5c0cf8db24ffc1735f61a0ac9c71c01" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="structQAccelPlot_1_1GradientFillPayload" kindref="compound">GradientFillPayload</ref></type>
@@ -1863,7 +1926,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="253" column="25"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="268" column="25"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1a4c7f22a438b02f6918bb2634e1305abc" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="structQAccelPlot_1_1Range" kindref="compound">Range</ref></type>
@@ -1881,7 +1944,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="254" column="11"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="269" column="11"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1a2f31eaea1349c0b147c05c5e70146c30" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="structQAccelPlot_1_1Internal_1_1ItemFade" kindref="compound">Internal::ItemFade</ref></type>
@@ -1895,7 +1958,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="257" column="24"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="272" column="24"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1a2e1bf33a8d92d2effb22040d8953dd6c" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1917,7 +1980,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="259" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="274" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1a3708fd7315379c245e852f85957717d8" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1939,7 +2002,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="260" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="275" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1a20711b33e2b3d3e2bdcaf431558061b3" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1961,7 +2024,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="262" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="277" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1ab635923184ed3ca878f7f0c5e40c1a22" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>const float *</type>
@@ -1975,7 +2038,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="263" column="17"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="278" column="17"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1aa95c715a268a9807a462839e01482a78" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="structQAccelPlot_1_1CurveDataView" kindref="compound">CurveDataView</ref></type>
@@ -1989,7 +2052,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="264" column="19"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="279" column="19"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1a6333fa59663ad2c43e62bf1bc3425ede" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>int</type>
@@ -2003,7 +2066,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="267" column="9"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="282" column="9"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1aa02993dd005fbf06d0aabe616a0a7298" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2017,7 +2080,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="268" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="283" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1a11ab9dda6639becf7b8d62a61c634caa" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="structQAccelPlot_1_1Internal_1_1DataTextureStream" kindref="compound">Internal::DataTextureStream</ref></type>
@@ -2039,7 +2102,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="270" column="33"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="285" column="33"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1a65aa3674c5b11428a012217d03c8cdff" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>int</type>
@@ -2057,7 +2120,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="272" column="9"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="287" column="9"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1ab73cccf268ef5553eea0ee21582076b4" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2071,7 +2134,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="274" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="289" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1aeb1c19300493df7e2146d2786aa242bf" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2085,7 +2148,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="276" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="291" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1a7e0e930c08a0546a6f9843d37db010be" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2099,7 +2162,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="278" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="293" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1af099401a82716317c5e8aee28e4adbba" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2113,7 +2176,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="280" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="295" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1a0273989b02da49bd0e3e725c6105c4c4" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2127,7 +2190,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="281" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="296" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1a31cc6b7acceb31032ef7a59e07b6561a" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2141,7 +2204,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="282" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="297" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1a3bd8ad34ea074373d7b8b4f17b479c5d" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2155,7 +2218,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="283" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="298" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1ae137b097e2885ae37c8d7d7f90744691" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2169,7 +2232,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="285" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="300" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1aed309fadea9c5ad77b510c5833fa6fe4" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2191,7 +2254,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="287" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="302" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1a21a9bd6ce0dfd16772e08086f04520da" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2205,7 +2268,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="289" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="304" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1LineCurve_1a5ee58218fb7c9241824f5cb4da023cbc" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -2219,14 +2282,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="290" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="305" column="10"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
 <para>A hardware-accelerated QML item that renders a 2D line curve with optional markers, dashing, and gradient effects. </para>
     </briefdescription>
     <detaileddescription>
-<para>The <computeroutput><ref refid="classQAccelPlot_1_1LineCurve_1acf9463cc9f4c0e0eb7cc9d053b7e7114" kindref="member">setData()</ref></computeroutput> overloads retain double-precision coordinates, including large timestamp values. Methods whose names end in <computeroutput>F</computeroutput> store interleaved float XY pairs <computeroutput>[x0, y0, x1, y1, …]</computeroutput>. For maximum throughput prefer <computeroutput><ref refid="classQAccelPlot_1_1LineCurve_1a1180d75ce402fbf92fd7d95a4d0acda4" kindref="member">setDataF(std::vector&lt;float&gt;&amp;&amp;, int)</ref></computeroutput> or <computeroutput><ref refid="classQAccelPlot_1_1LineCurve_1aac24dff55d5f386498e043bbaa4af4e5" kindref="member">postDataF(std::vector&lt;float&gt;&amp;&amp;, int)</ref></computeroutput>, which move an already-interleaved float buffer with zero allocation and no type conversion. <computeroutput><ref refid="classQAccelPlot_1_1LineCurve_1acbf8fb06d9d8ca2a5ab3a0c4e060a4b4" kindref="member">postData(std::vector&lt;double&gt;&amp;&amp;, int)</ref></computeroutput> hands off a double-precision buffer from a worker thread instead. The curve is rendered on the Qt Scene Graph render thread using GPU-side data textures, making it suitable for real-time plots with millions of points.</para>
+<para>The <computeroutput><ref refid="classQAccelPlot_1_1LineCurve_1a57d33d392c4d5be333d339d0e2749718" kindref="member">setData()</ref></computeroutput> overloads retain double-precision coordinates, including large timestamp values. Methods whose names end in <computeroutput>F</computeroutput> store interleaved float XY pairs <computeroutput>[x0, y0, x1, y1, …]</computeroutput>. For maximum throughput prefer <computeroutput><ref refid="classQAccelPlot_1_1LineCurve_1a1180d75ce402fbf92fd7d95a4d0acda4" kindref="member">setDataF(std::vector&lt;float&gt;&amp;&amp;, int)</ref></computeroutput> or <computeroutput><ref refid="classQAccelPlot_1_1LineCurve_1aac24dff55d5f386498e043bbaa4af4e5" kindref="member">postDataF(std::vector&lt;float&gt;&amp;&amp;, int)</ref></computeroutput>, which move an already-interleaved float buffer with zero allocation and no type conversion. <computeroutput><ref refid="classQAccelPlot_1_1LineCurve_1acbf8fb06d9d8ca2a5ab3a0c4e060a4b4" kindref="member">postData(std::vector&lt;double&gt;&amp;&amp;, int)</ref></computeroutput> hands off a double-precision buffer from a worker thread instead. The curve is rendered on the Qt Scene Graph render thread using GPU-side data textures, making it suitable for real-time plots with millions of points.</para>
 <para><simplesect kind="par"><title>Markers</title><para>Markers are configured through the <computeroutput>marker</computeroutput> grouped property, for example <computeroutput>marker.shape: QAccelPlot.MarkerShape.Circle</computeroutput>. No markers are drawn by default.</para>
 </simplesect>
 <simplesect kind="par"><title>Effects</title><para>Visual effects (gradient stroke, gradient fill) are attached via the <computeroutput>effects</computeroutput> list property.</para>
@@ -2275,7 +2338,7 @@
         <label>QQuickItem</label>
       </node>
     </collaborationgraph>
-    <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="67" column="1" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="67" bodyend="335"/>
+    <location file="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" line="69" column="1" bodyfile="QAccelPlot/src/QAccelPlot/series/LineCurve.hpp" bodystart="69" bodyend="350"/>
     <listofallmembers>
       <member refid="classQAccelPlot_1_1LineCurve_1a5ee58218fb7c9241824f5cb4da023cbc" prot="private" virt="non-virtual"><scope>QAccelPlot::LineCurve</scope><name>advanceTransition</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1aa50a2e98279148ec50bee53527029caf" prot="public" virt="non-virtual"><scope>QAccelPlot::LineCurve</scope><name>animating</name></member>
@@ -2437,7 +2500,10 @@
       <member refid="classQAccelPlot_1_1LineCurve_1a9537d8e99ebe30b00a19a339529b5959" prot="public" virt="non-virtual"><scope>QAccelPlot::LineCurve</scope><name>setAntialiasingFeather</name></member>
       <member refid="classQAccelPlot_1_1LineCurve_1abddd2a84052b436a64d91f03a03c9b16" prot="public" virt="non-virtual"><scope>QAccelPlot::LineCurve</scope><name>setCapacity</name></member>
       <member refid="classQAccelPlot_1_1LineCurve_1adde3a2b4b580868777dc03add814a1db" prot="public" virt="non-virtual"><scope>QAccelPlot::LineCurve</scope><name>setColor</name></member>
-      <member refid="classQAccelPlot_1_1LineCurve_1acf9463cc9f4c0e0eb7cc9d053b7e7114" prot="public" virt="non-virtual"><scope>QAccelPlot::LineCurve</scope><name>setData</name></member>
+      <member refid="classQAccelPlot_1_1LineCurve_1a57d33d392c4d5be333d339d0e2749718" prot="public" virt="non-virtual"><scope>QAccelPlot::LineCurve</scope><name>setData</name></member>
+      <member refid="classQAccelPlot_1_1LineCurve_1aec9ed1073822af6d3b824092f7b8c21d" prot="public" virt="non-virtual"><scope>QAccelPlot::LineCurve</scope><name>setData</name></member>
+      <member refid="classQAccelPlot_1_1LineCurve_1ad6846f1780708ce34be873cd4384f5f9" prot="public" virt="non-virtual"><scope>QAccelPlot::LineCurve</scope><name>setData</name></member>
+      <member refid="classQAccelPlot_1_1LineCurve_1afa42cadb5bbe6cfac0970fb6a3ec2f77" prot="public" virt="non-virtual"><scope>QAccelPlot::LineCurve</scope><name>setData</name></member>
       <member refid="classQAccelPlot_1_1LineCurve_1aad067a9b84289a5c73637905cbc61a69" prot="public" virt="non-virtual"><scope>QAccelPlot::LineCurve</scope><name>setData</name></member>
       <member refid="classQAccelPlot_1_1LineCurve_1a5615889cceabfee35f5e3e2dbd25f455" prot="public" virt="non-virtual"><scope>QAccelPlot::LineCurve</scope><name>setData</name></member>
       <member refid="classQAccelPlot_1_1LineCurve_1af143a846c63372800995a0bd4f058598" prot="public" virt="non-virtual"><scope>QAccelPlot::LineCurve</scope><name>setData</name></member>

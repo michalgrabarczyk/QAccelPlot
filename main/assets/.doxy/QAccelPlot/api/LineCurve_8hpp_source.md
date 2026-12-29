@@ -27,11 +27,13 @@
 #include "QAccelPlot/theme/ColorPalette.hpp"
 #include "QAccelPlot/transitions/TransitionRunner.hpp"
 
+#include <QJSValue>
 #include <QPointF>
 #include <QPointer>
 #include <QQmlListProperty>
 #include <QQuickItem>
 
+#include <initializer_list>
 #include <memory>
 #include <optional>
 #include <vector>
@@ -103,7 +105,10 @@ public:
     void postAppendData(std::vector<double>&& data, int count);
     void postAppendDataF(std::vector<float>&& data, int count);
     Q_INVOKABLE void replaceData(int index, qreal x, qreal y);
-    Q_INVOKABLE void setData(const QList<QPointF>& data);
+    Q_INVOKABLE void setData(const QJSValue& points);
+    Q_INVOKABLE void setData(const QJSValue& xs, const QJSValue& ys);
+    void setData(const QList<QPointF>& data);
+    void setData(std::initializer_list<QPointF> data);
     void setData(const std::vector<double>& xs, const std::vector<double>& ys);
     using PlotSeries::postData;
     using PlotSeries::postDataF;

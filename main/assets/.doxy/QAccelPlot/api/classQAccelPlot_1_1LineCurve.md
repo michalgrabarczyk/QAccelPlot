@@ -196,12 +196,15 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 |  void | [**setAntialiasingFeather**](#function-setantialiasingfeather) (qreal feather) <br>_Sets the antialiasing feather width to_ _feather_ _pixels, clamped to [0, 10]._ |
 |  void | [**setCapacity**](#function-setcapacity) (int capacity) <br>_Limits the curve to its newest_ _capacity_ _data points, dropping the others at once; 0 or less removes the limit._ |
 |  void | [**setColor**](#function-setcolor) (const QColor & c) <br>_Sets the line color to_ _c_ _._ |
-|  Q\_INVOKABLE void | [**setData**](#function-setdata-16) (const QList&lt; QPointF &gt; & data) <br>_Replaces the curve data with_ _data_ _(a list of QPointF values)._ |
-|  void | [**setData**](#function-setdata-26) (const std::vector&lt; double &gt; & xs, const std::vector&lt; double &gt; & ys) <br>_Sets data from separate X and Y vectors. If sizes don't match, the shorter length is used._  |
-|  void | [**setData**](#function-setdata-36) (const double \* data, int count) <br>_Replaces the series data with_ _count_ _data points copied from an interleaved double array._ |
-|  void | [**setData**](#function-setdata-46) (std::vector&lt; double &gt; && data, int count) <br>_Replaces the series data by moving an interleaved double buffer._  |
-|  void | [**setData**](#function-setdata-56) (const double \* data, int count, const [**DataBounds**](structQAccelPlot_1_1PlotSeries_1_1DataBounds.md) & bounds) <br>_Like_ `setData` _(__data_ _,__count_ _), with the data ranges given as__bounds_ _instead of scanned for._ |
-|  void | [**setData**](#function-setdata-66) (std::vector&lt; double &gt; && data, int count, const [**DataBounds**](structQAccelPlot_1_1PlotSeries_1_1DataBounds.md) & bounds) <br>_Like_ `setData` _(__data_ _,__count_ _), with the data ranges given as__bounds_ _instead of scanned for._ |
+|  Q\_INVOKABLE void | [**setData**](#function-setdata-19) (const QJSValue & points) <br>_Replaces the curve data with a list from QML._  |
+|  Q\_INVOKABLE void | [**setData**](#function-setdata-29) (const QJSValue & xs, const QJSValue & ys) <br>_Replaces the curve data with separate lists of X and Y coordinates from QML, read like_ `setData(points)` _._ |
+|  void | [**setData**](#function-setdata-39) (const QList&lt; QPointF &gt; & data) <br>_Replaces the curve data with_ _data_ _(a list of QPointF values)._ |
+|  void | [**setData**](#function-setdata-49) (std::initializer\_list&lt; QPointF &gt; data) <br>_Replaces the curve data with_ _data_ _, such as_`{{x0, y0}, {x1, y1}}` _._ |
+|  void | [**setData**](#function-setdata-59) (const std::vector&lt; double &gt; & xs, const std::vector&lt; double &gt; & ys) <br>_Sets data from separate X and Y vectors. If sizes don't match, the shorter length is used._  |
+|  void | [**setData**](#function-setdata-69) (const double \* data, int count) <br>_Replaces the series data with_ _count_ _data points copied from an interleaved double array._ |
+|  void | [**setData**](#function-setdata-79) (std::vector&lt; double &gt; && data, int count) <br>_Replaces the series data by moving an interleaved double buffer._  |
+|  void | [**setData**](#function-setdata-89) (const double \* data, int count, const [**DataBounds**](structQAccelPlot_1_1PlotSeries_1_1DataBounds.md) & bounds) <br>_Like_ `setData` _(__data_ _,__count_ _), with the data ranges given as__bounds_ _instead of scanned for._ |
+|  void | [**setData**](#function-setdata-99) (std::vector&lt; double &gt; && data, int count, const [**DataBounds**](structQAccelPlot_1_1PlotSeries_1_1DataBounds.md) & bounds) <br>_Like_ `setData` _(__data_ _,__count_ _), with the data ranges given as__bounds_ _instead of scanned for._ |
 |  void | [**setDataF**](#function-setdataf-14) (const float \* data, int count) <br>_Replaces the series data with_ _count_ _data points copied from an interleaved float array._ |
 |  void | [**setDataF**](#function-setdataf-24) (std::vector&lt; float &gt; && data, int count) <br>_Replaces the series data by moving an interleaved float buffer._  |
 |  void | [**setDataF**](#function-setdataf-34) (const float \* data, int count, const [**DataBounds**](structQAccelPlot_1_1PlotSeries_1_1DataBounds.md) & bounds) <br>_Like_ `setDataF` _(__data_ _,__count_ _), with the data ranges given as__bounds_ _instead of scanned for._ |
@@ -1257,11 +1260,54 @@ void QAccelPlot::LineCurve::setColor (
 
 
 
-### function setData {#function-setdata-16}
+### function setData {#function-setdata-19}
+
+_Replaces the curve data with a list from QML._ 
+```C++
+Q_INVOKABLE void QAccelPlot::LineCurve::setData (
+    const QJSValue & points
+) 
+```
+
+
+
+Each data point is `[x, y]`, `{ x, y }`, or `Qt.point(x, y)`. A coordinate is a number or a `Date`, read as milliseconds since the Unix epoch. `null` marks a missing data point or coordinate and is stored as NaN. An unreadable one is stored as NaN too, and the first one logs a warning. An argument that is not a list logs a warning and changes nothing. 
+
+
+        
+
+<hr>
+
+
+
+
+### function setData {#function-setdata-29}
+
+_Replaces the curve data with separate lists of X and Y coordinates from QML, read like_ `setData(points)` _._
+```C++
+Q_INVOKABLE void QAccelPlot::LineCurve::setData (
+    const QJSValue & xs,
+    const QJSValue & ys
+) 
+```
+
+
+
+If their lengths differ, the shorter one is used. 
+
+
+        
+
+<hr>
+
+
+
+
+### function setData {#function-setdata-39}
 
 _Replaces the curve data with_ _data_ _(a list of QPointF values)._
 ```C++
-Q_INVOKABLE void QAccelPlot::LineCurve::setData (
+void QAccelPlot::LineCurve::setData (
     const QList< QPointF > & data
 ) 
 ```
@@ -1274,7 +1320,24 @@ Q_INVOKABLE void QAccelPlot::LineCurve::setData (
 
 
 
-### function setData {#function-setdata-26}
+### function setData {#function-setdata-49}
+
+_Replaces the curve data with_ _data_ _, such as_`{{x0, y0}, {x1, y1}}` _._
+```C++
+void QAccelPlot::LineCurve::setData (
+    std::initializer_list< QPointF > data
+) 
+```
+
+
+
+
+<hr>
+
+
+
+
+### function setData {#function-setdata-59}
 
 _Sets data from separate X and Y vectors. If sizes don't match, the shorter length is used._ 
 ```C++
@@ -1292,7 +1355,7 @@ void QAccelPlot::LineCurve::setData (
 
 
 
-### function setData {#function-setdata-36}
+### function setData {#function-setdata-69}
 
 _Replaces the series data with_ _count_ _data points copied from an interleaved double array._
 ```C++
@@ -1314,7 +1377,7 @@ See the class description for the data point layout of each series.
 
 
 
-### function setData {#function-setdata-46}
+### function setData {#function-setdata-79}
 
 _Replaces the series data by moving an interleaved double buffer._ 
 ```C++
@@ -1332,7 +1395,7 @@ void QAccelPlot::LineCurve::setData (
 
 
 
-### function setData {#function-setdata-56}
+### function setData {#function-setdata-89}
 
 _Like_ `setData` _(__data_ _,__count_ _), with the data ranges given as__bounds_ _instead of scanned for._
 ```C++
@@ -1351,7 +1414,7 @@ void QAccelPlot::LineCurve::setData (
 
 
 
-### function setData {#function-setdata-66}
+### function setData {#function-setdata-99}
 
 _Like_ `setData` _(__data_ _,__count_ _), with the data ranges given as__bounds_ _instead of scanned for._
 ```C++

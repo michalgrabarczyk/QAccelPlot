@@ -21,9 +21,11 @@
 #include "QAccelPlot/transitions/TransitionRunner.hpp"
 
 #include <QColor>
+#include <QJSValue>
 #include <QList>
 #include <QPointF>
 
+#include <initializer_list>
 #include <memory>
 #include <optional>
 #include <vector>
@@ -77,7 +79,10 @@ public:
 
     int hoveredIndex() const;
 
-    Q_INVOKABLE void setData(const QList<QPointF>& points);
+    Q_INVOKABLE void setData(const QJSValue& points);
+    Q_INVOKABLE void setData(const QJSValue& xs, const QJSValue& ys);
+    void setData(const QList<QPointF>& points);
+    void setData(std::initializer_list<QPointF> points);
     Q_INVOKABLE void setValues(const QList<qreal>& values);
     Q_INVOKABLE QPointF pointAt(int index) const;
     Q_INVOKABLE qreal valueAt(int index) const;

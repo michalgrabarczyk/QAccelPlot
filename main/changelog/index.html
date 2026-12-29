@@ -2382,6 +2382,8 @@
 <li>Major grid lines are at the major ticks in every <code>ticker.tickPlacement</code>:
   <code>Bounds</code> draws them only at the two viewport bounds, with the round values in
   the subgrid, and <code>RoundValuesAndBounds</code> draws them at the bounds too.</li>
+<li>The <code>QList&lt;QPointF&gt;</code> overload of <code>LineCurve</code> and <code>PointCloud</code> <code>setData()</code> can no
+  longer be called by name with <code>QMetaObject::invokeMethod()</code>.</li>
 </ul>
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
 <ul>
@@ -2400,6 +2402,10 @@
   warning, instead of the list index or 0.</li>
 <li>Hiding and showing a plot with an aspect lock (<code>Axis.aspectAxis</code>), such as on
   a tab or in a popup, no longer zooms it out.</li>
+<li><code>LineCurve</code> and <code>PointCloud</code> <code>setData()</code> in QML also take <code>[x, y]</code> pairs,
+  separate <code>xs</code> and <code>ys</code> lists, and <code>Date</code> coordinates, instead of storing
+  (0, 0). <code>null</code> is a gap, and any other unreadable data point becomes NaN with
+  a warning.</li>
 </ul>
 <h2 id="070-2026-12-23">[0.7.0] — 2026-12-23<a class="headerlink" href="#070-2026-12-23" title="Permanent link">&para;</a></h2>
 <h3 id="added_1">Added<a class="headerlink" href="#added_1" title="Permanent link">&para;</a></h3>

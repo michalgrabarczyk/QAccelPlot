@@ -225,12 +225,15 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 |  void | [**resetHoverColor**](#function-resethovercolor) () <br>_Unsets the color of the hovered point, so no highlight is drawn._  |
 |  void | [**setAntialiasingFeather**](#function-setantialiasingfeather) (qreal feather) <br>_Sets the antialiasing feather width to_ _feather_ _pixels, clamped to [0, 10]._ |
 |  void | [**setColor**](#function-setcolor) (const QColor & color) <br>_Sets the uniform marker color to_ _color_ _._ |
-|  Q\_INVOKABLE void | [**setData**](#function-setdata-16) (const QList&lt; QPointF &gt; & points) <br>_Replaces all points with_ _points_ _and clears per-point values._ |
-|  void | [**setData**](#function-setdata-26) (std::vector&lt; double &gt; && xyInterleaved, std::vector&lt; double &gt; && values, int pointCount) <br>_Sets double-precision positions and per-point_ _values_ _(empty, or exactly__pointCount_ _doubles)._ |
-|  void | [**setData**](#function-setdata-36) (const double \* data, int count) <br>_Replaces the series data with_ _count_ _data points copied from an interleaved double array._ |
-|  void | [**setData**](#function-setdata-46) (std::vector&lt; double &gt; && data, int count) <br>_Replaces the series data by moving an interleaved double buffer._  |
-|  void | [**setData**](#function-setdata-56) (const double \* data, int count, const [**DataBounds**](structQAccelPlot_1_1PlotSeries_1_1DataBounds.md) & bounds) <br>_Like_ `setData` _(__data_ _,__count_ _), with the data ranges given as__bounds_ _instead of scanned for._ |
-|  void | [**setData**](#function-setdata-66) (std::vector&lt; double &gt; && data, int count, const [**DataBounds**](structQAccelPlot_1_1PlotSeries_1_1DataBounds.md) & bounds) <br>_Like_ `setData` _(__data_ _,__count_ _), with the data ranges given as__bounds_ _instead of scanned for._ |
+|  Q\_INVOKABLE void | [**setData**](#function-setdata-19) (const QJSValue & points) <br>_Replaces the points with a list from QML._  |
+|  Q\_INVOKABLE void | [**setData**](#function-setdata-29) (const QJSValue & xs, const QJSValue & ys) <br>_Replaces the points with separate lists of X and Y coordinates from QML, read like_ `setData(points)` _._ |
+|  void | [**setData**](#function-setdata-39) (const QList&lt; QPointF &gt; & points) <br>_Replaces all points with_ _points_ _and clears per-point values._ |
+|  void | [**setData**](#function-setdata-49) (std::initializer\_list&lt; QPointF &gt; points) <br>_Replaces all points with_ _points_ _, such as_`{{x0, y0}, {x1, y1}}` _, and clears per-point values._ |
+|  void | [**setData**](#function-setdata-59) (std::vector&lt; double &gt; && xyInterleaved, std::vector&lt; double &gt; && values, int pointCount) <br>_Sets double-precision positions and per-point_ _values_ _(empty, or exactly__pointCount_ _doubles)._ |
+|  void | [**setData**](#function-setdata-69) (const double \* data, int count) <br>_Replaces the series data with_ _count_ _data points copied from an interleaved double array._ |
+|  void | [**setData**](#function-setdata-79) (std::vector&lt; double &gt; && data, int count) <br>_Replaces the series data by moving an interleaved double buffer._  |
+|  void | [**setData**](#function-setdata-89) (const double \* data, int count, const [**DataBounds**](structQAccelPlot_1_1PlotSeries_1_1DataBounds.md) & bounds) <br>_Like_ `setData` _(__data_ _,__count_ _), with the data ranges given as__bounds_ _instead of scanned for._ |
+|  void | [**setData**](#function-setdata-99) (std::vector&lt; double &gt; && data, int count, const [**DataBounds**](structQAccelPlot_1_1PlotSeries_1_1DataBounds.md) & bounds) <br>_Like_ `setData` _(__data_ _,__count_ _), with the data ranges given as__bounds_ _instead of scanned for._ |
 |  void | [**setDataF**](#function-setdataf-15) (std::vector&lt; float &gt; && xyInterleaved, std::vector&lt; float &gt; && values, int pointCount) <br>_Sets positions and per-point_ _values_ _(empty, or exactly__pointCount_ _floats)._ |
 |  void | [**setDataF**](#function-setdataf-25) (const float \* data, int count) <br>_Replaces the series data with_ _count_ _data points copied from an interleaved float array._ |
 |  void | [**setDataF**](#function-setdataf-35) (std::vector&lt; float &gt; && data, int count) <br>_Replaces the series data by moving an interleaved float buffer._  |
@@ -1137,11 +1140,54 @@ void QAccelPlot::PointCloud::setColor (
 
 
 
-### function setData {#function-setdata-16}
+### function setData {#function-setdata-19}
+
+_Replaces the points with a list from QML._ 
+```C++
+Q_INVOKABLE void QAccelPlot::PointCloud::setData (
+    const QJSValue & points
+) 
+```
+
+
+
+Each data point is `[x, y]`, `{ x, y }`, or `Qt.point(x, y)`. A coordinate is a number or a `Date`, read as milliseconds since the Unix epoch. `null` marks a missing data point or coordinate and is stored as NaN. An unreadable one is stored as NaN too, and the first one logs a warning. An argument that is not a list logs a warning and changes nothing. Clears per-point values. 
+
+
+        
+
+<hr>
+
+
+
+
+### function setData {#function-setdata-29}
+
+_Replaces the points with separate lists of X and Y coordinates from QML, read like_ `setData(points)` _._
+```C++
+Q_INVOKABLE void QAccelPlot::PointCloud::setData (
+    const QJSValue & xs,
+    const QJSValue & ys
+) 
+```
+
+
+
+If their lengths differ, the shorter one is used. 
+
+
+        
+
+<hr>
+
+
+
+
+### function setData {#function-setdata-39}
 
 _Replaces all points with_ _points_ _and clears per-point values._
 ```C++
-Q_INVOKABLE void QAccelPlot::PointCloud::setData (
+void QAccelPlot::PointCloud::setData (
     const QList< QPointF > & points
 ) 
 ```
@@ -1154,7 +1200,24 @@ Q_INVOKABLE void QAccelPlot::PointCloud::setData (
 
 
 
-### function setData {#function-setdata-26}
+### function setData {#function-setdata-49}
+
+_Replaces all points with_ _points_ _, such as_`{{x0, y0}, {x1, y1}}` _, and clears per-point values._
+```C++
+void QAccelPlot::PointCloud::setData (
+    std::initializer_list< QPointF > points
+) 
+```
+
+
+
+
+<hr>
+
+
+
+
+### function setData {#function-setdata-59}
 
 _Sets double-precision positions and per-point_ _values_ _(empty, or exactly__pointCount_ _doubles)._
 ```C++
@@ -1173,7 +1236,7 @@ void QAccelPlot::PointCloud::setData (
 
 
 
-### function setData {#function-setdata-36}
+### function setData {#function-setdata-69}
 
 _Replaces the series data with_ _count_ _data points copied from an interleaved double array._
 ```C++
@@ -1195,7 +1258,7 @@ See the class description for the data point layout of each series.
 
 
 
-### function setData {#function-setdata-46}
+### function setData {#function-setdata-79}
 
 _Replaces the series data by moving an interleaved double buffer._ 
 ```C++
@@ -1213,7 +1276,7 @@ void QAccelPlot::PointCloud::setData (
 
 
 
-### function setData {#function-setdata-56}
+### function setData {#function-setdata-89}
 
 _Like_ `setData` _(__data_ _,__count_ _), with the data ranges given as__bounds_ _instead of scanned for._
 ```C++
@@ -1232,7 +1295,7 @@ void QAccelPlot::PointCloud::setData (
 
 
 
-### function setData {#function-setdata-66}
+### function setData {#function-setdata-99}
 
 _Like_ `setData` _(__data_ _,__count_ _), with the data ranges given as__bounds_ _instead of scanned for._
 ```C++

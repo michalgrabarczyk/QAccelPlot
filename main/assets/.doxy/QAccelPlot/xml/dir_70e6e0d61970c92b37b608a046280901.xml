@@ -11,6 +11,7 @@
     <innerfile refid="HeatmapGrid_8hpp">HeatmapGrid.hpp</innerfile>
     <innerfile refid="HoverIndexBudget_8hpp">HoverIndexBudget.hpp</innerfile>
     <innerfile refid="InterleavedData_8hpp">InterleavedData.hpp</innerfile>
+    <innerfile refid="PointListReader_8hpp">PointListReader.hpp</innerfile>
     <innerfile refid="RecordHitIndex_8hpp">RecordHitIndex.hpp</innerfile>
     <innerfile refid="RecordNode_8hpp">RecordNode.hpp</innerfile>
     <innerfile refid="RectGeometry_8hpp">RectGeometry.hpp</innerfile>

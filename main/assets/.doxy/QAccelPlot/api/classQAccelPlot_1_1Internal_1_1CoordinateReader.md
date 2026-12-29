@@ -63,6 +63,8 @@ _Reads the coordinates in a QML list of data points, and logs a warning for the 
 | ---: | :--- |
 |   | [**CoordinateReader**](#function-coordinatereader) (const char \* seriesName) <br>_Constructs a reader whose warning starts with_ _seriesName_ _._ |
 |  double | [**read**](#function-read) (const QVariant & value, const QString & key, qsizetype index, double missing) <br>_Returns coordinate_ _key_ _of data point__index_ _as a double._ |
+|  double | [**readRequired**](#function-readrequired) (const QVariant & value, const QString & key, qsizetype index) <br>_Returns coordinate_ _key_ _of data point__index_ _like_`read()` _, but an unset__value_ _is unreadable._ |
+|  void | [**warnUnreadableDataPoint**](#function-warnunreadabledatapoint) (const QVariant & value, qsizetype index) <br>_Logs the warning for data point_ _index_ _, whose__value_ _holds no coordinates._ |
 
 
 
@@ -139,6 +141,47 @@ A date is its milliseconds since the Unix epoch. An unset or null _value_ is _mi
 
 
         
+
+<hr>
+
+
+
+
+### function readRequired {#function-readrequired}
+
+_Returns coordinate_ _key_ _of data point__index_ _like_`read()` _, but an unset__value_ _is unreadable._
+```C++
+double QAccelPlot::Internal::CoordinateReader::readRequired (
+    const QVariant & value,
+    const QString & key,
+    qsizetype index
+) 
+```
+
+
+
+A null _value_ is NaN. 
+
+
+        
+
+<hr>
+
+
+
+
+### function warnUnreadableDataPoint {#function-warnunreadabledatapoint}
+
+_Logs the warning for data point_ _index_ _, whose__value_ _holds no coordinates._
+```C++
+void QAccelPlot::Internal::CoordinateReader::warnUnreadableDataPoint (
+    const QVariant & value,
+    qsizetype index
+) 
+```
+
+
+
 
 <hr>
 

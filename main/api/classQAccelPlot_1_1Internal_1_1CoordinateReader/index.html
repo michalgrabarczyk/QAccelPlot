@@ -1531,6 +1531,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#function-readrequired" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function readRequired
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-warnunreadabledatapoint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function warnUnreadableDataPoint
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1576,6 +1598,14 @@
 <td style="text-align: right;">double</td>
 <td style="text-align: left;"><a href="#function-read"><strong>read</strong></a> (const QVariant &amp; value, const QString &amp; key, qsizetype index, double missing) <br><em>Returns coordinate</em> <em>key</em> <em>of data point__index</em> <em>as a double.</em></td>
 </tr>
+<tr>
+<td style="text-align: right;">double</td>
+<td style="text-align: left;"><a href="#function-readrequired"><strong>readRequired</strong></a> (const QVariant &amp; value, const QString &amp; key, qsizetype index) <br><em>Returns coordinate</em> <em>key</em> <em>of data point__index</em> <em>like</em><code>read()</code> <em>, but an unset__value</em> <em>is unreadable.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="#function-warnunreadabledatapoint"><strong>warnUnreadableDataPoint</strong></a> (const QVariant &amp; value, qsizetype index) <br><em>Logs the warning for data point</em> <em>index</em> <em>, whose__value</em> <em>holds no coordinates.</em></td>
+</tr>
 </tbody>
 </table>
 <h2 id="detailed-description">Detailed Description<a class="headerlink" href="#detailed-description" title="Permanent link">&para;</a></h2>
@@ -1599,6 +1629,26 @@
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
 <p>A date is its milliseconds since the Unix epoch. An unset or null <em>value</em> is <em>missing</em>. Any other <em>value</em> that is not a number is NaN. </p>
+<hr>
+
+<h3 id="function-readrequired">function readRequired<a class="headerlink" href="#function-readrequired" title="Permanent link">&para;</a></h3>
+<p><em>Returns coordinate</em> <em>key</em> <em>of data point__index</em> <em>like</em><code>read()</code> <em>, but an unset__value</em> <em>is unreadable.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kt">double</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">CoordinateReader</span><span class="o">::</span><span class="n">readRequired</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QVariant</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">value</span><span class="p">,</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">key</span><span class="p">,</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="n">qsizetype</span><span class="w"> </span><span class="n">index</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="p">)</span><span class="w"> </span>
+</code></pre></div></p>
+<p>A null <em>value</em> is NaN. </p>
+<hr>
+
+<h3 id="function-warnunreadabledatapoint">function warnUnreadableDataPoint<a class="headerlink" href="#function-warnunreadabledatapoint" title="Permanent link">&para;</a></h3>
+<p><em>Logs the warning for data point</em> <em>index</em> <em>, whose__value</em> <em>holds no coordinates.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Internal</span><span class="o">::</span><span class="n">CoordinateReader</span><span class="o">::</span><span class="n">warnUnreadableDataPoint</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QVariant</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">value</span><span class="p">,</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="n">qsizetype</span><span class="w"> </span><span class="n">index</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="p">)</span><span class="w"> </span>
+</code></pre></div></p>
 <hr>
 
 <hr />
