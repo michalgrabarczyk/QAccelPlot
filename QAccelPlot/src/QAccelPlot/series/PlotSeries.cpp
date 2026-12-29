@@ -613,12 +613,20 @@ PlotSeries::DataRanges PlotSeries::computeDataRanges() const
     return {ranges.x, ranges.y};
 }
 
+Internal::FitRoom PlotSeries::fitRoom(const Qt::Orientation dimension) const
+{
+    ensureDataRanges();
+    return dimension == Qt::Horizontal ? xFitRoom_ : yFitRoom_;
+}
+
 void PlotSeries::invalidateDataRanges()
 {
     dataRangesGiven_ = updateBounds_.has_value();
     if (dataRangesGiven_) {
         xDataRange_ = validRange(Range{updateBounds_->xMin, updateBounds_->xMax});
         yDataRange_ = validRange(Range{updateBounds_->yMin, updateBounds_->yMax});
+        xFitRoom_ = {};
+        yFitRoom_ = {};
         dataRangesStale_ = false;
     } else {
         dataRangesStale_ = true;
@@ -789,6 +797,8 @@ void PlotSeries::ensureDataRanges() const
     const auto ranges = computeDataRanges();
     xDataRange_ = validRange(ranges.x);
     yDataRange_ = validRange(ranges.y);
+    xFitRoom_ = ranges.xRoom;
+    yFitRoom_ = ranges.yRoom;
 }
 
 bool PlotSeries::replacementMayShrinkDataRanges(const DataPointStore::Ranges& previous, const DataPointStore::Ranges& replaced) const

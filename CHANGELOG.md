@@ -43,6 +43,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   separate `xs` and `ys` lists, and `Date` coordinates, instead of storing
   (0, 0). `null` is a gap, and any other unreadable data point becomes NaN with
   a warning.
+- Fitting an axis to the data keeps the smallest bar or rectangle visible when
+  it starts at the plot edge, such as minimum-count histogram bins on a log
+  axis.
 
 ## [0.7.0] — 2026-12-23
 
