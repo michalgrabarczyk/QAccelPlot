@@ -1877,6 +1877,7 @@
 * **setY2Axis** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
 * **settingViewportRanges\_** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
 * **showRectangleSelection** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
+* **shown\_** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
 * **spatialIndexBudget\_** ([**QAccelPlot::PointCloud**](classQAccelPlot_1_1PointCloud.md))
 * **spatialIndexReady** ([**QAccelPlot::PointCloud**](classQAccelPlot_1_1PointCloud.md))
 * **spatialIndexValid\_** ([**QAccelPlot::PointCloud**](classQAccelPlot_1_1PointCloud.md))

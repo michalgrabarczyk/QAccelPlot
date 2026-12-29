@@ -3770,6 +3770,7 @@
     <member refid="classQAccelPlot_1_1PlotView_1a88d6f1a5f5d269e1b89312eefd7f81b6" kind="variable"><name>gridNode_</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1af55b4f4e5675b270f27af0fabb1cf722" kind="variable"><name>series_</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1a8bfefb7834533f97ef51d33dc15e9031" kind="variable"><name>aspectLinkStatus_</name></member>
+    <member refid="classQAccelPlot_1_1PlotView_1a24c6c184da86a24cf43463f9839ce74f" kind="variable"><name>shown_</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1ae388c974d4cfcc88a6f615e6b54afd3d" kind="variable"><name>settingViewportRanges_</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1a56977a4855e7b6eb1755c0e1a1e8a9f2" kind="variable"><name>viewportCheckScheduled_</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1a4fe2f541edd4f282dd7ac7adbc216a4d" kind="variable"><name>pendingAspectAxes_</name></member>

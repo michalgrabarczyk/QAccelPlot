@@ -747,6 +747,7 @@
 * **summaryRadius\_** ([**QAccelPlot::PlotInspector**](classQAccelPlot_1_1PlotInspector.md))
 * **selectionRect\_** ([**QAccelPlot::PlotRectangleZoom**](classQAccelPlot_1_1PlotRectangleZoom.md))
 * **settingViewportRanges\_** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
+* **shown\_** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
 * **spatialIndexBudget\_** ([**QAccelPlot::PointCloud**](classQAccelPlot_1_1PointCloud.md))
 * **spatialIndexValid\_** ([**QAccelPlot::PointCloud**](classQAccelPlot_1_1PointCloud.md))
 * **spatialIndex\_** ([**QAccelPlot::PointCloud**](classQAccelPlot_1_1PointCloud.md))

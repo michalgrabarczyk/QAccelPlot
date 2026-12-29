@@ -726,6 +726,21 @@
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/PlotView.hpp" line="325" column="11" bodyfile="QAccelPlot/src/QAccelPlot/PlotView.hpp" bodystart="325" bodyend="-1"/>
       </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1PlotView_1a24c6c184da86a24cf43463f9839ce74f" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool QAccelPlot::PlotView::shown_</definition>
+        <argsstring></argsstring>
+        <name>shown_</name>
+        <qualifiedname>QAccelPlot::PlotView::shown_</qualifiedname>
+        <initializer>{isVisible()}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/PlotView.hpp" line="329" column="10" bodyfile="QAccelPlot/src/QAccelPlot/PlotView.hpp" bodystart="329" bodyend="329"/>
+      </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1PlotView_1ae388c974d4cfcc88a6f615e6b54afd3d" prot="private" static="no" mutable="no">
         <type>bool</type>
         <definition>bool QAccelPlot::PlotView::settingViewportRanges_</definition>
@@ -739,7 +754,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/PlotView.hpp" line="327" column="10" bodyfile="QAccelPlot/src/QAccelPlot/PlotView.hpp" bodystart="327" bodyend="327"/>
+        <location file="QAccelPlot/src/QAccelPlot/PlotView.hpp" line="331" column="10" bodyfile="QAccelPlot/src/QAccelPlot/PlotView.hpp" bodystart="331" bodyend="331"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1PlotView_1a56977a4855e7b6eb1755c0e1a1e8a9f2" prot="private" static="no" mutable="no">
         <type>bool</type>
@@ -754,7 +769,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/PlotView.hpp" line="329" column="10" bodyfile="QAccelPlot/src/QAccelPlot/PlotView.hpp" bodystart="329" bodyend="329"/>
+        <location file="QAccelPlot/src/QAccelPlot/PlotView.hpp" line="333" column="10" bodyfile="QAccelPlot/src/QAccelPlot/PlotView.hpp" bodystart="333" bodyend="333"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1PlotView_1a4fe2f541edd4f282dd7ac7adbc216a4d" prot="private" static="no" mutable="no">
         <type>QList&lt; QPointer&lt; Axis &gt; &gt;</type>
@@ -768,7 +783,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/PlotView.hpp" line="331" column="11" bodyfile="QAccelPlot/src/QAccelPlot/PlotView.hpp" bodystart="331" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/PlotView.hpp" line="335" column="11" bodyfile="QAccelPlot/src/QAccelPlot/PlotView.hpp" bodystart="335" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -2135,7 +2150,7 @@
         <label>QQuickItem</label>
       </node>
     </collaborationgraph>
-    <location file="QAccelPlot/src/QAccelPlot/PlotView.hpp" line="57" column="1" bodyfile="QAccelPlot/src/QAccelPlot/PlotView.hpp" bodystart="57" bodyend="332"/>
+    <location file="QAccelPlot/src/QAccelPlot/PlotView.hpp" line="57" column="1" bodyfile="QAccelPlot/src/QAccelPlot/PlotView.hpp" bodystart="57" bodyend="336"/>
     <listofallmembers>
       <member refid="classQAccelPlot_1_1PlotView_1a1835c316e9d6d58984dead0a2880225d" prot="private" virt="non-virtual"><scope>QAccelPlot::PlotView</scope><name>appendExtraAxis</name></member>
       <member refid="classQAccelPlot_1_1PlotView_1ae95c75ea0e4c968826fbdfccb2c828fd" prot="private" virt="non-virtual"><scope>QAccelPlot::PlotView</scope><name>applyWheelZoom</name></member>
@@ -2235,6 +2250,7 @@
       <member refid="classQAccelPlot_1_1PlotView_1a977710ebd6c632ec5d6a76493b41856f" prot="public" virt="non-virtual"><scope>QAccelPlot::PlotView</scope><name>setXAxis</name></member>
       <member refid="classQAccelPlot_1_1PlotView_1a7d8193e49f83d603b2cfb71faec83684" prot="public" virt="non-virtual"><scope>QAccelPlot::PlotView</scope><name>setY2Axis</name></member>
       <member refid="classQAccelPlot_1_1PlotView_1abc9cb59054a8c42acf06ab1634983119" prot="public" virt="non-virtual"><scope>QAccelPlot::PlotView</scope><name>setYAxis</name></member>
+      <member refid="classQAccelPlot_1_1PlotView_1a24c6c184da86a24cf43463f9839ce74f" prot="private" virt="non-virtual"><scope>QAccelPlot::PlotView</scope><name>shown_</name></member>
       <member refid="classQAccelPlot_1_1PlotView_1a38518078e225025577997337a85c2844" prot="private" virt="non-virtual"><scope>QAccelPlot::PlotView</scope><name>showRectangleSelection</name></member>
       <member refid="classQAccelPlot_1_1PlotView_1a1bb1bf26beef0a6796522fe90de7ad5d" prot="private" virt="non-virtual"><scope>QAccelPlot::PlotView</scope><name>transparentBackground_</name></member>
       <member refid="classQAccelPlot_1_1PlotView_1a0465e9176f7625d0ec8829b790eac406" prot="private" virt="non-virtual"><scope>QAccelPlot::PlotView</scope><name>tryForwardKeyEventToAxis</name></member>
