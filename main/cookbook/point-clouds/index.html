@@ -1845,10 +1845,11 @@ the resolved value range:</p>
   a left drag (<code>Interaction.Pan</code>), zoom it with the wheel (<code>Interaction.Zoom</code>),
   and resolve it from the data again with a double-click
   (<code>Interaction.Rescale</code>). The default, <code>Interaction.None</code>, leaves these
-  gestures to the plot below. With any other value, the bar takes every drag,
-  wheel step, and double-click on it, and the ones it doesn't allow do
-  nothing. The gestures set the colormap's <code>min</code> and <code>max</code>, so leave both
-  unbound.</li>
+  gestures to the plot below. With any other value, the bar takes every drag
+  and double-click on it, and the ones it doesn't allow do nothing. It takes
+  only the wheel steps that zoom the range, and leaves the others to the items
+  below and around it. The gestures set the colormap's <code>min</code> and <code>max</code>, so
+  leave both unbound.</li>
 <li><code>hovered</code> is <code>true</code> while the mouse pointer is over the bar, whatever
   <code>interactions</code> allows. The bar draws no highlight itself; bind
   <code>border.color</code> to <code>hovered</code> for one. A bar that takes hover hides it from

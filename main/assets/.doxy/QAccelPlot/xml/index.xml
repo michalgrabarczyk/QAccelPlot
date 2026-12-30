@@ -1125,7 +1125,7 @@
     <member refid="classQAccelPlot_1_1ColorBar_1a727e73ab3517ec426d60fea4d305accc" kind="function"><name>consumesGestures</name></member>
     <member refid="classQAccelPlot_1_1ColorBar_1aaafc57769832cba4d6d23be7e2907d08" kind="function"><name>stripLength</name></member>
     <member refid="classQAccelPlot_1_1ColorBar_1aed6b64f14b1b709b3ef560078a148afe" kind="function"><name>panRange</name></member>
-    <member refid="classQAccelPlot_1_1ColorBar_1ac14db07f49efd6ad89169722cf804b1e" kind="function"><name>zoomRange</name></member>
+    <member refid="classQAccelPlot_1_1ColorBar_1adaf09d15a4a10e61f55b471052135261" kind="function"><name>zoomRange</name></member>
     <member refid="classQAccelPlot_1_1ColorBar_1ae5cc539f3170ac101be0fab89f103e78" kind="function"><name>reconnectSeries</name></member>
     <member refid="classQAccelPlot_1_1ColorBar_1a5ebf8a44f01852540bcb91abee5bacdf" kind="function"><name>reconnectColormap</name></member>
     <member refid="classQAccelPlot_1_1ColorBar_1a5cf931d18d5d44de566fe6f3fe41252d" kind="function"><name>invalidate</name></member>
@@ -3855,9 +3855,10 @@
     <member refid="classQAccelPlot_1_1PlotView_1a4174f97e69579e95234fbd9cd3e17f23" kind="function"><name>isAxisRegistered</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1ac8ba4ebebbb1cdd0411b2bd5f2a149c2" kind="function"><name>emitMouseMoved</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1a0465e9176f7625d0ec8829b790eac406" kind="function"><name>tryForwardKeyEventToAxis</name></member>
-    <member refid="classQAccelPlot_1_1PlotView_1a56d7ec9eabb6628318ceeeecb4c2c349" kind="function"><name>tryZoomAxisAtPosition</name></member>
-    <member refid="classQAccelPlot_1_1PlotView_1ae95c75ea0e4c968826fbdfccb2c828fd" kind="function"><name>applyWheelZoom</name></member>
-    <member refid="classQAccelPlot_1_1PlotView_1a3b194fdb3321d9f67564b03ed120b5a8" kind="function"><name>zoomPlotAreaAtPosition</name></member>
+    <member refid="classQAccelPlot_1_1PlotView_1a5e9d87f4388eddf484ef0cc1cdb3083f" kind="function"><name>axisAtPosition</name></member>
+    <member refid="classQAccelPlot_1_1PlotView_1ac933f2f1aa4f477ef0e3cf92915c3cfe" kind="function"><name>zoomAxisAtPosition</name></member>
+    <member refid="classQAccelPlot_1_1PlotView_1a98ec969d75a610e6a94067dc0b4f29d1" kind="function"><name>applyWheelZoom</name></member>
+    <member refid="classQAccelPlot_1_1PlotView_1a1f49563d878b603303c3cbe37ddcd3d5" kind="function"><name>zoomPlotAreaAtPosition</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1acb6bc7823722ff84f6ccceb74a3cdedb" kind="function"><name>connectAxisSignals</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1a6e3804e9b9100d944e06f467eb4f140f" kind="function"><name>disconnectAxisSignals</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1a49bebf527d09f816faf88eb44e3cbd2b" kind="function"><name>axisDestroyed</name></member>

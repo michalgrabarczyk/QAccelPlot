@@ -2550,7 +2550,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-wheelevent"><strong>wheelEvent</strong></a> (QWheelEvent * event) override<br><em>Consumes the wheel while</em> <code>interactions</code> <em>is not</em><code>Interaction.None</code> <em>, and zooms the value range around the value under the cursor when it includes</em><code>Interaction.Zoom</code> <em>.</em></td>
+<td style="text-align: left;"><a href="#function-wheelevent"><strong>wheelEvent</strong></a> (QWheelEvent * event) override<br><em>Zooms the value range around the value under the cursor when</em> <code>interactions</code> <em>includes</em><code>Interaction.Zoom</code> <em>, and ignores the event when the value range doesn't change.</em></td>
 </tr>
 </tbody>
 </table>
@@ -2598,7 +2598,7 @@
 <p><em>Mouse gestures on the bar that change the colormap's value range. Default:</em> <code>Interaction.None</code> <em>.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">InteractionNS</span><span class="o">::</span><span class="n">Interactions</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">ColorBar</span><span class="o">::</span><span class="n">interactions</span><span class="p">;</span>
 </code></pre></div></p>
-<p>A drag along the ramp follows <code>Interaction.Pan</code>, the wheel follows <code>Interaction.Zoom</code>, and a double-click follows <code>Interaction.Rescale</code>. With any value but <code>Interaction.None</code>, the bar consumes every press, drag, wheel step, and double-click on it, so a gesture it doesn't allow does nothing and doesn't reach the items below it. With <code>Interaction.None</code>, or while the series has no colormap, the bar leaves them all to the items below it. Clearing <code>Interaction.Pan</code> during a drag ends the drag. </p>
+<p>A drag along the ramp follows <code>Interaction.Pan</code>, the wheel follows <code>Interaction.Zoom</code>, and a double-click follows <code>Interaction.Rescale</code>. With any value but <code>Interaction.None</code>, the bar consumes every press, drag, and double-click on it, so one it doesn't allow does nothing and doesn't reach the items below it. It consumes a wheel step only when the step changes the value range, and leaves any other to the items below and around it. With <code>Interaction.None</code>, or while the series has no colormap, the bar leaves every gesture to those items. Clearing <code>Interaction.Pan</code> during a drag ends the drag. </p>
 <hr>
 
 <h3 id="property-label-12">property label<a class="headerlink" href="#property-label-12" title="Permanent link">&para;</a></h3>
@@ -2966,7 +2966,7 @@
 <hr>
 
 <h3 id="function-wheelevent">function wheelEvent<a class="headerlink" href="#function-wheelevent" title="Permanent link">&para;</a></h3>
-<p><em>Consumes the wheel while</em> <code>interactions</code> <em>is not</em><code>Interaction.None</code> <em>, and zooms the value range around the value under the cursor when it includes</em><code>Interaction.Zoom</code> <em>.</em>
+<p><em>Zooms the value range around the value under the cursor when</em> <code>interactions</code> <em>includes</em><code>Interaction.Zoom</code> <em>, and ignores the event when the value range doesn't change.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-58-1" name="__codelineno-58-1" href="#__codelineno-58-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">ColorBar</span><span class="o">::</span><span class="n">wheelEvent</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-58-2" name="__codelineno-58-2" href="#__codelineno-58-2"></a><span class="w">    </span><span class="n">QWheelEvent</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">event</span>
 <a id="__codelineno-58-3" name="__codelineno-58-3" href="#__codelineno-58-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>

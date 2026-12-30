@@ -1761,6 +1761,11 @@ axis's viewport range. It takes <code>Interaction</code> flags and defaults to
 <li>A gesture in the plot area changes only the attached axes that allow it.</li>
 <li>A gesture on an axis that doesn't allow it changes no range; the plot area
   doesn't take it over. <code>Axis.doubleClicked</code> is still emitted.</li>
+<li>A wheel step that changes no viewport range passes through the plot, so a
+  <code>Flickable</code> around it scrolls. This happens over an axis without
+  <code>Interaction.Zoom</code>, in the plot area when no axis allows it, and once the
+  <a href="../axis-limits/">limits</a> stop every axis the wheel would zoom. During a
+  rectangle selection, the plot takes every wheel step.</li>
 <li>A rectangle selection zooms only the axes with <code>Interaction.Zoom</code> and spans
   the full plot area in the other orientation. With no such axis, the
   selection gesture pans instead. <a href="../../api/classQAccelPlot_1_1PlotView/#function-zoomtorect"><code>zoomToRect()</code></a> also zooms

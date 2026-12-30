@@ -136,7 +136,8 @@ private:
     bool consumesGestures() const;
     qreal stripLength() const;
     void panRange(qreal fraction);
-    void zoomRange(qreal factor, qreal pivot);
+    // Returns whether the value range changed.
+    bool zoomRange(qreal factor, qreal pivot);
     void reconnectSeries();
     void reconnectColormap();
     void invalidate();

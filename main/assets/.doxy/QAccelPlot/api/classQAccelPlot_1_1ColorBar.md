@@ -165,7 +165,7 @@ flowchart TB
 |  void | [**mouseReleaseEvent**](#function-mousereleaseevent) (QMouseEvent \* event) override<br>_Ends a consumed press on a left-button release._  |
 |  void | [**mouseUngrabEvent**](#function-mouseungrabevent) () override<br>_Ends a consumed press when the mouse grab is lost._  |
 |  void | [**updatePolish**](#function-updatepolish) () override<br>_Captures the colormap, formats tick labels, and lays out the bar on the GUI thread, ahead of_ `paint()` _._ |
-|  void | [**wheelEvent**](#function-wheelevent) (QWheelEvent \* event) override<br>_Consumes the wheel while_ `interactions` _is not_`Interaction.None` _, and zooms the value range around the value under the cursor when it includes_`Interaction.Zoom` _._ |
+|  void | [**wheelEvent**](#function-wheelevent) (QWheelEvent \* event) override<br>_Zooms the value range around the value under the cursor when_ `interactions` _includes_`Interaction.Zoom` _, and ignores the event when the value range doesn't change._ |
 
 
 
@@ -287,7 +287,7 @@ InteractionNS::Interactions QAccelPlot::ColorBar::interactions;
 
 
 
-A drag along the ramp follows `Interaction.Pan`, the wheel follows `Interaction.Zoom`, and a double-click follows `Interaction.Rescale`. With any value but `Interaction.None`, the bar consumes every press, drag, wheel step, and double-click on it, so a gesture it doesn't allow does nothing and doesn't reach the items below it. With `Interaction.None`, or while the series has no colormap, the bar leaves them all to the items below it. Clearing `Interaction.Pan` during a drag ends the drag. 
+A drag along the ramp follows `Interaction.Pan`, the wheel follows `Interaction.Zoom`, and a double-click follows `Interaction.Rescale`. With any value but `Interaction.None`, the bar consumes every press, drag, and double-click on it, so one it doesn't allow does nothing and doesn't reach the items below it. It consumes a wheel step only when the step changes the value range, and leaves any other to the items below and around it. With `Interaction.None`, or while the series has no colormap, the bar leaves every gesture to those items. Clearing `Interaction.Pan` during a drag ends the drag. 
 
 
         
@@ -1168,7 +1168,7 @@ void QAccelPlot::ColorBar::updatePolish () override
 
 ### function wheelEvent {#function-wheelevent}
 
-_Consumes the wheel while_ `interactions` _is not_`Interaction.None` _, and zooms the value range around the value under the cursor when it includes_`Interaction.Zoom` _._
+_Zooms the value range around the value under the cursor when_ `interactions` _includes_`Interaction.Zoom` _, and ignores the event when the value range doesn't change._
 ```C++
 void QAccelPlot::ColorBar::wheelEvent (
     QWheelEvent * event
