@@ -4,13 +4,25 @@
 //
 #pragma once
 
+#include "QAccelPlot/axis/AxisTickValues.hpp"
+
 #include <QJSValue>
 #include <QList>
 #include <QObject>
 #include <QStringList>
 #include <QtQml/qqmlregistration.h>
 
+#include <optional>
+
 namespace QAccelPlot {
+
+/// \brief The visible range of a linear axis and its tick counts, passed to \c TickLabelFormatter::tickValues().
+struct TickRequest {
+    qreal viewportMin{0.0}; ///< \brief Lower bound of the visible range.
+    qreal viewportMax{0.0}; ///< \brief Upper bound of the visible range, above \c viewportMin.
+    int tickCount{1};       ///< \brief Target number of major ticks, at least 1.
+    int subtickCount{0};    ///< \brief Number of subticks between neighboring major ticks.
+};
 
 /// \brief The visible major ticks of one axis viewport, passed to \c TickLabelFormatter::formatTicks().
 struct TickSet {
@@ -127,6 +139,14 @@ public:
     /// The axis raises a smaller "nice" step to this value. The default is \c 0, no minimum.
     /// Called from the scene graph sync as well as the GUI thread, so overrides must not call into QML.
     virtual qreal minimumTickStep() const;
+
+    /// \brief Returns the values that get ticks on a linear axis showing the range in \a request.
+    ///
+    /// Override when round numbers are not round in the unit the labels show. Return visible values in ascending order
+    /// and a positive \c AxisTickValues::step. The default is \c std::nullopt: the axis uses steps of 1, 2, 5 x 10^n, no
+    /// finer than \c minimumTickStep(), which an override applies itself.
+    /// Called from the scene graph sync as well as the GUI thread, so overrides must not call into QML.
+    virtual std::optional<AxisTickValues> tickValues(const TickRequest& request) const;
 
     /// \brief Returns the optional JavaScript override callback.
     QJSValue tickLabel() const;

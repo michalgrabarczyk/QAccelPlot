@@ -461,6 +461,11 @@ AxisTickValues AxisTickPainter::computeRoundTickValues(const qreal viewportLow, 
             return values;
         }
     }
+    const auto request
+        = TickRequest{viewportLow, viewportHigh, std::min(ticker.tickCount(), kMaximumTickCount), std::clamp(ticker.subtickCount(), 0, kMaximumSubtickCount)};
+    if (const auto formatterValues = ticker.tickLabelFormatter()->tickValues(request)) {
+        return *formatterValues;
+    }
     return computeLinearTickValues(viewportLow, viewportHigh, ticker);
 }
 

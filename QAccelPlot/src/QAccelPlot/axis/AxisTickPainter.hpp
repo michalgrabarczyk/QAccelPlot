@@ -71,9 +71,10 @@ public:
     /// Does not format labels, so it is safe on the render thread.
     ///
     /// Uses log-scale placement, a major tick at each power of ten, when \a logScale is set and both bounds are
-    /// positive. A log range that holds no power of ten gets linear placement instead, so it still has labeled ticks. A
-    /// linear step never goes below the formatter's \c TickLabelFormatter::minimumTickStep(), and the tick and subtick
-    /// counts are capped at \c kMaximumTickCount and \c kMaximumSubtickCount.
+    /// positive. A log range that holds no power of ten gets linear placement instead, so it still has labeled ticks.
+    /// Linear placement uses the values from the formatter's \c TickLabelFormatter::tickValues(), if any. Otherwise its
+    /// step never goes below the formatter's \c TickLabelFormatter::minimumTickStep(). The tick and subtick counts are
+    /// capped at \c kMaximumTickCount and \c kMaximumSubtickCount.
     ///
     /// Applies the ticker's \c TickPlacement: bound ticks are major ticks, and with \c TickPlacement::Bounds the round
     /// values join the subticks unless \c AxisTicker::subtickCount is zero.

@@ -5,10 +5,12 @@
 #include "HoverEvents.hpp"
 #include "QAccelPlot/axis/AxisLabel.hpp"
 #include "QAccelPlot/axis/AxisTickPainter.hpp"
+#include "QAccelPlot/formatters/DateTimeTickLabelFormatter.hpp"
 #include "QAccelPlot/formatters/TextTickLabelFormatter.hpp"
 #include "QAccelPlot/formatters/TickLabelFormatter.hpp"
 #include "QAccelPlot/formatters/UnitTickLabelFormatter.hpp"
 
+#include <QDateTime>
 #include <QHoverEvent>
 #include <QImage>
 #include <QJSEngine>
@@ -116,6 +118,30 @@ protected:
         return QString::number(value);
     }
 };
+
+// Puts ticks at fixed values and records what the axis asked for.
+class FixedValuesTickLabelFormatter final : public QAccelPlot::TickLabelFormatter {
+public:
+    mutable QList<QAccelPlot::TickRequest> requests;
+
+    std::optional<QAccelPlot::AxisTickValues> tickValues(const QAccelPlot::TickRequest& request) const override
+    {
+        requests.append(request);
+        return QAccelPlot::AxisTickValues{{3.0, 7.0}, {5.0}, 4.0, false};
+    }
+
+protected:
+    QString doFormat(const qreal value, [[maybe_unused]] const qreal tickStep) const override
+    {
+        return QString::number(value);
+    }
+};
+
+// Returns the epoch milliseconds of a local time on 2026-06-01, a day without a clock change in any time zone.
+qreal onFirstOfJune(const int hour, const int minute = 0, const int second = 0)
+{
+    return static_cast<qreal>(QDateTime{QDate{2026, 6, 1}, QTime{hour, minute, second}}.toMSecsSinceEpoch());
+}
 
 // Labels a whole tick set at once: "t0", "t1", ... with the unit text "u".
 class TickSetRecordingFormatter final : public QAccelPlot::TickLabelFormatter {
@@ -373,6 +399,13 @@ private slots:
     void computeTicks_zoomedCategoryAxisKeepsWholeSteps();
     void computeTickValues_formatterMinimumStepRaisesStep();
     void computeTickValues_logScaleIgnoresMinimumStep();
+    void computeTicks_dateTimeTicksFollowTheClock_data();
+    void computeTicks_dateTimeTicksFollowTheClock();
+    void computeTicks_dateTimeTicksAndBounds();
+    void computeTicks_dateTimeCallbackReceivesTheCalendarStep();
+    void computeTickValues_formatterChoosesTheValues();
+    void computeTickValues_logScaleIgnoresTheFormatterValues();
+    void computeTickValues_beyondTheCalendarUsesRoundValues();
     void computeTickValues_hugeCountsStayBounded_data();
     void computeTickValues_hugeCountsStayBounded();
     void computeTicks_logScaleTicksAndSubticks();
@@ -1034,6 +1067,118 @@ void TestAxisTickPainter::computeTickValues_formatterMinimumStepRaisesStep()
     QCOMPARE(values.step, 0.5);
     QCOMPARE(values.majorValues, (QList<qreal>{0.0, 0.5, 1.0}));
     QCOMPARE(values.subtickValues, (QList<qreal>{0.25, 0.75}));
+}
+
+void TestAxisTickPainter::computeTicks_dateTimeTicksFollowTheClock_data()
+{
+    QTest::addColumn<qreal>("viewportMin");
+    QTest::addColumn<qreal>("viewportMax");
+    QTest::addColumn<bool>("logScale");
+    QTest::addColumn<QStringList>("expected");
+
+    const auto day = QStringList{"00:00", "06:00", "12:00", "18:00", "00:00"};
+    const auto midnight = onFirstOfJune(0);
+    const auto nextMidnight = static_cast<qreal>(QDateTime{QDate{2026, 6, 2}, QTime{0, 0}}.toMSecsSinceEpoch());
+    QTest::newRow("day") << midnight << nextMidnight << false << day;
+    QTest::newRow("day-reversed") << nextMidnight << midnight << false << day;
+    QTest::newRow("day-log-scale") << midnight << nextMidnight << true << day;
+    QTest::newRow("no-finer-than-the-format") << onFirstOfJune(9) << onFirstOfJune(9, 2) << false << QStringList{"09:00", "09:01", "09:02"};
+}
+
+void TestAxisTickPainter::computeTicks_dateTimeTicksFollowTheClock()
+{
+    QFETCH(const qreal, viewportMin);
+    QFETCH(const qreal, viewportMax);
+    QFETCH(const bool, logScale);
+    QFETCH(const QStringList, expected);
+    auto formatter = QAccelPlot::DateTimeTickLabelFormatter{};
+    formatter.setDateTimeFormat(QStringLiteral("HH:mm"));
+    auto ticker = QAccelPlot::AxisTicker{};
+    ticker.setTickLabelFormatter(&formatter);
+
+    const auto ticks = QAccelPlot::AxisTickPainter::computeTicks(viewportMin, viewportMax, logScale, &ticker);
+
+    QCOMPARE(tickLabels(ticks), expected);
+    for (const auto& tick : ticks.majorTicks) {
+        const auto time = QDateTime::fromMSecsSinceEpoch(static_cast<qint64>(tick.value)).time();
+        QCOMPARE(time.second(), 0);
+        QCOMPARE(time.msec(), 0);
+    }
+}
+
+void TestAxisTickPainter::computeTicks_dateTimeTicksAndBounds()
+{
+    auto formatter = QAccelPlot::DateTimeTickLabelFormatter{};
+    formatter.setDateTimeFormat(QStringLiteral("HH:mm:ss"));
+    auto ticker = QAccelPlot::AxisTicker{};
+    ticker.setTickPlacement(QAccelPlot::TickPlacement::RoundValuesAndBounds);
+    ticker.setTickLabelFormatter(&formatter);
+
+    const auto ticks = QAccelPlot::AxisTickPainter::computeTicks(onFirstOfJune(9, 0), onFirstOfJune(10, 1, 40), false, &ticker);
+
+    QCOMPARE(tickLabels(ticks), (QStringList{"09:00:00", "09:15:00", "09:30:00", "09:45:00", "10:00:00", "10:01:40"}));
+    QCOMPARE(boundFlags(ticks), (QList<bool>{true, false, false, false, false, true}));
+}
+
+void TestAxisTickPainter::computeTicks_dateTimeCallbackReceivesTheCalendarStep()
+{
+    auto engine = QJSEngine{};
+    auto formatter = QAccelPlot::DateTimeTickLabelFormatter{};
+    formatter.setTickLabel(engine.evaluate(QStringLiteral("(function(value, tickStep) { return tickStep / 1000 + ' s'; })")));
+    auto ticker = QAccelPlot::AxisTicker{};
+    ticker.setTickLabelFormatter(&formatter);
+
+    const auto oneSecond = QAccelPlot::AxisTickPainter::computeTicks(onFirstOfJune(9), onFirstOfJune(9) + 1000.0, false, &ticker);
+    const auto hours = QAccelPlot::AxisTickPainter::computeTicks(onFirstOfJune(0), onFirstOfJune(12), false, &ticker);
+
+    QCOMPARE(tickLabels(oneSecond).first(), QStringLiteral("0.2 s"));
+    QCOMPARE(tickLabels(hours).first(), QStringLiteral("10800 s"));
+}
+
+void TestAxisTickPainter::computeTickValues_formatterChoosesTheValues()
+{
+    auto formatter = FixedValuesTickLabelFormatter{};
+    auto ticker = QAccelPlot::AxisTicker{};
+    ticker.setTickCount(4);
+    ticker.setSubtickCount(2);
+    ticker.setTickLabelFormatter(&formatter);
+
+    // A reversed viewport reaches the formatter in ascending order.
+    const auto values = QAccelPlot::AxisTickPainter::computeTickValues(10.0, 0.0, false, &ticker);
+
+    QCOMPARE(values.majorValues, (QList<qreal>{3.0, 7.0}));
+    QCOMPARE(values.subtickValues, (QList<qreal>{5.0}));
+    QCOMPARE(values.step, 4.0);
+    QCOMPARE(formatter.requests.size(), 1);
+    const auto& request = formatter.requests.first();
+    QCOMPARE(request.viewportMin, 0.0);
+    QCOMPARE(request.viewportMax, 10.0);
+    QCOMPARE(request.tickCount, 4);
+    QCOMPARE(request.subtickCount, 2);
+}
+
+void TestAxisTickPainter::computeTickValues_logScaleIgnoresTheFormatterValues()
+{
+    auto formatter = FixedValuesTickLabelFormatter{};
+    auto ticker = QAccelPlot::AxisTicker{};
+    ticker.setTickLabelFormatter(&formatter);
+
+    const auto values = QAccelPlot::AxisTickPainter::computeTickValues(1.0, 100.0, true, &ticker);
+
+    QCOMPARE(values.majorValues, (QList<qreal>{1.0, 10.0, 100.0}));
+    QVERIFY(formatter.requests.isEmpty());
+}
+
+void TestAxisTickPainter::computeTickValues_beyondTheCalendarUsesRoundValues()
+{
+    auto formatter = QAccelPlot::DateTimeTickLabelFormatter{};
+    auto ticker = QAccelPlot::AxisTicker{};
+    ticker.setTickLabelFormatter(&formatter);
+
+    const auto values = QAccelPlot::AxisTickPainter::computeTickValues(0.0, 1e20, false, &ticker);
+
+    QCOMPARE(values.step, 2e19);
+    QCOMPARE(values.majorValues.size(), 6);
 }
 
 void TestAxisTickPainter::computeTickValues_logScaleIgnoresMinimumStep()

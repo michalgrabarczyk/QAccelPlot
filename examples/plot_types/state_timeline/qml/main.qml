@@ -120,7 +120,9 @@ Window {
                 viewportMax: window.timelineEnd
                 label.text: "Time"
                 ticker.tickLabelFormatter: QAccelPlot.DateTimeTickLabelFormatter {
-                    dateTimeFormat: "ddd d MMM"
+                    tickLabel: function (ms, tickStep) {
+                        return Qt.formatDateTime(new Date(ms), tickStep < 24 * 60 * 60 * 1000 ? "d MMM HH:mm" : "ddd d MMM");
+                    }
                 }
             }
 

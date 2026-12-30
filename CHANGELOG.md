@@ -15,6 +15,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   a grid that stays still while the axis rescales.
 - `PlotView.leftPadding`, `topPadding`, `rightPadding`, and `bottomPadding` set
   the padding of one side; an unset side follows `padding`.
+- C++ tick label formatters choose which values get ticks by overriding
+  `TickLabelFormatter::tickValues()`.
 
 ### Changed
 
@@ -64,6 +66,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - A viewport bound at or below 0 on a log axis is replaced by the smallest
   positive data value instead of 1e-10, in any property order, and a reversed
   axis stays reversed.
+- `DateTimeTickLabelFormatter` ticks and grid lines sit at round local times and
+  dates, such as every 15 minutes, 6 hours, or 3 months, and never closer than
+  the smallest unit `dateTimeFormat` shows.
+- Grid lines follow a tick label formatter replaced or changed at runtime.
 
 ## [0.7.0] — 2026-12-23
 
