@@ -23,6 +23,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   longer be called by name with `QMetaObject::invokeMethod()`.
 - A series whose `xAxis` or `yAxis` is unset uses that of its plot; `null` means
   no axis. A visible series that has data but no axis logs a warning.
+- A `ColorBar` takes only the wheel steps that zoom its colormap's value range.
+  The others reach the items below and around it.
 
 ### Fixed
 

@@ -97,9 +97,10 @@ class ColorBar : public QQuickPaintedItem {
     ///
     /// A drag along the ramp follows \c Interaction.Pan, the wheel follows \c Interaction.Zoom, and a double-click
     /// follows \c Interaction.Rescale. With any value but \c Interaction.None, the bar consumes every press, drag,
-    /// wheel step, and double-click on it, so a gesture it doesn't allow does nothing and doesn't reach the items
-    /// below it. With \c Interaction.None, or while the series has no colormap, the bar leaves them all to the items
-    /// below it. Clearing \c Interaction.Pan during a drag ends the drag.
+    /// and double-click on it, so one it doesn't allow does nothing and doesn't reach the items below it. It consumes
+    /// a wheel step only when the step changes the value range, and leaves any other to the items below and around it.
+    /// With \c Interaction.None, or while the series has no colormap, the bar leaves every gesture to those items.
+    /// Clearing \c Interaction.Pan during a drag ends the drag.
     Q_PROPERTY(InteractionNS::Interactions interactions READ interactions WRITE setInteractions NOTIFY interactionsChanged)
     /// \brief Fraction by which the value range is multiplied on each inward mouse-wheel step. Must be in (0, 1). Default: 0.9.
     ///
@@ -242,8 +243,8 @@ protected:
     void mouseDoubleClickEvent(QMouseEvent* event) override;
     /// \brief Ends a consumed press when the mouse grab is lost.
     void mouseUngrabEvent() override;
-    /// \brief Consumes the wheel while \c interactions is not \c Interaction.None, and zooms the value range around the
-    /// value under the cursor when it includes \c Interaction.Zoom.
+    /// \brief Zooms the value range around the value under the cursor when \c interactions includes
+    /// \c Interaction.Zoom, and ignores the event when the value range doesn't change.
     void wheelEvent(QWheelEvent* event) override;
     /// \brief Creates the \c label.delegate instance once QML has set the properties.
     void componentComplete() override;
@@ -266,7 +267,8 @@ private:
     bool consumesGestures() const;
     qreal stripLength() const;
     void panRange(qreal fraction);
-    void zoomRange(qreal factor, qreal pivot);
+    // Returns whether the value range changed.
+    bool zoomRange(qreal factor, qreal pivot);
     void reconnectSeries();
     void reconnectColormap();
     void invalidate();
