@@ -167,8 +167,8 @@ void TestAxisMapping::log_zeroMin_returnsZero()
 {
     const auto axis = makeHorizontalAxis(1.0, 100.0);
     axis->setLogScale(true);
-    // Force an invalid viewport directly (bypassing the setLogScale() self-correction)
-    // to exercise the coordToPixel guard itself.
+    // The bound is corrected only once control returns to the event loop, so this exercises
+    // the coordToPixel guard itself.
     axis->setViewportMin(0.0);
     QCOMPARE(axis->coordToPixel(10.0, 500.0), 0.0);
 }
@@ -177,6 +177,8 @@ void TestAxisMapping::log_enablingWithNonPositiveViewport_correctsToPositiveRang
 {
     const auto axis = makeHorizontalAxis(-10.0, -1.0);
     axis->setLogScale(true);
+    // Without data, the range is corrected once control returns to the event loop.
+    QCoreApplication::processEvents();
 
     QVERIFY(axis->viewportMin() > 0.0);
     QVERIFY(axis->viewportMax() > axis->viewportMin());

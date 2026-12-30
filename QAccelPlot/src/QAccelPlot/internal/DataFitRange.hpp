@@ -8,11 +8,6 @@
 
 namespace QAccelPlot::Internal {
 
-/// \brief Smallest positive value a log-scale viewport range starts at when its own bound is not positive.
-inline constexpr auto kLogScaleMinPositiveValue = 1e-10;
-/// \brief Factor that turns one positive value into a log-scale range, such as a maximum above a clamped minimum.
-inline constexpr auto kLogScaleRangeFactor = 10.0;
-
 /// \brief The ends of a data range that a fit leaves room beyond.
 struct FitRoom {
     bool below{false}; ///< \brief Whether to leave room below the smallest value.
