@@ -414,18 +414,15 @@ void ColorBar::mouseUngrabEvent()
 
 void ColorBar::wheelEvent(QWheelEvent* event)
 {
-    if (!consumesGestures()) {
-        QQuickPaintedItem::wheelEvent(event);
-        return;
-    }
     const auto steps = event->angleDelta().y() / 120.0;
     const auto& strip = layout_.strip;
+    auto zoomed = false;
     if (interactions_.testFlag(Interaction::Zoom) && steps != 0 && !strip.isEmpty()) {
         const auto position = event->position();
         const auto pivot = orientation_ == Qt::Horizontal ? (position.x() - strip.left()) / strip.width() : (strip.bottom() - position.y()) / strip.height();
-        zoomRange(Internal::wheelZoomFactor(zoomScaleFactor_, steps > 0, std::abs(steps)), std::clamp(pivot, 0.0, 1.0));
+        zoomed = zoomRange(Internal::wheelZoomFactor(zoomScaleFactor_, steps > 0, std::abs(steps)), std::clamp(pivot, 0.0, 1.0));
     }
-    event->accept();
+    event->setAccepted(zoomed);
 }
 
 void ColorBar::componentComplete()
@@ -469,7 +466,7 @@ Colormap* ColorBar::seriesColormap() const
 
 bool ColorBar::consumesGestures() const
 {
-    // A bar without a colormap draws nothing, so it leaves every gesture to the items below it.
+    // A bar without a colormap draws nothing, so it leaves presses to the items below it.
     return interactions_ != Interaction::None && seriesColormap();
 }
 
@@ -487,13 +484,21 @@ void ColorBar::panRange(const qreal fraction)
     }
 }
 
-void ColorBar::zoomRange(const qreal factor, const qreal pivot)
+bool ColorBar::zoomRange(const qreal factor, const qreal pivot)
 {
-    if (auto* const colormap = seriesColormap()) {
-        const auto range = resolvedRange(*series_);
-        const auto logSpace = mapsThroughLog(*colormap, range);
-        applyRange(*colormap, Internal::zoomedRange(range, factor, pivot, logSpace), logSpace);
+    auto* const colormap = seriesColormap();
+    if (!colormap) {
+        return false;
     }
+    const auto range = resolvedRange(*series_);
+    const auto logSpace = mapsThroughLog(*colormap, range);
+    applyRange(*colormap, Internal::zoomedRange(range, factor, pivot, logSpace), logSpace);
+    if (!series_) {
+        // Cleared by a handler of the range change.
+        return true;
+    }
+    const auto newRange = resolvedRange(*series_);
+    return newRange.min != range.min || newRange.max != range.max;
 }
 
 void ColorBar::reconnectSeries()

@@ -134,8 +134,10 @@ class Axis : public QQuickPaintedItem {
     /// \brief Mouse gestures on the axis that change its viewport range. Default: \c Interaction.All.
     ///
     /// A drag on the axis follows \c Interaction.Pan, the wheel over the axis follows \c Interaction.Zoom, and a
-    /// double-click on the axis follows \c Interaction.Rescale. A gesture the axis doesn't allow is still consumed,
-    /// so it changes no range on any axis; \c doubleClicked() is still emitted. Gestures in the plot area
+    /// double-click on the axis follows \c Interaction.Rescale. A gesture the axis doesn't allow changes no range on
+    /// any axis: a drag or double-click is still consumed, and \c doubleClicked() is still emitted. The plot ignores a
+    /// wheel event that changes no viewport range, because of the flags or \c limits, so a \c Flickable around it
+    /// scrolls; only during a rectangle selection does it consume every wheel event. Gestures in the plot area
     /// follow the same flags: a drag pans, the wheel and a rectangle selection zoom, and a double-click rescales
     /// only the attached axes that allow it. The flags are read on every event, so a change during a drag applies
     /// at the next move. An axis locked through \c aspectAxis zooms with its group, and only when every axis in the

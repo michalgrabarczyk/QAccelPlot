@@ -252,11 +252,16 @@ private:
     // Emits mouseMoved() when something is connected; returns whether a handler accepted the event.
     bool emitMouseMoved(const QSinglePointEvent& event);
     bool tryForwardKeyEventToAxis(Axis* axis, const QPointF& mousePos, QKeyEvent* event);
-    bool tryZoomAxisAtPosition(Axis* axis, const QPointF& pos, qreal wheelSteps);
-    // Sets the ranges a wheel zoom requests; an axis that scrolls goes on with the span left in view.
-    void applyWheelZoom(const QList<Internal::ViewportRequest>& requests, qreal wheelSteps);
+    // Returns the visible axis whose item contains pos, primary axes before extra axes, or null.
+    Axis* axisAtPosition(const QPointF& pos) const;
+    // Zooms axis and its locked group around the cursor at pos; returns whether a viewport range changed.
+    bool zoomAxisAtPosition(Axis* axis, const QPointF& pos, qreal wheelSteps);
+    // Sets the ranges a wheel zoom requests and returns whether one changed; an axis that scrolls goes on with the span
+    // left in view.
+    bool applyWheelZoom(const QList<Internal::ViewportRequest>& requests, qreal wheelSteps);
     // Zooms every axis around the cursor at pos in the plot area; each locked group by its anchor's zoom scale factor.
-    void zoomPlotAreaAtPosition(const QPointF& pos, qreal wheelSteps);
+    // Returns whether a viewport range changed.
+    bool zoomPlotAreaAtPosition(const QPointF& pos, qreal wheelSteps);
     void connectAxisSignals(Axis* axis);
     void disconnectAxisSignals(Axis* axis);
     void axisDestroyed(QObject* object);

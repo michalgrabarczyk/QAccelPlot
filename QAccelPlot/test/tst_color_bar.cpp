@@ -150,12 +150,18 @@ void doubleClick(TestableColorBar& bar, const QPointF& pos)
     bar.mouseDoubleClickEvent(&event);
 }
 
-/// Sends one wheel step to \a bar and returns whether the bar accepted it.
-bool wheel(TestableColorBar& bar, const QPointF& pos, const int deltaY)
+/// Sends one wheel event turned by \a angleDelta to \a bar and returns whether the bar accepted it.
+bool wheel(TestableColorBar& bar, const QPointF& pos, const QPoint& angleDelta)
 {
-    auto event = QWheelEvent{pos, pos, QPoint{}, QPoint{0, deltaY}, Qt::NoButton, Qt::NoModifier, Qt::NoScrollPhase, false};
+    auto event = QWheelEvent{pos, pos, QPoint{}, angleDelta, Qt::NoButton, Qt::NoModifier, Qt::NoScrollPhase, false};
     bar.wheelEvent(&event);
     return event.isAccepted();
+}
+
+/// Sends one vertical wheel step to \a bar and returns whether the bar accepted it.
+bool wheel(TestableColorBar& bar, const QPointF& pos, const int deltaY)
+{
+    return wheel(bar, pos, QPoint{0, deltaY});
 }
 
 bool fuzzyEqual(const qreal actual, const qreal expected)
@@ -473,6 +479,8 @@ private slots:
     void wheelOnReversedRangeZoomsAndKeepsItReversed();
     void wheelOnReversedLogRangeZoomsInLogSpace();
     void zoomStopsAtSinglePrecision();
+    void horizontalWheelIsIgnored();
+    void handlerMayClearSeriesDuringWheel();
     void doubleClickRescalesToData();
     void gesturesAreIgnoredWithoutColormap();
     void sharedColormapMovesEverySeries();
@@ -481,8 +489,9 @@ private slots:
     void keysBarSeries();
     void qmlColorBarSetsInteractions();
     void onlyBarWithInteractionsKeepsEventsFromPlot();
-    void barConsumesGesturesItDoesNotAllow_data();
-    void barConsumesGesturesItDoesNotAllow();
+    void barConsumesDragsAndDoubleClicksItDoesNotAllow_data();
+    void barConsumesDragsAndDoubleClicksItDoesNotAllow();
+    void wheelReachesPlotBelowBarWithoutZoom();
     void hoverDisabledBarLetsHoverThrough();
 };
 
@@ -1376,6 +1385,7 @@ void ColorBarTest::eachInteractionEnablesOnlyItsGesture_data()
     QTest::newRow("pan") << static_cast<int>(Interaction::Pan);
     QTest::newRow("zoom") << static_cast<int>(Interaction::Zoom);
     QTest::newRow("rescale") << static_cast<int>(Interaction::Rescale);
+    QTest::newRow("pan and rescale") << static_cast<int>(Interaction::Pan) + static_cast<int>(Interaction::Rescale);
 }
 
 void ColorBarTest::eachInteractionEnablesOnlyItsGesture()
@@ -1384,7 +1394,7 @@ void ColorBarTest::eachInteractionEnablesOnlyItsGesture()
     const auto allowed = Interactions{static_cast<Interaction>(interaction)};
     auto scene = InteractiveScene{Qt::Horizontal};
     scene.bar.setInteractions(allowed);
-    // Every gesture is consumed, so the bar takes the left button even when only Zoom is allowed.
+    // Every press is consumed, so the bar takes the left button even when only Zoom is allowed.
     QCOMPARE(scene.bar.acceptedMouseButtons(), Qt::MouseButtons{Qt::LeftButton});
 
     scene.colormap.setRange(10.0, 30.0);
@@ -1392,8 +1402,7 @@ void ColorBarTest::eachInteractionEnablesOnlyItsGesture()
     QCOMPARE(scene.colormap.min() != 10.0, allowed.testFlag(Interaction::Pan));
 
     scene.colormap.setRange(10.0, 30.0);
-    // Consumed even when Zoom is off.
-    QVERIFY(wheel(scene.bar, scene.center(), kWheelStep));
+    QCOMPARE(wheel(scene.bar, scene.center(), kWheelStep), allowed.testFlag(Interaction::Zoom));
     QCOMPARE(scene.colormap.max() - scene.colormap.min() < 20.0, allowed.testFlag(Interaction::Zoom));
 
     scene.colormap.setRange(10.0, 30.0);
@@ -1680,6 +1689,29 @@ void ColorBarTest::zoomStopsAtSinglePrecision()
     const auto span = scene.colormap.max() - scene.colormap.min();
     QVERIFY2(span > 1000.0 * 1e-6, qPrintable(QString::number(span, 'g', 17)));
     QVERIFY2(span < 1000.0 * 1e-5, qPrintable(QString::number(span, 'g', 17)));
+
+    // A step that can't zoom in further is left to the items below. Zooming out still works.
+    QVERIFY(!wheel(scene.bar, scene.center(), kWheelStep));
+    QCOMPARE(scene.colormap.max() - scene.colormap.min(), span);
+    QVERIFY(wheel(scene.bar, scene.center(), -kWheelStep));
+}
+
+void ColorBarTest::horizontalWheelIsIgnored()
+{
+    auto scene = InteractiveScene{Qt::Horizontal};
+
+    QVERIFY(!wheel(scene.bar, scene.center(), QPoint{kWheelStep, 0}));
+    QCOMPARE(scene.colormap.min(), 0.0);
+    QCOMPARE(scene.colormap.max(), 1.0);
+}
+
+void ColorBarTest::handlerMayClearSeriesDuringWheel()
+{
+    auto scene = InteractiveScene{Qt::Horizontal};
+    connect(&scene.colormap, &Colormap::colormapChanged, &scene.bar, [&scene]() { scene.bar.setSeries(nullptr); });
+
+    QVERIFY(wheel(scene.bar, scene.center(), kWheelStep));
+    QCOMPARE(scene.bar.series(), nullptr);
 }
 
 void ColorBarTest::doubleClickRescalesToData()
@@ -1834,7 +1866,7 @@ void ColorBarTest::onlyBarWithInteractionsKeepsEventsFromPlot()
     QCOMPARE(scene.xAxis->viewportMax(), viewportMax);
 }
 
-void ColorBarTest::barConsumesGesturesItDoesNotAllow_data()
+void ColorBarTest::barConsumesDragsAndDoubleClicksItDoesNotAllow_data()
 {
     QTest::addColumn<int>("interaction");
     QTest::newRow("pan") << static_cast<int>(Interaction::Pan);
@@ -1842,7 +1874,7 @@ void ColorBarTest::barConsumesGesturesItDoesNotAllow_data()
     QTest::newRow("rescale") << static_cast<int>(Interaction::Rescale);
 }
 
-void ColorBarTest::barConsumesGesturesItDoesNotAllow()
+void ColorBarTest::barConsumesDragsAndDoubleClicksItDoesNotAllow()
 {
     QFETCH(const int, interaction);
     const auto allowed = Interactions{static_cast<Interaction>(interaction)};
@@ -1855,14 +1887,23 @@ void ColorBarTest::barConsumesGesturesItDoesNotAllow()
     if (!allowed.testFlag(Interaction::Pan)) {
         scene.dragOnBar();
     }
-    if (!allowed.testFlag(Interaction::Zoom)) {
-        scene.wheelOnBar();
-    }
     if (!allowed.testFlag(Interaction::Rescale)) {
         scene.doubleClickOnBar();
     }
     QCOMPARE(scene.xAxis->viewportMin(), viewportMin);
     QCOMPARE(scene.xAxis->viewportMax(), viewportMax);
+    QCOMPARE(scene.colormap->min(), 0.0);
+    QCOMPARE(scene.colormap->max(), 5.0);
+}
+
+void ColorBarTest::wheelReachesPlotBelowBarWithoutZoom()
+{
+    auto scene = PlotWithBar{};
+    QVERIFY2(scene.error.isEmpty(), qPrintable(scene.error));
+    scene.bar->setInteractions(Interactions{Interaction::Pan} | Interaction::Rescale);
+
+    scene.wheelOnBar();
+    QVERIFY(scene.xAxis->viewportMax() - scene.xAxis->viewportMin() < 10.0);
     QCOMPARE(scene.colormap->min(), 0.0);
     QCOMPARE(scene.colormap->max(), 5.0);
 }
