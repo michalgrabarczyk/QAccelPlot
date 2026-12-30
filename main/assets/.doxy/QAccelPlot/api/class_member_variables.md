@@ -618,6 +618,8 @@
 
 ## r
 
+* **requestedPivot\_** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
+* **requestedRange\_** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **rotation\_** ([**QAccelPlot::AxisLabel**](classQAccelPlot_1_1AxisLabel.md))
 * **rect** ([**QAccelPlot::AxisTickPainter::PaintContext**](structQAccelPlot_1_1AxisTickPainter_1_1PaintContext.md))
 * **reservedCount** ([**QAccelPlot::BandEdgeRenderParams**](structQAccelPlot_1_1BandEdgeRenderParams.md), [**QAccelPlot::BandSeries::RenderView**](structQAccelPlot_1_1BandSeries_1_1RenderView.md))

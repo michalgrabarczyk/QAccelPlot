@@ -124,6 +124,7 @@
 | enum  | [**InspectionAxis**](#enum-inspectionaxis)  <br>_Data dimension a query measures along, or along which a series' records are ordered._  |
 | enum  | [**InspectionMatching**](#enum-inspectionmatching)  <br>_How_ `PlotInspector` _and_`SelectionTool` _match a series' data points to a position._ |
 | enum  | [**TransitionKind**](#enum-transitionkind)  <br>_How a transition moves its items: one value per transition class._  |
+| enum  | [**ViewportChange**](#enum-viewportchange)  <br>_What a call that sets viewport ranges does to the requests the locked axes remember._  |
 
 
 
@@ -214,6 +215,7 @@
 |  QString | [**logTickLabel**](#function-logticklabel) (qreal value) <br>_Returns a decade_ _value_ _as a superscript power of ten, such as "10²" or "10⁻³"._ |
 |  qreal | [**maxImageResolution**](#function-maximageresolution) () <br>_Returns the largest resolution in dots per inch that_ `setImageResolution()` _can store._ |
 |  int | [**maxTextureSize**](#function-maxtexturesize) (QQuickWindow \* window) <br>_Returns the largest texture width and height, in pixels, that_ _window's_ _GPU supports._ |
+|  [**ViewportRequest**](structQAccelPlot_1_1Internal_1_1ViewportRequest.md) | [**movedRequest**](#function-movedrequest) (const [**ViewportRequest**](structQAccelPlot_1_1Internal_1_1ViewportRequest.md) & request, const [**Range**](structQAccelPlot_1_1Range.md) & before, const [**Range**](structQAccelPlot_1_1Range.md) & after) <br>_Returns_ _request_ _moved and scaled as its axis' viewport range changes from__before_ _to__after_ _._ |
 |  QString | [**numericLabel**](#function-numericlabel) (qreal value, qreal tickStep, int decimals=-1) <br>_Returns_ _value_ _with__decimals_ _decimal places, or, while__decimals_ _is negative, with the decimal places needed to write__tickStep_ _exactly._ |
 |  qreal | [**ownPrefixTickLabelStep**](#function-ownprefixticklabelstep) (const [**TickSet**](structQAccelPlot_1_1TickSet.md) & tickSet, qsizetype index) <br>_Returns the step for the label of the tick at_ _index_ _in__tickSet_ _when it has a unit prefix of its own._ |
 |  void | [**paintAxisLabel**](#function-paintaxislabel) (QPainter \* painter, const [**AxisLabel**](classQAccelPlot_1_1AxisLabel.md) & label, const QRectF & dataRect, qreal baseline, Qt::Edge outward, const QColor & color) <br>_Paints the text of_ _label_ _in__color_ _, placed by its alignment, rotation, padding, and offset._ |
@@ -371,6 +373,29 @@ enum QAccelPlot::Internal::TransitionKind {
 
 
 
+
+<hr>
+
+
+
+
+### enum ViewportChange {#enum-viewportchange}
+
+_What a call that sets viewport ranges does to the requests the locked axes remember._ 
+```C++
+enum QAccelPlot::Internal::ViewportChange {
+    Request,
+    Gesture,
+    Refresh
+};
+```
+
+
+
+Except during a gesture, the view of a locked group is computed from the requests, so it does not depend on the plot area's earlier shapes. 
+
+
+        
 
 <hr>
 ## Public Attributes Documentation
@@ -1528,6 +1553,29 @@ int QAccelPlot::Internal::maxTextureSize (
 
 
 Asks Qt's RHI in builds with the private Qt API. Without it, asks OpenGL on the render thread while the window's context is current, and returns the limit last read there on other threads. Falls back to 8192 on other backends, or before OpenGL was first asked. `QACCELPLOT_MAX_TEXTURE_SIZE` lowers the result, for example to exercise capacity limits. 
+
+
+        
+
+<hr>
+
+
+
+
+### function movedRequest {#function-movedrequest}
+
+_Returns_ _request_ _moved and scaled as its axis' viewport range changes from__before_ _to__after_ _._
+```C++
+ViewportRequest QAccelPlot::Internal::movedRequest (
+    const ViewportRequest & request,
+    const Range & before,
+    const Range & after
+) 
+```
+
+
+
+Its pivot is chosen so that widening the result to the span of _after_ gives _after_. A part of _request_ that _before_ does not show, because the limits didn't allow it, is dropped. Returns _request_ when _after_ differs from _before_ by no more than rounding. 
 
 
         

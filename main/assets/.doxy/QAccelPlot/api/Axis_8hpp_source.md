@@ -45,6 +45,7 @@ class PlotView;
 
 namespace Internal {
 struct ViewportRequest;
+enum class ViewportChange;
 }
 
 class Axis : public QQuickPaintedItem {
@@ -244,6 +245,17 @@ private:
     qreal newestPivot() const;
     // Returns the request that keeps the viewport range; while scrolling, its pivot is the newest value.
     Internal::ViewportRequest currentViewportRequest();
+    // Returns the request last made for the viewport range, which an aspect lock or the limits may show differently.
+    Internal::ViewportRequest lastViewportRequest();
+    // Sets the viewport range to range, which shows request, and remembers request.
+    void showViewportRange(const Range& range, const Internal::ViewportRequest& request);
+    // Makes the visible range the request.
+    void requestVisibleRange();
+    // Makes a bound set from code part of the request. A request that would then run against the viewport range
+    // becomes the viewport range.
+    void requestBound(double Range::* bound, qreal value);
+    // Sets the viewport range and notifies once.
+    void changeViewportRange(const Range& range);
     // Returns the request that zooms the viewport range by factor around pivot, or around the newest value while scrolling.
     Internal::ViewportRequest zoomRequest(qreal factor, qreal pivot);
     // Returns the request a double-click makes: the newest data with the configured span, or the range that fits the data.
@@ -268,12 +280,16 @@ private:
     // Returns the plot this axis is attached to, or nullptr.
     PlotView* attachedPlot() const;
     // Sets the viewport range to request, for this axis, kept inside the limits, through the parent plot when there is one.
-    void setLimitedViewportRange(const Internal::ViewportRequest& request);
+    void setLimitedViewportRange(const Internal::ViewportRequest& request, Internal::ViewportChange change);
     // Keeps the viewport range inside the limits once control returns to the event loop.
     void scheduleLimitsCheck();
 
     qreal viewportMin_{0.0};
     qreal viewportMax_{1.0};
+    // The range last requested, which differs from the viewport range only while an aspect lock is active.
+    Range requestedRange_{0.0, 1.0};
+    // Pivot of the request; empty from a change made outside an aspect lock until the lock shows the request.
+    std::optional<qreal> requestedPivot_;
     // The data range is a cache of the series' data ranges, refreshed by const readers.
     mutable qreal dataMin_{0.0};
     mutable qreal dataMax_{1.0};

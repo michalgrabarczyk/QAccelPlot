@@ -62,6 +62,8 @@
     <member refid="classQAccelPlot_1_1Axis_1a8431a636b65eadbbf187e83f8ac2b58c" kind="friend"><name>PlotView</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a012cbe718a49c188951929a6aae09cfa" kind="variable"><name>viewportMin_</name></member>
     <member refid="classQAccelPlot_1_1Axis_1aa47f4dc54d2030239accd1015c71aa60" kind="variable"><name>viewportMax_</name></member>
+    <member refid="classQAccelPlot_1_1Axis_1a793a4da6a49a4c7dbe145382daf99348" kind="variable"><name>requestedRange_</name></member>
+    <member refid="classQAccelPlot_1_1Axis_1a7bb2356d476838065c296c07634a0c11" kind="variable"><name>requestedPivot_</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a495dabe0e0bf8870e2bb07e4e215f52c" kind="variable"><name>dataMin_</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a0cc25df16f162e4759e2256b6b8dc223" kind="variable"><name>dataMax_</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a91b5c61fad6a70a5cc76f25f1688ba37" kind="variable"><name>dataRangeStale_</name></member>
@@ -199,6 +201,11 @@
     <member refid="classQAccelPlot_1_1Axis_1a2bf033008f79792d69546c0e1c1529a1" kind="function"><name>scrollToNewest</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a6821ad52a8315bbac4391a1f2024c7ad" kind="function"><name>newestPivot</name></member>
     <member refid="classQAccelPlot_1_1Axis_1aaf62f9f120c1c4d344f5a8940326d7b0" kind="function"><name>currentViewportRequest</name></member>
+    <member refid="classQAccelPlot_1_1Axis_1a1f10cd7333656224a6d8b0e98dcf126b" kind="function"><name>lastViewportRequest</name></member>
+    <member refid="classQAccelPlot_1_1Axis_1a1596654af2f164488fa540d28e3d3d06" kind="function"><name>showViewportRange</name></member>
+    <member refid="classQAccelPlot_1_1Axis_1ae1eff02e90a00958d443cda9472a3a6e" kind="function"><name>requestVisibleRange</name></member>
+    <member refid="classQAccelPlot_1_1Axis_1a96383923d9632dd512608c02201e686d" kind="function"><name>requestBound</name></member>
+    <member refid="classQAccelPlot_1_1Axis_1aa12126f5bc2a35165679a1f3013882d9" kind="function"><name>changeViewportRange</name></member>
     <member refid="classQAccelPlot_1_1Axis_1ac799a47c53ba00d6780b7c205c0c04cc" kind="function"><name>zoomRequest</name></member>
     <member refid="classQAccelPlot_1_1Axis_1aa98d8153887d3627a0a214db95ab93f3" kind="function"><name>doubleClickRequest</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a7da1553d7683a23d90aff18401d013fc" kind="function"><name>dataFitRequest</name></member>
@@ -214,7 +221,7 @@
     <member refid="classQAccelPlot_1_1Axis_1a47d127dfb87d7401ce91e52300d1db68" kind="function"><name>invalidateTicks</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a10f96f9133c8b465d769ed09e0c5fe30" kind="function"><name>setHovered</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a92497416d896989d0df228b5dd6bd170" kind="function"><name>attachedPlot</name></member>
-    <member refid="classQAccelPlot_1_1Axis_1a501195c7f21f0667a0b73fe13ff42d88" kind="function"><name>setLimitedViewportRange</name></member>
+    <member refid="classQAccelPlot_1_1Axis_1adb37d8dbc5e045fac6728d6c71897796" kind="function"><name>setLimitedViewportRange</name></member>
     <member refid="classQAccelPlot_1_1Axis_1af2efc50e02dc34877c52a51ecfc799fd" kind="function"><name>scheduleLimitsCheck</name></member>
   </compound>
   <compound refid="classQAccelPlot_1_1AxisAutoScroll" kind="class"><name>QAccelPlot::AxisAutoScroll</name>
@@ -3854,7 +3861,9 @@
     <member refid="classQAccelPlot_1_1PlotView_1a0f4112f253ced2aff0c46c40f27aa79d" kind="function"><name>isSelectingRectangle</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1a39e91d08f235012ecd7db28b49821573" kind="function"><name>layoutAxes</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1a19d82dd4f05946f306f2fe20bc141006" kind="function"><name>refreshAspectLocks</name></member>
-    <member refid="classQAccelPlot_1_1PlotView_1a6b9e97563d010c673d81dc03791b06ae" kind="function"><name>setViewportRanges</name></member>
+    <member refid="classQAccelPlot_1_1PlotView_1aa1dc4deb1abb033b2f941e1c7a6af59e" kind="function"><name>canContain</name></member>
+    <member refid="classQAccelPlot_1_1PlotView_1af8ebd95daedb86249c8c9daca5638d1e" kind="function"><name>setViewportRanges</name></member>
+    <member refid="classQAccelPlot_1_1PlotView_1a613038a107f5e8a9726dc5f67daaa9d6" kind="function"><name>containGroups</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1a4d504c9af9fc966c027396435ae1238d" kind="function"><name>rescaleAxes</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1a35880e179caa60fa4942cc645c0d6513" kind="function"><name>resetAxesByDoubleClick</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1a1489dfe5f823e8fbdb2058330894d82f" kind="function"><name>scheduleViewportCheck</name></member>
@@ -3867,6 +3876,7 @@
     <member refid="classQAccelPlot_1_1PlotView_1abb6d78029a91faaf7c3931a93d37ed96" kind="function"><name>extraAxisCount</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1afd84f98aeeae3226f23bb4f8a351ecd6" kind="function"><name>extraAxis</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1ae864a5b24d48900a50405b749eb5856f" kind="function"><name>clearExtraAxes</name></member>
+    <member refid="classQAccelPlot_1_1PlotView_1a0828206743fb6d2e2d9ad8c7e88cee5d" kind="function"><name>rememberedRequests</name></member>
   </compound>
   <compound refid="structQAccelPlot_1_1Internal_1_1InspectionIndex_1_1Point" kind="struct"><name>QAccelPlot::Internal::InspectionIndex::Point</name>
     <member refid="structQAccelPlot_1_1Internal_1_1InspectionIndex_1_1Point_1a5113bfa8196479ecdabd5030c38b726f" kind="variable"><name>x</name></member>
@@ -5034,6 +5044,10 @@
     <member refid="AspectLock_8hpp_1a771be8b052c843256ffc189f74d04e3aa5320550175ad6f79ad658943b9c013a7" kind="enumvalue"><name>Chain</name></member>
     <member refid="AspectLock_8hpp_1a771be8b052c843256ffc189f74d04e3aac164e0c46dceb5708dc437b68685308f" kind="enumvalue"><name>SameOrientation</name></member>
     <member refid="AspectLock_8hpp_1a771be8b052c843256ffc189f74d04e3aaa8433bb12035653c93737da0f22a9606" kind="enumvalue"><name>OtherPlot</name></member>
+    <member refid="AspectLock_8hpp_1a0a8af5725724f9d3c8abf450e391ede4" kind="enum"><name>ViewportChange</name></member>
+    <member refid="AspectLock_8hpp_1a0a8af5725724f9d3c8abf450e391ede4a15c2d85f1fae22a3c3a0594510a1f611" kind="enumvalue"><name>Request</name></member>
+    <member refid="AspectLock_8hpp_1a0a8af5725724f9d3c8abf450e391ede4a1b6fa9d2e0d8dde3cf63338c4f1f15af" kind="enumvalue"><name>Gesture</name></member>
+    <member refid="AspectLock_8hpp_1a0a8af5725724f9d3c8abf450e391ede4a63a6a88c066880c5ac42394a22803ca6" kind="enumvalue"><name>Refresh</name></member>
     <member refid="TransitionFrame_8hpp_1a29d17c52eba629733430a9095c1e75dc" kind="enum"><name>TransitionKind</name></member>
     <member refid="TransitionFrame_8hpp_1a29d17c52eba629733430a9095c1e75dcaab58c3d23f25832de807772cb54f5627" kind="enumvalue"><name>Morph</name></member>
     <member refid="TransitionFrame_8hpp_1a29d17c52eba629733430a9095c1e75dca2d03c2d5a7ec65ef4619e0582c272ec2" kind="enumvalue"><name>Draw</name></member>
@@ -5088,6 +5102,7 @@
     <member refid="AspectLock_8hpp_1a4e89048cb6a20197e8c406a72c7dfd94" kind="function"><name>aspectLinkWarning</name></member>
     <member refid="AspectLock_8hpp_1aa0279c72872049acbf156f9d096aaded" kind="function"><name>aspectLockGroups</name></member>
     <member refid="AspectLock_8hpp_1a951fd0b2a314588e3f4da01836f38234" kind="function"><name>aspectLockGroupOf</name></member>
+    <member refid="AspectLock_8hpp_1a099a8ee6ba87eaf229cb9356a45d7bb5" kind="function"><name>movedRequest</name></member>
     <member refid="AspectLock_8hpp_1ac9911e98f8d1ccb214c31be429a146fb" kind="function"><name>containLockedRanges</name></member>
     <member refid="DataFitRange_8hpp_1a6ef3e6418b6f1bdb3d169d7667ea8803" kind="function"><name>dataFitRange</name></member>
     <member refid="EffectiveLimits_8hpp_1a818113e6061fc4813d7442ffc4cbfc59" kind="function"><name>areInvertedBounds</name></member>

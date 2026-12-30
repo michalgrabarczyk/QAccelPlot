@@ -31,5 +31,10 @@
 * **TransitionKind** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 
 
+## v
+
+* **ViewportChange** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
+
+
 
 

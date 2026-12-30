@@ -145,6 +145,7 @@
 
 ## c
 
+* **changeViewportRange** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **checkAutoScrollConflicts** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **componentComplete** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md), [**QAccelPlot::ColorBar**](classQAccelPlot_1_1ColorBar.md), [**QAccelPlot::Colormap**](classQAccelPlot_1_1Colormap.md), [**QAccelPlot::DataTransition**](classQAccelPlot_1_1DataTransition.md), [**QAccelPlot::Internal::SeriesEffectList**](classQAccelPlot_1_1Internal_1_1SeriesEffectList.md), [**QAccelPlot::PlotSeries**](classQAccelPlot_1_1PlotSeries.md))
 * **connectLabel** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
@@ -257,10 +258,12 @@
 * **cursorY** ([**QAccelPlot::PlotInspector**](classQAccelPlot_1_1PlotInspector.md))
 * **cursorYText** ([**QAccelPlot::PlotInspector**](classQAccelPlot_1_1PlotInspector.md))
 * **coveredBySeriesAbove** ([**QAccelPlot::PlotSeries**](classQAccelPlot_1_1PlotSeries.md))
+* **canContain** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
 * **cancelRectangleSelection** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
 * **clearExtraAxes** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
 * **connectAxis** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
 * **connectAxisSignals** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
+* **containGroups** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
 * **cellColumn** ([**QAccelPlot::PointSpatialIndex**](classQAccelPlot_1_1PointSpatialIndex.md))
 * **cellRow** ([**QAccelPlot::PointSpatialIndex**](classQAccelPlot_1_1PointSpatialIndex.md))
 * **collectValidPoints** ([**QAccelPlot::PointSpatialIndex**](classQAccelPlot_1_1PointSpatialIndex.md))
@@ -610,6 +613,7 @@
 
 * **label** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md), [**QAccelPlot::ColorBar**](classQAccelPlot_1_1ColorBar.md))
 * **labelOverflow** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
+* **lastViewportRequest** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **layoutSize** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md), [**QAccelPlot::ColorBar**](classQAccelPlot_1_1ColorBar.md))
 * **limits** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **logScale** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md), [**QAccelPlot::Colormap**](classQAccelPlot_1_1Colormap.md))
@@ -830,6 +834,8 @@
 ## r
 
 * **removeDataRangeSource** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
+* **requestBound** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
+* **requestVisibleRange** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **rescaleToData** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md), [**QAccelPlot::ColorBar**](classQAccelPlot_1_1ColorBar.md))
 * **resumeAutoScroll** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **resetSpan** ([**QAccelPlot::AxisAutoScroll**](classQAccelPlot_1_1AxisAutoScroll.md))
@@ -949,6 +955,7 @@
 * **rectangleZoom** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
 * **refreshAspectLocks** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
 * **registerSeries** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
+* **rememberedRequests** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
 * **rescaleAllAxes** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
 * **rescaleAxes** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
 * **resetAxesByDoubleClick** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
@@ -1000,6 +1007,7 @@
 * **setViewportMin** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **setViewportRange** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **setZoomScaleFactor** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md), [**QAccelPlot::ColorBar**](classQAccelPlot_1_1ColorBar.md))
+* **showViewportRange** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **side** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **setPaused** ([**QAccelPlot::AxisAutoScroll**](classQAccelPlot_1_1AxisAutoScroll.md))
 * **setSpan** ([**QAccelPlot::AxisAutoScroll**](classQAccelPlot_1_1AxisAutoScroll.md))

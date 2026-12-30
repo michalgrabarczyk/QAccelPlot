@@ -103,6 +103,7 @@
 
 * **maxImageResolution** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **maxTextureSize** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
+* **movedRequest** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 
 
 ## n

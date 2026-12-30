@@ -124,6 +124,7 @@
 * **MarkerShape** ([**QAccelPlot**](namespaceQAccelPlot.md))
 * **maxImageResolution** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **maxTextureSize** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
+* **movedRequest** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **Mode** ([**QAccelPlot::NanGapModeNS**](namespaceQAccelPlot_1_1NanGapModeNS.md), [**QAccelPlot::StepModeNS**](namespaceQAccelPlot_1_1StepModeNS.md), [**QAccelPlot::TickPlacementNS**](namespaceQAccelPlot_1_1TickPlacementNS.md))
 
 
@@ -215,6 +216,7 @@
 
 ## v
 
+* **ViewportChange** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **valueIfSet** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **vertexAttributes** ([**QAccelPlot::LineStroke**](namespaceQAccelPlot_1_1LineStroke.md))
 * **verticesPerPathPoint** ([**QAccelPlot::LineStroke**](namespaceQAccelPlot_1_1LineStroke.md))

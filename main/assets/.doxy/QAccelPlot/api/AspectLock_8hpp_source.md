@@ -58,6 +58,14 @@ struct ViewportRequest {
     qreal pivot{kCenterPivot};
 };
 
+enum class ViewportChange {
+    Request, 
+    Gesture, 
+    Refresh, 
+};
+
+[[nodiscard]] ViewportRequest movedRequest(const ViewportRequest& request, const Range& before, const Range& after);
+
 struct LockedRange {
     Range range;            
     qreal length;           

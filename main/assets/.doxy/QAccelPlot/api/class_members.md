@@ -203,6 +203,7 @@
 
 ## c
 
+* **changeViewportRange** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **checkAutoScrollConflicts** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **clampEdgeLabels\_** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **componentComplete** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md), [**QAccelPlot::ColorBar**](classQAccelPlot_1_1ColorBar.md), [**QAccelPlot::Colormap**](classQAccelPlot_1_1Colormap.md), [**QAccelPlot::DataTransition**](classQAccelPlot_1_1DataTransition.md), [**QAccelPlot::Internal::SeriesEffectList**](classQAccelPlot_1_1Internal_1_1SeriesEffectList.md), [**QAccelPlot::PlotSeries**](classQAccelPlot_1_1PlotSeries.md))
@@ -366,10 +367,12 @@
 * **countName** ([**QAccelPlot::PlotSeries::DataPointWording**](structQAccelPlot_1_1PlotSeries_1_1DataPointWording.md))
 * **change** ([**QAccelPlot::PlotSeries::DataUpdate**](structQAccelPlot_1_1PlotSeries_1_1DataUpdate.md))
 * **coveredBySeriesAbove** ([**QAccelPlot::PlotSeries**](classQAccelPlot_1_1PlotSeries.md))
+* **canContain** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
 * **cancelRectangleSelection** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
 * **clearExtraAxes** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
 * **connectAxis** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
 * **connectAxisSignals** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
+* **containGroups** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
 * **cellColumn** ([**QAccelPlot::PointSpatialIndex**](classQAccelPlot_1_1PointSpatialIndex.md))
 * **cellEntries\_** ([**QAccelPlot::PointSpatialIndex**](classQAccelPlot_1_1PointSpatialIndex.md))
 * **cellHeight\_** ([**QAccelPlot::PointSpatialIndex**](classQAccelPlot_1_1PointSpatialIndex.md))
@@ -950,6 +953,7 @@
 * **labelOverflow** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md), [**QAccelPlot::AxisTickPainter::Params**](structQAccelPlot_1_1AxisTickPainter_1_1Params.md))
 * **label\_** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md), [**QAccelPlot::ColorBar**](classQAccelPlot_1_1ColorBar.md))
 * **lastMousePos\_** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md), [**QAccelPlot::ColorBar**](classQAccelPlot_1_1ColorBar.md), [**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
+* **lastViewportRequest** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **layoutSize** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md), [**QAccelPlot::ColorBar**](classQAccelPlot_1_1ColorBar.md))
 * **layoutSize\_** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md), [**QAccelPlot::ColorBar**](classQAccelPlot_1_1ColorBar.md))
 * **limits** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md), [**QAccelPlot::Internal::LockedRange**](structQAccelPlot_1_1Internal_1_1LockedRange.md))
@@ -1319,6 +1323,10 @@
 ## r
 
 * **removeDataRangeSource** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
+* **requestBound** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
+* **requestVisibleRange** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
+* **requestedPivot\_** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
+* **requestedRange\_** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **rescaleToData** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md), [**QAccelPlot::ColorBar**](classQAccelPlot_1_1ColorBar.md))
 * **resumeAutoScroll** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **resetSpan** ([**QAccelPlot::AxisAutoScroll**](classQAccelPlot_1_1AxisAutoScroll.md))
@@ -1478,6 +1486,7 @@
 * **rectangleZoom\_** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
 * **refreshAspectLocks** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
 * **registerSeries** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
+* **rememberedRequests** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
 * **rescaleAllAxes** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
 * **rescaleAxes** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
 * **resetAxesByDoubleClick** ([**QAccelPlot::PlotView**](classQAccelPlot_1_1PlotView.md))
@@ -1537,6 +1546,7 @@
 * **setViewportMin** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **setViewportRange** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **setZoomScaleFactor** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md), [**QAccelPlot::ColorBar**](classQAccelPlot_1_1ColorBar.md))
+* **showViewportRange** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **side** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md), [**QAccelPlot::AxisTickPainter::Params**](structQAccelPlot_1_1AxisTickPainter_1_1Params.md))
 * **side\_** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **setPaused** ([**QAccelPlot::AxisAutoScroll**](classQAccelPlot_1_1AxisAutoScroll.md))
