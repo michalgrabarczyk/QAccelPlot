@@ -66,14 +66,18 @@ flowchart TB
 | ---: | :--- |
 | property QColor | [**axesAreaColor**](classQAccelPlot_1_1PlotView.md#property-axesareacolor-12)  <br>_Background color of the axes surround area. Default:_ `Colors.dark.axesArea` _._ |
 | property [**Border**](classQAccelPlot_1_1Border.md) \* | [**border**](classQAccelPlot_1_1PlotView.md#property-border-12)  <br>_Frame inside the plot area's edges, e.g._ `border.width: 2` _. Default: transparent, width 0._ |
+| property qreal | [**bottomPadding**](classQAccelPlot_1_1PlotView.md#property-bottompadding-12)  <br>_Gap in pixels between the item's bottom edge and the outermost visible axis on that side, or the plot area when there is none. Defaults to_ `padding` _; assign_`undefined` _to restore the default._ |
 | property QQmlListProperty&lt; Axis &gt; | [**extraAxes**](classQAccelPlot_1_1PlotView.md#property-extraaxes-12)  <br>_Additional axes beyond the primary four; each extra axis must supply its own side._  |
 | property [**Grid**](classQAccelPlot_1_1Grid.md) \* | [**grid**](classQAccelPlot_1_1PlotView.md#property-grid-12)  <br>_Read-only constant: grid configuration object._  |
+| property qreal | [**leftPadding**](classQAccelPlot_1_1PlotView.md#property-leftpadding-12)  <br>_Gap in pixels between the item's left edge and the outermost visible axis on that side, or the plot area when there is none. Defaults to_ `padding` _; assign_`undefined` _to restore the default._ |
 | property QQuickItem \* | [**overlay**](classQAccelPlot_1_1PlotView.md#property-overlay-12)  <br>_Read-only constant: item that fills the plot and is stacked above the series, the zoom rectangle, and the_ `Plot` _legend._ |
-| property qreal | [**padding**](classQAccelPlot_1_1PlotView.md#property-padding-12)  <br>_Uniform padding in pixels between the plot area and the canvas edge. Default: 24._  |
+| property qreal | [**padding**](classQAccelPlot_1_1PlotView.md#property-padding-12)  <br>_Padding in pixels, the default of_ `leftPadding` _,_`topPadding` _,_`rightPadding` _, and_`bottomPadding` _. Default: 24._ |
 | property QColor | [**plotAreaColor**](classQAccelPlot_1_1PlotView.md#property-plotareacolor-12)  <br>_Background color of the plot data area. Default:_ `Colors.dark.plotArea` _._ |
 | property QRectF | [**plotRect**](classQAccelPlot_1_1PlotView.md#property-plotrect-12)  <br>_Read-only: plot area rectangle in item-local pixel coordinates._  |
 | property [**PlotRectangleZoom**](classQAccelPlot_1_1PlotRectangleZoom.md) \* | [**rectangleZoom**](classQAccelPlot_1_1PlotView.md#property-rectanglezoom-12)  <br>_Rectangle zoom configuration and selection state._  |
+| property qreal | [**rightPadding**](classQAccelPlot_1_1PlotView.md#property-rightpadding-12)  <br>_Gap in pixels between the item's right edge and the outermost visible axis on that side, or the plot area when there is none. Defaults to_ `padding` _; assign_`undefined` _to restore the default._ |
 | property QList&lt; [**PlotSeries**](classQAccelPlot_1_1PlotSeries.md) \* &gt; | [**series**](classQAccelPlot_1_1PlotView.md#property-series-12)  <br>_Read-only: all registered plot series._  |
+| property qreal | [**topPadding**](classQAccelPlot_1_1PlotView.md#property-toppadding-12)  <br>_Gap in pixels between the item's top edge and the outermost visible axis on that side, or the plot area when there is none. Defaults to_ `padding` _; assign_`undefined` _to restore the default._ |
 | property Axis \* | [**x2Axis**](classQAccelPlot_1_1PlotView.md#property-x2axis-12)  <br>_Optional secondary horizontal axis; assigning it sets its side to_ `Axis.Top` _._ |
 | property Axis \* | [**xAxis**](classQAccelPlot_1_1PlotView.md#property-xaxis-12)  <br>_Primary horizontal axis; assigning it sets its side to_ `Axis.Bottom` _._ |
 | property Axis \* | [**y2Axis**](classQAccelPlot_1_1PlotView.md#property-y2axis-12)  <br>_Optional secondary vertical axis; assigning it sets its side to_ `Axis.Right` _._ |
@@ -87,7 +91,9 @@ flowchart TB
 | Type | Name |
 | ---: | :--- |
 | signal void | [**axesAreaColorChanged**](classQAccelPlot_1_1PlotView.md#signal-axesareacolorchanged)  <br>_Emitted when the axesAreaColor property changes._  |
+| signal void | [**bottomPaddingChanged**](classQAccelPlot_1_1PlotView.md#signal-bottompaddingchanged)  <br>_Emitted when the bottom padding in effect changes._  |
 | signal void | [**escapePressed**](classQAccelPlot_1_1PlotView.md#signal-escapepressed)  <br>_Emitted when Escape is pressed while the plot has focus, so that tools can cancel their gestures._  |
+| signal void | [**leftPaddingChanged**](classQAccelPlot_1_1PlotView.md#signal-leftpaddingchanged)  <br>_Emitted when the left padding in effect changes._  |
 | signal void | [**mouseDoubleClicked**](classQAccelPlot_1_1PlotView.md#signal-mousedoubleclicked) ([**PlotMouseEvent**](classQAccelPlot_1_1PlotMouseEvent.md) \* event) <br>_Emitted when a mouse button is double-clicked over the plot. Call_ `event->accept()` _to consume the event and suppress built-in handling (rescale the attached axes that allow_`Interaction.Rescale` _)._ |
 | signal void | [**mouseMoved**](classQAccelPlot_1_1PlotView.md#signal-mousemoved) ([**PlotMouseEvent**](classQAccelPlot_1_1PlotMouseEvent.md) \* event) <br>_Emitted when the mouse is moved over the plot. Call_ `event->accept()` _to consume the event and suppress built-in handling (panning or selection updates)._ |
 | signal void | [**mousePressed**](classQAccelPlot_1_1PlotView.md#signal-mousepressed) ([**PlotMouseEvent**](classQAccelPlot_1_1PlotMouseEvent.md) \* event) <br>_Emitted when a mouse button is pressed over the plot. Call_ `event->accept()` _to consume the event and suppress built-in handling (drag start)._ |
@@ -96,7 +102,9 @@ flowchart TB
 | signal void | [**plotAreaColorChanged**](classQAccelPlot_1_1PlotView.md#signal-plotareacolorchanged)  <br>_Emitted when the plotAreaColor property changes._  |
 | signal void | [**plotRectChanged**](classQAccelPlot_1_1PlotView.md#signal-plotrectchanged)  <br>_Emitted when the plotRect changes (axis layout recalculated)._  |
 | signal void | [**pointerGrabLost**](classQAccelPlot_1_1PlotView.md#signal-pointergrablost)  <br>_Emitted when the plot loses its mouse grab during a drag._  |
+| signal void | [**rightPaddingChanged**](classQAccelPlot_1_1PlotView.md#signal-rightpaddingchanged)  <br>_Emitted when the right padding in effect changes._  |
 | signal void | [**seriesChanged**](classQAccelPlot_1_1PlotView.md#signal-serieschanged)  <br>_Emitted when the set of registered plot series changes._  |
+| signal void | [**topPaddingChanged**](classQAccelPlot_1_1PlotView.md#signal-toppaddingchanged)  <br>_Emitted when the top padding in effect changes._  |
 | signal void | [**x2AxisChanged**](classQAccelPlot_1_1PlotView.md#signal-x2axischanged)  <br>_Emitted when the x2Axis property changes._  |
 | signal void | [**xAxisChanged**](classQAccelPlot_1_1PlotView.md#signal-xaxischanged)  <br>_Emitted when the xAxis property changes._  |
 | signal void | [**y2AxisChanged**](classQAccelPlot_1_1PlotView.md#signal-y2axischanged)  <br>_Emitted when the y2Axis property changes._  |
@@ -112,27 +120,39 @@ flowchart TB
 |   | [**PlotView**](#function-plotview) (QQuickItem \* parent=nullptr) <br>_Constructs a_ [_**PlotView**_](classQAccelPlot_1_1PlotView.md) _with the given__parent_ _._ |
 |  QColor | [**axesAreaColor**](#function-axesareacolor-22) () const<br>_Returns the axes surround background color._  |
 |  [**Border**](classQAccelPlot_1_1Border.md) \* | [**border**](#function-border-22) () const<br>_Returns the plot-area frame settings. The object is owned by the plot._  |
+|  qreal | [**bottomPadding**](#function-bottompadding-22) () const<br>_Returns the bottom padding in effect, in pixels._  |
 |  Q\_INVOKABLE qreal | [**dataToPixelX**](#function-datatopixelx) (qreal dataValue) const<br>_Converts a horizontal data-space value to an item-local pixel X coordinate._  |
 |  Q\_INVOKABLE qreal | [**dataToPixelY**](#function-datatopixely) (qreal dataValue) const<br>_Converts a vertical data-space value to an item-local pixel Y coordinate._  |
 |  QQmlListProperty&lt; Axis &gt; | [**extraAxes**](#function-extraaxes-22) () <br>_Returns the QML list property for extra axes._  |
 |  [**Grid**](classQAccelPlot_1_1Grid.md) \* | [**grid**](#function-grid-22) () const<br>_Returns the grid configuration object._  |
 |  Q\_INVOKABLE bool | [**isInsidePlotArea**](#function-isinsideplotarea) (qreal x, qreal y) const<br>_Returns_ `true` _if the item-local point (__x_ _,__y_ _) lies inside the plot area._ |
+|  qreal | [**leftPadding**](#function-leftpadding-22) () const<br>_Returns the left padding in effect, in pixels._  |
 |  QQuickItem \* | [**overlay**](#function-overlay-22) () const<br>_Returns the item that holds overlays drawn above the series._  |
-|  qreal | [**padding**](#function-padding-22) () const<br>_Returns the uniform canvas padding in pixels._  |
+|  qreal | [**padding**](#function-padding-22) () const<br>_Returns the default padding of the four sides in pixels._  |
 |  Q\_INVOKABLE qreal | [**pixelToDataX**](#function-pixeltodatax) (qreal pixelX) const<br>_Converts an item-local pixel X coordinate to a horizontal data-space value._  |
 |  Q\_INVOKABLE qreal | [**pixelToDataY**](#function-pixeltodatay) (qreal pixelY) const<br>_Converts an item-local pixel Y coordinate to a vertical data-space value._  |
 |  QColor | [**plotAreaColor**](#function-plotareacolor-22) () const<br>_Returns the plot area background color._  |
 |  QRectF | [**plotRect**](#function-plotrect-22) () const<br>_Returns the current plot area rectangle in item-local coordinates._  |
 |  [**PlotRectangleZoom**](classQAccelPlot_1_1PlotRectangleZoom.md) \* | [**rectangleZoom**](#function-rectanglezoom-22) () const<br>_Returns the rectangle zoom configuration object._  |
 |  Q\_INVOKABLE void | [**rescaleAllAxes**](#function-rescaleallaxes) () <br>_Rescales all attached axes to their data, as_ `Axis::rescaleToData()` _does, regardless of their_`interactions` _._ |
+|  void | [**resetBottomPadding**](#function-resetbottompadding) () <br>_Makes the bottom padding follow_ `padding` _again._ |
+|  void | [**resetLeftPadding**](#function-resetleftpadding) () <br>_Makes the left padding follow_ `padding` _again._ |
+|  void | [**resetRightPadding**](#function-resetrightpadding) () <br>_Makes the right padding follow_ `padding` _again._ |
+|  void | [**resetTopPadding**](#function-resettoppadding) () <br>_Makes the top padding follow_ `padding` _again._ |
+|  qreal | [**rightPadding**](#function-rightpadding-22) () const<br>_Returns the right padding in effect, in pixels._  |
 |  QList&lt; [**PlotSeries**](classQAccelPlot_1_1PlotSeries.md) \* &gt; | [**series**](#function-series-22) () const<br>_Returns all plot-series children currently registered with this canvas._  |
 |  void | [**setAxesAreaColor**](#function-setaxesareacolor) (const QColor & c) <br>_Sets the axes surround background color to_ _c_ _._ |
-|  void | [**setPadding**](#function-setpadding) (qreal p) <br>_Sets the canvas padding to_ _p_ _pixels._ |
+|  void | [**setBottomPadding**](#function-setbottompadding) (qreal p) <br>_Sets the bottom padding to_ _p_ _pixels; NaN makes it follow_`padding` _again._ |
+|  void | [**setLeftPadding**](#function-setleftpadding) (qreal p) <br>_Sets the left padding to_ _p_ _pixels; NaN makes it follow_`padding` _again._ |
+|  void | [**setPadding**](#function-setpadding) (qreal p) <br>_Sets the padding of every side without a padding of its own to_ _p_ _pixels._ |
 |  void | [**setPlotAreaColor**](#function-setplotareacolor) (const QColor & c) <br>_Sets the plot area background color to_ _c_ _._ |
+|  void | [**setRightPadding**](#function-setrightpadding) (qreal p) <br>_Sets the right padding to_ _p_ _pixels; NaN makes it follow_`padding` _again._ |
+|  void | [**setTopPadding**](#function-settoppadding) (qreal p) <br>_Sets the top padding to_ _p_ _pixels; NaN makes it follow_`padding` _again._ |
 |  void | [**setX2Axis**](#function-setx2axis) (Axis \* axis) <br>_Sets the secondary horizontal axis to_ _axis_ _and assigns it to the top side._ |
 |  void | [**setXAxis**](#function-setxaxis) (Axis \* axis) <br>_Sets the primary horizontal axis to_ _axis_ _and assigns it to the bottom side._ |
 |  void | [**setY2Axis**](#function-sety2axis) (Axis \* axis) <br>_Sets the secondary vertical axis to_ _axis_ _and assigns it to the right side._ |
 |  void | [**setYAxis**](#function-setyaxis) (Axis \* axis) <br>_Sets the primary vertical axis to_ _axis_ _and assigns it to the left side._ |
+|  qreal | [**topPadding**](#function-toppadding-22) () const<br>_Returns the top padding in effect, in pixels._  |
 |  Axis \* | [**x2Axis**](#function-x2axis-22) () const<br>_Returns the secondary horizontal axis, or_ `nullptr` _if not set._ |
 |  Axis \* | [**xAxis**](#function-xaxis-22) () const<br>_Returns the primary horizontal axis._  |
 |  Axis \* | [**y2Axis**](#function-y2axis-22) () const<br>_Returns the secondary vertical axis, or_ `nullptr` _if not set._ |
@@ -234,6 +254,21 @@ Border* QAccelPlot::PlotView::border;
 
 
 
+### property bottomPadding {#property-bottompadding-12}
+
+_Gap in pixels between the item's bottom edge and the outermost visible axis on that side, or the plot area when there is none. Defaults to_ `padding` _; assign_`undefined` _to restore the default._
+```C++
+qreal QAccelPlot::PlotView::bottomPadding;
+```
+
+
+
+
+<hr>
+
+
+
+
 ### property extraAxes {#property-extraaxes-12}
 
 _Additional axes beyond the primary four; each extra axis must supply its own side._ 
@@ -254,6 +289,21 @@ QQmlListProperty<Axis> QAccelPlot::PlotView::extraAxes;
 _Read-only constant: grid configuration object._ 
 ```C++
 Grid* QAccelPlot::PlotView::grid;
+```
+
+
+
+
+<hr>
+
+
+
+
+### property leftPadding {#property-leftpadding-12}
+
+_Gap in pixels between the item's left edge and the outermost visible axis on that side, or the plot area when there is none. Defaults to_ `padding` _; assign_`undefined` _to restore the default._
+```C++
+qreal QAccelPlot::PlotView::leftPadding;
 ```
 
 
@@ -285,7 +335,7 @@ QQuickItem* QAccelPlot::PlotView::overlay;
 
 ### property padding {#property-padding-12}
 
-_Uniform padding in pixels between the plot area and the canvas edge. Default: 24._ 
+_Padding in pixels, the default of_ `leftPadding` _,_`topPadding` _,_`rightPadding` _, and_`bottomPadding` _. Default: 24._
 ```C++
 qreal QAccelPlot::PlotView::padding;
 ```
@@ -343,11 +393,41 @@ PlotRectangleZoom* QAccelPlot::PlotView::rectangleZoom;
 
 
 
+### property rightPadding {#property-rightpadding-12}
+
+_Gap in pixels between the item's right edge and the outermost visible axis on that side, or the plot area when there is none. Defaults to_ `padding` _; assign_`undefined` _to restore the default._
+```C++
+qreal QAccelPlot::PlotView::rightPadding;
+```
+
+
+
+
+<hr>
+
+
+
+
 ### property series {#property-series-12}
 
 _Read-only: all registered plot series._ 
 ```C++
 QList<PlotSeries*> QAccelPlot::PlotView::series;
+```
+
+
+
+
+<hr>
+
+
+
+
+### property topPadding {#property-toppadding-12}
+
+_Gap in pixels between the item's top edge and the outermost visible axis on that side, or the plot area when there is none. Defaults to_ `padding` _; assign_`undefined` _to restore the default._
+```C++
+qreal QAccelPlot::PlotView::topPadding;
 ```
 
 
@@ -435,11 +515,41 @@ void QAccelPlot::PlotView::axesAreaColorChanged;
 
 
 
+### signal bottomPaddingChanged {#signal-bottompaddingchanged}
+
+_Emitted when the bottom padding in effect changes._ 
+```C++
+void QAccelPlot::PlotView::bottomPaddingChanged;
+```
+
+
+
+
+<hr>
+
+
+
+
 ### signal escapePressed {#signal-escapepressed}
 
 _Emitted when Escape is pressed while the plot has focus, so that tools can cancel their gestures._ 
 ```C++
 void QAccelPlot::PlotView::escapePressed;
+```
+
+
+
+
+<hr>
+
+
+
+
+### signal leftPaddingChanged {#signal-leftpaddingchanged}
+
+_Emitted when the left padding in effect changes._ 
+```C++
+void QAccelPlot::PlotView::leftPaddingChanged;
 ```
 
 
@@ -570,11 +680,41 @@ void QAccelPlot::PlotView::pointerGrabLost;
 
 
 
+### signal rightPaddingChanged {#signal-rightpaddingchanged}
+
+_Emitted when the right padding in effect changes._ 
+```C++
+void QAccelPlot::PlotView::rightPaddingChanged;
+```
+
+
+
+
+<hr>
+
+
+
+
 ### signal seriesChanged {#signal-serieschanged}
 
 _Emitted when the set of registered plot series changes._ 
 ```C++
 void QAccelPlot::PlotView::seriesChanged;
+```
+
+
+
+
+<hr>
+
+
+
+
+### signal topPaddingChanged {#signal-toppaddingchanged}
+
+_Emitted when the top padding in effect changes._ 
+```C++
+void QAccelPlot::PlotView::topPaddingChanged;
 ```
 
 
@@ -694,6 +834,21 @@ Border * QAccelPlot::PlotView::border () const
 
 
 
+### function bottomPadding {#function-bottompadding-22}
+
+_Returns the bottom padding in effect, in pixels._ 
+```C++
+qreal QAccelPlot::PlotView::bottomPadding () const
+```
+
+
+
+
+<hr>
+
+
+
+
 ### function dataToPixelX {#function-datatopixelx}
 
 _Converts a horizontal data-space value to an item-local pixel X coordinate._ 
@@ -776,6 +931,21 @@ Q_INVOKABLE bool QAccelPlot::PlotView::isInsidePlotArea (
 
 
 
+### function leftPadding {#function-leftpadding-22}
+
+_Returns the left padding in effect, in pixels._ 
+```C++
+qreal QAccelPlot::PlotView::leftPadding () const
+```
+
+
+
+
+<hr>
+
+
+
+
 ### function overlay {#function-overlay-22}
 
 _Returns the item that holds overlays drawn above the series._ 
@@ -793,7 +963,7 @@ QQuickItem * QAccelPlot::PlotView::overlay () const
 
 ### function padding {#function-padding-22}
 
-_Returns the uniform canvas padding in pixels._ 
+_Returns the default padding of the four sides in pixels._ 
 ```C++
 qreal QAccelPlot::PlotView::padding () const
 ```
@@ -904,6 +1074,81 @@ Fits every axis to its data. An axis without an aspect lock is then kept inside 
 
 
 
+### function resetBottomPadding {#function-resetbottompadding}
+
+_Makes the bottom padding follow_ `padding` _again._
+```C++
+void QAccelPlot::PlotView::resetBottomPadding () 
+```
+
+
+
+
+<hr>
+
+
+
+
+### function resetLeftPadding {#function-resetleftpadding}
+
+_Makes the left padding follow_ `padding` _again._
+```C++
+void QAccelPlot::PlotView::resetLeftPadding () 
+```
+
+
+
+
+<hr>
+
+
+
+
+### function resetRightPadding {#function-resetrightpadding}
+
+_Makes the right padding follow_ `padding` _again._
+```C++
+void QAccelPlot::PlotView::resetRightPadding () 
+```
+
+
+
+
+<hr>
+
+
+
+
+### function resetTopPadding {#function-resettoppadding}
+
+_Makes the top padding follow_ `padding` _again._
+```C++
+void QAccelPlot::PlotView::resetTopPadding () 
+```
+
+
+
+
+<hr>
+
+
+
+
+### function rightPadding {#function-rightpadding-22}
+
+_Returns the right padding in effect, in pixels._ 
+```C++
+qreal QAccelPlot::PlotView::rightPadding () const
+```
+
+
+
+
+<hr>
+
+
+
+
 ### function series {#function-series-22}
 
 _Returns all plot-series children currently registered with this canvas._ 
@@ -936,9 +1181,43 @@ void QAccelPlot::PlotView::setAxesAreaColor (
 
 
 
+### function setBottomPadding {#function-setbottompadding}
+
+_Sets the bottom padding to_ _p_ _pixels; NaN makes it follow_`padding` _again._
+```C++
+void QAccelPlot::PlotView::setBottomPadding (
+    qreal p
+) 
+```
+
+
+
+
+<hr>
+
+
+
+
+### function setLeftPadding {#function-setleftpadding}
+
+_Sets the left padding to_ _p_ _pixels; NaN makes it follow_`padding` _again._
+```C++
+void QAccelPlot::PlotView::setLeftPadding (
+    qreal p
+) 
+```
+
+
+
+
+<hr>
+
+
+
+
 ### function setPadding {#function-setpadding}
 
-_Sets the canvas padding to_ _p_ _pixels._
+_Sets the padding of every side without a padding of its own to_ _p_ _pixels._
 ```C++
 void QAccelPlot::PlotView::setPadding (
     qreal p
@@ -959,6 +1238,40 @@ _Sets the plot area background color to_ _c_ _._
 ```C++
 void QAccelPlot::PlotView::setPlotAreaColor (
     const QColor & c
+) 
+```
+
+
+
+
+<hr>
+
+
+
+
+### function setRightPadding {#function-setrightpadding}
+
+_Sets the right padding to_ _p_ _pixels; NaN makes it follow_`padding` _again._
+```C++
+void QAccelPlot::PlotView::setRightPadding (
+    qreal p
+) 
+```
+
+
+
+
+<hr>
+
+
+
+
+### function setTopPadding {#function-settoppadding}
+
+_Sets the top padding to_ _p_ _pixels; NaN makes it follow_`padding` _again._
+```C++
+void QAccelPlot::PlotView::setTopPadding (
+    qreal p
 ) 
 ```
 
@@ -1028,6 +1341,21 @@ _Sets the primary vertical axis to_ _axis_ _and assigns it to the left side._
 void QAccelPlot::PlotView::setYAxis (
     Axis * axis
 ) 
+```
+
+
+
+
+<hr>
+
+
+
+
+### function topPadding {#function-toppadding-22}
+
+_Returns the top padding in effect, in pixels._ 
+```C++
+qreal QAccelPlot::PlotView::topPadding () const
 ```
 
 

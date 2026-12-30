@@ -20,6 +20,7 @@
 #include "QAccelPlot/PlotRectangleZoom.hpp"
 #include "QAccelPlot/axis/Axis.hpp"
 #include "QAccelPlot/grid/Grid.hpp"
+#include "QAccelPlot/internal/ResettableValue.hpp"
 #include "QAccelPlot/series/PlotSeries.hpp"
 #include "QAccelPlot/theme/ColorPalette.hpp"
 
@@ -58,6 +59,10 @@ class PlotView : public QQuickItem {
     Q_PROPERTY(Axis* y2Axis READ y2Axis WRITE setY2Axis NOTIFY y2AxisChanged)
     Q_PROPERTY(QQmlListProperty<Axis> extraAxes READ extraAxes)
     Q_PROPERTY(qreal padding READ padding WRITE setPadding NOTIFY paddingChanged)
+    Q_PROPERTY(qreal leftPadding READ leftPadding WRITE setLeftPadding RESET resetLeftPadding NOTIFY leftPaddingChanged)
+    Q_PROPERTY(qreal topPadding READ topPadding WRITE setTopPadding RESET resetTopPadding NOTIFY topPaddingChanged)
+    Q_PROPERTY(qreal rightPadding READ rightPadding WRITE setRightPadding RESET resetRightPadding NOTIFY rightPaddingChanged)
+    Q_PROPERTY(qreal bottomPadding READ bottomPadding WRITE setBottomPadding RESET resetBottomPadding NOTIFY bottomPaddingChanged)
     Q_PROPERTY(QRectF plotRect READ plotRect NOTIFY plotRectChanged)
     Q_PROPERTY(QColor plotAreaColor READ plotAreaColor WRITE setPlotAreaColor NOTIFY plotAreaColorChanged)
     Q_PROPERTY(QColor axesAreaColor READ axesAreaColor WRITE setAxesAreaColor NOTIFY axesAreaColorChanged)
@@ -96,6 +101,22 @@ public:
     qreal padding() const;
     void setPadding(qreal p);
 
+    qreal leftPadding() const;
+    void setLeftPadding(qreal p);
+    void resetLeftPadding();
+
+    qreal topPadding() const;
+    void setTopPadding(qreal p);
+    void resetTopPadding();
+
+    qreal rightPadding() const;
+    void setRightPadding(qreal p);
+    void resetRightPadding();
+
+    qreal bottomPadding() const;
+    void setBottomPadding(qreal p);
+    void resetBottomPadding();
+
     QRectF plotRect() const;
 
     QColor plotAreaColor() const;
@@ -122,6 +143,10 @@ signals:
     void x2AxisChanged();
     void y2AxisChanged();
     void paddingChanged();
+    void leftPaddingChanged();
+    void topPaddingChanged();
+    void rightPaddingChanged();
+    void bottomPaddingChanged();
     void plotRectChanged();
     void plotAreaColorChanged();
     void axesAreaColorChanged();
@@ -183,6 +208,8 @@ private:
     void cancelRectangleSelection();
     // Returns whether the user drags a zoom rectangle, during which axes don't scroll.
     bool isSelectingRectangle() const;
+    // Sets the padding of one side, or resets it when p is NaN, and emits changed when the padding in effect changed.
+    void setSidePadding(Internal::ResettableValue<qreal>& side, qreal p, void (PlotView::*changed)());
     void layoutAxes();
     // Checks every aspect lock again, warns once about each newly rejected link, and applies contain.
     void refreshAspectLocks();
@@ -234,6 +261,10 @@ private:
     PlotMouseEvent mouseDoubleClickEvent_{this};
     PlotMouseEvent mouseMoveEvent_{this};
     qreal padding_{24.0};
+    Internal::ResettableValue<qreal> leftPadding_{padding_};
+    Internal::ResettableValue<qreal> topPadding_{padding_};
+    Internal::ResettableValue<qreal> rightPadding_{padding_};
+    Internal::ResettableValue<qreal> bottomPadding_{padding_};
     QRectF plotRect_;
     QColor plotAreaColor_{ColorPalette::dark().plotArea};
     QColor axesAreaColor_{ColorPalette::dark().axesArea};

@@ -3765,6 +3765,10 @@
     <member refid="classQAccelPlot_1_1PlotView_1a6ccc7dfad33e884284e77c6b14446862" kind="property"><name>y2Axis</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1a44b7e7e266f67097ce99b8c401f8921d" kind="property"><name>extraAxes</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1a208ac49e9ab25f5fe682ea235c2e88b0" kind="property"><name>padding</name></member>
+    <member refid="classQAccelPlot_1_1PlotView_1a389f20761717d6f9ec2fe7bd68aa504d" kind="property"><name>leftPadding</name></member>
+    <member refid="classQAccelPlot_1_1PlotView_1aebe63b26f5a2fae445c5dbcda4cd6b3e" kind="property"><name>topPadding</name></member>
+    <member refid="classQAccelPlot_1_1PlotView_1aeebc3ea61ced0a0800190dfb9f14e135" kind="property"><name>rightPadding</name></member>
+    <member refid="classQAccelPlot_1_1PlotView_1aa802c3143803db4d9472c9da3c8800d0" kind="property"><name>bottomPadding</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1ad6249fd5938229973417226dc0f1ce70" kind="property"><name>plotRect</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1ae21f5632a98de0cd00e40423e1fafdd7" kind="property"><name>plotAreaColor</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1a8c9125a1b15d442462d4b3e2eeba297c" kind="property"><name>axesAreaColor</name></member>
@@ -3790,6 +3794,10 @@
     <member refid="classQAccelPlot_1_1PlotView_1a0cf253a20cb64c1460dbd74c95c7014b" kind="variable"><name>mouseDoubleClickEvent_</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1afdeaaa9f60defa318c7a85743815a8ae" kind="variable"><name>mouseMoveEvent_</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1abc46f8a81553983a97caed6ee71156e2" kind="variable"><name>padding_</name></member>
+    <member refid="classQAccelPlot_1_1PlotView_1a9646e63b7032d66c21ffd789aade8f63" kind="variable"><name>leftPadding_</name></member>
+    <member refid="classQAccelPlot_1_1PlotView_1ad21183b7690fd6cb898f71f531656870" kind="variable"><name>topPadding_</name></member>
+    <member refid="classQAccelPlot_1_1PlotView_1a9a5e52b8419a488d7b6833b4d66ad79e" kind="variable"><name>rightPadding_</name></member>
+    <member refid="classQAccelPlot_1_1PlotView_1a4deb039753ff2a40ac8633620062b0ac" kind="variable"><name>bottomPadding_</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1ad401f129946290eb82b4fa1faedb5e6d" kind="variable"><name>plotRect_</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1acc7f6c101f4741490084e1233fca7759" kind="variable"><name>plotAreaColor_</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1a2b94196d1406aefe69935f8cb44588da" kind="variable"><name>axesAreaColor_</name></member>
@@ -3827,6 +3835,18 @@
     <member refid="classQAccelPlot_1_1PlotView_1a210e25ce87cb3d7422c3917a4389f9de" kind="function"><name>extraAxes</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1ad4b1da1cd5108f2720fd9ce487f3099c" kind="function"><name>padding</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1a9b8944ff7e20e635d66fa397391d8603" kind="function"><name>setPadding</name></member>
+    <member refid="classQAccelPlot_1_1PlotView_1a7a060b299a9a62dc082ce6947d1b986c" kind="function"><name>leftPadding</name></member>
+    <member refid="classQAccelPlot_1_1PlotView_1ab82e79624c08a4a0d4251ff908bad996" kind="function"><name>setLeftPadding</name></member>
+    <member refid="classQAccelPlot_1_1PlotView_1a12f3a998d2c5128344e99b34b6a0ae31" kind="function"><name>resetLeftPadding</name></member>
+    <member refid="classQAccelPlot_1_1PlotView_1af4a4e142aa30a6a8271d74643ae2b7c8" kind="function"><name>topPadding</name></member>
+    <member refid="classQAccelPlot_1_1PlotView_1a4682b76b20fe66c8f271d93ac81d5ecd" kind="function"><name>setTopPadding</name></member>
+    <member refid="classQAccelPlot_1_1PlotView_1a531b509289e5abf6044f529e6f49ef05" kind="function"><name>resetTopPadding</name></member>
+    <member refid="classQAccelPlot_1_1PlotView_1ac2b2a1c980138ebbbc424e33e752accd" kind="function"><name>rightPadding</name></member>
+    <member refid="classQAccelPlot_1_1PlotView_1afb8293a2bb4bdf348eea2f2f3d1ac63f" kind="function"><name>setRightPadding</name></member>
+    <member refid="classQAccelPlot_1_1PlotView_1a02bfafa9be5675de7d1f55622835daca" kind="function"><name>resetRightPadding</name></member>
+    <member refid="classQAccelPlot_1_1PlotView_1a674d9a1c5933134afc5e8debdabe7839" kind="function"><name>bottomPadding</name></member>
+    <member refid="classQAccelPlot_1_1PlotView_1a28387aec7da20bd9022445a56c081a9a" kind="function"><name>setBottomPadding</name></member>
+    <member refid="classQAccelPlot_1_1PlotView_1ad8c107ba08de43676b03f52213750992" kind="function"><name>resetBottomPadding</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1aaa0f5369f65aeeae098284caec183e06" kind="function"><name>plotRect</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1a17ef9293ba85b0078f46193c7e90f16b" kind="function"><name>plotAreaColor</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1a827cf94e643dc9b7649b23b77e162917" kind="function"><name>setPlotAreaColor</name></member>
@@ -3844,6 +3864,10 @@
     <member refid="classQAccelPlot_1_1PlotView_1a6cc17960a22340542aa2331c1fe74c80" kind="signal"><name>x2AxisChanged</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1a4242a17f74f80b5996519ae413131414" kind="signal"><name>y2AxisChanged</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1ab94c18a315f8cfbdd3573aa1e43e20fa" kind="signal"><name>paddingChanged</name></member>
+    <member refid="classQAccelPlot_1_1PlotView_1a20c7e948bc009ac903da3f8e771e9aac" kind="signal"><name>leftPaddingChanged</name></member>
+    <member refid="classQAccelPlot_1_1PlotView_1a49f9503e0b8ff0ba48552f6f31b0bfd0" kind="signal"><name>topPaddingChanged</name></member>
+    <member refid="classQAccelPlot_1_1PlotView_1abcdf8c66df73d17727143696e8b14486" kind="signal"><name>rightPaddingChanged</name></member>
+    <member refid="classQAccelPlot_1_1PlotView_1a1238ed2277038d9edd9b74e11fa9719d" kind="signal"><name>bottomPaddingChanged</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1a01d839ff171913ee87e03face66ab973" kind="signal"><name>plotRectChanged</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1a16b578ba441829d767bc9a6c51d0e170" kind="signal"><name>plotAreaColorChanged</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1ad1c7d2d905eebfc7c0688bdf4e91668c" kind="signal"><name>axesAreaColorChanged</name></member>
@@ -3869,6 +3893,7 @@
     <member refid="classQAccelPlot_1_1PlotView_1a38518078e225025577997337a85c2844" kind="function"><name>showRectangleSelection</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1a8bba3579c17fb041e9d1e06db550cdf1" kind="function"><name>cancelRectangleSelection</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1a0f4112f253ced2aff0c46c40f27aa79d" kind="function"><name>isSelectingRectangle</name></member>
+    <member refid="classQAccelPlot_1_1PlotView_1a530dc353fddfc96167addd11fcb4f543" kind="function"><name>setSidePadding</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1a39e91d08f235012ecd7db28b49821573" kind="function"><name>layoutAxes</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1a19d82dd4f05946f306f2fe20bc141006" kind="function"><name>refreshAspectLocks</name></member>
     <member refid="classQAccelPlot_1_1PlotView_1aa1dc4deb1abb033b2f941e1c7a6af59e" kind="function"><name>canContain</name></member>

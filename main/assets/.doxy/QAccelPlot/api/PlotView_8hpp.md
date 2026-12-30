@@ -23,6 +23,7 @@
 * `#include "QAccelPlot/PlotRectangleZoom.hpp"`
 * `#include "QAccelPlot/axis/Axis.hpp"`
 * `#include "QAccelPlot/grid/Grid.hpp"`
+* `#include "QAccelPlot/internal/ResettableValue.hpp"`
 * `#include "QAccelPlot/series/PlotSeries.hpp"`
 * `#include "QAccelPlot/theme/ColorPalette.hpp"`
 * `#include <QColor>`

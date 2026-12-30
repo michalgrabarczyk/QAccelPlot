@@ -1747,6 +1747,19 @@ pixel coordinates, handles pan and zoom, and collects child series.</p>
 <code>legendModel</code>, and <code>legendVisible</code> to the full <code>PlotView</code> interface.</p>
 <p><a href="../api/classQAccelPlot_1_1PlotView/#property-plotrect-12"><code>plotRect</code></a> is the data area, excluding axes and padding. Use it to
 place clipped overlays and custom tools.</p>
+<p><a href="../api/classQAccelPlot_1_1PlotView/#property-padding-12"><code>padding</code></a> is the gap between each edge of the plot and the outermost
+axis on that side, or the data area when the side has no visible axis. Set
+<a href="../api/classQAccelPlot_1_1PlotView/#property-leftpadding-12"><code>leftPadding</code></a>, <a href="../api/classQAccelPlot_1_1PlotView/#property-toppadding-12"><code>topPadding</code></a>,
+<a href="../api/classQAccelPlot_1_1PlotView/#property-rightpadding-12"><code>rightPadding</code></a>, or <a href="../api/classQAccelPlot_1_1PlotView/#property-bottompadding-12"><code>bottomPadding</code></a> to change
+one side:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Plot</span> <span class="p">{</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">padding:</span> <span class="mi">12</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="c1">// Room for a readout beside the data area.</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="k">rightPadding:</span> <span class="mi">120</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="p">}</span>
+</code></pre></div>
+<p>The other sides follow <code>padding</code>. Assign <code>undefined</code> to a side to make it follow
+<code>padding</code> again.</p>
 <h2 id="axes-and-ranges">Axes and ranges<a class="headerlink" href="#axes-and-ranges" title="Permanent link">&para;</a></h2>
 <p>An <code>Axis</code> has two related ranges:</p>
 <ul>
@@ -1915,9 +1928,9 @@ inserting a data point with a <code>NaN</code> coordinate. In the lists passed t
 is no gap marker, and neither is <code>null</code> in other calls, such as <code>appendData()</code>.</p>
 <p>Gap rendering is configured through the curve's <a href="../api/classQAccelPlot_1_1LineCurve/"><code>gaps</code></a> grouped
 property. <code>gaps.nanMode</code> selects how the line and fill treat invalid data points:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">LineCurve</span> <span class="p">{</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">gaps.nanMode:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">NanGapMode</span><span class="p">.</span><span class="nx">Connect</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">LineCurve</span> <span class="p">{</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="k">gaps.nanMode:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">NanGapMode</span><span class="p">.</span><span class="nx">Connect</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="p">}</span>
 </code></pre></div>
 <table>
 <thead>
@@ -1955,9 +1968,9 @@ and non-positive log-axis values.</p>
 <p>Some properties have a default that is computed instead of fixed, such as an
 axis label rotation that depends on the side. Assigning <code>undefined</code>, or a
 binding that evaluates to <code>undefined</code>, returns such a property to its default:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Axis</span> <span class="p">{</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="k">label.rotation:</span> <span class="nx">autoRotation</span><span class="p">.</span><span class="nx">checked</span> <span class="o">?</span> <span class="k">undefined :</span> <span class="mi">45</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Axis</span> <span class="p">{</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">label.rotation:</span> <span class="nx">autoRotation</span><span class="p">.</span><span class="nx">checked</span> <span class="o">?</span> <span class="k">undefined :</span> <span class="mi">45</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="p">}</span>
 </code></pre></div>
 <p>Reading the property gives the value in effect, and its change signal fires when
 that value changes. Where the value depends on the series using the object, such

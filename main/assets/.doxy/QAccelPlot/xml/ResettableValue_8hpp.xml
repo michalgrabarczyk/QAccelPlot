@@ -6,6 +6,7 @@
     <includes local="no">optional</includes>
     <includes local="no">type_traits</includes>
     <includes local="no">utility</includes>
+    <includedby refid="PlotView_8hpp" local="yes">QAccelPlot/src/QAccelPlot/PlotView.hpp</includedby>
     <includedby refid="AxisLabel_8hpp" local="yes">QAccelPlot/src/QAccelPlot/axis/AxisLabel.hpp</includedby>
     <includedby refid="AxisTicker_8hpp" local="yes">QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp</includedby>
     <includedby refid="TextLabel_8hpp" local="yes">QAccelPlot/src/QAccelPlot/axis/TextLabel.hpp</includedby>
