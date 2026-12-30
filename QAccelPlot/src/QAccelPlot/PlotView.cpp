@@ -355,7 +355,6 @@ void PlotView::setXAxis(Axis* axis)
     if (xAxis_) {
         connectAxis(xAxis_, Axis::Bottom);
     }
-    updateDefaultSeriesAxes();
     emit xAxisChanged();
     layoutAxes();
 }
@@ -382,7 +381,6 @@ void PlotView::setYAxis(Axis* axis)
     if (yAxis_) {
         connectAxis(yAxis_, Axis::Left);
     }
-    updateDefaultSeriesAxes();
     emit yAxisChanged();
     layoutAxes();
 }
@@ -777,9 +775,6 @@ void PlotView::itemChange(ItemChange change, const ItemChangeData& value)
         // During QQuickItem destruction the child no longer casts to PlotSeries.
         const auto removed = series_.removeIf([item = value.item](const PlotSeries* series) { return series == item; });
         if (removed > 0) {
-            if (auto* series = qobject_cast<PlotSeries*>(value.item)) {
-                series->setDefaultAxes(nullptr, nullptr);
-            }
             emit seriesChanged();
         }
     } else if (change == ItemVisibleHasChanged) {
@@ -1040,13 +1035,11 @@ void PlotView::axisDestroyed(QObject* object)
     if (xAxis_ == object) {
         xAxis_ = nullptr;
         layoutChanged = true;
-        updateDefaultSeriesAxes();
         emit xAxisChanged();
     }
     if (yAxis_ == object) {
         yAxis_ = nullptr;
         layoutChanged = true;
-        updateDefaultSeriesAxes();
         emit yAxisChanged();
     }
     if (x2Axis_ == object) {
@@ -1441,21 +1434,8 @@ void PlotView::registerSeries(QQuickItem* item)
         return;
     }
     series->setPlotRect(plotRect_);
-    // Listed first, so that a handler of the axis change can replace an axis or remove the series.
     series_.append(series);
-    series->setDefaultAxes(xAxis_, yAxis_);
     emit seriesChanged();
-}
-
-void PlotView::updateDefaultSeriesAxes()
-{
-    // Handlers of the axis changes may add, remove, or destroy series.
-    const auto current = QList<QPointer<PlotSeries>>{series_.cbegin(), series_.cend()};
-    for (const auto& series : current) {
-        if (series && series_.contains(series)) {
-            series->setDefaultAxes(xAxis_, yAxis_);
-        }
-    }
 }
 
 void PlotView::beginExport(const bool transparentBackground)

@@ -459,6 +459,7 @@ void DefaultSeriesAxesTest::seriesWithoutAxisWarnsOnce()
 
     // Still missing: streaming more data does not repeat the warning.
     curve->setData(QList<QPointF>{{0.0, 10.0}, {50.0, 90.0}});
+    curve->appendData(100.0, 40.0);
     window.grabWindow();
     QCOMPARE(warnings.take(), QStringList{});
 

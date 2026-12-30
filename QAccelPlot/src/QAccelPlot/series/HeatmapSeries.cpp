@@ -761,6 +761,9 @@ void HeatmapSeries::emitGridChanges(const GridState& previous)
     if (current.count != previous.count) {
         emit countChanged();
     }
+    if (previous.count == 0) {
+        polish();
+    }
 }
 
 void HeatmapSeries::setBound(const EdgeRole& edge, const qreal value)

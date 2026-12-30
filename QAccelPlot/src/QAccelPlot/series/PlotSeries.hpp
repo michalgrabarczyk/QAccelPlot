@@ -474,6 +474,9 @@ protected:
     /// \brief Follows the window, whose frames refresh the effects.
     void itemChange(ItemChange change, const ItemChangeData& value) override;
     /// \brief Warns when the series has data but no axis to draw it against.
+    ///
+    /// Call \c polish() only when the series may have started to lack an axis, such as when its first data
+    /// arrives, so that a series that streams data without an axis does not repeat the warning.
     void updatePolish() override;
 
     /// \brief Returns whether the series draws \a effect. The default draws none.
@@ -488,18 +491,16 @@ protected:
 
 private:
     friend class Axis;
-    friend class PlotView;
     friend class SeriesInspection;
 
-    // Sets the axes that are in effect while xAxis and yAxis are unset; null for none.
-    void setDefaultAxes(Axis* xAxis, Axis* yAxis);
+    // Makes the axes of the parent plot the defaults, now and whenever the plot replaces them.
+    void followPlotAxes();
+    // Reads the default axes from the parent plot; none without one.
+    void updateDefaultAxes();
     // Binds the axes in effect. The defaults apply once the component is complete.
     void updateAxes();
     // Binds \a axis, or none when null, in place of the axis bound for \a dimension.
     void bindAxis(Qt::Orientation dimension, Axis* axis);
-    // Schedules the warning about a missing axis for the next frame, by when the application may have assigned one.
-    // With both axes bound, a later missing one warns again.
-    void scheduleMissingAxisWarning();
     void handleAxisScaleChanged();
     void handleAxisRangeChanged();
     // Returns whether the scale of a dimension changed.
@@ -523,8 +524,6 @@ private:
     bool hovered_{false};
     bool animating_{false};
     bool hoverDelivered_{false};
-    // Whether the warning about a missing axis was logged since the series last had both.
-    bool missingAxisWarned_{false};
     quint64 dataRevision_{0};
     mutable SeriesInspection* inspection_{nullptr};
     Internal::SeriesEffectList* effects_;
