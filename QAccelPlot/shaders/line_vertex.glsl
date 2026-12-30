@@ -49,11 +49,10 @@ layout(binding = 1) uniform sampler2D dataSampler;
 
 void main() {
     LineVertexInput vertexInput = lineVertexInput();
-    v_color = ubuf.color;
-    v_color.a *= itemOpacity(float(vertexInput.index));
-    v_arcLength = vertexInput.arcLength;
-
     LineVertexResult vertex = computeLineVertex(vertexInput.index, vertexInput.corner, vertexInput.outgoing, vertexInput.side);
+    v_color = ubuf.color;
+    v_color.a *= segmentOpacity(vertexInput.index, vertex.neighborIndex, vertex.neighborShare);
+    v_arcLength = vertexInput.arcLength + vertex.arcShift;
     v_edgeDistance = vertexInput.side * lineRibbonHalfExtent() * vertex.extentScale;
     v_validWeight = vertex.validWeight;
     gl_Position = vertex.position;
