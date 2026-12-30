@@ -279,6 +279,10 @@ qreal LineCurve::antialiasingFeather() const
 
 void LineCurve::setAntialiasingFeather(const qreal feather)
 {
+    // std::clamp() passes NaN through.
+    if (std::isnan(feather)) {
+        return;
+    }
     const auto clamped = Internal::clampAntialiasingFeather(feather);
     if (nearlyEqual(antialiasingFeather_, clamped)) {
         return;

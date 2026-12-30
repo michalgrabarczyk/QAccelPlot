@@ -58,6 +58,7 @@ private slots:
     void lineAndMarkerCurveContainsLineAndMarkers();
     void hoverRadiusCountsFromDrawnLine();
     void hoverRadiusCountsFromDrawnMarkers();
+    void antialiasingFeatherIgnoresNaN();
     void replacedDataPointMovesTheHitTest();
     void hitTestFollowsDataUpdates_data();
     void hitTestFollowsDataUpdates();
@@ -589,6 +590,23 @@ void LineCurveDataTest::hoverRadiusCountsFromDrawnLine()
     QCOMPARE(curve.hoverRadius(), 0.0);
     QVERIFY(item.contains({50, 50}));
     QVERIFY(!item.contains({50, 49}));
+}
+
+void LineCurveDataTest::antialiasingFeatherIgnoresNaN()
+{
+    auto curve = LineCurve{};
+    curve.setAntialiasingFeather(2.0);
+    auto spy = QSignalSpy{&curve, &LineCurve::antialiasingFeatherChanged};
+
+    // The feather is clamped to [0, 10], so NaN cannot be stored.
+    curve.setAntialiasingFeather(std::numeric_limits<qreal>::quiet_NaN());
+    QCOMPARE(curve.antialiasingFeather(), 2.0);
+    QCOMPARE(spy.count(), 0);
+
+    curve.setAntialiasingFeather(std::numeric_limits<qreal>::infinity());
+    QCOMPARE(curve.antialiasingFeather(), 10.0);
+    curve.setAntialiasingFeather(-std::numeric_limits<qreal>::infinity());
+    QCOMPARE(curve.antialiasingFeather(), 0.0);
 }
 
 void LineCurveDataTest::hoverRadiusCountsFromDrawnMarkers()

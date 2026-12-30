@@ -60,6 +60,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   once that one needs less.
 - `LineCurve` lines and `BandSeries` edges keep their width, colors, and glow
   when zoomed in on a segment millions of pixels long.
+- `LineCurve.antialiasingFeather` ignores NaN instead of storing it.
 
 ## [0.7.0] — 2026-12-23
 

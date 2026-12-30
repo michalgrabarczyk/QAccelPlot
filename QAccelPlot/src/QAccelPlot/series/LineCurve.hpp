@@ -151,7 +151,7 @@ public:
 
     /// \brief Returns the antialiasing feather width in pixels.
     qreal antialiasingFeather() const;
-    /// \brief Sets the antialiasing feather width to \a feather pixels, clamped to [0, 10].
+    /// \brief Sets the antialiasing feather width to \a feather pixels, clamped to [0, 10]; NaN is ignored.
     void setAntialiasingFeather(qreal feather);
 
     /// \brief Returns the grouped gap-rendering settings. The object is owned by the curve.
