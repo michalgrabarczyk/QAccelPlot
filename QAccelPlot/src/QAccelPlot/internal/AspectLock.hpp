@@ -60,6 +60,23 @@ struct ViewportRequest {
     qreal pivot{kCenterPivot};
 };
 
+/// \brief What a call that sets viewport ranges does to the requests the locked axes remember.
+///
+/// Except during a gesture, the view of a locked group is computed from the requests, so it does not depend on the
+/// plot area's earlier shapes.
+enum class ViewportChange {
+    Request, ///< Replaces the requests of the axes given; the other axes keep theirs.
+    Gesture, ///< Moves or zooms the visible ranges, and every request with them.
+    Refresh, ///< Computes the view again from the requests, which every axis keeps.
+};
+
+/// \brief Returns \a request moved and scaled as its axis' viewport range changes from \a before to \a after.
+///
+/// Its pivot is chosen so that widening the result to the span of \a after gives \a after. A part of \a request
+/// that \a before does not show, because the limits didn't allow it, is dropped. Returns \a request when \a after
+/// differs from \a before by no more than rounding.
+[[nodiscard]] ViewportRequest movedRequest(const ViewportRequest& request, const Range& before, const Range& after);
+
 /// \brief A viewport range of a locked axis with the pixel length it is drawn on.
 struct LockedRange {
     Range range;            ///< \brief Viewport range; may be reversed.

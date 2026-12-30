@@ -31,8 +31,10 @@ class PlotInspector;
 namespace Internal {
 class PointerTracker;
 class RectangleZoomOverlay;
+struct AspectLockGroup;
 struct ViewportRequest;
 enum class AspectLinkStatus;
+enum class ViewportChange;
 } // namespace Internal
 
 /// \brief The main plot canvas QML item — hosts axes, curves, and a grid.
@@ -269,11 +271,20 @@ private:
     void layoutAxes();
     // Checks every aspect lock again, warns once about each newly rejected link, and applies contain.
     void refreshAspectLocks();
+    // Returns whether aspect locks apply: contain needs the pixel lengths of the plot area, which a hidden plot lays
+    // out without its axes.
+    bool canContain() const;
     // Sets each requested viewport range, fitted by the contain policy of its locked group inside the limits of the
     // group's axes or kept inside the limits of an unlocked axis, and every other range contain changes; each axis
-    // gets at most one setViewportRange().
+    // changes its viewport range at most once. change says what the locked axes remember as their requests; with
+    // Refresh, their remembered requests replace those in requests while contain applies.
     // Gestures, rectangle zoom, and rescaling pass all their ranges in one call, so that contain sees them together.
-    void setViewportRanges(const QList<Internal::ViewportRequest>& requests);
+    void setViewportRanges(const QList<Internal::ViewportRequest>& requests, Internal::ViewportChange change);
+    // Returns the requests that the axes in entries remember after a change to the ranges in entries, made for asRequested.
+    static QList<Internal::ViewportRequest> rememberedRequests(
+        const QList<Internal::ViewportRequest>& entries, const QList<Internal::ViewportRequest>& asRequested, Internal::ViewportChange change);
+    // Fits the ranges in entries, which hold every axis of groups, by the contain policy.
+    void containGroups(QList<Internal::ViewportRequest>& entries, const QList<Internal::AspectLockGroup>& groups) const;
     // Fits axes to their data in one setViewportRanges() call; an axis without data keeps its viewport.
     void rescaleAxes(const QList<Axis*>& axes);
     // Resumes scrolling on the axes with autoScroll and fits the others to their data, in one setViewportRanges() call.

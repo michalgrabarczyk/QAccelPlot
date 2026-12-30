@@ -3,11 +3,13 @@
 // SPDX-License-Identifier: MIT
 //
 #include "QAccelPlot/internal/AspectLock.hpp"
+#include "QAccelPlot/MathUtils.hpp"
 #include "QAccelPlot/PlotView.hpp"
 #include "QAccelPlot/axis/Axis.hpp"
 
 #include <algorithm>
 #include <cmath>
+#include <limits>
 
 namespace QAccelPlot::Internal {
 
@@ -15,6 +17,8 @@ namespace {
 
 // Relative slack below which a range is not widened, so that rounding never changes a range that already fits.
 constexpr auto kWidenTolerance = 1e-12;
+// Rounding that a gesture leaves in a range, relative to its larger bound.
+constexpr auto kGestureRounding = 1e-14;
 
 /// \brief Returns \a range resized to cover \a length data units around \a pivot, keeping its direction.
 Range resized(const Range& range, const qreal length, const qreal pivot)
@@ -38,6 +42,13 @@ bool isUsable(const LockedRange& locked)
 {
     return std::isfinite(locked.range.min) && std::isfinite(locked.range.max) && std::isfinite(locked.length) && locked.length > 0.0
         && std::isfinite(locked.ratio) && locked.ratio > 0.0;
+}
+
+/// \brief Returns whether \a first and \a second differ by no more than the rounding of a gesture.
+bool isSameUpToRounding(const Range& first, const Range& second)
+{
+    const auto tolerance = kGestureRounding * std::max(std::abs(first.min), std::abs(first.max));
+    return std::abs(first.min - second.min) <= tolerance && std::abs(first.max - second.max) <= tolerance;
 }
 
 /// \brief Returns whether \a axis is locked to the perpendicular \a target, a link not rejected for its orientation.
@@ -118,6 +129,29 @@ AspectLockGroup aspectLockGroupOf(const QList<Axis*>& attached, Axis* axis)
     const auto groups = aspectLockGroups(attached);
     const auto found = std::find_if(groups.cbegin(), groups.cend(), [axis](const AspectLockGroup& group) { return group.axes().contains(axis); });
     return found != groups.cend() ? *found : AspectLockGroup{axis, {}};
+}
+
+ViewportRequest movedRequest(const ViewportRequest& request, const Range& before, const Range& after)
+{
+    if (isSameUpToRounding(before, after)) {
+        return request;
+    }
+    const auto span = before.max - before.min;
+    if (!std::isfinite(span) || nearlyEqual(before.min, before.max)) {
+        return {request.axis, after};
+    }
+    constexpr auto kNoMinSpan = std::numeric_limits<double>::quiet_NaN();
+    constexpr auto kLogScale = false;
+    const auto shown = EffectiveLimits{std::min(before.min, before.max), std::max(before.min, before.max), kNoMinSpan, kLogScale}.shiftedInside(request.range);
+    if (isSameUpToRounding(before, shown)) {
+        return {request.axis, after};
+    }
+    const auto minPosition = (shown.min - before.min) / span;
+    const auto maxPosition = (shown.max - before.min) / span;
+    const auto newSpan = after.max - after.min;
+    // The widening leaves minPosition below the request and 1 - maxPosition above it.
+    const auto widening = minPosition + (1.0 - maxPosition);
+    return {request.axis, {after.min + minPosition * newSpan, after.max - (1.0 - maxPosition) * newSpan}, minPosition / widening};
 }
 
 Range containLockedRanges(const LockedRange& anchor, QList<LockedRange>& members)
