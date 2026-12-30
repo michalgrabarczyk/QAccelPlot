@@ -568,6 +568,10 @@ bool QAccelPlot::Axis::logScale;
 
 
 
+A viewport bound at or below 0 is replaced by the smallest positive data value, with the room that `rescaleToData()` leaves, or by a thousandth of the other bound when there is no such value below it. When both bounds are at or below 0, the viewport range is fitted to the data, or set to 0.001 to 1 without positive data. The direction is kept, and so is the range when the scale is linear again. The bound is replaced once control returns to the event loop, or at once when `logScale` is turned on for an axis with data. 
+
+
+        
 
 <hr>
 
@@ -628,7 +632,7 @@ qreal QAccelPlot::Axis::viewportMax;
 
 
 
-Kept inside `limits` as `viewportMin` is. 
+Kept inside `limits` and above 0 on a log scale as `viewportMin` is. 
 
 
         
@@ -647,7 +651,7 @@ qreal QAccelPlot::Axis::viewportMin;
 
 
 
-Kept inside `limits` once control returns to the event loop. 
+Kept inside `limits`, and above 0 on a log scale (see `logScale`), once control returns to the event loop. 
 
 
         
@@ -1784,7 +1788,7 @@ Q_INVOKABLE void QAccelPlot::Axis::setViewportRange (
 
 
 
-Unlike `setViewportMin()` followed by `setViewportMax()`, handlers never see one bound updated without the other. The range is kept inside `limits` once control returns to the event loop. 
+Unlike `setViewportMin()` followed by `setViewportMax()`, handlers never see one bound updated without the other. The range is kept inside `limits`, and positive on a log scale, once control returns to the event loop. 
 
 
         

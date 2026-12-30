@@ -243,7 +243,12 @@ private:
     void scrollToNewest();
     // Returns the position of the newest value along the viewport range while scrolling.
     qreal newestPivot() const;
-    // Returns the request that keeps the viewport range; while scrolling, its pivot is the newest value.
+    // Returns whether a viewport bound at or below 0 leaves the log scale without a mapping.
+    bool needsPositiveViewport() const;
+    // Returns the viewport range with bounds at or below 0 replaced, as described for logScale.
+    Range positiveViewportRange();
+    // Returns the request that keeps the viewport range, made positive on a log scale; while scrolling, its pivot is
+    // the newest value.
     Internal::ViewportRequest currentViewportRequest();
     // Returns the request last made for the viewport range, which an aspect lock or the limits may show differently.
     Internal::ViewportRequest lastViewportRequest();

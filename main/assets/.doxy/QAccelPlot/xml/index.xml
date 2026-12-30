@@ -200,6 +200,8 @@
     <member refid="classQAccelPlot_1_1Axis_1a6c3fc2ac6438ef6406793a145da202f0" kind="function"><name>scrollRequest</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a2bf033008f79792d69546c0e1c1529a1" kind="function"><name>scrollToNewest</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a6821ad52a8315bbac4391a1f2024c7ad" kind="function"><name>newestPivot</name></member>
+    <member refid="classQAccelPlot_1_1Axis_1ab2fc80cd15d081af91362f37e63b232d" kind="function"><name>needsPositiveViewport</name></member>
+    <member refid="classQAccelPlot_1_1Axis_1a9121ad77c512a2177152756d0d171585" kind="function"><name>positiveViewportRange</name></member>
     <member refid="classQAccelPlot_1_1Axis_1aaf62f9f120c1c4d344f5a8940326d7b0" kind="function"><name>currentViewportRequest</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a1f10cd7333656224a6d8b0e98dcf126b" kind="function"><name>lastViewportRequest</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a1596654af2f164488fa540d28e3d3d06" kind="function"><name>showViewportRange</name></member>
@@ -5088,8 +5090,6 @@
     <member refid="TransitionFrame_8hpp_1a29d17c52eba629733430a9095c1e75dca2d03c2d5a7ec65ef4619e0582c272ec2" kind="enumvalue"><name>Draw</name></member>
     <member refid="TransitionFrame_8hpp_1a29d17c52eba629733430a9095c1e75dca8c9660e13feab2278a3b528bb4dd8f24" kind="enumvalue"><name>Grow</name></member>
     <member refid="AxisLabelLayout_8hpp_1aacbe9304d6f63dc7eb2f0f926cdfaf53" kind="variable"><name>kVerticalLabelRotation</name></member>
-    <member refid="DataFitRange_8hpp_1a7ac3e41481fe1e550b88ac1ab1e32664" kind="variable"><name>kLogScaleMinPositiveValue</name></member>
-    <member refid="DataFitRange_8hpp_1a718342e1f2369642b15842b2dabdcc2f" kind="variable"><name>kLogScaleRangeFactor</name></member>
     <member refid="EffectiveLimits_8hpp_1ae04b6b66411ee17ddafab2a20644992f" kind="variable"><name>kCenterPivot</name></member>
     <member refid="GestureDistances_8hpp_1a6e9907f8aa1e1594b41e22ea940fa36a" kind="variable"><name>kRectangleZoomMinimumSize</name></member>
     <member refid="GestureDistances_8hpp_1a3a9e445dc5b0a93807b32a81567ccf62" kind="variable"><name>kCellClickDistance</name></member>

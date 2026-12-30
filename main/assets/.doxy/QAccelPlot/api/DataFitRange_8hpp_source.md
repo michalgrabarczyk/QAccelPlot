@@ -18,9 +18,6 @@
 
 namespace QAccelPlot::Internal {
 
-inline constexpr auto kLogScaleMinPositiveValue = 1e-10;
-inline constexpr auto kLogScaleRangeFactor = 10.0;
-
 struct FitRoom {
     bool below{false}; 
     bool above{false}; 

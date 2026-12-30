@@ -1120,6 +1120,7 @@
 
 ## n
 
+* **needsPositiveViewport** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **newestPivot** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **name** ([**QAccelPlot::Category**](classQAccelPlot_1_1Category.md), [**QAccelPlot::Internal::CategoryTable::Entry**](structQAccelPlot_1_1Internal_1_1CategoryTable_1_1Entry.md), [**QAccelPlot::Internal::CategoryTable**](classQAccelPlot_1_1Internal_1_1CategoryTable.md), [**QAccelPlot::LegendEntry**](structQAccelPlot_1_1LegendEntry.md), [**QAccelPlot::PlotSeries**](classQAccelPlot_1_1PlotSeries.md))
 * **name\_** ([**QAccelPlot::Category**](classQAccelPlot_1_1Category.md), [**QAccelPlot::PlotSeries**](classQAccelPlot_1_1PlotSeries.md))
@@ -1210,6 +1211,7 @@
 * **paintLabel** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **pauseAutoScroll** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **pixelToCoord** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
+* **positiveViewportRange** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **paused** ([**QAccelPlot::AxisAutoScroll**](classQAccelPlot_1_1AxisAutoScroll.md))
 * **paused\_** ([**QAccelPlot::AxisAutoScroll**](classQAccelPlot_1_1AxisAutoScroll.md))
 * **painter** ([**QAccelPlot::AxisTickPainter::PaintContext**](structQAccelPlot_1_1AxisTickPainter_1_1PaintContext.md))

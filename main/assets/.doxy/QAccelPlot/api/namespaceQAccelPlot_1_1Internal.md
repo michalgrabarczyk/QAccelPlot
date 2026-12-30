@@ -139,8 +139,6 @@
 |  int | [**kFadeCurveSamples**](#variable-kfadecurvesamples)   = `32`<br>_Number of opacity samples over the timeline of an item._  |
 |  int | [**kFadeGroupCount**](#variable-kfadegroupcount)   = `2`<br>_Most transition groups that fade at once: the kept items, and the added or removed ones._  |
 |  int | [**kFadeStartSamples**](#variable-kfadestartsamples)   = `16`<br>_Number of samples of the start times of the items along an eased reveal front._  |
-|  auto | [**kLogScaleMinPositiveValue**](#variable-klogscaleminpositivevalue)   = `1e-10`<br>_Smallest positive value a log-scale viewport range starts at when its own bound is not positive._  |
-|  auto | [**kLogScaleRangeFactor**](#variable-klogscalerangefactor)   = `10.0`<br>_Factor that turns one positive value into a log-scale range, such as a maximum above a clamped minimum._  |
 |  int | [**kMaxDataTextureWidth**](#variable-kmaxdatatexturewidth)   = `{8192}`<br>_Largest number of floats stored per data texture row, one float per RGBA8 texel._  |
 |  auto | [**kRectangleZoomMinimumSize**](#variable-krectanglezoomminimumsize)   = `qreal{6.0}`<br>_Default_ `PlotRectangleZoom::minimumSize` _, in logical pixels._ |
 |  int | [**kTrailEasingSamples**](#variable-ktraileasingsamples)   = `16`<br>_Number of samples of the_ `FadeTrail` _easing curve._ |
@@ -492,36 +490,6 @@ int QAccelPlot::Internal::kFadeGroupCount;
 _Number of samples of the start times of the items along an eased reveal front._ 
 ```C++
 int QAccelPlot::Internal::kFadeStartSamples;
-```
-
-
-
-
-<hr>
-
-
-
-
-### variable kLogScaleMinPositiveValue {#variable-klogscaleminpositivevalue}
-
-_Smallest positive value a log-scale viewport range starts at when its own bound is not positive._ 
-```C++
-auto QAccelPlot::Internal::kLogScaleMinPositiveValue;
-```
-
-
-
-
-<hr>
-
-
-
-
-### variable kLogScaleRangeFactor {#variable-klogscalerangefactor}
-
-_Factor that turns one positive value into a log-scale range, such as a maximum above a clamped minimum._ 
-```C++
-auto QAccelPlot::Internal::kLogScaleRangeFactor;
 ```
 
 

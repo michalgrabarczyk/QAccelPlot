@@ -694,6 +694,7 @@
 
 ## n
 
+* **needsPositiveViewport** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **newestPivot** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **name** ([**QAccelPlot::Category**](classQAccelPlot_1_1Category.md), [**QAccelPlot::Internal::CategoryTable**](classQAccelPlot_1_1Internal_1_1CategoryTable.md), [**QAccelPlot::PlotSeries**](classQAccelPlot_1_1PlotSeries.md))
 * **neutralStops** ([**QAccelPlot::GradientTexture**](classQAccelPlot_1_1GradientTexture.md))
@@ -760,6 +761,7 @@
 * **paintLabel** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **pauseAutoScroll** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **pixelToCoord** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
+* **positiveViewportRange** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **paused** ([**QAccelPlot::AxisAutoScroll**](classQAccelPlot_1_1AxisAutoScroll.md))
 * **paintSubtick** ([**QAccelPlot::AxisTickPainter**](classQAccelPlot_1_1AxisTickPainter.md))
 * **paintTick** ([**QAccelPlot::AxisTickPainter**](classQAccelPlot_1_1AxisTickPainter.md))

@@ -301,38 +301,6 @@
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/axis/internal/AxisLabelLayout.hpp" line="15" column="23" bodyfile="QAccelPlot/src/QAccelPlot/axis/internal/AxisLabelLayout.hpp" bodystart="15" bodyend="15"/>
       </memberdef>
-      <memberdef kind="variable" id="DataFitRange_8hpp_1a7ac3e41481fe1e550b88ac1ab1e32664" prot="public" static="no" constexpr="yes" mutable="no">
-        <type>auto</type>
-        <definition>auto QAccelPlot::Internal::kLogScaleMinPositiveValue</definition>
-        <argsstring></argsstring>
-        <name>kLogScaleMinPositiveValue</name>
-        <qualifiedname>QAccelPlot::Internal::kLogScaleMinPositiveValue</qualifiedname>
-        <initializer>= 1e-10</initializer>
-        <briefdescription>
-<para>Smallest positive value a log-scale viewport range starts at when its own bound is not positive. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/internal/DataFitRange.hpp" line="12" column="23" bodyfile="QAccelPlot/src/QAccelPlot/internal/DataFitRange.hpp" bodystart="12" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="DataFitRange_8hpp_1a718342e1f2369642b15842b2dabdcc2f" prot="public" static="no" constexpr="yes" mutable="no">
-        <type>auto</type>
-        <definition>auto QAccelPlot::Internal::kLogScaleRangeFactor</definition>
-        <argsstring></argsstring>
-        <name>kLogScaleRangeFactor</name>
-        <qualifiedname>QAccelPlot::Internal::kLogScaleRangeFactor</qualifiedname>
-        <initializer>= 10.0</initializer>
-        <briefdescription>
-<para>Factor that turns one positive value into a log-scale range, such as a maximum above a clamped minimum. </para>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/internal/DataFitRange.hpp" line="14" column="23" bodyfile="QAccelPlot/src/QAccelPlot/internal/DataFitRange.hpp" bodystart="14" bodyend="-1"/>
-      </memberdef>
       <memberdef kind="variable" id="EffectiveLimits_8hpp_1ae04b6b66411ee17ddafab2a20644992f" prot="public" static="no" constexpr="yes" mutable="no">
         <type>auto</type>
         <definition>auto QAccelPlot::Internal::kCenterPivot</definition>
@@ -1466,7 +1434,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/internal/DataFitRange.hpp" line="27" column="8" declfile="QAccelPlot/src/QAccelPlot/internal/DataFitRange.hpp" declline="27" declcolumn="8"/>
+        <location file="QAccelPlot/src/QAccelPlot/internal/DataFitRange.hpp" line="22" column="8" declfile="QAccelPlot/src/QAccelPlot/internal/DataFitRange.hpp" declline="22" declcolumn="8"/>
       </memberdef>
       <memberdef kind="function" id="EffectiveLimits_8hpp_1a818113e6061fc4813d7442ffc4cbfc59" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>

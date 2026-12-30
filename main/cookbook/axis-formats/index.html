@@ -1767,10 +1767,12 @@ still ticks only at whole numbers, so each category is labeled once.</p>
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="k">logScale:</span> <span class="kc">true</span>
 <a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="p">}</span>
 </code></pre></div>
-<p>Logarithmic ranges must stay positive. The default
-<code>NumericTickLabelFormatter</code> labels each decade tick as a power of ten, such as
-<code>10⁻³</code> and <code>10²</code>. Zoomed in so that no decade is visible, as in 20–80, the
-axis labels linear round values instead: <code>20</code>, <code>40</code>, <code>60</code>, <code>80</code>.</p>
+<p>A logarithmic range is positive. A viewport bound at or below 0 moves to where
+<a href="../../api/classQAccelPlot_1_1Axis/#function-rescaletodata"><code>rescaleToData()</code></a> would put it: 0–1000 becomes 5–1000 for
+data from 5 to 1000. Without data, the range spans three decades: 1–1000.</p>
+<p>The default <code>NumericTickLabelFormatter</code> labels each decade tick as a power of
+ten, such as <code>10⁻³</code> and <code>10²</code>. Zoomed in so that no decade is visible, as in
+20–80, the axis labels linear round values instead: <code>20</code>, <code>40</code>, <code>60</code>, <code>80</code>.</p>
 <h2 id="units-and-si-prefixes">Units and SI prefixes<a class="headerlink" href="#units-and-si-prefixes" title="Permanent link">&para;</a></h2>
 <p><a href="../../api/classQAccelPlot_1_1UnitTickLabelFormatter/"><code>QAccelPlot.UnitTickLabelFormatter</code></a> writes values in a unit
 with an SI unit prefix that follows the visible range. The data stays in the
