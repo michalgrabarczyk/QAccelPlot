@@ -57,10 +57,12 @@ QMouseEvent mouseEvent(const QEvent::Type type, const QPointF& pos, const Qt::Mo
     return QMouseEvent{type, pos, pos, pos, button, buttons, Qt::NoModifier};
 }
 
-void wheel(TestablePlot& plot, const QPointF& pos, const int deltaY)
+// Sends a wheel event and returns whether the plot accepted it.
+bool wheel(TestablePlot& plot, const QPointF& pos, const int deltaY)
 {
     auto event = QWheelEvent{pos, pos, QPoint{}, QPoint{0, deltaY}, Qt::NoButton, Qt::NoModifier, Qt::NoScrollPhase, false};
     plot.wheelEvent(&event);
+    return event.isAccepted();
 }
 
 void drag(TestablePlot& plot, const QPointF& from, const QPointF& to)
@@ -174,7 +176,10 @@ private slots:
     void axisInteractions_acceptFlagExpressionsFromQml();
     void axisDragWithoutPan_keepsViewport();
     void axisDrag_clearingPanStopsAtNextMove();
-    void wheelOverAxisWithoutZoom_isConsumedAndKeepsEveryViewport();
+    void wheelOverAxisWithoutZoom_isIgnoredAndKeepsEveryViewport_data();
+    void wheelOverAxisWithoutZoom_isIgnoredAndKeepsEveryViewport();
+    void wheelOverFixedPlot_scrollsTheFlickableAroundIt_data();
+    void wheelOverFixedPlot_scrollsTheFlickableAroundIt();
     void wheelOverAxisWithoutPan_stillZoomsAroundCursor();
     void axisDoubleClickWithoutRescale_emitsSignalAndKeepsEveryViewport();
     void plotDrag_pansOnlyAxesWithPan();
@@ -286,7 +291,7 @@ void TestPlotInteraction::wheelOverAxis_zoomsOnlyThatAxis()
 
     const auto overYAxis = QPointF{yAxis->x() + yAxis->width() / 4.0, yAxis->y() + yAxis->height() / 2.0};
     QVERIFY(!plot.plotRect().contains(overYAxis));
-    wheel(plot, overYAxis, kWheelStep);
+    QVERIFY(wheel(plot, overYAxis, kWheelStep));
 
     QCOMPARE(xAxis->viewportMin(), 0.0);
     QCOMPARE(xAxis->viewportMax(), 100.0);
@@ -959,8 +964,20 @@ void TestPlotInteraction::axisDrag_clearingPanStopsAtNextMove()
     QCOMPARE(axis.viewportMax(), pannedMax);
 }
 
-void TestPlotInteraction::wheelOverAxisWithoutZoom_isConsumedAndKeepsEveryViewport()
+void TestPlotInteraction::wheelOverAxisWithoutZoom_isIgnoredAndKeepsEveryViewport_data()
 {
+    QTest::addColumn<QAccelPlot::Interactions>("interactions");
+
+    QTest::newRow("none") << QAccelPlot::Interactions{QAccelPlot::Interaction::None};
+    QTest::newRow("pan") << QAccelPlot::Interactions{QAccelPlot::Interaction::Pan};
+    QTest::newRow("rescale") << QAccelPlot::Interactions{QAccelPlot::Interaction::Rescale};
+    QTest::newRow("pan and rescale") << (QAccelPlot::Interaction::Pan | QAccelPlot::Interaction::Rescale);
+}
+
+void TestPlotInteraction::wheelOverAxisWithoutZoom_isIgnoredAndKeepsEveryViewport()
+{
+    QFETCH(const QAccelPlot::Interactions, interactions);
+
     auto plot = TestablePlot{};
     plot.setSize({300.0, 200.0});
     auto* xAxis = new QAccelPlot::Axis{&plot};
@@ -969,19 +986,76 @@ void TestPlotInteraction::wheelOverAxisWithoutZoom_isConsumedAndKeepsEveryViewpo
     plot.setYAxis(yAxis);
     setViewport(xAxis, 0.0, 100.0);
     setViewport(yAxis, 0.0, 10.0);
-    yAxis->setInteractions(QAccelPlot::Interaction::Pan | QAccelPlot::Interaction::Rescale);
+    yAxis->setInteractions(interactions);
 
+    // An axis reaches into the plot area by its inward ticks, where the wheel doesn't zoom the other axes either.
     const auto overYAxis = QPointF{yAxis->x() + yAxis->width() / 4.0, yAxis->y() + yAxis->height() / 2.0};
+    const auto overInwardTicks = QPointF{yAxis->x() + yAxis->width() - 1.0, yAxis->y() + yAxis->height() / 2.0};
     QVERIFY(!plot.plotRect().contains(overYAxis));
-    auto event = QWheelEvent{overYAxis, overYAxis, QPoint{}, QPoint{0, kWheelStep}, Qt::NoButton, Qt::NoModifier, Qt::NoScrollPhase, false};
-    event.ignore();
-    plot.wheelEvent(&event);
+    QVERIFY(plot.plotRect().contains(overInwardTicks));
 
-    QVERIFY(event.isAccepted());
+    QVERIFY(!wheel(plot, overYAxis, kWheelStep));
+    QVERIFY(!wheel(plot, overInwardTicks, kWheelStep));
+
     QCOMPARE(xAxis->viewportMin(), 0.0);
     QCOMPARE(xAxis->viewportMax(), 100.0);
     QCOMPARE(yAxis->viewportMin(), 0.0);
     QCOMPARE(yAxis->viewportMax(), 10.0);
+}
+
+void TestPlotInteraction::wheelOverFixedPlot_scrollsTheFlickableAroundIt_data()
+{
+    QTest::addColumn<QString>("target");
+
+    QTest::newRow("plot area") << QStringLiteral("plotArea");
+    QTest::newRow("x axis") << QStringLiteral("xAxis");
+    QTest::newRow("y axis") << QStringLiteral("yAxis");
+}
+
+void TestPlotInteraction::wheelOverFixedPlot_scrollsTheFlickableAroundIt()
+{
+    QFETCH(const QString, target);
+
+    auto engine = QQmlEngine{};
+    auto component = QQmlComponent{&engine};
+    component.setData(R"(
+        import QtQuick
+        import QAccelPlot as QAccelPlot
+        Flickable {
+            width: 300
+            height: 200
+            contentHeight: 1000
+            QAccelPlot.PlotView {
+                objectName: "plot"
+                width: 300
+                height: 200
+                xAxis: QAccelPlot.Axis { interactions: QAccelPlot.Interaction.None }
+                yAxis: QAccelPlot.Axis { interactions: QAccelPlot.Interaction.None }
+            }
+        }
+    )",
+        QUrl{});
+    auto window = QQuickWindow{};
+    window.resize(300, 200);
+    const auto root = std::unique_ptr<QObject>{component.create()};
+    QVERIFY2(root, qPrintable(component.errorString()));
+    auto* flickable = qobject_cast<QQuickItem*>(root.get());
+    QVERIFY(flickable);
+    flickable->setParentItem(window.contentItem());
+    const auto* plot = root->findChild<QAccelPlot::PlotView*>(QStringLiteral("plot"));
+    QVERIFY(plot);
+
+    const auto centerOf = [](const QAccelPlot::Axis* axis) { return axis->position() + QPointF{axis->width() / 2.0, axis->height() / 2.0}; };
+    const auto pos
+        = target == QStringLiteral("plotArea") ? plot->plotRect().center() : centerOf(target == QStringLiteral("xAxis") ? plot->xAxis() : plot->yAxis());
+    // A Flickable drops the first wheel event, which has no elapsed time to derive a speed from.
+    for (auto step = 1; step <= 3; ++step) {
+        auto event = QWheelEvent{pos, pos, QPoint{}, QPoint{0, -kWheelStep}, Qt::NoButton, Qt::NoModifier, Qt::NoScrollPhase, false};
+        event.setTimestamp(static_cast<quint64>(step) * 20);
+        QCoreApplication::sendEvent(&window, &event);
+    }
+
+    QTRY_VERIFY(flickable->property("contentY").toReal() > 0.0);
 }
 
 void TestPlotInteraction::wheelOverAxisWithoutPan_stillZoomsAroundCursor()
@@ -1146,7 +1220,7 @@ void TestPlotInteraction::plotWheel_zoomsOnlyAxesWithZoom()
     xAxis->setInteractions(QAccelPlot::Interaction::Pan | QAccelPlot::Interaction::Rescale);
 
     // Zooming in by 0.9 around the plot center keeps the center value centered.
-    wheel(plot, plot.plotRect().center(), kWheelStep);
+    QVERIFY(wheel(plot, plot.plotRect().center(), kWheelStep));
 
     QCOMPARE(xAxis->viewportMin(), 0.0);
     QCOMPARE(xAxis->viewportMax(), 100.0);

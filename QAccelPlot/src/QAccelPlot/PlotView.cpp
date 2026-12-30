@@ -531,29 +531,16 @@ void PlotView::wheelEvent(QWheelEvent* event)
     const auto pos = event->position();
     const auto wheelSteps = event->angleDelta().y() / 120.0;
 
-    // First try zooming any axis under the cursor, prioritizing primary axes over extra axes
-    for (const auto axis : {xAxis_, x2Axis_, yAxis_, y2Axis_}) {
-        if (tryZoomAxisAtPosition(axis, pos, wheelSteps)) {
-            event->accept();
-            return;
-        }
+    // Only the axis under the cursor zooms, primary axes before extra axes. When it doesn't allow Zoom, the wheel does
+    // not fall through to the plot-area zoom.
+    auto zoomed = false;
+    if (auto* axis = axisAtPosition(pos)) {
+        zoomed = zoomAxisAtPosition(axis, pos, wheelSteps);
+    } else if (!plotRect_.isEmpty() && plotRect_.contains(pos)) {
+        zoomed = zoomPlotAreaAtPosition(pos, wheelSteps);
     }
-
-    for (const auto axis : extraAxes_) {
-        if (tryZoomAxisAtPosition(axis, pos, wheelSteps)) {
-            event->accept();
-            return;
-        }
-    }
-
-    // Zoom all axes if cursor is inside the plot area
-    if (!plotRect_.isEmpty() && plotRect_.contains(pos)) {
-        zoomPlotAreaAtPosition(pos, wheelSteps);
-        event->accept();
-        return;
-    }
-
-    QQuickItem::wheelEvent(event);
+    // An ignored wheel event reaches the items below and around the plot, such as a Flickable.
+    event->setAccepted(zoomed);
 }
 
 void PlotView::mousePressEvent(QMouseEvent* event)
@@ -917,21 +904,24 @@ bool PlotView::tryForwardKeyEventToAxis(Axis* axis, const QPointF& mousePos, QKe
     return false;
 }
 
-bool PlotView::tryZoomAxisAtPosition(Axis* axis, const QPointF& pos, const qreal wheelSteps)
+Axis* PlotView::axisAtPosition(const QPointF& pos) const
 {
-    if (!axis || !axis->isVisible()) {
+    for (auto* axis : QList<Axis*>{xAxis_, x2Axis_, yAxis_, y2Axis_} + extraAxes_) {
+        if (axis && axis->isVisible() && QRectF(axis->position(), axis->size()).contains(pos)) {
+            return axis;
+        }
+    }
+    return nullptr;
+}
+
+bool PlotView::zoomAxisAtPosition(Axis* axis, const QPointF& pos, const qreal wheelSteps)
+{
+    // A locked group zooms only when every axis in it allows Zoom.
+    const auto group = Internal::aspectLockGroupOf(attachedAxes(), axis);
+    if (!groupAllowsZoom(group)) {
         return false;
     }
     const auto rect = QRectF(axis->position(), axis->size());
-    if (!rect.contains(pos)) {
-        return false;
-    }
-    // A locked group zooms only when every axis in it allows Zoom. Otherwise the axis keeps its range but still
-    // consumes the wheel, so it does not fall through to the plot-area zoom.
-    const auto group = Internal::aspectLockGroupOf(attachedAxes(), axis);
-    if (!groupAllowsZoom(group)) {
-        return true;
-    }
     const auto cursorPivot = (axis->orientation() == Qt::Horizontal) ? horizontalRatio(pos, rect) : verticalRatio(pos, rect);
     // The rest of the axis' locked group zooms by the same factor around its centers.
     const auto factor = wheelFactor(axis, wheelSteps);
@@ -939,25 +929,31 @@ bool PlotView::tryZoomAxisAtPosition(Axis* axis, const QPointF& pos, const qreal
     for (auto* zoomed : group.axes()) {
         requests.append(zoomed->zoomRequest(factor, zoomed == axis ? cursorPivot : Internal::kCenterPivot));
     }
-    applyWheelZoom(requests, wheelSteps);
-    return true;
+    return applyWheelZoom(requests, wheelSteps);
 }
 
-void PlotView::applyWheelZoom(const QList<Internal::ViewportRequest>& requests, const qreal wheelSteps)
+bool PlotView::applyWheelZoom(const QList<Internal::ViewportRequest>& requests, const qreal wheelSteps)
 {
-    setViewportRanges(requests, Internal::ViewportChange::Gesture);
-    // A sideways wheel event has no steps and keeps the span.
-    if (wheelSteps == 0.0) {
-        return;
-    }
+    auto before = QList<Range>{};
     for (const auto& request : requests) {
-        if (request.axis) {
-            request.axis->keepZoomedSpan(wheelSteps > 0.0);
-        }
+        before.append({request.axis->viewportMin(), request.axis->viewportMax()});
     }
+    setViewportRanges(requests, Internal::ViewportChange::Gesture);
+    auto changed = false;
+    for (auto i = qsizetype{0}; i < requests.size(); ++i) {
+        const auto& axis = requests.at(i).axis;
+        if (!axis) {
+            // Destroyed by a handler of a range change.
+            changed = true;
+            continue;
+        }
+        changed = changed || axis->viewportMin() != before.at(i).min || axis->viewportMax() != before.at(i).max;
+        axis->keepZoomedSpan(wheelSteps > 0.0);
+    }
+    return changed;
 }
 
-void PlotView::zoomPlotAreaAtPosition(const QPointF& pos, const qreal wheelSteps)
+bool PlotView::zoomPlotAreaAtPosition(const QPointF& pos, const qreal wheelSteps)
 {
     const auto xPivot = horizontalRatio(pos, plotRect_);
     const auto yPivot = verticalRatio(pos, plotRect_);
@@ -967,7 +963,7 @@ void PlotView::zoomPlotAreaAtPosition(const QPointF& pos, const qreal wheelSteps
         const auto factor = wheelFactor(Internal::aspectLockGroupOf(axes, axis).anchor, wheelSteps);
         requests.append(axis->zoomRequest(factor, axis->orientation() == Qt::Horizontal ? xPivot : yPivot));
     }
-    applyWheelZoom(requests, wheelSteps);
+    return applyWheelZoom(requests, wheelSteps);
 }
 
 void PlotView::connectAxisSignals(Axis* axis)

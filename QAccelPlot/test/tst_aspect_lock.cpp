@@ -31,10 +31,12 @@ public:
     using QAccelPlot::PlotView::wheelEvent;
 };
 
-void wheel(TestablePlot& plot, const QPointF& pos, const int deltaY)
+// Sends a wheel event and returns whether the plot accepted it.
+bool wheel(TestablePlot& plot, const QPointF& pos, const int deltaY)
 {
     auto event = QWheelEvent{pos, pos, QPoint{}, QPoint{0, deltaY}, Qt::NoButton, Qt::NoModifier, Qt::NoScrollPhase, false};
     plot.wheelEvent(&event);
+    return event.isAccepted();
 }
 
 void drag(TestablePlot& plot, const QPointF& from, const QPointF& to)
@@ -1191,8 +1193,8 @@ void TestAspectLock::wheelOverLockedAxis_withoutZoomOnPartner_changesNeither()
     const auto yMin = rig.yAxis->viewportMin();
     const auto yMax = rig.yAxis->viewportMax();
 
-    wheel(rig.plot, overAxis(rig.yAxis, 0.5), -kWheelStep);
-    wheel(rig.plot, overAxis(rig.xAxis, 0.5), -kWheelStep);
+    QVERIFY(!wheel(rig.plot, overAxis(rig.yAxis, 0.5), -kWheelStep));
+    QVERIFY(!wheel(rig.plot, overAxis(rig.xAxis, 0.5), -kWheelStep));
 
     QCOMPARE(rig.xAxis->viewportMin(), xMin);
     QCOMPARE(rig.xAxis->viewportMax(), xMax);
