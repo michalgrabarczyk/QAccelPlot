@@ -2634,11 +2634,11 @@
 </tr>
 <tr>
 <td style="text-align: right;">property Axis *</td>
-<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#property-xaxis-12"><strong>xAxis</strong></a>  <br><em>Horizontal axis used for data-to-pixel coordinate mapping.</em></td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#property-xaxis-12"><strong>xAxis</strong></a>  <br><em>Horizontal axis used for data-to-pixel coordinate mapping. Default: the</em> <code>xAxis</code> <em>of the plot.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">property Axis *</td>
-<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#property-yaxis-12"><strong>yAxis</strong></a>  <br><em>Vertical axis used for data-to-pixel coordinate mapping.</em></td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#property-yaxis-12"><strong>yAxis</strong></a>  <br><em>Vertical axis used for data-to-pixel coordinate mapping. Default: the</em> <code>yAxis</code> <em>of the plot.</em></td>
 </tr>
 </tbody>
 </table>
@@ -3052,6 +3052,14 @@
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-resetxaxis"><strong>resetXAxis</strong></a> () <br><em>Restores the default horizontal axis, the</em> <code>xAxis</code> <em>of the plot.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-resetyaxis"><strong>resetYAxis</strong></a> () <br><em>Restores the default vertical axis, the</em> <code>yAxis</code> <em>of the plot.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">void</td>
 <td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-setdata-14"><strong>setData</strong></a> (const double * data, int count) <br><em>Replaces the series data with</em> <em>count</em> <em>data points copied from an interleaved double array.</em></td>
 </tr>
 <tr>
@@ -3100,15 +3108,15 @@
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-setxaxis"><strong>setXAxis</strong></a> (Axis * axis) <br></td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-setxaxis"><strong>setXAxis</strong></a> (Axis * axis) <br><em>Sets the horizontal axis; null leaves the series without one instead of restoring the default.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-setyaxis"><strong>setYAxis</strong></a> (Axis * axis) <br></td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-setyaxis"><strong>setYAxis</strong></a> (Axis * axis) <br><em>Sets the vertical axis; null leaves the series without one instead of restoring the default.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">Axis *</td>
-<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-xaxis-22"><strong>xAxis</strong></a> () const<br></td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-xaxis-22"><strong>xAxis</strong></a> () const<br><em>Returns the horizontal axis in effect, or null for none.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">std::optional&lt; <a href="../structQAccelPlot_1_1Range/"><strong>Range</strong></a> &gt;</td>
@@ -3116,7 +3124,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">Axis *</td>
-<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-yaxis-22"><strong>yAxis</strong></a> () const<br></td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-yaxis-22"><strong>yAxis</strong></a> () const<br><em>Returns the vertical axis in effect, or null for none.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">std::optional&lt; <a href="../structQAccelPlot_1_1Range/"><strong>Range</strong></a> &gt;</td>
@@ -3263,7 +3271,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-componentcomplete"><strong>componentComplete</strong></a> () override<br><em>Reports ignored effects once the component is complete.</em></td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-componentcomplete"><strong>componentComplete</strong></a> () override<br><em>Applies the default axes and reports ignored effects once the component is complete.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">virtual <a href="../structQAccelPlot_1_1PlotSeries_1_1DataRanges/"><strong>DataRanges</strong></a></td>
@@ -3408,6 +3416,10 @@
 <tr>
 <td style="text-align: right;">virtual bool</td>
 <td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-updatedatarangeinputs"><strong>updateDataRangeInputs</strong></a> (const <a href="../structQAccelPlot_1_1PlotSeries_1_1DataUpdate/"><strong>DataUpdate</strong></a> &amp; dataUpdate) <br><em>Updates what</em> <code>computeDataRanges()</code> <em>and</em><code>dataPointRanges()</code> <em>read after the data points changed.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-updatepolish"><strong>updatePolish</strong></a> () override<br><em>Warns when the series has data but no axis to draw it against.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>

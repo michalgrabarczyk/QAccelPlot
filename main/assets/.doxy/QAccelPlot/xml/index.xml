@@ -3624,6 +3624,8 @@
     <member refid="classQAccelPlot_1_1PlotSeries_1a2abb726bf878eed8dad217273f2ebe29" kind="variable"><name>inspection_</name></member>
     <member refid="classQAccelPlot_1_1PlotSeries_1a1b6852a6878104c34e93994d0ef3aabb" kind="variable"><name>effects_</name></member>
     <member refid="classQAccelPlot_1_1PlotSeries_1aca49ac7b8167fada977b2bbe58aaeb58" kind="variable"><name>name_</name></member>
+    <member refid="classQAccelPlot_1_1PlotSeries_1ae4319d9e724da1c23f8955f2539a6e1a" kind="variable"><name>xAxisSetting_</name></member>
+    <member refid="classQAccelPlot_1_1PlotSeries_1ac5b397b41c8452ea52f48683e61693ec" kind="variable"><name>yAxisSetting_</name></member>
     <member refid="classQAccelPlot_1_1PlotSeries_1a845cf03b7ea58ce4632a19cb380d4a62" kind="variable"><name>xAxis_</name></member>
     <member refid="classQAccelPlot_1_1PlotSeries_1a12c7f3c4fb047f59cf70f41d809ffa20" kind="variable"><name>yAxis_</name></member>
     <member refid="classQAccelPlot_1_1PlotSeries_1a8e635149ed1d1a783cb00978fcb8bd0e" kind="variable"><name>xAxisDestroyed_</name></member>
@@ -3648,8 +3650,10 @@
     <member refid="classQAccelPlot_1_1PlotSeries_1a239ef82d18c15985a337307cbc7872b4" kind="function"><name>setName</name></member>
     <member refid="classQAccelPlot_1_1PlotSeries_1afb85ad640494dbeaa616493a1bd4b966" kind="function"><name>xAxis</name></member>
     <member refid="classQAccelPlot_1_1PlotSeries_1acf14fd9c979717d73a9ab75bf3b763d4" kind="function"><name>setXAxis</name></member>
+    <member refid="classQAccelPlot_1_1PlotSeries_1a3bb9cc2bc598283c11e24020351b7b6e" kind="function"><name>resetXAxis</name></member>
     <member refid="classQAccelPlot_1_1PlotSeries_1a63d01fc1b2581de3c4332aaf8fa90833" kind="function"><name>yAxis</name></member>
     <member refid="classQAccelPlot_1_1PlotSeries_1a871398840ba7045c168c79a78d564416" kind="function"><name>setYAxis</name></member>
+    <member refid="classQAccelPlot_1_1PlotSeries_1a0baea202f9a856d12a3a0a98fbfe1b31" kind="function"><name>resetYAxis</name></member>
     <member refid="classQAccelPlot_1_1PlotSeries_1abf3aa64b08afe4f5d2a1728d035665b2" kind="function"><name>plotRect</name></member>
     <member refid="classQAccelPlot_1_1PlotSeries_1a812c27ea194ec2f2c4bedde2cafb93f8" kind="function"><name>setPlotRect</name></member>
     <member refid="classQAccelPlot_1_1PlotSeries_1a37f1fe5cb9f339d593147cd47b75d180" kind="function"><name>legendSymbol</name></member>
@@ -3730,8 +3734,13 @@
     <member refid="classQAccelPlot_1_1PlotSeries_1a2b7c72ad5f27d137041f32072744cb09" kind="function"><name>classBegin</name></member>
     <member refid="classQAccelPlot_1_1PlotSeries_1a550bf743c75703ba74c92f8f20bfebcd" kind="function"><name>componentComplete</name></member>
     <member refid="classQAccelPlot_1_1PlotSeries_1a96f8ac5feca20216c466fc87fb72faaf" kind="function"><name>itemChange</name></member>
+    <member refid="classQAccelPlot_1_1PlotSeries_1a74e90c87e1cacd4bceaafe31bee5964c" kind="function"><name>updatePolish</name></member>
     <member refid="classQAccelPlot_1_1PlotSeries_1acc3be4b6d4b4ee692f59660bd07077e6" kind="function"><name>supportsEffect</name></member>
     <member refid="classQAccelPlot_1_1PlotSeries_1a8d3e43bc4df2443ec8b05248b7ef9f12" kind="function"><name>effectList</name></member>
+    <member refid="classQAccelPlot_1_1PlotSeries_1a04436f00cfb61468be47720c96ad3e92" kind="function"><name>followPlotAxes</name></member>
+    <member refid="classQAccelPlot_1_1PlotSeries_1a6268a3ca8c67295987cafffac9d2b2a5" kind="function"><name>updateDefaultAxes</name></member>
+    <member refid="classQAccelPlot_1_1PlotSeries_1a87f3e7849038c32646979bf04ff58240" kind="function"><name>updateAxes</name></member>
+    <member refid="classQAccelPlot_1_1PlotSeries_1ae2615e87eb10c20c7928af20ad0c3d54" kind="function"><name>bindAxis</name></member>
     <member refid="classQAccelPlot_1_1PlotSeries_1a5aef16fd955235c2f193caec0de09531" kind="function"><name>handleAxisScaleChanged</name></member>
     <member refid="classQAccelPlot_1_1PlotSeries_1ac5ef1ea39e8141b53e7efb58d45d20f6" kind="function"><name>handleAxisRangeChanged</name></member>
     <member refid="classQAccelPlot_1_1PlotSeries_1a708c62866d53b38feb66156df860436c" kind="function"><name>syncDataPointDimensions</name></member>

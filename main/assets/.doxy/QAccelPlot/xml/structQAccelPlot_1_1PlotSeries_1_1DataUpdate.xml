@@ -18,7 +18,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PlotSeries.hpp" line="292" column="20" bodyfile="QAccelPlot/src/QAccelPlot/series/PlotSeries.hpp" bodystart="292" bodyend="292"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PlotSeries.hpp" line="309" column="20" bodyfile="QAccelPlot/src/QAccelPlot/series/PlotSeries.hpp" bodystart="309" bodyend="309"/>
       </memberdef>
       <memberdef kind="variable" id="structQAccelPlot_1_1PlotSeries_1_1DataUpdate_1ac76348410d34e1e339dd119e87ca5b16" prot="public" static="no" mutable="no">
         <type>int</type>
@@ -34,7 +34,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PlotSeries.hpp" line="293" column="13" bodyfile="QAccelPlot/src/QAccelPlot/series/PlotSeries.hpp" bodystart="293" bodyend="293"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PlotSeries.hpp" line="310" column="13" bodyfile="QAccelPlot/src/QAccelPlot/series/PlotSeries.hpp" bodystart="310" bodyend="310"/>
       </memberdef>
       <memberdef kind="variable" id="structQAccelPlot_1_1PlotSeries_1_1DataUpdate_1ab2c4c286ba0d84f2135bfa72c3f5e88f" prot="public" static="no" mutable="no">
         <type>int</type>
@@ -50,7 +50,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PlotSeries.hpp" line="294" column="13" bodyfile="QAccelPlot/src/QAccelPlot/series/PlotSeries.hpp" bodystart="294" bodyend="294"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PlotSeries.hpp" line="311" column="13" bodyfile="QAccelPlot/src/QAccelPlot/series/PlotSeries.hpp" bodystart="311" bodyend="311"/>
       </memberdef>
       <memberdef kind="variable" id="structQAccelPlot_1_1PlotSeries_1_1DataUpdate_1a77b25312fac4198b64dcd3837a4300c1" prot="public" static="no" mutable="no">
         <type>const double *</type>
@@ -67,7 +67,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PlotSeries.hpp" line="298" column="22" bodyfile="QAccelPlot/src/QAccelPlot/series/PlotSeries.hpp" bodystart="298" bodyend="298"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PlotSeries.hpp" line="315" column="22" bodyfile="QAccelPlot/src/QAccelPlot/series/PlotSeries.hpp" bodystart="315" bodyend="315"/>
       </memberdef>
       <memberdef kind="variable" id="structQAccelPlot_1_1PlotSeries_1_1DataUpdate_1aaf915308ec4f80edf0b2deb780082794" prot="public" static="no" mutable="no">
         <type>int</type>
@@ -83,7 +83,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/PlotSeries.hpp" line="299" column="13" bodyfile="QAccelPlot/src/QAccelPlot/series/PlotSeries.hpp" bodystart="299" bodyend="299"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/PlotSeries.hpp" line="316" column="13" bodyfile="QAccelPlot/src/QAccelPlot/series/PlotSeries.hpp" bodystart="316" bodyend="316"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -91,7 +91,7 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="QAccelPlot/src/QAccelPlot/series/PlotSeries.hpp" line="291" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/PlotSeries.hpp" bodystart="291" bodyend="300"/>
+    <location file="QAccelPlot/src/QAccelPlot/series/PlotSeries.hpp" line="308" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/PlotSeries.hpp" bodystart="308" bodyend="317"/>
     <listofallmembers>
       <member refid="structQAccelPlot_1_1PlotSeries_1_1DataUpdate_1a76393cc559c5bc980481c2eaea47dff9" prot="public" virt="non-virtual"><scope>QAccelPlot::PlotSeries::DataUpdate</scope><name>change</name></member>
       <member refid="structQAccelPlot_1_1PlotSeries_1_1DataUpdate_1aaf915308ec4f80edf0b2deb780082794" prot="public" virt="non-virtual"><scope>QAccelPlot::PlotSeries::DataUpdate</scope><name>droppedCount</name></member>

@@ -12,6 +12,7 @@
     <includedby refid="HeatmapCellSelection_8hpp" local="yes">QAccelPlot/src/QAccelPlot/inspection/HeatmapCellSelection.hpp</includedby>
     <includedby refid="BandEdges_8hpp" local="yes">QAccelPlot/src/QAccelPlot/series/BandEdges.hpp</includedby>
     <includedby refid="HeatmapSeries_8hpp" local="yes">QAccelPlot/src/QAccelPlot/series/HeatmapSeries.hpp</includedby>
+    <includedby refid="PlotSeries_8hpp" local="yes">QAccelPlot/src/QAccelPlot/series/PlotSeries.hpp</includedby>
     <incdepgraph>
       <node id="1">
         <label>QAccelPlot/src/QAccelPlot/internal/ResettableValue.hpp</label>

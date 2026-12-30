@@ -17,6 +17,7 @@
 #include "QAccelPlot/axis/Axis.hpp"
 #include "QAccelPlot/effects/SeriesEffect.hpp"
 #include "QAccelPlot/inspection/SeriesInspection.hpp"
+#include "QAccelPlot/internal/ResettableValue.hpp"
 #include "QAccelPlot/series/DataPointStore.hpp"
 
 #include <QList>
@@ -51,8 +52,8 @@ class PlotSeries : public QQuickItem {
 
     
     Q_PROPERTY(QString name READ name WRITE setName NOTIFY nameChanged)
-    Q_PROPERTY(Axis* xAxis READ xAxis WRITE setXAxis NOTIFY xAxisChanged)
-    Q_PROPERTY(Axis* yAxis READ yAxis WRITE setYAxis NOTIFY yAxisChanged)
+    Q_PROPERTY(Axis* xAxis READ xAxis WRITE setXAxis RESET resetXAxis NOTIFY xAxisChanged)
+    Q_PROPERTY(Axis* yAxis READ yAxis WRITE setYAxis RESET resetYAxis NOTIFY yAxisChanged)
     Q_PROPERTY(QRectF plotRect READ plotRect WRITE setPlotRect NOTIFY plotRectChanged)
     Q_PROPERTY(LegendSymbol legendSymbol READ legendSymbol WRITE setLegendSymbol NOTIFY legendSymbolChanged)
     Q_PROPERTY(bool hoverEnabled READ hoverEnabled WRITE setHoverEnabled NOTIFY hoverEnabledChanged)
@@ -89,9 +90,11 @@ public:
 
     Axis* xAxis() const;
     void setXAxis(Axis* axis);
+    void resetXAxis();
 
     Axis* yAxis() const;
     void setYAxis(Axis* axis);
+    void resetYAxis();
 
     QRectF plotRect() const;
     void setPlotRect(const QRectF& rect);
@@ -231,6 +234,7 @@ protected:
     void classBegin() override;
     void componentComplete() override;
     void itemChange(ItemChange change, const ItemChangeData& value) override;
+    void updatePolish() override;
 
     virtual bool supportsEffect(const SeriesEffect& effect) const;
     const Internal::SeriesEffectList& effectList() const;
@@ -242,6 +246,14 @@ private:
     friend class Axis;
     friend class SeriesInspection;
 
+    // Makes the axes of the parent plot the defaults, now and whenever the plot replaces them.
+    void followPlotAxes();
+    // Reads the default axes from the parent plot; none without one.
+    void updateDefaultAxes();
+    // Binds the axes in effect. The defaults apply once the component is complete.
+    void updateAxes();
+    // Binds \a axis, or none when null, in place of the axis bound for \a dimension.
+    void bindAxis(Qt::Orientation dimension, Axis* axis);
     void handleAxisScaleChanged();
     void handleAxisRangeChanged();
     // Returns whether the scale of a dimension changed.
@@ -269,6 +281,10 @@ private:
     mutable SeriesInspection* inspection_{nullptr};
     Internal::SeriesEffectList* effects_;
     QString name_;
+    // The assigned axes, with the axes of the plot as their defaults. An assigned null means no axis.
+    Internal::ResettableValue<QPointer<Axis>> xAxisSetting_;
+    Internal::ResettableValue<QPointer<Axis>> yAxisSetting_;
+    // The bound axes, which are the ones in effect.
     QPointer<Axis> xAxis_;
     QPointer<Axis> yAxis_;
     QMetaObject::Connection xAxisDestroyed_;

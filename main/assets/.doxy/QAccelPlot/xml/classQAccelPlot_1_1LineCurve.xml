@@ -2494,6 +2494,8 @@
       <member refid="classQAccelPlot_1_1LineCurve_1a0943ee37a81a39502cebfd79dbee86a3" prot="public" virt="non-virtual"><scope>QAccelPlot::LineCurve</scope><name>replaceData</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a364c6bf8763a43b516412235e6f45b9c" prot="protected" virt="non-virtual"><scope>QAccelPlot::LineCurve</scope><name>replaceDataPoint</name></member>
       <member refid="classQAccelPlot_1_1LineCurve_1ae85c69470ab7e49c0c575d9c8f5c1c60" prot="public" virt="non-virtual"><scope>QAccelPlot::LineCurve</scope><name>resetHoverColor</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a3bb9cc2bc598283c11e24020351b7b6e" prot="public" virt="non-virtual"><scope>QAccelPlot::LineCurve</scope><name>resetXAxis</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a0baea202f9a856d12a3a0a98fbfe1b31" prot="public" virt="non-virtual"><scope>QAccelPlot::LineCurve</scope><name>resetYAxis</name></member>
       <member refid="classQAccelPlot_1_1LineCurve_1a24845103565c8152a4ed5a9b8ded8588" prot="private" virt="non-virtual"><scope>QAccelPlot::LineCurve</scope><name>resolveGradientColorPayload</name></member>
       <member refid="classQAccelPlot_1_1LineCurve_1ac5c0cf8db24ffc1735f61a0ac9c71c01" prot="private" virt="non-virtual"><scope>QAccelPlot::LineCurve</scope><name>resolveGradientFillPayload</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a956e8eb1ca7398b6b5f8022225d6edf7" prot="protected" virt="non-virtual"><scope>QAccelPlot::LineCurve</scope><name>resolvePlotRect</name></member>
@@ -2543,6 +2545,7 @@
       <member refid="classQAccelPlot_1_1LineCurve_1a594271d1150f41e356a09053bc89d6de" prot="protected" virt="virtual"><scope>QAccelPlot::LineCurve</scope><name>supportsEffect</name></member>
       <member refid="classQAccelPlot_1_1LineCurve_1a5a52a33848144ccf26bbff1fb25a1914" prot="private" virt="non-virtual"><scope>QAccelPlot::LineCurve</scope><name>transition_</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a71f6fb14887760e26f7a81b5ab2a455b" prot="protected" virt="virtual"><scope>QAccelPlot::LineCurve</scope><name>updateDataRangeInputs</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a74e90c87e1cacd4bceaafe31bee5964c" prot="protected" virt="non-virtual"><scope>QAccelPlot::LineCurve</scope><name>updatePolish</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1ae657768ad16fcf2b26eac4ce2f6cfd75" prot="protected" virt="non-virtual"><scope>QAccelPlot::LineCurve</scope><name>updateRenderCapacity</name></member>
       <member refid="classQAccelPlot_1_1LineCurve_1a6b3fc9a312cf1d956dfb0af5912f6cee" prot="public" virt="non-virtual"><scope>QAccelPlot::LineCurve</scope><name>updateTransition</name></member>
       <member refid="classQAccelPlot_1_1LineCurve_1adb2bd1a83a587019d62ecbf4ca869ff2" prot="public" virt="non-virtual"><scope>QAccelPlot::LineCurve</scope><name>updateTransition</name></member>

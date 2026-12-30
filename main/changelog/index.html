@@ -2384,6 +2384,8 @@
   the subgrid, and <code>RoundValuesAndBounds</code> draws them at the bounds too.</li>
 <li>The <code>QList&lt;QPointF&gt;</code> overload of <code>LineCurve</code> and <code>PointCloud</code> <code>setData()</code> can no
   longer be called by name with <code>QMetaObject::invokeMethod()</code>.</li>
+<li>A series whose <code>xAxis</code> or <code>yAxis</code> is unset uses that of its plot; <code>null</code> means
+  no axis. A visible series that has data but no axis logs a warning.</li>
 </ul>
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
 <ul>

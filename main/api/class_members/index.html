@@ -1974,6 +1974,7 @@
 <li><strong>busy_</strong> (<a href="../classQAccelPlot_1_1PlotExporter/"><strong>QAccelPlot::PlotExporter</strong></a>)</li>
 <li><strong>buttons</strong> (<a href="../classQAccelPlot_1_1PlotMouseEvent/"><strong>QAccelPlot::PlotMouseEvent</strong></a>)</li>
 <li><strong>buttons_</strong> (<a href="../classQAccelPlot_1_1PlotMouseEvent/"><strong>QAccelPlot::PlotMouseEvent</strong></a>)</li>
+<li><strong>bindAxis</strong> (<a href="../classQAccelPlot_1_1PlotSeries/"><strong>QAccelPlot::PlotSeries</strong></a>)</li>
 <li><strong>beginExport</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
 <li><strong>bracketAlong</strong> (<a href="../classQAccelPlot_1_1SeriesInspection/"><strong>QAccelPlot::SeriesInspection</strong></a>)</li>
 <li><strong>bracketByX</strong> (<a href="../classQAccelPlot_1_1SeriesInspection/"><strong>QAccelPlot::SeriesInspection</strong></a>)</li>
@@ -2470,6 +2471,7 @@
 <li><strong>floatArray</strong> (<a href="../structQAccelPlot_1_1PlotSeries_1_1DataPointInput/"><strong>QAccelPlot::PlotSeries::DataPointInput</strong></a>)</li>
 <li><strong>floatUnit</strong> (<a href="../structQAccelPlot_1_1PlotSeries_1_1DataPointWording/"><strong>QAccelPlot::PlotSeries::DataPointWording</strong></a>)</li>
 <li><strong>finishDataChange</strong> (<a href="../classQAccelPlot_1_1PlotSeries/"><strong>QAccelPlot::PlotSeries</strong></a>)</li>
+<li><strong>followPlotAxes</strong> (<a href="../classQAccelPlot_1_1PlotSeries/"><strong>QAccelPlot::PlotSeries</strong></a>)</li>
 <li><strong>finishValueChange</strong> (<a href="../classQAccelPlot_1_1PointCloud/"><strong>QAccelPlot::PointCloud</strong></a>)</li>
 <li><strong>fillCells</strong> (<a href="../classQAccelPlot_1_1PointSpatialIndex/"><strong>QAccelPlot::PointSpatialIndex</strong></a>)</li>
 <li><strong>flushRows</strong> (<a href="../classQAccelPlot_1_1SelectionTool/"><strong>QAccelPlot::SelectionTool</strong></a>)</li>
@@ -3250,6 +3252,8 @@
 <li><strong>replaceDataPoint</strong> (<a href="../classQAccelPlot_1_1PlotSeries/"><strong>QAccelPlot::PlotSeries</strong></a>)</li>
 <li><strong>replacementMayShrinkDataRanges</strong> (<a href="../classQAccelPlot_1_1PlotSeries/"><strong>QAccelPlot::PlotSeries</strong></a>)</li>
 <li><strong>reportDataRangesChanged</strong> (<a href="../classQAccelPlot_1_1PlotSeries/"><strong>QAccelPlot::PlotSeries</strong></a>)</li>
+<li><strong>resetXAxis</strong> (<a href="../classQAccelPlot_1_1PlotSeries/"><strong>QAccelPlot::PlotSeries</strong></a>, <a href="../classQAccelPlot_1_1SelectionTool/"><strong>QAccelPlot::SelectionTool</strong></a>)</li>
+<li><strong>resetYAxis</strong> (<a href="../classQAccelPlot_1_1PlotSeries/"><strong>QAccelPlot::PlotSeries</strong></a>, <a href="../classQAccelPlot_1_1SelectionTool/"><strong>QAccelPlot::SelectionTool</strong></a>)</li>
 <li><strong>resolvePlotRect</strong> (<a href="../classQAccelPlot_1_1PlotSeries/"><strong>QAccelPlot::PlotSeries</strong></a>)</li>
 <li><strong>rectangleZoom</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
 <li><strong>rectangleZoomOverlay_</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
@@ -3270,8 +3274,6 @@
 <li><strong>regionRect</strong> (<a href="../classQAccelPlot_1_1SelectionTool/"><strong>QAccelPlot::SelectionTool</strong></a>)</li>
 <li><strong>region_</strong> (<a href="../classQAccelPlot_1_1SelectionTool/"><strong>QAccelPlot::SelectionTool</strong></a>)</li>
 <li><strong>resetAxes</strong> (<a href="../classQAccelPlot_1_1SelectionTool/"><strong>QAccelPlot::SelectionTool</strong></a>)</li>
-<li><strong>resetXAxis</strong> (<a href="../classQAccelPlot_1_1SelectionTool/"><strong>QAccelPlot::SelectionTool</strong></a>)</li>
-<li><strong>resetYAxis</strong> (<a href="../classQAccelPlot_1_1SelectionTool/"><strong>QAccelPlot::SelectionTool</strong></a>)</li>
 <li><strong>rowsGeneration_</strong> (<a href="../classQAccelPlot_1_1SelectionTool/"><strong>QAccelPlot::SelectionTool</strong></a>)</li>
 <li><strong>rowsPending_</strong> (<a href="../classQAccelPlot_1_1SelectionTool/"><strong>QAccelPlot::SelectionTool</strong></a>)</li>
 <li><strong>recordAt</strong> (<a href="../classQAccelPlot_1_1SeriesInspection/"><strong>QAccelPlot::SeriesInspection</strong></a>)</li>
@@ -3821,7 +3823,7 @@
 <h2 id="u">u<a class="headerlink" href="#u" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>unitText</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>, <a href="../structQAccelPlot_1_1AxisTicks/"><strong>QAccelPlot::AxisTicks</strong></a>, <a href="../classQAccelPlot_1_1ColorBar/"><strong>QAccelPlot::ColorBar</strong></a>, <a href="../classQAccelPlot_1_1TextLabel/"><strong>QAccelPlot::TextLabel</strong></a>, <a href="../structQAccelPlot_1_1TickSetLabels/"><strong>QAccelPlot::TickSetLabels</strong></a>)</li>
-<li><strong>updatePolish</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>, <a href="../classQAccelPlot_1_1ColorBar/"><strong>QAccelPlot::ColorBar</strong></a>)</li>
+<li><strong>updatePolish</strong> (<a href="../classQAccelPlot_1_1Axis/"><strong>QAccelPlot::Axis</strong></a>, <a href="../classQAccelPlot_1_1ColorBar/"><strong>QAccelPlot::ColorBar</strong></a>, <a href="../classQAccelPlot_1_1PlotSeries/"><strong>QAccelPlot::PlotSeries</strong></a>)</li>
 <li><strong>upperBound</strong> (<a href="../classQAccelPlot_1_1AxisLimits/"><strong>QAccelPlot::AxisLimits</strong></a>)</li>
 <li><strong>upperBound_</strong> (<a href="../classQAccelPlot_1_1AxisLimits/"><strong>QAccelPlot::AxisLimits</strong></a>)</li>
 <li><strong>uniforms</strong> (<a href="../structQAccelPlot_1_1BandEdgeRenderParams/"><strong>QAccelPlot::BandEdgeRenderParams</strong></a>)</li>
@@ -3875,7 +3877,9 @@
 <li><strong>updateLineMaterial</strong> (<a href="../classQAccelPlot_1_1LineCurveLineRenderer/"><strong>QAccelPlot::LineCurveLineRenderer</strong></a>)</li>
 <li><strong>updateLineVertices</strong> (<a href="../classQAccelPlot_1_1LineCurveLineRenderer/"><strong>QAccelPlot::LineCurveLineRenderer</strong></a>)</li>
 <li><strong>updateAcceptHoverEvents</strong> (<a href="../classQAccelPlot_1_1PlotSeries/"><strong>QAccelPlot::PlotSeries</strong></a>)</li>
+<li><strong>updateAxes</strong> (<a href="../classQAccelPlot_1_1PlotSeries/"><strong>QAccelPlot::PlotSeries</strong></a>)</li>
 <li><strong>updateBounds_</strong> (<a href="../classQAccelPlot_1_1PlotSeries/"><strong>QAccelPlot::PlotSeries</strong></a>)</li>
+<li><strong>updateDefaultAxes</strong> (<a href="../classQAccelPlot_1_1PlotSeries/"><strong>QAccelPlot::PlotSeries</strong></a>)</li>
 <li><strong>updateRenderCapacity</strong> (<a href="../classQAccelPlot_1_1PlotSeries/"><strong>QAccelPlot::PlotSeries</strong></a>)</li>
 <li><strong>updateRectangleSelection</strong> (<a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a>)</li>
 <li><strong>unitFormat</strong> (<a href="../classQAccelPlot_1_1TextLabel/"><strong>QAccelPlot::TextLabel</strong></a>)</li>
@@ -3999,6 +4003,7 @@
 <li><strong>xOrder_</strong> (<a href="../classQAccelPlot_1_1Internal_1_1InspectionIndex/"><strong>QAccelPlot::Internal::InspectionIndex</strong></a>)</li>
 <li><strong>xRoom</strong> (<a href="../structQAccelPlot_1_1PlotSeries_1_1DataRanges/"><strong>QAccelPlot::PlotSeries::DataRanges</strong></a>)</li>
 <li><strong>xAxisDestroyed_</strong> (<a href="../classQAccelPlot_1_1PlotSeries/"><strong>QAccelPlot::PlotSeries</strong></a>)</li>
+<li><strong>xAxisSetting_</strong> (<a href="../classQAccelPlot_1_1PlotSeries/"><strong>QAccelPlot::PlotSeries</strong></a>)</li>
 <li><strong>xDataRange</strong> (<a href="../classQAccelPlot_1_1PlotSeries/"><strong>QAccelPlot::PlotSeries</strong></a>)</li>
 <li><strong>xDataRange_</strong> (<a href="../classQAccelPlot_1_1PlotSeries/"><strong>QAccelPlot::PlotSeries</strong></a>)</li>
 <li><strong>xFitRoom_</strong> (<a href="../classQAccelPlot_1_1PlotSeries/"><strong>QAccelPlot::PlotSeries</strong></a>)</li>
@@ -4023,6 +4028,7 @@
 <li><strong>yOrder_</strong> (<a href="../classQAccelPlot_1_1Internal_1_1InspectionIndex/"><strong>QAccelPlot::Internal::InspectionIndex</strong></a>)</li>
 <li><strong>yRoom</strong> (<a href="../structQAccelPlot_1_1PlotSeries_1_1DataRanges/"><strong>QAccelPlot::PlotSeries::DataRanges</strong></a>)</li>
 <li><strong>yAxisDestroyed_</strong> (<a href="../classQAccelPlot_1_1PlotSeries/"><strong>QAccelPlot::PlotSeries</strong></a>)</li>
+<li><strong>yAxisSetting_</strong> (<a href="../classQAccelPlot_1_1PlotSeries/"><strong>QAccelPlot::PlotSeries</strong></a>)</li>
 <li><strong>yDataRange</strong> (<a href="../classQAccelPlot_1_1PlotSeries/"><strong>QAccelPlot::PlotSeries</strong></a>)</li>
 <li><strong>yDataRange_</strong> (<a href="../classQAccelPlot_1_1PlotSeries/"><strong>QAccelPlot::PlotSeries</strong></a>)</li>
 <li><strong>yFitRoom_</strong> (<a href="../classQAccelPlot_1_1PlotSeries/"><strong>QAccelPlot::PlotSeries</strong></a>)</li>

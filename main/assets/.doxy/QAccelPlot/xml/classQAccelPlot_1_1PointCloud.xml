@@ -2042,6 +2042,8 @@
       <member refid="classQAccelPlot_1_1PlotSeries_1a364c6bf8763a43b516412235e6f45b9c" prot="protected" virt="non-virtual"><scope>QAccelPlot::PointCloud</scope><name>replaceDataPoint</name></member>
       <member refid="classQAccelPlot_1_1PointCloud_1a7af7df3a7980fbc41c6eb28f6d47cd9c" prot="private" virt="non-virtual"><scope>QAccelPlot::PointCloud</scope><name>replaceDataPoints</name></member>
       <member refid="classQAccelPlot_1_1PointCloud_1a2f7bc3eb4db38266a95a779522b186b7" prot="public" virt="non-virtual"><scope>QAccelPlot::PointCloud</scope><name>resetHoverColor</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a3bb9cc2bc598283c11e24020351b7b6e" prot="public" virt="non-virtual"><scope>QAccelPlot::PointCloud</scope><name>resetXAxis</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a0baea202f9a856d12a3a0a98fbfe1b31" prot="public" virt="non-virtual"><scope>QAccelPlot::PointCloud</scope><name>resetYAxis</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a956e8eb1ca7398b6b5f8022225d6edf7" prot="protected" virt="non-virtual"><scope>QAccelPlot::PointCloud</scope><name>resolvePlotRect</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a25432e13204d35e8ab0d47e9b5bbc587" prot="protected" virt="non-virtual"><scope>QAccelPlot::PointCloud</scope><name>setAnimating</name></member>
       <member refid="classQAccelPlot_1_1PointCloud_1ae3e8aabe9cb1fcfa3a80c71f602061a5" prot="public" virt="non-virtual"><scope>QAccelPlot::PointCloud</scope><name>setAntialiasingFeather</name></member>
@@ -2086,6 +2088,7 @@
       <member refid="classQAccelPlot_1_1PointCloud_1aed53c65312b4b7e09789ccb7ab354f1f" prot="protected" virt="virtual"><scope>QAccelPlot::PointCloud</scope><name>supportsEffect</name></member>
       <member refid="classQAccelPlot_1_1PointCloud_1a88fdaeb6803ae6065e81b8efb0d251dc" prot="private" virt="non-virtual"><scope>QAccelPlot::PointCloud</scope><name>transition_</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1a71f6fb14887760e26f7a81b5ab2a455b" prot="protected" virt="virtual"><scope>QAccelPlot::PointCloud</scope><name>updateDataRangeInputs</name></member>
+      <member refid="classQAccelPlot_1_1PlotSeries_1a74e90c87e1cacd4bceaafe31bee5964c" prot="protected" virt="non-virtual"><scope>QAccelPlot::PointCloud</scope><name>updatePolish</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1ae657768ad16fcf2b26eac4ce2f6cfd75" prot="protected" virt="non-virtual"><scope>QAccelPlot::PointCloud</scope><name>updateRenderCapacity</name></member>
       <member refid="classQAccelPlot_1_1PointCloud_1a43858f86fd1df4e988b210fdaaa29b86" prot="public" virt="non-virtual"><scope>QAccelPlot::PointCloud</scope><name>updateTransition</name></member>
       <member refid="classQAccelPlot_1_1PointCloud_1ab51782cb4a0abe62de9be06f57c566f8" prot="public" virt="non-virtual"><scope>QAccelPlot::PointCloud</scope><name>updateTransition</name></member>

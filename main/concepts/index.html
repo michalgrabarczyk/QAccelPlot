@@ -1760,7 +1760,7 @@ place clipped overlays and custom tools.</p>
 sets the viewport to fit the data range, and <a href="../api/classQAccelPlot_1_1Axis/#property-autorescale-12"><code>autoRescale</code></a>
 does so on every data update. A fit leaves room beyond the smallest bar or
 rectangle that starts at the plot edge, so it stays visible. A series reports
-its data range to the axes set in its <a href="../api/classQAccelPlot_1_1PlotSeries/#property-xaxis-12"><code>xAxis</code></a> and
+its data range to the axes in its <a href="../api/classQAccelPlot_1_1PlotSeries/#property-xaxis-12"><code>xAxis</code></a> and
 <a href="../api/classQAccelPlot_1_1PlotSeries/#property-yaxis-12"><code>yAxis</code></a> properties.
 The data range is
 <a href="../performance/#data-ranges-are-computed-on-demand">computed on demand</a>.
@@ -1797,7 +1797,8 @@ span; see <a href="../cookbook/axis-limits/">Axis limits</a>.</p>
 </tr>
 </tbody>
 </table>
-<p>Each series selects its own axes.</p>
+<p>A series uses the plot's <code>xAxis</code> and <code>yAxis</code> unless it is assigned another axis.
+Assigning <code>null</code> leaves the series without an axis, so it is not drawn.</p>
 <p><code>AxisTicker</code> controls tick count, subticks, lengths, colors, fonts, rotation,
 and label formatting. Built-in formatters cover numeric, date/time,
 logarithmic, and categorical labels; <code>TickLabelFormatter</code> also accepts a

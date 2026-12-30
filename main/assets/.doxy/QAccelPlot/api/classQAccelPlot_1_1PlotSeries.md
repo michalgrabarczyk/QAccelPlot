@@ -121,8 +121,8 @@ flowchart TB
 | property [**LegendSymbol**](classQAccelPlot_1_1PlotSeries.md#enum-legendsymbol) | [**legendSymbol**](classQAccelPlot_1_1PlotSeries.md#property-legendsymbol-12)  <br>_Symbol style requested from the default legend._  |
 | property QString | [**name**](classQAccelPlot_1_1PlotSeries.md#property-name-12)  <br>_Identifying name used by the default legend._  |
 | property QRectF | [**plotRect**](classQAccelPlot_1_1PlotSeries.md#property-plotrect-12)  <br>_Plot area in parent-item coordinates, assigned by_ `PlotView` _._ |
-| property Axis \* | [**xAxis**](classQAccelPlot_1_1PlotSeries.md#property-xaxis-12)  <br>_Horizontal axis used for data-to-pixel coordinate mapping._  |
-| property Axis \* | [**yAxis**](classQAccelPlot_1_1PlotSeries.md#property-yaxis-12)  <br>_Vertical axis used for data-to-pixel coordinate mapping._  |
+| property Axis \* | [**xAxis**](classQAccelPlot_1_1PlotSeries.md#property-xaxis-12)  <br>_Horizontal axis used for data-to-pixel coordinate mapping. Default: the_ `xAxis` _of the plot._ |
+| property Axis \* | [**yAxis**](classQAccelPlot_1_1PlotSeries.md#property-yaxis-12)  <br>_Vertical axis used for data-to-pixel coordinate mapping. Default: the_ `yAxis` _of the plot._ |
 
 
 
@@ -166,6 +166,8 @@ flowchart TB
 |  QRectF | [**plotRect**](#function-plotrect-22) () const<br> |
 |  void | [**postData**](#function-postdata) (std::vector&lt; double &gt; && data, int count) <br>_Queues a moved double buffer for assignment on the series' thread._  |
 |  void | [**postDataF**](#function-postdataf) (std::vector&lt; float &gt; && data, int count) <br>_Queues a moved float buffer for assignment on the series' thread._  |
+|  void | [**resetXAxis**](#function-resetxaxis) () <br>_Restores the default horizontal axis, the_ `xAxis` _of the plot._ |
+|  void | [**resetYAxis**](#function-resetyaxis) () <br>_Restores the default vertical axis, the_ `yAxis` _of the plot._ |
 |  void | [**setData**](#function-setdata-14) (const double \* data, int count) <br>_Replaces the series data with_ _count_ _data points copied from an interleaved double array._ |
 |  void | [**setData**](#function-setdata-24) (std::vector&lt; double &gt; && data, int count) <br>_Replaces the series data by moving an interleaved double buffer._  |
 |  void | [**setData**](#function-setdata-34) (const double \* data, int count, const [**DataBounds**](structQAccelPlot_1_1PlotSeries_1_1DataBounds.md) & bounds) <br>_Like_ `setData` _(__data_ _,__count_ _), with the data ranges given as__bounds_ _instead of scanned for._ |
@@ -178,11 +180,11 @@ flowchart TB
 |  void | [**setLegendSymbol**](#function-setlegendsymbol) ([**LegendSymbol**](classQAccelPlot_1_1PlotSeries.md#enum-legendsymbol) symbol) <br> |
 |  void | [**setName**](#function-setname) (const QString & name) <br> |
 |  void | [**setPlotRect**](#function-setplotrect) (const QRectF & rect) <br>_Updates the series geometry to exactly cover_ _rect_ _._ |
-|  void | [**setXAxis**](#function-setxaxis) (Axis \* axis) <br> |
-|  void | [**setYAxis**](#function-setyaxis) (Axis \* axis) <br> |
-|  Axis \* | [**xAxis**](#function-xaxis-22) () const<br> |
+|  void | [**setXAxis**](#function-setxaxis) (Axis \* axis) <br>_Sets the horizontal axis; null leaves the series without one instead of restoring the default._  |
+|  void | [**setYAxis**](#function-setyaxis) (Axis \* axis) <br>_Sets the vertical axis; null leaves the series without one instead of restoring the default._  |
+|  Axis \* | [**xAxis**](#function-xaxis-22) () const<br>_Returns the horizontal axis in effect, or null for none._  |
 |  std::optional&lt; [**Range**](structQAccelPlot_1_1Range.md) &gt; | [**xDataRange**](#function-xdatarange) () const<br>_Returns the range this series reports to its horizontal axis, or_ `std::nullopt` _when it has none._ |
-|  Axis \* | [**yAxis**](#function-yaxis-22) () const<br> |
+|  Axis \* | [**yAxis**](#function-yaxis-22) () const<br>_Returns the vertical axis in effect, or null for none._  |
 |  std::optional&lt; [**Range**](structQAccelPlot_1_1Range.md) &gt; | [**yDataRange**](#function-ydatarange) () const<br>_Returns the range this series reports to its vertical axis, or_ `std::nullopt` _when it has none._ |
 |   | [**~PlotSeries**](#function-plotseries) () override<br> |
 
@@ -231,7 +233,7 @@ flowchart TB
 |  void | [**appendDataPointsF**](#function-appenddatapointsf) (const float \* coordinates, int count) <br>_Appends_ _count_ _interleaved float data points in one change. Stored doubles stay doubles._ |
 | virtual void | [**applyDataPoints**](#function-applydatapoints) ([**DataPointInput**](structQAccelPlot_1_1PlotSeries_1_1DataPointInput.md) && input) <br>_Applies data points passed to_ `setData()` _or_`setDataF()` _._ |
 |  void | [**classBegin**](#function-classbegin) () override<br>_Holds back the warnings about ignored effects while the component loads._  |
-|  void | [**componentComplete**](#function-componentcomplete) () override<br>_Reports ignored effects once the component is complete._  |
+|  void | [**componentComplete**](#function-componentcomplete) () override<br>_Applies the default axes and reports ignored effects once the component is complete._  |
 | virtual [**DataRanges**](structQAccelPlot_1_1PlotSeries_1_1DataRanges.md) | [**computeDataRanges**](#function-computedataranges) () const<br>_Scans the records for their ranges. The default implementation scans the data points._  |
 | virtual [**DataPointStore::Ranges**](classQAccelPlot_1_1DataPointStore.md#typedef-ranges) | [**dataPointRanges**](#function-datapointranges) (int first, int last) const<br>_Returns the ranges stored data points [_ _first_ _,__last_ _) add to the data ranges._ |
 | virtual int | [**dataPointValueCount**](#function-datapointvaluecount) () const<br>_Returns the number of values per data point that_ `setData()` _and_`setDataF()` _take._ |
@@ -268,6 +270,7 @@ flowchart TB
 |  void | [**supportHover**](#function-supporthover) () <br>_Makes the series accept hover events while_ `hoverEnabled` _is_`true` _._ |
 | virtual bool | [**supportsEffect**](#function-supportseffect) (const [**SeriesEffect**](classQAccelPlot_1_1SeriesEffect.md) & effect) const<br>_Returns whether the series draws_ _effect_ _. The default draws none._ |
 | virtual bool | [**updateDataRangeInputs**](#function-updatedatarangeinputs) (const [**DataUpdate**](structQAccelPlot_1_1PlotSeries_1_1DataUpdate.md) & dataUpdate) <br>_Updates what_ `computeDataRanges()` _and_`dataPointRanges()` _read after the data points changed._ |
+|  void | [**updatePolish**](#function-updatepolish) () override<br>_Warns when the series has data but no axis to draw it against._  |
 |  void | [**updateRenderCapacity**](#function-updaterendercapacity) (int capacity, int recordCount, [**CapacityOverflow**](classQAccelPlot_1_1PlotSeries.md#enum-capacityoverflow) overflow=CapacityOverflow::DropsExcess) <br>_Stores_ _capacity_ _, the number of records the GPU buffers hold, and warns when__recordCount_ _newly exceeds it._ |
 |  bool | [**validateDataPointIndex**](#function-validatedatapointindex) (int index) const<br>_Returns whether_ _index_ _is the index of a stored data point; warns otherwise._ |
 |  bool | [**validateDataSize**](#function-validatedatasize) (std::size\_t valueCount, int count, bool floatData, int valuesPerDataPoint=0) const<br>_Returns whether_ _valueCount_ _values hold__count_ _data points; warns otherwise._ |
@@ -535,13 +538,17 @@ QRectF QAccelPlot::PlotSeries::plotRect;
 
 ### property xAxis {#property-xaxis-12}
 
-_Horizontal axis used for data-to-pixel coordinate mapping._ 
+_Horizontal axis used for data-to-pixel coordinate mapping. Default: the_ `xAxis` _of the plot._
 ```C++
 Axis* QAccelPlot::PlotSeries::xAxis;
 ```
 
 
 
+Assign `undefined` to restore the default. `null` means no axis: the series is not drawn. A visible series that has data but no axis logs a warning. 
+
+
+        
 
 <hr>
 
@@ -550,13 +557,17 @@ Axis* QAccelPlot::PlotSeries::xAxis;
 
 ### property yAxis {#property-yaxis-12}
 
-_Vertical axis used for data-to-pixel coordinate mapping._ 
+_Vertical axis used for data-to-pixel coordinate mapping. Default: the_ `yAxis` _of the plot._
 ```C++
 Axis* QAccelPlot::PlotSeries::yAxis;
 ```
 
 
 
+Assign `undefined` to restore the default. `null` means no axis, as for `xAxis`. 
+
+
+        
 
 <hr>
 ## Public Signals Documentation
@@ -979,6 +990,36 @@ void QAccelPlot::PlotSeries::postDataF (
 
 
 
+### function resetXAxis {#function-resetxaxis}
+
+_Restores the default horizontal axis, the_ `xAxis` _of the plot._
+```C++
+void QAccelPlot::PlotSeries::resetXAxis () 
+```
+
+
+
+
+<hr>
+
+
+
+
+### function resetYAxis {#function-resetyaxis}
+
+_Restores the default vertical axis, the_ `yAxis` _of the plot._
+```C++
+void QAccelPlot::PlotSeries::resetYAxis () 
+```
+
+
+
+
+<hr>
+
+
+
+
 ### function setData {#function-setdata-14}
 
 _Replaces the series data with_ _count_ _data points copied from an interleaved double array._
@@ -1203,6 +1244,7 @@ void QAccelPlot::PlotSeries::setPlotRect (
 
 ### function setXAxis {#function-setxaxis}
 
+_Sets the horizontal axis; null leaves the series without one instead of restoring the default._ 
 ```C++
 void QAccelPlot::PlotSeries::setXAxis (
     Axis * axis
@@ -1219,6 +1261,7 @@ void QAccelPlot::PlotSeries::setXAxis (
 
 ### function setYAxis {#function-setyaxis}
 
+_Sets the vertical axis; null leaves the series without one instead of restoring the default._ 
 ```C++
 void QAccelPlot::PlotSeries::setYAxis (
     Axis * axis
@@ -1235,12 +1278,17 @@ void QAccelPlot::PlotSeries::setYAxis (
 
 ### function xAxis {#function-xaxis-22}
 
+_Returns the horizontal axis in effect, or null for none._ 
 ```C++
 Axis * QAccelPlot::PlotSeries::xAxis () const
 ```
 
 
 
+A series constructed with the plot as its parent gets its default axes and `plotRect` once control returns to the event loop. 
+
+
+        
 
 <hr>
 
@@ -1268,6 +1316,7 @@ The first read after a data update scans the records, unless the update came wit
 
 ### function yAxis {#function-yaxis-22}
 
+_Returns the vertical axis in effect, or null for none._ 
 ```C++
 Axis * QAccelPlot::PlotSeries::yAxis () const
 ```
@@ -1499,7 +1548,7 @@ void QAccelPlot::PlotSeries::classBegin () override
 
 ### function componentComplete {#function-componentcomplete}
 
-_Reports ignored effects once the component is complete._ 
+_Applies the default axes and reports ignored effects once the component is complete._ 
 ```C++
 void QAccelPlot::PlotSeries::componentComplete () override
 ```
@@ -2144,6 +2193,25 @@ virtual bool QAccelPlot::PlotSeries::updateDataRangeInputs (
 
 
 Runs before the data ranges are widened or rescanned; a bound axis with `autoRescale` reads them right after. Returns `true` when the change moved the ranges of data points other than the modified or appended ones, so the data ranges are rescanned. The default does nothing and returns `false`. 
+
+
+        
+
+<hr>
+
+
+
+
+### function updatePolish {#function-updatepolish}
+
+_Warns when the series has data but no axis to draw it against._ 
+```C++
+void QAccelPlot::PlotSeries::updatePolish () override
+```
+
+
+
+Call `polish()` only when the series may have started to lack an axis, such as when its first data arrives, so that a series that streams data without an axis does not repeat the warning. 
 
 
         
