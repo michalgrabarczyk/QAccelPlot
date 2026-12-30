@@ -1,0 +1,158 @@
+#
+# SPDX-FileCopyrightText: 2026 Michal Grabarczyk
+# SPDX-License-Identifier: MIT
+#
+name: macOS
+
+# Hosted macOS runners are often unavailable, which fails a run. Pull requests therefore skip
+# macOS, and a maintainer starts this workflow on a branch or before a release.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Qt ${{ matrix.qt_version }} / macOS / Metal
+    runs-on: macos-15
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        qt_version:
+          - '6.2.4'
+          - '6.8.3'
+          - '6.12.0'
+    env:
+      QSG_RHI_BACKEND: metal
+      QACCELPLOT_EXPECTED_GRAPHICS_API: metal
+      QACCELPLOT_EXPECTED_QT_VERSION: ${{ matrix.qt_version }}
+      QSG_RHI_PREFER_SOFTWARE_RENDERER: '0'
+      QSG_RENDER_LOOP: basic
+      # Hosted macOS desktops expose only about 1024px of logical width. This
+      # keeps windows visible; screenshots are rendered separately into
+      # full-resolution offscreen targets by the example capture helper.
+      QT_SCALE_FACTOR: '0.5'
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v6
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+
+      - name: Install Qt
+        uses: ./.github/actions/install-qt
+        with:
+          version: ${{ matrix.qt_version }}
+
+      - name: Configure CMake
+        run: >-
+          cmake -S . -B build -G Ninja
+          -DCMAKE_BUILD_TYPE=Release
+          -DQACCELPLOT_BUILD_TESTS=ON
+          -DQACCELPLOT_BUILD_VISUAL_TESTS=ON
+          -DQACCELPLOT_FORCE_ASSERTS=ON
+          -DQACCELPLOT_DEPLOY_EXAMPLES=OFF
+          -DQACCELPLOT_INSTALL=OFF
+
+      - name: Build all examples and unit tests
+        id: build
+        run: cmake --build build --config Release --parallel 4 --target QAccelPlotExamples QAccelPlotTests
+
+      - name: Capture every example
+        run: ctest --test-dir build -C Release --output-on-failure -L visual-smoke
+
+      # Proves each capture used Metal and the requested Qt version. Unit tests skip their
+      # rendering checks on a software fallback, so this is what keeps a fallback from passing.
+      - name: Validate every screenshot
+        run: ctest --test-dir build -C Release --output-on-failure -L visual-validation
+
+      - name: Run unit tests
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        env:
+          # Pixel checks expect one logical pixel per physical pixel; test windows fit the hosted desktop.
+          QT_SCALE_FACTOR: '1'
+          QT_FORCE_STDERR_LOGGING: '1'
+        run: ctest --test-dir build -C Release --output-on-failure -L '^unit-test$'
+
+      - name: Upload screenshots and test log
+        if: always()
+        id: upload-visual-artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: visual-${{ matrix.qt_version }}-metal-macos-15
+          if-no-files-found: error
+          overwrite: true
+          path: |
+            build/examples/test/screenshots/
+            build/Testing/Temporary/LastTest.log
+
+      - name: Add visual artifact link to job summary
+        if: always() && steps.upload-visual-artifacts.outputs.artifact-url != ''
+        run: |
+          echo "### Screenshots" >> "$GITHUB_STEP_SUMMARY"
+          echo "[Download screenshots](${{ steps.upload-visual-artifacts.outputs.artifact-url }})" >> "$GITHUB_STEP_SUMMARY"
+
+  # Installs the library, then builds and runs QAccelPlot/test/consumer twice: against the
+  # installed package, where it also compiles every installed header on its own, and against
+  # the checkout through add_subdirectory.
+  package:
+    name: Package / Qt 6.8.3 / macOS
+    runs-on: macos-15
+    timeout-minutes: 30
+    env:
+      QSG_RHI_PREFER_SOFTWARE_RENDERER: '0'
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Install Qt
+        uses: ./.github/actions/install-qt
+        with:
+          version: '6.8.3'
+
+      - name: Configure the library
+        run: >-
+          cmake -S . -B build/library -G Ninja
+          -DCMAKE_BUILD_TYPE=Release
+          -DQACCELPLOT_BUILD_TESTS=OFF
+          -DQACCELPLOT_BUILD_EXAMPLES=OFF
+          -DQACCELPLOT_INSTALL=ON
+
+      - name: Build the library
+        run: cmake --build build/library --config Release --parallel 4
+
+      - name: Install the library
+        run: cmake --install build/library --config Release --prefix "${{ github.workspace }}/build/prefix"
+
+      - name: Configure the consumer of the installed package
+        run: >-
+          cmake -S QAccelPlot/test/consumer -B build/consumer-package -G Ninja
+          -DCMAKE_BUILD_TYPE=Release
+          "-DCMAKE_PREFIX_PATH=${{ github.workspace }}/build/prefix"
+
+      - name: Build the consumer of the installed package
+        run: cmake --build build/consumer-package --config Release --parallel 4
+
+      - name: Run the consumer of the installed package
+        run: ctest --test-dir build/consumer-package -C Release --output-on-failure
+
+      - name: Configure the consumer of the checkout
+        run: >-
+          cmake -S QAccelPlot/test/consumer -B build/consumer-subdirectory -G Ninja
+          -DCMAKE_BUILD_TYPE=Release
+          -DQACCELPLOT_CONSUMER_ADD_SUBDIRECTORY=ON
+
+      - name: Build the consumer of the checkout
+        run: cmake --build build/consumer-subdirectory --config Release --parallel 4
+
+      - name: Run the consumer of the checkout
+        run: ctest --test-dir build/consumer-subdirectory -C Release --output-on-failure

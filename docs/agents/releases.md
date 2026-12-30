@@ -12,6 +12,8 @@ creating a release tag:
    `docs/guide/versioning.md` to the new tag, since the release documentation is
    built from the tagged commit, and regenerate `llms-full.txt`.
 5. Merge the release change into `main` and ensure normal CI passes.
+6. Run the macOS workflow on `main` with `gh workflow run macos.yml --ref main`
+   and wait for it to pass. Pull requests do not run the macOS jobs.
 
 Create and push the matching tag from `main`:
 

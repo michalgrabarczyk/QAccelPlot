@@ -128,10 +128,6 @@ jobs:
             os: windows-2025
             os_name: Windows
             generator: -G "Visual Studio 18 2026" -A x64
-          - qt_version: '6.8.3'
-            os: macos-15
-            os_name: macOS
-            generator: -G Ninja
     env:
       # Hosted runners have no GPU: Mesa llvmpipe renders on Linux, the WARP adapter on Windows.
       LIBGL_ALWAYS_SOFTWARE: '1'
