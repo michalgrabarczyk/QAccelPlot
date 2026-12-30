@@ -21,6 +21,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   the subgrid, and `RoundValuesAndBounds` draws them at the bounds too.
 - The `QList<QPointF>` overload of `LineCurve` and `PointCloud` `setData()` can no
   longer be called by name with `QMetaObject::invokeMethod()`.
+- A series whose `xAxis` or `yAxis` is unset uses that of its plot; `null` means
+  no axis. A visible series that has data but no axis logs a warning.
 
 ### Fixed
 
