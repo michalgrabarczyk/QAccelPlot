@@ -15,8 +15,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   a grid that stays still while the axis rescales.
 - `PlotView.leftPadding`, `topPadding`, `rightPadding`, and `bottomPadding` set
   the padding of one side; an unset side follows `padding`.
-- C++ tick label formatters opt in to clock and calendar steps by overriding
-  `TickLabelFormatter::usesCalendarSteps()`.
+- C++ tick label formatters choose which values get ticks by overriding
+  `TickLabelFormatter::tickValues()`.
 
 ### Changed
 

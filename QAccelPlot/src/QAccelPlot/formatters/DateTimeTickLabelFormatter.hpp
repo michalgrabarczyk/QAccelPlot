@@ -42,8 +42,11 @@ public:
     /// Returns \c 0 for a format without a date or time, and while a \c tickLabel callback is set. A subclass that
     /// labels ticks without using \c dateTimeFormat should override it.
     qreal minimumTickStep() const override;
-    /// \brief Returns \c true.
-    bool usesCalendarSteps() const override;
+    /// \brief Returns the round local clock times and calendar dates that get ticks in the range of \a request.
+    ///
+    /// The step is no finer than \c minimumTickStep() and counts 30 days per month and 365 per year. Returns
+    /// \c std::nullopt for a range beyond 100 million days from the epoch.
+    std::optional<AxisTickValues> tickValues(const TickRequest& request) const override;
 
 signals:
     /// \brief Emitted when the dateTimeFormat property changes.

@@ -66,9 +66,9 @@ qreal TickLabelFormatter::minimumTickStep() const
     return 0.0;
 }
 
-bool TickLabelFormatter::usesCalendarSteps() const
+std::optional<AxisTickValues> TickLabelFormatter::tickValues([[maybe_unused]] const TickRequest& request) const
 {
-    return false;
+    return std::nullopt;
 }
 
 QJSValue TickLabelFormatter::tickLabel() const

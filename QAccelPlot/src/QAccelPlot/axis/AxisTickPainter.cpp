@@ -7,7 +7,6 @@
 #include "QAccelPlot/MathUtils.hpp"
 #include "QAccelPlot/axis/Axis.hpp"
 #include "QAccelPlot/axis/internal/AxisLabelLayout.hpp"
-#include "QAccelPlot/axis/internal/CalendarTicks.hpp"
 #include "QAccelPlot/formatters/TickLabelFormatter.hpp"
 #include "QAccelPlot/formatters/internal/TickLabelStep.hpp"
 
@@ -18,7 +17,6 @@
 #include <algorithm>
 #include <cmath>
 #include <iterator>
-#include <optional>
 #include <utility>
 
 namespace QAccelPlot {
@@ -284,17 +282,6 @@ QList<qreal> visibleExplicitValues(const QList<qreal>& values, const VisibleRang
     return visible;
 }
 
-/// \brief Returns the tick values at calendar steps when \a ticker's formatter asks for them and the calendar covers the range.
-std::optional<AxisTickValues> requestedCalendarTickValues(const qreal viewportLow, const qreal viewportHigh, const AxisTicker& ticker)
-{
-    const auto* const formatter = ticker.tickLabelFormatter();
-    if (!formatter->usesCalendarSteps()) {
-        return std::nullopt;
-    }
-    return Internal::calendarTickValues({viewportLow, viewportHigh, std::min(ticker.tickCount(), AxisTickPainter::kMaximumTickCount),
-        std::clamp(ticker.subtickCount(), 0, AxisTickPainter::kMaximumSubtickCount), formatter->minimumTickStep(), Internal::localTimeZone()});
-}
-
 /// \brief Adds a bound tick at each end of \a range to \a values; a tick already at a bound merges into it.
 void addBoundTicks(AxisTickValues& values, const VisibleRange& range)
 {
@@ -474,8 +461,10 @@ AxisTickValues AxisTickPainter::computeRoundTickValues(const qreal viewportLow, 
             return values;
         }
     }
-    if (const auto calendarValues = requestedCalendarTickValues(viewportLow, viewportHigh, ticker)) {
-        return *calendarValues;
+    const auto request
+        = TickRequest{viewportLow, viewportHigh, std::min(ticker.tickCount(), kMaximumTickCount), std::clamp(ticker.subtickCount(), 0, kMaximumSubtickCount)};
+    if (const auto formatterValues = ticker.tickLabelFormatter()->tickValues(request)) {
+        return *formatterValues;
     }
     return computeLinearTickValues(viewportLow, viewportHigh, ticker);
 }

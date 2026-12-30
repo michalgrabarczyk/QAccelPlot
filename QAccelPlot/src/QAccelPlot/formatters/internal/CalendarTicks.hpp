@@ -4,7 +4,7 @@
 //
 #pragma once
 
-#include "QAccelPlot/axis/AxisTicks.hpp"
+#include "QAccelPlot/axis/AxisTickValues.hpp"
 
 #include <QTimeZone>
 

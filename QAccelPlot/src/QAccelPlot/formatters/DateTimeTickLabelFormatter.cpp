@@ -4,6 +4,7 @@
 //
 #include "QAccelPlot/formatters/DateTimeTickLabelFormatter.hpp"
 
+#include "QAccelPlot/formatters/internal/CalendarTicks.hpp"
 #include "QAccelPlot/internal/CalendarUnits.hpp"
 
 #include <QDateTime>
@@ -87,9 +88,10 @@ qreal DateTimeTickLabelFormatter::minimumTickStep() const
     return tickLabel().isCallable() ? 0.0 : smallestShownUnit(dateTimeFormat_);
 }
 
-bool DateTimeTickLabelFormatter::usesCalendarSteps() const
+std::optional<AxisTickValues> DateTimeTickLabelFormatter::tickValues(const TickRequest& request) const
 {
-    return true;
+    return Internal::calendarTickValues(
+        {request.viewportMin, request.viewportMax, request.tickCount, request.subtickCount, minimumTickStep(), Internal::localTimeZone()});
 }
 
 QString DateTimeTickLabelFormatter::doFormat(const qreal value, [[maybe_unused]] const qreal tickStep) const

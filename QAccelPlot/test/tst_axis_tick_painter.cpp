@@ -119,12 +119,15 @@ protected:
     }
 };
 
-// Labels ticks at calendar steps with their value.
-class CalendarStepTickLabelFormatter final : public QAccelPlot::TickLabelFormatter {
+// Puts ticks at fixed values and records what the axis asked for.
+class FixedValuesTickLabelFormatter final : public QAccelPlot::TickLabelFormatter {
 public:
-    bool usesCalendarSteps() const override
+    mutable QList<QAccelPlot::TickRequest> requests;
+
+    std::optional<QAccelPlot::AxisTickValues> tickValues(const QAccelPlot::TickRequest& request) const override
     {
-        return true;
+        requests.append(request);
+        return QAccelPlot::AxisTickValues{{3.0, 7.0}, {5.0}, 4.0, false};
     }
 
 protected:
@@ -400,7 +403,8 @@ private slots:
     void computeTicks_dateTimeTicksFollowTheClock();
     void computeTicks_dateTimeTicksAndBounds();
     void computeTicks_dateTimeCallbackReceivesTheCalendarStep();
-    void computeTickValues_customFormatterUsesCalendarSteps();
+    void computeTickValues_formatterChoosesTheValues();
+    void computeTickValues_logScaleIgnoresTheFormatterValues();
     void computeTickValues_beyondTheCalendarUsesRoundValues();
     void computeTickValues_hugeCountsStayBounded_data();
     void computeTickValues_hugeCountsStayBounded();
@@ -1131,23 +1135,43 @@ void TestAxisTickPainter::computeTicks_dateTimeCallbackReceivesTheCalendarStep()
     QCOMPARE(tickLabels(hours).first(), QStringLiteral("10800 s"));
 }
 
-void TestAxisTickPainter::computeTickValues_customFormatterUsesCalendarSteps()
+void TestAxisTickPainter::computeTickValues_formatterChoosesTheValues()
 {
-    auto formatter = CalendarStepTickLabelFormatter{};
+    auto formatter = FixedValuesTickLabelFormatter{};
     auto ticker = QAccelPlot::AxisTicker{};
+    ticker.setTickCount(4);
     ticker.setSubtickCount(2);
     ticker.setTickLabelFormatter(&formatter);
 
-    const auto values = QAccelPlot::AxisTickPainter::computeTickValues(onFirstOfJune(9), onFirstOfJune(9, 30), false, &ticker);
+    // A reversed viewport reaches the formatter in ascending order.
+    const auto values = QAccelPlot::AxisTickPainter::computeTickValues(10.0, 0.0, false, &ticker);
 
-    QCOMPARE(values.majorValues, (QList<qreal>{onFirstOfJune(9), onFirstOfJune(9, 10), onFirstOfJune(9, 20), onFirstOfJune(9, 30)}));
-    QCOMPARE(values.subtickValues.size(), 6);
-    QCOMPARE(values.subtickValues.first(), onFirstOfJune(9, 3, 20));
+    QCOMPARE(values.majorValues, (QList<qreal>{3.0, 7.0}));
+    QCOMPARE(values.subtickValues, (QList<qreal>{5.0}));
+    QCOMPARE(values.step, 4.0);
+    QCOMPARE(formatter.requests.size(), 1);
+    const auto& request = formatter.requests.first();
+    QCOMPARE(request.viewportMin, 0.0);
+    QCOMPARE(request.viewportMax, 10.0);
+    QCOMPARE(request.tickCount, 4);
+    QCOMPARE(request.subtickCount, 2);
+}
+
+void TestAxisTickPainter::computeTickValues_logScaleIgnoresTheFormatterValues()
+{
+    auto formatter = FixedValuesTickLabelFormatter{};
+    auto ticker = QAccelPlot::AxisTicker{};
+    ticker.setTickLabelFormatter(&formatter);
+
+    const auto values = QAccelPlot::AxisTickPainter::computeTickValues(1.0, 100.0, true, &ticker);
+
+    QCOMPARE(values.majorValues, (QList<qreal>{1.0, 10.0, 100.0}));
+    QVERIFY(formatter.requests.isEmpty());
 }
 
 void TestAxisTickPainter::computeTickValues_beyondTheCalendarUsesRoundValues()
 {
-    auto formatter = CalendarStepTickLabelFormatter{};
+    auto formatter = QAccelPlot::DateTimeTickLabelFormatter{};
     auto ticker = QAccelPlot::AxisTicker{};
     ticker.setTickLabelFormatter(&formatter);
 
