@@ -10,6 +10,7 @@
 #include "QAccelPlot/PlotRectangleZoom.hpp"
 #include "QAccelPlot/axis/Axis.hpp"
 #include "QAccelPlot/grid/Grid.hpp"
+#include "QAccelPlot/internal/ResettableValue.hpp"
 #include "QAccelPlot/series/PlotSeries.hpp"
 #include "QAccelPlot/theme/ColorPalette.hpp"
 
@@ -70,8 +71,20 @@ class PlotView : public QQuickItem {
     Q_PROPERTY(Axis* y2Axis READ y2Axis WRITE setY2Axis NOTIFY y2AxisChanged)
     /// \brief Additional axes beyond the primary four; each extra axis must supply its own side.
     Q_PROPERTY(QQmlListProperty<Axis> extraAxes READ extraAxes)
-    /// \brief Uniform padding in pixels between the plot area and the canvas edge. Default: 24.
+    /// \brief Padding in pixels, the default of \c leftPadding, \c topPadding, \c rightPadding, and \c bottomPadding. Default: 24.
     Q_PROPERTY(qreal padding READ padding WRITE setPadding NOTIFY paddingChanged)
+    /// \brief Gap in pixels between the item's left edge and the outermost visible axis on that side, or the plot area
+    /// when there is none. Defaults to \c padding; assign \c undefined to restore the default.
+    Q_PROPERTY(qreal leftPadding READ leftPadding WRITE setLeftPadding RESET resetLeftPadding NOTIFY leftPaddingChanged)
+    /// \brief Gap in pixels between the item's top edge and the outermost visible axis on that side, or the plot area
+    /// when there is none. Defaults to \c padding; assign \c undefined to restore the default.
+    Q_PROPERTY(qreal topPadding READ topPadding WRITE setTopPadding RESET resetTopPadding NOTIFY topPaddingChanged)
+    /// \brief Gap in pixels between the item's right edge and the outermost visible axis on that side, or the plot area
+    /// when there is none. Defaults to \c padding; assign \c undefined to restore the default.
+    Q_PROPERTY(qreal rightPadding READ rightPadding WRITE setRightPadding RESET resetRightPadding NOTIFY rightPaddingChanged)
+    /// \brief Gap in pixels between the item's bottom edge and the outermost visible axis on that side, or the plot area
+    /// when there is none. Defaults to \c padding; assign \c undefined to restore the default.
+    Q_PROPERTY(qreal bottomPadding READ bottomPadding WRITE setBottomPadding RESET resetBottomPadding NOTIFY bottomPaddingChanged)
     /// \brief Read-only: plot area rectangle in item-local pixel coordinates.
     Q_PROPERTY(QRectF plotRect READ plotRect NOTIFY plotRectChanged)
     /// \brief Background color of the plot data area. Default: \c Colors.dark.plotArea.
@@ -150,10 +163,38 @@ public:
     /// \brief Returns the QML list property for extra axes.
     QQmlListProperty<Axis> extraAxes();
 
-    /// \brief Returns the uniform canvas padding in pixels.
+    /// \brief Returns the default padding of the four sides in pixels.
     qreal padding() const;
-    /// \brief Sets the canvas padding to \a p pixels.
+    /// \brief Sets the padding of every side without a padding of its own to \a p pixels.
     void setPadding(qreal p);
+
+    /// \brief Returns the left padding in effect, in pixels.
+    qreal leftPadding() const;
+    /// \brief Sets the left padding to \a p pixels; NaN makes it follow \c padding again.
+    void setLeftPadding(qreal p);
+    /// \brief Makes the left padding follow \c padding again.
+    void resetLeftPadding();
+
+    /// \brief Returns the top padding in effect, in pixels.
+    qreal topPadding() const;
+    /// \brief Sets the top padding to \a p pixels; NaN makes it follow \c padding again.
+    void setTopPadding(qreal p);
+    /// \brief Makes the top padding follow \c padding again.
+    void resetTopPadding();
+
+    /// \brief Returns the right padding in effect, in pixels.
+    qreal rightPadding() const;
+    /// \brief Sets the right padding to \a p pixels; NaN makes it follow \c padding again.
+    void setRightPadding(qreal p);
+    /// \brief Makes the right padding follow \c padding again.
+    void resetRightPadding();
+
+    /// \brief Returns the bottom padding in effect, in pixels.
+    qreal bottomPadding() const;
+    /// \brief Sets the bottom padding to \a p pixels; NaN makes it follow \c padding again.
+    void setBottomPadding(qreal p);
+    /// \brief Makes the bottom padding follow \c padding again.
+    void resetBottomPadding();
 
     /// \brief Returns the current plot area rectangle in item-local coordinates.
     QRectF plotRect() const;
@@ -198,6 +239,14 @@ signals:
     void y2AxisChanged();
     /// \brief Emitted when the padding property changes.
     void paddingChanged();
+    /// \brief Emitted when the left padding in effect changes.
+    void leftPaddingChanged();
+    /// \brief Emitted when the top padding in effect changes.
+    void topPaddingChanged();
+    /// \brief Emitted when the right padding in effect changes.
+    void rightPaddingChanged();
+    /// \brief Emitted when the bottom padding in effect changes.
+    void bottomPaddingChanged();
     /// \brief Emitted when the plotRect changes (axis layout recalculated).
     void plotRectChanged();
     /// \brief Emitted when the plotAreaColor property changes.
@@ -273,6 +322,8 @@ private:
     void cancelRectangleSelection();
     // Returns whether the user drags a zoom rectangle, during which axes don't scroll.
     bool isSelectingRectangle() const;
+    // Sets the padding of one side, or resets it when p is NaN, and emits changed when the padding in effect changed.
+    void setSidePadding(Internal::ResettableValue<qreal>& side, qreal p, void (PlotView::*changed)());
     void layoutAxes();
     // Checks every aspect lock again, warns once about each newly rejected link, and applies contain.
     void refreshAspectLocks();
@@ -324,6 +375,10 @@ private:
     PlotMouseEvent mouseDoubleClickEvent_{this};
     PlotMouseEvent mouseMoveEvent_{this};
     qreal padding_{24.0};
+    Internal::ResettableValue<qreal> leftPadding_{padding_};
+    Internal::ResettableValue<qreal> topPadding_{padding_};
+    Internal::ResettableValue<qreal> rightPadding_{padding_};
+    Internal::ResettableValue<qreal> bottomPadding_{padding_};
     QRectF plotRect_;
     QColor plotAreaColor_{ColorPalette::dark().plotArea};
     QColor axesAreaColor_{ColorPalette::dark().axesArea};

@@ -216,6 +216,7 @@ private slots:
     void aspectRatio_setsPixelsPerUnitRatio();
     void resize_keepsRatioAndVisibleRanges_data();
     void resize_keepsRatioAndVisibleRanges();
+    void sidePaddingChange_keepsRatioAndVisibleRanges();
     void viewportRanges_sameResultInEitherOrder();
     void widerRangeFromCode_widensTheOtherAxis();
     void narrowingOneAxisFromCode_isWidenedBack();
@@ -408,6 +409,21 @@ void TestAspectLock::resize_keepsRatioAndVisibleRanges()
     QVERIFY(covers(rig.yAxis, 0.0, 10.0));
     QCOMPARE_NEAR(center(rig.xAxis), 10.0);
     QCOMPARE_NEAR(center(rig.yAxis), 5.0);
+}
+
+void TestAspectLock::sidePaddingChange_keepsRatioAndVisibleRanges()
+{
+    auto rig = LockRig{};
+    rig.xAxis->setViewportRange(0.0, 20.0);
+    rig.yAxis->setViewportRange(0.0, 10.0);
+    rig.yAxis->setAspectAxis(rig.xAxis);
+
+    rig.plot.setRightPadding(150.0);
+
+    QCOMPARE(rig.plot.plotRect(), QRectF(0.0, 0.0, 250.0, 200.0));
+    QCOMPARE_NEAR(lockRatio(rig.plot, rig.yAxis, rig.xAxis), 1.0);
+    QVERIFY(covers(rig.xAxis, 0.0, 20.0));
+    QVERIFY(covers(rig.yAxis, 0.0, 10.0));
 }
 
 void TestAspectLock::viewportRanges_sameResultInEitherOrder()
