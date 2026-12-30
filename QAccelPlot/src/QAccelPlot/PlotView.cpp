@@ -43,6 +43,7 @@ constexpr auto kOverlayZ = qreal{2};
 constexpr auto kEmptyPlotAreaLength = qreal{1};
 // Change of a viewport range, relative to its span, that a wheel step counts as rounding instead of a zoom.
 constexpr auto kWheelRoundingTolerance = 1e-9;
+constexpr auto kNaN = std::numeric_limits<qreal>::quiet_NaN();
 
 // Returns ratio clamped to [0, 1]. Works on values: MSVC 19.52 miscompiles the reference-returning qBound inlined into
 // zoomPlotAreaAtPosition, loading the clamped value where it needs its address.
@@ -502,7 +503,7 @@ void PlotView::setLeftPadding(const qreal p)
 
 void PlotView::resetLeftPadding()
 {
-    setLeftPadding(std::numeric_limits<qreal>::quiet_NaN());
+    setLeftPadding(kNaN);
 }
 
 qreal PlotView::topPadding() const
@@ -517,7 +518,7 @@ void PlotView::setTopPadding(const qreal p)
 
 void PlotView::resetTopPadding()
 {
-    setTopPadding(std::numeric_limits<qreal>::quiet_NaN());
+    setTopPadding(kNaN);
 }
 
 qreal PlotView::rightPadding() const
@@ -532,7 +533,7 @@ void PlotView::setRightPadding(const qreal p)
 
 void PlotView::resetRightPadding()
 {
-    setRightPadding(std::numeric_limits<qreal>::quiet_NaN());
+    setRightPadding(kNaN);
 }
 
 qreal PlotView::bottomPadding() const
@@ -547,7 +548,7 @@ void PlotView::setBottomPadding(const qreal p)
 
 void PlotView::resetBottomPadding()
 {
-    setBottomPadding(std::numeric_limits<qreal>::quiet_NaN());
+    setBottomPadding(kNaN);
 }
 
 QRectF PlotView::plotRect() const

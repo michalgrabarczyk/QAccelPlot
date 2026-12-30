@@ -170,28 +170,28 @@ public:
 
     /// \brief Returns the left padding in effect, in pixels.
     qreal leftPadding() const;
-    /// \brief Sets the left padding to \a p pixels. NaN makes it follow \c padding again.
+    /// \brief Sets the left padding to \a p pixels; NaN makes it follow \c padding again.
     void setLeftPadding(qreal p);
     /// \brief Makes the left padding follow \c padding again.
     void resetLeftPadding();
 
     /// \brief Returns the top padding in effect, in pixels.
     qreal topPadding() const;
-    /// \brief Sets the top padding to \a p pixels. NaN makes it follow \c padding again.
+    /// \brief Sets the top padding to \a p pixels; NaN makes it follow \c padding again.
     void setTopPadding(qreal p);
     /// \brief Makes the top padding follow \c padding again.
     void resetTopPadding();
 
     /// \brief Returns the right padding in effect, in pixels.
     qreal rightPadding() const;
-    /// \brief Sets the right padding to \a p pixels. NaN makes it follow \c padding again.
+    /// \brief Sets the right padding to \a p pixels; NaN makes it follow \c padding again.
     void setRightPadding(qreal p);
     /// \brief Makes the right padding follow \c padding again.
     void resetRightPadding();
 
     /// \brief Returns the bottom padding in effect, in pixels.
     qreal bottomPadding() const;
-    /// \brief Sets the bottom padding to \a p pixels. NaN makes it follow \c padding again.
+    /// \brief Sets the bottom padding to \a p pixels; NaN makes it follow \c padding again.
     void setBottomPadding(qreal p);
     /// \brief Makes the bottom padding follow \c padding again.
     void resetBottomPadding();
