@@ -485,6 +485,10 @@
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
+         <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/structQAccelPlot_1_1Internal_1_1CalendarTickParams/</loc>
+         <lastmod>2026-12-30</lastmod>
+    </url>
+    <url>
          <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/classQAccelPlot_1_1Internal_1_1CategoryColorTexture/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
@@ -993,6 +997,10 @@
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
+         <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/structQAccelPlot_1_1TickRequest/</loc>
+         <lastmod>2026-12-30</lastmod>
+    </url>
+    <url>
          <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/structQAccelPlot_1_1TickSet/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
@@ -1289,6 +1297,14 @@
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
+         <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/AxisTickValues_8hpp/</loc>
+         <lastmod>2026-12-30</lastmod>
+    </url>
+    <url>
+         <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/AxisTickValues_8hpp_source/</loc>
+         <lastmod>2026-12-30</lastmod>
+    </url>
+    <url>
          <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/AxisTicker_8hpp/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
@@ -1529,6 +1545,14 @@
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
+         <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/CalendarTicks_8hpp/</loc>
+         <lastmod>2026-12-30</lastmod>
+    </url>
+    <url>
+         <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/CalendarTicks_8hpp_source/</loc>
+         <lastmod>2026-12-30</lastmod>
+    </url>
+    <url>
          <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/NumericLabel_8hpp/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
@@ -1718,6 +1742,14 @@
     </url>
     <url>
          <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/AspectLock_8hpp_source/</loc>
+         <lastmod>2026-12-30</lastmod>
+    </url>
+    <url>
+         <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/CalendarUnits_8hpp/</loc>
+         <lastmod>2026-12-30</lastmod>
+    </url>
+    <url>
+         <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/CalendarUnits_8hpp_source/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>

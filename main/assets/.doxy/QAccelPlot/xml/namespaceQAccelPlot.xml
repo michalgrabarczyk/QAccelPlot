@@ -32,6 +32,7 @@
     <innerclass refid="classQAccelPlot_1_1DateTimeTickLabelFormatter" prot="public">QAccelPlot::DateTimeTickLabelFormatter</innerclass>
     <innerclass refid="classQAccelPlot_1_1NumericTickLabelFormatter" prot="public">QAccelPlot::NumericTickLabelFormatter</innerclass>
     <innerclass refid="classQAccelPlot_1_1TextTickLabelFormatter" prot="public">QAccelPlot::TextTickLabelFormatter</innerclass>
+    <innerclass refid="structQAccelPlot_1_1TickRequest" prot="public">QAccelPlot::TickRequest</innerclass>
     <innerclass refid="structQAccelPlot_1_1TickSet" prot="public">QAccelPlot::TickSet</innerclass>
     <innerclass refid="structQAccelPlot_1_1TickSetFormat" prot="public">QAccelPlot::TickSetFormat</innerclass>
     <innerclass refid="structQAccelPlot_1_1TickSetLabels" prot="public">QAccelPlot::TickSetLabels</innerclass>
@@ -142,7 +143,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="36" column="1" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="36" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="37" column="1" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="37" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="InspectionResult_8hpp_1a6488b8f3f1c05e199ceea1adf4967b66" prot="public" static="no">
         <type><ref refid="namespaceQAccelPlot_1_1InspectionNS_1af88a65809f202f2780f8465c0eb7c2d1" kindref="member">InspectionNS::Status</ref></type>

@@ -125,7 +125,9 @@ See [QAccelPlot::TickLabelFormatter](classQAccelPlot_1_1TickLabelFormatter.md)
 | ---: | :--- |
 |   | [**DateTimeTickLabelFormatter**](#function-datetimeticklabelformatter) (QObject \* parent=nullptr) <br>_Constructs a_ [_**DateTimeTickLabelFormatter**_](classQAccelPlot_1_1DateTimeTickLabelFormatter.md) _with the given__parent_ _._ |
 |  QString | [**dateTimeFormat**](#function-datetimeformat-22) () const<br>_Returns the current date/time format string._  |
+| virtual qreal | [**minimumTickStep**](#function-minimumtickstep) () override const<br>_Returns the smallest unit_ `dateTimeFormat` _shows, in milliseconds._ |
 |  void | [**setDateTimeFormat**](#function-setdatetimeformat) (const QString & format) <br>_Sets the date/time format string to_ _format_ _._ |
+| virtual std::optional&lt; [**AxisTickValues**](structQAccelPlot_1_1AxisTickValues.md) &gt; | [**tickValues**](#function-tickvalues) (const [**TickRequest**](structQAccelPlot_1_1TickRequest.md) & request) override const<br>_Returns the round local clock times and calendar dates that get ticks in the range of_ _request_ _._ |
 
 
 ## Public Functions inherited from QAccelPlot::TickLabelFormatter
@@ -145,6 +147,7 @@ See [QAccelPlot::TickLabelFormatter](classQAccelPlot_1_1TickLabelFormatter.md)
 |  void | [**setDecimals**](classQAccelPlot_1_1TickLabelFormatter.md#function-setdecimals) (int decimals) <br>_Sets the number of decimal places of the tick labels to_ _decimals_ _._ |
 |  void | [**setTickLabel**](classQAccelPlot_1_1TickLabelFormatter.md#function-setticklabel) (const QJSValue & tickLabel) <br>_Sets the JavaScript override callback to_ _tickLabel_ _._ |
 |  QJSValue | [**tickLabel**](classQAccelPlot_1_1TickLabelFormatter.md#function-ticklabel-22) () const<br>_Returns the optional JavaScript override callback._  |
+| virtual std::optional&lt; [**AxisTickValues**](structQAccelPlot_1_1AxisTickValues.md) &gt; | [**tickValues**](classQAccelPlot_1_1TickLabelFormatter.md#function-tickvalues) (const [**TickRequest**](structQAccelPlot_1_1TickRequest.md) & request) const<br>_Returns the values that get ticks on a linear axis showing the range in_ _request_ _._ |
 
 
 
@@ -219,7 +222,10 @@ See [QAccelPlot::TickLabelFormatter](classQAccelPlot_1_1TickLabelFormatter.md)
 ## Detailed Description
 
 
-Tick values are interpreted as milliseconds since the Unix epoch (1970-01-01T00:00:00 UTC). Nonfinite values and values outside the qint64 millisecond range produce an empty label.
+Tick values are interpreted as milliseconds since the Unix epoch (1970-01-01T00:00:00 UTC) and shown in local time. Nonfinite values and values outside the qint64 millisecond range produce an empty label.
+
+
+Ticks sit at round local clock times and calendar dates, such as every 15 minutes, 6 hours, Monday, or 3 months. They are never closer than the smallest unit `dateTimeFormat` shows, so an axis zoomed in further may have no tick in view. A `tickLabel` callback lifts this minimum; its `tickStep` argument, which counts 30 days per month and 365 per year, tells which format suits the zoom level.
 
 
 
@@ -301,6 +307,27 @@ QString QAccelPlot::DateTimeTickLabelFormatter::dateTimeFormat () const
 
 
 
+### function minimumTickStep {#function-minimumtickstep}
+
+_Returns the smallest unit_ `dateTimeFormat` _shows, in milliseconds._
+```C++
+virtual qreal QAccelPlot::DateTimeTickLabelFormatter::minimumTickStep () override const
+```
+
+
+
+Returns `0` for a format without a date or time, and while a `tickLabel` callback is set. A subclass that labels ticks without using `dateTimeFormat` should override it. 
+
+
+        
+Implements [*QAccelPlot::TickLabelFormatter::minimumTickStep*](classQAccelPlot_1_1TickLabelFormatter.md#function-minimumtickstep)
+
+
+<hr>
+
+
+
+
 ### function setDateTimeFormat {#function-setdatetimeformat}
 
 _Sets the date/time format string to_ _format_ _._
@@ -311,6 +338,29 @@ void QAccelPlot::DateTimeTickLabelFormatter::setDateTimeFormat (
 ```
 
 
+
+
+<hr>
+
+
+
+
+### function tickValues {#function-tickvalues}
+
+_Returns the round local clock times and calendar dates that get ticks in the range of_ _request_ _._
+```C++
+virtual std::optional< AxisTickValues > QAccelPlot::DateTimeTickLabelFormatter::tickValues (
+    const TickRequest & request
+) override const
+```
+
+
+
+The step is no finer than `minimumTickStep()` and counts 30 days per month and 365 per year. Returns `std::nullopt` for a range beyond 100 million days from the epoch. 
+
+
+        
+Implements [*QAccelPlot::TickLabelFormatter::tickValues*](classQAccelPlot_1_1TickLabelFormatter.md#function-tickvalues)
 
 
 <hr>

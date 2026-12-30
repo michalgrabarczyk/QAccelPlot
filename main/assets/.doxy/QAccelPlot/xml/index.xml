@@ -801,6 +801,14 @@
     <member refid="classQAccelPlot_1_1Border_1a5b5233d12e10727f6148717faff188e1" kind="signal"><name>colorChanged</name></member>
     <member refid="classQAccelPlot_1_1Border_1ab94b6be54bc4bb575bd0019b592bd617" kind="signal"><name>widthChanged</name></member>
   </compound>
+  <compound refid="structQAccelPlot_1_1Internal_1_1CalendarTickParams" kind="struct"><name>QAccelPlot::Internal::CalendarTickParams</name>
+    <member refid="structQAccelPlot_1_1Internal_1_1CalendarTickParams_1a61f6d0759216ffdb8b47100f00d173ac" kind="variable"><name>viewportLow</name></member>
+    <member refid="structQAccelPlot_1_1Internal_1_1CalendarTickParams_1a87d22fc3010e9fa77b63f3207c8be50c" kind="variable"><name>viewportHigh</name></member>
+    <member refid="structQAccelPlot_1_1Internal_1_1CalendarTickParams_1a04b7398e6cc5bedbb45bd23a94bc767f" kind="variable"><name>tickCount</name></member>
+    <member refid="structQAccelPlot_1_1Internal_1_1CalendarTickParams_1a9a164706e83db5d72ed22a18940d9e71" kind="variable"><name>subtickCount</name></member>
+    <member refid="structQAccelPlot_1_1Internal_1_1CalendarTickParams_1ad036a29e0be322c976b62cf5bcfe4c0f" kind="variable"><name>minimumStep</name></member>
+    <member refid="structQAccelPlot_1_1Internal_1_1CalendarTickParams_1a511dd1815de6514f2658bc6c34f342ee" kind="variable"><name>timeZone</name></member>
+  </compound>
   <compound refid="structQAccelPlot_1_1CandlestickSeries_1_1CandleBoxes" kind="struct"><name>QAccelPlot::CandlestickSeries::CandleBoxes</name>
     <member refid="structQAccelPlot_1_1CandlestickSeries_1_1CandleBoxes_1a716bfd946421f8c6b2631cce8255e552" kind="variable"><name>boxes</name></member>
     <member refid="structQAccelPlot_1_1CandlestickSeries_1_1CandleBoxes_1aa564fefb73592b216f65ba3ca810dffa" kind="variable"><name>count</name></member>
@@ -1716,6 +1724,8 @@
     <member refid="classQAccelPlot_1_1DateTimeTickLabelFormatter_1aa2ceec58053498d02cec9ea1f70080b7" kind="function"><name>DateTimeTickLabelFormatter</name></member>
     <member refid="classQAccelPlot_1_1DateTimeTickLabelFormatter_1aba2c9ce649b56ccf2cf4d8bdc3fc7682" kind="function"><name>dateTimeFormat</name></member>
     <member refid="classQAccelPlot_1_1DateTimeTickLabelFormatter_1a05e346c3261a93ffde74d53204f17da6" kind="function"><name>setDateTimeFormat</name></member>
+    <member refid="classQAccelPlot_1_1DateTimeTickLabelFormatter_1a709ea2b4ade5b6ba6777848be3986b20" kind="function"><name>minimumTickStep</name></member>
+    <member refid="classQAccelPlot_1_1DateTimeTickLabelFormatter_1abc203212af7dd8c9f1e94d7a022f0f71" kind="function"><name>tickValues</name></member>
     <member refid="classQAccelPlot_1_1DateTimeTickLabelFormatter_1a5010dcd7a5601c88f39e96c799432232" kind="signal"><name>dateTimeFormatChanged</name></member>
     <member refid="classQAccelPlot_1_1DateTimeTickLabelFormatter_1a645a7a42c679a92684baec50280f41bc" kind="function"><name>doFormat</name></member>
   </compound>
@@ -4787,6 +4797,7 @@
     <member refid="classQAccelPlot_1_1TickLabelFormatter_1a5f11efa4dc85ff82cdcb1427fb195c11" kind="function"><name>formatTicks</name></member>
     <member refid="classQAccelPlot_1_1TickLabelFormatter_1a6a25a95c04ad70d231dc405302988390" kind="function"><name>formatValue</name></member>
     <member refid="classQAccelPlot_1_1TickLabelFormatter_1aec4690678e7b36534945a3122de8322e" kind="function"><name>minimumTickStep</name></member>
+    <member refid="classQAccelPlot_1_1TickLabelFormatter_1a96d1e9d6904318d2e60d1d997922fd7b" kind="function"><name>tickValues</name></member>
     <member refid="classQAccelPlot_1_1TickLabelFormatter_1a926532dedf9007b09c792cac8009d314" kind="function"><name>tickLabel</name></member>
     <member refid="classQAccelPlot_1_1TickLabelFormatter_1a1d838ad53d9751fc656b24b6c5e9df9a" kind="function"><name>setTickLabel</name></member>
     <member refid="classQAccelPlot_1_1TickLabelFormatter_1abd2df6d27023f7848e0f2ce6e0a91c3d" kind="function"><name>decimals</name></member>
@@ -4802,6 +4813,12 @@
     <member refid="classQAccelPlot_1_1TickLabelFormatter_1a7360092b7ea9c9a1740231a7930fd45c" kind="function"><name>formatTick</name></member>
     <member refid="classQAccelPlot_1_1TickLabelFormatter_1a47065bd52aa920201f4f9fc6232c594d" kind="function"><name>doFormatTick</name></member>
     <member refid="classQAccelPlot_1_1TickLabelFormatter_1a2b2b07707bb70cffd2d853519652b236" kind="function"><name>callTickLabel</name></member>
+  </compound>
+  <compound refid="structQAccelPlot_1_1TickRequest" kind="struct"><name>QAccelPlot::TickRequest</name>
+    <member refid="structQAccelPlot_1_1TickRequest_1a4d6c6217b916e253f0955827d4e589e7" kind="variable"><name>viewportMin</name></member>
+    <member refid="structQAccelPlot_1_1TickRequest_1a6aa4a0367a04dc65ca342e7ee8813bfa" kind="variable"><name>viewportMax</name></member>
+    <member refid="structQAccelPlot_1_1TickRequest_1a0bdc1dd347a7b83197b9dbd1cd3bb519" kind="variable"><name>tickCount</name></member>
+    <member refid="structQAccelPlot_1_1TickRequest_1a8533ec5cd14835470ff180792caa1d46" kind="variable"><name>subtickCount</name></member>
   </compound>
   <compound refid="structQAccelPlot_1_1TickSet" kind="struct"><name>QAccelPlot::TickSet</name>
     <member refid="structQAccelPlot_1_1TickSet_1adffb112ce8befffff2927384540a4ad7" kind="variable"><name>values</name></member>
@@ -5066,6 +5083,12 @@
     <member refid="namespaceQAccelPlot_1_1InteractionNS_1a83be9920798a21e37568c7c21da9b6c5ab1c94ca2fbc3e78fc30069c8d0f01680" kind="enumvalue"><name>All</name></member>
   </compound>
   <compound refid="namespaceQAccelPlot_1_1Internal" kind="namespace"><name>QAccelPlot::Internal</name>
+    <member refid="CalendarUnits_8hpp_1a6d0793412c9086af4e0df3b2f2a36bb9" kind="variable"><name>kSecondMs</name></member>
+    <member refid="CalendarUnits_8hpp_1a7d3b470b7d69869b8d1b8b83dd02f055" kind="variable"><name>kMinuteMs</name></member>
+    <member refid="CalendarUnits_8hpp_1a92a45ff3d48ad39b28823fb8b36d1296" kind="variable"><name>kHourMs</name></member>
+    <member refid="CalendarUnits_8hpp_1a2a05bc1e19fcd6894064b277ca91b3bf" kind="variable"><name>kDayMs</name></member>
+    <member refid="CalendarUnits_8hpp_1aa582fd635d3a2a607b6d9618241e1862" kind="variable"><name>kMonthMs</name></member>
+    <member refid="CalendarUnits_8hpp_1a78ee887ecaf5acf670c1a9a537707f03" kind="variable"><name>kYearMs</name></member>
     <member refid="InspectionTypes_8hpp_1a9e0bfdf82df212dedd061515ed20ad71" kind="enum"><name>InspectionAxis</name></member>
     <member refid="InspectionTypes_8hpp_1a9e0bfdf82df212dedd061515ed20ad71a02129bb861061d1a052c592e2dc6b383" kind="enumvalue"><name>X</name></member>
     <member refid="InspectionTypes_8hpp_1a9e0bfdf82df212dedd061515ed20ad71a57cec4137b614c87cb4e24a3d003a3e0" kind="enumvalue"><name>Y</name></member>
@@ -5118,6 +5141,8 @@
     <member refid="ImageFile_8hpp_1a19cd503a43411d6e8cd1a1eeb7265ec2" kind="function"><name>maxImageResolution</name></member>
     <member refid="ImageFile_8hpp_1a35e7866f6024957da987ec41cc0f2927" kind="function"><name>setImageResolution</name></member>
     <member refid="ImageFile_8hpp_1a77d2509d9cb06cd5384518b034e8f436" kind="function"><name>writeImageFile</name></member>
+    <member refid="CalendarTicks_8hpp_1a6ea3b999483e53c8fdbe3a77a2bfb832" kind="function"><name>localTimeZone</name></member>
+    <member refid="CalendarTicks_8hpp_1a5c65ed585af34abe892686a5318fcdc0" kind="function"><name>calendarTickValues</name></member>
     <member refid="NumericLabel_8hpp_1a2ad4b1631c8b609b307e45fc0c9130b4" kind="function"><name>numericLabel</name></member>
     <member refid="NumericLabel_8hpp_1a6c259d8058f004b8fb586f6056063668" kind="function"><name>powerOfTenExponent</name></member>
     <member refid="NumericLabel_8hpp_1a4e6a15804867e134b078cf897dc33a26" kind="function"><name>logTickLabel</name></member>
@@ -5280,6 +5305,8 @@
   </compound>
   <compound refid="AxisTicks_8hpp" kind="file"><name>AxisTicks.hpp</name>
   </compound>
+  <compound refid="AxisTickValues_8hpp" kind="file"><name>AxisTickValues.hpp</name>
+  </compound>
   <compound refid="ColorBar_8hpp" kind="file"><name>ColorBar.hpp</name>
   </compound>
   <compound refid="AxisLabelLayout_8hpp" kind="file"><name>AxisLabelLayout.hpp</name>
@@ -5328,6 +5355,8 @@
   </compound>
   <compound refid="DateTimeTickLabelFormatter_8hpp" kind="file"><name>DateTimeTickLabelFormatter.hpp</name>
   </compound>
+  <compound refid="CalendarTicks_8hpp" kind="file"><name>CalendarTicks.hpp</name>
+  </compound>
   <compound refid="NumericLabel_8hpp" kind="file"><name>NumericLabel.hpp</name>
   </compound>
   <compound refid="TickLabelStep_8hpp" kind="file"><name>TickLabelStep.hpp</name>
@@ -5375,6 +5404,8 @@
   <compound refid="Interaction_8hpp" kind="file"><name>Interaction.hpp</name>
   </compound>
   <compound refid="AspectLock_8hpp" kind="file"><name>AspectLock.hpp</name>
+  </compound>
+  <compound refid="CalendarUnits_8hpp" kind="file"><name>CalendarUnits.hpp</name>
   </compound>
   <compound refid="DataFitRange_8hpp" kind="file"><name>DataFitRange.hpp</name>
   </compound>

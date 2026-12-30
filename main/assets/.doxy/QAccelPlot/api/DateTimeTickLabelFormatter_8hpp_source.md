@@ -33,6 +33,9 @@ public:
     QString dateTimeFormat() const;
     void setDateTimeFormat(const QString& format);
 
+    qreal minimumTickStep() const override;
+    std::optional<AxisTickValues> tickValues(const TickRequest& request) const override;
+
 signals:
     void dateTimeFormatChanged();
 

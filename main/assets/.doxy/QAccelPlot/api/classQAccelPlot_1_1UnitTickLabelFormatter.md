@@ -172,6 +172,7 @@ See [QAccelPlot::TickLabelFormatter](classQAccelPlot_1_1TickLabelFormatter.md)
 |  void | [**setDecimals**](classQAccelPlot_1_1TickLabelFormatter.md#function-setdecimals) (int decimals) <br>_Sets the number of decimal places of the tick labels to_ _decimals_ _._ |
 |  void | [**setTickLabel**](classQAccelPlot_1_1TickLabelFormatter.md#function-setticklabel) (const QJSValue & tickLabel) <br>_Sets the JavaScript override callback to_ _tickLabel_ _._ |
 |  QJSValue | [**tickLabel**](classQAccelPlot_1_1TickLabelFormatter.md#function-ticklabel-22) () const<br>_Returns the optional JavaScript override callback._  |
+| virtual std::optional&lt; [**AxisTickValues**](structQAccelPlot_1_1AxisTickValues.md) &gt; | [**tickValues**](classQAccelPlot_1_1TickLabelFormatter.md#function-tickvalues) (const [**TickRequest**](structQAccelPlot_1_1TickRequest.md) & request) const<br>_Returns the values that get ticks on a linear axis showing the range in_ _request_ _._ |
 
 
 

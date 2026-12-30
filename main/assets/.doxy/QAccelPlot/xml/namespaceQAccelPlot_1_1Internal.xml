@@ -7,6 +7,7 @@
     <innerclass refid="structQAccelPlot_1_1Internal_1_1LogGradientMapping" prot="public">QAccelPlot::Internal::LogGradientMapping</innerclass>
     <innerclass refid="structQAccelPlot_1_1Internal_1_1GrabSize" prot="public">QAccelPlot::Internal::GrabSize</innerclass>
     <innerclass refid="classQAccelPlot_1_1Internal_1_1ScopedPaintedItemTextures" prot="public">QAccelPlot::Internal::ScopedPaintedItemTextures</innerclass>
+    <innerclass refid="structQAccelPlot_1_1Internal_1_1CalendarTickParams" prot="public">QAccelPlot::Internal::CalendarTickParams</innerclass>
     <innerclass refid="structQAccelPlot_1_1Internal_1_1UnitPrefix" prot="public">QAccelPlot::Internal::UnitPrefix</innerclass>
     <innerclass refid="classQAccelPlot_1_1Internal_1_1InspectionCache" prot="public">QAccelPlot::Internal::InspectionCache</innerclass>
     <innerclass refid="classQAccelPlot_1_1Internal_1_1InspectionIndex" prot="public">QAccelPlot::Internal::InspectionIndex</innerclass>
@@ -74,6 +75,99 @@
     <innerclass refid="structQAccelPlot_1_1Internal_1_1TransitionSlots" prot="public">QAccelPlot::Internal::TransitionSlots</innerclass>
     <innerclass refid="structQAccelPlot_1_1Internal_1_1TransitionFrameInput" prot="public">QAccelPlot::Internal::TransitionFrameInput</innerclass>
     <innernamespace refid="namespaceQAccelPlot_1_1Internal_1_1InspectionScan">QAccelPlot::Internal::InspectionScan</innernamespace>
+    <sectiondef kind="user-defined">
+      <memberdef kind="variable" id="CalendarUnits_8hpp_1a6d0793412c9086af4e0df3b2f2a36bb9" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto QAccelPlot::Internal::kSecondMs</definition>
+        <argsstring></argsstring>
+        <name>kSecondMs</name>
+        <qualifiedname>QAccelPlot::Internal::kSecondMs</qualifiedname>
+        <initializer>= qint64{1000}</initializer>
+        <briefdescription>
+<para>Lengths of clock and calendar units in milliseconds, as tick steps count them: 30 days per month, 365 per year. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/internal/CalendarUnits.hpp" line="13" column="23" bodyfile="QAccelPlot/src/QAccelPlot/internal/CalendarUnits.hpp" bodystart="13" bodyend="13"/>
+      </memberdef>
+      <memberdef kind="variable" id="CalendarUnits_8hpp_1a7d3b470b7d69869b8d1b8b83dd02f055" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto QAccelPlot::Internal::kMinuteMs</definition>
+        <argsstring></argsstring>
+        <name>kMinuteMs</name>
+        <qualifiedname>QAccelPlot::Internal::kMinuteMs</qualifiedname>
+        <initializer>= 60 * kSecondMs</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/internal/CalendarUnits.hpp" line="14" column="23" bodyfile="QAccelPlot/src/QAccelPlot/internal/CalendarUnits.hpp" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="CalendarUnits_8hpp_1a92a45ff3d48ad39b28823fb8b36d1296" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto QAccelPlot::Internal::kHourMs</definition>
+        <argsstring></argsstring>
+        <name>kHourMs</name>
+        <qualifiedname>QAccelPlot::Internal::kHourMs</qualifiedname>
+        <initializer>= 60 * kMinuteMs</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/internal/CalendarUnits.hpp" line="15" column="23" bodyfile="QAccelPlot/src/QAccelPlot/internal/CalendarUnits.hpp" bodystart="15" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="CalendarUnits_8hpp_1a2a05bc1e19fcd6894064b277ca91b3bf" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto QAccelPlot::Internal::kDayMs</definition>
+        <argsstring></argsstring>
+        <name>kDayMs</name>
+        <qualifiedname>QAccelPlot::Internal::kDayMs</qualifiedname>
+        <initializer>= 24 * kHourMs</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/internal/CalendarUnits.hpp" line="16" column="23" bodyfile="QAccelPlot/src/QAccelPlot/internal/CalendarUnits.hpp" bodystart="16" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="CalendarUnits_8hpp_1aa582fd635d3a2a607b6d9618241e1862" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto QAccelPlot::Internal::kMonthMs</definition>
+        <argsstring></argsstring>
+        <name>kMonthMs</name>
+        <qualifiedname>QAccelPlot::Internal::kMonthMs</qualifiedname>
+        <initializer>= 30 * kDayMs</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/internal/CalendarUnits.hpp" line="17" column="23" bodyfile="QAccelPlot/src/QAccelPlot/internal/CalendarUnits.hpp" bodystart="17" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="CalendarUnits_8hpp_1a78ee887ecaf5acf670c1a9a537707f03" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto QAccelPlot::Internal::kYearMs</definition>
+        <argsstring></argsstring>
+        <name>kYearMs</name>
+        <qualifiedname>QAccelPlot::Internal::kYearMs</qualifiedname>
+        <initializer>= 365 * kDayMs</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/internal/CalendarUnits.hpp" line="18" column="23" bodyfile="QAccelPlot/src/QAccelPlot/internal/CalendarUnits.hpp" bodystart="18" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
     <sectiondef kind="enum">
       <memberdef kind="enum" id="InspectionTypes_8hpp_1a9e0bfdf82df212dedd061515ed20ad71" prot="public" static="no" strong="yes">
         <type></type>
@@ -933,6 +1027,43 @@
         <inbodydescription>
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/export/internal/ImageFile.hpp" line="32" column="9" declfile="QAccelPlot/src/QAccelPlot/export/internal/ImageFile.hpp" declline="32" declcolumn="9"/>
+      </memberdef>
+      <memberdef kind="function" id="CalendarTicks_8hpp_1a6ea3b999483e53c8fdbe3a77a2bfb832" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>QTimeZone</type>
+        <definition>QTimeZone QAccelPlot::Internal::localTimeZone</definition>
+        <argsstring>()</argsstring>
+        <name>localTimeZone</name>
+        <qualifiedname>QAccelPlot::Internal::localTimeZone</qualifiedname>
+        <briefdescription>
+<para>Returns the time zone of the system, in which date-time tick labels are written. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/internal/CalendarTicks.hpp" line="26" column="12" declfile="QAccelPlot/src/QAccelPlot/formatters/internal/CalendarTicks.hpp" declline="26" declcolumn="12"/>
+      </memberdef>
+      <memberdef kind="function" id="CalendarTicks_8hpp_1a5c65ed585af34abe892686a5318fcdc0" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::optional&lt; <ref refid="structQAccelPlot_1_1AxisTickValues" kindref="compound">AxisTickValues</ref> &gt;</type>
+        <definition>std::optional&lt; AxisTickValues &gt; QAccelPlot::Internal::calendarTickValues</definition>
+        <argsstring>(const CalendarTickParams &amp;params)</argsstring>
+        <name>calendarTickValues</name>
+        <qualifiedname>QAccelPlot::Internal::calendarTickValues</qualifiedname>
+        <param>
+          <type>const <ref refid="structQAccelPlot_1_1Internal_1_1CalendarTickParams" kindref="compound">CalendarTickParams</ref> &amp;</type>
+          <declname>params</declname>
+        </param>
+        <briefdescription>
+<para>Returns the visible ticks at round clock times and calendar dates. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The step is the smallest of these that is at least the span divided by the tick count, and <computeroutput>minimumStep:</computeroutput> 1, 2, 5 x 10^n ms; 1, 2, 5, 10, 15, 30 s or min; 1, 2, 3, 6, 12 h; 1, 2, 3, 7, 14 days, whole weeks starting on Mondays; 1, 2, 3, 6 months; 1, 2, 5 x 10^n years. <computeroutput><ref refid="structQAccelPlot_1_1AxisTickValues_1ab9e44d9ede62613b1ac2de94fb65981c" kindref="member">AxisTickValues::step</ref></computeroutput> counts 30 days per month and 365 per year.</para>
+<para>Ticks up to an hour apart stay evenly spaced when the clock changes, so a repeated hour is ticked twice; after a change that is no multiple of the step, they continue at the next round time. Longer steps skip clock times that do not exist, and a day without a midnight starts at its first moment.</para>
+<para>Returns <computeroutput>std::nullopt</computeroutput> for a range beyond 100 million days from the epoch and for an invalid time zone. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/internal/CalendarTicks.hpp" line="39" column="16" declfile="QAccelPlot/src/QAccelPlot/formatters/internal/CalendarTicks.hpp" declline="39" declcolumn="16"/>
       </memberdef>
       <memberdef kind="function" id="NumericLabel_8hpp_1a2ad4b1631c8b609b307e45fc0c9130b4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>QString</type>

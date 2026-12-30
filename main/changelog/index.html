@@ -2378,6 +2378,8 @@
   a grid that stays still while the axis rescales.</li>
 <li><code>PlotView.leftPadding</code>, <code>topPadding</code>, <code>rightPadding</code>, and <code>bottomPadding</code> set
   the padding of one side; an unset side follows <code>padding</code>.</li>
+<li>C++ tick label formatters choose which values get ticks by overriding
+  <code>TickLabelFormatter::tickValues()</code>.</li>
 </ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
@@ -2427,6 +2429,10 @@
 <li>A viewport bound at or below 0 on a log axis is replaced by the smallest
   positive data value instead of 1e-10, in any property order, and a reversed
   axis stays reversed.</li>
+<li><code>DateTimeTickLabelFormatter</code> ticks and grid lines sit at round local times and
+  dates, such as every 15 minutes, 6 hours, or 3 months, and never closer than
+  the smallest unit <code>dateTimeFormat</code> shows.</li>
+<li>Grid lines follow a tick label formatter replaced or changed at runtime.</li>
 </ul>
 <h2 id="070-2026-12-23">[0.7.0] — 2026-12-23<a class="headerlink" href="#070-2026-12-23" title="Permanent link">&para;</a></h2>
 <h3 id="added_1">Added<a class="headerlink" href="#added_1" title="Permanent link">&para;</a></h3>

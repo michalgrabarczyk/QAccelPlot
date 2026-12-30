@@ -14,6 +14,7 @@
 //
 #pragma once
 
+#include "QAccelPlot/axis/AxisTickValues.hpp"
 #include "QAccelPlot/formatters/TickLabelFormatter.hpp"
 
 #include <QList>
@@ -32,15 +33,6 @@ struct AxisTicks {
     QList<AxisTick> majorTicks; 
     QString unitText;           
     TickSetFormat format;       
-};
-
-struct AxisTickValues {
-    QList<qreal> majorValues;   
-    QList<qreal> subtickValues; 
-    qreal step{0.0};            
-    bool logScale{false};
-    bool hasBoundTicks{false};    
-    bool hasExplicitTicks{false}; 
 };
 
 } // namespace QAccelPlot

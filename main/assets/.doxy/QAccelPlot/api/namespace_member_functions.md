@@ -21,6 +21,7 @@
 ## c
 
 * **collect** ([**QAccelPlot::Internal::InspectionScan**](namespaceQAccelPlot_1_1Internal_1_1InspectionScan.md))
+* **calendarTickValues** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **categorySlotColors** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **clampAntialiasingFeather** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **colormapExtremeSettings** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
@@ -94,6 +95,7 @@
 * **largestMagnitudePrefix** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **linePathPoint** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **localFilePath** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
+* **localTimeZone** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **logGradientMapping** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **logGradientValue** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **logTickLabel** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))

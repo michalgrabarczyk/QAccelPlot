@@ -113,6 +113,7 @@ flowchart TB
 |  void | [**setDecimals**](#function-setdecimals) (int decimals) <br>_Sets the number of decimal places of the tick labels to_ _decimals_ _._ |
 |  void | [**setTickLabel**](#function-setticklabel) (const QJSValue & tickLabel) <br>_Sets the JavaScript override callback to_ _tickLabel_ _._ |
 |  QJSValue | [**tickLabel**](#function-ticklabel-22) () const<br>_Returns the optional JavaScript override callback._  |
+| virtual std::optional&lt; [**AxisTickValues**](structQAccelPlot_1_1AxisTickValues.md) &gt; | [**tickValues**](#function-tickvalues) (const [**TickRequest**](structQAccelPlot_1_1TickRequest.md) & request) const<br>_Returns the values that get ticks on a linear axis showing the range in_ _request_ _._ |
 
 
 
@@ -456,6 +457,27 @@ QJSValue QAccelPlot::TickLabelFormatter::tickLabel () const
 
 
 
+
+<hr>
+
+
+
+
+### function tickValues {#function-tickvalues}
+
+_Returns the values that get ticks on a linear axis showing the range in_ _request_ _._
+```C++
+virtual std::optional< AxisTickValues > QAccelPlot::TickLabelFormatter::tickValues (
+    const TickRequest & request
+) const
+```
+
+
+
+Override when round numbers are not round in the unit the labels show. Return visible values in ascending order and a positive `AxisTickValues::step`. The default is `std::nullopt:` the axis uses steps of 1, 2, 5 x 10^n, no finer than `minimumTickStep()`, which an override applies itself. Called from the scene graph sync as well as the GUI thread, so overrides must not call into QML. 
+
+
+        
 
 <hr>
 ## Protected Functions Documentation

@@ -1676,10 +1676,32 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#function-minimumtickstep" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function minimumTickStep
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#function-setdatetimeformat" class="md-nav__link">
     <span class="md-ellipsis">
       
         function setDateTimeFormat
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-tickvalues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function tickValues
       
     </span>
   </a>
@@ -1846,8 +1868,16 @@
 <td style="text-align: left;"><a href="#function-datetimeformat-22"><strong>dateTimeFormat</strong></a> () const<br><em>Returns the current date/time format string.</em></td>
 </tr>
 <tr>
+<td style="text-align: right;">virtual qreal</td>
+<td style="text-align: left;"><a href="#function-minimumtickstep"><strong>minimumTickStep</strong></a> () override const<br><em>Returns the smallest unit</em> <code>dateTimeFormat</code> <em>shows, in milliseconds.</em></td>
+</tr>
+<tr>
 <td style="text-align: right;">void</td>
 <td style="text-align: left;"><a href="#function-setdatetimeformat"><strong>setDateTimeFormat</strong></a> (const QString &amp; format) <br><em>Sets the date/time format string to</em> <em>format</em> <em>.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual std::optional&lt; <a href="../structQAccelPlot_1_1AxisTickValues/"><strong>AxisTickValues</strong></a> &gt;</td>
+<td style="text-align: left;"><a href="#function-tickvalues"><strong>tickValues</strong></a> (const <a href="../structQAccelPlot_1_1TickRequest/"><strong>TickRequest</strong></a> &amp; request) override const<br><em>Returns the round local clock times and calendar dates that get ticks in the range of</em> <em>request</em> <em>.</em></td>
 </tr>
 </tbody>
 </table>
@@ -1905,6 +1935,10 @@
 <td style="text-align: right;">QJSValue</td>
 <td style="text-align: left;"><a href="../classQAccelPlot_1_1TickLabelFormatter/#function-ticklabel-22"><strong>tickLabel</strong></a> () const<br><em>Returns the optional JavaScript override callback.</em></td>
 </tr>
+<tr>
+<td style="text-align: right;">virtual std::optional&lt; <a href="../structQAccelPlot_1_1AxisTickValues/"><strong>AxisTickValues</strong></a> &gt;</td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1TickLabelFormatter/#function-tickvalues"><strong>tickValues</strong></a> (const <a href="../structQAccelPlot_1_1TickRequest/"><strong>TickRequest</strong></a> &amp; request) const<br><em>Returns the values that get ticks on a linear axis showing the range in</em> <em>request</em> <em>.</em></td>
+</tr>
 </tbody>
 </table>
 <h2 id="protected-functions">Protected Functions<a class="headerlink" href="#protected-functions" title="Permanent link">&para;</a></h2>
@@ -1959,7 +1993,8 @@
 </tbody>
 </table>
 <h2 id="detailed-description">Detailed Description<a class="headerlink" href="#detailed-description" title="Permanent link">&para;</a></h2>
-<p>Tick values are interpreted as milliseconds since the Unix epoch (1970-01-01T00:00:00 UTC). Nonfinite values and values outside the qint64 millisecond range produce an empty label.</p>
+<p>Tick values are interpreted as milliseconds since the Unix epoch (1970-01-01T00:00:00 UTC) and shown in local time. Nonfinite values and values outside the qint64 millisecond range produce an empty label.</p>
+<p>Ticks sit at round local clock times and calendar dates, such as every 15 minutes, 6 hours, Monday, or 3 months. They are never closer than the smallest unit <code>dateTimeFormat</code> shows, so an axis zoomed in further may have no tick in view. A <code>tickLabel</code> callback lifts this minimum; its <code>tickStep</code> argument, which counts 30 days per month and 365 per year, tells which format suits the zoom level.</p>
 <p><strong>See also:</strong> <a href="../classQAccelPlot_1_1NumericTickLabelFormatter/"><strong>NumericTickLabelFormatter</strong></a>, <a href="../classQAccelPlot_1_1TickLabelFormatter/"><strong>TickLabelFormatter</strong></a> </p>
 <h2 id="public-properties-documentation">Public Properties Documentation<a class="headerlink" href="#public-properties-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="property-datetimeformat-12">property dateTimeFormat<a class="headerlink" href="#property-datetimeformat-12" title="Permanent link">&para;</a></h3>
@@ -1988,20 +2023,38 @@
 </code></pre></div></p>
 <hr>
 
+<h3 id="function-minimumtickstep">function minimumTickStep<a class="headerlink" href="#function-minimumtickstep" title="Permanent link">&para;</a></h3>
+<p><em>Returns the smallest unit</em> <code>dateTimeFormat</code> <em>shows, in milliseconds.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DateTimeTickLabelFormatter</span><span class="o">::</span><span class="n">minimumTickStep</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
+</code></pre></div></p>
+<p>Returns <code>0</code> for a format without a date or time, and while a <code>tickLabel</code> callback is set. A subclass that labels ticks without using <code>dateTimeFormat</code> should override it. </p>
+<p>Implements <a href="../classQAccelPlot_1_1TickLabelFormatter/#function-minimumtickstep"><em>QAccelPlot::TickLabelFormatter::minimumTickStep</em></a></p>
+<hr>
+
 <h3 id="function-setdatetimeformat">function setDateTimeFormat<a class="headerlink" href="#function-setdatetimeformat" title="Permanent link">&para;</a></h3>
 <p><em>Sets the date/time format string to</em> <em>format</em> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DateTimeTickLabelFormatter</span><span class="o">::</span><span class="n">setDateTimeFormat</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">format</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="p">)</span><span class="w"> </span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DateTimeTickLabelFormatter</span><span class="o">::</span><span class="n">setDateTimeFormat</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">format</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
+<hr>
+
+<h3 id="function-tickvalues">function tickValues<a class="headerlink" href="#function-tickvalues" title="Permanent link">&para;</a></h3>
+<p><em>Returns the round local clock times and calendar dates that get ticks in the range of</em> <em>request</em> <em>.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">AxisTickValues</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DateTimeTickLabelFormatter</span><span class="o">::</span><span class="n">tickValues</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">TickRequest</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">request</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
+</code></pre></div></p>
+<p>The step is no finer than <code>minimumTickStep()</code> and counts 30 days per month and 365 per year. Returns <code>std::nullopt</code> for a range beyond 100 million days from the epoch. </p>
+<p>Implements <a href="../classQAccelPlot_1_1TickLabelFormatter/#function-tickvalues"><em>QAccelPlot::TickLabelFormatter::tickValues</em></a></p>
 <hr>
 <h2 id="protected-functions-documentation">Protected Functions Documentation<a class="headerlink" href="#protected-functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-doformat">function doFormat<a class="headerlink" href="#function-doformat" title="Permanent link">&para;</a></h3>
 <p><em>Returns a date/time string for</em> <em>value</em> <em>(milliseconds since epoch).</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DateTimeTickLabelFormatter</span><span class="o">::</span><span class="n">doFormat</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">value</span><span class="p">,</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">tickStep</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DateTimeTickLabelFormatter</span><span class="o">::</span><span class="n">doFormat</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">value</span><span class="p">,</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">tickStep</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <p>Implements <a href="../classQAccelPlot_1_1TickLabelFormatter/#function-doformat"><em>QAccelPlot::TickLabelFormatter::doFormat</em></a></p>
 <hr>

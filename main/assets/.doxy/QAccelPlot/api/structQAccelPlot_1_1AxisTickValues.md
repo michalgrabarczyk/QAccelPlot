@@ -17,7 +17,7 @@
 
 _The visible tick and subtick values for one axis viewport, without labels._ [More...](#detailed-description)
 
-* `#include <AxisTicks.hpp>`
+* `#include <AxisTickValues.hpp>`
 
 
 
@@ -200,5 +200,5 @@ QList<qreal> QAccelPlot::AxisTickValues::subtickValues;
 <hr>
 
 ------------------------------
-The documentation for this class was generated from the following file `QAccelPlot/src/QAccelPlot/axis/AxisTicks.hpp`
+The documentation for this class was generated from the following file `QAccelPlot/src/QAccelPlot/axis/AxisTickValues.hpp`
 

@@ -226,7 +226,7 @@ static AxisTickValues QAccelPlot::AxisTickPainter::computeTickValues (
 Does not format labels, so it is safe on the render thread.
 
 
-Uses log-scale placement, a major tick at each power of ten, when _logScale_ is set and both bounds are positive. A log range that holds no power of ten gets linear placement instead, so it still has labeled ticks. A linear step never goes below the formatter's `TickLabelFormatter::minimumTickStep()`, and the tick and subtick counts are capped at `kMaximumTickCount` and `kMaximumSubtickCount`.
+Uses log-scale placement, a major tick at each power of ten, when _logScale_ is set and both bounds are positive. A log range that holds no power of ten gets linear placement instead, so it still has labeled ticks. Linear placement uses the values from the formatter's `TickLabelFormatter::tickValues()`, if any. Otherwise its step never goes below the formatter's `TickLabelFormatter::minimumTickStep()`. The tick and subtick counts are capped at `kMaximumTickCount` and `kMaximumSubtickCount`.
 
 
 Applies the ticker's `TickPlacement:` bound ticks are major ticks, and with `TickPlacement::Bounds` the round values join the subticks unless `AxisTicker::subtickCount` is zero.

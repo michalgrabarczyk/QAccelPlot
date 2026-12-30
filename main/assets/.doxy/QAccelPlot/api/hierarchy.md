@@ -71,6 +71,7 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
 * **struct** [**QAccelPlot::Internal::AspectLockGroup**](structQAccelPlot_1_1Internal_1_1AspectLockGroup.md) _An anchor axis and the perpendicular axes locked to it._ 
 * **struct** [**QAccelPlot::Internal::AxisLabelLayoutParams**](structQAccelPlot_1_1Internal_1_1AxisLabelLayoutParams.md) _Inputs that place an axis label relative to the axis baseline._ 
 * **struct** [**QAccelPlot::Internal::BlockRanges::Ranges**](structQAccelPlot_1_1Internal_1_1BlockRanges_1_1Ranges.md) [_**Ranges**_](structQAccelPlot_1_1Internal_1_1BlockRanges_1_1Ranges.md) _in both dimensions; a dimension without a valid coordinate has none._
+* **struct** [**QAccelPlot::Internal::CalendarTickParams**](structQAccelPlot_1_1Internal_1_1CalendarTickParams.md) _Inputs that place calendar ticks._ 
 * **struct** [**QAccelPlot::Internal::CategoryColorTexture::SlotColors**](structQAccelPlot_1_1Internal_1_1CategoryColorTexture_1_1SlotColors.md) _Fill and border color of one slot._ 
 * **struct** [**QAccelPlot::Internal::CategoryTable::Entry**](structQAccelPlot_1_1Internal_1_1CategoryTable_1_1Entry.md) _One category: the value data points carry, an optional name, and optional colors._ 
 * **struct** [**QAccelPlot::Internal::ColormapExtremeSettings**](structQAccelPlot_1_1Internal_1_1ColormapExtremeSettings.md) _The colors a colormap gives besides its ramp and their thresholds, as a material keeps them._ 
@@ -128,6 +129,7 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
 * **struct** [**QAccelPlot::PointSpatialIndex::Mapping**](structQAccelPlot_1_1PointSpatialIndex_1_1Mapping.md) _Coordinate mapping applied before indexing._ 
 * **struct** [**QAccelPlot::PointVertex**](structQAccelPlot_1_1PointVertex.md) _Placeholder vertex of a marker quad, shared with the main thread for vertex caches._ 
 * **struct** [**QAccelPlot::Range**](structQAccelPlot_1_1Range.md) _Interval of values along one dimension, from_ `min` _to_`max` _._
+* **struct** [**QAccelPlot::TickRequest**](structQAccelPlot_1_1TickRequest.md) _The visible range of a linear axis and its tick counts, passed to_ `TickLabelFormatter::tickValues()` _._
 * **struct** [**QAccelPlot::TickSet**](structQAccelPlot_1_1TickSet.md) _The visible major ticks of one axis viewport, passed to_ `TickLabelFormatter::formatTicks()` _._
 * **struct** [**QAccelPlot::TickSetFormat**](structQAccelPlot_1_1TickSetFormat.md) _What a formatter decided for a whole_ `TickSet` _that a single value formatted later must follow._
 * **struct** [**QAccelPlot::TickSetLabels**](structQAccelPlot_1_1TickSetLabels.md) _The text a formatter returns for a_ `TickSet` _._

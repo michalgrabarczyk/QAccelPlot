@@ -163,6 +163,7 @@
 | class | [**TextLabel**](classQAccelPlot_1_1TextLabel.md) <br>_Text, font, color, and padding of an axis label, grouped as the_ `label` _property of_[_**ColorBar**_](classQAccelPlot_1_1ColorBar.md) _and_[_**Axis**_](classQAccelPlot_1_1Axis.md) _._ |
 | class | [**TextTickLabelFormatter**](classQAccelPlot_1_1TextTickLabelFormatter.md) <br>_A tick label formatter that maps integer tick indices to a user-supplied list of strings._  |
 | class | [**TickLabelFormatter**](classQAccelPlot_1_1TickLabelFormatter.md) <br>_Abstract base class for tick label formatters._  |
+| struct | [**TickRequest**](structQAccelPlot_1_1TickRequest.md) <br>_The visible range of a linear axis and its tick counts, passed to_ `TickLabelFormatter::tickValues()` _._ |
 | struct | [**TickSet**](structQAccelPlot_1_1TickSet.md) <br>_The visible major ticks of one axis viewport, passed to_ `TickLabelFormatter::formatTicks()` _._ |
 | struct | [**TickSetFormat**](structQAccelPlot_1_1TickSetFormat.md) <br>_What a formatter decided for a whole_ `TickSet` _that a single value formatted later must follow._ |
 | struct | [**TickSetLabels**](structQAccelPlot_1_1TickSetLabels.md) <br>_The text a formatter returns for a_ `TickSet` _._ |

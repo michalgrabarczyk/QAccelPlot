@@ -46,6 +46,7 @@
 | struct | [**AspectLockGroup**](structQAccelPlot_1_1Internal_1_1AspectLockGroup.md) <br>_An anchor axis and the perpendicular axes locked to it._  |
 | struct | [**AxisLabelLayoutParams**](structQAccelPlot_1_1Internal_1_1AxisLabelLayoutParams.md) <br>_Inputs that place an axis label relative to the axis baseline._  |
 | class | [**BlockRanges**](classQAccelPlot_1_1Internal_1_1BlockRanges.md) <br>[_**Ranges**_](structQAccelPlot_1_1Internal_1_1BlockRanges_1_1Ranges.md) _of a sliding history of data points, kept per block so that a few new or dropped data points need no full scan._ |
+| struct | [**CalendarTickParams**](structQAccelPlot_1_1Internal_1_1CalendarTickParams.md) <br>_Inputs that place calendar ticks._  |
 | class | [**CategoryColorTexture**](classQAccelPlot_1_1Internal_1_1CategoryColorTexture.md) <br>_Lookup texture of the fill and border color of each category slot, see_ `CategoryTable::slot()` _._ |
 | class | [**CategoryList**](classQAccelPlot_1_1Internal_1_1CategoryList.md) <br>_The_ `categories` _list of a series: the_`Category` _objects and a lookup table that follows their edits._ |
 | class | [**CategoryTable**](classQAccelPlot_1_1Internal_1_1CategoryTable.md) <br>_A snapshot of the categories of a series, looked up by value or name._  |
@@ -135,14 +136,20 @@
 | ---: | :--- |
 |  auto | [**kCellClickDistance**](#variable-kcellclickdistance)   = `qreal{4.0}`<br>_Farthest a click on a heatmap cell may move, in logical pixels._  |
 |  auto | [**kCenterPivot**](#variable-kcenterpivot)   = `0.5`<br>_The pivot at a range's center, 0 being its min and 1 its max: the default pivot._  |
+|  auto | [**kDayMs**](#variable-kdayms)   = `24 \* kHourMs`<br> |
 |  auto | [**kDefaultHoverRadius**](#variable-kdefaulthoverradius)   = `qreal{6.0}`<br>_Default_ `hoverRadius` _of the series and annotations that pick marks: pixels beyond the drawn edge._ |
 |  int | [**kFadeCurveSamples**](#variable-kfadecurvesamples)   = `32`<br>_Number of opacity samples over the timeline of an item._  |
 |  int | [**kFadeGroupCount**](#variable-kfadegroupcount)   = `2`<br>_Most transition groups that fade at once: the kept items, and the added or removed ones._  |
 |  int | [**kFadeStartSamples**](#variable-kfadestartsamples)   = `16`<br>_Number of samples of the start times of the items along an eased reveal front._  |
+|  auto | [**kHourMs**](#variable-khourms)   = `60 \* kMinuteMs`<br> |
 |  int | [**kMaxDataTextureWidth**](#variable-kmaxdatatexturewidth)   = `{8192}`<br>_Largest number of floats stored per data texture row, one float per RGBA8 texel._  |
+|  auto | [**kMinuteMs**](#variable-kminutems)   = `60 \* kSecondMs`<br> |
+|  auto | [**kMonthMs**](#variable-kmonthms)   = `30 \* kDayMs`<br> |
 |  auto | [**kRectangleZoomMinimumSize**](#variable-krectanglezoomminimumsize)   = `qreal{6.0}`<br>_Default_ `PlotRectangleZoom::minimumSize` _, in logical pixels._ |
+|  auto | [**kSecondMs**](#variable-ksecondms)   = `qint64{1000}`<br>_Lengths of clock and calendar units in milliseconds, as tick steps count them: 30 days per month, 365 per year._  |
 |  int | [**kTrailEasingSamples**](#variable-ktraileasingsamples)   = `16`<br>_Number of samples of the_ `FadeTrail` _easing curve._ |
 |  auto | [**kVerticalLabelRotation**](#variable-kverticallabelrotation)   = `qreal{90.0}`<br>_Default rotation in degrees of a label beside a vertical axis or color strip, reading top to bottom._  |
+|  auto | [**kYearMs**](#variable-kyearms)   = `365 \* kDayMs`<br> |
 
 
 
@@ -171,6 +178,7 @@
 |  QList&lt; [**AspectLockGroup**](structQAccelPlot_1_1Internal_1_1AspectLockGroup.md) &gt; | [**aspectLockGroups**](#function-aspectlockgroups) (const QList&lt; [**Axis**](classQAccelPlot_1_1Axis.md) \* &gt; & attached) <br>_Returns the locked groups formed by the active links among the axes_ _attached_ _to one plot._ |
 |  bool | [**assignNonNegative**](#function-assignnonnegative) (qreal & member, qreal requested) <br>_Stores_ _requested_ _, clamped to 0 or more, in__member_ _and returns_`true` _when that changes it._ |
 |  QPointF | [**axisLabelCenter**](#function-axislabelcenter) (const [**AxisLabelLayoutParams**](structQAccelPlot_1_1Internal_1_1AxisLabelLayoutParams.md) & params) <br>_Returns the center of the axis label described by_ _params_ _, in item coordinates._ |
+|  std::optional&lt; [**AxisTickValues**](structQAccelPlot_1_1AxisTickValues.md) &gt; | [**calendarTickValues**](#function-calendartickvalues) (const [**CalendarTickParams**](structQAccelPlot_1_1Internal_1_1CalendarTickParams.md) & params) <br>_Returns the visible ticks at round clock times and calendar dates._  |
 |  std::vector&lt; [**CategoryColorTexture::SlotColors**](structQAccelPlot_1_1Internal_1_1CategoryColorTexture_1_1SlotColors.md) &gt; | [**categorySlotColors**](#function-categoryslotcolors) (const [**CategoryTable**](classQAccelPlot_1_1Internal_1_1CategoryTable.md) & table, const QColor & seriesFill, const QColor & seriesBorder) <br>_Returns the colors of every slot of_ _table_ _, see_`CategoryTable::slot()` _: slot 0 in__seriesFill_ _and__seriesBorder_ _, and each category in its colors, falling back to the series colors where it sets none._ |
 |  qreal | [**clampAntialiasingFeather**](#function-clampantialiasingfeather) (qreal feather) <br>_Returns_ _feather_ _clamped to the [0, 10] pixel range of the series'_`antialiasingFeather` _properties._ |
 |  [**ColormapExtremeSettings**](structQAccelPlot_1_1Internal_1_1ColormapExtremeSettings.md) | [**colormapExtremeSettings**](#function-colormapextremesettings) (const [**Colormap**](classQAccelPlot_1_1Colormap.md) \* colormap, double origin=0.0) <br>_Returns the extreme settings of_ _colormap_ _, with its thresholds less__origin_ _, or unset settings when__colormap_ _is null._ |
@@ -208,6 +216,7 @@
 |  [**UnitPrefix**](structQAccelPlot_1_1Internal_1_1UnitPrefix.md) | [**largestMagnitudePrefix**](#function-largestmagnitudeprefix) (qreal magnitude, const QList&lt; [**UnitPrefix**](structQAccelPlot_1_1Internal_1_1UnitPrefix.md) &gt; & prefixes) <br>_Returns the prefix of_ _prefixes_ _with the largest exponent at which__magnitude_ _is still at least 1._ |
 |  std::optional&lt; QPointF &gt; | [**linePathPoint**](#function-linepathpoint) (const [**CurveDataView**](structQAccelPlot_1_1CurveDataView.md) & data, int pointCount, int index, int corner, [**StepMode**](namespaceQAccelPlot_1_1StepModeNS.md#enum-mode) mode, bool logScaleX, bool logScaleY) <br>_Returns path point_ _corner_ _of data point__index_ _on the drawn line of__pointCount_ _data points._ |
 |  QString | [**localFilePath**](#function-localfilepath) (const QString & pathOrUrl) <br>_Returns_ _pathOrUrl_ _as a local file path; a_`file:` _URL, as a QML file dialog returns, is converted._ |
+|  QTimeZone | [**localTimeZone**](#function-localtimezone) () <br>_Returns the time zone of the system, in which date-time tick labels are written._  |
 |  [**LogGradientMapping**](structQAccelPlot_1_1Internal_1_1LogGradientMapping.md) | [**logGradientMapping**](#function-loggradientmapping) (const Qt::Orientation direction, const qreal minimum, const qreal maximum) <br>_Returns the mapping of a gradient running from_ _minimum_ _to__maximum_ _along a log axis._ |
 |  float | [**logGradientValue**](#function-loggradientvalue) (const qreal value, const qreal reference) <br>_Returns log10(_ _value_ _/__reference_ _), the value to interpolate across a log axis._ |
 |  QString | [**logTickLabel**](#function-logticklabel) (qreal value) <br>_Returns a decade_ _value_ _as a superscript power of ten, such as "10²" or "10⁻³"._ |
@@ -440,6 +449,20 @@ Every change of a viewport range widens or resizes around its center, except a w
 
 
 
+### variable kDayMs {#variable-kdayms}
+
+```C++
+auto QAccelPlot::Internal::kDayMs;
+```
+
+
+
+
+<hr>
+
+
+
+
 ### variable kDefaultHoverRadius {#variable-kdefaulthoverradius}
 
 _Default_ `hoverRadius` _of the series and annotations that pick marks: pixels beyond the drawn edge._
@@ -500,6 +523,20 @@ int QAccelPlot::Internal::kFadeStartSamples;
 
 
 
+### variable kHourMs {#variable-khourms}
+
+```C++
+auto QAccelPlot::Internal::kHourMs;
+```
+
+
+
+
+<hr>
+
+
+
+
 ### variable kMaxDataTextureWidth {#variable-kmaxdatatexturewidth}
 
 _Largest number of floats stored per data texture row, one float per RGBA8 texel._ 
@@ -515,11 +552,54 @@ int QAccelPlot::Internal::kMaxDataTextureWidth;
 
 
 
+### variable kMinuteMs {#variable-kminutems}
+
+```C++
+auto QAccelPlot::Internal::kMinuteMs;
+```
+
+
+
+
+<hr>
+
+
+
+
+### variable kMonthMs {#variable-kmonthms}
+
+```C++
+auto QAccelPlot::Internal::kMonthMs;
+```
+
+
+
+
+<hr>
+
+
+
+
 ### variable kRectangleZoomMinimumSize {#variable-krectanglezoomminimumsize}
 
 _Default_ `PlotRectangleZoom::minimumSize` _, in logical pixels._
 ```C++
 auto QAccelPlot::Internal::kRectangleZoomMinimumSize;
+```
+
+
+
+
+<hr>
+
+
+
+
+### variable kSecondMs {#variable-ksecondms}
+
+_Lengths of clock and calendar units in milliseconds, as tick steps count them: 30 days per month, 365 per year._ 
+```C++
+auto QAccelPlot::Internal::kSecondMs;
 ```
 
 
@@ -550,6 +630,20 @@ int QAccelPlot::Internal::kTrailEasingSamples;
 _Default rotation in degrees of a label beside a vertical axis or color strip, reading top to bottom._ 
 ```C++
 auto QAccelPlot::Internal::kVerticalLabelRotation;
+```
+
+
+
+
+<hr>
+
+
+
+
+### variable kYearMs {#variable-kyearms}
+
+```C++
+auto QAccelPlot::Internal::kYearMs;
 ```
 
 
@@ -710,6 +804,33 @@ QPointF QAccelPlot::Internal::axisLabelCenter (
 
 
 The rotated text box is kept flush with the axis ends: at fraction 0 or 1 its edge meets the end of `dataRect`. On vertical axes the minimum-value end is the bottom. 
+
+
+        
+
+<hr>
+
+
+
+
+### function calendarTickValues {#function-calendartickvalues}
+
+_Returns the visible ticks at round clock times and calendar dates._ 
+```C++
+std::optional< AxisTickValues > QAccelPlot::Internal::calendarTickValues (
+    const CalendarTickParams & params
+) 
+```
+
+
+
+The step is the smallest of these that is at least the span divided by the tick count, and `minimumStep:` 1, 2, 5 x 10^n ms; 1, 2, 5, 10, 15, 30 s or min; 1, 2, 3, 6, 12 h; 1, 2, 3, 7, 14 days, whole weeks starting on Mondays; 1, 2, 3, 6 months; 1, 2, 5 x 10^n years. `AxisTickValues::step` counts 30 days per month and 365 per year.
+
+
+Ticks up to an hour apart stay evenly spaced when the clock changes, so a repeated hour is ticked twice; after a change that is no multiple of the step, they continue at the next round time. Longer steps skip clock times that do not exist, and a day without a midnight starts at its first moment.
+
+
+Returns `std::nullopt` for a range beyond 100 million days from the epoch and for an invalid time zone. 
 
 
         
@@ -1422,6 +1543,21 @@ _Returns_ _pathOrUrl_ _as a local file path; a_`file:` _URL, as a QML file dialo
 QString QAccelPlot::Internal::localFilePath (
     const QString & pathOrUrl
 ) 
+```
+
+
+
+
+<hr>
+
+
+
+
+### function localTimeZone {#function-localtimezone}
+
+_Returns the time zone of the system, in which date-time tick labels are written._ 
+```C++
+QTimeZone QAccelPlot::Internal::localTimeZone () 
 ```
 
 

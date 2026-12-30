@@ -1745,27 +1745,40 @@ SPDX-License-Identifier: MIT
 <p>Supply epoch values through <code>setData()</code>, which keeps double precision; the <code>F</code>
 APIs store floats. In QML, convert a <code>Date</code> with <code>getTime()</code>; the <code>setData()</code> of
 <code>LineCurve</code>, <code>PointCloud</code>, <code>BarSeries</code>, and <code>RectangleSeries</code> also takes it as is.</p>
+<p>Labels show local time, and ticks sit at round local times and dates: every 15
+minutes, 6 hours, Monday, 3 months, and so on. Ticks are never closer than the
+smallest unit <code>dateTimeFormat</code> shows, so with <code>"hh:mm"</code> an axis zoomed inside one
+minute may have no tick in view. To follow the zoom level, choose the format in
+a <code>tickLabel</code> function, which lifts this minimum. <code>tickStep</code> counts 30 days per
+month and 365 per year:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">ticker.tickLabelFormatter:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">DateTimeTickLabelFormatter</span> <span class="p">{</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="nx">readonly</span> <span class="nx">property</span> <span class="nx">real</span> <span class="k">day:</span> <span class="mi">24</span> <span class="o">*</span> <span class="mi">60</span> <span class="o">*</span> <span class="mi">60</span> <span class="o">*</span> <span class="mi">1000</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="k">tickLabel:</span> <span class="kd">function</span> <span class="p">(</span><span class="nx">time</span><span class="p">,</span> <span class="nx">tickStep</span><span class="p">)</span> <span class="p">{</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>        <span class="k">return</span> <span class="nx">Qt</span><span class="p">.</span><span class="nx">formatDateTime</span><span class="p">(</span><span class="k">new</span> <span class="nb">Date</span><span class="p">(</span><span class="nx">time</span><span class="p">),</span> <span class="nx">tickStep</span> <span class="o">&lt;</span> <span class="nx">day</span> <span class="o">?</span> <span class="s2">"d MMM hh:mm"</span> <span class="o">:</span> <span class="s2">"d MMM yyyy"</span><span class="p">)</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="p">}</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="p">}</span>
+</code></pre></div>
 <h2 id="categories">Categories<a class="headerlink" href="#categories" title="Permanent link">&para;</a></h2>
 <p>Map integer coordinates to labels with <code>QAccelPlot.TextTickLabelFormatter</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">xAxis:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Axis</span> <span class="p">{</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="k">viewportMin:</span> <span class="mi">0</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="k">viewportMax:</span> <span class="mi">6</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="k">ticker.tickCount:</span> <span class="mi">6</span>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="k">ticker.subtickCount:</span> <span class="mi">0</span>
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="k">ticker.tickLabelFormatter:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">TextTickLabelFormatter</span> <span class="p">{</span>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>        <span class="k">labels:</span> <span class="p">[</span><span class="s2">"Mon"</span><span class="p">,</span> <span class="s2">"Tue"</span><span class="p">,</span> <span class="s2">"Wed"</span><span class="p">,</span> <span class="s2">"Thu"</span><span class="p">,</span> <span class="s2">"Fri"</span><span class="p">,</span> <span class="s2">"Sat"</span><span class="p">,</span> <span class="s2">"Sun"</span><span class="p">]</span>
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="p">}</span>
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">xAxis:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Axis</span> <span class="p">{</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">viewportMin:</span> <span class="mi">0</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="k">viewportMax:</span> <span class="mi">6</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="k">ticker.tickCount:</span> <span class="mi">6</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="k">ticker.subtickCount:</span> <span class="mi">0</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="k">ticker.tickLabelFormatter:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">TextTickLabelFormatter</span> <span class="p">{</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>        <span class="k">labels:</span> <span class="p">[</span><span class="s2">"Mon"</span><span class="p">,</span> <span class="s2">"Tue"</span><span class="p">,</span> <span class="s2">"Wed"</span><span class="p">,</span> <span class="s2">"Thu"</span><span class="p">,</span> <span class="s2">"Fri"</span><span class="p">,</span> <span class="s2">"Sat"</span><span class="p">,</span> <span class="s2">"Sun"</span><span class="p">]</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    <span class="p">}</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="p">}</span>
 </code></pre></div>
 <p>The data points still use X coordinates <code>0</code> through <code>6</code>. Zoomed in, the axis
 still ticks only at whole numbers, so each category is labeled once.</p>
 <h2 id="logarithmic-axes">Logarithmic axes<a class="headerlink" href="#logarithmic-axes" title="Permanent link">&para;</a></h2>
 <p>Enable a base-10 logarithmic mapping:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">xAxis:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Axis</span> <span class="p">{</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">viewportMin:</span> <span class="mi">20</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="k">viewportMax:</span> <span class="mi">20000</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="k">logScale:</span> <span class="kc">true</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">xAxis:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Axis</span> <span class="p">{</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="k">viewportMin:</span> <span class="mi">20</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="k">viewportMax:</span> <span class="mi">20000</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    <span class="k">logScale:</span> <span class="kc">true</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="p">}</span>
 </code></pre></div>
 <p>A logarithmic range is positive. A viewport bound at or below 0 moves to where
 <a href="../../api/classQAccelPlot_1_1Axis/#function-rescaletodata"><code>rescaleToData()</code></a> would put it: 0–1000 becomes 5–1000 for
@@ -1777,15 +1790,15 @@ ten, such as <code>10⁻³</code> and <code>10²</code>. Zoomed in so that no de
 <p><a href="../../api/classQAccelPlot_1_1UnitTickLabelFormatter/"><code>QAccelPlot.UnitTickLabelFormatter</code></a> writes values in a unit
 with an SI unit prefix that follows the visible range. The data stays in the
 base unit:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">xAxis:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Axis</span> <span class="p">{</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="k">viewportMin:</span> <span class="mi">0</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="k">viewportMax:</span> <span class="mf">0.004</span>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    <span class="k">label.text:</span> <span class="s2">"Distance"</span>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="k">ticker.tickLabelFormatter:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">UnitTickLabelFormatter</span> <span class="p">{</span>
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>        <span class="k">unit:</span> <span class="s2">"m"</span>
-<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>    <span class="p">}</span>
-<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">xAxis:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Axis</span> <span class="p">{</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="k">viewportMin:</span> <span class="mi">0</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="k">viewportMax:</span> <span class="mf">0.004</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="k">label.text:</span> <span class="s2">"Distance"</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="k">ticker.tickLabelFormatter:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">UnitTickLabelFormatter</span> <span class="p">{</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>        <span class="k">unit:</span> <span class="s2">"m"</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>    <span class="p">}</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="p">}</span>
 </code></pre></div>
 <p>The tick labels read <code>0</code> to <code>4</code> and the axis label <code>Distance (mm)</code>. Zoomed in
 to 0–0.000004, they switch to µm.</p>
@@ -1831,11 +1844,11 @@ crosshair, and the inspector, appends the prefixed unit: <code>12.3 mm</code>.</
 <h2 id="decimal-places">Decimal places<a class="headerlink" href="#decimal-places" title="Permanent link">&para;</a></h2>
 <p>Tick labels get as many decimals as the tick step needs. Set <code>decimals</code> on any
 formatter, including the default one, to pin them:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">yAxis:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Axis</span> <span class="p">{</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="k">viewportMin:</span> <span class="mi">0</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="k">viewportMax:</span> <span class="mi">1</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="k">ticker.tickLabelFormatter.decimals:</span> <span class="mi">2</span>   <span class="c1">// 0.00, 0.20, 0.40, ...</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">yAxis:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Axis</span> <span class="p">{</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="k">viewportMin:</span> <span class="mi">0</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    <span class="k">viewportMax:</span> <span class="mi">1</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="k">ticker.tickLabelFormatter.decimals:</span> <span class="mi">2</span>   <span class="c1">// 0.00, 0.20, 0.40, ...</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="p">}</span>
 </code></pre></div>
 <p>Assign <code>undefined</code> to return to automatic decimals; <code>decimals</code> reads <code>-1</code>
 meanwhile. The numeric and unit formatters honor it. Date/time and text
@@ -1844,9 +1857,9 @@ labels, a <code>tickLabel</code> function, powers of ten on a logarithmic axis, 
 ignore it.</p>
 <h2 id="tick-placement">Tick placement<a class="headerlink" href="#tick-placement" title="Permanent link">&para;</a></h2>
 <p><code>ticker.tickPlacement</code> decides where the labeled major ticks go:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">xAxis:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Axis</span> <span class="p">{</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="k">ticker.tickPlacement:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">TickPlacement</span><span class="p">.</span><span class="nx">Bounds</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">xAxis:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Axis</span> <span class="p">{</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="k">ticker.tickPlacement:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">TickPlacement</span><span class="p">.</span><span class="nx">Bounds</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="p">}</span>
 </code></pre></div>
 <table>
 <thead>
@@ -1858,7 +1871,7 @@ ignore it.</p>
 <tbody>
 <tr>
 <td><code>RoundValues</code> (default)</td>
-<td>Round values: 1, 2, 5 × 10ⁿ steps, or decades on a logarithmic axis.</td>
+<td>Round values: 1, 2, 5 × 10ⁿ steps, decades on a logarithmic axis, or round times and dates for <a href="#date-and-time">date-time labels</a>.</td>
 </tr>
 <tr>
 <td><code>Bounds</code></td>
@@ -1891,13 +1904,13 @@ is hidden while its mark stays.</p>
 the major ticks and the subticks. Tick marks, tick labels, and grid lines all
 follow them. Bound to the viewport, they keep the grid still on screen while
 the range changes:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">yAxis:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Axis</span> <span class="p">{</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="nx">readonly</span> <span class="nx">property</span> <span class="nx">real</span> <span class="k">span:</span> <span class="nx">viewportMax</span> <span class="o">-</span> <span class="nx">viewportMin</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    <span class="k">autoRescale:</span> <span class="kc">true</span>
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    <span class="k">ticker.tickValues:</span> <span class="p">[</span><span class="nx">viewportMin</span><span class="p">,</span> <span class="nx">viewportMax</span><span class="p">]</span>
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    <span class="k">ticker.subtickValues:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">].</span><span class="nx">map</span><span class="p">(</span><span class="nx">i</span> <span class="o">=&gt;</span> <span class="nx">viewportMin</span> <span class="o">+</span> <span class="nx">span</span> <span class="o">*</span> <span class="nx">i</span> <span class="o">/</span> <span class="mi">5</span><span class="p">)</span>
-<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">yAxis:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Axis</span> <span class="p">{</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>    <span class="nx">readonly</span> <span class="nx">property</span> <span class="nx">real</span> <span class="k">span:</span> <span class="nx">viewportMax</span> <span class="o">-</span> <span class="nx">viewportMin</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>    <span class="k">autoRescale:</span> <span class="kc">true</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>    <span class="k">ticker.tickValues:</span> <span class="p">[</span><span class="nx">viewportMin</span><span class="p">,</span> <span class="nx">viewportMax</span><span class="p">]</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>    <span class="k">ticker.subtickValues:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">].</span><span class="nx">map</span><span class="p">(</span><span class="nx">i</span> <span class="o">=&gt;</span> <span class="nx">viewportMin</span> <span class="o">+</span> <span class="nx">span</span> <span class="o">*</span> <span class="nx">i</span> <span class="o">/</span> <span class="mi">5</span><span class="p">)</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="p">}</span>
 </code></pre></div>
 <p>Each list works on its own:</p>
 <table>
@@ -1950,17 +1963,17 @@ shows a live chart with such a grid.</p>
 <p>For custom text, assign a JavaScript function to a formatter's
 <a href="../../api/classQAccelPlot_1_1TickLabelFormatter/#property-ticklabel-12"><code>tickLabel</code></a> property. It runs for every tick label, so keep it
 cheap:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">yAxis:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Axis</span> <span class="p">{</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>    <span class="k">viewportMin:</span> <span class="mi">18</span>
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>    <span class="k">viewportMax:</span> <span class="mi">26</span>
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>    <span class="k">label.text:</span> <span class="s2">"Temperature"</span>
-<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>
-<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>    <span class="k">ticker.tickLabelFormatter:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">NumericTickLabelFormatter</span> <span class="p">{</span>
-<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>        <span class="k">tickLabel:</span> <span class="kd">function</span> <span class="p">(</span><span class="nx">temperature</span><span class="p">)</span> <span class="p">{</span>
-<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>            <span class="k">return</span> <span class="nx">temperature</span><span class="p">.</span><span class="nx">toFixed</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="s2">" °C"</span>
-<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>        <span class="p">}</span>
-<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>    <span class="p">}</span>
-<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">yAxis:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Axis</span> <span class="p">{</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    <span class="k">viewportMin:</span> <span class="mi">18</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    <span class="k">viewportMax:</span> <span class="mi">26</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>    <span class="k">label.text:</span> <span class="s2">"Temperature"</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>    <span class="k">ticker.tickLabelFormatter:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">NumericTickLabelFormatter</span> <span class="p">{</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>        <span class="k">tickLabel:</span> <span class="kd">function</span> <span class="p">(</span><span class="nx">temperature</span><span class="p">)</span> <span class="p">{</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>            <span class="k">return</span> <span class="nx">temperature</span><span class="p">.</span><span class="nx">toFixed</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="s2">" °C"</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>        <span class="p">}</span>
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>    <span class="p">}</span>
+<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="p">}</span>
 </code></pre></div>
 <p>Complete source: <a href="https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/axes/tick_formats"><code>examples/axes/tick_formats</code></a></p>
 

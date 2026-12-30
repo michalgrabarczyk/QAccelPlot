@@ -1,0 +1,118 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structQAccelPlot_1_1Internal_1_1CalendarTickParams" kind="struct" language="C++" prot="public">
+    <compoundname>QAccelPlot::Internal::CalendarTickParams</compoundname>
+    <includes local="no">CalendarTicks.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1CalendarTickParams_1a61f6d0759216ffdb8b47100f00d173ac" prot="public" static="no" mutable="no">
+        <type>qreal</type>
+        <definition>qreal QAccelPlot::Internal::CalendarTickParams::viewportLow</definition>
+        <argsstring></argsstring>
+        <name>viewportLow</name>
+        <qualifiedname>QAccelPlot::Internal::CalendarTickParams::viewportLow</qualifiedname>
+        <initializer>{0.0}</initializer>
+        <briefdescription>
+<para>Lower bound of the visible range, in milliseconds since the Unix epoch. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/internal/CalendarTicks.hpp" line="17" column="11" bodyfile="QAccelPlot/src/QAccelPlot/formatters/internal/CalendarTicks.hpp" bodystart="17" bodyend="17"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1CalendarTickParams_1a87d22fc3010e9fa77b63f3207c8be50c" prot="public" static="no" mutable="no">
+        <type>qreal</type>
+        <definition>qreal QAccelPlot::Internal::CalendarTickParams::viewportHigh</definition>
+        <argsstring></argsstring>
+        <name>viewportHigh</name>
+        <qualifiedname>QAccelPlot::Internal::CalendarTickParams::viewportHigh</qualifiedname>
+        <initializer>{0.0}</initializer>
+        <briefdescription>
+<para>Upper bound of the visible range, above <computeroutput>viewportLow</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/internal/CalendarTicks.hpp" line="18" column="11" bodyfile="QAccelPlot/src/QAccelPlot/formatters/internal/CalendarTicks.hpp" bodystart="18" bodyend="18"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1CalendarTickParams_1a04b7398e6cc5bedbb45bd23a94bc767f" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int QAccelPlot::Internal::CalendarTickParams::tickCount</definition>
+        <argsstring></argsstring>
+        <name>tickCount</name>
+        <qualifiedname>QAccelPlot::Internal::CalendarTickParams::tickCount</qualifiedname>
+        <initializer>{1}</initializer>
+        <briefdescription>
+<para>Target number of major ticks, at least 1. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/internal/CalendarTicks.hpp" line="19" column="9" bodyfile="QAccelPlot/src/QAccelPlot/formatters/internal/CalendarTicks.hpp" bodystart="19" bodyend="19"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1CalendarTickParams_1a9a164706e83db5d72ed22a18940d9e71" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int QAccelPlot::Internal::CalendarTickParams::subtickCount</definition>
+        <argsstring></argsstring>
+        <name>subtickCount</name>
+        <qualifiedname>QAccelPlot::Internal::CalendarTickParams::subtickCount</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+<para>Number of subticks between neighboring major ticks. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/internal/CalendarTicks.hpp" line="20" column="9" bodyfile="QAccelPlot/src/QAccelPlot/formatters/internal/CalendarTicks.hpp" bodystart="20" bodyend="20"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1CalendarTickParams_1ad036a29e0be322c976b62cf5bcfe4c0f" prot="public" static="no" mutable="no">
+        <type>qreal</type>
+        <definition>qreal QAccelPlot::Internal::CalendarTickParams::minimumStep</definition>
+        <argsstring></argsstring>
+        <name>minimumStep</name>
+        <qualifiedname>QAccelPlot::Internal::CalendarTickParams::minimumStep</qualifiedname>
+        <initializer>{0.0}</initializer>
+        <briefdescription>
+<para>Smallest major tick step, in milliseconds. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/internal/CalendarTicks.hpp" line="21" column="11" bodyfile="QAccelPlot/src/QAccelPlot/formatters/internal/CalendarTicks.hpp" bodystart="21" bodyend="21"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1Internal_1_1CalendarTickParams_1a511dd1815de6514f2658bc6c34f342ee" prot="public" static="no" mutable="no">
+        <type>QTimeZone</type>
+        <definition>QTimeZone QAccelPlot::Internal::CalendarTickParams::timeZone</definition>
+        <argsstring></argsstring>
+        <name>timeZone</name>
+        <qualifiedname>QAccelPlot::Internal::CalendarTickParams::timeZone</qualifiedname>
+        <briefdescription>
+<para>Time zone whose clock and calendar the ticks follow. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/internal/CalendarTicks.hpp" line="22" column="15" bodyfile="QAccelPlot/src/QAccelPlot/formatters/internal/CalendarTicks.hpp" bodystart="22" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Inputs that place calendar ticks. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="QAccelPlot/src/QAccelPlot/formatters/internal/CalendarTicks.hpp" line="16" column="1" bodyfile="QAccelPlot/src/QAccelPlot/formatters/internal/CalendarTicks.hpp" bodystart="16" bodyend="23"/>
+    <listofallmembers>
+      <member refid="structQAccelPlot_1_1Internal_1_1CalendarTickParams_1ad036a29e0be322c976b62cf5bcfe4c0f" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::CalendarTickParams</scope><name>minimumStep</name></member>
+      <member refid="structQAccelPlot_1_1Internal_1_1CalendarTickParams_1a9a164706e83db5d72ed22a18940d9e71" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::CalendarTickParams</scope><name>subtickCount</name></member>
+      <member refid="structQAccelPlot_1_1Internal_1_1CalendarTickParams_1a04b7398e6cc5bedbb45bd23a94bc767f" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::CalendarTickParams</scope><name>tickCount</name></member>
+      <member refid="structQAccelPlot_1_1Internal_1_1CalendarTickParams_1a511dd1815de6514f2658bc6c34f342ee" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::CalendarTickParams</scope><name>timeZone</name></member>
+      <member refid="structQAccelPlot_1_1Internal_1_1CalendarTickParams_1a87d22fc3010e9fa77b63f3207c8be50c" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::CalendarTickParams</scope><name>viewportHigh</name></member>
+      <member refid="structQAccelPlot_1_1Internal_1_1CalendarTickParams_1a61f6d0759216ffdb8b47100f00d173ac" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::CalendarTickParams</scope><name>viewportLow</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

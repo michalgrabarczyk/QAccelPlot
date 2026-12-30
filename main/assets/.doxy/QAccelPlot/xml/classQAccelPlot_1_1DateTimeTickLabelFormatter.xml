@@ -20,7 +20,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/DateTimeTickLabelFormatter.hpp" line="24" column="5" bodyfile="QAccelPlot/src/QAccelPlot/formatters/DateTimeTickLabelFormatter.hpp" bodystart="24" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/DateTimeTickLabelFormatter.hpp" line="29" column="5" bodyfile="QAccelPlot/src/QAccelPlot/formatters/DateTimeTickLabelFormatter.hpp" bodystart="29" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -37,7 +37,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/DateTimeTickLabelFormatter.hpp" line="44" column="13" bodyfile="QAccelPlot/src/QAccelPlot/formatters/DateTimeTickLabelFormatter.hpp" bodystart="44" bodyend="44"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/DateTimeTickLabelFormatter.hpp" line="60" column="13" bodyfile="QAccelPlot/src/QAccelPlot/formatters/DateTimeTickLabelFormatter.hpp" bodystart="60" bodyend="60"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -59,7 +59,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/DateTimeTickLabelFormatter.hpp" line="28" column="14"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/DateTimeTickLabelFormatter.hpp" line="33" column="14"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1DateTimeTickLabelFormatter_1aba2c9ce649b56ccf2cf4d8bdc3fc7682" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>QString</type>
@@ -74,7 +74,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/DateTimeTickLabelFormatter.hpp" line="31" column="13"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/DateTimeTickLabelFormatter.hpp" line="36" column="13"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1DateTimeTickLabelFormatter_1a05e346c3261a93ffde74d53204f17da6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -93,7 +93,45 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/DateTimeTickLabelFormatter.hpp" line="33" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/DateTimeTickLabelFormatter.hpp" line="38" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1DateTimeTickLabelFormatter_1a709ea2b4ade5b6ba6777848be3986b20" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
+        <type>qreal</type>
+        <definition>qreal QAccelPlot::DateTimeTickLabelFormatter::minimumTickStep</definition>
+        <argsstring>() const override</argsstring>
+        <name>minimumTickStep</name>
+        <qualifiedname>QAccelPlot::DateTimeTickLabelFormatter::minimumTickStep</qualifiedname>
+        <reimplements refid="classQAccelPlot_1_1TickLabelFormatter_1aec4690678e7b36534945a3122de8322e">minimumTickStep</reimplements>
+        <briefdescription>
+<para>Returns the smallest unit <computeroutput>dateTimeFormat</computeroutput> shows, in milliseconds. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Returns <computeroutput>0</computeroutput> for a format without a date or time, and while a <computeroutput>tickLabel</computeroutput> callback is set. A subclass that labels ticks without using <computeroutput>dateTimeFormat</computeroutput> should override it. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/DateTimeTickLabelFormatter.hpp" line="44" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1DateTimeTickLabelFormatter_1abc203212af7dd8c9f1e94d7a022f0f71" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
+        <type>std::optional&lt; <ref refid="structQAccelPlot_1_1AxisTickValues" kindref="compound">AxisTickValues</ref> &gt;</type>
+        <definition>std::optional&lt; AxisTickValues &gt; QAccelPlot::DateTimeTickLabelFormatter::tickValues</definition>
+        <argsstring>(const TickRequest &amp;request) const override</argsstring>
+        <name>tickValues</name>
+        <qualifiedname>QAccelPlot::DateTimeTickLabelFormatter::tickValues</qualifiedname>
+        <reimplements refid="classQAccelPlot_1_1TickLabelFormatter_1a96d1e9d6904318d2e60d1d997922fd7b">tickValues</reimplements>
+        <param>
+          <type>const <ref refid="structQAccelPlot_1_1TickRequest" kindref="compound">TickRequest</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <briefdescription>
+<para>Returns the round local clock times and calendar dates that get ticks in the range of <emphasis>request</emphasis>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The step is no finer than <computeroutput><ref refid="classQAccelPlot_1_1DateTimeTickLabelFormatter_1a709ea2b4ade5b6ba6777848be3986b20" kindref="member">minimumTickStep()</ref></computeroutput> and counts 30 days per month and 365 per year. Returns <computeroutput>std::nullopt</computeroutput> for a range beyond 100 million days from the epoch. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/DateTimeTickLabelFormatter.hpp" line="49" column="19"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="signal">
@@ -110,7 +148,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/DateTimeTickLabelFormatter.hpp" line="37" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/DateTimeTickLabelFormatter.hpp" line="53" column="10"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="protected-func">
@@ -136,14 +174,15 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/DateTimeTickLabelFormatter.hpp" line="41" column="13"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/DateTimeTickLabelFormatter.hpp" line="57" column="13"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
 <para>A tick label formatter that displays tick values as formatted date/time strings. </para>
     </briefdescription>
     <detaileddescription>
-<para>Tick values are interpreted as milliseconds since the Unix epoch (1970-01-01T00:00:00 UTC). Nonfinite values and values outside the qint64 millisecond range produce an empty label.</para>
+<para>Tick values are interpreted as milliseconds since the Unix epoch (1970-01-01T00:00:00 UTC) and shown in local time. Nonfinite values and values outside the qint64 millisecond range produce an empty label.</para>
+<para>Ticks sit at round local clock times and calendar dates, such as every 15 minutes, 6 hours, Monday, or 3 months. They are never closer than the smallest unit <computeroutput>dateTimeFormat</computeroutput> shows, so an axis zoomed in further may have no tick in view. A <computeroutput>tickLabel</computeroutput> callback lifts this minimum; its <computeroutput>tickStep</computeroutput> argument, which counts 30 days per month and 365 per year, tells which format suits the zoom level.</para>
 <para><simplesect kind="see"><para><ref refid="classQAccelPlot_1_1NumericTickLabelFormatter" kindref="compound">NumericTickLabelFormatter</ref>, <ref refid="classQAccelPlot_1_1TickLabelFormatter" kindref="compound">TickLabelFormatter</ref> </para>
 </simplesect>
 </para>
@@ -182,7 +221,7 @@
         <label>QObject</label>
       </node>
     </collaborationgraph>
-    <location file="QAccelPlot/src/QAccelPlot/formatters/DateTimeTickLabelFormatter.hpp" line="19" column="1" bodyfile="QAccelPlot/src/QAccelPlot/formatters/DateTimeTickLabelFormatter.hpp" bodystart="19" bodyend="45"/>
+    <location file="QAccelPlot/src/QAccelPlot/formatters/DateTimeTickLabelFormatter.hpp" line="24" column="1" bodyfile="QAccelPlot/src/QAccelPlot/formatters/DateTimeTickLabelFormatter.hpp" bodystart="24" bodyend="61"/>
     <listofallmembers>
       <member refid="classQAccelPlot_1_1DateTimeTickLabelFormatter_1a94aaaaac40f4f61047c651d0e1ac4ce6" prot="public" virt="non-virtual"><scope>QAccelPlot::DateTimeTickLabelFormatter</scope><name>dateTimeFormat</name></member>
       <member refid="classQAccelPlot_1_1DateTimeTickLabelFormatter_1aba2c9ce649b56ccf2cf4d8bdc3fc7682" prot="public" virt="non-virtual"><scope>QAccelPlot::DateTimeTickLabelFormatter</scope><name>dateTimeFormat</name></member>
@@ -203,7 +242,7 @@
       <member refid="classQAccelPlot_1_1TickLabelFormatter_1a7360092b7ea9c9a1740231a7930fd45c" prot="protected" virt="non-virtual"><scope>QAccelPlot::DateTimeTickLabelFormatter</scope><name>formatTick</name></member>
       <member refid="classQAccelPlot_1_1TickLabelFormatter_1a5f11efa4dc85ff82cdcb1427fb195c11" prot="public" virt="non-virtual"><scope>QAccelPlot::DateTimeTickLabelFormatter</scope><name>formatTicks</name></member>
       <member refid="classQAccelPlot_1_1TickLabelFormatter_1a6a25a95c04ad70d231dc405302988390" prot="public" virt="non-virtual"><scope>QAccelPlot::DateTimeTickLabelFormatter</scope><name>formatValue</name></member>
-      <member refid="classQAccelPlot_1_1TickLabelFormatter_1aec4690678e7b36534945a3122de8322e" prot="public" virt="virtual"><scope>QAccelPlot::DateTimeTickLabelFormatter</scope><name>minimumTickStep</name></member>
+      <member refid="classQAccelPlot_1_1DateTimeTickLabelFormatter_1a709ea2b4ade5b6ba6777848be3986b20" prot="public" virt="virtual"><scope>QAccelPlot::DateTimeTickLabelFormatter</scope><name>minimumTickStep</name></member>
       <member refid="classQAccelPlot_1_1TickLabelFormatter_1ada9d65933313d2f896362f39c76c4c5f" prot="public" virt="non-virtual"><scope>QAccelPlot::DateTimeTickLabelFormatter</scope><name>resetDecimals</name></member>
       <member refid="classQAccelPlot_1_1DateTimeTickLabelFormatter_1a05e346c3261a93ffde74d53204f17da6" prot="public" virt="non-virtual"><scope>QAccelPlot::DateTimeTickLabelFormatter</scope><name>setDateTimeFormat</name></member>
       <member refid="classQAccelPlot_1_1TickLabelFormatter_1a7b0f21ceb5a86ca859f5a89a2949ac0d" prot="public" virt="non-virtual"><scope>QAccelPlot::DateTimeTickLabelFormatter</scope><name>setDecimals</name></member>
@@ -212,6 +251,7 @@
       <member refid="classQAccelPlot_1_1TickLabelFormatter_1a926532dedf9007b09c792cac8009d314" prot="public" virt="non-virtual"><scope>QAccelPlot::DateTimeTickLabelFormatter</scope><name>tickLabel</name></member>
       <member refid="classQAccelPlot_1_1TickLabelFormatter_1a9bf9272bca76afa4a3b51b711e90e077" prot="public" virt="non-virtual"><scope>QAccelPlot::DateTimeTickLabelFormatter</scope><name>tickLabelChanged</name></member>
       <member refid="classQAccelPlot_1_1TickLabelFormatter_1a6abf21321f9724038fa9ac3ddc246344" prot="public" virt="non-virtual"><scope>QAccelPlot::DateTimeTickLabelFormatter</scope><name>TickLabelFormatter</name></member>
+      <member refid="classQAccelPlot_1_1DateTimeTickLabelFormatter_1abc203212af7dd8c9f1e94d7a022f0f71" prot="public" virt="virtual"><scope>QAccelPlot::DateTimeTickLabelFormatter</scope><name>tickValues</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

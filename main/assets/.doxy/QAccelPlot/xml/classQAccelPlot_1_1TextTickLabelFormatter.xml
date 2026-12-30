@@ -227,6 +227,7 @@
       <member refid="classQAccelPlot_1_1TickLabelFormatter_1a926532dedf9007b09c792cac8009d314" prot="public" virt="non-virtual"><scope>QAccelPlot::TextTickLabelFormatter</scope><name>tickLabel</name></member>
       <member refid="classQAccelPlot_1_1TickLabelFormatter_1a9bf9272bca76afa4a3b51b711e90e077" prot="public" virt="non-virtual"><scope>QAccelPlot::TextTickLabelFormatter</scope><name>tickLabelChanged</name></member>
       <member refid="classQAccelPlot_1_1TickLabelFormatter_1a6abf21321f9724038fa9ac3ddc246344" prot="public" virt="non-virtual"><scope>QAccelPlot::TextTickLabelFormatter</scope><name>TickLabelFormatter</name></member>
+      <member refid="classQAccelPlot_1_1TickLabelFormatter_1a96d1e9d6904318d2e60d1d997922fd7b" prot="public" virt="virtual"><scope>QAccelPlot::TextTickLabelFormatter</scope><name>tickValues</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

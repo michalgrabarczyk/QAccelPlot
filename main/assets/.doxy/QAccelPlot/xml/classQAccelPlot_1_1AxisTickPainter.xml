@@ -133,14 +133,14 @@
         </briefdescription>
         <detaileddescription>
 <para>Does not format labels, so it is safe on the render thread.</para>
-<para>Uses log-scale placement, a major tick at each power of ten, when <emphasis>logScale</emphasis> is set and both bounds are positive. A log range that holds no power of ten gets linear placement instead, so it still has labeled ticks. A linear step never goes below the formatter&apos;s <computeroutput><ref refid="classQAccelPlot_1_1TickLabelFormatter_1aec4690678e7b36534945a3122de8322e" kindref="member">TickLabelFormatter::minimumTickStep()</ref></computeroutput>, and the tick and subtick counts are capped at <computeroutput>kMaximumTickCount</computeroutput> and <computeroutput>kMaximumSubtickCount</computeroutput>.</para>
+<para>Uses log-scale placement, a major tick at each power of ten, when <emphasis>logScale</emphasis> is set and both bounds are positive. A log range that holds no power of ten gets linear placement instead, so it still has labeled ticks. Linear placement uses the values from the formatter&apos;s <computeroutput><ref refid="classQAccelPlot_1_1TickLabelFormatter_1a96d1e9d6904318d2e60d1d997922fd7b" kindref="member">TickLabelFormatter::tickValues()</ref></computeroutput>, if any. Otherwise its step never goes below the formatter&apos;s <computeroutput><ref refid="classQAccelPlot_1_1TickLabelFormatter_1aec4690678e7b36534945a3122de8322e" kindref="member">TickLabelFormatter::minimumTickStep()</ref></computeroutput>. The tick and subtick counts are capped at <computeroutput>kMaximumTickCount</computeroutput> and <computeroutput>kMaximumSubtickCount</computeroutput>.</para>
 <para>Applies the ticker&apos;s <computeroutput>TickPlacement:</computeroutput> bound ticks are major ticks, and with <computeroutput>TickPlacement::Bounds</computeroutput> the round values join the subticks unless <computeroutput><ref refid="classQAccelPlot_1_1AxisTicker_1aa2d156b6495282908aacd12f65ae1b01" kindref="member">AxisTicker::subtickCount</ref></computeroutput> is zero.</para>
 <para><computeroutput><ref refid="classQAccelPlot_1_1AxisTicker_1a284b7c075c6ba6657b87e348e4f8ba88" kindref="member">AxisTicker::tickValues</ref></computeroutput> and <computeroutput><ref refid="classQAccelPlot_1_1AxisTicker_1a8ac05b7ac269b9763c773f6d58b21bdf" kindref="member">AxisTicker::subtickValues</ref></computeroutput>, when set, replace the calculated values whatever the counts are: the finite ones inside the viewport, and above zero with <emphasis>logScale</emphasis>, without duplicates and capped at <computeroutput>kMaximumTickCount</computeroutput> and <computeroutput>kMaximumExplicitSubtickCount</computeroutput>. Round values that explicit ticks replace join the calculated subticks as with <computeroutput>TickPlacement::Bounds</computeroutput>, except where a major tick is.</para>
 <para>Empty when <emphasis>ticker</emphasis> is null, and for a collapsed or nonfinite viewport. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTickPainter.hpp" line="87" column="27"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTickPainter.hpp" line="88" column="27"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1AxisTickPainter_1ac1c0a474b369ec774d8e969ce16b91a0" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -183,7 +183,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTickPainter.hpp" line="90" column="17"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTickPainter.hpp" line="91" column="17"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1AxisTickPainter_1abcb7eeba5fcb783759bbe4c62413bf40" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>qreal</type>
@@ -210,7 +210,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTickPainter.hpp" line="94" column="18"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTickPainter.hpp" line="95" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1AxisTickPainter_1a51a073feeab54964b7384724777edfd4" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>QSizeF</type>
@@ -233,7 +233,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTickPainter.hpp" line="97" column="19"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTickPainter.hpp" line="98" column="19"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1AxisTickPainter_1a751fe3b2e15d07d65aee1d53cbe7e8f7" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>QSizeF</type>
@@ -261,7 +261,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTickPainter.hpp" line="103" column="19"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTickPainter.hpp" line="104" column="19"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-static-func">
@@ -295,7 +295,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTickPainter.hpp" line="110" column="27"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTickPainter.hpp" line="111" column="27"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1AxisTickPainter_1a71cd5d66792fa3430cbd9c6d472ebefa" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="structQAccelPlot_1_1AxisTickValues" kindref="compound">AxisTickValues</ref></type>
@@ -321,7 +321,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTickPainter.hpp" line="111" column="27"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTickPainter.hpp" line="112" column="27"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1AxisTickPainter_1af09d6c027ac09a53e80ca2321255b42f" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="structQAccelPlot_1_1AxisTickValues" kindref="compound">AxisTickValues</ref></type>
@@ -347,7 +347,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTickPainter.hpp" line="112" column="27"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTickPainter.hpp" line="113" column="27"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1AxisTickPainter_1ade3e9c24469e1dd881ac69fc0b94e0c8" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -381,7 +381,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTickPainter.hpp" line="113" column="17"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTickPainter.hpp" line="114" column="17"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1AxisTickPainter_1acd9fc3813a7ab9d4a2e391e523d27cec" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -411,7 +411,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTickPainter.hpp" line="114" column="17"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTickPainter.hpp" line="115" column="17"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1AxisTickPainter_1aaf6d97803eab9c3a936bf9e200dbf780" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -441,7 +441,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTickPainter.hpp" line="115" column="17"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTickPainter.hpp" line="116" column="17"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1AxisTickPainter_1acc07cc51a1bf11ed4111deef9ec4b258" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -475,7 +475,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTickPainter.hpp" line="116" column="17"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTickPainter.hpp" line="117" column="17"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -484,7 +484,7 @@
     <detaileddescription>
 <para>Tick computation and painting are split: <computeroutput><ref refid="classQAccelPlot_1_1AxisTickPainter_1ab562bfd5e90de190ede26dee32247ae7" kindref="member">computeTicks()</ref></computeroutput> formats labels and must run on the formatter&apos;s (GUI) thread, while <computeroutput><ref refid="classQAccelPlot_1_1AxisTickPainter_1ac1c0a474b369ec774d8e969ce16b91a0" kindref="member">paintTicks()</ref></computeroutput> only draws precomputed ticks and is safe to call from <computeroutput><ref refid="classQAccelPlot_1_1Axis_1a3613ed1b3cae19f09cc42571153a751c" kindref="member">Axis::paint()</ref></computeroutput> on the render thread. <computeroutput><ref refid="classQAccelPlot_1_1AxisTickPainter_1aa8dd989ea1edb1442179ac87ac00bb5c" kindref="member">computeTickValues()</ref></computeroutput> is the single source of tick positions, shared with <computeroutput><ref refid="classQAccelPlot_1_1GridNode" kindref="compound">GridNode</ref></computeroutput> so grid lines stay aligned with the tick marks. </para>
     </detaileddescription>
-    <location file="QAccelPlot/src/QAccelPlot/axis/AxisTickPainter.hpp" line="28" column="1" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTickPainter.hpp" bodystart="28" bodyend="117"/>
+    <location file="QAccelPlot/src/QAccelPlot/axis/AxisTickPainter.hpp" line="28" column="1" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTickPainter.hpp" bodystart="28" bodyend="118"/>
     <listofallmembers>
       <member refid="classQAccelPlot_1_1AxisTickPainter_1af09d6c027ac09a53e80ca2321255b42f" prot="private" virt="non-virtual"><scope>QAccelPlot::AxisTickPainter</scope><name>computeLinearTickValues</name></member>
       <member refid="classQAccelPlot_1_1AxisTickPainter_1a71cd5d66792fa3430cbd9c6d472ebefa" prot="private" virt="non-virtual"><scope>QAccelPlot::AxisTickPainter</scope><name>computeLogScaleTickValues</name></member>

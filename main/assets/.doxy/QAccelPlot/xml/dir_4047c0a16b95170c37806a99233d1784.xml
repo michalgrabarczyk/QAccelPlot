@@ -11,6 +11,7 @@
     <innerfile refid="AxisTicker_8hpp">AxisTicker.hpp</innerfile>
     <innerfile refid="AxisTickPainter_8hpp">AxisTickPainter.hpp</innerfile>
     <innerfile refid="AxisTicks_8hpp">AxisTicks.hpp</innerfile>
+    <innerfile refid="AxisTickValues_8hpp">AxisTickValues.hpp</innerfile>
     <innerfile refid="ColorBar_8hpp">ColorBar.hpp</innerfile>
     <innerfile refid="TextLabel_8hpp">TextLabel.hpp</innerfile>
     <briefdescription>

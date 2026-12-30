@@ -1763,6 +1763,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#function-tickvalues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function tickValues
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1994,6 +2005,10 @@
 <td style="text-align: right;">QJSValue</td>
 <td style="text-align: left;"><a href="#function-ticklabel-22"><strong>tickLabel</strong></a> () const<br><em>Returns the optional JavaScript override callback.</em></td>
 </tr>
+<tr>
+<td style="text-align: right;">virtual std::optional&lt; <a href="../structQAccelPlot_1_1AxisTickValues/"><strong>AxisTickValues</strong></a> &gt;</td>
+<td style="text-align: left;"><a href="#function-tickvalues"><strong>tickValues</strong></a> (const <a href="../structQAccelPlot_1_1TickRequest/"><strong>TickRequest</strong></a> &amp; request) const<br><em>Returns the values that get ticks on a linear axis showing the range in</em> <em>request</em> <em>.</em></td>
+</tr>
 </tbody>
 </table>
 <h2 id="protected-functions">Protected Functions<a class="headerlink" href="#protected-functions" title="Permanent link">&para;</a></h2>
@@ -2155,61 +2170,70 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">QJSValue</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">TickLabelFormatter</span><span class="o">::</span><span class="n">tickLabel</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
+
+<h3 id="function-tickvalues">function tickValues<a class="headerlink" href="#function-tickvalues" title="Permanent link">&para;</a></h3>
+<p><em>Returns the values that get ticks on a linear axis showing the range in</em> <em>request</em> <em>.</em>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">AxisTickValues</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">TickLabelFormatter</span><span class="o">::</span><span class="n">tickValues</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">TickRequest</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">request</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+</code></pre></div></p>
+<p>Override when round numbers are not round in the unit the labels show. Return visible values in ascending order and a positive <code>AxisTickValues::step</code>. The default is <code>std::nullopt:</code> the axis uses steps of 1, 2, 5 x 10^n, no finer than <code>minimumTickStep()</code>, which an override applies itself. Called from the scene graph sync as well as the GUI thread, so overrides must not call into QML. </p>
+<hr>
 <h2 id="protected-functions-documentation">Protected Functions Documentation<a class="headerlink" href="#protected-functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-doformat">function doFormat<a class="headerlink" href="#function-doformat" title="Permanent link">&para;</a></h3>
 <p><em>Subclass entry point — returns the formatted label for</em> <em>value</em> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">TickLabelFormatter</span><span class="o">::</span><span class="n">doFormat</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">value</span><span class="p">,</span>
-<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">tickStep</span>
-<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">TickLabelFormatter</span><span class="o">::</span><span class="n">doFormat</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">value</span><span class="p">,</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">tickStep</span>
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-doformatlogtick">function doFormatLogTick<a class="headerlink" href="#function-doformatlogtick" title="Permanent link">&para;</a></h3>
 <p><em>Subclass entry point for log-scale major ticks — returns the label for</em> <em>value</em> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">TickLabelFormatter</span><span class="o">::</span><span class="n">doFormatLogTick</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">value</span>
-<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">TickLabelFormatter</span><span class="o">::</span><span class="n">doFormatLogTick</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">value</span>
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <p>The default implementation returns <code>doFormat(value, value)</code>, using the tick's own magnitude as a proxy for the precision it needs. </p>
 <hr>
 
 <h3 id="function-doformattick">function doFormatTick<a class="headerlink" href="#function-doformattick" title="Permanent link">&para;</a></h3>
 <p><em>Subclass entry point for a major tick label — returns the label for</em> <em>value</em> <em>at__tickStep</em> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">TickLabelFormatter</span><span class="o">::</span><span class="n">doFormatTick</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">value</span><span class="p">,</span>
-<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">tickStep</span>
-<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">TickLabelFormatter</span><span class="o">::</span><span class="n">doFormatTick</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">value</span><span class="p">,</span>
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">tickStep</span>
+<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <p>Override to honor <code>decimals()</code>. The default implementation returns <code>doFormat(value, tickStep)</code>. </p>
 <hr>
 
 <h3 id="function-doformatticks">function doFormatTicks<a class="headerlink" href="#function-doformatticks" title="Permanent link">&para;</a></h3>
 <p><em>Subclass entry point for a whole tick set — returns its tick labels and unit text.</em> 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">TickSetLabels</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">TickLabelFormatter</span><span class="o">::</span><span class="n">doFormatTicks</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">TickSet</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">tickSet</span>
-<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">TickSetLabels</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">TickLabelFormatter</span><span class="o">::</span><span class="n">doFormatTicks</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">TickSet</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">tickSet</span>
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <p>Override to decide something once for all visible major ticks, such as a shared unit prefix. The default implementation labels each tick with <code>formatTick()</code> at the step described in <code>TickSet::bounds</code>, or <code>formatLogTick()</code> when <code>TickSet::isPowerOfTen()</code>, and returns no unit text. </p>
 <hr>
 
 <h3 id="function-doformatvalue">function doFormatValue<a class="headerlink" href="#function-doformatvalue" title="Permanent link">&para;</a></h3>
 <p><em>Subclass entry point for readouts — returns the text for</em> <em>value</em> <em>at__resolution</em> <em>.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">TickLabelFormatter</span><span class="o">::</span><span class="n">doFormatValue</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">value</span><span class="p">,</span>
-<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">resolution</span><span class="p">,</span>
-<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">TickSetFormat</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">tickSetFormat</span>
-<a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">TickLabelFormatter</span><span class="o">::</span><span class="n">doFormatValue</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">value</span><span class="p">,</span>
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">resolution</span><span class="p">,</span>
+<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">TickSetFormat</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">tickSetFormat</span>
+<a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <p>The default implementation returns <code>format(value, resolution)</code> and ignores <em>tickSetFormat</em>. </p>
 <hr>
 
 <h3 id="function-formattick">function formatTick<a class="headerlink" href="#function-formattick" title="Permanent link">&para;</a></h3>
 <p><em>Returns the label for a major tick at</em> <em>value</em> <em>with__tickStep</em> <em>, the step its label resolves to.</em>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="n">QString</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">TickLabelFormatter</span><span class="o">::</span><span class="n">formatTick</span><span class="w"> </span><span class="p">(</span>
-<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">value</span><span class="p">,</span>
-<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">tickStep</span>
-<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="n">QString</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">TickLabelFormatter</span><span class="o">::</span><span class="n">formatTick</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">value</span><span class="p">,</span>
+<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">tickStep</span>
+<a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <p>Labels every major tick except a power of ten on a logarithmic axis: linear round ticks and bound ticks on either scale.</p>
 <p>Calls the <code>tickLabel</code> JS callback if set; otherwise delegates to <code>doFormatTick()</code>. </p>

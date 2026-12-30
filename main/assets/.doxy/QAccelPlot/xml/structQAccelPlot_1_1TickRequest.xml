@@ -1,0 +1,85 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structQAccelPlot_1_1TickRequest" kind="struct" language="C++" prot="public">
+    <compoundname>QAccelPlot::TickRequest</compoundname>
+    <includes local="no">TickLabelFormatter.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structQAccelPlot_1_1TickRequest_1a4d6c6217b916e253f0955827d4e589e7" prot="public" static="no" mutable="no">
+        <type>qreal</type>
+        <definition>qreal QAccelPlot::TickRequest::viewportMin</definition>
+        <argsstring></argsstring>
+        <name>viewportMin</name>
+        <qualifiedname>QAccelPlot::TickRequest::viewportMin</qualifiedname>
+        <initializer>{0.0}</initializer>
+        <briefdescription>
+<para>Lower bound of the visible range. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/TickLabelFormatter.hpp" line="21" column="11" bodyfile="QAccelPlot/src/QAccelPlot/formatters/TickLabelFormatter.hpp" bodystart="21" bodyend="21"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1TickRequest_1a6aa4a0367a04dc65ca342e7ee8813bfa" prot="public" static="no" mutable="no">
+        <type>qreal</type>
+        <definition>qreal QAccelPlot::TickRequest::viewportMax</definition>
+        <argsstring></argsstring>
+        <name>viewportMax</name>
+        <qualifiedname>QAccelPlot::TickRequest::viewportMax</qualifiedname>
+        <initializer>{0.0}</initializer>
+        <briefdescription>
+<para>Upper bound of the visible range, above <computeroutput>viewportMin</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/TickLabelFormatter.hpp" line="22" column="11" bodyfile="QAccelPlot/src/QAccelPlot/formatters/TickLabelFormatter.hpp" bodystart="22" bodyend="22"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1TickRequest_1a0bdc1dd347a7b83197b9dbd1cd3bb519" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int QAccelPlot::TickRequest::tickCount</definition>
+        <argsstring></argsstring>
+        <name>tickCount</name>
+        <qualifiedname>QAccelPlot::TickRequest::tickCount</qualifiedname>
+        <initializer>{1}</initializer>
+        <briefdescription>
+<para>Target number of major ticks, at least 1. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/TickLabelFormatter.hpp" line="23" column="9" bodyfile="QAccelPlot/src/QAccelPlot/formatters/TickLabelFormatter.hpp" bodystart="23" bodyend="23"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQAccelPlot_1_1TickRequest_1a8533ec5cd14835470ff180792caa1d46" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int QAccelPlot::TickRequest::subtickCount</definition>
+        <argsstring></argsstring>
+        <name>subtickCount</name>
+        <qualifiedname>QAccelPlot::TickRequest::subtickCount</qualifiedname>
+        <initializer>{0}</initializer>
+        <briefdescription>
+<para>Number of subticks between neighboring major ticks. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/TickLabelFormatter.hpp" line="24" column="9" bodyfile="QAccelPlot/src/QAccelPlot/formatters/TickLabelFormatter.hpp" bodystart="24" bodyend="24"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>The visible range of a linear axis and its tick counts, passed to <computeroutput><ref refid="classQAccelPlot_1_1TickLabelFormatter_1a96d1e9d6904318d2e60d1d997922fd7b" kindref="member">TickLabelFormatter::tickValues()</ref></computeroutput>. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="QAccelPlot/src/QAccelPlot/formatters/TickLabelFormatter.hpp" line="20" column="1" bodyfile="QAccelPlot/src/QAccelPlot/formatters/TickLabelFormatter.hpp" bodystart="20" bodyend="25"/>
+    <listofallmembers>
+      <member refid="structQAccelPlot_1_1TickRequest_1a8533ec5cd14835470ff180792caa1d46" prot="public" virt="non-virtual"><scope>QAccelPlot::TickRequest</scope><name>subtickCount</name></member>
+      <member refid="structQAccelPlot_1_1TickRequest_1a0bdc1dd347a7b83197b9dbd1cd3bb519" prot="public" virt="non-virtual"><scope>QAccelPlot::TickRequest</scope><name>tickCount</name></member>
+      <member refid="structQAccelPlot_1_1TickRequest_1a6aa4a0367a04dc65ca342e7ee8813bfa" prot="public" virt="non-virtual"><scope>QAccelPlot::TickRequest</scope><name>viewportMax</name></member>
+      <member refid="structQAccelPlot_1_1TickRequest_1a4d6c6217b916e253f0955827d4e589e7" prot="public" virt="non-virtual"><scope>QAccelPlot::TickRequest</scope><name>viewportMin</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

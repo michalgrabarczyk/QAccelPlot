@@ -10,7 +10,7 @@
         <enumvalue id="namespaceQAccelPlot_1_1TickPlacementNS_1a270196fe6afbff93e6311d8d3a540463aed6bbccf824c1584f1773aaf63ccac01" prot="public">
           <name>RoundValues</name>
           <briefdescription>
-<para>Major ticks at round values: 1, 2, 5 x 10^n steps, or decades on a logarithmic axis. </para>
+<para>Major ticks at round values: 1, 2, 5 x 10^n steps, decades on a logarithmic axis, or round times and dates for date-time labels. </para>
           </briefdescription>
           <detaileddescription>
           </detaileddescription>
@@ -38,7 +38,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="28" column="1" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="28" bodyend="32"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" line="28" column="1" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisTicker.hpp" bodystart="28" bodyend="33"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

@@ -662,6 +662,7 @@
 * **mouseUngrabEvent** ([**QAccelPlot::ColorBar**](classQAccelPlot_1_1ColorBar.md))
 * **max** ([**QAccelPlot::Colormap**](classQAccelPlot_1_1Colormap.md))
 * **min** ([**QAccelPlot::Colormap**](classQAccelPlot_1_1Colormap.md))
+* **minimumTickStep** ([**QAccelPlot::DateTimeTickLabelFormatter**](classQAccelPlot_1_1DateTimeTickLabelFormatter.md), [**QAccelPlot::TextTickLabelFormatter**](classQAccelPlot_1_1TextTickLabelFormatter.md), [**QAccelPlot::TickLabelFormatter**](classQAccelPlot_1_1TickLabelFormatter.md))
 * **minOpacity** ([**QAccelPlot::FadeTrail**](classQAccelPlot_1_1FadeTrail.md))
 * **matches** ([**QAccelPlot::GradientTexture**](classQAccelPlot_1_1GradientTexture.md), [**QAccelPlot::BandEdgeRenderer::ArcLengthScale**](structQAccelPlot_1_1BandEdgeRenderer_1_1ArcLengthScale.md))
 * **mask** ([**QAccelPlot::HeatmapCellSelection**](classQAccelPlot_1_1HeatmapCellSelection.md))
@@ -689,7 +690,6 @@
 * **makeDataPoint** ([**QAccelPlot::SeriesInspection**](classQAccelPlot_1_1SeriesInspection.md))
 * **matching** ([**QAccelPlot::SeriesInspection**](classQAccelPlot_1_1SeriesInspection.md))
 * **metric** ([**QAccelPlot::SeriesInspection**](classQAccelPlot_1_1SeriesInspection.md))
-* **minimumTickStep** ([**QAccelPlot::TextTickLabelFormatter**](classQAccelPlot_1_1TextTickLabelFormatter.md), [**QAccelPlot::TickLabelFormatter**](classQAccelPlot_1_1TickLabelFormatter.md))
 
 
 ## n
@@ -1357,7 +1357,7 @@
 * **tickLengthIn** ([**QAccelPlot::AxisTicker**](classQAccelPlot_1_1AxisTicker.md))
 * **tickLengthOut** ([**QAccelPlot::AxisTicker**](classQAccelPlot_1_1AxisTicker.md))
 * **tickPlacement** ([**QAccelPlot::AxisTicker**](classQAccelPlot_1_1AxisTicker.md))
-* **tickValues** ([**QAccelPlot::AxisTicker**](classQAccelPlot_1_1AxisTicker.md))
+* **tickValues** ([**QAccelPlot::AxisTicker**](classQAccelPlot_1_1AxisTicker.md), [**QAccelPlot::DateTimeTickLabelFormatter**](classQAccelPlot_1_1DateTimeTickLabelFormatter.md), [**QAccelPlot::TickLabelFormatter**](classQAccelPlot_1_1TickLabelFormatter.md))
 * **tickWidth** ([**QAccelPlot::AxisTicker**](classQAccelPlot_1_1AxisTicker.md))
 * **type** ([**QAccelPlot::BandEdgeMaterial**](classQAccelPlot_1_1BandEdgeMaterial.md), [**QAccelPlot::BandMaterial**](classQAccelPlot_1_1BandMaterial.md), [**QAccelPlot::BarMaterial**](classQAccelPlot_1_1BarMaterial.md), [**QAccelPlot::CandlestickMaterial**](classQAccelPlot_1_1CandlestickMaterial.md), [**QAccelPlot::ErrorBarMaterial**](classQAccelPlot_1_1ErrorBarMaterial.md), [**QAccelPlot::GradientFillMaterial**](classQAccelPlot_1_1GradientFillMaterial.md), [**QAccelPlot::GradientLineMaterial**](classQAccelPlot_1_1GradientLineMaterial.md), [**QAccelPlot::HeatmapMaterial**](classQAccelPlot_1_1HeatmapMaterial.md), [**QAccelPlot::LineMaterial**](classQAccelPlot_1_1LineMaterial.md), [**QAccelPlot::PointCloudMaterial**](classQAccelPlot_1_1PointCloudMaterial.md), [**QAccelPlot::PointMaterial**](classQAccelPlot_1_1PointMaterial.md), [**QAccelPlot::RectMaterial**](classQAccelPlot_1_1RectMaterial.md))
 * **transitionCategories** ([**QAccelPlot::BarSeries**](classQAccelPlot_1_1BarSeries.md))

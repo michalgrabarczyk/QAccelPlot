@@ -92,6 +92,7 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
         * **struct** [**AxisLabelLayoutParams**](structQAccelPlot_1_1Internal_1_1AxisLabelLayoutParams.md) _Inputs that place an axis label relative to the axis baseline._     
         * **class** [**BlockRanges**](classQAccelPlot_1_1Internal_1_1BlockRanges.md) [_**Ranges**_](structQAccelPlot_1_1Internal_1_1BlockRanges_1_1Ranges.md) _of a sliding history of data points, kept per block so that a few new or dropped data points need no full scan._    
             * **struct** [**Ranges**](structQAccelPlot_1_1Internal_1_1BlockRanges_1_1Ranges.md) [_**Ranges**_](structQAccelPlot_1_1Internal_1_1BlockRanges_1_1Ranges.md) _in both dimensions; a dimension without a valid coordinate has none._    
+        * **struct** [**CalendarTickParams**](structQAccelPlot_1_1Internal_1_1CalendarTickParams.md) _Inputs that place calendar ticks._     
         * **class** [**CategoryColorTexture**](classQAccelPlot_1_1Internal_1_1CategoryColorTexture.md) _Lookup texture of the fill and border color of each category slot, see_ `CategoryTable::slot()` _._    
             * **struct** [**SlotColors**](structQAccelPlot_1_1Internal_1_1CategoryColorTexture_1_1SlotColors.md) _Fill and border color of one slot._     
         * **class** [**CategoryList**](classQAccelPlot_1_1Internal_1_1CategoryList.md) _The_ `categories` _list of a series: the_`Category` _objects and a lookup table that follows their edits._    
@@ -219,6 +220,7 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
     * **class** [**TextTickLabelFormatter**](classQAccelPlot_1_1TextTickLabelFormatter.md) _A tick label formatter that maps integer tick indices to a user-supplied list of strings._     
     * **class** [**TickLabelFormatter**](classQAccelPlot_1_1TickLabelFormatter.md) _Abstract base class for tick label formatters._     
     * **namespace** [**TickPlacementNS**](namespaceQAccelPlot_1_1TickPlacementNS.md) _Namespace exposing the_ `TickPlacement` _enum to QML._    
+    * **struct** [**TickRequest**](structQAccelPlot_1_1TickRequest.md) _The visible range of a linear axis and its tick counts, passed to_ `TickLabelFormatter::tickValues()` _._    
     * **struct** [**TickSet**](structQAccelPlot_1_1TickSet.md) _The visible major ticks of one axis viewport, passed to_ `TickLabelFormatter::formatTicks()` _._    
     * **struct** [**TickSetFormat**](structQAccelPlot_1_1TickSetFormat.md) _What a formatter decided for a whole_ `TickSet` _that a single value formatted later must follow._    
     * **struct** [**TickSetLabels**](structQAccelPlot_1_1TickSetLabels.md) _The text a formatter returns for a_ `TickSet` _._    

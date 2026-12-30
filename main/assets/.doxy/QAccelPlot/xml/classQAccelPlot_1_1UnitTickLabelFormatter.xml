@@ -929,6 +929,7 @@
       <member refid="classQAccelPlot_1_1TickLabelFormatter_1a9bf9272bca76afa4a3b51b711e90e077" prot="public" virt="non-virtual"><scope>QAccelPlot::UnitTickLabelFormatter</scope><name>tickLabelChanged</name></member>
       <member refid="classQAccelPlot_1_1TickLabelFormatter_1a6abf21321f9724038fa9ac3ddc246344" prot="public" virt="non-virtual"><scope>QAccelPlot::UnitTickLabelFormatter</scope><name>TickLabelFormatter</name></member>
       <member refid="classQAccelPlot_1_1UnitTickLabelFormatter_1a96279ff3e31d8cee1d423bb4830b24baad0aff0bb1669979a349a6c9068793e5a" prot="public" virt="non-virtual"><scope>QAccelPlot::UnitTickLabelFormatter</scope><name>TickLabels</name></member>
+      <member refid="classQAccelPlot_1_1TickLabelFormatter_1a96d1e9d6904318d2e60d1d997922fd7b" prot="public" virt="virtual"><scope>QAccelPlot::UnitTickLabelFormatter</scope><name>tickValues</name></member>
       <member refid="classQAccelPlot_1_1UnitTickLabelFormatter_1ad14ab74c45c35f081c8c184f40870df9" prot="public" virt="non-virtual"><scope>QAccelPlot::UnitTickLabelFormatter</scope><name>unit</name></member>
       <member refid="classQAccelPlot_1_1UnitTickLabelFormatter_1a48ddfe27ef15285d121b2a4cc670ee3d" prot="public" virt="non-virtual"><scope>QAccelPlot::UnitTickLabelFormatter</scope><name>unit</name></member>
       <member refid="classQAccelPlot_1_1UnitTickLabelFormatter_1ae422d01c6ae7ca03a4ae0b2a0e2790bf" prot="private" virt="non-virtual"><scope>QAccelPlot::UnitTickLabelFormatter</scope><name>unit_</name></member>

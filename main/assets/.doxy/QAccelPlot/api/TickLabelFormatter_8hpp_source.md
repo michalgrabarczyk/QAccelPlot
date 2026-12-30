@@ -14,13 +14,24 @@
 //
 #pragma once
 
+#include "QAccelPlot/axis/AxisTickValues.hpp"
+
 #include <QJSValue>
 #include <QList>
 #include <QObject>
 #include <QStringList>
 #include <QtQml/qqmlregistration.h>
 
+#include <optional>
+
 namespace QAccelPlot {
+
+struct TickRequest {
+    qreal viewportMin{0.0}; 
+    qreal viewportMax{0.0}; 
+    int tickCount{1};       
+    int subtickCount{0};    
+};
 
 struct TickSet {
     bool isBound(qsizetype index) const;
@@ -67,6 +78,8 @@ public:
     QString formatValue(qreal value, qreal resolution, const TickSetFormat& tickSetFormat) const;
 
     virtual qreal minimumTickStep() const;
+
+    virtual std::optional<AxisTickValues> tickValues(const TickRequest& request) const;
 
     QJSValue tickLabel() const;
     void setTickLabel(const QJSValue& tickLabel);
