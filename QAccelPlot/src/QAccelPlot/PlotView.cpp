@@ -30,6 +30,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <limits>
 #include <optional>
 
 namespace QAccelPlot {
@@ -468,8 +469,85 @@ void PlotView::setPadding(const qreal p)
         return;
     }
     padding_ = p;
+    // Every side follows before the first signal, so that handlers read consistent values.
+    const auto leftChanged = leftPadding_.setFallback(p);
+    const auto topChanged = topPadding_.setFallback(p);
+    const auto rightChanged = rightPadding_.setFallback(p);
+    const auto bottomChanged = bottomPadding_.setFallback(p);
     emit paddingChanged();
+    if (leftChanged) {
+        emit leftPaddingChanged();
+    }
+    if (topChanged) {
+        emit topPaddingChanged();
+    }
+    if (rightChanged) {
+        emit rightPaddingChanged();
+    }
+    if (bottomChanged) {
+        emit bottomPaddingChanged();
+    }
     layoutAxes();
+}
+
+qreal PlotView::leftPadding() const
+{
+    return leftPadding_.value();
+}
+
+void PlotView::setLeftPadding(const qreal p)
+{
+    setSidePadding(leftPadding_, p, &PlotView::leftPaddingChanged);
+}
+
+void PlotView::resetLeftPadding()
+{
+    setLeftPadding(std::numeric_limits<qreal>::quiet_NaN());
+}
+
+qreal PlotView::topPadding() const
+{
+    return topPadding_.value();
+}
+
+void PlotView::setTopPadding(const qreal p)
+{
+    setSidePadding(topPadding_, p, &PlotView::topPaddingChanged);
+}
+
+void PlotView::resetTopPadding()
+{
+    setTopPadding(std::numeric_limits<qreal>::quiet_NaN());
+}
+
+qreal PlotView::rightPadding() const
+{
+    return rightPadding_.value();
+}
+
+void PlotView::setRightPadding(const qreal p)
+{
+    setSidePadding(rightPadding_, p, &PlotView::rightPaddingChanged);
+}
+
+void PlotView::resetRightPadding()
+{
+    setRightPadding(std::numeric_limits<qreal>::quiet_NaN());
+}
+
+qreal PlotView::bottomPadding() const
+{
+    return bottomPadding_.value();
+}
+
+void PlotView::setBottomPadding(const qreal p)
+{
+    setSidePadding(bottomPadding_, p, &PlotView::bottomPaddingChanged);
+}
+
+void PlotView::resetBottomPadding()
+{
+    setBottomPadding(std::numeric_limits<qreal>::quiet_NaN());
 }
 
 QRectF PlotView::plotRect() const
@@ -1138,6 +1216,14 @@ bool PlotView::isSelectingRectangle() const
     return dragMode_ == DragMode::RectangleZoom;
 }
 
+void PlotView::setSidePadding(Internal::ResettableValue<qreal>& side, const qreal p, void (PlotView::*changed)())
+{
+    if (std::isnan(p) ? side.reset() : side.set(p)) {
+        emit(this->*changed)();
+        layoutAxes();
+    }
+}
+
 void PlotView::layoutAxes()
 {
     const auto w = width();
@@ -1174,10 +1260,10 @@ void PlotView::layoutAxes()
     const auto topH = visibleAxisSize(x2Axis_) + extraTopHeight;
     const auto botH = visibleAxisSize(xAxis_) + extraBottomHeight;
 
-    const auto plotX = padding_ + leftW;
-    const auto plotY = padding_ + topH;
-    const auto plotW = std::max(1.0, w - 2.0 * padding_ - leftW - rightW);
-    const auto plotH = std::max(1.0, h - 2.0 * padding_ - topH - botH);
+    const auto plotX = leftPadding() + leftW;
+    const auto plotY = topPadding() + topH;
+    const auto plotW = std::max(1.0, w - (leftPadding() + rightPadding()) - leftW - rightW);
+    const auto plotH = std::max(1.0, h - (topPadding() + bottomPadding()) - topH - botH);
 
     const auto newRect = QRectF(plotX, plotY, plotW, plotH);
     if (newRect != plotRect_) {
@@ -1226,9 +1312,9 @@ void PlotView::layoutAxes()
     // away from the plot past their primary axis; Top/Left extras grow away from the plot
     // starting at the widget edge, ending where their primary axis begins.
     auto currentBottom = plotY + plotH + visibleAxisSize(xAxis_);
-    auto currentTop = padding_;
-    auto currentLeft = padding_;
-    auto currentRight = w - padding_;
+    auto currentTop = topPadding();
+    auto currentLeft = leftPadding();
+    auto currentRight = w - rightPadding();
     for (const auto axis : extraAxes_) {
         if (!axis->isVisible()) {
             axis->setSize(QSizeF{});

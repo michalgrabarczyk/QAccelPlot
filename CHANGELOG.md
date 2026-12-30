@@ -13,6 +13,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `ticker.tickValues` and `ticker.subtickValues` place the ticks, tick labels,
   and grid lines of an axis or color bar at the values you choose, for example
   a grid that stays still while the axis rescales.
+- `PlotView.leftPadding`, `topPadding`, `rightPadding`, and `bottomPadding` set
+  the padding of one side; an unset side follows `padding`.
 
 ### Changed
 

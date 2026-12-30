@@ -35,6 +35,11 @@ private slots:
     void layoutSize_defaultsAndClamps();
     void namedAxesAssignSidesAutomatically();
     void customAxisLayoutSizesUpdatePlotRect();
+    void unsetSidePaddingsFollowPadding();
+    void sidePaddingMovesOnlyItsEdge_data();
+    void sidePaddingMovesOnlyItsEdge();
+    void resetSidePaddingsFollowPadding();
+    void undefinedSidePaddingFollowsPadding();
     void extraAxesUseIndividualLayoutSizes();
     void extraAxisSideChangesRelayout_data();
     void extraAxisSideChangesRelayout();
@@ -177,6 +182,168 @@ void TestPlotAppearance::customAxisLayoutSizesUpdatePlotRect()
     yAxis->setLayoutSize(100.0);
     QCOMPARE(plot.plotRect(), QRectF(110.0, 50.0, 220.0, 170.0));
     QCOMPARE(plotRectChanged.count(), 1);
+}
+
+void TestPlotAppearance::unsetSidePaddingsFollowPadding()
+{
+    QAccelPlot::PlotView plot;
+    plot.setSize({400.0, 300.0});
+    QCOMPARE(plot.leftPadding(), 24.0);
+    QCOMPARE(plot.topPadding(), 24.0);
+    QCOMPARE(plot.rightPadding(), 24.0);
+    QCOMPARE(plot.bottomPadding(), 24.0);
+    plot.setLeftPadding(5.0);
+
+    const QSignalSpy leftChanged(&plot, &QAccelPlot::PlotView::leftPaddingChanged);
+    const QSignalSpy topChanged(&plot, &QAccelPlot::PlotView::topPaddingChanged);
+    const QSignalSpy rightChanged(&plot, &QAccelPlot::PlotView::rightPaddingChanged);
+    const QSignalSpy bottomChanged(&plot, &QAccelPlot::PlotView::bottomPaddingChanged);
+    const QSignalSpy plotRectChanged(&plot, &QAccelPlot::PlotView::plotRectChanged);
+    auto bottomDuringPaddingChanged = qreal{};
+    connect(&plot, &QAccelPlot::PlotView::paddingChanged, &plot, [&]() { bottomDuringPaddingChanged = plot.bottomPadding(); });
+    plot.setPadding(40.0);
+
+    QCOMPARE(plot.leftPadding(), 5.0);
+    QCOMPARE(plot.topPadding(), 40.0);
+    QCOMPARE(plot.rightPadding(), 40.0);
+    QCOMPARE(plot.bottomPadding(), 40.0);
+    QCOMPARE(leftChanged.count(), 0);
+    QCOMPARE(topChanged.count(), 1);
+    QCOMPARE(rightChanged.count(), 1);
+    QCOMPARE(bottomChanged.count(), 1);
+    QCOMPARE(bottomDuringPaddingChanged, 40.0);
+    QCOMPARE(plotRectChanged.count(), 1);
+}
+
+void TestPlotAppearance::sidePaddingMovesOnlyItsEdge_data()
+{
+    QTest::addColumn<QByteArray>("property");
+    QTest::addColumn<QRectF>("plotRect");
+    // The outer edge of the extra axis on each side.
+    QTest::addColumn<qreal>("left");
+    QTest::addColumn<qreal>("top");
+    QTest::addColumn<qreal>("right");
+    QTest::addColumn<qreal>("bottom");
+
+    // Each side holds 10 padding, an extra axis of 50 plus 8 for its inward ticks, and a primary axis of 50.
+    QTest::newRow("none") << QByteArray{} << QRectF{118.0, 118.0, 364.0, 264.0} << 10.0 << 10.0 << 590.0 << 490.0;
+    QTest::newRow("left") << QByteArray{"leftPadding"} << QRectF{138.0, 118.0, 344.0, 264.0} << 30.0 << 10.0 << 590.0 << 490.0;
+    QTest::newRow("top") << QByteArray{"topPadding"} << QRectF{118.0, 138.0, 364.0, 244.0} << 10.0 << 30.0 << 590.0 << 490.0;
+    QTest::newRow("right") << QByteArray{"rightPadding"} << QRectF{118.0, 118.0, 344.0, 264.0} << 10.0 << 10.0 << 570.0 << 490.0;
+    QTest::newRow("bottom") << QByteArray{"bottomPadding"} << QRectF{118.0, 118.0, 364.0, 244.0} << 10.0 << 10.0 << 590.0 << 470.0;
+}
+
+void TestPlotAppearance::sidePaddingMovesOnlyItsEdge()
+{
+    QFETCH(const QByteArray, property);
+    QFETCH(const QRectF, plotRect);
+    QFETCH(const qreal, left);
+    QFETCH(const qreal, top);
+    QFETCH(const qreal, right);
+    QFETCH(const qreal, bottom);
+
+    QAccelPlot::PlotView plot;
+    plot.setSize({600.0, 500.0});
+    plot.setPadding(10.0);
+    plot.setXAxis(new QAccelPlot::Axis{&plot});
+    plot.setYAxis(new QAccelPlot::Axis{&plot});
+    plot.setX2Axis(new QAccelPlot::Axis{&plot});
+    plot.setY2Axis(new QAccelPlot::Axis{&plot});
+    auto extraAxes = plot.extraAxes();
+    auto* leftExtra = new QAccelPlot::Axis{&plot, QAccelPlot::Axis::Left};
+    auto* topExtra = new QAccelPlot::Axis{&plot, QAccelPlot::Axis::Top};
+    auto* rightExtra = new QAccelPlot::Axis{&plot, QAccelPlot::Axis::Right};
+    auto* bottomExtra = new QAccelPlot::Axis{&plot, QAccelPlot::Axis::Bottom};
+    for (auto* axis : {leftExtra, topExtra, rightExtra, bottomExtra}) {
+        extraAxes.append(&extraAxes, axis);
+    }
+
+    const QSignalSpy plotRectChanged(&plot, &QAccelPlot::PlotView::plotRectChanged);
+    if (!property.isEmpty()) {
+        QVERIFY(plot.setProperty(property.constData(), 30.0));
+        QCOMPARE(plotRectChanged.count(), 1);
+    }
+
+    QCOMPARE(plot.plotRect(), plotRect);
+    QCOMPARE(plot.yAxis()->x() + plot.yAxis()->layoutSize(), plotRect.left());
+    QCOMPARE(plot.x2Axis()->y() + plot.x2Axis()->layoutSize(), plotRect.top());
+    QCOMPARE(plot.y2Axis()->x() + plot.y2Axis()->width() - plot.y2Axis()->layoutSize(), plotRect.right());
+    QCOMPARE(plot.xAxis()->y() + plot.xAxis()->height() - plot.xAxis()->layoutSize(), plotRect.bottom());
+    QCOMPARE(leftExtra->x(), left);
+    QCOMPARE(topExtra->y(), top);
+    QCOMPARE(rightExtra->x() + rightExtra->width(), right);
+    QCOMPARE(bottomExtra->y() + bottomExtra->height(), bottom);
+}
+
+void TestPlotAppearance::resetSidePaddingsFollowPadding()
+{
+    using QAccelPlot::PlotView;
+
+    struct Side {
+        qreal (PlotView::*padding)() const;
+        void (PlotView::*setPadding)(qreal);
+        void (PlotView::*resetPadding)();
+        void (PlotView::*changed)();
+    };
+
+    const auto sides = {
+        Side{&PlotView::leftPadding, &PlotView::setLeftPadding, &PlotView::resetLeftPadding, &PlotView::leftPaddingChanged},
+        Side{&PlotView::topPadding, &PlotView::setTopPadding, &PlotView::resetTopPadding, &PlotView::topPaddingChanged},
+        Side{&PlotView::rightPadding, &PlotView::setRightPadding, &PlotView::resetRightPadding, &PlotView::rightPaddingChanged},
+        Side{&PlotView::bottomPadding, &PlotView::setBottomPadding, &PlotView::resetBottomPadding, &PlotView::bottomPaddingChanged},
+    };
+    for (const auto& side : sides) {
+        PlotView plot;
+        plot.setSize({400.0, 300.0});
+        const auto initialPlotRect = plot.plotRect();
+        const QSignalSpy changed(&plot, side.changed);
+
+        (plot.*side.setPadding)(60.0);
+        QVERIFY(plot.plotRect() != initialPlotRect);
+        (plot.*side.resetPadding)();
+        QCOMPARE((plot.*side.padding)(), 24.0);
+        QCOMPARE(plot.plotRect(), initialPlotRect);
+        QCOMPARE(changed.count(), 2);
+
+        (plot.*side.setPadding)(60.0);
+        (plot.*side.setPadding)(qQNaN());
+        QCOMPARE((plot.*side.padding)(), 24.0);
+        QCOMPARE(plot.plotRect(), initialPlotRect);
+        QCOMPARE(changed.count(), 4);
+
+        plot.setPadding(30.0);
+        QCOMPARE((plot.*side.padding)(), 30.0);
+    }
+}
+
+void TestPlotAppearance::undefinedSidePaddingFollowsPadding()
+{
+    auto engine = QQmlEngine{};
+    auto component = QQmlComponent{&engine};
+    component.setData(R"(
+        import QAccelPlot as QAccelPlot
+        QAccelPlot.Plot {
+            property bool wide: true
+            width: 400
+            height: 300
+            padding: 10
+            leftPadding: wide ? 50 : undefined
+            topPadding: wide ? 50 : undefined
+            rightPadding: wide ? 50 : undefined
+            bottomPadding: wide ? 50 : undefined
+        }
+    )",
+        QUrl{});
+    const auto root = std::unique_ptr<QObject>{component.create()};
+    QVERIFY2(root, qPrintable(component.errorString()));
+    auto* plot = qobject_cast<QAccelPlot::PlotView*>(root.get());
+    QVERIFY(plot);
+    QCOMPARE(plot->plotRect(), QRectF(50.0, 50.0, 300.0, 200.0));
+
+    QVERIFY(plot->setProperty("wide", false));
+    QCOMPARE(plot->plotRect(), QRectF(10.0, 10.0, 380.0, 280.0));
+    plot->setPadding(20.0);
+    QCOMPARE(plot->plotRect(), QRectF(20.0, 20.0, 360.0, 260.0));
 }
 
 void TestPlotAppearance::extraAxesUseIndividualLayoutSizes()

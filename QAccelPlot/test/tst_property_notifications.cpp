@@ -201,6 +201,10 @@ void PropertyNotificationsTest::writeNotifiesOnceAndRoundTrips_data()
     row("MorphTransition", "enabled", false);
 
     row("PlotView", "padding", 12.0);
+    row("PlotView", "leftPadding", 12.0);
+    row("PlotView", "topPadding", 12.0);
+    row("PlotView", "rightPadding", 0.0);
+    row("PlotView", "bottomPadding", -5.0);
     row("PlotView", "plotAreaColor", QColor{Qt::darkGreen});
     row("PlotView", "axesAreaColor", QColor{Qt::darkBlue});
 

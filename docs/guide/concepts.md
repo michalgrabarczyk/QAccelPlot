@@ -22,6 +22,23 @@ pixel coordinates, handles pan and zoom, and collects child series.
 [`plotRect`][plot-rect] is the data area, excluding axes and padding. Use it to
 place clipped overlays and custom tools.
 
+[`padding`][padding] is the gap between each edge of the plot and the outermost
+axis on that side, or the data area when the side has no visible axis. Set
+[`leftPadding`][left-padding], [`topPadding`][top-padding],
+[`rightPadding`][right-padding], or [`bottomPadding`][bottom-padding] to change
+one side:
+
+```qml
+QAccelPlot.Plot {
+    padding: 12
+    // Room for a readout beside the data area.
+    rightPadding: 120
+}
+```
+
+The other sides follow `padding`. Assign `undefined` to a side to make it follow
+`padding` again.
+
 ## Axes and ranges
 
 An `Axis` has two related ranges:
@@ -207,6 +224,11 @@ Use [`LineCurve::postDataF()`][post-data-f] or a queued call. See
 [Background data production](cookbook/background-data.md).
 
 [plot-rect]: api/classQAccelPlot_1_1PlotView.md#property-plotrect-12
+[padding]: api/classQAccelPlot_1_1PlotView.md#property-padding-12
+[left-padding]: api/classQAccelPlot_1_1PlotView.md#property-leftpadding-12
+[top-padding]: api/classQAccelPlot_1_1PlotView.md#property-toppadding-12
+[right-padding]: api/classQAccelPlot_1_1PlotView.md#property-rightpadding-12
+[bottom-padding]: api/classQAccelPlot_1_1PlotView.md#property-bottompadding-12
 [viewport-min]: api/classQAccelPlot_1_1Axis.md#property-viewportmin-12
 [viewport-max]: api/classQAccelPlot_1_1Axis.md#property-viewportmax-12
 [data-min]: api/classQAccelPlot_1_1Axis.md#property-datamin-12

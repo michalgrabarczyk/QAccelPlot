@@ -507,7 +507,12 @@ void PlotRenderingTest::plotAreaFollowsLayoutChanges_data()
     QTest::addColumn<QColor>("after");
 
     // The plot area (red) starts at x = 60: 10 padding plus a 50 pixel y axis over the axes area (blue).
+    // The probes at x = 200 are midway between two subgrid lines.
     QTest::newRow("padding grows") << false << QByteArray{"padding"} << QVariant{70} << QPoint{65, 150} << QColor{Qt::red} << QColor{Qt::blue};
+    QTest::newRow("left padding grows") << false << QByteArray{"leftPadding"} << QVariant{70} << QPoint{65, 150} << QColor{Qt::red} << QColor{Qt::blue};
+    QTest::newRow("top padding grows") << false << QByteArray{"topPadding"} << QVariant{70} << QPoint{200, 43} << QColor{Qt::red} << QColor{Qt::blue};
+    QTest::newRow("right padding grows") << false << QByteArray{"rightPadding"} << QVariant{70} << QPoint{360, 150} << QColor{Qt::red} << QColor{Qt::blue};
+    QTest::newRow("bottom padding grows") << false << QByteArray{"bottomPadding"} << QVariant{70} << QPoint{200, 257} << QColor{Qt::red} << QColor{Qt::blue};
     QTest::newRow("axis hidden") << true << QByteArray{"visible"} << QVariant{false} << QPoint{35, 150} << QColor{Qt::blue} << QColor{Qt::red};
     QTest::newRow("axis shrinks") << true << QByteArray{"layoutSize"} << QVariant{20} << QPoint{40, 150} << QColor{Qt::blue} << QColor{Qt::red};
 }
