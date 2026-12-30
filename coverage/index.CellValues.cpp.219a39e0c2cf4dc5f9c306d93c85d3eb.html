@@ -26,7 +26,7 @@
     </tr>
     <tr>
       <th scope="row">Date:</th>
-      <td>2026-12-30 08:49:06</td>
+      <td>2026-12-30 09:59:38</td>
     </tr>
   </table>
 </div>
@@ -72,15 +72,15 @@
     </tr>
     <tr><td><a href="#l35">QAccelPlot::Internal::CellValues::append(double const*, unsigned long) (line 35)</a></td><td>called 2000377 times</td><td>75.0%</td></tr>
     <tr><td><a href="#l26">QAccelPlot::Internal::CellValues::append(float const*, unsigned long) (line 26)</a></td><td>called 321 times</td><td>100.0%</td></tr>
-    <tr><td><a href="#l19">QAccelPlot::Internal::CellValues::assign(std::vector&lt;double, std::allocator&lt;double&gt; &gt;&amp;&amp;) (line 19)</a></td><td>called 217 times</td><td>100.0%</td></tr>
+    <tr><td><a href="#l19">QAccelPlot::Internal::CellValues::assign(std::vector&lt;double, std::allocator&lt;double&gt; &gt;&amp;&amp;) (line 19)</a></td><td>called 219 times</td><td>100.0%</td></tr>
     <tr><td><a href="#l12">QAccelPlot::Internal::CellValues::assign(std::vector&lt;float, std::allocator&lt;float&gt; &gt;&amp;&amp;) (line 12)</a></td><td>called 223 times</td><td>100.0%</td></tr>
     <tr><td><a href="#l81">QAccelPlot::Internal::CellValues::at(unsigned long) const (line 81)</a></td><td>called 190 times</td><td>100.0%</td></tr>
-    <tr><td><a href="#l76">QAccelPlot::Internal::CellValues::doubles() const (line 76)</a></td><td>called 2005711 times</td><td>100.0%</td></tr>
+    <tr><td><a href="#l76">QAccelPlot::Internal::CellValues::doubles() const (line 76)</a></td><td>called 2005717 times</td><td>100.0%</td></tr>
     <tr><td><a href="#l43">QAccelPlot::Internal::CellValues::dropFront(unsigned long) (line 43)</a></td><td>called 2000707 times</td><td>100.0%</td></tr>
-    <tr><td><a href="#l71">QAccelPlot::Internal::CellValues::floats() const (line 71)</a></td><td>called 3071 times</td><td>80.0%</td></tr>
-    <tr><td><a href="#l86">QAccelPlot::Internal::CellValues::floatsPerValue() const (line 86)</a></td><td>called 2137 times</td><td>100.0%</td></tr>
-    <tr><td><a href="#l66">QAccelPlot::Internal::CellValues::isDouble() const (line 66)</a></td><td>called 4002269 times</td><td>100.0%</td></tr>
-    <tr><td><a href="#l61">QAccelPlot::Internal::CellValues::size() const (line 61)</a></td><td>called 398 times</td><td>100.0%</td></tr>
+    <tr><td><a href="#l71">QAccelPlot::Internal::CellValues::floats() const (line 71)</a></td><td>called 3073 times</td><td>80.0%</td></tr>
+    <tr><td><a href="#l86">QAccelPlot::Internal::CellValues::floatsPerValue() const (line 86)</a></td><td>called 2141 times</td><td>100.0%</td></tr>
+    <tr><td><a href="#l66">QAccelPlot::Internal::CellValues::isDouble() const (line 66)</a></td><td>called 4002271 times</td><td>100.0%</td></tr>
+    <tr><td><a href="#l61">QAccelPlot::Internal::CellValues::size() const (line 61)</a></td><td>called 400 times</td><td>100.0%</td></tr>
     <tr><td><a href="#l52">QAccelPlot::Internal::CellValues::truncate(unsigned long) (line 52)</a></td><td>called 2000647 times</td><td>100.0%</td></tr>
   </table>
 </details>
@@ -225,7 +225,7 @@
       <td class="lineno"><a id="l19" href="#l19">19</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">217</td>
+      <td class="linecount coveredLine">219</td>
       <td class="src coveredLine"><span class="kt">void</span><span class="w"> </span><span class="nf">CellValues::assign</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;&amp;&amp;</span><span class="w"> </span><span class="n">values</span><span class="p">)</span></td>
     </tr>
     <tr class="source-line">
@@ -239,28 +239,28 @@
       <td class="lineno"><a id="l21" href="#l21">21</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">217</td>
+      <td class="linecount coveredLine">219</td>
       <td class="src coveredLine"><span class="w">    </span><span class="n">doubles_</span><span class="p">.</span><span class="n">assign</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">values</span><span class="p">));</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l22" href="#l22">22</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">217</td>
+      <td class="linecount coveredLine">219</td>
       <td class="src coveredLine"><span class="w">    </span><span class="n">floats_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{};</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l23" href="#l23">23</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">217</td>
+      <td class="linecount coveredLine">219</td>
       <td class="src coveredLine"><span class="w">    </span><span class="n">isDouble_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l24" href="#l24">24</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">217</td>
+      <td class="linecount coveredLine">219</td>
       <td class="src coveredLine"><span class="p">}</span></td>
     </tr>
     <tr class="source-line">
@@ -556,7 +556,7 @@
       <td class="lineno"><a id="l61" href="#l61">61</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">398</td>
+      <td class="linecount coveredLine">400</td>
       <td class="src coveredLine"><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="nf">CellValues::size</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">noexcept</span></td>
     </tr>
     <tr class="source-line">
@@ -572,12 +572,12 @@
         <details class="linebranchDetails">
           <summary class="linebranchSummary">2/2</summary>
           <div class="linebranchContents">
-            <div class="takenBranch">&check; Branch 0 taken 169 times.</div>
+            <div class="takenBranch">&check; Branch 0 taken 171 times.</div>
             <div class="takenBranch">&check; Branch 1 taken 229 times.</div>
           </div>
         </details>
       </td>
-      <td class="linecount coveredLine">398</td>
+      <td class="linecount coveredLine">400</td>
       <td class="src coveredLine"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">isDouble_</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">doubles_</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">floats_</span><span class="p">.</span><span class="n">size</span><span class="p">();</span></td>
     </tr>
     <tr class="source-line">
@@ -598,7 +598,7 @@
       <td class="lineno"><a id="l66" href="#l66">66</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">4002269</td>
+      <td class="linecount coveredLine">4002271</td>
       <td class="src coveredLine"><span class="kt">bool</span><span class="w"> </span><span class="nf">CellValues::isDouble</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">noexcept</span></td>
     </tr>
     <tr class="source-line">
@@ -612,7 +612,7 @@
       <td class="lineno"><a id="l68" href="#l68">68</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">4002269</td>
+      <td class="linecount coveredLine">4002271</td>
       <td class="src coveredLine"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">isDouble_</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
@@ -633,7 +633,7 @@
       <td class="lineno"><a id="l71" href="#l71">71</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">3071</td>
+      <td class="linecount coveredLine">3073</td>
       <td class="src coveredLine"><span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="o">*</span><span class="w"> </span><span class="nf">CellValues::floats</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">noexcept</span></td>
     </tr>
     <tr class="source-line">
@@ -650,11 +650,11 @@
           <summary class="linebranchSummary">1/2</summary>
           <div class="linebranchContents">
             <div class="notTakenBranch">&cross; Branch 0 not taken.</div>
-            <div class="takenBranch">&check; Branch 1 taken 3071 times.</div>
+            <div class="takenBranch">&check; Branch 1 taken 3073 times.</div>
           </div>
         </details>
       </td>
-      <td class="linecount partialCoveredLine">3071</td>
+      <td class="linecount partialCoveredLine">3073</td>
       <td class="src partialCoveredLine"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">isDouble_</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nb">nullptr</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">floats_</span><span class="p">.</span><span class="n">data</span><span class="p">();</span></td>
     </tr>
     <tr class="source-line">
@@ -675,7 +675,7 @@
       <td class="lineno"><a id="l76" href="#l76">76</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">2005711</td>
+      <td class="linecount coveredLine">2005717</td>
       <td class="src coveredLine"><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="o">*</span><span class="w"> </span><span class="nf">CellValues::doubles</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">noexcept</span></td>
     </tr>
     <tr class="source-line">
@@ -691,12 +691,12 @@
         <details class="linebranchDetails">
           <summary class="linebranchSummary">2/2</summary>
           <div class="linebranchContents">
-            <div class="takenBranch">&check; Branch 0 taken 2002645 times.</div>
-            <div class="takenBranch">&check; Branch 1 taken 3066 times.</div>
+            <div class="takenBranch">&check; Branch 0 taken 2002649 times.</div>
+            <div class="takenBranch">&check; Branch 1 taken 3068 times.</div>
           </div>
         </details>
       </td>
-      <td class="linecount coveredLine">2005711</td>
+      <td class="linecount coveredLine">2005717</td>
       <td class="src coveredLine"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">isDouble_</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">doubles_</span><span class="p">.</span><span class="n">data</span><span class="p">()</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
@@ -759,7 +759,7 @@
       <td class="lineno"><a id="l86" href="#l86">86</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">2137</td>
+      <td class="linecount coveredLine">2141</td>
       <td class="src coveredLine"><span class="kt">int</span><span class="w"> </span><span class="nf">CellValues::floatsPerValue</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">noexcept</span></td>
     </tr>
     <tr class="source-line">
@@ -775,12 +775,12 @@
         <details class="linebranchDetails">
           <summary class="linebranchSummary">2/2</summary>
           <div class="linebranchContents">
-            <div class="takenBranch">&check; Branch 0 taken 1090 times.</div>
+            <div class="takenBranch">&check; Branch 0 taken 1094 times.</div>
             <div class="takenBranch">&check; Branch 1 taken 1047 times.</div>
           </div>
         </details>
       </td>
-      <td class="linecount coveredLine">2137</td>
+      <td class="linecount coveredLine">2141</td>
       <td class="src coveredLine"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">isDouble_</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">

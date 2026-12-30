@@ -26,7 +26,7 @@
     </tr>
     <tr>
       <th scope="row">Date:</th>
-      <td>2026-12-30 08:49:06</td>
+      <td>2026-12-30 09:59:38</td>
     </tr>
   </table>
 </div>
@@ -70,11 +70,11 @@
       <th>Call count</th>
       <th>Block coverage</th>
     </tr>
-    <tr><td><a href="#l46">QAccelPlot::Internal::RectVertexCache::copyTo(QSGGeometry&amp;) const (line 46)</a></td><td>called 241 times</td><td>92.0%</td></tr>
-    <tr><td><a href="#l31">QAccelPlot::Internal::RectVertexCache::invalidate() (line 31)</a></td><td>called 10613 times</td><td>100.0%</td></tr>
-    <tr><td><a href="#l15">QAccelPlot::Internal::RectVertexCache::rebuild(int, std::function&lt;int (int)&gt; const&amp;) (line 15)</a></td><td>called 230 times</td><td>100.0%</td></tr>
-    <tr><td><a href="#l36">QAccelPlot::Internal::RectVertexCache::valid() const (line 36)</a></td><td>called 485 times</td><td>100.0%</td></tr>
-    <tr><td><a href="#l41">QAccelPlot::Internal::RectVertexCache::vertexCount() const (line 41)</a></td><td>called 632 times</td><td>100.0%</td></tr>
+    <tr><td><a href="#l46">QAccelPlot::Internal::RectVertexCache::copyTo(QSGGeometry&amp;) const (line 46)</a></td><td>called 245 times</td><td>92.0%</td></tr>
+    <tr><td><a href="#l31">QAccelPlot::Internal::RectVertexCache::invalidate() (line 31)</a></td><td>called 10616 times</td><td>100.0%</td></tr>
+    <tr><td><a href="#l15">QAccelPlot::Internal::RectVertexCache::rebuild(int, std::function&lt;int (int)&gt; const&amp;) (line 15)</a></td><td>called 232 times</td><td>100.0%</td></tr>
+    <tr><td><a href="#l36">QAccelPlot::Internal::RectVertexCache::valid() const (line 36)</a></td><td>called 489 times</td><td>100.0%</td></tr>
+    <tr><td><a href="#l41">QAccelPlot::Internal::RectVertexCache::vertexCount() const (line 41)</a></td><td>called 639 times</td><td>100.0%</td></tr>
     <tr><td><a href="#l55">QAccelPlot::Internal::categorySlotColors(QAccelPlot::Internal::CategoryTable const&amp;, QColor const&amp;, QColor const&amp;) (line 55)</a></td><td>called 69 times</td><td>78.0%</td></tr>
   </table>
 </details>
@@ -191,7 +191,7 @@
       <td class="lineno"><a id="l15" href="#l15">15</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">230</td>
+      <td class="linecount coveredLine">232</td>
       <td class="src coveredLine"><span class="kt">void</span><span class="w"> </span><span class="nf">RectVertexCache::rebuild</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">rectCount</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">SlotFunction</span><span class="o">&amp;</span><span class="w"> </span><span class="n">slotAt</span><span class="p">)</span></td>
     </tr>
     <tr class="source-line">
@@ -219,7 +219,7 @@
       <td class="lineno"><a id="l19" href="#l19">19</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">230</td>
+      <td class="linecount coveredLine">232</td>
       <td class="src coveredLine"><span class="w">    </span><span class="n">vertices_</span><span class="p">.</span><span class="n">resize</span><span class="p">(</span><span class="k">static_cast</span><span class="o">&lt;</span><span class="kt">size_t</span><span class="o">&gt;</span><span class="p">(</span><span class="n">rectCount</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">kVerticesPerRect</span><span class="p">);</span></td>
     </tr>
     <tr class="source-line">
@@ -228,26 +228,26 @@
         <details class="linebranchDetails">
           <summary class="linebranchSummary">2/2</summary>
           <div class="linebranchContents">
-            <div class="takenBranch">&check; Branch 0 taken 68522 times.</div>
-            <div class="takenBranch">&check; Branch 1 taken 230 times.</div>
+            <div class="takenBranch">&check; Branch 0 taken 68525 times.</div>
+            <div class="takenBranch">&check; Branch 1 taken 232 times.</div>
           </div>
         </details>
       </td>
-      <td class="linecount coveredLine">68752</td>
+      <td class="linecount coveredLine">68757</td>
       <td class="src coveredLine"><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="k">auto</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">rectCount</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="p">{</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l21" href="#l21">21</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">68522</td>
+      <td class="linecount coveredLine">68525</td>
       <td class="src coveredLine"><span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">base</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="kt">size_t</span><span class="o">&gt;</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">kVerticesPerRect</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l22" href="#l22">22</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">68522</td>
+      <td class="linecount coveredLine">68525</td>
       <td class="src coveredLine"><span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;</span><span class="p">(</span><span class="n">i</span><span class="p">);</span></td>
     </tr>
     <tr class="source-line">
@@ -257,11 +257,11 @@
           <summary class="linebranchSummary">2/2</summary>
           <div class="linebranchContents">
             <div class="takenBranch">&check; Branch 1 taken 3095 times.</div>
-            <div class="takenBranch">&check; Branch 2 taken 65427 times.</div>
+            <div class="takenBranch">&check; Branch 2 taken 65430 times.</div>
           </div>
         </details>
       </td>
-      <td class="linecount coveredLine">68522</td>
+      <td class="linecount coveredLine">68525</td>
       <td class="src coveredLine"><span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">slot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;</span><span class="p">(</span><span class="n">slotAt</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">slotAt</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span></td>
     </tr>
     <tr class="source-line">
@@ -270,19 +270,19 @@
         <details class="linebranchDetails">
           <summary class="linebranchSummary">2/2</summary>
           <div class="linebranchContents">
-            <div class="takenBranch">&check; Branch 0 taken 411132 times.</div>
-            <div class="takenBranch">&check; Branch 1 taken 68522 times.</div>
+            <div class="takenBranch">&check; Branch 0 taken 411150 times.</div>
+            <div class="takenBranch">&check; Branch 1 taken 68525 times.</div>
           </div>
         </details>
       </td>
-      <td class="linecount coveredLine">479654</td>
+      <td class="linecount coveredLine">479675</td>
       <td class="src coveredLine"><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="k">auto</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">kVerticesPerRect</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">c</span><span class="p">)</span><span class="w"> </span><span class="p">{</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l25" href="#l25">25</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">411132</td>
+      <td class="linecount coveredLine">411150</td>
       <td class="src coveredLine"><span class="w">            </span><span class="n">vertices_</span><span class="p">[</span><span class="n">base</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="kt">size_t</span><span class="o">&gt;</span><span class="p">(</span><span class="n">c</span><span class="p">)]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Vertex</span><span class="p">{</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;</span><span class="p">(</span><span class="n">c</span><span class="p">),</span><span class="w"> </span><span class="n">slot</span><span class="p">};</span></td>
     </tr>
     <tr class="source-line">
@@ -303,14 +303,14 @@
       <td class="lineno"><a id="l28" href="#l28">28</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">230</td>
+      <td class="linecount coveredLine">232</td>
       <td class="src coveredLine"><span class="w">    </span><span class="n">valid_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l29" href="#l29">29</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">230</td>
+      <td class="linecount coveredLine">232</td>
       <td class="src coveredLine"><span class="p">}</span></td>
     </tr>
     <tr class="source-line">
@@ -324,7 +324,7 @@
       <td class="lineno"><a id="l31" href="#l31">31</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">10613</td>
+      <td class="linecount coveredLine">10616</td>
       <td class="src coveredLine"><span class="kt">void</span><span class="w"> </span><span class="nf">RectVertexCache::invalidate</span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span></td>
     </tr>
     <tr class="source-line">
@@ -338,14 +338,14 @@
       <td class="lineno"><a id="l33" href="#l33">33</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">10613</td>
+      <td class="linecount coveredLine">10616</td>
       <td class="src coveredLine"><span class="w">    </span><span class="n">valid_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l34" href="#l34">34</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">10613</td>
+      <td class="linecount coveredLine">10616</td>
       <td class="src coveredLine"><span class="p">}</span></td>
     </tr>
     <tr class="source-line">
@@ -359,7 +359,7 @@
       <td class="lineno"><a id="l36" href="#l36">36</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">485</td>
+      <td class="linecount coveredLine">489</td>
       <td class="src coveredLine"><span class="kt">bool</span><span class="w"> </span><span class="nf">RectVertexCache::valid</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">noexcept</span></td>
     </tr>
     <tr class="source-line">
@@ -373,7 +373,7 @@
       <td class="lineno"><a id="l38" href="#l38">38</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">485</td>
+      <td class="linecount coveredLine">489</td>
       <td class="src coveredLine"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">valid_</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
@@ -394,7 +394,7 @@
       <td class="lineno"><a id="l41" href="#l41">41</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">632</td>
+      <td class="linecount coveredLine">639</td>
       <td class="src coveredLine"><span class="kt">int</span><span class="w"> </span><span class="nf">RectVertexCache::vertexCount</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">noexcept</span></td>
     </tr>
     <tr class="source-line">
@@ -408,7 +408,7 @@
       <td class="lineno"><a id="l43" href="#l43">43</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">632</td>
+      <td class="linecount coveredLine">639</td>
       <td class="src coveredLine"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">(</span><span class="n">vertices_</span><span class="p">.</span><span class="n">size</span><span class="p">());</span></td>
     </tr>
     <tr class="source-line">
@@ -429,7 +429,7 @@
       <td class="lineno"><a id="l46" href="#l46">46</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">241</td>
+      <td class="linecount coveredLine">245</td>
       <td class="src coveredLine"><span class="kt">void</span><span class="w"> </span><span class="nf">RectVertexCache::copyTo</span><span class="p">(</span><span class="n">QSGGeometry</span><span class="o">&amp;</span><span class="w"> </span><span class="n">geometry</span><span class="p">)</span><span class="w"> </span><span class="k">const</span></td>
     </tr>
     <tr class="source-line">
@@ -446,18 +446,18 @@
           <summary class="linebranchSummary">1/2</summary>
           <div class="linebranchContents">
             <div class="notTakenBranch">&cross; Branch 1 not taken.</div>
-            <div class="takenBranch">&check; Branch 2 taken 241 times.</div>
+            <div class="takenBranch">&check; Branch 2 taken 245 times.</div>
           </div>
         </details>
       </td>
-      <td class="linecount partialCoveredLine">241</td>
+      <td class="linecount partialCoveredLine">245</td>
       <td class="src partialCoveredLine"><span class="w">    </span><span class="n">Q_ASSERT</span><span class="p">(</span><span class="n">geometry</span><span class="p">.</span><span class="n">sizeOfVertex</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">(</span><span class="k">sizeof</span><span class="p">(</span><span class="n">Vertex</span><span class="p">)));</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l49" href="#l49">49</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">241</td>
+      <td class="linecount coveredLine">245</td>
       <td class="src coveredLine"><span class="w">    </span><span class="n">geometry</span><span class="p">.</span><span class="n">allocate</span><span class="p">(</span><span class="n">vertexCount</span><span class="p">());</span></td>
     </tr>
     <tr class="source-line">
@@ -466,19 +466,19 @@
         <details class="linebranchDetails">
           <summary class="linebranchSummary">2/2</summary>
           <div class="linebranchContents">
-            <div class="takenBranch">&check; Branch 1 taken 240 times.</div>
+            <div class="takenBranch">&check; Branch 1 taken 244 times.</div>
             <div class="takenBranch">&check; Branch 2 taken 1 times.</div>
           </div>
         </details>
       </td>
-      <td class="linecount coveredLine">241</td>
+      <td class="linecount coveredLine">245</td>
       <td class="src coveredLine"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">vertices_</span><span class="p">.</span><span class="n">empty</span><span class="p">())</span><span class="w"> </span><span class="p">{</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l51" href="#l51">51</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">240</td>
+      <td class="linecount coveredLine">244</td>
       <td class="src coveredLine"><span class="w">        </span><span class="n">memcpy</span><span class="p">(</span><span class="n">geometry</span><span class="p">.</span><span class="n">vertexData</span><span class="p">(),</span><span class="w"> </span><span class="n">vertices_</span><span class="p">.</span><span class="n">data</span><span class="p">(),</span><span class="w"> </span><span class="n">vertices_</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Vertex</span><span class="p">));</span></td>
     </tr>
     <tr class="source-line">
@@ -492,7 +492,7 @@
       <td class="lineno"><a id="l53" href="#l53">53</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">241</td>
+      <td class="linecount coveredLine">245</td>
       <td class="src coveredLine"><span class="p">}</span></td>
     </tr>
     <tr class="source-line">
