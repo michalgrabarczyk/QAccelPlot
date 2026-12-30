@@ -493,6 +493,10 @@ bool ColorBar::zoomRange(const qreal factor, const qreal pivot)
     const auto range = resolvedRange(*series_);
     const auto logSpace = mapsThroughLog(*colormap, range);
     applyRange(*colormap, Internal::zoomedRange(range, factor, pivot, logSpace), logSpace);
+    if (!series_) {
+        // Cleared by a handler of the range change.
+        return true;
+    }
     const auto newRange = resolvedRange(*series_);
     return newRange.min != range.min || newRange.max != range.max;
 }

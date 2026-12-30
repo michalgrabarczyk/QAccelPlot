@@ -133,8 +133,9 @@ QAccelPlot.Plot {
   doesn't take it over. `Axis.doubleClicked` is still emitted.
 - A wheel step that changes no viewport range passes through the plot, so a
   `Flickable` around it scrolls. This happens over an axis without
-  `Interaction.Zoom`, in the plot area when no axis allows it, and once every
-  axis the wheel would zoom has reached its [limits](axis-limits.md).
+  `Interaction.Zoom`, in the plot area when no axis allows it, and once the
+  [limits](axis-limits.md) stop every axis the wheel would zoom. During a
+  rectangle selection, the plot takes every wheel step.
 - A rectangle selection zooms only the axes with `Interaction.Zoom` and spans
   the full plot area in the other orientation. With no such axis, the
   selection gesture pans instead. [`zoomToRect()`][zoom-to-rect] also zooms

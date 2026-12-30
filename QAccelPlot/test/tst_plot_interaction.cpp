@@ -50,6 +50,7 @@ public:
 };
 
 constexpr auto kWheelStep = 120;
+constexpr auto kWheelIntervalMs = quint64{20};
 constexpr auto kTolerance = 1e-9;
 
 QMouseEvent mouseEvent(const QEvent::Type type, const QPointF& pos, const Qt::MouseButton button, const Qt::MouseButtons buttons)
@@ -1051,7 +1052,7 @@ void TestPlotInteraction::wheelOverFixedPlot_scrollsTheFlickableAroundIt()
     // A Flickable drops the first wheel event, which has no elapsed time to derive a speed from.
     for (auto step = 1; step <= 3; ++step) {
         auto event = QWheelEvent{pos, pos, QPoint{}, QPoint{0, -kWheelStep}, Qt::NoButton, Qt::NoModifier, Qt::NoScrollPhase, false};
-        event.setTimestamp(static_cast<quint64>(step) * 20);
+        event.setTimestamp(static_cast<quint64>(step) * kWheelIntervalMs);
         QCoreApplication::sendEvent(&window, &event);
     }
 

@@ -40,6 +40,8 @@ namespace {
 constexpr auto kOverlayZ = qreal{2};
 // Width and height layoutAxes() gives an empty plot area; aspect locks apply only to a larger plot area.
 constexpr auto kEmptyPlotAreaLength = qreal{1};
+// Change of a viewport range, relative to its span, that a wheel step counts as rounding instead of a zoom.
+constexpr auto kWheelRoundingTolerance = 1e-9;
 
 // Returns ratio clamped to [0, 1]. Works on values: MSVC 19.52 miscompiles the reference-returning qBound inlined into
 // zoomPlotAreaAtPosition, loading the clamped value where it needs its address.
@@ -106,6 +108,19 @@ void dropRoundingCreep(QList<Internal::ViewportRequest>& entries, const QList<In
             entry.range = Internal::withoutRoundingCreep(asRequested.at(i).range, entry.range, Range{entry.axis->viewportMin(), entry.axis->viewportMax()});
         }
     }
+}
+
+// Returns whether the viewport range of axis differs from before by more than rounding. Bounds are compared in log10 space
+// on a log scale, where a step may move a small bound by far less than the linear span.
+bool viewportRangeChanged(const Axis* axis, const Range& before)
+{
+    const auto logSpace = axis->logScale() && before.min > 0.0 && before.max > 0.0;
+    const auto toScale = [logSpace](const double value) { return logSpace ? std::log10(value) : value; };
+    const auto min = toScale(before.min);
+    const auto max = toScale(before.max);
+    // Halved, because the span of a very wide range overflows.
+    const auto tolerance = 2.0 * kWheelRoundingTolerance * std::abs(max / 2.0 - min / 2.0);
+    return std::abs(toScale(axis->viewportMin()) - min) > tolerance || std::abs(toScale(axis->viewportMax()) - max) > tolerance;
 }
 
 // Returns the request that pans axis by delta pixels along length pixels, or nothing when the axis doesn't pan.
@@ -947,7 +962,7 @@ bool PlotView::applyWheelZoom(const QList<Internal::ViewportRequest>& requests, 
             changed = true;
             continue;
         }
-        changed = changed || axis->viewportMin() != before.at(i).min || axis->viewportMax() != before.at(i).max;
+        changed = changed || viewportRangeChanged(axis, before.at(i));
         axis->keepZoomedSpan(wheelSteps > 0.0);
     }
     return changed;

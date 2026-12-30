@@ -252,6 +252,9 @@ private slots:
     void lockedGroupWheelOut_stopsWhenTheFirstAxisSpansItsLimits();
     void lockedGroupWheelOut_isIgnoredAtTheLimits_data();
     void lockedGroupWheelOut_isIgnoredAtTheLimits();
+    void lockedGroupWheelOut_nearZero_isIgnoredAtTheLimits_data();
+    void lockedGroupWheelOut_nearZero_isIgnoredAtTheLimits();
+    void logScaleWheel_movingOnlyASmallBound_isAccepted();
     void lockedGroupResize_fitsInsideTheLimits();
     void lockedGroupRescale_fitsInsideTheLimits();
     void lockedGroupRectangleZoom_fitsInsideTheLimits();
@@ -892,6 +895,57 @@ void TestAxisLimits::lockedGroupWheelOut_isIgnoredAtTheLimits()
         QVERIFY(!wheel(rig.plot, overAxis(rig.xAxis), -kWheelStep));
         QVERIFY(!wheel(rig.plot, overAxis(rig.yAxis), -kWheelStep));
     }
+}
+
+void TestAxisLimits::lockedGroupWheelOut_nearZero_isIgnoredAtTheLimits_data()
+{
+    QTest::addColumn<QSizeF>("size");
+    QTest::addColumn<double>("xCenter");
+    QTest::addColumn<double>("yCenter");
+    QTest::addColumn<QPointF>("cursor");
+
+    // Views whose x range moves by rounding on every step, because one of its bounds is small next to the span.
+    QTest::newRow("339 x 319") << QSizeF{339.0, 319.0} << 3.6431470686971643 << 0.19376201666310622 << QPointF{0.72164067506942964, 0.85396893215735348};
+    QTest::newRow("442 x 281") << QSizeF{442.0, 281.0} << 0.31266212958159123 << -0.053621021149327097 << QPointF{0.99801629688406013, 0.69759208960234387};
+    QTest::newRow("313 x 188") << QSizeF{313.0, 188.0} << -4.5507675405133217 << 0.78185369426557205 << QPointF{0.82271797845393235, 0.12753685110019228};
+}
+
+void TestAxisLimits::lockedGroupWheelOut_nearZero_isIgnoredAtTheLimits()
+{
+    QFETCH(const QSizeF, size);
+    QFETCH(const double, xCenter);
+    QFETCH(const double, yCenter);
+    QFETCH(const QPointF, cursor);
+
+    auto rig = Rig{};
+    rig.plot.setSize(size);
+    lockRig(rig, {xCenter - 2.0, xCenter + 2.0}, {yCenter - 1.0, yCenter + 1.0});
+    setLimits(rig.xAxis, -100.0, 100.0);
+    setLimits(rig.yAxis, -5.0, 5.0);
+    Rig::settle();
+    const auto rect = rig.plot.plotRect();
+    const auto pos = rect.topLeft() + QPointF{rect.width() * cursor.x(), rect.height() * cursor.y()};
+    for (auto step = 0; step < 60; ++step) {
+        wheel(rig.plot, pos, -kWheelStep);
+    }
+    QCOMPARE_RANGE(rig.yAxis, -5.0, 5.0);
+
+    for (auto step = 0; step < 20; ++step) {
+        QVERIFY(!wheel(rig.plot, pos, -kWheelStep));
+    }
+}
+
+void TestAxisLimits::logScaleWheel_movingOnlyASmallBound_isAccepted()
+{
+    auto rig = Rig{};
+    rig.xAxis->setLogScale(true);
+    rig.xAxis->setViewportRange(1e-12, 1.0);
+    // With the cursor at the upper bound, only the lower one moves, by far less than the linear span.
+    const auto atUpperBound = QPointF{rig.plot.plotRect().right(), overAxis(rig.xAxis).y()};
+
+    QVERIFY(wheel(rig.plot, atUpperBound, kWheelStep));
+
+    QVERIFY(rig.xAxis->viewportMin() > 2e-12);
 }
 
 void TestAxisLimits::lockedGroupResize_fitsInsideTheLimits()

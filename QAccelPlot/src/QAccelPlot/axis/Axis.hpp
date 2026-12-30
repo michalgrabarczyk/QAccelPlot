@@ -135,16 +135,15 @@ class Axis : public QQuickPaintedItem {
     ///
     /// A drag on the axis follows \c Interaction.Pan, the wheel over the axis follows \c Interaction.Zoom, and a
     /// double-click on the axis follows \c Interaction.Rescale. A gesture the axis doesn't allow changes no range on
-    /// any axis: a drag or double-click is still consumed, and \c doubleClicked() is still emitted. Gestures in the plot area
+    /// any axis: a drag or double-click is still consumed, and \c doubleClicked() is still emitted. The plot ignores a
+    /// wheel event that changes no viewport range, because of the flags or \c limits, so a \c Flickable around it
+    /// scrolls; only during a rectangle selection does it consume every wheel event. Gestures in the plot area
     /// follow the same flags: a drag pans, the wheel and a rectangle selection zoom, and a double-click rescales
     /// only the attached axes that allow it. The flags are read on every event, so a change during a drag applies
     /// at the next move. An axis locked through \c aspectAxis zooms with its group, and only when every axis in the
     /// group has \c Interaction.Zoom; panning stays per axis. After a double-click rescales the axes that allow it,
     /// the lock may widen any axis in the group, whatever its flags.
     /// Setting the viewport from code is not affected.
-    ///
-    /// The plot ignores a wheel event that changes no viewport range, because of the flags or \c limits, so a
-    /// \c Flickable around the plot scrolls instead.
     Q_PROPERTY(InteractionNS::Interactions interactions READ interactions WRITE setInteractions NOTIFY interactionsChanged)
     /// \brief Read-only constant: range the viewport range must stay inside and the smallest span it may zoom in to,
     /// e.g. <tt>limits.lowerBound: 0</tt>.

@@ -480,6 +480,7 @@ private slots:
     void wheelOnReversedLogRangeZoomsInLogSpace();
     void zoomStopsAtSinglePrecision();
     void horizontalWheelIsIgnored();
+    void handlerMayClearSeriesDuringWheel();
     void doubleClickRescalesToData();
     void gesturesAreIgnoredWithoutColormap();
     void sharedColormapMovesEverySeries();
@@ -1702,6 +1703,15 @@ void ColorBarTest::horizontalWheelIsIgnored()
     QVERIFY(!wheel(scene.bar, scene.center(), QPoint{kWheelStep, 0}));
     QCOMPARE(scene.colormap.min(), 0.0);
     QCOMPARE(scene.colormap.max(), 1.0);
+}
+
+void ColorBarTest::handlerMayClearSeriesDuringWheel()
+{
+    auto scene = InteractiveScene{Qt::Horizontal};
+    connect(&scene.colormap, &Colormap::colormapChanged, &scene.bar, [&scene]() { scene.bar.setSeries(nullptr); });
+
+    QVERIFY(wheel(scene.bar, scene.center(), kWheelStep));
+    QCOMPARE(scene.bar.series(), nullptr);
 }
 
 void ColorBarTest::doubleClickRescalesToData()
