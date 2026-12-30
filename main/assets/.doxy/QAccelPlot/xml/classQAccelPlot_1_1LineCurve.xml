@@ -930,7 +930,7 @@
           <declname>feather</declname>
         </param>
         <briefdescription>
-<para>Sets the antialiasing feather width to <emphasis>feather</emphasis> pixels, clamped to [0, 10]. </para>
+<para>Sets the antialiasing feather width to <emphasis>feather</emphasis> pixels, clamped to [0, 10]; NaN is ignored. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>

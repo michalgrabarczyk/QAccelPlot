@@ -193,7 +193,7 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 |  void | [**postDataF**](#function-postdataf) (std::vector&lt; float &gt; && data, int count) <br>_Queues a moved float buffer for assignment on the series' thread._  |
 |  Q\_INVOKABLE void | [**replaceData**](#function-replacedata) (int index, qreal x, qreal y) <br>_Replaces data point_ _index_ _with (__x_ _,__y_ _). Triggers a redraw._ |
 |  void | [**resetHoverColor**](#function-resethovercolor) () <br>_Unsets the color of the hovered line and markers, so no highlight is drawn._  |
-|  void | [**setAntialiasingFeather**](#function-setantialiasingfeather) (qreal feather) <br>_Sets the antialiasing feather width to_ _feather_ _pixels, clamped to [0, 10]._ |
+|  void | [**setAntialiasingFeather**](#function-setantialiasingfeather) (qreal feather) <br>_Sets the antialiasing feather width to_ _feather_ _pixels, clamped to [0, 10]; NaN is ignored._ |
 |  void | [**setCapacity**](#function-setcapacity) (int capacity) <br>_Limits the curve to its newest_ _capacity_ _data points, dropping the others at once; 0 or less removes the limit._ |
 |  void | [**setColor**](#function-setcolor) (const QColor & c) <br>_Sets the line color to_ _c_ _._ |
 |  Q\_INVOKABLE void | [**setData**](#function-setdata-19) (const QJSValue & points) <br>_Replaces the curve data with a list from QML._  |
@@ -1215,7 +1215,7 @@ void QAccelPlot::LineCurve::resetHoverColor ()
 
 ### function setAntialiasingFeather {#function-setantialiasingfeather}
 
-_Sets the antialiasing feather width to_ _feather_ _pixels, clamped to [0, 10]._
+_Sets the antialiasing feather width to_ _feather_ _pixels, clamped to [0, 10]; NaN is ignored._
 ```C++
 void QAccelPlot::LineCurve::setAntialiasingFeather (
     qreal feather
