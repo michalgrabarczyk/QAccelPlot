@@ -168,8 +168,8 @@ removes them.
 
 Bound labels resolve to a thousandth of the visible span, rounded up to a
 power of ten, so close bounds such as `1000.00100` and `1000.00200` still
-differ. They sit inside the axis ends; when the two overlap, the upper one is
-hidden. A unit formatter picks its prefix from the bounds. On a logarithmic
+differ. They sit inside the axis ends, and overlap when the axis is too short
+for both. A unit formatter picks its prefix from the bounds. On a logarithmic
 axis each bound label is a plain number with at least three significant digits
 of its own value, such as `0.0132`, `45.7`, and `4573`, so a low bound several
 decades down is not rounded to zero.
@@ -178,8 +178,8 @@ With `RoundValuesAndBounds` on a linear axis, round labels take the decimals
 of the bound labels, as in `-0.137 | 0.000 0.200 0.400 0.600 | 0.663`; a pinned
 `decimals` applies to all labels. Decades on a logarithmic axis stay powers of
 ten. A round tick exactly at a bound
-merges into the bound tick, and a round label that would overlap a bound label
-is hidden while its mark stays.
+merges into the bound tick. A round label close to a bound is still drawn and
+can overlap the bound label.
 
 ## Explicit tick positions
 
@@ -219,7 +219,7 @@ keep labels bound to the viewport at a steady width.
 Choose by what the ticks should follow:
 
 - **`tickPlacement`**: round values, the viewport bounds, or both. The ticks
-  need no binding, and overlapping bound labels are hidden.
+  need no binding.
 - **Explicit values**: positions only the application knows, such as equal
   parts of the plot or the levels of a specification.
 - **Both**: `tickPlacement` adds its bound ticks to `tickValues`, and `Bounds`

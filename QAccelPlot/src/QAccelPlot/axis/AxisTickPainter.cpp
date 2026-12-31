@@ -184,50 +184,6 @@ TickLabelBox tickLabelBox(
     return box;
 }
 
-/// \brief Returns whether \a first and \a second overlap along an axis of \a orientation.
-bool overlapAlongAxis(const QRectF& first, const QRectF& second, const Qt::Orientation orientation)
-{
-    if (orientation == Qt::Horizontal) {
-        return first.left() < second.right() && second.left() < first.right();
-    }
-    return first.top() < second.bottom() && second.top() < first.bottom();
-}
-
-/// \brief Returns which labels of \a ticks are shown, in the same order.
-///
-/// Hides the upper bound label when the two bound labels overlap, and every round-value label that overlaps a shown
-/// bound label.
-QList<bool> shownTickLabels(const AxisTickPainter::PaintContext& ctx, const AxisTickPainter::Params& params, const QList<AxisTick>& ticks,
-    const AxisTickPainter::MapToPosition& mapToPosition)
-{
-    auto shown = QList<bool>(ticks.size(), true);
-    if (std::none_of(ticks.cbegin(), ticks.cend(), [](const AxisTick& tick) { return tick.bound; })) {
-        return shown;
-    }
-    const auto metrics = QFontMetricsF{ctx.painter->font(), ctx.painter->device()};
-    auto boxes = QList<QRectF>{};
-    boxes.reserve(ticks.size());
-    auto boundIndices = QList<qsizetype>{};
-    for (auto i = qsizetype{0}; i < ticks.size(); ++i) {
-        const auto& tick = ticks.at(i);
-        boxes.append(tickLabelBox(metrics, ctx.rect, tickCenter(ctx, tick.value, params, mapToPosition), tick, params).bounds);
-        if (tick.bound) {
-            boundIndices.append(i);
-        }
-    }
-    if (boundIndices.size() == 2 && overlapAlongAxis(boxes.at(boundIndices.at(0)), boxes.at(boundIndices.at(1)), params.orientation)) {
-        shown[ticks.at(boundIndices.at(0)).value > ticks.at(boundIndices.at(1)).value ? boundIndices.at(0) : boundIndices.at(1)] = false;
-    }
-    for (auto i = qsizetype{0}; i < ticks.size(); ++i) {
-        const auto overlapsBound = std::any_of(boundIndices.cbegin(), boundIndices.cend(),
-            [&](const qsizetype bound) { return shown.at(bound) && overlapAlongAxis(boxes.at(i), boxes.at(bound), params.orientation); });
-        if (!ticks.at(i).bound && overlapsBound) {
-            shown[i] = false;
-        }
-    }
-    return shown;
-}
-
 /// \brief The visible range in which ticks are placed, with its bounds in ascending order.
 struct VisibleRange {
     /// \brief Returns how far from \a value another value still counts as the same position.
@@ -406,9 +362,8 @@ void AxisTickPainter::paintTicks(QPainter* painter, const QRectF& rect, const qr
     }
 
     // Pass 2: major ticks (drawn on top of subticks)
-    const auto shownLabels = shownTickLabels(ctx, params, ticks.majorTicks, mapToPosition);
-    for (auto i = qsizetype{0}; i < ticks.majorTicks.size(); ++i) {
-        paintTick(ctx, ticks.majorTicks.at(i), params, mapToPosition, shownLabels.at(i));
+    for (const auto& tick : ticks.majorTicks) {
+        paintTick(ctx, tick, params, mapToPosition);
     }
     painter->restore();
 }
@@ -539,15 +494,12 @@ AxisTickValues AxisTickPainter::computeLinearTickValues(const qreal viewportLow,
     return values;
 }
 
-void AxisTickPainter::paintTick(const PaintContext& ctx, const AxisTick& tick, const Params& params, const MapToPosition& mapToPosition, const bool showLabel)
+void AxisTickPainter::paintTick(const PaintContext& ctx, const AxisTick& tick, const Params& params, const MapToPosition& mapToPosition)
 {
     const auto& ticker = *params.ticker;
     const auto center = tickCenter(ctx, tick.value, params, mapToPosition);
     const auto outward = outwardDirection(params.side);
     ctx.painter->drawLine(center + outward * ticker.tickLengthOut(), center - outward * ticker.tickLengthIn());
-    if (!showLabel) {
-        return;
-    }
 
     const auto linePen = ctx.painter->pen();
     auto labelPen = linePen;

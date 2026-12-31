@@ -20,6 +20,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- Tick labels are drawn even when they overlap a bound label.
 - Major grid lines are at the major ticks in every `ticker.tickPlacement`:
   `Bounds` draws them only at the two viewport bounds, with the round values in
   the subgrid, and `RoundValuesAndBounds` draws them at the bounds too.
