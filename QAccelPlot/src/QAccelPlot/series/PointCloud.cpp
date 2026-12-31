@@ -18,6 +18,7 @@
 #include "QAccelPlot/materials/internal/ColormapExtremeUniforms.hpp"
 #include "QAccelPlot/materials/internal/DataTextureLayout.hpp"
 #include "QAccelPlot/series/LineCurve.hpp"
+#include "QAccelPlot/series/internal/DataPointHover.hpp"
 #include "QAccelPlot/series/internal/HoverIndexBudget.hpp"
 #include "QAccelPlot/series/internal/PointListReader.hpp"
 #include "QAccelPlot/series/internal/SeriesEffectList.hpp"
@@ -85,6 +86,7 @@ void clearPointVertices(QSGGeometry* geometry)
 PointCloud::PointCloud(QQuickItem* parent)
     : ColormappedSeries(DataPointStore::Layout{{DataPointStore::Dimension::X, DataPointStore::Dimension::Y}, DataPointStore::RangeRule::WholeDataPoint, 1},
           DataPointWording{"data point", "points", "coordinates", "coordinates"}, parent)
+    , hover_(std::make_unique<Internal::DataPointHover>(*this, [this] { emit hoveredIndexChanged(); }))
     , hoverRadius_(Internal::kDefaultHoverRadius)
     , transition_(std::make_unique<TransitionRunner>(this))
     , spatialIndexBudget_(std::make_unique<Internal::HoverIndexBudget>(kAssumedIndexCostPerPoint))
@@ -153,18 +155,13 @@ void PointCloud::setAntialiasingFeather(const qreal feather)
 
 QColor PointCloud::hoverColor() const
 {
-    return hoverColor_;
+    return hover_->color();
 }
 
 void PointCloud::setHoverColor(const QColor& color)
 {
-    if (hoverColor_ == color) {
-        return;
-    }
-    hoverColor_ = color;
-    emit hoverColorChanged();
-    if (hoveredIndex_ >= 0) {
-        update();
+    if (hover_->setColor(color)) {
+        emit hoverColorChanged();
     }
 }
 
@@ -220,7 +217,7 @@ void PointCloud::setExitTransition(EnterExitTransition* transition)
 
 int PointCloud::hoveredIndex() const
 {
-    return hoveredIndex_;
+    return hover_->index();
 }
 
 void PointCloud::setData(const QJSValue& points)
@@ -466,8 +463,8 @@ QSGNode* PointCloud::updatePaintNode(QSGNode* oldNode, [[maybe_unused]] UpdatePa
     material->colorMap.upload(window, useValueColor ? colorStops() : GradientTexture::neutralStops());
 
     material->color = color_;
-    material->hoverColor = hoverColor_.isValid() ? hoverColor_ : QColor{Qt::transparent};
-    material->hoveredIndex = hoverColor_.isValid() ? static_cast<float>(hoveredIndex_) : -1.0f;
+    material->hoverColor = hover_->shaderColor();
+    material->hoveredIndex = hover_->shaderIndex();
     // The render data is origin-relative, so the domain is shifted by the same origin.
     const auto originX = points.renderOrigin(DataPointStore::Dimension::X);
     const auto originY = points.renderOrigin(DataPointStore::Dimension::Y);
@@ -499,19 +496,19 @@ QSGNode* PointCloud::updatePaintNode(QSGNode* oldNode, [[maybe_unused]] UpdatePa
 
 void PointCloud::hoverEnterEvent(QHoverEvent* event)
 {
-    setHoveredIndex(pointIndexAt(event->position()));
+    hover_->setIndex(pointIndexAt(event->position()));
     QQuickItem::hoverEnterEvent(event);
 }
 
 void PointCloud::hoverMoveEvent(QHoverEvent* event)
 {
-    setHoveredIndex(pointIndexAt(event->position()));
+    hover_->setIndex(pointIndexAt(event->position()));
     QQuickItem::hoverMoveEvent(event);
 }
 
 void PointCloud::hoverLeaveEvent(QHoverEvent* event)
 {
-    setHoveredIndex(-1);
+    hover_->setIndex(-1);
     QQuickItem::hoverLeaveEvent(event);
 }
 
@@ -591,27 +588,12 @@ void PointCloud::onDataPointsChanged([[maybe_unused]] const DataUpdate& dataUpda
 {
     invalidateSpatialIndex();
     updateValueRange();
-    if (hoveredIndex_ >= count()) {
-        setHoveredIndex(-1);
-    }
+    hover_->keepWithin(count());
 }
 
 void PointCloud::collectColorValues(ColorValueRange& range) const
 {
     range.include(dataPoints().attributes(), static_cast<std::size_t>(count()));
-}
-
-void PointCloud::setHoveredIndex(const int index)
-{
-    if (hoveredIndex_ == index) {
-        return;
-    }
-    hoveredIndex_ = index;
-    setHovered(index >= 0);
-    emit hoveredIndexChanged();
-    if (hoverColor_.isValid()) {
-        update();
-    }
 }
 
 int PointCloud::hoverPointCount() const

@@ -27,6 +27,7 @@ namespace QAccelPlot {
 class ErrorBarMaterial;
 
 namespace Internal {
+class DataPointHover;
 class RecordHitIndex;
 class StoreTransition;
 } // namespace Internal
@@ -293,7 +294,6 @@ private:
     // Shows the stored data points at once, when a transition was drawing others.
     void endTransition();
     void discardTransition();
-    void setHoveredIndex(int index);
     void onGeometryChanged();
     void ensureSpatialGrid() const;
     void updateMaterial(ErrorBarMaterial& material, int drawnCount) const;
@@ -303,9 +303,8 @@ private:
     qreal lineWidth_{1.5};
     qreal capLength_{8.0};
     qreal offset_{0.0};
-    QColor hoverColor_;
+    std::unique_ptr<Internal::DataPointHover> hover_;
     qreal hoverRadius_;
-    int hoveredIndex_{-1};
     std::unique_ptr<TransitionRunner> transition_;
     // Shows the runs of transition_ as the drawn data points.
     std::unique_ptr<Internal::StoreTransition> storeTransition_;

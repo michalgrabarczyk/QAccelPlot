@@ -27,6 +27,7 @@ namespace QAccelPlot {
 
 namespace Internal {
 class CategoryList;
+class DataPointHover;
 class RectVertexCache;
 }
 class BarMaterial;
@@ -445,7 +446,6 @@ private:
     bool hasCategories() const;
     // Tests bar \a index against item position \a position in pixels, widened like the shader draws it.
     bool containsInPixels(int index, const QPointF& position) const;
-    void setHoveredIndex(int index);
     QSGNode* releaseNode(QSGNode* oldNode) const;
     // Sets the uniforms for drawing the first \a renderCount of the drawn bars.
     void updateMaterial(BarMaterial& material, int renderCount) const;
@@ -468,8 +468,7 @@ private:
     std::unique_ptr<Internal::CategoryList> categories_;
     ColorSource colorSource_{ColorSource::Value};
     BarBorder* border_;
-    QColor hoverColor_;
-    int hoveredIndex_{-1};
+    std::unique_ptr<Internal::DataPointHover> hover_;
     std::unique_ptr<TransitionRunner> transition_;
     // Categories of the bars drawn while a transition runs: the new bars, then the removed ones
     // that shrink away. Empty when no bar has one.

@@ -30,6 +30,7 @@
 namespace QAccelPlot {
 
 namespace Internal {
+class DataPointHover;
 class SeriesEffectList;
 }
 
@@ -458,6 +459,8 @@ protected:
     /// must clear the hover state, \c hovered included, as turning \c hoverEnabled off calls it.
     void supportHover();
     /// \brief Sets the hovered property to \a hovered. Called by the hover handling of a series.
+    ///
+    /// A series that highlights single data points leaves this to its \c Internal::DataPointHover.
     void setHovered(bool hovered);
     /// \brief Sets the animating property to \a animating. Called when the series' \c TransitionRunner becomes active or idle.
     void setAnimating(bool animating);
@@ -491,6 +494,7 @@ protected:
 
 private:
     friend class Axis;
+    friend class Internal::DataPointHover;
     friend class SeriesInspection;
 
     // Makes the axes of the parent plot the defaults, now and whenever the plot replaces them.

@@ -55,6 +55,10 @@ _Avoid_: custom tick, manual tick, fixed tick
 The range an axis' viewport range must stay inside, so that panning and zooming never show space beyond it, and the smallest span it may zoom in to (`minSpan`, in data units). Each bound and the smallest span are optional; the bounds win over the smallest span. Distinct from the data range, which the limits may follow through a binding.
 _Avoid_: clamp range, pan limits, data limits
 
+**Hovered data point**:
+The data point under the cursor that a bar, rectangle, candlestick, error bar, or point cloud series reports as `hoveredIndex`. A series with a `hoverColor` draws it in that color; an invalid hover color highlights no data point. A data change that removes it, or the cursor leaving the series, clears it.
+_Avoid_: hovered record, hovered item, highlighted point
+
 **OHLC bar**:
 A candle in the OHLC style: a line from its low to its high, with the open as a tick to the left and the close as a tick to the right.
 _Avoid_: bar (alone)
