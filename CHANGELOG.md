@@ -66,6 +66,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `LineCurve` lines and `BandSeries` edges keep their width, colors, and glow
   when zoomed in on a segment millions of pixels long.
 - `LineCurve.antialiasingFeather` ignores NaN instead of storing it.
+- `PlotView.padding` ignores NaN and infinity instead of storing them, which
+  left the plot area without a position or size.
 - A viewport bound at or below 0 on a log axis is replaced by the smallest
   positive data value instead of 1e-10, in any property order, and a reversed
   axis stays reversed.
