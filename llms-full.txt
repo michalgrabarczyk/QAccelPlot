@@ -1521,8 +1521,8 @@ With `RoundValuesAndBounds` on a linear axis, round labels take the decimals
 of the bound labels, as in `-0.137 | 0.000 0.200 0.400 0.600 | 0.663`; a pinned
 `decimals` applies to all labels. Decades on a logarithmic axis stay powers of
 ten. A round tick exactly at a bound
-merges into the bound tick, and the label of a round tick close to a bound
-overlaps the bound label.
+merges into the bound tick. A round label close to a bound is still drawn and
+can overlap the bound label.
 
 ## Explicit tick positions
 
