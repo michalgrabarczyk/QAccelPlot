@@ -15,6 +15,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   a grid that stays still while the axis rescales.
 - `PlotView.leftPadding`, `topPadding`, `rightPadding`, and `bottomPadding` set
   the padding of one side; an unset side follows `padding`.
+- `Axis.rangePadding` leaves space beyond both ends of the data when an axis is
+  fitted to it, as a fraction of the data range's span.
 - C++ tick label formatters choose which values get ticks by overriding
   `TickLabelFormatter::tickValues()`.
 

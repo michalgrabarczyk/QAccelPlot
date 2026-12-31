@@ -52,7 +52,10 @@ An `Axis` has two related ranges:
 Panning and zooming change the viewport. [`rescaleToData()`][rescale-to-data]
 sets the viewport to fit the data range, and [`autoRescale`][auto-rescale]
 does so on every data update. A fit leaves room beyond the smallest bar or
-rectangle that starts at the plot edge, so it stays visible. A series reports
+rectangle that starts at the plot edge, so it stays visible.
+[`rangePadding`][range-padding] adds space at both ends, as a fraction of the
+data range's span; see
+[Follow the data range](cookbook/realtime.md#follow-the-data-range). A series reports
 its data range to the axes in its [`xAxis`][series-x-axis] and
 [`yAxis`][series-y-axis] properties.
 The data range is
@@ -235,6 +238,7 @@ Use [`LineCurve::postDataF()`][post-data-f] or a queued call. See
 [data-max]: api/classQAccelPlot_1_1Axis.md#property-datamax-12
 [rescale-to-data]: api/classQAccelPlot_1_1Axis.md#function-rescaletodata
 [auto-rescale]: api/classQAccelPlot_1_1Axis.md#property-autorescale-12
+[range-padding]: api/classQAccelPlot_1_1Axis.md#property-rangepadding-12
 [series-x-axis]: api/classQAccelPlot_1_1PlotSeries.md#property-xaxis-12
 [series-y-axis]: api/classQAccelPlot_1_1PlotSeries.md#property-yaxis-12
 [plot-x-axis]: api/classQAccelPlot_1_1PlotView.md#property-xaxis-12

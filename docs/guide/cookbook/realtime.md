@@ -101,12 +101,20 @@ including each append:
 ```qml
 yAxis: QAccelPlot.Axis {
     autoRescale: true
+    rangePadding: 0.05
 }
 ```
 
-- The fit ends exactly at the data, except for the room that
-  [`rescaleToData()`][rescale-to-data] leaves for [bars](bar-charts.md#draw-bars)
-  and rectangles that start at the plot edge.
+- [`rangePadding`][range-padding] leaves space beyond both ends of the data, as a
+  fraction of the data range's span; on a log axis, of its span in decades. `0.05`
+  keeps peaks and markers off the plot edge. With the default, `0`, the fit ends
+  exactly at the data.
+- [`rescaleToData()`][rescale-to-data], `rescaleAllAxes()`, and a double-click
+  leave the same space. `autoScroll` doesn't use it.
+- Padding stops at the axis' [limits](axis-limits.md). For bars, set
+  `limits.lowerBound: 0` to keep them on the plot edge.
+- A fit also leaves room for [bars](bar-charts.md#draw-bars) and rectangles that
+  start at the plot edge. The larger of that room and the padding counts.
 - A reversed axis stays reversed. Declare one with `viewportMin` above
   `viewportMax`, such as `viewportMin: 10; viewportMax: 1`.
 - A panned or zoomed viewport is replaced on the next update. Set
@@ -162,4 +170,5 @@ Complete sources:
 [auto-scroll-class]: ../api/classQAccelPlot_1_1AxisAutoScroll.md
 [auto-rescale]: ../api/classQAccelPlot_1_1Axis.md#property-autorescale-12
 [append-data]: ../api/classQAccelPlot_1_1LineCurve.md#function-appenddata-12
+[range-padding]: ../api/classQAccelPlot_1_1Axis.md#property-rangepadding-12
 [rescale-to-data]: ../api/classQAccelPlot_1_1Axis.md#function-rescaletodata

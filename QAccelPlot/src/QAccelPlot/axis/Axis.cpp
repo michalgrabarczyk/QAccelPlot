@@ -414,6 +414,27 @@ void Axis::setAutoRescale(const bool on)
     followData();
 }
 
+qreal Axis::rangePadding() const
+{
+    return rangePadding_;
+}
+
+void Axis::setRangePadding(const qreal padding)
+{
+    if (!std::isfinite(padding) || padding < 0.0) {
+        qCWarning(lcQAccelPlot) << "Axis.rangePadding must be finite and not negative, ignoring" << padding;
+        return;
+    }
+    if (nearlyEqual(rangePadding_, padding)) {
+        return;
+    }
+    rangePadding_ = padding;
+    emit rangePaddingChanged();
+    if (!autoScrollInEffect()) {
+        followData();
+    }
+}
+
 Axis* Axis::aspectAxis() const
 {
     return aspectAxis_;
@@ -810,8 +831,8 @@ Range Axis::positiveViewportRange()
         if (kept <= 0.0) {
             return fit;
         }
-        const auto fitLow = std::min(fit.min, fit.max);
-        low = fitLow < high ? fitLow : low;
+        // Data that starts above the kept bound would leave only padding in view.
+        low = dataFit(0.0).min < high ? std::min(fit.min, fit.max) : low;
     }
     // Limits shift a range that exceeds one bound, which would move the kept bound too.
     const auto lowerLimit = Internal::EffectiveLimits(this).interval().min;
@@ -889,12 +910,12 @@ Internal::ViewportRequest Axis::doubleClickRequest()
     return dataFitRequest();
 }
 
-Internal::ViewportRequest Axis::dataFitRequest()
+Range Axis::dataFit(const qreal padding) const
 {
     const auto dataRange = Range{dataMin(), dataMax()};
     const auto exact = Internal::dataFitRange(dataRange, logScale_);
-    auto fit = Internal::dataFitRange(dataRange, logScale_, fitRoom_);
-    // Limits shift a range that exceeds one bound, so room past it would move the other end away from the data.
+    auto fit = Internal::dataFitRange(dataRange, logScale_, fitRoom_, padding);
+    // Limits shift a range that exceeds one bound, so space past it would move the other end away from the data.
     const auto limits = Internal::EffectiveLimits(this).interval();
     if (fit.min < limits.min) {
         fit.min = std::min(exact.min, limits.min);
@@ -902,6 +923,12 @@ Internal::ViewportRequest Axis::dataFitRequest()
     if (fit.max > limits.max) {
         fit.max = std::max(exact.max, limits.max);
     }
+    return fit;
+}
+
+Internal::ViewportRequest Axis::dataFitRequest()
+{
+    const auto fit = dataFit(rangePadding_);
     return {this, viewportMin_ > viewportMax_ ? Range{fit.max, fit.min} : fit};
 }
 

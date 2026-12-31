@@ -111,6 +111,7 @@ void PropertyNotificationsTest::writeNotifiesOnceAndRoundTrips_data()
     row("Axis", "hoverColor", QColor{Qt::yellow});
     row("Axis", "hoverEnabled", false);
     row("Axis", "baselinePadding", 9.0);
+    row("Axis", "rangePadding", 0.1);
 
     row("AxisLabel", "text", QStringLiteral("Time"));
     row("AxisLabel", "font", QFont{QStringLiteral("Arial"), 17});

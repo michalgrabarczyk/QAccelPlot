@@ -99,6 +99,8 @@ private slots:
     void toggle_replacesOnlyTheNonPositiveBound_data();
     void toggle_replacesOnlyTheNonPositiveBound();
     void toggle_keepsRoomForTheSmallestBar();
+    void toggle_keepsRangePadding_data();
+    void toggle_keepsRangePadding();
     void toggle_withoutData_waitsForDataSetInTheSameTurn();
     void toggle_keepsAnInfiniteViewport();
     void toggleBackToLinear_keepsTheRange();
@@ -173,6 +175,35 @@ void AxisLogViewportTest::toggle_keepsRoomForTheSmallestBar()
     rig.yAxis->setViewportRange(100.0, 0.0);
     rig.yAxis->setLogScale(true);
     COMPARE_VIEWPORT(rig.yAxis, 100.0, 0.1);
+}
+
+void AxisLogViewportTest::toggle_keepsRangePadding_data()
+{
+    QTest::addColumn<double>("min");
+    QTest::addColumn<double>("max");
+    QTest::addColumn<double>("logMin");
+    QTest::addColumn<double>("logMax");
+
+    QTest::newRow("starts at 0") << 0.0 << 500.0 << 1.0 << 500.0;
+    QTest::newRow("both bounds") << -10.0 << 0.0 << 1.0 << 10000.0;
+    // The view would otherwise show nothing but a part of the padding.
+    QTest::newRow("data above the view") << 0.0 << 5.0 << 0.005 << 5.0;
+}
+
+void AxisLogViewportTest::toggle_keepsRangePadding()
+{
+    QFETCH(const double, min);
+    QFETCH(const double, max);
+    QFETCH(const double, logMin);
+    QFETCH(const double, logMax);
+    auto rig = Rig{};
+    rig.showCurve({10.0, 1000.0});
+    rig.yAxis->setRangePadding(0.5);
+    rig.yAxis->setViewportRange(min, max);
+
+    rig.yAxis->setLogScale(true);
+
+    COMPARE_VIEWPORT(rig.yAxis, logMin, logMax);
 }
 
 void AxisLogViewportTest::toggle_withoutData_waitsForDataSetInTheSameTurn()

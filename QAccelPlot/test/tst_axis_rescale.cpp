@@ -3,8 +3,11 @@
 // SPDX-License-Identifier: MIT
 //
 #include "QAccelPlot/axis/Axis.hpp"
+#include "QAccelPlot/axis/AxisAutoScroll.hpp"
+#include "QAccelPlot/axis/AxisLimits.hpp"
 
 #include <QQmlParserStatus>
+#include <QRegularExpression>
 #include <QSignalSpy>
 #include <QtTest/QtTest>
 #include <cmath>
@@ -38,6 +41,15 @@ private slots:
     void autoRescale_keepsReversedDirection();
     void autoRescale_keepsDeclaredReversedDirection();
     void autoRescale_partlyDeclaredViewportDoesNotReverseTheAxis();
+    void rangePadding_isZeroByDefaultAndIgnoresInvalidValues();
+    void rangePadding_padsBothEnds_data();
+    void rangePadding_padsBothEnds();
+    void rangePadding_extremeValuesGiveAFiniteRange_data();
+    void rangePadding_extremeValuesGiveAFiniteRange();
+    void rangePadding_stopsAtTheLimits_data();
+    void rangePadding_stopsAtTheLimits();
+    void rangePadding_changeRefitsOnlyWithAutoRescale();
+    void rangePadding_doesNotAffectAutoScroll();
 };
 
 void AxisRescaleTest::extremeFlatDataKeepsFiniteRange_data()
@@ -364,6 +376,170 @@ void AxisRescaleTest::autoRescale_partlyDeclaredViewportDoesNotReverseTheAxis()
 
     QCOMPARE(axis.viewportMin(), 0.0);
     QCOMPARE(axis.viewportMax(), 100.0);
+}
+
+void AxisRescaleTest::rangePadding_isZeroByDefaultAndIgnoresInvalidValues()
+{
+    auto axis = Axis{};
+    QCOMPARE(axis.rangePadding(), 0.0);
+    axis.setRangePadding(0.25);
+    auto changedSpy = QSignalSpy{&axis, &Axis::rangePaddingChanged};
+
+    const auto infinity = std::numeric_limits<double>::infinity();
+    for (const auto invalid : {-0.1, std::numeric_limits<double>::quiet_NaN(), infinity, -infinity}) {
+        QTest::ignoreMessage(QtWarningMsg, QRegularExpression{QStringLiteral("rangePadding must be finite and not negative")});
+        axis.setRangePadding(invalid);
+        QCOMPARE(axis.rangePadding(), 0.25);
+    }
+    QCOMPARE(changedSpy.count(), 0);
+}
+
+void AxisRescaleTest::rangePadding_padsBothEnds_data()
+{
+    QTest::addColumn<bool>("logarithmic");
+    QTest::addColumn<double>("padding");
+    QTest::addColumn<double>("dataMin");
+    QTest::addColumn<double>("dataMax");
+    QTest::addColumn<double>("expectedMin");
+    QTest::addColumn<double>("expectedMax");
+    QTest::newRow("linear") << false << 0.1 << 20.0 << 30.0 << 19.0 << 31.0;
+    QTest::newRow("linear, more than the span") << false << 2.0 << -5.0 << 5.0 << -25.0 << 25.0;
+    QTest::newRow("linear, flat data") << false << 0.5 << 50.0 << 50.0 << 45.0 << 55.0;
+    QTest::newRow("log") << true << 0.5 << 1.0 << 100.0 << 0.1 << 1000.0;
+    QTest::newRow("log, flat data") << true << 0.5 << 10.0 << 10.0 << 1.0 << 100.0;
+}
+
+void AxisRescaleTest::rangePadding_padsBothEnds()
+{
+    QFETCH(const bool, logarithmic);
+    QFETCH(const double, padding);
+    QFETCH(const double, dataMin);
+    QFETCH(const double, dataMax);
+    QFETCH(const double, expectedMin);
+    QFETCH(const double, expectedMax);
+    auto axis = Axis{};
+    axis.setLogScale(logarithmic);
+    axis.setRangePadding(padding);
+    axis.setDataRange(dataMin, dataMax);
+
+    axis.setViewportRange(1.0, 2.0);
+    axis.rescaleToData();
+    QCOMPARE(axis.viewportMin(), expectedMin);
+    QCOMPARE(axis.viewportMax(), expectedMax);
+
+    axis.setViewportRange(2.0, 1.0);
+    axis.rescaleToData();
+    QCOMPARE(axis.viewportMin(), expectedMax);
+    QCOMPARE(axis.viewportMax(), expectedMin);
+}
+
+void AxisRescaleTest::rangePadding_extremeValuesGiveAFiniteRange_data()
+{
+    QTest::addColumn<bool>("logarithmic");
+    QTest::addColumn<double>("padding");
+    QTest::addColumn<double>("dataMin");
+    QTest::addColumn<double>("dataMax");
+    const auto largest = std::numeric_limits<double>::max();
+    const auto smallest = std::numeric_limits<double>::denorm_min();
+    QTest::newRow("linear, largest data range") << false << 0.1 << -largest << largest;
+    QTest::newRow("linear, largest padding") << false << largest << 20.0 << 30.0;
+    QTest::newRow("linear, largest padding of negative data") << false << largest << -30.0 << -20.0;
+    QTest::newRow("linear, largest padding of the smallest span") << false << largest << 0.0 << smallest;
+    QTest::newRow("log, largest data range") << true << 0.1 << smallest << largest;
+    QTest::newRow("log, largest padding") << true << largest << 20.0 << 30.0;
+}
+
+void AxisRescaleTest::rangePadding_extremeValuesGiveAFiniteRange()
+{
+    QFETCH(const bool, logarithmic);
+    QFETCH(const double, padding);
+    QFETCH(const double, dataMin);
+    QFETCH(const double, dataMax);
+    auto axis = Axis{};
+    axis.setLogScale(logarithmic);
+    axis.setRangePadding(padding);
+    axis.setDataRange(dataMin, dataMax);
+
+    axis.rescaleToData();
+
+    QVERIFY(std::isfinite(axis.viewportMin()));
+    QVERIFY(std::isfinite(axis.viewportMax()));
+    QVERIFY(axis.viewportMin() <= dataMin);
+    QVERIFY(axis.viewportMax() >= dataMax);
+    if (logarithmic) {
+        QVERIFY(axis.viewportMin() > 0.0);
+    }
+}
+
+void AxisRescaleTest::rangePadding_stopsAtTheLimits_data()
+{
+    QTest::addColumn<double>("lowerBound");
+    QTest::addColumn<double>("upperBound");
+    QTest::addColumn<double>("expectedMin");
+    QTest::addColumn<double>("expectedMax");
+    const auto unset = std::numeric_limits<double>::quiet_NaN();
+    QTest::newRow("beyond the padding") << 0.0 << 50.0 << 19.0 << 31.0;
+    QTest::newRow("inside the lower padding") << 19.5 << unset << 19.5 << 31.0;
+    QTest::newRow("inside the upper padding") << unset << 30.5 << 19.0 << 30.5;
+    QTest::newRow("at the data") << 20.0 << unset << 20.0 << 31.0;
+    QTest::newRow("equal bounds") << 50.0 << 50.0 << 45.0 << 55.0;
+}
+
+void AxisRescaleTest::rangePadding_stopsAtTheLimits()
+{
+    QFETCH(const double, lowerBound);
+    QFETCH(const double, upperBound);
+    QFETCH(const double, expectedMin);
+    QFETCH(const double, expectedMax);
+    auto axis = Axis{};
+    axis.setRangePadding(0.1);
+    axis.limits()->setLowerBound(lowerBound);
+    axis.limits()->setUpperBound(upperBound);
+    axis.setDataRange(20.0, 30.0);
+
+    axis.rescaleToData();
+
+    QCOMPARE(axis.viewportMin(), expectedMin);
+    QCOMPARE(axis.viewportMax(), expectedMax);
+}
+
+void AxisRescaleTest::rangePadding_changeRefitsOnlyWithAutoRescale()
+{
+    auto axis = Axis{};
+    axis.setDataRange(20.0, 30.0);
+    axis.setViewportRange(22.0, 24.0);
+
+    axis.setRangePadding(0.1);
+    QCOMPARE(axis.viewportMin(), 22.0);
+    QCOMPARE(axis.viewportMax(), 24.0);
+
+    axis.setAutoRescale(true);
+    QCOMPARE(axis.viewportMin(), 19.0);
+    QCOMPARE(axis.viewportMax(), 31.0);
+
+    axis.setRangePadding(0.2);
+    QCOMPARE(axis.viewportMin(), 18.0);
+    QCOMPARE(axis.viewportMax(), 32.0);
+
+    axis.setDataRange(20.0, 40.0);
+    QCOMPARE(axis.viewportMin(), 16.0);
+    QCOMPARE(axis.viewportMax(), 44.0);
+}
+
+void AxisRescaleTest::rangePadding_doesNotAffectAutoScroll()
+{
+    auto axis = Axis{};
+    axis.setDataRange(0.0, 60.0);
+    axis.autoScroll()->setSpan(20.0);
+    axis.setViewportRange(10.0, 15.0);
+
+    axis.setRangePadding(0.1);
+    QCOMPARE(axis.viewportMin(), 10.0);
+    QCOMPARE(axis.viewportMax(), 15.0);
+
+    axis.setDataMax(70.0);
+    QCOMPARE(axis.viewportMin(), 50.0);
+    QCOMPARE(axis.viewportMax(), 70.0);
 }
 
 } // namespace QAccelPlot

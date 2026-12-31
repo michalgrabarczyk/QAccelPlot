@@ -94,7 +94,7 @@ class Axis : public QQuickPaintedItem {
     Q_PROPERTY(AxisTicker* ticker READ ticker CONSTANT)
     /// \brief Whether the axis uses a base-10 logarithmic scale. Default: \c false.
     ///
-    /// A viewport bound at or below 0 is replaced by the smallest positive data value, with the room that
+    /// A viewport bound at or below 0 is replaced by the smallest positive data value, with the space that
     /// \c rescaleToData() leaves, or by a thousandth of the other bound when there is no such value below it. When both
     /// bounds are at or below 0, the viewport range is fitted to the data, or set to 0.001 to 1 without positive data.
     /// The direction is kept, and so is the range when the scale is linear again. The bound is replaced once control
@@ -113,6 +113,15 @@ class Axis : public QQuickPaintedItem {
     /// its data. A viewport range declared reversed stays reversed. Has no effect while \c autoScroll.span is set on a
     /// linear axis.
     Q_PROPERTY(bool autoRescale READ autoRescale WRITE setAutoRescale NOTIFY autoRescaleChanged)
+    /// \brief Space a fit to the data leaves beyond both ends of the data range, as a fraction of its span. Default: 0.
+    ///
+    /// With 0.1, data from 20 to 30 shows 19 to 31; 0.05 keeps peaks and markers off the plot edge. On a log scale,
+    /// the fraction is of the span in \c log10 space. Applies to \c rescaleToData(), \c autoRescale,
+    /// \c PlotView::rescaleAllAxes(), a double-click, and the bound \c logScale replaces, but not to \c autoScroll.
+    /// Padding past a bound of \c limits is dropped, so <tt>limits.lowerBound: 0</tt> keeps bars on the plot edge. Flat
+    /// data, which a fit shows with space around its value, is not padded. A changed value refits the viewport range at
+    /// once while \c autoRescale is in effect, otherwise at the next fit. Negative and non-finite values are rejected.
+    Q_PROPERTY(qreal rangePadding READ rangePadding WRITE setRangePadding NOTIFY rangePaddingChanged)
     /// \brief Perpendicular axis of the same plot that this axis is locked to with \c aspectRatio. Default: \c null, no lock.
     ///
     /// Several axes may lock to the same axis. Whenever the plot area's shape and the viewport ranges stop matching
@@ -282,6 +291,12 @@ public:
     /// unless \c autoScroll is in effect.
     void setAutoRescale(bool on);
 
+    /// \brief Returns the space a fit to the data leaves beyond both ends, as a fraction of the data range's span.
+    qreal rangePadding() const;
+    /// \brief Sets the space a fit leaves beyond both ends of the data to \a padding, a fraction of the data range's
+    /// span; negative and non-finite values are rejected with a warning.
+    void setRangePadding(qreal padding);
+
     /// \brief Returns the axis this axis is locked to, or \c nullptr when it is not locked.
     Axis* aspectAxis() const;
     /// \brief Locks this axis to the perpendicular \a axis; \c nullptr releases the lock.
@@ -308,11 +323,12 @@ public:
     /// \brief Toggles the log-scale mode on or off.
     Q_INVOKABLE void toggleLogScale();
 
-    /// \brief Fits the viewport range to the current \c dataMin / \c dataMax range.
+    /// \brief Fits the viewport range to the current \c dataMin / \c dataMax range, with \c rangePadding.
     ///
     /// Leaves room beyond a bar or rectangle that ends at \c dataMin or \c dataMax and starts at the plot edge there,
     /// because the axis cannot place its other end (infinite, or at or below 0 on a log scale): a decade on a log
-    /// scale, otherwise a tenth of the data range's span. The room stops at \c limits.
+    /// scale, otherwise a tenth of the data range's span. The larger of the room and the padding counts at each end, and
+    /// both stop at \c limits.
     ///
     /// A reversed axis (\c viewportMin above \c viewportMax) stays reversed. Keeps the viewport while the axis has no
     /// data range (see \c hasDataRange()), and keeps it inside \c limits. With an aspect lock, the range of this axis
@@ -381,6 +397,8 @@ signals:
     void zoomScaleFactorChanged();
     /// \brief Emitted when the autoRescale property changes.
     void autoRescaleChanged();
+    /// \brief Emitted when the rangePadding property changes.
+    void rangePaddingChanged();
     /// \brief Emitted when the aspectAxis property changes.
     void aspectAxisChanged();
     /// \brief Emitted when the aspectRatio property changes.
@@ -458,8 +476,10 @@ private:
     Internal::ViewportRequest zoomRequest(qreal factor, qreal pivot);
     // Returns the request a double-click makes: the newest data with the configured span, or the range that fits the data.
     Internal::ViewportRequest doubleClickRequest();
-    // Returns the request that fits the viewport range to the data with room for shapes that start at a plot edge,
-    // keeping its direction.
+    // Returns the range that fits the data with room for shapes that start at a plot edge and with padding, a fraction
+    // of the data range's span. Never reversed; space past the limits is left out.
+    Range dataFit(qreal padding) const;
+    // Returns the request that fits the viewport range to the data with rangePadding, keeping its direction.
     Internal::ViewportRequest dataFitRequest();
     // Goes on scrolling with the span that a zoom left in view.
     void keepZoomedSpan(bool zoomingIn);
@@ -514,6 +534,7 @@ private:
     bool logScale_{false};
     qreal zoomScaleFactor_{0.9};
     bool autoRescale_{false};
+    qreal rangePadding_{0.0};
     QPointer<Axis> aspectAxis_;
     qreal aspectRatio_{1.0};
     InteractionNS::Interactions interactions_{Interaction::All};

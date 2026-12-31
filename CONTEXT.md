@@ -67,6 +67,10 @@ _Avoid_: anchor, fixed point, fixed ratio, center ratio, zoom center, ratio (for
 An interval of values along one dimension, from its min to its max, such as a data range, a viewport range, or a colormap's value range. Call every such interval a range, and several of them ranges, in identifiers, comments, and docs. A range whose min is above its max is reversed: a viewport range is reversed on a reversed axis, and a colormap's value range can be too; a data range never is. One end of a range is a bound, and max minus min is its span, negative for a reversed range.
 _Avoid_: extent, bounds, limits, interval (for a range); extent (for a span)
 
+**Range padding**:
+The space a fit leaves beyond both ends of an axis' data range, as a fraction of its span (`rangePadding`); on a log axis, of its span in `log10` space. Distinct from the plot's `padding`, a gap in pixels around the axes.
+_Avoid_: margin, padding (alone)
+
 **Requested range**:
 The viewport range last asked of an axis by code, a rescale, or a rectangle zoom, moved and scaled by later panning and wheel zooming. An axis in an aspect lock remembers it, because the lock and the limits may show another range; for any other axis it is the viewport range.
 _Avoid_: target range, original range, base range
