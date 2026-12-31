@@ -64,7 +64,7 @@ enum class ViewportChange {
     Refresh, 
 };
 
-[[nodiscard]] ViewportRequest movedRequest(const ViewportRequest& request, const Range& before, const Range& after);
+[[nodiscard]] ViewportRequest movedRequest(const ViewportRequest& request, const Range& before, const Range& after, qreal unwidenedPivot);
 
 struct LockedRange {
     Range range;            

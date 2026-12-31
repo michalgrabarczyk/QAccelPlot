@@ -190,7 +190,7 @@
 |  int | [**compareItemTrails**](#function-compareitemtrails) (const [**ItemTrail**](structQAccelPlot_1_1Internal_1_1ItemTrail.md) & left, const [**ItemTrail**](structQAccelPlot_1_1Internal_1_1ItemTrail.md) & right) noexcept<br>_Orders_ _left_ _and__right_ _for_`QSGMaterial::compare()` _: negative, 0, or positive._ |
 |  [**Range**](structQAccelPlot_1_1Range.md) | [**containLockedRanges**](#function-containlockedranges) (const [**LockedRange**](structQAccelPlot_1_1Internal_1_1LockedRange.md) & anchor, QList&lt; [**LockedRange**](structQAccelPlot_1_1Internal_1_1LockedRange.md) &gt; & members) <br>_Applies the contain policy to a locked group._  |
 |  QSGGeometryNode \* | [**createRecordNode**](#function-createrecordnode) (const QSGGeometry::AttributeSet & attributes, QSGMaterial \* material) <br>_Returns an empty triangle node of_ _attributes_ _that owns its geometry and__material_ _._ |
-|  [**Range**](structQAccelPlot_1_1Range.md) | [**dataFitRange**](#function-datafitrange) (const [**Range**](structQAccelPlot_1_1Range.md) & dataRange, bool logScale, const [**FitRoom**](structQAccelPlot_1_1Internal_1_1FitRoom.md) & room={}) <br>_Returns the viewport range that fits_ _dataRange_ _on an axis with__logScale_ _, with__room_ _._ |
+|  [**Range**](structQAccelPlot_1_1Range.md) | [**dataFitRange**](#function-datafitrange) (const [**Range**](structQAccelPlot_1_1Range.md) & dataRange, bool logScale, const [**FitRoom**](structQAccelPlot_1_1Internal_1_1FitRoom.md) & room={}, double padding=0.0) <br>_Returns the viewport range that fits_ _dataRange_ _on an axis with__logScale_ _, with__room_ _and__padding_ _._ |
 |  double | [**dataLengthOf**](#function-datalengthof) (const [**Range**](structQAccelPlot_1_1Range.md) & range) <br>_Returns how many data units_ _range_ _covers, whatever its direction._ |
 |  int | [**dataTextureHeight**](#function-datatextureheight) (const int floatCount, const int width) <br>_Returns the number of rows of_ _width_ _floats needed to store__floatCount_ _floats._ |
 |  qint64 | [**dataTextureItemCapacity**](#function-datatextureitemcapacity) (const int maxTextureSize, const int floatsPerItem) <br>_Returns how many items of_ _floatsPerItem_ _floats fit in a data texture on a GPU with texture limit__maxTextureSize_ _._ |
@@ -222,7 +222,7 @@
 |  QString | [**logTickLabel**](#function-logticklabel) (qreal value) <br>_Returns a decade_ _value_ _as a superscript power of ten, such as "10²" or "10⁻³"._ |
 |  qreal | [**maxImageResolution**](#function-maximageresolution) () <br>_Returns the largest resolution in dots per inch that_ `setImageResolution()` _can store._ |
 |  int | [**maxTextureSize**](#function-maxtexturesize) (QQuickWindow \* window) <br>_Returns the largest texture width and height, in pixels, that_ _window's_ _GPU supports._ |
-|  [**ViewportRequest**](structQAccelPlot_1_1Internal_1_1ViewportRequest.md) | [**movedRequest**](#function-movedrequest) (const [**ViewportRequest**](structQAccelPlot_1_1Internal_1_1ViewportRequest.md) & request, const [**Range**](structQAccelPlot_1_1Range.md) & before, const [**Range**](structQAccelPlot_1_1Range.md) & after) <br>_Returns_ _request_ _moved and scaled as its axis' viewport range changes from__before_ _to__after_ _._ |
+|  [**ViewportRequest**](structQAccelPlot_1_1Internal_1_1ViewportRequest.md) | [**movedRequest**](#function-movedrequest) (const [**ViewportRequest**](structQAccelPlot_1_1Internal_1_1ViewportRequest.md) & request, const [**Range**](structQAccelPlot_1_1Range.md) & before, const [**Range**](structQAccelPlot_1_1Range.md) & after, qreal unwidenedPivot) <br>_Returns_ _request_ _moved and scaled as its axis' viewport range changes from__before_ _to__after_ _._ |
 |  QString | [**numericLabel**](#function-numericlabel) (qreal value, qreal tickStep, int decimals=-1) <br>_Returns_ _value_ _with__decimals_ _decimal places, or, while__decimals_ _is negative, with the decimal places needed to write__tickStep_ _exactly._ |
 |  qreal | [**ownPrefixTickLabelStep**](#function-ownprefixticklabelstep) (const [**TickSet**](structQAccelPlot_1_1TickSet.md) & tickSet, qsizetype index) <br>_Returns the step for the label of the tick at_ _index_ _in__tickSet_ _when it has a unit prefix of its own._ |
 |  void | [**paintAxisLabel**](#function-paintaxislabel) (QPainter \* painter, const [**AxisLabel**](classQAccelPlot_1_1AxisLabel.md) & label, const QRectF & dataRect, qreal baseline, Qt::Edge outward, const QColor & color) <br>_Paints the text of_ _label_ _in__color_ _, placed by its alignment, rotation, padding, and offset._ |
@@ -1052,18 +1052,19 @@ For series whose shader derives every vertex from its index and reads the data p
 
 ### function dataFitRange {#function-datafitrange}
 
-_Returns the viewport range that fits_ _dataRange_ _on an axis with__logScale_ _, with__room_ _._
+_Returns the viewport range that fits_ _dataRange_ _on an axis with__logScale_ _, with__room_ _and__padding_ _._
 ```C++
 Range QAccelPlot::Internal::dataFitRange (
     const Range & dataRange,
     bool logScale,
-    const FitRoom & room={}
+    const FitRoom & room={},
+    double padding=0.0
 ) 
 ```
 
 
 
-A log scale raises a bound that is not positive. Flat data, where `min` equals `max`, gets a small range around its value instead of a zero span. Room is a tenth of the data range's span, or a decade on a log scale; the range around flat data already has it. 
+A log scale raises a bound that is not positive. Flat data, where `min` equals `max`, gets a small range around its value instead of a zero span. Room is a tenth of the data range's span, or a decade on a log scale. _padding_ is the space beyond both ends as a fraction of the span, in `log10` space on a log scale; at an end with room, the larger one counts. The range around flat data already has space, so it gets neither. The range is finite for any finite _padding_ from 0 up. 
 
 
         
@@ -1673,13 +1674,14 @@ _Returns_ _request_ _moved and scaled as its axis' viewport range changes from__
 ViewportRequest QAccelPlot::Internal::movedRequest (
     const ViewportRequest & request,
     const Range & before,
-    const Range & after
+    const Range & after,
+    qreal unwidenedPivot
 ) 
 ```
 
 
 
-Its pivot is chosen so that widening the result to the span of _after_ gives _after_. A part of _request_ that _before_ does not show, because the limits didn't allow it, is dropped. Returns _request_ when _after_ differs from _before_ by no more than rounding. 
+Its pivot is chosen so that widening the result to the span of _after_ gives _after_, or is _unwidenedPivot_ when _before_ was not widened. A part of _request_ that _before_ does not show, because the limits didn't allow it, is dropped. Returns _request_ when _after_ differs from _before_ by no more than rounding. 
 
 
         

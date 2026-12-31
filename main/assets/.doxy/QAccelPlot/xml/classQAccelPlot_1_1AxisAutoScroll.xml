@@ -14,14 +14,14 @@
         <read>span</read>
         <write>setSpan</write>
         <briefdescription>
-<para>Visible span in data units; setting it turns scrolling on. Default: unset. </para>
+<para>Visible span of data in data units; setting it turns scrolling on. Default: unset. </para>
         </briefdescription>
         <detaileddescription>
 <para>Not changed by zooming. Reads NaN while unset; assign <computeroutput>undefined</computeroutput> to unset it, which keeps the viewport. Zero, negative, and infinite values are rejected. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisAutoScroll.hpp" line="36" column="5" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisAutoScroll.hpp" bodystart="36" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisAutoScroll.hpp" line="38" column="5" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisAutoScroll.hpp" bodystart="38" bodyend="-1"/>
       </memberdef>
       <memberdef kind="property" id="classQAccelPlot_1_1AxisAutoScroll_1a71e4ffb4f49a93163f7fc95911543d27" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type>bool</type>
@@ -39,7 +39,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisAutoScroll.hpp" line="40" column="5" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisAutoScroll.hpp" bodystart="40" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisAutoScroll.hpp" line="42" column="5" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisAutoScroll.hpp" bodystart="42" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -55,7 +55,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisAutoScroll.hpp" line="65" column="11" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisAutoScroll.hpp" bodystart="65" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisAutoScroll.hpp" line="67" column="11" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisAutoScroll.hpp" bodystart="67" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1AxisAutoScroll_1a1d465aa65b0e8f608cb221c68b6f01aa" prot="private" static="no" mutable="no">
         <type>bool</type>
@@ -70,7 +70,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisAutoScroll.hpp" line="66" column="10" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisAutoScroll.hpp" bodystart="66" bodyend="66"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisAutoScroll.hpp" line="68" column="10" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisAutoScroll.hpp" bodystart="68" bodyend="68"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -92,7 +92,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisAutoScroll.hpp" line="44" column="14"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisAutoScroll.hpp" line="46" column="14"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1AxisAutoScroll_1a34b6c95550d6c5b8c7450959e2d57f0e" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>qreal</type>
@@ -107,7 +107,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisAutoScroll.hpp" line="47" column="11"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisAutoScroll.hpp" line="49" column="11"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1AxisAutoScroll_1af99907b596d4a0830f9dad54d5bc7312" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -126,7 +126,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisAutoScroll.hpp" line="49" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisAutoScroll.hpp" line="51" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1AxisAutoScroll_1af8088bab697f606d515922c357fd1598" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -141,7 +141,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisAutoScroll.hpp" line="51" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisAutoScroll.hpp" line="53" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1AxisAutoScroll_1aeae2333c215106ac95e020084ab5ab5c" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -156,7 +156,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisAutoScroll.hpp" line="54" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisAutoScroll.hpp" line="56" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1AxisAutoScroll_1aa037b7a63d4c1373ac46293652c0399f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -175,7 +175,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisAutoScroll.hpp" line="56" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisAutoScroll.hpp" line="58" column="10"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="signal">
@@ -192,7 +192,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisAutoScroll.hpp" line="60" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisAutoScroll.hpp" line="62" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1AxisAutoScroll_1aa17113548f9352c107b14bf9a08d3680" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -207,7 +207,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/AxisAutoScroll.hpp" line="62" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/AxisAutoScroll.hpp" line="64" column="10"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -215,8 +215,9 @@
     </briefdescription>
     <detaileddescription>
 <para>While <computeroutput>span</computeroutput> is set and <computeroutput>paused</computeroutput> is <computeroutput>false</computeroutput>, the viewport range ends at the newest value, the largest of the axis&apos; data range, and moves there on every data update, whatever the series and however its data was set. It does so before the data covers a full span too. A viewport range set from code, also by <computeroutput><ref refid="classQAccelPlot_1_1Axis_1a1a4057e12caae2776590a0ce4bc38a84" kindref="member">Axis::rescaleToData()</ref></computeroutput>, is replaced on the next data update. A reversed viewport range stays reversed. Without data, the viewport is kept.</para>
-<para>Panning and a rectangle zoom, also through <computeroutput><ref refid="classQAccelPlot_1_1PlotView_1adbd15cd4779c12d4bde754e6c6759e07" kindref="member">PlotView::zoomToRect()</ref></computeroutput>, set <computeroutput>paused</computeroutput>. The mouse wheel changes the visible span and keeps scrolling. A double-click clears <computeroutput>paused</computeroutput> and restores <computeroutput>span</computeroutput> instead of fitting the data. While the user drags a zoom rectangle, the viewport waits.</para>
-<para>Wins over <computeroutput><ref refid="classQAccelPlot_1_1Axis_1ad7702f08894d50dc7da91d6669977321" kindref="member">Axis::autoRescale</ref></computeroutput>, also while paused, and logs a warning when both are set. Has no effect on an axis with a log scale, which logs a warning too. The <computeroutput><ref refid="classQAccelPlot_1_1Axis_1a0db3e390d6bd4549a8efd0f52a76a5cb" kindref="member">Axis::limits</ref></computeroutput> still apply, so the viewport range may end before or after the newest value.</para>
+<para><computeroutput><ref refid="classQAccelPlot_1_1Axis_1a841d40a3ca5f4eafd66d13d1056230ef" kindref="member">Axis::rangePadding</ref></computeroutput> leaves a gap after the newest value, a fraction of the visible span of data and added to it.</para>
+<para>Panning and a rectangle zoom, also through <computeroutput><ref refid="classQAccelPlot_1_1PlotView_1adbd15cd4779c12d4bde754e6c6759e07" kindref="member">PlotView::zoomToRect()</ref></computeroutput>, set <computeroutput>paused</computeroutput>. The mouse wheel changes the visible span of data, and the gap with it, and keeps scrolling. A double-click clears <computeroutput>paused</computeroutput> and restores <computeroutput>span</computeroutput> instead of fitting the data. While the user drags a zoom rectangle, the viewport waits.</para>
+<para>Wins over <computeroutput><ref refid="classQAccelPlot_1_1Axis_1ad7702f08894d50dc7da91d6669977321" kindref="member">Axis::autoRescale</ref></computeroutput>, also while paused, and logs a warning when both are set. Has no effect on an axis with a log scale, which logs a warning too. The <computeroutput><ref refid="classQAccelPlot_1_1Axis_1a0db3e390d6bd4549a8efd0f52a76a5cb" kindref="member">Axis::limits</ref></computeroutput> still apply, so the viewport range may end before or after the newest value. A gap past a bound is dropped without moving the older end.</para>
 <para><simplesect kind="see"><para><ref refid="classQAccelPlot_1_1Axis" kindref="compound">Axis</ref> </para>
 </simplesect>
 </para>
@@ -243,7 +244,7 @@
         <label>QObject</label>
       </node>
     </collaborationgraph>
-    <location file="QAccelPlot/src/QAccelPlot/axis/AxisAutoScroll.hpp" line="29" column="1" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisAutoScroll.hpp" bodystart="29" bodyend="67"/>
+    <location file="QAccelPlot/src/QAccelPlot/axis/AxisAutoScroll.hpp" line="31" column="1" bodyfile="QAccelPlot/src/QAccelPlot/axis/AxisAutoScroll.hpp" bodystart="31" bodyend="69"/>
     <listofallmembers>
       <member refid="classQAccelPlot_1_1AxisAutoScroll_1a7fc373c5d60219af831ccc65cd22396c" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisAutoScroll</scope><name>AxisAutoScroll</name></member>
       <member refid="classQAccelPlot_1_1AxisAutoScroll_1a71e4ffb4f49a93163f7fc95911543d27" prot="public" virt="non-virtual"><scope>QAccelPlot::AxisAutoScroll</scope><name>paused</name></member>

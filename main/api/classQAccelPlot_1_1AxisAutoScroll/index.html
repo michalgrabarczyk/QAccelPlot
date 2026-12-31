@@ -1737,7 +1737,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">property QML_ANONYMOUSqreal</td>
-<td style="text-align: left;"><a href="./#property-span-12"><strong>span</strong></a>  <br><em>Visible span in data units; setting it turns scrolling on. Default: unset.</em></td>
+<td style="text-align: left;"><a href="./#property-span-12"><strong>span</strong></a>  <br><em>Visible span of data in data units; setting it turns scrolling on. Default: unset.</em></td>
 </tr>
 </tbody>
 </table>
@@ -1797,8 +1797,9 @@
 </table>
 <h2 id="detailed-description">Detailed Description<a class="headerlink" href="#detailed-description" title="Permanent link">&para;</a></h2>
 <p>While <code>span</code> is set and <code>paused</code> is <code>false</code>, the viewport range ends at the newest value, the largest of the axis' data range, and moves there on every data update, whatever the series and however its data was set. It does so before the data covers a full span too. A viewport range set from code, also by <code>Axis::rescaleToData()</code>, is replaced on the next data update. A reversed viewport range stays reversed. Without data, the viewport is kept.</p>
-<p>Panning and a rectangle zoom, also through <code>PlotView::zoomToRect()</code>, set <code>paused</code>. The mouse wheel changes the visible span and keeps scrolling. A double-click clears <code>paused</code> and restores <code>span</code> instead of fitting the data. While the user drags a zoom rectangle, the viewport waits.</p>
-<p>Wins over <code>Axis::autoRescale</code>, also while paused, and logs a warning when both are set. Has no effect on an axis with a log scale, which logs a warning too. The <code>Axis::limits</code> still apply, so the viewport range may end before or after the newest value.</p>
+<p><code>Axis::rangePadding</code> leaves a gap after the newest value, a fraction of the visible span of data and added to it.</p>
+<p>Panning and a rectangle zoom, also through <code>PlotView::zoomToRect()</code>, set <code>paused</code>. The mouse wheel changes the visible span of data, and the gap with it, and keeps scrolling. A double-click clears <code>paused</code> and restores <code>span</code> instead of fitting the data. While the user drags a zoom rectangle, the viewport waits.</p>
+<p>Wins over <code>Axis::autoRescale</code>, also while paused, and logs a warning when both are set. Has no effect on an axis with a log scale, which logs a warning too. The <code>Axis::limits</code> still apply, so the viewport range may end before or after the newest value. A gap past a bound is dropped without moving the older end.</p>
 <p><strong>See also:</strong> <a href="../classQAccelPlot_1_1Axis/"><strong>Axis</strong></a> </p>
 <h2 id="public-properties-documentation">Public Properties Documentation<a class="headerlink" href="#public-properties-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="property-paused-12">property paused<a class="headerlink" href="#property-paused-12" title="Permanent link">&para;</a></h3>
@@ -1809,7 +1810,7 @@
 <hr>
 
 <h3 id="property-span-12">property span<a class="headerlink" href="#property-span-12" title="Permanent link">&para;</a></h3>
-<p><em>Visible span in data units; setting it turns scrolling on. Default: unset.</em> 
+<p><em>Visible span of data in data units; setting it turns scrolling on. Default: unset.</em> 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">QML_ANONYMOUSqreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisAutoScroll</span><span class="o">::</span><span class="n">span</span><span class="p">;</span>
 </code></pre></div></p>
 <p>Not changed by zooming. Reads NaN while unset; assign <code>undefined</code> to unset it, which keeps the viewport. Zero, negative, and infinite values are rejected. </p>

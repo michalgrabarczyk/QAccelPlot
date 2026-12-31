@@ -88,6 +88,7 @@ flowchart TB
 | property [**AxisLimits**](classQAccelPlot_1_1AxisLimits.md) \* | [**limits**](classQAccelPlot_1_1Axis.md#property-limits-12)  <br>_Read-only constant: range the viewport range must stay inside and the smallest span it may zoom in to, e.g._ `limits.lowerBound: 0` _._ |
 | property bool | [**logScale**](classQAccelPlot_1_1Axis.md#property-logscale-12)  <br>_Whether the axis uses a base-10 logarithmic scale. Default:_ `false` _._ |
 | property Qt::Orientation | [**orientation**](classQAccelPlot_1_1Axis.md#property-orientation-12)  <br>[_**Axis**_](classQAccelPlot_1_1Axis.md) _orientation:_`Qt.Horizontal` _or_`Qt.Vertical` _._ |
+| property qreal | [**rangePadding**](classQAccelPlot_1_1Axis.md#property-rangepadding-12)  <br>_Space a viewport range that follows the data leaves beyond it, as a fraction of the span. Default: 0._  |
 | property [**Side**](classQAccelPlot_1_1Axis.md#enum-side) | [**side**](classQAccelPlot_1_1Axis.md#property-side-12)  <br>[_**Side**_](classQAccelPlot_1_1Axis.md#enum-side) _of the plot on which the axis is drawn: Left, Top, Right, or Bottom. Assigned automatically for xAxis, yAxis, x2Axis, and y2Axis; set explicitly for an axis placed in extraAxes._ |
 | property [**AxisTicker**](classQAccelPlot_1_1AxisTicker.md) \* | [**ticker**](classQAccelPlot_1_1Axis.md#property-ticker-12)  <br>_Read-only constant: tick appearance configuration object._  |
 | property qreal | [**viewportMax**](classQAccelPlot_1_1Axis.md#property-viewportmax-12)  <br>_Upper bound of the visible range. Default: 1._  |
@@ -118,6 +119,7 @@ flowchart TB
 | signal void | [**logScaleChanged**](classQAccelPlot_1_1Axis.md#signal-logscalechanged)  <br>_Emitted when the logScale property changes._  |
 | signal void | [**orientationChanged**](classQAccelPlot_1_1Axis.md#signal-orientationchanged)  <br>_Emitted when the orientation property changes._  |
 | signal void | [**rangeChanged**](classQAccelPlot_1_1Axis.md#signal-rangechanged)  <br>_Emitted when either viewportMin or viewportMax changes._  |
+| signal void | [**rangePaddingChanged**](classQAccelPlot_1_1Axis.md#signal-rangepaddingchanged)  <br>_Emitted when the rangePadding property changes._  |
 | signal void | [**sideChanged**](classQAccelPlot_1_1Axis.md#signal-sidechanged)  <br>_Emitted when the side property changes._  |
 | signal void | [**viewportMaxChanged**](classQAccelPlot_1_1Axis.md#signal-viewportmaxchanged)  <br>_Emitted when the viewportMax property changes._  |
 | signal void | [**viewportMinChanged**](classQAccelPlot_1_1Axis.md#signal-viewportminchanged)  <br>_Emitted when the viewportMin property changes._  |
@@ -158,7 +160,8 @@ flowchart TB
 |  Qt::Orientation | [**orientation**](#function-orientation-22) () const<br>_Returns the axis orientation._  |
 |  void | [**paint**](#function-paint) (QPainter \* painter) override<br>_Paints the axis widget (tick marks, labels, label text, background)._  |
 |  Q\_INVOKABLE qreal | [**pixelToCoord**](#function-pixeltocoord) (qreal pos, qreal length) const<br>_Maps a pixel_ _pos_ _along an axis of__length_ _pixels back to a data-space value._ |
-|  Q\_INVOKABLE void | [**rescaleToData**](#function-rescaletodata) () <br>_Fits the viewport range to the current_ `dataMin` _/_`dataMax` _range._ |
+|  qreal | [**rangePadding**](#function-rangepadding-22) () const<br>_Returns the space a viewport range that follows the data leaves beyond it, as a fraction of the span._  |
+|  Q\_INVOKABLE void | [**rescaleToData**](#function-rescaletodata) () <br>_Fits the viewport range to the current_ `dataMin` _/_`dataMax` _range, with_`rangePadding` _._ |
 |  void | [**setAspectAxis**](#function-setaspectaxis) ([**Axis**](classQAccelPlot_1_1Axis.md#function-axis) \* axis) <br>_Locks this axis to the perpendicular_ _axis_ _;_`nullptr` _releases the lock._ |
 |  void | [**setAspectRatio**](#function-setaspectratio) (qreal ratio) <br>_Sets the aspect ratio to_ _ratio_ _; zero, negative, and non-finite values are rejected with a warning._ |
 |  void | [**setAutoRescale**](#function-setautorescale) (bool on) <br>_Sets whether the viewport follows the data range to_ _on_ _. Enabling it rescales to the current data range, unless_`autoScroll` _is in effect._ |
@@ -174,6 +177,7 @@ flowchart TB
 |  void | [**setLayoutSize**](#function-setlayoutsize) (qreal size) <br>_Sets the layout thickness to_ _size_ _pixels. Negative values are clamped to zero._ |
 |  void | [**setLogScale**](#function-setlogscale) (bool on) <br>_Sets log-scale mode to_ _on_ _._ |
 |  void | [**setOrientation**](#function-setorientation) (Qt::Orientation o) <br>_Sets the axis orientation to_ _o_ _._ |
+|  void | [**setRangePadding**](#function-setrangepadding) (qreal padding) <br>_Sets the space a viewport range that follows the data leaves beyond it to_ _padding_ _, a fraction of the span; negative and non-finite values are rejected with a warning._ |
 |  void | [**setSide**](#function-setside) ([**Side**](classQAccelPlot_1_1Axis.md#enum-side) s) <br>_Sets the axis side to_ _s_ _._ |
 |  void | [**setViewportMax**](#function-setviewportmax) (qreal m) <br>_Sets the upper bound of the visible range to_ _m_ _._ |
 |  void | [**setViewportMin**](#function-setviewportmin) (qreal m) <br>_Sets the lower bound of the visible range to_ _m_ _._ |
@@ -568,7 +572,7 @@ bool QAccelPlot::Axis::logScale;
 
 
 
-A viewport bound at or below 0 is replaced by the smallest positive data value, with the room that `rescaleToData()` leaves, or by a thousandth of the other bound when there is no such value below it. When both bounds are at or below 0, the viewport range is fitted to the data, or set to 0.001 to 1 without positive data. The direction is kept, and so is the range when the scale is linear again. The bound is replaced once control returns to the event loop, or at once when `logScale` is turned on for an axis with data. 
+A viewport bound at or below 0 is replaced by the smallest positive data value, with the space that `rescaleToData()` leaves, or by a thousandth of the other bound when there is no such value below it. When both bounds are at or below 0, the viewport range is fitted to the data, or set to 0.001 to 1 without positive data. The direction is kept, and so is the range when the scale is linear again. The bound is replaced once control returns to the event loop, or at once when `logScale` is turned on for an axis with data. 
 
 
         
@@ -587,6 +591,31 @@ Qt::Orientation QAccelPlot::Axis::orientation;
 
 
 
+
+<hr>
+
+
+
+
+### property rangePadding {#property-rangepadding-12}
+
+_Space a viewport range that follows the data leaves beyond it, as a fraction of the span. Default: 0._ 
+```C++
+qreal QAccelPlot::Axis::rangePadding;
+```
+
+
+
+A fit leaves it beyond both ends of the data range: with 0.1, data from 20 to 30 shows 19 to 31; 0.05 keeps peaks and markers off the plot edge. On a log scale, the fraction is of the span in `log10` space. Applies to `rescaleToData()`, `autoRescale`, `PlotView::rescaleAllAxes()`, a double-click, and the bound `logScale` replaces. Flat data, which a fit shows with space around its value, is not padded.
+
+
+`autoScroll` leaves it after the newest value only, as a fraction of the visible span of data and added to it: with 0.1, an `autoScroll.span` of 20, and the newest value at 60, the axis shows 40 to 62.
+
+
+Padding past a bound of `limits` is dropped, so `limits.lowerBound: 0` keeps bars on the plot edge. A changed value applies at once while `autoRescale` or an unpaused `autoScroll` is in effect, otherwise at the next fit or when scrolling resumes. While they are in effect with padding, a changed bound also fits or scrolls to the data again. Negative and non-finite values are rejected. 
+
+
+        
 
 <hr>
 
@@ -927,6 +956,21 @@ void QAccelPlot::Axis::orientationChanged;
 _Emitted when either viewportMin or viewportMax changes._ 
 ```C++
 void QAccelPlot::Axis::rangeChanged;
+```
+
+
+
+
+<hr>
+
+
+
+
+### signal rangePaddingChanged {#signal-rangepaddingchanged}
+
+_Emitted when the rangePadding property changes._ 
+```C++
+void QAccelPlot::Axis::rangePaddingChanged;
 ```
 
 
@@ -1443,16 +1487,31 @@ Q_INVOKABLE qreal QAccelPlot::Axis::pixelToCoord (
 
 
 
+### function rangePadding {#function-rangepadding-22}
+
+_Returns the space a viewport range that follows the data leaves beyond it, as a fraction of the span._ 
+```C++
+qreal QAccelPlot::Axis::rangePadding () const
+```
+
+
+
+
+<hr>
+
+
+
+
 ### function rescaleToData {#function-rescaletodata}
 
-_Fits the viewport range to the current_ `dataMin` _/_`dataMax` _range._
+_Fits the viewport range to the current_ `dataMin` _/_`dataMax` _range, with_`rangePadding` _._
 ```C++
 Q_INVOKABLE void QAccelPlot::Axis::rescaleToData () 
 ```
 
 
 
-Leaves room beyond a bar or rectangle that ends at `dataMin` or `dataMax` and starts at the plot edge there, because the axis cannot place its other end (infinite, or at or below 0 on a log scale): a decade on a log scale, otherwise a tenth of the data range's span. The room stops at `limits`.
+Leaves room beyond a bar or rectangle that ends at `dataMin` or `dataMax` and starts at the plot edge there, because the axis cannot place its other end (infinite, or at or below 0 on a log scale): a decade on a log scale, otherwise a tenth of the data range's span. The larger of the room and the padding counts at each end, and both stop at `limits`.
 
 
 A reversed axis (`viewportMin` above `viewportMax`) stays reversed. Keeps the viewport while the axis has no data range (see `hasDataRange()`), and keeps it inside `limits`. With an aspect lock, the range of this axis or of the other locked axes may be widened to keep the ratio (see `aspectAxis`). Emits `rangeChanged()` at most once on each axis. 
@@ -1714,6 +1773,23 @@ _Sets the axis orientation to_ _o_ _._
 ```C++
 void QAccelPlot::Axis::setOrientation (
     Qt::Orientation o
+) 
+```
+
+
+
+
+<hr>
+
+
+
+
+### function setRangePadding {#function-setrangepadding}
+
+_Sets the space a viewport range that follows the data leaves beyond it to_ _padding_ _, a fraction of the span; negative and non-finite values are rejected with a warning._
+```C++
+void QAccelPlot::Axis::setRangePadding (
+    qreal padding
 ) 
 ```
 

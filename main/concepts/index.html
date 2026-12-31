@@ -1772,7 +1772,10 @@ one side:</p>
 <p>Panning and zooming change the viewport. <a href="../api/classQAccelPlot_1_1Axis/#function-rescaletodata"><code>rescaleToData()</code></a>
 sets the viewport to fit the data range, and <a href="../api/classQAccelPlot_1_1Axis/#property-autorescale-12"><code>autoRescale</code></a>
 does so on every data update. A fit leaves room beyond the smallest bar or
-rectangle that starts at the plot edge, so it stays visible. A series reports
+rectangle that starts at the plot edge, so it stays visible.
+<a href="../api/classQAccelPlot_1_1Axis/#property-rangepadding-12"><code>rangePadding</code></a> adds space at both ends, as a fraction of the
+data range's span; see
+<a href="../cookbook/realtime/#follow-the-data-range">Follow the data range</a>. A series reports
 its data range to the axes in its <a href="../api/classQAccelPlot_1_1PlotSeries/#property-xaxis-12"><code>xAxis</code></a> and
 <a href="../api/classQAccelPlot_1_1PlotSeries/#property-yaxis-12"><code>yAxis</code></a> properties.
 The data range is

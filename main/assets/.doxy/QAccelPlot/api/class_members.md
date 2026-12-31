@@ -8,6 +8,7 @@
 * **Axis** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **addDataRangeSource** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **allows** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
+* **applyChangedBound** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **aspectAxis** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **aspectAxis\_** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **aspectRatio** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
@@ -402,6 +403,7 @@
 ## d
 
 * **DataRangeOrigin** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
+* **dataFit** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **dataFitRequest** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **dataMax** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **dataMax\_** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
@@ -411,6 +413,7 @@
 * **dataRangeSources\_** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **dataRangeStale\_** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **defaultLabelRotation** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
+* **distanceToUpperLimit** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **doubleClickEvent\_** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **doubleClickRequest** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **delegate** ([**QAccelPlot::AxisLabel**](classQAccelPlot_1_1AxisLabel.md))
@@ -1332,6 +1335,8 @@
 
 ## r
 
+* **rangePadding** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
+* **rangePadding\_** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **removeDataRangeSource** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **requestBound** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **requestVisibleRange** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
@@ -1539,6 +1544,7 @@
 * **scrollRequest** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **scrollSpan\_** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **scrollToNewest** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
+* **scrolledDataSpan** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **setAspectAxis** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **setAspectRatio** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **setAutoRescale** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
@@ -1557,6 +1563,7 @@
 * **setLimitedViewportRange** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **setLogScale** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md), [**QAccelPlot::Colormap**](classQAccelPlot_1_1Colormap.md))
 * **setOrientation** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md), [**QAccelPlot::BarSeries**](classQAccelPlot_1_1BarSeries.md), [**QAccelPlot::ColorBar**](classQAccelPlot_1_1ColorBar.md), [**QAccelPlot::ErrorBarSeries**](classQAccelPlot_1_1ErrorBarSeries.md))
+* **setRangePadding** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **setSide** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **setViewportMax** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **setViewportMin** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))

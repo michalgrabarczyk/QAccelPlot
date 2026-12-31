@@ -1486,10 +1486,10 @@
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" line="52" column="18" declfile="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" declline="52" declcolumn="18"/>
       </memberdef>
-      <memberdef kind="function" id="AspectLock_8hpp_1a099a8ee6ba87eaf229cb9356a45d7bb5" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="AspectLock_8hpp_1aad0ff723b435e4ade6a6f06bf162396d" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="structQAccelPlot_1_1Internal_1_1ViewportRequest" kindref="compound">ViewportRequest</ref></type>
         <definition>ViewportRequest QAccelPlot::Internal::movedRequest</definition>
-        <argsstring>(const ViewportRequest &amp;request, const Range &amp;before, const Range &amp;after)</argsstring>
+        <argsstring>(const ViewportRequest &amp;request, const Range &amp;before, const Range &amp;after, qreal unwidenedPivot)</argsstring>
         <name>movedRequest</name>
         <qualifiedname>QAccelPlot::Internal::movedRequest</qualifiedname>
         <param>
@@ -1504,11 +1504,15 @@
           <type>const <ref refid="structQAccelPlot_1_1Range" kindref="compound">Range</ref> &amp;</type>
           <declname>after</declname>
         </param>
+        <param>
+          <type>qreal</type>
+          <declname>unwidenedPivot</declname>
+        </param>
         <briefdescription>
 <para>Returns <emphasis>request</emphasis> moved and scaled as its axis&apos; viewport range changes from <emphasis>before</emphasis> to <emphasis>after</emphasis>. </para>
         </briefdescription>
         <detaileddescription>
-<para>Its pivot is chosen so that widening the result to the span of <emphasis>after</emphasis> gives <emphasis>after</emphasis>. A part of <emphasis>request</emphasis> that <emphasis>before</emphasis> does not show, because the limits didn&apos;t allow it, is dropped. Returns <emphasis>request</emphasis> when <emphasis>after</emphasis> differs from <emphasis>before</emphasis> by no more than rounding. </para>
+<para>Its pivot is chosen so that widening the result to the span of <emphasis>after</emphasis> gives <emphasis>after</emphasis>, or is <emphasis>unwidenedPivot</emphasis> when <emphasis>before</emphasis> was not widened. A part of <emphasis>request</emphasis> that <emphasis>before</emphasis> does not show, because the limits didn&apos;t allow it, is dropped. Returns <emphasis>request</emphasis> when <emphasis>after</emphasis> differs from <emphasis>before</emphasis> by no more than rounding. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
@@ -1538,10 +1542,10 @@
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" line="98" column="8" declfile="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" declline="98" declcolumn="8"/>
       </memberdef>
-      <memberdef kind="function" id="DataFitRange_8hpp_1a6ef3e6418b6f1bdb3d169d7667ea8803" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="DataFitRange_8hpp_1a766fa72ffed40d3ad2733423e45c9d23" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="structQAccelPlot_1_1Range" kindref="compound">Range</ref></type>
         <definition>Range QAccelPlot::Internal::dataFitRange</definition>
-        <argsstring>(const Range &amp;dataRange, bool logScale, const FitRoom &amp;room={})</argsstring>
+        <argsstring>(const Range &amp;dataRange, bool logScale, const FitRoom &amp;room={}, double padding=0.0)</argsstring>
         <name>dataFitRange</name>
         <qualifiedname>QAccelPlot::Internal::dataFitRange</qualifiedname>
         <param>
@@ -1557,15 +1561,20 @@
           <declname>room</declname>
           <defval>{}</defval>
         </param>
+        <param>
+          <type>double</type>
+          <declname>padding</declname>
+          <defval>0.0</defval>
+        </param>
         <briefdescription>
-<para>Returns the viewport range that fits <emphasis>dataRange</emphasis> on an axis with <emphasis>logScale</emphasis>, with <emphasis>room</emphasis>. </para>
+<para>Returns the viewport range that fits <emphasis>dataRange</emphasis> on an axis with <emphasis>logScale</emphasis>, with <emphasis>room</emphasis> and <emphasis>padding</emphasis>. </para>
         </briefdescription>
         <detaileddescription>
-<para>A log scale raises a bound that is not positive. Flat data, where <computeroutput>min</computeroutput> equals <computeroutput>max</computeroutput>, gets a small range around its value instead of a zero span. Room is a tenth of the data range&apos;s span, or a decade on a log scale; the range around flat data already has it. </para>
+<para>A log scale raises a bound that is not positive. Flat data, where <computeroutput>min</computeroutput> equals <computeroutput>max</computeroutput>, gets a small range around its value instead of a zero span. Room is a tenth of the data range&apos;s span, or a decade on a log scale. <emphasis>padding</emphasis> is the space beyond both ends as a fraction of the span, in <computeroutput>log10</computeroutput> space on a log scale; at an end with room, the larger one counts. The range around flat data already has space, so it gets neither. The range is finite for any finite <emphasis>padding</emphasis> from 0 up. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/internal/DataFitRange.hpp" line="22" column="8" declfile="QAccelPlot/src/QAccelPlot/internal/DataFitRange.hpp" declline="22" declcolumn="8"/>
+        <location file="QAccelPlot/src/QAccelPlot/internal/DataFitRange.hpp" line="24" column="8" declfile="QAccelPlot/src/QAccelPlot/internal/DataFitRange.hpp" declline="24" declcolumn="8"/>
       </memberdef>
       <memberdef kind="function" id="EffectiveLimits_8hpp_1a818113e6061fc4813d7442ffc4cbfc59" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>

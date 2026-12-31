@@ -65,7 +65,7 @@ flowchart TB
 | Type | Name |
 | ---: | :--- |
 | property bool | [**paused**](classQAccelPlot_1_1AxisAutoScroll.md#property-paused-12)  <br>_Whether the viewport stays where it is instead of following the newest data. Default:_ `false` _._ |
-| property QML\_ANONYMOUSqreal | [**span**](classQAccelPlot_1_1AxisAutoScroll.md#property-span-12)  <br>_Visible span in data units; setting it turns scrolling on. Default: unset._  |
+| property QML\_ANONYMOUSqreal | [**span**](classQAccelPlot_1_1AxisAutoScroll.md#property-span-12)  <br>_Visible span of data in data units; setting it turns scrolling on. Default: unset._  |
 
 
 
@@ -124,10 +124,13 @@ flowchart TB
 While `span` is set and `paused` is `false`, the viewport range ends at the newest value, the largest of the axis' data range, and moves there on every data update, whatever the series and however its data was set. It does so before the data covers a full span too. A viewport range set from code, also by `Axis::rescaleToData()`, is replaced on the next data update. A reversed viewport range stays reversed. Without data, the viewport is kept.
 
 
-Panning and a rectangle zoom, also through `PlotView::zoomToRect()`, set `paused`. The mouse wheel changes the visible span and keeps scrolling. A double-click clears `paused` and restores `span` instead of fitting the data. While the user drags a zoom rectangle, the viewport waits.
+`Axis::rangePadding` leaves a gap after the newest value, a fraction of the visible span of data and added to it.
 
 
-Wins over `Axis::autoRescale`, also while paused, and logs a warning when both are set. Has no effect on an axis with a log scale, which logs a warning too. The `Axis::limits` still apply, so the viewport range may end before or after the newest value.
+Panning and a rectangle zoom, also through `PlotView::zoomToRect()`, set `paused`. The mouse wheel changes the visible span of data, and the gap with it, and keeps scrolling. A double-click clears `paused` and restores `span` instead of fitting the data. While the user drags a zoom rectangle, the viewport waits.
+
+
+Wins over `Axis::autoRescale`, also while paused, and logs a warning when both are set. Has no effect on an axis with a log scale, which logs a warning too. The `Axis::limits` still apply, so the viewport range may end before or after the newest value. A gap past a bound is dropped without moving the older end.
 
 
 
@@ -164,7 +167,7 @@ Clearing it moves the viewport to the newest value at once, with the visible spa
 
 ### property span {#property-span-12}
 
-_Visible span in data units; setting it turns scrolling on. Default: unset._ 
+_Visible span of data in data units; setting it turns scrolling on. Default: unset._ 
 ```C++
 QML_ANONYMOUSqreal QAccelPlot::AxisAutoScroll::span;
 ```

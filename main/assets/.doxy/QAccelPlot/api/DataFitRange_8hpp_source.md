@@ -23,7 +23,7 @@ struct FitRoom {
     bool above{false}; 
 };
 
-[[nodiscard]] Range dataFitRange(const Range& dataRange, bool logScale, const FitRoom& room = {});
+[[nodiscard]] Range dataFitRange(const Range& dataRange, bool logScale, const FitRoom& room = {}, double padding = 0.0);
 
 } // namespace QAccelPlot::Internal
 ```

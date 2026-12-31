@@ -53,6 +53,7 @@
     <member refid="classQAccelPlot_1_1Axis_1a1f8a7a973efc3e0f2c248e6630dcb4b2" kind="property"><name>logScale</name></member>
     <member refid="classQAccelPlot_1_1Axis_1ac4b649e375037e2df64828c5f33ad4ae" kind="property"><name>zoomScaleFactor</name></member>
     <member refid="classQAccelPlot_1_1Axis_1ad7702f08894d50dc7da91d6669977321" kind="property"><name>autoRescale</name></member>
+    <member refid="classQAccelPlot_1_1Axis_1a841d40a3ca5f4eafd66d13d1056230ef" kind="property"><name>rangePadding</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a9870212f491e608639d2afa6e2ea8ee0" kind="property"><name>aspectAxis</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a8f80efdb282f31dcb438d2bc360501a1" kind="property"><name>aspectRatio</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a48b582f140367000a7e12b8f91d8ae50" kind="property"><name>interactions</name></member>
@@ -85,6 +86,7 @@
     <member refid="classQAccelPlot_1_1Axis_1a0ef1ac26f84ff9d0e2ac2d25410ffa2a" kind="variable"><name>logScale_</name></member>
     <member refid="classQAccelPlot_1_1Axis_1aa0b8950516ae8fc1adcf51b01014e58d" kind="variable"><name>zoomScaleFactor_</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a79831af4bb3994c20da40d3c1cf81e6a" kind="variable"><name>autoRescale_</name></member>
+    <member refid="classQAccelPlot_1_1Axis_1adedb43c69d9cfd4c42476fe4d0047c04" kind="variable"><name>rangePadding_</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a2a4ea697b8e990fafdc49d64e4aa7ec1" kind="variable"><name>aspectAxis_</name></member>
     <member refid="classQAccelPlot_1_1Axis_1aa06f90f889e181e8932d550305a1ccfd" kind="variable"><name>aspectRatio_</name></member>
     <member refid="classQAccelPlot_1_1Axis_1af42151dffffe168a31e084cccf96e099" kind="variable"><name>interactions_</name></member>
@@ -139,6 +141,8 @@
     <member refid="classQAccelPlot_1_1Axis_1a7f1db08361f435c278167ede2a7e6356" kind="function"><name>setZoomScaleFactor</name></member>
     <member refid="classQAccelPlot_1_1Axis_1adbb5d4c35d24c26bce8a7b32d372e327" kind="function"><name>autoRescale</name></member>
     <member refid="classQAccelPlot_1_1Axis_1ae901b2a7615399c057fcb9b1790ae55f" kind="function"><name>setAutoRescale</name></member>
+    <member refid="classQAccelPlot_1_1Axis_1af4921abe55de9918df1c0769a656ff59" kind="function"><name>rangePadding</name></member>
+    <member refid="classQAccelPlot_1_1Axis_1a5c9465f4cd5a2ab8079b04e49b9b9f9f" kind="function"><name>setRangePadding</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a220f376f251c8be0e88fa43fa0049ccd" kind="function"><name>aspectAxis</name></member>
     <member refid="classQAccelPlot_1_1Axis_1ab42596c7e6f684a42ce530f5b0a6913f" kind="function"><name>setAspectAxis</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a1b5e37fcacfe9ae9bdbf1ff94c29ae49" kind="function"><name>aspectRatio</name></member>
@@ -174,6 +178,7 @@
     <member refid="classQAccelPlot_1_1Axis_1a8067516775c316543db13099af942265" kind="signal"><name>logScaleChanged</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a490f2dbfdea8b031eab016501e9ca4b2" kind="signal"><name>zoomScaleFactorChanged</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a029dbdda23dd9ef85b476e67aaf99743" kind="signal"><name>autoRescaleChanged</name></member>
+    <member refid="classQAccelPlot_1_1Axis_1ab1b6e414d269d55df823ccc179cfb87a" kind="signal"><name>rangePaddingChanged</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a14ec1d0e9814f661850cd16f4fc5511a" kind="signal"><name>aspectAxisChanged</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a4423dd27fe91c47b0bdab7dedcfa8f0e" kind="signal"><name>aspectRatioChanged</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a4fc18f37e913436c2091fa6708235a0c" kind="signal"><name>interactionsChanged</name></member>
@@ -199,7 +204,9 @@
     <member refid="classQAccelPlot_1_1Axis_1ad9b7782bce69aaa150bed26fda298267" kind="function"><name>isScrolling</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a6c3fc2ac6438ef6406793a145da202f0" kind="function"><name>scrollRequest</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a2bf033008f79792d69546c0e1c1529a1" kind="function"><name>scrollToNewest</name></member>
-    <member refid="classQAccelPlot_1_1Axis_1a6821ad52a8315bbac4391a1f2024c7ad" kind="function"><name>newestPivot</name></member>
+    <member refid="classQAccelPlot_1_1Axis_1adeaa9399752e5e2969dfc0cfc5eb9759" kind="function"><name>distanceToUpperLimit</name></member>
+    <member refid="classQAccelPlot_1_1Axis_1ab9d55b63b4a51b111ec571b894983a11" kind="function"><name>scrolledDataSpan</name></member>
+    <member refid="classQAccelPlot_1_1Axis_1a6a3bef924df1edff09e1e4edc2f91f8d" kind="function"><name>newestPivot</name></member>
     <member refid="classQAccelPlot_1_1Axis_1ab2fc80cd15d081af91362f37e63b232d" kind="function"><name>needsPositiveViewport</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a9121ad77c512a2177152756d0d171585" kind="function"><name>positiveViewportRange</name></member>
     <member refid="classQAccelPlot_1_1Axis_1aaf62f9f120c1c4d344f5a8940326d7b0" kind="function"><name>currentViewportRequest</name></member>
@@ -210,6 +217,7 @@
     <member refid="classQAccelPlot_1_1Axis_1aa12126f5bc2a35165679a1f3013882d9" kind="function"><name>changeViewportRange</name></member>
     <member refid="classQAccelPlot_1_1Axis_1ac799a47c53ba00d6780b7c205c0c04cc" kind="function"><name>zoomRequest</name></member>
     <member refid="classQAccelPlot_1_1Axis_1aa98d8153887d3627a0a214db95ab93f3" kind="function"><name>doubleClickRequest</name></member>
+    <member refid="classQAccelPlot_1_1Axis_1aad0eebc0db9259cbcb714a807c586eac" kind="function"><name>dataFit</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a7da1553d7683a23d90aff18401d013fc" kind="function"><name>dataFitRequest</name></member>
     <member refid="classQAccelPlot_1_1Axis_1ad450ad46d738a63f4c05b7ea4184079a" kind="function"><name>keepZoomedSpan</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a2973fdf61ab13bb1c339b31f64e40440" kind="function"><name>pauseAutoScroll</name></member>
@@ -224,6 +232,7 @@
     <member refid="classQAccelPlot_1_1Axis_1a10f96f9133c8b465d769ed09e0c5fe30" kind="function"><name>setHovered</name></member>
     <member refid="classQAccelPlot_1_1Axis_1a92497416d896989d0df228b5dd6bd170" kind="function"><name>attachedPlot</name></member>
     <member refid="classQAccelPlot_1_1Axis_1adb37d8dbc5e045fac6728d6c71897796" kind="function"><name>setLimitedViewportRange</name></member>
+    <member refid="classQAccelPlot_1_1Axis_1abf57b59d861cf9edf6ce36fe49aff320" kind="function"><name>applyChangedBound</name></member>
     <member refid="classQAccelPlot_1_1Axis_1af2efc50e02dc34877c52a51ecfc799fd" kind="function"><name>scheduleLimitsCheck</name></member>
   </compound>
   <compound refid="classQAccelPlot_1_1AxisAutoScroll" kind="class"><name>QAccelPlot::AxisAutoScroll</name>
@@ -5162,9 +5171,9 @@
     <member refid="AspectLock_8hpp_1a4e89048cb6a20197e8c406a72c7dfd94" kind="function"><name>aspectLinkWarning</name></member>
     <member refid="AspectLock_8hpp_1aa0279c72872049acbf156f9d096aaded" kind="function"><name>aspectLockGroups</name></member>
     <member refid="AspectLock_8hpp_1a951fd0b2a314588e3f4da01836f38234" kind="function"><name>aspectLockGroupOf</name></member>
-    <member refid="AspectLock_8hpp_1a099a8ee6ba87eaf229cb9356a45d7bb5" kind="function"><name>movedRequest</name></member>
+    <member refid="AspectLock_8hpp_1aad0ff723b435e4ade6a6f06bf162396d" kind="function"><name>movedRequest</name></member>
     <member refid="AspectLock_8hpp_1ac9911e98f8d1ccb214c31be429a146fb" kind="function"><name>containLockedRanges</name></member>
-    <member refid="DataFitRange_8hpp_1a6ef3e6418b6f1bdb3d169d7667ea8803" kind="function"><name>dataFitRange</name></member>
+    <member refid="DataFitRange_8hpp_1a766fa72ffed40d3ad2733423e45c9d23" kind="function"><name>dataFitRange</name></member>
     <member refid="EffectiveLimits_8hpp_1a818113e6061fc4813d7442ffc4cbfc59" kind="function"><name>areInvertedBounds</name></member>
     <member refid="EffectiveLimits_8hpp_1a0a8e7a891067c5f2fddfe856f7b0c037" kind="function"><name>dataLengthOf</name></member>
     <member refid="EffectiveLimits_8hpp_1ae03ea009709f02aa3f3228b9fec6e924" kind="function"><name>withoutRoundingCreep</name></member>

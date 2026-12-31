@@ -1751,32 +1751,49 @@ example does. See <a href="../../performance/#append-to-a-curve">Append to a cur
 the cost.</p>
 <h2 id="scroll-and-pause">Scroll and pause<a class="headerlink" href="#scroll-and-pause" title="Permanent link">&para;</a></h2>
 <p>The viewport ends at the newest value of any series on the axis, also before a full
-<a href="../../api/classQAccelPlot_1_1AxisAutoScroll/"><code>autoScroll.span</code></a> of data exists.</p>
+<a href="../../api/classQAccelPlot_1_1AxisAutoScroll/"><code>autoScroll.span</code></a> of data exists. To leave a gap after it, so
+that the newest marker is fully visible, set <a href="../../api/classQAccelPlot_1_1Axis/#property-rangepadding-12"><code>rangePadding</code></a>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">xAxis:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Axis</span> <span class="p">{</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">autoScroll.span:</span> <span class="mi">20</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="k">rangePadding:</span> <span class="mf">0.05</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="p">}</span>
+</code></pre></div>
+<p>The gap is a fraction of the visible span of data and is added to it: with the
+newest data point at 60, this axis shows 40 to 61.</p>
 <ul>
 <li>Panning and <a href="../rectangle-zoom/">rectangle zoom</a> set <code>autoScroll.paused</code>. Data
   still arrives, but a curve with a <code>capacity</code> keeps dropping its oldest data points.</li>
-<li>The mouse wheel changes the visible span and keeps scrolling.</li>
+<li>The mouse wheel changes the visible span, and the gap with it, and keeps scrolling.</li>
 <li>A double-click resumes with the configured span.</li>
+<li>A gap past <code>limits.upperBound</code> is dropped.</li>
 <li>An axis with a log scale doesn't scroll.</li>
 </ul>
 <p>Set <code>autoScroll.paused</code> from your own controls:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nx">Button</span> <span class="p">{</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">text:</span> <span class="nx">plot</span><span class="p">.</span><span class="nx">xAxis</span><span class="p">.</span><span class="nx">autoScroll</span><span class="p">.</span><span class="nx">paused</span> <span class="o">?</span> <span class="s2">"Resume"</span> <span class="o">:</span> <span class="s2">"Pause"</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="k">onClicked:</span> <span class="nx">plot</span><span class="p">.</span><span class="nx">xAxis</span><span class="p">.</span><span class="nx">autoScroll</span><span class="p">.</span><span class="nx">paused</span> <span class="o">=</span> <span class="o">!</span><span class="nx">plot</span><span class="p">.</span><span class="nx">xAxis</span><span class="p">.</span><span class="nx">autoScroll</span><span class="p">.</span><span class="nx">paused</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nx">Button</span> <span class="p">{</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="k">text:</span> <span class="nx">plot</span><span class="p">.</span><span class="nx">xAxis</span><span class="p">.</span><span class="nx">autoScroll</span><span class="p">.</span><span class="nx">paused</span> <span class="o">?</span> <span class="s2">"Resume"</span> <span class="o">:</span> <span class="s2">"Pause"</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="k">onClicked:</span> <span class="nx">plot</span><span class="p">.</span><span class="nx">xAxis</span><span class="p">.</span><span class="nx">autoScroll</span><span class="p">.</span><span class="nx">paused</span> <span class="o">=</span> <span class="o">!</span><span class="nx">plot</span><span class="p">.</span><span class="nx">xAxis</span><span class="p">.</span><span class="nx">autoScroll</span><span class="p">.</span><span class="nx">paused</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="p">}</span>
 </code></pre></div>
 <h2 id="follow-the-data-range">Follow the data range<a class="headerlink" href="#follow-the-data-range" title="Permanent link">&para;</a></h2>
 <p>To fit the Y axis to the data instead of fixing its viewport, set
 <a href="../../api/classQAccelPlot_1_1Axis/#property-autorescale-12"><code>autoRescale</code></a>. The viewport is refitted on every data update,
 including each append:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">yAxis:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Axis</span> <span class="p">{</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="k">autoRescale:</span> <span class="kc">true</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">yAxis:</span> <span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Axis</span> <span class="p">{</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="k">autoRescale:</span> <span class="kc">true</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="k">rangePadding:</span> <span class="mf">0.05</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="p">}</span>
 </code></pre></div>
 <ul>
-<li>The fit ends exactly at the data, except for the room that
-  <a href="../../api/classQAccelPlot_1_1Axis/#function-rescaletodata"><code>rescaleToData()</code></a> leaves for <a href="../bar-charts/#draw-bars">bars</a>
-  and rectangles that start at the plot edge.</li>
+<li><a href="../../api/classQAccelPlot_1_1Axis/#property-rangepadding-12"><code>rangePadding</code></a> leaves space beyond both ends of the data, as a
+  fraction of the data range's span; on a log axis, of its span in decades. <code>0.05</code>
+  keeps peaks and markers off the plot edge. With the default, <code>0</code>, the fit ends
+  exactly at the data.</li>
+<li><a href="../../api/classQAccelPlot_1_1Axis/#function-rescaletodata"><code>rescaleToData()</code></a>, <code>rescaleAllAxes()</code>, and a double-click
+  leave the same space.</li>
+<li>Padding stops at the axis' <a href="../axis-limits/">limits</a>. For bars, set
+  <code>limits.lowerBound: 0</code> to keep them on the plot edge.</li>
+<li>A fit also leaves room for <a href="../bar-charts/#draw-bars">bars</a> and rectangles that
+  start at the plot edge. The larger of that room and the padding counts.</li>
 <li>A reversed axis stays reversed. Declare one with <code>viewportMin</code> above
   <code>viewportMax</code>, such as <code>viewportMin: 10; viewportMax: 1</code>.</li>
 <li>A panned or zoomed viewport is replaced on the next update. Set
@@ -1795,16 +1812,16 @@ including each append:</p>
 <h2 id="replace-the-whole-window">Replace the whole window<a class="headerlink" href="#replace-the-whole-window" title="Permanent link">&para;</a></h2>
 <p>A source that delivers a complete window each time, such as a sweep or a
 spectrum, replaces the data with <a href="../../api/classQAccelPlot_1_1LineCurve/#function-setdataf-26"><code>setDataF()</code></a>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">curve</span><span class="o">-&gt;</span><span class="n">setDataF</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">points</span><span class="p">),</span><span class="w"> </span><span class="n">pointCount</span><span class="p">);</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">curve</span><span class="o">-&gt;</span><span class="n">setDataF</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">points</span><span class="p">),</span><span class="w"> </span><span class="n">pointCount</span><span class="p">);</span>
 </code></pre></div>
 <p>If building the buffer is expensive, move it to a worker thread; see
 <a href="../background-data/">Background data production</a>.</p>
 <h2 id="show-dropouts-as-gaps">Show dropouts as gaps<a class="headerlink" href="#show-dropouts-as-gaps" title="Permanent link">&para;</a></h2>
 <p>Write <code>NaN</code> for lost or invalid data points instead of repeating or dropping them.
 The curve breaks there, and the gap is excluded from auto-ranging and hover:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">packet</span><span class="p">.</span><span class="n">valid</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">packet</span><span class="p">.</span><span class="n">value</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">numeric_limits</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;::</span><span class="n">quiet_NaN</span><span class="p">();</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">points</span><span class="p">.</span><span class="n">push_back</span><span class="p">(</span><span class="n">timestamp</span><span class="p">);</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">points</span><span class="p">.</span><span class="n">push_back</span><span class="p">(</span><span class="n">value</span><span class="p">);</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">packet</span><span class="p">.</span><span class="n">valid</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">packet</span><span class="p">.</span><span class="n">value</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">numeric_limits</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;::</span><span class="n">quiet_NaN</span><span class="p">();</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">points</span><span class="p">.</span><span class="n">push_back</span><span class="p">(</span><span class="n">timestamp</span><span class="p">);</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">points</span><span class="p">.</span><span class="n">push_back</span><span class="p">(</span><span class="n">value</span><span class="p">);</span>
 </code></pre></div>
 <p>To draw across dropouts instead, set
 <code>gaps.nanMode: QAccelPlot.NanGapMode.Connect</code>. See

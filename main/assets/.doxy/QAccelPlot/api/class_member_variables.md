@@ -621,6 +621,7 @@
 
 ## r
 
+* **rangePadding\_** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **requestedPivot\_** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **requestedRange\_** ([**QAccelPlot::Axis**](classQAccelPlot_1_1Axis.md))
 * **rotation\_** ([**QAccelPlot::AxisLabel**](classQAccelPlot_1_1AxisLabel.md))
