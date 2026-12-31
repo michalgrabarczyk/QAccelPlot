@@ -125,7 +125,8 @@ class Axis : public QQuickPaintedItem {
     ///
     /// Padding past a bound of \c limits is dropped, so <tt>limits.lowerBound: 0</tt> keeps bars on the plot edge. A
     /// changed value applies at once while \c autoRescale or an unpaused \c autoScroll is in effect, otherwise at the
-    /// next fit or when scrolling resumes. Negative and non-finite values are rejected.
+    /// next fit or when scrolling resumes. While they are in effect with padding, a changed bound also fits or scrolls
+    /// to the data again. Negative and non-finite values are rejected.
     Q_PROPERTY(qreal rangePadding READ rangePadding WRITE setRangePadding NOTIFY rangePaddingChanged)
     /// \brief Perpendicular axis of the same plot that this axis is locked to with \c aspectRatio. Default: \c null, no lock.
     ///
@@ -459,13 +460,11 @@ private:
     // Moves the viewport range to the newest value while scrolling.
     void scrollToNewest();
     // Returns the space between the newest value and the upper limit: infinite without one, 0 past it.
-    qreal roomAfterNewest() const;
+    qreal distanceToUpperLimit() const;
     // Returns the span of data that range, a viewport range while scrolling, shows without the gap after the newest value.
     qreal scrolledDataSpan(const Range& range) const;
     // Returns the position of the newest value along range, a viewport range while scrolling.
     qreal newestPivot(const Range& range) const;
-    // Returns range, a viewport range while scrolling, without the part of the gap that is past the limits.
-    Range withoutGapPastLimits(const Range& range) const;
     // Returns whether a viewport bound at or below 0 leaves the log scale without a mapping.
     bool needsPositiveViewport() const;
     // Returns the viewport range with bounds at or below 0 replaced, as described for logScale.
@@ -512,6 +511,8 @@ private:
     PlotView* attachedPlot() const;
     // Sets the viewport range to request, for this axis, kept inside the limits, through the parent plot when there is one.
     void setLimitedViewportRange(const Internal::ViewportRequest& request, Internal::ViewportChange change);
+    // Applies a changed bound of the limits: with rangePadding, an axis that follows its data does so again.
+    void applyChangedBound();
     // Keeps the viewport range inside the limits once control returns to the event loop.
     void scheduleLimitsCheck();
 

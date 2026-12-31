@@ -48,6 +48,9 @@ private slots:
     void rangePadding_stopsAtTheLimits_data();
     void rangePadding_stopsAtTheLimits();
     void rangePadding_changeRefitsOnlyWithAutoRescale();
+    void rangePadding_changedLimitsRefit_data();
+    void rangePadding_changedLimitsRefit();
+    void rangePadding_changedLimitsKeepAViewThatDoesNotFollow();
 };
 
 void AxisRescaleTest::extremeFlatDataKeepsFiniteRange_data()
@@ -522,6 +525,64 @@ void AxisRescaleTest::rangePadding_changeRefitsOnlyWithAutoRescale()
     axis.setDataRange(20.0, 40.0);
     QCOMPARE(axis.viewportMin(), 16.0);
     QCOMPARE(axis.viewportMax(), 44.0);
+}
+
+void AxisRescaleTest::rangePadding_changedLimitsRefit_data()
+{
+    QTest::addColumn<double>("padding");
+    QTest::addColumn<double>("lowerBound");
+    QTest::addColumn<double>("upperBound");
+    QTest::addColumn<double>("expectedMin");
+    QTest::addColumn<double>("expectedMax");
+    const auto unset = std::numeric_limits<double>::quiet_NaN();
+    QTest::newRow("lower bound at the data") << 0.1 << 20.0 << unset << 20.0 << 31.0;
+    QTest::newRow("upper bound at the data") << 0.1 << unset << 30.0 << 19.0 << 30.0;
+    QTest::newRow("both bounds") << 0.1 << 19.5 << 30.5 << 19.5 << 30.5;
+    QTest::newRow("both bounds above the first ones") << 0.1 << 200.0 << 250.0 << 200.0 << 211.0;
+    QTest::newRow("no padding, shifted") << 0.0 << 25.0 << unset << 25.0 << 35.0;
+}
+
+void AxisRescaleTest::rangePadding_changedLimitsRefit()
+{
+    QFETCH(const double, padding);
+    QFETCH(const double, lowerBound);
+    QFETCH(const double, upperBound);
+    QFETCH(const double, expectedMin);
+    QFETCH(const double, expectedMax);
+    for (const auto lowerFirst : {true, false}) {
+        auto axis = Axis{};
+        axis.setAutoRescale(true);
+        axis.setRangePadding(padding);
+        axis.limits()->setLowerBound(0.0);
+        axis.limits()->setUpperBound(100.0);
+        axis.setDataRange(20.0, 30.0);
+        QCoreApplication::processEvents();
+
+        if (lowerFirst) {
+            axis.limits()->setLowerBound(lowerBound);
+            axis.limits()->setUpperBound(upperBound);
+        } else {
+            axis.limits()->setUpperBound(upperBound);
+            axis.limits()->setLowerBound(lowerBound);
+        }
+        QCoreApplication::processEvents();
+        QCOMPARE(axis.viewportMin(), expectedMin);
+        QCOMPARE(axis.viewportMax(), expectedMax);
+    }
+}
+
+void AxisRescaleTest::rangePadding_changedLimitsKeepAViewThatDoesNotFollow()
+{
+    auto axis = Axis{};
+    axis.setRangePadding(0.1);
+    axis.setDataRange(20.0, 30.0);
+    axis.setViewportRange(19.0, 31.0);
+
+    axis.limits()->setLowerBound(20.0);
+    QCoreApplication::processEvents();
+
+    QCOMPARE(axis.viewportMin(), 20.0);
+    QCOMPARE(axis.viewportMax(), 32.0);
 }
 
 } // namespace QAccelPlot

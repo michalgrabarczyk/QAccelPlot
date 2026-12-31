@@ -200,6 +200,8 @@ private slots:
     void wheelScalesTheSpanAndTheGap();
     void wideningKeepsTheNewestValueWithAGapInPlace();
     void limitsDropTheGapWithoutMovingTheOlderEnd();
+    void limitsShiftARangeSetFromCodeWithAnyPadding_data();
+    void limitsShiftARangeSetFromCodeWithAnyPadding();
     void zoomingWorksWhereALimitDropsTheGap_data();
     void zoomingWorksWhereALimitDropsTheGap();
     void rejectsUnusableSpan();
@@ -583,6 +585,28 @@ void AxisAutoScrollTest::limitsDropTheGapWithoutMovingTheOlderEnd()
     rig.xAxis->setViewportRange(1.0, 0.0);
     rig.showData(0.0, 60.0);
     COMPARE_VIEWPORT(rig.xAxis, 61.0, 40.0);
+}
+
+void AxisAutoScrollTest::limitsShiftARangeSetFromCodeWithAnyPadding_data()
+{
+    QTest::addColumn<double>("padding");
+    QTest::newRow("no padding") << 0.0;
+    QTest::newRow("padding") << 0.1;
+}
+
+void AxisAutoScrollTest::limitsShiftARangeSetFromCodeWithAnyPadding()
+{
+    QFETCH(const double, padding);
+    const auto rig = Rig{};
+    rig.xAxis->setRangePadding(padding);
+    rig.xAxis->autoScroll()->setSpan(20.0);
+    rig.xAxis->limits()->setUpperBound(61.0);
+    rig.showData(0.0, 60.0);
+
+    rig.xAxis->setViewportRange(0.0, 100.0);
+    Rig::settle();
+
+    COMPARE_VIEWPORT(rig.xAxis, -39.0, 61.0);
 }
 
 void AxisAutoScrollTest::zoomingWorksWhereALimitDropsTheGap_data()

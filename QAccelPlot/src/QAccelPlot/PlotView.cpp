@@ -1451,7 +1451,9 @@ QList<Internal::ViewportRequest> PlotView::rememberedRequests(
         }
         const auto last = entry.axis->lastViewportRequest();
         const auto visible = Range{entry.axis->viewportMin(), entry.axis->viewportMax()};
-        remembered.append(change == Internal::ViewportChange::Gesture ? Internal::movedRequest(last, visible, entry.range) : last);
+        // A scrolling axis keeps its newest value in place, not the one under the cursor or at the center.
+        const auto pivot = entry.axis->isScrolling() ? entry.pivot : Internal::kCenterPivot;
+        remembered.append(change == Internal::ViewportChange::Gesture ? Internal::movedRequest(last, visible, entry.range, pivot) : last);
     }
     return remembered;
 }
