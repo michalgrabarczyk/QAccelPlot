@@ -131,20 +131,20 @@ AspectLockGroup aspectLockGroupOf(const QList<Axis*>& attached, Axis* axis)
     return found != groups.cend() ? *found : AspectLockGroup{axis, {}};
 }
 
-ViewportRequest movedRequest(const ViewportRequest& request, const Range& before, const Range& after)
+ViewportRequest movedRequest(const ViewportRequest& request, const Range& before, const Range& after, const qreal unwidenedPivot)
 {
     if (isSameUpToRounding(before, after)) {
         return request;
     }
     const auto span = before.max - before.min;
     if (!std::isfinite(span) || nearlyEqual(before.min, before.max)) {
-        return {request.axis, after};
+        return {request.axis, after, unwidenedPivot};
     }
     constexpr auto kNoMinSpan = std::numeric_limits<double>::quiet_NaN();
     constexpr auto kLogScale = false;
     const auto shown = EffectiveLimits{std::min(before.min, before.max), std::max(before.min, before.max), kNoMinSpan, kLogScale}.shiftedInside(request.range);
     if (isSameUpToRounding(before, shown)) {
-        return {request.axis, after};
+        return {request.axis, after, unwidenedPivot};
     }
     const auto minPosition = (shown.min - before.min) / span;
     const auto maxPosition = (shown.max - before.min) / span;

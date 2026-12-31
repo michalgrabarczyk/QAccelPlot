@@ -79,6 +79,9 @@ private slots:
     void roomStopsAtTheLimits();
     void autoRescaleFollowsTheScaleAndTheBaseline();
     void plotRescalesLeaveRoom();
+    void largerOfPaddingAndRoomCounts_data();
+    void largerOfPaddingAndRoomCounts();
+    void plotRescalesPad();
     void fitLeavesRoomForRectangles_data();
     void fitLeavesRoomForRectangles();
     void rectanglesReachingTheLeftAndRightEdgesGetRoom();
@@ -356,6 +359,60 @@ void DataFitRoomTest::plotRescalesLeaveRoom()
     auto doubleClick = QMouseEvent{QEvent::MouseButtonDblClick, position, position, Qt::LeftButton, Qt::LeftButton, Qt::NoModifier};
     plot.mouseDoubleClickEvent(&doubleClick);
     COMPARE_VIEWPORT(*axis, 0.1, 1000.0);
+}
+
+void DataFitRoomTest::largerOfPaddingAndRoomCounts_data()
+{
+    QTest::addColumn<bool>("logScale");
+    QTest::addColumn<double>("baseline");
+    QTest::addColumn<double>("padding");
+    QTest::addColumn<double>("viewportMin");
+    QTest::addColumn<double>("viewportMax");
+
+    // The room is a tenth of the span, or a decade on a log scale, below the smallest bar.
+    QTest::newRow("linear, larger room") << false << -kInf << 0.05 << -8.9 << 104.95;
+    QTest::newRow("linear, larger padding") << false << -kInf << 0.2 << -18.8 << 119.8;
+    QTest::newRow("log, larger room") << true << 0.0 << 0.25 << 0.1 << 316.22776601683796;
+    QTest::newRow("log, larger padding") << true << 0.0 << 1.0 << 0.01 << 10000.0;
+}
+
+void DataFitRoomTest::largerOfPaddingAndRoomCounts()
+{
+    QFETCH(const bool, logScale);
+    QFETCH(const double, baseline);
+    QFETCH(const double, padding);
+    QFETCH(const double, viewportMin);
+    QFETCH(const double, viewportMax);
+    auto scene = Scene{};
+    auto bars = BarSeries{};
+    scene.show(bars);
+    scene.y.setLogScale(logScale);
+    scene.y.setRangePadding(padding);
+    bars.setBaselineValue(baseline);
+    bars.setData(QVariantList{1.0, 100.0});
+
+    scene.fit();
+
+    COMPARE_VIEWPORT(scene.y, viewportMin, viewportMax);
+}
+
+void DataFitRoomTest::plotRescalesPad()
+{
+    auto plot = TestablePlot{};
+    plot.setSize({300.0, 200.0});
+    auto* axis = new Axis{&plot};
+    plot.setYAxis(axis);
+    axis->setRangePadding(0.1);
+    axis->setDataRange(20.0, 30.0);
+
+    plot.rescaleAllAxes();
+    COMPARE_VIEWPORT(*axis, 19.0, 31.0);
+
+    axis->setViewportRange(5.0, 50.0);
+    const auto position = plot.plotRect().center();
+    auto doubleClick = QMouseEvent{QEvent::MouseButtonDblClick, position, position, Qt::LeftButton, Qt::LeftButton, Qt::NoModifier};
+    plot.mouseDoubleClickEvent(&doubleClick);
+    COMPARE_VIEWPORT(*axis, 19.0, 31.0);
 }
 
 void DataFitRoomTest::fitLeavesRoomForRectangles_data()

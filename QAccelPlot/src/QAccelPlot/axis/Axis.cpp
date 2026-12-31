@@ -80,8 +80,8 @@ Axis::Axis(QQuickItem* parent, Side side)
     connect(ticker_, &AxisTicker::tickLabelFormatterChanged, this, &Axis::invalidateTicks);
     connect(ticker_, &AxisTicker::tickLabelFormatChanged, this, &Axis::invalidateTicks);
     connectLabel();
-    connect(limits_, &AxisLimits::lowerBoundChanged, this, &Axis::scheduleLimitsCheck);
-    connect(limits_, &AxisLimits::upperBoundChanged, this, &Axis::scheduleLimitsCheck);
+    connect(limits_, &AxisLimits::lowerBoundChanged, this, &Axis::applyChangedBound);
+    connect(limits_, &AxisLimits::upperBoundChanged, this, &Axis::applyChangedBound);
     connect(limits_, &AxisLimits::minSpanChanged, this, &Axis::scheduleLimitsCheck);
     connect(autoScroll_, &AxisAutoScroll::spanChanged, this, [this]() {
         scrollSpan_ = autoScroll_->span();
@@ -411,6 +411,25 @@ void Axis::setAutoRescale(const bool on)
     autoRescale_ = on;
     emit autoRescaleChanged();
     checkAutoScrollConflicts();
+    followData();
+}
+
+qreal Axis::rangePadding() const
+{
+    return rangePadding_;
+}
+
+void Axis::setRangePadding(const qreal padding)
+{
+    if (!std::isfinite(padding) || padding < 0.0) {
+        qCWarning(lcQAccelPlot) << "Axis.rangePadding must be finite and not negative, ignoring" << padding;
+        return;
+    }
+    if (nearlyEqual(rangePadding_, padding)) {
+        return;
+    }
+    rangePadding_ = padding;
+    emit rangePaddingChanged();
     followData();
 }
 
@@ -772,8 +791,24 @@ Internal::ViewportRequest Axis::scrollRequest(const qreal span)
     if (!std::isfinite(oldest) || nearlyEqual(oldest, newest)) {
         return {this, {viewportMin_, viewportMax_}};
     }
-    const auto range = viewportMin_ > viewportMax_ ? Range{newest, oldest} : Range{oldest, newest};
-    return {this, range, newestPivot()};
+    // A gap past the limits would shift the older end.
+    const auto gap = std::min(rangePadding_ * span, distanceToUpperLimit());
+    const auto end = std::min(std::numeric_limits<qreal>::max(), newest + gap);
+    const auto range = viewportMin_ > viewportMax_ ? Range{end, oldest} : Range{oldest, end};
+    return {this, range, newestPivot(range)};
+}
+
+qreal Axis::distanceToUpperLimit() const
+{
+    const auto upperLimit = Internal::EffectiveLimits(this).interval().max;
+    return std::isnan(upperLimit) ? std::numeric_limits<qreal>::infinity() : std::max(qreal{0.0}, upperLimit - dataMax());
+}
+
+qreal Axis::scrolledDataSpan(const Range& range) const
+{
+    const auto length = Internal::dataLengthOf(range);
+    // The second one is larger where the limits cut the gap.
+    return std::max(length / (1.0 + rangePadding_), length - distanceToUpperLimit());
 }
 
 void Axis::scrollToNewest()
@@ -789,9 +824,12 @@ void Axis::scrollToNewest()
     }
 }
 
-qreal Axis::newestPivot() const
+qreal Axis::newestPivot(const Range& range) const
 {
-    return viewportMin_ > viewportMax_ ? 0.0 : 1.0;
+    const auto share = scrolledDataSpan(range) / Internal::dataLengthOf(range);
+    // An empty or overflowing range has no share.
+    const auto fromOldest = std::isnan(share) ? 1.0 : share;
+    return range.min > range.max ? 1.0 - fromOldest : fromOldest;
 }
 
 bool Axis::needsPositiveViewport() const
@@ -810,8 +848,8 @@ Range Axis::positiveViewportRange()
         if (kept <= 0.0) {
             return fit;
         }
-        const auto fitLow = std::min(fit.min, fit.max);
-        low = fitLow < high ? fitLow : low;
+        // Data that starts above the kept bound would leave only padding in view.
+        low = dataFit(0.0).min < high ? std::min(fit.min, fit.max) : low;
     }
     // Limits shift a range that exceeds one bound, which would move the kept bound too.
     const auto lowerLimit = Internal::EffectiveLimits(this).interval().min;
@@ -824,7 +862,7 @@ Range Axis::positiveViewportRange()
 Internal::ViewportRequest Axis::currentViewportRequest()
 {
     const auto range = needsPositiveViewport() ? positiveViewportRange() : Range{viewportMin_, viewportMax_};
-    return {this, range, isScrolling() ? newestPivot() : Internal::kCenterPivot};
+    return {this, range, isScrolling() ? newestPivot(range) : Internal::kCenterPivot};
 }
 
 Internal::ViewportRequest Axis::lastViewportRequest()
@@ -874,11 +912,21 @@ void Axis::changeViewportRange(const Range& range)
 
 Internal::ViewportRequest Axis::zoomRequest(const qreal factor, const qreal pivot)
 {
-    const auto zoomed = Internal::zoomedRange({viewportMin_, viewportMax_}, factor, pivot, logScale_);
-    if (isScrolling()) {
-        return scrollRequest(Internal::dataLengthOf(zoomed));
+    const auto viewport = Range{viewportMin_, viewportMax_};
+    const auto zoomed = Internal::zoomedRange(viewport, factor, pivot, logScale_);
+    if (!isScrolling()) {
+        return {this, zoomed, pivot};
     }
-    return {this, zoomed, pivot};
+    const auto* plot = attachedPlot();
+    const auto inAspectLock = plot && !Internal::aspectLockGroupOf(plot->attachedAxes(), this).members.isEmpty();
+    if (inAspectLock) {
+        // The whole viewport range must scale like those of the locked axes, also where the limits cut the gap.
+        return scrollRequest(scrolledDataSpan(zoomed));
+    }
+    const auto newest = dataMax();
+    const auto newestAtMax = 1.0;
+    const auto zoomedData = Internal::zoomedRange({newest - scrolledDataSpan(viewport), newest}, factor, newestAtMax, logScale_);
+    return scrollRequest(Internal::dataLengthOf(zoomedData));
 }
 
 Internal::ViewportRequest Axis::doubleClickRequest()
@@ -889,12 +937,12 @@ Internal::ViewportRequest Axis::doubleClickRequest()
     return dataFitRequest();
 }
 
-Internal::ViewportRequest Axis::dataFitRequest()
+Range Axis::dataFit(const qreal padding) const
 {
     const auto dataRange = Range{dataMin(), dataMax()};
     const auto exact = Internal::dataFitRange(dataRange, logScale_);
-    auto fit = Internal::dataFitRange(dataRange, logScale_, fitRoom_);
-    // Limits shift a range that exceeds one bound, so room past it would move the other end away from the data.
+    auto fit = Internal::dataFitRange(dataRange, logScale_, fitRoom_, padding);
+    // Limits shift a range that exceeds one bound, so space past it would move the other end away from the data.
     const auto limits = Internal::EffectiveLimits(this).interval();
     if (fit.min < limits.min) {
         fit.min = std::min(exact.min, limits.min);
@@ -902,6 +950,12 @@ Internal::ViewportRequest Axis::dataFitRequest()
     if (fit.max > limits.max) {
         fit.max = std::max(exact.max, limits.max);
     }
+    return fit;
+}
+
+Internal::ViewportRequest Axis::dataFitRequest()
+{
+    const auto fit = dataFit(rangePadding_);
     return {this, viewportMin_ > viewportMax_ ? Range{fit.max, fit.min} : fit};
 }
 
@@ -911,7 +965,7 @@ void Axis::keepZoomedSpan(const bool zoomingIn)
         return;
     }
     // Without the widening of an aspect lock.
-    const auto requested = Internal::dataLengthOf(requestedRange_);
+    const auto requested = scrolledDataSpan(requestedRange_);
     // The limits may clip the viewport range, so zooming out never gives up a wider span.
     scrollSpan_ = zoomingIn ? requested : std::max(scrollSpan_, requested);
 }
@@ -1148,6 +1202,15 @@ void Axis::setLimitedViewportRange(const Internal::ViewportRequest& request, con
             request.range, Internal::EffectiveLimits{this}.limited(request.range, request.pivot), {viewportMin_, viewportMax_});
         setViewportRange(limited.min, limited.max);
     }
+}
+
+void Axis::applyChangedBound()
+{
+    // Shifting the shown range would move padding past the bound to the other end.
+    if (rangePadding_ > 0.0) {
+        followData();
+    }
+    scheduleLimitsCheck();
 }
 
 void Axis::scheduleLimitsCheck()

@@ -94,7 +94,7 @@ class Axis : public QQuickPaintedItem {
     Q_PROPERTY(AxisTicker* ticker READ ticker CONSTANT)
     /// \brief Whether the axis uses a base-10 logarithmic scale. Default: \c false.
     ///
-    /// A viewport bound at or below 0 is replaced by the smallest positive data value, with the room that
+    /// A viewport bound at or below 0 is replaced by the smallest positive data value, with the space that
     /// \c rescaleToData() leaves, or by a thousandth of the other bound when there is no such value below it. When both
     /// bounds are at or below 0, the viewport range is fitted to the data, or set to 0.001 to 1 without positive data.
     /// The direction is kept, and so is the range when the scale is linear again. The bound is replaced once control
@@ -113,6 +113,21 @@ class Axis : public QQuickPaintedItem {
     /// its data. A viewport range declared reversed stays reversed. Has no effect while \c autoScroll.span is set on a
     /// linear axis.
     Q_PROPERTY(bool autoRescale READ autoRescale WRITE setAutoRescale NOTIFY autoRescaleChanged)
+    /// \brief Space a viewport range that follows the data leaves beyond it, as a fraction of the span. Default: 0.
+    ///
+    /// A fit leaves it beyond both ends of the data range: with 0.1, data from 20 to 30 shows 19 to 31; 0.05 keeps peaks
+    /// and markers off the plot edge. On a log scale, the fraction is of the span in \c log10 space. Applies to
+    /// \c rescaleToData(), \c autoRescale, \c PlotView::rescaleAllAxes(), a double-click, and the bound \c logScale
+    /// replaces. Flat data, which a fit shows with space around its value, is not padded.
+    ///
+    /// \c autoScroll leaves it after the newest value only, as a fraction of the visible span of data and added to it:
+    /// with 0.1, an <tt>autoScroll.span</tt> of 20, and the newest value at 60, the axis shows 40 to 62.
+    ///
+    /// Padding past a bound of \c limits is dropped, so <tt>limits.lowerBound: 0</tt> keeps bars on the plot edge. A
+    /// changed value applies at once while \c autoRescale or an unpaused \c autoScroll is in effect, otherwise at the
+    /// next fit or when scrolling resumes. While they are in effect with padding, a changed bound also fits or scrolls
+    /// to the data again. Negative and non-finite values are rejected.
+    Q_PROPERTY(qreal rangePadding READ rangePadding WRITE setRangePadding NOTIFY rangePaddingChanged)
     /// \brief Perpendicular axis of the same plot that this axis is locked to with \c aspectRatio. Default: \c null, no lock.
     ///
     /// Several axes may lock to the same axis. Whenever the plot area's shape and the viewport ranges stop matching
@@ -282,6 +297,12 @@ public:
     /// unless \c autoScroll is in effect.
     void setAutoRescale(bool on);
 
+    /// \brief Returns the space a viewport range that follows the data leaves beyond it, as a fraction of the span.
+    qreal rangePadding() const;
+    /// \brief Sets the space a viewport range that follows the data leaves beyond it to \a padding, a fraction of the
+    /// span; negative and non-finite values are rejected with a warning.
+    void setRangePadding(qreal padding);
+
     /// \brief Returns the axis this axis is locked to, or \c nullptr when it is not locked.
     Axis* aspectAxis() const;
     /// \brief Locks this axis to the perpendicular \a axis; \c nullptr releases the lock.
@@ -308,11 +329,12 @@ public:
     /// \brief Toggles the log-scale mode on or off.
     Q_INVOKABLE void toggleLogScale();
 
-    /// \brief Fits the viewport range to the current \c dataMin / \c dataMax range.
+    /// \brief Fits the viewport range to the current \c dataMin / \c dataMax range, with \c rangePadding.
     ///
     /// Leaves room beyond a bar or rectangle that ends at \c dataMin or \c dataMax and starts at the plot edge there,
     /// because the axis cannot place its other end (infinite, or at or below 0 on a log scale): a decade on a log
-    /// scale, otherwise a tenth of the data range's span. The room stops at \c limits.
+    /// scale, otherwise a tenth of the data range's span. The larger of the room and the padding counts at each end, and
+    /// both stop at \c limits.
     ///
     /// A reversed axis (\c viewportMin above \c viewportMax) stays reversed. Keeps the viewport while the axis has no
     /// data range (see \c hasDataRange()), and keeps it inside \c limits. With an aspect lock, the range of this axis
@@ -381,6 +403,8 @@ signals:
     void zoomScaleFactorChanged();
     /// \brief Emitted when the autoRescale property changes.
     void autoRescaleChanged();
+    /// \brief Emitted when the rangePadding property changes.
+    void rangePaddingChanged();
     /// \brief Emitted when the aspectAxis property changes.
     void aspectAxisChanged();
     /// \brief Emitted when the aspectRatio property changes.
@@ -428,14 +452,19 @@ private:
     bool autoScrollInEffect() const;
     // Warns once when autoScroll starts to conflict with autoRescale or a log scale.
     void checkAutoScrollConflicts();
-    // Returns whether the viewport range ends at the newest value of a data range.
+    // Returns whether the viewport range follows the newest value of a data range.
     bool isScrolling() const;
-    // Returns the request that ends the viewport range at the newest value with span, keeping its direction.
+    // Returns the request that shows span up to the newest value and the gap of rangePadding after it, keeping the
+    // direction. A gap past the limits is left out.
     Internal::ViewportRequest scrollRequest(qreal span);
     // Moves the viewport range to the newest value while scrolling.
     void scrollToNewest();
-    // Returns the position of the newest value along the viewport range while scrolling.
-    qreal newestPivot() const;
+    // Returns the space between the newest value and the upper limit: infinite without one, 0 past it.
+    qreal distanceToUpperLimit() const;
+    // Returns the span of data that range, a viewport range while scrolling, shows without the gap after the newest value.
+    qreal scrolledDataSpan(const Range& range) const;
+    // Returns the position of the newest value along range, a viewport range while scrolling.
+    qreal newestPivot(const Range& range) const;
     // Returns whether a viewport bound at or below 0 leaves the log scale without a mapping.
     bool needsPositiveViewport() const;
     // Returns the viewport range with bounds at or below 0 replaced, as described for logScale.
@@ -458,10 +487,12 @@ private:
     Internal::ViewportRequest zoomRequest(qreal factor, qreal pivot);
     // Returns the request a double-click makes: the newest data with the configured span, or the range that fits the data.
     Internal::ViewportRequest doubleClickRequest();
-    // Returns the request that fits the viewport range to the data with room for shapes that start at a plot edge,
-    // keeping its direction.
+    // Returns the range that fits the data with room for shapes that start at a plot edge and with padding, a fraction
+    // of the data range's span. Never reversed; space past the limits is left out.
+    Range dataFit(qreal padding) const;
+    // Returns the request that fits the viewport range to the data with rangePadding, keeping its direction.
     Internal::ViewportRequest dataFitRequest();
-    // Goes on scrolling with the span that a zoom left in view.
+    // Goes on scrolling with the span of data that a zoom left in view.
     void keepZoomedSpan(bool zoomingIn);
     // Pauses autoScroll while it is in effect.
     void pauseAutoScroll();
@@ -480,6 +511,8 @@ private:
     PlotView* attachedPlot() const;
     // Sets the viewport range to request, for this axis, kept inside the limits, through the parent plot when there is one.
     void setLimitedViewportRange(const Internal::ViewportRequest& request, Internal::ViewportChange change);
+    // Applies a changed bound of the limits: with rangePadding, an axis that follows its data does so again.
+    void applyChangedBound();
     // Keeps the viewport range inside the limits once control returns to the event loop.
     void scheduleLimitsCheck();
 
@@ -514,12 +547,13 @@ private:
     bool logScale_{false};
     qreal zoomScaleFactor_{0.9};
     bool autoRescale_{false};
+    qreal rangePadding_{0.0};
     QPointer<Axis> aspectAxis_;
     qreal aspectRatio_{1.0};
     InteractionNS::Interactions interactions_{Interaction::All};
     AxisLimits* limits_;
     AxisAutoScroll* autoScroll_;
-    // Visible span while scrolling: autoScroll.span until the user zooms.
+    // Visible span of data while scrolling, without the gap after the newest value: autoScroll.span until the user zooms.
     qreal scrollSpan_{0.0};
     // True while autoScroll conflicts with autoRescale or a log scale, so that each conflict warns once.
     bool autoRescaleConflict_{false};

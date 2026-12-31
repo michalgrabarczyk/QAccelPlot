@@ -18,6 +18,7 @@
 #include <QtTest/QtTest>
 
 #include <cmath>
+#include <limits>
 #include <memory>
 #include <vector>
 
@@ -193,6 +194,16 @@ private slots:
     void resizingBackWithAnAspectLockRestoresTheSpan();
     void pausingWithAnAspectLockKeepsTheViewThroughResizes();
     void wheelWithAnAspectLockScalesTheRequestedSpan();
+    void rangePaddingLeavesAGapAfterTheNewestValue();
+    void changedRangePaddingAppliesAtOnceUnlessPaused();
+    void wheelScalesTheSpanAndTheGap_data();
+    void wheelScalesTheSpanAndTheGap();
+    void wideningKeepsTheNewestValueWithAGapInPlace();
+    void limitsDropTheGapWithoutMovingTheOlderEnd();
+    void limitsShiftARangeSetFromCodeWithAnyPadding_data();
+    void limitsShiftARangeSetFromCodeWithAnyPadding();
+    void zoomingWorksWhereALimitDropsTheGap_data();
+    void zoomingWorksWhereALimitDropsTheGap();
     void rejectsUnusableSpan();
     void panningThePlotAreaPauses();
     void panningTheAxisPauses();
@@ -445,6 +456,187 @@ void AxisAutoScrollTest::wheelWithAnAspectLockScalesTheRequestedSpan()
 
     // Once y needs less, x shows the configured span scaled by the zoom.
     COMPARE_VIEWPORT(rig.xAxis, 42.0, 60.0);
+}
+
+void AxisAutoScrollTest::rangePaddingLeavesAGapAfterTheNewestValue()
+{
+    const auto rig = Rig{};
+    rig.xAxis->setRangePadding(0.1);
+    rig.xAxis->autoScroll()->setSpan(20.0);
+    rig.showData(0.0, 60.0);
+    COMPARE_VIEWPORT(rig.xAxis, 40.0, 62.0);
+    rig.curve->appendData(70.0, 0.0);
+    COMPARE_VIEWPORT(rig.xAxis, 50.0, 72.0);
+
+    rig.xAxis->setViewportRange(1.0, 0.0);
+    rig.showData(0.0, 60.0);
+    COMPARE_VIEWPORT(rig.xAxis, 62.0, 40.0);
+
+    rig.xAxis->setRangePadding(std::numeric_limits<double>::max());
+    QVERIFY(std::isfinite(rig.xAxis->viewportMin()));
+    QCOMPARE(rig.xAxis->viewportMax(), 40.0);
+}
+
+void AxisAutoScrollTest::changedRangePaddingAppliesAtOnceUnlessPaused()
+{
+    auto rig = Rig{};
+    rig.xAxis->autoScroll()->setSpan(20.0);
+    rig.showData(0.0, 60.0);
+
+    rig.xAxis->setRangePadding(0.1);
+    COMPARE_VIEWPORT(rig.xAxis, 40.0, 62.0);
+    drag(rig.plot, rig.inPlot(0.25, 0.5), rig.inPlot(0.75, 0.5));
+    QVERIFY(rig.xAxis->autoScroll()->paused());
+    COMPARE_VIEWPORT(rig.xAxis, 29.0, 51.0);
+    rig.xAxis->setRangePadding(0.2);
+    COMPARE_VIEWPORT(rig.xAxis, 29.0, 51.0);
+
+    rig.xAxis->autoScroll()->setPaused(false);
+    COMPARE_VIEWPORT(rig.xAxis, 40.0, 64.0);
+    drag(rig.plot, rig.inPlot(0.25, 0.5), rig.inPlot(0.75, 0.5));
+    doubleClick(rig.plot, rig.inPlot(0.5, 0.5));
+    COMPARE_VIEWPORT(rig.xAxis, 40.0, 64.0);
+}
+
+void AxisAutoScrollTest::wheelScalesTheSpanAndTheGap_data()
+{
+    QTest::addColumn<bool>("reversed");
+    QTest::newRow("forward") << false;
+    QTest::newRow("reversed") << true;
+}
+
+void AxisAutoScrollTest::wheelScalesTheSpanAndTheGap()
+{
+    QFETCH(const bool, reversed);
+    auto rig = Rig{};
+    if (reversed) {
+        rig.xAxis->setViewportRange(1.0, 0.0);
+    }
+    rig.xAxis->setRangePadding(0.1);
+    rig.xAxis->autoScroll()->setSpan(20.0);
+    rig.showData(0.0, 60.0);
+    const auto compare
+        = [&rig, reversed](const qreal oldest, const qreal end) { COMPARE_VIEWPORT(rig.xAxis, reversed ? end : oldest, reversed ? oldest : end); };
+
+    wheel(rig.plot, rig.inPlot(0.25, 0.5), kWheelStep);
+    compare(42.0, 61.8);
+    rig.showData(0.0, 100.0);
+    compare(82.0, 101.8);
+    wheel(rig.plot, rig.overXAxis(), kWheelStep);
+    compare(83.8, 101.62);
+
+    wheel(rig.plot, rig.inPlot(0.25, 0.5), -2 * kWheelStep);
+    compare(80.0, 102.0);
+    for (auto i = 0; i < 20; ++i) {
+        wheel(rig.plot, rig.inPlot(0.25, 0.5), kWheelStep);
+        wheel(rig.plot, rig.inPlot(0.25, 0.5), -kWheelStep);
+    }
+    compare(80.0, 102.0);
+    rig.showData(0.0, 60.0);
+    compare(40.0, 62.0);
+}
+
+void AxisAutoScrollTest::wideningKeepsTheNewestValueWithAGapInPlace()
+{
+    const auto rig = Rig{};
+    rig.xAxis->setRangePadding(0.1);
+    rig.xAxis->autoScroll()->setSpan(20.0);
+    rig.xAxis->limits()->setMinSpan(33.0);
+    rig.showData(0.0, 60.0);
+    COMPARE_VIEWPORT(rig.xAxis, 30.0, 63.0);
+    // The queued check of the limits keeps it in place too.
+    rig.xAxis->limits()->setMinSpan(44.0);
+    Rig::settle();
+    COMPARE_VIEWPORT(rig.xAxis, 20.0, 64.0);
+
+    rig.xAxis->setViewportRange(1.0, 0.0);
+    rig.showData(0.0, 70.0);
+    COMPARE_VIEWPORT(rig.xAxis, 74.0, 30.0);
+    rig.xAxis->limits()->setMinSpan(55.0);
+    Rig::settle();
+    COMPARE_VIEWPORT(rig.xAxis, 75.0, 20.0);
+}
+
+void AxisAutoScrollTest::limitsDropTheGapWithoutMovingTheOlderEnd()
+{
+    const auto rig = Rig{};
+    rig.xAxis->setRangePadding(0.1);
+    rig.xAxis->autoScroll()->setSpan(20.0);
+    rig.xAxis->limits()->setUpperBound(61.0);
+
+    rig.showData(0.0, 50.0);
+    COMPARE_VIEWPORT(rig.xAxis, 30.0, 52.0);
+    rig.showData(0.0, 60.0);
+    COMPARE_VIEWPORT(rig.xAxis, 40.0, 61.0);
+    rig.showData(0.0, 61.0);
+    COMPARE_VIEWPORT(rig.xAxis, 41.0, 61.0);
+    rig.showData(0.0, 150.0);
+    COMPARE_VIEWPORT(rig.xAxis, 41.0, 61.0);
+
+    // A bound set while the gap is visible drops it too.
+    rig.xAxis->limits()->resetUpperBound();
+    rig.showData(0.0, 60.0);
+    COMPARE_VIEWPORT(rig.xAxis, 40.0, 62.0);
+    rig.xAxis->limits()->setUpperBound(61.0);
+    Rig::settle();
+    COMPARE_VIEWPORT(rig.xAxis, 40.0, 61.0);
+
+    // On a reversed axis, the gap is still at the larger end.
+    rig.xAxis->setViewportRange(1.0, 0.0);
+    rig.showData(0.0, 60.0);
+    COMPARE_VIEWPORT(rig.xAxis, 61.0, 40.0);
+}
+
+void AxisAutoScrollTest::limitsShiftARangeSetFromCodeWithAnyPadding_data()
+{
+    QTest::addColumn<double>("padding");
+    QTest::newRow("no padding") << 0.0;
+    QTest::newRow("padding") << 0.1;
+}
+
+void AxisAutoScrollTest::limitsShiftARangeSetFromCodeWithAnyPadding()
+{
+    QFETCH(const double, padding);
+    const auto rig = Rig{};
+    rig.xAxis->setRangePadding(padding);
+    rig.xAxis->autoScroll()->setSpan(20.0);
+    rig.xAxis->limits()->setUpperBound(61.0);
+    rig.showData(0.0, 60.0);
+
+    rig.xAxis->setViewportRange(0.0, 100.0);
+    Rig::settle();
+
+    COMPARE_VIEWPORT(rig.xAxis, -39.0, 61.0);
+}
+
+void AxisAutoScrollTest::zoomingWorksWhereALimitDropsTheGap_data()
+{
+    QTest::addColumn<double>("upperBound");
+    QTest::addColumn<double>("zoomedMax");
+    QTest::newRow("whole gap") << 60.0 << 60.0;
+    QTest::newRow("part of the gap") << 61.0 << 61.0;
+    QTest::newRow("only before the zoom") << 61.9 << 61.8;
+}
+
+void AxisAutoScrollTest::zoomingWorksWhereALimitDropsTheGap()
+{
+    QFETCH(const double, upperBound);
+    QFETCH(const double, zoomedMax);
+    auto rig = Rig{};
+    rig.xAxis->setRangePadding(0.1);
+    rig.xAxis->autoScroll()->setSpan(20.0);
+    rig.xAxis->limits()->setUpperBound(upperBound);
+    rig.showData(0.0, 60.0);
+    COMPARE_VIEWPORT(rig.xAxis, 40.0, upperBound);
+
+    wheel(rig.plot, rig.inPlot(0.5, 0.5), kWheelStep);
+    COMPARE_VIEWPORT(rig.xAxis, 42.0, zoomedMax);
+    wheel(rig.plot, rig.inPlot(0.5, 0.5), -kWheelStep);
+    COMPARE_VIEWPORT(rig.xAxis, 40.0, upperBound);
+
+    rig.xAxis->limits()->resetUpperBound();
+    rig.showData(0.0, 70.0);
+    COMPARE_VIEWPORT(rig.xAxis, 50.0, 72.0);
 }
 
 void AxisAutoScrollTest::rejectsUnusableSpan()

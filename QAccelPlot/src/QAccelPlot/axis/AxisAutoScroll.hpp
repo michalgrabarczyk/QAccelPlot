@@ -17,19 +17,21 @@ namespace QAccelPlot {
 /// so before the data covers a full span too. A viewport range set from code, also by \c Axis::rescaleToData(), is
 /// replaced on the next data update. A reversed viewport range stays reversed. Without data, the viewport is kept.
 ///
+/// \c Axis::rangePadding leaves a gap after the newest value, a fraction of the visible span of data and added to it.
+///
 /// Panning and a rectangle zoom, also through \c PlotView::zoomToRect(), set \c paused. The mouse wheel changes the
-/// visible span and keeps scrolling. A double-click clears \c paused and restores \c span instead of fitting the data.
-/// While the user drags a zoom rectangle, the viewport waits.
+/// visible span of data, and the gap with it, and keeps scrolling. A double-click clears \c paused and restores
+/// \c span instead of fitting the data. While the user drags a zoom rectangle, the viewport waits.
 ///
 /// Wins over \c Axis::autoRescale, also while paused, and logs a warning when both are set. Has no effect on an axis
 /// with a log scale, which logs a warning too. The \c Axis::limits still apply, so the viewport range may end before
-/// or after the newest value.
+/// or after the newest value. A gap past a bound is dropped without moving the older end.
 ///
 /// \sa Axis
 class AxisAutoScroll : public QObject {
     Q_OBJECT
     QML_ANONYMOUS
-    /// \brief Visible span in data units; setting it turns scrolling on. Default: unset.
+    /// \brief Visible span of data in data units; setting it turns scrolling on. Default: unset.
     ///
     /// Not changed by zooming. Reads NaN while unset; assign \c undefined to unset it, which keeps the viewport. Zero,
     /// negative, and infinite values are rejected.
