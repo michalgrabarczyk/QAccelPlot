@@ -3,7 +3,6 @@
 // SPDX-License-Identifier: MIT
 //
 #include "QAccelPlot/axis/Axis.hpp"
-#include "QAccelPlot/axis/AxisAutoScroll.hpp"
 #include "QAccelPlot/axis/AxisLimits.hpp"
 
 #include <QQmlParserStatus>
@@ -49,7 +48,6 @@ private slots:
     void rangePadding_stopsAtTheLimits_data();
     void rangePadding_stopsAtTheLimits();
     void rangePadding_changeRefitsOnlyWithAutoRescale();
-    void rangePadding_doesNotAffectAutoScroll();
 };
 
 void AxisRescaleTest::extremeFlatDataKeepsFiniteRange_data()
@@ -524,22 +522,6 @@ void AxisRescaleTest::rangePadding_changeRefitsOnlyWithAutoRescale()
     axis.setDataRange(20.0, 40.0);
     QCOMPARE(axis.viewportMin(), 16.0);
     QCOMPARE(axis.viewportMax(), 44.0);
-}
-
-void AxisRescaleTest::rangePadding_doesNotAffectAutoScroll()
-{
-    auto axis = Axis{};
-    axis.setDataRange(0.0, 60.0);
-    axis.autoScroll()->setSpan(20.0);
-    axis.setViewportRange(10.0, 15.0);
-
-    axis.setRangePadding(0.1);
-    QCOMPARE(axis.viewportMin(), 10.0);
-    QCOMPARE(axis.viewportMax(), 15.0);
-
-    axis.setDataMax(70.0);
-    QCOMPARE(axis.viewportMin(), 50.0);
-    QCOMPARE(axis.viewportMax(), 70.0);
 }
 
 } // namespace QAccelPlot

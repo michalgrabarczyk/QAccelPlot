@@ -289,7 +289,90 @@ private slots:
     void wheelZoomFarFromZero_widensAroundTheCenter();
     void attachingAnAxisAgain_startsFromTheVisibleRange();
     void rangeWrittenByAHandlerDuringAResize_isNotShownLater();
+    void paddedScrollingAxis_keepsTheNewestValueInPlace();
+    void wheelOnAPaddedScrollingAxis_scalesTheGroupAndBack_data();
+    void wheelOnAPaddedScrollingAxis_scalesTheGroupAndBack();
+    void boundSetOnAPaddedScrollingAxis_dropsTheGap();
 };
+
+void TestAspectLock::paddedScrollingAxis_keepsTheNewestValueInPlace()
+{
+    auto rig = WheelRig{};
+    rig.xAxis->setRangePadding(0.1);
+    rig.xAxis->autoScroll()->setSpan(20.0);
+    const auto aspect = rig.plot.plotRect().width() / rig.plot.plotRect().height();
+    rig.xAxis->setDataRange(0.0, 60.0);
+
+    // y asks for 44 units on x, twice the 22 that x asks for.
+    rig.yAxis->setViewportRange(0.0, 44.0 / aspect);
+    QCoreApplication::processEvents();
+    COMPARE_VIEWPORT(rig.xAxis, 20.0, 64.0);
+    QCOMPARE_NEAR(lockRatio(rig.plot, rig.yAxis, rig.xAxis), 1.0);
+
+    rig.xAxis->setDataRange(0.0, 70.0);
+    COMPARE_VIEWPORT(rig.xAxis, 30.0, 74.0);
+
+    wheel(rig.plot, rig.plot.plotRect().center(), kWheelStep);
+    COMPARE_VIEWPORT(rig.xAxis, 34.0, 73.6);
+    // Once y needs less, x shows the span and the gap scaled by the zoom.
+    rig.yAxis->setViewportRange(0.0, 1.0);
+    QCoreApplication::processEvents();
+    COMPARE_VIEWPORT(rig.xAxis, 52.0, 71.8);
+    rig.xAxis->setDataRange(0.0, 80.0);
+    COMPARE_VIEWPORT(rig.xAxis, 62.0, 81.8);
+}
+
+void TestAspectLock::wheelOnAPaddedScrollingAxis_scalesTheGroupAndBack_data()
+{
+    QTest::addColumn<double>("upperBound");
+    QTest::newRow("no bound") << std::numeric_limits<double>::quiet_NaN();
+    QTest::newRow("bound at the newest value") << 60.0;
+    QTest::newRow("bound inside the gap") << 61.0;
+    QTest::newRow("bound past the gap") << 62.1;
+}
+
+void TestAspectLock::wheelOnAPaddedScrollingAxis_scalesTheGroupAndBack()
+{
+    QFETCH(const double, upperBound);
+    auto rig = WheelRig{};
+    rig.xAxis->setRangePadding(0.1);
+    rig.xAxis->autoScroll()->setSpan(20.0);
+    rig.xAxis->limits()->setUpperBound(upperBound);
+    rig.yAxis->setViewportRange(0.0, 1.0);
+    rig.xAxis->setDataRange(0.0, 60.0);
+    QCoreApplication::processEvents();
+    const auto end = std::isnan(upperBound) ? 62.0 : std::min(62.0, upperBound);
+    COMPARE_VIEWPORT(rig.xAxis, 40.0, end);
+    const auto ySpan = span(rig.yAxis);
+
+    for (const auto first : {kWheelStep, -kWheelStep}) {
+        for (auto i = 0; i < 10; ++i) {
+            wheel(rig.plot, rig.plot.plotRect().center(), first);
+            QCOMPARE_NEAR(lockRatio(rig.plot, rig.yAxis, rig.xAxis), 1.0);
+            wheel(rig.plot, rig.plot.plotRect().center(), -first);
+        }
+        COMPARE_VIEWPORT(rig.xAxis, 40.0, end);
+        QCOMPARE_NEAR(span(rig.yAxis), ySpan);
+    }
+    rig.xAxis->setDataRange(0.0, 50.0);
+    COMPARE_VIEWPORT(rig.xAxis, 30.0, 52.0);
+}
+
+void TestAspectLock::boundSetOnAPaddedScrollingAxis_dropsTheGap()
+{
+    auto rig = WheelRig{};
+    rig.xAxis->setRangePadding(0.1);
+    rig.xAxis->autoScroll()->setSpan(20.0);
+    rig.yAxis->setViewportRange(0.0, 1.0);
+    rig.xAxis->setDataRange(0.0, 60.0);
+    QCoreApplication::processEvents();
+    COMPARE_VIEWPORT(rig.xAxis, 40.0, 62.0);
+
+    rig.xAxis->limits()->setUpperBound(61.0);
+    QCoreApplication::processEvents();
+
+    COMPARE_VIEWPORT(rig.xAxis, 40.0, 61.0);
+}
 
 void TestAspectLock::defaults_noLock()
 {

@@ -68,7 +68,7 @@ An interval of values along one dimension, from its min to its max, such as a da
 _Avoid_: extent, bounds, limits, interval (for a range); extent (for a span)
 
 **Range padding**:
-The space a fit leaves beyond both ends of an axis' data range, as a fraction of its span (`rangePadding`); on a log axis, of its span in `log10` space. Distinct from the plot's `padding`, a gap in pixels around the axes.
+The space a viewport range that follows the data leaves beyond it, as a fraction of the span (`rangePadding`). A fit leaves it beyond both ends of the data range, measured in `log10` space on a log axis; a scrolling axis leaves it after the newest data point only, as a fraction of the visible span of data. Distinct from the plot's `padding`, a gap in pixels around the axes.
 _Avoid_: margin, padding (alone)
 
 **Requested range**:
