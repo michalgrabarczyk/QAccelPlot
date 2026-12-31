@@ -387,9 +387,8 @@ private slots:
     void axis_rotatedEdgeTickLabelsStayInsideAxis();
     void axis_boundLabelsAlignInward_data();
     void axis_boundLabelsAlignInward();
-    void axis_overlappingBoundLabelsHideTheUpperOne();
-    void axis_rotatedBoundLabelsThatNoLongerOverlapAreBothShown();
-    void axis_roundLabelOverlappingABoundLabelIsHidden();
+    void axis_overlappingBoundLabelsAreBothShown();
+    void axis_roundLabelOverlappingABoundLabelIsShown();
 
     void computeTicks_linearTicksAndLabels();
     void computeTicks_passesTickStepToFormatter();
@@ -852,7 +851,7 @@ void TestAxisTickPainter::axis_boundLabelsAlignInward()
         qPrintable(QStringLiteral("Upper bound label ink %1, expected %2").arg(describe(upperActual), describe(upperExpected))));
 }
 
-void TestAxisTickPainter::axis_overlappingBoundLabelsHideTheUpperOne()
+void TestAxisTickPainter::axis_overlappingBoundLabelsAreBothShown()
 {
     const auto size = QSize{120, 80};
     const auto label = QStringLiteral("123456789.123");
@@ -870,43 +869,17 @@ void TestAxisTickPainter::axis_overlappingBoundLabelsHideTheUpperOne()
     const auto labelSize = QAccelPlot::AxisTickPainter::tickLabelSize(QFontMetricsF{font, &image}, label);
     const auto dataStart = axis.labelOverflow();
     QVERIFY2(2.0 * labelSize.width() > size.width() - 2.0 * dataStart, "The two bound labels must not fit side by side");
-    const auto expected = referenceLabelInk(size, font, label, 0.0, {dataStart + labelSize.width() / 2.0, size.height() / 2.0});
+    const auto dataEnd = size.width() - dataStart;
+    const auto lowerExpected = referenceLabelInk(size, font, label, 0.0, {dataStart + labelSize.width() / 2.0, size.height() / 2.0});
+    const auto upperExpected = referenceLabelInk(size, font, label, 0.0, {dataEnd - labelSize.width() / 2.0, size.height() / 2.0});
+    const auto expected = lowerExpected | upperExpected;
 
     const auto actual = inkBounds(image);
     QVERIFY2(inkMatchesAlongAxis(actual, expected, Qt::Horizontal),
-        qPrintable(QStringLiteral("Tick label ink %1, expected only the lower bound label at %2").arg(describe(actual), describe(expected))));
+        qPrintable(QStringLiteral("Tick label ink %1, expected both bound labels at %2").arg(describe(actual), describe(expected))));
 }
 
-void TestAxisTickPainter::axis_rotatedBoundLabelsThatNoLongerOverlapAreBothShown()
-{
-    const auto size = QSize{160, 120};
-    const auto label = QStringLiteral("123456789.123");
-    auto font = QFont{};
-    font.setPixelSize(11);
-    auto formatter = FixedTickLabelFormatter{label};
-    auto axis = PolishableAxis{nullptr, QAccelPlot::Axis::Bottom};
-    axis.setSize(size);
-    axis.ticker()->setTickPlacement(QAccelPlot::TickPlacement::Bounds);
-    axis.ticker()->setTickLabelFormatter(&formatter);
-    showOnlyTickLabels(axis, font, 0.0);
-    axis.updatePolish();
-    const auto unrotated = paintAxis(axis);
-    showOnlyTickLabels(axis, font, 90.0);
-    axis.updatePolish();
-    const auto rotated = paintAxis(axis);
-
-    const auto labelWidth = QAccelPlot::AxisTickPainter::tickLabelSize(QFontMetricsF{font, &unrotated}, label).width();
-    const auto dataStart = axis.labelOverflow();
-    const auto dataEnd = size.width() - dataStart;
-    // The upper bound label ends at the upper bound tick, so its ink lies just inside the upper end of the axis.
-    const auto upperEnd = QRect{static_cast<int>(dataEnd) - 15, 0, 15, size.height()};
-    QVERIFY2(2.0 * labelWidth > dataEnd - dataStart, "Unrotated, the two bound labels must not fit side by side");
-    QVERIFY2(dataStart + labelWidth < upperEnd.left(), "The lower bound label must end before the upper end of the axis");
-    QVERIFY2(inkBoundsIn(unrotated, upperEnd).isNull(), "Unrotated, the overlapping upper bound label is hidden");
-    QVERIFY2(!inkBoundsIn(rotated, upperEnd).isNull(), "Rotated by 90 degrees, the bound labels no longer overlap and the upper one is drawn");
-}
-
-void TestAxisTickPainter::axis_roundLabelOverlappingABoundLabelIsHidden()
+void TestAxisTickPainter::axis_roundLabelOverlappingABoundLabelIsShown()
 {
     const auto size = QSize{200, 80};
     auto font = QFont{};
@@ -915,28 +888,28 @@ void TestAxisTickPainter::axis_roundLabelOverlappingABoundLabelIsHidden()
     axis.setSize(size);
     showOnlyTickLabels(axis, font, 0.0);
     axis.ticker()->setTickCount(4);
-    // Round ticks at 0 and 0.5; the one at 0 sits a few pixels right of the lower bound, under the "-0.06" label.
-    axis.setViewportMin(-0.06);
+    // Round ticks at 0 and 0.5; the "0.00" label starts under the "-0.15" label of the lower bound and ends right of it.
+    axis.setViewportMin(-0.15);
     axis.setViewportMax(1.0);
     axis.ticker()->setTickPlacement(QAccelPlot::TickPlacement::Bounds);
     axis.updatePolish();
     const auto boundsOnly = paintAxis(axis);
     axis.ticker()->setTickPlacement(QAccelPlot::TickPlacement::RoundValuesAndBounds);
     axis.updatePolish();
-
-    const auto labels = paintAxis(axis);
-    axis.ticker()->setTickColor(Qt::white);
-    axis.ticker()->setTickLabelColor(Qt::transparent);
-    const auto marks = paintAxis(axis);
+    const auto image = paintAxis(axis);
 
     const auto lowerThird = QRect{0, 0, size.width() / 3, size.height()};
-    QVERIFY2(labels.copy(lowerThird) == boundsOnly.copy(lowerThird), "Only the lower bound label is drawn near the lower bound");
-    const auto middle = QRect{size.width() / 3, 0, size.width() / 3, size.height()};
-    QVERIFY2(!inkBoundsIn(labels, middle).isNull(), "The round label at 0.5 is drawn");
+    const auto boundInk = inkBoundsIn(boundsOnly, lowerThird);
     const auto dataStart = axis.labelOverflow();
-    const auto zeroX = dataStart + (size.width() - 2.0 * dataStart) * 0.06 / 1.06;
-    const auto markArea = QRect{static_cast<int>(zeroX) - 2, 0, 5, size.height()};
-    QVERIFY2(!inkBoundsIn(marks, markArea).isNull(), qPrintable(QStringLiteral("No tick mark at 0 near x = %1").arg(zeroX)));
+    const auto zeroX = dataStart + (size.width() - 2.0 * dataStart) * 0.15 / 1.15;
+    const auto roundInk = referenceLabelInk(size, font, QStringLiteral("0.00"), 0.0, {zeroX, size.height() / 2.0});
+    QVERIFY2(roundInk.left() < boundInk.right() && roundInk.right() > boundInk.right() + 1,
+        qPrintable(QStringLiteral("Round label ink %1 must overlap the bound label ink %2 and end right of it").arg(describe(roundInk), describe(boundInk))));
+
+    const auto expected = boundInk | roundInk;
+    const auto actual = inkBoundsIn(image, lowerThird);
+    QVERIFY2(inkMatchesAlongAxis(actual, expected, Qt::Horizontal),
+        qPrintable(QStringLiteral("Tick label ink %1, expected the bound label and the round label at %2").arg(describe(actual), describe(expected))));
 }
 
 void TestAxisTickPainter::computeTicks_linearTicksAndLabels()

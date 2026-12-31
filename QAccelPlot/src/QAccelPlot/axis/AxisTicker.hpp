@@ -62,8 +62,9 @@ class AxisTicker : public QObject {
     /// logarithmic axis each bound label is a plain number with at least three significant digits of its own value.
     ///
     /// \c TickPlacement.RoundValuesAndBounds adds the two bound ticks to the round-value ticks and subticks; on a linear
-    /// axis the round labels take the decimals of the bound labels, and a round label that would overlap a bound label
-    /// is hidden.
+    /// axis the round labels take the decimals of the bound labels.
+    ///
+    /// Labels that do not fit side by side overlap.
     ///
     /// Major grid lines are at the major ticks, and sub-grid lines at the subticks. With \c TickPlacement.Bounds the
     /// sub-grid still shows the subticks and also the round values, unless \c subtickCount is 0.
