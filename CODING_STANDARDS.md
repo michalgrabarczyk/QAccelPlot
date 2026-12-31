@@ -57,6 +57,10 @@ the commands that run them.
 - Comment only what the code can't say: an unintuitive change or the reason
   behind it. Give every public C++ member a `/// \brief` documentation comment.
 - In a class or struct, declare member functions before data members.
+- Avoid `friend` access to another class's private members. It is justified when
+  the alternative is a public API that exposes internals or invites misuse, or a
+  cumbersome architecture. Operators defined as hidden friends
+  (`friend bool operator==`) are fine.
 - Give a literal whose meaning its line doesn't show a `k`-named constant,
   such as `constexpr auto kCenterRatio = qreal{0.5};` in the `.cpp`'s unnamed
   namespace. Reuse a value already named elsewhere, including in default
