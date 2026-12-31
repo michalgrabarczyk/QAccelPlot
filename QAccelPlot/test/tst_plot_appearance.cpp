@@ -359,7 +359,7 @@ void TestPlotAppearance::paddingIgnoresNonFiniteValues_data()
 
 void TestPlotAppearance::paddingIgnoresNonFiniteValues()
 {
-    QFETCH(qreal, padding);
+    QFETCH(const qreal, padding);
     QAccelPlot::PlotView plot;
     plot.setSize({400.0, 300.0});
     plot.setPadding(10.0);
