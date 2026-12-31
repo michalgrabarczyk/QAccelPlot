@@ -70,12 +70,6 @@ jobs:
             force_mesa_software: '0'
             os_name: Windows
             backend_name: Direct3D 12
-          - os: macos-15
-            backend: metal
-            prefer_software_device: '0'
-            force_mesa_software: '0'
-            os_name: macOS
-            backend_name: Metal
         # Qt Quick's D3D12 RHI was introduced in Qt 6.6.
         exclude:
           - qt_version: '6.2.4'
@@ -150,7 +144,7 @@ jobs:
       QSG_RHI_PREFER_SOFTWARE_RENDERER: ${{ matrix.platform.prefer_software_device }}
       LIBGL_ALWAYS_SOFTWARE: ${{ matrix.platform.force_mesa_software }}
       QSG_RENDER_LOOP: ${{ matrix.platform.render_loop || 'basic' }}
-      # Hosted Windows and macOS desktops expose only about 1024px of logical
+      # Hosted Windows desktops expose only about 1024px of logical
       # width. This keeps windows visible; screenshots are rendered separately
       # into full-resolution offscreen targets by the example capture helper.
       QT_SCALE_FACTOR: ${{ startsWith(matrix.platform.os, 'ubuntu-') && '1' || '0.5' }}
@@ -243,8 +237,8 @@ jobs:
         if: matrix.platform.compiler == 'clang'
         run: echo "CXX=clang++-18" >> "$GITHUB_ENV"
 
-      - name: Configure CMake (Linux and macOS)
-        if: runner.os != 'Windows'
+      - name: Configure CMake (Linux)
+        if: runner.os == 'Linux'
         run: >-
           cmake -S . -B build -G Ninja
           -DCMAKE_BUILD_TYPE=Release
@@ -285,8 +279,8 @@ jobs:
         if: runner.os == 'Linux' && matrix.platform.compiler != 'clang'
         run: xvfb-run -a ctest --test-dir build -C Release --output-on-failure -L visual-smoke
 
-      - name: Capture every example (Windows and macOS)
-        if: runner.os != 'Linux'
+      - name: Capture every example (Windows)
+        if: runner.os == 'Windows'
         run: ctest --test-dir build -C Release --output-on-failure -L visual-smoke
 
       # Proves each capture used the requested backend and Qt version. Unit tests skip their
@@ -299,12 +293,12 @@ jobs:
         if: ${{ !cancelled() && steps.build.outcome == 'success' && runner.os == 'Linux' }}
         run: xvfb-run -a ctest --test-dir build -C Release --output-on-failure -L '^unit-test$'
 
-      - name: Run unit tests (Windows and macOS)
-        if: ${{ !cancelled() && steps.build.outcome == 'success' && runner.os != 'Linux' }}
+      - name: Run unit tests (Windows)
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && runner.os == 'Windows' }}
         env:
           # Pixel checks expect one logical pixel per physical pixel; test windows fit the hosted desktop.
           QT_SCALE_FACTOR: '1'
-          # On Windows, Qt Test otherwise logs to the debugger and ctest shows no failure output.
+          # Qt Test otherwise logs to the debugger and ctest shows no failure output.
           QT_FORCE_STDERR_LOGGING: '1'
         run: ctest --test-dir build -C Release --output-on-failure -L '^unit-test$'
 

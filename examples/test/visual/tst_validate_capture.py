@@ -31,6 +31,8 @@ from validate_capture import (  # noqa: E402
 EXAMPLES_DIR = PROJECT_ROOT / "examples"
 EXAMPLE_TESTS_DIR = VISUAL_DIR.parent
 WORKFLOW_PATH = PROJECT_ROOT / ".github" / "workflows" / "build-and-test.yml"
+CI_WORKFLOW_PATH = PROJECT_ROOT / ".github" / "workflows" / "ci.yml"
+MACOS_WORKFLOW_PATH = PROJECT_ROOT / ".github" / "workflows" / "macos.yml"
 TEST_HELPERS_PATH = PROJECT_ROOT / "cmake" / "QAccelPlotTestHelpers.cmake"
 
 
@@ -109,9 +111,9 @@ class CaptureValidationTests(unittest.TestCase):
             self.assertEqual(directory.name, name, "An example directory is named after its target")
         self.assertEqual({identity.split("/")[0] for identity in registered_visual_scenarios()}, example_names())
 
-    def test_workflow_covers_every_hardware_rhi_backend(self):
+    def test_workflow_covers_every_linux_and_windows_rhi_backend(self):
         workflow = WORKFLOW_PATH.read_text(encoding="utf-8")
-        for backend in ("opengl", "vulkan", "d3d11", "d3d12", "metal"):
+        for backend in ("opengl", "vulkan", "d3d11", "d3d12"):
             with self.subTest(backend=backend):
                 self.assertRegex(workflow, rf"(?m)^\s+backend: {backend}$")
         version_axis = re.search(
@@ -203,11 +205,62 @@ class CaptureValidationTests(unittest.TestCase):
         self.assertEqual(workflow.count("-DQACCELPLOT_BUILD_TESTS=ON"), 3)
         self.assertEqual(workflow.count("--output-on-failure -L '^unit-test$'"), 2)
         self.assertIn("xvfb-run -a ctest --test-dir build -C Release --output-on-failure -L '^unit-test$'", workflow)
-        windows_and_macos = workflow.split("      - name: Run unit tests (Windows and macOS)\n", maxsplit=1)[1]
-        unit_test_step = windows_and_macos.split("\n\n", maxsplit=1)[0]
+        windows_unit_tests = workflow.split("      - name: Run unit tests (Windows)\n", maxsplit=1)[1]
+        unit_test_step = windows_unit_tests.split("\n\n", maxsplit=1)[0]
         # The job-wide 0.5 scale factor would halve the pixels the rendering tests inspect.
         self.assertIn("QT_SCALE_FACTOR: '1'", unit_test_step)
         self.assertIn("QT_FORCE_STDERR_LOGGING: '1'", unit_test_step)
+
+    def test_pull_request_workflows_have_no_macos_jobs(self):
+        for path in (WORKFLOW_PATH, CI_WORKFLOW_PATH):
+            with self.subTest(workflow=path.name):
+                self.assertNotRegex(path.read_text(encoding="utf-8"), r"(?i)macos|metal")
+
+    def test_macos_workflow_runs_only_on_request(self):
+        workflow = MACOS_WORKFLOW_PATH.read_text(encoding="utf-8")
+        triggers = re.search(r"(?m)^on:\n(?P<events>(?:[ ].*\n)+)", workflow)
+        self.assertIsNotNone(triggers)
+        self.assertEqual(re.findall(r"(?m)^  (\w+):", triggers.group("events")), ["workflow_dispatch"])
+        # A concurrency group would let one run cancel another.
+        self.assertNotIn("concurrency:", workflow)
+
+    def test_macos_workflow_tests_every_qt_version_with_metal(self):
+        workflow = MACOS_WORKFLOW_PATH.read_text(encoding="utf-8")
+        test_job = re.search(r"(?ms)^  test:\n.*?(?=^  \w|\Z)", workflow).group()
+        self.assertRegex(test_job, r"runs-on: macos-")
+        self.assertIn("fail-fast: false", test_job)
+        version_axis = re.search(r"(?m)^        qt_version:\n(?P<values>(?:          - '[^']+'\n)+)", test_job)
+        self.assertIsNotNone(version_axis)
+        self.assertLessEqual({"6.2.4", "6.8.3", "6.12.0"}, set(re.findall(r"'([^']+)'", version_axis.group("values"))))
+        self.assertIn("version: ${{ matrix.qt_version }}", test_job)
+        # Capture validation compares each render with these.
+        self.assertIn("QSG_RHI_BACKEND: metal", test_job)
+        self.assertIn("QACCELPLOT_EXPECTED_GRAPHICS_API: metal", test_job)
+        self.assertIn("QACCELPLOT_EXPECTED_QT_VERSION: ${{ matrix.qt_version }}", test_job)
+        self.assertIn("-DQACCELPLOT_BUILD_TESTS=ON", test_job)
+        self.assertIn("-DQACCELPLOT_BUILD_VISUAL_TESTS=ON", test_job)
+        self.assertIn("--target QAccelPlotExamples QAccelPlotTests", test_job)
+        for label in ("visual-smoke", "visual-validation", "'^unit-test$'"):
+            with self.subTest(label=label):
+                self.assertRegex(test_job, rf"ctest --test-dir build .*-L {re.escape(label)}\n")
+        # The job-wide 0.5 scale factor would halve the pixels the rendering tests inspect.
+        self.assertIn("QT_SCALE_FACTOR: '1'", test_job)
+        self.assertRegex(test_job, r"uses: actions/upload-artifact@")
+        self.assertRegex(test_job, r"name: \S*\$\{\{ matrix\.qt_version \}\}")
+        self.assertIn("build/examples/test/screenshots/", test_job)
+        self.assertIn("build/Testing/Temporary/LastTest.log", test_job)
+
+    def test_macos_workflow_checks_the_package_and_the_subdirectory_consumer(self):
+        workflow = MACOS_WORKFLOW_PATH.read_text(encoding="utf-8")
+        package_job = re.search(r"(?ms)^  package:\n.*?(?=^  \w|\Z)", workflow).group()
+        self.assertRegex(package_job, r"runs-on: macos-")
+        self.assertIn("version: '6.8.3'", package_job)
+        self.assertIn("cmake --install build/library", package_job)
+        self.assertIn("-DQACCELPLOT_CONSUMER_ADD_SUBDIRECTORY=ON", package_job)
+        for consumer in ("consumer-package", "consumer-subdirectory"):
+            with self.subTest(consumer=consumer):
+                self.assertIn(f"cmake -S QAccelPlot/test/consumer -B build/{consumer}", package_job)
+                self.assertIn(f"ctest --test-dir build/{consumer}", package_job)
 
     def test_workflow_provides_one_combined_screenshot_download(self):
         workflow = WORKFLOW_PATH.read_text(encoding="utf-8")
