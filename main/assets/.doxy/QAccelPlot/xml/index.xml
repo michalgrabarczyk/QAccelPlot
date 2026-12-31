@@ -441,7 +441,7 @@
     <member refid="classQAccelPlot_1_1AxisTickPainter_1a187d70a2dc4e8d4a60fc4f3e19e69141" kind="function"><name>computeRoundTickValues</name></member>
     <member refid="classQAccelPlot_1_1AxisTickPainter_1a71cd5d66792fa3430cbd9c6d472ebefa" kind="function"><name>computeLogScaleTickValues</name></member>
     <member refid="classQAccelPlot_1_1AxisTickPainter_1af09d6c027ac09a53e80ca2321255b42f" kind="function"><name>computeLinearTickValues</name></member>
-    <member refid="classQAccelPlot_1_1AxisTickPainter_1ade3e9c24469e1dd881ac69fc0b94e0c8" kind="function"><name>paintTick</name></member>
+    <member refid="classQAccelPlot_1_1AxisTickPainter_1a8d6b6ad233c09a08397023116bbd1a1b" kind="function"><name>paintTick</name></member>
     <member refid="classQAccelPlot_1_1AxisTickPainter_1acd9fc3813a7ab9d4a2e391e523d27cec" kind="function"><name>paintSubtick</name></member>
     <member refid="classQAccelPlot_1_1AxisTickPainter_1aaf6d97803eab9c3a936bf9e200dbf780" kind="function"><name>drawTickLabel</name></member>
     <member refid="classQAccelPlot_1_1AxisTickPainter_1acc07cc51a1bf11ed4111deef9ec4b258" kind="function"><name>drawRotatedTickLabel</name></member>

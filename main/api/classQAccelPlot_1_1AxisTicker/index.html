@@ -3080,7 +3080,8 @@
 </code></pre></div></p>
 <p><code>TickPlacement.Bounds</code> places ticks at the lower and upper viewport bound and draws no other calculated ticks or subtick marks. Explicit <code>tickValues</code> and <code>subtickValues</code> are drawn in every placement.</p>
 <p>On a linear axis a bound label resolves to a thousandth of the visible span, rounded up to a power of ten. On a logarithmic axis each bound label is a plain number with at least three significant digits of its own value.</p>
-<p><code>TickPlacement.RoundValuesAndBounds</code> adds the two bound ticks to the round-value ticks and subticks; on a linear axis the round labels take the decimals of the bound labels, and a round label that would overlap a bound label is hidden.</p>
+<p><code>TickPlacement.RoundValuesAndBounds</code> adds the two bound ticks to the round-value ticks and subticks; on a linear axis the round labels take the decimals of the bound labels.</p>
+<p>Labels that do not fit side by side overlap.</p>
 <p>Major grid lines are at the major ticks, and sub-grid lines at the subticks. With <code>TickPlacement.Bounds</code> the sub-grid still shows the subticks and also the round values, unless <code>subtickCount</code> is 0. </p>
 <hr>
 

@@ -1888,8 +1888,8 @@ values, so the plot can still be read between the two bounds; <code>subtickCount
 removes them.</p>
 <p>Bound labels resolve to a thousandth of the visible span, rounded up to a
 power of ten, so close bounds such as <code>1000.00100</code> and <code>1000.00200</code> still
-differ. They sit inside the axis ends; when the two overlap, the upper one is
-hidden. A unit formatter picks its prefix from the bounds. On a logarithmic
+differ. They sit inside the axis ends, and overlap when the axis is too short
+for both. A unit formatter picks its prefix from the bounds. On a logarithmic
 axis each bound label is a plain number with at least three significant digits
 of its own value, such as <code>0.0132</code>, <code>45.7</code>, and <code>4573</code>, so a low bound several
 decades down is not rounded to zero.</p>
@@ -1897,8 +1897,8 @@ decades down is not rounded to zero.</p>
 of the bound labels, as in <code>-0.137 | 0.000 0.200 0.400 0.600 | 0.663</code>; a pinned
 <code>decimals</code> applies to all labels. Decades on a logarithmic axis stay powers of
 ten. A round tick exactly at a bound
-merges into the bound tick, and a round label that would overlap a bound label
-is hidden while its mark stays.</p>
+merges into the bound tick. A round label close to a bound is still drawn and
+can overlap the bound label.</p>
 <h2 id="explicit-tick-positions">Explicit tick positions<a class="headerlink" href="#explicit-tick-positions" title="Permanent link">&para;</a></h2>
 <p><code>ticker.tickValues</code> and <code>ticker.subtickValues</code> list the data-space values of
 the major ticks and the subticks. Tick marks, tick labels, and grid lines all
@@ -1950,7 +1950,7 @@ keep labels bound to the viewport at a steady width.</p>
 <p>Choose by what the ticks should follow:</p>
 <ul>
 <li><strong><code>tickPlacement</code></strong>: round values, the viewport bounds, or both. The ticks
-  need no binding, and overlapping bound labels are hidden.</li>
+  need no binding.</li>
 <li><strong>Explicit values</strong>: positions only the application knows, such as equal
   parts of the plot or the levels of a specification.</li>
 <li><strong>Both</strong>: <code>tickPlacement</code> adds its bound ticks to <code>tickValues</code>, and <code>Bounds</code>

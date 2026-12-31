@@ -72,7 +72,7 @@ private:
     static AxisTickValues computeRoundTickValues(qreal viewportLow, qreal viewportHigh, bool logScale, const AxisTicker& ticker);
     static AxisTickValues computeLogScaleTickValues(qreal viewportLow, qreal viewportHigh, const AxisTicker& ticker);
     static AxisTickValues computeLinearTickValues(qreal viewportLow, qreal viewportHigh, const AxisTicker& ticker);
-    static void paintTick(const PaintContext& ctx, const AxisTick& tick, const Params& params, const MapToPosition& mapToPosition, bool showLabel);
+    static void paintTick(const PaintContext& ctx, const AxisTick& tick, const Params& params, const MapToPosition& mapToPosition);
     static void paintSubtick(const PaintContext& ctx, qreal value, const Params& params, const MapToPosition& mapToPosition);
     static void drawTickLabel(QPainter* painter, const QRectF& labelRect, int alignment, const QString& label);
     static void drawRotatedTickLabel(QPainter* painter, const QRectF& bounds, const QSizeF& textSize, const QString& label, qreal rotation);
