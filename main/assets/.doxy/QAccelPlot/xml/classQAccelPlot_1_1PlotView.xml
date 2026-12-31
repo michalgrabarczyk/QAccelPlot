@@ -1262,7 +1262,7 @@
           <declname>p</declname>
         </param>
         <briefdescription>
-<para>Sets the padding of every side without a padding of its own to <emphasis>p</emphasis> pixels. </para>
+<para>Sets the padding of every side without a padding of its own to <emphasis>p</emphasis> pixels; ignores NaN and infinity. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>

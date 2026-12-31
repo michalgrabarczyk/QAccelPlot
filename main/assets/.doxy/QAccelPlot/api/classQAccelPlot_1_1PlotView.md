@@ -144,7 +144,7 @@ flowchart TB
 |  void | [**setAxesAreaColor**](#function-setaxesareacolor) (const QColor & c) <br>_Sets the axes surround background color to_ _c_ _._ |
 |  void | [**setBottomPadding**](#function-setbottompadding) (qreal p) <br>_Sets the bottom padding to_ _p_ _pixels; NaN makes it follow_`padding` _again._ |
 |  void | [**setLeftPadding**](#function-setleftpadding) (qreal p) <br>_Sets the left padding to_ _p_ _pixels; NaN makes it follow_`padding` _again._ |
-|  void | [**setPadding**](#function-setpadding) (qreal p) <br>_Sets the padding of every side without a padding of its own to_ _p_ _pixels._ |
+|  void | [**setPadding**](#function-setpadding) (qreal p) <br>_Sets the padding of every side without a padding of its own to_ _p_ _pixels; ignores NaN and infinity._ |
 |  void | [**setPlotAreaColor**](#function-setplotareacolor) (const QColor & c) <br>_Sets the plot area background color to_ _c_ _._ |
 |  void | [**setRightPadding**](#function-setrightpadding) (qreal p) <br>_Sets the right padding to_ _p_ _pixels; NaN makes it follow_`padding` _again._ |
 |  void | [**setTopPadding**](#function-settoppadding) (qreal p) <br>_Sets the top padding to_ _p_ _pixels; NaN makes it follow_`padding` _again._ |
@@ -1217,7 +1217,7 @@ void QAccelPlot::PlotView::setLeftPadding (
 
 ### function setPadding {#function-setpadding}
 
-_Sets the padding of every side without a padding of its own to_ _p_ _pixels._
+_Sets the padding of every side without a padding of its own to_ _p_ _pixels; ignores NaN and infinity._
 ```C++
 void QAccelPlot::PlotView::setPadding (
     qreal p

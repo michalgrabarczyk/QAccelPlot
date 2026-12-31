@@ -2429,6 +2429,8 @@
 <li><code>LineCurve</code> lines and <code>BandSeries</code> edges keep their width, colors, and glow
   when zoomed in on a segment millions of pixels long.</li>
 <li><code>LineCurve.antialiasingFeather</code> ignores NaN instead of storing it.</li>
+<li><code>PlotView.padding</code> ignores NaN and infinity instead of storing them, which
+  left the plot area without a position or size.</li>
 <li>A viewport bound at or below 0 on a log axis is replaced by the smallest
   positive data value instead of 1e-10, in any property order, and a reversed
   axis stays reversed.</li>
