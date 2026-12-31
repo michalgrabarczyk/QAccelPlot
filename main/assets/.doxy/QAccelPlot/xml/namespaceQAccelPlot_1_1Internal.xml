@@ -52,6 +52,7 @@
     <innerclass refid="classQAccelPlot_1_1Internal_1_1CategoryTable" prot="public">QAccelPlot::Internal::CategoryTable</innerclass>
     <innerclass refid="classQAccelPlot_1_1Internal_1_1CellValues" prot="public">QAccelPlot::Internal::CellValues</innerclass>
     <innerclass refid="classQAccelPlot_1_1Internal_1_1CoordinateReader" prot="public">QAccelPlot::Internal::CoordinateReader</innerclass>
+    <innerclass refid="classQAccelPlot_1_1Internal_1_1DataPointHover" prot="public">QAccelPlot::Internal::DataPointHover</innerclass>
     <innerclass refid="classQAccelPlot_1_1Internal_1_1HeatmapCells" prot="public">QAccelPlot::Internal::HeatmapCells</innerclass>
     <innerclass refid="structQAccelPlot_1_1Internal_1_1HeatmapShaderMapping" prot="public">QAccelPlot::Internal::HeatmapShaderMapping</innerclass>
     <innerclass refid="structQAccelPlot_1_1Internal_1_1HeatmapGridDimension" prot="public">QAccelPlot::Internal::HeatmapGridDimension</innerclass>

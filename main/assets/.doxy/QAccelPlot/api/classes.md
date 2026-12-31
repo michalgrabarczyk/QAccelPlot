@@ -122,6 +122,8 @@
 * [**DataBar**](structQAccelPlot_1_1ErrorBarSeries_1_1DataBar.md)
 * [**DataBounds**](structQAccelPlot_1_1PlotSeries_1_1DataBounds.md)
 ([**QAccelPlot::PlotSeries**](classQAccelPlot_1_1PlotSeries.md))
+* [**DataPointHover**](classQAccelPlot_1_1Internal_1_1DataPointHover.md)
+([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * [**DataPointInput**](structQAccelPlot_1_1PlotSeries_1_1DataPointInput.md)
 ([**QAccelPlot::PlotSeries**](classQAccelPlot_1_1PlotSeries.md))
 * [**DataPointRun**](structQAccelPlot_1_1DataPointRun.md)

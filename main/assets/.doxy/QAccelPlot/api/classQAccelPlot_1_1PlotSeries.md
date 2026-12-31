@@ -2122,6 +2122,10 @@ void QAccelPlot::PlotSeries::setHovered (
 
 
 
+A series that highlights single data points leaves this to its `Internal::DataPointHover`. 
+
+
+        
 
 <hr>
 
@@ -2293,6 +2297,24 @@ bool QAccelPlot::PlotSeries::validateRawDataArguments (
     const void * data,
     int count
 ) const
+```
+
+
+
+
+<hr>## Friends Documentation
+
+
+
+
+
+
+### friend DataPointHover {#friend-datapointhover}
+
+```C++
+class QAccelPlot::PlotSeries::DataPointHover (
+    Internal::DataPointHover
+) 
 ```
 
 

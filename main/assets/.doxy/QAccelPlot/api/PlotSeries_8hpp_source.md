@@ -40,6 +40,7 @@
 namespace QAccelPlot {
 
 namespace Internal {
+class DataPointHover;
 class SeriesEffectList;
 }
 
@@ -244,6 +245,7 @@ protected:
 
 private:
     friend class Axis;
+    friend class Internal::DataPointHover;
     friend class SeriesInspection;
 
     // Makes the axes of the parent plot the defaults, now and whenever the plot replaces them.

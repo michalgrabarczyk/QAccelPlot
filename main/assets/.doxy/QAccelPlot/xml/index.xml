@@ -642,8 +642,7 @@
     <member refid="classQAccelPlot_1_1BarSeries_1a5cf81d1f1263af6503bf7f42ff2b3b11" kind="variable"><name>categories_</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a9666d7aee12c710b787220b9c119e0c3" kind="variable"><name>colorSource_</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a309b6a04cb427b08c8c70dd5dfef92b7" kind="variable"><name>border_</name></member>
-    <member refid="classQAccelPlot_1_1BarSeries_1a3ed90cb99cb820f2d9bafc6720d92001" kind="variable"><name>hoverColor_</name></member>
-    <member refid="classQAccelPlot_1_1BarSeries_1a146e6150c522b94f1718b8cf18dd2cf2" kind="variable"><name>hoveredIndex_</name></member>
+    <member refid="classQAccelPlot_1_1BarSeries_1acb1dea71d2714ee99731d55dc710e8e1" kind="variable"><name>hover_</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1ab4543c3cb209771760905822a3ef6136" kind="variable"><name>transition_</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a88858025dbc0b5bbf25161c35b093c36" kind="variable"><name>transitionCategories_</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1adcf5fb5cd7c79b12ca43138e63c223f2" kind="variable"><name>transitionUncategorized_</name></member>
@@ -774,7 +773,6 @@
     <member refid="classQAccelPlot_1_1BarSeries_1ae25d406b21746e24e33992f69ead69cc" kind="function"><name>barRect</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a133f70d1cddae6e1bce06b52e1ca3775" kind="function"><name>hasCategories</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a95c2e050bccb016b0a1fc5b38eebddc1" kind="function"><name>containsInPixels</name></member>
-    <member refid="classQAccelPlot_1_1BarSeries_1a3cac581398609e2438dfec724e185afc" kind="function"><name>setHoveredIndex</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1a28284e00725a1beb6c6bf29e3250d184" kind="function"><name>releaseNode</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1afb1896ce1ebcb0f006313380559b8e8f" kind="function"><name>updateMaterial</name></member>
     <member refid="classQAccelPlot_1_1BarSeries_1aeed9c88d9c13dbfb7fad8e038b4f992f" kind="function"><name>updateColormapUniforms</name></member>
@@ -866,9 +864,8 @@
     <member refid="classQAccelPlot_1_1CandlestickSeries_1afc884d074df2bddf9ae44e6c20a68da9" kind="variable"><name>spacingChangePending_</name></member>
     <member refid="classQAccelPlot_1_1CandlestickSeries_1a8c19036bef27ad13c771f67768468c7e" kind="variable"><name>lineWidth_</name></member>
     <member refid="classQAccelPlot_1_1CandlestickSeries_1a2d4e0d55fe5892948a37cfca59bdbf28" kind="variable"><name>minimumWidth_</name></member>
-    <member refid="classQAccelPlot_1_1CandlestickSeries_1a35a929096fd77ad6af486461af1e24df" kind="variable"><name>hoverColor_</name></member>
+    <member refid="classQAccelPlot_1_1CandlestickSeries_1aaf69370c6b2b1e2da03c4813e8770e16" kind="variable"><name>hover_</name></member>
     <member refid="classQAccelPlot_1_1CandlestickSeries_1a6f9795af98516fe0a7414b4a6be928e3" kind="variable"><name>hoverRadius_</name></member>
-    <member refid="classQAccelPlot_1_1CandlestickSeries_1a5d8055231ba0af8678906ced8431f8d6" kind="variable"><name>hoveredIndex_</name></member>
     <member refid="classQAccelPlot_1_1CandlestickSeries_1a1b51594d8367fac31322f844676e0145" kind="variable"><name>transition_</name></member>
     <member refid="classQAccelPlot_1_1CandlestickSeries_1a90ae8842847bd752f81978ce51415ea9" kind="variable"><name>storeTransition_</name></member>
     <member refid="classQAccelPlot_1_1CandlestickSeries_1ae766555868a26689503f0ee38585b269" kind="variable"><name>uploadedRevision_</name></member>
@@ -951,7 +948,6 @@
     <member refid="classQAccelPlot_1_1CandlestickSeries_1ad2fb94aa61ede662a2b62e7046301b27" kind="function"><name>advanceTransition</name></member>
     <member refid="classQAccelPlot_1_1CandlestickSeries_1acae57d41df0b2adbdf8a96a6b37744e4" kind="function"><name>endTransition</name></member>
     <member refid="classQAccelPlot_1_1CandlestickSeries_1a2b467307b8aea2d7ee0df43608bd9bfd" kind="function"><name>discardTransition</name></member>
-    <member refid="classQAccelPlot_1_1CandlestickSeries_1a76ed892ca37ee3e9edf5154f8db47372" kind="function"><name>setHoveredIndex</name></member>
     <member refid="classQAccelPlot_1_1CandlestickSeries_1abb9683c86f06e1488797903a4c73fb16" kind="function"><name>onGeometryChanged</name></member>
     <member refid="classQAccelPlot_1_1CandlestickSeries_1a7e556e1785ed3bda8e9653ae3aecb135" kind="function"><name>ensureSpatialGrid</name></member>
     <member refid="classQAccelPlot_1_1CandlestickSeries_1ac675eb139612cdc8a76fdcf740a6a6f4" kind="function"><name>updateMaterial</name></member>
@@ -1483,6 +1479,20 @@
     <member refid="structQAccelPlot_1_1PlotSeries_1_1DataBounds_1abbabbd392e5973083716260089771dd6" kind="variable"><name>yMin</name></member>
     <member refid="structQAccelPlot_1_1PlotSeries_1_1DataBounds_1a84fe85dea7498162621241056b82b5e1" kind="variable"><name>yMax</name></member>
   </compound>
+  <compound refid="classQAccelPlot_1_1Internal_1_1DataPointHover" kind="class"><name>QAccelPlot::Internal::DataPointHover</name>
+    <member refid="classQAccelPlot_1_1Internal_1_1DataPointHover_1af8276a0f941291e74925a6c109bc8c24" kind="variable"><name>series_</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1DataPointHover_1a6ccb68a1f0b9aad50fddd850187f5ee1" kind="variable"><name>indexChanged_</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1DataPointHover_1a5c8ee8374cc49cd368cb8a9733cfc5c3" kind="variable"><name>color_</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1DataPointHover_1a963dd05eff76a1953017d85cb31ffdaf" kind="variable"><name>index_</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1DataPointHover_1ad8ab968b86fd4c7ef54ff142d93782d5" kind="function"><name>DataPointHover</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1DataPointHover_1ad3de1ee6b7f752b2525030b2eda6c9d1" kind="function"><name>index</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1DataPointHover_1a29436d8861ebea12f31e3d1519e7b46e" kind="function"><name>setIndex</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1DataPointHover_1a0454fe458bcb57296f2494e770644918" kind="function"><name>keepWithin</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1DataPointHover_1aab61f8ba051a433307c27e70aec002da" kind="function"><name>color</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1DataPointHover_1a1b875aa324568e75c988de35777a2f72" kind="function"><name>setColor</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1DataPointHover_1ad9d77251bb2819b0fca9697af6d391e2" kind="function"><name>shaderColor</name></member>
+    <member refid="classQAccelPlot_1_1Internal_1_1DataPointHover_1a30ba8daa9296aba12d2a702821700c3e" kind="function"><name>shaderIndex</name></member>
+  </compound>
   <compound refid="structQAccelPlot_1_1PlotSeries_1_1DataPointInput" kind="struct"><name>QAccelPlot::PlotSeries::DataPointInput</name>
     <member refid="structQAccelPlot_1_1PlotSeries_1_1DataPointInput_1a3f18cb0815ff9fbef5a96725ad3f8386" kind="variable"><name>doubles</name></member>
     <member refid="structQAccelPlot_1_1PlotSeries_1_1DataPointInput_1adc763cc40d212fbf623e040bfdebce9d" kind="variable"><name>floats</name></member>
@@ -1820,9 +1830,8 @@
     <member refid="classQAccelPlot_1_1ErrorBarSeries_1a1b0b5cbe967a492b7a625fd111d46c8f" kind="variable"><name>lineWidth_</name></member>
     <member refid="classQAccelPlot_1_1ErrorBarSeries_1a5d9d496d03be588e13543d7764264ccb" kind="variable"><name>capLength_</name></member>
     <member refid="classQAccelPlot_1_1ErrorBarSeries_1a90a5274db07c316528a34293d129ef67" kind="variable"><name>offset_</name></member>
-    <member refid="classQAccelPlot_1_1ErrorBarSeries_1a36e5ae7a3e79a7b0cabe3a3ef8742896" kind="variable"><name>hoverColor_</name></member>
+    <member refid="classQAccelPlot_1_1ErrorBarSeries_1a674639705604dea882772704df6ef596" kind="variable"><name>hover_</name></member>
     <member refid="classQAccelPlot_1_1ErrorBarSeries_1a21b3684e28ea81583ef08e0d12243842" kind="variable"><name>hoverRadius_</name></member>
-    <member refid="classQAccelPlot_1_1ErrorBarSeries_1a7427ca78e12c09d196071ddeafea792b" kind="variable"><name>hoveredIndex_</name></member>
     <member refid="classQAccelPlot_1_1ErrorBarSeries_1a90c718bd8302f899c3ea731ecb0925a7" kind="variable"><name>transition_</name></member>
     <member refid="classQAccelPlot_1_1ErrorBarSeries_1a280815d760087ea68120c35a5cc1043f" kind="variable"><name>storeTransition_</name></member>
     <member refid="classQAccelPlot_1_1ErrorBarSeries_1a328ac7acdd9992dd711666f934a0c0a8" kind="variable"><name>uploadedRevision_</name></member>
@@ -1898,7 +1907,6 @@
     <member refid="classQAccelPlot_1_1ErrorBarSeries_1a2c019a355b70c20159ddbcbfac9f40be" kind="function"><name>advanceTransition</name></member>
     <member refid="classQAccelPlot_1_1ErrorBarSeries_1a56bd84a7a1f3293660b923b2399c53a3" kind="function"><name>endTransition</name></member>
     <member refid="classQAccelPlot_1_1ErrorBarSeries_1a81d2e656ede6f2475c5f6d8b1a6f7b97" kind="function"><name>discardTransition</name></member>
-    <member refid="classQAccelPlot_1_1ErrorBarSeries_1a3fb1b2fb4ff22323e2dbfe59f31558d1" kind="function"><name>setHoveredIndex</name></member>
     <member refid="classQAccelPlot_1_1ErrorBarSeries_1acf307cd704d100eea2de2518d0c76a52" kind="function"><name>onGeometryChanged</name></member>
     <member refid="classQAccelPlot_1_1ErrorBarSeries_1a5df60ce16c9be9dd733c439b26ce9b47" kind="function"><name>ensureSpatialGrid</name></member>
     <member refid="classQAccelPlot_1_1ErrorBarSeries_1a33cad19a1e8091197dedc82b01c1f747" kind="function"><name>updateMaterial</name></member>
@@ -3635,6 +3643,7 @@
     <member refid="classQAccelPlot_1_1PlotSeries_1af46b6cad22a7db687f5b6a93c960abd4" kind="variable"><name>renderCapacity_</name></member>
     <member refid="classQAccelPlot_1_1PlotSeries_1a7e959948dfdc3fded2cfd5819c62ee61" kind="variable"><name>overRenderCapacity_</name></member>
     <member refid="classQAccelPlot_1_1PlotSeries_1a9c05b17b809103942e6d7089d28f6db9" kind="friend"><name>Axis</name></member>
+    <member refid="classQAccelPlot_1_1PlotSeries_1af118f49bdbb36ad71b3764edcb19909d" kind="friend"><name>Internal::DataPointHover</name></member>
     <member refid="classQAccelPlot_1_1PlotSeries_1a42b492337423f662f507c45a51d509c3" kind="friend"><name>SeriesInspection</name></member>
     <member refid="classQAccelPlot_1_1PlotSeries_1af6f92ce1126990d2a4fcebb7a67814b4" kind="variable"><name>hoverSupported_</name></member>
     <member refid="classQAccelPlot_1_1PlotSeries_1af122f5cc3abf6129432743ac08a583be" kind="variable"><name>hoverEnabled_</name></member>
@@ -3952,9 +3961,8 @@
     <member refid="classQAccelPlot_1_1PointCloud_1a1873c12d03ec0be99a244e8c53f8936e" kind="variable"><name>color_</name></member>
     <member refid="classQAccelPlot_1_1PointCloud_1a822d60e46036546f1f90c8569ab93858" kind="variable"><name>marker_</name></member>
     <member refid="classQAccelPlot_1_1PointCloud_1aa0f835b2844f13994753d6a5490be044" kind="variable"><name>antialiasingFeather_</name></member>
-    <member refid="classQAccelPlot_1_1PointCloud_1ad77c3ef934f552ce842e2328d0a7e651" kind="variable"><name>hoverColor_</name></member>
+    <member refid="classQAccelPlot_1_1PointCloud_1af536370364aa7b099c0330c52c24cd73" kind="variable"><name>hover_</name></member>
     <member refid="classQAccelPlot_1_1PointCloud_1a0b42684ec23bb720e245c2e225e6d643" kind="variable"><name>hoverRadius_</name></member>
-    <member refid="classQAccelPlot_1_1PointCloud_1ae675afc6f71e938d1b857f62b9705d0b" kind="variable"><name>hoveredIndex_</name></member>
     <member refid="classQAccelPlot_1_1PointCloud_1a88fdaeb6803ae6065e81b8efb0d251dc" kind="variable"><name>transition_</name></member>
     <member refid="classQAccelPlot_1_1PointCloud_1a94a62a9ebc787f1d8b3fa1c78e95a669" kind="variable"><name>frameBuffer_</name></member>
     <member refid="classQAccelPlot_1_1PointCloud_1a08576e864dd31f3b8b680d046a26a8ce" kind="variable"><name>uploadedRevision_</name></member>
@@ -4027,7 +4035,6 @@
     <member refid="classQAccelPlot_1_1PointCloud_1a2fe50df8d683c596c10fdf82caf35907" kind="function"><name>applyData</name></member>
     <member refid="classQAccelPlot_1_1PointCloud_1a0a47c01e38cc60394c1657320fa8edf6" kind="function"><name>applyDoubleData</name></member>
     <member refid="classQAccelPlot_1_1PointCloud_1ae69297fbaf3cb71d681241abf377de1c" kind="function"><name>finishValueChange</name></member>
-    <member refid="classQAccelPlot_1_1PointCloud_1a92742d9da9e925e2dc7394dc39356db9" kind="function"><name>setHoveredIndex</name></member>
     <member refid="classQAccelPlot_1_1PointCloud_1ad1aed60e9356e823c4dc5b4626c1b3db" kind="function"><name>hoverPointCount</name></member>
     <member refid="classQAccelPlot_1_1PointCloud_1aa597feebf4c17132f12964685f18d025" kind="function"><name>invalidateSpatialIndex</name></member>
     <member refid="classQAccelPlot_1_1PointCloud_1a7c8e358f879c91160d85c3a4e065262f" kind="function"><name>spatialIndexReady</name></member>
@@ -4209,10 +4216,9 @@
     <member refid="classQAccelPlot_1_1RectangleSeries_1a8d59117caf07450392eccb05b1ac3f32" kind="variable"><name>color_</name></member>
     <member refid="classQAccelPlot_1_1RectangleSeries_1a37e17c01d38e355e6da8618ad0a85de5" kind="variable"><name>categories_</name></member>
     <member refid="classQAccelPlot_1_1RectangleSeries_1a3a50bb62358de53c412f4bf5fefe07f6" kind="variable"><name>border_</name></member>
-    <member refid="classQAccelPlot_1_1RectangleSeries_1a9f3cbe0746d032dd96f1b0f97c55627c" kind="variable"><name>hoverColor_</name></member>
+    <member refid="classQAccelPlot_1_1RectangleSeries_1a5bd5bfaec9439a6590eaefda143c7764" kind="variable"><name>hover_</name></member>
     <member refid="classQAccelPlot_1_1RectangleSeries_1abf29d4256b7777b7a930dfc6deaab61e" kind="variable"><name>minimumWidth_</name></member>
     <member refid="classQAccelPlot_1_1RectangleSeries_1ab08438ab8eee0a6112f9aed187c00b72" kind="variable"><name>minimumHeight_</name></member>
-    <member refid="classQAccelPlot_1_1RectangleSeries_1a03812984154d495371aee06df39555d9" kind="variable"><name>hoveredIndex_</name></member>
     <member refid="classQAccelPlot_1_1RectangleSeries_1a8e0cd30fd463999a2c7dfcbbcae951dd" kind="variable"><name>uploadedRevision_</name></member>
     <member refid="classQAccelPlot_1_1RectangleSeries_1abc038f4fe57fbc6f771d875724d18aaa" kind="variable"><name>vertexCache_</name></member>
     <member refid="classQAccelPlot_1_1RectangleSeries_1a948f13f5b87af05e249789a451493e1e" kind="variable"><name>vertexCacheHasCategories_</name></member>
@@ -4281,7 +4287,6 @@
     <member refid="classQAccelPlot_1_1RectangleSeries_1a0dbf7052bfc63c018f626be84a77f5f3" kind="function"><name>coordinate</name></member>
     <member refid="classQAccelPlot_1_1RectangleSeries_1a506a462b18ba098653bf8522881683e6" kind="function"><name>hasCategories</name></member>
     <member refid="classQAccelPlot_1_1RectangleSeries_1a121a8e144786b7e5b23c2aa7e1262c16" kind="function"><name>containsInPixels</name></member>
-    <member refid="classQAccelPlot_1_1RectangleSeries_1a897665d9d5bb4cb2470bb0e81e5d4cde" kind="function"><name>setHoveredIndex</name></member>
     <member refid="classQAccelPlot_1_1RectangleSeries_1a839dc3701b3dc14ea7ad922f8e32222e" kind="function"><name>updateMaterial</name></member>
     <member refid="classQAccelPlot_1_1RectangleSeries_1afd5c66773fa350ec0304d34ff9bec371" kind="function"><name>spatialGridReady</name></member>
     <member refid="classQAccelPlot_1_1RectangleSeries_1a6ddfc8899f6f8cc58b108a1ca6203993" kind="function"><name>hitTestInputs</name></member>
@@ -5561,6 +5566,8 @@
   <compound refid="CellValues_8hpp" kind="file"><name>CellValues.hpp</name>
   </compound>
   <compound refid="CoordinateReader_8hpp" kind="file"><name>CoordinateReader.hpp</name>
+  </compound>
+  <compound refid="DataPointHover_8hpp" kind="file"><name>DataPointHover.hpp</name>
   </compound>
   <compound refid="HeatmapCells_8hpp" kind="file"><name>HeatmapCells.hpp</name>
   </compound>

@@ -525,6 +525,10 @@
          <lastmod>2026-12-31</lastmod>
     </url>
     <url>
+         <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/classQAccelPlot_1_1Internal_1_1DataPointHover/</loc>
+         <lastmod>2026-12-31</lastmod>
+    </url>
+    <url>
          <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/structQAccelPlot_1_1Internal_1_1DataTextureStream/</loc>
          <lastmod>2026-12-31</lastmod>
     </url>
@@ -2370,6 +2374,14 @@
     </url>
     <url>
          <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/CoordinateReader_8hpp_source/</loc>
+         <lastmod>2026-12-31</lastmod>
+    </url>
+    <url>
+         <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/DataPointHover_8hpp/</loc>
+         <lastmod>2026-12-31</lastmod>
+    </url>
+    <url>
+         <loc>https://michalgrabarczyk.github.io/QAccelPlot/api/DataPointHover_8hpp_source/</loc>
          <lastmod>2026-12-31</lastmod>
     </url>
     <url>

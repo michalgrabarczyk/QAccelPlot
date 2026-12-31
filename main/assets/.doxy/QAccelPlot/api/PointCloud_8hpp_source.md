@@ -33,6 +33,7 @@
 namespace QAccelPlot {
 
 namespace Internal {
+class DataPointHover;
 class HoverIndexBudget;
 }
 
@@ -138,7 +139,6 @@ private:
     void applyData(std::vector<float>&& xyInterleaved, std::vector<float>&& values, int pointCount);
     void applyDoubleData(std::vector<double>&& xyInterleaved, std::vector<double>&& values, int pointCount);
     void finishValueChange(int previousCount);
-    void setHoveredIndex(int index);
     int hoverPointCount() const;
     void invalidateSpatialIndex();
     bool spatialIndexReady(PointSpatialIndex::Mapping mapping) const;
@@ -166,9 +166,8 @@ private:
     QColor color_{ColorPalette::dark().seriesPrimary};
     SeriesMarker* marker_{new SeriesMarker{MarkerShape::Circle, 3.0, SeriesMarker::NoneShape::Rejected, this}};
     qreal antialiasingFeather_{1.0};
-    QColor hoverColor_;
+    std::unique_ptr<Internal::DataPointHover> hover_;
     qreal hoverRadius_;
-    int hoveredIndex_{-1};
     std::unique_ptr<TransitionRunner> transition_;
     // The previous transition frame, reused for the next one.
     std::vector<double> frameBuffer_;

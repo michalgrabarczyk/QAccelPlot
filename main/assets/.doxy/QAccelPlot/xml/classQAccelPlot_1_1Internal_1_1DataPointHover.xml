@@ -1,0 +1,235 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classQAccelPlot_1_1Internal_1_1DataPointHover" kind="class" language="C++" prot="public">
+    <compoundname>QAccelPlot::Internal::DataPointHover</compoundname>
+    <includes local="no">DataPointHover.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classQAccelPlot_1_1Internal_1_1DataPointHover_1af8276a0f941291e74925a6c109bc8c24" prot="private" static="no" mutable="no">
+        <type><ref refid="classQAccelPlot_1_1PlotSeries" kindref="compound">PlotSeries</ref> &amp;</type>
+        <definition>PlotSeries&amp; QAccelPlot::Internal::DataPointHover::series_</definition>
+        <argsstring></argsstring>
+        <name>series_</name>
+        <qualifiedname>QAccelPlot::Internal::DataPointHover::series_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/DataPointHover.hpp" line="47" column="16" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/DataPointHover.hpp" bodystart="47" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1Internal_1_1DataPointHover_1a6ccb68a1f0b9aad50fddd850187f5ee1" prot="private" static="no" mutable="no">
+        <type>std::function&lt; void()&gt;</type>
+        <definition>std::function&lt;void()&gt; QAccelPlot::Internal::DataPointHover::indexChanged_</definition>
+        <argsstring></argsstring>
+        <name>indexChanged_</name>
+        <qualifiedname>QAccelPlot::Internal::DataPointHover::indexChanged_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/DataPointHover.hpp" line="48" column="19" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/DataPointHover.hpp" bodystart="48" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1Internal_1_1DataPointHover_1a5c8ee8374cc49cd368cb8a9733cfc5c3" prot="private" static="no" mutable="no">
+        <type>QColor</type>
+        <definition>QColor QAccelPlot::Internal::DataPointHover::color_</definition>
+        <argsstring></argsstring>
+        <name>color_</name>
+        <qualifiedname>QAccelPlot::Internal::DataPointHover::color_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/DataPointHover.hpp" line="49" column="12" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/DataPointHover.hpp" bodystart="49" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQAccelPlot_1_1Internal_1_1DataPointHover_1a963dd05eff76a1953017d85cb31ffdaf" prot="private" static="no" mutable="no">
+        <type>int</type>
+        <definition>int QAccelPlot::Internal::DataPointHover::index_</definition>
+        <argsstring></argsstring>
+        <name>index_</name>
+        <qualifiedname>QAccelPlot::Internal::DataPointHover::index_</qualifiedname>
+        <initializer>{-1}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/DataPointHover.hpp" line="50" column="9" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/DataPointHover.hpp" bodystart="50" bodyend="50"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1DataPointHover_1ad8ab968b86fd4c7ef54ff142d93782d5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>QAccelPlot::Internal::DataPointHover::DataPointHover</definition>
+        <argsstring>(PlotSeries &amp;series, std::function&lt; void()&gt; indexChanged, const QColor &amp;color={})</argsstring>
+        <name>DataPointHover</name>
+        <qualifiedname>QAccelPlot::Internal::DataPointHover::DataPointHover</qualifiedname>
+        <param>
+          <type><ref refid="classQAccelPlot_1_1PlotSeries" kindref="compound">PlotSeries</ref> &amp;</type>
+          <declname>series</declname>
+        </param>
+        <param>
+          <type>std::function&lt; void()&gt;</type>
+          <declname>indexChanged</declname>
+        </param>
+        <param>
+          <type>const QColor &amp;</type>
+          <declname>color</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+<para>Creates the hover state of <emphasis>series</emphasis>, with no hovered data point and <emphasis>color</emphasis> as its hover color. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><emphasis>indexChanged</emphasis> runs after every change of the index; the series emits its <computeroutput>hoveredIndexChanged()</computeroutput> there. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/DataPointHover.hpp" line="27" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1DataPointHover_1ad3de1ee6b7f752b2525030b2eda6c9d1" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int QAccelPlot::Internal::DataPointHover::index</definition>
+        <argsstring>() const</argsstring>
+        <name>index</name>
+        <qualifiedname>QAccelPlot::Internal::DataPointHover::index</qualifiedname>
+        <briefdescription>
+<para>Returns the index of the hovered data point, or -1 when none is hovered. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/DataPointHover.hpp" line="30" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1DataPointHover_1a29436d8861ebea12f31e3d1519e7b46e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::Internal::DataPointHover::setIndex</definition>
+        <argsstring>(int index)</argsstring>
+        <name>setIndex</name>
+        <qualifiedname>QAccelPlot::Internal::DataPointHover::setIndex</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>index</declname>
+        </param>
+        <briefdescription>
+<para>Sets the hovered data point to <emphasis>index</emphasis>, or to none when <emphasis>index</emphasis> is -1. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/DataPointHover.hpp" line="32" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1DataPointHover_1a0454fe458bcb57296f2494e770644918" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QAccelPlot::Internal::DataPointHover::keepWithin</definition>
+        <argsstring>(int count)</argsstring>
+        <name>keepWithin</name>
+        <qualifiedname>QAccelPlot::Internal::DataPointHover::keepWithin</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+<para>Clears the hovered data point when a data change leaves the series with only <emphasis>count</emphasis> data points. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/DataPointHover.hpp" line="34" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1DataPointHover_1aab61f8ba051a433307c27e70aec002da" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>QColor</type>
+        <definition>QColor QAccelPlot::Internal::DataPointHover::color</definition>
+        <argsstring>() const</argsstring>
+        <name>color</name>
+        <qualifiedname>QAccelPlot::Internal::DataPointHover::color</qualifiedname>
+        <briefdescription>
+<para>Returns the hover color. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/DataPointHover.hpp" line="37" column="12"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1DataPointHover_1a1b875aa324568e75c988de35777a2f72" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool QAccelPlot::Internal::DataPointHover::setColor</definition>
+        <argsstring>(const QColor &amp;color)</argsstring>
+        <name>setColor</name>
+        <qualifiedname>QAccelPlot::Internal::DataPointHover::setColor</qualifiedname>
+        <param>
+          <type>const QColor &amp;</type>
+          <declname>color</declname>
+        </param>
+        <briefdescription>
+<para>Sets the hover color to <emphasis>color</emphasis> and repaints the series. Returns whether the color changed. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/DataPointHover.hpp" line="39" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1DataPointHover_1ad9d77251bb2819b0fca9697af6d391e2" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>QColor</type>
+        <definition>QColor QAccelPlot::Internal::DataPointHover::shaderColor</definition>
+        <argsstring>() const</argsstring>
+        <name>shaderColor</name>
+        <qualifiedname>QAccelPlot::Internal::DataPointHover::shaderColor</qualifiedname>
+        <briefdescription>
+<para>Returns the color the shader draws the hovered data point with: the hover color, or transparent when it is invalid. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/DataPointHover.hpp" line="42" column="12"/>
+      </memberdef>
+      <memberdef kind="function" id="classQAccelPlot_1_1Internal_1_1DataPointHover_1a30ba8daa9296aba12d2a702821700c3e" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>float</type>
+        <definition>float QAccelPlot::Internal::DataPointHover::shaderIndex</definition>
+        <argsstring>() const</argsstring>
+        <name>shaderIndex</name>
+        <qualifiedname>QAccelPlot::Internal::DataPointHover::shaderIndex</qualifiedname>
+        <briefdescription>
+<para>Returns the index the shader highlights: the hovered index, or -1 when the hover color is invalid. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/DataPointHover.hpp" line="44" column="11"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>The hovered data point of a series that highlights single data points, and its hover color. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Owns the hover rules such series share. Setting the index updates the series&apos; <computeroutput>hovered</computeroutput> property, reports the change, and repaints the series when the change shows, that is when the hover color is valid. An invalid hover color highlights no data point. </para>
+    </detaileddescription>
+    <location file="QAccelPlot/src/QAccelPlot/series/internal/DataPointHover.hpp" line="22" column="1" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/DataPointHover.hpp" bodystart="22" bodyend="51"/>
+    <listofallmembers>
+      <member refid="classQAccelPlot_1_1Internal_1_1DataPointHover_1aab61f8ba051a433307c27e70aec002da" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::DataPointHover</scope><name>color</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1DataPointHover_1a5c8ee8374cc49cd368cb8a9733cfc5c3" prot="private" virt="non-virtual"><scope>QAccelPlot::Internal::DataPointHover</scope><name>color_</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1DataPointHover_1ad8ab968b86fd4c7ef54ff142d93782d5" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::DataPointHover</scope><name>DataPointHover</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1DataPointHover_1ad3de1ee6b7f752b2525030b2eda6c9d1" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::DataPointHover</scope><name>index</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1DataPointHover_1a963dd05eff76a1953017d85cb31ffdaf" prot="private" virt="non-virtual"><scope>QAccelPlot::Internal::DataPointHover</scope><name>index_</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1DataPointHover_1a6ccb68a1f0b9aad50fddd850187f5ee1" prot="private" virt="non-virtual"><scope>QAccelPlot::Internal::DataPointHover</scope><name>indexChanged_</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1DataPointHover_1a0454fe458bcb57296f2494e770644918" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::DataPointHover</scope><name>keepWithin</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1DataPointHover_1af8276a0f941291e74925a6c109bc8c24" prot="private" virt="non-virtual"><scope>QAccelPlot::Internal::DataPointHover</scope><name>series_</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1DataPointHover_1a1b875aa324568e75c988de35777a2f72" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::DataPointHover</scope><name>setColor</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1DataPointHover_1a29436d8861ebea12f31e3d1519e7b46e" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::DataPointHover</scope><name>setIndex</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1DataPointHover_1ad9d77251bb2819b0fca9697af6d391e2" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::DataPointHover</scope><name>shaderColor</name></member>
+      <member refid="classQAccelPlot_1_1Internal_1_1DataPointHover_1a30ba8daa9296aba12d2a702821700c3e" prot="public" virt="non-virtual"><scope>QAccelPlot::Internal::DataPointHover</scope><name>shaderIndex</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>
