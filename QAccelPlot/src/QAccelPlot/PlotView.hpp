@@ -165,7 +165,7 @@ public:
 
     /// \brief Returns the default padding of the four sides in pixels.
     qreal padding() const;
-    /// \brief Sets the padding of every side without a padding of its own to \a p pixels.
+    /// \brief Sets the padding of every side without a padding of its own to \a p pixels; ignores NaN and infinity.
     void setPadding(qreal p);
 
     /// \brief Returns the left padding in effect, in pixels.

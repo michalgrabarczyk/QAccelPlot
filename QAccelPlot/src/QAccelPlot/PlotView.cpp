@@ -466,7 +466,7 @@ qreal PlotView::padding() const
 
 void PlotView::setPadding(const qreal p)
 {
-    if (nearlyEqual(padding_, p)) {
+    if (!std::isfinite(p) || nearlyEqual(padding_, p)) {
         return;
     }
     padding_ = p;

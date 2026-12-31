@@ -40,6 +40,8 @@ private slots:
     void sidePaddingMovesOnlyItsEdge();
     void resetSidePaddingsFollowPadding();
     void undefinedSidePaddingFollowsPadding();
+    void paddingIgnoresNonFiniteValues_data();
+    void paddingIgnoresNonFiniteValues();
     void extraAxesUseIndividualLayoutSizes();
     void extraAxisSideChangesRelayout_data();
     void extraAxisSideChangesRelayout();
@@ -344,6 +346,33 @@ void TestPlotAppearance::undefinedSidePaddingFollowsPadding()
     QCOMPARE(plot->plotRect(), QRectF(10.0, 10.0, 380.0, 280.0));
     plot->setPadding(20.0);
     QCOMPARE(plot->plotRect(), QRectF(20.0, 20.0, 360.0, 260.0));
+}
+
+void TestPlotAppearance::paddingIgnoresNonFiniteValues_data()
+{
+    QTest::addColumn<qreal>("padding");
+
+    QTest::newRow("NaN") << qQNaN();
+    QTest::newRow("infinity") << qInf();
+    QTest::newRow("negative infinity") << -qInf();
+}
+
+void TestPlotAppearance::paddingIgnoresNonFiniteValues()
+{
+    QFETCH(const qreal, padding);
+    QAccelPlot::PlotView plot;
+    plot.setSize({400.0, 300.0});
+    plot.setPadding(10.0);
+    const QSignalSpy paddingChanged(&plot, &QAccelPlot::PlotView::paddingChanged);
+    const QSignalSpy bottomPaddingChanged(&plot, &QAccelPlot::PlotView::bottomPaddingChanged);
+
+    plot.setPadding(padding);
+
+    QCOMPARE(plot.padding(), 10.0);
+    QCOMPARE(plot.bottomPadding(), 10.0);
+    QCOMPARE(plot.plotRect(), QRectF(10.0, 10.0, 380.0, 280.0));
+    QCOMPARE(paddingChanged.count(), 0);
+    QCOMPARE(bottomPaddingChanged.count(), 0);
 }
 
 void TestPlotAppearance::extraAxesUseIndividualLayoutSizes()
