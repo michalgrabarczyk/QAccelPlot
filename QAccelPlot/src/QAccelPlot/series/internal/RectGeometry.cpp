@@ -4,26 +4,10 @@
 //
 #include "QAccelPlot/series/internal/RectGeometry.hpp"
 
-#include "QAccelPlot/axis/Axis.hpp"
-
 #include <algorithm>
 #include <cmath>
-#include <limits>
 
 namespace QAccelPlot::Internal {
-
-qreal edgePixel(const double value, const Axis& axis, const qreal length)
-{
-    constexpr auto kInf = std::numeric_limits<qreal>::infinity();
-    const auto belowRange = value == -kInf || (axis.logScale() && value <= 0.0);
-    if (!belowRange && value != kInf) {
-        return axis.coordToPixel(value, length);
-    }
-    // A reversed viewport range, whose viewportMin is the larger value, runs the other way.
-    const auto pixelsGrowWithData
-        = (axis.coordToPixel(axis.viewportMax(), length) >= axis.coordToPixel(axis.viewportMin(), length)) == (axis.viewportMax() >= axis.viewportMin());
-    return pixelsGrowWithData == belowRange ? -kInf : kInf;
-}
 
 std::pair<qreal, qreal> widenedSpan(const qreal a, const qreal b, const qreal minimumSize)
 {

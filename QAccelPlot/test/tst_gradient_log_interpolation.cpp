@@ -54,6 +54,9 @@ qreal axisMax(const Scene& scene)
 
 QString qmlNumber(const qreal value)
 {
+    if (std::isinf(value)) {
+        return value < 0.0 ? QStringLiteral("-Infinity") : QStringLiteral("Infinity");
+    }
     return QString::number(value, 'g', 17);
 }
 
@@ -146,8 +149,10 @@ void GradientLogInterpolationTest::colorFollowsDataValueBetweenVertices_data()
     QTest::newRow("stroke, log Y") << Scene{false, true, true, {0.5, 1.0}, {0.5, 1000.0}} << verticalStroke;
     QTest::newRow("fill, log X") << Scene{true, true, false, {1.0, 1.0}, {1000.0, 1.0}, 0.0} << horizontal;
     QTest::newRow("stroke, log X") << Scene{false, true, false, {1.0, 0.5}, {1000.0, 0.5}} << horizontal;
-    // A non-positive baseline has no log value; the fill takes its color from the height it is drawn at.
-    QTest::newRow("fill, log Y, non-positive baseline") << Scene{true, true, true, {0.0, 10.0}, {1.0, 10.0}, 0.0} << QList<QPoint>{{150, 100}, {150, 30}};
+    // The axis cannot place these baselines, so the fill starts at the bottom and takes its color from that height.
+    QTest::newRow("fill, log Y, non-positive baseline") << Scene{true, true, true, {0.0, 1000.0}, {1.0, 1000.0}, 0.0} << verticalFill;
+    QTest::newRow("fill, log Y, infinite baseline") << Scene{true, true, true, {0.0, 1000.0}, {1.0, 1000.0}, -qInf()} << verticalFill;
+    QTest::newRow("fill, linear Y, infinite baseline") << Scene{true, false, true, {0.0, 1000.0}, {1.0, 1000.0}, -qInf()} << verticalFill;
     // Values this close together differ by less than the float resolution of their log10.
     const auto narrowProbes = QList<QPoint>{{150, 250}, {150, 150}, {150, 50}};
     QTest::newRow("fill, log Y, narrow range") << Scene{true, true, true, {0.0, kNarrowMax}, {1.0, kNarrowMax}, kNarrowMin, kNarrowMin, kNarrowMax}

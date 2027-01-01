@@ -8,6 +8,7 @@
 #include "QAccelPlot/MathUtils.hpp"
 #include "QAccelPlot/QAccelPlotLogging.hpp"
 #include "QAccelPlot/effects/Glow.hpp"
+#include "QAccelPlot/internal/AxisPixel.hpp"
 #include "QAccelPlot/materials/BarMaterial.hpp"
 #include "QAccelPlot/materials/RectMaterial.hpp"
 #include "QAccelPlot/materials/internal/ColormapExtremeUniforms.hpp"

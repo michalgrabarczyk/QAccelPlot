@@ -50,6 +50,7 @@ class GradientFill : public SeriesEffect {
     /// \brief Y data value the filled area starts from. Unset by default: the \c viewportMin
     /// of each series' Y axis, so the fill follows panning and zooming.
     ///
+    /// An infinite value, or one at or below zero on a log axis, starts the fill at the plot edge.
     /// Reads NaN while unset; assign \c undefined to unset it.
     Q_PROPERTY(qreal baselineValue READ baselineValue WRITE setBaselineValue RESET resetBaselineValue NOTIFY baselineValueChanged)
     /// \brief Overall opacity of the fill area, clamped to [0, 1]; NaN is ignored. Default: 0.35.

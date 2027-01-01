@@ -118,6 +118,7 @@ private slots:
     void summariesAndFilters();
     void notifications();
     void cursor();
+    void nonPositiveCursorOnALogAxis();
     void pixelCursor();
     void snapsToClosest();
     void heatmapCells();
@@ -530,6 +531,25 @@ void TestPlotInspector::cursor()
     inspector.stepCursor(1);
     QVERIFY(!inspector.followPointer());
     QCOMPARE(inspector.model()->get(0).value("dataPointIndex").toInt(), 2);
+}
+
+void TestPlotInspector::nonPositiveCursorOnALogAxis()
+{
+    auto rig = PlotRig{0, 10, 1, 100};
+    rig.y.setLogScale(true);
+    auto inspector = PlotInspector{};
+    inspector.setPlot(&rig.plot);
+    inspector.setFollowPointer(false);
+    inspector.setCursorX(5);
+    inspector.setCursorY(-5);
+    inspector.refresh();
+
+    // The value lies below every value the axis shows, so the crosshair is at the bottom, not at the top.
+    const auto bottom = rig.plot.plotRect().bottom();
+    QVERIFY(inspector.active());
+    QCOMPARE(inspector.cursorPixelY(), bottom);
+    QCOMPARE(inspector.crosshairPosition(), QPointF(rig.pixel(5, 1).x(), bottom));
+    QCOMPARE(inspector.cursorY(), -5.0);
 }
 
 void TestPlotInspector::pixelCursor()
