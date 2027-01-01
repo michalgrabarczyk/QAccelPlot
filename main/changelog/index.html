@@ -2431,6 +2431,8 @@
 <li><code>LineCurve.antialiasingFeather</code> ignores NaN instead of storing it.</li>
 <li><code>PlotView.padding</code> ignores NaN and infinity instead of storing them, which
   left the plot area without a position or size.</li>
+<li><code>BarSeries.barOffset</code> ignores NaN and infinity instead of storing them, which
+  made every bar disappear.</li>
 <li>A viewport bound at or below 0 on a log axis is replaced by the smallest
   positive data value instead of 1e-10, in any property order, and a reversed
   axis stays reversed.</li>

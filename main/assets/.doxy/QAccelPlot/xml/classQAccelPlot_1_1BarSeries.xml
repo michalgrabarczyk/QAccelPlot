@@ -749,7 +749,7 @@
           <declname>offset</declname>
         </param>
         <briefdescription>
-<para>Sets the shift of every bar along the position axis to <emphasis>offset</emphasis> data units. </para>
+<para>Sets the shift of every bar along the position axis to <emphasis>offset</emphasis> data units; ignores NaN and infinity. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>

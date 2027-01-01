@@ -248,7 +248,7 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 |  Q\_INVOKABLE void | [**replaceData**](#function-replacedata-12) (int index, qreal position, qreal value) <br>_Replaces bar_ _index_ _with (__position_ _,__value_ _), keeping its category. Triggers a redraw._ |
 |  Q\_INVOKABLE void | [**replaceData**](#function-replacedata-22) (int index, qreal position, qreal value, const QVariant & category) <br>_Like_ `replaceData` _(__index_ _,__position_ _,__value_ _) and also sets the bar's category to__category_ _._ |
 |  void | [**resetHoverColor**](#function-resethovercolor) () <br>_Unsets the fill color of the hovered bar, so no highlight is drawn._  |
-|  void | [**setBarOffset**](#function-setbaroffset) (qreal offset) <br>_Sets the shift of every bar along the position axis to_ _offset_ _data units._ |
+|  void | [**setBarOffset**](#function-setbaroffset) (qreal offset) <br>_Sets the shift of every bar along the position axis to_ _offset_ _data units; ignores NaN and infinity._ |
 |  void | [**setBarWidth**](#function-setbarwidth) (qreal width) <br>_Sets the bar width to_ _width_ _data units. Negative values are clamped to 0._ |
 |  void | [**setBaselineValue**](#function-setbaselinevalue) (qreal baselineValue) <br>_Sets the value the bars start from to_ _baselineValue_ _. NaN is ignored._ |
 |  void | [**setCategories**](#function-setcategories) (const QList&lt; [**Category**](classQAccelPlot_1_1Category.md) \* &gt; & categories) <br>_Replaces the categories with_ _categories_ _. The series does not take ownership._ |
@@ -1533,7 +1533,7 @@ void QAccelPlot::BarSeries::resetHoverColor ()
 
 ### function setBarOffset {#function-setbaroffset}
 
-_Sets the shift of every bar along the position axis to_ _offset_ _data units._
+_Sets the shift of every bar along the position axis to_ _offset_ _data units; ignores NaN and infinity._
 ```C++
 void QAccelPlot::BarSeries::setBarOffset (
     qreal offset
