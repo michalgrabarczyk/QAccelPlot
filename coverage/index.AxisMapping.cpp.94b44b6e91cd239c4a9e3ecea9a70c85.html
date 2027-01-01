@@ -26,7 +26,7 @@
     </tr>
     <tr>
       <th scope="row">Date:</th>
-      <td>2027-01-01 21:10:08</td>
+      <td>2027-01-01 22:23:04</td>
     </tr>
   </table>
 </div>
@@ -70,10 +70,10 @@
       <th>Call count</th>
       <th>Block coverage</th>
     </tr>
-    <tr><td><a href="#l16">QAccelPlot::AxisMapping::fromMapped(double) const (line 16)</a></td><td>called 21120 times</td><td>100.0%</td></tr>
-    <tr><td><a href="#l27">QAccelPlot::AxisMapping::toCoord(double, double) const (line 27)</a></td><td>called 21006 times</td><td>100.0%</td></tr>
-    <tr><td><a href="#l11">QAccelPlot::AxisMapping::toMapped(double) const (line 11)</a></td><td>called 55187358 times</td><td>100.0%</td></tr>
-    <tr><td><a href="#l21">QAccelPlot::AxisMapping::toPixel(double, double) const (line 21)</a></td><td>called 19471498 times</td><td>100.0%</td></tr>
+    <tr><td><a href="#l16">QAccelPlot::AxisMapping::fromMapped(double) const (line 16)</a></td><td>called 21124 times</td><td>100.0%</td></tr>
+    <tr><td><a href="#l27">QAccelPlot::AxisMapping::toCoord(double, double) const (line 27)</a></td><td>called 21010 times</td><td>100.0%</td></tr>
+    <tr><td><a href="#l11">QAccelPlot::AxisMapping::toMapped(double) const (line 11)</a></td><td>called 55187295 times</td><td>100.0%</td></tr>
+    <tr><td><a href="#l21">QAccelPlot::AxisMapping::toPixel(double, double) const (line 21)</a></td><td>called 19471473 times</td><td>100.0%</td></tr>
   </table>
 </details>
 
@@ -161,7 +161,7 @@
       <td class="lineno"><a id="l11" href="#l11">11</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">55187358</td>
+      <td class="linecount coveredLine">55187295</td>
       <td class="src coveredLine"><span class="kt">double</span><span class="w"> </span><span class="nf">AxisMapping::toMapped</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">value</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">noexcept</span></td>
     </tr>
     <tr class="source-line">
@@ -177,12 +177,12 @@
         <details class="linebranchDetails">
           <summary class="linebranchSummary">2/2</summary>
           <div class="linebranchContents">
-            <div class="takenBranch">&check; Branch 0 taken 3342 times.</div>
-            <div class="takenBranch">&check; Branch 1 taken 55184016 times.</div>
+            <div class="takenBranch">&check; Branch 0 taken 3645 times.</div>
+            <div class="takenBranch">&check; Branch 1 taken 55183650 times.</div>
           </div>
         </details>
       </td>
-      <td class="linecount coveredLine">55187358</td>
+      <td class="linecount coveredLine">55187295</td>
       <td class="src coveredLine"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">logarithmic</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">log10</span><span class="p">(</span><span class="n">value</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">value</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
@@ -203,7 +203,7 @@
       <td class="lineno"><a id="l16" href="#l16">16</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">21120</td>
+      <td class="linecount coveredLine">21124</td>
       <td class="src coveredLine"><span class="kt">double</span><span class="w"> </span><span class="nf">AxisMapping::fromMapped</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">mapped</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">noexcept</span></td>
     </tr>
     <tr class="source-line">
@@ -219,12 +219,12 @@
         <details class="linebranchDetails">
           <summary class="linebranchSummary">2/2</summary>
           <div class="linebranchContents">
-            <div class="takenBranch">&check; Branch 0 taken 132 times.</div>
-            <div class="takenBranch">&check; Branch 1 taken 20988 times.</div>
+            <div class="takenBranch">&check; Branch 0 taken 134 times.</div>
+            <div class="takenBranch">&check; Branch 1 taken 20990 times.</div>
           </div>
         </details>
       </td>
-      <td class="linecount coveredLine">21120</td>
+      <td class="linecount coveredLine">21124</td>
       <td class="src coveredLine"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">logarithmic</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">pow</span><span class="p">(</span><span class="mf">10.0</span><span class="p">,</span><span class="w"> </span><span class="n">mapped</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">mapped</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
@@ -245,7 +245,7 @@
       <td class="lineno"><a id="l21" href="#l21">21</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">19471498</td>
+      <td class="linecount coveredLine">19471473</td>
       <td class="src coveredLine"><span class="kt">double</span><span class="w"> </span><span class="nf">AxisMapping::toPixel</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">value</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">length</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">noexcept</span></td>
     </tr>
     <tr class="source-line">
@@ -259,7 +259,7 @@
       <td class="lineno"><a id="l23" href="#l23">23</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">19471498</td>
+      <td class="linecount coveredLine">19471473</td>
       <td class="src coveredLine"><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">ratio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">toMapped</span><span class="p">(</span><span class="n">value</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">origin</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">span</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
@@ -268,12 +268,12 @@
         <details class="linebranchDetails">
           <summary class="linebranchSummary">2/2</summary>
           <div class="linebranchContents">
-            <div class="takenBranch">&check; Branch 0 taken 10301897 times.</div>
-            <div class="takenBranch">&check; Branch 1 taken 9169601 times.</div>
+            <div class="takenBranch">&check; Branch 0 taken 10301908 times.</div>
+            <div class="takenBranch">&check; Branch 1 taken 9169565 times.</div>
           </div>
         </details>
       </td>
-      <td class="linecount coveredLine">19471498</td>
+      <td class="linecount coveredLine">19471473</td>
       <td class="src coveredLine"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="n">flipped</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mf">1.0</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">ratio</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ratio</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">length</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
@@ -294,7 +294,7 @@
       <td class="lineno"><a id="l27" href="#l27">27</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">21006</td>
+      <td class="linecount coveredLine">21010</td>
       <td class="src coveredLine"><span class="kt">double</span><span class="w"> </span><span class="nf">AxisMapping::toCoord</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">pixel</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">length</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">noexcept</span></td>
     </tr>
     <tr class="source-line">
@@ -310,19 +310,19 @@
         <details class="linebranchDetails">
           <summary class="linebranchSummary">2/2</summary>
           <div class="linebranchContents">
-            <div class="takenBranch">&check; Branch 0 taken 9826 times.</div>
-            <div class="takenBranch">&check; Branch 1 taken 11180 times.</div>
+            <div class="takenBranch">&check; Branch 0 taken 9829 times.</div>
+            <div class="takenBranch">&check; Branch 1 taken 11181 times.</div>
           </div>
         </details>
       </td>
-      <td class="linecount coveredLine">21006</td>
+      <td class="linecount coveredLine">21010</td>
       <td class="src coveredLine"><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">ratio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">flipped</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mf">1.0</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">(</span><span class="n">pixel</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">length</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">pixel</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">length</span><span class="p">;</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l30" href="#l30">30</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">21006</td>
+      <td class="linecount coveredLine">21010</td>
       <td class="src coveredLine"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">fromMapped</span><span class="p">(</span><span class="n">origin</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">ratio</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">span</span><span class="p">);</span></td>
     </tr>
     <tr class="source-line">
