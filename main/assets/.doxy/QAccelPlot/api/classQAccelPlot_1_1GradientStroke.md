@@ -83,8 +83,8 @@ flowchart TB
 | property [**Colormap**](classQAccelPlot_1_1Colormap.md) \* | [**colormap**](classQAccelPlot_1_1GradientStroke.md#property-colormap-12)  <br>[_**Colormap**_](classQAccelPlot_1_1Colormap.md) _supplying the color stops. Overrides_`gradient` _when set._ |
 | property Qt::Orientation | [**direction**](classQAccelPlot_1_1GradientStroke.md#property-direction-12)  <br>[_**Axis**_](classQAccelPlot_1_1Axis.md) _along which the gradient color varies:_`Qt.Horizontal` _for X values,_`Qt.Vertical` _for Y values. Default:_`Qt.Horizontal` _._ |
 | property QObject \* | [**gradient**](classQAccelPlot_1_1GradientStroke.md#property-gradient-12)  <br>_A Qt_ `Gradient` _(or compatible) object supplying the color stops._ |
-| property qreal | [**valueMax**](classQAccelPlot_1_1GradientStroke.md#property-valuemax-12)  <br>_Data value at gradient position 1. Unset by default: the largest value of each series along_ `direction` _, or of its axis data range when the series has no valid data point._ |
-| property qreal | [**valueMin**](classQAccelPlot_1_1GradientStroke.md#property-valuemin-12)  <br>_Data value at gradient position 0. Unset by default: the smallest value of each series along_ `direction` _, or of its axis data range when the series has no valid data point._ |
+| property qreal | [**valueMax**](classQAccelPlot_1_1GradientStroke.md#property-valuemax-12)  <br>_Data value at gradient position 1, or at position 0 when_ `direction` _is_`Qt.Vertical` _. Unset by default: the largest value of each series along_`direction` _, or of its axis data range when the series has no valid data point._ |
+| property qreal | [**valueMin**](classQAccelPlot_1_1GradientStroke.md#property-valuemin-12)  <br>_Data value at gradient position 0, or at position 1 when_ `direction` _is_`Qt.Vertical` _. Unset by default: the smallest value of each series along_`direction` _, or of its axis data range when the series has no valid data point._ |
 
 
 ## Public Properties inherited from QAccelPlot::SeriesEffect
@@ -93,7 +93,7 @@ See [QAccelPlot::SeriesEffect](classQAccelPlot_1_1SeriesEffect.md)
 
 | Type | Name |
 | ---: | :--- |
-| property QML\_ANONYMOUSbool | [**enabled**](classQAccelPlot_1_1SeriesEffect.md#property-enabled-12)  <br>_Whether this effect is active. Disabled effects are ignored during rendering._  |
+| property QML\_ANONYMOUSbool | [**enabled**](classQAccelPlot_1_1SeriesEffect.md#property-enabled-12)  <br>_Whether the series draws this effect. Default:_ `true` _._ |
 
 
 
@@ -135,15 +135,15 @@ See [QAccelPlot::SeriesEffect](classQAccelPlot_1_1SeriesEffect.md)
 |  QObject \* | [**gradient**](#function-gradient-22) () const<br>_Returns the Qt Gradient object supplying color stops._  |
 |  const [**GradientColorPayload**](structQAccelPlot_1_1GradientColorPayload.md) & | [**payload**](#function-payload) () const<br>_Returns a snapshot of all stroke parameters, updated on the GUI thread when the effect changes._  |
 | virtual void | [**refresh**](#function-refresh) () override<br>_Re-reads the_ `gradient` _stops, which can change without a notification, and emits_`effectChanged()` _if they differ from the snapshot._ |
-|  void | [**resetValueMax**](#function-resetvaluemax) () <br>_Unsets the value at gradient position 1, so each series' data range applies again._  |
-|  void | [**resetValueMin**](#function-resetvaluemin) () <br>_Unsets the value at gradient position 0, so each series' data range applies again._  |
+|  void | [**resetValueMax**](#function-resetvaluemax) () <br>_Unsets the maximum of the gradient's value range, so each series' data range applies again._  |
+|  void | [**resetValueMin**](#function-resetvaluemin) () <br>_Unsets the minimum of the gradient's value range, so each series' data range applies again._  |
 |  void | [**setColormap**](#function-setcolormap) ([**Colormap**](classQAccelPlot_1_1Colormap.md) \* colormap) <br>_Sets the colormap to_ _colormap_ _. Pass_`nullptr` _to take the stops from_`gradient` _._ |
 |  void | [**setDirection**](#function-setdirection) (Qt::Orientation direction) <br>_Sets the gradient direction to_ _direction_ _._ |
 |  void | [**setGradient**](#function-setgradient) (QObject \* gradient) <br>_Sets the Qt Gradient object to_ _gradient_ _._ |
-|  void | [**setValueMax**](#function-setvaluemax) (qreal value) <br>_Sets the data value at gradient position 1 to_ _value_ _. NaN unsets it._ |
-|  void | [**setValueMin**](#function-setvaluemin) (qreal value) <br>_Sets the data value at gradient position 0 to_ _value_ _. NaN unsets it._ |
-|  qreal | [**valueMax**](#function-valuemax-22) () const<br>_Returns the data value at gradient position 1, or NaN when each series' data range applies._  |
-|  qreal | [**valueMin**](#function-valuemin-22) () const<br>_Returns the data value at gradient position 0, or NaN when each series' data range applies._  |
+|  void | [**setValueMax**](#function-setvaluemax) (qreal value) <br>_Sets the maximum of the gradient's value range to_ _value_ _. NaN unsets it._ |
+|  void | [**setValueMin**](#function-setvaluemin) (qreal value) <br>_Sets the minimum of the gradient's value range to_ _value_ _. NaN unsets it._ |
+|  qreal | [**valueMax**](#function-valuemax-22) () const<br>_Returns the maximum of the gradient's value range, or NaN when each series' data range applies._  |
+|  qreal | [**valueMin**](#function-valuemin-22) () const<br>_Returns the minimum of the gradient's value range, or NaN when each series' data range applies._  |
 
 
 ## Public Functions inherited from QAccelPlot::SeriesEffect
@@ -280,7 +280,7 @@ QObject* QAccelPlot::GradientStroke::gradient;
 
 ### property valueMax {#property-valuemax-12}
 
-_Data value at gradient position 1. Unset by default: the largest value of each series along_ `direction` _, or of its axis data range when the series has no valid data point._
+_Data value at gradient position 1, or at position 0 when_ `direction` _is_`Qt.Vertical` _. Unset by default: the largest value of each series along_`direction` _, or of its axis data range when the series has no valid data point._
 ```C++
 qreal QAccelPlot::GradientStroke::valueMax;
 ```
@@ -299,7 +299,7 @@ Reads NaN while unset; assign `undefined` to unset it.
 
 ### property valueMin {#property-valuemin-12}
 
-_Data value at gradient position 0. Unset by default: the smallest value of each series along_ `direction` _, or of its axis data range when the series has no valid data point._
+_Data value at gradient position 0, or at position 1 when_ `direction` _is_`Qt.Vertical` _. Unset by default: the smallest value of each series along_`direction` _, or of its axis data range when the series has no valid data point._
 ```C++
 qreal QAccelPlot::GradientStroke::valueMin;
 ```
@@ -495,7 +495,7 @@ Implements [*QAccelPlot::SeriesEffect::refresh*](classQAccelPlot_1_1SeriesEffect
 
 ### function resetValueMax {#function-resetvaluemax}
 
-_Unsets the value at gradient position 1, so each series' data range applies again._ 
+_Unsets the maximum of the gradient's value range, so each series' data range applies again._ 
 ```C++
 void QAccelPlot::GradientStroke::resetValueMax () 
 ```
@@ -510,7 +510,7 @@ void QAccelPlot::GradientStroke::resetValueMax ()
 
 ### function resetValueMin {#function-resetvaluemin}
 
-_Unsets the value at gradient position 0, so each series' data range applies again._ 
+_Unsets the minimum of the gradient's value range, so each series' data range applies again._ 
 ```C++
 void QAccelPlot::GradientStroke::resetValueMin () 
 ```
@@ -576,7 +576,7 @@ void QAccelPlot::GradientStroke::setGradient (
 
 ### function setValueMax {#function-setvaluemax}
 
-_Sets the data value at gradient position 1 to_ _value_ _. NaN unsets it._
+_Sets the maximum of the gradient's value range to_ _value_ _. NaN unsets it._
 ```C++
 void QAccelPlot::GradientStroke::setValueMax (
     qreal value
@@ -593,7 +593,7 @@ void QAccelPlot::GradientStroke::setValueMax (
 
 ### function setValueMin {#function-setvaluemin}
 
-_Sets the data value at gradient position 0 to_ _value_ _. NaN unsets it._
+_Sets the minimum of the gradient's value range to_ _value_ _. NaN unsets it._
 ```C++
 void QAccelPlot::GradientStroke::setValueMin (
     qreal value
@@ -610,7 +610,7 @@ void QAccelPlot::GradientStroke::setValueMin (
 
 ### function valueMax {#function-valuemax-22}
 
-_Returns the data value at gradient position 1, or NaN when each series' data range applies._ 
+_Returns the maximum of the gradient's value range, or NaN when each series' data range applies._ 
 ```C++
 qreal QAccelPlot::GradientStroke::valueMax () const
 ```
@@ -625,7 +625,7 @@ qreal QAccelPlot::GradientStroke::valueMax () const
 
 ### function valueMin {#function-valuemin-22}
 
-_Returns the data value at gradient position 0, or NaN when each series' data range applies._ 
+_Returns the minimum of the gradient's value range, or NaN when each series' data range applies._ 
 ```C++
 qreal QAccelPlot::GradientStroke::valueMin () const
 ```

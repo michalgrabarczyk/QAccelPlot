@@ -327,7 +327,7 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 | ---: | :--- |
 | virtual void | [**applyDataPoints**](#function-applydatapoints) ([**DataPointInput**](structQAccelPlot_1_1PlotSeries_1_1DataPointInput.md) && input) override<br>_Stores_ _input_ _, animating it from the drawn error bars while a transition is enabled._ |
 | virtual void | [**onAxisScaleChanged**](#function-onaxisscalechanged) () override<br>_Refreshes the hover lookup and repaints after a bound axis changes between linear and log scale._  |
-| virtual void | [**onDataPointsChanged**](#function-ondatapointschanged) (const [**DataUpdate**](structQAccelPlot_1_1PlotSeries_1_1DataUpdate.md) & dataUpdate) override<br>_Refreshes the hover lookup and the count after the data points changed._  |
+| virtual void | [**onDataPointsChanged**](#function-ondatapointschanged) (const [**DataUpdate**](structQAccelPlot_1_1PlotSeries_1_1DataUpdate.md) & dataUpdate) override<br>_Refreshes the hover lookup after the data points changed._  |
 | virtual bool | [**supportsEffect**](#function-supportseffect) (const [**SeriesEffect**](classQAccelPlot_1_1SeriesEffect.md) & effect) override const<br>_Returns_ `true` _for_`Glow` _._ |
 
 
@@ -352,7 +352,7 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 |  void | [**discardDataBounds**](classQAccelPlot_1_1PlotSeries.md#function-discarddatabounds) () <br>_Discards the_ `DataBounds` _of the data update in progress, so that its records are scanned._ |
 |  const [**Internal::SeriesEffectList**](classQAccelPlot_1_1Internal_1_1SeriesEffectList.md) & | [**effectList**](classQAccelPlot_1_1PlotSeries.md#function-effectlist) () const<br>_Returns the effects of the series._  |
 |  bool | [**event**](classQAccelPlot_1_1PlotSeries.md#function-event) (QEvent \* event) override<br>_Withholds hover events from a series beneath another series under the cursor._  |
-|  void | [**extendXDataRange**](classQAccelPlot_1_1PlotSeries.md#function-extendxdatarange) (qreal x) <br>_Widens the X range to include_ _x_ _and notifies the bound axes._ |
+|  void | [**extendXDataRange**](classQAccelPlot_1_1PlotSeries.md#function-extendxdatarange) (qreal x) <br>_Widens the X range to include_ _x_ _and notifies the horizontal axis._ |
 |  void | [**extendYDataRange**](classQAccelPlot_1_1PlotSeries.md#function-extendydatarange) (qreal y) <br>_Widens the Y range to include_ _y_ _. A non-finite__y_ _leaves the range unchanged._ |
 | virtual [**Internal::FitRoom**](structQAccelPlot_1_1Internal_1_1FitRoom.md) | [**fitRoom**](classQAccelPlot_1_1PlotSeries.md#function-fitroom) (Qt::Orientation dimension) const<br>_Returns the ends of the data range along_ _dimension_ _that a fit leaves room beyond._ |
 | virtual bool | [**inspectionAvailable**](classQAccelPlot_1_1PlotSeries.md#function-inspectionavailable) () const<br>_Returns false while the records are ambiguous, such as during a data transition. Default: true._  |
@@ -400,7 +400,7 @@ Each data point is an `(x, y, low, high)` quadruple. `orientation` selects the a
 `setErrorData()` and `appendErrorData()` take errors relative to the value instead of bounds, one for both sides or one per side, and store the bounds they give. A NaN error gives a NaN bound.
 
 
-Data points are uploaded to the GPU as a float data texture once per data change; panning, zooming, and changing `lineWidth`, `capLength`, or `offset` only change shader uniforms. The `setData()` overloads keep doubles and upload them relative to an origin near the viewport, so large coordinates such as epoch timestamps stay precise. The `setDataF()` overloads store floats and upload them without conversion.
+Data points are uploaded to the GPU as a float data texture once per data change; panning, zooming, and changing `lineWidth`, `capLength`, or `offset` only change shader uniforms. The `setData()` overloads keep doubles and upload them relative to an origin near the viewport, and again when the viewport moves far from it, so large coordinates such as epoch timestamps stay precise. The `setDataF()` overloads store floats and upload them without conversion.
 
 
 
@@ -427,7 +427,7 @@ A data point is not drawn or hovered when its position (`x` for vertical, `y` fo
 **
 **
 
-`hoveredIndex` is the error bar within `hoverRadius` pixels of the cursor, the nearest one when several are, and the one with the highest index on a tie. A valid `hoverColor` draws it. Only the topmost series under the cursor is hovered: set `hoverEnabled` to `false` to leave hover to the series beneath.
+`hoveredIndex` is the error bar within `hoverRadius` pixels of the cursor, the nearest one when several are, and the one with the highest index on a tie. A valid `hoverColor` draws it.
 
 
 
@@ -435,7 +435,7 @@ A data point is not drawn or hovered when its position (`x` for vertical, `y` fo
 **
 **
 
-`enterTransition` animates added error bars, `updateTransition` kept ones, and `exitTransition` removed ones, matched by index. With a `MorphTransition`, kept error bars move to their new position, value, and bounds; a `GrowTransition` grows the value and both bounds from its baseline. `count`, `errorBarAt()`, the data ranges, and inspection use the new data from the start of the animation, while hover picks the error bars as drawn. While a transition is enabled, the `setDataF()` overloads store doubles. `appendData()`, `appendErrorData()`, `replaceData()`, and replacing, clearing, or cancelling a transition skip to the new data; `clearData()` runs the exit transition.
+`enterTransition` animates added error bars, `updateTransition` kept ones, and `exitTransition` removed ones, matched by index. With a `MorphTransition`, kept error bars move to their new position, value, and bounds; a `GrowTransition` grows the value and both bounds from its baseline. `count`, `errorBarAt()`, the data ranges, and inspection use the new data from the start of the animation, while hover picks the error bars as drawn. When a transition animates the change, the `setDataF()` overloads store doubles. `appendData()`, `appendErrorData()`, `replaceData()`, and replacing, clearing, or canceling a transition skip to the new data; `clearData()` runs the exit transition.
 
 
 
@@ -444,7 +444,7 @@ A data point is not drawn or hovered when its position (`x` for vertical, `y` fo
 **
 
 At most 16,777,216 (2^24) error bars are drawn, fewer on GPUs whose maximum texture size is below
-* Error bars beyond the limit are not drawn or hovered, and a warning is logged once.
+* Error bars beyond the limit are not drawn or hovered, and a warning is logged.
 
 
 
@@ -1668,7 +1668,7 @@ Implements [*QAccelPlot::PlotSeries::onAxisScaleChanged*](classQAccelPlot_1_1Plo
 
 ### function onDataPointsChanged {#function-ondatapointschanged}
 
-_Refreshes the hover lookup and the count after the data points changed._ 
+_Refreshes the hover lookup after the data points changed._ 
 ```C++
 virtual void QAccelPlot::ErrorBarSeries::onDataPointsChanged (
     const DataUpdate & dataUpdate

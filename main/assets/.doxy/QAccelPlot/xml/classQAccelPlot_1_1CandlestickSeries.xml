@@ -54,7 +54,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="97" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" bodystart="97" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="96" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" bodystart="96" bodyend="-1"/>
       </memberdef>
       <memberdef kind="property" id="classQAccelPlot_1_1CandlestickSeries_1a7169ea37247fcedd12569dfeeb46c013" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type>QColor</type>
@@ -71,7 +71,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="99" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" bodystart="99" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="98" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" bodystart="98" bodyend="-1"/>
       </memberdef>
       <memberdef kind="property" id="classQAccelPlot_1_1CandlestickSeries_1ad700a58a9dcc63c6b4edcfd5f6c52cbd" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type>QColor</type>
@@ -88,7 +88,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="101" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" bodystart="101" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="100" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" bodystart="100" bodyend="-1"/>
       </memberdef>
       <memberdef kind="property" id="classQAccelPlot_1_1CandlestickSeries_1a5bb4d2b882467365f8b9b9076eb76211" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type>qreal</type>
@@ -106,7 +106,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="105" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" bodystart="105" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="104" column="5" bodyfile="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" bodystart="104" bodyend="-1"/>
       </memberdef>
       <memberdef kind="property" id="classQAccelPlot_1_1CandlestickSeries_1aa999c261864225b4105a62f9bcc44940" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type>qreal</type>
@@ -120,7 +120,7 @@
 <para>Distance between neighboring candles in x data units. </para>
         </briefdescription>
         <detaileddescription>
-<para>Defaults to the smallest positive gap between consecutive x values in stored order, ignoring non-finite ones, or 1 without such a gap. Reading it returns the spacing in effect. Assign a positive value to pin it, for example on timestamps with gaps; assign <computeroutput>undefined</computeroutput> to return to the default. While the default applies, <computeroutput><ref refid="classQAccelPlot_1_1CandlestickSeries_1aec9911ca32fb7be04541dca645789a66" kindref="member">spacingChanged()</ref></computeroutput> is emitted on every data change. </para>
+<para>Defaults to the smallest positive gap between consecutive x values in stored order, ignoring non-finite ones, or 1 without such a gap. Reading it returns the spacing in effect. Assign a positive value to pin it, for example on timestamps with gaps; assign <computeroutput>undefined</computeroutput> to return to the default. While the default applies, replacing all data points emits <computeroutput><ref refid="classQAccelPlot_1_1CandlestickSeries_1aec9911ca32fb7be04541dca645789a66" kindref="member">spacingChanged()</ref></computeroutput> even when the spacing stays the same. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
@@ -278,7 +278,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="351" column="11" bodyfile="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" bodystart="351" bodyend="351"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="349" column="11" bodyfile="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" bodystart="349" bodyend="349"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1CandlestickSeries_1a9325adbc54ffb1fff8b23acd8fd9063d" prot="private" static="no" mutable="no">
         <type>QColor</type>
@@ -292,7 +292,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="352" column="12" bodyfile="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" bodystart="352" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="350" column="12" bodyfile="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" bodystart="350" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1CandlestickSeries_1aa6947d450c1b2e6d8783f2137801201a" prot="private" static="no" mutable="no">
         <type>QColor</type>
@@ -306,7 +306,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="353" column="12" bodyfile="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" bodystart="353" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="351" column="12" bodyfile="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" bodystart="351" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1CandlestickSeries_1a822fd95421f6380c106208496970c6cf" prot="private" static="no" mutable="no">
         <type>qreal</type>
@@ -321,7 +321,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="354" column="11" bodyfile="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" bodystart="354" bodyend="354"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="352" column="11" bodyfile="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" bodystart="352" bodyend="352"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1CandlestickSeries_1a08bc9086f0b6895f330b654a19e78ef9" prot="private" static="no" mutable="no">
         <type>qreal</type>
@@ -336,7 +336,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="356" column="11" bodyfile="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" bodystart="356" bodyend="356"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="354" column="11" bodyfile="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" bodystart="354" bodyend="354"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1CandlestickSeries_1a34d992aa39cb50396364daa9e0b66a94" prot="private" static="no" mutable="yes">
         <type>AutoSpacing</type>
@@ -350,7 +350,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="357" column="25" bodyfile="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" bodystart="357" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="355" column="25" bodyfile="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" bodystart="355" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1CandlestickSeries_1afc884d074df2bddf9ae44e6c20a68da9" prot="private" static="no" mutable="no">
         <type>bool</type>
@@ -365,7 +365,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="359" column="10" bodyfile="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" bodystart="359" bodyend="359"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="357" column="10" bodyfile="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" bodystart="357" bodyend="357"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1CandlestickSeries_1a8c19036bef27ad13c771f67768468c7e" prot="private" static="no" mutable="no">
         <type>qreal</type>
@@ -380,7 +380,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="360" column="11" bodyfile="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" bodystart="360" bodyend="360"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="358" column="11" bodyfile="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" bodystart="358" bodyend="358"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1CandlestickSeries_1a2d4e0d55fe5892948a37cfca59bdbf28" prot="private" static="no" mutable="no">
         <type>qreal</type>
@@ -395,7 +395,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="361" column="11" bodyfile="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" bodystart="361" bodyend="361"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="359" column="11" bodyfile="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" bodystart="359" bodyend="359"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1CandlestickSeries_1aaf69370c6b2b1e2da03c4813e8770e16" prot="private" static="no" mutable="no">
         <type>std::unique_ptr&lt; <ref refid="classQAccelPlot_1_1Internal_1_1DataPointHover" kindref="compound">Internal::DataPointHover</ref> &gt;</type>
@@ -409,7 +409,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="362" column="21" bodyfile="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" bodystart="362" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="360" column="21" bodyfile="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" bodystart="360" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1CandlestickSeries_1a6f9795af98516fe0a7414b4a6be928e3" prot="private" static="no" mutable="no">
         <type>qreal</type>
@@ -423,7 +423,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="363" column="11" bodyfile="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" bodystart="363" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="361" column="11" bodyfile="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" bodystart="361" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1CandlestickSeries_1a1b51594d8367fac31322f844676e0145" prot="private" static="no" mutable="no">
         <type>std::unique_ptr&lt; <ref refid="classQAccelPlot_1_1TransitionRunner" kindref="compound">TransitionRunner</ref> &gt;</type>
@@ -437,7 +437,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="364" column="21" bodyfile="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" bodystart="364" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="362" column="21" bodyfile="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" bodystart="362" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1CandlestickSeries_1a90ae8842847bd752f81978ce51415ea9" prot="private" static="no" mutable="no">
         <type>std::unique_ptr&lt; <ref refid="classQAccelPlot_1_1Internal_1_1StoreTransition" kindref="compound">Internal::StoreTransition</ref> &gt;</type>
@@ -451,7 +451,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="366" column="21" bodyfile="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" bodystart="366" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="364" column="21" bodyfile="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" bodystart="364" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1CandlestickSeries_1ae766555868a26689503f0ee38585b269" prot="private" static="no" mutable="no">
         <type>std::uint64_t</type>
@@ -466,7 +466,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="368" column="19" bodyfile="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" bodystart="368" bodyend="368"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="366" column="19" bodyfile="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" bodystart="366" bodyend="366"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1CandlestickSeries_1a6b83821de2da1ec9ea0b34f26d87e986" prot="private" static="no" mutable="no">
         <type>std::unique_ptr&lt; <ref refid="classQAccelPlot_1_1Internal_1_1RecordHitIndex" kindref="compound">Internal::RecordHitIndex</ref> &gt;</type>
@@ -480,7 +480,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="370" column="21" bodyfile="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" bodystart="370" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="368" column="21" bodyfile="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" bodystart="368" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -1057,11 +1057,11 @@
 <para>Replaces data point <emphasis>index</emphasis> with (<emphasis>x</emphasis>, <emphasis>open</emphasis>, <emphasis>high</emphasis>, <emphasis>low</emphasis>, <emphasis>close</emphasis>). Triggers a redraw. </para>
         </briefdescription>
         <detaileddescription>
-<para>An <emphasis>index</emphasis> out of range logs a warning and changes nothing. The data ranges and the default <computeroutput>spacing</computeroutput> update in place, except that a new <emphasis>x</emphasis> rescans the x values for the default <computeroutput>spacing</computeroutput>. When the default <computeroutput>spacing</computeroutput> changes, or the candle no longer reaches an edge of the data ranges that it reached before, the next read of the data ranges rescans the candles. </para>
+<para>An <emphasis>index</emphasis> out of range logs a warning and changes nothing. A new <emphasis>x</emphasis> rescans the x values for the default <computeroutput>spacing</computeroutput>. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="223" column="22"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="221" column="22"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1CandlestickSeries_1aea4832c226bfcd58d7b8f364b71ac095" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>Q_INVOKABLE void</type>
@@ -1096,7 +1096,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="225" column="22"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="223" column="22"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1CandlestickSeries_1ae8cfeb34bf0bc1f2df71db29bc606a62" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1131,7 +1131,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="228" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="226" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1CandlestickSeries_1aa9f72ce250b78d8acde4d45719d044d8" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>Q_INVOKABLE void</type>
@@ -1147,7 +1147,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="235" column="22"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="233" column="22"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1CandlestickSeries_1aaa37c61b4a221fdbecc7d90331315073" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>Q_INVOKABLE QVariantMap</type>
@@ -1166,7 +1166,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="238" column="29"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="236" column="29"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1CandlestickSeries_1aed6cd92649a70f6306cc5c785c4320ce" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>Q_INVOKABLE int</type>
@@ -1186,7 +1186,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="242" column="21"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="240" column="21"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1CandlestickSeries_1a00ffda65a8f546cd0717e437ca32b300" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -1206,7 +1206,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="247" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="245" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1CandlestickSeries_1a5615889cceabfee35f5e3e2dbd25f455" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1230,7 +1230,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="231" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="229" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1CandlestickSeries_1af143a846c63372800995a0bd4f058598" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1253,7 +1253,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="231" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="229" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1CandlestickSeries_1a683165ce25c4f4a2f0cf3a36852c3721" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1280,7 +1280,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="231" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="229" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1CandlestickSeries_1ad10aa7307918305c127eb0b98c962484" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1307,7 +1307,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="231" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="229" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1CandlestickSeries_1aa3475ca31d506b1b1c28ea586d61402e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1330,7 +1330,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="232" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="230" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1CandlestickSeries_1a1180d75ce402fbf92fd7d95a4d0acda4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1353,7 +1353,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="232" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="230" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1CandlestickSeries_1ab0d977683b1b06807842ade3c6011a3a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1380,7 +1380,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="232" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="230" column="5"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1CandlestickSeries_1a795dc3374e83da98b6a471bb55f51fbd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1407,7 +1407,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="232" column="5"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="230" column="5"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="signal">
@@ -1424,7 +1424,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="251" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="249" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1CandlestickSeries_1acd8a413bbc0d5167cd231b99ac8d5a84" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1439,7 +1439,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="253" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="251" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1CandlestickSeries_1aff97963b1189bb185b315c58bbed6cff" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1454,7 +1454,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="255" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="253" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1CandlestickSeries_1ace57d9756732bf728cdbcc6b67b636b3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1469,7 +1469,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="257" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="255" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1CandlestickSeries_1aec9911ca32fb7be04541dca645789a66" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1484,7 +1484,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="259" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="257" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1CandlestickSeries_1a5f73fb7c72f05c5feb5cea07ea0c280d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1499,7 +1499,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="261" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="259" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1CandlestickSeries_1a77f5d671e6485d077c4816cd3930fee7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1514,7 +1514,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="263" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="261" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1CandlestickSeries_1a37767a60086421870947bc2260b40c1e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1529,7 +1529,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="265" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="263" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1CandlestickSeries_1a7a85adca1fe552b034b559389442da03" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1544,7 +1544,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="267" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="265" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1CandlestickSeries_1af0bb72459935da65c716a00c645bdda1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1559,7 +1559,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="269" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="267" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1CandlestickSeries_1a538cdf4599be7c7c27c2ec3ccd45300b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1574,7 +1574,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="271" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="269" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1CandlestickSeries_1abd70ee429604d5360e7e48922a34a6ea" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1589,7 +1589,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="273" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="271" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1CandlestickSeries_1a095b5f62c09394a554e8f95b01671bfe" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1604,7 +1604,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="275" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="273" column="10"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="protected-func">
@@ -1626,7 +1626,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="288" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="286" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1CandlestickSeries_1a53460ca0bcb5eaeb46d98e33468d5239" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>bool</type>
@@ -1646,7 +1646,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="290" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="288" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1CandlestickSeries_1a3f911031a7feefb7ba34856ca4e05c28" prot="protected" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
@@ -1662,7 +1662,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="292" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="290" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1CandlestickSeries_1ad1c1022d7b689b2797ec208049c28066" prot="protected" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>bool</type>
@@ -1682,7 +1682,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="294" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="292" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1CandlestickSeries_1ae914599d61c34a5a452c017efac0577e" prot="protected" static="no" const="no" explicit="no" inline="no" virt="virtual">
         <type>void</type>
@@ -1702,7 +1702,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="296" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="294" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1CandlestickSeries_1afffe8bc85f10d339e974dd926f1b6cae" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type><ref refid="structQAccelPlot_1_1PlotSeries_1_1DataRanges" kindref="compound">DataRanges</ref></type>
@@ -1718,7 +1718,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="298" column="16"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="296" column="16"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1CandlestickSeries_1a30d0b592342b50177fde72432c067ec4" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type><ref refid="classQAccelPlot_1_1DataPointStore_1a3c5f6977a02576c276183ba07642e508" kindref="member">DataPointStore::Ranges</ref></type>
@@ -1742,7 +1742,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="300" column="28"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="298" column="28"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -1758,7 +1758,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="330" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="328" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1CandlestickSeries_1a793477e31b9fd3c689e5f3cad9d63951" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1772,7 +1772,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="331" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="329" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1CandlestickSeries_1af1c58c2200fc57c99580c1653e99a07b" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>double</type>
@@ -1786,7 +1786,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="332" column="12"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="330" column="12"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1CandlestickSeries_1a985b0cc6ce639d59fe905daf51e66ba9" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1804,7 +1804,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="333" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="331" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1CandlestickSeries_1a94a88cb963da0693c08f035733333c00" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::optional&lt; CandleBoxes &gt;</type>
@@ -1822,7 +1822,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="335" column="19"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="333" column="19"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1CandlestickSeries_1a4cc746c74f504b60dae40f23e42262cd" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>std::optional&lt; qreal &gt;</type>
@@ -1844,7 +1844,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="337" column="19"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="335" column="19"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1CandlestickSeries_1a7573b72bc9af56dfc99cdc4667705bcd" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1862,7 +1862,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="338" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="336" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1CandlestickSeries_1a27891b57d54826732d8d6ef26c63ef82" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1884,7 +1884,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="339" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="337" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1CandlestickSeries_1a713f7584961f665ac9e8b7833a2954ad" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="classQAccelPlot_1_1TransitionRunner_1a94c528648c0b3cfcd9e3fe3b998822ea" kindref="member">TransitionRunner::Layout</ref></type>
@@ -1898,7 +1898,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="341" column="30"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="339" column="30"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1CandlestickSeries_1ad2fb94aa61ede662a2b62e7046301b27" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1912,7 +1912,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="343" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="341" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1CandlestickSeries_1acae57d41df0b2adbdf8a96a6b37744e4" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1926,7 +1926,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="345" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="343" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1CandlestickSeries_1a2b467307b8aea2d7ee0df43608bd9bfd" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1940,7 +1940,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="346" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="344" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1CandlestickSeries_1abb9683c86f06e1488797903a4c73fb16" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1954,7 +1954,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="347" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="345" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1CandlestickSeries_1a7e556e1785ed3bda8e9653ae3aecb135" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1968,7 +1968,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="348" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="346" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1CandlestickSeries_1ac675eb139612cdc8a76fdcf740a6a6f4" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1990,7 +1990,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="349" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="347" column="10"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -1999,7 +1999,7 @@
     <detaileddescription>
 <para>Each data point is an <computeroutput>(x, open, high, low, close)</computeroutput> quintuple. <computeroutput>style</computeroutput> draws a candle as a body from its open to its close over a wick from its low to its high, or as an OHLC bar: a line from its low to its high with the open as a tick to the left and the close as a tick to the right. A candle whose close is at or above its open is drawn in <computeroutput>upColor</computeroutput>, any other in <computeroutput>downColor</computeroutput>.</para>
 <para>A candle is <computeroutput>candleWidth</computeroutput> times <computeroutput>spacing</computeroutput> wide, at least <computeroutput>minimumWidth</computeroutput> pixels. <computeroutput>spacing</computeroutput> is the smallest positive gap between consecutive x values unless set. To skip non-trading gaps, use the bar index as x and map it to a date with a tick label formatter.</para>
-<para>Data points are uploaded to the GPU as a float data texture once per data change; panning, zooming, and changing <computeroutput>style</computeroutput>, the colors, or the widths only change shader uniforms. The <computeroutput><ref refid="classQAccelPlot_1_1CandlestickSeries_1aea4832c226bfcd58d7b8f364b71ac095" kindref="member">setData()</ref></computeroutput> overloads keep doubles and upload them relative to an origin near the viewport, so large coordinates such as epoch timestamps stay precise. The <computeroutput><ref refid="classQAccelPlot_1_1CandlestickSeries_1aa3475ca31d506b1b1c28ea586d61402e" kindref="member">setDataF()</ref></computeroutput> overloads store floats and upload them without conversion.</para>
+<para>Data points are uploaded to the GPU as a float data texture once per data change; panning, zooming, and changing <computeroutput>style</computeroutput>, the colors, or the widths only change shader uniforms. The <computeroutput><ref refid="classQAccelPlot_1_1CandlestickSeries_1aea4832c226bfcd58d7b8f364b71ac095" kindref="member">setData()</ref></computeroutput> overloads keep doubles and upload them relative to an origin near the viewport, and again when the viewport moves far from it, so large coordinates such as epoch timestamps stay precise. The <computeroutput><ref refid="classQAccelPlot_1_1CandlestickSeries_1aa3475ca31d506b1b1c28ea586d61402e" kindref="member">setDataF()</ref></computeroutput> overloads store floats and upload them without conversion.</para>
 <para><programlisting><codeline><highlight class="normal">QAccelPlot.CandlestickSeries<sp/>{</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classQAccelPlot_1_1PlotSeries_1a250150d8eaea44c2608375839747b2b2" kindref="member">xAxis</ref>:<sp/>plot.xAxis</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classQAccelPlot_1_1PlotSeries_1ae021f84424e1ea4ad44576961ac7d402" kindref="member">yAxis</ref>:<sp/>plot.yAxis</highlight></codeline>
@@ -2008,12 +2008,12 @@
 </programlisting></para>
 <para><simplesect kind="par"><title>Invalid data points</title><para>A candle is not drawn or hovered when its <computeroutput>x</computeroutput> is NaN or ±Inf, or not strictly positive on a log-scale axis, or when its open or close is NaN. A NaN high or low leaves out that half of the wick or line, which then ends at the body. An infinite value, and a value that is not strictly positive on a log-scale axis, extends past the plot edge. Inconsistent values, such as a high below the body, are drawn as given. On a log-scale x axis, a candle whose left edge would be at or below 0 starts at its <computeroutput>x</computeroutput>. Auto-ranging counts every valid coordinate and widens x by half a candle on each side.</para>
 </simplesect>
-<simplesect kind="par"><title>Hover</title><para><computeroutput>hoveredIndex</computeroutput> is the candle whose body, wick, line, or ticks lie within <computeroutput>hoverRadius</computeroutput> pixels of the cursor, the nearest one when several do, and the one with the highest index on a tie. A valid <computeroutput>hoverColor</computeroutput> draws it. Only the topmost series under the cursor is hovered: set <computeroutput>hoverEnabled</computeroutput> to <computeroutput>false</computeroutput> to leave hover to the series beneath.</para>
+<simplesect kind="par"><title>Hover</title><para><computeroutput>hoveredIndex</computeroutput> is the candle whose body, wick, line, or ticks lie within <computeroutput>hoverRadius</computeroutput> pixels of the cursor, the nearest one when several do, and the one with the highest index on a tie. A valid <computeroutput>hoverColor</computeroutput> draws it.</para>
 </simplesect>
-<simplesect kind="par"><title>Transitions</title><para><computeroutput>enterTransition</computeroutput> animates added candles, <computeroutput>updateTransition</computeroutput> kept ones, and <computeroutput>exitTransition</computeroutput> removed ones, matched by index. With a <computeroutput><ref refid="classQAccelPlot_1_1MorphTransition" kindref="compound">MorphTransition</ref></computeroutput>, kept candles move to their new x, open, high, low, and close; a <computeroutput><ref refid="classQAccelPlot_1_1GrowTransition" kindref="compound">GrowTransition</ref></computeroutput> grows the high, low, and close from each candle&apos;s open unless its <computeroutput>baseline</computeroutput> is set. <computeroutput>count</computeroutput>, <computeroutput><ref refid="classQAccelPlot_1_1CandlestickSeries_1aaa37c61b4a221fdbecc7d90331315073" kindref="member">candleAt()</ref></computeroutput>, the data ranges, <computeroutput>spacing</computeroutput>, and inspection use the new data from the start of the animation, while hover picks the candles as drawn. While a transition is enabled, the <computeroutput><ref refid="classQAccelPlot_1_1CandlestickSeries_1aa3475ca31d506b1b1c28ea586d61402e" kindref="member">setDataF()</ref></computeroutput> overloads store doubles. <computeroutput><ref refid="classQAccelPlot_1_1CandlestickSeries_1a1910aaa6ffd3b7cf68a5b37cffe65f37" kindref="member">appendData()</ref></computeroutput>, <computeroutput><ref refid="classQAccelPlot_1_1CandlestickSeries_1afcb738a932435ef5111b7de925de1213" kindref="member">replaceData()</ref></computeroutput>, and replacing, clearing, or cancelling a transition skip to the new data; <computeroutput><ref refid="classQAccelPlot_1_1CandlestickSeries_1aa9f72ce250b78d8acde4d45719d044d8" kindref="member">clearData()</ref></computeroutput> runs the exit transition.</para>
+<simplesect kind="par"><title>Transitions</title><para><computeroutput>enterTransition</computeroutput> animates added candles, <computeroutput>updateTransition</computeroutput> kept ones, and <computeroutput>exitTransition</computeroutput> removed ones, matched by index. With a <computeroutput><ref refid="classQAccelPlot_1_1MorphTransition" kindref="compound">MorphTransition</ref></computeroutput>, kept candles move to their new x, open, high, low, and close; a <computeroutput><ref refid="classQAccelPlot_1_1GrowTransition" kindref="compound">GrowTransition</ref></computeroutput> grows the high, low, and close from each candle&apos;s open unless its <computeroutput>baseline</computeroutput> is set. <computeroutput>count</computeroutput>, <computeroutput><ref refid="classQAccelPlot_1_1CandlestickSeries_1aaa37c61b4a221fdbecc7d90331315073" kindref="member">candleAt()</ref></computeroutput>, the data ranges, <computeroutput>spacing</computeroutput>, and inspection use the new data from the start of the animation, while hover picks the candles as drawn. When a transition animates the change, the <computeroutput><ref refid="classQAccelPlot_1_1CandlestickSeries_1aa3475ca31d506b1b1c28ea586d61402e" kindref="member">setDataF()</ref></computeroutput> overloads store doubles. <computeroutput><ref refid="classQAccelPlot_1_1CandlestickSeries_1a1910aaa6ffd3b7cf68a5b37cffe65f37" kindref="member">appendData()</ref></computeroutput>, <computeroutput><ref refid="classQAccelPlot_1_1CandlestickSeries_1afcb738a932435ef5111b7de925de1213" kindref="member">replaceData()</ref></computeroutput>, and replacing, clearing, or canceling a transition skip to the new data; <computeroutput><ref refid="classQAccelPlot_1_1CandlestickSeries_1aa9f72ce250b78d8acde4d45719d044d8" kindref="member">clearData()</ref></computeroutput> runs the exit transition.</para>
 </simplesect>
 <simplesect kind="par"><title>Limits</title><para>At most 16,777,216 (2^24) candles are drawn, fewer on GPUs whose maximum texture size is below<orderedlist>
-<listitem><para>Candles beyond the limit are not drawn or hovered, and a warning is logged once.</para>
+<listitem><para>Candles beyond the limit are not drawn or hovered, and a warning is logged.</para>
 </listitem></orderedlist>
 </para>
 </simplesect>
@@ -2055,7 +2055,7 @@
         <label>QQuickItem</label>
       </node>
     </collaborationgraph>
-    <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="92" column="1" bodyfile="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" bodystart="92" bodyend="371"/>
+    <location file="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" line="91" column="1" bodyfile="QAccelPlot/src/QAccelPlot/series/CandlestickSeries.hpp" bodystart="91" bodyend="369"/>
     <listofallmembers>
       <member refid="classQAccelPlot_1_1CandlestickSeries_1ad2fb94aa61ede662a2b62e7046301b27" prot="private" virt="non-virtual"><scope>QAccelPlot::CandlestickSeries</scope><name>advanceTransition</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1aa50a2e98279148ec50bee53527029caf" prot="public" virt="non-virtual"><scope>QAccelPlot::CandlestickSeries</scope><name>animating</name></member>

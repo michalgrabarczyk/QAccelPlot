@@ -91,7 +91,7 @@ See [QAccelPlot::SeriesEffect](classQAccelPlot_1_1SeriesEffect.md)
 
 | Type | Name |
 | ---: | :--- |
-| property QML\_ANONYMOUSbool | [**enabled**](classQAccelPlot_1_1SeriesEffect.md#property-enabled-12)  <br>_Whether this effect is active. Disabled effects are ignored during rendering._  |
+| property QML\_ANONYMOUSbool | [**enabled**](classQAccelPlot_1_1SeriesEffect.md#property-enabled-12)  <br>_Whether the series draws this effect. Default:_ `true` _._ |
 
 
 
@@ -226,7 +226,7 @@ QEasingCurve QAccelPlot::FadeTrail::easing;
 
 
 
-`InQuad` keeps most of the trail dim, like the decaying trace of an oscilloscope; `QEasingCurve::Linear` rises evenly. Values outside [0, 1] are clamped. 
+`InQuad` keeps most of the trail dim; `QEasingCurve::Linear` rises evenly. Values outside [0, 1] are clamped. 
 
 
         

@@ -314,7 +314,7 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 | virtual [**InspectionRecord**](structQAccelPlot_1_1InspectionRecord.md) | [**inspectionRecord**](#function-inspectionrecord) (int index) override const<br>_Returns the rectangle at_ _index_ _with its edges and category._ |
 | virtual [**InspectionRecord**](structQAccelPlot_1_1InspectionRecord.md) | [**inspectionRecordAt**](#function-inspectionrecordat) (const QPointF & position) override const<br>_Returns the rectangle drawn at the series-local_ _position_ _._ |
 | virtual void | [**onAxisScaleChanged**](#function-onaxisscalechanged) () override<br>_Repaints with the coordinates mapped for the new scale._  |
-| virtual void | [**onDataPointsChanged**](#function-ondatapointschanged) (const [**DataUpdate**](structQAccelPlot_1_1PlotSeries_1_1DataUpdate.md) & dataUpdate) override<br>_Refreshes the vertices, the hover index, and the count after the rectangles changed._  |
+| virtual void | [**onDataPointsChanged**](#function-ondatapointschanged) (const [**DataUpdate**](structQAccelPlot_1_1PlotSeries_1_1DataUpdate.md) & dataUpdate) override<br>_Refreshes the vertices and the hover index after the rectangles changed._  |
 | virtual bool | [**recordInspectionSupported**](#function-recordinspectionsupported) () override const<br>_Returns true: rectangles are inspected as records._  |
 |  QSGNode \* | [**updatePaintNode**](#function-updatepaintnode) (QSGNode \* oldNode, UpdatePaintNodeData \*) override<br> |
 
@@ -340,7 +340,7 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 |  void | [**discardDataBounds**](classQAccelPlot_1_1PlotSeries.md#function-discarddatabounds) () <br>_Discards the_ `DataBounds` _of the data update in progress, so that its records are scanned._ |
 |  const [**Internal::SeriesEffectList**](classQAccelPlot_1_1Internal_1_1SeriesEffectList.md) & | [**effectList**](classQAccelPlot_1_1PlotSeries.md#function-effectlist) () const<br>_Returns the effects of the series._  |
 |  bool | [**event**](classQAccelPlot_1_1PlotSeries.md#function-event) (QEvent \* event) override<br>_Withholds hover events from a series beneath another series under the cursor._  |
-|  void | [**extendXDataRange**](classQAccelPlot_1_1PlotSeries.md#function-extendxdatarange) (qreal x) <br>_Widens the X range to include_ _x_ _and notifies the bound axes._ |
+|  void | [**extendXDataRange**](classQAccelPlot_1_1PlotSeries.md#function-extendxdatarange) (qreal x) <br>_Widens the X range to include_ _x_ _and notifies the horizontal axis._ |
 |  void | [**extendYDataRange**](classQAccelPlot_1_1PlotSeries.md#function-extendydatarange) (qreal y) <br>_Widens the Y range to include_ _y_ _. A non-finite__y_ _leaves the range unchanged._ |
 | virtual [**Internal::FitRoom**](structQAccelPlot_1_1Internal_1_1FitRoom.md) | [**fitRoom**](classQAccelPlot_1_1PlotSeries.md#function-fitroom) (Qt::Orientation dimension) const<br>_Returns the ends of the data range along_ _dimension_ _that a fit leaves room beyond._ |
 | virtual bool | [**inspectionAvailable**](classQAccelPlot_1_1PlotSeries.md#function-inspectionavailable) () const<br>_Returns false while the records are ambiguous, such as during a data transition. Default: true._  |
@@ -382,7 +382,7 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 ## Detailed Description
 
 
-Rectangles are stored as interleaved (x1, y1, x2, y2) values and uploaded to the GPU as a float data texture, making it suitable for millions of rectangles. The `setData()` overloads keep doubles and upload them relative to an origin near the data, so large coordinates such as epoch timestamps stay precise. The `setDataF()` overloads store floats and upload them without conversion. Hover detection uses an internal `SpatialGrid`; rectangles spanning more than 64 grid cells are tested linearly.
+Rectangles are stored as interleaved (x1, y1, x2, y2) values and uploaded to the GPU as a float data texture. The `setData()` overloads keep doubles and upload them relative to an origin near the viewport, so large coordinates such as epoch timestamps stay precise. The `setDataF()` overloads store floats and upload them without conversion.
 
 
 An infinite edge extends the rectangle to the plot edge, e.g. `y1` = -Infinity and `y2` = +Infinity for a full-height span. Infinite edges don't affect the axes' data ranges, but `Axis::rescaleToData()` leaves room for a rectangle that would otherwise end at the plot edge it starts from, unless the rectangles were set with `DataBounds`. Rectangles with a NaN edge are not drawn or hovered.
@@ -736,7 +736,7 @@ bool QAccelPlot::RectangleSeries::contains (
 
 
 
-Hover delivery uses this test, so stacked series underneath still receive hover events outside this series rectangles. 
+Hover delivery uses this test, so stacked series underneath still receive hover events outside the rectangles. 
 
 
         
@@ -1012,7 +1012,7 @@ Q_INVOKABLE void QAccelPlot::RectangleSeries::setData (
 
 
 
-A missing or null `x1` / `y1` is -Infinity and a missing `x2` / `y2` is +Infinity, so `{ x1: 8, x2: 12 }` is a full-height span. An optional `category` is a category `value` or `name`; names resolve against `categories` now. Any other `category` is ignored with a warning.
+A missing or null `x1` / `y1` is -Infinity and a missing or null `x2` / `y2` is +Infinity, so `{ x1: 8, x2: 12 }` is a full-height span. An optional `category` is a category `value` or `name`; names resolve against `categories` now. Any other `category` is ignored with a warning.
 
 
 A `Date` is read as milliseconds since the Unix epoch, and a `QDate` in a list from C++ as its midnight in UTC. Any other edge that is not a number is NaN, and the first one logs a warning. 
@@ -1226,7 +1226,7 @@ Q_INVOKABLE void QAccelPlot::RectangleSeries::setDataPointCategories (
 
 
 
-An empty list clears them; any other size must equal `count`. Other values leave their rectangle without a category and log a warning. 
+An empty list clears them; any other size must equal `count`. `null` leaves its rectangle without a category. Any other value does too and logs a warning. 
 
 
         
@@ -1426,7 +1426,7 @@ Implements [*QAccelPlot::PlotSeries::onAxisScaleChanged*](classQAccelPlot_1_1Plo
 
 ### function onDataPointsChanged {#function-ondatapointschanged}
 
-_Refreshes the vertices, the hover index, and the count after the rectangles changed._ 
+_Refreshes the vertices and the hover index after the rectangles changed._ 
 ```C++
 virtual void QAccelPlot::RectangleSeries::onDataPointsChanged (
     const DataUpdate & dataUpdate

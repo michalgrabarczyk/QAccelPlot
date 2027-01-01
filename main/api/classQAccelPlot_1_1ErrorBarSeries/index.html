@@ -3169,7 +3169,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">virtual void</td>
-<td style="text-align: left;"><a href="#function-ondatapointschanged"><strong>onDataPointsChanged</strong></a> (const <a href="../structQAccelPlot_1_1PlotSeries_1_1DataUpdate/"><strong>DataUpdate</strong></a> &amp; dataUpdate) override<br><em>Refreshes the hover lookup and the count after the data points changed.</em></td>
+<td style="text-align: left;"><a href="#function-ondatapointschanged"><strong>onDataPointsChanged</strong></a> (const <a href="../structQAccelPlot_1_1PlotSeries_1_1DataUpdate/"><strong>DataUpdate</strong></a> &amp; dataUpdate) override<br><em>Refreshes the hover lookup after the data points changed.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">virtual bool</td>
@@ -3249,7 +3249,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-extendxdatarange"><strong>extendXDataRange</strong></a> (qreal x) <br><em>Widens the X range to include</em> <em>x</em> <em>and notifies the bound axes.</em></td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-extendxdatarange"><strong>extendXDataRange</strong></a> (qreal x) <br><em>Widens the X range to include</em> <em>x</em> <em>and notifies the horizontal axis.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
@@ -3384,7 +3384,7 @@
 <h2 id="detailed-description">Detailed Description<a class="headerlink" href="#detailed-description" title="Permanent link">&para;</a></h2>
 <p>Each data point is an <code>(x, y, low, high)</code> quadruple. <code>orientation</code> selects the axis that <code>low</code> and <code>high</code> lie on: a vertical error bar is drawn at <code>x</code> from <code>low</code> to <code>high</code> along the Y axis, and a horizontal one at <code>y</code> from <code>low</code> to <code>high</code> along the X axis. The other coordinate, <code>y</code> for vertical and <code>x</code> for horizontal error bars, is the value the bounds belong to. The series does not draw it: draw the values with a <code>PointCloud</code> or <code>LineCurve</code> declared after the error bars, so that its markers are drawn and hovered on top. The same <code>xs</code> and <code>ys</code> then feed both series.</p>
 <p><code>setErrorData()</code> and <code>appendErrorData()</code> take errors relative to the value instead of bounds, one for both sides or one per side, and store the bounds they give. A NaN error gives a NaN bound.</p>
-<p>Data points are uploaded to the GPU as a float data texture once per data change; panning, zooming, and changing <code>lineWidth</code>, <code>capLength</code>, or <code>offset</code> only change shader uniforms. The <code>setData()</code> overloads keep doubles and upload them relative to an origin near the viewport, so large coordinates such as epoch timestamps stay precise. The <code>setDataF()</code> overloads store floats and upload them without conversion.</p>
+<p>Data points are uploaded to the GPU as a float data texture once per data change; panning, zooming, and changing <code>lineWidth</code>, <code>capLength</code>, or <code>offset</code> only change shader uniforms. The <code>setData()</code> overloads keep doubles and upload them relative to an origin near the viewport, and again when the viewport moves far from it, so large coordinates such as epoch timestamps stay precise. The <code>setDataF()</code> overloads store floats and upload them without conversion.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">QAccelPlot</span><span class="p">.</span><span class="n">ErrorBarSeries</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="nl">xAxis</span><span class="p">:</span><span class="w"> </span><span class="n">plot</span><span class="p">.</span><span class="n">xAxis</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="nl">yAxis</span><span class="p">:</span><span class="w"> </span><span class="n">plot</span><span class="p">.</span><span class="n">yAxis</span>
@@ -3396,14 +3396,14 @@
 <p>A data point is not drawn or hovered when its position (<code>x</code> for vertical, <code>y</code> for horizontal error bars) is NaN or ±Inf, or not strictly positive on a log-scale axis, or when its value is NaN. A NaN bound leaves out that half of the error bar, which then runs from the value to the other bound. An infinite bound, and a bound that is not strictly positive on a log-scale axis, extends the error bar past the plot edge without a cap. <code>low</code> may be above <code>high</code>. Auto-ranging counts every valid coordinate on its own.</p>
 <p>**
 **</p>
-<p><code>hoveredIndex</code> is the error bar within <code>hoverRadius</code> pixels of the cursor, the nearest one when several are, and the one with the highest index on a tie. A valid <code>hoverColor</code> draws it. Only the topmost series under the cursor is hovered: set <code>hoverEnabled</code> to <code>false</code> to leave hover to the series beneath.</p>
+<p><code>hoveredIndex</code> is the error bar within <code>hoverRadius</code> pixels of the cursor, the nearest one when several are, and the one with the highest index on a tie. A valid <code>hoverColor</code> draws it.</p>
 <p>**
 **</p>
-<p><code>enterTransition</code> animates added error bars, <code>updateTransition</code> kept ones, and <code>exitTransition</code> removed ones, matched by index. With a <code>MorphTransition</code>, kept error bars move to their new position, value, and bounds; a <code>GrowTransition</code> grows the value and both bounds from its baseline. <code>count</code>, <code>errorBarAt()</code>, the data ranges, and inspection use the new data from the start of the animation, while hover picks the error bars as drawn. While a transition is enabled, the <code>setDataF()</code> overloads store doubles. <code>appendData()</code>, <code>appendErrorData()</code>, <code>replaceData()</code>, and replacing, clearing, or cancelling a transition skip to the new data; <code>clearData()</code> runs the exit transition.</p>
+<p><code>enterTransition</code> animates added error bars, <code>updateTransition</code> kept ones, and <code>exitTransition</code> removed ones, matched by index. With a <code>MorphTransition</code>, kept error bars move to their new position, value, and bounds; a <code>GrowTransition</code> grows the value and both bounds from its baseline. <code>count</code>, <code>errorBarAt()</code>, the data ranges, and inspection use the new data from the start of the animation, while hover picks the error bars as drawn. When a transition animates the change, the <code>setDataF()</code> overloads store doubles. <code>appendData()</code>, <code>appendErrorData()</code>, <code>replaceData()</code>, and replacing, clearing, or canceling a transition skip to the new data; <code>clearData()</code> runs the exit transition.</p>
 <p>**
 **</p>
 <p>At most 16,777,216 (2^24) error bars are drawn, fewer on GPUs whose maximum texture size is below
-* Error bars beyond the limit are not drawn or hovered, and a warning is logged once.</p>
+* Error bars beyond the limit are not drawn or hovered, and a warning is logged.</p>
 <p><strong>See also:</strong> <a href="../classQAccelPlot_1_1PointCloud/"><strong>PointCloud</strong></a>, <a href="../classQAccelPlot_1_1LineCurve/"><strong>LineCurve</strong></a>, <a href="../classQAccelPlot_1_1BandSeries/"><strong>BandSeries</strong></a>, <a href="../classQAccelPlot_1_1MorphTransition/"><strong>MorphTransition</strong></a>, <a href="../classQAccelPlot_1_1DrawTransition/"><strong>DrawTransition</strong></a> </p>
 <h2 id="public-properties-documentation">Public Properties Documentation<a class="headerlink" href="#public-properties-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="property-caplength-12">property capLength<a class="headerlink" href="#property-caplength-12" title="Permanent link">&para;</a></h3>
@@ -3945,7 +3945,7 @@
 <hr>
 
 <h3 id="function-ondatapointschanged">function onDataPointsChanged<a class="headerlink" href="#function-ondatapointschanged" title="Permanent link">&para;</a></h3>
-<p><em>Refreshes the hover lookup and the count after the data points changed.</em> 
+<p><em>Refreshes the hover lookup after the data points changed.</em> 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-71-1" name="__codelineno-71-1" href="#__codelineno-71-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">ErrorBarSeries</span><span class="o">::</span><span class="n">onDataPointsChanged</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-71-2" name="__codelineno-71-2" href="#__codelineno-71-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">DataUpdate</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">dataUpdate</span>
 <a id="__codelineno-71-3" name="__codelineno-71-3" href="#__codelineno-71-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>

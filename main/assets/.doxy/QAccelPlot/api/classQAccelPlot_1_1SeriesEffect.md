@@ -81,7 +81,7 @@ flowchart TB
 
 | Type | Name |
 | ---: | :--- |
-| property QML\_ANONYMOUSbool | [**enabled**](classQAccelPlot_1_1SeriesEffect.md#property-enabled-12)  <br>_Whether this effect is active. Disabled effects are ignored during rendering._  |
+| property QML\_ANONYMOUSbool | [**enabled**](classQAccelPlot_1_1SeriesEffect.md#property-enabled-12)  <br>_Whether the series draws this effect. Default:_ `true` _._ |
 
 
 
@@ -165,7 +165,7 @@ Effects are attached through the `PlotSeries::effects` list and evaluated when t
 
 ### property enabled {#property-enabled-12}
 
-_Whether this effect is active. Disabled effects are ignored during rendering._ 
+_Whether the series draws this effect. Default:_ `true` _._
 ```C++
 QML_ANONYMOUSbool QAccelPlot::SeriesEffect::enabled;
 ```

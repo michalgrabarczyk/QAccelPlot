@@ -15,7 +15,7 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
         * **struct** [**PaintContext**](structQAccelPlot_1_1AxisTickPainter_1_1PaintContext.md) _Groups the QPainter context arguments passed into sub-painting helpers._     
         * **struct** [**Params**](structQAccelPlot_1_1AxisTickPainter_1_1Params.md) _All style inputs required for a single paint call, bundled to reduce parameter count._     
     * **struct** [**AxisTickValues**](structQAccelPlot_1_1AxisTickValues.md) _The visible tick and subtick values for one axis viewport, without labels._     
-    * **class** [**AxisTicker**](classQAccelPlot_1_1AxisTicker.md) _Controls the visual appearance of ticks, sub-ticks, and tick labels on an_ `Axis` _._    
+    * **class** [**AxisTicker**](classQAccelPlot_1_1AxisTicker.md) _Position and appearance of ticks, sub-ticks, and tick labels, grouped as the_ `ticker` _property of an_`Axis` _or a_`ColorBar` _._    
     * **struct** [**AxisTicks**](structQAccelPlot_1_1AxisTicks.md) _The visible tick and subtick values, with formatted labels, for one axis viewport._     
     * **class** [**BandEdgeMaterial**](classQAccelPlot_1_1BandEdgeMaterial.md) _Line material for the lower or upper edge line of a band, reading_ `(x, low, high)` _data points._    
     * **struct** [**BandEdgeRenderParams**](structQAccelPlot_1_1BandEdgeRenderParams.md) _Inputs for_ [_**BandEdgeRenderer::paint()**_](classQAccelPlot_1_1BandEdgeRenderer.md#function-paint) _, assembled while the GUI thread is blocked._    
@@ -41,7 +41,7 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
     * **struct** [**CurveChunk**](structQAccelPlot_1_1CurveChunk.md) _Axis-aligned bounding box (AABB) for a contiguous block of curve points, used for hit-test culling._     
     * **struct** [**CurveDataView**](structQAccelPlot_1_1CurveDataView.md) _Read-only view over either interleaved float or double curve coordinates._     
     * **struct** [**CurveHitTestParams**](structQAccelPlot_1_1CurveHitTestParams.md) _All inputs required for a_ `contains()` _hit-test, bundled to reduce parameter count._    
-    * **class** [**DashLine**](classQAccelPlot_1_1DashLine.md) _A line style that renders the curve as a customizable dashed line._     
+    * **class** [**DashLine**](classQAccelPlot_1_1DashLine.md) _A line style that draws a dashed line._     
     * **struct** [**DashParameters**](structQAccelPlot_1_1DashParameters.md) _Plain-data snapshot of dash rendering parameters._     
     * **struct** [**DashedLineVertex**](structQAccelPlot_1_1DashedLineVertex.md) _Vertex of a dashed line ribbon: a_ `LineVertex` _and the screen-space arc length the dash pattern follows._    
     * **class** [**DataAnchor**](classQAccelPlot_1_1DataAnchor.md) _A QQuickItem that tracks a data-coordinate rectangle in pixel space._     
@@ -70,7 +70,7 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
     * **struct** [**GradientStopData**](structQAccelPlot_1_1GradientStopData.md) _A single color stop within a gradient definition._     
     * **class** [**GradientStroke**](classQAccelPlot_1_1GradientStroke.md) _A_ [_**LineCurve**_](classQAccelPlot_1_1LineCurve.md) _effect that replaces the solid line color with a color gradient._    
     * **class** [**GradientTexture**](classQAccelPlot_1_1GradientTexture.md) _Cached one-dimensional texture used by gradient materials._     
-    * **class** [**Grid**](classQAccelPlot_1_1Grid.md) _Configuration object that controls the appearance of the plot grid._     
+    * **class** [**Grid**](classQAccelPlot_1_1Grid.md) _Appearance of the plot grid, grouped as the_ `PlotView` __`grid` _property._    
     * **class** [**GridNode**](classQAccelPlot_1_1GridNode.md) _Internal QSGNode responsible for rendering the plot grid into the scene graph._     
     * **class** [**GrowTransition**](classQAccelPlot_1_1GrowTransition.md) _A transition that grows item values from a baseline._     
     * **class** [**HeatmapCellSelection**](classQAccelPlot_1_1HeatmapCellSelection.md) _A selection of cells of one_ `HeatmapSeries` _, which the series draws._    
@@ -185,7 +185,7 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
     * **namespace** [**MarkerShapeNS**](namespaceQAccelPlot_1_1MarkerShapeNS.md) _Namespace exposing the_ `MarkerShape` _enum to QML._    
     * **class** [**MorphTransition**](classQAccelPlot_1_1MorphTransition.md) _An update transition that interpolates each kept item from its old values to its new ones._     
     * **namespace** [**NanGapModeNS**](namespaceQAccelPlot_1_1NanGapModeNS.md) _Namespace exposing the_ `NanGapMode` _enum to QML._    
-    * **class** [**NoLine**](classQAccelPlot_1_1NoLine.md) _A line style that suppresses line rendering entirely, leaving only markers visible._     
+    * **class** [**NoLine**](classQAccelPlot_1_1NoLine.md) _A line style that draws no line, leaving only the markers._     
     * **class** [**NumericTickLabelFormatter**](classQAccelPlot_1_1NumericTickLabelFormatter.md) _The default tick label formatter — produces numeric labels with automatic decimal precision._     
     * **class** [**PlotDragRect**](classQAccelPlot_1_1PlotDragRect.md) _Rectangle dragged out inside the plot area, shared by rectangle zoom and data selection._     
     * **class** [**PlotExporter**](classQAccelPlot_1_1PlotExporter.md) _Exports a plot as a raster image: to a file, to the clipboard, or as a_ `QImage` _._    
@@ -198,7 +198,7 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
         * **struct** [**DataPointWording**](structQAccelPlot_1_1PlotSeries_1_1DataPointWording.md) _Words used in the warnings about rejected data arguments._     
         * **struct** [**DataRanges**](structQAccelPlot_1_1PlotSeries_1_1DataRanges.md) _Ranges of a series in both dimensions._     
         * **struct** [**DataUpdate**](structQAccelPlot_1_1PlotSeries_1_1DataUpdate.md) _A change of the data points, as passed to_ `updateDataRangeInputs()` _and_`onDataPointsChanged()` _._    
-    * **class** [**PlotView**](classQAccelPlot_1_1PlotView.md) _The main plot canvas QML item — hosts axes, curves, and a grid._     
+    * **class** [**PlotView**](classQAccelPlot_1_1PlotView.md) _The main plot canvas QML item — hosts axes, series, and a grid._     
     * **class** [**PointCloud**](classQAccelPlot_1_1PointCloud.md) _A hardware-accelerated QML item that renders large sets of unconnected 2D points as markers._     
     * **class** [**PointCloudMaterial**](classQAccelPlot_1_1PointCloudMaterial.md) _QSGMaterial for_ `PointCloud` _rendering._    
     * **struct** [**PointCurveRenderParams**](structQAccelPlot_1_1PointCurveRenderParams.md) _Input parameters for_ [_**LineCurvePointRenderer::paint()**_](classQAccelPlot_1_1LineCurvePointRenderer.md#function-paint) _, assembled on the main thread._    
@@ -208,13 +208,13 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
     * **struct** [**PointVertex**](structQAccelPlot_1_1PointVertex.md) _Placeholder vertex of a marker quad, shared with the main thread for vertex caches._     
     * **struct** [**Range**](structQAccelPlot_1_1Range.md) _Interval of values along one dimension, from_ `min` _to_`max` _._    
     * **class** [**RangeAccumulator**](classQAccelPlot_1_1RangeAccumulator.md) _Collects values into the_ `Range` _that covers them._    
-    * **class** [**RectMaterial**](classQAccelPlot_1_1RectMaterial.md) _QSGMaterial for rectangle series rendering, extending_ [_**DataTextureMaterial**_](classQAccelPlot_1_1DataTextureMaterial.md) _with a rect-count uniform._    
+    * **class** [**RectMaterial**](classQAccelPlot_1_1RectMaterial.md) _QSGMaterial for rectangle series rendering._     
     * **class** [**RectangleSeries**](classQAccelPlot_1_1RectangleSeries.md) _A hardware-accelerated QML item that renders a large list of axis-aligned rectangles._     
     * **class** [**SelectionTool**](classQAccelPlot_1_1SelectionTool.md) _Selects a data-space region by dragging, without changing the plot viewport._     
     * **class** [**SeriesEffect**](classQAccelPlot_1_1SeriesEffect.md) _Abstract base class for visual effects applied to a series._     
     * **class** [**SeriesInspection**](classQAccelPlot_1_1SeriesInspection.md) _Data queries for one series: nearest data points, brackets, region statistics, and index pages._     
     * **class** [**SeriesMarker**](classQAccelPlot_1_1SeriesMarker.md) _Controls the markers a series draws at its data points._     
-    * **class** [**SolidLine**](classQAccelPlot_1_1SolidLine.md) _The default line style — renders a continuous solid line with no gaps._     
+    * **class** [**SolidLine**](classQAccelPlot_1_1SolidLine.md) _The default line style: a continuous line._     
     * **class** [**SpatialGrid**](classQAccelPlot_1_1SpatialGrid.md) _Uniform-grid spatial index with bounded per-rectangle storage._     
     * **namespace** [**StepModeNS**](namespaceQAccelPlot_1_1StepModeNS.md) _Namespace exposing the_ `StepMode` _enum to QML._    
     * **class** [**TextLabel**](classQAccelPlot_1_1TextLabel.md) _Text, font, color, and padding of an axis label, grouped as the_ `label` _property of_[_**ColorBar**_](classQAccelPlot_1_1ColorBar.md) _and_[_**Axis**_](classQAccelPlot_1_1Axis.md) _._    

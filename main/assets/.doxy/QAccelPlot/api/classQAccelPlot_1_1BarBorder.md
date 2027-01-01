@@ -227,7 +227,7 @@ QML_ANONYMOUSBarSeries::Edges QAccelPlot::BarBorder::edges;
 
 
 
-`BarSeries.ValueEdge` is the end of each bar at its value, `BarSeries.BaseEdge` the end at `baselineValue`, and `BarSeries.Sides` the two edges along the bar. Combine flags with ``\|, as in `BarSeries.ValueEdge | BarSeries.Sides`. 
+Combine flags with ``\|, as in `BarSeries.ValueEdge | BarSeries.Sides`. 
 
 
         

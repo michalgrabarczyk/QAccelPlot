@@ -364,7 +364,7 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 |  void | [**discardDataBounds**](classQAccelPlot_1_1PlotSeries.md#function-discarddatabounds) () <br>_Discards the_ `DataBounds` _of the data update in progress, so that its records are scanned._ |
 |  const [**Internal::SeriesEffectList**](classQAccelPlot_1_1Internal_1_1SeriesEffectList.md) & | [**effectList**](classQAccelPlot_1_1PlotSeries.md#function-effectlist) () const<br>_Returns the effects of the series._  |
 |  bool | [**event**](classQAccelPlot_1_1PlotSeries.md#function-event) (QEvent \* event) override<br>_Withholds hover events from a series beneath another series under the cursor._  |
-|  void | [**extendXDataRange**](classQAccelPlot_1_1PlotSeries.md#function-extendxdatarange) (qreal x) <br>_Widens the X range to include_ _x_ _and notifies the bound axes._ |
+|  void | [**extendXDataRange**](classQAccelPlot_1_1PlotSeries.md#function-extendxdatarange) (qreal x) <br>_Widens the X range to include_ _x_ _and notifies the horizontal axis._ |
 |  void | [**extendYDataRange**](classQAccelPlot_1_1PlotSeries.md#function-extendydatarange) (qreal y) <br>_Widens the Y range to include_ _y_ _. A non-finite__y_ _leaves the range unchanged._ |
 | virtual [**Internal::FitRoom**](structQAccelPlot_1_1Internal_1_1FitRoom.md) | [**fitRoom**](classQAccelPlot_1_1PlotSeries.md#function-fitroom) (Qt::Orientation dimension) const<br>_Returns the ends of the data range along_ _dimension_ _that a fit leaves room beyond._ |
 | virtual bool | [**inspectionAvailable**](classQAccelPlot_1_1PlotSeries.md#function-inspectionavailable) () const<br>_Returns false while the records are ambiguous, such as during a data transition. Default: true._  |
@@ -412,7 +412,7 @@ Each data point is an `(x, open, high, low, close)` quintuple. `style` draws a c
 A candle is `candleWidth` times `spacing` wide, at least `minimumWidth` pixels. `spacing` is the smallest positive gap between consecutive x values unless set. To skip non-trading gaps, use the bar index as x and map it to a date with a tick label formatter.
 
 
-Data points are uploaded to the GPU as a float data texture once per data change; panning, zooming, and changing `style`, the colors, or the widths only change shader uniforms. The `setData()` overloads keep doubles and upload them relative to an origin near the viewport, so large coordinates such as epoch timestamps stay precise. The `setDataF()` overloads store floats and upload them without conversion.
+Data points are uploaded to the GPU as a float data texture once per data change; panning, zooming, and changing `style`, the colors, or the widths only change shader uniforms. The `setData()` overloads keep doubles and upload them relative to an origin near the viewport, and again when the viewport moves far from it, so large coordinates such as epoch timestamps stay precise. The `setDataF()` overloads store floats and upload them without conversion.
 
 
 
@@ -439,7 +439,7 @@ A candle is not drawn or hovered when its `x` is NaN or ±Inf, or not strictly p
 **
 **
 
-`hoveredIndex` is the candle whose body, wick, line, or ticks lie within `hoverRadius` pixels of the cursor, the nearest one when several do, and the one with the highest index on a tie. A valid `hoverColor` draws it. Only the topmost series under the cursor is hovered: set `hoverEnabled` to `false` to leave hover to the series beneath.
+`hoveredIndex` is the candle whose body, wick, line, or ticks lie within `hoverRadius` pixels of the cursor, the nearest one when several do, and the one with the highest index on a tie. A valid `hoverColor` draws it.
 
 
 
@@ -447,7 +447,7 @@ A candle is not drawn or hovered when its `x` is NaN or ±Inf, or not strictly p
 **
 **
 
-`enterTransition` animates added candles, `updateTransition` kept ones, and `exitTransition` removed ones, matched by index. With a `MorphTransition`, kept candles move to their new x, open, high, low, and close; a `GrowTransition` grows the high, low, and close from each candle's open unless its `baseline` is set. `count`, `candleAt()`, the data ranges, `spacing`, and inspection use the new data from the start of the animation, while hover picks the candles as drawn. While a transition is enabled, the `setDataF()` overloads store doubles. `appendData()`, `replaceData()`, and replacing, clearing, or cancelling a transition skip to the new data; `clearData()` runs the exit transition.
+`enterTransition` animates added candles, `updateTransition` kept ones, and `exitTransition` removed ones, matched by index. With a `MorphTransition`, kept candles move to their new x, open, high, low, and close; a `GrowTransition` grows the high, low, and close from each candle's open unless its `baseline` is set. `count`, `candleAt()`, the data ranges, `spacing`, and inspection use the new data from the start of the animation, while hover picks the candles as drawn. When a transition animates the change, the `setDataF()` overloads store doubles. `appendData()`, `replaceData()`, and replacing, clearing, or canceling a transition skip to the new data; `clearData()` runs the exit transition.
 
 
 
@@ -456,7 +456,7 @@ A candle is not drawn or hovered when its `x` is NaN or ±Inf, or not strictly p
 **
 
 At most 16,777,216 (2^24) candles are drawn, fewer on GPUs whose maximum texture size is below
-* Candles beyond the limit are not drawn or hovered, and a warning is logged once.
+* Candles beyond the limit are not drawn or hovered, and a warning is logged.
 
 
 
@@ -650,7 +650,7 @@ qreal QAccelPlot::CandlestickSeries::spacing;
 
 
 
-Defaults to the smallest positive gap between consecutive x values in stored order, ignoring non-finite ones, or 1 without such a gap. Reading it returns the spacing in effect. Assign a positive value to pin it, for example on timestamps with gaps; assign `undefined` to return to the default. While the default applies, `spacingChanged()` is emitted on every data change. 
+Defaults to the smallest positive gap between consecutive x values in stored order, ignoring non-finite ones, or 1 without such a gap. Reading it returns the spacing in effect. Assign a positive value to pin it, for example on timestamps with gaps; assign `undefined` to return to the default. While the default applies, replacing all data points emits `spacingChanged()` even when the spacing stays the same. 
 
 
         
@@ -1186,7 +1186,7 @@ Q_INVOKABLE void QAccelPlot::CandlestickSeries::replaceData (
 
 
 
-An _index_ out of range logs a warning and changes nothing. The data ranges and the default `spacing` update in place, except that a new _x_ rescans the x values for the default `spacing`. When the default `spacing` changes, or the candle no longer reaches an edge of the data ranges that it reached before, the next read of the data ranges rescans the candles. 
+An _index_ out of range logs a warning and changes nothing. A new _x_ rescans the x values for the default `spacing`. 
 
 
         

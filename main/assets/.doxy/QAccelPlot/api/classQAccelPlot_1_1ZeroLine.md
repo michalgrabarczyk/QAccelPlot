@@ -66,7 +66,7 @@ flowchart TB
 | ---: | :--- |
 | property QColor | [**color**](classQAccelPlot_1_1ZeroLine.md#property-color-12)  <br>_Color of the zero line. Default:_ `Colors.dark.zeroLine` _._ |
 | property QML\_ANONYMOUSbool | [**visible**](classQAccelPlot_1_1ZeroLine.md#property-visible-12)  <br>_Whether the zero line is drawn. Default:_ `false` _._ |
-| property qreal | [**width**](classQAccelPlot_1_1ZeroLine.md#property-width-12)  <br>_Width in pixels of the zero line, clamped to at least 0. A width of 0 hides the zero line and the grid line it replaces. Default: 2._  |
+| property qreal | [**width**](classQAccelPlot_1_1ZeroLine.md#property-width-12)  <br>_Width in pixels of the zero line, clamped to at least 0. Default: 2._  |
 
 
 
@@ -172,13 +172,17 @@ QML_ANONYMOUSbool QAccelPlot::ZeroLine::visible;
 
 ### property width {#property-width-12}
 
-_Width in pixels of the zero line, clamped to at least 0. A width of 0 hides the zero line and the grid line it replaces. Default: 2._ 
+_Width in pixels of the zero line, clamped to at least 0. Default: 2._ 
 ```C++
 qreal QAccelPlot::ZeroLine::width;
 ```
 
 
 
+A width of 0 hides the zero line and the grid line it replaces. 
+
+
+        
 
 <hr>
 ## Public Signals Documentation

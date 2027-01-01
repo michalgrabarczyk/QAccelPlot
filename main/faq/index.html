@@ -1706,11 +1706,10 @@ SPDX-License-Identifier: MIT
 
 <h1 id="faq">FAQ<a class="headerlink" href="#faq" title="Permanent link">&para;</a></h1>
 <h2 id="how-many-data-points-can-qaccelplot-handle">How many data points can QAccelPlot handle?<a class="headerlink" href="#how-many-data-points-can-qaccelplot-handle" title="Permanent link">&para;</a></h2>
-<p>About 1–10M data points updated and drawn every frame at 60 FPS, depending on
-the GPU, series type, and styling. Above that, frames stop being smooth.
-Throughput drops with more series, markers, gradients, transitions, larger
-windows, and slower GPUs. Run the
-<a href="../performance/#performance-lab">Performance Lab</a> to see what your hardware
+<p>About 1–10M data points updated and drawn every frame at 60 FPS; above that,
+frames stop being smooth. Throughput depends on the GPU and series type, and
+drops with more series, markers, gradients, transitions, and larger windows. Run
+the <a href="../performance/#performance-lab">Performance Lab</a> to see what your hardware
 does.</p>
 <h2 id="what-is-the-fastest-way-to-supply-data">What is the fastest way to supply data?<a class="headerlink" href="#what-is-the-fastest-way-to-supply-data" title="Permanent link">&para;</a></h2>
 <p>Move an interleaved float buffer with

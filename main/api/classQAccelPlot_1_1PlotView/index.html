@@ -2469,7 +2469,7 @@
 
 <h1 id="class-qaccelplotplotview">Class QAccelPlot::PlotView<a class="headerlink" href="#class-qaccelplotplotview" title="Permanent link">&para;</a></h1>
 <p><a href="../annotated/"><strong>ClassList</strong></a> <strong>&gt;</strong> <a href="../namespaceQAccelPlot/"><strong>QAccelPlot</strong></a> <strong>&gt;</strong> <a href="./"><strong>PlotView</strong></a></p>
-<p><em>The main plot canvas QML item — hosts axes, curves, and a grid.</em> <a href="#detailed-description">More...</a></p>
+<p><em>The main plot canvas QML item — hosts axes, series, and a grid.</em> <a href="#detailed-description">More...</a></p>
 <ul>
 <li><code>#include &lt;PlotView.hpp&gt;</code></li>
 </ul>
@@ -2591,19 +2591,19 @@
 </tr>
 <tr>
 <td style="text-align: right;">signal void</td>
-<td style="text-align: left;"><a href="./#signal-mousedoubleclicked"><strong>mouseDoubleClicked</strong></a> (<a href="../classQAccelPlot_1_1PlotMouseEvent/"><strong>PlotMouseEvent</strong></a> * event) <br><em>Emitted when a mouse button is double-clicked over the plot. Call</em> <code>event-&gt;accept()</code> <em>to consume the event and suppress built-in handling (rescale the attached axes that allow</em><code>Interaction.Rescale</code> <em>).</em></td>
+<td style="text-align: left;"><a href="./#signal-mousedoubleclicked"><strong>mouseDoubleClicked</strong></a> (<a href="../classQAccelPlot_1_1PlotMouseEvent/"><strong>PlotMouseEvent</strong></a> * event) <br><em>Emitted when a mouse button is double-clicked over the plot.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">signal void</td>
-<td style="text-align: left;"><a href="./#signal-mousemoved"><strong>mouseMoved</strong></a> (<a href="../classQAccelPlot_1_1PlotMouseEvent/"><strong>PlotMouseEvent</strong></a> * event) <br><em>Emitted when the mouse is moved over the plot. Call</em> <code>event-&gt;accept()</code> <em>to consume the event and suppress built-in handling (panning or selection updates).</em></td>
+<td style="text-align: left;"><a href="./#signal-mousemoved"><strong>mouseMoved</strong></a> (<a href="../classQAccelPlot_1_1PlotMouseEvent/"><strong>PlotMouseEvent</strong></a> * event) <br><em>Emitted when the mouse is moved over the plot.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">signal void</td>
-<td style="text-align: left;"><a href="./#signal-mousepressed"><strong>mousePressed</strong></a> (<a href="../classQAccelPlot_1_1PlotMouseEvent/"><strong>PlotMouseEvent</strong></a> * event) <br><em>Emitted when a mouse button is pressed over the plot. Call</em> <code>event-&gt;accept()</code> <em>to consume the event and suppress built-in handling (drag start).</em></td>
+<td style="text-align: left;"><a href="./#signal-mousepressed"><strong>mousePressed</strong></a> (<a href="../classQAccelPlot_1_1PlotMouseEvent/"><strong>PlotMouseEvent</strong></a> * event) <br><em>Emitted when a mouse button is pressed over the plot.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">signal void</td>
-<td style="text-align: left;"><a href="./#signal-mousereleased"><strong>mouseReleased</strong></a> (<a href="../classQAccelPlot_1_1PlotMouseEvent/"><strong>PlotMouseEvent</strong></a> * event) <br><em>Emitted when a mouse button is released over the plot. Call</em> <code>event-&gt;accept()</code> <em>to consume further built-in handling. A left-button release always ends an active drag.</em></td>
+<td style="text-align: left;"><a href="./#signal-mousereleased"><strong>mouseReleased</strong></a> (<a href="../classQAccelPlot_1_1PlotMouseEvent/"><strong>PlotMouseEvent</strong></a> * event) <br><em>Emitted when a mouse button is released over the plot.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">signal void</td>
@@ -2619,7 +2619,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">signal void</td>
-<td style="text-align: left;"><a href="./#signal-pointergrablost"><strong>pointerGrabLost</strong></a>  <br><em>Emitted when the plot loses its mouse grab during a drag.</em></td>
+<td style="text-align: left;"><a href="./#signal-pointergrablost"><strong>pointerGrabLost</strong></a>  <br><em>Emitted when the plot loses its mouse grab, including when the last mouse button is released.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">signal void</td>
@@ -2678,11 +2678,11 @@
 </tr>
 <tr>
 <td style="text-align: right;">Q_INVOKABLE qreal</td>
-<td style="text-align: left;"><a href="#function-datatopixelx"><strong>dataToPixelX</strong></a> (qreal dataValue) const<br><em>Converts a horizontal data-space value to an item-local pixel X coordinate.</em></td>
+<td style="text-align: left;"><a href="#function-datatopixelx"><strong>dataToPixelX</strong></a> (qreal dataValue) const<br><em>Converts a value on</em> <code>xAxis</code> <em>to an item-local pixel X coordinate.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">Q_INVOKABLE qreal</td>
-<td style="text-align: left;"><a href="#function-datatopixely"><strong>dataToPixelY</strong></a> (qreal dataValue) const<br><em>Converts a vertical data-space value to an item-local pixel Y coordinate.</em></td>
+<td style="text-align: left;"><a href="#function-datatopixely"><strong>dataToPixelY</strong></a> (qreal dataValue) const<br><em>Converts a value on</em> <code>yAxis</code> <em>to an item-local pixel Y coordinate.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">QQmlListProperty&lt; Axis &gt;</td>
@@ -2710,11 +2710,11 @@
 </tr>
 <tr>
 <td style="text-align: right;">Q_INVOKABLE qreal</td>
-<td style="text-align: left;"><a href="#function-pixeltodatax"><strong>pixelToDataX</strong></a> (qreal pixelX) const<br><em>Converts an item-local pixel X coordinate to a horizontal data-space value.</em></td>
+<td style="text-align: left;"><a href="#function-pixeltodatax"><strong>pixelToDataX</strong></a> (qreal pixelX) const<br><em>Converts an item-local pixel X coordinate to a value on</em> <code>xAxis</code> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">Q_INVOKABLE qreal</td>
-<td style="text-align: left;"><a href="#function-pixeltodatay"><strong>pixelToDataY</strong></a> (qreal pixelY) const<br><em>Converts an item-local pixel Y coordinate to a vertical data-space value.</em></td>
+<td style="text-align: left;"><a href="#function-pixeltodatay"><strong>pixelToDataY</strong></a> (qreal pixelY) const<br><em>Converts an item-local pixel Y coordinate to a value on</em> <code>yAxis</code> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">QColor</td>
@@ -2831,7 +2831,7 @@
 </tbody>
 </table>
 <h2 id="detailed-description">Detailed Description<a class="headerlink" href="#detailed-description" title="Permanent link">&para;</a></h2>
-<p><a href="./"><strong>PlotView</strong></a> manages the layout of up to four axes (X, Y, X2, Y2) plus any number of additional axes, and renders <code>LineCurve</code> children via the Qt Scene Graph. Data-to-pixel and pixel-to-data conversion helpers are exposed as invokable methods so overlay items can align themselves to the plot coordinate system.</p>
+<p><a href="./"><strong>PlotView</strong></a> lays out up to four axes (X, Y, X2, Y2) plus any number of additional axes, and registers the series declared as its children. Use <code>dataToPixelX()</code>, <code>pixelToDataX()</code>, and their Y counterparts to align overlay items with the plot coordinate system.</p>
 <p>**
 **</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">PlotView</span><span class="w"> </span><span class="p">{</span>
@@ -2978,27 +2978,31 @@
 <hr>
 
 <h3 id="signal-mousedoubleclicked">signal mouseDoubleClicked<a class="headerlink" href="#signal-mousedoubleclicked" title="Permanent link">&para;</a></h3>
-<p><em>Emitted when a mouse button is double-clicked over the plot. Call</em> <code>event-&gt;accept()</code> <em>to consume the event and suppress built-in handling (rescale the attached axes that allow</em><code>Interaction.Rescale</code> <em>).</em>
+<p><em>Emitted when a mouse button is double-clicked over the plot.</em> 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PlotView</span><span class="o">::</span><span class="n">mouseDoubleClicked</span><span class="p">;</span>
 </code></pre></div></p>
+<p>Call <code>event-&gt;accept()</code> to consume the event and suppress built-in handling (rescale the attached axes that allow <code>Interaction.Rescale</code>, or resume their <code>autoScroll</code>). </p>
 <hr>
 
 <h3 id="signal-mousemoved">signal mouseMoved<a class="headerlink" href="#signal-mousemoved" title="Permanent link">&para;</a></h3>
-<p><em>Emitted when the mouse is moved over the plot. Call</em> <code>event-&gt;accept()</code> <em>to consume the event and suppress built-in handling (panning or selection updates).</em>
+<p><em>Emitted when the mouse is moved over the plot.</em> 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PlotView</span><span class="o">::</span><span class="n">mouseMoved</span><span class="p">;</span>
 </code></pre></div></p>
+<p>Call <code>event-&gt;accept()</code> to consume the event and suppress built-in handling (panning or selection updates). </p>
 <hr>
 
 <h3 id="signal-mousepressed">signal mousePressed<a class="headerlink" href="#signal-mousepressed" title="Permanent link">&para;</a></h3>
-<p><em>Emitted when a mouse button is pressed over the plot. Call</em> <code>event-&gt;accept()</code> <em>to consume the event and suppress built-in handling (drag start).</em>
+<p><em>Emitted when a mouse button is pressed over the plot.</em> 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PlotView</span><span class="o">::</span><span class="n">mousePressed</span><span class="p">;</span>
 </code></pre></div></p>
+<p>Call <code>event-&gt;accept()</code> to consume the event and suppress built-in handling (drag start). </p>
 <hr>
 
 <h3 id="signal-mousereleased">signal mouseReleased<a class="headerlink" href="#signal-mousereleased" title="Permanent link">&para;</a></h3>
-<p><em>Emitted when a mouse button is released over the plot. Call</em> <code>event-&gt;accept()</code> <em>to consume further built-in handling. A left-button release always ends an active drag.</em>
+<p><em>Emitted when a mouse button is released over the plot.</em> 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PlotView</span><span class="o">::</span><span class="n">mouseReleased</span><span class="p">;</span>
 </code></pre></div></p>
+<p>Call <code>event-&gt;accept()</code> to consume the event and suppress built-in handling (applying a rectangle zoom). A left-button release always ends an active drag. </p>
 <hr>
 
 <h3 id="signal-paddingchanged">signal paddingChanged<a class="headerlink" href="#signal-paddingchanged" title="Permanent link">&para;</a></h3>
@@ -3020,7 +3024,7 @@
 <hr>
 
 <h3 id="signal-pointergrablost">signal pointerGrabLost<a class="headerlink" href="#signal-pointergrablost" title="Permanent link">&para;</a></h3>
-<p><em>Emitted when the plot loses its mouse grab during a drag.</em> 
+<p><em>Emitted when the plot loses its mouse grab, including when the last mouse button is released.</em> 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PlotView</span><span class="o">::</span><span class="n">pointerGrabLost</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
@@ -3094,7 +3098,7 @@
 <hr>
 
 <h3 id="function-datatopixelx">function dataToPixelX<a class="headerlink" href="#function-datatopixelx" title="Permanent link">&para;</a></h3>
-<p><em>Converts a horizontal data-space value to an item-local pixel X coordinate.</em> 
+<p><em>Converts a value on</em> <code>xAxis</code> <em>to an item-local pixel X coordinate.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a><span class="n">Q_INVOKABLE</span><span class="w"> </span><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PlotView</span><span class="o">::</span><span class="n">dataToPixelX</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-42-2" name="__codelineno-42-2" href="#__codelineno-42-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">dataValue</span>
 <a id="__codelineno-42-3" name="__codelineno-42-3" href="#__codelineno-42-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
@@ -3102,7 +3106,7 @@
 <hr>
 
 <h3 id="function-datatopixely">function dataToPixelY<a class="headerlink" href="#function-datatopixely" title="Permanent link">&para;</a></h3>
-<p><em>Converts a vertical data-space value to an item-local pixel Y coordinate.</em> 
+<p><em>Converts a value on</em> <code>yAxis</code> <em>to an item-local pixel Y coordinate.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a><span class="n">Q_INVOKABLE</span><span class="w"> </span><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PlotView</span><span class="o">::</span><span class="n">dataToPixelY</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-43-2" name="__codelineno-43-2" href="#__codelineno-43-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">dataValue</span>
 <a id="__codelineno-43-3" name="__codelineno-43-3" href="#__codelineno-43-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
@@ -3149,7 +3153,7 @@
 <hr>
 
 <h3 id="function-pixeltodatax">function pixelToDataX<a class="headerlink" href="#function-pixeltodatax" title="Permanent link">&para;</a></h3>
-<p><em>Converts an item-local pixel X coordinate to a horizontal data-space value.</em> 
+<p><em>Converts an item-local pixel X coordinate to a value on</em> <code>xAxis</code> <em>.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-50-1" name="__codelineno-50-1" href="#__codelineno-50-1"></a><span class="n">Q_INVOKABLE</span><span class="w"> </span><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PlotView</span><span class="o">::</span><span class="n">pixelToDataX</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-50-2" name="__codelineno-50-2" href="#__codelineno-50-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">pixelX</span>
 <a id="__codelineno-50-3" name="__codelineno-50-3" href="#__codelineno-50-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
@@ -3157,7 +3161,7 @@
 <hr>
 
 <h3 id="function-pixeltodatay">function pixelToDataY<a class="headerlink" href="#function-pixeltodatay" title="Permanent link">&para;</a></h3>
-<p><em>Converts an item-local pixel Y coordinate to a vertical data-space value.</em> 
+<p><em>Converts an item-local pixel Y coordinate to a value on</em> <code>yAxis</code> <em>.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-51-1" name="__codelineno-51-1" href="#__codelineno-51-1"></a><span class="n">Q_INVOKABLE</span><span class="w"> </span><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PlotView</span><span class="o">::</span><span class="n">pixelToDataY</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-51-2" name="__codelineno-51-2" href="#__codelineno-51-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">pixelY</span>
 <a id="__codelineno-51-3" name="__codelineno-51-3" href="#__codelineno-51-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
@@ -3186,7 +3190,7 @@
 <p><em>Rescales all attached axes to their data, as</em> <code>Axis::rescaleToData()</code> <em>does, regardless of their</em><code>interactions</code> <em>.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-55-1" name="__codelineno-55-1" href="#__codelineno-55-1"></a><span class="n">Q_INVOKABLE</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PlotView</span><span class="o">::</span><span class="n">rescaleAllAxes</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
 </code></pre></div></p>
-<p>Fits every axis to its data. An axis without an aspect lock is then kept inside its <code>limits</code>. The ranges of an aspect-locked group are widened until the ratio holds and fitted inside the <code>limits</code> of its axes in the same step (see <code>Axis::aspectAxis</code>). Each viewport range is updated once. </p>
+<p>Each viewport range is updated once: the ranges of an aspect-locked group are widened until the ratio holds and fitted inside the <code>limits</code> of its axes in the same step (see <code>Axis::aspectAxis</code>). </p>
 <hr>
 
 <h3 id="function-resetbottompadding">function resetBottomPadding<a class="headerlink" href="#function-resetbottompadding" title="Permanent link">&para;</a></h3>
@@ -3349,7 +3353,11 @@
 <a id="__codelineno-78-2" name="__codelineno-78-2" href="#__codelineno-78-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QRectF</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">rect</span>
 <a id="__codelineno-78-3" name="__codelineno-78-3" href="#__codelineno-78-3"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
-<p>An aspect-locked group zooms only when every axis in it has <code>Interaction.Zoom</code>. Keeps the range of the other axes and returns false when no attached axis zooms. Normalizes and clips the rectangle to plotRect; rejects selections smaller than rectangleZoom.minimumSize in an orientation that zooms, or ranges that are nonfinite, collapsed, or nonpositive on logarithmic axes. Does not require enabled. Axes with an aspect lock are widened around the center of the rectangle until the ratio holds, so the whole rectangle stays visible unless the <code>limits</code> stop the widening (see <code>Axis::aspectAxis</code>). Each viewport range then follows its axis' <code>limits</code> (see <code>AxisLimits</code>). Pauses <code>Axis::autoScroll</code> on the zoomed axes. Updates each viewport range once. </p>
+<p>Normalizes the rectangle and clips it to <code>plotRect</code>. Works while <code>rectangleZoom.enabled</code> is false. Returns false and changes nothing when:
+* no attached axis zooms;
+* the rectangle is smaller than <code>rectangleZoom.minimumSize</code> in an orientation that zooms;
+* a new range is nonfinite, collapsed, or nonpositive on a logarithmic axis.</p>
+<p>An aspect-locked group zooms only when every axis in it has <code>Interaction.Zoom</code>. Its ranges are widened around the center of the rectangle until the ratio holds, so the whole rectangle stays visible unless the <code>limits</code> stop the widening (see <code>Axis::aspectAxis</code>). Every viewport range is kept inside its axis' <code>limits</code> and updated once. Pauses <code>Axis::autoScroll</code> on the zoomed axes. </p>
 <hr>
 
 <h3 id="function-plotview">function ~PlotView<a class="headerlink" href="#function-plotview" title="Permanent link">&para;</a></h3>

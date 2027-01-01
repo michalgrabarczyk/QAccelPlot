@@ -2546,7 +2546,7 @@
 <tbody>
 <tr>
 <td style="text-align: right;">property bool</td>
-<td style="text-align: left;"><a href="./#property-active-12"><strong>active</strong></a>  <br><em>True while enabled and the cursor is inside the plot area.</em></td>
+<td style="text-align: left;"><a href="./#property-active-12"><strong>active</strong></a>  <br><em>True while enabled and the cursor is inside the plot area; for a cursor set from code, only its X counts, or its Y when it has no X.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">property QPointF</td>
@@ -2562,7 +2562,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">property qreal</td>
-<td style="text-align: left;"><a href="./#property-cursorx-12"><strong>cursorX</strong></a>  <br><em>Cursor X on the plot's primary X axis: the pointer's while</em> <code>followPointer</code> <em>is true, NaN when it is outside.</em></td>
+<td style="text-align: left;"><a href="./#property-cursorx-12"><strong>cursorX</strong></a>  <br><em>Cursor X on the plot's primary X axis. While</em> <code>followPointer</code> <em>is true: the crosshair's, or NaN when the pointer is outside.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">property QString</td>
@@ -2864,7 +2864,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">Q_INVOKABLE void</td>
-<td style="text-align: left;"><a href="#function-stepcursor"><strong>stepCursor</strong></a> (int steps) <br><em>Moves the cursor</em> <em>steps</em> <em>source records along the first matching XY series and stops following the pointer.</em></td>
+<td style="text-align: left;"><a href="#function-stepcursor"><strong>stepCursor</strong></a> (int steps) <br><em>Moves the cursor</em> <em>steps</em> <em>valid data points along the first matching XY series, back when negative, and stops following the pointer.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">bool</td>
@@ -2901,7 +2901,7 @@
 <hr>
 <h2 id="public-properties-documentation">Public Properties Documentation<a class="headerlink" href="#public-properties-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="property-active-12">property active<a class="headerlink" href="#property-active-12" title="Permanent link">&para;</a></h3>
-<p><em>True while enabled and the cursor is inside the plot area.</em> 
+<p><em>True while enabled and the cursor is inside the plot area; for a cursor set from code, only its X counts, or its Y when it has no X.</em> 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PlotInspector</span><span class="o">::</span><span class="n">active</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
@@ -2926,7 +2926,7 @@
 <hr>
 
 <h3 id="property-cursorx-12">property cursorX<a class="headerlink" href="#property-cursorx-12" title="Permanent link">&para;</a></h3>
-<p><em>Cursor X on the plot's primary X axis: the pointer's while</em> <code>followPointer</code> <em>is true, NaN when it is outside.</em>
+<p><em>Cursor X on the plot's primary X axis. While</em> <code>followPointer</code> <em>is true: the crosshair's, or NaN when the pointer is outside.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PlotInspector</span><span class="o">::</span><span class="n">cursorX</span><span class="p">;</span>
 </code></pre></div></p>
 <p>A written value is used while <code>followPointer</code> is false. </p>
@@ -3380,7 +3380,7 @@
 <hr>
 
 <h3 id="function-stepcursor">function stepCursor<a class="headerlink" href="#function-stepcursor" title="Permanent link">&para;</a></h3>
-<p><em>Moves the cursor</em> <em>steps</em> <em>source records along the first matching XY series and stops following the pointer.</em>
+<p><em>Moves the cursor</em> <em>steps</em> <em>valid data points along the first matching XY series, back when negative, and stops following the pointer.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-75-1" name="__codelineno-75-1" href="#__codelineno-75-1"></a><span class="n">Q_INVOKABLE</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PlotInspector</span><span class="o">::</span><span class="n">stepCursor</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-75-2" name="__codelineno-75-2" href="#__codelineno-75-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">steps</span>
 <a id="__codelineno-75-3" name="__codelineno-75-3" href="#__codelineno-75-3"></a><span class="p">)</span><span class="w"> </span>

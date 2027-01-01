@@ -2000,7 +2000,7 @@ workload that matches your application, for example in the
 <tr>
 <td><a href="../api/classQAccelPlot_1_1LineCurve/#function-setdata-79"><code>setData(std::vector&lt;double&gt;&amp;&amp;, count)</code></a></td>
 <td>C++ data is interleaved doubles</td>
-<td>Moved, no copy</td>
+<td>Moved, then converted to floats for the GPU</td>
 </tr>
 <tr>
 <td><a href="../api/classQAccelPlot_1_1LineCurve/#function-setdataf-16"><code>setDataF(const float*, count)</code></a></td>
@@ -2104,7 +2104,7 @@ records the first time something reads the range:</p>
 <tbody>
 <tr>
 <td><a href="../api/classQAccelPlot_1_1Axis/#function-rescaletodata"><code>rescaleToData()</code></a>, <code>rescaleAllAxes()</code>, a double-click</td>
-<td>Once per call</td>
+<td>On the first call after a data update</td>
 </tr>
 <tr>
 <td>An axis with <a href="../api/classQAccelPlot_1_1Axis/#property-autorescale-12"><code>autoRescale</code></a> or an unpaused <code>autoScroll</code></td>
@@ -2169,8 +2169,8 @@ replacement. Appended batches must all arrive, so post them with
 <td>Tests every record, roughly 1–2 ms per million, until those scans have cost as much as a spatial index. The index is then built, and later moves test only nearby records. Data replaced every frame never builds one.</td>
 </tr>
 <tr>
-<td><code>BarSeries</code></td>
-<td>Builds a grid on the first move after a data change, then tests nearby bars.</td>
+<td><code>BarSeries</code>, <code>ErrorBarSeries</code>, <code>CandlestickSeries</code></td>
+<td>Builds a grid on the first move after a data change, then tests nearby records.</td>
 </tr>
 </tbody>
 </table>
@@ -2184,9 +2184,10 @@ for example in streaming-only views.</p>
 <li>Markers add geometry and fragment work per visible point. Fragment work grows
   with marker size; <code>MarkerShape.Pixel</code> markers shade one pixel per point and
   suit very dense scatter plots.</li>
-<li>A <code>PointCloud</code> or <code>HeatmapSeries</code> whose <code>Colormap</code> leaves <code>min</code> or <code>max</code> unset scans every value
-  on each data update to resolve the range. Set both when the bounds of
-  streaming values are known. Appending to a <code>HeatmapSeries</code> scans only the new cells.</li>
+<li>A <code>PointCloud</code>, <code>HeatmapSeries</code>, or <code>BarSeries</code> whose <code>Colormap</code> leaves <code>min</code>
+  or <code>max</code> unset scans every value on each data update to resolve the range. Set
+  both when the bounds of streaming values are known. Appending to a
+  <code>HeatmapSeries</code> scans only the new cells.</li>
 <li>Gradient effects add material and domain work.</li>
 <li>Transitions update intermediate data while animating.</li>
 <li>Many series add per-node and per-material overhead at the same total point
@@ -2412,7 +2413,7 @@ and exits:</p>
 <tr>
 <td><code>--benchmark &lt;path&gt;</code></td>
 <td></td>
-<td>Report path; missing directories are created. Every other benchmark flag requires it</td>
+<td>Report path; missing directories are created. Every other flag except <code>--page</code> and <code>--vsync</code> requires it</td>
 </tr>
 <tr>
 <td><code>--page &lt;name&gt;</code></td>
@@ -2489,8 +2490,9 @@ of each summary metric for both builds and the change from A to B:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>python<span class="w"> </span>scripts/perf-lab-ab.py<span class="w"> </span>build-main/Release/QAccelPlotExamplePerformance.exe<span class="w"> </span><span class="se">\</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span>build/Release/QAccelPlotExamplePerformance.exe<span class="w"> </span>--rounds<span class="w"> </span><span class="m">5</span><span class="w"> </span>--<span class="w"> </span>--page<span class="w"> </span>lineCurve<span class="w"> </span>--count<span class="w"> </span><span class="m">2000000</span>
 </code></pre></div>
-<p>Arguments after <code>--</code> go to both builds. <code>--rounds</code> defaults to 5, and
-<code>--output-dir</code> keeps the reports. Both builds need benchmark mode.</p>
+<p>Arguments after <code>--</code> go to both builds. <code>--rounds</code> defaults to 5.
+<code>--output-dir</code> sets where the reports go, by default a new temporary directory.
+Both builds need benchmark mode.</p>
 
 
 

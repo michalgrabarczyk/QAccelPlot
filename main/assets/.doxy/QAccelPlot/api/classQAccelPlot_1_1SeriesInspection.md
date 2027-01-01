@@ -73,7 +73,7 @@ flowchart TB
 
 | Type | Name |
 | ---: | :--- |
-| signal void | [**statusChanged**](classQAccelPlot_1_1SeriesInspection.md#signal-statuschanged)  <br>_Emitted when the readiness may have changed: after a data change, and when an index is ready._  |
+| signal void | [**statusChanged**](classQAccelPlot_1_1SeriesInspection.md#signal-statuschanged)  <br>_Emitted when the readiness may have changed: after a data change, and when an index is requested or ready._  |
 
 
 
@@ -92,7 +92,7 @@ flowchart TB
 |  Q\_INVOKABLE [**InspectionDataPoint**](structQAccelPlot_1_1InspectionDataPoint.md) | [**nearestByX**](#function-nearestbyx) (qreal pixelX, qreal radius=std::numeric\_limits&lt; qreal &gt;::infinity()) <br>_Returns the valid data point nearest to_ _pixelX_ _horizontally, within__radius_ _pixels._ |
 |  Q\_INVOKABLE [**InspectionDataPoint**](structQAccelPlot_1_1InspectionDataPoint.md) | [**nearestByY**](#function-nearestbyy) (qreal pixelY, qreal radius=std::numeric\_limits&lt; qreal &gt;::infinity()) <br>_Returns the valid data point nearest to_ _pixelY_ _vertically, within__radius_ _pixels._ |
 |  Q\_INVOKABLE void | [**prepare**](#function-prepare) () <br>_Starts building a query index when the series needs one; otherwise does nothing._  |
-|  Q\_INVOKABLE [**InspectionRecord**](structQAccelPlot_1_1InspectionRecord.md) | [**recordAt**](#function-recordat) (int index) const<br>_Returns the native record at_ _index_ _of a bar, rectangle, or band series._ |
+|  Q\_INVOKABLE [**InspectionRecord**](structQAccelPlot_1_1InspectionRecord.md) | [**recordAt**](#function-recordat) (int index) const<br>_Returns the native record at_ _index_ _of a series other than_`LineCurve` _and_`PointCloud` _._ |
 |  Q\_INVOKABLE [**InspectionRecord**](structQAccelPlot_1_1InspectionRecord.md) | [**recordAtPosition**](#function-recordatposition) (const QPointF & position) const<br>_Returns the native record drawn at the series-local_ _position_ _._ |
 |  [**InspectionStatus**](namespaceQAccelPlot_1_1InspectionNS.md#enum-status) | [**status**](#function-status-22) () const<br>_Returns the readiness for data point queries._  |
 |  Q\_INVOKABLE [**InspectionSummary**](structQAccelPlot_1_1InspectionSummary.md) | [**summarize**](#function-summarize) (qreal xMin, qreal xMax, qreal yMin, qreal yMax) <br>_Returns Y statistics of the valid data points inside the region._  |
@@ -135,7 +135,7 @@ Available as `PlotSeries::inspection`. Call it on the series' thread. Pixel argu
 Queries cover every stored data point, also outside the viewport, and match data points rather than the line segments between them. Invalid data points never match, and equal distances resolve to the highest index. Statistics are data-point-weighted and use the original Y values.
 
 
-`LineCurve` and `PointCloud` answer every query. Series whose X or Y values are finite and non-decreasing are searched in place, need no preparation, and stay queryable while records are appended; queries along one axis, such as `nearestByX()`, need that order along their own axis. Other series of up to 20,000 records are scanned per query. Larger ones are indexed on a worker thread first; until then queries return `Inspection.Preparing`. Requesting an index copies the series' buffer once on the calling thread, the index takes about 40 MB per million valid data points, and any data change discards it. Other series types expose native records through `recordAt()` and `recordAtPosition()` only; `HeatmapSeries` also answers `dataPointAtPosition()`.
+`LineCurve` and `PointCloud` answer every query. Series whose X or Y values are finite and non-decreasing are searched in place, need no preparation, and stay queryable while records are appended; queries along one axis, such as `nearestByX()`, need that order along their own axis. Other series of up to 20,000 records are scanned per query. Larger ones are indexed on a worker thread first; until then queries return `Inspection.Preparing`. Requesting an index copies the series' buffer once on the calling thread, the index takes about 40 MB per million valid data points, and any data change other than replacing one valid data point with another discards it. Other series types expose native records through `recordAt()` and `recordAtPosition()` only; `HeatmapSeries` also answers `dataPointAtPosition()`.
 
 
 
@@ -160,7 +160,7 @@ QML_ANONYMOUSInspectionNS::Status QAccelPlot::SeriesInspection::status;
 
 
 
-Bar, rectangle, band, and heatmap series are `Ready` while available; the queries that do not apply to them return `Unsupported`. `Unsupported` only for a series that answers no query. 
+Series with native records, such as bars, are `Ready` while available; the queries that do not apply to them return `Unsupported`. `Unsupported` only for a series that answers no query. 
 
 
         
@@ -174,7 +174,7 @@ Bar, rectangle, band, and heatmap series are `Ready` while available; the querie
 
 ### signal statusChanged {#signal-statuschanged}
 
-_Emitted when the readiness may have changed: after a data change, and when an index is ready._ 
+_Emitted when the readiness may have changed: after a data change, and when an index is requested or ready._ 
 ```C++
 void QAccelPlot::SeriesInspection::statusChanged;
 ```
@@ -377,7 +377,7 @@ Q_INVOKABLE void QAccelPlot::SeriesInspection::prepare ()
 
 ### function recordAt {#function-recordat}
 
-_Returns the native record at_ _index_ _of a bar, rectangle, or band series._
+_Returns the native record at_ _index_ _of a series other than_`LineCurve` _and_`PointCloud` _._
 ```C++
 Q_INVOKABLE InspectionRecord QAccelPlot::SeriesInspection::recordAt (
     int index

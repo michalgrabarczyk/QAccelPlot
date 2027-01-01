@@ -109,7 +109,7 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 | property [**EnterExitTransition**](classQAccelPlot_1_1EnterExitTransition.md) \* | [**exitTransition**](classQAccelPlot_1_1PointCloud.md#property-exittransition-12)  <br>_Transition of the points a data change removes, or_ `nullptr` _to remove them at once._ |
 | property QColor | [**hoverColor**](classQAccelPlot_1_1PointCloud.md#property-hovercolor-12)  <br>_Color of the hovered point, over_ `color` _and the colormap. Unset by default: no highlight._ |
 | property qreal | [**hoverRadius**](classQAccelPlot_1_1PointCloud.md#property-hoverradius-12)  <br>_Pick distance in pixels beyond a drawn point,_ `marker.size` _from its center, clamped to at least 0; 0 picks only the drawn point. Default: 6._ |
-| property int | [**hoveredIndex**](classQAccelPlot_1_1PointCloud.md#property-hoveredindex-12)  <br>_Read-only: index of the valid point nearest the pointer within_ `hoverRadius` _, or -1 when none._ |
+| property int | [**hoveredIndex**](classQAccelPlot_1_1PointCloud.md#property-hoveredindex-12)  <br>_Read-only: index of the nearest valid point drawn within_ `hoverRadius` _of the pointer, or -1 when none._ |
 | property [**SeriesMarker**](classQAccelPlot_1_1SeriesMarker.md) \* | [**marker**](classQAccelPlot_1_1PointCloud.md#property-marker-12)  <br>_Grouped marker settings, e.g._ `marker.shape` _and_`marker.size` _._`marker.shape` _defaults to_`Circle` _and does not accept_`None` _, because a cloud always draws markers;_`marker.size` _defaults to 3._ |
 | property [**DataTransition**](classQAccelPlot_1_1DataTransition.md) \* | [**updateTransition**](classQAccelPlot_1_1PointCloud.md#property-updatetransition-12)  <br>_Transition of the points a data change keeps, or_ `nullptr` _to move them at once._ |
 
@@ -208,7 +208,7 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 |  qreal | [**antialiasingFeather**](#function-antialiasingfeather-22) () const<br>_Returns the antialiasing feather width in pixels._  |
 | virtual Q\_INVOKABLE void | [**clearData**](#function-cleardata) () override<br>_Removes all points and values._  |
 |  QColor | [**color**](#function-color-22) () const<br>_Returns the uniform marker color._  |
-|  bool | [**contains**](#function-contains) (const QPointF & point) override const<br>_Returns_ `true` _when a valid point lies within_`hoverRadius` _of item position__point_ _._ |
+|  bool | [**contains**](#function-contains) (const QPointF & point) override const<br>_Returns_ `true` _when the marker of a valid point is within_`hoverRadius` _of item position__point_ _._ |
 |  [**EnterExitTransition**](classQAccelPlot_1_1EnterExitTransition.md) \* | [**enterTransition**](#function-entertransition-22) () const<br>_Returns the transition of added points, or_ `nullptr` _._ |
 |  [**EnterExitTransition**](classQAccelPlot_1_1EnterExitTransition.md) \* | [**exitTransition**](#function-exittransition-22) () const<br>_Returns the transition of removed points, or_ `nullptr` _._ |
 |  QColor | [**hoverColor**](#function-hovercolor-22) () const<br>_Returns the color of the hovered point, or an invalid color while unset._  |
@@ -217,7 +217,7 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 | virtual std::optional&lt; [**LegendEntry**](structQAccelPlot_1_1LegendEntry.md) &gt; | [**legendEntry**](#function-legendentry) () override const<br>_Returns the legend entry: the symbol, color, and marker of the points._  |
 |  [**SeriesMarker**](classQAccelPlot_1_1SeriesMarker.md) \* | [**marker**](#function-marker-22) () const<br>_Returns the grouped marker settings. The object is owned by the cloud._  |
 |  Q\_INVOKABLE QPointF | [**pointAt**](#function-pointat) (int index) const<br>_Returns point_ _index_ _, or a NaN point when__index_ _is out of range._ |
-|  Q\_INVOKABLE int | [**pointIndexAt**](#function-pointindexat) (const QPointF & position) const<br>_Returns the index of the valid point within_ `hoverRadius` _of item position__position_ _, or -1._ |
+|  Q\_INVOKABLE int | [**pointIndexAt**](#function-pointindexat) (const QPointF & position) const<br>_Returns the index of the valid point whose marker is within_ `hoverRadius` _of item position__position_ _, or -1._ |
 |  void | [**postData**](#function-postdata-12) (std::vector&lt; double &gt; && xyInterleaved, std::vector&lt; double &gt; && values, int pointCount) <br>_Thread-safe: queues_ `setData` _(__xyInterleaved_ _,__values_ _,__pointCount_ _) to the item's thread._ |
 |  void | [**postData**](#function-postdata-22) (std::vector&lt; double &gt; && data, int count) <br>_Queues a moved double buffer for assignment on the series' thread._  |
 |  void | [**postDataF**](#function-postdataf-12) (std::vector&lt; float &gt; && xyInterleaved, std::vector&lt; float &gt; && values, int pointCount) <br>_Thread-safe: queues_ `setDataF` _(__xyInterleaved_ _,__values_ _,__pointCount_ _) to the item's thread._ |
@@ -396,7 +396,7 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 | virtual void | [**applyDataPoints**](#function-applydatapoints) ([**DataPointInput**](structQAccelPlot_1_1PlotSeries_1_1DataPointInput.md) && input) override<br>_Applies new points without values, animating to them when a transition is enabled._  |
 | virtual void | [**collectColorValues**](#function-collectcolorvalues) ([**ColorValueRange**](classQAccelPlot_1_1ColormappedSeries_1_1ColorValueRange.md) & range) override const<br>_Passes every point value to_ _range_ _._ |
 | virtual void | [**onAxisScaleChanged**](#function-onaxisscalechanged) () override<br>_Rebuilds the hover index, because log dimensions map points differently._  |
-| virtual void | [**onDataPointsChanged**](#function-ondatapointschanged) (const [**DataUpdate**](structQAccelPlot_1_1PlotSeries_1_1DataUpdate.md) & dataUpdate) override<br>_Refreshes the hover index, the value range, and the count after the points changed._  |
+| virtual void | [**onDataPointsChanged**](#function-ondatapointschanged) (const [**DataUpdate**](structQAccelPlot_1_1PlotSeries_1_1DataUpdate.md) & dataUpdate) override<br>_Refreshes the hover index and the value range after the points changed._  |
 | virtual bool | [**supportsEffect**](#function-supportseffect) (const [**SeriesEffect**](classQAccelPlot_1_1SeriesEffect.md) & effect) override const<br>_Returns_ `true` _for_`Glow` _and_`FadeTrail` _._ |
 
 
@@ -433,7 +433,7 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 |  void | [**discardDataBounds**](classQAccelPlot_1_1PlotSeries.md#function-discarddatabounds) () <br>_Discards the_ `DataBounds` _of the data update in progress, so that its records are scanned._ |
 |  const [**Internal::SeriesEffectList**](classQAccelPlot_1_1Internal_1_1SeriesEffectList.md) & | [**effectList**](classQAccelPlot_1_1PlotSeries.md#function-effectlist) () const<br>_Returns the effects of the series._  |
 |  bool | [**event**](classQAccelPlot_1_1PlotSeries.md#function-event) (QEvent \* event) override<br>_Withholds hover events from a series beneath another series under the cursor._  |
-|  void | [**extendXDataRange**](classQAccelPlot_1_1PlotSeries.md#function-extendxdatarange) (qreal x) <br>_Widens the X range to include_ _x_ _and notifies the bound axes._ |
+|  void | [**extendXDataRange**](classQAccelPlot_1_1PlotSeries.md#function-extendxdatarange) (qreal x) <br>_Widens the X range to include_ _x_ _and notifies the horizontal axis._ |
 |  void | [**extendYDataRange**](classQAccelPlot_1_1PlotSeries.md#function-extendydatarange) (qreal y) <br>_Widens the Y range to include_ _y_ _. A non-finite__y_ _leaves the range unchanged._ |
 | virtual [**Internal::FitRoom**](structQAccelPlot_1_1Internal_1_1FitRoom.md) | [**fitRoom**](classQAccelPlot_1_1PlotSeries.md#function-fitroom) (Qt::Orientation dimension) const<br>_Returns the ends of the data range along_ _dimension_ _that a fit leaves room beyond._ |
 | virtual bool | [**inspectionAvailable**](classQAccelPlot_1_1PlotSeries.md#function-inspectionavailable) () const<br>_Returns false while the records are ambiguous, such as during a data transition. Default: true._  |
@@ -477,7 +477,7 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 ## Detailed Description
 
 
-Every point is drawn as a GPU billboard with one of the marker shapes shared with `LineCurve`. Points are colored uniformly with `color`, or by a per-point scalar value mapped through `colormap`. Points are colored uniformly while `colormap` is null or no values are stored.
+Every point is drawn as a GPU billboard with one of the marker shapes shared with `LineCurve`. Points are colored by a per-point scalar value mapped through `colormap`, or uniformly with `color` while `colormap` is null or no values are stored.
 
 
 Positions and values are uploaded as a single data texture; the vertex buffer depends only on the point count, so updating a cloud of constant size is one texture upload per frame. Methods whose names end in `F` take interleaved float XY pairs `[x0, y0, x1, y1, …]` and an optional value vector with one float per point; the others take doubles for both, and keep them as doubles. `valueAt()`, the value range, and inspection return the values as stored. `postData()` and `postDataF()` may be called from any thread.
@@ -496,7 +496,7 @@ Non-finite coordinates, and non-positive coordinates on a logarithmic axis, are 
 **
 **
 
-`enterTransition` animates added points, `updateTransition` kept points, and `exitTransition` removed points, matched by index; a staggered transition follows the point order, so sort the points to sweep across the plot. With a `MorphTransition`, kept points move to their new position, and their values, when the old and the new points both have them, change with them. `count`, `pointAt()`, `valueAt()`, the data and value ranges, and inspection use the new data from the start of the animation, while hover picks the points as drawn. While a transition is enabled, `setValues()` animates as well. Values are interpolated in double precision. Replacing, clearing, or cancelling a transition skips to the new data; `clearData()` runs the exit transition.
+`enterTransition` animates added points, `updateTransition` kept points, and `exitTransition` removed points, matched by index; a staggered transition follows the point order, so sort the points to sweep across the plot. With a `MorphTransition`, kept points move to their new position, and their values, when the old and the new points both have them, change with them. `count`, `pointAt()`, `valueAt()`, the data and value ranges, and inspection use the new data from the start of the animation, while hover picks the points as drawn. `updateTransition` also animates `setValues()`. Values are interpolated in double precision. Replacing, clearing, or canceling a transition skips to the new data; `clearData()` runs the exit transition.
 
 
 
@@ -512,7 +512,7 @@ Double values map onto the colormap as split-precision values, a float high part
 **
 **
 
-The number of renderable points is bounded by the GPU's maximum texture size: for an 8192-pixel limit, about 33 million points without values, 22 million with float values, or 16 million with double values, and twice that for 16384. Points beyond it are not drawn or hovered, and a warning is logged once. A cloud with double values beyond it draws nothing.
+The number of renderable points is bounded by the GPU's maximum texture size: for an 8192-pixel limit, about 33 million points without values, 22 million with float values, or 16 million with double values, and twice that for 16384. Points beyond it are not drawn or hovered, and a warning is logged. A cloud with double values beyond it draws nothing.
 
 
 
@@ -624,7 +624,7 @@ qreal QAccelPlot::PointCloud::hoverRadius;
 
 ### property hoveredIndex {#property-hoveredindex-12}
 
-_Read-only: index of the valid point nearest the pointer within_ `hoverRadius` _, or -1 when none._
+_Read-only: index of the nearest valid point drawn within_ `hoverRadius` _of the pointer, or -1 when none._
 ```C++
 int QAccelPlot::PointCloud::hoveredIndex;
 ```
@@ -857,7 +857,7 @@ QColor QAccelPlot::PointCloud::color () const
 
 ### function contains {#function-contains}
 
-_Returns_ `true` _when a valid point lies within_`hoverRadius` _of item position__point_ _._
+_Returns_ `true` _when the marker of a valid point is within_`hoverRadius` _of item position__point_ _._
 ```C++
 bool QAccelPlot::PointCloud::contains (
     const QPointF & point
@@ -1002,7 +1002,7 @@ Q_INVOKABLE QPointF QAccelPlot::PointCloud::pointAt (
 
 ### function pointIndexAt {#function-pointindexat}
 
-_Returns the index of the valid point within_ `hoverRadius` _of item position__position_ _, or -1._
+_Returns the index of the valid point whose marker is within_ `hoverRadius` _of item position__position_ _, or -1._
 ```C++
 Q_INVOKABLE int QAccelPlot::PointCloud::pointIndexAt (
     const QPointF & position
@@ -1627,7 +1627,7 @@ Implements [*QAccelPlot::PlotSeries::onAxisScaleChanged*](classQAccelPlot_1_1Plo
 
 ### function onDataPointsChanged {#function-ondatapointschanged}
 
-_Refreshes the hover index, the value range, and the count after the points changed._ 
+_Refreshes the hover index and the value range after the points changed._ 
 ```C++
 virtual void QAccelPlot::PointCloud::onDataPointsChanged (
     const DataUpdate & dataUpdate

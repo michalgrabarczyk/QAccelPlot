@@ -33,7 +33,7 @@
         <qualifiedname>QAccelPlot::NoLine::showLine</qualifiedname>
         <reimplements refid="classQAccelPlot_1_1LineStyle_1a93fcf892e51f33f4f41a040f3a91d7d6">showLine</reimplements>
         <briefdescription>
-<para>Returns <computeroutput>false</computeroutput>, suppressing line rendering for this curve. </para>
+<para>Returns <computeroutput>false</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -43,7 +43,7 @@
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>A line style that suppresses line rendering entirely, leaving only markers visible. </para>
+<para>A line style that draws no line, leaving only the markers. </para>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>

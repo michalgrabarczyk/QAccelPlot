@@ -2333,7 +2333,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">property qreal</td>
-<td style="text-align: left;"><a href="./#property-zoomscalefactor-12"><strong>zoomScaleFactor</strong></a>  <br><em>Fraction by which the value range is multiplied on each inward mouse-wheel step. Must be in (0, 1). Default: 0.9.</em></td>
+<td style="text-align: left;"><a href="./#property-zoomscalefactor-12"><strong>zoomScaleFactor</strong></a>  <br><em>Factor that multiplies the value range on each mouse-wheel step that zooms in. Default: 0.9.</em></td>
 </tr>
 </tbody>
 </table>
@@ -2475,7 +2475,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-setzoomscalefactor"><strong>setZoomScaleFactor</strong></a> (qreal factor) <br><em>Sets the zoom scale factor to</em> <em>factor</em> <em>(clamped to the range (0, 1)); NaN is ignored.</em></td>
+<td style="text-align: left;"><a href="#function-setzoomscalefactor"><strong>setZoomScaleFactor</strong></a> (qreal factor) <br><em>Sets the zoom scale factor to</em> <em>factor</em> <em>, clamped to [0, 1]; NaN is ignored.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">qreal</td>
@@ -2555,8 +2555,8 @@
 </tbody>
 </table>
 <h2 id="detailed-description">Detailed Description<a class="headerlink" href="#detailed-description" title="Permanent link">&para;</a></h2>
-<p>Draws the color ramp of a <code>PointCloud</code>, <code>HeatmapSeries</code>, or <code>BarSeries</code> as a strip, with ticks and labels for the value range the series resolved (<code>ColormappedSeries::dataValueMin</code> and <code>ColormappedSeries::dataValueMax</code>). Ticks follow the colormap's <code>logScale</code>, so a log-scale colormap gets decade ticks. The bar redraws when the colormap, the resolved range, or the assigned colormap changes. Nothing is drawn while the series has no colormap.</p>
-<p>A vertical bar has its minimum at the bottom, with ticks on the right and <code>label</code> beside them, reading top to bottom by default. A horizontal bar has its minimum on the left, with ticks and <code>label</code> below. Position the bar like any item, for example inside the plot area:</p>
+<p>Draws the color ramp of a <code>PointCloud</code>, <code>HeatmapSeries</code>, or <code>BarSeries</code> as a strip, with ticks and labels for the value range the series resolved (<code>ColormappedSeries::dataValueMin</code> and <code>ColormappedSeries::dataValueMax</code>). A colormap with <code>logScale</code> gets decade ticks. Nothing is drawn while the series has no colormap.</p>
+<p>A vertical bar has its minimum at the bottom, with ticks and <code>label</code> on the right. A horizontal bar has its minimum on the left, with ticks and <code>label</code> below. Position the bar like any item, for example inside the plot area:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">QAccelPlot</span><span class="p">.</span><span class="n">ColorBar</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="nl">series</span><span class="p">:</span><span class="w"> </span><span class="n">cloud</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="n">label</span><span class="p">.</span><span class="n">text</span><span class="o">:</span><span class="w"> </span><span class="s">"Intensity"</span>
@@ -2564,8 +2564,8 @@
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="nl">y</span><span class="p">:</span><span class="w"> </span><span class="n">plot</span><span class="p">.</span><span class="n">plotRect</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">8</span>
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="p">}</span>
 </code></pre></div>
-<p>The implicit size is a fixed <code>layoutSize</code> across the ramp, 64 pixels by default, and 160 pixels along it. Label text, fonts, and tick settings don't change it, so raise <code>layoutSize</code> when a larger label doesn't fit. A vertical bar gives its tick labels the fixed <code>tickLabelWidth</code> and clips wider ones. Tick labels at the ends are kept inside the item.</p>
-<p>With <code>interactions : QAccelPlot.Interaction.All</code>, a left drag along the ramp pans the colormap's value range, the mouse wheel zooms it around the value under the cursor, and a double-click calls <code>rescaleToData()</code>. The gestures write <code>Colormap::min</code> and <code>Colormap::max</code>, so every series sharing the colormap follows. A QML binding on either bound overrides them when it is next evaluated.</p>
+<p>The implicit size is <code>layoutSize</code> across the ramp and 160 pixels along it. Tick labels at the ends are kept inside the item.</p>
+<p>Set <code>interactions</code> to let the user pan, zoom, and rescale the colormap's value range with the mouse. The gestures write <code>Colormap::min</code> and <code>Colormap::max</code>, so every series sharing the colormap follows. A QML binding on either bound overrides them when it is next evaluated.</p>
 <p><strong>See also:</strong> <a href="../classQAccelPlot_1_1ColormappedSeries/"><strong>ColormappedSeries</strong></a>, <a href="../classQAccelPlot_1_1PointCloud/"><strong>PointCloud</strong></a>, <a href="../classQAccelPlot_1_1HeatmapSeries/"><strong>HeatmapSeries</strong></a>, <a href="../classQAccelPlot_1_1BarSeries/"><strong>BarSeries</strong></a>, <a href="../classQAccelPlot_1_1Colormap/"><strong>Colormap</strong></a>, <a href="../classQAccelPlot_1_1AxisTicker/"><strong>AxisTicker</strong></a> </p>
 <h2 id="public-properties-documentation">Public Properties Documentation<a class="headerlink" href="#public-properties-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="property-barthickness-12">property barThickness<a class="headerlink" href="#property-barthickness-12" title="Permanent link">&para;</a></h3>
@@ -2598,7 +2598,12 @@
 <p><em>Mouse gestures on the bar that change the colormap's value range. Default:</em> <code>Interaction.None</code> <em>.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">InteractionNS</span><span class="o">::</span><span class="n">Interactions</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">ColorBar</span><span class="o">::</span><span class="n">interactions</span><span class="p">;</span>
 </code></pre></div></p>
-<p>A drag along the ramp follows <code>Interaction.Pan</code>, the wheel follows <code>Interaction.Zoom</code>, and a double-click follows <code>Interaction.Rescale</code>. With any value but <code>Interaction.None</code>, the bar consumes every press, drag, and double-click on it, so one it doesn't allow does nothing and doesn't reach the items below it. It consumes a wheel step only when the step changes the value range, and leaves any other to the items below and around it. With <code>Interaction.None</code>, or while the series has no colormap, the bar leaves every gesture to those items. Clearing <code>Interaction.Pan</code> during a drag ends the drag. </p>
+<ul>
+<li><code>Interaction.Pan:</code> a left drag along the ramp.</li>
+<li><code>Interaction.Zoom:</code> the wheel, around the value under the cursor.</li>
+<li><code>Interaction.Rescale:</code> a double-click, which calls <code>rescaleToData()</code>.</li>
+</ul>
+<p>With any value but <code>Interaction.None</code>, the bar consumes every left-button press, drag, and double-click on it, so one it doesn't allow does nothing and doesn't reach the items below it. It consumes a wheel step only when the step changes the value range, and leaves any other to the items below and around it. With <code>Interaction.None</code>, or while the series has no colormap, the bar leaves every gesture to those items. Clearing <code>Interaction.Pan</code> during a drag ends the drag. </p>
 <hr>
 
 <h3 id="property-label-12">property label<a class="headerlink" href="#property-label-12" title="Permanent link">&para;</a></h3>
@@ -2614,7 +2619,7 @@
 <p><em>Layout thickness in pixels: width for a vertical bar and height for a horizontal bar. Default: 64.</em> 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">ColorBar</span><span class="o">::</span><span class="n">layoutSize</span><span class="p">;</span>
 </code></pre></div></p>
-<p>Sets the implicit size across the ramp. The label, fonts, and tick settings don't change it. </p>
+<p>Sets the implicit size across the ramp. The label, fonts, and tick settings don't change it, so raise it when a larger label doesn't fit. </p>
 <hr>
 
 <h3 id="property-orientation-12">property orientation<a class="headerlink" href="#property-orientation-12" title="Permanent link">&para;</a></h3>
@@ -2644,10 +2649,10 @@
 <hr>
 
 <h3 id="property-zoomscalefactor-12">property zoomScaleFactor<a class="headerlink" href="#property-zoomscalefactor-12" title="Permanent link">&para;</a></h3>
-<p><em>Fraction by which the value range is multiplied on each inward mouse-wheel step. Must be in (0, 1). Default: 0.9.</em> 
+<p><em>Factor that multiplies the value range on each mouse-wheel step that zooms in. Default: 0.9.</em> 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">ColorBar</span><span class="o">::</span><span class="n">zoomScaleFactor</span><span class="p">;</span>
 </code></pre></div></p>
-<p>On a zoom-out step the range is multiplied by the reciprocal. Used only while <code>interactions</code> includes <code>Interaction.Zoom</code>. </p>
+<p>A zoom-out step multiplies the range by the reciprocal. A smaller factor zooms faster. Values are clamped to [0, 1], where 0 zooms like 0.01 and 1 like 0.99. Used only while <code>interactions</code> includes <code>Interaction.Zoom</code>. </p>
 <hr>
 <h2 id="public-signals-documentation">Public Signals Documentation<a class="headerlink" href="#public-signals-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="signal-barthicknesschanged">signal barThicknessChanged<a class="headerlink" href="#signal-barthicknesschanged" title="Permanent link">&para;</a></h3>
@@ -2848,7 +2853,7 @@
 <hr>
 
 <h3 id="function-setzoomscalefactor">function setZoomScaleFactor<a class="headerlink" href="#function-setzoomscalefactor" title="Permanent link">&para;</a></h3>
-<p><em>Sets the zoom scale factor to</em> <em>factor</em> <em>(clamped to the range (0, 1)); NaN is ignored.</em>
+<p><em>Sets the zoom scale factor to</em> <em>factor</em> <em>, clamped to [0, 1]; NaN is ignored.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">ColorBar</span><span class="o">::</span><span class="n">setZoomScaleFactor</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-42-2" name="__codelineno-42-2" href="#__codelineno-42-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">factor</span>
 <a id="__codelineno-42-3" name="__codelineno-42-3" href="#__codelineno-42-3"></a><span class="p">)</span><span class="w"> </span>

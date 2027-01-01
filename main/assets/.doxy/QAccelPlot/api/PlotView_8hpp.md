@@ -61,7 +61,7 @@
 
 | Type | Name |
 | ---: | :--- |
-| class | [**PlotView**](classQAccelPlot_1_1PlotView.md) <br>_The main plot canvas QML item — hosts axes, curves, and a grid._  |
+| class | [**PlotView**](classQAccelPlot_1_1PlotView.md) <br>_The main plot canvas QML item — hosts axes, series, and a grid._  |
 
 
 

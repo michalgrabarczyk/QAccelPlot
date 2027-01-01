@@ -433,7 +433,7 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 | virtual [**InspectionRecord**](structQAccelPlot_1_1InspectionRecord.md) | [**inspectionRecord**](#function-inspectionrecord) (int index) override const<br>_Returns the bar at_ _index_ _with its position, value, and category._ |
 | virtual [**InspectionRecord**](structQAccelPlot_1_1InspectionRecord.md) | [**inspectionRecordAt**](#function-inspectionrecordat) (const QPointF & position) override const<br>_Returns the bar drawn at the series-local_ _position_ _._ |
 | virtual void | [**onAxisScaleChanged**](#function-onaxisscalechanged) () override<br>_Repaints with the coordinates mapped for the new scale._  |
-| virtual void | [**onDataPointsChanged**](#function-ondatapointschanged) (const [**DataUpdate**](structQAccelPlot_1_1PlotSeries_1_1DataUpdate.md) & dataUpdate) override<br>_Refreshes the vertices, the hover index, the count, and the value range after the bars changed._  |
+| virtual void | [**onDataPointsChanged**](#function-ondatapointschanged) (const [**DataUpdate**](structQAccelPlot_1_1PlotSeries_1_1DataUpdate.md) & dataUpdate) override<br>_Refreshes the vertices, the hover index, and the value range after the bars changed._  |
 | virtual bool | [**recordInspectionSupported**](#function-recordinspectionsupported) () override const<br>_Returns true: bars are inspected as records._  |
 | virtual bool | [**supportsEffect**](#function-supportseffect) (const [**SeriesEffect**](classQAccelPlot_1_1SeriesEffect.md) & effect) override const<br>_Returns_ `true` _for_`Glow` _._ |
 |  QSGNode \* | [**updatePaintNode**](#function-updatepaintnode) (QSGNode \* oldNode, UpdatePaintNodeData \*) override<br> |
@@ -472,7 +472,7 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 |  void | [**discardDataBounds**](classQAccelPlot_1_1PlotSeries.md#function-discarddatabounds) () <br>_Discards the_ `DataBounds` _of the data update in progress, so that its records are scanned._ |
 |  const [**Internal::SeriesEffectList**](classQAccelPlot_1_1Internal_1_1SeriesEffectList.md) & | [**effectList**](classQAccelPlot_1_1PlotSeries.md#function-effectlist) () const<br>_Returns the effects of the series._  |
 |  bool | [**event**](classQAccelPlot_1_1PlotSeries.md#function-event) (QEvent \* event) override<br>_Withholds hover events from a series beneath another series under the cursor._  |
-|  void | [**extendXDataRange**](classQAccelPlot_1_1PlotSeries.md#function-extendxdatarange) (qreal x) <br>_Widens the X range to include_ _x_ _and notifies the bound axes._ |
+|  void | [**extendXDataRange**](classQAccelPlot_1_1PlotSeries.md#function-extendxdatarange) (qreal x) <br>_Widens the X range to include_ _x_ _and notifies the horizontal axis._ |
 |  void | [**extendYDataRange**](classQAccelPlot_1_1PlotSeries.md#function-extendydatarange) (qreal y) <br>_Widens the Y range to include_ _y_ _. A non-finite__y_ _leaves the range unchanged._ |
 | virtual [**Internal::FitRoom**](structQAccelPlot_1_1Internal_1_1FitRoom.md) | [**fitRoom**](classQAccelPlot_1_1PlotSeries.md#function-fitroom) (Qt::Orientation dimension) const<br>_Returns the ends of the data range along_ _dimension_ _that a fit leaves room beyond._ |
 | virtual bool | [**inspectionAvailable**](classQAccelPlot_1_1PlotSeries.md#function-inspectionavailable) () const<br>_Returns false while the records are ambiguous, such as during a data transition. Default: true._  |
@@ -516,7 +516,7 @@ See [QAccelPlot::PlotSeries](classQAccelPlot_1_1PlotSeries.md)
 ## Detailed Description
 
 
-Each bar is a (position, value) pair. A vertical bar is centered on `position` along the X axis and spans from `baselineValue` to `value` along the Y axis; `orientation` `Qt.Horizontal` swaps the axes. Bars are uploaded to the GPU as a float data texture of two floats per bar, and `barWidth`, `barOffset`, and `baselineValue` are applied in the shader, so changing them does not re-upload the data. The `setData()` overloads keep doubles and upload them relative to an origin near the data, so large positions such as epoch timestamps stay precise.
+Each bar is a (position, value) pair. A vertical bar is centered on `position` along the X axis and spans from `baselineValue` to `value` along the Y axis; `orientation` `Qt.Horizontal` swaps the axes. Bars are uploaded to the GPU as a float data texture of two floats per bar, and `barWidth`, `barOffset`, and `baselineValue` are applied in the shader, so changing them does not re-upload the data. The `setData()` overloads keep doubles and upload them relative to an origin near the viewport, so large positions such as epoch timestamps stay precise.
 
 
 Bars with a NaN or infinite position, or a NaN value, are not drawn or hovered. An infinite value extends the bar to the plot edge. Values below `baselineValue` extend the bar the other way.
@@ -525,7 +525,10 @@ Bars with a NaN or infinite position, or a NaN value, are not drawn or hovered. 
 A ranged bar is a (from, to, value) triple that spans from `from` to `to` along the position axis, e.g. a histogram bin. `barWidth` and `barOffset` do not apply to ranged bars. A ranged bar with a NaN edge is not drawn, and an infinite edge extends it to the plot edge. A series holds either ranged bars or (position, value) bars.
 
 
-Each bar can carry a `category`. List the categories in `categories` as `Category` objects, as in `QAccelPlot.Category { value: 0; name : "Loss"; color : "red" }`. A bar is filled with the color of the category whose `value` equals its `category`. Bars without a category, or whose category has no color or is not listed, use `color`. The legend shows one row per category unless a `colormap` is assigned. For grouped bars, use one series per group with a narrower `barWidth` and a different `barOffset`.
+Each bar can carry a `category`. List the categories in `categories` as `Category` objects, as in `QAccelPlot.Category { value: 0; name : "Loss"; color : "red" }`. A bar is filled with the color of the category whose `value` equals its `category`. Bars without a category, or whose category has no color or is not listed, use `color`. The legend shows one row per category unless a `colormap` is assigned.
+
+
+For grouped bars, use one series per group with a narrower `barWidth` and a different `barOffset`.
 
 
 Set `antialiasing` to smooth edges that fall between pixels. It is off by default because bars that touch, such as histogram bins, then show faint seams.
@@ -558,7 +561,7 @@ The value range is scanned only while a colormap is assigned, so streaming bars 
 **
 **
 
-`enterTransition` animates added bars, `updateTransition` kept bars, and `exitTransition` removed bars, matched by index. A `GrowTransition` grows bars from `baselineValue`, or from the viewport edge the bars are drawn from when the value axis cannot place the baseline: infinite, or at or below 0 on a log axis. Bars that change between ranged and (position, value) all enter. `count`, `barAt()`, the data ranges, hover, and inspection use the new data from the start of the animation. While a transition is enabled, the `setDataF()` overloads store doubles. `replaceData()` and replacing, clearing, or cancelling a transition skip to the new data; `clearData()` runs the exit transition.
+`enterTransition` animates added bars, `updateTransition` kept bars, and `exitTransition` removed bars, matched by index. A `GrowTransition` grows bars from `baselineValue`, or from the viewport edge the bars are drawn from when the value axis cannot place the baseline: infinite, or at or below 0 on a log axis. Bars that change between ranged and (position, value) all enter. `count`, `barAt()`, the data ranges, hover, and inspection use the new data from the start of the animation. When a transition animates the change, the `setDataF()` overloads store doubles. `replaceData()` and replacing, clearing, or canceling a transition skip to the new data; `clearData()` runs the exit transition.
 
 
 
@@ -566,7 +569,7 @@ The value range is scanned only while a colormap is assigned, so streaming bars 
 **
 **
 
-Up to 16,777,216 (2^24) bars are drawn correctly, as the shader indexes bars in single precision.
+At most 16,777,216 (2^24) bars are drawn, because the shader indexes them in single precision. GPUs with a maximum texture size below 8192 may draw fewer. Bars beyond the limit are not drawn, and a warning is logged.
 
 
 
@@ -1506,7 +1509,7 @@ Q_INVOKABLE void QAccelPlot::BarSeries::replaceData (
 
 
 
-_category_ is a category `value` or `name`. Any other value leaves the bar without a category and logs a warning. 
+_category_ is a category `value` or `name`; `null` leaves the bar without a category. Any other value does too and logs a warning. 
 
 
         
@@ -1861,7 +1864,7 @@ Q_INVOKABLE void QAccelPlot::BarSeries::setDataPointCategories (
 
 
 
-An empty list clears them; any other size must equal `count`. Other values leave their bar without a category and log a warning. 
+An empty list clears them; any other size must equal `count`. `null` leaves its bar without a category. Any other value does too and logs a warning. 
 
 
         
@@ -2266,7 +2269,7 @@ Implements [*QAccelPlot::PlotSeries::onAxisScaleChanged*](classQAccelPlot_1_1Plo
 
 ### function onDataPointsChanged {#function-ondatapointschanged}
 
-_Refreshes the vertices, the hover index, the count, and the value range after the bars changed._ 
+_Refreshes the vertices, the hover index, and the value range after the bars changed._ 
 ```C++
 virtual void QAccelPlot::BarSeries::onDataPointsChanged (
     const DataUpdate & dataUpdate

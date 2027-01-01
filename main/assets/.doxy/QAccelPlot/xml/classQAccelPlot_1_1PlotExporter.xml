@@ -87,7 +87,7 @@
 <para>Encoder quality from 0 to 100 passed to <computeroutput>QImageWriter</computeroutput>; -1 uses the format&apos;s default. Default: -1. </para>
         </briefdescription>
         <detaileddescription>
-<para>Assign <computeroutput>undefined</computeroutput> to return to -1. Lossy formats (JPEG, WebP) trade file size for artifacts. PNG stays lossless and only trades file size for encoding time. Other formats ignore it. </para>
+<para>Assign <computeroutput>undefined</computeroutput> to return to -1. Lossy formats (JPEG, WebP) trade file size for artifacts. PNG stays lossless and only trades file size for encoding time. Formats without a quality setting ignore it. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>

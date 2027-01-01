@@ -1691,7 +1691,7 @@
 <tbody>
 <tr>
 <td style="text-align: right;">property QML_ANONYMOUSbool</td>
-<td style="text-align: left;"><a href="./#property-showline-12"><strong>showLine</strong></a>  <br><em>Whether the line should be rendered. Subclasses override to suppress (e.g.</em> <a href="../classQAccelPlot_1_1NoLine/"><em><strong>NoLine</strong></em></a> <em>).</em></td>
+<td style="text-align: left;"><a href="./#property-showline-12"><strong>showLine</strong></a>  <br><em>Whether the line is drawn;</em> <code>false</code> <em>only for</em><code>NoLine</code> <em>.</em></td>
 </tr>
 </tbody>
 </table>
@@ -1706,7 +1706,7 @@
 <tbody>
 <tr>
 <td style="text-align: right;">signal void</td>
-<td style="text-align: left;"><a href="./#signal-stylechanged"><strong>styleChanged</strong></a>  <br><em>Emitted when any style property changes, triggering a curve redraw.</em></td>
+<td style="text-align: left;"><a href="./#signal-stylechanged"><strong>styleChanged</strong></a>  <br><em>Emitted when any style property changes.</em></td>
 </tr>
 </tbody>
 </table>
@@ -1721,7 +1721,7 @@
 <tbody>
 <tr>
 <td style="text-align: right;"></td>
-<td style="text-align: left;"><a href="#function-linestyle"><strong>LineStyle</strong></a> (QObject * parent=nullptr) <br><em>Constructs an</em> <a href="./"><em><strong>LineStyle</strong></em></a> <em>with the given__parent</em> <em>.</em></td>
+<td style="text-align: left;"><a href="#function-linestyle"><strong>LineStyle</strong></a> (QObject * parent=nullptr) <br><em>Constructs a</em> <a href="./"><em><strong>LineStyle</strong></em></a> <em>with the given__parent</em> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">virtual <a href="../structQAccelPlot_1_1DashParameters/"><strong>DashParameters</strong></a></td>
@@ -1738,19 +1738,19 @@
 <p><strong>See also:</strong> <a href="../classQAccelPlot_1_1SolidLine/"><strong>SolidLine</strong></a>, <a href="../classQAccelPlot_1_1NoLine/"><strong>NoLine</strong></a>, <a href="../classQAccelPlot_1_1DashLine/"><strong>DashLine</strong></a> </p>
 <h2 id="public-properties-documentation">Public Properties Documentation<a class="headerlink" href="#public-properties-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="property-showline-12">property showLine<a class="headerlink" href="#property-showline-12" title="Permanent link">&para;</a></h3>
-<p><em>Whether the line should be rendered. Subclasses override to suppress (e.g.</em> <a href="../classQAccelPlot_1_1NoLine/"><em><strong>NoLine</strong></em></a> <em>).</em>
+<p><em>Whether the line is drawn;</em> <code>false</code> <em>only for</em><code>NoLine</code> <em>.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">QML_ANONYMOUSbool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">LineStyle</span><span class="o">::</span><span class="n">showLine</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 <h2 id="public-signals-documentation">Public Signals Documentation<a class="headerlink" href="#public-signals-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="signal-stylechanged">signal styleChanged<a class="headerlink" href="#signal-stylechanged" title="Permanent link">&para;</a></h3>
-<p><em>Emitted when any style property changes, triggering a curve redraw.</em> 
+<p><em>Emitted when any style property changes.</em> 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">LineStyle</span><span class="o">::</span><span class="n">styleChanged</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 <h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-linestyle">function LineStyle<a class="headerlink" href="#function-linestyle" title="Permanent link">&para;</a></h3>
-<p><em>Constructs an</em> <a href="./"><em><strong>LineStyle</strong></em></a> <em>with the given__parent</em> <em>.</em>
+<p><em>Constructs a</em> <a href="./"><em><strong>LineStyle</strong></em></a> <em>with the given__parent</em> <em>.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">explicit</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">LineStyle</span><span class="o">::</span><span class="n">LineStyle</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="n">QObject</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">parent</span><span class="o">=</span><span class="nb">nullptr</span>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="p">)</span><span class="w"> </span>

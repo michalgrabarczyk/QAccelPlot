@@ -93,7 +93,7 @@ flowchart TB
 |  int | [**count**](#function-count-22) () const<br>_Returns the number of rows._  |
 |  QVariant | [**data**](#function-data) (const QModelIndex & index, int role) override const<br>_Returns the value of_ _role_ _for the row at__index_ _._ |
 |  QHash&lt; int, QByteArray &gt; | [**roleNames**](#function-rolenames) () override const<br>_Returns the QML role names._  |
-|  int | [**rowCount**](#function-rowcount) (const QModelIndex & parent={}) override const<br>_Returns the number of rows;_ _parent_ _must be invalid._ |
+|  int | [**rowCount**](#function-rowcount) (const QModelIndex & parent={}) override const<br>_Returns the number of rows, or 0 when_ _parent_ _is valid._ |
 |  QList&lt; [**PlotSeries**](classQAccelPlot_1_1PlotSeries.md) \* &gt; | [**series**](#function-series-22) () const<br>_Returns the listed series._  |
 |  void | [**setSeries**](#function-setseries) (const QList&lt; [**PlotSeries**](classQAccelPlot_1_1PlotSeries.md) \* &gt; & series) <br>_Sets the listed series to_ _series_ _._ |
 
@@ -130,7 +130,7 @@ flowchart TB
 Has one row per `PlotSeries::legendEntries()` entry of each visible series in `series:` one row for most series, and one per category for a series colored by category. Series without an entry, such as `HeatmapSeries`, and hidden series have no row. Rows follow changes of the series' entries, names, and visibility.
 
 
-Roles: `series`, `name` (the entry's `name`, else the series' `name`, its `objectName`, or "Series N"), and `entry` (a `LegendEntry`). `Plot` provides one over all its series as `legendModel:` 
+Roles: `series`, `name` (the entry's `name`, else the series' `name`, its `objectName`, or "Series N"), and `entry` (a `LegendEntry`). `Plot` provides one over all its series as `legendModel`. To list only some of them, give the legend its own model:
 
 
 
@@ -308,7 +308,7 @@ QHash< int, QByteArray > QAccelPlot::LegendModel::roleNames () override const
 
 ### function rowCount {#function-rowcount}
 
-_Returns the number of rows;_ _parent_ _must be invalid._
+_Returns the number of rows, or 0 when_ _parent_ _is valid._
 ```C++
 int QAccelPlot::LegendModel::rowCount (
     const QModelIndex & parent={}

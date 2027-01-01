@@ -1818,7 +1818,8 @@ spectrum, replaces the data with <a href="../../api/classQAccelPlot_1_1LineCurve
 <a href="../background-data/">Background data production</a>.</p>
 <h2 id="show-dropouts-as-gaps">Show dropouts as gaps<a class="headerlink" href="#show-dropouts-as-gaps" title="Permanent link">&para;</a></h2>
 <p>Write <code>NaN</code> for lost or invalid data points instead of repeating or dropping them.
-The curve breaks there, and the gap is excluded from auto-ranging and hover:</p>
+The curve breaks there, and hover skips the gap. Its timestamp still extends
+the X range.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">packet</span><span class="p">.</span><span class="n">valid</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">packet</span><span class="p">.</span><span class="n">value</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">numeric_limits</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;::</span><span class="n">quiet_NaN</span><span class="p">();</span>
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">points</span><span class="p">.</span><span class="n">push_back</span><span class="p">(</span><span class="n">timestamp</span><span class="p">);</span>
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">points</span><span class="p">.</span><span class="n">push_back</span><span class="p">(</span><span class="n">value</span><span class="p">);</span>

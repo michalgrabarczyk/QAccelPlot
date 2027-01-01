@@ -14,7 +14,7 @@
         <read>nanMode</read>
         <write>setNanMode</write>
         <briefdescription>
-<para>How the line and gradient fill treat invalid samples. Default: <computeroutput>NanGapMode.Break</computeroutput>. </para>
+<para>How the line and gradient fill treat invalid data points. Default: <computeroutput>NanGapMode.Break</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>

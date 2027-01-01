@@ -48,7 +48,7 @@
 
 | Type | Name |
 | ---: | :--- |
-| class | [**Grid**](classQAccelPlot_1_1Grid.md) <br>_Configuration object that controls the appearance of the plot grid._  |
+| class | [**Grid**](classQAccelPlot_1_1Grid.md) <br>_Appearance of the plot grid, grouped as the_ `PlotView` __`grid` _property._ |
 
 
 

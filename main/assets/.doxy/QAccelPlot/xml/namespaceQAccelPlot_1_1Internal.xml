@@ -1174,7 +1174,7 @@
         <detaileddescription>
 <para>On a linear axis all labels share one step:<itemizedlist>
 <listitem><para>Without bound ticks, <computeroutput><ref refid="structQAccelPlot_1_1TickSet_1a2b9e8bc04d7f00f816fb13503c7edf23" kindref="member">TickSet::step</ref></computeroutput>.</para>
-</listitem><listitem><para>With bound ticks, the finer of <computeroutput><ref refid="structQAccelPlot_1_1TickSet_1a2b9e8bc04d7f00f816fb13503c7edf23" kindref="member">TickSet::step</ref></computeroutput> and a thousandth of the visible span, rounded up to a power of ten.</para>
+</listitem><listitem><para>With bound ticks, the finer of <computeroutput><ref refid="structQAccelPlot_1_1TickSet_1a2b9e8bc04d7f00f816fb13503c7edf23" kindref="member">TickSet::step</ref></computeroutput> and the step of the third significant digit of the visible span, such as 0.1 for a span of 10.</para>
 </listitem></itemizedlist>
 </para>
 <para>With <computeroutput><ref refid="structQAccelPlot_1_1TickSet_1ada26c63fb405c2604ff6ccf6ca16b638" kindref="member">TickSet::logScale</ref></computeroutput> each label has its own step:<itemizedlist>

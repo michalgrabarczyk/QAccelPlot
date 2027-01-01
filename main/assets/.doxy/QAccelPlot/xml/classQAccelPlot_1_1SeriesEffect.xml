@@ -18,7 +18,7 @@
         <read>enabled</read>
         <write>setEnabled</write>
         <briefdescription>
-<para>Whether this effect is active. Disabled effects are ignored during rendering. </para>
+<para>Whether the series draws this effect. Default: <computeroutput>true</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>

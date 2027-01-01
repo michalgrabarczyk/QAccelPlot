@@ -2095,7 +2095,7 @@
 
 <h1 id="class-qaccelplotgrid">Class QAccelPlot::Grid<a class="headerlink" href="#class-qaccelplotgrid" title="Permanent link">&para;</a></h1>
 <p><a href="../annotated/"><strong>ClassList</strong></a> <strong>&gt;</strong> <a href="../namespaceQAccelPlot/"><strong>QAccelPlot</strong></a> <strong>&gt;</strong> <a href="./"><strong>Grid</strong></a></p>
-<p><em>Configuration object that controls the appearance of the plot grid.</em> <a href="#detailed-description">More...</a></p>
+<p><em>Appearance of the plot grid, grouped as the</em> <code>PlotView</code> __<code>grid</code> <em>property.</em><a href="#detailed-description">More...</a></p>
 <ul>
 <li><code>#include &lt;Grid.hpp&gt;</code></li>
 </ul>
@@ -2122,7 +2122,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">property bool</td>
-<td style="text-align: left;"><a href="./#property-gridhorizontallinesvisible-12"><strong>gridHorizontalLinesVisible</strong></a>  <br><em>Whether horizontal major grid lines are visible. Default:</em> <code>true</code> <em>.</em></td>
+<td style="text-align: left;"><a href="./#property-gridhorizontallinesvisible-12"><strong>gridHorizontalLinesVisible</strong></a>  <br><em>Whether horizontal major grid lines are drawn while</em> <code>gridVisible</code> <em>is</em><code>true</code> <em>. Default:</em><code>true</code> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">property QML_ANONYMOUSqreal</td>
@@ -2130,7 +2130,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">property bool</td>
-<td style="text-align: left;"><a href="./#property-gridverticallinesvisible-12"><strong>gridVerticalLinesVisible</strong></a>  <br><em>Whether vertical major grid lines are visible. Default:</em> <code>true</code> <em>.</em></td>
+<td style="text-align: left;"><a href="./#property-gridverticallinesvisible-12"><strong>gridVerticalLinesVisible</strong></a>  <br><em>Whether vertical major grid lines are drawn while</em> <code>gridVisible</code> <em>is</em><code>true</code> <em>. Default:</em><code>true</code> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">property bool</td>
@@ -2146,7 +2146,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">property bool</td>
-<td style="text-align: left;"><a href="./#property-subgridhorizontallinesvisible-12"><strong>subGridHorizontalLinesVisible</strong></a>  <br><em>Whether horizontal sub-grid lines are visible. Default:</em> <code>true</code> <em>.</em></td>
+<td style="text-align: left;"><a href="./#property-subgridhorizontallinesvisible-12"><strong>subGridHorizontalLinesVisible</strong></a>  <br><em>Whether horizontal sub-grid lines are drawn while</em> <code>subGridVisible</code> <em>is</em><code>true</code> <em>. Default:</em><code>true</code> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">property qreal</td>
@@ -2154,7 +2154,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">property bool</td>
-<td style="text-align: left;"><a href="./#property-subgridverticallinesvisible-12"><strong>subGridVerticalLinesVisible</strong></a>  <br><em>Whether vertical sub-grid lines are visible. Default:</em> <code>true</code> <em>.</em></td>
+<td style="text-align: left;"><a href="./#property-subgridverticallinesvisible-12"><strong>subGridVerticalLinesVisible</strong></a>  <br><em>Whether vertical sub-grid lines are drawn while</em> <code>subGridVisible</code> <em>is</em><code>true</code> <em>. Default:</em><code>true</code> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">property bool</td>
@@ -2321,7 +2321,7 @@
 </tbody>
 </table>
 <h2 id="detailed-description">Detailed Description<a class="headerlink" href="#detailed-description" title="Permanent link">&para;</a></h2>
-<p>Exposed as a CONSTANT property on <code>PlotView</code>. Major grid lines are drawn at the major ticks of the X/Y axis; sub-grid lines are drawn at the subticks, and with <code>TickPlacement.Bounds</code> also at the round values. Set <code>AxisTicker::tickValues</code> and <code>AxisTicker::subtickValues</code> to choose the positions.</p>
+<p>Major grid lines are drawn at the major ticks of <code>PlotView::xAxis</code> and <code>PlotView::yAxis</code>; sub-grid lines are drawn at their subticks, and with <code>TickPlacement.Bounds</code> also at the round values. Set <code>AxisTicker::tickValues</code> and <code>AxisTicker::subtickValues</code> to choose the positions.</p>
 <p><strong>See also:</strong> <a href="../classQAccelPlot_1_1PlotView/"><strong>PlotView</strong></a> </p>
 <h2 id="public-properties-documentation">Public Properties Documentation<a class="headerlink" href="#public-properties-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="property-gridcolor-12">property gridColor<a class="headerlink" href="#property-gridcolor-12" title="Permanent link">&para;</a></h3>
@@ -2331,7 +2331,7 @@
 <hr>
 
 <h3 id="property-gridhorizontallinesvisible-12">property gridHorizontalLinesVisible<a class="headerlink" href="#property-gridhorizontallinesvisible-12" title="Permanent link">&para;</a></h3>
-<p><em>Whether horizontal major grid lines are visible. Default:</em> <code>true</code> <em>.</em>
+<p><em>Whether horizontal major grid lines are drawn while</em> <code>gridVisible</code> <em>is</em><code>true</code> <em>. Default:</em><code>true</code> <em>.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">gridHorizontalLinesVisible</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
@@ -2343,7 +2343,7 @@
 <hr>
 
 <h3 id="property-gridverticallinesvisible-12">property gridVerticalLinesVisible<a class="headerlink" href="#property-gridverticallinesvisible-12" title="Permanent link">&para;</a></h3>
-<p><em>Whether vertical major grid lines are visible. Default:</em> <code>true</code> <em>.</em>
+<p><em>Whether vertical major grid lines are drawn while</em> <code>gridVisible</code> <em>is</em><code>true</code> <em>. Default:</em><code>true</code> <em>.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">gridVerticalLinesVisible</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
@@ -2367,7 +2367,7 @@
 <hr>
 
 <h3 id="property-subgridhorizontallinesvisible-12">property subGridHorizontalLinesVisible<a class="headerlink" href="#property-subgridhorizontallinesvisible-12" title="Permanent link">&para;</a></h3>
-<p><em>Whether horizontal sub-grid lines are visible. Default:</em> <code>true</code> <em>.</em>
+<p><em>Whether horizontal sub-grid lines are drawn while</em> <code>subGridVisible</code> <em>is</em><code>true</code> <em>. Default:</em><code>true</code> <em>.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">subGridHorizontalLinesVisible</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
@@ -2379,7 +2379,7 @@
 <hr>
 
 <h3 id="property-subgridverticallinesvisible-12">property subGridVerticalLinesVisible<a class="headerlink" href="#property-subgridverticallinesvisible-12" title="Permanent link">&para;</a></h3>
-<p><em>Whether vertical sub-grid lines are visible. Default:</em> <code>true</code> <em>.</em>
+<p><em>Whether vertical sub-grid lines are drawn while</em> <code>subGridVisible</code> <em>is</em><code>true</code> <em>. Default:</em><code>true</code> <em>.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">Grid</span><span class="o">::</span><span class="n">subGridVerticalLinesVisible</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>

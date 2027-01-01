@@ -1776,7 +1776,7 @@ SPDX-License-Identifier: MIT
 <p>Use <a href="../../api/classQAccelPlot_1_1ErrorBarSeries/"><code>QAccelPlot.ErrorBarSeries</code></a> to draw a line from a low
 to a high bound at each data point, capped at both ends. It does not draw the
 values: draw them with a <code>PointCloud</code>, <code>LineCurve</code>, or <code>BarSeries</code>.</p>
-<p>Panning and zooming error bars costs nothing on the CPU, whatever their number.</p>
+<p>Panning and zooming redraws the error bars without processing them on the CPU.</p>
 <h2 id="draw-error-bars-under-points">Draw error bars under points<a class="headerlink" href="#draw-error-bars-under-points" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Plot</span> <span class="p">{</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="kd">id: plot</span>
@@ -1942,9 +1942,9 @@ values the same transitions, so both move together.</p>
 <h2 id="hover">Hover<a class="headerlink" href="#hover" title="Permanent link">&para;</a></h2>
 <p><code>hoveredIndex</code> is the error bar within <code>hoverRadius</code> pixels (default 6) of the
 mouse pointer. Set <code>hoverColor</code> to draw it in that color; it is unset by
-default, which draws no highlight. Only the topmost series under the
-mouse pointer is hovered: over a marker, the series drawn on top takes hover.
-Set <code>hoverEnabled: false</code> to leave hover to the series beneath.</p>
+default. Only the topmost series under the mouse pointer is hovered: over a
+marker, the series drawn on top takes hover. Set <code>hoverEnabled: false</code> to leave
+hover to the series beneath.</p>
 <p>Error bars and the series drawn on top usually share indices, so one tooltip
 can read both:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nx">readonly</span> <span class="nx">property</span> <span class="kr">int</span> <span class="k">hovered:</span> <span class="nx">points</span><span class="p">.</span><span class="nx">hoveredIndex</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="o">?</span> <span class="k">points.hoveredIndex :</span> <span class="nx">errorBars</span><span class="p">.</span><span class="nx">hoveredIndex</span>

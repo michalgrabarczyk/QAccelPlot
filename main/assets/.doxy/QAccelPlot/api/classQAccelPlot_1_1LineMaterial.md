@@ -236,7 +236,7 @@ See [QAccelPlot::DataTextureMaterial](classQAccelPlot_1_1DataTextureMaterial.md)
 ## Detailed Description
 
 
-Supplies line width, point count, anti-aliasing parameters, and dash pattern data to the line shaders (std140 offsets 104–183 in the UBO; 176–179 holds the inherited item opacity). 
+Supplies line width, point count, anti-aliasing parameters, and dash pattern data to the line shaders. The UBO has its own layout, with the line width before the log scale flags. 
 
 
     

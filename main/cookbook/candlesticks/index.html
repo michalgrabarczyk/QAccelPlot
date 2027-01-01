@@ -1854,7 +1854,7 @@ SPDX-License-Identifier: MIT
 <p>Use <a href="../../api/classQAccelPlot_1_1CandlestickSeries/"><code>QAccelPlot.CandlestickSeries</code></a> to draw the open,
 high, low, and close of each data point as a candle: a body from the open to
 the close over a wick from the low to the high, or an OHLC bar.</p>
-<p>Panning and zooming candles costs nothing on the CPU, whatever their number.</p>
+<p>Panning and zooming redraws the candles without processing them on the CPU.</p>
 <h2 id="draw-candles">Draw candles<a class="headerlink" href="#draw-candles" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Plot</span> <span class="p">{</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="kd">id: plot</span>
@@ -1924,7 +1924,6 @@ candle's color.</p>
 </tr>
 </tbody>
 </table>
-<p>Switching the style only changes a shader uniform.</p>
 <h2 id="candle-width-and-spacing">Candle width and spacing<a class="headerlink" href="#candle-width-and-spacing" title="Permanent link">&para;</a></h2>
 <p>A candle is <code>candleWidth</code> times <code>spacing</code> wide. Each OHLC tick is half that.</p>
 <table>
@@ -1961,8 +1960,7 @@ candle's color.</p>
 <ul>
 <li>The default <code>spacing</code> ignores non-finite x values and takes the gaps in stored
   order. Without a positive gap, such as with one candle, it is 1.</li>
-<li>Reading <code>spacing</code> returns the spacing in effect. While the default applies,
-  <code>spacingChanged</code> is emitted on every data change.</li>
+<li>Reading <code>spacing</code> returns the spacing in effect.</li>
 <li>Pin <code>spacing</code> when the x values have outliers or gaps, such as timestamps
   that skip weekends, or when a single streamed candle has no neighbor yet.</li>
 </ul>
@@ -2036,7 +2034,7 @@ the bars in the lower part of the plot.</p>
 <tr>
 <td><code>hoverColor</code></td>
 <td>Unset</td>
-<td>Draws the hovered candle; unset draws no highlight. Assign <code>undefined</code> to unset it.</td>
+<td>Draws the hovered candle. Assign <code>undefined</code> to unset it.</td>
 </tr>
 </tbody>
 </table>

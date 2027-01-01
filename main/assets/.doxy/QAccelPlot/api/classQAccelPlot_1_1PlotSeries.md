@@ -242,7 +242,7 @@ flowchart TB
 |  void | [**discardDataBounds**](#function-discarddatabounds) () <br>_Discards the_ `DataBounds` _of the data update in progress, so that its records are scanned._ |
 |  const [**Internal::SeriesEffectList**](classQAccelPlot_1_1Internal_1_1SeriesEffectList.md) & | [**effectList**](#function-effectlist) () const<br>_Returns the effects of the series._  |
 |  bool | [**event**](#function-event) (QEvent \* event) override<br>_Withholds hover events from a series beneath another series under the cursor._  |
-|  void | [**extendXDataRange**](#function-extendxdatarange) (qreal x) <br>_Widens the X range to include_ _x_ _and notifies the bound axes._ |
+|  void | [**extendXDataRange**](#function-extendxdatarange) (qreal x) <br>_Widens the X range to include_ _x_ _and notifies the horizontal axis._ |
 |  void | [**extendYDataRange**](#function-extendydatarange) (qreal y) <br>_Widens the Y range to include_ _y_ _. A non-finite__y_ _leaves the range unchanged._ |
 | virtual [**Internal::FitRoom**](structQAccelPlot_1_1Internal_1_1FitRoom.md) | [**fitRoom**](#function-fitroom) (Qt::Orientation dimension) const<br>_Returns the ends of the data range along_ _dimension_ _that a fit leaves room beyond._ |
 | virtual bool | [**inspectionAvailable**](#function-inspectionavailable) () const<br>_Returns false while the records are ambiguous, such as during a data transition. Default: true._  |
@@ -394,7 +394,7 @@ int QAccelPlot::PlotSeries::count;
 
 
 
-A record is one data point of the layout in the class description: a point of a `LineCurve` or `PointCloud`, a rectangle, a bar, a band sample, an error bar, or a heatmap cell. A `HeatmapSeries` counts `columns` × `rows` cells, without an incomplete last row. 
+A record is one data point of the layout in the class description: a point of a `LineCurve` or `PointCloud`, a rectangle, a bar, a band sample, an error bar, a candle, or a heatmap cell. A `HeatmapSeries` counts `columns` × `rows` cells, without an incomplete last row. 
 
 
         
@@ -1708,7 +1708,7 @@ Series ignore hover events so that the plot receives them too. Qt Quick 6.3 and 
 
 ### function extendXDataRange {#function-extendxdatarange}
 
-_Widens the X range to include_ _x_ _and notifies the bound axes._
+_Widens the X range to include_ _x_ _and notifies the horizontal axis._
 ```C++
 void QAccelPlot::PlotSeries::extendXDataRange (
     qreal x

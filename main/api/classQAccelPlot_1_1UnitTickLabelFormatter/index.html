@@ -2291,7 +2291,7 @@
 <tbody>
 <tr>
 <td style="text-align: right;"></td>
-<td style="text-align: left;"><a href="../classQAccelPlot_1_1TickLabelFormatter/#function-ticklabelformatter"><strong>TickLabelFormatter</strong></a> (QObject * parent=nullptr) <br><em>Constructs an</em> <a href="../classQAccelPlot_1_1TickLabelFormatter/"><em><strong>TickLabelFormatter</strong></em></a> <em>with the given__parent</em> <em>.</em></td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1TickLabelFormatter/#function-ticklabelformatter"><strong>TickLabelFormatter</strong></a> (QObject * parent=nullptr) <br><em>Constructs a</em> <a href="../classQAccelPlot_1_1TickLabelFormatter/"><em><strong>TickLabelFormatter</strong></em></a> <em>with the given__parent</em> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">int</td>
@@ -2409,7 +2409,7 @@
 <h2 id="detailed-description">Detailed Description<a class="headerlink" href="#detailed-description" title="Permanent link">&para;</a></h2>
 <p>The data stays in the base <code>unit</code>. All tick labels share one unit prefix chosen from the visible major ticks, and the axis label shows the prefixed unit: <code>unit</code> "m" over 0–0.004 gives the tick labels 0, 1, 2, 3, 4 and the axis label "Distance (mm)". Decimals follow the tick step in the prefixed unit, as with <code>NumericTickLabelFormatter</code>, unless <code>decimals</code> pins them. On a logarithmic axis the tick labels stay powers of ten in the prefixed unit: 0.000001–0.001 gives 10⁻³ to 10⁰ with "Distance (mm)". The prefix depends only on the visible range, so each axis sharing one formatter picks its own.</p>
 <p>With <code>unitPosition</code> <code>TickLabels</code>, each tick label carries the prefixed unit instead ("0 mm", "1 mm") and the axis label shows only its text. With <code>prefixMode</code> <code>PerTick</code>, each tick label picks its own prefix and carries it: "500 mm, 1.0 m, 1.5 m".</p>
-<p>A <code>tickLabel</code> callback receives the value and the tick step in the prefixed unit; on a logarithmic axis the tick step is the value itself. Its result replaces only the number: with <code>unitPosition</code> <code>TickLabels</code> the prefixed unit is still appended, as in <code>formatValue()</code>.</p>
+<p>A <code>tickLabel</code> callback receives the value and the tick step in the prefixed unit; for a power of ten on a logarithmic axis the tick step is the value itself. Its result replaces only the number: with <code>unitPosition</code> <code>TickLabels</code> the prefixed unit is still appended, as in <code>formatValue()</code>.</p>
 <p><strong>See also:</strong> <a href="../classQAccelPlot_1_1NumericTickLabelFormatter/"><strong>NumericTickLabelFormatter</strong></a>, <a href="../classQAccelPlot_1_1TickLabelFormatter/"><strong>TickLabelFormatter</strong></a> </p>
 <h2 id="public-types-documentation">Public Types Documentation<a class="headerlink" href="#public-types-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="enum-prefixmode">enum PrefixMode<a class="headerlink" href="#enum-prefixmode" title="Permanent link">&para;</a></h3>

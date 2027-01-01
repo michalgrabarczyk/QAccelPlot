@@ -15,7 +15,7 @@
 
 
 
-_Configuration object that controls the appearance of the plot grid._ [More...](#detailed-description)
+_Appearance of the plot grid, grouped as the_ `PlotView` __`grid` _property._[More...](#detailed-description)
 
 * `#include <Grid.hpp>`
 
@@ -65,15 +65,15 @@ flowchart TB
 | Type | Name |
 | ---: | :--- |
 | property QColor | [**gridColor**](classQAccelPlot_1_1Grid.md#property-gridcolor-12)  <br>_Color of the major grid lines. Default:_ `Colors.dark.grid` _._ |
-| property bool | [**gridHorizontalLinesVisible**](classQAccelPlot_1_1Grid.md#property-gridhorizontallinesvisible-12)  <br>_Whether horizontal major grid lines are visible. Default:_ `true` _._ |
+| property bool | [**gridHorizontalLinesVisible**](classQAccelPlot_1_1Grid.md#property-gridhorizontallinesvisible-12)  <br>_Whether horizontal major grid lines are drawn while_ `gridVisible` _is_`true` _. Default:_`true` _._ |
 | property QML\_ANONYMOUSqreal | [**gridLineWidth**](classQAccelPlot_1_1Grid.md#property-gridlinewidth-12)  <br>_Width in pixels of the major grid lines. Default: 2._  |
-| property bool | [**gridVerticalLinesVisible**](classQAccelPlot_1_1Grid.md#property-gridverticallinesvisible-12)  <br>_Whether vertical major grid lines are visible. Default:_ `true` _._ |
+| property bool | [**gridVerticalLinesVisible**](classQAccelPlot_1_1Grid.md#property-gridverticallinesvisible-12)  <br>_Whether vertical major grid lines are drawn while_ `gridVisible` _is_`true` _. Default:_`true` _._ |
 | property bool | [**gridVisible**](classQAccelPlot_1_1Grid.md#property-gridvisible-12)  <br>_Whether major grid lines are visible. Default:_ `true` _._ |
 | property [**ZeroLine**](classQAccelPlot_1_1ZeroLine.md) \* | [**horizontalZeroLine**](classQAccelPlot_1_1Grid.md#property-horizontalzeroline-12)  <br>_Read-only constant: style of the line at Y = 0. Off by default._  |
 | property QColor | [**subGridColor**](classQAccelPlot_1_1Grid.md#property-subgridcolor-12)  <br>_Color of the sub-grid lines. Default:_ `Colors.dark.subGrid` _._ |
-| property bool | [**subGridHorizontalLinesVisible**](classQAccelPlot_1_1Grid.md#property-subgridhorizontallinesvisible-12)  <br>_Whether horizontal sub-grid lines are visible. Default:_ `true` _._ |
+| property bool | [**subGridHorizontalLinesVisible**](classQAccelPlot_1_1Grid.md#property-subgridhorizontallinesvisible-12)  <br>_Whether horizontal sub-grid lines are drawn while_ `subGridVisible` _is_`true` _. Default:_`true` _._ |
 | property qreal | [**subGridLineWidth**](classQAccelPlot_1_1Grid.md#property-subgridlinewidth-12)  <br>_Width in pixels of the sub-grid lines. Default: 1._  |
-| property bool | [**subGridVerticalLinesVisible**](classQAccelPlot_1_1Grid.md#property-subgridverticallinesvisible-12)  <br>_Whether vertical sub-grid lines are visible. Default:_ `true` _._ |
+| property bool | [**subGridVerticalLinesVisible**](classQAccelPlot_1_1Grid.md#property-subgridverticallinesvisible-12)  <br>_Whether vertical sub-grid lines are drawn while_ `subGridVisible` _is_`true` _. Default:_`true` _._ |
 | property bool | [**subGridVisible**](classQAccelPlot_1_1Grid.md#property-subgridvisible-12)  <br>_Whether sub-grid lines are visible. Default:_ `true` _._ |
 | property [**ZeroLine**](classQAccelPlot_1_1ZeroLine.md) \* | [**verticalZeroLine**](classQAccelPlot_1_1Grid.md#property-verticalzeroline-12)  <br>_Read-only constant: style of the line at X = 0. Off by default._  |
 
@@ -156,7 +156,7 @@ flowchart TB
 ## Detailed Description
 
 
-Exposed as a CONSTANT property on `PlotView`. Major grid lines are drawn at the major ticks of the X/Y axis; sub-grid lines are drawn at the subticks, and with `TickPlacement.Bounds` also at the round values. Set `AxisTicker::tickValues` and `AxisTicker::subtickValues` to choose the positions.
+Major grid lines are drawn at the major ticks of `PlotView::xAxis` and `PlotView::yAxis`; sub-grid lines are drawn at their subticks, and with `TickPlacement.Bounds` also at the round values. Set `AxisTicker::tickValues` and `AxisTicker::subtickValues` to choose the positions.
 
 
 
@@ -189,7 +189,7 @@ QColor QAccelPlot::Grid::gridColor;
 
 ### property gridHorizontalLinesVisible {#property-gridhorizontallinesvisible-12}
 
-_Whether horizontal major grid lines are visible. Default:_ `true` _._
+_Whether horizontal major grid lines are drawn while_ `gridVisible` _is_`true` _. Default:_`true` _._
 ```C++
 bool QAccelPlot::Grid::gridHorizontalLinesVisible;
 ```
@@ -219,7 +219,7 @@ QML_ANONYMOUSqreal QAccelPlot::Grid::gridLineWidth;
 
 ### property gridVerticalLinesVisible {#property-gridverticallinesvisible-12}
 
-_Whether vertical major grid lines are visible. Default:_ `true` _._
+_Whether vertical major grid lines are drawn while_ `gridVisible` _is_`true` _. Default:_`true` _._
 ```C++
 bool QAccelPlot::Grid::gridVerticalLinesVisible;
 ```
@@ -279,7 +279,7 @@ QColor QAccelPlot::Grid::subGridColor;
 
 ### property subGridHorizontalLinesVisible {#property-subgridhorizontallinesvisible-12}
 
-_Whether horizontal sub-grid lines are visible. Default:_ `true` _._
+_Whether horizontal sub-grid lines are drawn while_ `subGridVisible` _is_`true` _. Default:_`true` _._
 ```C++
 bool QAccelPlot::Grid::subGridHorizontalLinesVisible;
 ```
@@ -309,7 +309,7 @@ qreal QAccelPlot::Grid::subGridLineWidth;
 
 ### property subGridVerticalLinesVisible {#property-subgridverticallinesvisible-12}
 
-_Whether vertical sub-grid lines are visible. Default:_ `true` _._
+_Whether vertical sub-grid lines are drawn while_ `subGridVisible` _is_`true` _. Default:_`true` _._
 ```C++
 bool QAccelPlot::Grid::subGridVerticalLinesVisible;
 ```

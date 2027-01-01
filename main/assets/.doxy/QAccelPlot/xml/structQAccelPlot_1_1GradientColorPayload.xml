@@ -58,7 +58,7 @@
         <name>gradientValueMin</name>
         <qualifiedname>QAccelPlot::GradientColorPayload::gradientValueMin</qualifiedname>
         <briefdescription>
-<para>Fixed min for gradient normalisation; <computeroutput>std::nullopt</computeroutput> = derived from data range. </para>
+<para>Fixed min for gradient normalization; <computeroutput>std::nullopt</computeroutput> = derived from data range. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -73,7 +73,7 @@
         <name>gradientValueMax</name>
         <qualifiedname>QAccelPlot::GradientColorPayload::gradientValueMax</qualifiedname>
         <briefdescription>
-<para>Fixed max for gradient normalisation; <computeroutput>std::nullopt</computeroutput> = derived from data range. </para>
+<para>Fixed max for gradient normalization; <computeroutput>std::nullopt</computeroutput> = derived from data range. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>

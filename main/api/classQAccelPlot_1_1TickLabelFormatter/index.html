@@ -1963,7 +1963,7 @@
 <tbody>
 <tr>
 <td style="text-align: right;"></td>
-<td style="text-align: left;"><a href="#function-ticklabelformatter"><strong>TickLabelFormatter</strong></a> (QObject * parent=nullptr) <br><em>Constructs an</em> <a href="./"><em><strong>TickLabelFormatter</strong></em></a> <em>with the given__parent</em> <em>.</em></td>
+<td style="text-align: left;"><a href="#function-ticklabelformatter"><strong>TickLabelFormatter</strong></a> (QObject * parent=nullptr) <br><em>Constructs a</em> <a href="./"><em><strong>TickLabelFormatter</strong></em></a> <em>with the given__parent</em> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">int</td>
@@ -2047,8 +2047,8 @@
 </tbody>
 </table>
 <h2 id="detailed-description">Detailed Description<a class="headerlink" href="#detailed-description" title="Permanent link">&para;</a></h2>
-<p>Subclasses implement <code>doFormat()</code> to produce a display string for each tick value, and may override <code>doFormatTicks()</code> to label all visible major ticks at once and add unit text for the axis label. An optional <code>tickLabel</code> JavaScript callback can override the default formatting at the QML level.</p>
-<p><strong>See also:</strong> <a href="../classQAccelPlot_1_1NumericTickLabelFormatter/"><strong>NumericTickLabelFormatter</strong></a>, <a href="../classQAccelPlot_1_1DateTimeTickLabelFormatter/"><strong>DateTimeTickLabelFormatter</strong></a>, <a href="../classQAccelPlot_1_1TextTickLabelFormatter/"><strong>TextTickLabelFormatter</strong></a> </p>
+<p>Subclasses implement <code>doFormat()</code> to produce a display string for each tick value, and may override <code>doFormatTicks()</code> to label all visible major ticks at once and add unit text for the axis label. A <code>tickLabel</code> JavaScript callback overrides the formatting from QML.</p>
+<p><strong>See also:</strong> <a href="../classQAccelPlot_1_1NumericTickLabelFormatter/"><strong>NumericTickLabelFormatter</strong></a>, <a href="../classQAccelPlot_1_1UnitTickLabelFormatter/"><strong>UnitTickLabelFormatter</strong></a>, <a href="../classQAccelPlot_1_1DateTimeTickLabelFormatter/"><strong>DateTimeTickLabelFormatter</strong></a>, <a href="../classQAccelPlot_1_1TextTickLabelFormatter/"><strong>TextTickLabelFormatter</strong></a> </p>
 <h2 id="public-properties-documentation">Public Properties Documentation<a class="headerlink" href="#public-properties-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="property-decimals-12">property decimals<a class="headerlink" href="#property-decimals-12" title="Permanent link">&para;</a></h3>
 <p><em>Number of decimal places of the tick labels, counted in the displayed unit. Default: automatic, matched to the tick step.</em> 
@@ -2062,7 +2062,7 @@
 <p><em>Optional JavaScript callback</em> <code>function(value, tickStep)</code> <em>that overrides</em><code>doFormat()</code> <em>.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">QML_ANONYMOUSQJSValue</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">TickLabelFormatter</span><span class="o">::</span><span class="n">tickLabel</span><span class="p">;</span>
 </code></pre></div></p>
-<p>With bound ticks, <code>tickStep</code> is finer than the round-tick step; see <code>TickSet::bounds</code>. </p>
+<p>With bound ticks, <code>tickStep</code> may be finer than the round-tick step; see <code>TickSet::bounds</code>. </p>
 <hr>
 <h2 id="public-signals-documentation">Public Signals Documentation<a class="headerlink" href="#public-signals-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="signal-decimalschanged">signal decimalsChanged<a class="headerlink" href="#signal-decimalschanged" title="Permanent link">&para;</a></h3>
@@ -2084,7 +2084,7 @@
 <hr>
 <h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-ticklabelformatter">function TickLabelFormatter<a class="headerlink" href="#function-ticklabelformatter" title="Permanent link">&para;</a></h3>
-<p><em>Constructs an</em> <a href="./"><em><strong>TickLabelFormatter</strong></em></a> <em>with the given__parent</em> <em>.</em>
+<p><em>Constructs a</em> <a href="./"><em><strong>TickLabelFormatter</strong></em></a> <em>with the given__parent</em> <em>.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">explicit</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">TickLabelFormatter</span><span class="o">::</span><span class="n">TickLabelFormatter</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="n">QObject</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">parent</span><span class="o">=</span><span class="nb">nullptr</span>
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="p">)</span><span class="w"> </span>
@@ -2235,7 +2235,7 @@
 <a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">tickStep</span>
 <a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
-<p>Labels every major tick except a power of ten on a logarithmic axis: linear round ticks and bound ticks on either scale.</p>
+<p>Labels every major tick except a power of ten on a logarithmic axis, which <code>formatLogTick()</code> labels.</p>
 <p>Calls the <code>tickLabel</code> JS callback if set; otherwise delegates to <code>doFormatTick()</code>. </p>
 <hr>
 

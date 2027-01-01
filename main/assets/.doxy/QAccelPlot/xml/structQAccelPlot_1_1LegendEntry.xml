@@ -127,7 +127,7 @@
         <qualifiedname>QAccelPlot::LegendEntry::markerSize</qualifiedname>
         <initializer>{0.0}</initializer>
         <briefdescription>
-<para>Marker size in pixels. </para>
+<para>Marker radius in pixels. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>

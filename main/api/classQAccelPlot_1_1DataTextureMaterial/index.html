@@ -2026,7 +2026,7 @@
 </tbody>
 </table>
 <h2 id="detailed-description">Detailed Description<a class="headerlink" href="#detailed-description" title="Permanent link">&para;</a></h2>
-<p>Subclasses (<code>LineMaterial</code>, <code>RectMaterial</code>) extend the UBO (Uniform Buffer Object) with type-specific fields. The shared uniform block occupies the first 116 bytes of the std140 UBO: </p>
+<p>Subclasses extend the UBO (Uniform Buffer Object) with type-specific fields. <code>writeCommonUniforms()</code> writes the shared uniforms to its first 116 bytes; <code>LineMaterial</code> and <code>BandMaterial</code> write their own layouts instead. </p>
 <p>**
 **</p>
 <ul>

@@ -15,7 +15,7 @@
 
 
 
-_Controls the visual appearance of ticks, sub-ticks, and tick labels on an_ `Axis` _._[More...](#detailed-description)
+_Position and appearance of ticks, sub-ticks, and tick labels, grouped as the_ `ticker` _property of an_`Axis` _or a_`ColorBar` _._[More...](#detailed-description)
 
 * `#include <AxisTicker.hpp>`
 
@@ -65,20 +65,20 @@ flowchart TB
 | Type | Name |
 | ---: | :--- |
 | property QColor | [**subtickColor**](classQAccelPlot_1_1AxisTicker.md#property-subtickcolor-12)  <br>_Color of sub-tick marks. Default:_ `Colors.dark.subtick` _._ |
-| property int | [**subtickCount**](classQAccelPlot_1_1AxisTicker.md#property-subtickcount-12)  <br>_Number of sub-tick intervals between adjacent major ticks, capped at 100. Default: 10._  |
-| property qreal | [**subtickLength**](classQAccelPlot_1_1AxisTicker.md#property-subticklength-12)  <br>_Convenience setter for both_ `subtickLengthIn` _and_`subtickLengthOut` _simultaneously._ |
+| property int | [**subtickCount**](classQAccelPlot_1_1AxisTicker.md#property-subtickcount-12)  <br>_Number of subticks between adjacent major ticks, capped at 100. Default: 10._  |
+| property qreal | [**subtickLength**](classQAccelPlot_1_1AxisTicker.md#property-subticklength-12)  <br>_Total length in pixels of sub-tick marks,_ `subtickLengthIn` _plus_`subtickLengthOut` _. Default: 8._ |
 | property qreal | [**subtickLengthIn**](classQAccelPlot_1_1AxisTicker.md#property-subticklengthin-12)  <br>_Inward length in pixels of sub-tick marks. Default: 4._  |
 | property qreal | [**subtickLengthOut**](classQAccelPlot_1_1AxisTicker.md#property-subticklengthout-12)  <br>_Outward length in pixels of sub-tick marks. Default: 4._  |
 | property QList&lt; qreal &gt; | [**subtickValues**](classQAccelPlot_1_1AxisTicker.md#property-subtickvalues-12)  <br>_Data-space values that replace the calculated subticks and sub-grid lines. Default: unset._  |
 | property qreal | [**subtickWidth**](classQAccelPlot_1_1AxisTicker.md#property-subtickwidth-12)  <br>_Width in pixels of sub-tick mark lines. Default: 1._  |
 | property QML\_ANONYMOUSQColor | [**tickColor**](classQAccelPlot_1_1AxisTicker.md#property-tickcolor-12)  <br>_Color of major tick marks. Default:_ `Colors.dark.tick` _._ |
-| property int | [**tickCount**](classQAccelPlot_1_1AxisTicker.md#property-tickcount-12)  <br>_Target number of major tick marks, capped at 500. Actual count is adjusted for "nice" values. Default: 5._  |
+| property int | [**tickCount**](classQAccelPlot_1_1AxisTicker.md#property-tickcount-12)  <br>_Target number of major ticks, capped at 500. Default: 5._  |
 | property QColor | [**tickLabelColor**](classQAccelPlot_1_1AxisTicker.md#property-ticklabelcolor-12)  <br>_Color of tick labels. Default:_ `tickColor` _. Assign_`undefined` _to return to it._ |
 | property QFont | [**tickLabelFont**](classQAccelPlot_1_1AxisTicker.md#property-ticklabelfont-12)  <br>_Font used to render tick labels. Default: application default font._  |
 | property [**TickLabelFormatter**](classQAccelPlot_1_1TickLabelFormatter.md) \* | [**tickLabelFormatter**](classQAccelPlot_1_1AxisTicker.md#property-ticklabelformatter-12)  <br>_Formatter that turns tick values into label text. Default: a_ `NumericTickLabelFormatter` _owned by the ticker. Assign_`undefined` _to return to it._ |
 | property qreal | [**tickLabelPadding**](classQAccelPlot_1_1AxisTicker.md#property-ticklabelpadding-12)  <br>_Spacing in pixels between a tick mark and its label. Default: 5._  |
 | property qreal | [**tickLabelRotation**](classQAccelPlot_1_1AxisTicker.md#property-ticklabelrotation-12)  <br>_Clockwise rotation in degrees of each tick label. Default: 0._  |
-| property qreal | [**tickLength**](classQAccelPlot_1_1AxisTicker.md#property-ticklength-12)  <br>_Convenience setter for both_ `tickLengthIn` _and_`tickLengthOut` _simultaneously._ |
+| property qreal | [**tickLength**](classQAccelPlot_1_1AxisTicker.md#property-ticklength-12)  <br>_Total length in pixels of major tick marks,_ `tickLengthIn` _plus_`tickLengthOut` _. Default: 16._ |
 | property qreal | [**tickLengthIn**](classQAccelPlot_1_1AxisTicker.md#property-ticklengthin-12)  <br>_Length in pixels of the portion of a major tick that extends into the plot area. Default: 8._  |
 | property qreal | [**tickLengthOut**](classQAccelPlot_1_1AxisTicker.md#property-ticklengthout-12)  <br>_Length in pixels of the portion of a major tick that extends outside the plot area. Default: 8._  |
 | property [**TickPlacement**](namespaceQAccelPlot_1_1TickPlacementNS.md#enum-mode) | [**tickPlacement**](classQAccelPlot_1_1AxisTicker.md#property-tickplacement-12)  <br>_Where the labeled major ticks go. Default:_ `TickPlacement.RoundValues` _._ |
@@ -94,7 +94,7 @@ flowchart TB
 | ---: | :--- |
 | signal void | [**subtickColorChanged**](classQAccelPlot_1_1AxisTicker.md#signal-subtickcolorchanged)  <br>_Emitted when the subtickColor property changes._  |
 | signal void | [**subtickCountChanged**](classQAccelPlot_1_1AxisTicker.md#signal-subtickcountchanged)  <br>_Emitted when the subtickCount property changes._  |
-| signal void | [**subtickLengthChanged**](classQAccelPlot_1_1AxisTicker.md#signal-subticklengthchanged)  <br>_Emitted when the subtickLength convenience property changes._  |
+| signal void | [**subtickLengthChanged**](classQAccelPlot_1_1AxisTicker.md#signal-subticklengthchanged)  <br>_Emitted when the subtickLength property changes._  |
 | signal void | [**subtickLengthInChanged**](classQAccelPlot_1_1AxisTicker.md#signal-subticklengthinchanged)  <br>_Emitted when the subtickLengthIn property changes._  |
 | signal void | [**subtickLengthOutChanged**](classQAccelPlot_1_1AxisTicker.md#signal-subticklengthoutchanged)  <br>_Emitted when the subtickLengthOut property changes._  |
 | signal void | [**subtickValuesChanged**](classQAccelPlot_1_1AxisTicker.md#signal-subtickvalueschanged)  <br>_Emitted when the subtickValues property changes, including between unset and empty._  |
@@ -107,7 +107,7 @@ flowchart TB
 | signal void | [**tickLabelFormatterChanged**](classQAccelPlot_1_1AxisTicker.md#signal-ticklabelformatterchanged)  <br>_Emitted when the tickLabelFormatter property changes._  |
 | signal void | [**tickLabelPaddingChanged**](classQAccelPlot_1_1AxisTicker.md#signal-ticklabelpaddingchanged)  <br>_Emitted when the tickLabelPadding property changes._  |
 | signal void | [**tickLabelRotationChanged**](classQAccelPlot_1_1AxisTicker.md#signal-ticklabelrotationchanged)  <br>_Emitted when the tickLabelRotation property changes._  |
-| signal void | [**tickLengthChanged**](classQAccelPlot_1_1AxisTicker.md#signal-ticklengthchanged)  <br>_Emitted when the tickLength convenience property changes._  |
+| signal void | [**tickLengthChanged**](classQAccelPlot_1_1AxisTicker.md#signal-ticklengthchanged)  <br>_Emitted when the tickLength property changes._  |
 | signal void | [**tickLengthInChanged**](classQAccelPlot_1_1AxisTicker.md#signal-ticklengthinchanged)  <br>_Emitted when the tickLengthIn property changes._  |
 | signal void | [**tickLengthOutChanged**](classQAccelPlot_1_1AxisTicker.md#signal-ticklengthoutchanged)  <br>_Emitted when the tickLengthOut property changes._  |
 | signal void | [**tickPlacementChanged**](classQAccelPlot_1_1AxisTicker.md#signal-tickplacementchanged)  <br>_Emitted when the tickPlacement property changes._  |
@@ -129,8 +129,8 @@ flowchart TB
 |  void | [**resetTickLabelFormatter**](#function-resetticklabelformatter) () <br>_Restores the default tick label formatter._  |
 |  void | [**resetTickValues**](#function-resettickvalues) () <br>_Returns to the calculated major ticks._  |
 |  void | [**setSubtickColor**](#function-setsubtickcolor) (const QColor & c) <br>_Sets the sub-tick color to_ _c_ _._ |
-|  void | [**setSubtickCount**](#function-setsubtickcount) (int count) <br>_Sets the sub-tick interval count to_ _count_ _._ |
-|  void | [**setSubtickLength**](#function-setsubticklength) (qreal length) <br>_Sets both_ `subtickLengthIn` _and_`subtickLengthOut` _to__length_ _._ |
+|  void | [**setSubtickCount**](#function-setsubtickcount) (int count) <br>_Sets the number of subticks between adjacent major ticks to_ _count_ _._ |
+|  void | [**setSubtickLength**](#function-setsubticklength) (qreal length) <br>_Sets_ `subtickLengthIn` _and_`subtickLengthOut` _to half of__length_ _each._ |
 |  void | [**setSubtickLengthIn**](#function-setsubticklengthin) (qreal length) <br>_Sets the inward sub-tick length to_ _length_ _._ |
 |  void | [**setSubtickLengthOut**](#function-setsubticklengthout) (qreal length) <br>_Sets the outward sub-tick length to_ _length_ _._ |
 |  void | [**setSubtickValues**](#function-setsubtickvalues) (const QList&lt; qreal &gt; & values) <br>_Replaces the calculated subticks with subticks at_ _values_ _._ |
@@ -142,15 +142,15 @@ flowchart TB
 |  void | [**setTickLabelFormatter**](#function-setticklabelformatter) ([**TickLabelFormatter**](classQAccelPlot_1_1TickLabelFormatter.md) \* formatter) <br>_Sets the tick label formatter to_ _formatter_ _._`nullptr` _restores the default._ |
 |  void | [**setTickLabelPadding**](#function-setticklabelpadding) (qreal padding) <br>_Sets the tick label padding to_ _padding_ _._ |
 |  void | [**setTickLabelRotation**](#function-setticklabelrotation) (qreal rotation) <br>_Sets the tick label rotation to_ _rotation_ _degrees._ |
-|  void | [**setTickLength**](#function-setticklength) (qreal length) <br>_Sets both_ `tickLengthIn` _and_`tickLengthOut` _to__length_ _._ |
+|  void | [**setTickLength**](#function-setticklength) (qreal length) <br>_Sets_ `tickLengthIn` _and_`tickLengthOut` _to half of__length_ _each._ |
 |  void | [**setTickLengthIn**](#function-setticklengthin) (qreal length) <br>_Sets the inward major tick length to_ _length_ _._ |
 |  void | [**setTickLengthOut**](#function-setticklengthout) (qreal length) <br>_Sets the outward major tick length to_ _length_ _._ |
 |  void | [**setTickPlacement**](#function-settickplacement) ([**TickPlacement**](namespaceQAccelPlot_1_1TickPlacementNS.md#enum-mode) placement) <br>_Sets where the labeled major ticks go to_ _placement_ _._ |
 |  void | [**setTickValues**](#function-settickvalues) (const QList&lt; qreal &gt; & values) <br>_Replaces the calculated major ticks with explicit ticks at_ _values_ _._ |
 |  void | [**setTickWidth**](#function-settickwidth) (qreal width) <br>_Sets the major tick line width to_ _width_ _._ |
 |  QColor | [**subtickColor**](#function-subtickcolor-22) () const<br>_Returns the sub-tick color._  |
-|  int | [**subtickCount**](#function-subtickcount-22) () const<br>_Returns the sub-tick interval count._  |
-|  qreal | [**subtickLength**](#function-subticklength-22) () const<br>_Returns the shared inward+outward sub-tick length (reads_ `subtickLengthIn` _)._ |
+|  int | [**subtickCount**](#function-subtickcount-22) () const<br>_Returns the number of subticks between adjacent major ticks._  |
+|  qreal | [**subtickLength**](#function-subticklength-22) () const<br>_Returns the sum of_ `subtickLengthIn` _and_`subtickLengthOut` _._ |
 |  qreal | [**subtickLengthIn**](#function-subticklengthin-22) () const<br>_Returns the inward sub-tick length._  |
 |  qreal | [**subtickLengthOut**](#function-subticklengthout-22) () const<br>_Returns the outward sub-tick length._  |
 |  QList&lt; qreal &gt; | [**subtickValues**](#function-subtickvalues-22) () const<br>_Returns the values of the explicit subticks as set; empty while unset._  |
@@ -162,7 +162,7 @@ flowchart TB
 |  [**TickLabelFormatter**](classQAccelPlot_1_1TickLabelFormatter.md) \* | [**tickLabelFormatter**](#function-ticklabelformatter-22) () const<br>_Returns the tick label formatter in effect: the custom one, or the default._  |
 |  qreal | [**tickLabelPadding**](#function-ticklabelpadding-22) () const<br>_Returns the tick label padding._  |
 |  qreal | [**tickLabelRotation**](#function-ticklabelrotation-22) () const<br>_Returns the tick label rotation in degrees._  |
-|  qreal | [**tickLength**](#function-ticklength-22) () const<br>_Returns the shared inward+outward tick length (reads_ `tickLengthIn` _)._ |
+|  qreal | [**tickLength**](#function-ticklength-22) () const<br>_Returns the sum of_ `tickLengthIn` _and_`tickLengthOut` _._ |
 |  qreal | [**tickLengthIn**](#function-ticklengthin-22) () const<br>_Returns the inward major tick length._  |
 |  qreal | [**tickLengthOut**](#function-ticklengthout-22) () const<br>_Returns the outward major tick length._  |
 |  [**TickPlacement**](namespaceQAccelPlot_1_1TickPlacementNS.md#enum-mode) | [**tickPlacement**](#function-tickplacement-22) () const<br>_Returns where the labeled major ticks go._  |
@@ -199,12 +199,9 @@ flowchart TB
 ## Detailed Description
 
 
-Accessible via the `Axis::ticker` CONSTANT property. Changes are applied on the next paint event.
 
 
-
-
-**See also:** [**Axis**](classQAccelPlot_1_1Axis.md) 
+**See also:** [**Axis**](classQAccelPlot_1_1Axis.md), [**ColorBar**](classQAccelPlot_1_1ColorBar.md) 
 
 
 
@@ -232,13 +229,17 @@ QColor QAccelPlot::AxisTicker::subtickColor;
 
 ### property subtickCount {#property-subtickcount-12}
 
-_Number of sub-tick intervals between adjacent major ticks, capped at 100. Default: 10._ 
+_Number of subticks between adjacent major ticks, capped at 100. Default: 10._ 
 ```C++
 int QAccelPlot::AxisTicker::subtickCount;
 ```
 
 
 
+Between powers of ten on a logarithmic axis, any number above 0 gives the eight subticks at 2 to 9 times the lower one. 
+
+
+        
 
 <hr>
 
@@ -247,13 +248,17 @@ int QAccelPlot::AxisTicker::subtickCount;
 
 ### property subtickLength {#property-subticklength-12}
 
-_Convenience setter for both_ `subtickLengthIn` _and_`subtickLengthOut` _simultaneously._
+_Total length in pixels of sub-tick marks,_ `subtickLengthIn` _plus_`subtickLengthOut` _. Default: 8._
 ```C++
 qreal QAccelPlot::AxisTicker::subtickLength;
 ```
 
 
 
+Setting it gives each of the two half the length. 
+
+
+        
 
 <hr>
 
@@ -344,13 +349,17 @@ QML_ANONYMOUSQColor QAccelPlot::AxisTicker::tickColor;
 
 ### property tickCount {#property-tickcount-12}
 
-_Target number of major tick marks, capped at 500. Actual count is adjusted for "nice" values. Default: 5._ 
+_Target number of major ticks, capped at 500. Default: 5._ 
 ```C++
 int QAccelPlot::AxisTicker::tickCount;
 ```
 
 
 
+The step is rounded up to a round value, so the actual count differs. A logarithmic axis has a tick at every visible power of ten instead, if there is one. 0 leaves no calculated ticks or subticks. 
+
+
+        
 
 <hr>
 
@@ -438,13 +447,17 @@ A rotated label is centered on its tick, and its rotated bounding box starts `ti
 
 ### property tickLength {#property-ticklength-12}
 
-_Convenience setter for both_ `tickLengthIn` _and_`tickLengthOut` _simultaneously._
+_Total length in pixels of major tick marks,_ `tickLengthIn` _plus_`tickLengthOut` _. Default: 16._
 ```C++
 qreal QAccelPlot::AxisTicker::tickLength;
 ```
 
 
 
+Setting it gives each of the two half the length. 
+
+
+        
 
 <hr>
 
@@ -493,7 +506,7 @@ TickPlacement QAccelPlot::AxisTicker::tickPlacement;
 `TickPlacement.Bounds` places ticks at the lower and upper viewport bound and draws no other calculated ticks or subtick marks. Explicit `tickValues` and `subtickValues` are drawn in every placement.
 
 
-On a linear axis a bound label resolves to a thousandth of the visible span, rounded up to a power of ten. On a logarithmic axis each bound label is a plain number with at least three significant digits of its own value.
+On a linear axis a bound label resolves to the third significant digit of the visible span: to 0.1 for a span of 10, and to 1 for a span of 480. On a logarithmic axis each bound label is a plain number with at least three significant digits of its own value.
 
 
 `TickPlacement.RoundValuesAndBounds` adds the two bound ticks to the round-value ticks and subticks; on a linear axis the round labels take the decimals of the bound labels.
@@ -530,7 +543,7 @@ Order and duplicates do not matter. Values that are not finite, outside the view
 `tickPlacement` adds the bound ticks to explicit ticks as it does to round values, and never hides explicit ticks. Unless `subtickValues` is set or `subtickCount` is 0, the round values that are no longer major ticks join the calculated subticks. `tickCount` still sets the spacing of both, and 0 leaves no calculated subticks.
 
 
-On a linear axis the labels share the decimals their values need, up to one more than a bound label has. On a logarithmic axis a power of ten is labeled as one, and any other value as a plain number with at most three significant digits; while no power of ten is visible, the labels are as on a linear axis. 
+On a linear axis the labels share the decimals their values need, up to one more than a bound label has. On a logarithmic axis a power of ten is labeled as one, and any other value as a plain number with decimals up to its third significant digit; while no power of ten is visible, the labels are as on a linear axis. 
 
 
         
@@ -589,7 +602,7 @@ void QAccelPlot::AxisTicker::subtickCountChanged;
 
 ### signal subtickLengthChanged {#signal-subticklengthchanged}
 
-_Emitted when the subtickLength convenience property changes._ 
+_Emitted when the subtickLength property changes._ 
 ```C++
 void QAccelPlot::AxisTicker::subtickLengthChanged;
 ```
@@ -784,7 +797,7 @@ void QAccelPlot::AxisTicker::tickLabelRotationChanged;
 
 ### signal tickLengthChanged {#signal-ticklengthchanged}
 
-_Emitted when the tickLength convenience property changes._ 
+_Emitted when the tickLength property changes._ 
 ```C++
 void QAccelPlot::AxisTicker::tickLengthChanged;
 ```
@@ -1000,7 +1013,7 @@ void QAccelPlot::AxisTicker::setSubtickColor (
 
 ### function setSubtickCount {#function-setsubtickcount}
 
-_Sets the sub-tick interval count to_ _count_ _._
+_Sets the number of subticks between adjacent major ticks to_ _count_ _._
 ```C++
 void QAccelPlot::AxisTicker::setSubtickCount (
     int count
@@ -1017,7 +1030,7 @@ void QAccelPlot::AxisTicker::setSubtickCount (
 
 ### function setSubtickLength {#function-setsubticklength}
 
-_Sets both_ `subtickLengthIn` _and_`subtickLengthOut` _to__length_ _._
+_Sets_ `subtickLengthIn` _and_`subtickLengthOut` _to half of__length_ _each._
 ```C++
 void QAccelPlot::AxisTicker::setSubtickLength (
     qreal length
@@ -1225,7 +1238,7 @@ void QAccelPlot::AxisTicker::setTickLabelRotation (
 
 ### function setTickLength {#function-setticklength}
 
-_Sets both_ `tickLengthIn` _and_`tickLengthOut` _to__length_ _._
+_Sets_ `tickLengthIn` _and_`tickLengthOut` _to half of__length_ _each._
 ```C++
 void QAccelPlot::AxisTicker::setTickLength (
     qreal length
@@ -1346,7 +1359,7 @@ QColor QAccelPlot::AxisTicker::subtickColor () const
 
 ### function subtickCount {#function-subtickcount-22}
 
-_Returns the sub-tick interval count._ 
+_Returns the number of subticks between adjacent major ticks._ 
 ```C++
 int QAccelPlot::AxisTicker::subtickCount () const
 ```
@@ -1361,7 +1374,7 @@ int QAccelPlot::AxisTicker::subtickCount () const
 
 ### function subtickLength {#function-subticklength-22}
 
-_Returns the shared inward+outward sub-tick length (reads_ `subtickLengthIn` _)._
+_Returns the sum of_ `subtickLengthIn` _and_`subtickLengthOut` _._
 ```C++
 qreal QAccelPlot::AxisTicker::subtickLength () const
 ```
@@ -1541,7 +1554,7 @@ qreal QAccelPlot::AxisTicker::tickLabelRotation () const
 
 ### function tickLength {#function-ticklength-22}
 
-_Returns the shared inward+outward tick length (reads_ `tickLengthIn` _)._
+_Returns the sum of_ `tickLengthIn` _and_`tickLengthOut` _._
 ```C++
 qreal QAccelPlot::AxisTicker::tickLength () const
 ```

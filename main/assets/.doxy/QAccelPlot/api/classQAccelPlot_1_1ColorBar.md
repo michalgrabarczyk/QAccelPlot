@@ -75,7 +75,7 @@ flowchart TB
 | property [**ColormappedSeries**](classQAccelPlot_1_1ColormappedSeries.md) \* | [**series**](classQAccelPlot_1_1ColorBar.md#property-series-12)  <br>_Series whose colormap and resolved value range are shown. Default: null._  |
 | property qreal | [**tickLabelWidth**](classQAccelPlot_1_1ColorBar.md#property-ticklabelwidth-12)  <br>_Width in pixels reserved for the tick labels of a vertical bar. Default: 16._  |
 | property [**AxisTicker**](classQAccelPlot_1_1AxisTicker.md) \* | [**ticker**](classQAccelPlot_1_1ColorBar.md#property-ticker-12)  <br>_Read-only constant: tick appearance, count, and label formatter._  |
-| property qreal | [**zoomScaleFactor**](classQAccelPlot_1_1ColorBar.md#property-zoomscalefactor-12)  <br>_Fraction by which the value range is multiplied on each inward mouse-wheel step. Must be in (0, 1). Default: 0.9._  |
+| property qreal | [**zoomScaleFactor**](classQAccelPlot_1_1ColorBar.md#property-zoomscalefactor-12)  <br>_Factor that multiplies the value range on each mouse-wheel step that zooms in. Default: 0.9._  |
 
 
 
@@ -121,7 +121,7 @@ flowchart TB
 |  void | [**setOrientation**](#function-setorientation) (Qt::Orientation orientation) <br>_Sets the ramp direction to_ _orientation_ _._ |
 |  void | [**setSeries**](#function-setseries) ([**ColormappedSeries**](classQAccelPlot_1_1ColormappedSeries.md) \* series) <br>_Sets the series whose colormap is shown to_ _series_ _._ |
 |  void | [**setTickLabelWidth**](#function-setticklabelwidth) (qreal width) <br>_Sets the width reserved for tick labels to_ _width_ _pixels. Negative values are clamped to 0._ |
-|  void | [**setZoomScaleFactor**](#function-setzoomscalefactor) (qreal factor) <br>_Sets the zoom scale factor to_ _factor_ _(clamped to the range (0, 1)); NaN is ignored._ |
+|  void | [**setZoomScaleFactor**](#function-setzoomscalefactor) (qreal factor) <br>_Sets the zoom scale factor to_ _factor_ _, clamped to [0, 1]; NaN is ignored._ |
 |  qreal | [**tickLabelWidth**](#function-ticklabelwidth-22) () const<br>_Returns the width reserved for tick labels in pixels._  |
 |  [**AxisTicker**](classQAccelPlot_1_1AxisTicker.md) \* | [**ticker**](#function-ticker-22) () const<br>_Returns the tick configuration object. The object is owned by the color bar._  |
 |  QString | [**unitText**](#function-unittext) () const<br>_Returns the unit text the tick label formatter chose for the latest tick computation._  |
@@ -173,10 +173,10 @@ flowchart TB
 ## Detailed Description
 
 
-Draws the color ramp of a `PointCloud`, `HeatmapSeries`, or `BarSeries` as a strip, with ticks and labels for the value range the series resolved (`ColormappedSeries::dataValueMin` and `ColormappedSeries::dataValueMax`). Ticks follow the colormap's `logScale`, so a log-scale colormap gets decade ticks. The bar redraws when the colormap, the resolved range, or the assigned colormap changes. Nothing is drawn while the series has no colormap.
+Draws the color ramp of a `PointCloud`, `HeatmapSeries`, or `BarSeries` as a strip, with ticks and labels for the value range the series resolved (`ColormappedSeries::dataValueMin` and `ColormappedSeries::dataValueMax`). A colormap with `logScale` gets decade ticks. Nothing is drawn while the series has no colormap.
 
 
-A vertical bar has its minimum at the bottom, with ticks on the right and `label` beside them, reading top to bottom by default. A horizontal bar has its minimum on the left, with ticks and `label` below. Position the bar like any item, for example inside the plot area:
+A vertical bar has its minimum at the bottom, with ticks and `label` on the right. A horizontal bar has its minimum on the left, with ticks and `label` below. Position the bar like any item, for example inside the plot area:
 
 
 
@@ -191,10 +191,10 @@ QAccelPlot.ColorBar {
 
 
 
-The implicit size is a fixed `layoutSize` across the ramp, 64 pixels by default, and 160 pixels along it. Label text, fonts, and tick settings don't change it, so raise `layoutSize` when a larger label doesn't fit. A vertical bar gives its tick labels the fixed `tickLabelWidth` and clips wider ones. Tick labels at the ends are kept inside the item.
+The implicit size is `layoutSize` across the ramp and 160 pixels along it. Tick labels at the ends are kept inside the item.
 
 
-With `interactions : QAccelPlot.Interaction.All`, a left drag along the ramp pans the colormap's value range, the mouse wheel zooms it around the value under the cursor, and a double-click calls `rescaleToData()`. The gestures write `Colormap::min` and `Colormap::max`, so every series sharing the colormap follows. A QML binding on either bound overrides them when it is next evaluated.
+Set `interactions` to let the user pan, zoom, and rescale the colormap's value range with the mouse. The gestures write `Colormap::min` and `Colormap::max`, so every series sharing the colormap follows. A QML binding on either bound overrides them when it is next evaluated.
 
 
 
@@ -287,7 +287,15 @@ InteractionNS::Interactions QAccelPlot::ColorBar::interactions;
 
 
 
-A drag along the ramp follows `Interaction.Pan`, the wheel follows `Interaction.Zoom`, and a double-click follows `Interaction.Rescale`. With any value but `Interaction.None`, the bar consumes every press, drag, and double-click on it, so one it doesn't allow does nothing and doesn't reach the items below it. It consumes a wheel step only when the step changes the value range, and leaves any other to the items below and around it. With `Interaction.None`, or while the series has no colormap, the bar leaves every gesture to those items. Clearing `Interaction.Pan` during a drag ends the drag. 
+
+* `Interaction.Pan:` a left drag along the ramp.
+* `Interaction.Zoom:` the wheel, around the value under the cursor.
+* `Interaction.Rescale:` a double-click, which calls `rescaleToData()`.
+
+
+
+
+With any value but `Interaction.None`, the bar consumes every left-button press, drag, and double-click on it, so one it doesn't allow does nothing and doesn't reach the items below it. It consumes a wheel step only when the step changes the value range, and leaves any other to the items below and around it. With `Interaction.None`, or while the series has no colormap, the bar leaves every gesture to those items. Clearing `Interaction.Pan` during a drag ends the drag. 
 
 
         
@@ -331,7 +339,7 @@ qreal QAccelPlot::ColorBar::layoutSize;
 
 
 
-Sets the implicit size across the ramp. The label, fonts, and tick settings don't change it. 
+Sets the implicit size across the ramp. The label, fonts, and tick settings don't change it, so raise it when a larger label doesn't fit. 
 
 
         
@@ -411,14 +419,14 @@ Defaults differ from `Axis :` `tickLengthIn` 0, `tickLengthOut` 4, `subtickLengt
 
 ### property zoomScaleFactor {#property-zoomscalefactor-12}
 
-_Fraction by which the value range is multiplied on each inward mouse-wheel step. Must be in (0, 1). Default: 0.9._ 
+_Factor that multiplies the value range on each mouse-wheel step that zooms in. Default: 0.9._ 
 ```C++
 qreal QAccelPlot::ColorBar::zoomScaleFactor;
 ```
 
 
 
-On a zoom-out step the range is multiplied by the reciprocal. Used only while `interactions` includes `Interaction.Zoom`. 
+A zoom-out step multiplies the range by the reciprocal. A smaller factor zooms faster. Values are clamped to [0, 1], where 0 zooms like 0.01 and 1 like 0.99. Used only while `interactions` includes `Interaction.Zoom`. 
 
 
         
@@ -898,7 +906,7 @@ void QAccelPlot::ColorBar::setTickLabelWidth (
 
 ### function setZoomScaleFactor {#function-setzoomscalefactor}
 
-_Sets the zoom scale factor to_ _factor_ _(clamped to the range (0, 1)); NaN is ignored._
+_Sets the zoom scale factor to_ _factor_ _, clamped to [0, 1]; NaN is ignored._
 ```C++
 void QAccelPlot::ColorBar::setZoomScaleFactor (
     qreal factor

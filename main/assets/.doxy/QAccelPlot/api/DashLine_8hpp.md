@@ -45,7 +45,7 @@
 
 | Type | Name |
 | ---: | :--- |
-| class | [**DashLine**](classQAccelPlot_1_1DashLine.md) <br>_A line style that renders the curve as a customizable dashed line._  |
+| class | [**DashLine**](classQAccelPlot_1_1DashLine.md) <br>_A line style that draws a dashed line._  |
 
 
 

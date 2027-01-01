@@ -2568,7 +2568,7 @@
 
 <h1 id="class-qaccelplotaxisticker">Class QAccelPlot::AxisTicker<a class="headerlink" href="#class-qaccelplotaxisticker" title="Permanent link">&para;</a></h1>
 <p><a href="../annotated/"><strong>ClassList</strong></a> <strong>&gt;</strong> <a href="../namespaceQAccelPlot/"><strong>QAccelPlot</strong></a> <strong>&gt;</strong> <a href="./"><strong>AxisTicker</strong></a></p>
-<p><em>Controls the visual appearance of ticks, sub-ticks, and tick labels on an</em> <code>Axis</code> <em>.</em><a href="#detailed-description">More...</a></p>
+<p><em>Position and appearance of ticks, sub-ticks, and tick labels, grouped as the</em> <code>ticker</code> <em>property of an</em><code>Axis</code> <em>or a</em><code>ColorBar</code> <em>.</em><a href="#detailed-description">More...</a></p>
 <ul>
 <li><code>#include &lt;AxisTicker.hpp&gt;</code></li>
 </ul>
@@ -2595,11 +2595,11 @@
 </tr>
 <tr>
 <td style="text-align: right;">property int</td>
-<td style="text-align: left;"><a href="./#property-subtickcount-12"><strong>subtickCount</strong></a>  <br><em>Number of sub-tick intervals between adjacent major ticks, capped at 100. Default: 10.</em></td>
+<td style="text-align: left;"><a href="./#property-subtickcount-12"><strong>subtickCount</strong></a>  <br><em>Number of subticks between adjacent major ticks, capped at 100. Default: 10.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">property qreal</td>
-<td style="text-align: left;"><a href="./#property-subticklength-12"><strong>subtickLength</strong></a>  <br><em>Convenience setter for both</em> <code>subtickLengthIn</code> <em>and</em><code>subtickLengthOut</code> <em>simultaneously.</em></td>
+<td style="text-align: left;"><a href="./#property-subticklength-12"><strong>subtickLength</strong></a>  <br><em>Total length in pixels of sub-tick marks,</em> <code>subtickLengthIn</code> <em>plus</em><code>subtickLengthOut</code> <em>. Default: 8.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">property qreal</td>
@@ -2623,7 +2623,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">property int</td>
-<td style="text-align: left;"><a href="./#property-tickcount-12"><strong>tickCount</strong></a>  <br><em>Target number of major tick marks, capped at 500. Actual count is adjusted for "nice" values. Default: 5.</em></td>
+<td style="text-align: left;"><a href="./#property-tickcount-12"><strong>tickCount</strong></a>  <br><em>Target number of major ticks, capped at 500. Default: 5.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">property QColor</td>
@@ -2647,7 +2647,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">property qreal</td>
-<td style="text-align: left;"><a href="./#property-ticklength-12"><strong>tickLength</strong></a>  <br><em>Convenience setter for both</em> <code>tickLengthIn</code> <em>and</em><code>tickLengthOut</code> <em>simultaneously.</em></td>
+<td style="text-align: left;"><a href="./#property-ticklength-12"><strong>tickLength</strong></a>  <br><em>Total length in pixels of major tick marks,</em> <code>tickLengthIn</code> <em>plus</em><code>tickLengthOut</code> <em>. Default: 16.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">property qreal</td>
@@ -2690,7 +2690,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">signal void</td>
-<td style="text-align: left;"><a href="./#signal-subticklengthchanged"><strong>subtickLengthChanged</strong></a>  <br><em>Emitted when the subtickLength convenience property changes.</em></td>
+<td style="text-align: left;"><a href="./#signal-subticklengthchanged"><strong>subtickLengthChanged</strong></a>  <br><em>Emitted when the subtickLength property changes.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">signal void</td>
@@ -2742,7 +2742,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">signal void</td>
-<td style="text-align: left;"><a href="./#signal-ticklengthchanged"><strong>tickLengthChanged</strong></a>  <br><em>Emitted when the tickLength convenience property changes.</em></td>
+<td style="text-align: left;"><a href="./#signal-ticklengthchanged"><strong>tickLengthChanged</strong></a>  <br><em>Emitted when the tickLength property changes.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">signal void</td>
@@ -2809,11 +2809,11 @@
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-setsubtickcount"><strong>setSubtickCount</strong></a> (int count) <br><em>Sets the sub-tick interval count to</em> <em>count</em> <em>.</em></td>
+<td style="text-align: left;"><a href="#function-setsubtickcount"><strong>setSubtickCount</strong></a> (int count) <br><em>Sets the number of subticks between adjacent major ticks to</em> <em>count</em> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-setsubticklength"><strong>setSubtickLength</strong></a> (qreal length) <br><em>Sets both</em> <code>subtickLengthIn</code> <em>and</em><code>subtickLengthOut</code> <em>to__length</em> <em>.</em></td>
+<td style="text-align: left;"><a href="#function-setsubticklength"><strong>setSubtickLength</strong></a> (qreal length) <br><em>Sets</em> <code>subtickLengthIn</code> <em>and</em><code>subtickLengthOut</code> <em>to half of__length</em> <em>each.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
@@ -2861,7 +2861,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-setticklength"><strong>setTickLength</strong></a> (qreal length) <br><em>Sets both</em> <code>tickLengthIn</code> <em>and</em><code>tickLengthOut</code> <em>to__length</em> <em>.</em></td>
+<td style="text-align: left;"><a href="#function-setticklength"><strong>setTickLength</strong></a> (qreal length) <br><em>Sets</em> <code>tickLengthIn</code> <em>and</em><code>tickLengthOut</code> <em>to half of__length</em> <em>each.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
@@ -2889,11 +2889,11 @@
 </tr>
 <tr>
 <td style="text-align: right;">int</td>
-<td style="text-align: left;"><a href="#function-subtickcount-22"><strong>subtickCount</strong></a> () const<br><em>Returns the sub-tick interval count.</em></td>
+<td style="text-align: left;"><a href="#function-subtickcount-22"><strong>subtickCount</strong></a> () const<br><em>Returns the number of subticks between adjacent major ticks.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">qreal</td>
-<td style="text-align: left;"><a href="#function-subticklength-22"><strong>subtickLength</strong></a> () const<br><em>Returns the shared inward+outward sub-tick length (reads</em> <code>subtickLengthIn</code> <em>).</em></td>
+<td style="text-align: left;"><a href="#function-subticklength-22"><strong>subtickLength</strong></a> () const<br><em>Returns the sum of</em> <code>subtickLengthIn</code> <em>and</em><code>subtickLengthOut</code> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">qreal</td>
@@ -2941,7 +2941,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">qreal</td>
-<td style="text-align: left;"><a href="#function-ticklength-22"><strong>tickLength</strong></a> () const<br><em>Returns the shared inward+outward tick length (reads</em> <code>tickLengthIn</code> <em>).</em></td>
+<td style="text-align: left;"><a href="#function-ticklength-22"><strong>tickLength</strong></a> () const<br><em>Returns the sum of</em> <code>tickLengthIn</code> <em>and</em><code>tickLengthOut</code> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">qreal</td>
@@ -2966,8 +2966,7 @@
 </tbody>
 </table>
 <h2 id="detailed-description">Detailed Description<a class="headerlink" href="#detailed-description" title="Permanent link">&para;</a></h2>
-<p>Accessible via the <code>Axis::ticker</code> CONSTANT property. Changes are applied on the next paint event.</p>
-<p><strong>See also:</strong> <a href="../classQAccelPlot_1_1Axis/"><strong>Axis</strong></a> </p>
+<p><strong>See also:</strong> <a href="../classQAccelPlot_1_1Axis/"><strong>Axis</strong></a>, <a href="../classQAccelPlot_1_1ColorBar/"><strong>ColorBar</strong></a> </p>
 <h2 id="public-properties-documentation">Public Properties Documentation<a class="headerlink" href="#public-properties-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="property-subtickcolor-12">property subtickColor<a class="headerlink" href="#property-subtickcolor-12" title="Permanent link">&para;</a></h3>
 <p><em>Color of sub-tick marks. Default:</em> <code>Colors.dark.subtick</code> <em>.</em>
@@ -2976,15 +2975,17 @@
 <hr>
 
 <h3 id="property-subtickcount-12">property subtickCount<a class="headerlink" href="#property-subtickcount-12" title="Permanent link">&para;</a></h3>
-<p><em>Number of sub-tick intervals between adjacent major ticks, capped at 100. Default: 10.</em> 
+<p><em>Number of subticks between adjacent major ticks, capped at 100. Default: 10.</em> 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">subtickCount</span><span class="p">;</span>
 </code></pre></div></p>
+<p>Between powers of ten on a logarithmic axis, any number above 0 gives the eight subticks at 2 to 9 times the lower one. </p>
 <hr>
 
 <h3 id="property-subticklength-12">property subtickLength<a class="headerlink" href="#property-subticklength-12" title="Permanent link">&para;</a></h3>
-<p><em>Convenience setter for both</em> <code>subtickLengthIn</code> <em>and</em><code>subtickLengthOut</code> <em>simultaneously.</em>
+<p><em>Total length in pixels of sub-tick marks,</em> <code>subtickLengthIn</code> <em>plus</em><code>subtickLengthOut</code> <em>. Default: 8.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">subtickLength</span><span class="p">;</span>
 </code></pre></div></p>
+<p>Setting it gives each of the two half the length. </p>
 <hr>
 
 <h3 id="property-subticklengthin-12">property subtickLengthIn<a class="headerlink" href="#property-subticklengthin-12" title="Permanent link">&para;</a></h3>
@@ -3020,9 +3021,10 @@
 <hr>
 
 <h3 id="property-tickcount-12">property tickCount<a class="headerlink" href="#property-tickcount-12" title="Permanent link">&para;</a></h3>
-<p><em>Target number of major tick marks, capped at 500. Actual count is adjusted for "nice" values. Default: 5.</em> 
+<p><em>Target number of major ticks, capped at 500. Default: 5.</em> 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">tickCount</span><span class="p">;</span>
 </code></pre></div></p>
+<p>The step is rounded up to a round value, so the actual count differs. A logarithmic axis has a tick at every visible power of ten instead, if there is one. 0 leaves no calculated ticks or subticks. </p>
 <hr>
 
 <h3 id="property-ticklabelcolor-12">property tickLabelColor<a class="headerlink" href="#property-ticklabelcolor-12" title="Permanent link">&para;</a></h3>
@@ -3057,9 +3059,10 @@
 <hr>
 
 <h3 id="property-ticklength-12">property tickLength<a class="headerlink" href="#property-ticklength-12" title="Permanent link">&para;</a></h3>
-<p><em>Convenience setter for both</em> <code>tickLengthIn</code> <em>and</em><code>tickLengthOut</code> <em>simultaneously.</em>
+<p><em>Total length in pixels of major tick marks,</em> <code>tickLengthIn</code> <em>plus</em><code>tickLengthOut</code> <em>. Default: 16.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">tickLength</span><span class="p">;</span>
 </code></pre></div></p>
+<p>Setting it gives each of the two half the length. </p>
 <hr>
 
 <h3 id="property-ticklengthin-12">property tickLengthIn<a class="headerlink" href="#property-ticklengthin-12" title="Permanent link">&para;</a></h3>
@@ -3079,7 +3082,7 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="n">TickPlacement</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">tickPlacement</span><span class="p">;</span>
 </code></pre></div></p>
 <p><code>TickPlacement.Bounds</code> places ticks at the lower and upper viewport bound and draws no other calculated ticks or subtick marks. Explicit <code>tickValues</code> and <code>subtickValues</code> are drawn in every placement.</p>
-<p>On a linear axis a bound label resolves to a thousandth of the visible span, rounded up to a power of ten. On a logarithmic axis each bound label is a plain number with at least three significant digits of its own value.</p>
+<p>On a linear axis a bound label resolves to the third significant digit of the visible span: to 0.1 for a span of 10, and to 1 for a span of 480. On a logarithmic axis each bound label is a plain number with at least three significant digits of its own value.</p>
 <p><code>TickPlacement.RoundValuesAndBounds</code> adds the two bound ticks to the round-value ticks and subticks; on a linear axis the round labels take the decimals of the bound labels.</p>
 <p>Labels that do not fit side by side overlap.</p>
 <p>Major grid lines are at the major ticks, and sub-grid lines at the subticks. With <code>TickPlacement.Bounds</code> the sub-grid still shows the subticks and also the round values, unless <code>subtickCount</code> is 0. </p>
@@ -3092,7 +3095,7 @@
 <p>Assign <code>undefined</code> to return to the calculated ticks. While unset, this reads as an empty list. Setting an empty list instead draws no ticks.</p>
 <p>Order and duplicates do not matter. Values that are not finite, outside the viewport, or not positive on a logarithmic axis are skipped; the lowest 500 of the others are drawn, whatever <code>tickCount</code> says.</p>
 <p><code>tickPlacement</code> adds the bound ticks to explicit ticks as it does to round values, and never hides explicit ticks. Unless <code>subtickValues</code> is set or <code>subtickCount</code> is 0, the round values that are no longer major ticks join the calculated subticks. <code>tickCount</code> still sets the spacing of both, and 0 leaves no calculated subticks.</p>
-<p>On a linear axis the labels share the decimals their values need, up to one more than a bound label has. On a logarithmic axis a power of ten is labeled as one, and any other value as a plain number with at most three significant digits; while no power of ten is visible, the labels are as on a linear axis. </p>
+<p>On a linear axis the labels share the decimals their values need, up to one more than a bound label has. On a logarithmic axis a power of ten is labeled as one, and any other value as a plain number with decimals up to its third significant digit; while no power of ten is visible, the labels are as on a linear axis. </p>
 <hr>
 
 <h3 id="property-tickwidth-12">property tickWidth<a class="headerlink" href="#property-tickwidth-12" title="Permanent link">&para;</a></h3>
@@ -3114,7 +3117,7 @@
 <hr>
 
 <h3 id="signal-subticklengthchanged">signal subtickLengthChanged<a class="headerlink" href="#signal-subticklengthchanged" title="Permanent link">&para;</a></h3>
-<p><em>Emitted when the subtickLength convenience property changes.</em> 
+<p><em>Emitted when the subtickLength property changes.</em> 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">subtickLengthChanged</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
@@ -3192,7 +3195,7 @@
 <hr>
 
 <h3 id="signal-ticklengthchanged">signal tickLengthChanged<a class="headerlink" href="#signal-ticklengthchanged" title="Permanent link">&para;</a></h3>
-<p><em>Emitted when the tickLength convenience property changes.</em> 
+<p><em>Emitted when the tickLength property changes.</em> 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">tickLengthChanged</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
@@ -3280,7 +3283,7 @@
 <hr>
 
 <h3 id="function-setsubtickcount">function setSubtickCount<a class="headerlink" href="#function-setsubtickcount" title="Permanent link">&para;</a></h3>
-<p><em>Sets the sub-tick interval count to</em> <em>count</em> <em>.</em>
+<p><em>Sets the number of subticks between adjacent major ticks to</em> <em>count</em> <em>.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-49-1" name="__codelineno-49-1" href="#__codelineno-49-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">setSubtickCount</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-49-2" name="__codelineno-49-2" href="#__codelineno-49-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">count</span>
 <a id="__codelineno-49-3" name="__codelineno-49-3" href="#__codelineno-49-3"></a><span class="p">)</span><span class="w"> </span>
@@ -3288,7 +3291,7 @@
 <hr>
 
 <h3 id="function-setsubticklength">function setSubtickLength<a class="headerlink" href="#function-setsubticklength" title="Permanent link">&para;</a></h3>
-<p><em>Sets both</em> <code>subtickLengthIn</code> <em>and</em><code>subtickLengthOut</code> <em>to__length</em> <em>.</em>
+<p><em>Sets</em> <code>subtickLengthIn</code> <em>and</em><code>subtickLengthOut</code> <em>to half of__length</em> <em>each.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-50-1" name="__codelineno-50-1" href="#__codelineno-50-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">setSubtickLength</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-50-2" name="__codelineno-50-2" href="#__codelineno-50-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">length</span>
 <a id="__codelineno-50-3" name="__codelineno-50-3" href="#__codelineno-50-3"></a><span class="p">)</span><span class="w"> </span>
@@ -3385,7 +3388,7 @@
 <hr>
 
 <h3 id="function-setticklength">function setTickLength<a class="headerlink" href="#function-setticklength" title="Permanent link">&para;</a></h3>
-<p><em>Sets both</em> <code>tickLengthIn</code> <em>and</em><code>tickLengthOut</code> <em>to__length</em> <em>.</em>
+<p><em>Sets</em> <code>tickLengthIn</code> <em>and</em><code>tickLengthOut</code> <em>to half of__length</em> <em>each.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-62-1" name="__codelineno-62-1" href="#__codelineno-62-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">setTickLength</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-62-2" name="__codelineno-62-2" href="#__codelineno-62-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">length</span>
 <a id="__codelineno-62-3" name="__codelineno-62-3" href="#__codelineno-62-3"></a><span class="p">)</span><span class="w"> </span>
@@ -3440,13 +3443,13 @@
 <hr>
 
 <h3 id="function-subtickcount-22">function subtickCount<a class="headerlink" href="#function-subtickcount-22" title="Permanent link">&para;</a></h3>
-<p><em>Returns the sub-tick interval count.</em> 
+<p><em>Returns the number of subticks between adjacent major ticks.</em> 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-69-1" name="__codelineno-69-1" href="#__codelineno-69-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">subtickCount</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-subticklength-22">function subtickLength<a class="headerlink" href="#function-subticklength-22" title="Permanent link">&para;</a></h3>
-<p><em>Returns the shared inward+outward sub-tick length (reads</em> <code>subtickLengthIn</code> <em>).</em>
+<p><em>Returns the sum of</em> <code>subtickLengthIn</code> <em>and</em><code>subtickLengthOut</code> <em>.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-70-1" name="__codelineno-70-1" href="#__codelineno-70-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">subtickLength</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
@@ -3518,7 +3521,7 @@
 <hr>
 
 <h3 id="function-ticklength-22">function tickLength<a class="headerlink" href="#function-ticklength-22" title="Permanent link">&para;</a></h3>
-<p><em>Returns the shared inward+outward tick length (reads</em> <code>tickLengthIn</code> <em>).</em>
+<p><em>Returns the sum of</em> <code>tickLengthIn</code> <em>and</em><code>tickLengthOut</code> <em>.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-82-1" name="__codelineno-82-1" href="#__codelineno-82-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">AxisTicker</span><span class="o">::</span><span class="n">tickLength</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>

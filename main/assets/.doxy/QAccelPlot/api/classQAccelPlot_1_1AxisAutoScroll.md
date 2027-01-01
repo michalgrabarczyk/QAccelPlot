@@ -121,7 +121,7 @@ flowchart TB
 ## Detailed Description
 
 
-While `span` is set and `paused` is `false`, the viewport range ends at the newest value, the largest of the axis' data range, and moves there on every data update, whatever the series and however its data was set. It does so before the data covers a full span too. A viewport range set from code, also by `Axis::rescaleToData()`, is replaced on the next data update. A reversed viewport range stays reversed. Without data, the viewport is kept.
+While `span` is set and `paused` is `false`, the viewport range ends at the newest value, the largest of the axis' data range, and moves there on every data update, also before the data covers a full span. A viewport range set from code, also by `Axis::rescaleToData()`, is replaced on the next data update. A reversed viewport range stays reversed. Without data, the viewport is kept.
 
 
 `Axis::rangePadding` leaves a gap after the newest value, a fraction of the visible span of data and added to it.

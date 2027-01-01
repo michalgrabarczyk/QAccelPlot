@@ -85,7 +85,7 @@
 <para>Prefixed unit the tick label formatter chose for the current ticks, such as &quot;mm&quot;. Read-only. </para>
         </briefdescription>
         <detaileddescription>
-<para>The owning <ref refid="classQAccelPlot_1_1Axis" kindref="compound">Axis</ref> or <ref refid="classQAccelPlot_1_1ColorBar" kindref="compound">ColorBar</ref> updates it whenever it computes its ticks. It is empty when the formatter shows no unit, as with every built-in formatter except <computeroutput><ref refid="classQAccelPlot_1_1UnitTickLabelFormatter" kindref="compound">UnitTickLabelFormatter</ref></computeroutput>. While it is set, the owner paints its axis label with <computeroutput>unitFormat</computeroutput>, such as &quot;Distance (mm)&quot;. An <ref refid="classQAccelPlot_1_1Axis" kindref="compound">Axis</ref> <computeroutput>delegate</computeroutput> can bind to it. </para>
+<para>The owning <ref refid="classQAccelPlot_1_1Axis" kindref="compound">Axis</ref> or <ref refid="classQAccelPlot_1_1ColorBar" kindref="compound">ColorBar</ref> updates it whenever it computes its ticks. It is empty when the formatter shows no unit, as with every built-in formatter except <computeroutput><ref refid="classQAccelPlot_1_1UnitTickLabelFormatter" kindref="compound">UnitTickLabelFormatter</ref></computeroutput>. While it is set, the owner paints its axis label with <computeroutput>unitFormat</computeroutput>, such as &quot;Distance (mm)&quot;. A label <computeroutput>delegate</computeroutput> can bind to it. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>

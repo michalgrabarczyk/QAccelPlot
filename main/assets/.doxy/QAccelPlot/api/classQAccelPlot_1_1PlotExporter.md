@@ -248,7 +248,7 @@ int QAccelPlot::PlotExporter::quality;
 
 
 
-Assign `undefined` to return to -1. Lossy formats (JPEG, WebP) trade file size for artifacts. PNG stays lossless and only trades file size for encoding time. Other formats ignore it. 
+Assign `undefined` to return to -1. Lossy formats (JPEG, WebP) trade file size for artifacts. PNG stays lossless and only trades file size for encoding time. Formats without a quality setting ignore it. 
 
 
         

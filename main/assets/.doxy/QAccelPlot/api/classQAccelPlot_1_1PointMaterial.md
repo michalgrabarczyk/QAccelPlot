@@ -68,8 +68,8 @@ flowchart TB
 |  float | [**antialiasingFeather**](#variable-antialiasingfeather)   = `{1.0f}`<br>_Anti-aliasing feather width in pixels._  |
 |  float | [**gradientDirection**](#variable-gradientdirection)   = `{0.0f}`<br>_0.0 for a horizontal gradient, 1.0 for a vertical one._  |
 |  [**GradientTexture**](classQAccelPlot_1_1GradientTexture.md) | [**gradientTexture**](#variable-gradienttexture)  <br>_Gradient lookup texture sampled at binding 2._  |
-|  float | [**gradientValueMax**](#variable-gradientvaluemax)   = `{1.0f}`<br>_Render-space data value at gradient position 1._  |
-|  float | [**gradientValueMin**](#variable-gradientvaluemin)   = `{0.0f}`<br>_Render-space data value at gradient position 0._  |
+|  float | [**gradientValueMax**](#variable-gradientvaluemax)   = `{1.0f}`<br>_Render-space data value at gradient position 1, or 0 when vertical._  |
+|  float | [**gradientValueMin**](#variable-gradientvaluemin)   = `{0.0f}`<br>_Render-space data value at gradient position 0, or 1 when vertical._  |
 |  float | [**markerFilled**](#variable-markerfilled)   = `{1.0f}`<br>_1.0 for filled markers, 0.0 for hollow outlines._  |
 |  float | [**markerSize**](#variable-markersize)   = `{4.0f}`<br>_Marker radius in pixels._  |
 |  float | [**markerStrokeWidth**](#variable-markerstrokewidth)   = `{1.0f}`<br>_Outline width in pixels for hollow markers._  |
@@ -295,7 +295,7 @@ GradientTexture QAccelPlot::PointMaterial::gradientTexture;
 
 ### variable gradientValueMax {#variable-gradientvaluemax}
 
-_Render-space data value at gradient position 1._ 
+_Render-space data value at gradient position 1, or 0 when vertical._ 
 ```C++
 float QAccelPlot::PointMaterial::gradientValueMax;
 ```
@@ -310,7 +310,7 @@ float QAccelPlot::PointMaterial::gradientValueMax;
 
 ### variable gradientValueMin {#variable-gradientvaluemin}
 
-_Render-space data value at gradient position 0._ 
+_Render-space data value at gradient position 0, or 1 when vertical._ 
 ```C++
 float QAccelPlot::PointMaterial::gradientValueMin;
 ```

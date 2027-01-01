@@ -1827,7 +1827,7 @@
 <tbody>
 <tr>
 <td style="text-align: right;">property QML_ANONYMOUSbool</td>
-<td style="text-align: left;"><a href="../classQAccelPlot_1_1SeriesEffect/#property-enabled-12"><strong>enabled</strong></a>  <br><em>Whether this effect is active. Disabled effects are ignored during rendering.</em></td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1SeriesEffect/#property-enabled-12"><strong>enabled</strong></a>  <br><em>Whether the series draws this effect. Default:</em> <code>true</code> <em>.</em></td>
 </tr>
 </tbody>
 </table>
@@ -1949,7 +1949,7 @@
 <p><em>How the opacity rises along the fading items, from the oldest. Default:</em> <code>QEasingCurve::InQuad</code> <em>.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">QEasingCurve</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">FadeTrail</span><span class="o">::</span><span class="n">easing</span><span class="p">;</span>
 </code></pre></div></p>
-<p><code>InQuad</code> keeps most of the trail dim, like the decaying trace of an oscilloscope; <code>QEasingCurve::Linear</code> rises evenly. Values outside [0, 1] are clamped. </p>
+<p><code>InQuad</code> keeps most of the trail dim; <code>QEasingCurve::Linear</code> rises evenly. Values outside [0, 1] are clamped. </p>
 <hr>
 
 <h3 id="property-length-12">property length<a class="headerlink" href="#property-length-12" title="Permanent link">&para;</a></h3>

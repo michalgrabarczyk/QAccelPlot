@@ -54,7 +54,7 @@
 
 | Type | Name |
 | ---: | :--- |
-| class | [**AxisTicker**](classQAccelPlot_1_1AxisTicker.md) <br>_Controls the visual appearance of ticks, sub-ticks, and tick labels on an_ `Axis` _._ |
+| class | [**AxisTicker**](classQAccelPlot_1_1AxisTicker.md) <br>_Position and appearance of ticks, sub-ticks, and tick labels, grouped as the_ `ticker` _property of an_`Axis` _or a_`ColorBar` _._ |
 
 
 

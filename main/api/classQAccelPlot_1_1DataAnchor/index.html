@@ -1997,19 +1997,19 @@
 <tbody>
 <tr>
 <td style="text-align: right;">property qreal</td>
-<td style="text-align: left;"><a href="./#property-datax1-12"><strong>dataX1</strong></a>  <br><em>X data coordinate of the first (left) edge of the anchor.</em></td>
+<td style="text-align: left;"><a href="./#property-datax1-12"><strong>dataX1</strong></a>  <br><em>X data coordinate of one vertical edge of the anchor, in either order with</em> <code>dataX2</code> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">property qreal</td>
-<td style="text-align: left;"><a href="./#property-datax2-12"><strong>dataX2</strong></a>  <br><em>X data coordinate of the second (right) edge of the anchor.</em></td>
+<td style="text-align: left;"><a href="./#property-datax2-12"><strong>dataX2</strong></a>  <br><em>X data coordinate of the other vertical edge of the anchor.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">property qreal</td>
-<td style="text-align: left;"><a href="./#property-datay1-12"><strong>dataY1</strong></a>  <br><em>Y data coordinate of the first (bottom or top) edge of the anchor.</em></td>
+<td style="text-align: left;"><a href="./#property-datay1-12"><strong>dataY1</strong></a>  <br><em>Y data coordinate of one horizontal edge of the anchor, in either order with</em> <code>dataY2</code> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">property qreal</td>
-<td style="text-align: left;"><a href="./#property-datay2-12"><strong>dataY2</strong></a>  <br><em>Y data coordinate of the second (top or bottom) edge of the anchor.</em></td>
+<td style="text-align: left;"><a href="./#property-datay2-12"><strong>dataY2</strong></a>  <br><em>Y data coordinate of the other horizontal edge of the anchor.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">property qreal</td>
@@ -2017,7 +2017,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">property QRectF</td>
-<td style="text-align: left;"><a href="./#property-plotrect-12"><strong>plotRect</strong></a>  <br><em>The pixel rectangle of the plot canvas, used together with the axes to compute the item's position and size.</em></td>
+<td style="text-align: left;"><a href="./#property-plotrect-12"><strong>plotRect</strong></a>  <br><em>Plot area in the parent item's pixel coordinates; in a child of the plot, bind it to</em> <code>PlotView::plotRect</code> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">property <a href="../classQAccelPlot_1_1Axis/"><strong>Axis</strong></a> *</td>
@@ -2111,7 +2111,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">QRectF</td>
-<td style="text-align: left;"><a href="#function-plotrect-22"><strong>plotRect</strong></a> () const<br><em>Returns the plot canvas pixel rectangle.</em></td>
+<td style="text-align: left;"><a href="#function-plotrect-22"><strong>plotRect</strong></a> () const<br><em>Returns the plot area in the parent item's pixel coordinates.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
@@ -2135,15 +2135,15 @@
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-setplotrect"><strong>setPlotRect</strong></a> (const QRectF &amp; rect) <br><em>Sets the plot canvas pixel rectangle to</em> <em>rect</em> <em>, triggering a geometry update.</em></td>
+<td style="text-align: left;"><a href="#function-setplotrect"><strong>setPlotRect</strong></a> (const QRectF &amp; rect) <br><em>Sets the plot area to</em> <em>rect</em> <em>, in the parent item's pixel coordinates.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-setxaxis"><strong>setXAxis</strong></a> (<a href="../classQAccelPlot_1_1Axis/"><strong>Axis</strong></a> * axis) <br><em>Sets the horizontal axis to</em> <em>axis</em> <em>, reconnecting range-change tracking.</em></td>
+<td style="text-align: left;"><a href="#function-setxaxis"><strong>setXAxis</strong></a> (<a href="../classQAccelPlot_1_1Axis/"><strong>Axis</strong></a> * axis) <br><em>Sets the horizontal axis to</em> <em>axis</em> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-setyaxis"><strong>setYAxis</strong></a> (<a href="../classQAccelPlot_1_1Axis/"><strong>Axis</strong></a> * axis) <br><em>Sets the vertical axis to</em> <em>axis</em> <em>, reconnecting range-change tracking.</em></td>
+<td style="text-align: left;"><a href="#function-setyaxis"><strong>setYAxis</strong></a> (<a href="../classQAccelPlot_1_1Axis/"><strong>Axis</strong></a> * axis) <br><em>Sets the vertical axis to</em> <em>axis</em> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;"><a href="../classQAccelPlot_1_1Axis/"><strong>Axis</strong></a> *</td>
@@ -2156,7 +2156,7 @@
 </tbody>
 </table>
 <h2 id="detailed-description">Detailed Description<a class="headerlink" href="#detailed-description" title="Permanent link">&para;</a></h2>
-<p>Declare <a href="./"><strong>DataAnchor</strong></a> as a direct child of <a href="../classQAccelPlot_1_1PlotView/"><strong>PlotView</strong></a> and nest any visual QML items (Rectangle, Text, HoverHandler, TapHandler …) inside it — they will follow pan and zoom automatically as the axes change.</p>
+<p>Declare <a href="./"><strong>DataAnchor</strong></a> as a child of <a href="../classQAccelPlot_1_1PlotView/"><strong>PlotView</strong></a> or of an item over it, set <code>xAxis</code>, <code>yAxis</code>, and <code>plotRect</code>, and nest any QML items (Rectangle, Text, HoverHandler, TapHandler …) inside it. They follow pan and zoom.</p>
 <p>**
 **</p>
 <ul>
@@ -2164,30 +2164,29 @@
 <li><strong>Vertical line</strong>: set <code>dataX1</code> == <code>dataX2</code> and different Y values. The item has zero width but a non-zero height.</li>
 <li><strong>Rectangle / range band</strong>: supply four distinct data coordinates.</li>
 </ul>
-<p>The <a href="./#function-contains"><strong>contains()</strong></a> override expands the logical hit area by hoverRadius in every direction, so HoverHandler and TapHandler work correctly on zero-size anchors.</p>
 <p>On a log axis, a coordinate at or below zero lies at the plot edge of the smallest values.</p>
 <p><strong>See also:</strong> <a href="../classQAccelPlot_1_1Axis/"><strong>Axis</strong></a> </p>
 <h2 id="public-properties-documentation">Public Properties Documentation<a class="headerlink" href="#public-properties-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="property-datax1-12">property dataX1<a class="headerlink" href="#property-datax1-12" title="Permanent link">&para;</a></h3>
-<p><em>X data coordinate of the first (left) edge of the anchor.</em> 
+<p><em>X data coordinate of one vertical edge of the anchor, in either order with</em> <code>dataX2</code> <em>.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataAnchor</span><span class="o">::</span><span class="n">dataX1</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="property-datax2-12">property dataX2<a class="headerlink" href="#property-datax2-12" title="Permanent link">&para;</a></h3>
-<p><em>X data coordinate of the second (right) edge of the anchor.</em> 
+<p><em>X data coordinate of the other vertical edge of the anchor.</em> 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataAnchor</span><span class="o">::</span><span class="n">dataX2</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="property-datay1-12">property dataY1<a class="headerlink" href="#property-datay1-12" title="Permanent link">&para;</a></h3>
-<p><em>Y data coordinate of the first (bottom or top) edge of the anchor.</em> 
+<p><em>Y data coordinate of one horizontal edge of the anchor, in either order with</em> <code>dataY2</code> <em>.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataAnchor</span><span class="o">::</span><span class="n">dataY1</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="property-datay2-12">property dataY2<a class="headerlink" href="#property-datay2-12" title="Permanent link">&para;</a></h3>
-<p><em>Y data coordinate of the second (top or bottom) edge of the anchor.</em> 
+<p><em>Y data coordinate of the other horizontal edge of the anchor.</em> 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataAnchor</span><span class="o">::</span><span class="n">dataY2</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
@@ -2196,11 +2195,11 @@
 <p><em>Pick distance in pixels beyond the anchor's edges, by which</em> <a href="./#function-contains"><em><strong>contains()</strong></em></a> <em>expands the hit area. Default: 6.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataAnchor</span><span class="o">::</span><span class="n">hoverRadius</span><span class="p">;</span>
 </code></pre></div></p>
-<p>Useful for zero-size anchors (point or line) where the item's bounding rect would otherwise have no area to interact with. </p>
+<p>Lets HoverHandler and TapHandler respond on point and line anchors, which have no area of their own. </p>
 <hr>
 
 <h3 id="property-plotrect-12">property plotRect<a class="headerlink" href="#property-plotrect-12" title="Permanent link">&para;</a></h3>
-<p><em>The pixel rectangle of the plot canvas, used together with the axes to compute the item's position and size.</em> 
+<p><em>Plot area in the parent item's pixel coordinates; in a child of the plot, bind it to</em> <code>PlotView::plotRect</code> <em>.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">QRectF</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataAnchor</span><span class="o">::</span><span class="n">plotRect</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
@@ -2316,7 +2315,7 @@
 <hr>
 
 <h3 id="function-plotrect-22">function plotRect<a class="headerlink" href="#function-plotrect-22" title="Permanent link">&para;</a></h3>
-<p><em>Returns the plot canvas pixel rectangle.</em> 
+<p><em>Returns the plot area in the parent item's pixel coordinates.</em> 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="n">QRectF</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataAnchor</span><span class="o">::</span><span class="n">plotRect</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
@@ -2362,7 +2361,7 @@
 <hr>
 
 <h3 id="function-setplotrect">function setPlotRect<a class="headerlink" href="#function-setplotrect" title="Permanent link">&para;</a></h3>
-<p><em>Sets the plot canvas pixel rectangle to</em> <em>rect</em> <em>, triggering a geometry update.</em>
+<p><em>Sets the plot area to</em> <em>rect</em> <em>, in the parent item's pixel coordinates.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataAnchor</span><span class="o">::</span><span class="n">setPlotRect</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QRectF</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">rect</span>
 <a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a><span class="p">)</span><span class="w"> </span>
@@ -2370,7 +2369,7 @@
 <hr>
 
 <h3 id="function-setxaxis">function setXAxis<a class="headerlink" href="#function-setxaxis" title="Permanent link">&para;</a></h3>
-<p><em>Sets the horizontal axis to</em> <em>axis</em> <em>, reconnecting range-change tracking.</em>
+<p><em>Sets the horizontal axis to</em> <em>axis</em> <em>.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataAnchor</span><span class="o">::</span><span class="n">setXAxis</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a><span class="w">    </span><span class="n">Axis</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">axis</span>
 <a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a><span class="p">)</span><span class="w"> </span>
@@ -2378,7 +2377,7 @@
 <hr>
 
 <h3 id="function-setyaxis">function setYAxis<a class="headerlink" href="#function-setyaxis" title="Permanent link">&para;</a></h3>
-<p><em>Sets the vertical axis to</em> <em>axis</em> <em>, reconnecting range-change tracking.</em>
+<p><em>Sets the vertical axis to</em> <em>axis</em> <em>.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DataAnchor</span><span class="o">::</span><span class="n">setYAxis</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a><span class="w">    </span><span class="n">Axis</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">axis</span>
 <a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a><span class="p">)</span><span class="w"> </span>

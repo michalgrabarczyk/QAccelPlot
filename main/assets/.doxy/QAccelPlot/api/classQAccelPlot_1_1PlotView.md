@@ -15,7 +15,7 @@
 
 
 
-_The main plot canvas QML item — hosts axes, curves, and a grid._ [More...](#detailed-description)
+_The main plot canvas QML item — hosts axes, series, and a grid._ [More...](#detailed-description)
 
 * `#include <PlotView.hpp>`
 
@@ -94,14 +94,14 @@ flowchart TB
 | signal void | [**bottomPaddingChanged**](classQAccelPlot_1_1PlotView.md#signal-bottompaddingchanged)  <br>_Emitted when the bottom padding in effect changes._  |
 | signal void | [**escapePressed**](classQAccelPlot_1_1PlotView.md#signal-escapepressed)  <br>_Emitted when Escape is pressed while the plot has focus, so that tools can cancel their gestures._  |
 | signal void | [**leftPaddingChanged**](classQAccelPlot_1_1PlotView.md#signal-leftpaddingchanged)  <br>_Emitted when the left padding in effect changes._  |
-| signal void | [**mouseDoubleClicked**](classQAccelPlot_1_1PlotView.md#signal-mousedoubleclicked) ([**PlotMouseEvent**](classQAccelPlot_1_1PlotMouseEvent.md) \* event) <br>_Emitted when a mouse button is double-clicked over the plot. Call_ `event->accept()` _to consume the event and suppress built-in handling (rescale the attached axes that allow_`Interaction.Rescale` _)._ |
-| signal void | [**mouseMoved**](classQAccelPlot_1_1PlotView.md#signal-mousemoved) ([**PlotMouseEvent**](classQAccelPlot_1_1PlotMouseEvent.md) \* event) <br>_Emitted when the mouse is moved over the plot. Call_ `event->accept()` _to consume the event and suppress built-in handling (panning or selection updates)._ |
-| signal void | [**mousePressed**](classQAccelPlot_1_1PlotView.md#signal-mousepressed) ([**PlotMouseEvent**](classQAccelPlot_1_1PlotMouseEvent.md) \* event) <br>_Emitted when a mouse button is pressed over the plot. Call_ `event->accept()` _to consume the event and suppress built-in handling (drag start)._ |
-| signal void | [**mouseReleased**](classQAccelPlot_1_1PlotView.md#signal-mousereleased) ([**PlotMouseEvent**](classQAccelPlot_1_1PlotMouseEvent.md) \* event) <br>_Emitted when a mouse button is released over the plot. Call_ `event->accept()` _to consume further built-in handling. A left-button release always ends an active drag._ |
+| signal void | [**mouseDoubleClicked**](classQAccelPlot_1_1PlotView.md#signal-mousedoubleclicked) ([**PlotMouseEvent**](classQAccelPlot_1_1PlotMouseEvent.md) \* event) <br>_Emitted when a mouse button is double-clicked over the plot._  |
+| signal void | [**mouseMoved**](classQAccelPlot_1_1PlotView.md#signal-mousemoved) ([**PlotMouseEvent**](classQAccelPlot_1_1PlotMouseEvent.md) \* event) <br>_Emitted when the mouse is moved over the plot._  |
+| signal void | [**mousePressed**](classQAccelPlot_1_1PlotView.md#signal-mousepressed) ([**PlotMouseEvent**](classQAccelPlot_1_1PlotMouseEvent.md) \* event) <br>_Emitted when a mouse button is pressed over the plot._  |
+| signal void | [**mouseReleased**](classQAccelPlot_1_1PlotView.md#signal-mousereleased) ([**PlotMouseEvent**](classQAccelPlot_1_1PlotMouseEvent.md) \* event) <br>_Emitted when a mouse button is released over the plot._  |
 | signal void | [**paddingChanged**](classQAccelPlot_1_1PlotView.md#signal-paddingchanged)  <br>_Emitted when the padding property changes._  |
 | signal void | [**plotAreaColorChanged**](classQAccelPlot_1_1PlotView.md#signal-plotareacolorchanged)  <br>_Emitted when the plotAreaColor property changes._  |
 | signal void | [**plotRectChanged**](classQAccelPlot_1_1PlotView.md#signal-plotrectchanged)  <br>_Emitted when the plotRect changes (axis layout recalculated)._  |
-| signal void | [**pointerGrabLost**](classQAccelPlot_1_1PlotView.md#signal-pointergrablost)  <br>_Emitted when the plot loses its mouse grab during a drag._  |
+| signal void | [**pointerGrabLost**](classQAccelPlot_1_1PlotView.md#signal-pointergrablost)  <br>_Emitted when the plot loses its mouse grab, including when the last mouse button is released._  |
 | signal void | [**rightPaddingChanged**](classQAccelPlot_1_1PlotView.md#signal-rightpaddingchanged)  <br>_Emitted when the right padding in effect changes._  |
 | signal void | [**seriesChanged**](classQAccelPlot_1_1PlotView.md#signal-serieschanged)  <br>_Emitted when the set of registered plot series changes._  |
 | signal void | [**topPaddingChanged**](classQAccelPlot_1_1PlotView.md#signal-toppaddingchanged)  <br>_Emitted when the top padding in effect changes._  |
@@ -121,16 +121,16 @@ flowchart TB
 |  QColor | [**axesAreaColor**](#function-axesareacolor-22) () const<br>_Returns the axes surround background color._  |
 |  [**Border**](classQAccelPlot_1_1Border.md) \* | [**border**](#function-border-22) () const<br>_Returns the plot-area frame settings. The object is owned by the plot._  |
 |  qreal | [**bottomPadding**](#function-bottompadding-22) () const<br>_Returns the bottom padding in effect, in pixels._  |
-|  Q\_INVOKABLE qreal | [**dataToPixelX**](#function-datatopixelx) (qreal dataValue) const<br>_Converts a horizontal data-space value to an item-local pixel X coordinate._  |
-|  Q\_INVOKABLE qreal | [**dataToPixelY**](#function-datatopixely) (qreal dataValue) const<br>_Converts a vertical data-space value to an item-local pixel Y coordinate._  |
+|  Q\_INVOKABLE qreal | [**dataToPixelX**](#function-datatopixelx) (qreal dataValue) const<br>_Converts a value on_ `xAxis` _to an item-local pixel X coordinate._ |
+|  Q\_INVOKABLE qreal | [**dataToPixelY**](#function-datatopixely) (qreal dataValue) const<br>_Converts a value on_ `yAxis` _to an item-local pixel Y coordinate._ |
 |  QQmlListProperty&lt; Axis &gt; | [**extraAxes**](#function-extraaxes-22) () <br>_Returns the QML list property for extra axes._  |
 |  [**Grid**](classQAccelPlot_1_1Grid.md) \* | [**grid**](#function-grid-22) () const<br>_Returns the grid configuration object._  |
 |  Q\_INVOKABLE bool | [**isInsidePlotArea**](#function-isinsideplotarea) (qreal x, qreal y) const<br>_Returns_ `true` _if the item-local point (__x_ _,__y_ _) lies inside the plot area._ |
 |  qreal | [**leftPadding**](#function-leftpadding-22) () const<br>_Returns the left padding in effect, in pixels._  |
 |  QQuickItem \* | [**overlay**](#function-overlay-22) () const<br>_Returns the item that holds overlays drawn above the series._  |
 |  qreal | [**padding**](#function-padding-22) () const<br>_Returns the default padding of the four sides in pixels._  |
-|  Q\_INVOKABLE qreal | [**pixelToDataX**](#function-pixeltodatax) (qreal pixelX) const<br>_Converts an item-local pixel X coordinate to a horizontal data-space value._  |
-|  Q\_INVOKABLE qreal | [**pixelToDataY**](#function-pixeltodatay) (qreal pixelY) const<br>_Converts an item-local pixel Y coordinate to a vertical data-space value._  |
+|  Q\_INVOKABLE qreal | [**pixelToDataX**](#function-pixeltodatax) (qreal pixelX) const<br>_Converts an item-local pixel X coordinate to a value on_ `xAxis` _._ |
+|  Q\_INVOKABLE qreal | [**pixelToDataY**](#function-pixeltodatay) (qreal pixelY) const<br>_Converts an item-local pixel Y coordinate to a value on_ `yAxis` _._ |
 |  QColor | [**plotAreaColor**](#function-plotareacolor-22) () const<br>_Returns the plot area background color._  |
 |  QRectF | [**plotRect**](#function-plotrect-22) () const<br>_Returns the current plot area rectangle in item-local coordinates._  |
 |  [**PlotRectangleZoom**](classQAccelPlot_1_1PlotRectangleZoom.md) \* | [**rectangleZoom**](#function-rectanglezoom-22) () const<br>_Returns the rectangle zoom configuration object._  |
@@ -190,7 +190,7 @@ flowchart TB
 ## Detailed Description
 
 
-[**PlotView**](classQAccelPlot_1_1PlotView.md) manages the layout of up to four axes (X, Y, X2, Y2) plus any number of additional axes, and renders `LineCurve` children via the Qt Scene Graph. Data-to-pixel and pixel-to-data conversion helpers are exposed as invokable methods so overlay items can align themselves to the plot coordinate system.
+[**PlotView**](classQAccelPlot_1_1PlotView.md) lays out up to four axes (X, Y, X2, Y2) plus any number of additional axes, and registers the series declared as its children. Use `dataToPixelX()`, `pixelToDataX()`, and their Y counterparts to align overlay items with the plot coordinate system.
 
 
 
@@ -562,13 +562,17 @@ void QAccelPlot::PlotView::leftPaddingChanged;
 
 ### signal mouseDoubleClicked {#signal-mousedoubleclicked}
 
-_Emitted when a mouse button is double-clicked over the plot. Call_ `event->accept()` _to consume the event and suppress built-in handling (rescale the attached axes that allow_`Interaction.Rescale` _)._
+_Emitted when a mouse button is double-clicked over the plot._ 
 ```C++
 void QAccelPlot::PlotView::mouseDoubleClicked;
 ```
 
 
 
+Call `event->accept()` to consume the event and suppress built-in handling (rescale the attached axes that allow `Interaction.Rescale`, or resume their `autoScroll`). 
+
+
+        
 
 <hr>
 
@@ -577,13 +581,17 @@ void QAccelPlot::PlotView::mouseDoubleClicked;
 
 ### signal mouseMoved {#signal-mousemoved}
 
-_Emitted when the mouse is moved over the plot. Call_ `event->accept()` _to consume the event and suppress built-in handling (panning or selection updates)._
+_Emitted when the mouse is moved over the plot._ 
 ```C++
 void QAccelPlot::PlotView::mouseMoved;
 ```
 
 
 
+Call `event->accept()` to consume the event and suppress built-in handling (panning or selection updates). 
+
+
+        
 
 <hr>
 
@@ -592,13 +600,17 @@ void QAccelPlot::PlotView::mouseMoved;
 
 ### signal mousePressed {#signal-mousepressed}
 
-_Emitted when a mouse button is pressed over the plot. Call_ `event->accept()` _to consume the event and suppress built-in handling (drag start)._
+_Emitted when a mouse button is pressed over the plot._ 
 ```C++
 void QAccelPlot::PlotView::mousePressed;
 ```
 
 
 
+Call `event->accept()` to consume the event and suppress built-in handling (drag start). 
+
+
+        
 
 <hr>
 
@@ -607,13 +619,17 @@ void QAccelPlot::PlotView::mousePressed;
 
 ### signal mouseReleased {#signal-mousereleased}
 
-_Emitted when a mouse button is released over the plot. Call_ `event->accept()` _to consume further built-in handling. A left-button release always ends an active drag._
+_Emitted when a mouse button is released over the plot._ 
 ```C++
 void QAccelPlot::PlotView::mouseReleased;
 ```
 
 
 
+Call `event->accept()` to consume the event and suppress built-in handling (applying a rectangle zoom). A left-button release always ends an active drag. 
+
+
+        
 
 <hr>
 
@@ -667,7 +683,7 @@ void QAccelPlot::PlotView::plotRectChanged;
 
 ### signal pointerGrabLost {#signal-pointergrablost}
 
-_Emitted when the plot loses its mouse grab during a drag._ 
+_Emitted when the plot loses its mouse grab, including when the last mouse button is released._ 
 ```C++
 void QAccelPlot::PlotView::pointerGrabLost;
 ```
@@ -851,7 +867,7 @@ qreal QAccelPlot::PlotView::bottomPadding () const
 
 ### function dataToPixelX {#function-datatopixelx}
 
-_Converts a horizontal data-space value to an item-local pixel X coordinate._ 
+_Converts a value on_ `xAxis` _to an item-local pixel X coordinate._
 ```C++
 Q_INVOKABLE qreal QAccelPlot::PlotView::dataToPixelX (
     qreal dataValue
@@ -868,7 +884,7 @@ Q_INVOKABLE qreal QAccelPlot::PlotView::dataToPixelX (
 
 ### function dataToPixelY {#function-datatopixely}
 
-_Converts a vertical data-space value to an item-local pixel Y coordinate._ 
+_Converts a value on_ `yAxis` _to an item-local pixel Y coordinate._
 ```C++
 Q_INVOKABLE qreal QAccelPlot::PlotView::dataToPixelY (
     qreal dataValue
@@ -978,7 +994,7 @@ qreal QAccelPlot::PlotView::padding () const
 
 ### function pixelToDataX {#function-pixeltodatax}
 
-_Converts an item-local pixel X coordinate to a horizontal data-space value._ 
+_Converts an item-local pixel X coordinate to a value on_ `xAxis` _._
 ```C++
 Q_INVOKABLE qreal QAccelPlot::PlotView::pixelToDataX (
     qreal pixelX
@@ -995,7 +1011,7 @@ Q_INVOKABLE qreal QAccelPlot::PlotView::pixelToDataX (
 
 ### function pixelToDataY {#function-pixeltodatay}
 
-_Converts an item-local pixel Y coordinate to a vertical data-space value._ 
+_Converts an item-local pixel Y coordinate to a value on_ `yAxis` _._
 ```C++
 Q_INVOKABLE qreal QAccelPlot::PlotView::pixelToDataY (
     qreal pixelY
@@ -1064,7 +1080,7 @@ Q_INVOKABLE void QAccelPlot::PlotView::rescaleAllAxes ()
 
 
 
-Fits every axis to its data. An axis without an aspect lock is then kept inside its `limits`. The ranges of an aspect-locked group are widened until the ratio holds and fitted inside the `limits` of its axes in the same step (see `Axis::aspectAxis`). Each viewport range is updated once. 
+Each viewport range is updated once: the ranges of an aspect-locked group are widened until the ratio holds and fitted inside the `limits` of its axes in the same step (see `Axis::aspectAxis`). 
 
 
         
@@ -1437,7 +1453,15 @@ Q_INVOKABLE bool QAccelPlot::PlotView::zoomToRect (
 
 
 
-An aspect-locked group zooms only when every axis in it has `Interaction.Zoom`. Keeps the range of the other axes and returns false when no attached axis zooms. Normalizes and clips the rectangle to plotRect; rejects selections smaller than rectangleZoom.minimumSize in an orientation that zooms, or ranges that are nonfinite, collapsed, or nonpositive on logarithmic axes. Does not require enabled. Axes with an aspect lock are widened around the center of the rectangle until the ratio holds, so the whole rectangle stays visible unless the `limits` stop the widening (see `Axis::aspectAxis`). Each viewport range then follows its axis' `limits` (see `AxisLimits`). Pauses `Axis::autoScroll` on the zoomed axes. Updates each viewport range once. 
+Normalizes the rectangle and clips it to `plotRect`. Works while `rectangleZoom.enabled` is false. Returns false and changes nothing when:
+* no attached axis zooms;
+* the rectangle is smaller than `rectangleZoom.minimumSize` in an orientation that zooms;
+* a new range is nonfinite, collapsed, or nonpositive on a logarithmic axis.
+
+
+
+
+An aspect-locked group zooms only when every axis in it has `Interaction.Zoom`. Its ranges are widened around the center of the rectangle until the ratio holds, so the whole rectangle stays visible unless the `limits` stop the widening (see `Axis::aspectAxis`). Every viewport range is kept inside its axis' `limits` and updated once. Pauses `Axis::autoScroll` on the zoomed axes. 
 
 
         

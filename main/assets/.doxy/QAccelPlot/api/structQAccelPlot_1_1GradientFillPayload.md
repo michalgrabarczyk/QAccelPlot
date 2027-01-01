@@ -45,11 +45,11 @@ _Render-thread snapshot of gradient fill (area-under-curve) parameters._ [More..
 
 | Type | Name |
 | ---: | :--- |
-|  std::optional&lt; qreal &gt; | [**baselineValue**](#variable-baselinevalue)  <br>_Fixed baseline data value;_ `std::nullopt` _= the smallest visible value of the Y axis._ |
+|  std::optional&lt; qreal &gt; | [**baselineValue**](#variable-baselinevalue)  <br>_Fixed baseline data value;_ `std::nullopt` _= the_`viewportMin` _of the Y axis._ |
 |  Qt::Orientation | [**direction**](#variable-direction)   = `{Qt::Horizontal}`<br>_Gradient direction._  |
 |  bool | [**enabled**](#variable-enabled)   = `{false}`<br>`true` _when gradient fill is active._ |
-|  std::optional&lt; qreal &gt; | [**gradientValueMax**](#variable-gradientvaluemax)  <br>_Fixed max for gradient normalisation;_ `std::nullopt` _= derived from data range._ |
-|  std::optional&lt; qreal &gt; | [**gradientValueMin**](#variable-gradientvaluemin)  <br>_Fixed min for gradient normalisation;_ `std::nullopt` _= derived from data range._ |
+|  std::optional&lt; qreal &gt; | [**gradientValueMax**](#variable-gradientvaluemax)  <br>_Fixed max for gradient normalization;_ `std::nullopt` _= derived from data range._ |
+|  std::optional&lt; qreal &gt; | [**gradientValueMin**](#variable-gradientvaluemin)  <br>_Fixed min for gradient normalization;_ `std::nullopt` _= derived from data range._ |
 |  float | [**opacity**](#variable-opacity)   = `{1.0f}`<br>_Overall opacity of the fill in [0, 1]._  |
 |  std::vector&lt; [**GradientStopData**](structQAccelPlot_1_1GradientStopData.md) &gt; | [**stops**](#variable-stops)  <br>_Color stops in position order._  |
 
@@ -116,7 +116,7 @@ Assembled on the main thread and consumed by the line renderer without touching 
 
 ### variable baselineValue {#variable-baselinevalue}
 
-_Fixed baseline data value;_ `std::nullopt` _= the smallest visible value of the Y axis._
+_Fixed baseline data value;_ `std::nullopt` _= the_`viewportMin` _of the Y axis._
 ```C++
 std::optional<qreal> QAccelPlot::GradientFillPayload::baselineValue;
 ```
@@ -161,7 +161,7 @@ bool QAccelPlot::GradientFillPayload::enabled;
 
 ### variable gradientValueMax {#variable-gradientvaluemax}
 
-_Fixed max for gradient normalisation;_ `std::nullopt` _= derived from data range._
+_Fixed max for gradient normalization;_ `std::nullopt` _= derived from data range._
 ```C++
 std::optional<qreal> QAccelPlot::GradientFillPayload::gradientValueMax;
 ```
@@ -176,7 +176,7 @@ std::optional<qreal> QAccelPlot::GradientFillPayload::gradientValueMax;
 
 ### variable gradientValueMin {#variable-gradientvaluemin}
 
-_Fixed min for gradient normalisation;_ `std::nullopt` _= derived from data range._
+_Fixed min for gradient normalization;_ `std::nullopt` _= derived from data range._
 ```C++
 std::optional<qreal> QAccelPlot::GradientFillPayload::gradientValueMin;
 ```

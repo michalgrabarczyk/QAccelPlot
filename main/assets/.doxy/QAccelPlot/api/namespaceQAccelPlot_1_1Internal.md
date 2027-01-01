@@ -2430,7 +2430,7 @@ qreal QAccelPlot::Internal::tickLabelStep (
 
 On a linear axis all labels share one step:
 * Without bound ticks, `TickSet::step`.
-* With bound ticks, the finer of `TickSet::step` and a thousandth of the visible span, rounded up to a power of ten.
+* With bound ticks, the finer of `TickSet::step` and the step of the third significant digit of the visible span, such as 0.1 for a span of 10.
 
 
 

@@ -133,7 +133,7 @@
         <name>valid</name>
         <qualifiedname>QAccelPlot::Internal::RectVertexCache::valid</qualifiedname>
         <briefdescription>
-<para>Returns whether the vertices match the last rebuild. </para>
+<para>Returns whether the vertices were rebuilt since the last <computeroutput><ref refid="classQAccelPlot_1_1Internal_1_1RectVertexCache_1aad649205080d7fba0a755e44ec5ad0be" kindref="member">invalidate()</ref></computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>

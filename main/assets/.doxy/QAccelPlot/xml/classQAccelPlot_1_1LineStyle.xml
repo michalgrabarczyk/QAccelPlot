@@ -16,7 +16,7 @@
         <qualifiedname>QAccelPlot::LineStyle::showLine</qualifiedname>
         <read>showLine</read>
         <briefdescription>
-<para>Whether the line should be rendered. Subclasses override to suppress (e.g. <ref refid="classQAccelPlot_1_1NoLine" kindref="compound">NoLine</ref>). </para>
+<para>Whether the line is drawn; <computeroutput>false</computeroutput> only for <computeroutput><ref refid="classQAccelPlot_1_1NoLine" kindref="compound">NoLine</ref></computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -38,7 +38,7 @@
           <defval>nullptr</defval>
         </param>
         <briefdescription>
-<para>Constructs an <ref refid="classQAccelPlot_1_1LineStyle" kindref="compound">LineStyle</ref> with the given <emphasis>parent</emphasis>. </para>
+<para>Constructs a <ref refid="classQAccelPlot_1_1LineStyle" kindref="compound">LineStyle</ref> with the given <emphasis>parent</emphasis>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -87,7 +87,7 @@
         <name>styleChanged</name>
         <qualifiedname>QAccelPlot::LineStyle::styleChanged</qualifiedname>
         <briefdescription>
-<para>Emitted when any style property changes, triggering a curve redraw. </para>
+<para>Emitted when any style property changes. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>

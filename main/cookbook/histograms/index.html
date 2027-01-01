@@ -1732,8 +1732,8 @@ for a <a href="../bar-charts/"><code>BarSeries</code></a>.</p>
 its bin, whatever its width. <code>orientation: Qt.Horizontal</code> on the series puts
 the bins on the Y axis.</p>
 <h2 id="density">Density<a class="headerlink" href="#density" title="Permanent link">&para;</a></h2>
-<p><code>density()</code> divides each count by the sample count and the bin width, so the
-bin areas sum to 1:</p>
+<p><code>density()</code> divides each count by the number of counted samples (<code>total</code>) and the
+bin width, so the bin areas sum to 1:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nx">setData</span><span class="p">(</span><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Histogram</span><span class="p">.</span><span class="nx">fromSamples</span><span class="p">(</span><span class="nx">samples</span><span class="p">,</span> <span class="nx">edges</span><span class="p">).</span><span class="nx">density</span><span class="p">().</span><span class="nx">bars</span><span class="p">());</span>
 </code></pre></div>
 <p>Use it when bins differ in width, or to compare data sets of different sizes.

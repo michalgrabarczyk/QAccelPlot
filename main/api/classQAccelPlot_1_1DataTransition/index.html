@@ -2114,7 +2114,7 @@
 <ul>
 <li>Supported: <code>NumberAnimation</code> and other numeric <code>PropertyAnimation</code> types, <code>PropertyAction</code>, <code>PauseAnimation</code>, <code>SequentialAnimation</code>, and <code>ParallelAnimation</code>, with finite <code>loops</code>.</li>
 <li>A missing <code>from</code> continues from the opacity reached so far, and a missing <code>to</code> is 1. Before its first animation starts, an item shows that animation's start opacity.</li>
-<li>Other animations, such as <code>SpringAnimation</code> or <code>ScriptAction</code>, and animations of other properties log a warning and only add their duration.</li>
+<li>Other animations, such as <code>SpringAnimation</code> or <code>ScriptAction</code>, log a warning and are ignored. Animations of other properties log a warning and only add their duration.</li>
 <li>When the animations last longer than an item's share of <code>duration</code>, the start times of the items move closer together, so the transition still ends after <code>duration</code>.</li>
 <li>The opacity is clamped to [0, 1], and every item is opaque again when the transition ends. </li>
 </ul>

@@ -125,7 +125,7 @@ flowchart TB
 ## Detailed Description
 
 
-Used by `PlotView`, `RectangleSeries`, `PlotView.rectangleZoom`, `SelectionTool`, and `ColorBar`; `BarSeries` uses the `BarBorder` subclass. Each owner documents its defaults and where the outline is drawn. 
+Used by `PlotView`, `RectangleSeries`, `PlotView.rectangleZoom`, `SelectionTool`, `HeatmapCellSelection`, and `ColorBar`; `BarSeries` uses the `BarBorder` subclass. Each owner documents its defaults and where the outline is drawn. 
 
 
     

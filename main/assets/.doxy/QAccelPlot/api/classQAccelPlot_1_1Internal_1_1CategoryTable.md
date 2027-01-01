@@ -322,7 +322,7 @@ static CategoryTable QAccelPlot::Internal::CategoryTable::fromCategories (
 
 
 
-Keeps the first of categories that share a value or a name, and describes each later one in `problems()`. 
+Skips a category whose value an earlier one has. A name shared by several categories refers to the first of them. `problems()` describes each later category. 
 
 
         

@@ -58,7 +58,7 @@
         <name>gradientValueMin</name>
         <qualifiedname>QAccelPlot::GradientFillPayload::gradientValueMin</qualifiedname>
         <briefdescription>
-<para>Fixed min for gradient normalisation; <computeroutput>std::nullopt</computeroutput> = derived from data range. </para>
+<para>Fixed min for gradient normalization; <computeroutput>std::nullopt</computeroutput> = derived from data range. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -73,7 +73,7 @@
         <name>gradientValueMax</name>
         <qualifiedname>QAccelPlot::GradientFillPayload::gradientValueMax</qualifiedname>
         <briefdescription>
-<para>Fixed max for gradient normalisation; <computeroutput>std::nullopt</computeroutput> = derived from data range. </para>
+<para>Fixed max for gradient normalization; <computeroutput>std::nullopt</computeroutput> = derived from data range. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -88,7 +88,7 @@
         <name>baselineValue</name>
         <qualifiedname>QAccelPlot::GradientFillPayload::baselineValue</qualifiedname>
         <briefdescription>
-<para>Fixed baseline data value; <computeroutput>std::nullopt</computeroutput> = the smallest visible value of the Y axis. </para>
+<para>Fixed baseline data value; <computeroutput>std::nullopt</computeroutput> = the <computeroutput>viewportMin</computeroutput> of the Y axis. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>

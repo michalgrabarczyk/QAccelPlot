@@ -310,7 +310,7 @@
 <para>Read-only: number of records stored, including invalid ones. </para>
         </briefdescription>
         <detaileddescription>
-<para>A record is one data point of the layout in the class description: a point of a <computeroutput><ref refid="classQAccelPlot_1_1LineCurve" kindref="compound">LineCurve</ref></computeroutput> or <computeroutput><ref refid="classQAccelPlot_1_1PointCloud" kindref="compound">PointCloud</ref></computeroutput>, a rectangle, a bar, a band sample, an error bar, or a heatmap cell. A <computeroutput><ref refid="classQAccelPlot_1_1HeatmapSeries" kindref="compound">HeatmapSeries</ref></computeroutput> counts <computeroutput>columns</computeroutput> × <computeroutput>rows</computeroutput> cells, without an incomplete last row. </para>
+<para>A record is one data point of the layout in the class description: a point of a <computeroutput><ref refid="classQAccelPlot_1_1LineCurve" kindref="compound">LineCurve</ref></computeroutput> or <computeroutput><ref refid="classQAccelPlot_1_1PointCloud" kindref="compound">PointCloud</ref></computeroutput>, a rectangle, a bar, a band sample, an error bar, a candle, or a heatmap cell. A <computeroutput><ref refid="classQAccelPlot_1_1HeatmapSeries" kindref="compound">HeatmapSeries</ref></computeroutput> counts <computeroutput>columns</computeroutput> × <computeroutput>rows</computeroutput> cells, without an incomplete last row. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
@@ -2325,7 +2325,7 @@
           <declname>x</declname>
         </param>
         <briefdescription>
-<para>Widens the X range to include <emphasis>x</emphasis> and notifies the bound axes. </para>
+<para>Widens the X range to include <emphasis>x</emphasis> and notifies the horizontal axis. </para>
         </briefdescription>
         <detaileddescription>
 <para>Lets an append-style ingestion path keep computed ranges current in O(1) instead of rescanning the whole buffer. A non-finite <emphasis>x</emphasis> leaves the range unchanged. </para>

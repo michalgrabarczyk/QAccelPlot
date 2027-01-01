@@ -1863,11 +1863,11 @@
 </tr>
 <tr>
 <td style="text-align: right;">float</td>
-<td style="text-align: left;"><a href="#variable-gradientvaluemax"><strong>gradientValueMax</strong></a>   = <code>{1.0f}</code><br><em>Render-space data value at gradient position 1.</em></td>
+<td style="text-align: left;"><a href="#variable-gradientvaluemax"><strong>gradientValueMax</strong></a>   = <code>{1.0f}</code><br><em>Render-space data value at gradient position 1, or 0 when vertical.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">float</td>
-<td style="text-align: left;"><a href="#variable-gradientvaluemin"><strong>gradientValueMin</strong></a>   = <code>{0.0f}</code><br><em>Render-space data value at gradient position 0.</em></td>
+<td style="text-align: left;"><a href="#variable-gradientvaluemin"><strong>gradientValueMin</strong></a>   = <code>{0.0f}</code><br><em>Render-space data value at gradient position 0, or 1 when vertical.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">float</td>
@@ -2089,13 +2089,13 @@
 <hr>
 
 <h3 id="variable-gradientvaluemax">variable gradientValueMax<a class="headerlink" href="#variable-gradientvaluemax" title="Permanent link">&para;</a></h3>
-<p><em>Render-space data value at gradient position 1.</em> 
+<p><em>Render-space data value at gradient position 1, or 0 when vertical.</em> 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kt">float</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointMaterial</span><span class="o">::</span><span class="n">gradientValueMax</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="variable-gradientvaluemin">variable gradientValueMin<a class="headerlink" href="#variable-gradientvaluemin" title="Permanent link">&para;</a></h3>
-<p><em>Render-space data value at gradient position 0.</em> 
+<p><em>Render-space data value at gradient position 0, or 1 when vertical.</em> 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kt">float</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PointMaterial</span><span class="o">::</span><span class="n">gradientValueMin</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>

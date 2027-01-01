@@ -102,7 +102,7 @@ flowchart TB
 
 | Type | Name |
 | ---: | :--- |
-|   | [**TickLabelFormatter**](#function-ticklabelformatter) (QObject \* parent=nullptr) <br>_Constructs an_ [_**TickLabelFormatter**_](classQAccelPlot_1_1TickLabelFormatter.md) _with the given__parent_ _._ |
+|   | [**TickLabelFormatter**](#function-ticklabelformatter) (QObject \* parent=nullptr) <br>_Constructs a_ [_**TickLabelFormatter**_](classQAccelPlot_1_1TickLabelFormatter.md) _with the given__parent_ _._ |
 |  int | [**decimals**](#function-decimals-22) () const<br>_Returns the number of decimal places of the tick labels, or_ `-1` _while automatic._ |
 |  QString | [**format**](#function-format) (qreal value, qreal tickStep) const<br>_Returns the display string for_ _value_ _at the given__tickStep_ _._ |
 |  QString | [**formatLogTick**](#function-formatlogtick) (qreal value) const<br>_Returns the display string for a major tick at_ _value_ _on a logarithmic axis._ |
@@ -155,12 +155,12 @@ flowchart TB
 ## Detailed Description
 
 
-Subclasses implement `doFormat()` to produce a display string for each tick value, and may override `doFormatTicks()` to label all visible major ticks at once and add unit text for the axis label. An optional `tickLabel` JavaScript callback can override the default formatting at the QML level.
+Subclasses implement `doFormat()` to produce a display string for each tick value, and may override `doFormatTicks()` to label all visible major ticks at once and add unit text for the axis label. A `tickLabel` JavaScript callback overrides the formatting from QML.
 
 
 
 
-**See also:** [**NumericTickLabelFormatter**](classQAccelPlot_1_1NumericTickLabelFormatter.md), [**DateTimeTickLabelFormatter**](classQAccelPlot_1_1DateTimeTickLabelFormatter.md), [**TextTickLabelFormatter**](classQAccelPlot_1_1TextTickLabelFormatter.md) 
+**See also:** [**NumericTickLabelFormatter**](classQAccelPlot_1_1NumericTickLabelFormatter.md), [**UnitTickLabelFormatter**](classQAccelPlot_1_1UnitTickLabelFormatter.md), [**DateTimeTickLabelFormatter**](classQAccelPlot_1_1DateTimeTickLabelFormatter.md), [**TextTickLabelFormatter**](classQAccelPlot_1_1TextTickLabelFormatter.md) 
 
 
 
@@ -202,7 +202,7 @@ QML_ANONYMOUSQJSValue QAccelPlot::TickLabelFormatter::tickLabel;
 
 
 
-With bound ticks, `tickStep` is finer than the round-tick step; see `TickSet::bounds`. 
+With bound ticks, `tickStep` may be finer than the round-tick step; see `TickSet::bounds`. 
 
 
         
@@ -263,7 +263,7 @@ void QAccelPlot::TickLabelFormatter::tickLabelChanged;
 
 ### function TickLabelFormatter {#function-ticklabelformatter}
 
-_Constructs an_ [_**TickLabelFormatter**_](classQAccelPlot_1_1TickLabelFormatter.md) _with the given__parent_ _._
+_Constructs a_ [_**TickLabelFormatter**_](classQAccelPlot_1_1TickLabelFormatter.md) _with the given__parent_ _._
 ```C++
 explicit QAccelPlot::TickLabelFormatter::TickLabelFormatter (
     QObject * parent=nullptr
@@ -603,7 +603,7 @@ QString QAccelPlot::TickLabelFormatter::formatTick (
 
 
 
-Labels every major tick except a power of ten on a logarithmic axis: linear round ticks and bound ticks on either scale.
+Labels every major tick except a power of ten on a logarithmic axis, which `formatLogTick()` labels.
 
 
 Calls the `tickLabel` JS callback if set; otherwise delegates to `doFormatTick()`. 

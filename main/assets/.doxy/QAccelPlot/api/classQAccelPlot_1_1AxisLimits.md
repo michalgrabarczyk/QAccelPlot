@@ -129,7 +129,7 @@ flowchart TB
 ## Detailed Description
 
 
-Each bound is optional; an unset bound doesn't limit its end. Every change of the viewport range is kept inside the limits: panning stops at a bound keeping the span, and zooming out stops when the viewport range spans the limits. A viewport range whose span fits within the limits keeps its span and is shifted inside them; one whose span exceeds the limits becomes the limits. A viewport range set from code is kept inside the limits once control returns to the event loop, so the order of the assignments doesn't matter, and again whenever a bound changes.
+Each bound is optional; an unset bound doesn't limit its end. A viewport range whose span fits within the limits keeps its span and is shifted inside them, so panning stops at a bound; one whose span exceeds the limits becomes the limits, so zooming out stops there. A viewport range set from code is kept inside the limits once control returns to the event loop, so the order of the assignments doesn't matter, and again whenever a bound changes.
 
 
 Bounds limit values whatever the axis direction: a reversed viewport range keeps its direction. Equal bounds pin the viewport range to the range `Axis::rescaleToData()` shows for that value. A `lowerBound` above `upperBound` makes both ineffective, with a warning. While the axis uses a log scale, a bound at or below zero is ignored. To follow the data, bind a bound to a series' grid edges or to the axis' `dataMin` and `dataMax`; the latter scans the series' records on each data update unless their data ranges are passed with the data. With an aspect lock (`Axis::aspectAxis`), the limits win and the lock keeps its ratio: zooming out stops when the first axis in the locked group spans its limits.

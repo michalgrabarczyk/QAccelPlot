@@ -2034,7 +2034,7 @@
 <tbody>
 <tr>
 <td style="text-align: right;">property qreal</td>
-<td style="text-align: left;"><a href="./#property-baselinevalue-12"><strong>baselineValue</strong></a>  <br><em>Y data value the filled area starts from. Unset by default: the smallest visible value of each series' Y axis, so the fill follows panning and zooming.</em></td>
+<td style="text-align: left;"><a href="./#property-baselinevalue-12"><strong>baselineValue</strong></a>  <br><em>Y data value the filled area starts from. Unset by default: the</em> <code>viewportMin</code> <em>of each series' Y axis, so the fill follows panning and zooming.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">property <a href="../classQAccelPlot_1_1Colormap/"><strong>Colormap</strong></a> *</td>
@@ -2054,11 +2054,11 @@
 </tr>
 <tr>
 <td style="text-align: right;">property qreal</td>
-<td style="text-align: left;"><a href="./#property-valuemax-12"><strong>valueMax</strong></a>  <br><em>Data value at gradient position 1. Unset by default: the largest value of each series along</em> <code>direction</code> <em>, or of its axis data range when the series has no valid data point.</em></td>
+<td style="text-align: left;"><a href="./#property-valuemax-12"><strong>valueMax</strong></a>  <br><em>Data value at gradient position 1, or at position 0 when</em> <code>direction</code> <em>is</em><code>Qt.Vertical</code> <em>. Unset by default: the largest value of each series along</em><code>direction</code> <em>, or of its axis data range when the series has no valid data point.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">property qreal</td>
-<td style="text-align: left;"><a href="./#property-valuemin-12"><strong>valueMin</strong></a>  <br><em>Data value at gradient position 0. Unset by default: the smallest value of each series along</em> <code>direction</code> <em>, or of its axis data range when the series has no valid data point.</em></td>
+<td style="text-align: left;"><a href="./#property-valuemin-12"><strong>valueMin</strong></a>  <br><em>Data value at gradient position 0, or at position 1 when</em> <code>direction</code> <em>is</em><code>Qt.Vertical</code> <em>. Unset by default: the smallest value of each series along</em><code>direction</code> <em>, or of its axis data range when the series has no valid data point.</em></td>
 </tr>
 </tbody>
 </table>
@@ -2074,7 +2074,7 @@
 <tbody>
 <tr>
 <td style="text-align: right;">property QML_ANONYMOUSbool</td>
-<td style="text-align: left;"><a href="../classQAccelPlot_1_1SeriesEffect/#property-enabled-12"><strong>enabled</strong></a>  <br><em>Whether this effect is active. Disabled effects are ignored during rendering.</em></td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1SeriesEffect/#property-enabled-12"><strong>enabled</strong></a>  <br><em>Whether the series draws this effect. Default:</em> <code>true</code> <em>.</em></td>
 </tr>
 </tbody>
 </table>
@@ -2152,7 +2152,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">qreal</td>
-<td style="text-align: left;"><a href="#function-baselinevalue-22"><strong>baselineValue</strong></a> () const<br><em>Returns the baseline data value, or NaN when the fill starts at the smallest visible Y value.</em></td>
+<td style="text-align: left;"><a href="#function-baselinevalue-22"><strong>baselineValue</strong></a> () const<br><em>Returns the baseline data value, or NaN when the fill starts at the Y axis'</em> <code>viewportMin</code> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;"><a href="../classQAccelPlot_1_1Colormap/"><strong>Colormap</strong></a> *</td>
@@ -2180,15 +2180,15 @@
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-resetbaselinevalue"><strong>resetBaselineValue</strong></a> () <br><em>Unsets the baseline, so the fill starts at the smallest visible Y value again.</em></td>
+<td style="text-align: left;"><a href="#function-resetbaselinevalue"><strong>resetBaselineValue</strong></a> () <br><em>Unsets the baseline, so the fill starts at the Y axis'</em> <code>viewportMin</code> <em>again.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-resetvaluemax"><strong>resetValueMax</strong></a> () <br><em>Unsets the value at gradient position 1, so each series' data range applies again.</em></td>
+<td style="text-align: left;"><a href="#function-resetvaluemax"><strong>resetValueMax</strong></a> () <br><em>Unsets the maximum of the gradient's value range, so each series' data range applies again.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-resetvaluemin"><strong>resetValueMin</strong></a> () <br><em>Unsets the value at gradient position 0, so each series' data range applies again.</em></td>
+<td style="text-align: left;"><a href="#function-resetvaluemin"><strong>resetValueMin</strong></a> () <br><em>Unsets the minimum of the gradient's value range, so each series' data range applies again.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
@@ -2212,19 +2212,19 @@
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-setvaluemax"><strong>setValueMax</strong></a> (qreal value) <br><em>Sets the data value at gradient position 1 to</em> <em>value</em> <em>. NaN unsets it.</em></td>
+<td style="text-align: left;"><a href="#function-setvaluemax"><strong>setValueMax</strong></a> (qreal value) <br><em>Sets the maximum of the gradient's value range to</em> <em>value</em> <em>. NaN unsets it.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-setvaluemin"><strong>setValueMin</strong></a> (qreal value) <br><em>Sets the data value at gradient position 0 to</em> <em>value</em> <em>. NaN unsets it.</em></td>
+<td style="text-align: left;"><a href="#function-setvaluemin"><strong>setValueMin</strong></a> (qreal value) <br><em>Sets the minimum of the gradient's value range to</em> <em>value</em> <em>. NaN unsets it.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">qreal</td>
-<td style="text-align: left;"><a href="#function-valuemax-22"><strong>valueMax</strong></a> () const<br><em>Returns the data value at gradient position 1, or NaN when each series' data range applies.</em></td>
+<td style="text-align: left;"><a href="#function-valuemax-22"><strong>valueMax</strong></a> () const<br><em>Returns the maximum of the gradient's value range, or NaN when each series' data range applies.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">qreal</td>
-<td style="text-align: left;"><a href="#function-valuemin-22"><strong>valueMin</strong></a> () const<br><em>Returns the data value at gradient position 0, or NaN when each series' data range applies.</em></td>
+<td style="text-align: left;"><a href="#function-valuemin-22"><strong>valueMin</strong></a> () const<br><em>Returns the minimum of the gradient's value range, or NaN when each series' data range applies.</em></td>
 </tr>
 </tbody>
 </table>
@@ -2261,7 +2261,7 @@
 <p><strong>See also:</strong> <a href="../classQAccelPlot_1_1GradientStroke/"><strong>GradientStroke</strong></a>, <a href="../classQAccelPlot_1_1Colormap/"><strong>Colormap</strong></a>, <a href="../classQAccelPlot_1_1SeriesEffect/"><strong>SeriesEffect</strong></a>, <a href="../classQAccelPlot_1_1LineCurve/"><strong>LineCurve</strong></a> </p>
 <h2 id="public-properties-documentation">Public Properties Documentation<a class="headerlink" href="#public-properties-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="property-baselinevalue-12">property baselineValue<a class="headerlink" href="#property-baselinevalue-12" title="Permanent link">&para;</a></h3>
-<p><em>Y data value the filled area starts from. Unset by default: the smallest visible value of each series' Y axis, so the fill follows panning and zooming.</em> 
+<p><em>Y data value the filled area starts from. Unset by default: the</em> <code>viewportMin</code> <em>of each series' Y axis, so the fill follows panning and zooming.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">GradientFill</span><span class="o">::</span><span class="n">baselineValue</span><span class="p">;</span>
 </code></pre></div></p>
 <p>Reads NaN while unset; assign <code>undefined</code> to unset it. </p>
@@ -2294,14 +2294,14 @@
 <hr>
 
 <h3 id="property-valuemax-12">property valueMax<a class="headerlink" href="#property-valuemax-12" title="Permanent link">&para;</a></h3>
-<p><em>Data value at gradient position 1. Unset by default: the largest value of each series along</em> <code>direction</code> <em>, or of its axis data range when the series has no valid data point.</em>
+<p><em>Data value at gradient position 1, or at position 0 when</em> <code>direction</code> <em>is</em><code>Qt.Vertical</code> <em>. Unset by default: the largest value of each series along</em><code>direction</code> <em>, or of its axis data range when the series has no valid data point.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">GradientFill</span><span class="o">::</span><span class="n">valueMax</span><span class="p">;</span>
 </code></pre></div></p>
 <p>Reads NaN while unset; assign <code>undefined</code> to unset it. </p>
 <hr>
 
 <h3 id="property-valuemin-12">property valueMin<a class="headerlink" href="#property-valuemin-12" title="Permanent link">&para;</a></h3>
-<p><em>Data value at gradient position 0. Unset by default: the smallest value of each series along</em> <code>direction</code> <em>, or of its axis data range when the series has no valid data point.</em>
+<p><em>Data value at gradient position 0, or at position 1 when</em> <code>direction</code> <em>is</em><code>Qt.Vertical</code> <em>. Unset by default: the smallest value of each series along</em><code>direction</code> <em>, or of its axis data range when the series has no valid data point.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">GradientFill</span><span class="o">::</span><span class="n">valueMin</span><span class="p">;</span>
 </code></pre></div></p>
 <p>Reads NaN while unset; assign <code>undefined</code> to unset it. </p>
@@ -2358,7 +2358,7 @@
 <hr>
 
 <h3 id="function-baselinevalue-22">function baselineValue<a class="headerlink" href="#function-baselinevalue-22" title="Permanent link">&para;</a></h3>
-<p><em>Returns the baseline data value, or NaN when the fill starts at the smallest visible Y value.</em> 
+<p><em>Returns the baseline data value, or NaN when the fill starts at the Y axis'</em> <code>viewportMin</code> <em>.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">GradientFill</span><span class="o">::</span><span class="n">baselineValue</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
@@ -2402,19 +2402,19 @@
 <hr>
 
 <h3 id="function-resetbaselinevalue">function resetBaselineValue<a class="headerlink" href="#function-resetbaselinevalue" title="Permanent link">&para;</a></h3>
-<p><em>Unsets the baseline, so the fill starts at the smallest visible Y value again.</em> 
+<p><em>Unsets the baseline, so the fill starts at the Y axis'</em> <code>viewportMin</code> <em>again.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">GradientFill</span><span class="o">::</span><span class="n">resetBaselineValue</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-resetvaluemax">function resetValueMax<a class="headerlink" href="#function-resetvaluemax" title="Permanent link">&para;</a></h3>
-<p><em>Unsets the value at gradient position 1, so each series' data range applies again.</em> 
+<p><em>Unsets the maximum of the gradient's value range, so each series' data range applies again.</em> 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">GradientFill</span><span class="o">::</span><span class="n">resetValueMax</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-resetvaluemin">function resetValueMin<a class="headerlink" href="#function-resetvaluemin" title="Permanent link">&para;</a></h3>
-<p><em>Unsets the value at gradient position 0, so each series' data range applies again.</em> 
+<p><em>Unsets the minimum of the gradient's value range, so each series' data range applies again.</em> 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">GradientFill</span><span class="o">::</span><span class="n">resetValueMin</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
 </code></pre></div></p>
 <hr>
@@ -2460,7 +2460,7 @@
 <hr>
 
 <h3 id="function-setvaluemax">function setValueMax<a class="headerlink" href="#function-setvaluemax" title="Permanent link">&para;</a></h3>
-<p><em>Sets the data value at gradient position 1 to</em> <em>value</em> <em>. NaN unsets it.</em>
+<p><em>Sets the maximum of the gradient's value range to</em> <em>value</em> <em>. NaN unsets it.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">GradientFill</span><span class="o">::</span><span class="n">setValueMax</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">value</span>
 <a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a><span class="p">)</span><span class="w"> </span>
@@ -2468,7 +2468,7 @@
 <hr>
 
 <h3 id="function-setvaluemin">function setValueMin<a class="headerlink" href="#function-setvaluemin" title="Permanent link">&para;</a></h3>
-<p><em>Sets the data value at gradient position 0 to</em> <em>value</em> <em>. NaN unsets it.</em>
+<p><em>Sets the minimum of the gradient's value range to</em> <em>value</em> <em>. NaN unsets it.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">GradientFill</span><span class="o">::</span><span class="n">setValueMin</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">value</span>
 <a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a><span class="p">)</span><span class="w"> </span>
@@ -2476,13 +2476,13 @@
 <hr>
 
 <h3 id="function-valuemax-22">function valueMax<a class="headerlink" href="#function-valuemax-22" title="Permanent link">&para;</a></h3>
-<p><em>Returns the data value at gradient position 1, or NaN when each series' data range applies.</em> 
+<p><em>Returns the maximum of the gradient's value range, or NaN when each series' data range applies.</em> 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">GradientFill</span><span class="o">::</span><span class="n">valueMax</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="function-valuemin-22">function valueMin<a class="headerlink" href="#function-valuemin-22" title="Permanent link">&para;</a></h3>
-<p><em>Returns the data value at gradient position 0, or NaN when each series' data range applies.</em> 
+<p><em>Returns the minimum of the gradient's value range, or NaN when each series' data range applies.</em> 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">GradientFill</span><span class="o">::</span><span class="n">valueMin</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
 <hr>

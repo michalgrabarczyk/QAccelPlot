@@ -189,7 +189,7 @@
           <defval>{}</defval>
         </param>
         <briefdescription>
-<para>Returns the number of rows; <emphasis>parent</emphasis> must be invalid. </para>
+<para>Returns the number of rows, or 0 when <emphasis>parent</emphasis> is valid. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -340,7 +340,7 @@
     </briefdescription>
     <detaileddescription>
 <para>Has one row per <computeroutput><ref refid="classQAccelPlot_1_1PlotSeries_1a65b522c090eb4baa8377ea2fea24e2ab" kindref="member">PlotSeries::legendEntries()</ref></computeroutput> entry of each visible series in <computeroutput>series:</computeroutput> one row for most series, and one per category for a series colored by category. Series without an entry, such as <computeroutput><ref refid="classQAccelPlot_1_1HeatmapSeries" kindref="compound">HeatmapSeries</ref></computeroutput>, and hidden series have no row. Rows follow changes of the series&apos; entries, names, and visibility.</para>
-<para>Roles: <computeroutput>series</computeroutput>, <computeroutput>name</computeroutput> (the entry&apos;s <computeroutput>name</computeroutput>, else the series&apos; <computeroutput>name</computeroutput>, its <computeroutput>objectName</computeroutput>, or &quot;Series N&quot;), and <computeroutput>entry</computeroutput> (a <computeroutput><ref refid="structQAccelPlot_1_1LegendEntry" kindref="compound">LegendEntry</ref></computeroutput>). <computeroutput>Plot</computeroutput> provides one over all its series as <computeroutput>legendModel:</computeroutput> </para>
+<para>Roles: <computeroutput>series</computeroutput>, <computeroutput>name</computeroutput> (the entry&apos;s <computeroutput>name</computeroutput>, else the series&apos; <computeroutput>name</computeroutput>, its <computeroutput>objectName</computeroutput>, or &quot;Series N&quot;), and <computeroutput>entry</computeroutput> (a <computeroutput><ref refid="structQAccelPlot_1_1LegendEntry" kindref="compound">LegendEntry</ref></computeroutput>). <computeroutput>Plot</computeroutput> provides one over all its series as <computeroutput>legendModel</computeroutput>. To list only some of them, give the legend its own model:</para>
 <para><programlisting><codeline><highlight class="normal">QAccelPlot.Plot<sp/>{</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/>id:<sp/>plot</highlight></codeline>
 <codeline><highlight class="normal"><sp/><sp/><sp/><sp/>legend:<sp/>QAccelPlot.Legend<sp/>{<sp/>model:<sp/>QAccelPlot.LegendModel<sp/>{<sp/><ref refid="classQAccelPlot_1_1LegendModel_1aa4ec20f016cd7fc60ea0dd771cab5f29" kindref="member">series</ref>:<sp/>[signal,<sp/>fit]<sp/>}<sp/>}</highlight></codeline>

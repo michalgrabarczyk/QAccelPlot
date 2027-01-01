@@ -1516,7 +1516,7 @@
 </ul>
 </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1AxisTickValues/"><strong>AxisTickValues</strong></a> <em>The visible tick and subtick values for one axis viewport, without labels.</em>     </li>
-<li><strong>class</strong> <a href="../classQAccelPlot_1_1AxisTicker/"><strong>AxisTicker</strong></a> <em>Controls the visual appearance of ticks, sub-ticks, and tick labels on an</em> <code>Axis</code> <em>.</em>    </li>
+<li><strong>class</strong> <a href="../classQAccelPlot_1_1AxisTicker/"><strong>AxisTicker</strong></a> <em>Position and appearance of ticks, sub-ticks, and tick labels, grouped as the</em> <code>ticker</code> <em>property of an</em><code>Axis</code> <em>or a</em><code>ColorBar</code> <em>.</em>    </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1AxisTicks/"><strong>AxisTicks</strong></a> <em>The visible tick and subtick values, with formatted labels, for one axis viewport.</em>     </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1BandEdgeMaterial/"><strong>BandEdgeMaterial</strong></a> <em>Line material for the lower or upper edge line of a band, reading</em> <code>(x, low, high)</code> <em>data points.</em>    </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1BandEdgeRenderParams/"><strong>BandEdgeRenderParams</strong></a> <em>Inputs for</em> <a href="../classQAccelPlot_1_1BandEdgeRenderer/#function-paint"><em><strong>BandEdgeRenderer::paint()</strong></em></a> <em>, assembled while the GUI thread is blocked.</em>    </li>
@@ -1546,7 +1546,7 @@
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1CurveChunk/"><strong>CurveChunk</strong></a> <em>Axis-aligned bounding box (AABB) for a contiguous block of curve points, used for hit-test culling.</em>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1CurveDataView/"><strong>CurveDataView</strong></a> <em>Read-only view over either interleaved float or double curve coordinates.</em>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1CurveHitTestParams/"><strong>CurveHitTestParams</strong></a> <em>All inputs required for a</em> <code>contains()</code> <em>hit-test, bundled to reduce parameter count.</em>    </li>
-<li><strong>class</strong> <a href="../classQAccelPlot_1_1DashLine/"><strong>DashLine</strong></a> <em>A line style that renders the curve as a customizable dashed line.</em>     </li>
+<li><strong>class</strong> <a href="../classQAccelPlot_1_1DashLine/"><strong>DashLine</strong></a> <em>A line style that draws a dashed line.</em>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1DashParameters/"><strong>DashParameters</strong></a> <em>Plain-data snapshot of dash rendering parameters.</em>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1DashedLineVertex/"><strong>DashedLineVertex</strong></a> <em>Vertex of a dashed line ribbon: a</em> <code>LineVertex</code> <em>and the screen-space arc length the dash pattern follows.</em>    </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1DataAnchor/"><strong>DataAnchor</strong></a> <em>A QQuickItem that tracks a data-coordinate rectangle in pixel space.</em>     </li>
@@ -1579,7 +1579,7 @@
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1GradientStopData/"><strong>GradientStopData</strong></a> <em>A single color stop within a gradient definition.</em>     </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1GradientStroke/"><strong>GradientStroke</strong></a> <em>A</em> <a href="../classQAccelPlot_1_1LineCurve/"><em><strong>LineCurve</strong></em></a> <em>effect that replaces the solid line color with a color gradient.</em>    </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1GradientTexture/"><strong>GradientTexture</strong></a> <em>Cached one-dimensional texture used by gradient materials.</em>     </li>
-<li><strong>class</strong> <a href="../classQAccelPlot_1_1Grid/"><strong>Grid</strong></a> <em>Configuration object that controls the appearance of the plot grid.</em>     </li>
+<li><strong>class</strong> <a href="../classQAccelPlot_1_1Grid/"><strong>Grid</strong></a> <em>Appearance of the plot grid, grouped as the</em> <code>PlotView</code> __<code>grid</code> <em>property.</em>    </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1GridNode/"><strong>GridNode</strong></a> <em>Internal QSGNode responsible for rendering the plot grid into the scene graph.</em>     </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1GrowTransition/"><strong>GrowTransition</strong></a> <em>A transition that grows item values from a baseline.</em>     </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1HeatmapCellSelection/"><strong>HeatmapCellSelection</strong></a> <em>A selection of cells of one</em> <code>HeatmapSeries</code> <em>, which the series draws.</em>    </li>
@@ -1710,7 +1710,7 @@
 <li><strong>namespace</strong> <a href="../namespaceQAccelPlot_1_1MarkerShapeNS/"><strong>MarkerShapeNS</strong></a> <em>Namespace exposing the</em> <code>MarkerShape</code> <em>enum to QML.</em>    </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1MorphTransition/"><strong>MorphTransition</strong></a> <em>An update transition that interpolates each kept item from its old values to its new ones.</em>     </li>
 <li><strong>namespace</strong> <a href="../namespaceQAccelPlot_1_1NanGapModeNS/"><strong>NanGapModeNS</strong></a> <em>Namespace exposing the</em> <code>NanGapMode</code> <em>enum to QML.</em>    </li>
-<li><strong>class</strong> <a href="../classQAccelPlot_1_1NoLine/"><strong>NoLine</strong></a> <em>A line style that suppresses line rendering entirely, leaving only markers visible.</em>     </li>
+<li><strong>class</strong> <a href="../classQAccelPlot_1_1NoLine/"><strong>NoLine</strong></a> <em>A line style that draws no line, leaving only the markers.</em>     </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1NumericTickLabelFormatter/"><strong>NumericTickLabelFormatter</strong></a> <em>The default tick label formatter — produces numeric labels with automatic decimal precision.</em>     </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1PlotDragRect/"><strong>PlotDragRect</strong></a> <em>Rectangle dragged out inside the plot area, shared by rectangle zoom and data selection.</em>     </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1PlotExporter/"><strong>PlotExporter</strong></a> <em>Exports a plot as a raster image: to a file, to the clipboard, or as a</em> <code>QImage</code> <em>.</em>    </li>
@@ -1725,7 +1725,7 @@
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1PlotSeries_1_1DataUpdate/"><strong>DataUpdate</strong></a> <em>A change of the data points, as passed to</em> <code>updateDataRangeInputs()</code> <em>and</em><code>onDataPointsChanged()</code> <em>.</em>    </li>
 </ul>
 </li>
-<li><strong>class</strong> <a href="../classQAccelPlot_1_1PlotView/"><strong>PlotView</strong></a> <em>The main plot canvas QML item — hosts axes, curves, and a grid.</em>     </li>
+<li><strong>class</strong> <a href="../classQAccelPlot_1_1PlotView/"><strong>PlotView</strong></a> <em>The main plot canvas QML item — hosts axes, series, and a grid.</em>     </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1PointCloud/"><strong>PointCloud</strong></a> <em>A hardware-accelerated QML item that renders large sets of unconnected 2D points as markers.</em>     </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1PointCloudMaterial/"><strong>PointCloudMaterial</strong></a> <em>QSGMaterial for</em> <code>PointCloud</code> <em>rendering.</em>    </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1PointCurveRenderParams/"><strong>PointCurveRenderParams</strong></a> <em>Input parameters for</em> <a href="../classQAccelPlot_1_1LineCurvePointRenderer/#function-paint"><em><strong>LineCurvePointRenderer::paint()</strong></em></a> <em>, assembled on the main thread.</em>    </li>
@@ -1737,13 +1737,13 @@
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1PointVertex/"><strong>PointVertex</strong></a> <em>Placeholder vertex of a marker quad, shared with the main thread for vertex caches.</em>     </li>
 <li><strong>struct</strong> <a href="../structQAccelPlot_1_1Range/"><strong>Range</strong></a> <em>Interval of values along one dimension, from</em> <code>min</code> <em>to</em><code>max</code> <em>.</em>    </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1RangeAccumulator/"><strong>RangeAccumulator</strong></a> <em>Collects values into the</em> <code>Range</code> <em>that covers them.</em>    </li>
-<li><strong>class</strong> <a href="../classQAccelPlot_1_1RectMaterial/"><strong>RectMaterial</strong></a> <em>QSGMaterial for rectangle series rendering, extending</em> <a href="../classQAccelPlot_1_1DataTextureMaterial/"><em><strong>DataTextureMaterial</strong></em></a> <em>with a rect-count uniform.</em>    </li>
+<li><strong>class</strong> <a href="../classQAccelPlot_1_1RectMaterial/"><strong>RectMaterial</strong></a> <em>QSGMaterial for rectangle series rendering.</em>     </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1RectangleSeries/"><strong>RectangleSeries</strong></a> <em>A hardware-accelerated QML item that renders a large list of axis-aligned rectangles.</em>     </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1SelectionTool/"><strong>SelectionTool</strong></a> <em>Selects a data-space region by dragging, without changing the plot viewport.</em>     </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1SeriesEffect/"><strong>SeriesEffect</strong></a> <em>Abstract base class for visual effects applied to a series.</em>     </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1SeriesInspection/"><strong>SeriesInspection</strong></a> <em>Data queries for one series: nearest data points, brackets, region statistics, and index pages.</em>     </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1SeriesMarker/"><strong>SeriesMarker</strong></a> <em>Controls the markers a series draws at its data points.</em>     </li>
-<li><strong>class</strong> <a href="../classQAccelPlot_1_1SolidLine/"><strong>SolidLine</strong></a> <em>The default line style — renders a continuous solid line with no gaps.</em>     </li>
+<li><strong>class</strong> <a href="../classQAccelPlot_1_1SolidLine/"><strong>SolidLine</strong></a> <em>The default line style: a continuous line.</em>     </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1SpatialGrid/"><strong>SpatialGrid</strong></a> <em>Uniform-grid spatial index with bounded per-rectangle storage.</em>     </li>
 <li><strong>namespace</strong> <a href="../namespaceQAccelPlot_1_1StepModeNS/"><strong>StepModeNS</strong></a> <em>Namespace exposing the</em> <code>StepMode</code> <em>enum to QML.</em>    </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1TextLabel/"><strong>TextLabel</strong></a> <em>Text, font, color, and padding of an axis label, grouped as the</em> <code>label</code> <em>property of</em><a href="../classQAccelPlot_1_1ColorBar/"><em><strong>ColorBar</strong></em></a> <em>and</em><a href="../classQAccelPlot_1_1Axis/"><em><strong>Axis</strong></em></a> <em>.</em>    </li>

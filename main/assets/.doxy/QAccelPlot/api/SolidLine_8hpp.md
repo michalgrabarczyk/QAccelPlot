@@ -44,7 +44,7 @@
 
 | Type | Name |
 | ---: | :--- |
-| class | [**SolidLine**](classQAccelPlot_1_1SolidLine.md) <br>_The default line style — renders a continuous solid line with no gaps._  |
+| class | [**SolidLine**](classQAccelPlot_1_1SolidLine.md) <br>_The default line style: a continuous line._  |
 
 
 

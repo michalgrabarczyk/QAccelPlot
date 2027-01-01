@@ -15,7 +15,7 @@
 
 
 
-_A line style that renders the curve as a customizable dashed line._ [More...](#detailed-description)
+_A line style that draws a dashed line._ [More...](#detailed-description)
 
 * `#include <DashLine.hpp>`
 
@@ -80,7 +80,7 @@ flowchart TB
 
 | Type | Name |
 | ---: | :--- |
-| property QList&lt; qreal &gt; | [**pattern**](classQAccelPlot_1_1DashLine.md#property-pattern-12)  <br>_Alternating dash/gap lengths in pixels, e.g._ `` _[10, 5] for a 10px dash with 5px gap._ |
+| property QList&lt; qreal &gt; | [**pattern**](classQAccelPlot_1_1DashLine.md#property-pattern-12)  <br>_Alternating dash/gap lengths in pixels, e.g._ `` _[10, 5] for a 10px dash with 5px gap. Default: empty, a solid line._ |
 
 
 ## Public Properties inherited from QAccelPlot::LineStyle
@@ -89,7 +89,7 @@ See [QAccelPlot::LineStyle](classQAccelPlot_1_1LineStyle.md)
 
 | Type | Name |
 | ---: | :--- |
-| property QML\_ANONYMOUSbool | [**showLine**](classQAccelPlot_1_1LineStyle.md#property-showline-12)  <br>_Whether the line should be rendered. Subclasses override to suppress (e.g._ [_**NoLine**_](classQAccelPlot_1_1NoLine.md) _)._ |
+| property QML\_ANONYMOUSbool | [**showLine**](classQAccelPlot_1_1LineStyle.md#property-showline-12)  <br>_Whether the line is drawn;_ `false` _only for_`NoLine` _._ |
 
 
 
@@ -109,7 +109,7 @@ See [QAccelPlot::LineStyle](classQAccelPlot_1_1LineStyle.md)
 
 | Type | Name |
 | ---: | :--- |
-| signal void | [**styleChanged**](classQAccelPlot_1_1LineStyle.md#signal-stylechanged)  <br>_Emitted when any style property changes, triggering a curve redraw._  |
+| signal void | [**styleChanged**](classQAccelPlot_1_1LineStyle.md#signal-stylechanged)  <br>_Emitted when any style property changes._  |
 
 
 
@@ -132,7 +132,7 @@ See [QAccelPlot::LineStyle](classQAccelPlot_1_1LineStyle.md)
 
 | Type | Name |
 | ---: | :--- |
-|   | [**LineStyle**](classQAccelPlot_1_1LineStyle.md#function-linestyle) (QObject \* parent=nullptr) <br>_Constructs an_ [_**LineStyle**_](classQAccelPlot_1_1LineStyle.md) _with the given__parent_ _._ |
+|   | [**LineStyle**](classQAccelPlot_1_1LineStyle.md#function-linestyle) (QObject \* parent=nullptr) <br>_Constructs a_ [_**LineStyle**_](classQAccelPlot_1_1LineStyle.md) _with the given__parent_ _._ |
 | virtual [**DashParameters**](structQAccelPlot_1_1DashParameters.md) | [**dashParameters**](classQAccelPlot_1_1LineStyle.md#function-dashparameters) () const<br>_Returns the dash parameters for this style. Default: disabled dash._  |
 | virtual bool | [**showLine**](classQAccelPlot_1_1LineStyle.md#function-showline-22) () const<br>_Returns_ `true` _if the line should be rendered. Default:_`true` _._ |
 
@@ -210,13 +210,17 @@ The `pattern` property accepts a list of alternating dash and gap lengths in pix
 
 ### property pattern {#property-pattern-12}
 
-_Alternating dash/gap lengths in pixels, e.g._ `` _[10, 5] for a 10px dash with 5px gap._
+_Alternating dash/gap lengths in pixels, e.g._ `` _[10, 5] for a 10px dash with 5px gap. Default: empty, a solid line._
 ```C++
 QList<qreal> QAccelPlot::DashLine::pattern;
 ```
 
 
 
+Only the first eight lengths are rendered. A pattern with a negative length is ignored with a warning. 
+
+
+        
 
 <hr>
 ## Public Signals Documentation

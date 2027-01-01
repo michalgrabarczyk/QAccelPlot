@@ -1666,7 +1666,6 @@ upper bound. Each bound is optional:</p>
 <li>A viewport range set from code is kept inside the limits once control
   returns to the event loop, so the order of the assignments doesn't matter.
   It is kept inside again whenever a bound changes.</li>
-<li>Each axis has its own limits; <code>y2Axis</code> is limited independently of <code>yAxis</code>.</li>
 </ul>
 <table>
 <thead>
@@ -1725,8 +1724,6 @@ image:</p>
 <a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>    <span class="p">}</span>
 <a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="p">}</span>
 </code></pre></div>
-<p>The same binding works for any series edge, such as the first and last time
-of a curve.</p>
 <h2 id="follow-the-data">Follow the data<a class="headerlink" href="#follow-the-data" title="Permanent link">&para;</a></h2>
 <p>Bind the limits to the axis' <a href="../../api/classQAccelPlot_1_1Axis/#property-datamin-12"><code>dataMin</code></a> and <a href="../../api/classQAccelPlot_1_1Axis/#property-datamax-12"><code>dataMax</code></a>
 to follow the data of every series on the axis:</p>
@@ -1737,9 +1734,9 @@ to follow the data of every series on the axis:</p>
 <a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="p">}</span>
 </code></pre></div>
 <ul>
-<li>The binding reads the data range after every data update, so each update
-  <a href="../../performance/#data-ranges-are-computed-on-demand">scans the data</a>
-  unless it passes its data ranges with the data.</li>
+<li>The binding reads the data range after every data update, so replacing the
+  data <a href="../../performance/#data-ranges-are-computed-on-demand">scans it</a> unless
+  its data ranges are passed with it.</li>
 <li>Flat data gives equal bounds, which pin the view to the range a rescale
   shows.</li>
 <li>Mix a fixed bound with one that follows the data, such as
@@ -1755,9 +1752,9 @@ viewport range may zoom in to:</p>
 </code></pre></div>
 <ul>
 <li>A viewport range narrower than <code>minSpan</code> is widened to it: around the data
-  point under the cursor on a wheel zoom, around the rectangle's center on a
-  rectangle zoom, and around the center of the requested range otherwise. The
-  wheel step that crosses <code>minSpan</code> lands on it.</li>
+  point under the cursor on a wheel zoom, from the newest value on an axis that
+  is <a href="../realtime/#scroll-and-pause">scrolling</a>, and around the center of the
+  requested range otherwise. The wheel step that crosses <code>minSpan</code> lands on it.</li>
 <li>It applies to the same changes as the bounds, once control returns to the
   event loop and again whenever <code>minSpan</code> changes.</li>
 <li>The widened range is then shifted inside the bounds. When <code>minSpan</code> exceeds
@@ -1781,9 +1778,10 @@ viewport range may zoom in to:</p>
 <p>With an <a href="../aspect-ratio/">aspect ratio lock</a>, the limits win, and the lock
 keeps its ratio:</p>
 <ul>
-<li>The locked group fits inside every axis' limits. A resize, a rescale, or a
-  rectangle zoom gives the largest viewport ranges with the ratio that fit
-  inside the limits, centered on what was requested.</li>
+<li>The locked group fits inside every axis' limits. When a resize, a rescale, or
+  a rectangle zoom needs wider viewport ranges, the plot shows the largest ones
+  with the ratio that fit, centered on what was requested and then shifted
+  inside the limits.</li>
 <li>Zooming out stops when the first axis in the group spans its limits. When
   the plot area and the limits have different shapes, the other axis shows
   only part of its limits; pan to see the rest.</li>

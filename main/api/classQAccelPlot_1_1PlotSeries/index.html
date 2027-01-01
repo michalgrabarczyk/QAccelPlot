@@ -3455,7 +3455,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-extendxdatarange"><strong>extendXDataRange</strong></a> (qreal x) <br><em>Widens the X range to include</em> <em>x</em> <em>and notifies the bound axes.</em></td>
+<td style="text-align: left;"><a href="#function-extendxdatarange"><strong>extendXDataRange</strong></a> (qreal x) <br><em>Widens the X range to include</em> <em>x</em> <em>and notifies the horizontal axis.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
@@ -3714,7 +3714,7 @@
 <p><em>Read-only: number of records stored, including invalid ones.</em> 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PlotSeries</span><span class="o">::</span><span class="n">count</span><span class="p">;</span>
 </code></pre></div></p>
-<p>A record is one data point of the layout in the class description: a point of a <code>LineCurve</code> or <code>PointCloud</code>, a rectangle, a bar, a band sample, an error bar, or a heatmap cell. A <code>HeatmapSeries</code> counts <code>columns</code> × <code>rows</code> cells, without an incomplete last row. </p>
+<p>A record is one data point of the layout in the class description: a point of a <code>LineCurve</code> or <code>PointCloud</code>, a rectangle, a bar, a band sample, an error bar, a candle, or a heatmap cell. A <code>HeatmapSeries</code> counts <code>columns</code> × <code>rows</code> cells, without an incomplete last row. </p>
 <hr>
 
 <h3 id="property-datarevision-12">property dataRevision<a class="headerlink" href="#property-datarevision-12" title="Permanent link">&para;</a></h3>
@@ -4261,7 +4261,7 @@
 <hr>
 
 <h3 id="function-extendxdatarange">function extendXDataRange<a class="headerlink" href="#function-extendxdatarange" title="Permanent link">&para;</a></h3>
-<p><em>Widens the X range to include</em> <em>x</em> <em>and notifies the bound axes.</em>
+<p><em>Widens the X range to include</em> <em>x</em> <em>and notifies the horizontal axis.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-80-1" name="__codelineno-80-1" href="#__codelineno-80-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PlotSeries</span><span class="o">::</span><span class="n">extendXDataRange</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-80-2" name="__codelineno-80-2" href="#__codelineno-80-2"></a><span class="w">    </span><span class="n">qreal</span><span class="w"> </span><span class="n">x</span>
 <a id="__codelineno-80-3" name="__codelineno-80-3" href="#__codelineno-80-3"></a><span class="p">)</span><span class="w"> </span>

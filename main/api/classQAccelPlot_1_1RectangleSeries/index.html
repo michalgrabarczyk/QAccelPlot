@@ -2985,7 +2985,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">virtual void</td>
-<td style="text-align: left;"><a href="#function-ondatapointschanged"><strong>onDataPointsChanged</strong></a> (const <a href="../structQAccelPlot_1_1PlotSeries_1_1DataUpdate/"><strong>DataUpdate</strong></a> &amp; dataUpdate) override<br><em>Refreshes the vertices, the hover index, and the count after the rectangles changed.</em></td>
+<td style="text-align: left;"><a href="#function-ondatapointschanged"><strong>onDataPointsChanged</strong></a> (const <a href="../structQAccelPlot_1_1PlotSeries_1_1DataUpdate/"><strong>DataUpdate</strong></a> &amp; dataUpdate) override<br><em>Refreshes the vertices and the hover index after the rectangles changed.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">virtual bool</td>
@@ -3069,7 +3069,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-extendxdatarange"><strong>extendXDataRange</strong></a> (qreal x) <br><em>Widens the X range to include</em> <em>x</em> <em>and notifies the bound axes.</em></td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-extendxdatarange"><strong>extendXDataRange</strong></a> (qreal x) <br><em>Widens the X range to include</em> <em>x</em> <em>and notifies the horizontal axis.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
@@ -3202,7 +3202,7 @@
 </tbody>
 </table>
 <h2 id="detailed-description">Detailed Description<a class="headerlink" href="#detailed-description" title="Permanent link">&para;</a></h2>
-<p>Rectangles are stored as interleaved (x1, y1, x2, y2) values and uploaded to the GPU as a float data texture, making it suitable for millions of rectangles. The <code>setData()</code> overloads keep doubles and upload them relative to an origin near the data, so large coordinates such as epoch timestamps stay precise. The <code>setDataF()</code> overloads store floats and upload them without conversion. Hover detection uses an internal <code>SpatialGrid</code>; rectangles spanning more than 64 grid cells are tested linearly.</p>
+<p>Rectangles are stored as interleaved (x1, y1, x2, y2) values and uploaded to the GPU as a float data texture. The <code>setData()</code> overloads keep doubles and upload them relative to an origin near the viewport, so large coordinates such as epoch timestamps stay precise. The <code>setDataF()</code> overloads store floats and upload them without conversion.</p>
 <p>An infinite edge extends the rectangle to the plot edge, e.g. <code>y1</code> = -Infinity and <code>y2</code> = +Infinity for a full-height span. Infinite edges don't affect the axes' data ranges, but <code>Axis::rescaleToData()</code> leaves room for a rectangle that would otherwise end at the plot edge it starts from, unless the rectangles were set with <code>DataBounds</code>. Rectangles with a NaN edge are not drawn or hovered.</p>
 <p>Each rectangle can carry a <code>category</code>. List the categories in <code>categories</code> as <code>Category</code> objects, each with a <code>value</code> and an optional <code>name</code> and <code>color:</code> </p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">QAccelPlot</span><span class="p">.</span><span class="n">RectangleSeries</span><span class="w"> </span><span class="p">{</span>
@@ -3341,7 +3341,7 @@
 <a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QPointF</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">point</span>
 <a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div></p>
-<p>Hover delivery uses this test, so stacked series underneath still receive hover events outside this series rectangles. </p>
+<p>Hover delivery uses this test, so stacked series underneath still receive hover events outside the rectangles. </p>
 <hr>
 
 <h3 id="function-hovercolor-22">function hoverColor<a class="headerlink" href="#function-hovercolor-22" title="Permanent link">&para;</a></h3>
@@ -3465,7 +3465,7 @@
 <a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QVariantList</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">rects</span>
 <a id="__codelineno-35-3" name="__codelineno-35-3" href="#__codelineno-35-3"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
-<p>A missing or null <code>x1</code> / <code>y1</code> is -Infinity and a missing <code>x2</code> / <code>y2</code> is +Infinity, so <code>{ x1: 8, x2: 12 }</code> is a full-height span. An optional <code>category</code> is a category <code>value</code> or <code>name</code>; names resolve against <code>categories</code> now. Any other <code>category</code> is ignored with a warning.</p>
+<p>A missing or null <code>x1</code> / <code>y1</code> is -Infinity and a missing or null <code>x2</code> / <code>y2</code> is +Infinity, so <code>{ x1: 8, x2: 12 }</code> is a full-height span. An optional <code>category</code> is a category <code>value</code> or <code>name</code>; names resolve against <code>categories</code> now. Any other <code>category</code> is ignored with a warning.</p>
 <p>A <code>Date</code> is read as milliseconds since the Unix epoch, and a <code>QDate</code> in a list from C++ as its midnight in UTC. Any other edge that is not a number is NaN, and the first one logs a warning. </p>
 <hr>
 
@@ -3572,7 +3572,7 @@
 <a id="__codelineno-46-2" name="__codelineno-46-2" href="#__codelineno-46-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QVariantList</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">categories</span>
 <a id="__codelineno-46-3" name="__codelineno-46-3" href="#__codelineno-46-3"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
-<p>An empty list clears them; any other size must equal <code>count</code>. Other values leave their rectangle without a category and log a warning. </p>
+<p>An empty list clears them; any other size must equal <code>count</code>. <code>null</code> leaves its rectangle without a category. Any other value does too and logs a warning. </p>
 <hr>
 
 <h3 id="function-sethovercolor">function setHoverColor<a class="headerlink" href="#function-sethovercolor" title="Permanent link">&para;</a></h3>
@@ -3659,7 +3659,7 @@
 <hr>
 
 <h3 id="function-ondatapointschanged">function onDataPointsChanged<a class="headerlink" href="#function-ondatapointschanged" title="Permanent link">&para;</a></h3>
-<p><em>Refreshes the vertices, the hover index, and the count after the rectangles changed.</em> 
+<p><em>Refreshes the vertices and the hover index after the rectangles changed.</em> 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-58-1" name="__codelineno-58-1" href="#__codelineno-58-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">RectangleSeries</span><span class="o">::</span><span class="n">onDataPointsChanged</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-58-2" name="__codelineno-58-2" href="#__codelineno-58-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">DataUpdate</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">dataUpdate</span>
 <a id="__codelineno-58-3" name="__codelineno-58-3" href="#__codelineno-58-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>

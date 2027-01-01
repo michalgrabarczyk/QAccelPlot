@@ -64,7 +64,7 @@ flowchart TB
 
 | Type | Name |
 | ---: | :--- |
-| property QML\_ANONYMOUSNanGapMode | [**nanMode**](classQAccelPlot_1_1LineCurveGaps.md#property-nanmode-12)  <br>_How the line and gradient fill treat invalid samples. Default:_ `NanGapMode.Break` _._ |
+| property QML\_ANONYMOUSNanGapMode | [**nanMode**](classQAccelPlot_1_1LineCurveGaps.md#property-nanmode-12)  <br>_How the line and gradient fill treat invalid data points. Default:_ `NanGapMode.Break` _._ |
 
 
 
@@ -137,7 +137,7 @@ A data point is invalid when its X or Y coordinate is NaN or ±Inf, or is not st
 
 ### property nanMode {#property-nanmode-12}
 
-_How the line and gradient fill treat invalid samples. Default:_ `NanGapMode.Break` _._
+_How the line and gradient fill treat invalid data points. Default:_ `NanGapMode.Break` _._
 ```C++
 QML_ANONYMOUSNanGapMode QAccelPlot::LineCurveGaps::nanMode;
 ```

@@ -116,7 +116,7 @@
         <read>gridHorizontalLinesVisible</read>
         <write>setGridHorizontalLinesVisible</write>
         <briefdescription>
-<para>Whether horizontal major grid lines are visible. Default: <computeroutput>true</computeroutput>. </para>
+<para>Whether horizontal major grid lines are drawn while <computeroutput>gridVisible</computeroutput> is <computeroutput>true</computeroutput>. Default: <computeroutput>true</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -133,7 +133,7 @@
         <read>gridVerticalLinesVisible</read>
         <write>setGridVerticalLinesVisible</write>
         <briefdescription>
-<para>Whether vertical major grid lines are visible. Default: <computeroutput>true</computeroutput>. </para>
+<para>Whether vertical major grid lines are drawn while <computeroutput>gridVisible</computeroutput> is <computeroutput>true</computeroutput>. Default: <computeroutput>true</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -150,7 +150,7 @@
         <read>subGridHorizontalLinesVisible</read>
         <write>setSubGridHorizontalLinesVisible</write>
         <briefdescription>
-<para>Whether horizontal sub-grid lines are visible. Default: <computeroutput>true</computeroutput>. </para>
+<para>Whether horizontal sub-grid lines are drawn while <computeroutput>subGridVisible</computeroutput> is <computeroutput>true</computeroutput>. Default: <computeroutput>true</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -167,7 +167,7 @@
         <read>subGridVerticalLinesVisible</read>
         <write>setSubGridVerticalLinesVisible</write>
         <briefdescription>
-<para>Whether vertical sub-grid lines are visible. Default: <computeroutput>true</computeroutput>. </para>
+<para>Whether vertical sub-grid lines are drawn while <computeroutput>subGridVisible</computeroutput> is <computeroutput>true</computeroutput>. Default: <computeroutput>true</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -935,10 +935,10 @@
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>Configuration object that controls the appearance of the plot grid. </para>
+<para>Appearance of the plot grid, grouped as the <computeroutput><ref refid="classQAccelPlot_1_1PlotView" kindref="compound">PlotView</ref></computeroutput> <computeroutput>grid</computeroutput> property. </para>
     </briefdescription>
     <detaileddescription>
-<para>Exposed as a CONSTANT property on <computeroutput><ref refid="classQAccelPlot_1_1PlotView" kindref="compound">PlotView</ref></computeroutput>. Major grid lines are drawn at the major ticks of the X/Y axis; sub-grid lines are drawn at the subticks, and with <computeroutput>TickPlacement.Bounds</computeroutput> also at the round values. Set <computeroutput><ref refid="classQAccelPlot_1_1AxisTicker_1a284b7c075c6ba6657b87e348e4f8ba88" kindref="member">AxisTicker::tickValues</ref></computeroutput> and <computeroutput><ref refid="classQAccelPlot_1_1AxisTicker_1a8ac05b7ac269b9763c773f6d58b21bdf" kindref="member">AxisTicker::subtickValues</ref></computeroutput> to choose the positions.</para>
+<para>Major grid lines are drawn at the major ticks of <computeroutput><ref refid="classQAccelPlot_1_1PlotView_1ad33a9c5ffe1dd23ebce46c4d9c69ad30" kindref="member">PlotView::xAxis</ref></computeroutput> and <computeroutput><ref refid="classQAccelPlot_1_1PlotView_1a646699ee4134dda4ec5344e63583a13a" kindref="member">PlotView::yAxis</ref></computeroutput>; sub-grid lines are drawn at their subticks, and with <computeroutput>TickPlacement.Bounds</computeroutput> also at the round values. Set <computeroutput><ref refid="classQAccelPlot_1_1AxisTicker_1a284b7c075c6ba6657b87e348e4f8ba88" kindref="member">AxisTicker::tickValues</ref></computeroutput> and <computeroutput><ref refid="classQAccelPlot_1_1AxisTicker_1a8ac05b7ac269b9763c773f6d58b21bdf" kindref="member">AxisTicker::subtickValues</ref></computeroutput> to choose the positions.</para>
 <para><simplesect kind="see"><para><ref refid="classQAccelPlot_1_1PlotView" kindref="compound">PlotView</ref> </para>
 </simplesect>
 </para>

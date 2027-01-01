@@ -1680,7 +1680,7 @@
 </ul>
 </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1AxisLimits/"><strong>QAccelPlot::AxisLimits</strong></a> <a href="../structQAccelPlot_1_1Range/"><em><strong>Range</strong></em></a> <em>an axis' viewport range must stay inside, grouped as the</em><a href="../classQAccelPlot_1_1Axis/"><em><strong>Axis</strong></em></a> __<code>limits</code> <em>property, e.g.</em><code>limits.lowerBound: 0</code> <em>.</em></li>
-<li><strong>class</strong> <a href="../classQAccelPlot_1_1AxisTicker/"><strong>QAccelPlot::AxisTicker</strong></a> <em>Controls the visual appearance of ticks, sub-ticks, and tick labels on an</em> <code>Axis</code> <em>.</em></li>
+<li><strong>class</strong> <a href="../classQAccelPlot_1_1AxisTicker/"><strong>QAccelPlot::AxisTicker</strong></a> <em>Position and appearance of ticks, sub-ticks, and tick labels, grouped as the</em> <code>ticker</code> <em>property of an</em><code>Axis</code> <em>or a</em><code>ColorBar</code> <em>.</em></li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1BandEdges/"><strong>QAccelPlot::BandEdges</strong></a> <em>Controls the lines a</em> <code>BandSeries</code> <em>draws along its lower and upper edges.</em></li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1Border/"><strong>QAccelPlot::Border</strong></a> <em>Outline color and width, exposed as a</em> <code>border</code> <em>grouped property, for example</em><code>border.width: 1</code> <em>.</em>    <ul>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1BarBorder/"><strong>QAccelPlot::BarBorder</strong></a> <em>The</em> <code>border</code> <em>grouped property of</em><code>BarSeries :</code> <em>outline color, width, and which bar edges it strokes.</em></li>
@@ -1696,9 +1696,9 @@
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1ColormapExtremes/"><strong>QAccelPlot::ColormapExtremes</strong></a> <a href="../classQAccelPlot_1_1Colors/"><em><strong>Colors</strong></em></a> <em>that override a colormap's ramp, and the thresholds that select them, grouped as the</em><a href="../classQAccelPlot_1_1Colormap/"><em><strong>Colormap</strong></em></a> __<code>extremes</code> <em>property, e.g.</em><code>extremes {  overColor : "red"; overThreshold : 17; underColor : "blue"; invalidColor : "gray" }</code> <em>.</em></li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1Colors/"><strong>QAccelPlot::Colors</strong></a> <em>QML singleton exposing QAccelPlot's built-in color palettes.</em> </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1LineStyle/"><strong>QAccelPlot::LineStyle</strong></a> <em>Abstract base class for all line styles.</em>     <ul>
-<li><strong>class</strong> <a href="../classQAccelPlot_1_1DashLine/"><strong>QAccelPlot::DashLine</strong></a> <em>A line style that renders the curve as a customizable dashed line.</em> </li>
-<li><strong>class</strong> <a href="../classQAccelPlot_1_1NoLine/"><strong>QAccelPlot::NoLine</strong></a> <em>A line style that suppresses line rendering entirely, leaving only markers visible.</em> </li>
-<li><strong>class</strong> <a href="../classQAccelPlot_1_1SolidLine/"><strong>QAccelPlot::SolidLine</strong></a> <em>The default line style — renders a continuous solid line with no gaps.</em> </li>
+<li><strong>class</strong> <a href="../classQAccelPlot_1_1DashLine/"><strong>QAccelPlot::DashLine</strong></a> <em>A line style that draws a dashed line.</em> </li>
+<li><strong>class</strong> <a href="../classQAccelPlot_1_1NoLine/"><strong>QAccelPlot::NoLine</strong></a> <em>A line style that draws no line, leaving only the markers.</em> </li>
+<li><strong>class</strong> <a href="../classQAccelPlot_1_1SolidLine/"><strong>QAccelPlot::SolidLine</strong></a> <em>The default line style: a continuous line.</em> </li>
 </ul>
 </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1DataTransition/"><strong>QAccelPlot::DataTransition</strong></a> <em>Abstract base class for animated data transitions on plot series.</em>     <ul>
@@ -1763,7 +1763,7 @@
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1GradientStroke/"><strong>QAccelPlot::GradientStroke</strong></a> <em>A</em> <a href="../classQAccelPlot_1_1LineCurve/"><em><strong>LineCurve</strong></em></a> <em>effect that replaces the solid line color with a color gradient.</em></li>
 </ul>
 </li>
-<li><strong>class</strong> <a href="../classQAccelPlot_1_1Grid/"><strong>QAccelPlot::Grid</strong></a> <em>Configuration object that controls the appearance of the plot grid.</em> </li>
+<li><strong>class</strong> <a href="../classQAccelPlot_1_1Grid/"><strong>QAccelPlot::Grid</strong></a> <em>Appearance of the plot grid, grouped as the</em> <code>PlotView</code> __<code>grid</code> <em>property.</em></li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1DataTransition/"><strong>QAccelPlot::DataTransition</strong></a> <em>Abstract base class for animated data transitions on plot series.</em>     <ul>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1EnterExitTransition/"><strong>QAccelPlot::EnterExitTransition</strong></a> <em>Abstract base class for transitions that bring items in or take them out.</em>     <ul>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1DrawTransition/"><strong>QAccelPlot::DrawTransition</strong></a> <em>A transition that reveals items one after another, in index order.</em> </li>
@@ -1781,9 +1781,9 @@
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1Internal_1_1SeriesEffectList/"><strong>QAccelPlot::Internal::SeriesEffectList</strong></a> <em>The</em> <code>effects</code> <em>list of one series.</em></li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1LineCurveGaps/"><strong>QAccelPlot::LineCurveGaps</strong></a> <em>Controls how a</em> <code>LineCurve</code> <em>renders gaps in its data.</em></li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1LineStyle/"><strong>QAccelPlot::LineStyle</strong></a> <em>Abstract base class for all line styles.</em>     <ul>
-<li><strong>class</strong> <a href="../classQAccelPlot_1_1DashLine/"><strong>QAccelPlot::DashLine</strong></a> <em>A line style that renders the curve as a customizable dashed line.</em> </li>
-<li><strong>class</strong> <a href="../classQAccelPlot_1_1NoLine/"><strong>QAccelPlot::NoLine</strong></a> <em>A line style that suppresses line rendering entirely, leaving only markers visible.</em> </li>
-<li><strong>class</strong> <a href="../classQAccelPlot_1_1SolidLine/"><strong>QAccelPlot::SolidLine</strong></a> <em>The default line style — renders a continuous solid line with no gaps.</em> </li>
+<li><strong>class</strong> <a href="../classQAccelPlot_1_1DashLine/"><strong>QAccelPlot::DashLine</strong></a> <em>A line style that draws a dashed line.</em> </li>
+<li><strong>class</strong> <a href="../classQAccelPlot_1_1NoLine/"><strong>QAccelPlot::NoLine</strong></a> <em>A line style that draws no line, leaving only the markers.</em> </li>
+<li><strong>class</strong> <a href="../classQAccelPlot_1_1SolidLine/"><strong>QAccelPlot::SolidLine</strong></a> <em>The default line style: a continuous line.</em> </li>
 </ul>
 </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1DataTransition/"><strong>QAccelPlot::DataTransition</strong></a> <em>Abstract base class for animated data transitions on plot series.</em>     <ul>
@@ -1796,9 +1796,9 @@
 </ul>
 </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1LineStyle/"><strong>QAccelPlot::LineStyle</strong></a> <em>Abstract base class for all line styles.</em>     <ul>
-<li><strong>class</strong> <a href="../classQAccelPlot_1_1DashLine/"><strong>QAccelPlot::DashLine</strong></a> <em>A line style that renders the curve as a customizable dashed line.</em> </li>
-<li><strong>class</strong> <a href="../classQAccelPlot_1_1NoLine/"><strong>QAccelPlot::NoLine</strong></a> <em>A line style that suppresses line rendering entirely, leaving only markers visible.</em> </li>
-<li><strong>class</strong> <a href="../classQAccelPlot_1_1SolidLine/"><strong>QAccelPlot::SolidLine</strong></a> <em>The default line style — renders a continuous solid line with no gaps.</em> </li>
+<li><strong>class</strong> <a href="../classQAccelPlot_1_1DashLine/"><strong>QAccelPlot::DashLine</strong></a> <em>A line style that draws a dashed line.</em> </li>
+<li><strong>class</strong> <a href="../classQAccelPlot_1_1NoLine/"><strong>QAccelPlot::NoLine</strong></a> <em>A line style that draws no line, leaving only the markers.</em> </li>
+<li><strong>class</strong> <a href="../classQAccelPlot_1_1SolidLine/"><strong>QAccelPlot::SolidLine</strong></a> <em>The default line style: a continuous line.</em> </li>
 </ul>
 </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1TickLabelFormatter/"><strong>QAccelPlot::TickLabelFormatter</strong></a> <em>Abstract base class for tick label formatters.</em>     <ul>
@@ -1823,9 +1823,9 @@
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1SeriesInspection/"><strong>QAccelPlot::SeriesInspection</strong></a> <em>Data queries for one series: nearest data points, brackets, region statistics, and index pages.</em> </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1SeriesMarker/"><strong>QAccelPlot::SeriesMarker</strong></a> <em>Controls the markers a series draws at its data points.</em> </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1LineStyle/"><strong>QAccelPlot::LineStyle</strong></a> <em>Abstract base class for all line styles.</em>     <ul>
-<li><strong>class</strong> <a href="../classQAccelPlot_1_1DashLine/"><strong>QAccelPlot::DashLine</strong></a> <em>A line style that renders the curve as a customizable dashed line.</em> </li>
-<li><strong>class</strong> <a href="../classQAccelPlot_1_1NoLine/"><strong>QAccelPlot::NoLine</strong></a> <em>A line style that suppresses line rendering entirely, leaving only markers visible.</em> </li>
-<li><strong>class</strong> <a href="../classQAccelPlot_1_1SolidLine/"><strong>QAccelPlot::SolidLine</strong></a> <em>The default line style — renders a continuous solid line with no gaps.</em> </li>
+<li><strong>class</strong> <a href="../classQAccelPlot_1_1DashLine/"><strong>QAccelPlot::DashLine</strong></a> <em>A line style that draws a dashed line.</em> </li>
+<li><strong>class</strong> <a href="../classQAccelPlot_1_1NoLine/"><strong>QAccelPlot::NoLine</strong></a> <em>A line style that draws no line, leaving only the markers.</em> </li>
+<li><strong>class</strong> <a href="../classQAccelPlot_1_1SolidLine/"><strong>QAccelPlot::SolidLine</strong></a> <em>The default line style: a continuous line.</em> </li>
 </ul>
 </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1TextLabel/"><strong>QAccelPlot::TextLabel</strong></a> <em>Text, font, color, and padding of an axis label, grouped as the</em> <code>label</code> <em>property of</em><a href="../classQAccelPlot_1_1ColorBar/"><em><strong>ColorBar</strong></em></a> <em>and</em><a href="../classQAccelPlot_1_1Axis/"><em><strong>Axis</strong></em></a> <em>.</em>    <ul>
@@ -1869,7 +1869,7 @@
 </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1PointCloudMaterial/"><strong>QAccelPlot::PointCloudMaterial</strong></a> <em>QSGMaterial for</em> <code>PointCloud</code> <em>rendering.</em></li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1PointMaterial/"><strong>QAccelPlot::PointMaterial</strong></a> <em>QSGMaterial for</em> <code>LineCurve</code> <em>marker rendering.</em></li>
-<li><strong>class</strong> <a href="../classQAccelPlot_1_1RectMaterial/"><strong>QAccelPlot::RectMaterial</strong></a> <em>QSGMaterial for rectangle series rendering, extending</em> <a href="../classQAccelPlot_1_1DataTextureMaterial/"><em><strong>DataTextureMaterial</strong></em></a> <em>with a rect-count uniform.</em>    <ul>
+<li><strong>class</strong> <a href="../classQAccelPlot_1_1RectMaterial/"><strong>QAccelPlot::RectMaterial</strong></a> <em>QSGMaterial for rectangle series rendering.</em>     <ul>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1BarMaterial/"><strong>QAccelPlot::BarMaterial</strong></a> <em>QSGMaterial for bar series rendering, extending</em> <a href="../classQAccelPlot_1_1RectMaterial/"><em><strong>RectMaterial</strong></em></a> <em>with the bar geometry and colormap uniforms.</em></li>
 </ul>
 </li>
@@ -1886,7 +1886,7 @@
 </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1PointCloudMaterial/"><strong>QAccelPlot::PointCloudMaterial</strong></a> <em>QSGMaterial for</em> <code>PointCloud</code> <em>rendering.</em></li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1PointMaterial/"><strong>QAccelPlot::PointMaterial</strong></a> <em>QSGMaterial for</em> <code>LineCurve</code> <em>marker rendering.</em></li>
-<li><strong>class</strong> <a href="../classQAccelPlot_1_1RectMaterial/"><strong>QAccelPlot::RectMaterial</strong></a> <em>QSGMaterial for rectangle series rendering, extending</em> <a href="../classQAccelPlot_1_1DataTextureMaterial/"><em><strong>DataTextureMaterial</strong></em></a> <em>with a rect-count uniform.</em>    <ul>
+<li><strong>class</strong> <a href="../classQAccelPlot_1_1RectMaterial/"><strong>QAccelPlot::RectMaterial</strong></a> <em>QSGMaterial for rectangle series rendering.</em>     <ul>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1BarMaterial/"><strong>QAccelPlot::BarMaterial</strong></a> <em>QSGMaterial for bar series rendering, extending</em> <a href="../classQAccelPlot_1_1RectMaterial/"><em><strong>RectMaterial</strong></em></a> <em>with the bar geometry and colormap uniforms.</em></li>
 </ul>
 </li>
@@ -1903,7 +1903,7 @@
 </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1PointCloudMaterial/"><strong>QAccelPlot::PointCloudMaterial</strong></a> <em>QSGMaterial for</em> <code>PointCloud</code> <em>rendering.</em></li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1PointMaterial/"><strong>QAccelPlot::PointMaterial</strong></a> <em>QSGMaterial for</em> <code>LineCurve</code> <em>marker rendering.</em></li>
-<li><strong>class</strong> <a href="../classQAccelPlot_1_1RectMaterial/"><strong>QAccelPlot::RectMaterial</strong></a> <em>QSGMaterial for rectangle series rendering, extending</em> <a href="../classQAccelPlot_1_1DataTextureMaterial/"><em><strong>DataTextureMaterial</strong></em></a> <em>with a rect-count uniform.</em>    <ul>
+<li><strong>class</strong> <a href="../classQAccelPlot_1_1RectMaterial/"><strong>QAccelPlot::RectMaterial</strong></a> <em>QSGMaterial for rectangle series rendering.</em>     <ul>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1BarMaterial/"><strong>QAccelPlot::BarMaterial</strong></a> <em>QSGMaterial for bar series rendering, extending</em> <a href="../classQAccelPlot_1_1RectMaterial/"><em><strong>RectMaterial</strong></em></a> <em>with the bar geometry and colormap uniforms.</em></li>
 </ul>
 </li>
@@ -1920,7 +1920,7 @@
 </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1PointCloudMaterial/"><strong>QAccelPlot::PointCloudMaterial</strong></a> <em>QSGMaterial for</em> <code>PointCloud</code> <em>rendering.</em></li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1PointMaterial/"><strong>QAccelPlot::PointMaterial</strong></a> <em>QSGMaterial for</em> <code>LineCurve</code> <em>marker rendering.</em></li>
-<li><strong>class</strong> <a href="../classQAccelPlot_1_1RectMaterial/"><strong>QAccelPlot::RectMaterial</strong></a> <em>QSGMaterial for rectangle series rendering, extending</em> <a href="../classQAccelPlot_1_1DataTextureMaterial/"><em><strong>DataTextureMaterial</strong></em></a> <em>with a rect-count uniform.</em>    <ul>
+<li><strong>class</strong> <a href="../classQAccelPlot_1_1RectMaterial/"><strong>QAccelPlot::RectMaterial</strong></a> <em>QSGMaterial for rectangle series rendering.</em>     <ul>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1BarMaterial/"><strong>QAccelPlot::BarMaterial</strong></a> <em>QSGMaterial for bar series rendering, extending</em> <a href="../classQAccelPlot_1_1RectMaterial/"><em><strong>RectMaterial</strong></em></a> <em>with the bar geometry and colormap uniforms.</em></li>
 </ul>
 </li>
@@ -1937,7 +1937,7 @@
 </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1PointCloudMaterial/"><strong>QAccelPlot::PointCloudMaterial</strong></a> <em>QSGMaterial for</em> <code>PointCloud</code> <em>rendering.</em></li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1PointMaterial/"><strong>QAccelPlot::PointMaterial</strong></a> <em>QSGMaterial for</em> <code>LineCurve</code> <em>marker rendering.</em></li>
-<li><strong>class</strong> <a href="../classQAccelPlot_1_1RectMaterial/"><strong>QAccelPlot::RectMaterial</strong></a> <em>QSGMaterial for rectangle series rendering, extending</em> <a href="../classQAccelPlot_1_1DataTextureMaterial/"><em><strong>DataTextureMaterial</strong></em></a> <em>with a rect-count uniform.</em>    <ul>
+<li><strong>class</strong> <a href="../classQAccelPlot_1_1RectMaterial/"><strong>QAccelPlot::RectMaterial</strong></a> <em>QSGMaterial for rectangle series rendering.</em>     <ul>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1BarMaterial/"><strong>QAccelPlot::BarMaterial</strong></a> <em>QSGMaterial for bar series rendering, extending</em> <a href="../classQAccelPlot_1_1RectMaterial/"><em><strong>RectMaterial</strong></em></a> <em>with the bar geometry and colormap uniforms.</em></li>
 </ul>
 </li>
@@ -1954,7 +1954,7 @@
 </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1PointCloudMaterial/"><strong>QAccelPlot::PointCloudMaterial</strong></a> <em>QSGMaterial for</em> <code>PointCloud</code> <em>rendering.</em></li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1PointMaterial/"><strong>QAccelPlot::PointMaterial</strong></a> <em>QSGMaterial for</em> <code>LineCurve</code> <em>marker rendering.</em></li>
-<li><strong>class</strong> <a href="../classQAccelPlot_1_1RectMaterial/"><strong>QAccelPlot::RectMaterial</strong></a> <em>QSGMaterial for rectangle series rendering, extending</em> <a href="../classQAccelPlot_1_1DataTextureMaterial/"><em><strong>DataTextureMaterial</strong></em></a> <em>with a rect-count uniform.</em>    <ul>
+<li><strong>class</strong> <a href="../classQAccelPlot_1_1RectMaterial/"><strong>QAccelPlot::RectMaterial</strong></a> <em>QSGMaterial for rectangle series rendering.</em>     <ul>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1BarMaterial/"><strong>QAccelPlot::BarMaterial</strong></a> <em>QSGMaterial for bar series rendering, extending</em> <a href="../classQAccelPlot_1_1RectMaterial/"><em><strong>RectMaterial</strong></em></a> <em>with the bar geometry and colormap uniforms.</em></li>
 </ul>
 </li>
@@ -1972,7 +1972,7 @@
 </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1PointCloudMaterial/"><strong>QAccelPlot::PointCloudMaterial</strong></a> <em>QSGMaterial for</em> <code>PointCloud</code> <em>rendering.</em></li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1PointMaterial/"><strong>QAccelPlot::PointMaterial</strong></a> <em>QSGMaterial for</em> <code>LineCurve</code> <em>marker rendering.</em></li>
-<li><strong>class</strong> <a href="../classQAccelPlot_1_1RectMaterial/"><strong>QAccelPlot::RectMaterial</strong></a> <em>QSGMaterial for rectangle series rendering, extending</em> <a href="../classQAccelPlot_1_1DataTextureMaterial/"><em><strong>DataTextureMaterial</strong></em></a> <em>with a rect-count uniform.</em>    <ul>
+<li><strong>class</strong> <a href="../classQAccelPlot_1_1RectMaterial/"><strong>QAccelPlot::RectMaterial</strong></a> <em>QSGMaterial for rectangle series rendering.</em>     <ul>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1BarMaterial/"><strong>QAccelPlot::BarMaterial</strong></a> <em>QSGMaterial for bar series rendering, extending</em> <a href="../classQAccelPlot_1_1RectMaterial/"><em><strong>RectMaterial</strong></em></a> <em>with the bar geometry and colormap uniforms.</em></li>
 </ul>
 </li>
@@ -1990,7 +1990,7 @@
 </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1PointCloudMaterial/"><strong>QAccelPlot::PointCloudMaterial</strong></a> <em>QSGMaterial for</em> <code>PointCloud</code> <em>rendering.</em></li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1PointMaterial/"><strong>QAccelPlot::PointMaterial</strong></a> <em>QSGMaterial for</em> <code>LineCurve</code> <em>marker rendering.</em></li>
-<li><strong>class</strong> <a href="../classQAccelPlot_1_1RectMaterial/"><strong>QAccelPlot::RectMaterial</strong></a> <em>QSGMaterial for rectangle series rendering, extending</em> <a href="../classQAccelPlot_1_1DataTextureMaterial/"><em><strong>DataTextureMaterial</strong></em></a> <em>with a rect-count uniform.</em>    <ul>
+<li><strong>class</strong> <a href="../classQAccelPlot_1_1RectMaterial/"><strong>QAccelPlot::RectMaterial</strong></a> <em>QSGMaterial for rectangle series rendering.</em>     <ul>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1BarMaterial/"><strong>QAccelPlot::BarMaterial</strong></a> <em>QSGMaterial for bar series rendering, extending</em> <a href="../classQAccelPlot_1_1RectMaterial/"><em><strong>RectMaterial</strong></em></a> <em>with the bar geometry and colormap uniforms.</em></li>
 </ul>
 </li>
@@ -2007,7 +2007,7 @@
 </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1PointCloudMaterial/"><strong>QAccelPlot::PointCloudMaterial</strong></a> <em>QSGMaterial for</em> <code>PointCloud</code> <em>rendering.</em></li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1PointMaterial/"><strong>QAccelPlot::PointMaterial</strong></a> <em>QSGMaterial for</em> <code>LineCurve</code> <em>marker rendering.</em></li>
-<li><strong>class</strong> <a href="../classQAccelPlot_1_1RectMaterial/"><strong>QAccelPlot::RectMaterial</strong></a> <em>QSGMaterial for rectangle series rendering, extending</em> <a href="../classQAccelPlot_1_1DataTextureMaterial/"><em><strong>DataTextureMaterial</strong></em></a> <em>with a rect-count uniform.</em>    <ul>
+<li><strong>class</strong> <a href="../classQAccelPlot_1_1RectMaterial/"><strong>QAccelPlot::RectMaterial</strong></a> <em>QSGMaterial for rectangle series rendering.</em>     <ul>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1BarMaterial/"><strong>QAccelPlot::BarMaterial</strong></a> <em>QSGMaterial for bar series rendering, extending</em> <a href="../classQAccelPlot_1_1RectMaterial/"><em><strong>RectMaterial</strong></em></a> <em>with the bar geometry and colormap uniforms.</em></li>
 </ul>
 </li>
@@ -2024,7 +2024,7 @@
 </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1PointCloudMaterial/"><strong>QAccelPlot::PointCloudMaterial</strong></a> <em>QSGMaterial for</em> <code>PointCloud</code> <em>rendering.</em></li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1PointMaterial/"><strong>QAccelPlot::PointMaterial</strong></a> <em>QSGMaterial for</em> <code>LineCurve</code> <em>marker rendering.</em></li>
-<li><strong>class</strong> <a href="../classQAccelPlot_1_1RectMaterial/"><strong>QAccelPlot::RectMaterial</strong></a> <em>QSGMaterial for rectangle series rendering, extending</em> <a href="../classQAccelPlot_1_1DataTextureMaterial/"><em><strong>DataTextureMaterial</strong></em></a> <em>with a rect-count uniform.</em>    <ul>
+<li><strong>class</strong> <a href="../classQAccelPlot_1_1RectMaterial/"><strong>QAccelPlot::RectMaterial</strong></a> <em>QSGMaterial for rectangle series rendering.</em>     <ul>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1BarMaterial/"><strong>QAccelPlot::BarMaterial</strong></a> <em>QSGMaterial for bar series rendering, extending</em> <a href="../classQAccelPlot_1_1RectMaterial/"><em><strong>RectMaterial</strong></em></a> <em>with the bar geometry and colormap uniforms.</em></li>
 </ul>
 </li>
@@ -2041,7 +2041,7 @@
 </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1PointCloudMaterial/"><strong>QAccelPlot::PointCloudMaterial</strong></a> <em>QSGMaterial for</em> <code>PointCloud</code> <em>rendering.</em></li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1PointMaterial/"><strong>QAccelPlot::PointMaterial</strong></a> <em>QSGMaterial for</em> <code>LineCurve</code> <em>marker rendering.</em></li>
-<li><strong>class</strong> <a href="../classQAccelPlot_1_1RectMaterial/"><strong>QAccelPlot::RectMaterial</strong></a> <em>QSGMaterial for rectangle series rendering, extending</em> <a href="../classQAccelPlot_1_1DataTextureMaterial/"><em><strong>DataTextureMaterial</strong></em></a> <em>with a rect-count uniform.</em>    <ul>
+<li><strong>class</strong> <a href="../classQAccelPlot_1_1RectMaterial/"><strong>QAccelPlot::RectMaterial</strong></a> <em>QSGMaterial for rectangle series rendering.</em>     <ul>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1BarMaterial/"><strong>QAccelPlot::BarMaterial</strong></a> <em>QSGMaterial for bar series rendering, extending</em> <a href="../classQAccelPlot_1_1RectMaterial/"><em><strong>RectMaterial</strong></em></a> <em>with the bar geometry and colormap uniforms.</em></li>
 </ul>
 </li>
@@ -2172,7 +2172,7 @@
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1RectangleSeries/"><strong>QAccelPlot::RectangleSeries</strong></a> <em>A hardware-accelerated QML item that renders a large list of axis-aligned rectangles.</em> </li>
 </ul>
 </li>
-<li><strong>class</strong> <a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a> <em>The main plot canvas QML item — hosts axes, curves, and a grid.</em> </li>
+<li><strong>class</strong> <a href="../classQAccelPlot_1_1PlotView/"><strong>QAccelPlot::PlotView</strong></a> <em>The main plot canvas QML item — hosts axes, series, and a grid.</em> </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1PlotSeries/"><strong>QAccelPlot::PlotSeries</strong></a> <em>Common QML item contract for data series hosted by</em> <code>PlotView</code> <em>.</em>    <ul>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1BandSeries/"><strong>QAccelPlot::BandSeries</strong></a> <em>A hardware-accelerated QML item that fills the area between a low and a high value at each X.</em> </li>
 <li><strong>class</strong> <a href="../classQAccelPlot_1_1CandlestickSeries/"><strong>QAccelPlot::CandlestickSeries</strong></a> <em>A hardware-accelerated QML item that draws candles: the open, high, low, and close of each data point.</em> </li>

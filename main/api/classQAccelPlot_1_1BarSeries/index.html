@@ -3755,7 +3755,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">virtual void</td>
-<td style="text-align: left;"><a href="#function-ondatapointschanged"><strong>onDataPointsChanged</strong></a> (const <a href="../structQAccelPlot_1_1PlotSeries_1_1DataUpdate/"><strong>DataUpdate</strong></a> &amp; dataUpdate) override<br><em>Refreshes the vertices, the hover index, the count, and the value range after the bars changed.</em></td>
+<td style="text-align: left;"><a href="#function-ondatapointschanged"><strong>onDataPointsChanged</strong></a> (const <a href="../structQAccelPlot_1_1PlotSeries_1_1DataUpdate/"><strong>DataUpdate</strong></a> &amp; dataUpdate) override<br><em>Refreshes the vertices, the hover index, and the value range after the bars changed.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">virtual bool</td>
@@ -3871,7 +3871,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-extendxdatarange"><strong>extendXDataRange</strong></a> (qreal x) <br><em>Widens the X range to include</em> <em>x</em> <em>and notifies the bound axes.</em></td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-extendxdatarange"><strong>extendXDataRange</strong></a> (qreal x) <br><em>Widens the X range to include</em> <em>x</em> <em>and notifies the horizontal axis.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
@@ -4004,10 +4004,11 @@
 </tbody>
 </table>
 <h2 id="detailed-description">Detailed Description<a class="headerlink" href="#detailed-description" title="Permanent link">&para;</a></h2>
-<p>Each bar is a (position, value) pair. A vertical bar is centered on <code>position</code> along the X axis and spans from <code>baselineValue</code> to <code>value</code> along the Y axis; <code>orientation</code> <code>Qt.Horizontal</code> swaps the axes. Bars are uploaded to the GPU as a float data texture of two floats per bar, and <code>barWidth</code>, <code>barOffset</code>, and <code>baselineValue</code> are applied in the shader, so changing them does not re-upload the data. The <code>setData()</code> overloads keep doubles and upload them relative to an origin near the data, so large positions such as epoch timestamps stay precise.</p>
+<p>Each bar is a (position, value) pair. A vertical bar is centered on <code>position</code> along the X axis and spans from <code>baselineValue</code> to <code>value</code> along the Y axis; <code>orientation</code> <code>Qt.Horizontal</code> swaps the axes. Bars are uploaded to the GPU as a float data texture of two floats per bar, and <code>barWidth</code>, <code>barOffset</code>, and <code>baselineValue</code> are applied in the shader, so changing them does not re-upload the data. The <code>setData()</code> overloads keep doubles and upload them relative to an origin near the viewport, so large positions such as epoch timestamps stay precise.</p>
 <p>Bars with a NaN or infinite position, or a NaN value, are not drawn or hovered. An infinite value extends the bar to the plot edge. Values below <code>baselineValue</code> extend the bar the other way.</p>
 <p>A ranged bar is a (from, to, value) triple that spans from <code>from</code> to <code>to</code> along the position axis, e.g. a histogram bin. <code>barWidth</code> and <code>barOffset</code> do not apply to ranged bars. A ranged bar with a NaN edge is not drawn, and an infinite edge extends it to the plot edge. A series holds either ranged bars or (position, value) bars.</p>
-<p>Each bar can carry a <code>category</code>. List the categories in <code>categories</code> as <code>Category</code> objects, as in <code>QAccelPlot.Category { value: 0; name : "Loss"; color : "red" }</code>. A bar is filled with the color of the category whose <code>value</code> equals its <code>category</code>. Bars without a category, or whose category has no color or is not listed, use <code>color</code>. The legend shows one row per category unless a <code>colormap</code> is assigned. For grouped bars, use one series per group with a narrower <code>barWidth</code> and a different <code>barOffset</code>.</p>
+<p>Each bar can carry a <code>category</code>. List the categories in <code>categories</code> as <code>Category</code> objects, as in <code>QAccelPlot.Category { value: 0; name : "Loss"; color : "red" }</code>. A bar is filled with the color of the category whose <code>value</code> equals its <code>category</code>. Bars without a category, or whose category has no color or is not listed, use <code>color</code>. The legend shows one row per category unless a <code>colormap</code> is assigned.</p>
+<p>For grouped bars, use one series per group with a narrower <code>barWidth</code> and a different <code>barOffset</code>.</p>
 <p>Set <code>antialiasing</code> to smooth edges that fall between pixels. It is off by default because bars that touch, such as histogram bins, then show faint seams.</p>
 <p>**
 **</p>
@@ -4021,10 +4022,10 @@
 <p>The value range is scanned only while a colormap is assigned, so streaming bars without one does not scan them. Without a colormap, <code>dataValueMin</code> and <code>dataValueMax</code> are 0 and 1.</p>
 <p>**
 **</p>
-<p><code>enterTransition</code> animates added bars, <code>updateTransition</code> kept bars, and <code>exitTransition</code> removed bars, matched by index. A <code>GrowTransition</code> grows bars from <code>baselineValue</code>, or from the viewport edge the bars are drawn from when the value axis cannot place the baseline: infinite, or at or below 0 on a log axis. Bars that change between ranged and (position, value) all enter. <code>count</code>, <code>barAt()</code>, the data ranges, hover, and inspection use the new data from the start of the animation. While a transition is enabled, the <code>setDataF()</code> overloads store doubles. <code>replaceData()</code> and replacing, clearing, or cancelling a transition skip to the new data; <code>clearData()</code> runs the exit transition.</p>
+<p><code>enterTransition</code> animates added bars, <code>updateTransition</code> kept bars, and <code>exitTransition</code> removed bars, matched by index. A <code>GrowTransition</code> grows bars from <code>baselineValue</code>, or from the viewport edge the bars are drawn from when the value axis cannot place the baseline: infinite, or at or below 0 on a log axis. Bars that change between ranged and (position, value) all enter. <code>count</code>, <code>barAt()</code>, the data ranges, hover, and inspection use the new data from the start of the animation. When a transition animates the change, the <code>setDataF()</code> overloads store doubles. <code>replaceData()</code> and replacing, clearing, or canceling a transition skip to the new data; <code>clearData()</code> runs the exit transition.</p>
 <p>**
 **</p>
-<p>Up to 16,777,216 (2^24) bars are drawn correctly, as the shader indexes bars in single precision.</p>
+<p>At most 16,777,216 (2^24) bars are drawn, because the shader indexes them in single precision. GPUs with a maximum texture size below 8192 may draw fewer. Bars beyond the limit are not drawn, and a warning is logged.</p>
 <p><strong>See also:</strong> <a href="../classQAccelPlot_1_1RectangleSeries/"><strong>RectangleSeries</strong></a>, <a href="../classQAccelPlot_1_1Axis/"><strong>Axis</strong></a>, <a href="../classQAccelPlot_1_1Colormap/"><strong>Colormap</strong></a>, <a href="../classQAccelPlot_1_1ColorBar/"><strong>ColorBar</strong></a>, <a href="../classQAccelPlot_1_1MorphTransition/"><strong>MorphTransition</strong></a>, <a href="../classQAccelPlot_1_1DrawTransition/"><strong>DrawTransition</strong></a>, <a href="../classQAccelPlot_1_1GrowTransition/"><strong>GrowTransition</strong></a> </p>
 <h2 id="public-types-documentation">Public Types Documentation<a class="headerlink" href="#public-types-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="enum-colorsource">enum ColorSource<a class="headerlink" href="#enum-colorsource" title="Permanent link">&para;</a></h3>
@@ -4415,7 +4416,7 @@
 <a id="__codelineno-56-5" name="__codelineno-56-5" href="#__codelineno-56-5"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QVariant</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">category</span>
 <a id="__codelineno-56-6" name="__codelineno-56-6" href="#__codelineno-56-6"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
-<p><em>category</em> is a category <code>value</code> or <code>name</code>. Any other value leaves the bar without a category and logs a warning. </p>
+<p><em>category</em> is a category <code>value</code> or <code>name</code>; <code>null</code> leaves the bar without a category. Any other value does too and logs a warning. </p>
 <hr>
 
 <h3 id="function-resethovercolor">function resetHoverColor<a class="headerlink" href="#function-resethovercolor" title="Permanent link">&para;</a></h3>
@@ -4586,7 +4587,7 @@
 <a id="__codelineno-75-2" name="__codelineno-75-2" href="#__codelineno-75-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QVariantList</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">categories</span>
 <a id="__codelineno-75-3" name="__codelineno-75-3" href="#__codelineno-75-3"></a><span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
-<p>An empty list clears them; any other size must equal <code>count</code>. Other values leave their bar without a category and log a warning. </p>
+<p>An empty list clears them; any other size must equal <code>count</code>. <code>null</code> leaves its bar without a category. Any other value does too and logs a warning. </p>
 <hr>
 
 <h3 id="function-setentertransition">function setEnterTransition<a class="headerlink" href="#function-setentertransition" title="Permanent link">&para;</a></h3>
@@ -4768,7 +4769,7 @@
 <hr>
 
 <h3 id="function-ondatapointschanged">function onDataPointsChanged<a class="headerlink" href="#function-ondatapointschanged" title="Permanent link">&para;</a></h3>
-<p><em>Refreshes the vertices, the hover index, the count, and the value range after the bars changed.</em> 
+<p><em>Refreshes the vertices, the hover index, and the value range after the bars changed.</em> 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-98-1" name="__codelineno-98-1" href="#__codelineno-98-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">BarSeries</span><span class="o">::</span><span class="n">onDataPointsChanged</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-98-2" name="__codelineno-98-2" href="#__codelineno-98-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">DataUpdate</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">dataUpdate</span>
 <a id="__codelineno-98-3" name="__codelineno-98-3" href="#__codelineno-98-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>

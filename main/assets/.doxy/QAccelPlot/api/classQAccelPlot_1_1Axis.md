@@ -79,21 +79,21 @@ flowchart TB
 | property qreal | [**baselineWidth**](classQAccelPlot_1_1Axis.md#property-baselinewidth-12)  <br>_Width in pixels of the axis baseline. Default: 2._  |
 | property qreal | [**dataMax**](classQAccelPlot_1_1Axis.md#property-datamax-12)  <br>_Maximum data value of the series bound to this axis. Default: 1. Computed like_ `dataMin` _._ |
 | property qreal | [**dataMin**](classQAccelPlot_1_1Axis.md#property-datamin-12)  <br>_Minimum data value of the series bound to this axis. Default: 0._  |
-| property QColor | [**hoverColor**](classQAccelPlot_1_1Axis.md#property-hovercolor-12)  <br>_Tick and label color applied when the axis is hovered. Default:_ `Colors.dark.hover` _._ |
+| property QColor | [**hoverColor**](classQAccelPlot_1_1Axis.md#property-hovercolor-12)  <br>_Color of the baseline, ticks, tick labels, and axis label while the axis is hovered. Default:_ `Colors.dark.hover` _._ |
 | property bool | [**hoverEnabled**](classQAccelPlot_1_1Axis.md#property-hoverenabled-12)  <br>_Whether the axis reacts to the mouse cursor and draws in_ `hoverColor` _under it. Default:_`true` _._ |
 | property bool | [**hovered**](classQAccelPlot_1_1Axis.md#property-hovered-12)  <br>_Read-only:_ `true` _while the mouse cursor is over the axis widget._ |
-| property InteractionNS::Interactions | [**interactions**](classQAccelPlot_1_1Axis.md#property-interactions-12)  <br>_Mouse gestures on the axis that change its viewport range. Default:_ `Interaction.All` _._ |
+| property InteractionNS::Interactions | [**interactions**](classQAccelPlot_1_1Axis.md#property-interactions-12)  <br>_Mouse gestures that change the viewport range. Default:_ `Interaction.All` _._ |
 | property [**AxisLabel**](classQAccelPlot_1_1AxisLabel.md) \* | [**label**](classQAccelPlot_1_1Axis.md#property-label-12)  <br>_Read-only constant: axis label and its placement, e.g._ `label.text: "Time (s)"` _._ |
 | property qreal | [**layoutSize**](classQAccelPlot_1_1Axis.md#property-layoutsize-12)  <br>_Layout thickness in pixels: width for vertical axes and height for horizontal axes. Default: 50._  |
 | property [**AxisLimits**](classQAccelPlot_1_1AxisLimits.md) \* | [**limits**](classQAccelPlot_1_1Axis.md#property-limits-12)  <br>_Read-only constant: range the viewport range must stay inside and the smallest span it may zoom in to, e.g._ `limits.lowerBound: 0` _._ |
 | property bool | [**logScale**](classQAccelPlot_1_1Axis.md#property-logscale-12)  <br>_Whether the axis uses a base-10 logarithmic scale. Default:_ `false` _._ |
 | property Qt::Orientation | [**orientation**](classQAccelPlot_1_1Axis.md#property-orientation-12)  <br>[_**Axis**_](classQAccelPlot_1_1Axis.md) _orientation:_`Qt.Horizontal` _or_`Qt.Vertical` _._ |
 | property qreal | [**rangePadding**](classQAccelPlot_1_1Axis.md#property-rangepadding-12)  <br>_Space a viewport range that follows the data leaves beyond it, as a fraction of the span. Default: 0._  |
-| property [**Side**](classQAccelPlot_1_1Axis.md#enum-side) | [**side**](classQAccelPlot_1_1Axis.md#property-side-12)  <br>[_**Side**_](classQAccelPlot_1_1Axis.md#enum-side) _of the plot on which the axis is drawn: Left, Top, Right, or Bottom. Assigned automatically for xAxis, yAxis, x2Axis, and y2Axis; set explicitly for an axis placed in extraAxes._ |
+| property [**Side**](classQAccelPlot_1_1Axis.md#enum-side) | [**side**](classQAccelPlot_1_1Axis.md#property-side-12)  <br>[_**Side**_](classQAccelPlot_1_1Axis.md#enum-side) _of the plot on which the axis is drawn. Default:_`Axis.Bottom` _._ |
 | property [**AxisTicker**](classQAccelPlot_1_1AxisTicker.md) \* | [**ticker**](classQAccelPlot_1_1Axis.md#property-ticker-12)  <br>_Read-only constant: tick appearance configuration object._  |
 | property qreal | [**viewportMax**](classQAccelPlot_1_1Axis.md#property-viewportmax-12)  <br>_Upper bound of the visible range. Default: 1._  |
 | property qreal | [**viewportMin**](classQAccelPlot_1_1Axis.md#property-viewportmin-12)  <br>_Lower bound of the visible range. Default: 0._  |
-| property qreal | [**zoomScaleFactor**](classQAccelPlot_1_1Axis.md#property-zoomscalefactor-12)  <br>_Fraction by which the visible range is multiplied on each inward mouse-wheel step. Must be in (0, 1). Default: 0.9._  |
+| property qreal | [**zoomScaleFactor**](classQAccelPlot_1_1Axis.md#property-zoomscalefactor-12)  <br>_Factor that multiplies the visible range on each mouse-wheel step that zooms in. Default: 0.9._  |
 
 
 
@@ -110,7 +110,7 @@ flowchart TB
 | signal void | [**baselineWidthChanged**](classQAccelPlot_1_1Axis.md#signal-baselinewidthchanged)  <br>_Emitted when the baselineWidth property changes._  |
 | signal void | [**dataMaxChanged**](classQAccelPlot_1_1Axis.md#signal-datamaxchanged)  <br>_Emitted when the dataMax property changes._  |
 | signal void | [**dataMinChanged**](classQAccelPlot_1_1Axis.md#signal-dataminchanged)  <br>_Emitted when the dataMin property changes._  |
-| signal void | [**doubleClicked**](classQAccelPlot_1_1Axis.md#signal-doubleclicked) ([**PlotMouseEvent**](classQAccelPlot_1_1PlotMouseEvent.md) \* event) <br>_Emitted when the axis is double-clicked with the left button. Call_ `event->accept()` _to suppress built-in handling (rescale this axis to its data, or resume its_`autoScroll` _, when it belongs to a_`PlotView` _)._ |
+| signal void | [**doubleClicked**](classQAccelPlot_1_1Axis.md#signal-doubleclicked) ([**PlotMouseEvent**](classQAccelPlot_1_1PlotMouseEvent.md) \* event) <br>_Emitted when the axis is double-clicked with the left button._  |
 | signal void | [**hoverColorChanged**](classQAccelPlot_1_1Axis.md#signal-hovercolorchanged)  <br>_Emitted when the hoverColor property changes._  |
 | signal void | [**hoverEnabledChanged**](classQAccelPlot_1_1Axis.md#signal-hoverenabledchanged)  <br>_Emitted when the hoverEnabled property changes._  |
 | signal void | [**hoveredChanged**](classQAccelPlot_1_1Axis.md#signal-hoveredchanged)  <br>_Emitted when the hovered property changes._  |
@@ -146,7 +146,7 @@ flowchart TB
 |  qreal | [**dataMin**](#function-datamin-22) () const<br>_Returns the minimum data value of the bound series, computing it if their data changed._  |
 |  Q\_INVOKABLE QString | [**formatValue**](#function-formatvalue) (qreal value, qreal length) const<br>_Formats_ _value_ _for a readout on an axis of__length_ _pixels._ |
 |  bool | [**hasDataRange**](#function-hasdatarange) () const<br>_Returns_ `true` _if_`dataMin` _and_`dataMax` _come from a bound series with data or were set by the application, rather than being the default range._ |
-|  QColor | [**hoverColor**](#function-hovercolor-22) () const<br>_Returns the hovered tick/label color._  |
+|  QColor | [**hoverColor**](#function-hovercolor-22) () const<br>_Returns the color of the axis while it is hovered._  |
 |  bool | [**hoverEnabled**](#function-hoverenabled-22) () const<br>_Returns whether the axis reacts to the mouse cursor._  |
 |  bool | [**hovered**](#function-hovered-22) () const<br>_Returns_ `true` _if the mouse is currently over the axis widget._ |
 |  InteractionNS::Interactions | [**interactions**](#function-interactions-22) () const<br>_Returns the mouse gestures that change the viewport range._  |
@@ -158,7 +158,7 @@ flowchart TB
 |  bool | [**logScale**](#function-logscale-22) () const<br>_Returns_ `true` _when log scale is active._ |
 |  [**AxisMapping**](structQAccelPlot_1_1AxisMapping.md) | [**mapping**](#function-mapping) () const<br>_Returns a snapshot of the current viewport mapping._  |
 |  Qt::Orientation | [**orientation**](#function-orientation-22) () const<br>_Returns the axis orientation._  |
-|  void | [**paint**](#function-paint) (QPainter \* painter) override<br>_Paints the axis widget (tick marks, labels, label text, background)._  |
+|  void | [**paint**](#function-paint) (QPainter \* painter) override<br>_Paints the baseline, ticks, tick labels, and axis label._  |
 |  Q\_INVOKABLE qreal | [**pixelToCoord**](#function-pixeltocoord) (qreal pos, qreal length) const<br>_Maps a pixel_ _pos_ _along an axis of__length_ _pixels back to a data-space value._ |
 |  qreal | [**rangePadding**](#function-rangepadding-22) () const<br>_Returns the space a viewport range that follows the data leaves beyond it, as a fraction of the span._  |
 |  Q\_INVOKABLE void | [**rescaleToData**](#function-rescaletodata) () <br>_Fits the viewport range to the current_ `dataMin` _/_`dataMax` _range, with_`rangePadding` _._ |
@@ -171,7 +171,7 @@ flowchart TB
 |  void | [**setDataMax**](#function-setdatamax) (qreal m) <br>_Sets the data maximum to_ _m_ _until a bound series with data changes its records._ |
 |  void | [**setDataMin**](#function-setdatamin) (qreal m) <br>_Sets the data minimum to_ _m_ _until a bound series with data changes its records._ |
 |  Q\_INVOKABLE void | [**setDataRange**](#function-setdatarange) (qreal min, qreal max) <br>_Sets the data range to [_ _min_ _,__max_ _] until a bound series with data changes its records._ |
-|  void | [**setHoverColor**](#function-sethovercolor) (const QColor & c) <br>_Sets the hovered color to_ _c_ _._ |
+|  void | [**setHoverColor**](#function-sethovercolor) (const QColor & c) <br>_Sets the color of the axis while it is hovered to_ _c_ _._ |
 |  void | [**setHoverEnabled**](#function-sethoverenabled) (bool enabled) <br>_Sets whether the axis reacts to the mouse cursor to_ _enabled_ _. Turning it off clears_`hovered` _at once._ |
 |  void | [**setInteractions**](#function-setinteractions) (InteractionNS::Interactions interactions) <br>_Sets the mouse gestures that change the viewport range to_ _interactions_ _._ |
 |  void | [**setLayoutSize**](#function-setlayoutsize) (qreal size) <br>_Sets the layout thickness to_ _size_ _pixels. Negative values are clamped to zero._ |
@@ -182,7 +182,7 @@ flowchart TB
 |  void | [**setViewportMax**](#function-setviewportmax) (qreal m) <br>_Sets the upper bound of the visible range to_ _m_ _._ |
 |  void | [**setViewportMin**](#function-setviewportmin) (qreal m) <br>_Sets the lower bound of the visible range to_ _m_ _._ |
 |  Q\_INVOKABLE void | [**setViewportRange**](#function-setviewportrange) (qreal min, qreal max) <br>_Sets the visible range to [_ _min_ _,__max_ _] and emits_`rangeChanged()` _once._ |
-|  void | [**setZoomScaleFactor**](#function-setzoomscalefactor) (qreal factor) <br>_Sets the zoom scale factor to_ _factor_ _(clamped to the range (0, 1)); NaN is ignored._ |
+|  void | [**setZoomScaleFactor**](#function-setzoomscalefactor) (qreal factor) <br>_Sets the zoom scale factor to_ _factor_ _, clamped to [0, 1]; NaN is ignored._ |
 |  [**Side**](classQAccelPlot_1_1Axis.md#enum-side) | [**side**](#function-side-22) () const<br>_Returns the axis side._  |
 |  [**AxisTicker**](classQAccelPlot_1_1AxisTicker.md) \* | [**ticker**](#function-ticker-22) () const<br>_Returns the tick configuration object._  |
 |  Q\_INVOKABLE void | [**toggleLogScale**](#function-togglelogscale) () <br>_Toggles the log-scale mode on or off._  |
@@ -263,6 +263,11 @@ enum QAccelPlot::Axis::LabelAlignment {
 
 
 
+![Axis LabelAlignment](../assets/api/Axis_LabelAlignment.webp)
+ 
+
+
+        
 
 <hr>
 
@@ -300,7 +305,23 @@ Axis* QAccelPlot::Axis::aspectAxis;
 
 
 
-Several axes may lock to the same axis. Whenever the plot area's shape and the viewport ranges stop matching the ratio, the plot widens whichever viewport range is too short around its center: after a resize, a viewport range set from code, a rectangle zoom, a rescale to the data (also through `autoRescale`), and a change of `aspectAxis`, `aspectRatio`, or `limits`. It starts from the viewport range last requested for each axis, by any of these or by setting a bound, so a plot resized back shows the same view again, and an axis widened for another one returns to its own request once that one needs less. Panning and wheel zooming move and scale the requested ranges with the view. The `limits` of every axis in the group win: where widening would cross them, the plot shows the largest viewport ranges with the ratio that fit inside them, centered on the requested ranges and then shifted inside the limits, so zooming out stops when the first axis spans its limits. Without limits, no viewport range is narrower than requested. Setting a bound to the value it already has requests nothing. Zooming in stops at the first `limits.minSpan` in the group (see `AxisLimits`). A viewport range set from code is widened once control returns to the event loop, so that setting both bounds separately, in either order, gives the same result as `setViewportRange()`. Chains, cycles, and links to an axis of the same orientation or of another `PlotView` are ignored with a warning. While either axis uses a log scale, the lock is suspended with a warning and takes effect again once both are linear. While the plot is hidden, the lock waits and widens no viewport range; it is applied when the plot is shown. Clearing the property leaves the viewport ranges as they are. 
+The plot keeps the ratio by widening whichever viewport range is too short around its center: after a resize, a viewport range set from code, a rectangle zoom, a rescale to the data (also through `autoRescale`), and a change of `aspectAxis`, `aspectRatio`, or `limits`. Several axes may lock to the same axis.
+
+
+
+* Widening starts from the viewport range last requested for each axis, by any of these or by setting a bound. A plot resized back shows the same view again, and an axis widened for another one returns to its own request once that one needs less. Setting a bound to the value it already has requests nothing. Panning and wheel zooming move and scale the requested ranges with the view.
+* A viewport range set from code is widened once control returns to the event loop, so setting both bounds separately, in either order, gives the same result as `setViewportRange()`.
+* The `limits` of every axis in the group win: where widening would cross them, the plot shows the largest viewport ranges with the ratio that fit inside them, centered on the requested ranges and then shifted inside the limits. Zooming out stops when the first axis spans its limits, and zooming in at the first `limits.minSpan` in the group (see `AxisLimits`).
+* Chains, cycles, and links to an axis of the same orientation or of another `PlotView` are ignored with a warning.
+* While either axis uses a log scale, the lock is suspended with a warning.
+* While the plot is hidden, no viewport range is widened; the lock is applied when the plot is shown.
+* Clearing the property leaves the viewport ranges as they are.
+
+
+
+
+![Axis aspectAxis](../assets/api/Axis_aspectAxis.webp)
+ 
 
 
         
@@ -319,7 +340,11 @@ qreal QAccelPlot::Axis::aspectRatio;
 
 
 
-A ratio of 1 draws one data unit equally long on both axes. Zero, negative, and non-finite values are rejected. 
+A ratio of 1 draws one data unit equally long on both axes. Zero, negative, and non-finite values are rejected.
+
+
+![Axis aspectRatio](../assets/api/Axis_aspectRatio.webp)
+ 
 
 
         
@@ -338,7 +363,11 @@ bool QAccelPlot::Axis::autoRescale;
 
 
 
-While `true`, every data update of a bound series sets the viewport as `rescaleToData()` does, replacing a viewport set by panning, zooming, or `viewportMin` / `viewportMax`. Each update scans the series' records unless their data ranges were passed with the data. The viewport is kept when the last series on the axis clears its data. A viewport range declared reversed stays reversed. Has no effect while `autoScroll.span` is set on a linear axis. 
+While `true`, every data update of a bound series sets the viewport as `rescaleToData()` does, replacing a viewport set by panning, zooming, or `viewportMin` / `viewportMax`. Replacing the data scans it unless its data ranges are passed with it; appending does not. The viewport is kept when the last series on the axis clears its data. A viewport range declared reversed stays reversed. Has no effect while `autoScroll.span` is set on a linear axis.
+
+
+![Axis autoRescale](../assets/api/Axis_autoRescale.webp)
+ 
 
 
         
@@ -357,7 +386,11 @@ AxisAutoScroll* QAccelPlot::Axis::autoScroll;
 
 
 
-Off by default. See `AxisAutoScroll`. 
+Off by default. See `AxisAutoScroll`.
+
+
+![Axis autoScroll](../assets/api/Axis_autoScroll.webp)
+ 
 
 
         
@@ -376,6 +409,11 @@ QColor QAccelPlot::Axis::baselineColor;
 
 
 
+![Axis baselineColor](../assets/api/Axis_baselineColor.webp)
+ 
+
+
+        
 
 <hr>
 
@@ -391,6 +429,11 @@ qreal QAccelPlot::Axis::baselinePadding;
 
 
 
+![Axis baselinePadding](../assets/api/Axis_baselinePadding.webp)
+ 
+
+
+        
 
 <hr>
 
@@ -406,6 +449,11 @@ qreal QAccelPlot::Axis::baselineWidth;
 
 
 
+![Axis baselineWidth](../assets/api/Axis_baselineWidth.webp)
+ 
+
+
+        
 
 <hr>
 
@@ -436,7 +484,7 @@ qreal QAccelPlot::Axis::dataMin;
 
 
 
-Computed from the series when read after a data update, which scans their records unless their data ranges were passed with the data. A value set here is used until a bound series with data changes its records. `dataMinChanged()` also announces a data update whose new minimum has not been computed yet. 
+Computed from the series when read. The first read after their data was replaced scans their records unless their data ranges were passed with the data. A value set here is used until a bound series with data changes its records. `dataMinChanged()` also announces a data update whose new minimum has not been computed yet. 
 
 
         
@@ -448,13 +496,18 @@ Computed from the series when read after a data update, which scans their record
 
 ### property hoverColor {#property-hovercolor-12}
 
-_Tick and label color applied when the axis is hovered. Default:_ `Colors.dark.hover` _._
+_Color of the baseline, ticks, tick labels, and axis label while the axis is hovered. Default:_ `Colors.dark.hover` _._
 ```C++
 QColor QAccelPlot::Axis::hoverColor;
 ```
 
 
 
+![Axis hoverColor](../assets/api/Axis_hoverColor.webp)
+ 
+
+
+        
 
 <hr>
 
@@ -497,14 +550,28 @@ bool QAccelPlot::Axis::hovered;
 
 ### property interactions {#property-interactions-12}
 
-_Mouse gestures on the axis that change its viewport range. Default:_ `Interaction.All` _._
+_Mouse gestures that change the viewport range. Default:_ `Interaction.All` _._
 ```C++
 InteractionNS::Interactions QAccelPlot::Axis::interactions;
 ```
 
 
 
-A drag on the axis follows `Interaction.Pan`, the wheel over the axis follows `Interaction.Zoom`, and a double-click on the axis follows `Interaction.Rescale`. A gesture the axis doesn't allow changes no range on any axis: a drag or double-click is still consumed, and `doubleClicked()` is still emitted. The plot ignores a wheel event that changes no viewport range, because of the flags or `limits`, so a `Flickable` around it scrolls; only during a rectangle selection does it consume every wheel event. Gestures in the plot area follow the same flags: a drag pans, the wheel and a rectangle selection zoom, and a double-click rescales only the attached axes that allow it. The flags are read on every event, so a change during a drag applies at the next move. An axis locked through `aspectAxis` zooms with its group, and only when every axis in the group has `Interaction.Zoom`; panning stays per axis. After a double-click rescales the axes that allow it, the lock may widen any axis in the group, whatever its flags. Setting the viewport from code is not affected. 
+
+* `Interaction.Pan:` a drag on the axis or in the plot area.
+* `Interaction.Zoom:` the wheel over the axis or the plot area, and a rectangle selection.
+* `Interaction.Rescale:` a double-click on the axis or in the plot area.
+
+
+
+
+A gesture in the plot area changes only the attached axes that allow it. A gesture on an axis that doesn't allow it changes no range on any axis: a drag or double-click is still consumed, and `doubleClicked()` is still emitted. The plot ignores a wheel event that changes no viewport range, because of the flags or `limits`, so a `Flickable` around it scrolls; only during a rectangle selection does it consume every wheel event.
+
+
+Axes locked through `aspectAxis` zoom as a group, and only when every axis in it has `Interaction.Zoom`; panning stays per axis. After a double-click, the lock may widen any axis in the group, whatever its flags.
+
+
+The flags are read on every event, so a change during a drag applies at the next move. Setting the viewport from code is not affected. 
 
 
         
@@ -538,6 +605,11 @@ qreal QAccelPlot::Axis::layoutSize;
 
 
 
+![Axis layoutSize](../assets/api/Axis_layoutSize.webp)
+ 
+
+
+        
 
 <hr>
 
@@ -572,7 +644,18 @@ bool QAccelPlot::Axis::logScale;
 
 
 
-A viewport bound at or below 0 is replaced by the smallest positive data value, with the space that `rescaleToData()` leaves, or by a thousandth of the other bound when there is no such value below it. When both bounds are at or below 0, the viewport range is fitted to the data, or set to 0.001 to 1 without positive data. The direction is kept, and so is the range when the scale is linear again. The bound is replaced once control returns to the event loop, or at once when `logScale` is turned on for an axis with data. 
+A viewport range that is not positive is replaced, keeping its direction:
+* One bound at or below 0 becomes the smallest positive data value, with the space that `rescaleToData()` leaves, or a thousandth of the other bound when there is no such value below it.
+* Both bounds at or below 0 are fitted to the data, or set to 0.001 to 1 without positive data.
+
+
+
+
+This happens once control returns to the event loop, or at once when `logScale` is turned on for an axis with data. Returning to a linear scale does not restore the replaced bounds.
+
+
+![Axis logScale](../assets/api/Axis_logScale.webp)
+ 
 
 
         
@@ -612,7 +695,11 @@ A fit leaves it beyond both ends of the data range: with 0.1, data from 20 to 30
 `autoScroll` leaves it after the newest value only, as a fraction of the visible span of data and added to it: with 0.1, an `autoScroll.span` of 20, and the newest value at 60, the axis shows 40 to 62.
 
 
-Padding past a bound of `limits` is dropped, so `limits.lowerBound: 0` keeps bars on the plot edge. A changed value applies at once while `autoRescale` or an unpaused `autoScroll` is in effect, otherwise at the next fit or when scrolling resumes. While they are in effect with padding, a changed bound also fits or scrolls to the data again. Negative and non-finite values are rejected. 
+Padding past a bound of `limits` is dropped, so `limits.lowerBound: 0` keeps bars on the plot edge. A changed value applies at once while `autoRescale` or an unpaused `autoScroll` is in effect, otherwise at the next fit or when scrolling resumes. While they are in effect with padding, a changed bound also fits or scrolls to the data again. Negative and non-finite values are rejected.
+
+
+![Axis rangePadding](../assets/api/Axis_rangePadding.webp)
+ 
 
 
         
@@ -624,13 +711,21 @@ Padding past a bound of `limits` is dropped, so `limits.lowerBound: 0` keeps bar
 
 ### property side {#property-side-12}
 
-[_**Side**_](classQAccelPlot_1_1Axis.md#enum-side) _of the plot on which the axis is drawn: Left, Top, Right, or Bottom. Assigned automatically for xAxis, yAxis, x2Axis, and y2Axis; set explicitly for an axis placed in extraAxes._
+[_**Side**_](classQAccelPlot_1_1Axis.md#enum-side) _of the plot on which the axis is drawn. Default:_`Axis.Bottom` _._
 ```C++
 Side QAccelPlot::Axis::side;
 ```
 
 
 
+Changing it also sets `orientation`. The plot assigns it for `xAxis`, `yAxis`, `x2Axis`, and `y2Axis`; set it yourself for an axis in `extraAxes`.
+
+
+![Axis side](../assets/api/Axis_side.webp)
+ 
+
+
+        
 
 <hr>
 
@@ -692,14 +787,14 @@ Kept inside `limits`, and above 0 on a log scale (see `logScale`), once control 
 
 ### property zoomScaleFactor {#property-zoomscalefactor-12}
 
-_Fraction by which the visible range is multiplied on each inward mouse-wheel step. Must be in (0, 1). Default: 0.9._ 
+_Factor that multiplies the visible range on each mouse-wheel step that zooms in. Default: 0.9._ 
 ```C++
 qreal QAccelPlot::Axis::zoomScaleFactor;
 ```
 
 
 
-On a zoom-in step the range is multiplied by this value; on zoom-out by its reciprocal. Decrease the factor (e.g. 0.5) to zoom faster; increase it toward 1.0 (e.g. 0.95) to zoom more slowly. 
+A zoom-out step multiplies the range by the reciprocal. A smaller factor zooms faster. Values are clamped to [0, 1], where 0 zooms like 0.01 and 1 like 0.99. 
 
 
         
@@ -833,13 +928,17 @@ void QAccelPlot::Axis::dataMinChanged;
 
 ### signal doubleClicked {#signal-doubleclicked}
 
-_Emitted when the axis is double-clicked with the left button. Call_ `event->accept()` _to suppress built-in handling (rescale this axis to its data, or resume its_`autoScroll` _, when it belongs to a_`PlotView` _)._
+_Emitted when the axis is double-clicked with the left button._ 
 ```C++
 void QAccelPlot::Axis::doubleClicked;
 ```
 
 
 
+Call `event->accept()` to suppress built-in handling (rescale this axis to its data, or resume its `autoScroll`, when it belongs to a `PlotView`). 
+
+
+        
 
 <hr>
 
@@ -1270,7 +1369,7 @@ bool QAccelPlot::Axis::hasDataRange () const
 
 ### function hoverColor {#function-hovercolor-22}
 
-_Returns the hovered tick/label color._ 
+_Returns the color of the axis while it is hovered._ 
 ```C++
 QColor QAccelPlot::Axis::hoverColor () const
 ```
@@ -1450,7 +1549,7 @@ Qt::Orientation QAccelPlot::Axis::orientation () const
 
 ### function paint {#function-paint}
 
-_Paints the axis widget (tick marks, labels, label text, background)._ 
+_Paints the baseline, ticks, tick labels, and axis label._ 
 ```C++
 void QAccelPlot::Axis::paint (
     QPainter * painter
@@ -1684,7 +1783,7 @@ Unlike `setDataMin()` and `setDataMax()`, this never computes the range from the
 
 ### function setHoverColor {#function-sethovercolor}
 
-_Sets the hovered color to_ _c_ _._
+_Sets the color of the axis while it is hovered to_ _c_ _._
 ```C++
 void QAccelPlot::Axis::setHoverColor (
     const QColor & c
@@ -1876,7 +1975,7 @@ Unlike `setViewportMin()` followed by `setViewportMax()`, handlers never see one
 
 ### function setZoomScaleFactor {#function-setzoomscalefactor}
 
-_Sets the zoom scale factor to_ _factor_ _(clamped to the range (0, 1)); NaN is ignored._
+_Sets the zoom scale factor to_ _factor_ _, clamped to [0, 1]; NaN is ignored._
 ```C++
 void QAccelPlot::Axis::setZoomScaleFactor (
     qreal factor
@@ -1885,10 +1984,6 @@ void QAccelPlot::Axis::setZoomScaleFactor (
 
 
 
-Smaller values (e.g. 0.5) produce faster zooming; values closer to 1.0 (e.g. 0.95) produce slower zooming. 
-
-
-        
 
 <hr>
 

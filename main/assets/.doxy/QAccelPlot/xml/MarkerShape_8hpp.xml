@@ -44,7 +44,7 @@
 <codeline lineno="14"><highlight class="normal">Q_NAMESPACE</highlight></codeline>
 <codeline lineno="15"><highlight class="normal">QML_NAMED_ELEMENT(MarkerShape)</highlight></codeline>
 <codeline lineno="16"><highlight class="normal"></highlight></codeline>
-<codeline lineno="17"><highlight class="normal"></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight><highlight class="comment">//<sp/>The<sp/>shaders<sp/>select<sp/>a<sp/>shape<sp/>by<sp/>its<sp/>value<sp/>minus<sp/>one,<sp/>so<sp/>append<sp/>new<sp/>shapes<sp/>at<sp/>the<sp/>end<sp/>and<sp/>never<sp/>reorder<sp/>or<sp/>insert.</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="22"><highlight class="normal"></highlight><highlight class="keyword">enum<sp/>class</highlight><highlight class="normal"><sp/><ref refid="namespaceQAccelPlot_1_1MarkerShapeNS_1a55dac9f7d8eefc9961efce5cf986d8fd" kindref="member">Shape</ref><sp/>{</highlight></codeline>
 <codeline lineno="23"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespaceQAccelPlot_1_1MarkerShapeNS_1a55dac9f7d8eefc9961efce5cf986d8fda6adf97f83acf6453d4a6a4b1070f3754" kindref="member">None</ref>,<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
 <codeline lineno="24"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespaceQAccelPlot_1_1MarkerShapeNS_1a55dac9f7d8eefc9961efce5cf986d8fda30954d90085f6eaaf5817917fc5fecb3" kindref="member">Circle</ref>,<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>

@@ -211,7 +211,7 @@ The default property. The animations run together on the timeline of each item, 
 
 * Supported: `NumberAnimation` and other numeric `PropertyAnimation` types, `PropertyAction`, `PauseAnimation`, `SequentialAnimation`, and `ParallelAnimation`, with finite `loops`.
 * A missing `from` continues from the opacity reached so far, and a missing `to` is 1. Before its first animation starts, an item shows that animation's start opacity.
-* Other animations, such as `SpringAnimation` or `ScriptAction`, and animations of other properties log a warning and only add their duration.
+* Other animations, such as `SpringAnimation` or `ScriptAction`, log a warning and are ignored. Animations of other properties log a warning and only add their duration.
 * When the animations last longer than an item's share of `duration`, the start times of the items move closer together, so the transition still ends after `duration`.
 * The opacity is clamped to [0, 1], and every item is opaque again when the transition ends. 
 

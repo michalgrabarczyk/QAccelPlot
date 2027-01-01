@@ -1836,7 +1836,7 @@
 <tbody>
 <tr>
 <td style="text-align: right;">signal void</td>
-<td style="text-align: left;"><a href="./#signal-statuschanged"><strong>statusChanged</strong></a>  <br><em>Emitted when the readiness may have changed: after a data change, and when an index is ready.</em></td>
+<td style="text-align: left;"><a href="./#signal-statuschanged"><strong>statusChanged</strong></a>  <br><em>Emitted when the readiness may have changed: after a data change, and when an index is requested or ready.</em></td>
 </tr>
 </tbody>
 </table>
@@ -1891,7 +1891,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">Q_INVOKABLE <a href="../structQAccelPlot_1_1InspectionRecord/"><strong>InspectionRecord</strong></a></td>
-<td style="text-align: left;"><a href="#function-recordat"><strong>recordAt</strong></a> (int index) const<br><em>Returns the native record at</em> <em>index</em> <em>of a bar, rectangle, or band series.</em></td>
+<td style="text-align: left;"><a href="#function-recordat"><strong>recordAt</strong></a> (int index) const<br><em>Returns the native record at</em> <em>index</em> <em>of a series other than</em><code>LineCurve</code> <em>and</em><code>PointCloud</code> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">Q_INVOKABLE <a href="../structQAccelPlot_1_1InspectionRecord/"><strong>InspectionRecord</strong></a></td>
@@ -1918,18 +1918,18 @@
 <h2 id="detailed-description">Detailed Description<a class="headerlink" href="#detailed-description" title="Permanent link">&para;</a></h2>
 <p>Available as <code>PlotSeries::inspection</code>. Call it on the series' thread. Pixel arguments are series-local logical pixels; regions are inclusive data-space limits, where an infinite limit leaves that side unbounded and reversed limits are swapped.</p>
 <p>Queries cover every stored data point, also outside the viewport, and match data points rather than the line segments between them. Invalid data points never match, and equal distances resolve to the highest index. Statistics are data-point-weighted and use the original Y values.</p>
-<p><code>LineCurve</code> and <code>PointCloud</code> answer every query. Series whose X or Y values are finite and non-decreasing are searched in place, need no preparation, and stay queryable while records are appended; queries along one axis, such as <code>nearestByX()</code>, need that order along their own axis. Other series of up to 20,000 records are scanned per query. Larger ones are indexed on a worker thread first; until then queries return <code>Inspection.Preparing</code>. Requesting an index copies the series' buffer once on the calling thread, the index takes about 40 MB per million valid data points, and any data change discards it. Other series types expose native records through <code>recordAt()</code> and <code>recordAtPosition()</code> only; <code>HeatmapSeries</code> also answers <code>dataPointAtPosition()</code>.</p>
+<p><code>LineCurve</code> and <code>PointCloud</code> answer every query. Series whose X or Y values are finite and non-decreasing are searched in place, need no preparation, and stay queryable while records are appended; queries along one axis, such as <code>nearestByX()</code>, need that order along their own axis. Other series of up to 20,000 records are scanned per query. Larger ones are indexed on a worker thread first; until then queries return <code>Inspection.Preparing</code>. Requesting an index copies the series' buffer once on the calling thread, the index takes about 40 MB per million valid data points, and any data change other than replacing one valid data point with another discards it. Other series types expose native records through <code>recordAt()</code> and <code>recordAtPosition()</code> only; <code>HeatmapSeries</code> also answers <code>dataPointAtPosition()</code>.</p>
 <p><strong>See also:</strong> <a href="../classQAccelPlot_1_1PlotInspector/"><strong>PlotInspector</strong></a>, <a href="../classQAccelPlot_1_1SelectionTool/"><strong>SelectionTool</strong></a> </p>
 <h2 id="public-properties-documentation">Public Properties Documentation<a class="headerlink" href="#public-properties-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="property-status-12">property status<a class="headerlink" href="#property-status-12" title="Permanent link">&para;</a></h3>
 <p><em>Readiness for data point queries:</em> <code>Ready</code> <em>,</em><code>Idle</code> <em>,</em><code>Preparing</code> <em>,</em><code>Unsupported</code> <em>, or</em><code>Unavailable</code> <em>.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">QML_ANONYMOUSInspectionNS</span><span class="o">::</span><span class="n">Status</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">SeriesInspection</span><span class="o">::</span><span class="n">status</span><span class="p">;</span>
 </code></pre></div></p>
-<p>Bar, rectangle, band, and heatmap series are <code>Ready</code> while available; the queries that do not apply to them return <code>Unsupported</code>. <code>Unsupported</code> only for a series that answers no query. </p>
+<p>Series with native records, such as bars, are <code>Ready</code> while available; the queries that do not apply to them return <code>Unsupported</code>. <code>Unsupported</code> only for a series that answers no query. </p>
 <hr>
 <h2 id="public-signals-documentation">Public Signals Documentation<a class="headerlink" href="#public-signals-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="signal-statuschanged">signal statusChanged<a class="headerlink" href="#signal-statuschanged" title="Permanent link">&para;</a></h3>
-<p><em>Emitted when the readiness may have changed: after a data change, and when an index is ready.</em> 
+<p><em>Emitted when the readiness may have changed: after a data change, and when an index is requested or ready.</em> 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">SeriesInspection</span><span class="o">::</span><span class="n">statusChanged</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
@@ -2023,7 +2023,7 @@
 <hr>
 
 <h3 id="function-recordat">function recordAt<a class="headerlink" href="#function-recordat" title="Permanent link">&para;</a></h3>
-<p><em>Returns the native record at</em> <em>index</em> <em>of a bar, rectangle, or band series.</em>
+<p><em>Returns the native record at</em> <em>index</em> <em>of a series other than</em><code>LineCurve</code> <em>and</em><code>PointCloud</code> <em>.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">Q_INVOKABLE</span><span class="w"> </span><span class="n">InspectionRecord</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">SeriesInspection</span><span class="o">::</span><span class="n">recordAt</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">index</span>
 <a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>

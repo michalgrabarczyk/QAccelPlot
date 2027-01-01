@@ -1540,7 +1540,8 @@ SPDX-License-Identifier: MIT
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kr">const</span> <span class="nx">applied</span> <span class="o">=</span> <span class="nx">plot</span><span class="p">.</span><span class="nx">zoomToRect</span><span class="p">(</span><span class="nx">Qt</span><span class="p">.</span><span class="nx">rect</span><span class="p">(</span><span class="nx">left</span><span class="p">,</span> <span class="nx">top</span><span class="p">,</span> <span class="nx">width</span><span class="p">,</span> <span class="nx">height</span><span class="p">))</span>
 </code></pre></div>
 <p>It works with gestures disabled and supports logarithmic and reversed axes.
-It returns <code>false</code> without changing ranges if the selection or target axes are invalid.</p>
+It returns <code>false</code> without changing ranges if the part of the rectangle inside the
+plot area is below <code>minimumSize</code>, or if no axis allows <code>Interaction.Zoom</code>.</p>
 <p>Complete source: <a href="https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/plot_types/point_cloud"><code>examples/plot_types/point_cloud</code></a></p>
 
 

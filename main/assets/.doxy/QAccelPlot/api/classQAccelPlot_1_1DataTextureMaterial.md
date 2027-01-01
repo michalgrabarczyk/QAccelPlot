@@ -176,7 +176,7 @@ flowchart TB
 ## Detailed Description
 
 
-Subclasses (`LineMaterial`, `RectMaterial`) extend the UBO (Uniform Buffer Object) with type-specific fields. The shared uniform block occupies the first 116 bytes of the std140 UBO: 
+Subclasses extend the UBO (Uniform Buffer Object) with type-specific fields. `writeCommonUniforms()` writes the shared uniforms to its first 116 bytes; `LineMaterial` and `BandMaterial` write their own layouts instead. 
 
 **
 **

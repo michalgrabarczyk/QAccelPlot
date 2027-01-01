@@ -697,7 +697,7 @@
     <detaileddescription>
 <para>A bin spans from its lower edge up to, but not including, its upper edge; the last bin also includes its upper edge. NaN samples and samples outside the edges are not counted.</para>
 <para>A <computeroutput>binCount</computeroutput> argument must be from 1 to 1,000,000. Other values log a warning and give an empty result.</para>
-<para>The functions are stateless, so a histogram can be built on a worker thread and its data passed to <computeroutput>postData()</computeroutput>.</para>
+<para>The functions are stateless, so a histogram can be built on a worker thread and its data passed to <computeroutput><ref refid="classQAccelPlot_1_1BarSeries_1a1d918989e80e29b968f4680f811f419a" kindref="member">BarSeries::postRangedData()</ref></computeroutput>.</para>
 <para><programlisting><codeline><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>histogram<sp/>=<sp/><ref refid="classQAccelPlot_1_1Histogram_1ae8d360e2feef940b010358bee6a7f8df" kindref="member">Histogram::fromSamples</ref>(samples.data(),<sp/>samples.size(),<sp/>40);</highlight></codeline>
 <codeline><highlight class="normal"><ref refid="classQAccelPlot_1_1Histogram_1a70756f424261ec1d0498d9661ed7d313" kindref="member">bars</ref>-&gt;setRangedData(histogram.barData(),<sp/>histogram.binCount());</highlight></codeline>
 </programlisting></para>

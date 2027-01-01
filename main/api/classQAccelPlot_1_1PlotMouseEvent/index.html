@@ -1771,7 +1771,7 @@
 <tbody>
 <tr>
 <td style="text-align: right;">property bool</td>
-<td style="text-align: left;"><a href="./#property-accepted"><strong>accepted</strong></a>  <br><em>Whether this event has been accepted by a handler. Read via</em> <code>isAccepted()</code> <em>; set via</em><code>accept()</code> <em>or</em><code>ignore()</code> <em>.</em></td>
+<td style="text-align: left;"><a href="./#property-accepted"><strong>accepted</strong></a>  <br><em>Whether a handler accepted the event; setting it equals calling</em> <code>accept()</code> <em>or</em><code>ignore()</code> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">property Qt::MouseButton</td>
@@ -1847,12 +1847,12 @@
 </tbody>
 </table>
 <h2 id="detailed-description">Detailed Description<a class="headerlink" href="#detailed-description" title="Permanent link">&para;</a></h2>
-<p>An instance of this class is passed to each <code>PlotView</code> mouse signal and to <code>Axis::doubleClicked()</code>. Mirrors the Qt <code>QEvent</code> API: call <code>accept()</code> in a handler to consume the event and suppress the built-in handling (dragging, double-click rescaling, etc.).</p>
+<p>Passed to each <code>PlotView</code> mouse signal and to <code>Axis::doubleClicked()</code>. Call <code>accept()</code> in a handler to consume the event and suppress the built-in handling (dragging, double-click rescaling, etc.).</p>
 <p><strong>Note:</strong></p>
 <p>The object is owned by <code>QAccelPlot</code> and is reused across events — do not store a reference to it beyond the signal handler. </p>
 <h2 id="public-properties-documentation">Public Properties Documentation<a class="headerlink" href="#public-properties-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="property-accepted">property accepted<a class="headerlink" href="#property-accepted" title="Permanent link">&para;</a></h3>
-<p><em>Whether this event has been accepted by a handler. Read via</em> <code>isAccepted()</code> <em>; set via</em><code>accept()</code> <em>or</em><code>ignore()</code> <em>.</em>
+<p><em>Whether a handler accepted the event; setting it equals calling</em> <code>accept()</code> <em>or</em><code>ignore()</code> <em>.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">PlotMouseEvent</span><span class="o">::</span><span class="n">accepted</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>

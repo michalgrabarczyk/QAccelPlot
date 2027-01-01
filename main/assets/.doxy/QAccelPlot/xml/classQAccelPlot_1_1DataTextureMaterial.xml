@@ -430,7 +430,7 @@
 <para>Base QSGMaterial that samples series data from a <computeroutput><ref refid="classQAccelPlot_1_1DataTexture" kindref="compound">DataTexture</ref></computeroutput> and exposes shared shader uniforms. </para>
     </briefdescription>
     <detaileddescription>
-<para>Subclasses (<computeroutput><ref refid="classQAccelPlot_1_1LineMaterial" kindref="compound">LineMaterial</ref></computeroutput>, <computeroutput><ref refid="classQAccelPlot_1_1RectMaterial" kindref="compound">RectMaterial</ref></computeroutput>) extend the UBO (Uniform Buffer Object) with type-specific fields. The shared uniform block occupies the first 116 bytes of the std140 UBO: <simplesect kind="par"><title>UBO layout (std140)</title><para><itemizedlist>
+<para>Subclasses extend the UBO (Uniform Buffer Object) with type-specific fields. <computeroutput><ref refid="classQAccelPlot_1_1DataTextureMaterial_1a3c4115d0b9f08938db44fd529c10f24b" kindref="member">writeCommonUniforms()</ref></computeroutput> writes the shared uniforms to its first 116 bytes; <computeroutput><ref refid="classQAccelPlot_1_1LineMaterial" kindref="compound">LineMaterial</ref></computeroutput> and <computeroutput><ref refid="classQAccelPlot_1_1BandMaterial" kindref="compound">BandMaterial</ref></computeroutput> write their own layouts instead. <simplesect kind="par"><title>UBO layout (std140)</title><para><itemizedlist>
 <listitem><para>0–63 mat4 transform matrix</para>
 </listitem><listitem><para>64–79 vec4 color</para>
 </listitem><listitem><para>80–87 vec2 domainMin</para>

@@ -23,7 +23,7 @@ namespace MarkerShapeNS {
 Q_NAMESPACE
 QML_NAMED_ELEMENT(MarkerShape)
 
-
+// The shaders select a shape by its value minus one, so append new shapes at the end and never reorder or insert.
 enum class Shape {
     None,          
     Circle,        

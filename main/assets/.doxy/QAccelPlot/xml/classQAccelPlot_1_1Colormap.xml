@@ -13,7 +13,7 @@
         <enumvalue id="classQAccelPlot_1_1Colormap_1aa15fef934b0935f5a3b0f904b849f4fda951ee92ee5e947e1e7e1cb6376523c1a" prot="public">
           <name>Viridis</name>
           <briefdescription>
-<para>Perceptually uniform, dark blue to yellow. </para>
+<para>Perceptually uniform, dark purple to yellow. </para>
           </briefdescription>
           <detaileddescription>
           </detaileddescription>
@@ -37,7 +37,7 @@
         <enumvalue id="classQAccelPlot_1_1Colormap_1aa15fef934b0935f5a3b0f904b849f4fda1b62e99f86d45e754e5e79d9fa9dfcde" prot="public">
           <name>Magma</name>
           <briefdescription>
-<para>Perceptually uniform, black to pale pink through purple. </para>
+<para>Perceptually uniform, black to pale yellow through purple and pink. </para>
           </briefdescription>
           <detaileddescription>
           </detaileddescription>

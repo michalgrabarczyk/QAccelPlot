@@ -75,7 +75,7 @@ _Vertices of a series that draws each rectangle as a quad positioned from a data
 |  void | [**copyTo**](#function-copyto) (QSGGeometry & geometry) const<br>_Reallocates_ _geometry_ _to_`vertexCount` _vertices and copies the vertices into it._ |
 |  void | [**invalidate**](#function-invalidate) () noexcept<br>_Marks the vertices stale, keeping their allocation for the next rebuild._  |
 |  void | [**rebuild**](#function-rebuild) (int rectCount, const [**SlotFunction**](classQAccelPlot_1_1Internal_1_1RectVertexCache.md#typedef-slotfunction) & slotAt) <br>_Rebuilds the vertices of_ _rectCount_ _rectangles, keeping the allocation when it fits._ |
-|  bool | [**valid**](#function-valid) () noexcept const<br>_Returns whether the vertices match the last rebuild._  |
+|  bool | [**valid**](#function-valid) () noexcept const<br>_Returns whether the vertices were rebuilt since the last_ `invalidate()` _._ |
 |  int | [**vertexCount**](#function-vertexcount) () noexcept const<br>_Returns the number of cached vertices._  |
 
 
@@ -227,7 +227,7 @@ void QAccelPlot::Internal::RectVertexCache::rebuild (
 
 ### function valid {#function-valid}
 
-_Returns whether the vertices match the last rebuild._ 
+_Returns whether the vertices were rebuilt since the last_ `invalidate()` _._
 ```C++
 bool QAccelPlot::Internal::RectVertexCache::valid () noexcept const
 ```

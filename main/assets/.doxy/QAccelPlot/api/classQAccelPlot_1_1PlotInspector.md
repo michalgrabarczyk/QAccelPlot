@@ -69,11 +69,11 @@ flowchart TB
 
 | Type | Name |
 | ---: | :--- |
-| property bool | [**active**](classQAccelPlot_1_1PlotInspector.md#property-active-12)  <br>_True while enabled and the cursor is inside the plot area._  |
+| property bool | [**active**](classQAccelPlot_1_1PlotInspector.md#property-active-12)  <br>_True while enabled and the cursor is inside the plot area; for a cursor set from code, only its X counts, or its Y when it has no X._  |
 | property QPointF | [**crosshairPosition**](classQAccelPlot_1_1PlotInspector.md#property-crosshairposition-12)  <br>_Crosshair position in plot-local logical pixels: the cursor's, or the matched data point's with_ `snapToDataPoint` _. A coordinate the cursor lacks is NaN._ |
 | property qreal | [**cursorPixelX**](classQAccelPlot_1_1PlotInspector.md#property-cursorpixelx-12)  <br>_Cursor X in plot-local logical pixels, the pixel of_ `cursorX` _; NaN when the cursor has no X._ |
 | property qreal | [**cursorPixelY**](classQAccelPlot_1_1PlotInspector.md#property-cursorpixely-12)  <br>_Cursor Y in plot-local logical pixels, the pixel of_ `cursorY` _; see_`cursorPixelX` _._ |
-| property qreal | [**cursorX**](classQAccelPlot_1_1PlotInspector.md#property-cursorx-12)  <br>_Cursor X on the plot's primary X axis: the pointer's while_ `followPointer` _is true, NaN when it is outside._ |
+| property qreal | [**cursorX**](classQAccelPlot_1_1PlotInspector.md#property-cursorx-12)  <br>_Cursor X on the plot's primary X axis. While_ `followPointer` _is true: the crosshair's, or NaN when the pointer is outside._ |
 | property QString | [**cursorXText**](classQAccelPlot_1_1PlotInspector.md#property-cursorxtext-12)  <br>_Crosshair X formatted by the plot's primary X axis._  |
 | property qreal | [**cursorY**](classQAccelPlot_1_1PlotInspector.md#property-cursory-12)  <br>_Cursor Y on the plot's primary Y axis; see_ `cursorX` _. NaN leaves the cursor without a Y._ |
 | property QString | [**cursorYText**](classQAccelPlot_1_1PlotInspector.md#property-cursorytext-12)  <br>_Crosshair Y formatted by the plot's primary Y axis; empty without a cursor Y._  |
@@ -159,7 +159,7 @@ flowchart TB
 |  void | [**setSummaries**](#function-setsummaries) (bool enabled) <br>_Enables or disables neighborhood statistics._  |
 |  void | [**setSummaryRadius**](#function-setsummaryradius) (qreal radius) <br>_Sets the summary half-width; negative and nonfinite values are ignored._  |
 |  bool | [**snapToDataPoint**](#function-snaptodatapoint-22) () const<br>_Returns whether the crosshair snaps to the closest matching data point._  |
-|  Q\_INVOKABLE void | [**stepCursor**](#function-stepcursor) (int steps) <br>_Moves the cursor_ _steps_ _source records along the first matching XY series and stops following the pointer._ |
+|  Q\_INVOKABLE void | [**stepCursor**](#function-stepcursor) (int steps) <br>_Moves the cursor_ _steps_ _valid data points along the first matching XY series, back when negative, and stops following the pointer._ |
 |  bool | [**summaries**](#function-summaries-22) () const<br>_Returns whether rows include neighborhood statistics._  |
 |  qreal | [**summaryRadius**](#function-summaryradius-22) () const<br>_Returns the summary half-width in logical pixels._  |
 |  int | [**validCount**](#function-validcount-22) () const<br>_Returns the number of rows with a matching data point._  |
@@ -240,7 +240,7 @@ enum QAccelPlot::PlotInspector::Mode {
 
 ### property active {#property-active-12}
 
-_True while enabled and the cursor is inside the plot area._ 
+_True while enabled and the cursor is inside the plot area; for a cursor set from code, only its X counts, or its Y when it has no X._ 
 ```C++
 bool QAccelPlot::PlotInspector::active;
 ```
@@ -304,7 +304,7 @@ qreal QAccelPlot::PlotInspector::cursorPixelY;
 
 ### property cursorX {#property-cursorx-12}
 
-_Cursor X on the plot's primary X axis: the pointer's while_ `followPointer` _is true, NaN when it is outside._
+_Cursor X on the plot's primary X axis. While_ `followPointer` _is true: the crosshair's, or NaN when the pointer is outside._
 ```C++
 qreal QAccelPlot::PlotInspector::cursorX;
 ```
@@ -1398,7 +1398,7 @@ bool QAccelPlot::PlotInspector::snapToDataPoint () const
 
 ### function stepCursor {#function-stepcursor}
 
-_Moves the cursor_ _steps_ _source records along the first matching XY series and stops following the pointer._
+_Moves the cursor_ _steps_ _valid data points along the first matching XY series, back when negative, and stops following the pointer._
 ```C++
 Q_INVOKABLE void QAccelPlot::PlotInspector::stepCursor (
     int steps

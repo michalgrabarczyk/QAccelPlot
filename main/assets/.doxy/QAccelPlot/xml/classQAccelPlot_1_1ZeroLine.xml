@@ -48,13 +48,14 @@
         <read>width</read>
         <write>setWidth</write>
         <briefdescription>
-<para>Width in pixels of the zero line, clamped to at least 0. A width of 0 hides the zero line and the grid line it replaces. Default: 2. </para>
+<para>Width in pixels of the zero line, clamped to at least 0. Default: 2. </para>
         </briefdescription>
         <detaileddescription>
+<para>A width of 0 hides the zero line and the grid line it replaces. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" line="31" column="5" bodyfile="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" bodystart="31" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" line="33" column="5" bodyfile="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" bodystart="33" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -71,7 +72,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" line="61" column="10" bodyfile="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" bodystart="61" bodyend="61"/>
+        <location file="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" line="63" column="10" bodyfile="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" bodystart="63" bodyend="63"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1ZeroLine_1ab8bf515263e83b9a58dc48e0fd505408" prot="private" static="no" mutable="no">
         <type>QColor</type>
@@ -86,7 +87,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" line="62" column="12" bodyfile="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" bodystart="62" bodyend="62"/>
+        <location file="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" line="64" column="12" bodyfile="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" bodystart="64" bodyend="64"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1ZeroLine_1a8c8720ba701bb6d7c2d20209bfafa944" prot="private" static="no" mutable="no">
         <type>qreal</type>
@@ -101,7 +102,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" line="63" column="11" bodyfile="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" bodystart="63" bodyend="63"/>
+        <location file="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" line="65" column="11" bodyfile="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" bodystart="65" bodyend="65"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -123,7 +124,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" line="35" column="14"/>
+        <location file="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" line="37" column="14"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1ZeroLine_1abcff0b66ba52302fbcc68948886edcd2" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -138,7 +139,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" line="38" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" line="40" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1ZeroLine_1a36296c47728c22832416737e9c82d809" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -157,7 +158,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" line="40" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" line="42" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1ZeroLine_1a754b4cd6733f9b0ff4a640151751e180" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>QColor</type>
@@ -172,7 +173,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" line="43" column="12"/>
+        <location file="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" line="45" column="12"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1ZeroLine_1a1ed6ee974ca4f6c6c95fee1a1e463604" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -191,7 +192,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" line="45" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" line="47" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1ZeroLine_1ae2e41ddcfe43cc5744f2f1223ddc1bea" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>qreal</type>
@@ -206,7 +207,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" line="48" column="11"/>
+        <location file="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" line="50" column="11"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1ZeroLine_1ad07ca28bc08942135cc3597be6ae7117" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -225,7 +226,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" line="50" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" line="52" column="10"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="signal">
@@ -242,7 +243,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" line="54" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" line="56" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1ZeroLine_1a48013f3163af92e943e726d9e3f87521" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -257,7 +258,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" line="56" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" line="58" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1ZeroLine_1a904061b700a9d560c53a41f2ed8e38b0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -272,7 +273,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" line="58" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" line="60" column="10"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -306,7 +307,7 @@
         <label>QObject</label>
       </node>
     </collaborationgraph>
-    <location file="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" line="23" column="1" bodyfile="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" bodystart="23" bodyend="64"/>
+    <location file="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" line="23" column="1" bodyfile="QAccelPlot/src/QAccelPlot/grid/ZeroLine.hpp" bodystart="23" bodyend="66"/>
     <listofallmembers>
       <member refid="classQAccelPlot_1_1ZeroLine_1a9b96c35eeb4982730fc94f8cfb5513ce" prot="public" virt="non-virtual"><scope>QAccelPlot::ZeroLine</scope><name>color</name></member>
       <member refid="classQAccelPlot_1_1ZeroLine_1a754b4cd6733f9b0ff4a640151751e180" prot="public" virt="non-virtual"><scope>QAccelPlot::ZeroLine</scope><name>color</name></member>

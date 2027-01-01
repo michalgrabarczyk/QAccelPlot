@@ -4795,7 +4795,7 @@
 </code></pre></div></p>
 <p>On a linear axis all labels share one step:
 * Without bound ticks, <code>TickSet::step</code>.
-* With bound ticks, the finer of <code>TickSet::step</code> and a thousandth of the visible span, rounded up to a power of ten.</p>
+* With bound ticks, the finer of <code>TickSet::step</code> and the step of the third significant digit of the visible span, such as 0.1 for a span of 10.</p>
 <p>With <code>TickSet::logScale</code> each label has its own step:
 * A power of ten: its own value.
 * Any other explicit tick: the last digit its value needs, at most the third.

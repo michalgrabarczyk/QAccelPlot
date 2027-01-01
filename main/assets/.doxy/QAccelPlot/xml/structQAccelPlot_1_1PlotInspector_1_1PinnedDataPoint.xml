@@ -15,7 +15,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/PlotInspector.hpp" line="233" column="18" bodyfile="QAccelPlot/src/QAccelPlot/inspection/PlotInspector.hpp" bodystart="233" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/PlotInspector.hpp" line="235" column="18" bodyfile="QAccelPlot/src/QAccelPlot/inspection/PlotInspector.hpp" bodystart="235" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="structQAccelPlot_1_1PlotInspector_1_1PinnedDataPoint_1a204dc9d1c70c93c77c63e4c7208d7327" prot="public" static="no" mutable="no">
         <type>int</type>
@@ -30,7 +30,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/PlotInspector.hpp" line="234" column="13" bodyfile="QAccelPlot/src/QAccelPlot/inspection/PlotInspector.hpp" bodystart="234" bodyend="234"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/PlotInspector.hpp" line="236" column="13" bodyfile="QAccelPlot/src/QAccelPlot/inspection/PlotInspector.hpp" bodystart="236" bodyend="236"/>
       </memberdef>
       <memberdef kind="variable" id="structQAccelPlot_1_1PlotInspector_1_1PinnedDataPoint_1ae7a730d868355d12168e1d278d141e7c" prot="public" static="no" mutable="no">
         <type>quint64</type>
@@ -45,14 +45,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/inspection/PlotInspector.hpp" line="235" column="17" bodyfile="QAccelPlot/src/QAccelPlot/inspection/PlotInspector.hpp" bodystart="235" bodyend="235"/>
+        <location file="QAccelPlot/src/QAccelPlot/inspection/PlotInspector.hpp" line="237" column="17" bodyfile="QAccelPlot/src/QAccelPlot/inspection/PlotInspector.hpp" bodystart="237" bodyend="237"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="QAccelPlot/src/QAccelPlot/inspection/PlotInspector.hpp" line="232" column="5" bodyfile="QAccelPlot/src/QAccelPlot/inspection/PlotInspector.hpp" bodystart="232" bodyend="236"/>
+    <location file="QAccelPlot/src/QAccelPlot/inspection/PlotInspector.hpp" line="234" column="5" bodyfile="QAccelPlot/src/QAccelPlot/inspection/PlotInspector.hpp" bodystart="234" bodyend="238"/>
     <listofallmembers>
       <member refid="structQAccelPlot_1_1PlotInspector_1_1PinnedDataPoint_1ae7a730d868355d12168e1d278d141e7c" prot="public" virt="non-virtual"><scope>QAccelPlot::PlotInspector::PinnedDataPoint</scope><name>dataRevision</name></member>
       <member refid="structQAccelPlot_1_1PlotInspector_1_1PinnedDataPoint_1a204dc9d1c70c93c77c63e4c7208d7327" prot="public" virt="non-virtual"><scope>QAccelPlot::PlotInspector::PinnedDataPoint</scope><name>index</name></member>

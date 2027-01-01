@@ -3354,7 +3354,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-extendxdatarange"><strong>extendXDataRange</strong></a> (qreal x) <br><em>Widens the X range to include</em> <em>x</em> <em>and notifies the bound axes.</em></td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1PlotSeries/#function-extendxdatarange"><strong>extendXDataRange</strong></a> (qreal x) <br><em>Widens the X range to include</em> <em>x</em> <em>and notifies the horizontal axis.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
@@ -3487,16 +3487,16 @@
 </tbody>
 </table>
 <h2 id="detailed-description">Detailed Description<a class="headerlink" href="#detailed-description" title="Permanent link">&para;</a></h2>
-<p>The <code>setData()</code> overloads retain double-precision coordinates, including large timestamp values. Methods whose names end in <code>F</code> store interleaved float XY pairs <code>[x0, y0, x1, y1, …]</code>. For maximum throughput prefer <code>setDataF(std::vector&lt;float&gt;&amp;&amp;, int)</code> or <code>postDataF(std::vector&lt;float&gt;&amp;&amp;, int)</code>, which move an already-interleaved float buffer with zero allocation and no type conversion. <code>postData(std::vector&lt;double&gt;&amp;&amp;, int)</code> hands off a double-precision buffer from a worker thread instead. The curve is rendered on the Qt Scene Graph render thread using GPU-side data textures, making it suitable for real-time plots with millions of points.</p>
+<p>The <code>setData()</code> overloads retain double-precision coordinates, including large timestamp values. Methods whose names end in <code>F</code> store interleaved float XY pairs <code>[x0, y0, x1, y1, …]</code>. For maximum throughput prefer <code>setDataF(std::vector&lt;float&gt;&amp;&amp;, int)</code> or <code>postDataF(std::vector&lt;float&gt;&amp;&amp;, int)</code>, which move an already-interleaved float buffer without copying or converting it, unless a transition animates the change. <code>postData(std::vector&lt;double&gt;&amp;&amp;, int)</code> hands off a double-precision buffer from a worker thread instead.</p>
 <p>**
 **</p>
 <p>Markers are configured through the <code>marker</code> grouped property, for example <code>marker.shape: QAccelPlot.MarkerShape.Circle</code>. No markers are drawn by default.</p>
 <p>**
 **</p>
-<p>Visual effects (gradient stroke, gradient fill) are attached via the <code>effects</code> list property.</p>
+<p>The <code>effects</code> list property takes <code>GradientStroke</code>, <code>GradientFill</code>, <code>Glow</code>, and <code>FadeTrail</code>.</p>
 <p>**
 **</p>
-<p><code>enterTransition</code> animates added points, <code>updateTransition</code> kept points, and <code>exitTransition</code> removed points, matched by index. Several curves can share one transition. Replacing or clearing a transition, cancelling it, or appending data during an animation skips to the new data.</p>
+<p><code>enterTransition</code> animates added points, <code>updateTransition</code> kept points, and <code>exitTransition</code> removed points, matched by index. Several curves can share one transition. During an animation, <code>appendData()</code>, <code>replaceData()</code>, lowering <code>capacity</code> below <code>count</code>, and replacing, clearing, or canceling a transition skip to the new data.</p>
 <p>**
 **</p>
 <p><code>stepMode</code> draws the line as steps, for example <code>stepMode : QAccelPlot.StepMode.After</code>. The gradient fill, dash pattern, and hover follow the steps, markers stay on the data points, and interpolated inspection reads the value a step holds. The line follows the data points in order and is not sorted by X.</p>

@@ -105,7 +105,7 @@ _Snapshot of an axis viewport that maps between data values and pixel positions.
 ## Detailed Description
 
 
-Obtained from `Axis::mapping()`. It is the single implementation of the axis mapping, shared by `Axis::coordToPixel()`, `Axis::pixelToCoord()`, and the inspection queries. 
+Obtained from `Axis::mapping()`. 
 
 
     

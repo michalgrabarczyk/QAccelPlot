@@ -1824,7 +1824,7 @@ to 0–0.000004, they switch to µm.</p>
 </tr>
 <tr>
 <td><code>allowedPrefixes</code></td>
-<td>Prefix symbols to choose from, with <code>""</code> for the bare unit. Default: every power-of-1000 prefix from <code>q</code> to <code>Q</code>, and <code>""</code>. <code>[]</code> turns prefixing off. Assign <code>undefined</code> to restore the default.</td>
+<td>Prefix symbols to choose from, with <code>""</code> for the bare unit. Default: every power-of-1000 prefix from <code>q</code> to <code>Q</code>, and <code>""</code>. A <code>fixedPrefix</code> or <code>customPrefix</code> symbol that is not listed, such as <code>c</code> by default, is replaced by the next smaller listed one. <code>[]</code> turns prefixing off. Assign <code>undefined</code> to restore the default.</td>
 </tr>
 <tr>
 <td><code>decimals</code></td>
@@ -1886,9 +1886,9 @@ ignore it.</p>
 <p>Subgrid lines are at the subticks. With <code>Bounds</code> they are also at the round
 values, so the plot can still be read between the two bounds; <code>subtickCount: 0</code>
 removes them.</p>
-<p>Bound labels resolve to a thousandth of the visible span, rounded up to a
-power of ten, so close bounds such as <code>1000.00100</code> and <code>1000.00200</code> still
-differ. They sit inside the axis ends, and overlap when the axis is too short
+<p>Bound labels resolve to the third significant digit of the visible span, such as
+0.1 for a span of 10, so close bounds such as <code>1000.00100</code> and <code>1000.00200</code>
+still differ. They sit inside the axis ends, and overlap when the axis is too short
 for both. A unit formatter picks its prefix from the bounds. On a logarithmic
 axis each bound label is a plain number with at least three significant digits
 of its own value, such as <code>0.0132</code>, <code>45.7</code>, and <code>4573</code>, so a low bound several
@@ -1944,18 +1944,12 @@ the range changes:</p>
 <p>On a linear axis the labels share the decimals their values need, as in
 <code>0.0 | 12.7 | 50.0</code>, up to one more than bound labels have. On a logarithmic
 axis a power of ten is labeled as one, and any other value as a plain number
-with at most three significant digits; while no power of ten is visible, labels
+with decimals up to its third significant digit; while no power of ten is visible, labels
 follow the linear rule, as in <code>1000.2 | 1000.4</code>. Pin <a href="#decimal-places"><code>decimals</code></a> to
 keep labels bound to the viewport at a steady width.</p>
-<p>Choose by what the ticks should follow:</p>
-<ul>
-<li><strong><code>tickPlacement</code></strong>: round values, the viewport bounds, or both. The ticks
-  need no binding.</li>
-<li><strong>Explicit values</strong>: positions only the application knows, such as equal
-  parts of the plot or the levels of a specification.</li>
-<li><strong>Both</strong>: <code>tickPlacement</code> adds its bound ticks to <code>tickValues</code>, and <code>Bounds</code>
-  still draws explicit ticks and subticks.</li>
-</ul>
+<p>Use explicit values for positions only the application knows, such as equal
+parts of the plot or the levels of a specification. <code>tickPlacement</code> adds its
+bound ticks to them, and <code>Bounds</code> still draws explicit subticks.</p>
 <p>The <strong>Fixed grid</strong> page of
 <a href="https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/axes/tick_formats"><code>examples/axes/tick_formats</code></a>
 shows a live chart with such a grid.</p>

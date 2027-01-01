@@ -1699,7 +1699,7 @@
 
 <h1 id="class-qaccelplotdashline">Class QAccelPlot::DashLine<a class="headerlink" href="#class-qaccelplotdashline" title="Permanent link">&para;</a></h1>
 <p><a href="../annotated/"><strong>ClassList</strong></a> <strong>&gt;</strong> <a href="../namespaceQAccelPlot/"><strong>QAccelPlot</strong></a> <strong>&gt;</strong> <a href="./"><strong>DashLine</strong></a></p>
-<p><em>A line style that renders the curve as a customizable dashed line.</em> <a href="#detailed-description">More...</a></p>
+<p><em>A line style that draws a dashed line.</em> <a href="#detailed-description">More...</a></p>
 <ul>
 <li><code>#include &lt;DashLine.hpp&gt;</code></li>
 </ul>
@@ -1726,7 +1726,7 @@
 <tbody>
 <tr>
 <td style="text-align: right;">property QList&lt; qreal &gt;</td>
-<td style="text-align: left;"><a href="./#property-pattern-12"><strong>pattern</strong></a>  <br><em>Alternating dash/gap lengths in pixels, e.g.</em> `` <em>[10, 5] for a 10px dash with 5px gap.</em></td>
+<td style="text-align: left;"><a href="./#property-pattern-12"><strong>pattern</strong></a>  <br><em>Alternating dash/gap lengths in pixels, e.g.</em> `` <em>[10, 5] for a 10px dash with 5px gap. Default: empty, a solid line.</em></td>
 </tr>
 </tbody>
 </table>
@@ -1742,7 +1742,7 @@
 <tbody>
 <tr>
 <td style="text-align: right;">property QML_ANONYMOUSbool</td>
-<td style="text-align: left;"><a href="../classQAccelPlot_1_1LineStyle/#property-showline-12"><strong>showLine</strong></a>  <br><em>Whether the line should be rendered. Subclasses override to suppress (e.g.</em> <a href="../classQAccelPlot_1_1NoLine/"><em><strong>NoLine</strong></em></a> <em>).</em></td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1LineStyle/#property-showline-12"><strong>showLine</strong></a>  <br><em>Whether the line is drawn;</em> <code>false</code> <em>only for</em><code>NoLine</code> <em>.</em></td>
 </tr>
 </tbody>
 </table>
@@ -1773,7 +1773,7 @@
 <tbody>
 <tr>
 <td style="text-align: right;">signal void</td>
-<td style="text-align: left;"><a href="../classQAccelPlot_1_1LineStyle/#signal-stylechanged"><strong>styleChanged</strong></a>  <br><em>Emitted when any style property changes, triggering a curve redraw.</em></td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1LineStyle/#signal-stylechanged"><strong>styleChanged</strong></a>  <br><em>Emitted when any style property changes.</em></td>
 </tr>
 </tbody>
 </table>
@@ -1816,7 +1816,7 @@
 <tbody>
 <tr>
 <td style="text-align: right;"></td>
-<td style="text-align: left;"><a href="../classQAccelPlot_1_1LineStyle/#function-linestyle"><strong>LineStyle</strong></a> (QObject * parent=nullptr) <br><em>Constructs an</em> <a href="../classQAccelPlot_1_1LineStyle/"><em><strong>LineStyle</strong></em></a> <em>with the given__parent</em> <em>.</em></td>
+<td style="text-align: left;"><a href="../classQAccelPlot_1_1LineStyle/#function-linestyle"><strong>LineStyle</strong></a> (QObject * parent=nullptr) <br><em>Constructs a</em> <a href="../classQAccelPlot_1_1LineStyle/"><em><strong>LineStyle</strong></em></a> <em>with the given__parent</em> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">virtual <a href="../structQAccelPlot_1_1DashParameters/"><strong>DashParameters</strong></a></td>
@@ -1833,9 +1833,10 @@
 <p><strong>See also:</strong> <a href="../classQAccelPlot_1_1SolidLine/"><strong>SolidLine</strong></a>, <a href="../classQAccelPlot_1_1NoLine/"><strong>NoLine</strong></a>, <a href="../classQAccelPlot_1_1LineStyle/"><strong>LineStyle</strong></a> </p>
 <h2 id="public-properties-documentation">Public Properties Documentation<a class="headerlink" href="#public-properties-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="property-pattern-12">property pattern<a class="headerlink" href="#property-pattern-12" title="Permanent link">&para;</a></h3>
-<p><em>Alternating dash/gap lengths in pixels, e.g.</em> `` <em>[10, 5] for a 10px dash with 5px gap.</em>
+<p><em>Alternating dash/gap lengths in pixels, e.g.</em> `` <em>[10, 5] for a 10px dash with 5px gap. Default: empty, a solid line.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">QList</span><span class="o">&lt;</span><span class="n">qreal</span><span class="o">&gt;</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">DashLine</span><span class="o">::</span><span class="n">pattern</span><span class="p">;</span>
 </code></pre></div></p>
+<p>Only the first eight lengths are rendered. A pattern with a negative length is ignored with a warning. </p>
 <hr>
 <h2 id="public-signals-documentation">Public Signals Documentation<a class="headerlink" href="#public-signals-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="signal-patternchanged">signal patternChanged<a class="headerlink" href="#signal-patternchanged" title="Permanent link">&para;</a></h3>

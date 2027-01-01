@@ -66,7 +66,7 @@
         <read>valueMin</read>
         <write>setValueMin</write>
         <briefdescription>
-<para>Data value at gradient position 0. Unset by default: the smallest value of each series along <computeroutput>direction</computeroutput>, or of its axis data range when the series has no valid data point. </para>
+<para>Data value at gradient position 0, or at position 1 when <computeroutput>direction</computeroutput> is <computeroutput>Qt.Vertical</computeroutput>. Unset by default: the smallest value of each series along <computeroutput>direction</computeroutput>, or of its axis data range when the series has no valid data point. </para>
         </briefdescription>
         <detaileddescription>
 <para>Reads NaN while unset; assign <computeroutput>undefined</computeroutput> to unset it. </para>
@@ -84,7 +84,7 @@
         <read>valueMax</read>
         <write>setValueMax</write>
         <briefdescription>
-<para>Data value at gradient position 1. Unset by default: the largest value of each series along <computeroutput>direction</computeroutput>, or of its axis data range when the series has no valid data point. </para>
+<para>Data value at gradient position 1, or at position 0 when <computeroutput>direction</computeroutput> is <computeroutput>Qt.Vertical</computeroutput>. Unset by default: the largest value of each series along <computeroutput>direction</computeroutput>, or of its axis data range when the series has no valid data point. </para>
         </briefdescription>
         <detaileddescription>
 <para>Reads NaN while unset; assign <computeroutput>undefined</computeroutput> to unset it. </para>
@@ -102,7 +102,7 @@
         <read>baselineValue</read>
         <write>setBaselineValue</write>
         <briefdescription>
-<para>Y data value the filled area starts from. Unset by default: the smallest visible value of each series&apos; Y axis, so the fill follows panning and zooming. </para>
+<para>Y data value the filled area starts from. Unset by default: the <computeroutput>viewportMin</computeroutput> of each series&apos; Y axis, so the fill follows panning and zooming. </para>
         </briefdescription>
         <detaileddescription>
 <para>Reads NaN while unset; assign <computeroutput>undefined</computeroutput> to unset it. </para>
@@ -409,7 +409,7 @@
         <name>valueMin</name>
         <qualifiedname>QAccelPlot::GradientFill::valueMin</qualifiedname>
         <briefdescription>
-<para>Returns the data value at gradient position 0, or NaN when each series&apos; data range applies. </para>
+<para>Returns the minimum of the gradient&apos;s value range, or NaN when each series&apos; data range applies. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -428,7 +428,7 @@
           <declname>value</declname>
         </param>
         <briefdescription>
-<para>Sets the data value at gradient position 0 to <emphasis>value</emphasis>. NaN unsets it. </para>
+<para>Sets the minimum of the gradient&apos;s value range to <emphasis>value</emphasis>. NaN unsets it. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -443,7 +443,7 @@
         <name>resetValueMin</name>
         <qualifiedname>QAccelPlot::GradientFill::resetValueMin</qualifiedname>
         <briefdescription>
-<para>Unsets the value at gradient position 0, so each series&apos; data range applies again. </para>
+<para>Unsets the minimum of the gradient&apos;s value range, so each series&apos; data range applies again. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -458,7 +458,7 @@
         <name>valueMax</name>
         <qualifiedname>QAccelPlot::GradientFill::valueMax</qualifiedname>
         <briefdescription>
-<para>Returns the data value at gradient position 1, or NaN when each series&apos; data range applies. </para>
+<para>Returns the maximum of the gradient&apos;s value range, or NaN when each series&apos; data range applies. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -477,7 +477,7 @@
           <declname>value</declname>
         </param>
         <briefdescription>
-<para>Sets the data value at gradient position 1 to <emphasis>value</emphasis>. NaN unsets it. </para>
+<para>Sets the maximum of the gradient&apos;s value range to <emphasis>value</emphasis>. NaN unsets it. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -492,7 +492,7 @@
         <name>resetValueMax</name>
         <qualifiedname>QAccelPlot::GradientFill::resetValueMax</qualifiedname>
         <briefdescription>
-<para>Unsets the value at gradient position 1, so each series&apos; data range applies again. </para>
+<para>Unsets the maximum of the gradient&apos;s value range, so each series&apos; data range applies again. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -507,7 +507,7 @@
         <name>baselineValue</name>
         <qualifiedname>QAccelPlot::GradientFill::baselineValue</qualifiedname>
         <briefdescription>
-<para>Returns the baseline data value, or NaN when the fill starts at the smallest visible Y value. </para>
+<para>Returns the baseline data value, or NaN when the fill starts at the Y axis&apos; <computeroutput>viewportMin</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -541,7 +541,7 @@
         <name>resetBaselineValue</name>
         <qualifiedname>QAccelPlot::GradientFill::resetBaselineValue</qualifiedname>
         <briefdescription>
-<para>Unsets the baseline, so the fill starts at the smallest visible Y value again. </para>
+<para>Unsets the baseline, so the fill starts at the Y axis&apos; <computeroutput>viewportMin</computeroutput> again. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>

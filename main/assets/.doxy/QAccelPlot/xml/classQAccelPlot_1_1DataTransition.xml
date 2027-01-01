@@ -110,7 +110,7 @@
 <para><itemizedlist>
 <listitem><para>Supported: <computeroutput>NumberAnimation</computeroutput> and other numeric <computeroutput>PropertyAnimation</computeroutput> types, <computeroutput>PropertyAction</computeroutput>, <computeroutput>PauseAnimation</computeroutput>, <computeroutput>SequentialAnimation</computeroutput>, and <computeroutput>ParallelAnimation</computeroutput>, with finite <computeroutput>loops</computeroutput>.</para>
 </listitem><listitem><para>A missing <computeroutput>from</computeroutput> continues from the opacity reached so far, and a missing <computeroutput>to</computeroutput> is 1. Before its first animation starts, an item shows that animation&apos;s start opacity.</para>
-</listitem><listitem><para>Other animations, such as <computeroutput>SpringAnimation</computeroutput> or <computeroutput>ScriptAction</computeroutput>, and animations of other properties log a warning and only add their duration.</para>
+</listitem><listitem><para>Other animations, such as <computeroutput>SpringAnimation</computeroutput> or <computeroutput>ScriptAction</computeroutput>, log a warning and are ignored. Animations of other properties log a warning and only add their duration.</para>
 </listitem><listitem><para>When the animations last longer than an item&apos;s share of <computeroutput>duration</computeroutput>, the start times of the items move closer together, so the transition still ends after <computeroutput>duration</computeroutput>.</para>
 </listitem><listitem><para>The opacity is clamped to [0, 1], and every item is opaque again when the transition ends. </para>
 </listitem></itemizedlist>

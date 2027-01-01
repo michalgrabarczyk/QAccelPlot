@@ -44,7 +44,7 @@
 
 | Type | Name |
 | ---: | :--- |
-| class | [**NoLine**](classQAccelPlot_1_1NoLine.md) <br>_A line style that suppresses line rendering entirely, leaving only markers visible._  |
+| class | [**NoLine**](classQAccelPlot_1_1NoLine.md) <br>_A line style that draws no line, leaving only the markers._  |
 
 
 

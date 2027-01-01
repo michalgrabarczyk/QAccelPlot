@@ -164,10 +164,6 @@ void QAccelPlot::PointSpatialIndex::build (
 
 
 
-A separate overload rather than a defaulted `Mapping` argument: a nested class's default member initializers are not usable in a default argument until the enclosing class is complete, which MSVC accepts but Clang and GCC reject. 
-
-
-        
 
 <hr>
 

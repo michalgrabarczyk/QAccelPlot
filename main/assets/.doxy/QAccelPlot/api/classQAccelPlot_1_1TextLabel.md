@@ -246,7 +246,7 @@ QString QAccelPlot::TextLabel::unitText;
 
 
 
-The owning [**Axis**](classQAccelPlot_1_1Axis.md) or [**ColorBar**](classQAccelPlot_1_1ColorBar.md) updates it whenever it computes its ticks. It is empty when the formatter shows no unit, as with every built-in formatter except `UnitTickLabelFormatter`. While it is set, the owner paints its axis label with `unitFormat`, such as "Distance (mm)". An [**Axis**](classQAccelPlot_1_1Axis.md) `delegate` can bind to it. 
+The owning [**Axis**](classQAccelPlot_1_1Axis.md) or [**ColorBar**](classQAccelPlot_1_1ColorBar.md) updates it whenever it computes its ticks. It is empty when the formatter shows no unit, as with every built-in formatter except `UnitTickLabelFormatter`. While it is set, the owner paints its axis label with `unitFormat`, such as "Distance (mm)". A label `delegate` can bind to it. 
 
 
         

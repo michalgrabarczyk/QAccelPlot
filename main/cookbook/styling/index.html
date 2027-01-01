@@ -1980,7 +1980,7 @@ properties.</p>
 <p><code>Pixel</code> draws each data point as one logical pixel and ignores <code>marker.size</code> and
 antialiasing. Use it with a semi-transparent color for scatter plots with
 hundreds of thousands of points, where overlapping points build up density.
-Hover counts a <code>Pixel</code> marker as half a pixel wide, plus <code>hoverRadius</code>.</p>
+Hover counts a <code>Pixel</code> marker as one pixel wide, plus <code>hoverRadius</code>.</p>
 <h2 id="gradient-stroke-and-fill">Gradient stroke and fill<a class="headerlink" href="#gradient-stroke-and-fill" title="Permanent link">&para;</a></h2>
 <p>Effects are attached through the series' <a href="../../api/classQAccelPlot_1_1PlotSeries/#property-effects-12"><code>effects</code></a> property:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">LineCurve</span> <span class="p">{</span>
@@ -2000,9 +2000,10 @@ Hover counts a <code>Pixel</code> marker as half a pixel wide, plus <code>hoverR
 <ul>
 <li><code>colormap</code>: a <a href="../point-clouds/#color-points-by-value"><code>Colormap</code></a> preset or
   custom ramp. Overrides <code>gradient</code> when both are set. Only the ramp is used;
-  the colormap's <code>min</code>, <code>max</code>, and <code>logScale</code> are ignored.</li>
+  the colormap's <code>min</code>, <code>max</code>, <code>logScale</code>, and <code>extremes</code> are ignored.</li>
 <li><code>gradient</code>: a Qt Quick <code>Gradient</code>.</li>
 </ul>
+<p>With <code>direction: Qt.Vertical</code>, the start of the ramp is at the top, at <code>valueMax</code>.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">GradientStroke</span> <span class="p">{</span>
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    <span class="k">gradient:</span> <span class="nx">Gradient</span> <span class="p">{</span>
 <a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>        <span class="nx">GradientStop</span> <span class="p">{</span> <span class="k">position:</span> <span class="mi">0</span><span class="p">;</span> <span class="k">color:</span> <span class="s2">"royalblue"</span> <span class="p">}</span>
@@ -2013,7 +2014,7 @@ Hover counts a <code>Pixel</code> marker as half a pixel wide, plus <code>hoverR
 <p><code>valueMin</code> and <code>valueMax</code> place the ramp. Set them to keep colors stable while
 the data changes; leave them unset, or assign <code>undefined</code>, to span each curve's
 data range. <code>GradientFill.baselineValue</code> sets the Y value the fill starts from;
-unset, the fill starts at the smallest visible Y value.</p>
+unset, the fill starts at the Y axis' <code>viewportMin</code>.</p>
 <h2 id="glow-and-fading-trails">Glow and fading trails<a class="headerlink" href="#glow-and-fading-trails" title="Permanent link">&para;</a></h2>
 <p><code>Glow</code> draws a soft halo around a series, in the same pass and without a blur.
 <code>FadeTrail</code> fades the oldest items, by index, like the trace of an
@@ -2099,9 +2100,10 @@ others alone.</p>
 <li><code>MorphTransition</code> moves each kept item from its old values to its new ones.</li>
 <li><code>DrawTransition</code> reveals items one after another. A line draws its last
   segment partway.</li>
-<li><code>GrowTransition</code> grows values from <code>baseline</code>: the bar baseline for bars, 0
-  for other series. When the value axis cannot place that default (infinite,
-  or at or below 0 on a log axis), items grow from the nearest viewport edge.</li>
+<li><code>GrowTransition</code> grows values from <code>baseline</code>: by default the bar baseline for
+  bars, each candle's open for candlesticks, and 0 for other series. When the
+  value axis cannot place that default (infinite, or at or below 0 on a log
+  axis), items grow from the nearest viewport edge.</li>
 <li>A <code>DrawTransition</code> or <code>GrowTransition</code> in <code>updateTransition</code> redraws all new
   items as one sequence when a kept item changes; the enter and exit
   transitions are skipped.</li>
@@ -2145,14 +2147,14 @@ others alone.</p>
 <li>When the animations last longer than an item's own movement, the item start
   times move closer together, so the transition still ends after <code>duration</code>.
   With a <code>stagger</code> of 1, the reveal crosses the items while the last ones fade.</li>
-<li>Other animations, and animations of other properties, log a warning and only
-  add their duration. <code>NumberAnimation on opacity</code> does not load: each item
-  has its own opacity.</li>
+<li>Other animations, such as <code>SpringAnimation</code>, log a warning and are ignored.
+  Animations of other properties log a warning and only add their duration.
+  <code>NumberAnimation on opacity</code> does not load: each item has its own opacity.</li>
 <li>Every item is opaque again when the transition ends.</li>
 </ul>
 <p>Several series can share one transition, and one series can use a transition in
 several slots. While a transition runs, the series' <code>animating</code> is <code>true</code>.
-Replacing, clearing, or cancelling a transition, or calling <code>appendData()</code> or
+Replacing, clearing, or canceling a transition, or calling <code>appendData()</code> or
 <code>replaceData()</code>, shows the new data at once. Data that arrives during an
 animation continues from the items drawn now.</p>
 <p>Each animated frame interpolates the data on the CPU: about 4 ms per million

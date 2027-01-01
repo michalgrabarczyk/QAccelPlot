@@ -27,7 +27,7 @@
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>The default line style — renders a continuous solid line with no gaps. </para>
+<para>The default line style: a continuous line. </para>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>

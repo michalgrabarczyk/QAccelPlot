@@ -51,11 +51,11 @@
 <para>How the opacity rises along the fading items, from the oldest. Default: <computeroutput>QEasingCurve::InQuad</computeroutput>. </para>
         </briefdescription>
         <detaileddescription>
-<para><computeroutput>InQuad</computeroutput> keeps most of the trail dim, like the decaying trace of an oscilloscope; <computeroutput>QEasingCurve::Linear</computeroutput> rises evenly. Values outside [0, 1] are clamped. </para>
+<para><computeroutput>InQuad</computeroutput> keeps most of the trail dim; <computeroutput>QEasingCurve::Linear</computeroutput> rises evenly. Values outside [0, 1] are clamped. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/effects/FadeTrail.hpp" line="36" column="5" bodyfile="QAccelPlot/src/QAccelPlot/effects/FadeTrail.hpp" bodystart="36" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/effects/FadeTrail.hpp" line="35" column="5" bodyfile="QAccelPlot/src/QAccelPlot/effects/FadeTrail.hpp" bodystart="35" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -72,7 +72,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/effects/FadeTrail.hpp" line="71" column="11" bodyfile="QAccelPlot/src/QAccelPlot/effects/FadeTrail.hpp" bodystart="71" bodyend="71"/>
+        <location file="QAccelPlot/src/QAccelPlot/effects/FadeTrail.hpp" line="70" column="11" bodyfile="QAccelPlot/src/QAccelPlot/effects/FadeTrail.hpp" bodystart="70" bodyend="70"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1FadeTrail_1adb3ee2f4e6472805f475121f37e2a678" prot="private" static="no" mutable="no">
         <type>qreal</type>
@@ -87,7 +87,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/effects/FadeTrail.hpp" line="72" column="11" bodyfile="QAccelPlot/src/QAccelPlot/effects/FadeTrail.hpp" bodystart="72" bodyend="72"/>
+        <location file="QAccelPlot/src/QAccelPlot/effects/FadeTrail.hpp" line="71" column="11" bodyfile="QAccelPlot/src/QAccelPlot/effects/FadeTrail.hpp" bodystart="71" bodyend="71"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1FadeTrail_1a22a3d273f6a402ca9d62bf6dcec17ad3" prot="private" static="no" mutable="no">
         <type>QEasingCurve</type>
@@ -102,7 +102,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/effects/FadeTrail.hpp" line="73" column="18" bodyfile="QAccelPlot/src/QAccelPlot/effects/FadeTrail.hpp" bodystart="73" bodyend="73"/>
+        <location file="QAccelPlot/src/QAccelPlot/effects/FadeTrail.hpp" line="72" column="18" bodyfile="QAccelPlot/src/QAccelPlot/effects/FadeTrail.hpp" bodystart="72" bodyend="72"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -124,7 +124,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/effects/FadeTrail.hpp" line="40" column="14"/>
+        <location file="QAccelPlot/src/QAccelPlot/effects/FadeTrail.hpp" line="39" column="14"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1FadeTrail_1a7e63f852d447087682939e6da19b2f35" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>qreal</type>
@@ -139,7 +139,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/effects/FadeTrail.hpp" line="43" column="11"/>
+        <location file="QAccelPlot/src/QAccelPlot/effects/FadeTrail.hpp" line="42" column="11"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1FadeTrail_1a8ef3a458185074271437a352b5e473eb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -158,7 +158,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/effects/FadeTrail.hpp" line="45" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/effects/FadeTrail.hpp" line="44" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1FadeTrail_1a13718a070a7f1ed5f3481cf0fe9f8c2b" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>qreal</type>
@@ -173,7 +173,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/effects/FadeTrail.hpp" line="48" column="11"/>
+        <location file="QAccelPlot/src/QAccelPlot/effects/FadeTrail.hpp" line="47" column="11"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1FadeTrail_1a56e7543897ec7ac04497b1161aaec0b1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -192,7 +192,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/effects/FadeTrail.hpp" line="50" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/effects/FadeTrail.hpp" line="49" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1FadeTrail_1a6651954b6a5387788f3660be53cd84f9" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>QEasingCurve</type>
@@ -207,7 +207,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/effects/FadeTrail.hpp" line="53" column="18"/>
+        <location file="QAccelPlot/src/QAccelPlot/effects/FadeTrail.hpp" line="52" column="18"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1FadeTrail_1af13d4935d795d3b59c98effdb22e0f6f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -226,7 +226,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/effects/FadeTrail.hpp" line="55" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/effects/FadeTrail.hpp" line="54" column="10"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="signal">
@@ -243,7 +243,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/effects/FadeTrail.hpp" line="64" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/effects/FadeTrail.hpp" line="63" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1FadeTrail_1ae4d8f49da0cc01381d938e27d93a1c7f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -258,7 +258,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/effects/FadeTrail.hpp" line="66" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/effects/FadeTrail.hpp" line="65" column="10"/>
       </memberdef>
       <memberdef kind="signal" id="classQAccelPlot_1_1FadeTrail_1a415185eec101db91b19aab211316b26d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -273,7 +273,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/effects/FadeTrail.hpp" line="68" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/effects/FadeTrail.hpp" line="67" column="10"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -319,7 +319,7 @@
         <label>QObject</label>
       </node>
     </collaborationgraph>
-    <location file="QAccelPlot/src/QAccelPlot/effects/FadeTrail.hpp" line="24" column="1" bodyfile="QAccelPlot/src/QAccelPlot/effects/FadeTrail.hpp" bodystart="24" bodyend="74"/>
+    <location file="QAccelPlot/src/QAccelPlot/effects/FadeTrail.hpp" line="24" column="1" bodyfile="QAccelPlot/src/QAccelPlot/effects/FadeTrail.hpp" bodystart="24" bodyend="73"/>
     <listofallmembers>
       <member refid="classQAccelPlot_1_1FadeTrail_1af41d91685a84384b1c65222fc537100a" prot="public" virt="non-virtual"><scope>QAccelPlot::FadeTrail</scope><name>easing</name></member>
       <member refid="classQAccelPlot_1_1FadeTrail_1a6651954b6a5387788f3660be53cd84f9" prot="public" virt="non-virtual"><scope>QAccelPlot::FadeTrail</scope><name>easing</name></member>

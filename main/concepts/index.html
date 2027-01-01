@@ -1817,8 +1817,8 @@ span; see <a href="../cookbook/axis-limits/">Axis limits</a>.</p>
 Assigning <code>null</code> leaves the series without an axis, so it is not drawn.</p>
 <p><code>AxisTicker</code> controls tick count, subticks, lengths, colors, fonts, rotation,
 and label formatting. Built-in formatters cover numeric, date/time,
-logarithmic, and categorical labels; <code>TickLabelFormatter</code> also accepts a
-JavaScript callback.</p>
+logarithmic, and categorical labels, and SI unit prefixes; <code>TickLabelFormatter</code>
+also accepts a JavaScript callback.</p>
 <h2 id="series">Series<a class="headerlink" href="#series" title="Permanent link">&para;</a></h2>
 <p><code>PlotSeries</code> holds properties shared by all series: name, axes, plot rectangle,
 legend symbol, <code>hoverEnabled</code>, <code>hovered</code>, and <code>count</code>, the number of stored records. <code>legendEntry()</code> describes how a legend draws the series;
@@ -1828,9 +1828,9 @@ accepts data from QML or C++ buffers, as doubles or as interleaved floats.</p>
 <p><code>PointCloud</code> renders unconnected points as markers, colored uniformly or by a
 per-point value through a <code>Colormap</code>.</p>
 <p><code>HeatmapSeries</code> renders a uniform grid of values as cells colored through a
-<code>Colormap</code>, placed by the outer edges of the grid. <code>PointCloud</code> and
-<code>HeatmapSeries</code> derive from <code>ColormappedSeries</code>, which resolves the value range
-that a <code>ColorBar</code> shows.</p>
+<code>Colormap</code>, placed by the outer edges of the grid. <code>PointCloud</code>,
+<code>HeatmapSeries</code>, and <code>BarSeries</code> derive from <code>ColormappedSeries</code>, which resolves
+the value range that a <code>ColorBar</code> shows.</p>
 <p><code>BandSeries</code> fills the area between a low and a high value at each X, such as
 confidence intervals and envelopes. It stores <code>(x, low, high)</code> triples and
 can draw lines along both edges.</p>
@@ -1927,8 +1927,9 @@ series, see <a href="../cookbook/bands/#invalid-data-points">bands</a>,
 <p>A data point is <strong>invalid</strong> when its X or Y coordinate is <code>NaN</code> or <code>±Inf</code>, or when a
 coordinate is zero or negative on a logarithmic axis. Mark missing data by
 inserting a data point with a <code>NaN</code> coordinate. In the lists passed to QML
-<code>setData()</code> of a <code>LineCurve</code> or <code>PointCloud</code>, <code>null</code> does the same. <code>undefined</code>
-is no gap marker, and neither is <code>null</code> in other calls, such as <code>appendData()</code>.</p>
+<code>setData()</code> of a <code>LineCurve</code> or <code>PointCloud</code>, <code>null</code> does the same; <code>undefined</code>
+does too, but logs a warning. In <code>appendData()</code> and <code>replaceData()</code>, <code>null</code> is 0,
+not a gap.</p>
 <p>Gap rendering is configured through the curve's <a href="../api/classQAccelPlot_1_1LineCurve/"><code>gaps</code></a> grouped
 property. <code>gaps.nanMode</code> selects how the line and fill treat invalid data points:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">LineCurve</span> <span class="p">{</span>

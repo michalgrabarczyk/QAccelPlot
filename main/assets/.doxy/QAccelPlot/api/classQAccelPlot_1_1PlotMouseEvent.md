@@ -64,7 +64,7 @@ flowchart TB
 
 | Type | Name |
 | ---: | :--- |
-| property bool | [**accepted**](classQAccelPlot_1_1PlotMouseEvent.md#property-accepted)  <br>_Whether this event has been accepted by a handler. Read via_ `isAccepted()` _; set via_`accept()` _or_`ignore()` _._ |
+| property bool | [**accepted**](classQAccelPlot_1_1PlotMouseEvent.md#property-accepted)  <br>_Whether a handler accepted the event; setting it equals calling_ `accept()` _or_`ignore()` _._ |
 | property Qt::MouseButton | [**button**](classQAccelPlot_1_1PlotMouseEvent.md#property-button-12)  <br>_The mouse button that caused the event;_ `Qt.NoButton` _for a move._ |
 | property Qt::MouseButtons | [**buttons**](classQAccelPlot_1_1PlotMouseEvent.md#property-buttons-12)  <br>_The mouse buttons held down during the event._  |
 | property Qt::KeyboardModifiers | [**modifiers**](classQAccelPlot_1_1PlotMouseEvent.md#property-modifiers-12)  <br>_Active keyboard modifiers at the time of the event._  |
@@ -123,7 +123,7 @@ flowchart TB
 ## Detailed Description
 
 
-An instance of this class is passed to each `PlotView` mouse signal and to `Axis::doubleClicked()`. Mirrors the Qt `QEvent` API: call `accept()` in a handler to consume the event and suppress the built-in handling (dragging, double-click rescaling, etc.).
+Passed to each `PlotView` mouse signal and to `Axis::doubleClicked()`. Call `accept()` in a handler to consume the event and suppress the built-in handling (dragging, double-click rescaling, etc.).
 
 
 
@@ -145,7 +145,7 @@ The object is owned by `QAccelPlot` and is reused across events — do not store
 
 ### property accepted {#property-accepted}
 
-_Whether this event has been accepted by a handler. Read via_ `isAccepted()` _; set via_`accept()` _or_`ignore()` _._
+_Whether a handler accepted the event; setting it equals calling_ `accept()` _or_`ignore()` _._
 ```C++
 bool QAccelPlot::PlotMouseEvent::accepted;
 ```

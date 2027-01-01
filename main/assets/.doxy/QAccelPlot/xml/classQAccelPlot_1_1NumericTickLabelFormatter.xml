@@ -23,7 +23,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/NumericTickLabelFormatter.hpp" line="28" column="14"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/NumericTickLabelFormatter.hpp" line="26" column="14"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="protected-func">
@@ -49,7 +49,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/NumericTickLabelFormatter.hpp" line="32" column="13"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/NumericTickLabelFormatter.hpp" line="30" column="13"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1NumericTickLabelFormatter_1abfa00afac2e6c89152be73a9e9543870" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>QString</type>
@@ -69,7 +69,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/NumericTickLabelFormatter.hpp" line="34" column="13"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/NumericTickLabelFormatter.hpp" line="32" column="13"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1NumericTickLabelFormatter_1ac94607ffcfa416d5d86cd3a95707e7cb" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="virtual">
         <type>QString</type>
@@ -93,14 +93,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/formatters/NumericTickLabelFormatter.hpp" line="37" column="13"/>
+        <location file="QAccelPlot/src/QAccelPlot/formatters/NumericTickLabelFormatter.hpp" line="35" column="13"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
 <para>The default tick label formatter — produces numeric labels with automatic decimal precision. </para>
     </briefdescription>
     <detaileddescription>
-<para>The number of decimal places is derived from <emphasis>tickStep</emphasis> so that labels are neither truncated nor cluttered with unnecessary digits. Every label on a linear axis shares one tick step, so all of them show the same number of decimal places (for example 0.0, 0.5, 1.0, 1.5). Set <computeroutput>decimals</computeroutput> to pin the number of decimal places instead. Decade ticks on a logarithmic axis use superscript powers of ten (10⁻¹, 10⁰, 10¹, 10²).</para>
+<para>The number of decimal places follows the tick step, which all labels on a linear axis share: 0.0, 0.5, 1.0, 1.5. Set <computeroutput>decimals</computeroutput> to pin it instead. Decade ticks on a logarithmic axis use superscript powers of ten (10⁻¹, 10⁰, 10¹, 10²).</para>
 <para><simplesect kind="see"><para><ref refid="classQAccelPlot_1_1DateTimeTickLabelFormatter" kindref="compound">DateTimeTickLabelFormatter</ref>, <ref refid="classQAccelPlot_1_1TickLabelFormatter" kindref="compound">TickLabelFormatter</ref> </para>
 </simplesect>
 </para>
@@ -139,7 +139,7 @@
         <label>QObject</label>
       </node>
     </collaborationgraph>
-    <location file="QAccelPlot/src/QAccelPlot/formatters/NumericTickLabelFormatter.hpp" line="22" column="1" bodyfile="QAccelPlot/src/QAccelPlot/formatters/NumericTickLabelFormatter.hpp" bodystart="22" bodyend="38"/>
+    <location file="QAccelPlot/src/QAccelPlot/formatters/NumericTickLabelFormatter.hpp" line="20" column="1" bodyfile="QAccelPlot/src/QAccelPlot/formatters/NumericTickLabelFormatter.hpp" bodystart="20" bodyend="36"/>
     <listofallmembers>
       <member refid="classQAccelPlot_1_1TickLabelFormatter_1a45b497ae4b2e837d71be754ddb1c4b48" prot="public" virt="non-virtual"><scope>QAccelPlot::NumericTickLabelFormatter</scope><name>decimals</name></member>
       <member refid="classQAccelPlot_1_1TickLabelFormatter_1abd2df6d27023f7848e0f2ce6e0a91c3d" prot="public" virt="non-virtual"><scope>QAccelPlot::NumericTickLabelFormatter</scope><name>decimals</name></member>

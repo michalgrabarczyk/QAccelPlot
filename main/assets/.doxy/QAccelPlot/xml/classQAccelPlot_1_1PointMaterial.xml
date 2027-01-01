@@ -158,7 +158,7 @@
         <qualifiedname>QAccelPlot::PointMaterial::gradientValueMin</qualifiedname>
         <initializer>{0.0f}</initializer>
         <briefdescription>
-<para>Render-space data value at gradient position 0. </para>
+<para>Render-space data value at gradient position 0, or 1 when vertical. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -174,7 +174,7 @@
         <qualifiedname>QAccelPlot::PointMaterial::gradientValueMax</qualifiedname>
         <initializer>{1.0f}</initializer>
         <briefdescription>
-<para>Render-space data value at gradient position 1. </para>
+<para>Render-space data value at gradient position 1, or 0 when vertical. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>

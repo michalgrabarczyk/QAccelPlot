@@ -64,12 +64,12 @@ flowchart TB
 
 | Type | Name |
 | ---: | :--- |
-| property qreal | [**dataX1**](classQAccelPlot_1_1DataAnchor.md#property-datax1-12)  <br>_X data coordinate of the first (left) edge of the anchor._  |
-| property qreal | [**dataX2**](classQAccelPlot_1_1DataAnchor.md#property-datax2-12)  <br>_X data coordinate of the second (right) edge of the anchor._  |
-| property qreal | [**dataY1**](classQAccelPlot_1_1DataAnchor.md#property-datay1-12)  <br>_Y data coordinate of the first (bottom or top) edge of the anchor._  |
-| property qreal | [**dataY2**](classQAccelPlot_1_1DataAnchor.md#property-datay2-12)  <br>_Y data coordinate of the second (top or bottom) edge of the anchor._  |
+| property qreal | [**dataX1**](classQAccelPlot_1_1DataAnchor.md#property-datax1-12)  <br>_X data coordinate of one vertical edge of the anchor, in either order with_ `dataX2` _._ |
+| property qreal | [**dataX2**](classQAccelPlot_1_1DataAnchor.md#property-datax2-12)  <br>_X data coordinate of the other vertical edge of the anchor._  |
+| property qreal | [**dataY1**](classQAccelPlot_1_1DataAnchor.md#property-datay1-12)  <br>_Y data coordinate of one horizontal edge of the anchor, in either order with_ `dataY2` _._ |
+| property qreal | [**dataY2**](classQAccelPlot_1_1DataAnchor.md#property-datay2-12)  <br>_Y data coordinate of the other horizontal edge of the anchor._  |
 | property qreal | [**hoverRadius**](classQAccelPlot_1_1DataAnchor.md#property-hoverradius-12)  <br>_Pick distance in pixels beyond the anchor's edges, by which_ [_**contains()**_](classQAccelPlot_1_1DataAnchor.md#function-contains) _expands the hit area. Default: 6._ |
-| property QRectF | [**plotRect**](classQAccelPlot_1_1DataAnchor.md#property-plotrect-12)  <br>_The pixel rectangle of the plot canvas, used together with the axes to compute the item's position and size._  |
+| property QRectF | [**plotRect**](classQAccelPlot_1_1DataAnchor.md#property-plotrect-12)  <br>_Plot area in the parent item's pixel coordinates; in a child of the plot, bind it to_ `PlotView::plotRect` _._ |
 | property [**Axis**](classQAccelPlot_1_1Axis.md) \* | [**xAxis**](classQAccelPlot_1_1DataAnchor.md#property-xaxis-12)  <br>_The horizontal axis used to map data X coordinates to pixel positions._  |
 | property [**Axis**](classQAccelPlot_1_1Axis.md) \* | [**yAxis**](classQAccelPlot_1_1DataAnchor.md#property-yaxis-12)  <br>_The vertical axis used to map data Y coordinates to pixel positions._  |
 
@@ -103,15 +103,15 @@ flowchart TB
 |  qreal | [**dataY1**](#function-datay1-22) () const<br>_Returns the Y data coordinate of the first edge._  |
 |  qreal | [**dataY2**](#function-datay2-22) () const<br>_Returns the Y data coordinate of the second edge._  |
 |  qreal | [**hoverRadius**](#function-hoverradius-22) () const<br>_Returns the hover pick distance in pixels._  |
-|  QRectF | [**plotRect**](#function-plotrect-22) () const<br>_Returns the plot canvas pixel rectangle._  |
+|  QRectF | [**plotRect**](#function-plotrect-22) () const<br>_Returns the plot area in the parent item's pixel coordinates._  |
 |  void | [**setDataX1**](#function-setdatax1) (qreal value) <br>_Sets the X data coordinate of the first edge to_ _value_ _._ |
 |  void | [**setDataX2**](#function-setdatax2) (qreal value) <br>_Sets the X data coordinate of the second edge to_ _value_ _._ |
 |  void | [**setDataY1**](#function-setdatay1) (qreal value) <br>_Sets the Y data coordinate of the first edge to_ _value_ _._ |
 |  void | [**setDataY2**](#function-setdatay2) (qreal value) <br>_Sets the Y data coordinate of the second edge to_ _value_ _._ |
 |  void | [**setHoverRadius**](#function-sethoverradius) (qreal radius) <br>_Sets the hover pick distance to_ _radius_ _pixels._ |
-|  void | [**setPlotRect**](#function-setplotrect) (const QRectF & rect) <br>_Sets the plot canvas pixel rectangle to_ _rect_ _, triggering a geometry update._ |
-|  void | [**setXAxis**](#function-setxaxis) ([**Axis**](classQAccelPlot_1_1Axis.md) \* axis) <br>_Sets the horizontal axis to_ _axis_ _, reconnecting range-change tracking._ |
-|  void | [**setYAxis**](#function-setyaxis) ([**Axis**](classQAccelPlot_1_1Axis.md) \* axis) <br>_Sets the vertical axis to_ _axis_ _, reconnecting range-change tracking._ |
+|  void | [**setPlotRect**](#function-setplotrect) (const QRectF & rect) <br>_Sets the plot area to_ _rect_ _, in the parent item's pixel coordinates._ |
+|  void | [**setXAxis**](#function-setxaxis) ([**Axis**](classQAccelPlot_1_1Axis.md) \* axis) <br>_Sets the horizontal axis to_ _axis_ _._ |
+|  void | [**setYAxis**](#function-setyaxis) ([**Axis**](classQAccelPlot_1_1Axis.md) \* axis) <br>_Sets the vertical axis to_ _axis_ _._ |
 |  [**Axis**](classQAccelPlot_1_1Axis.md) \* | [**xAxis**](#function-xaxis-22) () const<br>_Returns the horizontal axis._  |
 |  [**Axis**](classQAccelPlot_1_1Axis.md) \* | [**yAxis**](#function-yaxis-22) () const<br>_Returns the vertical axis._  |
 
@@ -145,7 +145,7 @@ flowchart TB
 ## Detailed Description
 
 
-Declare [**DataAnchor**](classQAccelPlot_1_1DataAnchor.md) as a direct child of [**PlotView**](classQAccelPlot_1_1PlotView.md) and nest any visual QML items (Rectangle, Text, HoverHandler, TapHandler …) inside it — they will follow pan and zoom automatically as the axes change.
+Declare [**DataAnchor**](classQAccelPlot_1_1DataAnchor.md) as a child of [**PlotView**](classQAccelPlot_1_1PlotView.md) or of an item over it, set `xAxis`, `yAxis`, and `plotRect`, and nest any QML items (Rectangle, Text, HoverHandler, TapHandler …) inside it. They follow pan and zoom.
 
 
 
@@ -159,9 +159,6 @@ Declare [**DataAnchor**](classQAccelPlot_1_1DataAnchor.md) as a direct child of 
 * **Rectangle / range band**: supply four distinct data coordinates.
 
 
-
-
-The [**contains()**](classQAccelPlot_1_1DataAnchor.md#function-contains) override expands the logical hit area by hoverRadius in every direction, so HoverHandler and TapHandler work correctly on zero-size anchors.
 
 
 On a log axis, a coordinate at or below zero lies at the plot edge of the smallest values.
@@ -182,7 +179,7 @@ On a log axis, a coordinate at or below zero lies at the plot edge of the smalle
 
 ### property dataX1 {#property-datax1-12}
 
-_X data coordinate of the first (left) edge of the anchor._ 
+_X data coordinate of one vertical edge of the anchor, in either order with_ `dataX2` _._
 ```C++
 qreal QAccelPlot::DataAnchor::dataX1;
 ```
@@ -197,7 +194,7 @@ qreal QAccelPlot::DataAnchor::dataX1;
 
 ### property dataX2 {#property-datax2-12}
 
-_X data coordinate of the second (right) edge of the anchor._ 
+_X data coordinate of the other vertical edge of the anchor._ 
 ```C++
 qreal QAccelPlot::DataAnchor::dataX2;
 ```
@@ -212,7 +209,7 @@ qreal QAccelPlot::DataAnchor::dataX2;
 
 ### property dataY1 {#property-datay1-12}
 
-_Y data coordinate of the first (bottom or top) edge of the anchor._ 
+_Y data coordinate of one horizontal edge of the anchor, in either order with_ `dataY2` _._
 ```C++
 qreal QAccelPlot::DataAnchor::dataY1;
 ```
@@ -227,7 +224,7 @@ qreal QAccelPlot::DataAnchor::dataY1;
 
 ### property dataY2 {#property-datay2-12}
 
-_Y data coordinate of the second (top or bottom) edge of the anchor._ 
+_Y data coordinate of the other horizontal edge of the anchor._ 
 ```C++
 qreal QAccelPlot::DataAnchor::dataY2;
 ```
@@ -249,7 +246,7 @@ qreal QAccelPlot::DataAnchor::hoverRadius;
 
 
 
-Useful for zero-size anchors (point or line) where the item's bounding rect would otherwise have no area to interact with. 
+Lets HoverHandler and TapHandler respond on point and line anchors, which have no area of their own. 
 
 
         
@@ -261,7 +258,7 @@ Useful for zero-size anchors (point or line) where the item's bounding rect woul
 
 ### property plotRect {#property-plotrect-12}
 
-_The pixel rectangle of the plot canvas, used together with the axes to compute the item's position and size._ 
+_Plot area in the parent item's pixel coordinates; in a child of the plot, bind it to_ `PlotView::plotRect` _._
 ```C++
 QRectF QAccelPlot::DataAnchor::plotRect;
 ```
@@ -550,7 +547,7 @@ qreal QAccelPlot::DataAnchor::hoverRadius () const
 
 ### function plotRect {#function-plotrect-22}
 
-_Returns the plot canvas pixel rectangle._ 
+_Returns the plot area in the parent item's pixel coordinates._ 
 ```C++
 QRectF QAccelPlot::DataAnchor::plotRect () const
 ```
@@ -650,7 +647,7 @@ void QAccelPlot::DataAnchor::setHoverRadius (
 
 ### function setPlotRect {#function-setplotrect}
 
-_Sets the plot canvas pixel rectangle to_ _rect_ _, triggering a geometry update._
+_Sets the plot area to_ _rect_ _, in the parent item's pixel coordinates._
 ```C++
 void QAccelPlot::DataAnchor::setPlotRect (
     const QRectF & rect
@@ -667,7 +664,7 @@ void QAccelPlot::DataAnchor::setPlotRect (
 
 ### function setXAxis {#function-setxaxis}
 
-_Sets the horizontal axis to_ _axis_ _, reconnecting range-change tracking._
+_Sets the horizontal axis to_ _axis_ _._
 ```C++
 void QAccelPlot::DataAnchor::setXAxis (
     Axis * axis
@@ -684,7 +681,7 @@ void QAccelPlot::DataAnchor::setXAxis (
 
 ### function setYAxis {#function-setyaxis}
 
-_Sets the vertical axis to_ _axis_ _, reconnecting range-change tracking._
+_Sets the vertical axis to_ _axis_ _._
 ```C++
 void QAccelPlot::DataAnchor::setYAxis (
     Axis * axis

@@ -1732,7 +1732,8 @@ SPDX-License-Identifier: MIT
 <p>Use <a href="../../api/classQAccelPlot_1_1PointCloud/"><code>QAccelPlot.PointCloud</code></a> for scatter data whose points are
 not connected. It draws each point as a GPU marker and scales to hundreds of
 thousands of points updated every frame. A <code>LineCurve</code> with <code>NoLine</code> and
-markers suits small scatter plots only.</p>
+markers also draws a scatter plot, but has no per-point values and no
+<code>hoveredIndex</code>.</p>
 <h2 id="draw-a-scatter-plot">Draw a scatter plot<a class="headerlink" href="#draw-a-scatter-plot" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">Plot</span> <span class="p">{</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="kd">id: plot</span>
@@ -1891,8 +1892,9 @@ storage, so indices are stable.</p>
 <p><code>hoveredIndex</code> is the index of the valid point nearest to the mouse pointer
 within <code>hoverRadius</code> pixels (default 6) of its marker, or <code>-1</code>. Set <code>hoverColor</code>
 to draw the hovered point in that color, over <code>color</code> and the colormap; it is
-unset by default, which draws no highlight. Combine it with <code>pointAt()</code>, <code>valueAt()</code>,
-and a <code>QAccelPlot.DataAnchor</code> to show a tooltip:</p>
+unset by default. Combine <code>hoveredIndex</code> with <code>pointAt()</code>, <code>valueAt()</code>, and a
+<code>QAccelPlot.DataAnchor</code> to show a tooltip. Here, <code>overlay</code> is a
+<a href="../annotations/#attach-qml-items-to-data">clipped layer over the plot area</a>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nx">QAccelPlot</span><span class="p">.</span><span class="nx">DataAnchor</span> <span class="p">{</span>
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="nx">readonly</span> <span class="nx">property</span> <span class="nx">point</span> <span class="k">hovered:</span> <span class="nx">samples</span><span class="p">.</span><span class="nx">hoveredIndex</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="o">?</span> <span class="nx">samples</span><span class="p">.</span><span class="nx">pointAt</span><span class="p">(</span><span class="nx">samples</span><span class="p">.</span><span class="nx">hoveredIndex</span><span class="p">)</span> <span class="o">:</span> <span class="nx">Qt</span><span class="p">.</span><span class="nx">point</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    <span class="k">visible:</span> <span class="nx">samples</span><span class="p">.</span><span class="nx">hoveredIndex</span> <span class="o">&gt;=</span> <span class="mi">0</span>

@@ -65,7 +65,7 @@ _How a legend draws one row of a series: its label, symbol, color, line, and mar
 | property qreal | [**lineWidth**](structQAccelPlot_1_1LegendEntry.md#property-linewidth)  <br>_Line width in pixels._  |
 | property bool | [**markerFilled**](structQAccelPlot_1_1LegendEntry.md#property-markerfilled)  <br>_Whether the marker is filled._  |
 | property [**MarkerShape**](namespaceQAccelPlot_1_1MarkerShapeNS.md#enum-shape) | [**markerShape**](structQAccelPlot_1_1LegendEntry.md#property-markershape)  <br>_Marker shape;_ `None` _draws no marker._ |
-| property qreal | [**markerSize**](structQAccelPlot_1_1LegendEntry.md#property-markersize)  <br>_Marker size in pixels._  |
+| property qreal | [**markerSize**](structQAccelPlot_1_1LegendEntry.md#property-markersize)  <br>_Marker radius in pixels._  |
 | property qreal | [**markerStrokeWidth**](structQAccelPlot_1_1LegendEntry.md#property-markerstrokewidth)  <br>_Outline width in pixels of a hollow marker._  |
 | property QML\_ANONYMOUSQString | [**name**](structQAccelPlot_1_1LegendEntry.md#property-name-12)  <br>_Row label, such as a category name. Empty labels the row with the series name._  |
 | property QColor | [**secondaryColor**](structQAccelPlot_1_1LegendEntry.md#property-secondarycolor)  <br>_Color of the down candle for the_ `Candle` _symbol; unused by the other symbols._ |
@@ -274,7 +274,7 @@ Marker shape.
 
 ### property markerSize {#property-markersize}
 
-_Marker size in pixels._ 
+_Marker radius in pixels._ 
 ```C++
 qreal QAccelPlot::LegendEntry::markerSize;
 ```

@@ -118,7 +118,7 @@ QList<bool> QAccelPlot::TickSet::bounds;
 
 
 
-May be empty or shorter than `values`; a missing entry is not a bound tick. On a linear axis with bound ticks, all labels share the finer of `step` and a thousandth of the visible span, rounded up to a power of ten. On a logarithmic axis, each bound label shows at least three significant digits of its own value. 
+May be empty or shorter than `values`; a missing entry is not a bound tick. On a linear axis with bound ticks, all labels share the finer of `step` and the step of the third significant digit of the visible span, such as 0.1 for a span of 10. On a logarithmic axis, each bound label shows at least three significant digits of its own value. 
 
 
         

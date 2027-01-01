@@ -1731,7 +1731,7 @@
 <p><em>Whether each value is a bound tick, at a viewport bound, in the same order as</em> <code>values</code> <em>.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">QList</span><span class="o">&lt;</span><span class="kt">bool</span><span class="o">&gt;</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">TickSet</span><span class="o">::</span><span class="n">bounds</span><span class="p">;</span>
 </code></pre></div></p>
-<p>May be empty or shorter than <code>values</code>; a missing entry is not a bound tick. On a linear axis with bound ticks, all labels share the finer of <code>step</code> and a thousandth of the visible span, rounded up to a power of ten. On a logarithmic axis, each bound label shows at least three significant digits of its own value. </p>
+<p>May be empty or shorter than <code>values</code>; a missing entry is not a bound tick. On a linear axis with bound ticks, all labels share the finer of <code>step</code> and the step of the third significant digit of the visible span, such as 0.1 for a span of 10. On a logarithmic axis, each bound label shows at least three significant digits of its own value. </p>
 <hr>
 
 <h3 id="variable-explicitvalues">variable explicitValues<a class="headerlink" href="#variable-explicitvalues" title="Permanent link">&para;</a></h3>

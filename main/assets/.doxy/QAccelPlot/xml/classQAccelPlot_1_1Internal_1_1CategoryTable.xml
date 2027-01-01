@@ -106,7 +106,7 @@
 <para>Takes a snapshot of <emphasis>categories</emphasis>, skipping null entries. </para>
         </briefdescription>
         <detaileddescription>
-<para>Keeps the first of categories that share a value or a name, and describes each later one in <computeroutput><ref refid="classQAccelPlot_1_1Internal_1_1CategoryTable_1a5aa652478c18e0a653da59797d514575" kindref="member">problems()</ref></computeroutput>. </para>
+<para>Skips a category whose value an earlier one has. A name shared by several categories refers to the first of them. <computeroutput><ref refid="classQAccelPlot_1_1Internal_1_1CategoryTable_1a5aa652478c18e0a653da59797d514575" kindref="member">problems()</ref></computeroutput> describes each later category. </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>

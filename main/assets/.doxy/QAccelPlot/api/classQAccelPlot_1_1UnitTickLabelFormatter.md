@@ -161,7 +161,7 @@ See [QAccelPlot::TickLabelFormatter](classQAccelPlot_1_1TickLabelFormatter.md)
 
 | Type | Name |
 | ---: | :--- |
-|   | [**TickLabelFormatter**](classQAccelPlot_1_1TickLabelFormatter.md#function-ticklabelformatter) (QObject \* parent=nullptr) <br>_Constructs an_ [_**TickLabelFormatter**_](classQAccelPlot_1_1TickLabelFormatter.md) _with the given__parent_ _._ |
+|   | [**TickLabelFormatter**](classQAccelPlot_1_1TickLabelFormatter.md#function-ticklabelformatter) (QObject \* parent=nullptr) <br>_Constructs a_ [_**TickLabelFormatter**_](classQAccelPlot_1_1TickLabelFormatter.md) _with the given__parent_ _._ |
 |  int | [**decimals**](classQAccelPlot_1_1TickLabelFormatter.md#function-decimals-22) () const<br>_Returns the number of decimal places of the tick labels, or_ `-1` _while automatic._ |
 |  QString | [**format**](classQAccelPlot_1_1TickLabelFormatter.md#function-format) (qreal value, qreal tickStep) const<br>_Returns the display string for_ _value_ _at the given__tickStep_ _._ |
 |  QString | [**formatLogTick**](classQAccelPlot_1_1TickLabelFormatter.md#function-formatlogtick) (qreal value) const<br>_Returns the display string for a major tick at_ _value_ _on a logarithmic axis._ |
@@ -257,7 +257,7 @@ The data stays in the base `unit`. All tick labels share one unit prefix chosen 
 With `unitPosition` `TickLabels`, each tick label carries the prefixed unit instead ("0 mm", "1 mm") and the axis label shows only its text. With `prefixMode` `PerTick`, each tick label picks its own prefix and carries it: "500 mm, 1.0 m, 1.5 m".
 
 
-A `tickLabel` callback receives the value and the tick step in the prefixed unit; on a logarithmic axis the tick step is the value itself. Its result replaces only the number: with `unitPosition` `TickLabels` the prefixed unit is still appended, as in `formatValue()`.
+A `tickLabel` callback receives the value and the tick step in the prefixed unit; for a power of ten on a logarithmic axis the tick step is the value itself. Its result replaces only the number: with `unitPosition` `TickLabels` the prefixed unit is still appended, as in `formatValue()`.
 
 
 
