@@ -226,33 +226,32 @@
 <codeline lineno="290"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>(tickLengthOut<sp/>4,<sp/>tickLabelPadding<sp/>5,<sp/>tickLabelWidth<sp/>16)<sp/>by<sp/>5<sp/>pixels.</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="291"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>kDefaultLabelPadding<sp/>=<sp/>qreal{30.0};</highlight></codeline>
 <codeline lineno="292"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classQAccelPlot_1_1AxisLabel" kindref="compound">AxisLabel</ref>*<sp/>label_{</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/><ref refid="classQAccelPlot_1_1AxisLabel" kindref="compound">AxisLabel</ref>{<ref refid="classQAccelPlot_1_1ColorPalette_1ab932bbb47c7cf2198f0cd6930b53788e" kindref="member">ColorPalette::dark</ref>().axisLine,<sp/>kDefaultLabelPadding,<sp/></highlight><highlight class="keyword">this</highlight><highlight class="normal">}};</highlight></codeline>
-<codeline lineno="293"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Instance<sp/>of<sp/>the<sp/>label<sp/>delegate,<sp/>if<sp/>one<sp/>is<sp/>set.</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="294"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classQAccelPlot_1_1Internal_1_1LabelDelegateItem" kindref="compound">Internal::LabelDelegateItem</ref><sp/>labelItem_;</highlight></codeline>
-<codeline lineno="295"><highlight class="normal"><sp/><sp/><sp/><sp/>qreal<sp/>barThickness_{12.0};</highlight></codeline>
-<codeline lineno="296"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classQAccelPlot_1_1Border" kindref="compound">Border</ref>*<sp/>border_{</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/><ref refid="classQAccelPlot_1_1Border" kindref="compound">Border</ref>{<ref refid="classQAccelPlot_1_1ColorPalette_1ab932bbb47c7cf2198f0cd6930b53788e" kindref="member">ColorPalette::dark</ref>().axisLine,<sp/>1.0,<sp/></highlight><highlight class="keyword">this</highlight><highlight class="normal">}};</highlight></codeline>
-<codeline lineno="297"><highlight class="normal"><sp/><sp/><sp/><sp/>qreal<sp/>tickLabelWidth_{16.0};</highlight></codeline>
-<codeline lineno="298"><highlight class="normal"><sp/><sp/><sp/><sp/>qreal<sp/>layoutSize_{64.0};</highlight></codeline>
-<codeline lineno="299"><highlight class="normal"><sp/><sp/><sp/><sp/>InteractionNS::Interactions<sp/>interactions_{Interaction::None};</highlight></codeline>
-<codeline lineno="300"><highlight class="normal"><sp/><sp/><sp/><sp/>qreal<sp/>zoomScaleFactor_{0.9};</highlight></codeline>
-<codeline lineno="301"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>hoverEnabled_{</highlight><highlight class="keyword">true</highlight><highlight class="normal">};</highlight></codeline>
-<codeline lineno="302"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>hovered_{</highlight><highlight class="keyword">false</highlight><highlight class="normal">};</highlight></codeline>
-<codeline lineno="303"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classQAccelPlot_1_1AxisTicker" kindref="compound">AxisTicker</ref>*<sp/>ticker_;</highlight></codeline>
-<codeline lineno="304"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>A<sp/>left<sp/>press<sp/>consumed<sp/>by<sp/>the<sp/>bar<sp/>is<sp/>in<sp/>progress.</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="305"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>isPressed_{</highlight><highlight class="keyword">false</highlight><highlight class="normal">};</highlight></codeline>
-<codeline lineno="306"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>The<sp/>press<sp/>pans<sp/>the<sp/>value<sp/>range.</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="307"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>isDragging_{</highlight><highlight class="keyword">false</highlight><highlight class="normal">};</highlight></codeline>
-<codeline lineno="308"><highlight class="normal"><sp/><sp/><sp/><sp/>QPointF<sp/>lastMousePos_;</highlight></codeline>
-<codeline lineno="309"><highlight class="normal"></highlight></codeline>
-<codeline lineno="310"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Captured<sp/>on<sp/>the<sp/>GUI<sp/>thread<sp/>in<sp/>updatePolish()<sp/>and<sp/>read<sp/>by<sp/>paint(),<sp/>which<sp/>may<sp/>run<sp/>on<sp/>the<sp/>render<sp/>thread.</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="311"><highlight class="normal"><sp/><sp/><sp/><sp/>std::vector&lt;GradientStopData&gt;<sp/>stops_;</highlight></codeline>
-<codeline lineno="312"><highlight class="normal"><sp/><sp/><sp/><sp/>qreal<sp/>valueMin_{0.0};</highlight></codeline>
-<codeline lineno="313"><highlight class="normal"><sp/><sp/><sp/><sp/>qreal<sp/>valueMax_{1.0};</highlight></codeline>
-<codeline lineno="314"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>logScale_{</highlight><highlight class="keyword">false</highlight><highlight class="normal">};</highlight></codeline>
-<codeline lineno="315"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structQAccelPlot_1_1AxisTicks" kindref="compound">AxisTicks</ref><sp/>ticks_;</highlight></codeline>
-<codeline lineno="316"><highlight class="normal"><sp/><sp/><sp/><sp/>Layout<sp/>layout_;</highlight></codeline>
-<codeline lineno="317"><highlight class="normal">};</highlight></codeline>
-<codeline lineno="318"><highlight class="normal"></highlight></codeline>
-<codeline lineno="319"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>QAccelPlot</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="293"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classQAccelPlot_1_1Internal_1_1LabelDelegateItem" kindref="compound">Internal::LabelDelegateItem</ref><sp/>labelItem_;</highlight></codeline>
+<codeline lineno="294"><highlight class="normal"><sp/><sp/><sp/><sp/>qreal<sp/>barThickness_{12.0};</highlight></codeline>
+<codeline lineno="295"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classQAccelPlot_1_1Border" kindref="compound">Border</ref>*<sp/>border_{</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/><ref refid="classQAccelPlot_1_1Border" kindref="compound">Border</ref>{<ref refid="classQAccelPlot_1_1ColorPalette_1ab932bbb47c7cf2198f0cd6930b53788e" kindref="member">ColorPalette::dark</ref>().axisLine,<sp/>1.0,<sp/></highlight><highlight class="keyword">this</highlight><highlight class="normal">}};</highlight></codeline>
+<codeline lineno="296"><highlight class="normal"><sp/><sp/><sp/><sp/>qreal<sp/>tickLabelWidth_{16.0};</highlight></codeline>
+<codeline lineno="297"><highlight class="normal"><sp/><sp/><sp/><sp/>qreal<sp/>layoutSize_{64.0};</highlight></codeline>
+<codeline lineno="298"><highlight class="normal"><sp/><sp/><sp/><sp/>InteractionNS::Interactions<sp/>interactions_{Interaction::None};</highlight></codeline>
+<codeline lineno="299"><highlight class="normal"><sp/><sp/><sp/><sp/>qreal<sp/>zoomScaleFactor_{0.9};</highlight></codeline>
+<codeline lineno="300"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>hoverEnabled_{</highlight><highlight class="keyword">true</highlight><highlight class="normal">};</highlight></codeline>
+<codeline lineno="301"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>hovered_{</highlight><highlight class="keyword">false</highlight><highlight class="normal">};</highlight></codeline>
+<codeline lineno="302"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classQAccelPlot_1_1AxisTicker" kindref="compound">AxisTicker</ref>*<sp/>ticker_;</highlight></codeline>
+<codeline lineno="303"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>A<sp/>left<sp/>press<sp/>consumed<sp/>by<sp/>the<sp/>bar<sp/>is<sp/>in<sp/>progress.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="304"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>isPressed_{</highlight><highlight class="keyword">false</highlight><highlight class="normal">};</highlight></codeline>
+<codeline lineno="305"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>The<sp/>press<sp/>pans<sp/>the<sp/>value<sp/>range.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="306"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>isDragging_{</highlight><highlight class="keyword">false</highlight><highlight class="normal">};</highlight></codeline>
+<codeline lineno="307"><highlight class="normal"><sp/><sp/><sp/><sp/>QPointF<sp/>lastMousePos_;</highlight></codeline>
+<codeline lineno="308"><highlight class="normal"></highlight></codeline>
+<codeline lineno="309"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Captured<sp/>on<sp/>the<sp/>GUI<sp/>thread<sp/>in<sp/>updatePolish()<sp/>and<sp/>read<sp/>by<sp/>paint(),<sp/>which<sp/>may<sp/>run<sp/>on<sp/>the<sp/>render<sp/>thread.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="310"><highlight class="normal"><sp/><sp/><sp/><sp/>std::vector&lt;GradientStopData&gt;<sp/>stops_;</highlight></codeline>
+<codeline lineno="311"><highlight class="normal"><sp/><sp/><sp/><sp/>qreal<sp/>valueMin_{0.0};</highlight></codeline>
+<codeline lineno="312"><highlight class="normal"><sp/><sp/><sp/><sp/>qreal<sp/>valueMax_{1.0};</highlight></codeline>
+<codeline lineno="313"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>logScale_{</highlight><highlight class="keyword">false</highlight><highlight class="normal">};</highlight></codeline>
+<codeline lineno="314"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structQAccelPlot_1_1AxisTicks" kindref="compound">AxisTicks</ref><sp/>ticks_;</highlight></codeline>
+<codeline lineno="315"><highlight class="normal"><sp/><sp/><sp/><sp/>Layout<sp/>layout_;</highlight></codeline>
+<codeline lineno="316"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="317"><highlight class="normal"></highlight></codeline>
+<codeline lineno="318"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>QAccelPlot</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
     <location file="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp"/>
   </compounddef>

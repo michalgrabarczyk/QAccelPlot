@@ -919,7 +919,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" line="578" column="33" bodyfile="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" bodystart="578" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" line="577" column="33" bodyfile="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" bodystart="577" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1Axis_1abc94b04ba6c4e6a95cf89ff38a4f725c" prot="private" static="no" mutable="no">
         <type>qreal</type>
@@ -934,7 +934,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" line="579" column="11" bodyfile="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" bodystart="579" bodyend="579"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" line="578" column="11" bodyfile="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" bodystart="578" bodyend="578"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1Axis_1a0ee957337ccb7f3ed3ac51fda3c4145e" prot="private" static="no" mutable="no">
         <type>qreal</type>
@@ -949,7 +949,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" line="580" column="11" bodyfile="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" bodystart="580" bodyend="580"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" line="579" column="11" bodyfile="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" bodystart="579" bodyend="579"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1Axis_1a0ef1ac26f84ff9d0e2ac2d25410ffa2a" prot="private" static="no" mutable="no">
         <type>bool</type>
@@ -964,7 +964,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" line="581" column="10" bodyfile="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" bodystart="581" bodyend="581"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" line="580" column="10" bodyfile="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" bodystart="580" bodyend="580"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1Axis_1aa0b8950516ae8fc1adcf51b01014e58d" prot="private" static="no" mutable="no">
         <type>qreal</type>
@@ -979,7 +979,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" line="582" column="11" bodyfile="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" bodystart="582" bodyend="582"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" line="581" column="11" bodyfile="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" bodystart="581" bodyend="581"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1Axis_1a79831af4bb3994c20da40d3c1cf81e6a" prot="private" static="no" mutable="no">
         <type>bool</type>
@@ -994,7 +994,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" line="583" column="10" bodyfile="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" bodystart="583" bodyend="583"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" line="582" column="10" bodyfile="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" bodystart="582" bodyend="582"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1Axis_1adedb43c69d9cfd4c42476fe4d0047c04" prot="private" static="no" mutable="no">
         <type>qreal</type>
@@ -1009,7 +1009,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" line="584" column="11" bodyfile="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" bodystart="584" bodyend="584"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" line="583" column="11" bodyfile="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" bodystart="583" bodyend="583"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1Axis_1a2a4ea697b8e990fafdc49d64e4aa7ec1" prot="private" static="no" mutable="no">
         <type>QPointer&lt; <ref refid="classQAccelPlot_1_1Axis_1a4ded4e4d6d08ff8338cf62a8d48d749c" kindref="member">Axis</ref> &gt;</type>
@@ -1023,7 +1023,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" line="585" column="14" bodyfile="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" bodystart="585" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" line="584" column="14" bodyfile="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" bodystart="584" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1Axis_1aa06f90f889e181e8932d550305a1ccfd" prot="private" static="no" mutable="no">
         <type>qreal</type>
@@ -1038,7 +1038,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" line="586" column="11" bodyfile="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" bodystart="586" bodyend="586"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" line="585" column="11" bodyfile="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" bodystart="585" bodyend="585"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1Axis_1af42151dffffe168a31e084cccf96e099" prot="private" static="no" mutable="no">
         <type>InteractionNS::Interactions</type>
@@ -1053,7 +1053,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" line="587" column="33" bodyfile="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" bodystart="587" bodyend="587"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" line="586" column="33" bodyfile="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" bodystart="586" bodyend="586"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1Axis_1a2bdbef2e4aa1cdbbb132758ed4799028" prot="private" static="no" mutable="no">
         <type><ref refid="classQAccelPlot_1_1AxisLimits" kindref="compound">AxisLimits</ref> *</type>
@@ -1067,7 +1067,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" line="588" column="16" bodyfile="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" bodystart="588" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" line="587" column="16" bodyfile="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" bodystart="587" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1Axis_1a97676f55ff0e08675a52d1c3fd3b4be3" prot="private" static="no" mutable="no">
         <type><ref refid="classQAccelPlot_1_1AxisAutoScroll" kindref="compound">AxisAutoScroll</ref> *</type>
@@ -1081,7 +1081,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" line="589" column="20" bodyfile="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" bodystart="589" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" line="588" column="20" bodyfile="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" bodystart="588" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1Axis_1a1a16c9ff46d1d8658cec62b2f6d3e72b" prot="private" static="no" mutable="no">
         <type>qreal</type>
@@ -1096,7 +1096,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" line="591" column="11" bodyfile="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" bodystart="591" bodyend="591"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" line="590" column="11" bodyfile="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" bodystart="590" bodyend="590"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1Axis_1af7f27f64c44de83205f1ff37754744b6" prot="private" static="no" mutable="no">
         <type>bool</type>
@@ -1111,7 +1111,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" line="593" column="10" bodyfile="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" bodystart="593" bodyend="593"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" line="592" column="10" bodyfile="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" bodystart="592" bodyend="592"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1Axis_1af41b26d0f3c44fcb1994178b10fde8ae" prot="private" static="no" mutable="no">
         <type>bool</type>
@@ -1126,7 +1126,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" line="594" column="10" bodyfile="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" bodystart="594" bodyend="594"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" line="593" column="10" bodyfile="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" bodystart="593" bodyend="593"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1Axis_1adae63ed61d22cc8a68fdc3894140c742" prot="private" static="no" mutable="no">
         <type>bool</type>
@@ -1141,7 +1141,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" line="596" column="10" bodyfile="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" bodystart="596" bodyend="596"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" line="595" column="10" bodyfile="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" bodystart="595" bodyend="595"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1Axis_1a5958ade0438ee967831eb048ceeac036" prot="private" static="no" mutable="no">
         <type>bool</type>
@@ -1156,7 +1156,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" line="597" column="10" bodyfile="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" bodystart="597" bodyend="597"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" line="596" column="10" bodyfile="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" bodystart="596" bodyend="596"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1Axis_1ae1a49787707d94d4cb5497ce0e9dabf5" prot="private" static="no" mutable="no">
         <type>bool</type>
@@ -1171,7 +1171,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" line="598" column="10" bodyfile="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" bodystart="598" bodyend="598"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" line="597" column="10" bodyfile="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" bodystart="597" bodyend="597"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1Axis_1ab8a1514a770269981de531feec574096" prot="private" static="no" mutable="no">
         <type>Qt::Orientation</type>
@@ -1186,7 +1186,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" line="599" column="21" bodyfile="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" bodystart="599" bodyend="599"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" line="598" column="21" bodyfile="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" bodystart="598" bodyend="598"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1Axis_1a4375e365fad1d36eca25876049ada22d" prot="private" static="no" mutable="no">
         <type><ref refid="classQAccelPlot_1_1Axis_1a53608b3c6fe0e1d195faa9b0c3b7a233" kindref="member">Side</ref></type>
@@ -1201,7 +1201,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" line="600" column="10" bodyfile="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" bodystart="600" bodyend="600"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" line="599" column="10" bodyfile="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" bodystart="599" bodyend="599"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1Axis_1a62984c5e09ddb1de57d6d49e6f5b421a" prot="private" static="no" mutable="no">
         <type><ref refid="classQAccelPlot_1_1AxisTicker" kindref="compound">AxisTicker</ref> *</type>
@@ -1215,7 +1215,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" line="601" column="16" bodyfile="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" bodystart="601" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" line="600" column="16" bodyfile="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" bodystart="600" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1Axis_1ae8d8683ddaacb4d5d390eac0fb9b6ef9" prot="private" static="no" mutable="no">
         <type><ref refid="structQAccelPlot_1_1AxisTicks" kindref="compound">AxisTicks</ref></type>
@@ -1229,7 +1229,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" line="602" column="15" bodyfile="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" bodystart="602" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" line="601" column="15" bodyfile="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" bodystart="601" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1Axis_1afdacbd0d381c514ab3bbd2d5f1850a1d" prot="private" static="no" mutable="yes">
         <type>std::optional&lt; <ref refid="structQAccelPlot_1_1TickSetFormat" kindref="compound">TickSetFormat</ref> &gt;</type>
@@ -1243,7 +1243,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" line="604" column="27" bodyfile="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" bodystart="604" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" line="603" column="27" bodyfile="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" bodystart="603" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -3483,7 +3483,7 @@
         <label>QQuickPaintedItem</label>
       </node>
     </collaborationgraph>
-    <location file="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" line="50" column="1" bodyfile="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" bodystart="50" bodyend="605"/>
+    <location file="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" line="50" column="1" bodyfile="QAccelPlot/src/QAccelPlot/axis/Axis.hpp" bodystart="50" bodyend="604"/>
     <listofallmembers>
       <member refid="classQAccelPlot_1_1Axis_1a77debf2367bf95fd686cff8e6858de78" prot="private" virt="non-virtual"><scope>QAccelPlot::Axis</scope><name>addDataRangeSource</name></member>
       <member refid="classQAccelPlot_1_1Axis_1a16662e326b1dd9357775b62fbcf5fb38" prot="public" virt="non-virtual"><scope>QAccelPlot::Axis</scope><name>allows</name></member>

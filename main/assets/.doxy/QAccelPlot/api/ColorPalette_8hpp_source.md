@@ -30,7 +30,6 @@ class ColorPalette : public QObject {
     QML_NAMED_ELEMENT(ColorPalette)
     QML_UNCREATABLE("ColorPalette instances are provided by the Colors singleton.")
 
-    // Surfaces
     Q_PROPERTY(QColor window MEMBER window CONSTANT)
     Q_PROPERTY(QColor plotArea MEMBER plotArea CONSTANT)
     Q_PROPERTY(QColor axesArea MEMBER axesArea CONSTANT)
@@ -39,7 +38,6 @@ class ColorPalette : public QObject {
     Q_PROPERTY(QColor outline MEMBER outline CONSTANT)
     Q_PROPERTY(QColor plotBorder MEMBER plotBorder CONSTANT)
 
-    // Axes and grid
     Q_PROPERTY(QColor axisLine MEMBER axisLine CONSTANT)
     Q_PROPERTY(QColor tick MEMBER tick CONSTANT)
     Q_PROPERTY(QColor subtick MEMBER subtick CONSTANT)
@@ -49,7 +47,6 @@ class ColorPalette : public QObject {
     Q_PROPERTY(QColor axisLabel MEMBER axisLabel CONSTANT)
     Q_PROPERTY(QColor axisTickLabel MEMBER axisTickLabel CONSTANT)
 
-    // Text and interaction states
     Q_PROPERTY(QColor text MEMBER text CONSTANT)
     Q_PROPERTY(QColor textSecondary MEMBER textSecondary CONSTANT)
     Q_PROPERTY(QColor textMuted MEMBER textMuted CONSTANT)
@@ -61,7 +58,6 @@ class ColorPalette : public QObject {
     Q_PROPERTY(QColor statusWarning MEMBER statusWarning CONSTANT)
     Q_PROPERTY(QColor statusError MEMBER statusError CONSTANT)
 
-    // Overlays
     Q_PROPERTY(QColor legendBackground MEMBER legendBackground CONSTANT)
     Q_PROPERTY(QColor legendBorder MEMBER legendBorder CONSTANT)
     Q_PROPERTY(QColor tooltipBackground MEMBER tooltipBackground CONSTANT)
@@ -69,7 +65,6 @@ class ColorPalette : public QObject {
     Q_PROPERTY(QColor handleBorder MEMBER handleBorder CONSTANT)
     Q_PROPERTY(QColor transparent MEMBER transparent CONSTANT)
 
-    // Series
     Q_PROPERTY(QColor seriesPrimary MEMBER seriesPrimary CONSTANT)
     Q_PROPERTY(QColor seriesSecondary MEMBER seriesSecondary CONSTANT)
     Q_PROPERTY(QColor seriesTertiary MEMBER seriesTertiary CONSTANT)
@@ -81,7 +76,6 @@ class ColorPalette : public QObject {
     Q_PROPERTY(QColor candleUp MEMBER candleUp CONSTANT)
     Q_PROPERTY(QColor candleDown MEMBER candleDown CONSTANT)
 
-    // Annotations
     Q_PROPERTY(QColor annotationEvent MEMBER annotationEvent CONSTANT)
     Q_PROPERTY(QColor annotationPeak MEMBER annotationPeak CONSTANT)
     Q_PROPERTY(QColor annotationValley MEMBER annotationValley CONSTANT)
@@ -89,7 +83,6 @@ class ColorPalette : public QObject {
     Q_PROPERTY(QColor annotationRangeFill MEMBER annotationRangeFill CONSTANT)
     Q_PROPERTY(QColor annotationMarkerOutline MEMBER annotationMarkerOutline CONSTANT)
 
-    // Rectangle zoom
     Q_PROPERTY(QColor rectangleZoomBorder MEMBER rectangleZoomBorder CONSTANT)
     Q_PROPERTY(QColor rectangleZoomFill MEMBER rectangleZoomFill CONSTANT)
     Q_PROPERTY(QColor selectionBorder MEMBER selectionBorder CONSTANT)

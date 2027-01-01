@@ -390,37 +390,36 @@
 <codeline lineno="574"><highlight class="normal"><sp/><sp/><sp/><sp/>qreal<sp/>baselineWidth_{2.0};</highlight></codeline>
 <codeline lineno="575"><highlight class="normal"><sp/><sp/><sp/><sp/>QColor<sp/>hoverColor_{<ref refid="classQAccelPlot_1_1ColorPalette_1ab932bbb47c7cf2198f0cd6930b53788e" kindref="member">ColorPalette::dark</ref>().hover};</highlight></codeline>
 <codeline lineno="576"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classQAccelPlot_1_1AxisLabel" kindref="compound">AxisLabel</ref>*<sp/>label_;</highlight></codeline>
-<codeline lineno="577"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Instance<sp/>of<sp/>the<sp/>label<sp/>delegate,<sp/>if<sp/>one<sp/>is<sp/>set.</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="578"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classQAccelPlot_1_1Internal_1_1LabelDelegateItem" kindref="compound">Internal::LabelDelegateItem</ref><sp/>labelItem_;</highlight></codeline>
-<codeline lineno="579"><highlight class="normal"><sp/><sp/><sp/><sp/>qreal<sp/>baselinePadding_{0.0};</highlight></codeline>
-<codeline lineno="580"><highlight class="normal"><sp/><sp/><sp/><sp/>qreal<sp/>layoutSize_{50.0};</highlight></codeline>
-<codeline lineno="581"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>logScale_{</highlight><highlight class="keyword">false</highlight><highlight class="normal">};</highlight></codeline>
-<codeline lineno="582"><highlight class="normal"><sp/><sp/><sp/><sp/>qreal<sp/>zoomScaleFactor_{0.9};</highlight></codeline>
-<codeline lineno="583"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>autoRescale_{</highlight><highlight class="keyword">false</highlight><highlight class="normal">};</highlight></codeline>
-<codeline lineno="584"><highlight class="normal"><sp/><sp/><sp/><sp/>qreal<sp/>rangePadding_{0.0};</highlight></codeline>
-<codeline lineno="585"><highlight class="normal"><sp/><sp/><sp/><sp/>QPointer&lt;Axis&gt;<sp/>aspectAxis_;</highlight></codeline>
-<codeline lineno="586"><highlight class="normal"><sp/><sp/><sp/><sp/>qreal<sp/>aspectRatio_{1.0};</highlight></codeline>
-<codeline lineno="587"><highlight class="normal"><sp/><sp/><sp/><sp/>InteractionNS::Interactions<sp/>interactions_{Interaction::All};</highlight></codeline>
-<codeline lineno="588"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classQAccelPlot_1_1AxisLimits" kindref="compound">AxisLimits</ref>*<sp/>limits_;</highlight></codeline>
-<codeline lineno="589"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classQAccelPlot_1_1AxisAutoScroll" kindref="compound">AxisAutoScroll</ref>*<sp/>autoScroll_;</highlight></codeline>
-<codeline lineno="590"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Visible<sp/>span<sp/>of<sp/>data<sp/>while<sp/>scrolling,<sp/>without<sp/>the<sp/>gap<sp/>after<sp/>the<sp/>newest<sp/>value:<sp/>autoScroll.span<sp/>until<sp/>the<sp/>user<sp/>zooms.</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="591"><highlight class="normal"><sp/><sp/><sp/><sp/>qreal<sp/>scrollSpan_{0.0};</highlight></codeline>
-<codeline lineno="592"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>True<sp/>while<sp/>autoScroll<sp/>conflicts<sp/>with<sp/>autoRescale<sp/>or<sp/>a<sp/>log<sp/>scale,<sp/>so<sp/>that<sp/>each<sp/>conflict<sp/>warns<sp/>once.</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="593"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>autoRescaleConflict_{</highlight><highlight class="keyword">false</highlight><highlight class="normal">};</highlight></codeline>
-<codeline lineno="594"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>logScaleConflict_{</highlight><highlight class="keyword">false</highlight><highlight class="normal">};</highlight></codeline>
-<codeline lineno="595"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>True<sp/>while<sp/>a<sp/>check<sp/>queued<sp/>by<sp/>scheduleLimitsCheck()<sp/>waits<sp/>for<sp/>the<sp/>event<sp/>loop.</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="596"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>limitsCheckScheduled_{</highlight><highlight class="keyword">false</highlight><highlight class="normal">};</highlight></codeline>
-<codeline lineno="597"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>extendWidgetForLabels_{</highlight><highlight class="keyword">true</highlight><highlight class="normal">};</highlight></codeline>
-<codeline lineno="598"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>clampEdgeLabels_{</highlight><highlight class="keyword">true</highlight><highlight class="normal">};</highlight></codeline>
-<codeline lineno="599"><highlight class="normal"><sp/><sp/><sp/><sp/>Qt::Orientation<sp/>orientation_{Qt::Horizontal};</highlight></codeline>
-<codeline lineno="600"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classQAccelPlot_1_1Axis_1a53608b3c6fe0e1d195faa9b0c3b7a233" kindref="member">Side</ref><sp/>side_{Bottom};</highlight></codeline>
-<codeline lineno="601"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classQAccelPlot_1_1AxisTicker" kindref="compound">AxisTicker</ref>*<sp/>ticker_;</highlight></codeline>
-<codeline lineno="602"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structQAccelPlot_1_1AxisTicks" kindref="compound">AxisTicks</ref><sp/>ticks_;</highlight></codeline>
-<codeline lineno="603"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>What<sp/>formatValue()<sp/>follows;<sp/>empty<sp/>until<sp/>the<sp/>ticks<sp/>are<sp/>recomputed<sp/>after<sp/>a<sp/>change.<sp/>GUI<sp/>thread<sp/>only.</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="604"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">mutable</highlight><highlight class="normal"><sp/>std::optional&lt;TickSetFormat&gt;<sp/>valueFormat_;</highlight></codeline>
-<codeline lineno="605"><highlight class="normal">};</highlight></codeline>
-<codeline lineno="606"><highlight class="normal"></highlight></codeline>
-<codeline lineno="607"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>QAccelPlot</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="577"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classQAccelPlot_1_1Internal_1_1LabelDelegateItem" kindref="compound">Internal::LabelDelegateItem</ref><sp/>labelItem_;</highlight></codeline>
+<codeline lineno="578"><highlight class="normal"><sp/><sp/><sp/><sp/>qreal<sp/>baselinePadding_{0.0};</highlight></codeline>
+<codeline lineno="579"><highlight class="normal"><sp/><sp/><sp/><sp/>qreal<sp/>layoutSize_{50.0};</highlight></codeline>
+<codeline lineno="580"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>logScale_{</highlight><highlight class="keyword">false</highlight><highlight class="normal">};</highlight></codeline>
+<codeline lineno="581"><highlight class="normal"><sp/><sp/><sp/><sp/>qreal<sp/>zoomScaleFactor_{0.9};</highlight></codeline>
+<codeline lineno="582"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>autoRescale_{</highlight><highlight class="keyword">false</highlight><highlight class="normal">};</highlight></codeline>
+<codeline lineno="583"><highlight class="normal"><sp/><sp/><sp/><sp/>qreal<sp/>rangePadding_{0.0};</highlight></codeline>
+<codeline lineno="584"><highlight class="normal"><sp/><sp/><sp/><sp/>QPointer&lt;Axis&gt;<sp/>aspectAxis_;</highlight></codeline>
+<codeline lineno="585"><highlight class="normal"><sp/><sp/><sp/><sp/>qreal<sp/>aspectRatio_{1.0};</highlight></codeline>
+<codeline lineno="586"><highlight class="normal"><sp/><sp/><sp/><sp/>InteractionNS::Interactions<sp/>interactions_{Interaction::All};</highlight></codeline>
+<codeline lineno="587"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classQAccelPlot_1_1AxisLimits" kindref="compound">AxisLimits</ref>*<sp/>limits_;</highlight></codeline>
+<codeline lineno="588"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classQAccelPlot_1_1AxisAutoScroll" kindref="compound">AxisAutoScroll</ref>*<sp/>autoScroll_;</highlight></codeline>
+<codeline lineno="589"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Visible<sp/>span<sp/>of<sp/>data<sp/>while<sp/>scrolling,<sp/>without<sp/>the<sp/>gap<sp/>after<sp/>the<sp/>newest<sp/>value:<sp/>autoScroll.span<sp/>until<sp/>the<sp/>user<sp/>zooms.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="590"><highlight class="normal"><sp/><sp/><sp/><sp/>qreal<sp/>scrollSpan_{0.0};</highlight></codeline>
+<codeline lineno="591"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>True<sp/>while<sp/>autoScroll<sp/>conflicts<sp/>with<sp/>autoRescale<sp/>or<sp/>a<sp/>log<sp/>scale,<sp/>so<sp/>that<sp/>each<sp/>conflict<sp/>warns<sp/>once.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="592"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>autoRescaleConflict_{</highlight><highlight class="keyword">false</highlight><highlight class="normal">};</highlight></codeline>
+<codeline lineno="593"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>logScaleConflict_{</highlight><highlight class="keyword">false</highlight><highlight class="normal">};</highlight></codeline>
+<codeline lineno="594"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>True<sp/>while<sp/>a<sp/>check<sp/>queued<sp/>by<sp/>scheduleLimitsCheck()<sp/>waits<sp/>for<sp/>the<sp/>event<sp/>loop.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="595"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>limitsCheckScheduled_{</highlight><highlight class="keyword">false</highlight><highlight class="normal">};</highlight></codeline>
+<codeline lineno="596"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>extendWidgetForLabels_{</highlight><highlight class="keyword">true</highlight><highlight class="normal">};</highlight></codeline>
+<codeline lineno="597"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>clampEdgeLabels_{</highlight><highlight class="keyword">true</highlight><highlight class="normal">};</highlight></codeline>
+<codeline lineno="598"><highlight class="normal"><sp/><sp/><sp/><sp/>Qt::Orientation<sp/>orientation_{Qt::Horizontal};</highlight></codeline>
+<codeline lineno="599"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classQAccelPlot_1_1Axis_1a53608b3c6fe0e1d195faa9b0c3b7a233" kindref="member">Side</ref><sp/>side_{Bottom};</highlight></codeline>
+<codeline lineno="600"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classQAccelPlot_1_1AxisTicker" kindref="compound">AxisTicker</ref>*<sp/>ticker_;</highlight></codeline>
+<codeline lineno="601"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structQAccelPlot_1_1AxisTicks" kindref="compound">AxisTicks</ref><sp/>ticks_;</highlight></codeline>
+<codeline lineno="602"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>What<sp/>formatValue()<sp/>follows;<sp/>empty<sp/>until<sp/>the<sp/>ticks<sp/>are<sp/>recomputed<sp/>after<sp/>a<sp/>change.<sp/>GUI<sp/>thread<sp/>only.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="603"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">mutable</highlight><highlight class="normal"><sp/>std::optional&lt;TickSetFormat&gt;<sp/>valueFormat_;</highlight></codeline>
+<codeline lineno="604"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="605"><highlight class="normal"></highlight></codeline>
+<codeline lineno="606"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>QAccelPlot</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
     <location file="QAccelPlot/src/QAccelPlot/axis/Axis.hpp"/>
   </compounddef>

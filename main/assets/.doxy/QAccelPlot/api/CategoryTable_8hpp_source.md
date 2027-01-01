@@ -60,7 +60,6 @@ public:
     QList<LegendEntry> legendEntries(const LegendEntry& seriesEntry) const;
 
 private:
-    // Returns the category with \a value, or nullptr.
     const Entry* find(int value) const;
     // Indexes the categories for lookups by value: densely when their values are close, otherwise hashed.
     void buildValueIndex();

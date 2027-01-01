@@ -209,7 +209,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" line="300" column="21" bodyfile="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" bodystart="300" bodyend="300"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" line="299" column="21" bodyfile="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" bodystart="299" bodyend="299"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1ErrorBarSeries_1a84f62b1b84fefe1b4f032c8112d88aac" prot="private" static="no" mutable="no">
         <type>QColor</type>
@@ -223,7 +223,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" line="301" column="12" bodyfile="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" bodystart="301" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" line="300" column="12" bodyfile="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" bodystart="300" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1ErrorBarSeries_1a1b0b5cbe967a492b7a625fd111d46c8f" prot="private" static="no" mutable="no">
         <type>qreal</type>
@@ -238,7 +238,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" line="302" column="11" bodyfile="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" bodystart="302" bodyend="302"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" line="301" column="11" bodyfile="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" bodystart="301" bodyend="301"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1ErrorBarSeries_1a5d9d496d03be588e13543d7764264ccb" prot="private" static="no" mutable="no">
         <type>qreal</type>
@@ -253,7 +253,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" line="303" column="11" bodyfile="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" bodystart="303" bodyend="303"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" line="302" column="11" bodyfile="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" bodystart="302" bodyend="302"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1ErrorBarSeries_1a90a5274db07c316528a34293d129ef67" prot="private" static="no" mutable="no">
         <type>qreal</type>
@@ -268,7 +268,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" line="304" column="11" bodyfile="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" bodystart="304" bodyend="304"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" line="303" column="11" bodyfile="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" bodystart="303" bodyend="303"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1ErrorBarSeries_1a674639705604dea882772704df6ef596" prot="private" static="no" mutable="no">
         <type>std::unique_ptr&lt; <ref refid="classQAccelPlot_1_1Internal_1_1DataPointHover" kindref="compound">Internal::DataPointHover</ref> &gt;</type>
@@ -282,7 +282,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" line="305" column="21" bodyfile="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" bodystart="305" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" line="304" column="21" bodyfile="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" bodystart="304" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1ErrorBarSeries_1a21b3684e28ea81583ef08e0d12243842" prot="private" static="no" mutable="no">
         <type>qreal</type>
@@ -296,7 +296,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" line="306" column="11" bodyfile="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" bodystart="306" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" line="305" column="11" bodyfile="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" bodystart="305" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1ErrorBarSeries_1a90c718bd8302f899c3ea731ecb0925a7" prot="private" static="no" mutable="no">
         <type>std::unique_ptr&lt; <ref refid="classQAccelPlot_1_1TransitionRunner" kindref="compound">TransitionRunner</ref> &gt;</type>
@@ -310,7 +310,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" line="307" column="21" bodyfile="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" bodystart="307" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" line="306" column="21" bodyfile="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" bodystart="306" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1ErrorBarSeries_1a280815d760087ea68120c35a5cc1043f" prot="private" static="no" mutable="no">
         <type>std::unique_ptr&lt; <ref refid="classQAccelPlot_1_1Internal_1_1StoreTransition" kindref="compound">Internal::StoreTransition</ref> &gt;</type>
@@ -324,7 +324,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" line="309" column="21" bodyfile="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" bodystart="309" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" line="308" column="21" bodyfile="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" bodystart="308" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1ErrorBarSeries_1a328ac7acdd9992dd711666f934a0c0a8" prot="private" static="no" mutable="no">
         <type>std::uint64_t</type>
@@ -339,7 +339,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" line="311" column="19" bodyfile="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" bodystart="311" bodyend="311"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" line="310" column="19" bodyfile="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" bodystart="310" bodyend="310"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1ErrorBarSeries_1aa0b8231676c305d58d9f3fa50d1c7837" prot="private" static="no" mutable="no">
         <type>std::unique_ptr&lt; <ref refid="classQAccelPlot_1_1Internal_1_1RecordHitIndex" kindref="compound">Internal::RecordHitIndex</ref> &gt;</type>
@@ -353,7 +353,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" line="313" column="21" bodyfile="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" bodystart="313" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" line="312" column="21" bodyfile="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" bodystart="312" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -1723,7 +1723,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" line="290" column="30"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" line="289" column="30"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1ErrorBarSeries_1a2c019a355b70c20159ddbcbfac9f40be" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1737,7 +1737,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" line="292" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" line="291" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1ErrorBarSeries_1a56bd84a7a1f3293660b923b2399c53a3" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1751,7 +1751,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" line="294" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" line="293" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1ErrorBarSeries_1a81d2e656ede6f2475c5f6d8b1a6f7b97" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1765,7 +1765,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" line="295" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" line="294" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1ErrorBarSeries_1acf307cd704d100eea2de2518d0c76a52" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1779,7 +1779,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" line="296" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" line="295" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1ErrorBarSeries_1a5df60ce16c9be9dd733c439b26ce9b47" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1793,7 +1793,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" line="297" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" line="296" column="10"/>
       </memberdef>
       <memberdef kind="function" id="classQAccelPlot_1_1ErrorBarSeries_1a33cad19a1e8091197dedc82b01c1f747" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -1815,7 +1815,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" line="298" column="10"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" line="297" column="10"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -1880,7 +1880,7 @@
         <label>QQuickItem</label>
       </node>
     </collaborationgraph>
-    <location file="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" line="89" column="1" bodyfile="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" bodystart="89" bodyend="314"/>
+    <location file="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" line="89" column="1" bodyfile="QAccelPlot/src/QAccelPlot/series/ErrorBarSeries.hpp" bodystart="89" bodyend="313"/>
     <listofallmembers>
       <member refid="classQAccelPlot_1_1ErrorBarSeries_1a2c019a355b70c20159ddbcbfac9f40be" prot="private" virt="non-virtual"><scope>QAccelPlot::ErrorBarSeries</scope><name>advanceTransition</name></member>
       <member refid="classQAccelPlot_1_1PlotSeries_1aa50a2e98279148ec50bee53527029caf" prot="public" virt="non-virtual"><scope>QAccelPlot::ErrorBarSeries</scope><name>animating</name></member>

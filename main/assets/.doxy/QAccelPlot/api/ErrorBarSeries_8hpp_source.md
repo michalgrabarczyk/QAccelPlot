@@ -160,7 +160,6 @@ private:
     std::optional<qreal> pixelDistance(int index, const QPointF& position) const;
     void applyInterleavedData(std::vector<double>&& data);
     void applyDoubleData(std::vector<double>&& data, int dataPointCount);
-    // How the error bars animate.
     TransitionRunner::Layout transitionLayout() const;
     // Draws the next frame of the running transition, or the data when it ends.
     void advanceTransition();

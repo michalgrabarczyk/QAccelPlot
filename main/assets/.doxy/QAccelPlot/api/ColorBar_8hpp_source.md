@@ -161,7 +161,6 @@ private:
     // (tickLengthOut 4, tickLabelPadding 5, tickLabelWidth 16) by 5 pixels.
     static constexpr auto kDefaultLabelPadding = qreal{30.0};
     AxisLabel* label_{new AxisLabel{ColorPalette::dark().axisLine, kDefaultLabelPadding, this}};
-    // Instance of the label delegate, if one is set.
     Internal::LabelDelegateItem labelItem_;
     qreal barThickness_{12.0};
     Border* border_{new Border{ColorPalette::dark().axisLine, 1.0, this}};

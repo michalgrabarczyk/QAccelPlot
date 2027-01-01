@@ -308,7 +308,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" line="294" column="33" bodyfile="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" bodystart="294" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" line="293" column="33" bodyfile="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" bodystart="293" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1ColorBar_1a38e0cb089ebfa2e2ddbe644ae761a2b2" prot="private" static="no" mutable="no">
         <type>qreal</type>
@@ -323,7 +323,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" line="295" column="11" bodyfile="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" bodystart="295" bodyend="295"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" line="294" column="11" bodyfile="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" bodystart="294" bodyend="294"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1ColorBar_1aba6fd69350b78cffcd3075cca2a35aba" prot="private" static="no" mutable="no">
         <type><ref refid="classQAccelPlot_1_1Border" kindref="compound">Border</ref> *</type>
@@ -338,7 +338,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" line="296" column="12" bodyfile="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" bodystart="296" bodyend="296"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" line="295" column="12" bodyfile="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" bodystart="295" bodyend="295"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1ColorBar_1a4eef2723e6e98d4d989a4fbcee3f0d5f" prot="private" static="no" mutable="no">
         <type>qreal</type>
@@ -353,7 +353,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" line="297" column="11" bodyfile="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" bodystart="297" bodyend="297"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" line="296" column="11" bodyfile="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" bodystart="296" bodyend="296"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1ColorBar_1ab3d677592f06b08c2d24f4e59faf3b0e" prot="private" static="no" mutable="no">
         <type>qreal</type>
@@ -368,7 +368,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" line="298" column="11" bodyfile="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" bodystart="298" bodyend="298"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" line="297" column="11" bodyfile="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" bodystart="297" bodyend="297"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1ColorBar_1a297c257c6c660330cda0bae4a7dc1881" prot="private" static="no" mutable="no">
         <type>InteractionNS::Interactions</type>
@@ -383,7 +383,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" line="299" column="33" bodyfile="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" bodystart="299" bodyend="299"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" line="298" column="33" bodyfile="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" bodystart="298" bodyend="298"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1ColorBar_1a50d5e611d12c3d7f53a642dea80095f7" prot="private" static="no" mutable="no">
         <type>qreal</type>
@@ -398,7 +398,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" line="300" column="11" bodyfile="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" bodystart="300" bodyend="300"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" line="299" column="11" bodyfile="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" bodystart="299" bodyend="299"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1ColorBar_1a9abbfd4caa3e47fe6f30ff94201c0126" prot="private" static="no" mutable="no">
         <type>bool</type>
@@ -413,7 +413,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" line="301" column="10" bodyfile="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" bodystart="301" bodyend="301"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" line="300" column="10" bodyfile="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" bodystart="300" bodyend="300"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1ColorBar_1a85196a08c2272db5169637879d79bbe9" prot="private" static="no" mutable="no">
         <type>bool</type>
@@ -428,7 +428,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" line="302" column="10" bodyfile="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" bodystart="302" bodyend="302"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" line="301" column="10" bodyfile="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" bodystart="301" bodyend="301"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1ColorBar_1a3561709a783fe4657dab2b1cf828cf5a" prot="private" static="no" mutable="no">
         <type><ref refid="classQAccelPlot_1_1AxisTicker" kindref="compound">AxisTicker</ref> *</type>
@@ -442,7 +442,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" line="303" column="16" bodyfile="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" bodystart="303" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" line="302" column="16" bodyfile="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" bodystart="302" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1ColorBar_1ab8bbd107a1cdb061e53e78ce8260a56b" prot="private" static="no" mutable="no">
         <type>bool</type>
@@ -457,7 +457,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" line="305" column="10" bodyfile="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" bodystart="305" bodyend="305"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" line="304" column="10" bodyfile="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" bodystart="304" bodyend="304"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1ColorBar_1aa14bda6c7191e2db2780fdfdb3abdc0c" prot="private" static="no" mutable="no">
         <type>bool</type>
@@ -472,7 +472,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" line="307" column="10" bodyfile="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" bodystart="307" bodyend="307"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" line="306" column="10" bodyfile="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" bodystart="306" bodyend="306"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1ColorBar_1a149695d834563b15373be3dd3a67abe1" prot="private" static="no" mutable="no">
         <type>QPointF</type>
@@ -486,7 +486,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" line="308" column="13" bodyfile="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" bodystart="308" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" line="307" column="13" bodyfile="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" bodystart="307" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1ColorBar_1abe9eca849d5a80fead1222177ecc59d7" prot="private" static="no" mutable="no">
         <type>std::vector&lt; <ref refid="structQAccelPlot_1_1GradientStopData" kindref="compound">GradientStopData</ref> &gt;</type>
@@ -500,7 +500,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" line="311" column="17" bodyfile="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" bodystart="311" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" line="310" column="17" bodyfile="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" bodystart="310" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1ColorBar_1abcca2117c8d63913ecde0a912388a7a0" prot="private" static="no" mutable="no">
         <type>qreal</type>
@@ -515,7 +515,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" line="312" column="11" bodyfile="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" bodystart="312" bodyend="312"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" line="311" column="11" bodyfile="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" bodystart="311" bodyend="311"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1ColorBar_1a6fd046ca6822fedfb364a36ac3e724dc" prot="private" static="no" mutable="no">
         <type>qreal</type>
@@ -530,7 +530,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" line="313" column="11" bodyfile="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" bodystart="313" bodyend="313"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" line="312" column="11" bodyfile="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" bodystart="312" bodyend="312"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1ColorBar_1af1423dbdf8e66a3dd125a06fb629dc63" prot="private" static="no" mutable="no">
         <type>bool</type>
@@ -545,7 +545,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" line="314" column="10" bodyfile="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" bodystart="314" bodyend="314"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" line="313" column="10" bodyfile="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" bodystart="313" bodyend="313"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1ColorBar_1aad2f54b099b14dc09b9c02212ee8195b" prot="private" static="no" mutable="no">
         <type><ref refid="structQAccelPlot_1_1AxisTicks" kindref="compound">AxisTicks</ref></type>
@@ -559,7 +559,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" line="315" column="15" bodyfile="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" bodystart="315" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" line="314" column="15" bodyfile="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" bodystart="314" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classQAccelPlot_1_1ColorBar_1a2352959ad1605f096f4b90dd4980f03d" prot="private" static="no" mutable="no">
         <type>Layout</type>
@@ -573,7 +573,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" line="316" column="12" bodyfile="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" bodystart="316" bodyend="-1"/>
+        <location file="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" line="315" column="12" bodyfile="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" bodystart="315" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-static-attrib">
@@ -1723,7 +1723,7 @@
         <label>QQuickPaintedItem</label>
       </node>
     </collaborationgraph>
-    <location file="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" line="57" column="1" bodyfile="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" bodystart="57" bodyend="317"/>
+    <location file="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" line="57" column="1" bodyfile="QAccelPlot/src/QAccelPlot/axis/ColorBar.hpp" bodystart="57" bodyend="316"/>
     <listofallmembers>
       <member refid="classQAccelPlot_1_1ColorBar_1ad1d28fc9a4461b123a94e8ee791948c4" prot="public" virt="non-virtual"><scope>QAccelPlot::ColorBar</scope><name>barThickness</name></member>
       <member refid="classQAccelPlot_1_1ColorBar_1ad2580d791678ad1f83f19c0321f9b124" prot="public" virt="non-virtual"><scope>QAccelPlot::ColorBar</scope><name>barThickness</name></member>

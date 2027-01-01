@@ -44,7 +44,6 @@ private:
     void clear();
     // Follows the edits and the destruction of \a category.
     void watch(Category* category) const;
-    // Stops following every listed category.
     void unwatchAll() const;
     // Drops the destroyed category, whose pointer is already null.
     void onCategoryDestroyed();

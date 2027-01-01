@@ -327,7 +327,6 @@ private:
     qreal baselineWidth_{2.0};
     QColor hoverColor_{ColorPalette::dark().hover};
     AxisLabel* label_;
-    // Instance of the label delegate, if one is set.
     Internal::LabelDelegateItem labelItem_;
     qreal baselinePadding_{0.0};
     qreal layoutSize_{50.0};

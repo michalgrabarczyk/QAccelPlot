@@ -111,7 +111,6 @@ private:
 
     int columns() const;
     int rows() const;
-    // Returns rows * columns of the series.
     std::size_t cellCount() const;
     int cellIndex(int row, int column) const;
     // Sets the selected state of one cell; returns whether it changed.
@@ -128,7 +127,6 @@ private:
     // Clears the selection and ends a gesture, as cell indexes are meaningless in another shape.
     void discardCells();
     void emitPendingChanges();
-    // Passes the style to the series.
     void updateSeriesStyle();
     // Passes the mask the series draws: the drag preview while selecting, otherwise the selection.
     void updateSeriesMask();
