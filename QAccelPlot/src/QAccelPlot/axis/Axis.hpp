@@ -78,19 +78,31 @@ class Axis : public QQuickPaintedItem {
     /// \c QACCELPLOT_HOVER_ENABLED=0 turns hover off for every axis regardless of this property.
     Q_PROPERTY(bool hoverEnabled READ hoverEnabled WRITE setHoverEnabled NOTIFY hoverEnabledChanged)
     /// \brief Color of the axis baseline. Default: \c Colors.dark.axisLine.
+    ///
+    /// \image html Axis_baselineColor.webp
     Q_PROPERTY(QColor baselineColor READ baselineColor WRITE setBaselineColor NOTIFY baselineColorChanged)
     /// \brief Width in pixels of the axis baseline. Default: 2.
+    ///
+    /// \image html Axis_baselineWidth.webp
     Q_PROPERTY(qreal baselineWidth READ baselineWidth WRITE setBaselineWidth NOTIFY baselineWidthChanged)
     /// \brief Color of the baseline, ticks, tick labels, and axis label while the axis is hovered. Default: \c Colors.dark.hover.
+    ///
+    /// \image html Axis_hoverColor.webp
     Q_PROPERTY(QColor hoverColor READ hoverColor WRITE setHoverColor NOTIFY hoverColorChanged)
     /// \brief Side of the plot on which the axis is drawn. Default: \c Axis.Bottom.
     ///
     /// Changing it also sets \c orientation. The plot assigns it for \c xAxis, \c yAxis, \c x2Axis, and \c y2Axis; set
     /// it yourself for an axis in \c extraAxes.
+    ///
+    /// \image html Axis_side.webp
     Q_PROPERTY(Side side READ side WRITE setSide NOTIFY sideChanged)
     /// \brief Pixels of padding between the plot area edge and the baseline. Default: 0.
+    ///
+    /// \image html Axis_baselinePadding.webp
     Q_PROPERTY(qreal baselinePadding READ baselinePadding WRITE setBaselinePadding NOTIFY baselinePaddingChanged)
     /// \brief Layout thickness in pixels: width for vertical axes and height for horizontal axes. Default: 50.
+    ///
+    /// \image html Axis_layoutSize.webp
     Q_PROPERTY(qreal layoutSize READ layoutSize WRITE setLayoutSize NOTIFY layoutSizeChanged)
     /// \brief Read-only constant: tick appearance configuration object.
     Q_PROPERTY(AxisTicker* ticker READ ticker CONSTANT)
@@ -103,6 +115,8 @@ class Axis : public QQuickPaintedItem {
     ///
     /// This happens once control returns to the event loop, or at once when \c logScale is turned on for an axis with
     /// data. Returning to a linear scale does not restore the replaced bounds.
+    ///
+    /// \image html Axis_logScale.webp
     Q_PROPERTY(bool logScale READ logScale WRITE setLogScale NOTIFY logScaleChanged)
     /// \brief Factor that multiplies the visible range on each mouse-wheel step that zooms in. Default: 0.9.
     ///
@@ -116,6 +130,8 @@ class Axis : public QQuickPaintedItem {
     /// its data ranges are passed with it; appending does not. The viewport is kept when the last series on the axis
     /// clears its data. A viewport range declared reversed stays reversed. Has no effect while \c autoScroll.span is
     /// set on a linear axis.
+    ///
+    /// \image html Axis_autoRescale.webp
     Q_PROPERTY(bool autoRescale READ autoRescale WRITE setAutoRescale NOTIFY autoRescaleChanged)
     /// \brief Space a viewport range that follows the data leaves beyond it, as a fraction of the span. Default: 0.
     ///
@@ -131,6 +147,8 @@ class Axis : public QQuickPaintedItem {
     /// changed value applies at once while \c autoRescale or an unpaused \c autoScroll is in effect, otherwise at the
     /// next fit or when scrolling resumes. While they are in effect with padding, a changed bound also fits or scrolls
     /// to the data again. Negative and non-finite values are rejected.
+    ///
+    /// \image html Axis_rangePadding.webp
     Q_PROPERTY(qreal rangePadding READ rangePadding WRITE setRangePadding NOTIFY rangePaddingChanged)
     /// \brief Perpendicular axis of the same plot that this axis is locked to with \c aspectRatio. Default: \c null, no lock.
     ///
@@ -153,10 +171,14 @@ class Axis : public QQuickPaintedItem {
     /// - While either axis uses a log scale, the lock is suspended with a warning.
     /// - While the plot is hidden, no viewport range is widened; the lock is applied when the plot is shown.
     /// - Clearing the property leaves the viewport ranges as they are.
+    ///
+    /// \image html Axis_aspectAxis.webp
     Q_PROPERTY(Axis* aspectAxis READ aspectAxis WRITE setAspectAxis NOTIFY aspectAxisChanged)
     /// \brief Pixels per data unit on this axis divided by pixels per data unit on \c aspectAxis. Default: 1.
     ///
     /// A ratio of 1 draws one data unit equally long on both axes. Zero, negative, and non-finite values are rejected.
+    ///
+    /// \image html Axis_aspectRatio.webp
     Q_PROPERTY(qreal aspectRatio READ aspectRatio WRITE setAspectRatio NOTIFY aspectRatioChanged)
     /// \brief Mouse gestures that change the viewport range. Default: \c Interaction.All.
     ///
@@ -183,6 +205,8 @@ class Axis : public QQuickPaintedItem {
     /// \brief Read-only constant: keeps a fixed span of the newest data in view, e.g. <tt>autoScroll.span: 20</tt>.
     ///
     /// Off by default. See \c AxisAutoScroll.
+    ///
+    /// \image html Axis_autoScroll.webp
     Q_PROPERTY(AxisAutoScroll* autoScroll READ autoScroll CONSTANT)
 
 public:
@@ -191,6 +215,8 @@ public:
     Q_ENUM(Side)
 
     /// \brief Position of the axis label along the axis.
+    ///
+    /// \image html Axis_LabelAlignment.webp
     enum LabelAlignment {
         Start,  ///< At the \c viewportMin end: left on horizontal axes, bottom on vertical axes.
         Center, ///< Centered on the axis.

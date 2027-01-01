@@ -59,6 +59,7 @@ plugins:
             PROJECT_BRIEF: High-performance Qt Quick plotting library
             FILE_PATTERNS: "*.hpp *.h *.dox"
             RECURSIVE: true
+            IMAGE_PATH: docs/guide/assets/api
             CASE_SENSE_NAMES: true
             EXCLUDE_PATTERNS: "*/moc_* *_p.hpp"
             QT_AUTOBRIEF: true

@@ -125,6 +125,7 @@ add_subdirectory(QAccelPlot)
 # ---------------------------------------------------------------------------
 if(QACCELPLOT_BUILD_EXAMPLES)
     add_subdirectory(examples)
+    add_subdirectory(docs/api_images)
 endif()
 
 # ---------------------------------------------------------------------------
