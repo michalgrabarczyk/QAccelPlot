@@ -4,7 +4,9 @@
 //
 #include "QAccelPlot/renderers/LineCurveLineRenderer.hpp"
 
+#include "QAccelPlot/MathUtils.hpp"
 #include "QAccelPlot/effects/internal/GradientCoordinates.hpp"
+#include "QAccelPlot/internal/AxisPixel.hpp"
 #include "QAccelPlot/materials/DataTextureMaterial.hpp"
 #include "QAccelPlot/materials/GradientFillMaterial.hpp"
 #include "QAccelPlot/materials/GradientLineMaterial.hpp"
@@ -95,7 +97,7 @@ QSGGeometryNode* createFillNode(const int vertexCount)
 // Returns the pixel row of the baseline a gradient fill reaches down or up to.
 float fillBaselinePixel(const GradientFillPayload& gradientFillPayload, const Axis* yAxis, const qreal height)
 {
-    return static_cast<float>(yAxis->coordToPixel(gradientFillPayload.baselineValue.value_or(yAxis->viewportMin()), height));
+    return static_cast<float>(Internal::finiteEdgePixel(gradientFillPayload.baselineValue.value_or(yAxis->viewportMin()), *yAxis, height));
 }
 
 // Returns true when the fill outline crosses the baseline between two consecutive points at pixel rows
@@ -140,8 +142,8 @@ void assembleFillVertices(QSGGeometry* geometry, const FillSamples& samples, Axi
     auto* vertices = static_cast<GradientFillVertex*>(geometry->vertexData());
     const auto baselineData = gradientFillPayload.baselineValue.value_or(yAxis->viewportMin());
     const auto baselinePixel = fillBaselinePixel(gradientFillPayload, yAxis, height);
-    // A non-positive baseline has no log value, so it takes the value of the height it is drawn at.
-    const auto baselineValue = yAxis->logScale() && baselineData <= 0.0 ? yAxis->pixelToCoord(baselinePixel, height) : baselineData;
+    // An out-of-domain baseline takes the value of the plot edge it is drawn at.
+    const auto baselineValue = isValidCoordinate(baselineData, yAxis->logScale()) ? baselineData : yAxis->pixelToCoord(baselinePixel, height);
 
     auto written = int{0};
     auto nextPoint = std::size_t{0};

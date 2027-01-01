@@ -7,6 +7,7 @@
 #include "QAccelPlot/axis/AxisTicker.hpp"
 #include "QAccelPlot/inspection/internal/InspectionTypes.hpp"
 #include "QAccelPlot/inspection/internal/OverlayChildren.hpp"
+#include "QAccelPlot/internal/AxisPixel.hpp"
 #include "QAccelPlot/internal/PointerTracker.hpp"
 
 #include <QLocale>
@@ -549,8 +550,8 @@ QPointF PlotInspector::pinnedPixel() const
     const auto area = plot_ ? plot_->plotRect() : QRectF{};
     const auto mapsX = plot_ && plot_->xAxis() && !area.isEmpty() && std::isfinite(pinnedX_);
     const auto mapsY = plot_ && plot_->yAxis() && !area.isEmpty() && std::isfinite(pinnedY_);
-    const auto x = pinnedXInPixels_ ? pinnedX_ : (mapsX ? area.x() + plot_->xAxis()->coordToPixel(pinnedX_, area.width()) : kNaN);
-    const auto y = pinnedYInPixels_ ? pinnedY_ : (mapsY ? area.y() + plot_->yAxis()->coordToPixel(pinnedY_, area.height()) : kNaN);
+    const auto x = pinnedXInPixels_ ? pinnedX_ : (mapsX ? area.x() + Internal::finiteEdgePixel(pinnedX_, *plot_->xAxis(), area.width()) : kNaN);
+    const auto y = pinnedYInPixels_ ? pinnedY_ : (mapsY ? area.y() + Internal::finiteEdgePixel(pinnedY_, *plot_->yAxis(), area.height()) : kNaN);
     return {x, y};
 }
 

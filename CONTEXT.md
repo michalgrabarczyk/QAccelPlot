@@ -63,6 +63,10 @@ _Avoid_: hovered record, hovered item, highlighted point
 A candle in the OHLC style: a line from its low to its high, with the open as a tick to the left and the close as a tick to the right.
 _Avoid_: bar (alone)
 
+**Out-of-domain value**:
+A value that has no position on an axis: an infinite one or, on a log axis, one at or below zero. It lies beyond every value the axis shows, so what is drawn at it reaches the plot edge on that side: the edge of the smallest values for negative infinity and for values at or below zero on a log axis. Distinct from a finite value outside the viewport range, which has a position outside the plot area, and from NaN, which is no value.
+_Avoid_: unmappable value, invalid value, off-axis value
+
 **Pivot**:
 The value along a range that stays put when the range is zoomed, widened, or resized, given as a position from 0 at the range's min to 1 at its max. It is the range's center by default, and the value under the cursor for a wheel zoom. Distinct from the aspect ratio, and from the anchor axis of an aspect lock.
 _Avoid_: anchor, fixed point, fixed ratio, center ratio, zoom center, ratio (for this position)

@@ -17,6 +17,7 @@ private slots:
     void geometryFollowsDataCoordinates();
     void replacedAxesNoLongerMoveTheAnchor();
     void nonPositiveCoordinatesOnALogAxisLieAtTheSmallestValues();
+    void infiniteCoordinatesLieAtThePlotEdge();
     void containsExpandsByHoverRadius();
 };
 
@@ -131,6 +132,24 @@ void DataAnchorTest::nonPositiveCoordinatesOnALogAxisLieAtTheSmallestValues()
     anchor.setDataX1(-5.0);
     anchor.setDataX2(10.0);
     QCOMPARE(QRectF(anchor.position(), anchor.size()), QRectF(50, 50, 50, 50));
+}
+
+void DataAnchorTest::infiniteCoordinatesLieAtThePlotEdge()
+{
+    auto xAxis = Axis{nullptr, Axis::Bottom};
+    auto yAxis = Axis{nullptr, Axis::Left};
+    setRange(xAxis, 0.0, 100.0);
+    setRange(yAxis, 0.0, 100.0);
+    auto anchor = DataAnchor{};
+    anchor.setXAxis(&xAxis);
+    anchor.setYAxis(&yAxis);
+    anchor.setPlotRect(QRectF{10, 20, 200, 100});
+    anchor.setDataX1(-qInf());
+    anchor.setDataX2(qInf());
+    anchor.setDataY1(40.0);
+    anchor.setDataY2(qInf());
+
+    QCOMPARE(QRectF(anchor.position(), anchor.size()), QRectF(10, 20, 200, 60));
 }
 
 void DataAnchorTest::containsExpandsByHoverRadius()

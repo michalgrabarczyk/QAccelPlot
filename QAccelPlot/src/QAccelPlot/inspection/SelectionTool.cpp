@@ -6,7 +6,7 @@
 
 #include "QAccelPlot/inspection/internal/InspectionTypes.hpp"
 #include "QAccelPlot/inspection/internal/SelectionRectangle.hpp"
-#include "QAccelPlot/series/internal/RectGeometry.hpp"
+#include "QAccelPlot/internal/AxisPixel.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -21,18 +21,10 @@ bool unbounded(const qreal min, const qreal max)
     return std::isinf(min) && std::isinf(max);
 }
 
-// Maps one region limit to a plot-local pixel, or to the given plot-area edge without an axis. An infinite limit, and
-// one at or below zero on a log axis, lies on the plot-area edge of the values beyond it.
+// Maps one region limit to a plot-local pixel, or to the given plot-area edge without an axis.
 qreal limitToPixel(const Axis* axis, const qreal value, const qreal origin, const qreal length, const qreal edge)
 {
-    if (!axis) {
-        return edge;
-    }
-    const auto pixel = Internal::edgePixel(value, *axis, length);
-    if (std::isinf(pixel)) {
-        return origin + (pixel < 0.0 ? 0.0 : length);
-    }
-    return origin + pixel;
+    return axis ? origin + Internal::finiteEdgePixel(value, *axis, length) : edge;
 }
 
 } // namespace

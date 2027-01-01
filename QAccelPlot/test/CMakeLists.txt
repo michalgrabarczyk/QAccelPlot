@@ -26,6 +26,7 @@ add_qaccelplot_test(tst_unit_tick_label_formatter core tst_unit_tick_label_forma
 add_qaccelplot_test(tst_transitions          core tst_transitions.cpp)
 add_qaccelplot_test(tst_transition_runner    core tst_transition_runner.cpp)
 add_qaccelplot_test(tst_axis_mapping         core tst_axis_mapping.cpp)
+add_qaccelplot_test(tst_axis_pixel           core tst_axis_pixel.cpp)
 add_qaccelplot_test(tst_range_gesture        core tst_range_gesture.cpp)
 add_qaccelplot_test(tst_axis_ticker          core tst_axis_ticker.cpp)
 add_qaccelplot_test(tst_axis_label           core tst_axis_label.cpp)

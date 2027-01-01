@@ -5,25 +5,12 @@
 #include "QAccelPlot/annotations/DataAnchor.hpp"
 
 #include "QAccelPlot/MathUtils.hpp"
+#include "QAccelPlot/internal/AxisPixel.hpp"
 #include "QAccelPlot/internal/Hover.hpp"
 
 #include <algorithm>
 
 namespace QAccelPlot {
-
-namespace {
-
-// Returns the pixel of value along an axis of length pixels. Axis::coordToPixel() maps a non-positive value on a
-// log axis to pixel 0, the top of a vertical axis, so the value is placed at the edge of the smallest values instead.
-qreal anchorPixel(const Axis& axis, const qreal value, const qreal length)
-{
-    if (axis.logScale() && value <= 0.0) {
-        return axis.coordToPixel(std::min(axis.viewportMin(), axis.viewportMax()), length);
-    }
-    return axis.coordToPixel(value, length);
-}
-
-} // namespace
 
 DataAnchor::DataAnchor(QQuickItem* parent)
     : QQuickItem(parent)
@@ -177,10 +164,10 @@ void DataAnchor::updateGeometry()
         return;
     }
 
-    const auto px1 = plotRect_.x() + anchorPixel(*xAxis_, dataX1_, plotRect_.width());
-    const auto py1 = plotRect_.y() + anchorPixel(*yAxis_, dataY1_, plotRect_.height());
-    const auto px2 = plotRect_.x() + anchorPixel(*xAxis_, dataX2_, plotRect_.width());
-    const auto py2 = plotRect_.y() + anchorPixel(*yAxis_, dataY2_, plotRect_.height());
+    const auto px1 = plotRect_.x() + Internal::finiteEdgePixel(dataX1_, *xAxis_, plotRect_.width());
+    const auto py1 = plotRect_.y() + Internal::finiteEdgePixel(dataY1_, *yAxis_, plotRect_.height());
+    const auto px2 = plotRect_.x() + Internal::finiteEdgePixel(dataX2_, *xAxis_, plotRect_.width());
+    const auto py2 = plotRect_.y() + Internal::finiteEdgePixel(dataY2_, *yAxis_, plotRect_.height());
 
     setX(std::min(px1, px2));
     setY(std::min(py1, py2));
