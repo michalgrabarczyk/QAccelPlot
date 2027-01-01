@@ -34,9 +34,7 @@ class BarBorder : public Border {
     QML_ANONYMOUS
     /// \brief Bar edges the outline strokes. Default: \c BarSeries.AllEdges.
     ///
-    /// \c BarSeries.ValueEdge is the end of each bar at its value, \c BarSeries.BaseEdge the end at
-    /// \c baselineValue, and \c BarSeries.Sides the two edges along the bar. Combine flags with
-    /// \c |, as in <tt>BarSeries.ValueEdge | BarSeries.Sides</tt>.
+    /// Combine flags with \c |, as in <tt>BarSeries.ValueEdge | BarSeries.Sides</tt>.
     Q_PROPERTY(BarSeries::Edges edges READ edges WRITE setEdges NOTIFY edgesChanged)
 
 public:

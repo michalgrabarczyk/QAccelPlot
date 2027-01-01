@@ -16,9 +16,8 @@ class PlotView;
 
 /// \brief Carries mouse event data for the mouse signals.
 ///
-/// An instance of this class is passed to each \c PlotView mouse signal and to \c Axis::doubleClicked().
-/// Mirrors the Qt \c QEvent API: call \c accept() in a handler to consume the event and suppress the
-/// built-in handling (dragging, double-click rescaling, etc.).
+/// Passed to each \c PlotView mouse signal and to \c Axis::doubleClicked(). Call \c accept() in a handler to
+/// consume the event and suppress the built-in handling (dragging, double-click rescaling, etc.).
 ///
 /// \note The object is owned by \c QAccelPlot and is reused across events — do not
 /// store a reference to it beyond the signal handler.
@@ -37,8 +36,7 @@ class PlotMouseEvent : public QObject {
     Q_PROPERTY(qreal y READ y CONSTANT)
     /// \brief Active keyboard modifiers at the time of the event.
     Q_PROPERTY(Qt::KeyboardModifiers modifiers READ modifiers CONSTANT)
-    /// \brief Whether this event has been accepted by a handler.
-    /// Read via \c isAccepted(); set via \c accept() or \c ignore().
+    /// \brief Whether a handler accepted the event; setting it equals calling \c accept() or \c ignore().
     Q_PROPERTY(bool accepted READ isAccepted WRITE setAccepted)
 
 public:

@@ -22,16 +22,16 @@ namespace QAccelPlot {
 /// The data stays in the base \c unit. All tick labels share one unit prefix chosen from the visible major ticks,
 /// and the axis label shows the prefixed unit: \c unit "m" over 0–0.004 gives the tick labels 0, 1, 2, 3, 4 and
 /// the axis label "Distance (mm)". Decimals follow the tick step in the prefixed unit, as with
-/// \c NumericTickLabelFormatter, unless \c decimals pins them. On a logarithmic axis the tick labels stay powers of ten in the prefixed unit:
-/// 0.000001–0.001 gives 10⁻³ to 10⁰ with "Distance (mm)". The prefix depends only on the visible range, so each
-/// axis sharing one formatter picks its own.
+/// \c NumericTickLabelFormatter, unless \c decimals pins them. On a logarithmic axis the tick labels stay powers of
+/// ten in the prefixed unit: 0.000001–0.001 gives 10⁻³ to 10⁰ with "Distance (mm)". The prefix depends only on the
+/// visible range, so each axis sharing one formatter picks its own.
 ///
 /// With \c unitPosition \c TickLabels, each tick label carries the prefixed unit instead ("0 mm", "1 mm") and the
 /// axis label shows only its text. With \c prefixMode \c PerTick, each tick label picks its own prefix and carries
 /// it: "500 mm, 1.0 m, 1.5 m".
 ///
-/// A \c tickLabel callback receives the value and the tick step in the prefixed unit; on a logarithmic axis the
-/// tick step is the value itself. Its result replaces only the number: with \c unitPosition \c TickLabels the
+/// A \c tickLabel callback receives the value and the tick step in the prefixed unit; for a power of ten on a
+/// logarithmic axis the tick step is the value itself. Its result replaces only the number: with \c unitPosition \c TickLabels the
 /// prefixed unit is still appended, as in \c formatValue().
 ///
 /// \sa NumericTickLabelFormatter, TickLabelFormatter

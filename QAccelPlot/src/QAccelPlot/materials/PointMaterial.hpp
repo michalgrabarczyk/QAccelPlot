@@ -36,8 +36,8 @@ public:
     float markerStrokeWidth{1.0f};   ///< \brief Outline width in pixels for hollow markers.
     float markerFilled{1.0f};        ///< \brief 1.0 for filled markers, 0.0 for hollow outlines.
     float gradientDirection{0.0f};   ///< \brief 0.0 for a horizontal gradient, 1.0 for a vertical one.
-    float gradientValueMin{0.0f};    ///< \brief Render-space data value at gradient position 0.
-    float gradientValueMax{1.0f};    ///< \brief Render-space data value at gradient position 1.
+    float gradientValueMin{0.0f};    ///< \brief Render-space data value at gradient position 0, or 1 when vertical.
+    float gradientValueMax{1.0f};    ///< \brief Render-space data value at gradient position 1, or 0 when vertical.
     GradientTexture gradientTexture; ///< \brief Gradient lookup texture sampled at binding 2.
 
 protected:

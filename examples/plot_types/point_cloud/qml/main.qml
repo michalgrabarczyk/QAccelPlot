@@ -40,7 +40,7 @@ Window {
             interactions: [
                 "Click <b>Morph</b> to move the points to another attractor, or <b>Draw</b> to draw it point by point",
                 "Hover a point to read it",
-                "Ctrl + drag to zoom into a rectangle",
+                "<b>Ctrl</b>+drag to zoom into a rectangle",
                 "Drag or wheel the color bar to change its range"
             ]
 

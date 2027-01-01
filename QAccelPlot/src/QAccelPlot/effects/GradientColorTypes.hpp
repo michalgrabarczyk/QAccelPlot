@@ -43,9 +43,9 @@ struct GradientColorPayload {
     bool enabled{false};                       ///< \brief \c true when gradient stroke is active.
     Qt::Orientation direction{Qt::Horizontal}; ///< \brief Gradient direction.
     std::vector<GradientStopData> stops;       ///< \brief Color stops in position order.
-    /// \brief Fixed min for gradient normalisation; \c std::nullopt = derived from data range.
+    /// \brief Fixed min for gradient normalization; \c std::nullopt = derived from data range.
     std::optional<qreal> gradientValueMin;
-    /// \brief Fixed max for gradient normalisation; \c std::nullopt = derived from data range.
+    /// \brief Fixed max for gradient normalization; \c std::nullopt = derived from data range.
     std::optional<qreal> gradientValueMax;
 };
 
@@ -63,11 +63,11 @@ struct GradientFillPayload {
     bool enabled{false};                       ///< \brief \c true when gradient fill is active.
     Qt::Orientation direction{Qt::Horizontal}; ///< \brief Gradient direction.
     std::vector<GradientStopData> stops;       ///< \brief Color stops in position order.
-    /// \brief Fixed min for gradient normalisation; \c std::nullopt = derived from data range.
+    /// \brief Fixed min for gradient normalization; \c std::nullopt = derived from data range.
     std::optional<qreal> gradientValueMin;
-    /// \brief Fixed max for gradient normalisation; \c std::nullopt = derived from data range.
+    /// \brief Fixed max for gradient normalization; \c std::nullopt = derived from data range.
     std::optional<qreal> gradientValueMax;
-    /// \brief Fixed baseline data value; \c std::nullopt = the smallest visible value of the Y axis.
+    /// \brief Fixed baseline data value; \c std::nullopt = the \c viewportMin of the Y axis.
     std::optional<qreal> baselineValue;
     float opacity{1.0f}; ///< \brief Overall opacity of the fill in [0, 1].
 };

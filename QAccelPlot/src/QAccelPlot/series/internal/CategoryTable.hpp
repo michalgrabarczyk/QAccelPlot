@@ -35,8 +35,8 @@ public:
 
     /// \brief Takes a snapshot of \a categories, skipping null entries.
     ///
-    /// Keeps the first of categories that share a value or a name, and describes each later one in
-    /// \c problems().
+    /// Skips a category whose value an earlier one has. A name shared by several categories refers to the
+    /// first of them. \c problems() describes each later category.
     static CategoryTable fromCategories(const QList<Category*>& categories);
 
     /// \brief Returns true when there are no categories.

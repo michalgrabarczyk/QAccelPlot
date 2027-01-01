@@ -168,7 +168,7 @@ QAccelPlot.LineCurve {
 `Pixel` draws each data point as one logical pixel and ignores `marker.size` and
 antialiasing. Use it with a semi-transparent color for scatter plots with
 hundreds of thousands of points, where overlapping points build up density.
-Hover counts a `Pixel` marker as half a pixel wide, plus `hoverRadius`.
+Hover counts a `Pixel` marker as one pixel wide, plus `hoverRadius`.
 
 ## Gradient stroke and fill
 
@@ -193,8 +193,10 @@ Both effects take their color stops from one of two properties:
 
 - `colormap`: a [`Colormap`](point-clouds.md#color-points-by-value) preset or
   custom ramp. Overrides `gradient` when both are set. Only the ramp is used;
-  the colormap's `min`, `max`, and `logScale` are ignored.
+  the colormap's `min`, `max`, `logScale`, and `extremes` are ignored.
 - `gradient`: a Qt Quick `Gradient`.
+
+With `direction: Qt.Vertical`, the start of the ramp is at the top, at `valueMax`.
 
 ```qml
 QAccelPlot.GradientStroke {
@@ -208,7 +210,7 @@ QAccelPlot.GradientStroke {
 `valueMin` and `valueMax` place the ramp. Set them to keep colors stable while
 the data changes; leave them unset, or assign `undefined`, to span each curve's
 data range. `GradientFill.baselineValue` sets the Y value the fill starts from;
-unset, the fill starts at the smallest visible Y value.
+unset, the fill starts at the Y axis' `viewportMin`.
 
 ## Glow and fading trails
 
@@ -266,9 +268,10 @@ QAccelPlot.BarSeries {
 - `MorphTransition` moves each kept item from its old values to its new ones.
 - `DrawTransition` reveals items one after another. A line draws its last
   segment partway.
-- `GrowTransition` grows values from `baseline`: the bar baseline for bars, 0
-  for other series. When the value axis cannot place that default (infinite,
-  or at or below 0 on a log axis), items grow from the nearest viewport edge.
+- `GrowTransition` grows values from `baseline`: by default the bar baseline for
+  bars, each candle's open for candlesticks, and 0 for other series. When the
+  value axis cannot place that default (infinite, or at or below 0 on a log
+  axis), items grow from the nearest viewport edge.
 - A `DrawTransition` or `GrowTransition` in `updateTransition` redraws all new
   items as one sequence when a kept item changes; the enter and exit
   transitions are skipped.
@@ -315,14 +318,14 @@ updateTransition: QAccelPlot.MorphTransition {
 - When the animations last longer than an item's own movement, the item start
   times move closer together, so the transition still ends after `duration`.
   With a `stagger` of 1, the reveal crosses the items while the last ones fade.
-- Other animations, and animations of other properties, log a warning and only
-  add their duration. `NumberAnimation on opacity` does not load: each item
-  has its own opacity.
+- Other animations, such as `SpringAnimation`, log a warning and are ignored.
+  Animations of other properties log a warning and only add their duration.
+  `NumberAnimation on opacity` does not load: each item has its own opacity.
 - Every item is opaque again when the transition ends.
 
 Several series can share one transition, and one series can use a transition in
 several slots. While a transition runs, the series' `animating` is `true`.
-Replacing, clearing, or cancelling a transition, or calling `appendData()` or
+Replacing, clearing, or canceling a transition, or calling `appendData()` or
 `replaceData()`, shows the new data at once. Data that arrives during an
 animation continues from the items drawn now.
 

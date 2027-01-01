@@ -384,8 +384,8 @@ Assigning `null` leaves the series without an axis, so it is not drawn.
 
 `AxisTicker` controls tick count, subticks, lengths, colors, fonts, rotation,
 and label formatting. Built-in formatters cover numeric, date/time,
-logarithmic, and categorical labels; `TickLabelFormatter` also accepts a
-JavaScript callback.
+logarithmic, and categorical labels, and SI unit prefixes; `TickLabelFormatter`
+also accepts a JavaScript callback.
 
 ## Series
 
@@ -400,9 +400,9 @@ accepts data from QML or C++ buffers, as doubles or as interleaved floats.
 per-point value through a `Colormap`.
 
 `HeatmapSeries` renders a uniform grid of values as cells colored through a
-`Colormap`, placed by the outer edges of the grid. `PointCloud` and
-`HeatmapSeries` derive from `ColormappedSeries`, which resolves the value range
-that a `ColorBar` shows.
+`Colormap`, placed by the outer edges of the grid. `PointCloud`,
+`HeatmapSeries`, and `BarSeries` derive from `ColormappedSeries`, which resolves
+the value range that a `ColorBar` shows.
 
 `BandSeries` fills the area between a low and a high value at each X, such as
 confidence intervals and envelopes. It stores `(x, low, high)` triples and
@@ -462,8 +462,9 @@ series, see [bands](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/bands
 A data point is **invalid** when its X or Y coordinate is `NaN` or `±Inf`, or when a
 coordinate is zero or negative on a logarithmic axis. Mark missing data by
 inserting a data point with a `NaN` coordinate. In the lists passed to QML
-`setData()` of a `LineCurve` or `PointCloud`, `null` does the same. `undefined`
-is no gap marker, and neither is `null` in other calls, such as `appendData()`.
+`setData()` of a `LineCurve` or `PointCloud`, `null` does the same; `undefined`
+does too, but logs a warning. In `appendData()` and `replaceData()`, `null` is 0,
+not a gap.
 
 Gap rendering is configured through the curve's [`gaps`][line-curve] grouped
 property. `gaps.nanMode` selects how the line and fill treat invalid data points:
@@ -581,7 +582,7 @@ workload that matches your application, for example in the
 | --- | --- | --- |
 | [`setData(points)` or `setData(xs, ys)`][set-data-points] in QML | Data originates in QML | Conversion of every data point; `Qt.point(x, y)` and separate lists are faster than `[x, y]` and `{ x, y }` |
 | [`setData(xs, ys)`][set-data-vectors] in C++ | C++ data is in separate double vectors | Allocation and interleaving |
-| [`setData(std::vector<double>&&, count)`][set-data-moved] | C++ data is interleaved doubles | Moved, no copy |
+| [`setData(std::vector<double>&&, count)`][set-data-moved] | C++ data is interleaved doubles | Moved, then converted to floats for the GPU |
 | [`setDataF(const float*, count)`][set-data-f-copy] | Interleaved floats stay caller-owned | One copy into a reusable buffer |
 | [`setDataF(std::vector<float>&&, count)`][set-data-f-moved] | Interleaved floats, on the curve's thread | Moved, no copy |
 | [`postDataF()`][post-data-f] or [`postData()`][post-data] with a float or double vector | A worker thread owns the completed buffer | Queues the moved-buffer handoff |
@@ -654,7 +655,7 @@ records the first time something reads the range:
 
 | Reader | Scans |
 | --- | --- |
-| [`rescaleToData()`][rescale-to-data], `rescaleAllAxes()`, a double-click | Once per call |
+| [`rescaleToData()`][rescale-to-data], `rescaleAllAxes()`, a double-click | On the first call after a data update |
 | An axis with [`autoRescale`][auto-rescale] or an unpaused `autoScroll` | On every data update |
 | [`dataMin`][data-min] / [`dataMax`][data-max], or a binding to them | On every data update that is followed by a read |
 | A `LineCurve` gradient with an unset `valueMin` or `valueMax` | On every data update of that curve |
@@ -705,7 +706,7 @@ Hover cost per mouse move:
 | --- | --- |
 | `LineCurve` | Builds one bounding box per 512 points on the first move after a data change, then tests the segments and markers in the boxes near the cursor. Appending keeps the boxes of older points. |
 | `PointCloud`, `RectangleSeries` | Tests every record, roughly 1–2 ms per million, until those scans have cost as much as a spatial index. The index is then built, and later moves test only nearby records. Data replaced every frame never builds one. |
-| `BarSeries` | Builds a grid on the first move after a data change, then tests nearby bars. |
+| `BarSeries`, `ErrorBarSeries`, `CandlestickSeries` | Builds a grid on the first move after a data change, then tests nearby records. |
 
 A `RectangleSeries` also tests every rectangle spanning more than 64 grid
 cells, so many long rectangles make its lookup `O(N)`.
@@ -719,9 +720,10 @@ for example in streaming-only views.
 - Markers add geometry and fragment work per visible point. Fragment work grows
   with marker size; `MarkerShape.Pixel` markers shade one pixel per point and
   suit very dense scatter plots.
-- A `PointCloud` or `HeatmapSeries` whose `Colormap` leaves `min` or `max` unset scans every value
-  on each data update to resolve the range. Set both when the bounds of
-  streaming values are known. Appending to a `HeatmapSeries` scans only the new cells.
+- A `PointCloud`, `HeatmapSeries`, or `BarSeries` whose `Colormap` leaves `min`
+  or `max` unset scans every value on each data update to resolve the range. Set
+  both when the bounds of streaming values are known. Appending to a
+  `HeatmapSeries` scans only the new cells.
 - Gradient effects add material and domain work.
 - Transitions update intermediate data while animating.
 - Many series add per-node and per-material overhead at the same total point
@@ -847,7 +849,7 @@ QAccelPlotExamplePerformance --page heatmapSeries --count 10000000 --vsync=off -
 
 | Flag | Default | Meaning |
 | --- | --- | --- |
-| `--benchmark <path>` | | Report path; missing directories are created. Every other benchmark flag requires it |
+| `--benchmark <path>` | | Report path; missing directories are created. Every other flag except `--page` and `--vsync` requires it |
 | `--page <name>` | `lineCurve` | `lineCurve`, `pointCloud`, `rectangleSeries`, `barSeries`, or `heatmapSeries` |
 | `--count <n>` | page default | Records across the page's series, up to the page's maximum |
 | `--series <n>` | page default | Series the records are split across |
@@ -898,8 +900,9 @@ python scripts/perf-lab-ab.py build-main/Release/QAccelPlotExamplePerformance.ex
     build/Release/QAccelPlotExamplePerformance.exe --rounds 5 -- --page lineCurve --count 2000000
 ```
 
-Arguments after `--` go to both builds. `--rounds` defaults to 5, and
-`--output-dir` keeps the reports. Both builds need benchmark mode.
+Arguments after `--` go to both builds. `--rounds` defaults to 5.
+`--output-dir` sets where the reports go, by default a new temporary directory.
+Both builds need benchmark mode.
 
 [set-data-points]: api/classQAccelPlot_1_1LineCurve.md#function-setdata-19
 [set-data-vectors]: api/classQAccelPlot_1_1LineCurve.md#function-setdata-59
@@ -924,11 +927,10 @@ Arguments after `--` go to both builds. `--rounds` defaults to 5, and
 
 ## How many data points can QAccelPlot handle?
 
-About 1–10M data points updated and drawn every frame at 60 FPS, depending on
-the GPU, series type, and styling. Above that, frames stop being smooth.
-Throughput drops with more series, markers, gradients, transitions, larger
-windows, and slower GPUs. Run the
-[Performance Lab](https://michalgrabarczyk.github.io/QAccelPlot/performance/#performance-lab) to see what your hardware
+About 1–10M data points updated and drawn every frame at 60 FPS; above that,
+frames stop being smooth. Throughput depends on the GPU and series type, and
+drops with more series, markers, gradients, transitions, and larger windows. Run
+the [Performance Lab](https://michalgrabarczyk.github.io/QAccelPlot/performance/#performance-lab) to see what your hardware
 does.
 
 ## What is the fastest way to supply data?
@@ -1015,8 +1017,7 @@ Check these conditions:
 1. The `LineCurve` has both an [`xAxis`][series-x-axis] and a
    [`yAxis`][series-y-axis], its own or the plot's. QAccelPlot logs a warning when
    a visible series has data but lacks one.
-2. At least two points exist when a line is enabled, or one point when only a
-   marker is enabled.
+2. At least two points exist, or one when a marker is enabled.
 3. The viewport includes the point coordinates.
 4. The Qt Quick renderer is not using the software backend: QAccelPlot logs a
    warning when it is. Check `QSG_RHI_BACKEND` and `QT_QUICK_BACKEND`.
@@ -1342,7 +1343,8 @@ If building the buffer is expensive, move it to a worker thread; see
 ## Show dropouts as gaps
 
 Write `NaN` for lost or invalid data points instead of repeating or dropping them.
-The curve breaks there, and the gap is excluded from auto-ranging and hover:
+The curve breaks there, and hover skips the gap. Its timestamp still extends
+the X range.
 
 ```cpp
 const auto value = packet.valid ? packet.value : std::numeric_limits<double>::quiet_NaN();
@@ -1480,7 +1482,7 @@ to 0–0.000004, they switch to µm.
 | `unit` | Base unit symbol of the values, such as `"m"`. |
 | `unitPosition` | `AxisLabel` (default): the axis label shows the prefixed unit. `TickLabels`: each tick label carries it, as in `2 mm`. |
 | `prefixMode` | `LargestMagnitude` (default): the largest prefix that keeps the largest visible tick at 1 or more, shared by all tick labels. `Fixed`: `fixedPrefix` at every zoom level. `Custom`: the symbol returned by `customPrefix(min, max, ticks)`. `PerTick`: each tick label picks its own prefix and carries the unit, as in `500 mm`, `1.0 m`. |
-| `allowedPrefixes` | Prefix symbols to choose from, with `""` for the bare unit. Default: every power-of-1000 prefix from `q` to `Q`, and `""`. `[]` turns prefixing off. Assign `undefined` to restore the default. |
+| `allowedPrefixes` | Prefix symbols to choose from, with `""` for the bare unit. Default: every power-of-1000 prefix from `q` to `Q`, and `""`. A `fixedPrefix` or `customPrefix` symbol that is not listed, such as `c` by default, is replaced by the next smaller listed one. `[]` turns prefixing off. Assign `undefined` to restore the default. |
 | `decimals` | Decimal places of every tick label, counted in the prefixed unit: `2` gives `12.35 mm`. See [Decimal places](#decimal-places). |
 
 On a logarithmic axis, a shared prefix keeps the decade ticks as powers of ten
@@ -1534,9 +1536,9 @@ Subgrid lines are at the subticks. With `Bounds` they are also at the round
 values, so the plot can still be read between the two bounds; `subtickCount: 0`
 removes them.
 
-Bound labels resolve to a thousandth of the visible span, rounded up to a
-power of ten, so close bounds such as `1000.00100` and `1000.00200` still
-differ. They sit inside the axis ends, and overlap when the axis is too short
+Bound labels resolve to the third significant digit of the visible span, such as
+0.1 for a span of 10, so close bounds such as `1000.00100` and `1000.00200`
+still differ. They sit inside the axis ends, and overlap when the axis is too short
 for both. A unit formatter picks its prefix from the bounds. On a logarithmic
 axis each bound label is a plain number with at least three significant digits
 of its own value, such as `0.0132`, `45.7`, and `4573`, so a low bound several
@@ -1580,18 +1582,13 @@ Values outside the viewport are skipped, so a fixed list such as
 On a linear axis the labels share the decimals their values need, as in
 `0.0 | 12.7 | 50.0`, up to one more than bound labels have. On a logarithmic
 axis a power of ten is labeled as one, and any other value as a plain number
-with at most three significant digits; while no power of ten is visible, labels
+with decimals up to its third significant digit; while no power of ten is visible, labels
 follow the linear rule, as in `1000.2 | 1000.4`. Pin [`decimals`](#decimal-places) to
 keep labels bound to the viewport at a steady width.
 
-Choose by what the ticks should follow:
-
-- **`tickPlacement`**: round values, the viewport bounds, or both. The ticks
-  need no binding.
-- **Explicit values**: positions only the application knows, such as equal
-  parts of the plot or the levels of a specification.
-- **Both**: `tickPlacement` adds its bound ticks to `tickValues`, and `Bounds`
-  still draws explicit ticks and subticks.
+Use explicit values for positions only the application knows, such as equal
+parts of the plot or the levels of a specification. `tickPlacement` adds its
+bound ticks to them, and `Bounds` still draws explicit subticks.
 
 The **Fixed grid** page of
 [`examples/axes/tick_formats`](https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/axes/tick_formats)
@@ -1747,9 +1744,10 @@ QAccelPlot.Plot {
 ## Extra axes
 
 Use [`extraAxes`](https://michalgrabarczyk.github.io/QAccelPlot/api/classQAccelPlot_1_1PlotView/#property-extraaxes-12)
-for more than two axes in one orientation. They are laid out in declaration
-order: horizontal axes stack below the primary X axis, vertical axes stack from
-the plot's left edge inward.
+for more than two axes in one orientation. Set `side`, which also sets the
+orientation. The axes on each side are laid out in declaration order: `Bottom`
+axes (the default) stack below the primary X axis, `Top`, `Left`, and `Right`
+axes stack from that edge of the plot inward.
 
 ```qml
 import QtQuick
@@ -1763,6 +1761,8 @@ QAccelPlot.Plot {
         viewportMax: 10
         label.text: "Slow time (s)"
     }
+
+    yAxis: QAccelPlot.Axis {}
 
     extraAxes: [
         QAccelPlot.Axis {
@@ -1906,7 +1906,7 @@ require it. Contain runs after:
   widened to fit, so all of it stays visible;
 - a rescale to the data, by `rescaleToData()`, `rescaleAllAxes()`, a
   double-click, or `autoRescale` on either axis;
-- a change of `aspectAxis`, `aspectRatio`, or a bound of `limits`.
+- a change of `aspectAxis`, `aspectRatio`, or `limits`.
 
 Contain waits while the plot is hidden, such as on an inactive tab, and runs
 when the plot is shown.
@@ -1975,7 +1975,6 @@ xAxis: QAccelPlot.Axis {
 - A viewport range set from code is kept inside the limits once control
   returns to the event loop, so the order of the assignments doesn't matter.
   It is kept inside again whenever a bound changes.
-- Each axis has its own limits; `y2Axis` is limited independently of `yAxis`.
 
 | Bounds | Effect |
 | --- | --- |
@@ -2023,9 +2022,6 @@ QAccelPlot.Plot {
 }
 ```
 
-The same binding works for any series edge, such as the first and last time
-of a curve.
-
 ## Follow the data
 
 Bind the limits to the axis' [`dataMin`][data-min] and [`dataMax`][data-max]
@@ -2039,9 +2035,9 @@ yAxis: QAccelPlot.Axis {
 }
 ```
 
-- The binding reads the data range after every data update, so each update
-  [scans the data](https://michalgrabarczyk.github.io/QAccelPlot/performance/#data-ranges-are-computed-on-demand)
-  unless it passes its data ranges with the data.
+- The binding reads the data range after every data update, so replacing the
+  data [scans it](https://michalgrabarczyk.github.io/QAccelPlot/performance/#data-ranges-are-computed-on-demand) unless
+  its data ranges are passed with it.
 - Flat data gives equal bounds, which pin the view to the range a rescale
   shows.
 - Mix a fixed bound with one that follows the data, such as
@@ -2060,9 +2056,9 @@ xAxis: QAccelPlot.Axis {
 ```
 
 - A viewport range narrower than `minSpan` is widened to it: around the data
-  point under the cursor on a wheel zoom, around the rectangle's center on a
-  rectangle zoom, and around the center of the requested range otherwise. The
-  wheel step that crosses `minSpan` lands on it.
+  point under the cursor on a wheel zoom, from the newest value on an axis that
+  is [scrolling](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/realtime/#scroll-and-pause), and around the center of the
+  requested range otherwise. The wheel step that crosses `minSpan` lands on it.
 - It applies to the same changes as the bounds, once control returns to the
   event loop and again whenever `minSpan` changes.
 - The widened range is then shifted inside the bounds. When `minSpan` exceeds
@@ -2090,9 +2086,10 @@ yAxis: QAccelPlot.Axis {
 With an [aspect ratio lock](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/aspect-ratio/), the limits win, and the lock
 keeps its ratio:
 
-- The locked group fits inside every axis' limits. A resize, a rescale, or a
-  rectangle zoom gives the largest viewport ranges with the ratio that fit
-  inside the limits, centered on what was requested.
+- The locked group fits inside every axis' limits. When a resize, a rescale, or
+  a rectangle zoom needs wider viewport ranges, the plot shows the largest ones
+  with the ratio that fit, centered on what was requested and then shifted
+  inside the limits.
 - Zooming out stops when the first axis in the group spans its limits. When
   the plot area and the limits have different shapes, the other axis shows
   only part of its limits; pan to see the rest.
@@ -2276,7 +2273,7 @@ QAccelPlot.LineCurve {
 `Pixel` draws each data point as one logical pixel and ignores `marker.size` and
 antialiasing. Use it with a semi-transparent color for scatter plots with
 hundreds of thousands of points, where overlapping points build up density.
-Hover counts a `Pixel` marker as half a pixel wide, plus `hoverRadius`.
+Hover counts a `Pixel` marker as one pixel wide, plus `hoverRadius`.
 
 ## Gradient stroke and fill
 
@@ -2301,8 +2298,10 @@ Both effects take their color stops from one of two properties:
 
 - `colormap`: a [`Colormap`](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/point-clouds/#color-points-by-value) preset or
   custom ramp. Overrides `gradient` when both are set. Only the ramp is used;
-  the colormap's `min`, `max`, and `logScale` are ignored.
+  the colormap's `min`, `max`, `logScale`, and `extremes` are ignored.
 - `gradient`: a Qt Quick `Gradient`.
+
+With `direction: Qt.Vertical`, the start of the ramp is at the top, at `valueMax`.
 
 ```qml
 QAccelPlot.GradientStroke {
@@ -2316,7 +2315,7 @@ QAccelPlot.GradientStroke {
 `valueMin` and `valueMax` place the ramp. Set them to keep colors stable while
 the data changes; leave them unset, or assign `undefined`, to span each curve's
 data range. `GradientFill.baselineValue` sets the Y value the fill starts from;
-unset, the fill starts at the smallest visible Y value.
+unset, the fill starts at the Y axis' `viewportMin`.
 
 ## Glow and fading trails
 
@@ -2374,9 +2373,10 @@ QAccelPlot.BarSeries {
 - `MorphTransition` moves each kept item from its old values to its new ones.
 - `DrawTransition` reveals items one after another. A line draws its last
   segment partway.
-- `GrowTransition` grows values from `baseline`: the bar baseline for bars, 0
-  for other series. When the value axis cannot place that default (infinite,
-  or at or below 0 on a log axis), items grow from the nearest viewport edge.
+- `GrowTransition` grows values from `baseline`: by default the bar baseline for
+  bars, each candle's open for candlesticks, and 0 for other series. When the
+  value axis cannot place that default (infinite, or at or below 0 on a log
+  axis), items grow from the nearest viewport edge.
 - A `DrawTransition` or `GrowTransition` in `updateTransition` redraws all new
   items as one sequence when a kept item changes; the enter and exit
   transitions are skipped.
@@ -2423,14 +2423,14 @@ updateTransition: QAccelPlot.MorphTransition {
 - When the animations last longer than an item's own movement, the item start
   times move closer together, so the transition still ends after `duration`.
   With a `stagger` of 1, the reveal crosses the items while the last ones fade.
-- Other animations, and animations of other properties, log a warning and only
-  add their duration. `NumberAnimation on opacity` does not load: each item
-  has its own opacity.
+- Other animations, such as `SpringAnimation`, log a warning and are ignored.
+  Animations of other properties log a warning and only add their duration.
+  `NumberAnimation on opacity` does not load: each item has its own opacity.
 - Every item is opaque again when the transition ends.
 
 Several series can share one transition, and one series can use a transition in
 several slots. While a transition runs, the series' `animating` is `true`.
-Replacing, clearing, or cancelling a transition, or calling `appendData()` or
+Replacing, clearing, or canceling a transition, or calling `appendData()` or
 `replaceData()`, shows the new data at once. Data that arrives during an
 animation continues from the items drawn now.
 
@@ -2646,7 +2646,7 @@ import QAccelPlot as QAccelPlot
 
 QAccelPlot.Plot {
     id: plotView
-    // Bind each series to its axes.
+    // Axes and series go here.
     QAccelPlot.PlotInspector {
         plot: plotView
         QAccelPlot.Crosshair { axisLabels: true }
@@ -2682,8 +2682,8 @@ center; `radius`, `interpolate`, and `summaries` do not apply to it, and
 | `mode` | `NearestX` reports each series at the cursor's X. `NearestY` does the same at the cursor's Y, for series whose independent variable is Y. `NearestXY` picks the data point closest on screen. |
 | `radius` | Pick distance in logical pixels. In `NearestX` and `NearestY` it only applies beyond a series' extreme data points; between two data points a series always matches. |
 | `interpolate` | In `NearestX` and `NearestY`, report the point on the line between two consecutive data points. On a step line it is on the step, and its `index` is the data point holding the value. |
-| `snapToDataPoint` | Move the crosshair to the closest matching data point. |
-| `summaries`, `summaryRadius` | Add the count and Y statistics of the data points within `summaryRadius` pixels of the cursor. Use it for dense data, where one pixel column holds many data points. |
+| `snapToDataPoint` | Move the crosshair to the closest matching data point: only its X in `NearestX`, only its Y in `NearestY`. |
+| `summaries`, `summaryRadius` | Add the count and Y statistics of the data points within `summaryRadius` pixels of the cursor, only along X in `NearestX` and only along Y in `NearestY`. Use it for dense data, where one pixel column holds many data points. |
 | `includedSeries`, `excludedSeries` | Restrict the inspected series. |
 
 The inspector reports `active`, `crosshairPosition` in plot-local pixels, the
@@ -2777,7 +2777,7 @@ interpolated points.
 | Data points on either side and the point between them | `bracketByX()`, `bracketByY()` |
 | Y statistics of a region or an X interval | `summarize()`, `summarizeRange()` |
 | Source indices inside a region, in pages | `indices()` |
-| Native record of a bar, rectangle, band, or heatmap series | `recordAt()`, `recordAtPosition()` |
+| Native record of any series except `LineCurve` and `PointCloud` | `recordAt()`, `recordAtPosition()` |
 | Heatmap cell at a position, as a data point | `dataPointAtPosition()` |
 
 Results carry a `status` and a `valid` flag. Compare `status` with
@@ -2797,7 +2797,8 @@ paging.
 - `nearestByX()`, `bracketByX()`, and their Y counterparts need the order along
   their own axis.
 - `prepare()` starts indexing before the first query.
-- Any data change discards the index. A stream that replaces unordered data
+- `replaceData()` with a valid data point updates the index in place; any other
+  data change discards it. A stream that replaces unordered data
   faster than it can be indexed never becomes `Ready`.
 - The index takes about 40 MB per million valid data points;
   `inspection.indexBytes()` reports the actual size.
@@ -2814,7 +2815,8 @@ must match exactly and a shorter drag only clears the selection.
 - Visible XY series bound to the axis of every bounded dimension are selected,
   so an X range also covers series on a secondary Y axis.
 - `model` has one row of statistics per selected series, recomputed on the
-  next event-loop pass when data changes. `indices(series, offset, limit)` pages through the selected data points.
+  next event-loop pass when data changes. `indices(series, offset, limit)`
+  pages through the selected data points.
 - `select(xMin, xMax, yMin, yMax)` sets the region from code; `clear()` removes
   it. `selectionChanged` reports a new or cleared region, `completed` a
   finished gesture.
@@ -2866,7 +2868,8 @@ Complete source: [`examples/interaction/data_inspection`](https://github.com/mic
 Use [`QAccelPlot.PointCloud`][point-cloud] for scatter data whose points are
 not connected. It draws each point as a GPU marker and scales to hundreds of
 thousands of points updated every frame. A `LineCurve` with `NoLine` and
-markers suits small scatter plots only.
+markers also draws a scatter plot, but has no per-point values and no
+`hoveredIndex`.
 
 ## Draw a scatter plot
 
@@ -3061,8 +3064,9 @@ storage, so indices are stable.
 `hoveredIndex` is the index of the valid point nearest to the mouse pointer
 within `hoverRadius` pixels (default 6) of its marker, or `-1`. Set `hoverColor`
 to draw the hovered point in that color, over `color` and the colormap; it is
-unset by default, which draws no highlight. Combine it with `pointAt()`, `valueAt()`,
-and a `QAccelPlot.DataAnchor` to show a tooltip:
+unset by default. Combine `hoveredIndex` with `pointAt()`, `valueAt()`, and a
+`QAccelPlot.DataAnchor` to show a tooltip. Here, `overlay` is a
+[clipped layer over the plot area](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/annotations/#attach-qml-items-to-data):
 
 ```qml
 QAccelPlot.DataAnchor {
@@ -3617,7 +3621,8 @@ const applied = plot.zoomToRect(Qt.rect(left, top, width, height))
 ```
 
 It works with gestures disabled and supports logarithmic and reversed axes.
-It returns `false` without changing ranges if the selection or target axes are invalid.
+It returns `false` without changing ranges if the part of the rectangle inside the
+plot area is below `minimumSize`, or if no axis allows `Interaction.Zoom`.
 
 Complete source: [`examples/plot_types/point_cloud`](https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/plot_types/point_cloud)
 
@@ -3818,8 +3823,9 @@ QAccelPlot.BarSeries {
 - The colormap overrides `color` and the category colors, and the legend shows
   one row for the series; `hoverColor` still marks the hovered bar.
 - `min` and `max` work as for [point clouds](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/point-clouds/#color-points-by-value).
-  An unset bound resolves from the data, and ranged bars contribute both edges.
-  `dataValueMin` and `dataValueMax` expose the resolved range.
+  An unset bound resolves from the data; with `BarSeries.Position`, ranged bars
+  contribute both edges. `dataValueMin` and `dataValueMax` expose the resolved
+  range.
 - Values outside the range take the color at its nearer end, or the
   colormap's `extremes.overColor` and `extremes.underColor`, which can also
   apply past thresholds of their own; see
@@ -3837,10 +3843,9 @@ QAccelPlot.BarSeries {
 ## Hover
 
 `hoveredIndex` is the bar under the mouse pointer, or -1. `barAt(index)`
-returns its `position`, `value`, `category`, and `categoryName`; a ranged bar has `from` and
-`to` instead of `position`. Set `hoverColor` to highlight it; it is unset by
-default, which draws no highlight.
-`minimumWidth` also widens the hover area.
+returns its `position`, `value`, `category`, and `categoryName`; a ranged bar
+has `from` and `to` instead of `position`. Set `hoverColor` to highlight it; it
+is unset by default. `minimumWidth` also widens the hover area.
 `barIndexAt(position)` returns the bar at any position in the series item, such
 as a click, or -1.
 
@@ -3938,8 +3943,8 @@ the bins on the Y axis.
 
 ## Density
 
-`density()` divides each count by the sample count and the bin width, so the
-bin areas sum to 1:
+`density()` divides each count by the number of counted samples (`total`) and the
+bin width, so the bin areas sum to 1:
 
 ```qml
 setData(QAccelPlot.Histogram.fromSamples(samples, edges).density().bars());
@@ -4043,9 +4048,9 @@ high value at each X: confidence and prediction intervals, tolerance masks, and
 min/max or mean ± σ envelopes. Draw the center line with a separate
 `LineCurve`.
 
-Panning and zooming a band costs nothing on the CPU, whatever its size. Dashed
-edge lines are the exception: zooming recomputes their dash positions in one
-pass over the data points.
+Panning and zooming redraws a band without processing its data points on the
+CPU. Dashed edge lines are the exception: zooming recomputes their dash
+positions in one pass over the data points.
 
 ## Draw a band around a line
 
@@ -4133,7 +4138,8 @@ gap there. Auto-ranging skips invalid values one by one.
 ## Hover
 
 `hovered` is `true` while the mouse pointer is inside the band or on an edge
-line. Only the topmost series under the mouse pointer is hovered, so nested
+line. It stays `false` unless the X values are in ascending order without
+`NaN`. Only the topmost series under the mouse pointer is hovered, so nested
 bands highlight one at a time. Set `hoverEnabled: false` on a series drawn over
 a band to leave hover to the band:
 
@@ -4165,7 +4171,7 @@ Use [`QAccelPlot.ErrorBarSeries`][error-bar-series] to draw a line from a low
 to a high bound at each data point, capped at both ends. It does not draw the
 values: draw them with a `PointCloud`, `LineCurve`, or `BarSeries`.
 
-Panning and zooming error bars costs nothing on the CPU, whatever their number.
+Panning and zooming redraws the error bars without processing them on the CPU.
 
 ## Draw error bars under points
 
@@ -4309,9 +4315,9 @@ values the same transitions, so both move together.
 
 `hoveredIndex` is the error bar within `hoverRadius` pixels (default 6) of the
 mouse pointer. Set `hoverColor` to draw it in that color; it is unset by
-default, which draws no highlight. Only the topmost series under the
-mouse pointer is hovered: over a marker, the series drawn on top takes hover.
-Set `hoverEnabled: false` to leave hover to the series beneath.
+default. Only the topmost series under the mouse pointer is hovered: over a
+marker, the series drawn on top takes hover. Set `hoverEnabled: false` to leave
+hover to the series beneath.
 
 Error bars and the series drawn on top usually share indices, so one tooltip
 can read both:
@@ -4347,7 +4353,7 @@ Use [`QAccelPlot.CandlestickSeries`][candlestick-series] to draw the open,
 high, low, and close of each data point as a candle: a body from the open to
 the close over a wick from the low to the high, or an OHLC bar.
 
-Panning and zooming candles costs nothing on the CPU, whatever their number.
+Panning and zooming redraws the candles without processing them on the CPU.
 
 ## Draw candles
 
@@ -4394,8 +4400,6 @@ Each data point is `(x, open, high, low, close)`.
 | `CandlestickSeries.Candlestick` (default) | A body from the open to the close over a wick from the low to the high |
 | `CandlestickSeries.Ohlc` | A line from the low to the high, the open as a tick to the left and the close as a tick to the right |
 
-Switching the style only changes a shader uniform.
-
 ## Candle width and spacing
 
 A candle is `candleWidth` times `spacing` wide. Each OHLC tick is half that.
@@ -4409,8 +4413,7 @@ A candle is `candleWidth` times `spacing` wide. Each OHLC tick is half that.
 
 - The default `spacing` ignores non-finite x values and takes the gaps in stored
   order. Without a positive gap, such as with one candle, it is 1.
-- Reading `spacing` returns the spacing in effect. While the default applies,
-  `spacingChanged` is emitted on every data change.
+- Reading `spacing` returns the spacing in effect.
 - Pin `spacing` when the x values have outliers or gaps, such as timestamps
   that skip weekends, or when a single streamed candle has no neighbor yet.
 
@@ -4480,7 +4483,7 @@ Both update the data ranges and the default `spacing` in place, except:
 | --- | --- | --- |
 | `upColor` | `Colors.dark.candleUp` | Up candles. |
 | `downColor` | `Colors.dark.candleDown` | Down candles. |
-| `hoverColor` | Unset | Draws the hovered candle; unset draws no highlight. Assign `undefined` to unset it. |
+| `hoverColor` | Unset | Draws the hovered candle. Assign `undefined` to unset it. |
 
 A `Glow` effect surrounds each candle in its own color, unless `Glow.color` is set.
 The legend shows an up candle next to a down candle.
@@ -4610,9 +4613,6 @@ as `DataBounds` to skip the
 [range scan](https://michalgrabarczyk.github.io/QAccelPlot/performance/#data-ranges-are-computed-on-demand) on the UI
 thread.
 
-The performance showcase also builds the vertex cache on the worker. Adopt that
-only after profiling the simpler handoff.
-
 Complete source: [`examples/showcases/performance`](https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/showcases/performance)
 
 [post-data-f]: ../api/classQAccelPlot_1_1LineCurve.md#function-postdataf
@@ -4734,7 +4734,7 @@ Complete source: [`examples/data/export`](https://github.com/michalgrabarczyk/QA
 - [`HeatmapSeries`](https://michalgrabarczyk.github.io/QAccelPlot/api/classQAccelPlot_1_1HeatmapSeries/) — a uniform
   grid of values as cells colored through a colormap.
 - [`ColorBar`](https://michalgrabarczyk.github.io/QAccelPlot/api/classQAccelPlot_1_1ColorBar/) — continuous key for the
-  colormap and value range of a point cloud or heatmap.
+  colormap and value range of a point cloud, heatmap, or bar series.
 - [`BandSeries`](https://michalgrabarczyk.github.io/QAccelPlot/api/classQAccelPlot_1_1BandSeries/) — filled area between a
   low and a high value at each X, with optional edge lines.
 - [`ErrorBarSeries`](https://michalgrabarczyk.github.io/QAccelPlot/api/classQAccelPlot_1_1ErrorBarSeries/) — capped lines

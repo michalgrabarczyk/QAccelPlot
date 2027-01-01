@@ -36,7 +36,6 @@ xAxis: QAccelPlot.Axis {
 - A viewport range set from code is kept inside the limits once control
   returns to the event loop, so the order of the assignments doesn't matter.
   It is kept inside again whenever a bound changes.
-- Each axis has its own limits; `y2Axis` is limited independently of `yAxis`.
 
 | Bounds | Effect |
 | --- | --- |
@@ -84,9 +83,6 @@ QAccelPlot.Plot {
 }
 ```
 
-The same binding works for any series edge, such as the first and last time
-of a curve.
-
 ## Follow the data
 
 Bind the limits to the axis' [`dataMin`][data-min] and [`dataMax`][data-max]
@@ -100,9 +96,9 @@ yAxis: QAccelPlot.Axis {
 }
 ```
 
-- The binding reads the data range after every data update, so each update
-  [scans the data](../performance.md#data-ranges-are-computed-on-demand)
-  unless it passes its data ranges with the data.
+- The binding reads the data range after every data update, so replacing the
+  data [scans it](../performance.md#data-ranges-are-computed-on-demand) unless
+  its data ranges are passed with it.
 - Flat data gives equal bounds, which pin the view to the range a rescale
   shows.
 - Mix a fixed bound with one that follows the data, such as
@@ -121,9 +117,9 @@ xAxis: QAccelPlot.Axis {
 ```
 
 - A viewport range narrower than `minSpan` is widened to it: around the data
-  point under the cursor on a wheel zoom, around the rectangle's center on a
-  rectangle zoom, and around the center of the requested range otherwise. The
-  wheel step that crosses `minSpan` lands on it.
+  point under the cursor on a wheel zoom, from the newest value on an axis that
+  is [scrolling](realtime.md#scroll-and-pause), and around the center of the
+  requested range otherwise. The wheel step that crosses `minSpan` lands on it.
 - It applies to the same changes as the bounds, once control returns to the
   event loop and again whenever `minSpan` changes.
 - The widened range is then shifted inside the bounds. When `minSpan` exceeds
@@ -151,9 +147,10 @@ yAxis: QAccelPlot.Axis {
 With an [aspect ratio lock](aspect-ratio.md), the limits win, and the lock
 keeps its ratio:
 
-- The locked group fits inside every axis' limits. A resize, a rescale, or a
-  rectangle zoom gives the largest viewport ranges with the ratio that fit
-  inside the limits, centered on what was requested.
+- The locked group fits inside every axis' limits. When a resize, a rescale, or
+  a rectangle zoom needs wider viewport ranges, the plot shows the largest ones
+  with the ratio that fit, centered on what was requested and then shifted
+  inside the limits.
 - Zooming out stops when the first axis in the group spans its limits. When
   the plot area and the limits have different shapes, the other axis shows
   only part of its limits; pan to see the rest.

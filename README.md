@@ -38,14 +38,12 @@ level-of-detail (LOD) reduction.
 
 ## 📊 Performance
 
-QAccelPlot draws every sample, with no downsampling or level-of-detail
-reduction. About 1–10M points can be replaced and drawn every frame at 60 FPS.
-
-Exact performance depends on the GPU, the series type, the styling (line width,
-markers, gradients), and how the data is passed in. See the
+About 1–10M points can be replaced and drawn every frame at 60 FPS, depending on
+the GPU, the series type, the styling (line width, markers, gradients), and how
+the data is passed in. See the
 [Performance guide](https://michalgrabarczyk.github.io/QAccelPlot/performance/)
 for how each of these affects frame time, and run the
-[Performance Lab](examples/showcases/performance/) to measure plotting performance on your machine.
+[Performance Lab](examples/showcases/performance/) to measure your machine.
 
 ---
 

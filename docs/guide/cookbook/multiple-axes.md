@@ -64,9 +64,10 @@ QAccelPlot.Plot {
 ## Extra axes
 
 Use [`extraAxes`](../api/classQAccelPlot_1_1PlotView.md#property-extraaxes-12)
-for more than two axes in one orientation. They are laid out in declaration
-order: horizontal axes stack below the primary X axis, vertical axes stack from
-the plot's left edge inward.
+for more than two axes in one orientation. Set `side`, which also sets the
+orientation. The axes on each side are laid out in declaration order: `Bottom`
+axes (the default) stack below the primary X axis, `Top`, `Left`, and `Right`
+axes stack from that edge of the plot inward.
 
 ```qml
 import QtQuick
@@ -80,6 +81,8 @@ QAccelPlot.Plot {
         viewportMax: 10
         label.text: "Slow time (s)"
     }
+
+    yAxis: QAccelPlot.Axis {}
 
     extraAxes: [
         QAccelPlot.Axis {

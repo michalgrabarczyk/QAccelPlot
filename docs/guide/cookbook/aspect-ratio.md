@@ -66,7 +66,7 @@ require it. Contain runs after:
   widened to fit, so all of it stays visible;
 - a rescale to the data, by `rescaleToData()`, `rescaleAllAxes()`, a
   double-click, or `autoRescale` on either axis;
-- a change of `aspectAxis`, `aspectRatio`, or a bound of `limits`.
+- a change of `aspectAxis`, `aspectRatio`, or `limits`.
 
 Contain waits while the plot is hidden, such as on an inactive tab, and runs
 when the plot is shown.

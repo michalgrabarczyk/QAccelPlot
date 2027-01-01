@@ -46,7 +46,8 @@ const applied = plot.zoomToRect(Qt.rect(left, top, width, height))
 ```
 
 It works with gestures disabled and supports logarithmic and reversed axes.
-It returns `false` without changing ranges if the selection or target axes are invalid.
+It returns `false` without changing ranges if the part of the rectangle inside the
+plot area is below `minimumSize`, or if no axis allows `Interaction.Zoom`.
 
 Complete source: [`examples/plot_types/point_cloud`](https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/plot_types/point_cloud)
 

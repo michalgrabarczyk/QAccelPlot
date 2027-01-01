@@ -40,7 +40,7 @@ class BarBorder;
 /// the axes. Bars are uploaded to the GPU as a float data texture of two floats per bar, and
 /// \c barWidth, \c barOffset, and \c baselineValue are applied in the shader, so changing them does not
 /// re-upload the data. The \c setData() overloads keep doubles and upload them relative to an
-/// origin near the data, so large positions such as epoch timestamps stay precise.
+/// origin near the viewport, so large positions such as epoch timestamps stay precise.
 ///
 /// Bars with a NaN or infinite position, or a NaN value, are not drawn or hovered. An infinite
 /// value extends the bar to the plot edge. Values below \c baselineValue extend the bar the other way.
@@ -51,9 +51,12 @@ class BarBorder;
 /// either ranged bars or (position, value) bars.
 ///
 /// Each bar can carry a \c category. List the categories in \c categories as \c Category objects,
-/// as in <tt>QAccelPlot.Category { value: 0; name: "Loss"; color: "red" }</tt>. A bar is filled with the color of the category whose \c value equals its \c
-/// category. Bars without a category, or whose category has no color or is not listed, use \c color. The legend shows one row per category unless a \c colormap
-/// is assigned. For grouped bars, use one series per group with a narrower \c barWidth and a different \c barOffset.
+/// as in <tt>QAccelPlot.Category { value: 0; name: "Loss"; color: "red" }</tt>. A bar is filled with
+/// the color of the category whose \c value equals its \c category. Bars without a category, or whose
+/// category has no color or is not listed, use \c color. The legend shows one row per category unless
+/// a \c colormap is assigned.
+///
+/// For grouped bars, use one series per group with a narrower \c barWidth and a different \c barOffset.
 ///
 /// Set \c antialiasing to smooth edges that fall between pixels. It is off by default because
 /// bars that touch, such as histogram bins, then show faint seams.
@@ -90,12 +93,14 @@ class BarBorder;
 /// the viewport edge the bars are drawn from when the value axis cannot place the baseline:
 /// infinite, or at or below 0 on a log axis. Bars that change between ranged and
 /// (position, value) all enter. \c count, \c barAt(), the data ranges, hover, and inspection use
-/// the new data from the start of the animation. While a transition is enabled, the \c setDataF()
-/// overloads store doubles. \c replaceData() and replacing, clearing, or cancelling a transition skip
-/// to the new data; \c clearData() runs the exit transition.
+/// the new data from the start of the animation. When a transition animates the change, the
+/// \c setDataF() overloads store doubles. \c replaceData() and replacing, clearing, or canceling a
+/// transition skip to the new data; \c clearData() runs the exit transition.
 ///
 /// \par Limits
-/// Up to 16,777,216 (2^24) bars are drawn correctly, as the shader indexes bars in single precision.
+/// At most 16,777,216 (2^24) bars are drawn, because the shader indexes them in single precision. GPUs
+/// with a maximum texture size below 8192 may draw fewer. Bars beyond the limit are not drawn, and a
+/// warning is logged.
 ///
 /// \sa RectangleSeries, Axis, Colormap, ColorBar, MorphTransition, DrawTransition, GrowTransition
 class BarSeries : public ColormappedSeries {
@@ -257,8 +262,8 @@ public:
     Q_INVOKABLE void replaceData(int index, qreal position, qreal value);
     /// \brief Like \c replaceData(\a index, \a position, \a value) and also sets the bar's category to \a category.
     ///
-    /// \a category is a category \c value or \c name. Any other value leaves the bar without a
-    /// category and logs a warning.
+    /// \a category is a category \c value or \c name; \c null leaves the bar without a category. Any
+    /// other value does too and logs a warning.
     Q_INVOKABLE void replaceData(int index, qreal position, qreal value, const QVariant& category);
 
     /// \brief Moves \a data and per-bar category values \a categories (empty, or exactly \a barCount) into the series.
@@ -294,8 +299,8 @@ public:
 
     /// \brief Sets one category per bar, each a category \c value or \c name.
     ///
-    /// An empty list clears them; any other size must equal \c count. Other values leave their bar
-    /// without a category and log a warning.
+    /// An empty list clears them; any other size must equal \c count. \c null leaves its bar without a
+    /// category. Any other value does too and logs a warning.
     Q_INVOKABLE void setDataPointCategories(const QVariantList& categories);
 
     /// \brief Returns bar \a index as an object with \c position and \c value, or \c from, \c to, and \c value for a ranged bar.
@@ -363,7 +368,7 @@ protected:
     Internal::FitRoom fitRoom(Qt::Orientation dimension) const override;
     /// \brief Returns \c true for \c Glow.
     bool supportsEffect(const SeriesEffect& effect) const override;
-    /// \brief Refreshes the vertices, the hover index, the count, and the value range after the bars changed.
+    /// \brief Refreshes the vertices, the hover index, and the value range after the bars changed.
     void onDataPointsChanged(const DataUpdate& dataUpdate) override;
     /// \brief Passes the \c colorSource value of every bar to \a range while a colormap is assigned.
     ///

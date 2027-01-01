@@ -35,11 +35,10 @@ public:
 
     /// \brief Rebuilds the index from \a pointCount points in \a data using \a stride floats per point.
     void build(const float* data, int pointCount, int stride, Mapping mapping);
+    // A separate overload rather than a defaulted Mapping argument: a nested class's default
+    // member initializers are not usable in a default argument until the enclosing class is
+    // complete, which MSVC accepts but Clang and GCC reject.
     /// \brief Rebuilds the index with the identity mapping, for linear axes.
-    ///
-    /// A separate overload rather than a defaulted \c Mapping argument: a nested class's default
-    /// member initializers are not usable in a default argument until the enclosing class is
-    /// complete, which MSVC accepts but Clang and GCC reject.
     void build(const float* data, int pointCount, int stride = 2);
     /// \brief Removes all indexed points.
     void clear();

@@ -22,8 +22,8 @@ namespace QAccelPlot {
 
 /// \brief Base QSGMaterial that samples series data from a \c DataTexture and exposes shared shader uniforms.
 ///
-/// Subclasses (\c LineMaterial, \c RectMaterial) extend the UBO (Uniform Buffer Object) with type-specific fields.
-/// The shared uniform block occupies the first 116 bytes of the std140 UBO:
+/// Subclasses extend the UBO (Uniform Buffer Object) with type-specific fields. \c writeCommonUniforms() writes
+/// the shared uniforms to its first 116 bytes; \c LineMaterial and \c BandMaterial write their own layouts instead.
 /// \par UBO layout (std140)
 /// -  0–63  mat4  transform matrix
 /// - 64–79  vec4  color

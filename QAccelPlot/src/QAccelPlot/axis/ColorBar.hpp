@@ -30,14 +30,12 @@ namespace QAccelPlot {
 ///
 /// Draws the color ramp of a \c PointCloud, \c HeatmapSeries, or \c BarSeries as a strip, with ticks and labels for
 /// the value range the series resolved (\c ColormappedSeries::dataValueMin and
-/// \c ColormappedSeries::dataValueMax). Ticks follow the colormap's \c logScale, so a log-scale
-/// colormap gets decade ticks. The bar redraws when the colormap, the resolved range, or the assigned colormap
-/// changes. Nothing is drawn while the series has no colormap.
+/// \c ColormappedSeries::dataValueMax). A colormap with \c logScale gets decade ticks. Nothing is drawn while the
+/// series has no colormap.
 ///
-/// A vertical bar has its minimum at the bottom, with ticks on the right and \c label beside them,
-/// reading top to bottom by default.
-/// A horizontal bar has its minimum on the left, with ticks and \c label below. Position the bar
-/// like any item, for example inside the plot area:
+/// A vertical bar has its minimum at the bottom, with ticks and \c label on the right. A horizontal bar has its
+/// minimum on the left, with ticks and \c label below. Position the bar like any item, for example inside the plot
+/// area:
 ///
 /// \code
 /// QAccelPlot.ColorBar {
@@ -48,15 +46,12 @@ namespace QAccelPlot {
 /// }
 /// \endcode
 ///
-/// The implicit size is a fixed \c layoutSize across the ramp, 64 pixels by default, and 160 pixels
-/// along it. Label text, fonts, and tick settings don't change it, so raise \c layoutSize when a larger
-/// label doesn't fit. A vertical bar gives its tick labels the fixed \c tickLabelWidth and clips wider
-/// ones. Tick labels at the ends are kept inside the item.
+/// The implicit size is \c layoutSize across the ramp and 160 pixels along it. Tick labels at the ends are kept
+/// inside the item.
 ///
-/// With <tt>interactions: QAccelPlot.Interaction.All</tt>, a left drag along the ramp pans the colormap's value
-/// range, the mouse wheel zooms it around the value under the cursor, and a double-click calls \c rescaleToData().
-/// The gestures write \c Colormap::min and \c Colormap::max, so every series sharing the colormap
-/// follows. A QML binding on either bound overrides them when it is next evaluated.
+/// Set \c interactions to let the user pan, zoom, and rescale the colormap's value range with the mouse. The gestures
+/// write \c Colormap::min and \c Colormap::max, so every series sharing the colormap follows. A QML binding on either
+/// bound overrides them when it is next evaluated.
 ///
 /// \sa ColormappedSeries, PointCloud, HeatmapSeries, BarSeries, Colormap, AxisTicker
 class ColorBar : public QQuickPaintedItem {
@@ -91,21 +86,25 @@ class ColorBar : public QQuickPaintedItem {
     Q_PROPERTY(qreal tickLabelWidth READ tickLabelWidth WRITE setTickLabelWidth NOTIFY tickLabelWidthChanged)
     /// \brief Layout thickness in pixels: width for a vertical bar and height for a horizontal bar. Default: 64.
     ///
-    /// Sets the implicit size across the ramp. The label, fonts, and tick settings don't change it.
+    /// Sets the implicit size across the ramp. The label, fonts, and tick settings don't change it, so raise it when a
+    /// larger label doesn't fit.
     Q_PROPERTY(qreal layoutSize READ layoutSize WRITE setLayoutSize NOTIFY layoutSizeChanged)
     /// \brief Mouse gestures on the bar that change the colormap's value range. Default: \c Interaction.None.
     ///
-    /// A drag along the ramp follows \c Interaction.Pan, the wheel follows \c Interaction.Zoom, and a double-click
-    /// follows \c Interaction.Rescale. With any value but \c Interaction.None, the bar consumes every press, drag,
-    /// and double-click on it, so one it doesn't allow does nothing and doesn't reach the items below it. It consumes
-    /// a wheel step only when the step changes the value range, and leaves any other to the items below and around it.
-    /// With \c Interaction.None, or while the series has no colormap, the bar leaves every gesture to those items.
-    /// Clearing \c Interaction.Pan during a drag ends the drag.
-    Q_PROPERTY(InteractionNS::Interactions interactions READ interactions WRITE setInteractions NOTIFY interactionsChanged)
-    /// \brief Fraction by which the value range is multiplied on each inward mouse-wheel step. Must be in (0, 1). Default: 0.9.
+    /// - \c Interaction.Pan: a left drag along the ramp.
+    /// - \c Interaction.Zoom: the wheel, around the value under the cursor.
+    /// - \c Interaction.Rescale: a double-click, which calls \c rescaleToData().
     ///
-    /// On a zoom-out step the range is multiplied by the reciprocal. Used only while \c interactions includes
-    /// \c Interaction.Zoom.
+    /// With any value but \c Interaction.None, the bar consumes every left-button press, drag, and double-click on it,
+    /// so one it doesn't allow does nothing and doesn't reach the items below it. It consumes a wheel step only when
+    /// the step changes the value range, and leaves any other to the items below and around it. With
+    /// \c Interaction.None, or while the series has no colormap, the bar leaves every gesture to those items. Clearing
+    /// \c Interaction.Pan during a drag ends the drag.
+    Q_PROPERTY(InteractionNS::Interactions interactions READ interactions WRITE setInteractions NOTIFY interactionsChanged)
+    /// \brief Factor that multiplies the value range on each mouse-wheel step that zooms in. Default: 0.9.
+    ///
+    /// A zoom-out step multiplies the range by the reciprocal. A smaller factor zooms faster. Values are clamped to
+    /// [0, 1], where 0 zooms like 0.01 and 1 like 0.99. Used only while \c interactions includes \c Interaction.Zoom.
     Q_PROPERTY(qreal zoomScaleFactor READ zoomScaleFactor WRITE setZoomScaleFactor NOTIFY zoomScaleFactorChanged)
     /// \brief Whether the bar reacts to the mouse cursor. Default: \c true.
     ///
@@ -116,8 +115,7 @@ class ColorBar : public QQuickPaintedItem {
     Q_PROPERTY(bool hoverEnabled READ hoverEnabled WRITE setHoverEnabled NOTIFY hoverEnabledChanged)
     /// \brief Read-only: \c true while the mouse cursor is over the bar, whatever \c interactions allows.
     ///
-    /// Always \c false while \c hoverEnabled is \c false.
-    /// The bar draws no highlight of its own. Bind to it, for example
+    /// Always \c false while \c hoverEnabled is \c false. The bar draws no highlight of its own. Bind to it, for example
     /// <tt>border.color: hovered ? "white" : "gray"</tt>.
     Q_PROPERTY(bool hovered READ hovered NOTIFY hoveredChanged)
     /// \brief Read-only constant: tick appearance, count, and label formatter.
@@ -168,7 +166,7 @@ public:
 
     /// \brief Returns the zoom scale factor.
     qreal zoomScaleFactor() const;
-    /// \brief Sets the zoom scale factor to \a factor (clamped to the range (0, 1)); NaN is ignored.
+    /// \brief Sets the zoom scale factor to \a factor, clamped to [0, 1]; NaN is ignored.
     void setZoomScaleFactor(qreal factor);
 
     /// \brief Returns whether the bar reacts to the mouse cursor.

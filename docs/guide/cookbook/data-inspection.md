@@ -17,7 +17,7 @@ import QAccelPlot as QAccelPlot
 
 QAccelPlot.Plot {
     id: plotView
-    // Bind each series to its axes.
+    // Axes and series go here.
     QAccelPlot.PlotInspector {
         plot: plotView
         QAccelPlot.Crosshair { axisLabels: true }
@@ -53,8 +53,8 @@ center; `radius`, `interpolate`, and `summaries` do not apply to it, and
 | `mode` | `NearestX` reports each series at the cursor's X. `NearestY` does the same at the cursor's Y, for series whose independent variable is Y. `NearestXY` picks the data point closest on screen. |
 | `radius` | Pick distance in logical pixels. In `NearestX` and `NearestY` it only applies beyond a series' extreme data points; between two data points a series always matches. |
 | `interpolate` | In `NearestX` and `NearestY`, report the point on the line between two consecutive data points. On a step line it is on the step, and its `index` is the data point holding the value. |
-| `snapToDataPoint` | Move the crosshair to the closest matching data point. |
-| `summaries`, `summaryRadius` | Add the count and Y statistics of the data points within `summaryRadius` pixels of the cursor. Use it for dense data, where one pixel column holds many data points. |
+| `snapToDataPoint` | Move the crosshair to the closest matching data point: only its X in `NearestX`, only its Y in `NearestY`. |
+| `summaries`, `summaryRadius` | Add the count and Y statistics of the data points within `summaryRadius` pixels of the cursor, only along X in `NearestX` and only along Y in `NearestY`. Use it for dense data, where one pixel column holds many data points. |
 | `includedSeries`, `excludedSeries` | Restrict the inspected series. |
 
 The inspector reports `active`, `crosshairPosition` in plot-local pixels, the
@@ -148,7 +148,7 @@ interpolated points.
 | Data points on either side and the point between them | `bracketByX()`, `bracketByY()` |
 | Y statistics of a region or an X interval | `summarize()`, `summarizeRange()` |
 | Source indices inside a region, in pages | `indices()` |
-| Native record of a bar, rectangle, band, or heatmap series | `recordAt()`, `recordAtPosition()` |
+| Native record of any series except `LineCurve` and `PointCloud` | `recordAt()`, `recordAtPosition()` |
 | Heatmap cell at a position, as a data point | `dataPointAtPosition()` |
 
 Results carry a `status` and a `valid` flag. Compare `status` with
@@ -168,7 +168,8 @@ paging.
 - `nearestByX()`, `bracketByX()`, and their Y counterparts need the order along
   their own axis.
 - `prepare()` starts indexing before the first query.
-- Any data change discards the index. A stream that replaces unordered data
+- `replaceData()` with a valid data point updates the index in place; any other
+  data change discards it. A stream that replaces unordered data
   faster than it can be indexed never becomes `Ready`.
 - The index takes about 40 MB per million valid data points;
   `inspection.indexBytes()` reports the actual size.
@@ -185,7 +186,8 @@ must match exactly and a shorter drag only clears the selection.
 - Visible XY series bound to the axis of every bounded dimension are selected,
   so an X range also covers series on a secondary Y axis.
 - `model` has one row of statistics per selected series, recomputed on the
-  next event-loop pass when data changes. `indices(series, offset, limit)` pages through the selected data points.
+  next event-loop pass when data changes. `indices(series, offset, limit)`
+  pages through the selected data points.
 - `select(xMin, xMax, yMin, yMax)` sets the region from code; `clear()` removes
   it. `selectionChanged` reports a new or cleared region, `completed` a
   finished gesture.

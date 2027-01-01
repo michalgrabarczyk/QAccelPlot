@@ -47,9 +47,9 @@ class StoreTransition;
 ///
 /// Data points are uploaded to the GPU as a float data texture once per data change; panning,
 /// zooming, and changing \c style, the colors, or the widths only change shader uniforms. The
-/// \c setData() overloads keep doubles and upload them relative to an origin near the viewport, so
-/// large coordinates such as epoch timestamps stay precise. The \c setDataF() overloads store floats
-/// and upload them without conversion.
+/// \c setData() overloads keep doubles and upload them relative to an origin near the viewport, and
+/// again when the viewport moves far from it, so large coordinates such as epoch timestamps stay
+/// precise. The \c setDataF() overloads store floats and upload them without conversion.
 ///
 /// \code
 /// QAccelPlot.CandlestickSeries {
@@ -71,22 +71,21 @@ class StoreTransition;
 /// \par Hover
 /// \c hoveredIndex is the candle whose body, wick, line, or ticks lie within \c hoverRadius pixels of
 /// the cursor, the nearest one when several do, and the one with the highest index on a tie. A valid
-/// \c hoverColor draws it. Only the topmost series under the cursor is hovered: set \c hoverEnabled to
-/// \c false to leave hover to the series beneath.
+/// \c hoverColor draws it.
 ///
 /// \par Transitions
 /// \c enterTransition animates added candles, \c updateTransition kept ones, and \c exitTransition
 /// removed ones, matched by index. With a \c MorphTransition, kept candles move to their new x, open,
 /// high, low, and close; a \c GrowTransition grows the high, low, and close from each candle's open
 /// unless its \c baseline is set. \c count, \c candleAt(), the data ranges, \c spacing, and inspection
-/// use the new data from the start of the animation, while hover picks the candles as drawn. While a
-/// transition is enabled, the \c setDataF() overloads store doubles. \c appendData(), \c replaceData(),
-/// and replacing, clearing, or cancelling a transition skip to the new data; \c clearData() runs the
-/// exit transition.
+/// use the new data from the start of the animation, while hover picks the candles as drawn. When a
+/// transition animates the change, the \c setDataF() overloads store doubles. \c appendData(),
+/// \c replaceData(), and replacing, clearing, or canceling a transition skip to the new data;
+/// \c clearData() runs the exit transition.
 ///
 /// \par Limits
 /// At most 16,777,216 (2^24) candles are drawn, fewer on GPUs whose maximum texture size is below
-/// 10240. Candles beyond the limit are not drawn or hovered, and a warning is logged once.
+/// 10240. Candles beyond the limit are not drawn or hovered, and a warning is logged.
 ///
 /// \sa BarSeries, ErrorBarSeries, MorphTransition, GrowTransition
 class CandlestickSeries : public PlotSeries {
@@ -108,7 +107,8 @@ class CandlestickSeries : public PlotSeries {
     /// Defaults to the smallest positive gap between consecutive x values in stored order, ignoring
     /// non-finite ones, or 1 without such a gap. Reading it returns the spacing in effect. Assign a
     /// positive value to pin it, for example on timestamps with gaps; assign \c undefined to return
-    /// to the default. While the default applies, \c spacingChanged() is emitted on every data change.
+    /// to the default. While the default applies, replacing all data points emits \c spacingChanged() even
+    /// when the spacing stays the same.
     Q_PROPERTY(qreal spacing READ spacing WRITE setSpacing RESET resetSpacing NOTIFY spacingChanged)
     /// \brief Width in pixels of wicks, OHLC lines, and ticks, clamped to at least 0. Default: 1.
     ///
@@ -216,10 +216,8 @@ public:
     Q_INVOKABLE void appendData(qreal x, qreal open, qreal high, qreal low, qreal close);
     /// \brief Replaces data point \a index with (\a x, \a open, \a high, \a low, \a close). Triggers a redraw.
     ///
-    /// An \a index out of range logs a warning and changes nothing. The data ranges and the default
-    /// \c spacing update in place, except that a new \a x rescans the x values for the default
-    /// \c spacing. When the default \c spacing changes, or the candle no longer reaches an edge of the
-    /// data ranges that it reached before, the next read of the data ranges rescans the candles.
+    /// An \a index out of range logs a warning and changes nothing. A new \a x rescans the x values for
+    /// the default \c spacing.
     Q_INVOKABLE void replaceData(int index, qreal x, qreal open, qreal high, qreal low, qreal close);
     /// \brief Replaces the data points with \a xs, \a opens, \a highs, \a lows, and \a closes. If the sizes differ, the shortest length is used.
     Q_INVOKABLE void setData(

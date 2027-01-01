@@ -30,8 +30,8 @@ class HoverIndexBudget;
 /// \brief A hardware-accelerated QML item that renders large sets of unconnected 2D points as markers.
 ///
 /// Every point is drawn as a GPU billboard with one of the marker shapes shared with \c LineCurve.
-/// Points are colored uniformly with \c color, or by a per-point scalar value mapped through
-/// \c colormap. Points are colored uniformly while \c colormap is null or no values are stored.
+/// Points are colored by a per-point scalar value mapped through \c colormap, or uniformly with
+/// \c color while \c colormap is null or no values are stored.
 ///
 /// Positions and values are uploaded as a single data texture; the vertex buffer depends only on the
 /// point count, so updating a cloud of constant size is one texture upload per frame. Methods whose
@@ -55,10 +55,9 @@ class HoverIndexBudget;
 /// points to sweep across the plot. With a \c MorphTransition, kept points move to their new
 /// position, and their values, when the old and the new points both have them, change with them.
 /// \c count, \c pointAt(), \c valueAt(), the data and value ranges, and inspection use the new data
-/// from the start of the animation, while hover picks the points as drawn. While a transition is
-/// enabled, \c setValues() animates as well. Values are interpolated in double precision.
-/// Replacing, clearing, or cancelling a transition skips to the new data; \c clearData() runs the
-/// exit transition.
+/// from the start of the animation, while hover picks the points as drawn. \c updateTransition also
+/// animates \c setValues(). Values are interpolated in double precision. Replacing, clearing, or
+/// canceling a transition skips to the new data; \c clearData() runs the exit transition.
 ///
 /// \par Precision
 /// Double values map onto the colormap as split-precision values, a float high part plus a float
@@ -70,7 +69,7 @@ class HoverIndexBudget;
 /// The number of renderable points is bounded by the GPU's maximum texture size: for an 8192-pixel
 /// limit, about 33 million points without values, 22 million with float values, or 16 million with
 /// double values, and twice that for 16384. Points beyond it are not drawn or hovered, and a warning
-/// is logged once. A cloud with double values beyond it draws nothing.
+/// is logged. A cloud with double values beyond it draws nothing.
 ///
 /// \sa LineCurve, Axis, ColormappedSeries, ColorBar, MorphTransition, DrawTransition
 class PointCloud : public ColormappedSeries {
@@ -98,7 +97,7 @@ class PointCloud : public ColormappedSeries {
     Q_PROPERTY(DataTransition* updateTransition READ updateTransition WRITE setUpdateTransition NOTIFY updateTransitionChanged)
     /// \brief Transition of the points a data change removes, or \c nullptr to remove them at once.
     Q_PROPERTY(EnterExitTransition* exitTransition READ exitTransition WRITE setExitTransition NOTIFY exitTransitionChanged)
-    /// \brief Read-only: index of the valid point nearest the pointer within \c hoverRadius, or -1 when none.
+    /// \brief Read-only: index of the nearest valid point drawn within \c hoverRadius of the pointer, or -1 when none.
     Q_PROPERTY(int hoveredIndex READ hoveredIndex NOTIFY hoveredIndexChanged)
 
 public:
@@ -191,11 +190,11 @@ public:
     /// \brief Returns the legend entry: the symbol, color, and marker of the points.
     std::optional<LegendEntry> legendEntry() const override;
 
-    /// \brief Returns the index of the valid point within \c hoverRadius of item position \a position, or -1.
+    /// \brief Returns the index of the valid point whose marker is within \c hoverRadius of item position \a position, or -1.
     ///
     /// The nearest point wins; on a tie, the one with the highest index.
     Q_INVOKABLE int pointIndexAt(const QPointF& position) const;
-    /// \brief Returns \c true when a valid point lies within \c hoverRadius of item position \a point.
+    /// \brief Returns \c true when the marker of a valid point is within \c hoverRadius of item position \a point.
     ///
     /// Hover delivery uses this test, so stacked series underneath still receive hover events
     /// away from this cloud's points.
@@ -235,7 +234,7 @@ protected:
     bool supportsEffect(const SeriesEffect& effect) const override;
     /// \brief Rebuilds the hover index, because log dimensions map points differently.
     void onAxisScaleChanged() override;
-    /// \brief Refreshes the hover index, the value range, and the count after the points changed.
+    /// \brief Refreshes the hover index and the value range after the points changed.
     void onDataPointsChanged(const DataUpdate& dataUpdate) override;
     /// \brief Passes every point value to \a range.
     void collectColorValues(ColorValueRange& range) const override;

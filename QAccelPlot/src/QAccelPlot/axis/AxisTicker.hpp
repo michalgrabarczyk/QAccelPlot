@@ -36,12 +36,10 @@ Q_ENUM_NS(Mode)
 
 using TickPlacement = TickPlacementNS::Mode;
 
-/// \brief Controls the visual appearance of ticks, sub-ticks, and tick labels on an \c Axis.
+/// \brief Position and appearance of ticks, sub-ticks, and tick labels, grouped as the \c ticker property of an
+/// \c Axis or a \c ColorBar.
 ///
-/// Accessible via the \c Axis::ticker CONSTANT property. Changes are applied on the next
-/// paint event.
-///
-/// \sa Axis
+/// \sa Axis, ColorBar
 class AxisTicker : public QObject {
     Q_OBJECT
     QML_ANONYMOUS
@@ -49,17 +47,24 @@ class AxisTicker : public QObject {
     Q_PROPERTY(QColor tickColor READ tickColor WRITE setTickColor NOTIFY tickColorChanged)
     /// \brief Color of tick labels. Default: \c tickColor. Assign \c undefined to return to it.
     Q_PROPERTY(QColor tickLabelColor READ tickLabelColor WRITE setTickLabelColor RESET resetTickLabelColor NOTIFY tickLabelColorChanged)
-    /// \brief Target number of major tick marks, capped at 500. Actual count is adjusted for "nice" values. Default: 5.
+    /// \brief Target number of major ticks, capped at 500. Default: 5.
+    ///
+    /// The step is rounded up to a round value, so the actual count differs. A logarithmic axis has a tick at every
+    /// visible power of ten instead, if there is one. 0 leaves no calculated ticks or subticks.
     Q_PROPERTY(int tickCount READ tickCount WRITE setTickCount NOTIFY tickCountChanged)
-    /// \brief Number of sub-tick intervals between adjacent major ticks, capped at 100. Default: 10.
+    /// \brief Number of subticks between adjacent major ticks, capped at 100. Default: 10.
+    ///
+    /// Between powers of ten on a logarithmic axis, any number above 0 gives the eight subticks at 2 to 9 times the
+    /// lower one.
     Q_PROPERTY(int subtickCount READ subtickCount WRITE setSubtickCount NOTIFY subtickCountChanged)
     /// \brief Where the labeled major ticks go. Default: \c TickPlacement.RoundValues.
     ///
     /// \c TickPlacement.Bounds places ticks at the lower and upper viewport bound and draws no other calculated ticks or
     /// subtick marks. Explicit \c tickValues and \c subtickValues are drawn in every placement.
     ///
-    /// On a linear axis a bound label resolves to a thousandth of the visible span, rounded up to a power of ten. On a
-    /// logarithmic axis each bound label is a plain number with at least three significant digits of its own value.
+    /// On a linear axis a bound label resolves to the third significant digit of the visible span: to 0.1 for a span of
+    /// 10, and to 1 for a span of 480. On a logarithmic axis each bound label is a plain number with at least three
+    /// significant digits of its own value.
     ///
     /// \c TickPlacement.RoundValuesAndBounds adds the two bound ticks to the round-value ticks and subticks; on a linear
     /// axis the round labels take the decimals of the bound labels.
@@ -83,8 +88,8 @@ class AxisTicker : public QObject {
     /// join the calculated subticks. \c tickCount still sets the spacing of both, and 0 leaves no calculated subticks.
     ///
     /// On a linear axis the labels share the decimals their values need, up to one more than a bound label has. On a
-    /// logarithmic axis a power of ten is labeled as one, and any other value as a plain number with at most three
-    /// significant digits; while no power of ten is visible, the labels are as on a linear axis.
+    /// logarithmic axis a power of ten is labeled as one, and any other value as a plain number with decimals up to its
+    /// third significant digit; while no power of ten is visible, the labels are as on a linear axis.
     Q_PROPERTY(QList<qreal> tickValues READ tickValues WRITE setTickValues RESET resetTickValues NOTIFY tickValuesChanged)
     /// \brief Data-space values that replace the calculated subticks and sub-grid lines. Default: unset.
     ///
@@ -94,9 +99,13 @@ class AxisTicker : public QObject {
     /// Values are skipped as for \c tickValues; the lowest 50,000 of the others are drawn in every \c tickPlacement,
     /// whatever \c tickCount and \c subtickCount say.
     Q_PROPERTY(QList<qreal> subtickValues READ subtickValues WRITE setSubtickValues RESET resetSubtickValues NOTIFY subtickValuesChanged)
-    /// \brief Convenience setter for both \c tickLengthIn and \c tickLengthOut simultaneously.
+    /// \brief Total length in pixels of major tick marks, \c tickLengthIn plus \c tickLengthOut. Default: 16.
+    ///
+    /// Setting it gives each of the two half the length.
     Q_PROPERTY(qreal tickLength READ tickLength WRITE setTickLength NOTIFY tickLengthChanged)
-    /// \brief Convenience setter for both \c subtickLengthIn and \c subtickLengthOut simultaneously.
+    /// \brief Total length in pixels of sub-tick marks, \c subtickLengthIn plus \c subtickLengthOut. Default: 8.
+    ///
+    /// Setting it gives each of the two half the length.
     Q_PROPERTY(qreal subtickLength READ subtickLength WRITE setSubtickLength NOTIFY subtickLengthChanged)
     /// \brief Length in pixels of the portion of a major tick that extends into the plot area. Default: 8.
     Q_PROPERTY(qreal tickLengthIn READ tickLengthIn WRITE setTickLengthIn NOTIFY tickLengthInChanged)
@@ -147,9 +156,9 @@ public:
     /// \brief Sets the target major tick count to \a count.
     void setTickCount(int count);
 
-    /// \brief Returns the sub-tick interval count.
+    /// \brief Returns the number of subticks between adjacent major ticks.
     int subtickCount() const;
-    /// \brief Sets the sub-tick interval count to \a count.
+    /// \brief Sets the number of subticks between adjacent major ticks to \a count.
     void setSubtickCount(int count);
 
     /// \brief Returns where the labeled major ticks go.
@@ -179,14 +188,14 @@ public:
     /// \brief Returns to the calculated subticks.
     void resetSubtickValues();
 
-    /// \brief Returns the shared inward+outward tick length (reads \c tickLengthIn).
+    /// \brief Returns the sum of \c tickLengthIn and \c tickLengthOut.
     qreal tickLength() const;
-    /// \brief Sets both \c tickLengthIn and \c tickLengthOut to \a length.
+    /// \brief Sets \c tickLengthIn and \c tickLengthOut to half of \a length each.
     void setTickLength(qreal length);
 
-    /// \brief Returns the shared inward+outward sub-tick length (reads \c subtickLengthIn).
+    /// \brief Returns the sum of \c subtickLengthIn and \c subtickLengthOut.
     qreal subtickLength() const;
-    /// \brief Sets both \c subtickLengthIn and \c subtickLengthOut to \a length.
+    /// \brief Sets \c subtickLengthIn and \c subtickLengthOut to half of \a length each.
     void setSubtickLength(qreal length);
 
     /// \brief Returns the inward major tick length.
@@ -261,9 +270,9 @@ signals:
     void tickValuesChanged();
     /// \brief Emitted when the subtickValues property changes, including between unset and empty.
     void subtickValuesChanged();
-    /// \brief Emitted when the tickLength convenience property changes.
+    /// \brief Emitted when the tickLength property changes.
     void tickLengthChanged();
-    /// \brief Emitted when the subtickLength convenience property changes.
+    /// \brief Emitted when the subtickLength property changes.
     void subtickLengthChanged();
     /// \brief Emitted when the tickLengthIn property changes.
     void tickLengthInChanged();

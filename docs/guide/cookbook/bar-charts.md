@@ -197,8 +197,9 @@ QAccelPlot.BarSeries {
 - The colormap overrides `color` and the category colors, and the legend shows
   one row for the series; `hoverColor` still marks the hovered bar.
 - `min` and `max` work as for [point clouds](point-clouds.md#color-points-by-value).
-  An unset bound resolves from the data, and ranged bars contribute both edges.
-  `dataValueMin` and `dataValueMax` expose the resolved range.
+  An unset bound resolves from the data; with `BarSeries.Position`, ranged bars
+  contribute both edges. `dataValueMin` and `dataValueMax` expose the resolved
+  range.
 - Values outside the range take the color at its nearer end, or the
   colormap's `extremes.overColor` and `extremes.underColor`, which can also
   apply past thresholds of their own; see
@@ -216,10 +217,9 @@ QAccelPlot.BarSeries {
 ## Hover
 
 `hoveredIndex` is the bar under the mouse pointer, or -1. `barAt(index)`
-returns its `position`, `value`, `category`, and `categoryName`; a ranged bar has `from` and
-`to` instead of `position`. Set `hoverColor` to highlight it; it is unset by
-default, which draws no highlight.
-`minimumWidth` also widens the hover area.
+returns its `position`, `value`, `category`, and `categoryName`; a ranged bar
+has `from` and `to` instead of `position`. Set `hoverColor` to highlight it; it
+is unset by default. `minimumWidth` also widens the hover area.
 `barIndexAt(position)` returns the bar at any position in the series item, such
 as a click, or -1.
 

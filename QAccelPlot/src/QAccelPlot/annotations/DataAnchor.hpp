@@ -19,9 +19,8 @@ namespace QAccelPlot {
 
 /// \brief A QQuickItem that tracks a data-coordinate rectangle in pixel space.
 ///
-/// Declare DataAnchor as a direct child of PlotView and nest any visual QML items
-/// (Rectangle, Text, HoverHandler, TapHandler …) inside it — they will follow pan
-/// and zoom automatically as the axes change.
+/// Declare DataAnchor as a child of PlotView or of an item over it, set \c xAxis, \c yAxis, and \c plotRect,
+/// and nest any QML items (Rectangle, Text, HoverHandler, TapHandler …) inside it. They follow pan and zoom.
 ///
 /// \par Usage patterns
 /// - **Point annotation**: set \c dataX1 == \c dataX2 and \c dataY1 == \c dataY2.
@@ -29,9 +28,6 @@ namespace QAccelPlot {
 /// - **Vertical line**: set \c dataX1 == \c dataX2 and different Y values.
 ///   The item has zero width but a non-zero height.
 /// - **Rectangle / range band**: supply four distinct data coordinates.
-///
-/// The contains() override expands the logical hit area by hoverRadius in every
-/// direction, so HoverHandler and TapHandler work correctly on zero-size anchors.
 ///
 /// On a log axis, a coordinate at or below zero lies at the plot edge of the smallest values.
 ///
@@ -46,26 +42,24 @@ class DataAnchor : public QQuickItem {
     /// \brief The vertical axis used to map data Y coordinates to pixel positions.
     Q_PROPERTY(Axis* yAxis READ yAxis WRITE setYAxis NOTIFY yAxisChanged)
 
-    /// \brief The pixel rectangle of the plot canvas, used together with the axes to
-    ///        compute the item's position and size.
+    /// \brief Plot area in the parent item's pixel coordinates; in a child of the plot, bind it to \c PlotView::plotRect.
     Q_PROPERTY(QRectF plotRect READ plotRect WRITE setPlotRect NOTIFY plotRectChanged)
 
-    /// \brief X data coordinate of the first (left) edge of the anchor.
+    /// \brief X data coordinate of one vertical edge of the anchor, in either order with \c dataX2.
     Q_PROPERTY(qreal dataX1 READ dataX1 WRITE setDataX1 NOTIFY dataX1Changed)
 
-    /// \brief Y data coordinate of the first (bottom or top) edge of the anchor.
+    /// \brief Y data coordinate of one horizontal edge of the anchor, in either order with \c dataY2.
     Q_PROPERTY(qreal dataY1 READ dataY1 WRITE setDataY1 NOTIFY dataY1Changed)
 
-    /// \brief X data coordinate of the second (right) edge of the anchor.
+    /// \brief X data coordinate of the other vertical edge of the anchor.
     Q_PROPERTY(qreal dataX2 READ dataX2 WRITE setDataX2 NOTIFY dataX2Changed)
 
-    /// \brief Y data coordinate of the second (top or bottom) edge of the anchor.
+    /// \brief Y data coordinate of the other horizontal edge of the anchor.
     Q_PROPERTY(qreal dataY2 READ dataY2 WRITE setDataY2 NOTIFY dataY2Changed)
 
     /// \brief Pick distance in pixels beyond the anchor's edges, by which contains() expands the hit area. Default: 6.
     ///
-    /// Useful for zero-size anchors (point or line) where the item's bounding rect
-    /// would otherwise have no area to interact with.
+    /// Lets HoverHandler and TapHandler respond on point and line anchors, which have no area of their own.
     Q_PROPERTY(qreal hoverRadius READ hoverRadius WRITE setHoverRadius NOTIFY hoverRadiusChanged)
 
 public:
@@ -74,17 +68,17 @@ public:
 
     /// \brief Returns the horizontal axis.
     Axis* xAxis() const;
-    /// \brief Sets the horizontal axis to \a axis, reconnecting range-change tracking.
+    /// \brief Sets the horizontal axis to \a axis.
     void setXAxis(Axis* axis);
 
     /// \brief Returns the vertical axis.
     Axis* yAxis() const;
-    /// \brief Sets the vertical axis to \a axis, reconnecting range-change tracking.
+    /// \brief Sets the vertical axis to \a axis.
     void setYAxis(Axis* axis);
 
-    /// \brief Returns the plot canvas pixel rectangle.
+    /// \brief Returns the plot area in the parent item's pixel coordinates.
     QRectF plotRect() const;
-    /// \brief Sets the plot canvas pixel rectangle to \a rect, triggering a geometry update.
+    /// \brief Sets the plot area to \a rect, in the parent item's pixel coordinates.
     void setPlotRect(const QRectF& rect);
 
     /// \brief Returns the X data coordinate of the first edge.

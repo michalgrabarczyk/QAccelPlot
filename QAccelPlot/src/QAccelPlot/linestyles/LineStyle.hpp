@@ -34,11 +34,11 @@ class LineStyle : public QObject {
     Q_OBJECT
     QML_ANONYMOUS
 
-    /// \brief Whether the line should be rendered. Subclasses override to suppress (e.g. NoLine).
+    /// \brief Whether the line is drawn; \c false only for \c NoLine.
     Q_PROPERTY(bool showLine READ showLine CONSTANT)
 
 public:
-    /// \brief Constructs an LineStyle with the given \a parent.
+    /// \brief Constructs a LineStyle with the given \a parent.
     explicit LineStyle(QObject* parent = nullptr);
 
     /// \brief Returns \c true if the line should be rendered. Default: \c true.
@@ -47,7 +47,7 @@ public:
     virtual DashParameters dashParameters() const;
 
 signals:
-    /// \brief Emitted when any style property changes, triggering a curve redraw.
+    /// \brief Emitted when any style property changes.
     void styleChanged();
 };
 

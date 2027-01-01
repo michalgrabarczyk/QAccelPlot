@@ -28,7 +28,7 @@ namespace QAccelPlot {
 /// empty result.
 ///
 /// The functions are stateless, so a histogram can be built on a worker thread and its data
-/// passed to \c postData().
+/// passed to \c BarSeries::postRangedData().
 ///
 /// \code
 /// const auto histogram = Histogram::fromSamples(samples.data(), samples.size(), 40);

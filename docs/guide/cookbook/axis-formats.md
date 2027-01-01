@@ -112,7 +112,7 @@ to 0–0.000004, they switch to µm.
 | `unit` | Base unit symbol of the values, such as `"m"`. |
 | `unitPosition` | `AxisLabel` (default): the axis label shows the prefixed unit. `TickLabels`: each tick label carries it, as in `2 mm`. |
 | `prefixMode` | `LargestMagnitude` (default): the largest prefix that keeps the largest visible tick at 1 or more, shared by all tick labels. `Fixed`: `fixedPrefix` at every zoom level. `Custom`: the symbol returned by `customPrefix(min, max, ticks)`. `PerTick`: each tick label picks its own prefix and carries the unit, as in `500 mm`, `1.0 m`. |
-| `allowedPrefixes` | Prefix symbols to choose from, with `""` for the bare unit. Default: every power-of-1000 prefix from `q` to `Q`, and `""`. `[]` turns prefixing off. Assign `undefined` to restore the default. |
+| `allowedPrefixes` | Prefix symbols to choose from, with `""` for the bare unit. Default: every power-of-1000 prefix from `q` to `Q`, and `""`. A `fixedPrefix` or `customPrefix` symbol that is not listed, such as `c` by default, is replaced by the next smaller listed one. `[]` turns prefixing off. Assign `undefined` to restore the default. |
 | `decimals` | Decimal places of every tick label, counted in the prefixed unit: `2` gives `12.35 mm`. See [Decimal places](#decimal-places). |
 
 On a logarithmic axis, a shared prefix keeps the decade ticks as powers of ten
@@ -166,9 +166,9 @@ Subgrid lines are at the subticks. With `Bounds` they are also at the round
 values, so the plot can still be read between the two bounds; `subtickCount: 0`
 removes them.
 
-Bound labels resolve to a thousandth of the visible span, rounded up to a
-power of ten, so close bounds such as `1000.00100` and `1000.00200` still
-differ. They sit inside the axis ends, and overlap when the axis is too short
+Bound labels resolve to the third significant digit of the visible span, such as
+0.1 for a span of 10, so close bounds such as `1000.00100` and `1000.00200`
+still differ. They sit inside the axis ends, and overlap when the axis is too short
 for both. A unit formatter picks its prefix from the bounds. On a logarithmic
 axis each bound label is a plain number with at least three significant digits
 of its own value, such as `0.0132`, `45.7`, and `4573`, so a low bound several
@@ -212,18 +212,13 @@ Values outside the viewport are skipped, so a fixed list such as
 On a linear axis the labels share the decimals their values need, as in
 `0.0 | 12.7 | 50.0`, up to one more than bound labels have. On a logarithmic
 axis a power of ten is labeled as one, and any other value as a plain number
-with at most three significant digits; while no power of ten is visible, labels
+with decimals up to its third significant digit; while no power of ten is visible, labels
 follow the linear rule, as in `1000.2 | 1000.4`. Pin [`decimals`](#decimal-places) to
 keep labels bound to the viewport at a steady width.
 
-Choose by what the ticks should follow:
-
-- **`tickPlacement`**: round values, the viewport bounds, or both. The ticks
-  need no binding.
-- **Explicit values**: positions only the application knows, such as equal
-  parts of the plot or the levels of a specification.
-- **Both**: `tickPlacement` adds its bound ticks to `tickValues`, and `Bounds`
-  still draws explicit ticks and subticks.
+Use explicit values for positions only the application knows, such as equal
+parts of the plot or the levels of a specification. `tickPlacement` adds its
+bound ticks to them, and `Bounds` still draws explicit subticks.
 
 The **Fixed grid** page of
 [`examples/axes/tick_formats`](https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/axes/tick_formats)

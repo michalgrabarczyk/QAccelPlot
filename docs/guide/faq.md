@@ -11,11 +11,10 @@ SPDX-License-Identifier: MIT
 
 ## How many data points can QAccelPlot handle?
 
-About 1–10M data points updated and drawn every frame at 60 FPS, depending on
-the GPU, series type, and styling. Above that, frames stop being smooth.
-Throughput drops with more series, markers, gradients, transitions, larger
-windows, and slower GPUs. Run the
-[Performance Lab](performance.md#performance-lab) to see what your hardware
+About 1–10M data points updated and drawn every frame at 60 FPS; above that,
+frames stop being smooth. Throughput depends on the GPU and series type, and
+drops with more series, markers, gradients, transitions, and larger windows. Run
+the [Performance Lab](performance.md#performance-lab) to see what your hardware
 does.
 
 ## What is the fastest way to supply data?

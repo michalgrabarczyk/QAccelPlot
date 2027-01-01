@@ -13,7 +13,7 @@ Use [`QAccelPlot.CandlestickSeries`][candlestick-series] to draw the open,
 high, low, and close of each data point as a candle: a body from the open to
 the close over a wick from the low to the high, or an OHLC bar.
 
-Panning and zooming candles costs nothing on the CPU, whatever their number.
+Panning and zooming redraws the candles without processing them on the CPU.
 
 ## Draw candles
 
@@ -60,8 +60,6 @@ Each data point is `(x, open, high, low, close)`.
 | `CandlestickSeries.Candlestick` (default) | A body from the open to the close over a wick from the low to the high |
 | `CandlestickSeries.Ohlc` | A line from the low to the high, the open as a tick to the left and the close as a tick to the right |
 
-Switching the style only changes a shader uniform.
-
 ## Candle width and spacing
 
 A candle is `candleWidth` times `spacing` wide. Each OHLC tick is half that.
@@ -75,8 +73,7 @@ A candle is `candleWidth` times `spacing` wide. Each OHLC tick is half that.
 
 - The default `spacing` ignores non-finite x values and takes the gaps in stored
   order. Without a positive gap, such as with one candle, it is 1.
-- Reading `spacing` returns the spacing in effect. While the default applies,
-  `spacingChanged` is emitted on every data change.
+- Reading `spacing` returns the spacing in effect.
 - Pin `spacing` when the x values have outliers or gaps, such as timestamps
   that skip weekends, or when a single streamed candle has no neighbor yet.
 
@@ -146,7 +143,7 @@ Both update the data ranges and the default `spacing` in place, except:
 | --- | --- | --- |
 | `upColor` | `Colors.dark.candleUp` | Up candles. |
 | `downColor` | `Colors.dark.candleDown` | Down candles. |
-| `hoverColor` | Unset | Draws the hovered candle; unset draws no highlight. Assign `undefined` to unset it. |
+| `hoverColor` | Unset | Draws the hovered candle. Assign `undefined` to unset it. |
 
 A `Glow` effect surrounds each candle in its own color, unless `Glow.color` is set.
 The legend shows an up candle next to a down candle.

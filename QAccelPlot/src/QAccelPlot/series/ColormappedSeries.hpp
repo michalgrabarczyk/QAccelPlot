@@ -24,7 +24,8 @@ namespace QAccelPlot {
 ///
 /// Owns the \c colormap assignment and resolves the value range it maps: \c Colormap::min and
 /// \c Colormap::max where they are set, and otherwise the smallest and largest color value the
-/// colormap can map: finite, and under \c Colormap::logScale positive. \c ColorBar shows the colormap and the resolved range of any such series.
+/// colormap can map: finite, and under \c Colormap::logScale positive. \c ColorBar shows the colormap
+/// and the resolved range of any such series.
 ///
 /// \sa PointCloud, HeatmapSeries, BarSeries, ColorBar, Colormap
 class ColormappedSeries : public PlotSeries {
@@ -93,7 +94,7 @@ protected:
 
     /// \brief Passes every color value of the series to \a range. Default: none.
     ///
-    /// Called by \c updateValueRange() only when the colormap leaves a bound unset. A series
+    /// Called by \c updateValueRange() unless a colormap sets both bounds. A series
     /// passes its values unfiltered; \a range keeps the ones the colormap can map. A series that knows the
     /// smallest and largest of its mappable values passes only these two.
     virtual void collectColorValues(ColorValueRange& range) const;

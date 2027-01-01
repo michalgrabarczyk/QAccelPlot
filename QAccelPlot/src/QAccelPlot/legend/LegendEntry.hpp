@@ -40,7 +40,7 @@ struct LegendEntry {
     Q_PROPERTY(LineStyle* lineStyle MEMBER lineStyle CONSTANT)
     /// \brief Marker shape; \c None draws no marker.
     Q_PROPERTY(MarkerShape markerShape MEMBER markerShape CONSTANT)
-    /// \brief Marker size in pixels.
+    /// \brief Marker radius in pixels.
     Q_PROPERTY(qreal markerSize MEMBER markerSize CONSTANT)
     /// \brief Whether the marker is filled.
     Q_PROPERTY(bool markerFilled MEMBER markerFilled CONSTANT)
@@ -59,7 +59,7 @@ public:
     qreal lineWidth{1.0};                                            ///< \brief Line width in pixels.
     LineStyle* lineStyle{nullptr};                                   ///< \brief Line style, or null for solid.
     MarkerShape markerShape{MarkerShape::None};                      ///< \brief Marker shape.
-    qreal markerSize{0.0};                                           ///< \brief Marker size in pixels.
+    qreal markerSize{0.0};                                           ///< \brief Marker radius in pixels.
     bool markerFilled{true};                                         ///< \brief Whether the marker is filled.
     qreal markerStrokeWidth{1.0};                                    ///< \brief Hollow marker outline width.
     bool antialiasing{true};                                         ///< \brief Whether antialiasing is on.

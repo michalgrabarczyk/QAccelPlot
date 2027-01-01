@@ -37,17 +37,17 @@ class GradientFill : public SeriesEffect {
     /// Only the ramp is used. \c Colormap::min, \c Colormap::max, \c Colormap::logScale, and
     /// \c Colormap::extremes are ignored; \c valueMin and \c valueMax place the ramp instead.
     Q_PROPERTY(Colormap* colormap READ colormap WRITE setColormap NOTIFY colormapChanged)
-    /// \brief Data value at gradient position 0. Unset by default: the smallest value of each series
-    /// along \c direction, or of its axis data range when the series has no valid data point.
+    /// \brief Data value at gradient position 0, or at position 1 when \c direction is \c Qt.Vertical. Unset by default: the
+    /// smallest value of each series along \c direction, or of its axis data range when the series has no valid data point.
     ///
     /// Reads NaN while unset; assign \c undefined to unset it.
     Q_PROPERTY(qreal valueMin READ valueMin WRITE setValueMin RESET resetValueMin NOTIFY valueMinChanged)
-    /// \brief Data value at gradient position 1. Unset by default: the largest value of each series
-    /// along \c direction, or of its axis data range when the series has no valid data point.
+    /// \brief Data value at gradient position 1, or at position 0 when \c direction is \c Qt.Vertical. Unset by default: the
+    /// largest value of each series along \c direction, or of its axis data range when the series has no valid data point.
     ///
     /// Reads NaN while unset; assign \c undefined to unset it.
     Q_PROPERTY(qreal valueMax READ valueMax WRITE setValueMax RESET resetValueMax NOTIFY valueMaxChanged)
-    /// \brief Y data value the filled area starts from. Unset by default: the smallest visible value
+    /// \brief Y data value the filled area starts from. Unset by default: the \c viewportMin
     /// of each series' Y axis, so the fill follows panning and zooming.
     ///
     /// Reads NaN while unset; assign \c undefined to unset it.
@@ -77,25 +77,25 @@ public:
     /// \brief Sets the colormap to \a colormap. Pass \c nullptr to take the stops from \c gradient.
     void setColormap(Colormap* colormap);
 
-    /// \brief Returns the data value at gradient position 0, or NaN when each series' data range applies.
+    /// \brief Returns the minimum of the gradient's value range, or NaN when each series' data range applies.
     qreal valueMin() const;
-    /// \brief Sets the data value at gradient position 0 to \a value. NaN unsets it.
+    /// \brief Sets the minimum of the gradient's value range to \a value. NaN unsets it.
     void setValueMin(qreal value);
-    /// \brief Unsets the value at gradient position 0, so each series' data range applies again.
+    /// \brief Unsets the minimum of the gradient's value range, so each series' data range applies again.
     void resetValueMin();
 
-    /// \brief Returns the data value at gradient position 1, or NaN when each series' data range applies.
+    /// \brief Returns the maximum of the gradient's value range, or NaN when each series' data range applies.
     qreal valueMax() const;
-    /// \brief Sets the data value at gradient position 1 to \a value. NaN unsets it.
+    /// \brief Sets the maximum of the gradient's value range to \a value. NaN unsets it.
     void setValueMax(qreal value);
-    /// \brief Unsets the value at gradient position 1, so each series' data range applies again.
+    /// \brief Unsets the maximum of the gradient's value range, so each series' data range applies again.
     void resetValueMax();
 
-    /// \brief Returns the baseline data value, or NaN when the fill starts at the smallest visible Y value.
+    /// \brief Returns the baseline data value, or NaN when the fill starts at the Y axis' \c viewportMin.
     qreal baselineValue() const;
     /// \brief Sets the baseline data value to \a value. NaN unsets it.
     void setBaselineValue(qreal value);
-    /// \brief Unsets the baseline, so the fill starts at the smallest visible Y value again.
+    /// \brief Unsets the baseline, so the fill starts at the Y axis' \c viewportMin again.
     void resetBaselineValue();
 
     /// \brief Returns the fill opacity.

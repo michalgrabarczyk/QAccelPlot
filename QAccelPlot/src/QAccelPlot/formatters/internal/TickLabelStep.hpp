@@ -22,8 +22,8 @@ qreal explicitTickStep(const TickSet& tickSet);
 ///
 /// On a linear axis all labels share one step:
 /// - Without bound ticks, \c TickSet::step.
-/// - With bound ticks, the finer of \c TickSet::step and a thousandth of the visible span, rounded up to a power of
-///   ten.
+/// - With bound ticks, the finer of \c TickSet::step and the step of the third significant digit of the visible span,
+///   such as 0.1 for a span of 10.
 ///
 /// With \c TickSet::logScale each label has its own step:
 /// - A power of ten: its own value.

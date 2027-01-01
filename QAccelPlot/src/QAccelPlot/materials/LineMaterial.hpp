@@ -10,8 +10,8 @@ namespace QAccelPlot {
 
 /// \brief QSGMaterial for line rendering, extending DataTextureMaterial with line-specific uniforms.
 ///
-/// Supplies line width, point count, anti-aliasing parameters, and dash pattern data
-/// to the line shaders (std140 offsets 104–183 in the UBO; 176–179 holds the inherited item opacity).
+/// Supplies line width, point count, anti-aliasing parameters, and dash pattern data to the line
+/// shaders. The UBO has its own layout, with the line width before the log scale flags.
 class LineMaterial : public DataTextureMaterial {
 public:
     /// \brief Constructs a LineMaterial with default uniform values, for dashed vertices (\c DashedLineVertex) when \a dashed.

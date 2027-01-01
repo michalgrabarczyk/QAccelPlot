@@ -65,7 +65,7 @@ class PlotInspector : public QObject {
     Q_PROPERTY(QList<PlotSeries*> excludedSeries READ excludedSeries WRITE setExcludedSeries NOTIFY excludedSeriesChanged)
     /// \brief Whether the cursor follows the plot's pointer. When false it stays at \c cursorX and \c cursorY. Default: true.
     Q_PROPERTY(bool followPointer READ followPointer WRITE setFollowPointer NOTIFY followPointerChanged)
-    /// \brief Cursor X on the plot's primary X axis: the pointer's while \c followPointer is true, NaN when it is outside.
+    /// \brief Cursor X on the plot's primary X axis. While \c followPointer is true: the crosshair's, or NaN when the pointer is outside.
     ///
     /// A written value is used while \c followPointer is false.
     Q_PROPERTY(qreal cursorX READ cursorX WRITE setCursorX NOTIFY cursorChanged)
@@ -83,7 +83,8 @@ class PlotInspector : public QObject {
     Q_PROPERTY(QString cursorXText READ cursorXText NOTIFY cursorChanged)
     /// \brief Crosshair Y formatted by the plot's primary Y axis; empty without a cursor Y.
     Q_PROPERTY(QString cursorYText READ cursorYText NOTIFY cursorChanged)
-    /// \brief True while enabled and the cursor is inside the plot area.
+    /// \brief True while enabled and the cursor is inside the plot area; for a cursor set from code, only its X counts, or its Y
+    /// when it has no X.
     Q_PROPERTY(bool active READ active NOTIFY activeChanged)
     /// \brief Crosshair position in plot-local logical pixels: the cursor's, or the matched data point's with \c snapToDataPoint. A coordinate the cursor lacks
     /// is NaN.
@@ -185,7 +186,8 @@ public:
 
     /// \brief Runs the queries now instead of on the next event-loop pass.
     Q_INVOKABLE void refresh();
-    /// \brief Moves the cursor \a steps source records along the first matching XY series and stops following the pointer.
+    /// \brief Moves the cursor \a steps valid data points along the first matching XY series, back when negative, and stops following
+    /// the pointer.
     Q_INVOKABLE void stepCursor(int steps);
 
 signals:

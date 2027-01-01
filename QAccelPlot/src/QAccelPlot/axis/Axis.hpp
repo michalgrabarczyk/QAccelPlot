@@ -60,9 +60,9 @@ class Axis : public QQuickPaintedItem {
     Q_PROPERTY(qreal viewportMax READ viewportMax WRITE setViewportMax NOTIFY viewportMaxChanged)
     /// \brief Minimum data value of the series bound to this axis. Default: 0.
     ///
-    /// Computed from the series when read after a data update, which scans their records unless their data
-    /// ranges were passed with the data. A value set here is used until a bound series with data changes its records.
-    /// \c dataMinChanged() also announces a data update whose new minimum has not been computed yet.
+    /// Computed from the series when read. The first read after their data was replaced scans their records unless
+    /// their data ranges were passed with the data. A value set here is used until a bound series with data changes its
+    /// records. \c dataMinChanged() also announces a data update whose new minimum has not been computed yet.
     Q_PROPERTY(qreal dataMin READ dataMin WRITE setDataMin NOTIFY dataMinChanged)
     /// \brief Maximum data value of the series bound to this axis. Default: 1. Computed like \c dataMin.
     Q_PROPERTY(qreal dataMax READ dataMax WRITE setDataMax NOTIFY dataMaxChanged)
@@ -81,10 +81,12 @@ class Axis : public QQuickPaintedItem {
     Q_PROPERTY(QColor baselineColor READ baselineColor WRITE setBaselineColor NOTIFY baselineColorChanged)
     /// \brief Width in pixels of the axis baseline. Default: 2.
     Q_PROPERTY(qreal baselineWidth READ baselineWidth WRITE setBaselineWidth NOTIFY baselineWidthChanged)
-    /// \brief Tick and label color applied when the axis is hovered. Default: \c Colors.dark.hover.
+    /// \brief Color of the baseline, ticks, tick labels, and axis label while the axis is hovered. Default: \c Colors.dark.hover.
     Q_PROPERTY(QColor hoverColor READ hoverColor WRITE setHoverColor NOTIFY hoverColorChanged)
-    /// \brief Side of the plot on which the axis is drawn: Left, Top, Right, or Bottom. Assigned automatically for xAxis, yAxis, x2Axis,
-    /// and y2Axis; set explicitly for an axis placed in extraAxes.
+    /// \brief Side of the plot on which the axis is drawn. Default: \c Axis.Bottom.
+    ///
+    /// Changing it also sets \c orientation. The plot assigns it for \c xAxis, \c yAxis, \c x2Axis, and \c y2Axis; set
+    /// it yourself for an axis in \c extraAxes.
     Q_PROPERTY(Side side READ side WRITE setSide NOTIFY sideChanged)
     /// \brief Pixels of padding between the plot area edge and the baseline. Default: 0.
     Q_PROPERTY(qreal baselinePadding READ baselinePadding WRITE setBaselinePadding NOTIFY baselinePaddingChanged)
@@ -94,24 +96,26 @@ class Axis : public QQuickPaintedItem {
     Q_PROPERTY(AxisTicker* ticker READ ticker CONSTANT)
     /// \brief Whether the axis uses a base-10 logarithmic scale. Default: \c false.
     ///
-    /// A viewport bound at or below 0 is replaced by the smallest positive data value, with the space that
-    /// \c rescaleToData() leaves, or by a thousandth of the other bound when there is no such value below it. When both
-    /// bounds are at or below 0, the viewport range is fitted to the data, or set to 0.001 to 1 without positive data.
-    /// The direction is kept, and so is the range when the scale is linear again. The bound is replaced once control
-    /// returns to the event loop, or at once when \c logScale is turned on for an axis with data.
-    Q_PROPERTY(bool logScale READ logScale WRITE setLogScale NOTIFY logScaleChanged)
-    /// \brief Fraction by which the visible range is multiplied on each inward mouse-wheel step. Must be in (0, 1). Default: 0.9.
+    /// A viewport range that is not positive is replaced, keeping its direction:
+    /// - One bound at or below 0 becomes the smallest positive data value, with the space that \c rescaleToData()
+    ///   leaves, or a thousandth of the other bound when there is no such value below it.
+    /// - Both bounds at or below 0 are fitted to the data, or set to 0.001 to 1 without positive data.
     ///
-    /// On a zoom-in step the range is multiplied by this value; on zoom-out by its reciprocal.
-    /// Decrease the factor (e.g. 0.5) to zoom faster; increase it toward 1.0 (e.g. 0.95) to zoom more slowly.
+    /// This happens once control returns to the event loop, or at once when \c logScale is turned on for an axis with
+    /// data. Returning to a linear scale does not restore the replaced bounds.
+    Q_PROPERTY(bool logScale READ logScale WRITE setLogScale NOTIFY logScaleChanged)
+    /// \brief Factor that multiplies the visible range on each mouse-wheel step that zooms in. Default: 0.9.
+    ///
+    /// A zoom-out step multiplies the range by the reciprocal. A smaller factor zooms faster. Values are clamped to
+    /// [0, 1], where 0 zooms like 0.01 and 1 like 0.99.
     Q_PROPERTY(qreal zoomScaleFactor READ zoomScaleFactor WRITE setZoomScaleFactor NOTIFY zoomScaleFactorChanged)
     /// \brief Whether the viewport follows the data range. Default: \c false.
     ///
     /// While \c true, every data update of a bound series sets the viewport as \c rescaleToData() does, replacing
-    /// a viewport set by panning, zooming, or \c viewportMin / \c viewportMax. Each update scans the series'
-    /// records unless their data ranges were passed with the data. The viewport is kept when the last series on the axis clears
-    /// its data. A viewport range declared reversed stays reversed. Has no effect while \c autoScroll.span is set on a
-    /// linear axis.
+    /// a viewport set by panning, zooming, or \c viewportMin / \c viewportMax. Replacing the data scans it unless
+    /// its data ranges are passed with it; appending does not. The viewport is kept when the last series on the axis
+    /// clears its data. A viewport range declared reversed stays reversed. Has no effect while \c autoScroll.span is
+    /// set on a linear axis.
     Q_PROPERTY(bool autoRescale READ autoRescale WRITE setAutoRescale NOTIFY autoRescaleChanged)
     /// \brief Space a viewport range that follows the data leaves beyond it, as a fraction of the span. Default: 0.
     ///
@@ -130,41 +134,46 @@ class Axis : public QQuickPaintedItem {
     Q_PROPERTY(qreal rangePadding READ rangePadding WRITE setRangePadding NOTIFY rangePaddingChanged)
     /// \brief Perpendicular axis of the same plot that this axis is locked to with \c aspectRatio. Default: \c null, no lock.
     ///
-    /// Several axes may lock to the same axis. Whenever the plot area's shape and the viewport ranges stop matching
-    /// the ratio, the plot widens whichever viewport range is too short around its center: after a resize, a
+    /// The plot keeps the ratio by widening whichever viewport range is too short around its center: after a resize, a
     /// viewport range set from code, a rectangle zoom, a rescale to the data (also through \c autoRescale), and a
-    /// change of \c aspectAxis, \c aspectRatio, or \c limits. It starts from the viewport range last requested for
-    /// each axis, by any of these or by setting a bound, so a plot resized back shows the same view again, and an
-    /// axis widened for another one returns to its own request once that one needs less. Panning and wheel zooming
-    /// move and scale the requested ranges with the view. The \c limits of every axis in the group win: where
-    /// widening would cross them, the plot shows the largest viewport ranges with the ratio that fit inside them,
-    /// centered on the requested ranges and then shifted inside the limits, so zooming out stops when the first
-    /// axis spans its limits. Without limits, no viewport range is narrower than requested. Setting a bound to the
-    /// value it already has requests nothing. Zooming in stops at the first \c limits.minSpan in the group (see
-    /// \c AxisLimits). A viewport range set from code is widened once control returns to the event loop, so that
-    /// setting both bounds separately, in either order, gives the same result as \c setViewportRange(). Chains,
-    /// cycles, and links to an axis of the same orientation or of another \c PlotView are ignored with a warning.
-    /// While either axis uses a log scale, the lock is suspended with a warning and takes effect again once both
-    /// are linear. While the plot is hidden, the lock waits and widens no viewport range; it is applied when the
-    /// plot is shown. Clearing the property leaves the viewport ranges as they are.
+    /// change of \c aspectAxis, \c aspectRatio, or \c limits. Several axes may lock to the same axis.
+    ///
+    /// - Widening starts from the viewport range last requested for each axis, by any of these or by setting a bound.
+    ///   A plot resized back shows the same view again, and an axis widened for another one returns to its own request
+    ///   once that one needs less. Setting a bound to the value it already has requests nothing. Panning and wheel
+    ///   zooming move and scale the requested ranges with the view.
+    /// - A viewport range set from code is widened once control returns to the event loop, so setting both bounds
+    ///   separately, in either order, gives the same result as \c setViewportRange().
+    /// - The \c limits of every axis in the group win: where widening would cross them, the plot shows the largest
+    ///   viewport ranges with the ratio that fit inside them, centered on the requested ranges and then shifted inside
+    ///   the limits. Zooming out stops when the first axis spans its limits, and zooming in at the first
+    ///   \c limits.minSpan in the group (see \c AxisLimits).
+    /// - Chains, cycles, and links to an axis of the same orientation or of another \c PlotView are ignored with a
+    ///   warning.
+    /// - While either axis uses a log scale, the lock is suspended with a warning.
+    /// - While the plot is hidden, no viewport range is widened; the lock is applied when the plot is shown.
+    /// - Clearing the property leaves the viewport ranges as they are.
     Q_PROPERTY(Axis* aspectAxis READ aspectAxis WRITE setAspectAxis NOTIFY aspectAxisChanged)
     /// \brief Pixels per data unit on this axis divided by pixels per data unit on \c aspectAxis. Default: 1.
     ///
     /// A ratio of 1 draws one data unit equally long on both axes. Zero, negative, and non-finite values are rejected.
     Q_PROPERTY(qreal aspectRatio READ aspectRatio WRITE setAspectRatio NOTIFY aspectRatioChanged)
-    /// \brief Mouse gestures on the axis that change its viewport range. Default: \c Interaction.All.
+    /// \brief Mouse gestures that change the viewport range. Default: \c Interaction.All.
     ///
-    /// A drag on the axis follows \c Interaction.Pan, the wheel over the axis follows \c Interaction.Zoom, and a
-    /// double-click on the axis follows \c Interaction.Rescale. A gesture the axis doesn't allow changes no range on
-    /// any axis: a drag or double-click is still consumed, and \c doubleClicked() is still emitted. The plot ignores a
-    /// wheel event that changes no viewport range, because of the flags or \c limits, so a \c Flickable around it
-    /// scrolls; only during a rectangle selection does it consume every wheel event. Gestures in the plot area
-    /// follow the same flags: a drag pans, the wheel and a rectangle selection zoom, and a double-click rescales
-    /// only the attached axes that allow it. The flags are read on every event, so a change during a drag applies
-    /// at the next move. An axis locked through \c aspectAxis zooms with its group, and only when every axis in the
-    /// group has \c Interaction.Zoom; panning stays per axis. After a double-click rescales the axes that allow it,
-    /// the lock may widen any axis in the group, whatever its flags.
-    /// Setting the viewport from code is not affected.
+    /// - \c Interaction.Pan: a drag on the axis or in the plot area.
+    /// - \c Interaction.Zoom: the wheel over the axis or the plot area, and a rectangle selection.
+    /// - \c Interaction.Rescale: a double-click on the axis or in the plot area.
+    ///
+    /// A gesture in the plot area changes only the attached axes that allow it. A gesture on an axis that doesn't allow
+    /// it changes no range on any axis: a drag or double-click is still consumed, and \c doubleClicked() is still
+    /// emitted. The plot ignores a wheel event that changes no viewport range, because of the flags or \c limits, so a
+    /// \c Flickable around it scrolls; only during a rectangle selection does it consume every wheel event.
+    ///
+    /// Axes locked through \c aspectAxis zoom as a group, and only when every axis in it has \c Interaction.Zoom;
+    /// panning stays per axis. After a double-click, the lock may widen any axis in the group, whatever its flags.
+    ///
+    /// The flags are read on every event, so a change during a drag applies at the next move. Setting the viewport
+    /// from code is not affected.
     Q_PROPERTY(InteractionNS::Interactions interactions READ interactions WRITE setInteractions NOTIFY interactionsChanged)
     /// \brief Read-only constant: range the viewport range must stay inside and the smallest span it may zoom in to,
     /// e.g. <tt>limits.lowerBound: 0</tt>.
@@ -257,9 +266,9 @@ public:
     /// \brief Sets the axis baseline width to \a width pixels. Negative values are clamped to zero.
     void setBaselineWidth(qreal width);
 
-    /// \brief Returns the hovered tick/label color.
+    /// \brief Returns the color of the axis while it is hovered.
     QColor hoverColor() const;
-    /// \brief Sets the hovered color to \a c.
+    /// \brief Sets the color of the axis while it is hovered to \a c.
     void setHoverColor(const QColor& c);
 
     /// \brief Returns the padding between the plot area edge and the baseline in pixels.
@@ -286,9 +295,7 @@ public:
     void setLogScale(bool on);
     /// \brief Returns the zoom scale factor.
     qreal zoomScaleFactor() const;
-    /// \brief Sets the zoom scale factor to \a factor (clamped to the range (0, 1)); NaN is ignored.
-    ///
-    /// Smaller values (e.g. 0.5) produce faster zooming; values closer to 1.0 (e.g. 0.95) produce slower zooming.
+    /// \brief Sets the zoom scale factor to \a factor, clamped to [0, 1]; NaN is ignored.
     void setZoomScaleFactor(qreal factor);
 
     /// \brief Returns \c true when the viewport follows the data range.
@@ -342,7 +349,7 @@ public:
     /// most once on each axis.
     Q_INVOKABLE void rescaleToData();
 
-    /// \brief Paints the axis widget (tick marks, labels, label text, background).
+    /// \brief Paints the baseline, ticks, tick labels, and axis label.
     ///
     /// Draws the ticks and labels computed in \c updatePolish(); with the threaded render loop this runs on the render thread.
     void paint(QPainter* painter) override;
@@ -412,6 +419,7 @@ signals:
     /// \brief Emitted when the interactions property changes.
     void interactionsChanged();
     /// \brief Emitted when the axis is double-clicked with the left button.
+    ///
     /// Call \c event->accept() to suppress built-in handling (rescale this axis to its data, or resume its \c autoScroll,
     /// when it belongs to a \c PlotView).
     void doubleClicked(PlotMouseEvent* event);

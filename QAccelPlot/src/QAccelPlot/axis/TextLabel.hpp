@@ -33,7 +33,7 @@ class TextLabel : public QObject {
     ///
     /// The owning Axis or ColorBar updates it whenever it computes its ticks. It is empty when the formatter shows no
     /// unit, as with every built-in formatter except \c UnitTickLabelFormatter. While it is set, the owner paints its
-    /// axis label with \c unitFormat, such as "Distance (mm)". An Axis \c delegate can bind to it.
+    /// axis label with \c unitFormat, such as "Distance (mm)". A label \c delegate can bind to it.
     Q_PROPERTY(QString unitText READ unitText NOTIFY unitTextChanged)
     /// \brief How the painted axis label combines \c text (\c %1) and \c unitText (\c %2). Default: "%1 (%2)".
     ///

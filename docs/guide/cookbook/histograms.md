@@ -48,8 +48,8 @@ the bins on the Y axis.
 
 ## Density
 
-`density()` divides each count by the sample count and the bin width, so the
-bin areas sum to 1:
+`density()` divides each count by the number of counted samples (`total`) and the
+bin width, so the bin areas sum to 1:
 
 ```qml
 setData(QAccelPlot.Histogram.fromSamples(samples, edges).density().bars());

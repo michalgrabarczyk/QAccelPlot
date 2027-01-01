@@ -56,8 +56,8 @@ class PlotExporter : public QObject {
     /// \brief Encoder quality from 0 to 100 passed to \c QImageWriter; -1 uses the format's default. Default: -1.
     ///
     /// Assign \c undefined to return to -1. Lossy formats (JPEG, WebP) trade file size for
-    /// artifacts. PNG stays lossless and only trades file size for encoding time. Other formats
-    /// ignore it.
+    /// artifacts. PNG stays lossless and only trades file size for encoding time. Formats without a
+    /// quality setting ignore it.
     Q_PROPERTY(int quality READ quality WRITE setQuality RESET resetQuality NOTIFY qualityChanged)
     /// \brief Resolution stored in saved files, in dots per inch; 0 stores 96 times the effective scale. Default: 0.
     ///

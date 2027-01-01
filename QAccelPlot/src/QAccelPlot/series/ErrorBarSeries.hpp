@@ -47,9 +47,9 @@ class StoreTransition;
 ///
 /// Data points are uploaded to the GPU as a float data texture once per data change; panning,
 /// zooming, and changing \c lineWidth, \c capLength, or \c offset only change shader uniforms. The
-/// \c setData() overloads keep doubles and upload them relative to an origin near the viewport, so
-/// large coordinates such as epoch timestamps stay precise. The \c setDataF() overloads store floats
-/// and upload them without conversion.
+/// \c setData() overloads keep doubles and upload them relative to an origin near the viewport, and
+/// again when the viewport moves far from it, so large coordinates such as epoch timestamps stay
+/// precise. The \c setDataF() overloads store floats and upload them without conversion.
 ///
 /// \code
 /// QAccelPlot.ErrorBarSeries {
@@ -69,22 +69,21 @@ class StoreTransition;
 ///
 /// \par Hover
 /// \c hoveredIndex is the error bar within \c hoverRadius pixels of the cursor, the nearest one when
-/// several are, and the one with the highest index on a tie. A valid \c hoverColor draws it. Only the topmost
-/// series under the cursor is hovered: set \c hoverEnabled to \c false to leave hover to the series
-/// beneath.
+/// several are, and the one with the highest index on a tie. A valid \c hoverColor draws it.
 ///
 /// \par Transitions
 /// \c enterTransition animates added error bars, \c updateTransition kept ones, and \c exitTransition
 /// removed ones, matched by index. With a \c MorphTransition, kept error bars move to their new
 /// position, value, and bounds; a \c GrowTransition grows the value and both bounds from its baseline.
 /// \c count, \c errorBarAt(), the data ranges, and inspection use the new data from the start of the
-/// animation, while hover picks the error bars as drawn. While a transition is enabled, the
-/// \c setDataF() overloads store doubles. \c appendData(), \c appendErrorData(), \c replaceData(), and replacing,
-/// clearing, or cancelling a transition skip to the new data; \c clearData() runs the exit transition.
+/// animation, while hover picks the error bars as drawn. When a transition animates the change, the
+/// \c setDataF() overloads store doubles. \c appendData(), \c appendErrorData(), \c replaceData(), and
+/// replacing, clearing, or canceling a transition skip to the new data; \c clearData() runs the exit
+/// transition.
 ///
 /// \par Limits
 /// At most 16,777,216 (2^24) error bars are drawn, fewer on GPUs whose maximum texture size is below
-/// 8192. Error bars beyond the limit are not drawn or hovered, and a warning is logged once.
+/// 8192. Error bars beyond the limit are not drawn or hovered, and a warning is logged.
 ///
 /// \sa PointCloud, LineCurve, BandSeries, MorphTransition, DrawTransition
 class ErrorBarSeries : public PlotSeries {
@@ -265,7 +264,7 @@ protected:
     bool supportsEffect(const SeriesEffect& effect) const override;
     /// \brief Refreshes the hover lookup and repaints after a bound axis changes between linear and log scale.
     void onAxisScaleChanged() override;
-    /// \brief Refreshes the hover lookup and the count after the data points changed.
+    /// \brief Refreshes the hover lookup after the data points changed.
     void onDataPointsChanged(const DataUpdate& dataUpdate) override;
 
 private:

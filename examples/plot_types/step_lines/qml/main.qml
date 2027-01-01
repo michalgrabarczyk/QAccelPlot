@@ -33,7 +33,7 @@ Window {
             interactions: [
                 "Toggle <b>Markers</b>, <b>Fill</b>, and <b>Dashed</b> on <b>Step modes</b>; the fill and dashes follow the steps",
                 "Hover the plot on <b>Live set point</b> to read the value each step holds",
-                "Check <b>Pause</b> to stop the live data"
+                "Check <b>Pause</b> on <b>Live set point</b> to stop the live data"
             ]
         }
 

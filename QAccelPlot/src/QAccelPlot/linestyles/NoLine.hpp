@@ -8,7 +8,7 @@
 
 namespace QAccelPlot {
 
-/// \brief A line style that suppresses line rendering entirely, leaving only markers visible.
+/// \brief A line style that draws no line, leaving only the markers.
 class NoLine : public LineStyle {
     Q_OBJECT
     QML_NAMED_ELEMENT(NoLine)
@@ -17,7 +17,7 @@ public:
     /// \brief Constructs a NoLine with the given \a parent.
     explicit NoLine(QObject* parent = nullptr);
 
-    /// \brief Returns \c false, suppressing line rendering for this curve.
+    /// \brief Returns \c false.
     bool showLine() const override;
 };
 

@@ -38,7 +38,7 @@ class LineCurveGaps : public QObject {
     Q_OBJECT
     QML_ANONYMOUS
 
-    /// \brief How the line and gradient fill treat invalid samples. Default: \c NanGapMode.Break.
+    /// \brief How the line and gradient fill treat invalid data points. Default: \c NanGapMode.Break.
     Q_PROPERTY(NanGapMode nanMode READ nanMode WRITE setNanMode NOTIFY nanModeChanged)
 
 public:
