@@ -99,6 +99,11 @@ README, CHANGELOG, and example descriptions.
   about future behavior.
 - When updating docs, edit the existing text rather than appending new
   paragraphs that overlap with it.
+- Give a new property an API reference image when a picture explains its effect,
+  for example two plots with different values side by side. See
+  [API reference images](docs/README.md#api-reference-images). Don't force it:
+  leave the image out when the effect doesn't show in a still picture, as with a
+  threading or interaction setting, or when the text already makes it clear.
 
 ## Examples
 
