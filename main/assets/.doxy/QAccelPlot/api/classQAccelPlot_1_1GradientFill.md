@@ -247,7 +247,7 @@ qreal QAccelPlot::GradientFill::baselineValue;
 
 
 
-Reads NaN while unset; assign `undefined` to unset it. 
+An infinite value, or one at or below zero on a log axis, starts the fill at the plot edge. Reads NaN while unset; assign `undefined` to unset it. 
 
 
         

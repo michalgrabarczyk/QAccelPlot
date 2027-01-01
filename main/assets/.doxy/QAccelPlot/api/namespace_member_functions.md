@@ -57,6 +57,7 @@
 
 ## f
 
+* **finiteEdgePixel** ([**QAccelPlot::Internal**](namespaceQAccelPlot_1_1Internal.md))
 * **findValidRuns** ([**QAccelPlot::LineCurveGapFilter**](namespaceQAccelPlot_1_1LineCurveGapFilter.md))
 
 

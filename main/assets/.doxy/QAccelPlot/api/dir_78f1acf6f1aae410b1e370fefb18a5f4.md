@@ -31,6 +31,7 @@
 | Type | Name |
 | ---: | :--- |
 | file | [**AspectLock.hpp**](AspectLock_8hpp.md) <br> |
+| file | [**AxisPixel.hpp**](AxisPixel_8hpp.md) <br> |
 | file | [**CalendarUnits.hpp**](CalendarUnits_8hpp.md) <br> |
 | file | [**DataFitRange.hpp**](DataFitRange_8hpp.md) <br> |
 | file | [**EffectiveLimits.hpp**](EffectiveLimits_8hpp.md) <br> |

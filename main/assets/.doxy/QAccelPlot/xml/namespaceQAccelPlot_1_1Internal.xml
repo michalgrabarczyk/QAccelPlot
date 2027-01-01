@@ -1543,6 +1543,62 @@
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" line="98" column="8" declfile="QAccelPlot/src/QAccelPlot/internal/AspectLock.hpp" declline="98" declcolumn="8"/>
       </memberdef>
+      <memberdef kind="function" id="AxisPixel_8hpp_1afd040a5c9d2313b9e7f773a54bcf9c5b" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>qreal</type>
+        <definition>qreal QAccelPlot::Internal::edgePixel</definition>
+        <argsstring>(double value, const Axis &amp;axis, qreal length)</argsstring>
+        <name>edgePixel</name>
+        <qualifiedname>QAccelPlot::Internal::edgePixel</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classQAccelPlot_1_1Axis" kindref="compound">Axis</ref> &amp;</type>
+          <declname>axis</declname>
+        </param>
+        <param>
+          <type>qreal</type>
+          <declname>length</declname>
+        </param>
+        <briefdescription>
+<para>Maps <emphasis>value</emphasis> on <emphasis>axis</emphasis> to item pixels along an item side <emphasis>length</emphasis> pixels long. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>An out-of-domain value, infinite or non-positive on a log axis, maps to infinity on the side of the values beyond it, as axis_pixel.glsl extends it past the plot edge. <computeroutput><ref refid="classQAccelPlot_1_1Axis_1a62a5083556a2099f19b07964df065c2b" kindref="member">Axis::coordToPixel()</ref></computeroutput> maps a non-positive value to pixel 0 instead, which on a vertical axis is the edge of the largest values. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/internal/AxisPixel.hpp" line="20" column="8" declfile="QAccelPlot/src/QAccelPlot/internal/AxisPixel.hpp" declline="20" declcolumn="8"/>
+      </memberdef>
+      <memberdef kind="function" id="AxisPixel_8hpp_1a17dbe58f74358898af34bd06d3c37c77" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>qreal</type>
+        <definition>qreal QAccelPlot::Internal::finiteEdgePixel</definition>
+        <argsstring>(double value, const Axis &amp;axis, qreal length)</argsstring>
+        <name>finiteEdgePixel</name>
+        <qualifiedname>QAccelPlot::Internal::finiteEdgePixel</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classQAccelPlot_1_1Axis" kindref="compound">Axis</ref> &amp;</type>
+          <declname>axis</declname>
+        </param>
+        <param>
+          <type>qreal</type>
+          <declname>length</declname>
+        </param>
+        <briefdescription>
+<para>Maps <emphasis>value</emphasis> like <computeroutput>edgePixel()</computeroutput>, but places an out-of-domain value at the plot edge, 0 or <emphasis>length</emphasis>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>A value the axis can place may still lie outside the plot area. NaN stays NaN while the axis has a valid viewport range; without one, <computeroutput><ref refid="classQAccelPlot_1_1Axis_1a62a5083556a2099f19b07964df065c2b" kindref="member">Axis::coordToPixel()</ref></computeroutput> returns 0 for it. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="QAccelPlot/src/QAccelPlot/internal/AxisPixel.hpp" line="26" column="8" declfile="QAccelPlot/src/QAccelPlot/internal/AxisPixel.hpp" declline="26" declcolumn="8"/>
+      </memberdef>
       <memberdef kind="function" id="DataFitRange_8hpp_1a766fa72ffed40d3ad2733423e45c9d23" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="structQAccelPlot_1_1Range" kindref="compound">Range</ref></type>
         <definition>Range QAccelPlot::Internal::dataFitRange</definition>
@@ -2533,34 +2589,6 @@
         </inbodydescription>
         <location file="QAccelPlot/src/QAccelPlot/series/internal/RecordNode.hpp" line="61" column="17" bodyfile="QAccelPlot/src/QAccelPlot/series/internal/RecordNode.hpp" bodystart="61" bodyend="76"/>
       </memberdef>
-      <memberdef kind="function" id="RectGeometry_8hpp_1afd040a5c9d2313b9e7f773a54bcf9c5b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>qreal</type>
-        <definition>qreal QAccelPlot::Internal::edgePixel</definition>
-        <argsstring>(double value, const Axis &amp;axis, qreal length)</argsstring>
-        <name>edgePixel</name>
-        <qualifiedname>QAccelPlot::Internal::edgePixel</qualifiedname>
-        <param>
-          <type>double</type>
-          <declname>value</declname>
-        </param>
-        <param>
-          <type>const <ref refid="classQAccelPlot_1_1Axis" kindref="compound">Axis</ref> &amp;</type>
-          <declname>axis</declname>
-        </param>
-        <param>
-          <type>qreal</type>
-          <declname>length</declname>
-        </param>
-        <briefdescription>
-<para>Maps rectangle edge <emphasis>value</emphasis> on <emphasis>axis</emphasis> to item pixels along an item side <emphasis>length</emphasis> pixels long. </para>
-        </briefdescription>
-        <detaileddescription>
-<para>Infinite edges, and non-positive edges on a log axis, map to infinity on the matching side, as axis_pixel.glsl extends them past the plot edge. </para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/internal/RectGeometry.hpp" line="21" column="7" declfile="QAccelPlot/src/QAccelPlot/series/internal/RectGeometry.hpp" declline="21" declcolumn="7"/>
-      </memberdef>
       <memberdef kind="function" id="RectGeometry_8hpp_1a8afc11e4c2e9ed57eaef244241915d44" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::pair&lt; qreal, qreal &gt;</type>
         <definition>std::pair&lt; qreal, qreal &gt; QAccelPlot::Internal::widenedSpan</definition>
@@ -2587,7 +2615,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/internal/RectGeometry.hpp" line="26" column="11" declfile="QAccelPlot/src/QAccelPlot/series/internal/RectGeometry.hpp" declline="26" declcolumn="11"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/RectGeometry.hpp" line="16" column="11" declfile="QAccelPlot/src/QAccelPlot/series/internal/RectGeometry.hpp" declline="16" declcolumn="11"/>
       </memberdef>
       <memberdef kind="function" id="RectGeometry_8hpp_1a7417b8e192c478fef96635a5d4bef01c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>qreal</type>
@@ -2618,7 +2646,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="QAccelPlot/src/QAccelPlot/series/internal/RectGeometry.hpp" line="29" column="7" declfile="QAccelPlot/src/QAccelPlot/series/internal/RectGeometry.hpp" declline="29" declcolumn="7"/>
+        <location file="QAccelPlot/src/QAccelPlot/series/internal/RectGeometry.hpp" line="19" column="7" declfile="QAccelPlot/src/QAccelPlot/series/internal/RectGeometry.hpp" declline="19" declcolumn="7"/>
       </memberdef>
       <memberdef kind="function" id="RectVertexCache_8hpp_1ad55b8b1ad0cb19ca0cdeadd56d1d4189" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>std::vector&lt; <ref refid="structQAccelPlot_1_1Internal_1_1CategoryColorTexture_1_1SlotColors" kindref="compound">CategoryColorTexture::SlotColors</ref> &gt;</type>

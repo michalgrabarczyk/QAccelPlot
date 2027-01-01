@@ -2264,7 +2264,7 @@
 <p><em>Y data value the filled area starts from. Unset by default: the</em> <code>viewportMin</code> <em>of each series' Y axis, so the fill follows panning and zooming.</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">qreal</span><span class="w"> </span><span class="n">QAccelPlot</span><span class="o">::</span><span class="n">GradientFill</span><span class="o">::</span><span class="n">baselineValue</span><span class="p">;</span>
 </code></pre></div></p>
-<p>Reads NaN while unset; assign <code>undefined</code> to unset it. </p>
+<p>An infinite value, or one at or below zero on a log axis, starts the fill at the plot edge. Reads NaN while unset; assign <code>undefined</code> to unset it. </p>
 <hr>
 
 <h3 id="property-colormap-12">property colormap<a class="headerlink" href="#property-colormap-12" title="Permanent link">&para;</a></h3>

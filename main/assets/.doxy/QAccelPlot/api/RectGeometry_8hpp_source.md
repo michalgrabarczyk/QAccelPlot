@@ -18,13 +18,7 @@
 
 #include <utility>
 
-namespace QAccelPlot {
-class Axis;
-}
-
 namespace QAccelPlot::Internal {
-
-qreal edgePixel(double value, const Axis& axis, qreal length);
 
 std::pair<qreal, qreal> widenedSpan(qreal a, qreal b, qreal minimumSize);
 

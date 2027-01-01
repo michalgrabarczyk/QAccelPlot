@@ -3,6 +3,7 @@
   <compounddef id="dir_78f1acf6f1aae410b1e370fefb18a5f4" kind="dir">
     <compoundname>QAccelPlot/src/QAccelPlot/internal</compoundname>
     <innerfile refid="AspectLock_8hpp">AspectLock.hpp</innerfile>
+    <innerfile refid="AxisPixel_8hpp">AxisPixel.hpp</innerfile>
     <innerfile refid="CalendarUnits_8hpp">CalendarUnits.hpp</innerfile>
     <innerfile refid="DataFitRange_8hpp">DataFitRange.hpp</innerfile>
     <innerfile refid="EffectiveLimits_8hpp">EffectiveLimits.hpp</innerfile>

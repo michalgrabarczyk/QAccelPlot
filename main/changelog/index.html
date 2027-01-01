@@ -2406,6 +2406,12 @@
   beyond it instead of the opposite edge. Hover over <code>RectangleSeries</code>,
   <code>BarSeries</code>, and <code>ErrorBarSeries</code> shapes with an infinite or out-of-domain
   edge on a reversed axis follows the drawn shape too.</li>
+<li><code>GradientFill</code> with a <code>baselineValue</code> at or below zero on a log axis fills down
+  to the plot edge of the smallest values instead of up to the top. An infinite
+  <code>baselineValue</code> fills to the plot edge too.</li>
+<li><code>PlotInspector.cursorY</code> at or below zero on a log axis places the crosshair at
+  the plot edge of the smallest values instead of the top, as does <code>cursorX</code> on
+  a reversed axis. An annotation with an infinite coordinate reaches the plot edge.</li>
 <li>Gradient stops at the same position keep their declared order in a
   <code>Colormap</code>, <code>GradientFill</code>, or <code>GradientStroke</code>, so a hard color edge in a
   long stop list no longer swaps its two colors.</li>

@@ -200,8 +200,9 @@
 |  const QList&lt; [**UnitPrefix**](structQAccelPlot_1_1Internal_1_1UnitPrefix.md) &gt; & | [**defaultUnitPrefixes**](#function-defaultunitprefixes) () <br>_Returns every power-of-1000 prefix from quecto to quetta, including the bare unit, by ascending exponent._  |
 |  qreal | [**distanceToBox**](#function-distancetobox) (qreal x, qreal y, const std::pair&lt; qreal, qreal &gt; & xs, const std::pair&lt; qreal, qreal &gt; & ys) <br>_Returns the pixel distance from (_ _x_ _,__y_ _) to the box spanning__xs_ _and__ys_ _; 0 inside._ |
 |  double | [**distanceToInterval**](#function-distancetointerval) (double position, double a, double b) noexcept<br>_Returns the signed distance from_ _position_ _to the closed interval between__a_ _and__b_ _._ |
-|  qreal | [**edgePixel**](#function-edgepixel) (double value, const [**Axis**](classQAccelPlot_1_1Axis.md) & axis, qreal length) <br>_Maps rectangle edge_ _value_ _on__axis_ _to item pixels along an item side__length_ _pixels long._ |
+|  qreal | [**edgePixel**](#function-edgepixel) (double value, const [**Axis**](classQAccelPlot_1_1Axis.md) & axis, qreal length) <br>_Maps_ _value_ _on__axis_ _to item pixels along an item side__length_ _pixels long._ |
 |  qreal | [**explicitTickStep**](#function-explicittickstep) (const [**TickSet**](structQAccelPlot_1_1TickSet.md) & tickSet) <br>_Returns the step shared by the explicit ticks of_ _tickSet_ _on a linear axis._ |
+|  qreal | [**finiteEdgePixel**](#function-finiteedgepixel) (double value, const [**Axis**](classQAccelPlot_1_1Axis.md) & axis, qreal length) <br>_Maps_ _value_ _like_`edgePixel()` _, but places an out-of-domain value at the plot edge, 0 or__length_ _._ |
 |  [**GlowUniforms**](structQAccelPlot_1_1Internal_1_1GlowUniforms.md) | [**glowUniforms**](#function-glowuniforms) (const [**GlowStyle**](structQAccelPlot_1_1Internal_1_1GlowStyle.md) & style) <br>_Returns the uniforms that draw_ _style_ _._ |
 |  [**GrabSize**](structQAccelPlot_1_1Internal_1_1GrabSize.md) | [**grabSizeFor**](#function-grabsizefor) (const QSize & pixels, qreal devicePixelRatio) <br>_Returns the grab whose image is closest to_ _pixels_ _in a window at__devicePixelRatio_ _._ |
 |  double | [**growBaseline**](#function-growbaseline) (double baseline, const [**Axis**](classQAccelPlot_1_1Axis.md) \* valueAxis) <br>_Returns the value that items drawn from_ _baseline_ _on__valueAxis_ _grow from._ |
@@ -1220,7 +1221,7 @@ double QAccelPlot::Internal::distanceToInterval (
 
 ### function edgePixel {#function-edgepixel}
 
-_Maps rectangle edge_ _value_ _on__axis_ _to item pixels along an item side__length_ _pixels long._
+_Maps_ _value_ _on__axis_ _to item pixels along an item side__length_ _pixels long._
 ```C++
 qreal QAccelPlot::Internal::edgePixel (
     double value,
@@ -1231,7 +1232,7 @@ qreal QAccelPlot::Internal::edgePixel (
 
 
 
-Infinite edges, and non-positive edges on a log axis, map to infinity on the matching side, as axis\_pixel.glsl extends them past the plot edge. 
+An out-of-domain value, infinite or non-positive on a log axis, maps to infinity on the side of the values beyond it, as axis\_pixel.glsl extends it past the plot edge. `Axis::coordToPixel()` maps a non-positive value to pixel 0 instead, which on a vertical axis is the edge of the largest values. 
 
 
         
@@ -1253,6 +1254,29 @@ qreal QAccelPlot::Internal::explicitTickStep (
 
 
 The largest power of ten of which each of them is a whole multiple, within rounding error, but no finer than a tenth of the step of a bound label. Ticks at zero alone give 1. Returns 0 without explicit ticks. 
+
+
+        
+
+<hr>
+
+
+
+
+### function finiteEdgePixel {#function-finiteedgepixel}
+
+_Maps_ _value_ _like_`edgePixel()` _, but places an out-of-domain value at the plot edge, 0 or__length_ _._
+```C++
+qreal QAccelPlot::Internal::finiteEdgePixel (
+    double value,
+    const Axis & axis,
+    qreal length
+) 
+```
+
+
+
+A value the axis can place may still lie outside the plot area. NaN stays NaN while the axis has a valid viewport range; without one, `Axis::coordToPixel()` returns 0 for it. 
 
 
         

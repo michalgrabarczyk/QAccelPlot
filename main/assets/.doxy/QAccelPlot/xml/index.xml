@@ -5178,6 +5178,8 @@
     <member refid="AspectLock_8hpp_1a951fd0b2a314588e3f4da01836f38234" kind="function"><name>aspectLockGroupOf</name></member>
     <member refid="AspectLock_8hpp_1aad0ff723b435e4ade6a6f06bf162396d" kind="function"><name>movedRequest</name></member>
     <member refid="AspectLock_8hpp_1ac9911e98f8d1ccb214c31be429a146fb" kind="function"><name>containLockedRanges</name></member>
+    <member refid="AxisPixel_8hpp_1afd040a5c9d2313b9e7f773a54bcf9c5b" kind="function"><name>edgePixel</name></member>
+    <member refid="AxisPixel_8hpp_1a17dbe58f74358898af34bd06d3c37c77" kind="function"><name>finiteEdgePixel</name></member>
     <member refid="DataFitRange_8hpp_1a766fa72ffed40d3ad2733423e45c9d23" kind="function"><name>dataFitRange</name></member>
     <member refid="EffectiveLimits_8hpp_1a818113e6061fc4813d7442ffc4cbfc59" kind="function"><name>areInvertedBounds</name></member>
     <member refid="EffectiveLimits_8hpp_1a0a8e7a891067c5f2fddfe856f7b0c037" kind="function"><name>dataLengthOf</name></member>
@@ -5220,7 +5222,6 @@
     <member refid="RecordNode_8hpp_1a716706cf9384a714eeea32835039cf06" kind="function"><name>allocateRecordVertices</name></member>
     <member refid="RecordNode_8hpp_1a1fece270e96bd9e6bb5d2809f1fceff2" kind="function"><name>uploadRecordData</name></member>
     <member refid="RecordNode_8hpp_1ab6cb51fb03ac0df1b42cee465e6a8560" kind="function"><name>updateRecordNode</name></member>
-    <member refid="RectGeometry_8hpp_1afd040a5c9d2313b9e7f773a54bcf9c5b" kind="function"><name>edgePixel</name></member>
     <member refid="RectGeometry_8hpp_1a8afc11e4c2e9ed57eaef244241915d44" kind="function"><name>widenedSpan</name></member>
     <member refid="RectGeometry_8hpp_1a7417b8e192c478fef96635a5d4bef01c" kind="function"><name>distanceToBox</name></member>
     <member refid="RectVertexCache_8hpp_1ad55b8b1ad0cb19ca0cdeadd56d1d4189" kind="function"><name>categorySlotColors</name></member>
@@ -5418,6 +5419,8 @@
   <compound refid="Interaction_8hpp" kind="file"><name>Interaction.hpp</name>
   </compound>
   <compound refid="AspectLock_8hpp" kind="file"><name>AspectLock.hpp</name>
+  </compound>
+  <compound refid="AxisPixel_8hpp" kind="file"><name>AxisPixel.hpp</name>
   </compound>
   <compound refid="CalendarUnits_8hpp" kind="file"><name>CalendarUnits.hpp</name>
   </compound>

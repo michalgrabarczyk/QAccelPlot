@@ -85,6 +85,7 @@ Here is a list of all files with brief descriptions:
                 * **file** [**SeriesInspection.hpp**](SeriesInspection_8hpp.md)     
             * **dir** [**internal**](dir_78f1acf6f1aae410b1e370fefb18a5f4.md)     
                 * **file** [**AspectLock.hpp**](AspectLock_8hpp.md)     
+                * **file** [**AxisPixel.hpp**](AxisPixel_8hpp.md)     
                 * **file** [**CalendarUnits.hpp**](CalendarUnits_8hpp.md)     
                 * **file** [**DataFitRange.hpp**](DataFitRange_8hpp.md)     
                 * **file** [**EffectiveLimits.hpp**](EffectiveLimits_8hpp.md)     
