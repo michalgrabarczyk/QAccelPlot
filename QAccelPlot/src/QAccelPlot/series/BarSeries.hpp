@@ -180,7 +180,7 @@ public:
 
     /// \brief Returns the shift of every bar along the position axis in data units.
     qreal barOffset() const;
-    /// \brief Sets the shift of every bar along the position axis to \a offset data units.
+    /// \brief Sets the shift of every bar along the position axis to \a offset data units; ignores NaN and infinity.
     void setBarOffset(qreal offset);
 
     /// \brief Returns the value the bars start from.

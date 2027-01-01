@@ -70,6 +70,8 @@ private slots:
     void barAtReturnsPositionValueAndCategory();
     void mismatchedCategoriesAreRejected();
     void rangesIncludeBarWidthOffsetAndBaseline();
+    void barOffsetIgnoresNonFiniteValues_data();
+    void barOffsetIgnoresNonFiniteValues();
     void negativeValuesExtendTheValueRange();
     void invalidBarsAreExcludedFromRanges();
     void horizontalBarsSwapTheAxes();
@@ -456,6 +458,34 @@ void BarSeriesDataTest::rangesIncludeBarWidthOffsetAndBaseline()
     QCOMPARE(yAxis.dataMin(), 2.0);
     bars.setBaselineValue(-kInf);
     QCOMPARE(yAxis.dataMin(), 3.0);
+}
+
+void BarSeriesDataTest::barOffsetIgnoresNonFiniteValues_data()
+{
+    QTest::addColumn<double>("offset");
+    QTest::newRow("NaN") << kNaN;
+    QTest::newRow("infinity") << kInf;
+    QTest::newRow("negative infinity") << -kInf;
+}
+
+void BarSeriesDataTest::barOffsetIgnoresNonFiniteValues()
+{
+    QFETCH(const double, offset);
+    auto xAxis = Axis{};
+    auto bars = BarSeries{};
+    bars.setXAxis(&xAxis);
+    bars.setData(QVariantList{3.0, 5.0, 4.0});
+    bars.setBarOffset(1.0);
+    const auto offsetChanged = QSignalSpy{&bars, &BarSeries::barOffsetChanged};
+
+    bars.setBarOffset(offset);
+
+    // Bars of the default width 0.8 at positions 0 to 2, shifted by 1.
+    QVERIFY(xAxis.hasDataRange());
+    QCOMPARE(xAxis.dataMin(), 0.6);
+    QCOMPARE(xAxis.dataMax(), 3.4);
+    QCOMPARE(bars.barOffset(), 1.0);
+    QCOMPARE(offsetChanged.count(), 0);
 }
 
 void BarSeriesDataTest::negativeValuesExtendTheValueRange()
