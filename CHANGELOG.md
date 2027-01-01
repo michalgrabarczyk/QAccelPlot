@@ -68,6 +68,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `LineCurve.antialiasingFeather` ignores NaN instead of storing it.
 - `PlotView.padding` ignores NaN and infinity instead of storing them, which
   left the plot area without a position or size.
+- `BarSeries.barOffset` ignores NaN and infinity instead of storing them, which
+  made every bar disappear.
 - A viewport bound at or below 0 on a log axis is replaced by the smallest
   positive data value instead of 1e-10, in any property order, and a reversed
   axis stays reversed.

@@ -139,7 +139,7 @@ qreal BarSeries::barOffset() const
 
 void BarSeries::setBarOffset(const qreal offset)
 {
-    if (nearlyEqual(barOffset_, offset)) {
+    if (!std::isfinite(offset) || nearlyEqual(barOffset_, offset)) {
         return;
     }
     barOffset_ = offset;
