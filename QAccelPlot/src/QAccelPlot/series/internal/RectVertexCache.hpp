@@ -38,7 +38,7 @@ public:
     /// \brief Marks the vertices stale, keeping their allocation for the next rebuild.
     void invalidate() noexcept;
 
-    /// \brief Returns whether the vertices match the last rebuild.
+    /// \brief Returns whether the vertices were rebuilt since the last \c invalidate().
     [[nodiscard]] bool valid() const noexcept;
 
     /// \brief Returns the number of cached vertices.

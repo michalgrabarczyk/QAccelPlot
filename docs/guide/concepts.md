@@ -77,8 +77,8 @@ Assigning `null` leaves the series without an axis, so it is not drawn.
 
 `AxisTicker` controls tick count, subticks, lengths, colors, fonts, rotation,
 and label formatting. Built-in formatters cover numeric, date/time,
-logarithmic, and categorical labels; `TickLabelFormatter` also accepts a
-JavaScript callback.
+logarithmic, and categorical labels, and SI unit prefixes; `TickLabelFormatter`
+also accepts a JavaScript callback.
 
 ## Series
 
@@ -93,9 +93,9 @@ accepts data from QML or C++ buffers, as doubles or as interleaved floats.
 per-point value through a `Colormap`.
 
 `HeatmapSeries` renders a uniform grid of values as cells colored through a
-`Colormap`, placed by the outer edges of the grid. `PointCloud` and
-`HeatmapSeries` derive from `ColormappedSeries`, which resolves the value range
-that a `ColorBar` shows.
+`Colormap`, placed by the outer edges of the grid. `PointCloud`,
+`HeatmapSeries`, and `BarSeries` derive from `ColormappedSeries`, which resolves
+the value range that a `ColorBar` shows.
 
 `BandSeries` fills the area between a low and a high value at each X, such as
 confidence intervals and envelopes. It stores `(x, low, high)` triples and
@@ -155,8 +155,9 @@ series, see [bands](cookbook/bands.md#invalid-data-points),
 A data point is **invalid** when its X or Y coordinate is `NaN` or `±Inf`, or when a
 coordinate is zero or negative on a logarithmic axis. Mark missing data by
 inserting a data point with a `NaN` coordinate. In the lists passed to QML
-`setData()` of a `LineCurve` or `PointCloud`, `null` does the same. `undefined`
-is no gap marker, and neither is `null` in other calls, such as `appendData()`.
+`setData()` of a `LineCurve` or `PointCloud`, `null` does the same; `undefined`
+does too, but logs a warning. In `appendData()` and `replaceData()`, `null` is 0,
+not a gap.
 
 Gap rendering is configured through the curve's [`gaps`][line-curve] grouped
 property. `gaps.nanMode` selects how the line and fill treat invalid data points:

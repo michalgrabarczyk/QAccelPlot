@@ -38,10 +38,9 @@ class RectMaterial;
 /// \brief A hardware-accelerated QML item that renders a large list of axis-aligned rectangles.
 ///
 /// Rectangles are stored as interleaved (x1, y1, x2, y2) values and uploaded to the GPU as a float
-/// data texture, making it suitable for millions of rectangles. The \c setData() overloads keep
-/// doubles and upload them relative to an origin near the data, so large coordinates such as epoch
-/// timestamps stay precise. The \c setDataF() overloads store floats and upload them without conversion.
-/// Hover detection uses an internal \c SpatialGrid; rectangles spanning more than 64 grid cells are tested linearly.
+/// data texture. The \c setData() overloads keep doubles and upload them relative to an origin near
+/// the viewport, so large coordinates such as epoch timestamps stay precise. The \c setDataF()
+/// overloads store floats and upload them without conversion.
 ///
 /// An infinite edge extends the rectangle to the plot edge, e.g. \c y1 = -Infinity and
 /// \c y2 = +Infinity for a full-height span. Infinite edges don't affect the axes' data ranges, but
@@ -143,7 +142,7 @@ public:
 
     /// \brief Loads rectangles from \a rects, a QML list of objects with \c x1, \c y1, \c x2, \c y2 properties.
     ///
-    /// A missing or null \c x1 / \c y1 is -Infinity and a missing \c x2 / \c y2 is +Infinity, so
+    /// A missing or null \c x1 / \c y1 is -Infinity and a missing or null \c x2 / \c y2 is +Infinity, so
     /// <tt>{ x1: 8, x2: 12 }</tt> is a full-height span. An optional \c category is a category
     /// \c value or \c name; names resolve against \c categories now. Any other \c category is
     /// ignored with a warning.
@@ -182,8 +181,8 @@ public:
 
     /// \brief Sets one category per rectangle, each a category \c value or \c name.
     ///
-    /// An empty list clears them; any other size must equal \c count. Other values leave their
-    /// rectangle without a category and log a warning.
+    /// An empty list clears them; any other size must equal \c count. \c null leaves its rectangle
+    /// without a category. Any other value does too and logs a warning.
     Q_INVOKABLE void setDataPointCategories(const QVariantList& categories);
 
     /// \brief Returns rectangle \a index as an object with \c x1, \c y1, \c x2, \c y2 properties.
@@ -197,7 +196,7 @@ public:
     /// \brief Returns \c true when a rectangle lies under item position \a point.
     ///
     /// Hover delivery uses this test, so stacked series underneath still receive hover events
-    /// outside this series rectangles.
+    /// outside the rectangles.
     bool contains(const QPointF& point) const override;
 
 signals:
@@ -229,7 +228,7 @@ protected:
     void onAxisScaleChanged() override;
     /// \brief Scans the rectangles for their data ranges and, in the same pass, for the ends that need room.
     DataRanges computeDataRanges() const override;
-    /// \brief Refreshes the vertices, the hover index, and the count after the rectangles changed.
+    /// \brief Refreshes the vertices and the hover index after the rectangles changed.
     void onDataPointsChanged(const DataUpdate& dataUpdate) override;
 
 private:

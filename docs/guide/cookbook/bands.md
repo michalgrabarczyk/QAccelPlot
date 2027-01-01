@@ -14,9 +14,9 @@ high value at each X: confidence and prediction intervals, tolerance masks, and
 min/max or mean ± σ envelopes. Draw the center line with a separate
 `LineCurve`.
 
-Panning and zooming a band costs nothing on the CPU, whatever its size. Dashed
-edge lines are the exception: zooming recomputes their dash positions in one
-pass over the data points.
+Panning and zooming redraws a band without processing its data points on the
+CPU. Dashed edge lines are the exception: zooming recomputes their dash
+positions in one pass over the data points.
 
 ## Draw a band around a line
 
@@ -104,7 +104,8 @@ gap there. Auto-ranging skips invalid values one by one.
 ## Hover
 
 `hovered` is `true` while the mouse pointer is inside the band or on an edge
-line. Only the topmost series under the mouse pointer is hovered, so nested
+line. It stays `false` unless the X values are in ascending order without
+`NaN`. Only the topmost series under the mouse pointer is hovered, so nested
 bands highlight one at a time. Set `hoverEnabled: false` on a series drawn over
 a band to leave hover to the band:
 

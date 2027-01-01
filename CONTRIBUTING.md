@@ -1,13 +1,10 @@
 # Contributing to QAccelPlot
 
-Thank you for your interest in QAccelPlot. Feedback from real-world use helps
-shape the library, particularly while the 0.x releases are still evolving.
-
 ## Issues
 
-Please use [GitHub Issues](https://github.com/michalgrabarczyk/QAccelPlot/issues)
-to report bugs, request features, describe compatibility problems, or discuss
-possible improvements. Helpful reports can include:
+Use [GitHub Issues](https://github.com/michalgrabarczyk/QAccelPlot/issues) to
+report bugs and compatibility problems, request features, or discuss
+improvements. Helpful reports include:
 
 - a clear description of the problem or proposed improvement;
 - steps to reproduce the problem;

@@ -10,7 +10,7 @@
 - [Getting Started](https://michalgrabarczyk.github.io/QAccelPlot/getting-started/): Build your first QAccelPlot application with CMake and QML
 - [Concepts and Architecture](https://michalgrabarczyk.github.io/QAccelPlot/concepts/): How Plot, PlotView, Axes, LineCurve, and the Qt Scene Graph fit together
 - [Performance Guide](https://michalgrabarczyk.github.io/QAccelPlot/performance/): Data-ingestion paths from QML points to moved C++ float buffers, worker handoff, and the Performance Lab
-- [Cookbook](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/): Recipes for static plots, real-time scrolling data, axis formats, multiple axes, styling, annotations, rectangle zoom, data inspection, point clouds, heatmaps, bar charts, histograms, bands, background data production, and exporting images
+- [Cookbook](https://michalgrabarczyk.github.io/QAccelPlot/cookbook/): Recipes for static plots, real-time scrolling data, axis formats, axis labels, axis limits, aspect ratio, multiple axes, styling, annotations, rectangle zoom, data inspection, point clouds, heatmaps, bar charts, histograms, bands, error bars, candlesticks, background data production, and exporting images
 - [FAQ](https://michalgrabarczyk.github.io/QAccelPlot/faq/): Frequently asked questions about licensing, performance, threading, and compatibility
 - [API Reference](https://michalgrabarczyk.github.io/QAccelPlot/api/): Generated C++ and QML type documentation — properties, methods, signals, and enums
 - [Troubleshooting](https://michalgrabarczyk.github.io/QAccelPlot/troubleshooting/): Common setup and runtime issues with solutions
@@ -18,8 +18,9 @@
 ## Code
 
 - [Library Source](https://github.com/michalgrabarczyk/QAccelPlot/tree/main/QAccelPlot/src): C++ library implementation
-- [QML Types](https://github.com/michalgrabarczyk/QAccelPlot/tree/main/QAccelPlot/qml): Plot and Legend QML wrappers
+- [QML Types](https://github.com/michalgrabarczyk/QAccelPlot/tree/main/QAccelPlot/qml): Plot, Legend, Crosshair, InspectionMarkers, and InspectionTooltip
 - [Examples](https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples): Complete runnable applications grouped by category (quickstart, plot_types, styling, axes, data, interaction, showcases)
+
 ## Licensing
 
 - [License](https://github.com/michalgrabarczyk/QAccelPlot/blob/main/LICENSE): MIT License text

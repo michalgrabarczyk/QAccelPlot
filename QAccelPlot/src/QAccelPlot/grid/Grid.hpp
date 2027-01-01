@@ -13,11 +13,11 @@
 
 namespace QAccelPlot {
 
-/// \brief Configuration object that controls the appearance of the plot grid.
+/// \brief Appearance of the plot grid, grouped as the \c PlotView \c grid property.
 ///
-/// Exposed as a CONSTANT property on \c PlotView. Major grid lines are drawn
-/// at the major ticks of the X/Y axis; sub-grid lines are drawn at the subticks, and with \c TickPlacement.Bounds
-/// also at the round values. Set \c AxisTicker::tickValues and \c AxisTicker::subtickValues to choose the positions.
+/// Major grid lines are drawn at the major ticks of \c PlotView::xAxis and \c PlotView::yAxis; sub-grid lines are drawn
+/// at their subticks, and with \c TickPlacement.Bounds also at the round values. Set \c AxisTicker::tickValues and
+/// \c AxisTicker::subtickValues to choose the positions.
 ///
 /// \sa PlotView
 class Grid : public QObject {
@@ -35,14 +35,14 @@ class Grid : public QObject {
     Q_PROPERTY(bool gridVisible READ gridVisible WRITE setGridVisible NOTIFY gridVisibleChanged)
     /// \brief Whether sub-grid lines are visible. Default: \c true.
     Q_PROPERTY(bool subGridVisible READ subGridVisible WRITE setSubGridVisible NOTIFY subGridVisibleChanged)
-    /// \brief Whether horizontal major grid lines are visible. Default: \c true.
+    /// \brief Whether horizontal major grid lines are drawn while \c gridVisible is \c true. Default: \c true.
     Q_PROPERTY(bool gridHorizontalLinesVisible READ gridHorizontalLinesVisible WRITE setGridHorizontalLinesVisible NOTIFY gridHorizontalLinesVisibleChanged)
-    /// \brief Whether vertical major grid lines are visible. Default: \c true.
+    /// \brief Whether vertical major grid lines are drawn while \c gridVisible is \c true. Default: \c true.
     Q_PROPERTY(bool gridVerticalLinesVisible READ gridVerticalLinesVisible WRITE setGridVerticalLinesVisible NOTIFY gridVerticalLinesVisibleChanged)
-    /// \brief Whether horizontal sub-grid lines are visible. Default: \c true.
+    /// \brief Whether horizontal sub-grid lines are drawn while \c subGridVisible is \c true. Default: \c true.
     Q_PROPERTY(bool subGridHorizontalLinesVisible READ subGridHorizontalLinesVisible WRITE setSubGridHorizontalLinesVisible NOTIFY
             subGridHorizontalLinesVisibleChanged)
-    /// \brief Whether vertical sub-grid lines are visible. Default: \c true.
+    /// \brief Whether vertical sub-grid lines are drawn while \c subGridVisible is \c true. Default: \c true.
     Q_PROPERTY(bool subGridVerticalLinesVisible READ subGridVerticalLinesVisible WRITE setSubGridVerticalLinesVisible NOTIFY subGridVerticalLinesVisibleChanged)
     /// \brief Read-only constant: style of the line at Y = 0. Off by default.
     Q_PROPERTY(ZeroLine* horizontalZeroLine READ horizontalZeroLine CONSTANT)

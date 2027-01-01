@@ -122,7 +122,7 @@ private:
     // Vertices past the point count, reserved for appended points, collapse onto the last point.
     void updateLineVertices(QSGGeometry* geometry, const LineCurveRenderParams& params, const std::vector<float>& arcLengths) const;
 
-    // Render-thread state touched only by paint(); workers that call buildVertexCache() never read it.
+    // Render-thread state touched only by paint(); workers that call writeVertexCache() never read it.
     mutable FillSampleCache fillSampleCache_;
 };
 

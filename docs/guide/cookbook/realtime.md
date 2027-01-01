@@ -157,7 +157,8 @@ If building the buffer is expensive, move it to a worker thread; see
 ## Show dropouts as gaps
 
 Write `NaN` for lost or invalid data points instead of repeating or dropping them.
-The curve breaks there, and the gap is excluded from auto-ranging and hover:
+The curve breaks there, and hover skips the gap. Its timestamp still extends
+the X range.
 
 ```cpp
 const auto value = packet.valid ? packet.value : std::numeric_limits<double>::quiet_NaN();

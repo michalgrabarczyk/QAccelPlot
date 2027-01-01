@@ -179,7 +179,8 @@ Each executable is named after its example, for example
 
     **[Unit Tick Labels](https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/axes/unit_tick_labels)**
 
-    SI unit prefixes that follow the zoom, in the axis label, on each tick label, or per tick label.
+    SI unit prefixes that follow the zoom: one prefix in the axis label or on the tick labels, or a
+    prefix chosen for each tick label.
     Recipe: [Units and SI prefixes](cookbook/axis-formats.md#units-and-si-prefixes).
 
 -   ![Axis Labels](assets/examples/axis_labels.webp)

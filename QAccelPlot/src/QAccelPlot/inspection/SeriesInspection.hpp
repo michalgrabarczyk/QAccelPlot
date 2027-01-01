@@ -41,9 +41,9 @@ struct InspectionSource;
 /// axis. Other series of up to 20,000 records are scanned per query. Larger ones are indexed on a
 /// worker thread first; until then queries return \c Inspection.Preparing. Requesting an index
 /// copies the series' buffer once on the calling thread, the index takes about 40 MB per million
-/// valid data points, and any data change discards it. Other series types expose native records
-/// through \c recordAt() and \c recordAtPosition() only; \c HeatmapSeries also answers
-/// \c dataPointAtPosition().
+/// valid data points, and any data change other than replacing one valid data point with another
+/// discards it. Other series types expose native records through \c recordAt() and
+/// \c recordAtPosition() only; \c HeatmapSeries also answers \c dataPointAtPosition().
 ///
 /// \sa PlotInspector, SelectionTool
 class SeriesInspection : public QObject {
@@ -51,7 +51,7 @@ class SeriesInspection : public QObject {
     QML_ANONYMOUS
     /// \brief Readiness for data point queries: \c Ready, \c Idle, \c Preparing, \c Unsupported, or \c Unavailable.
     ///
-    /// Bar, rectangle, band, and heatmap series are \c Ready while available; the queries that do not
+    /// Series with native records, such as bars, are \c Ready while available; the queries that do not
     /// apply to them return \c Unsupported. \c Unsupported only for a series that answers no query.
     Q_PROPERTY(InspectionNS::Status status READ status NOTIFY statusChanged)
 
@@ -92,7 +92,7 @@ public:
     /// \c Stale, so pages of one traversal never mix indices of different data.
     Q_INVOKABLE InspectionPage indices(qreal xMin, qreal xMax, qreal yMin, qreal yMax, int offset = 0, int limit = 4096, quint64 expectedRevision = 0);
 
-    /// \brief Returns the native record at \a index of a bar, rectangle, or band series.
+    /// \brief Returns the native record at \a index of a series other than \c LineCurve and \c PointCloud.
     Q_INVOKABLE InspectionRecord recordAt(int index) const;
     /// \brief Returns the native record drawn at the series-local \a position.
     Q_INVOKABLE InspectionRecord recordAtPosition(const QPointF& position) const;
@@ -103,7 +103,7 @@ public:
     Q_INVOKABLE InspectionDataPoint dataPointAtPosition(const QPointF& position) const;
 
 signals:
-    /// \brief Emitted when the readiness may have changed: after a data change, and when an index is ready.
+    /// \brief Emitted when the readiness may have changed: after a data change, and when an index is requested or ready.
     void statusChanged();
 
 private:

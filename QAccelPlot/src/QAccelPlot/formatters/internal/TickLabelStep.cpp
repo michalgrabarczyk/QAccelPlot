@@ -31,8 +31,6 @@ qreal threeDigitExponent(const qreal magnitude)
 }
 
 /// \brief Returns a step that shows three significant digits of \a magnitude.
-///
-/// A thousandth of \a magnitude, rounded up to a power of ten.
 qreal threeDigitStep(const qreal magnitude)
 {
     return std::pow(10.0, threeDigitExponent(magnitude));

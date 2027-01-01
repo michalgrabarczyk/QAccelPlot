@@ -31,8 +31,7 @@ class FadeTrail : public SeriesEffect {
     Q_PROPERTY(qreal minOpacity READ minOpacity WRITE setMinOpacity NOTIFY minOpacityChanged)
     /// \brief How the opacity rises along the fading items, from the oldest. Default: \c QEasingCurve::InQuad.
     ///
-    /// \c InQuad keeps most of the trail dim, like the decaying trace of an oscilloscope;
-    /// \c QEasingCurve::Linear rises evenly. Values outside [0, 1] are clamped.
+    /// \c InQuad keeps most of the trail dim; \c QEasingCurve::Linear rises evenly. Values outside [0, 1] are clamped.
     Q_PROPERTY(QEasingCurve easing READ easing WRITE setEasing NOTIFY easingChanged)
 
 public:

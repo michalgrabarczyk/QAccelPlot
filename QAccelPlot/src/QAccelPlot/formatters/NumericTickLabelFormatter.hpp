@@ -12,11 +12,9 @@ namespace QAccelPlot {
 
 /// \brief The default tick label formatter — produces numeric labels with automatic decimal precision.
 ///
-/// The number of decimal places is derived from \a tickStep so that labels are neither
-/// truncated nor cluttered with unnecessary digits. Every label on a linear axis shares one
-/// tick step, so all of them show the same number of decimal places (for example
-/// 0.0, 0.5, 1.0, 1.5). Set \c decimals to pin the number of decimal places instead. Decade ticks on a logarithmic axis use superscript powers of ten
-/// (10⁻¹, 10⁰, 10¹, 10²).
+/// The number of decimal places follows the tick step, which all labels on a linear axis share: 0.0, 0.5, 1.0, 1.5.
+/// Set \c decimals to pin it instead. Decade ticks on a logarithmic axis use superscript powers of ten (10⁻¹, 10⁰,
+/// 10¹, 10²).
 ///
 /// \sa DateTimeTickLabelFormatter, TickLabelFormatter
 class NumericTickLabelFormatter : public TickLabelFormatter {

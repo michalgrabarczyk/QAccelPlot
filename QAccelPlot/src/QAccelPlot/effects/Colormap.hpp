@@ -73,10 +73,10 @@ public:
     /// Prefer the perceptually uniform ramps over \c Rainbow, whose uneven lightness invents
     /// boundaries that are not in the data.
     enum class Preset {
-        Viridis,   ///< \brief Perceptually uniform, dark blue to yellow.
+        Viridis,   ///< \brief Perceptually uniform, dark purple to yellow.
         Plasma,    ///< \brief Perceptually uniform, dark blue to yellow through magenta.
         Inferno,   ///< \brief Perceptually uniform, black to pale yellow through red.
-        Magma,     ///< \brief Perceptually uniform, black to pale pink through purple.
+        Magma,     ///< \brief Perceptually uniform, black to pale yellow through purple and pink.
         Grayscale, ///< \brief Black to white.
         Rainbow    ///< \brief Classic blue-to-red rainbow. Not perceptually uniform.
     };

@@ -156,10 +156,10 @@ class HeatmapSeries : public ColormappedSeries {
     /// \brief Span of one cell in the scroll direction, in data units. Assign \c undefined to return to the default.
     ///
     /// Default: the span that the cells had between their edges when the first row or column was appended to a
-    /// filled grid, or 1 if the grid was empty. A grid emptied by \c clearData() keeps its span. It has no effect before that append. Set it for a long stream:
-    /// it is exact, while a span derived from the edges carries their rounding error. Setting it keeps the
-    /// start edge. A negative span makes the grid run toward smaller values. 0 and infinite values are ignored
-    /// with a warning.
+    /// filled grid, or 1 if the grid was empty. A grid emptied by \c clearData() keeps its span. \c cellSpan has no
+    /// effect before the first append. Set it for a long stream: it is exact, while a span derived from the edges
+    /// carries their rounding error. Setting it keeps the start edge. A negative span makes the grid run toward
+    /// smaller values. 0 and infinite values are ignored with a warning.
     Q_PROPERTY(qreal cellSpan READ cellSpan WRITE setCellSpan RESET resetCellSpan NOTIFY cellSpanChanged)
 
 public:

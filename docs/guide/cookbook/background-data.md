@@ -55,9 +55,6 @@ as `DataBounds` to skip the
 [range scan](../performance.md#data-ranges-are-computed-on-demand) on the UI
 thread.
 
-The performance showcase also builds the vertex cache on the worker. Adopt that
-only after profiling the simpler handoff.
-
 Complete source: [`examples/showcases/performance`](https://github.com/michalgrabarczyk/QAccelPlot/tree/main/examples/showcases/performance)
 
 [post-data-f]: ../api/classQAccelPlot_1_1LineCurve.md#function-postdataf

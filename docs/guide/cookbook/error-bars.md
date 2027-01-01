@@ -13,7 +13,7 @@ Use [`QAccelPlot.ErrorBarSeries`][error-bar-series] to draw a line from a low
 to a high bound at each data point, capped at both ends. It does not draw the
 values: draw them with a `PointCloud`, `LineCurve`, or `BarSeries`.
 
-Panning and zooming error bars costs nothing on the CPU, whatever their number.
+Panning and zooming redraws the error bars without processing them on the CPU.
 
 ## Draw error bars under points
 
@@ -157,9 +157,9 @@ values the same transitions, so both move together.
 
 `hoveredIndex` is the error bar within `hoverRadius` pixels (default 6) of the
 mouse pointer. Set `hoverColor` to draw it in that color; it is unset by
-default, which draws no highlight. Only the topmost series under the
-mouse pointer is hovered: over a marker, the series drawn on top takes hover.
-Set `hoverEnabled: false` to leave hover to the series beneath.
+default. Only the topmost series under the mouse pointer is hovered: over a
+marker, the series drawn on top takes hover. Set `hoverEnabled: false` to leave
+hover to the series beneath.
 
 Error bars and the series drawn on top usually share indices, so one tooltip
 can read both:

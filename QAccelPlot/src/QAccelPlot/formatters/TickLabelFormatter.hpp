@@ -59,8 +59,9 @@ struct TickSet {
     /// \brief Whether each value is a bound tick, at a viewport bound, in the same order as \c values.
     ///
     /// May be empty or shorter than \c values; a missing entry is not a bound tick. On a linear axis with bound ticks,
-    /// all labels share the finer of \c step and a thousandth of the visible span, rounded up to a power of ten.
-    /// On a logarithmic axis, each bound label shows at least three significant digits of its own value.
+    /// all labels share the finer of \c step and the step of the third significant digit of the visible span, such as
+    /// 0.1 for a span of 10. On a logarithmic axis, each bound label shows at least three significant digits of its own
+    /// value.
     QList<bool> bounds;
     /// \brief Whether the values other than bound ticks are explicit ticks instead of calculated ones.
     bool explicitValues{false};
@@ -84,16 +85,16 @@ struct TickSetLabels {
 ///
 /// Subclasses implement \c doFormat() to produce a display string for each tick value, and may override
 /// \c doFormatTicks() to label all visible major ticks at once and add unit text for the axis label.
-/// An optional \c tickLabel JavaScript callback can override the default formatting at the QML level.
+/// A \c tickLabel JavaScript callback overrides the formatting from QML.
 ///
-/// \sa NumericTickLabelFormatter, DateTimeTickLabelFormatter, TextTickLabelFormatter
+/// \sa NumericTickLabelFormatter, UnitTickLabelFormatter, DateTimeTickLabelFormatter, TextTickLabelFormatter
 class TickLabelFormatter : public QObject {
     Q_OBJECT
     QML_ANONYMOUS
 
     /// \brief Optional JavaScript callback \c function(value, tickStep) that overrides \c doFormat().
     ///
-    /// With bound ticks, \c tickStep is finer than the round-tick step; see \c TickSet::bounds.
+    /// With bound ticks, \c tickStep may be finer than the round-tick step; see \c TickSet::bounds.
     Q_PROPERTY(QJSValue tickLabel READ tickLabel WRITE setTickLabel NOTIFY tickLabelChanged)
     /// \brief Number of decimal places of the tick labels, counted in the displayed unit. Default: automatic,
     /// matched to the tick step.
@@ -107,7 +108,7 @@ class TickLabelFormatter : public QObject {
     Q_PROPERTY(int decimals READ decimals WRITE setDecimals RESET resetDecimals NOTIFY decimalsChanged)
 
 public:
-    /// \brief Constructs an TickLabelFormatter with the given \a parent.
+    /// \brief Constructs a TickLabelFormatter with the given \a parent.
     explicit TickLabelFormatter(QObject* parent = nullptr);
 
     /// \brief Returns the display string for \a value at the given \a tickStep.
@@ -192,8 +193,7 @@ protected:
 
     /// \brief Returns the label for a major tick at \a value with \a tickStep, the step its label resolves to.
     ///
-    /// Labels every major tick except a power of ten on a logarithmic axis: linear round ticks and bound ticks
-    /// on either scale.
+    /// Labels every major tick except a power of ten on a logarithmic axis, which \c formatLogTick() labels.
     ///
     /// Calls the \c tickLabel JS callback if set; otherwise delegates to \c doFormatTick().
     QString formatTick(qreal value, qreal tickStep) const;

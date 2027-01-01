@@ -8,8 +8,7 @@ namespace QAccelPlot {
 
 /// \brief Snapshot of an axis viewport that maps between data values and pixel positions.
 ///
-/// Obtained from \c Axis::mapping(). It is the single implementation of the axis mapping, shared
-/// by \c Axis::coordToPixel(), \c Axis::pixelToCoord(), and the inspection queries.
+/// Obtained from \c Axis::mapping().
 struct AxisMapping {
     double origin{0.0};      ///< \brief Viewport minimum in mapped space: \c log10 on logarithmic axes.
     double span{1.0};        ///< \brief Viewport span in mapped space; negative for a reversed viewport range.

@@ -35,22 +35,21 @@ namespace QAccelPlot {
 /// The \c setData() overloads retain double-precision coordinates, including large timestamp values.
 /// Methods whose names end in \c F store interleaved float XY pairs <tt>[x0, y0, x1, y1, …]</tt>.
 /// For maximum throughput prefer \c setDataF(std::vector<float>&&, int) or \c postDataF(std::vector<float>&&, int), which move
-/// an already-interleaved float buffer with zero allocation and no type conversion. \c postData(std::vector<double>&&, int)
-/// hands off a double-precision buffer from a worker thread instead.
-/// The curve is rendered on the Qt Scene Graph render thread using GPU-side data textures, making it suitable
-/// for real-time plots with millions of points.
+/// an already-interleaved float buffer without copying or converting it, unless a transition animates the change.
+/// \c postData(std::vector<double>&&, int) hands off a double-precision buffer from a worker thread instead.
 ///
 /// \par Markers
 /// Markers are configured through the \c marker grouped property, for example
 /// <tt>marker.shape: QAccelPlot.MarkerShape.Circle</tt>. No markers are drawn by default.
 ///
 /// \par Effects
-/// Visual effects (gradient stroke, gradient fill) are attached via the \c effects list property.
+/// The \c effects list property takes \c GradientStroke, \c GradientFill, \c Glow, and \c FadeTrail.
 ///
 /// \par Transitions
 /// \c enterTransition animates added points, \c updateTransition kept points, and \c exitTransition removed
-/// points, matched by index. Several curves can share one transition. Replacing or clearing a transition,
-/// cancelling it, or appending data during an animation skips to the new data.
+/// points, matched by index. Several curves can share one transition. During an animation, \c appendData(),
+/// \c replaceData(), lowering \c capacity below \c count, and replacing, clearing, or canceling a transition skip
+/// to the new data.
 ///
 /// \par Step lines
 /// \c stepMode draws the line as steps, for example <tt>stepMode: QAccelPlot.StepMode.After</tt>. The gradient fill,

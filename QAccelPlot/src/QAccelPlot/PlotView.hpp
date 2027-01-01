@@ -38,12 +38,11 @@ enum class AspectLinkStatus;
 enum class ViewportChange;
 } // namespace Internal
 
-/// \brief The main plot canvas QML item — hosts axes, curves, and a grid.
+/// \brief The main plot canvas QML item — hosts axes, series, and a grid.
 ///
-/// PlotView manages the layout of up to four axes (X, Y, X2, Y2) plus any number
-/// of additional axes, and renders \c LineCurve children via the Qt Scene Graph.
-/// Data-to-pixel and pixel-to-data conversion helpers are exposed as invokable methods
-/// so overlay items can align themselves to the plot coordinate system.
+/// PlotView lays out up to four axes (X, Y, X2, Y2) plus any number of additional axes, and registers the series
+/// declared as its children. Use \c dataToPixelX(), \c pixelToDataX(), and their Y counterparts to align overlay
+/// items with the plot coordinate system.
 ///
 /// \par Usage
 /// \code
@@ -110,34 +109,35 @@ public:
     /// \brief Destroys the plot after disconnecting attached axis signals.
     ~PlotView() override;
 
-    /// \brief Converts a horizontal data-space value to an item-local pixel X coordinate.
+    /// \brief Converts a value on \c xAxis to an item-local pixel X coordinate.
     Q_INVOKABLE qreal dataToPixelX(qreal dataValue) const;
-    /// \brief Converts a vertical data-space value to an item-local pixel Y coordinate.
+    /// \brief Converts a value on \c yAxis to an item-local pixel Y coordinate.
     Q_INVOKABLE qreal dataToPixelY(qreal dataValue) const;
-    /// \brief Converts an item-local pixel X coordinate to a horizontal data-space value.
+    /// \brief Converts an item-local pixel X coordinate to a value on \c xAxis.
     Q_INVOKABLE qreal pixelToDataX(qreal pixelX) const;
-    /// \brief Converts an item-local pixel Y coordinate to a vertical data-space value.
+    /// \brief Converts an item-local pixel Y coordinate to a value on \c yAxis.
     Q_INVOKABLE qreal pixelToDataY(qreal pixelY) const;
     /// \brief Returns \c true if the item-local point (\a x, \a y) lies inside the plot area.
     Q_INVOKABLE bool isInsidePlotArea(qreal x, qreal y) const;
     /// \brief Zooms the attached axes with \c Interaction.Zoom to an item-local pixel rectangle and returns whether
     /// it was applied.
     ///
-    /// An aspect-locked group zooms only when every axis in it has \c Interaction.Zoom. Keeps the range of the other
-    /// axes and returns false when no attached axis zooms.
-    /// Normalizes and clips the rectangle to plotRect; rejects selections smaller than rectangleZoom.minimumSize in an
-    /// orientation that zooms, or ranges that are nonfinite, collapsed, or nonpositive on logarithmic axes. Does not
-    /// require enabled. Axes with an aspect lock are widened around the center of the rectangle until the ratio holds,
-    /// so the whole rectangle stays visible unless the \c limits stop the widening (see \c Axis::aspectAxis). Each
-    /// viewport range then follows its axis' \c limits (see \c AxisLimits). Pauses \c Axis::autoScroll on the zoomed axes.
-    /// Updates each viewport range once.
+    /// Normalizes the rectangle and clips it to \c plotRect. Works while \c rectangleZoom.enabled is false. Returns
+    /// false and changes nothing when:
+    /// - no attached axis zooms;
+    /// - the rectangle is smaller than \c rectangleZoom.minimumSize in an orientation that zooms;
+    /// - a new range is nonfinite, collapsed, or nonpositive on a logarithmic axis.
+    ///
+    /// An aspect-locked group zooms only when every axis in it has \c Interaction.Zoom. Its ranges are widened around
+    /// the center of the rectangle until the ratio holds, so the whole rectangle stays visible unless the \c limits
+    /// stop the widening (see \c Axis::aspectAxis). Every viewport range is kept inside its axis' \c limits and updated
+    /// once. Pauses \c Axis::autoScroll on the zoomed axes.
     Q_INVOKABLE bool zoomToRect(const QRectF& rect);
     /// \brief Rescales all attached axes to their data, as \c Axis::rescaleToData() does, regardless of their
     /// \c interactions.
     ///
-    /// Fits every axis to its data. An axis without an aspect lock is then kept inside its \c limits. The ranges of an
-    /// aspect-locked group are widened until the ratio holds and fitted inside the \c limits of its axes in the same
-    /// step (see \c Axis::aspectAxis). Each viewport range is updated once.
+    /// Each viewport range is updated once: the ranges of an aspect-locked group are widened until the ratio holds and
+    /// fitted inside the \c limits of its axes in the same step (see \c Axis::aspectAxis).
     Q_INVOKABLE void rescaleAllAxes();
 
     /// \brief Returns the primary horizontal axis.
@@ -227,7 +227,7 @@ public:
 signals:
     /// \brief Emitted when Escape is pressed while the plot has focus, so that tools can cancel their gestures.
     void escapePressed();
-    /// \brief Emitted when the plot loses its mouse grab during a drag.
+    /// \brief Emitted when the plot loses its mouse grab, including when the last mouse button is released.
     void pointerGrabLost();
     /// \brief Emitted when the xAxis property changes.
     void xAxisChanged();
@@ -256,15 +256,21 @@ signals:
     /// \brief Emitted when the set of registered plot series changes.
     void seriesChanged();
     /// \brief Emitted when a mouse button is pressed over the plot.
+    ///
     /// Call \c event->accept() to consume the event and suppress built-in handling (drag start).
     void mousePressed(PlotMouseEvent* event);
     /// \brief Emitted when a mouse button is released over the plot.
-    /// Call \c event->accept() to consume further built-in handling. A left-button release always ends an active drag.
+    ///
+    /// Call \c event->accept() to consume the event and suppress built-in handling (applying a rectangle zoom). A
+    /// left-button release always ends an active drag.
     void mouseReleased(PlotMouseEvent* event);
     /// \brief Emitted when a mouse button is double-clicked over the plot.
-    /// Call \c event->accept() to consume the event and suppress built-in handling (rescale the attached axes that allow \c Interaction.Rescale).
+    ///
+    /// Call \c event->accept() to consume the event and suppress built-in handling (rescale the attached axes that
+    /// allow \c Interaction.Rescale, or resume their \c autoScroll).
     void mouseDoubleClicked(PlotMouseEvent* event);
     /// \brief Emitted when the mouse is moved over the plot.
+    ///
     /// Call \c event->accept() to consume the event and suppress built-in handling (panning or selection updates).
     void mouseMoved(PlotMouseEvent* event);
 

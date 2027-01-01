@@ -117,7 +117,7 @@ class PlotSeries : public QQuickItem {
     /// \brief Read-only: number of records stored, including invalid ones.
     ///
     /// A record is one data point of the layout in the class description: a point of a \c LineCurve
-    /// or \c PointCloud, a rectangle, a bar, a band sample, an error bar, or a heatmap cell. A
+    /// or \c PointCloud, a rectangle, a bar, a band sample, an error bar, a candle, or a heatmap cell. A
     /// \c HeatmapSeries counts \c columns × \c rows cells, without an incomplete last row.
     Q_PROPERTY(int count READ count NOTIFY countChanged)
     /// \brief Visual effects drawn with the series, such as \c GradientFill or \c Glow.
@@ -424,7 +424,7 @@ protected:
     ///
     /// Call before \c invalidateDataRanges() when the series keeps only a part of the new records.
     void discardDataBounds();
-    /// \brief Widens the X range to include \a x and notifies the bound axes.
+    /// \brief Widens the X range to include \a x and notifies the horizontal axis.
     ///
     /// Lets an append-style ingestion path keep computed ranges current in O(1) instead of
     /// rescanning the whole buffer. A non-finite \a x leaves the range unchanged.

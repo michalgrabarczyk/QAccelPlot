@@ -31,7 +31,7 @@ SPDX-License-Identifier: MIT
 - [`HeatmapSeries`](api/classQAccelPlot_1_1HeatmapSeries.md) — a uniform
   grid of values as cells colored through a colormap.
 - [`ColorBar`](api/classQAccelPlot_1_1ColorBar.md) — continuous key for the
-  colormap and value range of a point cloud or heatmap.
+  colormap and value range of a point cloud, heatmap, or bar series.
 - [`BandSeries`](api/classQAccelPlot_1_1BandSeries.md) — filled area between a
   low and a high value at each X, with optional edge lines.
 - [`ErrorBarSeries`](api/classQAccelPlot_1_1ErrorBarSeries.md) — capped lines

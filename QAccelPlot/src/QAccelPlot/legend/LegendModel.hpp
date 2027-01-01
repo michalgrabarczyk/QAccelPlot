@@ -21,7 +21,7 @@ namespace QAccelPlot {
 ///
 /// Roles: \c series, \c name (the entry's \c name, else the series' \c name, its \c objectName, or
 /// "Series N"), and \c entry (a \c LegendEntry). \c Plot provides one over all its series as
-/// \c legendModel:
+/// \c legendModel. To list only some of them, give the legend its own model:
 ///
 /// \code
 /// QAccelPlot.Plot {
@@ -59,7 +59,7 @@ public:
     /// \brief Returns the number of rows.
     int count() const;
 
-    /// \brief Returns the number of rows; \a parent must be invalid.
+    /// \brief Returns the number of rows, or 0 when \a parent is valid.
     int rowCount(const QModelIndex& parent = {}) const override;
     /// \brief Returns the value of \a role for the row at \a index.
     QVariant data(const QModelIndex& index, int role) const override;

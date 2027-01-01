@@ -8,7 +8,7 @@
 
 namespace QAccelPlot {
 
-/// \brief The default line style — renders a continuous solid line with no gaps.
+/// \brief The default line style: a continuous line.
 class SolidLine : public LineStyle {
     Q_OBJECT
     QML_NAMED_ELEMENT(SolidLine)

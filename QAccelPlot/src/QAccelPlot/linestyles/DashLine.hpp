@@ -10,7 +10,7 @@
 
 namespace QAccelPlot {
 
-/// \brief A line style that renders the curve as a customizable dashed line.
+/// \brief A line style that draws a dashed line.
 ///
 /// The \c pattern property accepts a list of alternating dash and gap lengths in pixels,
 /// following the same convention as SVG \c stroke-dasharray: an odd-length list repeats once
@@ -21,7 +21,9 @@ class DashLine : public LineStyle {
     Q_OBJECT
     QML_NAMED_ELEMENT(DashLine)
 
-    /// \brief Alternating dash/gap lengths in pixels, e.g. \c [10, 5] for a 10px dash with 5px gap.
+    /// \brief Alternating dash/gap lengths in pixels, e.g. \c [10, 5] for a 10px dash with 5px gap. Default: empty, a solid line.
+    ///
+    /// Only the first eight lengths are rendered. A pattern with a negative length is ignored with a warning.
     Q_PROPERTY(QList<qreal> pattern READ pattern WRITE setPattern NOTIFY patternChanged)
 
 public:

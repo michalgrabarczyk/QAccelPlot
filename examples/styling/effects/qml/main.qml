@@ -62,7 +62,7 @@ Window {
             interactions: [
                 "Drag <b>Radius</b> and <b>Intensity</b> to shape the glow",
                 "Drag <b>Trail</b> and choose its curve to set how the trace fades",
-                "Check <b>Glow</b> or <b>Fade trail</b> to turn an effect off"
+                "Uncheck <b>Glow</b> or <b>Fade trail</b> to turn an effect off"
             ]
         }
 

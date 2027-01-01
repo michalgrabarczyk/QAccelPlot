@@ -26,7 +26,7 @@ class SeriesEffect : public QObject {
     Q_OBJECT
     QML_ANONYMOUS
 
-    /// \brief Whether this effect is active. Disabled effects are ignored during rendering.
+    /// \brief Whether the series draws this effect. Default: \c true.
     Q_PROPERTY(bool enabled READ enabled WRITE setEnabled NOTIFY enabledChanged)
 
 public:

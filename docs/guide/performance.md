@@ -22,7 +22,7 @@ workload that matches your application, for example in the
 | --- | --- | --- |
 | [`setData(points)` or `setData(xs, ys)`][set-data-points] in QML | Data originates in QML | Conversion of every data point; `Qt.point(x, y)` and separate lists are faster than `[x, y]` and `{ x, y }` |
 | [`setData(xs, ys)`][set-data-vectors] in C++ | C++ data is in separate double vectors | Allocation and interleaving |
-| [`setData(std::vector<double>&&, count)`][set-data-moved] | C++ data is interleaved doubles | Moved, no copy |
+| [`setData(std::vector<double>&&, count)`][set-data-moved] | C++ data is interleaved doubles | Moved, then converted to floats for the GPU |
 | [`setDataF(const float*, count)`][set-data-f-copy] | Interleaved floats stay caller-owned | One copy into a reusable buffer |
 | [`setDataF(std::vector<float>&&, count)`][set-data-f-moved] | Interleaved floats, on the curve's thread | Moved, no copy |
 | [`postDataF()`][post-data-f] or [`postData()`][post-data] with a float or double vector | A worker thread owns the completed buffer | Queues the moved-buffer handoff |
@@ -95,7 +95,7 @@ records the first time something reads the range:
 
 | Reader | Scans |
 | --- | --- |
-| [`rescaleToData()`][rescale-to-data], `rescaleAllAxes()`, a double-click | Once per call |
+| [`rescaleToData()`][rescale-to-data], `rescaleAllAxes()`, a double-click | On the first call after a data update |
 | An axis with [`autoRescale`][auto-rescale] or an unpaused `autoScroll` | On every data update |
 | [`dataMin`][data-min] / [`dataMax`][data-max], or a binding to them | On every data update that is followed by a read |
 | A `LineCurve` gradient with an unset `valueMin` or `valueMax` | On every data update of that curve |
@@ -146,7 +146,7 @@ Hover cost per mouse move:
 | --- | --- |
 | `LineCurve` | Builds one bounding box per 512 points on the first move after a data change, then tests the segments and markers in the boxes near the cursor. Appending keeps the boxes of older points. |
 | `PointCloud`, `RectangleSeries` | Tests every record, roughly 1–2 ms per million, until those scans have cost as much as a spatial index. The index is then built, and later moves test only nearby records. Data replaced every frame never builds one. |
-| `BarSeries` | Builds a grid on the first move after a data change, then tests nearby bars. |
+| `BarSeries`, `ErrorBarSeries`, `CandlestickSeries` | Builds a grid on the first move after a data change, then tests nearby records. |
 
 A `RectangleSeries` also tests every rectangle spanning more than 64 grid
 cells, so many long rectangles make its lookup `O(N)`.
@@ -160,9 +160,10 @@ for example in streaming-only views.
 - Markers add geometry and fragment work per visible point. Fragment work grows
   with marker size; `MarkerShape.Pixel` markers shade one pixel per point and
   suit very dense scatter plots.
-- A `PointCloud` or `HeatmapSeries` whose `Colormap` leaves `min` or `max` unset scans every value
-  on each data update to resolve the range. Set both when the bounds of
-  streaming values are known. Appending to a `HeatmapSeries` scans only the new cells.
+- A `PointCloud`, `HeatmapSeries`, or `BarSeries` whose `Colormap` leaves `min`
+  or `max` unset scans every value on each data update to resolve the range. Set
+  both when the bounds of streaming values are known. Appending to a
+  `HeatmapSeries` scans only the new cells.
 - Gradient effects add material and domain work.
 - Transitions update intermediate data while animating.
 - Many series add per-node and per-material overhead at the same total point
@@ -288,7 +289,7 @@ QAccelPlotExamplePerformance --page heatmapSeries --count 10000000 --vsync=off -
 
 | Flag | Default | Meaning |
 | --- | --- | --- |
-| `--benchmark <path>` | | Report path; missing directories are created. Every other benchmark flag requires it |
+| `--benchmark <path>` | | Report path; missing directories are created. Every other flag except `--page` and `--vsync` requires it |
 | `--page <name>` | `lineCurve` | `lineCurve`, `pointCloud`, `rectangleSeries`, `barSeries`, or `heatmapSeries` |
 | `--count <n>` | page default | Records across the page's series, up to the page's maximum |
 | `--series <n>` | page default | Series the records are split across |
@@ -339,8 +340,9 @@ python scripts/perf-lab-ab.py build-main/Release/QAccelPlotExamplePerformance.ex
     build/Release/QAccelPlotExamplePerformance.exe --rounds 5 -- --page lineCurve --count 2000000
 ```
 
-Arguments after `--` go to both builds. `--rounds` defaults to 5, and
-`--output-dir` keeps the reports. Both builds need benchmark mode.
+Arguments after `--` go to both builds. `--rounds` defaults to 5.
+`--output-dir` sets where the reports go, by default a new temporary directory.
+Both builds need benchmark mode.
 
 [set-data-points]: api/classQAccelPlot_1_1LineCurve.md#function-setdata-19
 [set-data-vectors]: api/classQAccelPlot_1_1LineCurve.md#function-setdata-59

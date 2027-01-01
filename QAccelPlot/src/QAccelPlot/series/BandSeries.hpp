@@ -30,9 +30,9 @@ namespace QAccelPlot {
 /// Data points are stored as interleaved <tt>(x, low, high)</tt> triples and uploaded to the GPU as a float
 /// data texture once per data change; panning and zooming only change shader uniforms. Dashed edge lines
 /// are the exception: zooming recomputes their dash positions on the CPU. The \c setData()
-/// overloads keep doubles and upload them relative to an origin near the viewport, so large coordinates
-/// such as epoch timestamps stay precise. The \c setDataF() overloads store floats and upload them without
-/// conversion.
+/// overloads keep doubles and upload them relative to an origin near the viewport, and again when the
+/// viewport moves far from it, so large coordinates such as epoch timestamps stay precise. The
+/// \c setDataF() overloads store floats and upload them without conversion.
 ///
 /// Draw a center line with a separate \c LineCurve. \c edges draws lines along the lower and upper edges of
 /// the filled band.
@@ -48,7 +48,7 @@ namespace QAccelPlot {
 ///
 /// \par Limits
 /// At most 16,777,216 (2^24) data points are drawn. GPUs with a maximum texture size below 8192 may draw fewer.
-/// Data points beyond the limit are not drawn, and a warning is logged once.
+/// Data points beyond the limit are not drawn, and a warning is logged.
 ///
 /// \sa LineCurve, BandEdges
 class BandSeries : public PlotSeries {
@@ -93,9 +93,8 @@ public:
     /// \brief Returns the band at data coordinate \a x as an object with \c x, \c low, and \c high properties.
     ///
     /// \c low and \c high are interpolated between the neighboring data points as drawn, with \c low ≤ \c high.
-    /// At an X shared by several data points they cover all of them. Returns an empty object when \a x lies outside the data points, next to an invalid data
-    /// point, or when
-    /// the X values are not in ascending order.
+    /// At an X shared by several data points they cover all of them. Returns an empty object when \a x lies outside
+    /// the data points, next to an invalid data point, or when the X values are not in ascending order.
     Q_INVOKABLE QVariantMap valueAt(qreal x) const;
 
     /// \brief Returns \c true when item position \a point lies inside the band or on an edge line.

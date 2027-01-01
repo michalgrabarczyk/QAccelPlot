@@ -10,6 +10,20 @@ SPDX-FileCopyrightText: 2026 Michal Grabarczyk
 SPDX-License-Identifier: MIT
 #}
 
+{#
+MkDoxy writes "\image html Axis_logScale.webp" as "![Image](Axis_logScale.webp)". Point it at
+docs/guide/assets/api and use the file name as the alternative text: "Axis logScale".
+#}
+{%- macro with_api_images(text) -%}
+{%- for part in text.split('![Image](') -%}
+{%- if loop.first -%}
+{{ part }}
+{%- else -%}
+![{{ part.split('.')[0] | replace('_', ' ') }}](../assets/api/{{ part }}
+{%- endif -%}
+{%- endfor -%}
+{%- endmacro -%}
+
 {% filter indent(config.get('indent_level', 0), True) %}
 
 ### {{node.kind.value}} {{node.name_long if node.is_group else node.name_short}} {{ "{#" ~ node.anchor ~ "}" }}
@@ -25,7 +39,7 @@ SPDX-License-Identifier: MIT
 
 {% if configMemDef.get('details') -%}
 {% if node.has_details -%}
-{{node.details | use_code_language(node.code_language)}}
+{{with_api_images(node.details | use_code_language(node.code_language))}}
 {%- endif -%}
 {%- endif -%}
 

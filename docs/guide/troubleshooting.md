@@ -46,8 +46,7 @@ Check these conditions:
 1. The `LineCurve` has both an [`xAxis`][series-x-axis] and a
    [`yAxis`][series-y-axis], its own or the plot's. QAccelPlot logs a warning when
    a visible series has data but lacks one.
-2. At least two points exist when a line is enabled, or one point when only a
-   marker is enabled.
+2. At least two points exist, or one when a marker is enabled.
 3. The viewport includes the point coordinates.
 4. The Qt Quick renderer is not using the software backend: QAccelPlot logs a
    warning when it is. Check `QSG_RHI_BACKEND` and `QT_QUICK_BACKEND`.

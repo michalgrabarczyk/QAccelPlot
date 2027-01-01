@@ -12,7 +12,8 @@ SPDX-License-Identifier: MIT
 Use [`QAccelPlot.PointCloud`][point-cloud] for scatter data whose points are
 not connected. It draws each point as a GPU marker and scales to hundreds of
 thousands of points updated every frame. A `LineCurve` with `NoLine` and
-markers suits small scatter plots only.
+markers also draws a scatter plot, but has no per-point values and no
+`hoveredIndex`.
 
 ## Draw a scatter plot
 
@@ -207,8 +208,9 @@ storage, so indices are stable.
 `hoveredIndex` is the index of the valid point nearest to the mouse pointer
 within `hoverRadius` pixels (default 6) of its marker, or `-1`. Set `hoverColor`
 to draw the hovered point in that color, over `color` and the colormap; it is
-unset by default, which draws no highlight. Combine it with `pointAt()`, `valueAt()`,
-and a `QAccelPlot.DataAnchor` to show a tooltip:
+unset by default. Combine `hoveredIndex` with `pointAt()`, `valueAt()`, and a
+`QAccelPlot.DataAnchor` to show a tooltip. Here, `overlay` is a
+[clipped layer over the plot area](annotations.md#attach-qml-items-to-data):
 
 ```qml
 QAccelPlot.DataAnchor {

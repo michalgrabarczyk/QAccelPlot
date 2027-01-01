@@ -14,11 +14,11 @@ namespace MarkerShapeNS {
 Q_NAMESPACE
 QML_NAMED_ELEMENT(MarkerShape)
 
+// The shaders select a shape by its value minus one, so append new shapes at the end and never reorder or insert.
 /// \brief Marker shapes drawn by series with a \c marker grouped property, such as \c LineCurve and \c PointCloud.
 ///
-/// Every shape except \c Pixel fits within a square whose half-width is the marker size. The shaders
-/// select a shape by this value minus one, so append new shapes at the end and never reorder
-/// or insert. Series that always draw markers, such as \c PointCloud, do not accept \c None.
+/// Every shape except \c Pixel fits within a square whose half-width is the marker size. Series that
+/// always draw markers, such as \c PointCloud, do not accept \c None.
 enum class Shape {
     None,          ///< \brief No markers.
     Circle,        ///< \brief Circle.
@@ -34,7 +34,7 @@ enum class Shape {
     VLine,         ///< \brief Short vertical line, e.g. for rug and event plots.
     Star,          ///< \brief Five-pointed star.
     Asterisk,      ///< \brief Eight-armed asterisk: a thin plus and a thin diagonal cross.
-    Pixel,         ///< \brief A single pixel; ignores the marker size, fill, and anti-aliasing. Suited to very dense scatter plots.
+    Pixel,         ///< \brief A single pixel; ignores the marker size, fill, and antialiasing. Suited to very dense scatter plots.
     Hexagon,       ///< \brief Regular hexagon with a vertex up.
     Pentagon       ///< \brief Regular pentagon with a vertex up.
 };
