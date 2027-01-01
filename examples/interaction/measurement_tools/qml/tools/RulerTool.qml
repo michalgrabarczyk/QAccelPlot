@@ -7,14 +7,7 @@ import QAccelPlot as QAccelPlot
 // RulerTool: measures the straight-line distance between two draggable handles.
 // The ruler is drawn as a translucent band with tick marks spaced in data units.
 // Dragging the band translates the entire tool. Drag handles are only visible
-// when the tool is active.
-//
-// Usage — add as a child of Plot:
-//
-//   QAccelPlot.Plot {
-//       id: myPlot
-//       RulerTool { x1Data: 100; y1Data: 0; x2Data: 500; y2Data: 5 }
-//   }
+// when the tool is active. Add it as a child of Plot.
 
 Item {
     id: root
@@ -23,23 +16,19 @@ Item {
     anchors.fill: parent
     opacity: active ? 1.0 : 0.78
 
-    // Tool activation state (controls handle visibility)
     property bool active: false
 
-    // Handle positions in data coordinates
     property real x1Data: 0.0
     property real y1Data: 0.0
     property real x2Data: 1.0
     property real y2Data: 0.0
 
-    // Style
     property color bandColor: "goldenrod"
     property color handleColor: bandColor
     property real bandWidth: 24.0
     property real minTickSpacing: 6.0
     property real handleRadius: 6.0
 
-    // Read-only: computed Euclidean distance in data units
     readonly property real dataDistance: {
         const dx = x2Data - x1Data;
         const dy = y2Data - y1Data;
@@ -255,7 +244,6 @@ Item {
         }
     }
 
-    // Handle 1 — only visible when the tool is active
     Rectangle {
         id: handle1
         x: root.px1 - root.handleRadius
@@ -286,7 +274,6 @@ Item {
         }
     }
 
-    // Handle 2 — only visible when the tool is active
     Rectangle {
         id: handle2
         x: root.px2 - root.handleRadius

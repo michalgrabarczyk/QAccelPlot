@@ -8,7 +8,7 @@
 // normalised to [0,1]. Multiply by 255 and round to recover the original bytes.
 // Requires: sampler2D dataSampler declared before this include.
 uint fetchFloatBits(int floatIndex) {
-    // Floats per row, kDataTextureWidth in DataTextureLayout.hpp; read from the texture so it has one definition.
+    // Floats per row, dataTextureWidth() in DataTextureLayout.hpp; read from the texture because it depends on the GPU.
     int w = textureSize(dataSampler, 0).x;
     vec4 texel = texelFetch(dataSampler, ivec2(floatIndex % w, floatIndex / w), 0);
     uint b0 = uint(round(texel.r * 255.0));

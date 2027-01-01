@@ -106,7 +106,6 @@ void TestInspectionRowModel::get_returnsEveryRoleByName()
     QCOMPARE(values.value("summaryCount").toInt(), 3);
     QCOMPARE(values.value("maximum").toDouble(), 9.0);
     QCOMPARE(model.data(model.index(0), InspectionRowModel::DataPointIndexRole).toInt(), 7);
-    // A series without a name falls back to its object name.
     curve.setName({});
     curve.setObjectName(QStringLiteral("fallback"));
     QCOMPARE(model.get(0).value("seriesName").toString(), QStringLiteral("fallback"));
@@ -156,7 +155,7 @@ void TestInspectionRowModel::setRows_updatesInPlaceWhileSeriesAreUnchanged()
     QCOMPARE(changes.first().at(1).toModelIndex().row(), 1);
     QCOMPARE(model.get(1).value("dataPointIndex").toInt(), 6);
 
-    // A different set of series replaces the rows.
+    // The same series in another order replace the rows.
     model.setRows({rowFor(&second, 6), rowFor(&first, 5)});
     QCOMPARE(resets.count(), 2);
     QCOMPARE(counts.count(), 1);

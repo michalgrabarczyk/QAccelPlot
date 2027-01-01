@@ -23,7 +23,6 @@ std::int64_t percentile(const std::vector<std::int64_t>& sorted, const double fr
     return sorted[std::clamp(rank, std::size_t{1}, sorted.size()) - 1];
 }
 
-// Returns the median of \a values, or nothing when it is empty.
 std::optional<std::int64_t> medianOf(std::vector<std::int64_t> values)
 {
     if (values.empty()) {
@@ -41,7 +40,6 @@ template <typename Sample> void dropSamplesBefore(std::deque<Sample>& samples, c
     }
 }
 
-// Returns the values of \a samples.
 template <typename Sample> std::vector<std::int64_t> sampleValues(const std::deque<Sample>& samples)
 {
     auto values = std::vector<std::int64_t>{};

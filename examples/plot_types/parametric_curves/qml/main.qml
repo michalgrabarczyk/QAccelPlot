@@ -286,7 +286,7 @@ Window {
             rowSpacing: 8
             columnSpacing: 12
 
-            // ── Archimedean spiral: many y values for every x ─────────────────
+            // Many y values for every x.
             Panel {
                 PanelHeader {
                     title: "Archimedean spiral"
@@ -351,7 +351,7 @@ Window {
                 }
             }
 
-            // ── Lissajous figure: an oscilloscope in XY mode ──────────────────
+            // An oscilloscope in XY mode.
             Panel {
                 PanelHeader {
                     title: "Lissajous figure"
@@ -437,7 +437,7 @@ Window {
                 }
             }
 
-            // ── Spirograph: a curve that crosses itself many times ────────────
+            // A curve that crosses itself many times.
             Panel {
                 PanelHeader {
                     title: "Spirograph (hypotrochoid)"
@@ -501,7 +501,7 @@ Window {
                 }
             }
 
-            // ── Van der Pol phase portrait: trajectories spiral onto a limit cycle ──
+            // Trajectories spiral onto a limit cycle.
             Panel {
                 PanelHeader {
                     title: "Van der Pol phase portrait"

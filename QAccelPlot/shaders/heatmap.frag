@@ -93,7 +93,6 @@ bool cellIsSelected(int cellIndex) {
     return texel[cellIndex % 4] > 0.5 / 255.0;
 }
 
-// Returns a not premultiplied color premultiplied.
 vec4 premultiplied(vec4 color) {
     return vec4(color.rgb * color.a, color.a);
 }
@@ -186,7 +185,6 @@ void main()
     }
 
     bool selected = ubuf.hasSelection != 0 && cellIsSelected(cellIndex);
-    // Unmappable cells, then mapped ones; values past the range or a threshold take the under and over colors or the ramp.
     vec4 color;
     if (!mappable) {
         // Unmappable cells stay transparent while the colormap has no invalid color.

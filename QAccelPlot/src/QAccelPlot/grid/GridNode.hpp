@@ -47,11 +47,9 @@ private:
         bool subGridLinesVisible;
         const ZeroLine* zeroLine;
         QVector<QRectF>* zeroLineRects;
-        // makeRect(dataValue, halfLineWidth) -> the QRectF to add for that grid line
         std::function<QRectF(qreal dataValue, qreal halfWidth)> makeRect;
     };
 
-    // The rectangles to draw in each layer.
     struct GridLines {
         QVector<QRectF> subGrid;
         QVector<QRectF> mainGrid;

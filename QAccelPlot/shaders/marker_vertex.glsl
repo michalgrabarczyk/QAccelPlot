@@ -21,7 +21,7 @@ layout(location = 0) in vec4 vertexPadding;
 
 struct MarkerVertex {
     int base;          // data texture index of the point's X; Y follows it
-    float index;       // index of the point
+    float index;
     bool valid;        // false for invalid samples, which are not drawn
     vec2 dataPosition; // untransformed data-space position of the point
     vec2 uv;           // +-1 is markerSize; the quad extends further with antialiasing
@@ -101,7 +101,6 @@ MarkerVertex computeMarkerVertex(int floatsPerPoint) {
 
     vec2 offset = markerCornerOffset(vertexIndex % 6);
     result.uv = offset * (halfExtent / max(ubuf.markerSize, 1e-4));
-    // Expand the point centre into a billboard quad in item-local pixel space.
     result.position = ubuf.matrix * vec4(pLocal + offset * halfExtent, 0.0, 1.0);
     return result;
 }

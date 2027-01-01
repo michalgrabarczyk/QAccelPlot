@@ -75,7 +75,6 @@ bool waitForBatch(Worker& worker, RecordingGenerator::Batch& batch)
     return worker.tryConsume(batch);
 }
 
-// Counts the batches the worker copies.
 std::shared_ptr<std::atomic<int>> countCopies(Worker& worker)
 {
     auto copies = std::make_shared<std::atomic<int>>(0);

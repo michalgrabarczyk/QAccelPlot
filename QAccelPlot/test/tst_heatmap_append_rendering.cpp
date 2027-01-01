@@ -72,7 +72,6 @@ public:
         yAxis_.setViewportMax(yMax);
     }
 
-    // Shows exactly the grid.
     void fitGrid()
     {
         setView(heatmap_.xMin(), heatmap_.xMax(), heatmap_.yMin(), heatmap_.yMax());

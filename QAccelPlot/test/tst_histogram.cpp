@@ -505,7 +505,6 @@ void HistogramTest::densityDividesByTotalAndBinWidth()
     QCOMPARE(density.values(), (Values{0.5, 0.25}));
     QCOMPARE(density.edges(), counts.edges());
     QCOMPARE(density.total(), 4.0);
-    // The source histogram keeps its counts.
     QCOMPARE(counts.values(), (Values{2.0, 2.0}));
 }
 

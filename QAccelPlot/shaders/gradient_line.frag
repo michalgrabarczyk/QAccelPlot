@@ -51,7 +51,6 @@ layout(binding = 2) uniform sampler2D gradientSampler;
 #include "gradient_log.glsl"
 #include "math_utils.glsl"
 
-// Returns the palette coordinate of the fragment.
 float gradientCoordinate() {
     bool horizontal = ubuf.gradientParameters.x < 0.5;
     if ((horizontal ? ubuf.logScaleX : ubuf.logScaleY) < 0.5) {

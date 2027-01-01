@@ -168,7 +168,6 @@ void main() {
     vec4 candleColor = up ? ubuf.color : ubuf.downColor;
     v_color = index == int(ubuf.hoveredIndex) ? ubuf.hoverColor : candleColor;
     v_glowColor = up ? ubuf.glowColor : ubuf.glowDownColor;
-    // The candle and its halo fade together.
     v_glowParams = vec3(glowActive(ubuf.glowParams.xy) ? ubuf.glowParams.xy : vec2(0.0), ubuf.opacity * itemOpacity(float(index)));
     gl_Position = ubuf.matrix * vec4(u, v, 0.0, 1.0);
 }

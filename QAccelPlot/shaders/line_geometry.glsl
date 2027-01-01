@@ -32,7 +32,6 @@ struct LineVertexResult {
     float neighborShare; // share of that segment the vertex moved
 };
 
-// Returns true when fragment antialiasing applies to the ribbon.
 bool lineAntialiased() {
     return ubuf.antialiasingEnabled > 0.5 && ubuf.antialiasingFeather > 0.0;
 }
@@ -160,13 +159,11 @@ LineVertexResult invalidLineVertex(vec2 position, bool previousValid, vec2 previ
     return result;
 }
 
-// Returns the path point before point `corner` of sample `index`, as a sample and a corner.
 void previousPathPoint(int index, int corner, out int previousIndex, out int previousCorner) {
     previousIndex = corner > 0 ? index : index - 1;
     previousCorner = corner > 0 ? corner - 1 : lineStepCornerCount() - 1;
 }
 
-// Returns the path point after point `corner` of sample `index`, as a sample and a corner.
 void nextPathPoint(int index, int corner, out int nextIndex, out int nextCorner) {
     int cornerCount = lineStepCornerCount();
     nextIndex = corner < cornerCount - 1 ? index : index + 1;

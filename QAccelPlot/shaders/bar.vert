@@ -155,10 +155,8 @@ vec4 barFillColor(int index, int slot) {
     }
     float t;
     if (!barColormapPosition(index, t)) {
-        // Unmappable bars keep the rectangle color while the colormap has no invalid color.
         return extremeColorIsSet(ubuf.invalidColor) ? ubuf.invalidColor : rectFillColor(index, slot);
     }
-    // Sources past the range or a threshold take the under and over colors or the ramp.
     vec4 rampColor = textureLod(colorMapSampler, vec2(clamp(t, 0.0, 1.0), 0.5), 0.0);
     return colormapPositionColor(t, rampColor);
 }
@@ -187,7 +185,6 @@ void main() {
     v_borderColor = rectBorderColor(slot);
     bool glow = glowActive(ubuf.glowParams.xy);
     v_glowColor = ubuf.glowColor;
-    // The bar and its halo fade together.
     v_glowParams = vec3(glow ? ubuf.glowParams.xy : vec2(0.0), ubuf.opacity * itemOpacity(barId));
     v_borderWidth = ubuf.borderWidth;
     v_antialiasing = ubuf.antialiasing;

@@ -30,7 +30,6 @@
 namespace QAccelPlotExample {
 namespace {
 
-// Returns seconds as steady-clock nanoseconds.
 std::int64_t nanoseconds(const double seconds)
 {
     return std::llround(seconds * 1e9);

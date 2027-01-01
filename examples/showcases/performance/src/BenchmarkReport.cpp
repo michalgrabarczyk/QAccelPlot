@@ -17,7 +17,6 @@
 namespace QAccelPlotExample {
 namespace {
 
-// Returns \a value, or null when it is unset.
 QJsonValue jsonValue(const std::optional<double>& value)
 {
     return value ? QJsonValue{*value} : QJsonValue{QJsonValue::Null};
@@ -72,7 +71,6 @@ template <typename Value> auto lastOfSnapshots(const std::vector<FrameMetricsRec
     return last;
 }
 
-// Returns the settings the run was started with.
 QJsonObject settingsObject(const BenchmarkRun& run)
 {
     auto settings = QJsonObject{};
@@ -97,7 +95,6 @@ QJsonObject runObject(const BenchmarkRun& run)
     return report;
 }
 
-// Returns the report entry of one preset of a capacity ramp.
 QJsonObject rampStepObject(const BenchmarkRun& run, const CapacityRamp::Step& step)
 {
     auto stepRun = run;

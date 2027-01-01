@@ -544,7 +544,6 @@ void Axis::paint(QPainter* painter)
         }
     }
 
-    // Determine axis position based on side with padding inward
     auto axisX = qreal{0};
     auto axisY = qreal{0};
     if (orientation_ == Qt::Horizontal) {
@@ -557,7 +556,6 @@ void Axis::paint(QPainter* painter)
     axisPen.setWidthF(baselineWidth_);
     painter->setPen(axisPen);
 
-    // Draw baseline — only across data area
     const auto start = (orientation_ == Qt::Horizontal) ? QPointF{dataRect.x(), axisY} : QPointF{axisX, dataRect.y()};
     const auto end = (orientation_ == Qt::Horizontal) ? QPointF{dataRect.x() + dataRect.width(), axisY} : QPointF{axisX, dataRect.y() + dataRect.height()};
     painter->drawLine(start, end);

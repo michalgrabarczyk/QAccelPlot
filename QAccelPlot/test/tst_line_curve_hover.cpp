@@ -169,7 +169,6 @@ void LineCurveHoverTest::hoverRadiusChangeUpdatesHoveredIndex()
 
     // Qt drops a move to the global position of the previous row's last move.
     QTest::mouseMove(&window, QPoint{1, 1});
-    // 10 pixels right of the record.
     QTest::mouseMove(&window, QPoint{qRound(plot->dataToPixelX(5.0)) + 10, qRound(plot->dataToPixelY(5.0))});
     QCOMPARE(series->property("hoveredIndex").toInt(), -1);
 

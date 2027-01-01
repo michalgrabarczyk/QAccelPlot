@@ -48,7 +48,6 @@ void main() {
         discard;
     }
 
-    // Dash discard: skip fragment if it falls inside a gap segment.
     if (inDashGap(v_arcLength, ubuf.dashOffset, ubuf.dashPeriod, ubuf.dashPatternSize, ubuf.dashPattern)) {
         discard;
     }

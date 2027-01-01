@@ -22,7 +22,6 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 GUIDE_DIR = REPO_ROOT / "docs" / "guide"
 SITE_URL = "https://michalgrabarczyk.github.io/QAccelPlot/"
 
-# Ordered list of documentation files to include.
 DOC_FILES = [
     GUIDE_DIR / "index.md",
     GUIDE_DIR / "getting-started.md",
@@ -54,7 +53,6 @@ DOC_FILES = [
     GUIDE_DIR / "api.md",
 ]
 
-# Pattern to strip SPDX comment blocks and YAML front matter.
 SPDX_COMMENT = re.compile(r"^<!--\s*\n(?:.*?\n)*?-->\s*\n", re.MULTILINE)
 YAML_FRONT_MATTER = re.compile(r"^---\s*\n(?:.*?\n)*?---\s*\n", re.MULTILINE)
 RELATIVE_MARKDOWN_LINK = re.compile(
@@ -113,7 +111,6 @@ def main() -> None:
 
     parts: list[str] = []
 
-    # Header
     parts.append("# QAccelPlot — Complete Documentation\n")
     parts.append(
         "> This file is auto-generated from the QAccelPlot documentation "
@@ -130,7 +127,6 @@ def main() -> None:
         content = clean_content(content)
         content = rewrite_relative_links(content, doc_path)
 
-        # Add a separator between sections
         rel = doc_path.relative_to(GUIDE_DIR).as_posix()
         parts.append(f"\n---\n\n<!-- source: docs/guide/{rel} -->\n\n{content}\n")
 

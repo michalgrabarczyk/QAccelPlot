@@ -251,7 +251,6 @@ template <typename T> void SpatialGrid::computeDataBounds(const T* data, const i
 
 void SpatialGrid::computeGridDimensions(const int itemCount)
 {
-    // Grid dimensions: sqrt(N), capped at kMaxGridDimension
     constexpr auto kMaxGridDimension = int{1024}; // Upper cap on the number of rows/columns to bound memory and iteration cost.
     const auto dim = std::max(1, std::min(kMaxGridDimension, static_cast<int>(std::sqrt(static_cast<float>(itemCount)))));
     // An axis without finite edges has nothing to subdivide, so the other axis gets the whole cell budget.
@@ -266,7 +265,6 @@ void SpatialGrid::computeGridDimensions(const int itemCount)
 
 void SpatialGrid::fillSpatialGrid(const int itemCount)
 {
-    // Insert each rect into all overlapping cells
     for (auto i = 0; i < itemCount; ++i) {
         const auto& bounds = itemBounds_[static_cast<size_t>(i)];
         if (!bounds.isValid()) {

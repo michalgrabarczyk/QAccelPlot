@@ -737,14 +737,12 @@ void PointCloudDataTest::doubleDataKeepsPrecisionForLargeCoordinates()
     cloud.setData(std::move(xy), pointCount);
     QCOMPARE(cloud.count(), pointCount);
 
-    // pointAt() reports the value that was supplied, not a rounded one.
     for (auto index = 0; index < pointCount; ++index) {
         QCOMPARE(cloud.pointAt(index).x(), baseTime + index * stepSeconds);
     }
-    // Distinct inputs stay distinct.
     QVERIFY(cloud.pointAt(0).x() != cloud.pointAt(1).x());
 
-    // Confirm the float path really does lose them, so this test would fail without the change.
+    // Confirm the float path really does lose them.
     QCOMPARE(static_cast<float>(baseTime), static_cast<float>(baseTime + stepSeconds));
 }
 

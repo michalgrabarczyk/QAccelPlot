@@ -147,7 +147,6 @@ void main() {
 
     v_color = index == int(ubuf.hoveredIndex) ? ubuf.hoverColor : ubuf.color;
     v_glowColor = ubuf.glowColor;
-    // The error bar and its halo fade together.
     v_glowParams = vec3(glowActive(ubuf.glowParams.xy) ? ubuf.glowParams.xy : vec2(0.0), ubuf.opacity * itemOpacity(float(index)));
     vec2 pixel = horizontal ? vec2(v, u) : vec2(u, v);
     gl_Position = ubuf.matrix * vec4(pixel, 0.0, 1.0);

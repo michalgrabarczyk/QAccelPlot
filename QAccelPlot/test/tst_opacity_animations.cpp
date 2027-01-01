@@ -74,14 +74,12 @@ class OpacityAnimationsTest : public QObject {
     Q_OBJECT
 
 private slots:
-    // Timeline
     void timeline_withoutSegments_isOpaque();
     void timeline_followsTheEasing();
     void timeline_missingFrom_continuesFromTheValueReached();
     void timeline_beforeTheFirstSegment_showsItsStart();
     void timeline_lengthIncludesATrailingPause();
 
-    // Reading Qt Quick animations
     void numberAnimation_isRead();
     void missingTo_isOpaque();
     void sequentialAnimation_playsInTurn();
@@ -95,7 +93,6 @@ private slots:
     void unsupportedAnimations_areReported();
     void infiniteLoops_playOnce();
 
-    // DataTransition
     void transitionFromQml_readsItsAnimations();
     void transitionFromQml_warnsOnceItLoaded();
     void transitionFromQml_rejectsAnimationOnOpacity();
@@ -194,7 +191,6 @@ void OpacityAnimationsTest::loops_repeatTheAnimation()
 
 void OpacityAnimationsTest::loops_repeatASequence()
 {
-    // Blinks twice.
     const auto timeline = read(R"(SequentialAnimation {
         loops: 2
         NumberAnimation { property: "opacity"; to: 0; duration: 100 }

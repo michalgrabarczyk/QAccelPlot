@@ -14,22 +14,18 @@ Item {
     anchors.fill: parent
     opacity: active ? 1.0 : 0.78
 
-    // Tool activation state (controls handle visibility)
     property bool active: false
 
-    // Rectangle corners in data coordinates
     property real x1Data: 0.0
     property real y1Data: 0.0
     property real x2Data: 1.0
     property real y2Data: 1.0
 
-    // Style
     property color borderColor: "mediumaquamarine"
     property color fillColor: Qt.rgba(borderColor.r, borderColor.g, borderColor.b, 0.2)
     property real borderWidth: 2.0
     property real handleRadius: 6.0
 
-    // Read-only: area in data units (absolute)
     readonly property real dataArea: Math.abs((x2Data - x1Data) * (y2Data - y1Data))
 
     // Pixel corners (updated when data or plot transform changes)
@@ -38,13 +34,11 @@ Item {
     property real px2: 0
     property real py2: 0
 
-    // Normalised pixel rect (derived from pixel corners)
     readonly property real rectX: Math.min(px1, px2)
     readonly property real rectY: Math.min(py1, py2)
     readonly property real rectW: Math.abs(px2 - px1)
     readonly property real rectH: Math.abs(py2 - py1)
 
-    // Recompute on data-coordinate changes
     onX1DataChanged: updatePixels()
     onY1DataChanged: updatePixels()
     onX2DataChanged: updatePixels()
@@ -56,7 +50,6 @@ Item {
     }
     Component.onCompleted: updatePixels()
 
-    // Recompute when axis range changes (pan / zoom)
     Connections {
         target: root.parent ? root.parent.xAxis : null
         function onRangeChanged() {
@@ -69,7 +62,6 @@ Item {
             root.updatePixels();
         }
     }
-    // Recompute when plot area is resized or layout changes
     Connections {
         target: root.parent
         function onPlotRectChanged() {
@@ -87,7 +79,6 @@ Item {
         py2 = parent.dataToPixelY(y2Data);
     }
 
-    // Filled rectangle
     Rectangle {
         x: root.rectX
         y: root.rectY
@@ -97,7 +88,6 @@ Item {
         border.color: root.borderColor
         border.width: root.borderWidth
 
-        // Drag the whole rectangle
         MouseArea {
             id: bodyArea
             anchors.fill: parent
@@ -130,7 +120,6 @@ Item {
                 const dxPx = pt.x - startMouseX;
                 const dyPx = pt.y - startMouseY;
 
-                // Convert pixel delta to data delta
                 const newPx1 = root.parent.dataToPixelX(startX1) + dxPx;
                 const newPy1 = root.parent.dataToPixelY(startY1) + dyPx;
                 const newPx2 = root.parent.dataToPixelX(startX2) + dxPx;
@@ -165,7 +154,6 @@ Item {
         }
     }
 
-    // Corner resize handles
     component CornerHandle: Rectangle {
         id: ch
 
@@ -205,7 +193,6 @@ Item {
         }
     }
 
-    // Top-left (x1, y1)
     CornerHandle {
         pixelX: root.px1
         pixelY: root.py1
@@ -215,7 +202,6 @@ Item {
         }
     }
 
-    // Top-right (x2, y1)
     CornerHandle {
         pixelX: root.px2
         pixelY: root.py1
@@ -225,7 +211,6 @@ Item {
         }
     }
 
-    // Bottom-left (x1, y2)
     CornerHandle {
         pixelX: root.px1
         pixelY: root.py2
@@ -235,7 +220,6 @@ Item {
         }
     }
 
-    // Bottom-right (x2, y2)
     CornerHandle {
         pixelX: root.px2
         pixelY: root.py2

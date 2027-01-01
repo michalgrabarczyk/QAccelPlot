@@ -29,7 +29,6 @@ private slots:
     void query_withStride_readsCorrectCoordinates();
     void buildF_floatData_matchesDoubleData();
 
-    // Corner cases
     void build_invertedRect_isNormalized();
     void build_zeroAreaRect_isQueryable();
     void build_zeroWidthRectsFarFromZero_areQueryable();
@@ -38,7 +37,6 @@ private slots:
     void query_skipsTopCandidateThatDoesNotContainPoint();
     void build_nullData_returnsMinusOne();
 
-    // Unbounded and invalid edges
     void query_fullHeightSpans_hitAtAnyY();
     void query_halfOpenRect_extendsToInfinity();
     void query_fullPlaneRect_hitsEverywhere();
@@ -46,13 +44,11 @@ private slots:
     void build_nanRect_isNeverHit();
     void query_nanPoint_returnsMinusOne();
 
-    // Box queries
     void queryTopmost_returnsHighestAcceptedOverlap();
     void queryNearest_measuresEachRectangleOnce();
     void queryNearest_returnsNearestWithinMaxDistance();
     void queryNearest_matchesAScan();
 
-    // Scans without a grid
     void scanTopmost_matchesQueryTopmost();
     void scanTopmost_ignoresInvalidArguments();
 };
@@ -84,7 +80,6 @@ void TestSpatialGrid::query_outsideSingleRect_returnsMinusOne()
     auto grid = QAccelPlot::SpatialGrid{};
     grid.build(data.data(), 1);
 
-    // SpatialGrid bounds are extended by viewportMax(x1,x2)/viewportMin(x1,x2) — outside those bounds
     QCOMPARE(grid.query(2.0, 0.5), -1);
     QCOMPARE(grid.query(0.5, 2.0), -1);
 }
@@ -147,14 +142,12 @@ void TestSpatialGrid::query_withStride_readsCorrectCoordinates()
     auto grid = QAccelPlot::SpatialGrid{};
     grid.build(data.data(), 1, 6);
 
-    // Bounds come from x1,y1,x2,y2 = [0,0,1,1], not from 99.0
     QCOMPARE(grid.query(0.5, 0.5), 0);
     QCOMPARE(grid.query(50.0, 50.0), -1);
 }
 
 void TestSpatialGrid::build_invertedRect_isNormalized()
 {
-    // Rect with x1>x2, y1>y2 — build() normalises with viewportMin/viewportMax, so query still works.
     const auto data = std::array<double, 4>{1.0, 1.0, 0.0, 0.0};
     auto grid = QAccelPlot::SpatialGrid{};
     grid.build(data.data(), 1);
@@ -206,7 +199,6 @@ void TestSpatialGrid::query_skipsTopCandidateThatDoesNotContainPoint()
 
 void TestSpatialGrid::build_nullData_returnsMinusOne()
 {
-    // nullptr data must not crash; the grid stays empty and all queries return -1.
     auto grid = QAccelPlot::SpatialGrid{};
     grid.build(nullptr, 5);
 

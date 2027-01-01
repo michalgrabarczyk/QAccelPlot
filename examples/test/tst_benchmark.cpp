@@ -47,7 +47,6 @@ std::vector<Snapshot> missingTenPercent()
     return {snapshot};
 }
 
-// Returns the settings of a ramp on the LineCurve page.
 QAccelPlotExample::BenchmarkRun rampRun()
 {
     auto run = QAccelPlotExample::BenchmarkRun{};

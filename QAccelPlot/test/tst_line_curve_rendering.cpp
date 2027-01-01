@@ -234,7 +234,6 @@ void LineCurveRenderingTest::hoverColorReachesTheMaterials()
     curve.marker()->setShape(QAccelPlot::MarkerShape::Circle);
     curve.setData(QList<QPointF>{{0.0, 0.0}, {1.0, 1.0}});
     auto node = std::unique_ptr<QSGNode>{};
-    // Returns the colors of the line and the markers.
     const auto drawnColors = [&] {
         node.reset(curve.updatePaintNode(node.release(), nullptr));
         const auto* line = static_cast<QSGGeometryNode*>(node->firstChild()->firstChild()->nextSibling());

@@ -26,7 +26,6 @@ constexpr auto kVolatility = 0.0015;
 constexpr auto kUpCategory = 0;
 constexpr auto kDownCategory = 1;
 
-// The volume bar category of a candle from its open and close.
 int volumeCategory(const double open, const double close)
 {
     return close >= open ? kUpCategory : kDownCategory;
@@ -169,7 +168,6 @@ void MarketFeed::uploadVolume()
     if (!volumeSeries_) {
         return;
     }
-    // One double pair per candle.
     auto bars = std::vector<double>(candles_.size() * 2);
     auto categories = std::vector<int>(candles_.size());
     for (auto i = std::size_t{0}; i < candles_.size(); ++i) {

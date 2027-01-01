@@ -23,7 +23,7 @@ namespace {
 
 constexpr auto kChannelCount = VibrationModel::kChannelCount;
 constexpr auto kSampleRate = VibrationModel::kSampleRate;
-// Enough history to rebuild every spectrogram column after the selected channel changes.
+// Enough history to rebuild every spectrogram row after the selected channel changes.
 constexpr auto kHistorySamples = std::int64_t{AcquisitionWorker::kWindowSamples} + AcquisitionWorker::kSpectrogramFftSize + AcquisitionWorker::kAnalysisHop;
 // The buffer grows to twice the history before the newest history moves back to its start.
 constexpr auto kHistoryCapacity = 2 * kHistorySamples;

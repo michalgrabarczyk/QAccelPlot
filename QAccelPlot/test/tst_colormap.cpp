@@ -98,7 +98,6 @@ void ColormapTest::defaultsToViridisRamp()
     QCOMPARE(colormap.preset(), Colormap::Preset::Viridis);
     QVERIFY(!colormap.logScale());
     QVERIFY(stops.size() >= 2);
-    // The ramp always spans the full coordinate range.
     QCOMPARE(stops.front().position, 0.0f);
     QCOMPARE(stops.back().position, 1.0f);
     // Viridis runs dark purple to yellow.
@@ -241,7 +240,6 @@ void ColormapTest::boundsAreUnsetUntilAssigned()
     colormap.setMin(-2.0);
     QCOMPARE(colormap.min(), -2.0);
     QCOMPARE(spy.count(), 1);
-    // Setting the same value again must not re-notify.
     colormap.setMin(-2.0);
     QCOMPARE(spy.count(), 1);
 }

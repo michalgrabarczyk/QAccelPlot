@@ -13,7 +13,6 @@ RowLayout {
     id: root
 
     required property string label
-    // Current value of the setting.
     required property bool checked
 
     signal toggled(bool checked)

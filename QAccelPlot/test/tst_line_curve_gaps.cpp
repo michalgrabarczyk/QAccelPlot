@@ -21,7 +21,6 @@ class LineCurveGapsTest : public QObject {
     Q_OBJECT
 
 private slots:
-    // Gap filter helpers
     void isValidPointHonorsLogScale();
     void findValidRunsSplitsAtInvalidSamples();
     void planRunSamplingKeepsSmallCurvesIntact();
@@ -30,7 +29,6 @@ private slots:
     void shaderFiniteBitPredicateMatchesStdIsFinite_data();
     void shaderFiniteBitPredicateMatchesStdIsFinite();
 
-    // Auto-ranging
     void rangesExcludeInvalidCoordinates();
     void nanIsIgnoredInLongBuffers();
     void doubleRangesExcludeInvalidCoordinates();
@@ -42,7 +40,6 @@ private slots:
     void appendDataExcludesInvalidCoordinates();
     void appendDataAfterReplacedDataReportsAllSamples();
 
-    // gaps.nanMode and hit testing
     void nanGapModeDefaultsToBreakAndNotifies();
     void breakModeHitTestDoesNotBridgeGap();
     void connectModeHitTestBridgesGap();

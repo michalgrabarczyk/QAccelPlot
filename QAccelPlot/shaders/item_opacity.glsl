@@ -71,7 +71,6 @@ float itemTrailOpacity(float index) {
     return mix(ubuf.itemFadeTrail.y, 1.0, mix(a, b, scaled - float(lower)));
 }
 
-// Returns the opacity of item `index`.
 float itemOpacity(float index) {
     return itemTransitionOpacity(index) * itemTrailOpacity(index);
 }

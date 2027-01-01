@@ -412,7 +412,6 @@ void TestPlotInspector::summariesAndFilters()
     QCOMPARE(row.value("maximum").toDouble(), 8.0);
     QCOMPARE(row.value("maximumText").toString(), QStringLiteral("8.000"));
 
-    // Excluded and hidden series have no row.
     inspector.setExcludedSeries({curve});
     QTRY_COMPARE(model->count(), 0);
     inspector.setExcludedSeries({});
@@ -700,7 +699,6 @@ void TestPlotInspector::heatmapCells()
     inspector.setSnapToDataPoint(false);
     inspector.setSummaries(false);
 
-    // Data changes refresh the row.
     heatmap->setValues({0.5, 7, 2, 3}, 2);
     QTRY_COMPARE(rowOf(heatmap).value("dataPointValue").toDouble(), 7.0);
 

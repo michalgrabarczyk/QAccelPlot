@@ -46,7 +46,6 @@ bool hasOption(const QStringList& arguments, const QString& name)
     return optionValue(arguments, name).has_value();
 }
 
-// Returns the error for a value of name that is not a whole number of at least 1.
 QString wholeNumberError(const QString& name, const QString& text)
 {
     return QStringLiteral("%1 requires a whole number of at least 1, got '%2'.").arg(name, text);
@@ -98,7 +97,7 @@ QString readSeconds(const QStringList& arguments, const QString& name, const boo
     return {};
 }
 
-// Returns why options cannot run with vsync, or an empty string.
+// Returns why --ramp cannot run with options and vsync, or an empty string.
 QString rampError(const BenchmarkOptions& options, const bool vsync)
 {
     if (!options.ramp) {

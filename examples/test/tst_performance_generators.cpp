@@ -180,7 +180,6 @@ void PerformanceGeneratorsTest::splitDatasetsMatchTheUnsplitOnes()
 
 void PerformanceGeneratorsTest::reusedBatchesMatchFreshOnes()
 {
-    // A batch whose storage held an earlier, differently shaped dataset ends up like a new one.
     constexpr auto timeSeconds = 1.5;
     auto earlier = DatasetParameters{5'000, 3, true};
     auto later = DatasetParameters{1'003, 2, false};
@@ -369,7 +368,6 @@ void PerformanceGeneratorsTest::galaxyValuesFollowPoints()
         QVERIFY(value >= 0.0f && value <= 1.0f);
     }
 
-    // Values stay with their points while the galaxy turns.
     const auto values = batch.parts.front().values;
     generator.generate(batch, parametersFor<GalaxyParameters>(pointCount), 9.0);
     QCOMPARE(batch.parts.front().values, values);
@@ -449,7 +447,6 @@ void PerformanceGeneratorsTest::plasmaTileSizeFollowsTheField()
     auto batch = PlasmaBatch{};
     generator.generate(batch, parametersFor<PlasmaParameters>(rectangleCount), timeSeconds);
 
-    // A tile in a clearly higher part of the field is larger.
     const auto& rects = batch.parts.front().floats;
     auto values = std::vector<float>(static_cast<std::size_t>(rectangleCount));
     for (auto i = std::size_t{0}; i < values.size(); ++i) {

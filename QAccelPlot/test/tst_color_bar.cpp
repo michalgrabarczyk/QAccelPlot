@@ -113,7 +113,6 @@ protected:
     }
 };
 
-// Records the values of the latest tick set it labels.
 class TickValueRecordingFormatter final : public TickLabelFormatter {
 public:
     mutable QList<qreal> values;
@@ -1864,7 +1863,6 @@ void ColorBarTest::onlyBarWithInteractionsKeepsEventsFromPlot()
     auto scene = PlotWithBar{};
     QVERIFY2(scene.error.isEmpty(), qPrintable(scene.error));
 
-    // A bar without interactions leaves the gestures to the plot.
     scene.dragOnBar();
     QVERIFY(scene.xAxis->viewportMin() < 0.0);
     scene.wheelOnBar();

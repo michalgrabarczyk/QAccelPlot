@@ -54,7 +54,6 @@ private:
 
     enum class Coverage { None, Partial, Full };
 
-    // Returns the block of record index.
     int blockOf(int index) const;
     // Returns the record a block starts at, negative when records of the first block were dropped.
     int blockStart(int block) const;

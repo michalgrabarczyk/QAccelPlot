@@ -476,7 +476,6 @@ void LineCurveAppendTest::changesOfAWrappedCurveAreDrawn()
     append(33);
     check(50);
 
-    // A replaced data point, also together with an append.
     streamed.curve().replaceData(20, count() - 30, 1.2);
     all[all.size() - 59] = 1.2;
     check(50);
@@ -486,7 +485,6 @@ void LineCurveAppendTest::changesOfAWrappedCurveAreDrawn()
     append(4);
     check(50);
 
-    // The capacity in both directions, also together with an append.
     streamed.curve().setCapacity(30);
     check(30);
     append(17);

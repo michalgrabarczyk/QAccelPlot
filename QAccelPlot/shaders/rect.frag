@@ -33,7 +33,6 @@ vec4 rectColor(float outsideDistance) {
     // Distance to the nearest stroked edge per axis; the antialiasing margin counts as the edge.
     vec4 strokedDistance = mix(vec4(kUnstrokedDistance), v_edgeDistance, greaterThan(v_edgeMask, vec4(0.5)));
     vec2 distance = max(vec2(min(strokedDistance.x, strokedDistance.y), min(strokedDistance.z, strokedDistance.w)), 0.0);
-    // Premultiplied alpha output
     vec4 fill = vec4(v_color.rgb * v_color.a, v_color.a);
     vec4 outline = vec4(v_borderColor.rgb * v_borderColor.a, v_borderColor.a);
     if (v_antialiasing < 0.5) {

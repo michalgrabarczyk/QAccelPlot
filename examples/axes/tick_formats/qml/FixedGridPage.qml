@@ -30,7 +30,6 @@ Item {
     }
 
     Component.onCompleted: {
-        // Start with a full window of history.
         const readings = [];
         while (time < windowSeconds) {
             readings.push(nextReading());

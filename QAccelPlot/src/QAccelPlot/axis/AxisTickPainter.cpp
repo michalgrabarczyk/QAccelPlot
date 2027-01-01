@@ -348,7 +348,6 @@ void AxisTickPainter::paintTicks(QPainter* painter, const QRectF& rect, const qr
     painter->setFont(params.ticker->tickLabelFont());
     const auto ctx = PaintContext{painter, rect, axisX, axisY};
 
-    // Pass 1: subticks
     if (!ticks.subtickValues.isEmpty()) {
         const auto savedPen = painter->pen();
         const auto effectiveSubtickColor = params.ticker->subtickColor().isValid() ? params.ticker->subtickColor() : params.defaultSubtickColor;
@@ -361,7 +360,7 @@ void AxisTickPainter::paintTicks(QPainter* painter, const QRectF& rect, const qr
         painter->setPen(savedPen);
     }
 
-    // Pass 2: major ticks (drawn on top of subticks)
+    // Major ticks are drawn on top of subticks.
     for (const auto& tick : ticks.majorTicks) {
         paintTick(ctx, tick, params, mapToPosition);
     }
@@ -451,14 +450,12 @@ AxisTickValues AxisTickPainter::computeLogScaleTickValues(const qreal viewportLo
 
 AxisTickValues AxisTickPainter::computeLinearTickValues(const qreal viewportLow, const qreal viewportHigh, const AxisTicker& ticker)
 {
-    // Compute a "nice" world-aligned tick step from the requested tick count, no finer than the formatter allows.
     const auto tickCount = std::min(ticker.tickCount(), kMaximumTickCount);
     const auto step = std::max(computeNiceStep(viewportLow, viewportHigh, tickCount), ticker.tickLabelFormatter()->minimumTickStep());
     if (!std::isfinite(step) || step <= 0.0) {
         return {};
     }
 
-    // Start at the first world-aligned tick >= viewportLow.
     const auto firstTick = std::ceil(viewportLow / step) * step;
 
     // Begin one interval before firstTick so that subticks in [firstTick-step, firstTick]

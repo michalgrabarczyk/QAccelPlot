@@ -12,13 +12,12 @@ QtObject {
     property int count: 1000000
     // Largest count the count field accepts.
     property int maximumCount: 10000000
-    // Counts offered as buttons.
+    // Counts offered as buttons and stepped through by a benchmark ramp.
     property var countPresets: [1000, 10000, 100000, 300000, 500000, 1000000, 2000000, 5000000, 10000000]
     // Number of series the records are split across.
     property int seriesCount: 1
     // Series API that receives the records; a name known to ingestionFromName() in Ingestion.cpp.
     property string ingestion: "floatMove"
-    // Whether the series take part in hover hit-testing.
     property bool hoverEnabled: true
     // Whether the page's series type has hover hit-testing at all.
     property bool hoverSupported: true

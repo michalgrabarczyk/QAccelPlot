@@ -54,7 +54,6 @@ std::vector<std::int64_t> descendingMilliseconds(const int longest)
     return intervals;
 }
 
-// Returns the settings of a LineCurve benchmark run.
 BenchmarkRun lineCurveRun()
 {
     auto run = BenchmarkRun{};
