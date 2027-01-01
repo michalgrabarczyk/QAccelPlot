@@ -31,7 +31,7 @@ bool lightThemeRequested(const QStringList& arguments);
 // Frame recording options: --record <dir> --frames <n> --fps <n>.
 struct RecordingOptions {
     QString directory;       // Receives frame_00000.png, frame_00001.png, ...; older frame_*.png files there are removed.
-    int frameCount{0};       // Number of frames to record.
+    int frameCount{0};
     int framesPerSecond{25}; // Simulated time and Qt's animation clock advance exactly 1 / framesPerSecond per frame.
 };
 

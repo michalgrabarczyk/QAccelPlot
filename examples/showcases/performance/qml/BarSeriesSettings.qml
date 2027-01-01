@@ -15,6 +15,5 @@ PageSettings {
     property real borderWidth: 0
     // Minimum drawn width of a bar, in pixels.
     property real minimumWidth: 1
-    // Whether the bar under the cursor is highlighted.
     property bool hoverHighlight: false
 }

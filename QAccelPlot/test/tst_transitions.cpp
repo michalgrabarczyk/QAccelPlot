@@ -106,7 +106,6 @@ class TestTransitions : public QObject {
     Q_OBJECT
 
 private slots:
-    // Item timing
     void itemClock_data();
     void itemClock();
     void itemTiming_longerOpacity_narrowsTheSpread();
@@ -114,13 +113,11 @@ private slots:
     void frontStarts_linear_followsTheShare();
     void frontStarts_easedFront_startsWhenTheFrontArrives();
 
-    // Slot planning
     void plannedSlots_data();
     void plannedSlots();
     void keptItemsChanged_data();
     void keptItemsChanged();
 
-    // Kept items
     void morph_interpolatesKeptItems_data();
     void morph_interpolatesKeptItems();
     void morph_modernEpochData_preservesSubFloatPrecision();
@@ -129,7 +126,6 @@ private slots:
     void morph_invalidValues_jumpToTheTarget();
     void keptItems_withoutUpdate_jumpToTheTarget();
 
-    // Added items
     void addedItems_withoutEnter_appearAtOnce();
     void draw_revealsAddedItems_data();
     void draw_revealsAddedItems();
@@ -142,17 +138,14 @@ private slots:
     void grow_itemBaselineOutsideTheAxis_growsFromTheViewportEdge_data();
     void grow_itemBaselineOutsideTheAxis_growsFromTheViewportEdge();
 
-    // Removed items
     void removedItems_withoutExit_disappear();
     void draw_exit_hidesTheLastItemFirst();
     void grow_exit_shrinksToTheBaseline();
     void grow_exit_staggersFromTheLastItem();
 
-    // Redraw
     void drawAsUpdate_redrawsEveryItem();
     void growAsUpdate_growsEveryItem();
 
-    // Fade
     void fade_withoutAnimations_isOff();
     void fade_describesTheEnteringGroup();
     void fade_atFullStagger_followsTheFront();
@@ -165,7 +158,6 @@ private slots:
     void compactedFade_keepsTheStartsOfTheRemainingItems();
     void compactedFade_withEveryItem_onlyMoves();
 
-    // DataTransition state
     void transition_startSetsRunning();
     void transition_cancelEndsEveryRun();
     void transition_runsEndIndependently();
@@ -178,7 +170,6 @@ private slots:
     void transition_defaults();
     void grow_baselineResets();
 
-    // Animation clock
     void transition_progress_followsTheAnimationDriver();
 };
 

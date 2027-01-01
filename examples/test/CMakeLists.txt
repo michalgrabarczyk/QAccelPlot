@@ -2,11 +2,8 @@
 # SPDX-FileCopyrightText: 2026 Michal Grabarczyk
 # SPDX-License-Identifier: MIT
 #
-# Example component unit tests and visual tests.
-#
 include("${CMAKE_SOURCE_DIR}/cmake/QAccelPlotTestHelpers.cmake")
 
-# ── Component unit tests ──────────────────────────────────────────────────────
 add_qaccelplot_standalone_test(tst_screenshot_capture
     examples
     tst_screenshot_capture.cpp
@@ -97,7 +94,6 @@ target_include_directories(tst_frame_metrics_recorder PRIVATE
     "${CMAKE_SOURCE_DIR}/examples/showcases/performance/src"
 )
 
-# ── Visual tests (screenshot capture + validation) ────────────────────────────
 if(QACCELPLOT_BUILD_VISUAL_TESTS)
     # Scenario names are described in cmake/QAccelPlotTestHelpers.cmake.
     add_qaccelplot_example_visual_tests(QAccelPlotExampleQuickstart             quickstart)

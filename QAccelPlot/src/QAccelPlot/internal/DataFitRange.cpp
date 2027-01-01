@@ -46,7 +46,6 @@ Range withLogSpace(const double minimum, const double maximum, const FitRoom& ro
     return {dividedBy(minimum, room.below ? roomFactor : paddingFactor), multipliedBy(maximum, room.above ? roomFactor : paddingFactor)};
 }
 
-// Returns the linear dataRange with room and padding.
 Range withLinearSpace(const Range& dataRange, const FitRoom& room, const double padding)
 {
     // Halved first, so the span of a huge range does not overflow.

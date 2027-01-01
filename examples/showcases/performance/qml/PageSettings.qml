@@ -18,7 +18,6 @@ QtObject {
     property int seriesCount: 1
     // Series API that receives the records; a name known to ingestionFromName() in Ingestion.cpp.
     property string ingestion: "floatMove"
-    // Whether the series take part in hover hit-testing.
     property bool hoverEnabled: true
     // Whether the page's series type has hover hit-testing at all.
     property bool hoverSupported: true

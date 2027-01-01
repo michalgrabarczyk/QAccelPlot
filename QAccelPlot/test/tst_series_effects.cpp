@@ -54,7 +54,6 @@ private:
     QtMessageHandler previous_;
 };
 
-// Reports how many connections its effectChanged() signal has.
 class ConnectionCountingFill : public GradientFill {
 public:
     int effectChangedConnections() const

@@ -1266,7 +1266,6 @@ void HeatmapSeriesRenderingTest::borderChangesRedraw()
     selection.setSeries(scene_->heatmap());
     selection.select(0, 0);
     const auto colorNear = [&](const qreal x, const qreal dx) { return scene_->grab().pixelColor(scene_->pixelNear(x, dx, 3.5, 0.0)); };
-    // Width 0 draws no outline.
     QVERIFY(isColor(colorNear(2.0, 2.0), Qt::red));
 
     selection.border()->setWidth(4.0);
@@ -1287,7 +1286,6 @@ void HeatmapSeriesRenderingTest::unselectedFillCoversOtherCellsWhileSelected()
     selection.border()->setWidth(0.0);
     selection.setUnselectedFillColor(Qt::green);
     selection.setSeries(scene_->heatmap());
-    // No selection, no fill.
     auto image = scene_->grab();
     QVERIFY(isColor(image.pixelColor(scene_->pixel(6.5, 3.5)), Qt::blue));
     QVERIFY(isColor(image.pixelColor(scene_->pixel(3.5, 6.5)), Qt::black));

@@ -396,7 +396,6 @@ private:
     bool validateReplacedBar(int index) const;
     // Replaces the coordinates of bar \a index, keeping its category.
     void replaceBar(int index, qreal position, qreal value);
-    // Gives bar \a index the category \a category, or none.
     void setBarCategory(int index, std::optional<int> category);
     void onCategoriesChanged();
     bool validateDataArguments(std::size_t valueCount, std::size_t categoryCount, int barCount, int barValueCount = 2) const;
@@ -414,13 +413,11 @@ private:
     void setDataFFromArray(const float* data, int barCount);
     // True while transition bars are drawn instead of the data.
     bool showsTransitionFrame() const;
-    // Returns the stored bars as doubles.
     std::vector<double> storedBars() const;
     // Returns the bars drawn now: the transition bars, or the data.
     Bars drawnBars() const;
     int drawnBarCount() const;
     const std::vector<int>& drawnCategories() const;
-    // Returns the category of drawn bar \a index, or std::nullopt when it has none.
     std::optional<int> drawnCategory(int index) const;
     // Returns one category per transition bar: those of the data, then those of \a previous for the bars
     // that exit. Empty when no bar has a category.
@@ -486,7 +483,6 @@ private:
     std::uint64_t uploadedRevision_{0};
     // Vertex colors are category colors when categories are set; otherwise \c color is a uniform.
     std::unique_ptr<Internal::RectVertexCache> vertexCache_;
-    // Whether the vertex cache holds category colors.
     bool vertexCacheHasCategories_{false};
     // Built on the first hit test after a data or geometry change, so streaming without hover skips it.
     mutable std::vector<double> hitRects_;

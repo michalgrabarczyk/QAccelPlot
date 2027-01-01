@@ -54,7 +54,6 @@ protected:
     }
 };
 
-// A line curve that counts the scans of its data points.
 class ScanCountingCurve final : public LineCurve {
 public:
     mutable int scanCount{0};

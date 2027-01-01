@@ -871,7 +871,6 @@ QSGNode* PlotView::updatePaintNode(QSGNode* oldNode, UpdatePaintNodeData*)
 {
     auto* root = oldNode ? static_cast<QSGNode*>(oldNode) : new QSGNode;
 
-    // First call: build persistent child node structure
     if (root->childCount() == 0) {
         auto* axesBg = window()->createRectangleNode();
         auto* plotBg = window()->createRectangleNode();

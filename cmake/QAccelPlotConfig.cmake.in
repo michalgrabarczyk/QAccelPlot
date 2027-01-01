@@ -2,8 +2,6 @@
 # SPDX-FileCopyrightText: 2026 Michal Grabarczyk
 # SPDX-License-Identifier: MIT
 #
-# QAccelPlotConfig.cmake.in
-# This file is configured by CMake into QAccelPlotConfig.cmake.
 # Consumers use it via:
 #
 #   find_package(QAccelPlot REQUIRED)

@@ -10,12 +10,9 @@ project(QAccelPlot
     LANGUAGES CXX
 )
 
-# ---------------------------------------------------------------------------
-# Options
 # Default to ON only when QAccelPlot is the top-level project so that consumers
 # embedding it via add_subdirectory / FetchContent don't build examples or
 # generate install rules unless they explicitly opt in.
-# ---------------------------------------------------------------------------
 if(CMAKE_PROJECT_NAME STREQUAL PROJECT_NAME)
     set(_QACCELPLOT_DEFAULT ON)
 else()
@@ -42,16 +39,10 @@ if(QACCELPLOT_BUILD_VISUAL_TESTS AND NOT QACCELPLOT_BUILD_EXAMPLES)
     )
 endif()
 
-# ---------------------------------------------------------------------------
-# Language standard
-# ---------------------------------------------------------------------------
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-# ---------------------------------------------------------------------------
-# Compiler flags
-# ---------------------------------------------------------------------------
 if(MSVC)
     string(APPEND CMAKE_CXX_FLAGS_DEBUG   " /Od /Zi")
     string(APPEND CMAKE_CXX_FLAGS_RELEASE " /Zi /Zo")
@@ -75,9 +66,6 @@ if(QACCELPLOT_WARNINGS_AS_ERRORS)
     endif()
 endif()
 
-# ---------------------------------------------------------------------------
-# Dependencies
-# ---------------------------------------------------------------------------
 find_package(Qt6 6.2 REQUIRED COMPONENTS Core Gui Quick ShaderTools)
 
 # Qt 6.11 packages private modules as separately discoverable components.
@@ -115,22 +103,13 @@ else()
     qt_standard_project_setup(REQUIRES 6.2)
 endif()
 
-# ---------------------------------------------------------------------------
-# Library
-# ---------------------------------------------------------------------------
 add_subdirectory(QAccelPlot)
 
-# ---------------------------------------------------------------------------
-# Examples
-# ---------------------------------------------------------------------------
 if(QACCELPLOT_BUILD_EXAMPLES)
     add_subdirectory(examples)
     add_subdirectory(docs/api_images)
 endif()
 
-# ---------------------------------------------------------------------------
-# Tests
-# ---------------------------------------------------------------------------
 if(QACCELPLOT_BUILD_TESTS)
     enable_testing()
 
@@ -144,11 +123,8 @@ if(QACCELPLOT_BUILD_TESTS)
     endif()
 endif()
 
-# ---------------------------------------------------------------------------
-# Documentation (optional)
 # Enable with: cmake -DQACCELPLOT_BUILD_DOCS=ON ..
 # Then build:  cmake --build . --target qaccelplot_docs
-# ---------------------------------------------------------------------------
 option(QACCELPLOT_BUILD_DOCS "Generate the MkDocs guide and Doxygen API reference" OFF)
 if(QACCELPLOT_BUILD_DOCS)
     find_package(Doxygen REQUIRED)

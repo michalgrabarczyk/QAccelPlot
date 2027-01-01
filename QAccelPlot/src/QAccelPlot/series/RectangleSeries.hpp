@@ -241,7 +241,6 @@ private:
     bool hasCategories() const;
     // Tests rectangle \a index against item position \a position in pixels, widened like the shader draws it.
     bool containsInPixels(int index, const QPointF& position) const;
-    // Sets the uniforms for drawing the first \a drawnCount rectangles.
     void updateMaterial(RectMaterial& material, int drawnCount) const;
     // Returns true when the spatial grid answers the next query, building it once scanning has cost as much.
     bool spatialGridReady() const;
@@ -264,7 +263,6 @@ private:
 
     HitTestInputs hitTestInputs(const QPointF& position) const;
     int topmostRectangleAt(const QPointF& position) const;
-    // Builds the vertices of the first \a rectCount rectangles.
     void buildVertexCache(int rectCount);
 
     QColor color_;
@@ -277,7 +275,6 @@ private:
     std::uint64_t uploadedRevision_{0};
     // Vertex colors are category colors when categories are set; otherwise \c color is a uniform.
     std::unique_ptr<Internal::RectVertexCache> vertexCache_;
-    // Whether the vertex cache holds category colors.
     bool vertexCacheHasCategories_{false};
     // Built once scanning the same data has cost as much as the build, so streaming skips it.
     mutable SpatialGrid spatialGrid_;

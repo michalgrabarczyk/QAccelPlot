@@ -19,7 +19,6 @@ PlotView {
 
     property bool legendVisible: true
 
-    // Reparent legend into this item whenever it changes
     onLegendChanged: internal.setupLegend()
     Component.onCompleted: {
         internal.setupLegend();

@@ -328,7 +328,6 @@ QStringList tickLabels(const QAccelPlot::AxisTicks& ticks)
     return labels;
 }
 
-// Sets each list of ticker that has a value.
 void setExplicitValues(QAccelPlot::AxisTicker& ticker, const ExplicitValues& tickValues, const ExplicitValues& subtickValues)
 {
     if (tickValues) {
@@ -375,7 +374,6 @@ private slots:
     void computeNiceStep_zeroTickCount();
     void computeNiceStep_singleTick();
 
-    // Corner cases
     void computeNiceStep_veryLargeRange();
     void computeNiceStep_verySmallFractionalRange();
     void computeNiceStep_negativeOnlyRange();
@@ -532,14 +530,12 @@ void TestAxisTickPainter::computeNiceStep_nonRoundRange()
 
 void TestAxisTickPainter::computeNiceStep_zeroRange()
 {
-    // range <= 0 → returns 1.0 (guard)
     const auto step = QAccelPlot::AxisTickPainter::computeNiceStep(5.0, 5.0, 10);
     QCOMPARE(step, 1.0);
 }
 
 void TestAxisTickPainter::computeNiceStep_zeroTickCount()
 {
-    // tickCount == 0 → returns 1.0 (guard)
     const auto step = QAccelPlot::AxisTickPainter::computeNiceStep(0.0, 100.0, 0);
     QCOMPARE(step, 1.0);
 }
@@ -2199,7 +2195,6 @@ void TestAxisTickPainter::axis_hoverEnabledClearsHover()
     axis.hoverEnterEvent(&enter);
     QVERIFY(axis.hovered());
 
-    // Turning hover off unhovers the axis at once and stops hover events.
     axis.setHoverEnabled(false);
     QVERIFY(!axis.hovered());
     QVERIFY(!axis.acceptHoverEvents());

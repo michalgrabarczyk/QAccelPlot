@@ -424,7 +424,6 @@ BarProbes barProbes(const SceneWindow& scene, const bool horizontal, const qreal
         insetPixel(at(position + halfWidth, mid), middle), middle};
 }
 
-// Sets the \c border.edges of \a bars to \a edges.
 void setEdges(QQuickItem* bars, const BarSeries::Edges edges)
 {
     auto* border = bars->property("border").value<QObject*>();
@@ -1030,7 +1029,6 @@ void BarSeriesRenderingTest::invalidColorFillsBarsWhoseValueTheColormapCannotMap
     image = scene.grab();
     QVERIFY(isColor(image.pixelColor(scene.pixel(5.0, 3.0)), QColor{128, 128, 128}));
 
-    // Unsetting it restores the color.
     colormap->extremes()->resetInvalidColor();
     image = scene.grab();
     QVERIFY(isColor(image.pixelColor(scene.pixel(5.0, 3.0)), Qt::green));

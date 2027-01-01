@@ -48,7 +48,6 @@ constexpr auto kSmallCount = 2000;
 constexpr auto kLargeCount = kSmallCount * 4;
 constexpr auto kHeatmapColumns = 100;
 
-// The work Qt Quick and the library did over some frames.
 struct FrameWork {
     int frames{0};
     int fullRebuilds{0};
@@ -145,7 +144,6 @@ int valuesPerRecord(const Layout layout)
     return 0;
 }
 
-// A series type in the test scene, and the layout of its data records.
 struct SeriesKind {
     QString type;
     QString properties;

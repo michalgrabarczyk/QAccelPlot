@@ -80,7 +80,6 @@ qreal pixelsPerUnit(const QAccelPlot::PlotView& plot, const QAccelPlot::Axis* ax
     return length / span(axis);
 }
 
-// Pixels per data unit on locked divided by pixels per data unit on anchor.
 qreal lockRatio(const QAccelPlot::PlotView& plot, const QAccelPlot::Axis* locked, const QAccelPlot::Axis* anchor)
 {
     return pixelsPerUnit(plot, locked) / pixelsPerUnit(plot, anchor);
@@ -1199,7 +1198,6 @@ void TestAspectLock::linearAgain_appliesContain()
     QVERIFY(covers(rig.xAxis, 1.0, 100.0));
     QVERIFY(covers(rig.yAxis, 1.0, 11.0));
 
-    // The ratio holds again, and the next change into log scale warns again.
     rig.plot.setSize({400.0, 400.0});
     QCOMPARE_NEAR(lockRatio(rig.plot, rig.yAxis, rig.xAxis), 1.0);
     toggleLogScale(logAxis, keyL);

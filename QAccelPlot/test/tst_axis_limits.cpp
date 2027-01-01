@@ -95,7 +95,6 @@ void setLimits(QAccelPlot::Axis* axis, const qreal lower, const qreal upper)
     axis->limits()->setUpperBound(upper);
 }
 
-// Counts the rangeChanged() emissions of an axis.
 struct RangeCount {
     explicit RangeCount(QAccelPlot::Axis* axis)
         : spy{axis, &QAccelPlot::Axis::rangeChanged}
@@ -1335,7 +1334,6 @@ void TestAxisLimits::minSpan_change_widensTheViewportRangeAgain()
     QCOMPARE_RANGE(rig.xAxis, 3.0, 7.0);
     QCOMPARE(count.count(), 1);
 
-    // Unsetting it frees zooming in again.
     rig.xAxis->limits()->resetMinSpan();
     rig.xAxis->setViewportRange(5.0, 5.5);
     Rig::settle();

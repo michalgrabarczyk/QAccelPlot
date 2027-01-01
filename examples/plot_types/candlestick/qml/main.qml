@@ -91,7 +91,6 @@ Window {
         fitValueAxes();
     }
 
-    // Shows the newest candles and turns autoFit and volumeAutoFit back on.
     function showNewest() {
         autoFit = true;
         volumeAutoFit = true;

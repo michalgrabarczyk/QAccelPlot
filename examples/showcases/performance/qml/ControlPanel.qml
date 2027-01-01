@@ -146,7 +146,6 @@ ScrollView {
             onToggled: checked => root.settings.hoverEnabled = checked
         }
 
-        // The active page's own options.
         Loader {
             sourceComponent: root.window.activePage === "pointCloud" ? pointCloudOptions : root.window.activePage === "rectangleSeries" ? rectangleSeriesOptions : root.window.activePage === "barSeries" ? barSeriesOptions : root.window.activePage === "heatmapSeries" ? heatmapSeriesOptions : lineCurveOptions
             Layout.fillWidth: true

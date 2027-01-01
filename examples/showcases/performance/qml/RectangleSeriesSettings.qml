@@ -15,6 +15,5 @@ PageSettings {
     property real borderWidth: 0
     // Minimum drawn width and height of a rectangle, in pixels.
     property real minimumSize: 1
-    // Whether the rectangle under the cursor is highlighted.
     property bool hoverHighlight: false
 }

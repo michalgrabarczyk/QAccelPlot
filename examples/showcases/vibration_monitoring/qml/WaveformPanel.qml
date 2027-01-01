@@ -18,7 +18,6 @@ DashboardPanel {
     // Channel 0 is drawn on top, so its center has the highest Y value.
     readonly property real defaultYMin: -0.6
     readonly property real defaultYMax: channelCount - 0.4
-    // The channel under the inspector's cursor, or the selected one.
     readonly property int inspectedChannel: isNaN(inspector.cursorY) ? monitor.selectedChannel : channelAt(inspector.cursorY)
     // Zoomed in this far, the inspected channel marks its samples. Markers are drawn for every
     // sample, also outside the view, so the other channels go without.

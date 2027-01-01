@@ -359,13 +359,11 @@ void TestSelectionTool::followsData()
     curve->setData(std::vector<double>{2, 7}, 1);
     QTRY_COMPARE(tool.model()->get(0).value("summaryCount").toInt(), 1);
 
-    // Panning moves the overlay with the data.
     const auto before = tool.selectionRect();
     rig.x.setViewportMin(1);
     rig.x.setViewportMax(11);
     QVERIFY(tool.selectionRect().left() < before.left());
 
-    // Series joining or leaving the plot update the rows.
     auto* second = rig.addCurve({2, 1, 3, 1, 4, 1});
     QTRY_COMPARE(tool.model()->count(), 2);
     QCOMPARE(tool.model()->get(1).value("summaryCount").toInt(), 3);
@@ -446,7 +444,6 @@ void TestSelectionTool::rectangle()
     auto* drawn = item->childItems().constFirst();
     QCOMPARE(QRectF(item->position() + drawn->position(), drawn->size()), tool->selectionRect());
 
-    // Panning moves the drawn region with the data.
     rig.x.setViewportMin(3);
     rig.x.setViewportMax(13);
     QCOMPARE(item->position().x() + drawn->position().x(), tool->selectionRect().x());
@@ -461,7 +458,6 @@ void TestSelectionTool::rectangle()
     tool->clear();
     QVERIFY(!item->isVisible());
 
-    // The item goes away with the tool.
     tool.reset();
     QCOMPARE(overlay->childItems(), QList<QQuickItem*>{&other});
 }

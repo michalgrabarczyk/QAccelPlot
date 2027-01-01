@@ -375,7 +375,6 @@ int PointCloud::pointIndexAt(const QPointF& position) const
     // these differences, but the cursor itself must move into the index's origin-relative space.
     const auto radiusX = std::abs(viewportMaxX - viewportMinX) / width() * pickRadius;
     const auto radiusY = std::abs(viewportMaxY - viewportMinY) / height() * pickRadius;
-    // The index holds the render data, which is relative to the render origin.
     const auto originX = dataPoints().renderOrigin(DataPointStore::Dimension::X);
     const auto originY = dataPoints().renderOrigin(DataPointStore::Dimension::Y);
     const auto query = HoverQuery{cursorX - originX, cursorY - originY, radiusX, radiusY, {logX, logY}};

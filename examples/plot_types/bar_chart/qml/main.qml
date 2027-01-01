@@ -49,7 +49,6 @@ Window {
         return valueCaps ? Qt.rgba(color.r, color.g, color.b, 0.35) : color;
     }
 
-    // The category of a profit bar tells whether it meets the target.
     function profitCategory(value) {
         return value >= targetSlider.value ? "Meets target" : "Below target";
     }

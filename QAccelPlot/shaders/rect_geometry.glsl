@@ -40,7 +40,6 @@ vec4 rectFillColor(int index, int slot) {
     return index == int(ubuf.hoveredIndex) ? ubuf.hoverColor : categoryColor(slot, 0, ubuf.color);
 }
 
-// Returns the border color of a rectangle in category slot `slot`.
 vec4 rectBorderColor(int slot) {
     return categoryColor(slot, 1, ubuf.borderColor);
 }

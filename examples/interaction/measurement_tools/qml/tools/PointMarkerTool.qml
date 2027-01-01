@@ -14,14 +14,11 @@ Item {
     anchors.fill: parent
     opacity: active ? 1.0 : 0.78
 
-    // Tool activation state (controls handle visibility)
     property bool active: false
 
-    // Data coordinates
     property real dataX: 0.0
     property real dataY: 0.0
 
-    // Style
     property color markerColor: "lightcoral"
     property real markerRadius: 7.0
 
@@ -29,7 +26,6 @@ Item {
     property real px: 0
     property real py: 0
 
-    // Recompute on data-coordinate changes
     onDataXChanged: updatePositions()
     onDataYChanged: updatePositions()
     onWidthChanged: updatePositions()
@@ -41,7 +37,6 @@ Item {
     }
     Component.onCompleted: updatePositions()
 
-    // Recompute when axis range changes (pan / zoom)
     Connections {
         target: root.parent ? root.parent.xAxis : null
         function onRangeChanged() {
@@ -54,7 +49,6 @@ Item {
             root.updatePositions();
         }
     }
-    // Recompute when plot area is resized or layout changes
     Connections {
         target: root.parent
         function onPlotRectChanged() {
@@ -88,7 +82,6 @@ Item {
         color: Qt.rgba(root.markerColor.r, root.markerColor.g, root.markerColor.b, 0.20)
     }
 
-    // Marker dot
     Rectangle {
         x: root.px - root.markerRadius
         y: root.py - root.markerRadius
@@ -117,7 +110,6 @@ Item {
         }
     }
 
-    // Label
     Rectangle {
         x: root.px + root.markerRadius + 6
         y: root.py - height - 2

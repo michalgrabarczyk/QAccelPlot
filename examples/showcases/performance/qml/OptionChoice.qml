@@ -15,7 +15,6 @@ GridLayout {
     required property string label
     // One { text, value } entry per choice.
     required property var choices
-    // Current value of the setting.
     required property var value
     // Puts the drop-down below the label, for long choice texts.
     property bool stacked: false

@@ -106,7 +106,6 @@ void TestInspectionRowModel::get_returnsEveryRoleByName()
     QCOMPARE(values.value("summaryCount").toInt(), 3);
     QCOMPARE(values.value("maximum").toDouble(), 9.0);
     QCOMPARE(model.data(model.index(0), InspectionRowModel::DataPointIndexRole).toInt(), 7);
-    // A series without a name falls back to its object name.
     curve.setName({});
     curve.setObjectName(QStringLiteral("fallback"));
     QCOMPARE(model.get(0).value("seriesName").toString(), QStringLiteral("fallback"));

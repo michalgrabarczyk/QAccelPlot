@@ -6,9 +6,6 @@ import QtQuick
 import QtQuick.Shapes
 import QAccelPlot as QAccelPlot
 // AngleTool: measures the angle between two arms that share a common vertex.
-//
-// The vertex is the center handle; arm1 and arm2 are the two endpoints.
-// The measured angle (in degrees) is the angle at the vertex.
 
 Item {
     id: root
@@ -17,29 +14,24 @@ Item {
     anchors.fill: parent
     opacity: active ? 1.0 : 0.78
 
-    // Tool activation state (controls handle visibility)
     property bool active: false
 
-    // Vertex (center point) in data coordinates
     property real vertexXData: 0.0
     property real vertexYData: 0.0
 
-    // Arm 1 endpoint in data coordinates
     property real arm1XData: 1.0
     property real arm1YData: 0.0
 
-    // Arm 2 endpoint in data coordinates
     property real arm2XData: 0.0
     property real arm2YData: 1.0
 
-    // Style
     property color lineColor: "skyblue"
     property color handleColor: lineColor
     property real lineWidth: 2.0
     property real handleRadius: 6.0
     property real arcRadius: 30.0
 
-    // Read-only: angle in degrees at vertex, measured in data coordinates.
+    // Measured in data coordinates.
     readonly property real angleDegrees: {
         const ax = arm1XData - vertexXData;
         const ay = arm1YData - vertexYData;
@@ -63,7 +55,6 @@ Item {
     property real pxA2: 0
     property real pyA2: 0
 
-    // Recompute on data-coordinate changes
     onVertexXDataChanged: updateLines()
     onVertexYDataChanged: updateLines()
     onArm1XDataChanged: updateLines()
@@ -77,7 +68,6 @@ Item {
     }
     Component.onCompleted: updateLines()
 
-    // Recompute when axis range changes (pan / zoom)
     Connections {
         target: root.parent ? root.parent.xAxis : null
         function onRangeChanged() {
@@ -90,7 +80,6 @@ Item {
             root.updateLines();
         }
     }
-    // Recompute when plot area is resized or layout changes
     Connections {
         target: root.parent
         function onPlotRectChanged() {
@@ -98,7 +87,6 @@ Item {
         }
     }
 
-    // Update pixel positions from data coordinates
     function updateLines() {
         if (!parent) {
             return;
@@ -112,7 +100,6 @@ Item {
         rebuildArcPath();
     }
 
-    // Arc path data for the angle indicator
     property string arcPathData: ""
 
     function rebuildArcPath() {
@@ -164,7 +151,6 @@ Item {
         rotation: Math.atan2(dy, dx) * 180 / Math.PI
     }
 
-    // Arc indicator
     Shape {
         anchors.fill: parent
         ShapePath {
@@ -294,7 +280,6 @@ Item {
         endY: root.pyA2
     }
 
-    // Helper for creating handles
     component DragHandle: Rectangle {
         id: dragHandle
 
@@ -332,7 +317,6 @@ Item {
         }
     }
 
-    // Vertex handle
     DragHandle {
         pixelX: root.pxV
         pixelY: root.pyV
@@ -342,7 +326,6 @@ Item {
         }
     }
 
-    // Arm 1 handle
     DragHandle {
         pixelX: root.pxA1
         pixelY: root.pyA1
@@ -352,7 +335,6 @@ Item {
         }
     }
 
-    // Arm 2 handle
     DragHandle {
         pixelX: root.pxA2
         pixelY: root.pyA2

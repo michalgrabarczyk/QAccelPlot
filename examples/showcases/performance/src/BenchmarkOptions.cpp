@@ -46,7 +46,6 @@ bool hasOption(const QStringList& arguments, const QString& name)
     return optionValue(arguments, name).has_value();
 }
 
-// Returns the error for a value of name that is not a whole number of at least 1.
 QString wholeNumberError(const QString& name, const QString& text)
 {
     return QStringLiteral("%1 requires a whole number of at least 1, got '%2'.").arg(name, text);

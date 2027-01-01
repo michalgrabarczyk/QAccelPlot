@@ -630,7 +630,6 @@ void GridNodeTest::zeroLineReplacesOnlyItsOwnDirection()
 
 void GridNodeTest::linesCloseToZeroLineAreKept()
 {
-    // The densest grid the ticker allows.
     auto axis = QAccelPlot::Axis{};
     axis.setViewportRange(-1.0, 1.0);
     axis.ticker()->setTickCount(QAccelPlot::AxisTickPainter::kMaximumTickCount);

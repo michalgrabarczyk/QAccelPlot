@@ -117,7 +117,6 @@ GridNode::GridLines GridNode::collectGridLines(const Grid* grid, const Axis* xAx
         return lines;
     }
 
-    // X axis: produces vertical grid lines
     collectAxisGridLines(lines, grid,
         GridLineCollectionParams{xAxis, grid->gridVisible() && grid->gridVerticalLinesVisible(), grid->subGridVisible() && grid->subGridVerticalLinesVisible(),
             grid->verticalZeroLine(), &lines.verticalZeroLine, [&](const auto val, const auto halfW) {
@@ -125,7 +124,6 @@ GridNode::GridLines GridNode::collectGridLines(const Grid* grid, const Axis* xAx
                 return QRectF(x - halfW, plotRect_.y(), halfW * 2.0, plotRect_.height());
             }});
 
-    // Y axis: produces horizontal grid lines
     collectAxisGridLines(lines, grid,
         GridLineCollectionParams{yAxis, grid->gridVisible() && grid->gridHorizontalLinesVisible(),
             grid->subGridVisible() && grid->subGridHorizontalLinesVisible(), grid->horizontalZeroLine(), &lines.horizontalZeroLine,

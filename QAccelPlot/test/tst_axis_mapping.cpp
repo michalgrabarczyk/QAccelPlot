@@ -16,19 +16,16 @@ class TestAxisMapping : public QObject {
     Q_OBJECT
 
 private slots:
-    // Linear, Horizontal
     void linear_horizontal_minMapsToZero();
     void linear_horizontal_maxMapsToLength();
     void linear_horizontal_midpointMapsToHalfLength();
     void linear_horizontal_roundTrip();
     void linear_smallRange_mapsAcrossViewport();
 
-    // Linear, Vertical (inverted: viewportMin→length, viewportMax→0)
     void linear_vertical_minMapsToLength();
     void linear_vertical_maxMapsToZero();
     void linear_vertical_midpointMapsToHalfLength();
 
-    // Log scale
     void log_decadeMapsToHalfLength();
     void log_negativeValue_returnsZero();
     void log_zeroMin_returnsZero();
@@ -36,11 +33,9 @@ private slots:
     void log_enablingWithValidViewport_leavesViewportUnchanged();
     void log_tinyPositiveViewport_keepsRange();
 
-    // Edge cases
     void zeroRange_returnsZero();
     void zeroLength_fromPosition_returnsZero();
 
-    // Corner cases
     void linear_horizontal_valueAboveMax_extrapolates();
     void linear_horizontal_valueBelowMin_extrapolatesNegative();
     void linear_invertedMinMax_stillMaps();
@@ -49,11 +44,9 @@ private slots:
     void viewportRange_acceptsMicrosecondEpochChanges();
     void constructor_sideSetsOrientation();
 
-    // Mapping snapshot
     void mapping_matchesAxisMapping();
     void mapping_invalidViewport_isNotValid();
 
-    // Value formatting
     void formatValue_linear_followsPixelResolution();
     void formatValue_log_scalesWithValue();
     void formatValue_nonFinite_isEmpty();
@@ -61,10 +54,6 @@ private slots:
     void formatValue_unitFormatter_followsThePrefixAfterZooming();
     void formatValue_perTickPrefix_givesEachValueItsOwnPrefix();
 };
-
-// ---------------------------------------------------------------------------
-// Helpers
-// ---------------------------------------------------------------------------
 
 static std::unique_ptr<QAccelPlot::Axis> makeHorizontalAxis(qreal viewportMin, qreal viewportMax)
 {
@@ -81,10 +70,6 @@ static std::unique_ptr<QAccelPlot::Axis> makeVerticalAxis(qreal viewportMin, qre
     axis->setViewportMax(viewportMax);
     return axis;
 }
-
-// ---------------------------------------------------------------------------
-// Linear horizontal
-// ---------------------------------------------------------------------------
 
 void TestAxisMapping::linear_horizontal_minMapsToZero()
 {
@@ -122,10 +107,6 @@ void TestAxisMapping::linear_smallRange_mapsAcrossViewport()
     QVERIFY(qAbs(axis->coordToPixel(1.5e-20, 400.0) - 200.0) < 1e-10);
 }
 
-// ---------------------------------------------------------------------------
-// Linear vertical (inverted)
-// ---------------------------------------------------------------------------
-
 void TestAxisMapping::linear_vertical_minMapsToLength()
 {
     const auto axis = makeVerticalAxis(0.0, 100.0);
@@ -143,10 +124,6 @@ void TestAxisMapping::linear_vertical_midpointMapsToHalfLength()
     const auto axis = makeVerticalAxis(0.0, 100.0);
     QCOMPARE(axis->coordToPixel(50.0, 300.0), 150.0);
 }
-
-// ---------------------------------------------------------------------------
-// Log scale
-// ---------------------------------------------------------------------------
 
 void TestAxisMapping::log_decadeMapsToHalfLength()
 {
@@ -203,10 +180,6 @@ void TestAxisMapping::log_tinyPositiveViewport_keepsRange()
     QCOMPARE(axis->coordToPixel(1e-19, 400.0), 200.0);
 }
 
-// ---------------------------------------------------------------------------
-// Edge cases
-// ---------------------------------------------------------------------------
-
 void TestAxisMapping::zeroRange_returnsZero()
 {
     const auto axis = makeHorizontalAxis(5.0, 5.0);
@@ -247,7 +220,6 @@ void TestAxisMapping::log_mapFromPosition_roundTrip()
 {
     const auto axis = makeHorizontalAxis(1.0, 10000.0);
     axis->setLogScale(true);
-    // Each decade: coordToPixel → pixelToCoord must recover the original value.
     for (const auto v : {1.0, 10.0, 100.0, 1000.0, 10000.0}) {
         const auto pos = axis->coordToPixel(v, 1000.0);
         const auto recovered = axis->pixelToCoord(pos, 1000.0);
@@ -297,10 +269,6 @@ void TestAxisMapping::constructor_sideSetsOrientation()
     QCOMPARE(bottom.orientation(), Qt::Horizontal);
 }
 
-// ---------------------------------------------------------------------------
-// Mapping snapshot
-// ---------------------------------------------------------------------------
-
 void TestAxisMapping::mapping_matchesAxisMapping()
 {
     for (const auto logScale : {false, true}) {
@@ -325,10 +293,6 @@ void TestAxisMapping::mapping_invalidViewport_isNotValid()
     axis->setViewportMin(-1.0);
     QVERIFY(!axis->mapping().valid);
 }
-
-// ---------------------------------------------------------------------------
-// Value formatting
-// ---------------------------------------------------------------------------
 
 void TestAxisMapping::formatValue_linear_followsPixelResolution()
 {

@@ -306,7 +306,6 @@ private:
         qreal bottom;
     };
 
-    // The pixel rectangles of one drawn candle.
     struct CandleBoxes {
         std::array<PixelBox, 3> boxes;
         int count{0};
@@ -335,7 +334,6 @@ private:
     std::optional<qreal> pixelDistance(int index, const QPointF& position) const;
     void applyInterleavedData(std::vector<double>&& data);
     void applyDoubleData(std::vector<double>&& data, int dataPointCount);
-    // How the candles animate.
     TransitionRunner::Layout transitionLayout() const;
     // Draws the next frame of the running transition, or the data when it ends.
     void advanceTransition();
