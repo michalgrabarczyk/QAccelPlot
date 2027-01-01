@@ -12,7 +12,7 @@
 //   Triangle 1: (0,0), (1,0), (0,1)
 //   Triangle 2: (1,0), (1,1), (0,1)
 vec2 cornerUV(int c) {
-    // Using step functions to avoid array indexing
+    // Branches avoid array indexing.
     if (c == 0) return vec2(0.0, 0.0);
     if (c == 1) return vec2(1.0, 0.0);
     if (c == 2) return vec2(0.0, 1.0);

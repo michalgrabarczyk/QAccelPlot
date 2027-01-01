@@ -368,8 +368,8 @@ QSGNode* LineCurveLineRenderer::paint(QSGNode* oldNode, const LineCurveRenderPar
     updateFillGeometry(fillNode, params);
 
     // Detect whether the vertex count changed BEFORE reallocating, so we know
-    // whether the vertex buffer content (sequential indices + ±1 sides) needs
-    // to be re-uploaded. The vertex data is deterministic from the vertex count and the step mode.
+    // whether the vertex buffer content (data point indices, step corners, and ribbon
+    // sides) needs to be re-uploaded. The vertex data is deterministic from the vertex count and the step mode.
     const auto geometryCountChanged = node->geometry()->vertexCount() != vertexCount;
 
     // Only reallocate when the vertex count actually changes — avoids GPU buffer

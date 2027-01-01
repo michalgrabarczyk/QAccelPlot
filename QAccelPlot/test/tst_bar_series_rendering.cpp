@@ -611,7 +611,7 @@ void BarSeriesRenderingTest::geometryChangesMoveTheBars()
     QVERIFY(isColor(image.pixelColor(scene.pixel(3.0, 3.0)), Qt::black));
     QVERIFY(isColor(image.pixelColor(scene.pixel(2.0, 5.0)), Qt::black));
     QVERIFY(isColor(image.pixelColor(scene.pixel(3.3, 5.0)), Qt::black));
-    // The bar at x = 5 now spans from the baseline 4 down to its value 1.
+    // The bar moved from x = 5 to 6 now spans from the baseline 4 down to its value 1.
     QVERIFY(isColor(image.pixelColor(scene.pixel(6.0, 2.0)), Qt::red));
 }
 

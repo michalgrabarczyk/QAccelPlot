@@ -7,14 +7,7 @@ import QAccelPlot as QAccelPlot
 // RulerTool: measures the straight-line distance between two draggable handles.
 // The ruler is drawn as a translucent band with tick marks spaced in data units.
 // Dragging the band translates the entire tool. Drag handles are only visible
-// when the tool is active.
-//
-// Usage — add as a child of Plot:
-//
-//   QAccelPlot.Plot {
-//       id: myPlot
-//       RulerTool { x1Data: 100; y1Data: 0; x2Data: 500; y2Data: 5 }
-//   }
+// when the tool is active. Add it as a child of Plot.
 
 Item {
     id: root

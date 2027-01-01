@@ -674,7 +674,7 @@ void HeatmapSeriesDataTest::recordAtPositionFindsTheCell()
 
     // Data (2.5, 2.5): column 0, row 0.
     QCOMPARE(rig.heatmap.inspection()->recordAtPosition({25.0, 75.0}).index, 0);
-    // Left of the grid and below it there is no cell.
+    // Left and right of the grid there is no cell.
     QCOMPARE(rig.heatmap.inspection()->recordAtPosition({10.0, 50.0}).status, InspectionStatus::NoMatch);
     QCOMPARE(rig.heatmap.inspection()->recordAtPosition({90.0, 50.0}).status, InspectionStatus::NoMatch);
 }

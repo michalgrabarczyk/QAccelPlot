@@ -12,7 +12,7 @@ QtObject {
     property int count: 1000000
     // Largest count the count field accepts.
     property int maximumCount: 10000000
-    // Counts offered as buttons.
+    // Counts offered as buttons and stepped through by a benchmark ramp.
     property var countPresets: [1000, 10000, 100000, 300000, 500000, 1000000, 2000000, 5000000, 10000000]
     // Number of series the records are split across.
     property int seriesCount: 1

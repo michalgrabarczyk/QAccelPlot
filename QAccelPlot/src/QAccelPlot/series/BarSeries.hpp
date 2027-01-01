@@ -481,7 +481,6 @@ private:
     std::vector<double> frameBuffer_;
     // Render revision of the bars last uploaded to the GPU.
     std::uint64_t uploadedRevision_{0};
-    // Vertex colors are category colors when categories are set; otherwise \c color is a uniform.
     std::unique_ptr<Internal::RectVertexCache> vertexCache_;
     bool vertexCacheHasCategories_{false};
     // Built on the first hit test after a data or geometry change, so streaming without hover skips it.
