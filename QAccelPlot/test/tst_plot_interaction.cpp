@@ -192,6 +192,7 @@ private slots:
     void rangeSettersFromCode_ignoreInteractions();
     void keyPress_isForwardedToAxisUnderPointer();
     void keyPress_followsWindowHoverOverAxes();
+    void wheelAndKeys_targetTheSameAxisWhereTwoOverlap();
 
     void pointer_followsHoverUntilItLeaves();
     void pointer_staysAtTouchAfterRelease();
@@ -1388,6 +1389,34 @@ void TestPlotInteraction::keyPress_followsWindowHoverOverAxes()
     QVERIFY(event.isAccepted());
     QVERIFY(yAxis->logScale());
     QVERIFY(!xAxis->logScale());
+}
+
+void TestPlotInteraction::wheelAndKeys_targetTheSameAxisWhereTwoOverlap()
+{
+    auto plot = TestablePlot{};
+    plot.setSize({400.0, 300.0});
+    auto* yAxis = new QAccelPlot::Axis{&plot};
+    auto* x2Axis = new QAccelPlot::Axis{&plot};
+    plot.setYAxis(yAxis);
+    plot.setX2Axis(x2Axis);
+    setViewport(yAxis, 1.0, 100.0);
+    setViewport(x2Axis, 1.0, 100.0);
+    // The room for edge tick labels makes the two axis items overlap at the corner of the plot area.
+    const auto corner = plot.plotRect().topLeft() - QPointF{5.0, 5.0};
+    QVERIFY(QRectF(yAxis->position(), yAxis->size()).contains(corner));
+    QVERIFY(QRectF(x2Axis->position(), x2Axis->size()).contains(corner));
+
+    QVERIFY(wheel(plot, corner, kWheelStep));
+    QVERIFY(x2Axis->viewportMax() < 100.0);
+    QCOMPARE(yAxis->viewportMax(), 100.0);
+
+    auto move = QAccelPlotTest::hoverEvent(QEvent::HoverMove, corner, corner);
+    plot.hoverMoveEvent(&move);
+    auto press = QKeyEvent{QEvent::KeyPress, Qt::Key_L, Qt::NoModifier, QStringLiteral("l")};
+    plot.keyPressEvent(&press);
+    QVERIFY(press.isAccepted());
+    QVERIFY(x2Axis->logScale());
+    QVERIFY(!yAxis->logScale());
 }
 
 void TestPlotInteraction::pointer_followsHoverUntilItLeaves()
