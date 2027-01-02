@@ -616,8 +616,12 @@ void ColorBar::paintStrip(QPainter* painter) const
         gradient.setFinalStop(strip.topRight());
     }
     auto previous = qreal{-1.0};
+    auto following = stops_.size();
     for (const auto& stop : stops_) {
-        const auto position = std::min(qreal{1.0}, std::max(static_cast<qreal>(stop.position), previous + kHardEdgeOffset));
+        --following;
+        // Leaves room below 1 for the following stops, so stops sharing the last position stay separate too.
+        const auto highest = 1.0 - static_cast<qreal>(following) * kHardEdgeOffset;
+        const auto position = std::min(highest, std::max(static_cast<qreal>(stop.position), previous + kHardEdgeOffset));
         gradient.setColorAt(position, stop.color);
         previous = position;
     }

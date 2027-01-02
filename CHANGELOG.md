@@ -52,6 +52,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Gradient stops at the same position keep their declared order in a
   `Colormap`, `GradientFill`, or `GradientStroke`, so a hard color edge in a
   long stop list no longer swaps its two colors.
+- `ColorBar` no longer blends its ramp into the last of several `Colormap` stops
+  at position 1, such as red for saturated values, which the series never did.
 - A double-click, `rescaleAllAxes()`, `rescaleToData()`, or `autoRescale`
   keeps a reversed axis reversed.
 - `BarSeries` and `RectangleSeries` `setData()` read a `Date` as milliseconds
