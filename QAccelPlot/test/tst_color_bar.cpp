@@ -424,6 +424,8 @@ private slots:
     void verticalStripRunsFromMinimumAtBottom();
     void horizontalStripRunsFromMinimumOnLeft();
     void reversedColormapFlipsStrip();
+    void stopsSharingTheLastPositionKeepTheRampBelowThem_data();
+    void stopsSharingTheLastPositionKeepTheRampBelowThem();
     void drawsNothingWithoutColormap();
     void drawsLinearTicks();
     void drawsLogTicks();
@@ -591,6 +593,42 @@ void ColorBarTest::reversedColormapFlipsStrip()
 
     QVERIFY(qGray(image.pixel(kStripCenter, 20)) < 35);
     QVERIFY(qGray(image.pixel(kStripCenter, 180)) > 220);
+}
+
+void ColorBarTest::stopsSharingTheLastPositionKeepTheRampBelowThem_data()
+{
+    QTest::addColumn<QByteArray>("ramp");
+
+    QTest::newRow("last stops") << QByteArrayLiteral("stops: [ GradientStop { position: 0; color: \"black\" },\n"
+                                                     "         GradientStop { position: 1; color: \"white\" },\n"
+                                                     "         GradientStop { position: 1; color: \"red\" } ]\n");
+    QTest::newRow("first stops, reversed") << QByteArrayLiteral("reversed: true\n"
+                                                                "stops: [ GradientStop { position: 0; color: \"red\" },\n"
+                                                                "         GradientStop { position: 0; color: \"white\" },\n"
+                                                                "         GradientStop { position: 1; color: \"black\" } ]\n");
+}
+
+void ColorBarTest::stopsSharingTheLastPositionKeepTheRampBelowThem()
+{
+    QFETCH(const QByteArray, ramp);
+
+    auto engine = QQmlEngine{};
+    auto component = QQmlComponent{&engine};
+    component.setData("import QtQuick\nimport QAccelPlot\nColormap {\n" + ramp + "}\n", QUrl{});
+    const auto root = std::unique_ptr<QObject>{component.create()};
+    auto* colormap = qobject_cast<Colormap*>(root.get());
+    QVERIFY2(colormap, qPrintable(component.errorString()));
+
+    auto scene = Scene{Qt::Vertical, QSize{100, 200}};
+    scene.cloud.setColormap(colormap);
+    const auto image = scene.render();
+    QVERIFY(!image.isNull());
+
+    // Red is the color of the last position only. Below it, the ramp runs from black to white.
+    const auto nearTop = image.pixelColor(kStripCenter, 20);
+    const auto middle = image.pixelColor(kStripCenter, 100);
+    QVERIFY2(nearTop.green() > 220, qPrintable(nearTop.name()));
+    QVERIFY2(std::abs(middle.green() - 128) <= kGrayTolerance, qPrintable(middle.name()));
 }
 
 void ColorBarTest::drawsNothingWithoutColormap()
