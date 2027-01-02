@@ -52,6 +52,7 @@ private slots:
     void clearingExtraAxesReleasesThem();
     void outOfBoundsExtraAxisIndexReturnsNull();
     void tinyPlotNeverGivesAxesNegativeSize();
+    void axesMatchAPlotAreaChangedByItsOwnHandler();
     void axisHoverEnvironmentControlsAcceptance();
     void acceptedReleaseEndsDrag();
     void horizontalOnlyWheelScrollDoesNotZoom();
@@ -565,6 +566,25 @@ void TestPlotAppearance::tinyPlotNeverGivesAxesNegativeSize()
         QVERIFY2(axis->width() >= 0.0, qPrintable(QStringLiteral("axis width %1").arg(axis->width())));
         QVERIFY2(axis->height() >= 0.0, qPrintable(QStringLiteral("axis height %1").arg(axis->height())));
     }
+}
+
+void TestPlotAppearance::axesMatchAPlotAreaChangedByItsOwnHandler()
+{
+    auto plot = QAccelPlot::PlotView{};
+    plot.setSize({400.0, 300.0});
+    auto* xAxis = new QAccelPlot::Axis{&plot};
+    auto* yAxis = new QAccelPlot::Axis{&plot};
+    plot.setXAxis(xAxis);
+    plot.setYAxis(yAxis);
+    // Does what the QML binding "layoutSize: plot.plotRect.width < 400 ? 50 : 80" does.
+    connect(&plot, &QAccelPlot::PlotView::plotRectChanged, xAxis, [&plot, xAxis]() { xAxis->setLayoutSize(plot.plotRect().width() < 400.0 ? 50.0 : 80.0); });
+
+    plot.setSize({600.0, 300.0});
+
+    QCOMPARE(xAxis->layoutSize(), 80.0);
+    const auto plotRect = plot.plotRect();
+    QCOMPARE(xAxis->y() + xAxis->inwardTickOverlap(), plotRect.bottom());
+    QCOMPARE(yAxis->height(), plotRect.height() + 2.0 * yAxis->labelOverflow());
 }
 
 void TestPlotAppearance::axisHoverEnvironmentControlsAcceptance()

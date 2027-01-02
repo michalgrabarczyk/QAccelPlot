@@ -49,6 +49,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `PlotInspector.cursorY` at or below zero on a log axis places the crosshair at
   the plot edge of the smallest values instead of the top, as does `cursorX` on
   a reversed axis. An annotation with an infinite coordinate reaches the plot edge.
+- Axes stay attached to the plot area when a binding or handler on
+  `PlotView.plotRect` changes the layout, such as an `Axis.layoutSize` that
+  depends on the plot width.
+- Where two axes overlap at a corner of the plot area, the L key toggles the log
+  scale of the axis that the wheel zooms instead of the other one.
 - Gradient stops at the same position keep their declared order in a
   `Colormap`, `GradientFill`, or `GradientStroke`, so a hard color edge in a
   long stop list no longer swaps its two colors.

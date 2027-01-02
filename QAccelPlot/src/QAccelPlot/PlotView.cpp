@@ -12,6 +12,7 @@
 #include "QAccelPlot/grid/Grid.hpp"
 #include "QAccelPlot/grid/GridNode.hpp"
 #include "QAccelPlot/internal/AspectLock.hpp"
+#include "QAccelPlot/internal/AxisLayout.hpp"
 #include "QAccelPlot/internal/EffectiveLimits.hpp"
 #include "QAccelPlot/internal/PointerTracker.hpp"
 #include "QAccelPlot/internal/QueuedOnce.hpp"
@@ -39,8 +40,6 @@ namespace {
 
 // Above the series (0), the zoom rectangle (0.5), and the legend of Plot (1).
 constexpr auto kOverlayZ = qreal{2};
-// Width and height layoutAxes() gives an empty plot area; aspect locks apply only to a larger plot area.
-constexpr auto kEmptyPlotAreaLength = qreal{1};
 // Change of a viewport range, relative to its span, that a wheel step counts as rounding instead of a zoom.
 constexpr auto kWheelRoundingTolerance = 1e-9;
 constexpr auto kNaN = std::numeric_limits<qreal>::quiet_NaN();
@@ -818,14 +817,9 @@ void PlotView::keyPressEvent(QKeyEvent* event)
         return;
     }
 
-    for (const auto axis : {xAxis_, yAxis_, x2Axis_, y2Axis_}) {
-        if (tryForwardKeyEventToAxis(axis, *pointer, event) && event->isAccepted()) {
-            return;
-        }
-    }
-
-    for (Axis* axis : extraAxes_) {
-        if (tryForwardKeyEventToAxis(axis, *pointer, event) && event->isAccepted()) {
+    if (auto* axis = axisAtPosition(*pointer)) {
+        QCoreApplication::sendEvent(axis, event);
+        if (event->isAccepted()) {
             return;
         }
     }
@@ -982,19 +976,6 @@ bool PlotView::emitMouseMoved(const QSinglePointEvent& event)
     mouseMoveEvent_.reset(event);
     emit mouseMoved(&mouseMoveEvent_);
     return mouseMoveEvent_.isAccepted();
-}
-
-bool PlotView::tryForwardKeyEventToAxis(Axis* axis, const QPointF& mousePos, QKeyEvent* event)
-{
-    if (!axis || !axis->isVisible()) {
-        return false;
-    }
-    const QRectF rect(axis->position(), axis->size());
-    if (rect.contains(mousePos)) {
-        QCoreApplication::sendEvent(axis, event);
-        return true;
-    }
-    return false;
 }
 
 Axis* PlotView::axisAtPosition(const QPointF& pos) const
@@ -1230,121 +1211,33 @@ void PlotView::setSidePadding(Internal::ResettableValue<qreal>& side, const qrea
 
 void PlotView::layoutAxes()
 {
-    const auto w = width();
-    const auto h = height();
+    const auto revision = ++layoutRevision_;
+    // A handler of a signal emitted below may change or destroy an axis, which lays all of them out again.
+    const auto outdated = [this, revision]() { return revision != layoutRevision_; };
 
-    // Extra axes reserve layout space on their own declared side, stacked outward
-    // (away from the plot) beyond the primary axis on that side.
-    auto extraTopHeight = qreal{0};
-    auto extraBottomHeight = qreal{0};
-    auto extraLeftWidth = qreal{0};
-    auto extraRightWidth = qreal{0};
-    for (const auto* axis : extraAxes_) {
-        if (!axis->isVisible()) {
-            continue;
-        }
-        if (axis->orientation() == Qt::Horizontal) {
-            if (axis->side() == Axis::Top) {
-                extraTopHeight += axis->layoutSize() + axis->inwardTickOverlap();
-            } else {
-                extraBottomHeight += axis->layoutSize() + axis->inwardTickOverlap();
-            }
-        } else {
-            if (axis->side() == Axis::Left) {
-                extraLeftWidth += axis->layoutSize() + axis->inwardTickOverlap();
-            } else {
-                extraRightWidth += axis->layoutSize() + axis->inwardTickOverlap();
-            }
-        }
-    }
-
-    const auto visibleAxisSize = [](const Axis* axis) { return axis && axis->isVisible() ? axis->layoutSize() : qreal{0}; };
-    const auto leftW = visibleAxisSize(yAxis_) + extraLeftWidth;
-    const auto rightW = visibleAxisSize(y2Axis_) + extraRightWidth;
-    const auto topH = visibleAxisSize(x2Axis_) + extraTopHeight;
-    const auto botH = visibleAxisSize(xAxis_) + extraBottomHeight;
-
-    const auto plotX = leftPadding() + leftW;
-    const auto plotY = topPadding() + topH;
-    const auto plotW = std::max(1.0, w - (leftPadding() + rightPadding()) - leftW - rightW);
-    const auto plotH = std::max(1.0, h - (topPadding() + bottomPadding()) - topH - botH);
-
-    const auto newRect = QRectF(plotX, plotY, plotW, plotH);
-    if (newRect != plotRect_) {
+    const auto padding = QMarginsF{leftPadding(), topPadding(), rightPadding(), bottomPadding()};
+    const auto layout = Internal::axisLayout({yAxis_, x2Axis_, y2Axis_, xAxis_, extraAxes_}, size(), padding);
+    if (layout.plotRect != plotRect_) {
         cancelRectangleSelection();
-        plotRect_ = newRect;
+        plotRect_ = layout.plotRect;
         for (auto* series : std::as_const(series_)) {
             series->setPlotRect(plotRect_);
         }
         emit plotRectChanged();
     }
 
-    if (yAxis_ && yAxis_->isVisible()) {
-        const auto ov = yAxis_->inwardTickOverlap();
-        const auto lOv = yAxis_->labelOverflow();
-        yAxis_->setPosition(QPointF(plotX - yAxis_->layoutSize(), plotY - lOv));
-        yAxis_->setSize(QSizeF(yAxis_->layoutSize() + ov, plotH + 2.0 * lOv));
-    } else if (yAxis_) {
-        yAxis_->setSize(QSizeF{});
-    }
-    if (y2Axis_ && y2Axis_->isVisible()) {
-        const auto ov = y2Axis_->inwardTickOverlap();
-        const auto lOv = y2Axis_->labelOverflow();
-        y2Axis_->setPosition(QPointF(plotX + plotW - ov, plotY - lOv));
-        y2Axis_->setSize(QSizeF(y2Axis_->layoutSize() + ov, plotH + 2.0 * lOv));
-    } else if (y2Axis_) {
-        y2Axis_->setSize(QSizeF{});
-    }
-    if (xAxis_ && xAxis_->isVisible()) {
-        const auto ov = xAxis_->inwardTickOverlap();
-        const auto lOv = xAxis_->labelOverflow();
-        xAxis_->setPosition(QPointF(plotX - lOv, plotY + plotH - ov));
-        xAxis_->setSize(QSizeF(plotW + 2.0 * lOv, xAxis_->layoutSize() + ov));
-    } else if (xAxis_) {
-        xAxis_->setSize(QSizeF{});
-    }
-    if (x2Axis_ && x2Axis_->isVisible()) {
-        const auto ov = x2Axis_->inwardTickOverlap();
-        const auto lOv = x2Axis_->labelOverflow();
-        x2Axis_->setPosition(QPointF(plotX - lOv, plotY - x2Axis_->layoutSize()));
-        x2Axis_->setSize(QSizeF(plotW + 2.0 * lOv, x2Axis_->layoutSize() + ov));
-    } else if (x2Axis_) {
-        x2Axis_->setSize(QSizeF{});
-    }
-
-    // Stack extra axes outward from the plot on their own side: Bottom/Right extras grow
-    // away from the plot past their primary axis; Top/Left extras grow away from the plot
-    // starting at the widget edge, ending where their primary axis begins.
-    auto currentBottom = plotY + plotH + visibleAxisSize(xAxis_);
-    auto currentTop = topPadding();
-    auto currentLeft = leftPadding();
-    auto currentRight = w - rightPadding();
-    for (const auto axis : extraAxes_) {
-        if (!axis->isVisible()) {
-            axis->setSize(QSizeF{});
-            continue;
+    for (const auto& placement : layout.placements) {
+        if (outdated()) {
+            return;
         }
-        const auto ov = axis->inwardTickOverlap();
-        const auto lOv = axis->labelOverflow();
-        if (axis->orientation() == Qt::Horizontal) {
-            axis->setSize(QSizeF(plotW + 2.0 * lOv, axis->layoutSize() + ov));
-            if (axis->side() == Axis::Top) {
-                axis->setPosition(QPointF(plotX - lOv, currentTop));
-                currentTop += axis->layoutSize() + ov;
-            } else {
-                axis->setPosition(QPointF(plotX - lOv, currentBottom));
-                currentBottom += axis->layoutSize() + ov;
-            }
-        } else {
-            axis->setSize(QSizeF(axis->layoutSize() + ov, plotH + 2.0 * lOv));
-            if (axis->side() == Axis::Left) {
-                axis->setPosition(QPointF(currentLeft, plotY - lOv));
-                currentLeft += axis->layoutSize() + ov;
-            } else {
-                currentRight -= axis->layoutSize() + ov;
-                axis->setPosition(QPointF(currentRight, plotY - lOv));
-            }
+        placement.axis->setPosition(placement.rect.topLeft());
+        if (outdated()) {
+            return;
         }
+        placement.axis->setSize(placement.rect.size());
+    }
+    if (outdated()) {
+        return;
     }
 
     // Attaching and detaching axes and resizing the plot area all end here. The background, grid,
@@ -1392,7 +1285,7 @@ void PlotView::refreshAspectLocks()
 
 bool PlotView::canContain() const
 {
-    return shown_ && isVisible() && plotRect_.width() > kEmptyPlotAreaLength && plotRect_.height() > kEmptyPlotAreaLength;
+    return shown_ && isVisible() && plotRect_.width() > Internal::kEmptyPlotAreaLength && plotRect_.height() > Internal::kEmptyPlotAreaLength;
 }
 
 void PlotView::setViewportRanges(const QList<Internal::ViewportRequest>& requests, const Internal::ViewportChange change)

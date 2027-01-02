@@ -71,6 +71,14 @@ _Avoid_: unmappable value, invalid value, off-axis value
 The value along a range that stays put when the range is zoomed, widened, or resized, given as a position from 0 at the range's min to 1 at its max. It is the range's center by default, and the value under the cursor for a wheel zoom. Distinct from the aspect ratio, and from the anchor axis of an aspect lock.
 _Avoid_: anchor, fixed point, fixed ratio, center ratio, zoom center, ratio (for this position)
 
+**Plot area**:
+The rectangle of a plot that its series are drawn in, reported as `plotRect`: what the padding and the axes around it leave of the item.
+_Avoid_: canvas, data area, viewport (for the rectangle)
+
+**Primary axis**:
+The axis next to the plot area on one of its sides: `xAxis`, `yAxis`, `x2Axis`, or `y2Axis`. An extra axis, one of `extraAxes`, is stacked beyond the primary axis on its own side.
+_Avoid_: main axis, slot
+
 **Range**:
 An interval of values along one dimension, from its min to its max, such as a data range, a viewport range, or a colormap's value range. Call every such interval a range, and several of them ranges, in identifiers, comments, and docs. A range whose min is above its max is reversed: a viewport range is reversed on a reversed axis, and a colormap's value range can be too; a data range never is. One end of a range is a bound, and max minus min is its span, negative for a reversed range.
 _Avoid_: extent, bounds, limits, interval (for a range); extent (for a span)

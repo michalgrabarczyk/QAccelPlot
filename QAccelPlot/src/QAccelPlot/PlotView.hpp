@@ -306,8 +306,8 @@ private:
 
     // Emits mouseMoved() when something is connected; returns whether a handler accepted the event.
     bool emitMouseMoved(const QSinglePointEvent& event);
-    bool tryForwardKeyEventToAxis(Axis* axis, const QPointF& mousePos, QKeyEvent* event);
-    // Returns the visible axis whose item contains pos, primary axes before extra axes, or null.
+    // Returns the axis that wheel and key events at pos go to, or null: the visible one whose item contains pos. Where
+    // two overlap, primary axes come before extra axes, and horizontal primary axes before vertical ones.
     Axis* axisAtPosition(const QPointF& pos) const;
     // Zooms axis and its locked group around the cursor at pos; returns whether a viewport range changed.
     bool zoomAxisAtPosition(Axis* axis, const QPointF& pos, qreal wheelSteps);
@@ -330,6 +330,7 @@ private:
     bool isSelectingRectangle() const;
     // Sets the padding of one side, or resets it when p is NaN, and emits changed when the padding in effect changed.
     void setSidePadding(Internal::ResettableValue<qreal>& side, qreal p, void (PlotView::*changed)());
+    // Applies the layout of the plot area and the axes around it.
     void layoutAxes();
     // Checks every aspect lock again, warns once about each newly rejected link, and applies contain.
     void refreshAspectLocks();
@@ -386,6 +387,8 @@ private:
     Internal::ResettableValue<qreal> rightPadding_{padding_};
     Internal::ResettableValue<qreal> bottomPadding_{padding_};
     QRectF plotRect_;
+    // Counts the layoutAxes() calls, so that one interrupted by a later one leaves the axes where that one placed them.
+    quint64 layoutRevision_{0};
     QColor plotAreaColor_{ColorPalette::dark().plotArea};
     QColor axesAreaColor_{ColorPalette::dark().axesArea};
     // One exporter captures the plot at a time: the capture changes how the plot renders.
